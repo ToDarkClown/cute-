@@ -1,0 +1,112 @@
+{
+	"battle": {
+		"assist_used": false,
+		"candidates": [],
+		"enemies": [
+			{
+				"actor": "slime",
+				"cooldown": 0,
+				"distance": 229.49999999999943,
+				"hp": 12,
+				"id": 5,
+				"lane": 1,
+				"pose": "move",
+				"pose_until": 0,
+				"target": -1
+			},
+			{
+				"actor": "armadillo",
+				"cooldown": 0,
+				"distance": 80.49999999999994,
+				"hp": 18,
+				"id": 6,
+				"lane": 0,
+				"pose": "move",
+				"pose_until": 0,
+				"target": -1
+			}
+		],
+		"food": 6,
+		"grown_waves": [
+			0
+		],
+		"guardians": [
+			{
+				"actor": "bigmouth",
+				"cooldown": 7,
+				"hp": 26,
+				"id": 1,
+				"pad": 0,
+				"pose": "idle",
+				"pose_until": 228,
+				"target": -1
+			}
+		],
+		"hp": 10,
+		"id": "mission_1",
+		"kills": 3,
+		"leaks": 0,
+		"level": "L01",
+		"map": "M01",
+		"next_id": 7,
+		"phase": "battle",
+		"plots": [
+			-1,
+			-1
+		],
+		"repair_used": false,
+		"shield": 0,
+		"spawn_cursor": 3,
+		"tick": 235,
+		"upgrades": [
+			"bite"
+		],
+		"wave": 1
+	},
+	"camp": {
+		"care_in": 0.0,
+		"crop": false,
+		"cycle": 0,
+		"harvested": [],
+		"online": 557.8529466185577,
+		"raid_elapsed": -1.0,
+		"raid_id": 4,
+		"raid_in": 74.17654399997176,
+		"remaining": 0,
+		"sleep": true,
+		"watered": false
+	},
+	"content_version": "S1.0.1",
+	"mission_counter": 1,
+	"mode": "desktop",
+	"profile": {
+		"cleared": [],
+		"settled": [],
+		"supply": 0
+	},
+	"save_sequence": 224,
+	"schema_version": 1,
+	"settings": {
+		"camp_mute": true,
+		"compatibility": false,
+		"desktop_position": [
+			2940,
+			1062
+		],
+		"desktop_scale": 1.5,
+		"large_text": false,
+		"main_window": {
+			"position": [
+				80,
+				80
+			],
+			"size": [
+				1280,
+				720
+			]
+		},
+		"reduced_motion": false,
+		"topmost": true,
+		"volume": 0.65
+	}
+}
