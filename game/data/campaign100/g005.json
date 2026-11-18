@@ -1,0 +1,297 @@
+{
+  "id": "G005",
+  "name": "005 · 错峰萝卜田",
+  "stage": "S5",
+  "map": "M01",
+  "initial_food": 8,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 220
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 220
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 220
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 220
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 220
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 330
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G004",
+  "first_clear_unlocks": [
+    "camp_decor_04"
+  ],
+  "hp_multiplier": 1.0,
+  "team_cap": 4,
+  "elite_offer": true,
+  "seedling_objective": false,
+  "route_pool": [
+    "G005_map"
+  ],
+  "goal": "survive",
+  "teach": [],
+  "note": "2个入口同时来敌；小院起步，自主分配守位。",
+  "enabled_terrain": [],
+  "allow_gate_switch": false,
+  "chapter": 1,
+  "chapter_name": "小院起步",
+  "recipe": {
+    "id": "G005_map",
+    "name": "第5关道路",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        9,
+        6
+      ]
+    ],
+    "highground_pad": 2,
+    "wetland_cells": [
+      [
+        8,
+        5
+      ]
+    ],
+    "fertile_plot": 2
+  },
+  "legacy_milestone": "L05"
+}

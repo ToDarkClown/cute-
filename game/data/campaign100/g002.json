@@ -1,0 +1,245 @@
+{
+  "id": "G002",
+  "name": "002 · 斜错萝卜田",
+  "stage": "S5",
+  "map": "M01",
+  "initial_food": 6,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 220
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 110
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 220
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 220
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G001",
+  "first_clear_unlocks": [
+    "edamame",
+    "third_plot",
+    "camp_decor_01"
+  ],
+  "hp_multiplier": 1.0,
+  "team_cap": 4,
+  "elite_offer": false,
+  "seedling_objective": false,
+  "route_pool": [
+    "G002_map"
+  ],
+  "goal": "survive",
+  "teach": [],
+  "note": "2个入口同时来敌；小院起步，自主分配守位。",
+  "enabled_terrain": [],
+  "allow_gate_switch": false,
+  "chapter": 1,
+  "chapter_name": "小院起步",
+  "recipe": {
+    "id": "G002_map",
+    "name": "第2关道路",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        12,
+        2
+      ]
+    ],
+    "highground_pad": 2,
+    "wetland_cells": [
+      [
+        8,
+        5
+      ]
+    ],
+    "fertile_plot": 2
+  },
+  "legacy_milestone": "L02"
+}

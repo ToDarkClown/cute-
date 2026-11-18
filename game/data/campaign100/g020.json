@@ -1,0 +1,297 @@
+{
+  "id": "G020",
+  "name": "020 · 守望萝卜田",
+  "stage": "S5",
+  "map": "M01",
+  "initial_food": 10,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 105
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 105
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 105
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 105
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 210
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "spawns": [
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 105
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 105
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 210
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 210
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "spawns": [
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 105
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 105
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 210
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 210
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 315
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G019",
+  "first_clear_unlocks": [],
+  "hp_multiplier": 1.055,
+  "team_cap": 5,
+  "elite_offer": true,
+  "seedling_objective": true,
+  "route_pool": [
+    "G020_map"
+  ],
+  "goal": "dual",
+  "teach": [],
+  "note": "2个入口同时来敌；竹间转角，自主分配守位。",
+  "enabled_terrain": [
+    "highground"
+  ],
+  "allow_gate_switch": false,
+  "chapter": 2,
+  "chapter_name": "竹间转角",
+  "recipe": {
+    "id": "G020_map",
+    "name": "第20关道路",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        9,
+        5
+      ]
+    ],
+    "highground_pad": 2,
+    "wetland_cells": [
+      [
+        7,
+        4
+      ]
+    ],
+    "fertile_plot": 2
+  },
+  "legacy_milestone": ""
+}

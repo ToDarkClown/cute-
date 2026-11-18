@@ -1,0 +1,360 @@
+{
+  "id": "G024",
+  "name": "024 · 合流萝卜田",
+  "stage": "S5",
+  "map": "M01",
+  "initial_food": 10,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 100
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 100
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 100
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 100
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 200
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "spawns": [
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 100
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 100
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 200
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 200
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 100
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 100
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 200
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 200
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 300
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 100
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 100
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 200
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 200
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 300
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 300
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G023",
+  "first_clear_unlocks": [],
+  "hp_multiplier": 1.11,
+  "team_cap": 5,
+  "elite_offer": true,
+  "seedling_objective": true,
+  "route_pool": [
+    "G024_map"
+  ],
+  "goal": "survive",
+  "teach": [],
+  "note": "2个入口同时来敌；田埂交汇，自主分配守位。",
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "allow_gate_switch": false,
+  "chapter": 3,
+  "chapter_name": "田埂交汇",
+  "recipe": {
+    "id": "G024_map",
+    "name": "第24关道路",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              13,
+              6
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        9,
+        7
+      ]
+    ],
+    "highground_pad": 2,
+    "wetland_cells": [
+      [
+        9,
+        4
+      ]
+    ],
+    "fertile_plot": 0
+  },
+  "legacy_milestone": ""
+}

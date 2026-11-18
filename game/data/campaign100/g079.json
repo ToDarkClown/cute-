@@ -1,0 +1,886 @@
+{
+  "id": "G079",
+  "name": "079 · 双筐萝卜田",
+  "stage": "S5",
+  "map": "M03",
+  "initial_food": 18,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "spawns": [
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 225
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "spawns": [
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 225
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 300
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "spawns": [
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 225
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 300
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 300
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "spawns": [
+        {
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 225
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 300
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 300
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 300
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "spawns": [
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 225
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 300
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 1,
+          "at_tick": 300
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 300
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 300
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "spawns": [
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 75
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 75
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 150
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 150
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 150
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 225
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 225
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 225
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 225
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 300
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 300
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 300
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 300
+        },
+        {
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 375
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G078",
+  "first_clear_unlocks": [],
+  "hp_multiplier": 1.385,
+  "team_cap": 8,
+  "elite_offer": true,
+  "seedling_objective": true,
+  "route_pool": [
+    "G079_map"
+  ],
+  "goal": "survive",
+  "teach": [],
+  "note": "4个入口同时来敌；四口守望，自主分配守位。",
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "allow_gate_switch": false,
+  "chapter": 8,
+  "chapter_name": "四口守望",
+  "recipe": {
+    "id": "G079_map",
+    "name": "第79关道路",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "highground_pad": 4,
+    "wetland_cells": [
+      [
+        7,
+        5
+      ]
+    ],
+    "fertile_plot": 1
+  },
+  "legacy_milestone": ""
+}
