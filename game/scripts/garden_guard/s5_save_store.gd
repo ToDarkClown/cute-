@@ -1,0 +1,260 @@
+extends "res://scripts/garden_guard/s3_frozen/save_store.gd"
+const Model5=preload("res://scripts/garden_guard/model.gd")
+const Store4=preload("res://scripts/garden_guard/s4_frozen/s4_save_store.gd")
+const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
+const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
+const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+var validation_model: RefCounted
+var validation_defaults: Dictionary
+var inherited_wishes: Array=[]
+var io_mutex=Mutex.new()
+func reject(message: String) -> bool:error=message;return false
+func ids(items: Array) -> Array:return items.map(func(x):return x.id)
+func unique(items: Variant, allowed: Array) -> bool:
+	if not items is Array:return false
+	var seen=[]
+	for id in items:
+		if not id in allowed or id in seen:return false
+		seen.append(id)
+	return true
+func project4(s: Dictionary) -> Dictionary:
+	var p=s.duplicate(true);p.schema_version=4;p.content_version="GG1.2.0-s4";p.mode="desktop" if s.mode!="main" else "main"
+	p.profile.unlocked=p.profile.unlocked.filter(func(id):return not id in ["deepseek","claude"])
+	if inherited_wishes.is_empty():inherited_wishes=Store4.S4Model.new().rules.wishes
+	var wishes=inherited_wishes;var wish_ids=ids(wishes);var aliases=wishes.map(func(w):return w.reward_alias)
+	p.camp.claimed=p.camp.claimed.filter(func(id):return id in wish_ids);p.camp.collections=p.camp.collections.filter(func(id):return id in aliases)
+	for id in p.camp.wishes.keys():
+		if not id in wish_ids:p.camp.wishes.erase(id)
+	if not p.camp.active_wish in wish_ids:p.camp.active_wish=""
+	if not p.camp.guardian in p.profile.unlocked:p.camp.guardian="bigmouth"
+	if not p.camp.theme in aliases:p.camp.theme=""
+	p.profile.decor=p.profile.decor.filter(func(id):return not id.begins_with("s5_"))
+	for slot in ["A","B","C"]:
+		if not p.camp.decor_slots[slot] in p.profile.decor:p.camp.decor_slots[slot]=""
+	p.camp.decor=p.camp.decor_slots.A
+	for i in range(p.profile.presets.size()):
+		if p.profile.presets[i].has("route_recipe_id"):p.profile.presets[i]={}
+	p.profile.reports=p.profile.reports.filter(func(r):return not r.has("route"))
+	p.profile.cleared=p.profile.cleared.filter(func(id):return not id.begins_with("G"))
+	p.profile.modifier_marks=p.profile.modifier_marks.filter(func(id):return not id.begins_with("G"))
+	if p.battle.get("ruleset")=="S5":p.battle={}
+	return p
+func valid(value: Variant) -> bool:
+	io_mutex.lock()
+	var result=valid_serial(value)
+	io_mutex.unlock()
+	return result
+func valid_serial(value: Variant) -> bool:
+	if not value is Dictionary:return reject("存档不是对象")
+	var s=Model5.normalize(value)
+	if s.get("schema_version",0)<5:
+		var old=Store4.new();var ok=old.valid(s);error=old.error;return ok
+	if s.get("schema_version")!=5 or s.get("content_version")!="GG1.3.0-s5":return reject("存档版本不支持")
+	for key in ["profile","camp","battle","settings"]:
+		if not s.get(key) is Dictionary:return reject("缺少"+key)
+	if not s.get("mode") in ["main","desktop","garden","pet"]:return reject("未知窗口模式")
+	if validation_model==null:validation_model=Model5.new();validation_defaults=validation_model.fresh()
+	var model=validation_model;model.state=s;var defaults=validation_defaults
+	var p=s.profile;var c=s.camp
+	for key in ["settled","point_events"]:
+		if not p.get(key) is Array:return reject("进度列表类型错误："+key)
+	if not c.get("harvested") is Array or not c.get("activity_done") is Array:return reject("生活记录无效")
+	var progress_rules=Model5.Progress
+	if not p.has("coins") and progress_rules.PROFILE_KEYS.any(func(key):return p.has(key)):
+		return reject("金币进度缺失")
+	progress_rules.install(s)
+	for section in ["profile","camp","settings"]:
+		for key in defaults[section]:
+			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
+	if not p.last_coin_mission is String or (not p.last_coin_mission.is_empty() and not p.last_coin_mission in p.settled):return reject("金币结算记录无效")
+	if not unique(p.tree,progress_rules.NODES.keys()):return reject("天赋树节点无效")
+	for key in ["coins","garden_harvests","arcade_completed"]:
+		if not number(p[key],0,1000000000,true):return reject("金币或进度数值无效")
+	for id in p.tree:
+		var node: Dictionary=progress_rules.NODES[id]
+		if not node.parent.is_empty() and not node.parent in p.tree:return reject("天赋树前置缺失")
+		if node.has("actor") and (not p.get("unlocked") is Array or not node.actor in p.unlocked):return reject("天赋守卫缺失")
+		if node.has("tool") and (not p.get("tools") is Array or not node.tool in p.tools):return reject("天赋技能缺失")
+	var achievement_ids=progress_rules.ACHIEVEMENTS.map(func(entry):return entry[0])
+	if not unique(p.achievements,achievement_ids) or not unique(p.achievement_tips,p.achievements):return reject("成就记录无效")
+	for key in ["materials","wishes","friendship","decor_slots","meals","cooking","activity"]:
+		if not c[key] is Dictionary:return reject("生活对象类型错误："+key)
+	for key in ["claimed","collections","tastes","activity_done","activity_records","cooked","harvested","visitor_seen","visitor_gifted"]:
+		if not c[key] is Array:return reject("生活列表类型错误："+key)
+	for key in ["presets","reports","s5_events","route_history"]:
+		if not p[key] is Array:return reject("进度列表类型错误："+key)
+	if p.presets.size()!=3 or p.reports.size()>3:return reject("草案或战报容量错误")
+	if not unique(p.cleared,ids(model.data.levels)):return reject("未知或重复的通关关卡")
+	for item in p.presets+p.reports:
+		if not item is Dictionary:return reject("草案或战报类型错误")
+	if not unique(p.unlocked,ids(model.data.guardians)) or not unique(p.tools,ids(model.s5.tools)):return reject("未知伙伴或工具")
+	if not c.selected_companion_id in p.unlocked or c.guardian!=c.selected_companion_id:return reject("生活伙伴不同步")
+	if not c.meals is Dictionary or c.meals.size()!=4 or not c.tastes is Array:return reject("料理记录无效")
+	var total=0;var taste_ids=[]
+	for r in model.s5.recipes:
+		if not number(c.meals.get(r.id),0,6,true):return reject("料理库存越界")
+		total+=c.meals[r.id]
+		for actor in model.s5.companions:taste_ids.append(actor+"|"+r.id)
+	if total>6 or not unique(c.tastes,taste_ids):return reject("料理容量或口味无效")
+	if not unique(c.claimed,ids(model.rules.wishes)) or not unique(c.collections,model.rules.wishes.map(func(w):return w.reward_alias)):return reject("收藏ID无效")
+	if not c.active_wish in [""]+ids(model.rules.wishes):return reject("心愿ID无效")
+	for id in c.wishes:
+		var w=model.lookup(model.rules.wishes,id);var progress=c.wishes[id]
+		if w.is_empty() or not progress is Dictionary or not progress.get("delivered") is Dictionary or not progress.get("action") is bool:return reject("心愿进度无效")
+		for material in ["leaf","root","bean"]:
+			if not number(progress.delivered.get(material),0,w.materials.get(material,0),true):return reject("交付越界")
+	for w in model.rules.wishes:
+		if w.id in c.claimed:
+			if not w.reward_alias in c.collections or not c.wishes.has(w.id) or not c.wishes[w.id].action or (w.parent!=null and not w.parent in c.claimed):return reject("未完成心愿领奖")
+			for material in w.materials:
+				if c.wishes[w.id].delivered[material]!=w.materials[material]:return reject("心愿材料不足")
+	for actor in model.s5.companions:
+		if not number(c.friendship.get(actor),0,3,true):return reject("亲密越界")
+	if not c.cooking is Dictionary or not c.cooking.get("recipe") in [""]+ids(model.s5.recipes) or not number(c.cooking.get("steps"),0,3,true):return reject("料理制作阶段无效")
+	for key in ["activity_counter","cooking_counter"]:
+		if not number(c.get(key),0,1e12,true):return reject("活动计数无效")
+	if not c.activity is Dictionary:return reject("陪玩状态无效")
+	if c.has("fruit_last_bets") and not Arcade.Slots.valid_bets(c.fruit_last_bets):return reject("水果机上局押分无效")
+	if not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
+		var a=c.activity
+		if not Arcade.Slots.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("老虎机状态无效")
+	elif not c.activity.is_empty() and Arcade.is_modern(c.activity):
+		var a=c.activity
+		if not Arcade.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("新小游戏状态无效")
+	elif not c.activity.is_empty():
+		var a=c.activity
+		if not a.get("kind") in ["play_pea","play_ball"] or not a.get("actor") in p.unlocked or not number(a.get("elapsed"),0,30 if a.get("version",1)==2 else 15) or not number(a.get("id"),1,c.activity_counter,true) or not a.get("paused") is bool or not a.get("easy") is bool:return reject("陪玩数据无效")
+		if a.id in c.activity_done:return reject("已完成活动仍活跃")
+		for key in ["score","spawn","rng"]:
+			if not number(a.get(key),0,4294967295,true):return reject("陪玩计数错误")
+		if a.spawn>(100 if a.get("version",1)==2 else 7) or a.score>1000 or not number(a.get("bowl_x"),24,296) or not number(a.get("pet_x"),0,320):return reject("陪玩位置或计分错误")
+		if not a.get("ball") is Array or a.ball.size()!=2 or not a.get("pea") is Dictionary:return reject("玩具状态错误")
+		for coordinate in a.ball:
+			if not number(coordinate,0,320):return reject("球位置错误")
+		if not a.pea.is_empty() and (not number(a.pea.get("x"),0,320) or not number(a.pea.get("y"),0,200)):return reject("豆豆位置错误")
+		if a.get("version",1)==2:
+			if a.get("duration")!=30 or not number(a.get("lives"),0,3,true) or not number(a.get("feedback_for"),0,1) or not a.get("feedback") is String or not number(a.get("spawn_in"),-30,1):return reject("小游戏时钟错误")
+			if not a.get("velocity") is Array or a.velocity.size()!=2 or not a.get("bricks") is Array or a.bricks.size()!=(12 if a.kind=="play_ball" else 0):return reject("弹球场地错误")
+			for v in a.velocity:
+				if not number(v,-500,500):return reject("弹球速度错误")
+			for i in range(a.bricks.size()):
+				var brick=a.bricks[i]
+				if not brick is Dictionary or brick.get("x")!=24+(i%4)*70 or brick.get("y")!=59+int(i/4)*19 or not number(brick.get("hp"),0,1,true):return reject("砖块状态错误")
+	var reward_ids=[]
+	for kind in Arcade.GOALS:
+		for threshold in Arcade.GOALS[kind]:reward_ids.append(kind+"_"+str(threshold))
+	if not unique(c.get("play_rewards",[]),reward_ids):return reject("陪玩奖励记录错误")
+	var best=c.get("arcade_best",{})
+	if not best is Dictionary:return reject("最高分记录错误")
+	for kind in best:
+		if not kind in Arcade.NAMES or not number(best[kind],0,10000,true):return reject("最高分范围错误")
+	var result=c.get("activity_result",{})
+	if not result is Dictionary:return reject("陪玩结算类型错误")
+	if not result.is_empty():
+		if not result.get("coins",0) in [0]+progress_rules.ARCADE_COINS:return reject("小游戏金币无效")
+		if not result.get("id") in c.activity_done or not result.get("kind") in Arcade.NAMES or not result.get("actor") in p.unlocked or not number(result.get("score"),-1000 if result.kind=="play_pea" else 0,10000,true) or not number(result.get("reward"),0,2,true) or not result.get("full") is bool or not c.activity.is_empty():return reject("陪玩结算错误")
+		if result.get("version")==4 and (not result.get("won") is bool or not number(result.get("stage"),1,100,true) or not number(result.get("best_combo"),0,1000,true)):return reject("小游戏结算数据错误")
+	if c.activity_done.size()>128 or c.cooked.size()>128 or c.activity_records.size()>16:return reject("活动历史未限长")
+	if not number(c.cooking.get("id"),0,c.cooking_counter,true) or (not c.cooking.recipe.is_empty() and c.cooking.id in c.cooked):return reject("料理事件错误")
+	if not c.life_clip in model.s5.life_clips.map(func(clip):return clip.name) or not number(c.life_elapsed,0,1e12):return reject("生活动作无效")
+	for key in ["auto_aim_pause","easy_play","pet_large"]:
+		if not s.settings[key] is bool:return reject("设置类型错误")
+	for key in ["garden_scale","pet_scale"]:
+		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,2 if key=="garden_scale" else 3):return reject("窗口缩放越界")
+	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
+	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
+	var old=Store4.new()
+	if not old.valid(project4(s)):return reject("继承状态："+old.error)
+	var b=s.battle
+	if b.is_empty() or b.get("ruleset")!="S5":return true
+	if b.has("tree") and not unique(b.tree,p.tree):return reject("出征天赋快照无效")
+	if b.has("coins_earned") and b.coins_earned!=progress_rules.CLEAR_COINS:return reject("出征金币无效")
+	if not b.get("level") is String:return reject("关卡编号类型错误")
+	if b.get("level","").begins_with("G"):
+		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
+		var problem=model.Campaign.validate(b.campaign_snapshot.get("level"))
+		if not problem.is_empty():return reject("关卡快照："+problem)
+	if b.get("balance_revision")!="S5-1" or model.level().is_empty() or b.get("map")!=model.level().map or not b.get("phase") in ["prep","battle","reward","goal","victory","defeat"]:return reject("S5战斗版本无效")
+	if b.has("lane_rules") and b.lane_rules!="simultaneous_v1":return reject("出怪规则版本无效")
+	if not b.get("route") is Dictionary:return reject("缺少路网")
+	if not b.route.get("recipe_id") is String or not b.route.get("variant") in ["A","B"]:return reject("路网ID类型错误")
+	var recipe=model.lookup(model.s5.routes,b.route.get("recipe_id",""))
+	if b.level.begins_with("G"):
+		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
+		var issue=model.Campaign.validate(b.campaign_snapshot.get("level"))
+		if not issue.is_empty():return reject("关卡快照："+issue)
+		if b.campaign_snapshot.level.id!=b.level:return reject("关卡快照编号不符")
+		recipe=b.campaign_snapshot.level.recipe
+	if recipe.is_empty() or not recipe.id in model.level().route_pool:return reject("路网未获本关许可")
+	var expected=Routes.resolve(recipe,b.route.get("variant",""),model.level().goal=="dual")
+	if b.route!=expected or not Routes.validate(b.route).is_empty():return reject("路线几何被改写")
+	for key in ["food","hp","shield","wave","tick","spawn_cursor","next_id","kills","leaks","commands_left","focus_until","harvest_count"]:
+		if not number(b.get(key),0,1e12,true):return reject("战斗计数无效"+key)
+	if b.hp>10 or b.shield>1 or b.food>1000 or b.commands_left>b.tool_capacity or not b.tool_capacity in [2,3] or b.wave>model.level().waves.size():return reject("战斗数值越界")
+	if not unique(b.tools,p.tools) or b.tools.size()!=2 or not unique(b.upgrades,ids(model.data.upgrades)):return reject("战斗工具或改良无效")
+	if not b.form in ["","field_rations"]+ids(model.rules.forms):return reject("未知改造")
+	for key in ["guardians","enemies","plots","plot_crops","facilities","pending","followups","zones","seals","reward_queue","candidates"]:
+		if not b.get(key) is Array:return reject("缺少战斗数组"+key)
+	var facility_slots=[]
+	for f in b.facilities:
+		if not f is Dictionary or not number(f.get("slot_id"),0,b.route.paths.size()-1,true) or f.slot_id in facility_slots or model.lookup(model.data.facilities,f.get("facility_id","")).is_empty() or not number(f.get("paid"),0,20,true) or not f.get("state") in ["armed","used"]:return reject("设施位置或状态无效")
+		facility_slots.append(f.slot_id)
+	if b.guardians.size()>model.team_cap() or b.enemies.size()>100 or b.pending.size()>100 or b.seals.size()>model.team_cap():return reject("实体容量越界")
+	var entity_ids=[];var pads=[]
+	for g in b.guardians:
+		if not g is Dictionary or not g.get("actor") in p.unlocked or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,6,true):return reject("守卫状态无效")
+		pads.append(g.pad)
+		if g.has("paid"):
+			var cost=model.definition(g.actor).cost
+			if not number(g.paid,cost,3 if g.actor=="bigmouth" else cost,true):return reject("守卫招募费用无效")
+		if not number(g.get("skill_in"),0,120,true) or not g.get("seal_point") is Array or not g.seal_point.size() in [0,2]:return reject("技能状态无效")
+	for e in b.enemies:
+		if not e is Dictionary or model.definition(e.get("actor",""),false).is_empty() or not number(e.get("lane"),0,b.route.paths.size()-1,true):return reject("来客ID或道路无效")
+		if not number(e.get("hp"),0,e.get("max_hp",0)) or not number(e.get("distance"),0,model.path_length(e.lane)+4) or not e.get("cart_contact") is bool:return reject("来客状态无效")
+		if not e.get("burrow_state") in ["ground","warning","underground","emerging"] or not number(e.get("control_until"),0,1e12,true) or not number(e.get("push_distance"),0,80):return reject("来客控制无效")
+	for e in b.guardians+b.enemies:
+		if not number(e.get("id"),1,b.next_id-1,true) or e.id in entity_ids or not number(e.get("cooldown"),0,1000,true) or not number(e.get("target"),-1,b.next_id-1,true):return reject("实体ID或时钟无效")
+		entity_ids.append(e.id)
+	for e in b.guardians+b.enemies:
+		if e.target!=-1 and not e.target in entity_ids:return reject("悬空目标")
+	if not b.goal is Dictionary or b.goal.get("kind")!=model.level().goal:return reject("关卡目标不符")
+	if b.goal.kind=="dual":
+		if not b.goal.hp is Array or b.goal.hp.size()!=2:return reject("双筐缺失")
+		for hp in b.goal.hp:
+			if not number(hp,0,6,true):return reject("粮筐生命越界")
+	if not b.goal.cart is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(1)):return reject("运菜车无效")
+	if b.phase=="reward" and (b.reward_queue.is_empty() or b.candidates!=b.reward_queue[0].candidates):return reject("领奖队列不同步")
+	for reward in b.reward_queue:
+		if not reward is Dictionary or not reward.get("source") is String or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
+		for id in reward.candidates:
+			if not id in ["field_rations"]+ids(model.rules.forms)+ids(model.data.upgrades):return reject("未知候选ID")
+	return true
+func load_state() -> Variant:
+	io_mutex.lock()
+	var result=load_serial()
+	io_mutex.unlock()
+	return result
+func load_serial() -> Variant:
+	error="";var path=folder+"/save.json";var s=read_file(path)
+	if s is Dictionary and number(s.get("schema_version"),6,1e12,true):blocked=true;error="这是更新版本的存档，已保留原文件。";return null
+	if valid(s):error="";return Model5.new().migrate(s)
+	var backup=read_file(folder+"/save.bak.json")
+	if valid(backup):error="主存档损坏，已恢复备份。";return Model5.new().migrate(backup)
+	if FileAccess.file_exists(path):blocked=true;error="存档与备份无法读取，已保留原文件。"
+	else:error=""
+	return null
+func save(s: Dictionary) -> bool:
+	io_mutex.lock()
+	var result=save_serial(s)
+	io_mutex.unlock()
+	return result
+func save_serial(s: Dictionary) -> bool:
+	if blocked or not valid(s):return false
+	if DirAccess.make_dir_recursive_absolute(folder)!=OK:return reject("无法创建存档目录")
+	var dest=folder+"/save.json";var old=read_file(dest)
+	if old is Dictionary and old.get("schema_version",0)<=4 and valid(old):
+		for stage in [3,4]:
+			var backup=folder+"/save.s%d-original.json" % stage
+			if old.schema_version<=stage and not FileAccess.file_exists(backup):
+				if DirAccess.copy_absolute(dest,backup)!=OK:return reject("原阶段存档备份失败")
+	return super.save(s)

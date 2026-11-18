@@ -1,0 +1,385 @@
+extends Control
+const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const SlotView=preload("res://scripts/garden_guard/s5_slot_view.gd")
+const ArcadeView=preload("res://scripts/garden_guard/s5_arcade_view.gd")
+const LegacyArcadeView=preload("res://scripts/garden_guard/s5_arcade_legacy_view.gd")
+class FoodButton extends Button:
+	var owner_view: Control
+	var food_id="snack"
+	func _get_drag_data(_at: Vector2) -> Variant:
+		var preview=TextureRect.new();preview.texture=icon;preview.custom_minimum_size=Vector2(40,40);preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;set_drag_preview(preview);return {"food":food_id}
+class LifeTarget extends Control:
+	var owner_view: Control
+	func _can_drop_data(_at: Vector2, data: Variant) -> bool:return data is Dictionary and data.has("food")
+	func _drop_data(_at: Vector2, data: Variant) -> void:owner_view.feed_selected(data.food)
+class ReactionOverlay extends Control:
+	var owner_view: Control
+	func _draw() -> void:
+		var c=owner_view.app.model.state.camp;var foot=owner_view.foot_position()
+		if c.life_clip in ["pet_start","pet_loop","pet_end"]:
+			var heart=owner_view.app.art.texture("heart_icon")
+			if heart:draw_texture_rect(heart,Rect2(foot+Vector2(26,-116-sin(c.life_elapsed*4)*2),Vector2(24,24)),false)
+		elif c.life_clip=="eat":
+			var food=owner_view.app.art.texture("s5_camp_snack")
+			if food:draw_texture_rect(food,Rect2(foot+Vector2(-12+sin(c.life_elapsed*8)*2,-78),Vector2(24,24)),false)
+	func _process(_dt: float) -> void:queue_redraw()
+var app: Node
+var sprite: AnimatedSprite2D
+var layout_key=""
+var actor_key=""
+var dragging=false
+var pressed=false
+var down=Vector2i.ZERO
+var window_down=Vector2i.ZERO
+var held_for=0.0
+var pet_started=false
+var wish_label: Label
+var farm_label: Label
+var activity_label: Label
+var crop_picture: TextureRect
+var character: Control
+var buttons=[]
+var cached_polygon=PackedVector2Array()
+var polygon_frame=-1
+var was_activity=false
+var wish_counters=[]
+var wish_action: Label
+var silhouette_cache={}
+var autonomous_time=0.0
+var autonomous_index=0
+var autonomous_offset=0.0
+var pointer_offset=Vector2.ZERO
+var result_was_shown=false
+var garden_menu_button: Button
+var pose_revision := -1
+
+func activity_open() -> bool:return not app.model.state.camp.activity.is_empty() or not app.model.state.camp.get("activity_result",{}).is_empty()
+func setup(controller: Node) -> void:app=controller;set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);mouse_filter=Control.MOUSE_FILTER_IGNORE;refresh()
+func window_factor() -> float:return app.companion_window.size.x/float(app.companion_window.content_scale_size.x)
+func foot_position() -> Vector2:
+	if activity_open():return Vector2(app.model.state.camp.activity.get("pet_x",160),194)
+	if app.model.state.mode=="garden":return Vector2(335,218)
+	return Vector2(80,169)
+func clear_view() -> void:
+	for child in get_children():remove_child(child);child.queue_free()
+	buttons=[];wish_label=null;farm_label=null;activity_label=null;crop_picture=null;sprite=null;character=null;garden_menu_button=null
+func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
+	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
+func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32) -> void:
+	var row := HBoxContainer.new()
+	row.name = "ArcadeToolbar"
+	row.position = Vector2(right - 120, top)
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	for item in [["ZoomOut", "缩小", -.1], ["ZoomIn", "放大", .1], ["Exit", "退出小游戏", 0.0]]:
+		var action: Callable = exit_activity if item[2] == 0.0 else app.adjust_arcade_scale.bind(item[2])
+		var button: Button = app.button(row, "", Rect2(), func(): action.call_deferred())
+		button.name = item[0]
+		button.tooltip_text = item[1]
+		button.accessibility_name = item[1]
+		button.focus_mode = Control.FOCUS_NONE
+		button.custom_minimum_size = Vector2(36, height)
+		button.draw.connect(draw_arcade_icon.bind(button, item[0]))
+
+func draw_arcade_icon(button: Button, icon: String) -> void:
+	var center := (button.size * .5).floor()
+	var ink := Color("563a2c")
+	if icon == "Exit":
+		button.draw_polyline(PackedVector2Array([center + Vector2(-1, -7), center + Vector2(-7, -7), center + Vector2(-7, 7), center + Vector2(-1, 7)]), ink, 2, true)
+		button.draw_line(center + Vector2(-3, 0), center + Vector2(8, 0), ink, 2, true)
+		button.draw_polyline(PackedVector2Array([center + Vector2(4, -4), center + Vector2(8, 0), center + Vector2(4, 4)]), ink, 2, true)
+	else:
+		center -= Vector2(2, 2)
+		button.draw_arc(center, 5.5, 0, TAU, 24, ink, 2, true)
+		button.draw_line(center + Vector2(4, 4), center + Vector2(9, 9), ink, 2, true)
+		button.draw_line(center - Vector2(3, 0), center + Vector2(3, 0), ink, 1.5, true)
+		if icon == "ZoomIn":
+			button.draw_line(center - Vector2(0, 3), center + Vector2(0, 3), ink, 1.5, true)
+
+func add_window_drag_region(parent: Control, rect: Rect2) -> void:
+	var handle := Control.new()
+	handle.name = "WindowDragHandle"
+	handle.position = rect.position
+	handle.size = rect.size
+	parent.add_child(handle)
+	app.enable_window_drag(handle)
+
+func refresh() -> void:
+	if app==null:return
+	var c=app.model.state.camp;var key=str([app.model.state.mode,c.activity.get("id",0),c.get("activity_result",{}).get("id",0),c.selected_companion_id,c.active_wish,c.claimed.size()])
+	if key!=layout_key:layout_key=key;rebuild()
+	if sprite!=null and sprite.sprite_frames!=null:
+		var pose=c.life_clip
+		var revision: int=app.model.camp_goals.animation_revision
+		if sprite.animation!=pose or pose_revision!=revision:
+			pose_revision=revision
+			sprite.play(pose)
+			sprite.set_frame_and_progress(0,0.0)
+		if pose=="idle" or (not c.activity.is_empty() and c.activity.kind=="play_pea"):
+			sprite.pause();sprite.frame=2 if pose=="idle" and c.activity.is_empty() and fmod(c.life_elapsed,9.0)>8.75 else 0
+		else:sprite.speed_scale=0 if app.model.state.settings.reduced_motion else .7
+	if garden_menu_button!=null:garden_menu_button.text="菜单 · 访客" if not c.visitor.is_empty() else "☰ 菜单"
+	if wish_label!=null:
+		var w=app.model.camp_goals.wish();wish_label.text=w.get("title","选心愿 · 种菜与伙伴互动")+(" · 领取" if app.model.camp_goals.ready() else "")
+		for counter in wish_counters:counter.label.text="%d/%d" % [w.materials[counter.material]-app.model.camp_goals.need(counter.material),w.materials[counter.material]]
+		if wish_action!=null and not w.is_empty():wish_action.text={"pet":"摸摸","feed":"喂点心","water":"浇水","visitor":"招呼","meal":"喂料理","play_pea":"接种子","play_ball":"弹球消砖"}[w.action]+(" ✓" if app.model.camp_goals.progress(w.id).action else "")
+	if farm_label!=null:
+		farm_label.text="播种" if not c.crop else "收获" if c.remaining<=0 else "生长 %d秒" % int(ceil(c.remaining))
+		var material_alias={"leafy":"crop_leafy","daikon":"crop_daikon","edamame":"crop_edamame"}[c.crop_id]
+		if c.crop and c.remaining>0:
+			var fraction=1-c.remaining/app.model.crop(c.crop_id).desktop_seconds
+			material_alias="s5_growth_"+c.crop_id if fraction>=1.0/3 else "sprout_icon"
+		crop_picture.texture=app.art.texture(material_alias);crop_picture.visible=c.crop
+	if activity_label!=null and not c.activity.is_empty() and not Arcade.is_modern(c.activity):
+		activity_label.text=("接种子" if c.activity.kind=="play_pea" else "弹球消砖")+" · %d秒 · %d分" % [int(ceil(30-c.activity.elapsed)),c.activity.score]
+		if c.activity.kind=="play_ball":activity_label.text+=" · ♥%d" % c.activity.get("lives",3)
+	queue_redraw()
+func rebuild() -> void:
+	clear_view();wish_counters=[];wish_action=null;pose_revision=-1;cached_polygon=PackedVector2Array();var c=app.model.state.camp;var activity=not c.activity.is_empty();var result=not c.get("activity_result",{}).is_empty();var garden=app.model.state.mode=="garden"
+	if activity and Arcade.Slots.is_slot(c.activity):
+		var cabinet := SlotView.new()
+		add_child(cabinet)
+		# Add the handle before the cabinet controls so the toolbar stays clickable.
+		add_window_drag_region(cabinet, Rect2(0, 0, SlotView.CANVAS.x, 50))
+		cabinet.setup(app,self)
+		return
+	if activity and Arcade.is_modern(c.activity):
+		var arena=ArcadeView.new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
+		add_window_drag_region(self, Rect2(0, 0, arena.size.x, 52))
+		return
+	elif activity:
+		var bg=app.panel(self,Rect2(2,2,316,236),Color("fff3db"));bg.show_behind_parent=true;activity_label=app.label(self,"",Vector2(12,8),15)
+		app.label(self,"鼠标移动 / ← → / A D · 接住种子" if c.activity.kind=="play_pea" else "鼠标移动 / ← → / A D · 反弹球消砖",Vector2(12,32),12)
+		add_window_drag_region(self, Rect2(0, 0, 320, 32))
+		add_arcade_toolbar(self, 308, 205, 28)
+		var play_area=Control.new();play_area.position=Vector2(5,40);play_area.size=Vector2(310,160);play_area.mouse_filter=Control.MOUSE_FILTER_STOP;add_child(play_area)
+		play_area.gui_input.connect(func(event):
+			if event is InputEventMouseMotion:app.model.camp_goals.activity_input(event.position+play_area.position))
+	elif result:
+		var r=c.activity_result
+		if r.get("version")==4:
+			arcade_result(r)
+			add_window_drag_region(self, Rect2(0, 0, 480, 64))
+			return
+		app.panel(self,Rect2(2,2,316,236),Color("fff3db"));app.label(self,"陪玩完成 · %d分" % r.score,Vector2(22,16),22)
+		add_window_drag_region(self, Rect2(0, 0, 320, 52))
+		var best=maxi(r.score,c.get("arcade_best",{}).get(r.kind,0))
+		for record in c.activity_records:
+			if record.kind==r.kind:best=maxi(best,record.score)
+		app.label(self,"最高 %d分 · 心愿动作已记录" % best,Vector2(22,54),14)
+		app.label(self,"本局获得 %d 金币 · 余额 %d" % [r.get("coins",0),app.model.state.profile.coins],Vector2(22,81),15)
+		app.label(self,supply_summary(r),Vector2(22,114),13)
+		app.label(self,Arcade.NAMES[r.kind],Vector2(22,145),18)
+		add_button("再玩一局",Rect2(12,205,118,28),func():var kind=r.kind;app.model.camp_goals.animate("idle");app.model.camp_goals.start_activity(kind,app.model.state.settings.easy_play);layout_key="";app.resize_companion();refresh();app.commit("新一局开始"))
+		add_arcade_toolbar(self, 308, 205, 28);return
+	elif garden:
+		var theme=c.theme;var background="desktop_island" if theme.is_empty() else theme
+		app.picture(self,background,Rect2(0,35,480,240))
+		app.panel(self,Rect2(12,8,176,42),Color("fff3db"))
+		app.label(self,"萝卜小院",Vector2(18,14),20)
+		add_window_drag_region(self, Rect2(12, 8, 176, 42))
+		garden_menu_button=add_button("☰ 菜单",Rect2(356,10,108,36),func():app.s4_menu.garden_menu("伙伴" if not app.model.state.camp.visitor.is_empty() else ""))
+		var plot=add_button("",Rect2(48,102,144,124),farm)
+		app.picture(plot,"planter",Rect2(8,38,128,60));crop_picture=app.picture(plot,"crop_daikon",Rect2(38,6,68,68));farm_label=app.label(plot,"",Vector2(12,98),14);farm_label.size=Vector2(120,24);farm_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		add_button("浇水",Rect2(48,244,128,40),func():
+			if app.model.water():app.commit("已浇水 · 生长缩短15秒")
+			else:app.notify("每株仅浇一次，成熟株无需浇水"),"water_icon")
+		add_button("陪玩",Rect2(192,244,128,40),app.s4_menu.play_menu)
+		add_button("主线",Rect2(336,244,128,40),func():app.switch_mode("main"))
+	if activity and c.activity.kind!="play_pea":return
+	sprite=AnimatedSprite2D.new();var actor=c.selected_companion_id
+	if app.art.config.get("life",{}).has(actor) and ResourceLoader.exists(app.art.config.life[actor]):sprite.sprite_frames=app.art.life_frames(actor)
+	sprite.position=foot_position()-Vector2(0,24 if activity else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else .9 if garden else 1.0);add_child(sprite)
+	if not activity:
+		var reaction=ReactionOverlay.new();reaction.name="InteractionFeedback";reaction.owner_view=self;reaction.mouse_filter=Control.MOUSE_FILTER_IGNORE;reaction.z_index=10;add_child(reaction)
+	if not activity and not result:
+		character=LifeTarget.new();character.owner_view=self;character.position=foot_position()-Vector2(72,122);character.size=Vector2(144,144);character.mouse_filter=Control.MOUSE_FILTER_STOP;character.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND;character.gui_input.connect(character_input);add_child(character)
+func supply_summary(result: Dictionary) -> String:
+	if result.full:return "补给 +%d · 库存满，保留未发放档位" % result.reward
+	var used: Array=app.model.state.camp.get("play_rewards",[])
+	var goals: Array=Arcade.GOALS[result.kind]
+	if result.reward>0:return "出征补给 +%d" % result.reward
+	if goals.all(func(goal):return result.kind+"_"+str(goal) in used):return "出征补给 +0 · 两档均已获得"
+	return "出征补给 +0 · 首次达到分数档位发放"
+
+func arcade_result(result: Dictionary) -> void:
+	var camp=app.model.state.camp
+	var goals: Array=Arcade.GOALS[result.kind]
+	app.panel(self,Rect2(2,2,476,396),Color("fff3db"))
+	app.label(self,Arcade.NAMES[result.kind]+" · "+("挑战完成" if result.won else "本局结束"),Vector2(24,22),23)
+	app.panel(self,Rect2(24,72,432,130),Color("e7edd5"))
+	app.label(self,"%d 分" % result.score,Vector2(43,87),34)
+	app.label(self,"最高 %d   ·   第 %d 关" % [camp.get("arcade_best",{}).get(result.kind,result.score),result.stage],Vector2(43,151),16)
+	if result.best_combo>1:app.label(self,"最高连击 %d" % result.best_combo,Vector2(272,151),15)
+	for i in range(goals.size()):
+		var reached: bool=result.score>=goals[i]
+		var x: float=24+i*220
+		app.panel(self,Rect2(x,217,212,48),Color("e7edd5") if reached else Color("f4e8d1"))
+		app.label(self,"%d 分  ·  %d 金币%s" % [goals[i],app.model.Progress.ARCADE_COINS[i+1]," ✓" if reached else ""],Vector2(x+14,228),15)
+	app.label(self,"本局获得 %d 金币  ·  余额 %d" % [result.get("coins",0),app.model.state.profile.coins],Vector2(24,271),18)
+	app.label(self,supply_summary(result),Vector2(24,305),14)
+	add_button("再玩一局",Rect2(24,338,130,38),func():
+		app.model.camp_goals.animate("idle")
+		if app.model.camp_goals.start_activity(result.kind,app.model.state.settings.easy_play):
+			app.resize_companion()
+			app.commit("新一局开始",""))
+	add_arcade_toolbar(self, 456, 338, 38)
+func exit_activity() -> void:
+	var active: Dictionary=app.model.state.camp.activity
+	if active.get("ended",false):app.model.camp_goals.finish_activity()
+	var completed: bool=not app.model.state.camp.get("activity_result",{}).is_empty()
+	var message: String="金币余额已保存" if Arcade.Slots.is_slot(active) else ("已返回，得分与奖励已保存" if completed else "已退出本局，未发放奖励")
+	was_activity=false
+	app.model.camp_goals.stop_activity()
+	layout_key=""
+	if app.arcade_return_to_main:
+		app.arcade_return_to_main=false
+		app.switch_mode("main")
+	else:
+		app.resize_companion()
+		app.commit(message)
+func claim_or_manage() -> void:
+	var goals=app.model.camp_goals
+	if goals.ready():
+		var w=goals.wish().duplicate(true)
+		if goals.claim() and app.commit("心愿收藏已收下","wish_complete"):app.s4_menu.story(w)
+	else:app.s4_menu.camp_menu()
+func farm() -> void:
+	var c=app.model.state.camp
+	if not c.crop:app.commit(app.model.camp_farm(c.crop_id),"sow");return
+	var result=app.model.camp_farm(c.crop_id);app.commit(result,"harvest" if not c.crop else "click")
+	if "已满" in result:
+		var body=app.s4_menu.page("容量已满 · 成熟作物保留")
+		app.s4_menu.text(body,"心愿需求、材料各3份、补给3份分别记账。可做料理、赠给访客，或明确无奖励赠送。")
+		app.s4_menu.choice(body,"收成兑换 · 金币 +%d" % app.model.Progress.HARVEST_COINS,func():
+			app.close_modal()
+			app.commit(app.model.camp_goals.farm(c.crop_id,false,true),"harvest"))
+		app.s4_menu.choice(body,"去料理台",app.s4_menu.cooking)
+		app.s4_menu.choice(body,"明确赠送本株 · 不获得奖励",func():app.commit(app.model.camp_goals.farm(c.crop_id,true));app.close_modal())
+func interact(kind: String) -> void:
+	autonomous_time=0
+	if kind in ["garden","main"]:app.switch_mode(kind);return
+	if kind=="feed":app.s4_menu.food();return
+	if kind=="play":app.s4_menu.play_menu();return
+	if app.model.care(kind):
+		app.commit("","s5_pet_sleep" if kind=="sleep" else "click")
+func visitor_menu() -> void:
+	var c=app.model.state.camp
+	var v=app.model.lookup(app.model.rules.visitors,c.visitor)
+	var body=app.s4_menu.page("小院访客")
+	var card=app.s4_menu.info_card(body,v.name,"",app.art.texture("speech_bubble"))
+	for kind in ["hello","gift","later"]:
+		app.s4_menu.choice(card,{"hello":"打招呼","gift":"赠送 1 份库存材料","later":"下次再来"}[kind],func():
+			if app.model.camp_goals.visitor_interact(kind):app.commit("","visitor_note");app.close_modal()
+			else:app.notify("所需库存材料不足"))
+func character_input(event: InputEvent) -> void:
+	if app.modal_open or not app.model.state.camp.activity.is_empty():return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and event.pressed and app.model.state.mode=="pet":
+		pressed=false;dragging=false;app.model.camp_goals.end_pet();app.s4_menu.call_deferred("pet_menu");accept_event();return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
+		if event.pressed:pressed=true;down=DisplayServer.mouse_get_position();window_down=app.companion_window.position;held_for=0;pet_started=false;pointer_offset=Vector2.ZERO
+		else:release_character()
+func move_character(offset: Vector2) -> void:
+	if not pressed:return
+	if offset.length()>=6 and not dragging:
+		dragging=true;app.model.camp_goals.end_pet();app.model.camp_goals.animate("held");app.update_passthrough()
+	if dragging:
+		app.companion_window.position=window_down+Vector2i(offset);app.clamp_window()
+func release_character() -> void:
+	if not pressed:return
+	pressed=false
+	if dragging:
+		dragging=false;app.model.camp_goals.animate("land","idle");app.clamp_window();app.commit();app.update_passthrough();return
+	if pet_started:app.model.camp_goals.end_pet();app.commit();return
+	if not app.pending_food.is_empty():feed_selected(app.pending_food);return
+	if app.model.state.mode=="pet":interact("pet")
+	else:interact("pet")
+func feed_selected(id: String) -> void:
+	autonomous_time=0
+	var success=app.model.care("feed") if id=="snack" else app.model.camp_goals.feed_meal(id)
+	if success:app.pending_food="";app.commit("","s5_pet_eat")
+	elif app.model.state.camp.meals.get(id,1)<=0:app.notify("这份料理已经用完")
+func _input(event: InputEvent) -> void:
+	if app!=null and app.companion_menu.visible and event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+		app.call_deferred("dismiss_companion_menu")
+		get_viewport().set_input_as_handled()
+		return
+	if app!=null and not app.modal_open and event is InputEventMouseButton and event.pressed:
+		var mode=app.model.state.mode
+		if mode=="garden" and not activity_open() and not pressed and event.button_index==MOUSE_BUTTON_RIGHT:
+			app.s4_menu.call_deferred("garden_menu")
+			get_viewport().set_input_as_handled()
+			return
+		if event.ctrl_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			var amount:=.1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else -.1
+			if activity_open():app.call_deferred("adjust_arcade_scale",amount)
+			else:app.call_deferred("set_companion_scale",mode,app.companion_scale(mode)+amount)
+			get_viewport().set_input_as_handled();return
+	if app!=null and activity_open() and not app.modal_open and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode in [KEY_LEFT,KEY_A,KEY_RIGHT,KEY_D] and not app.model.state.camp.activity.is_empty() and not Arcade.Slots.is_slot(app.model.state.camp.activity) and not app.model.state.camp.activity.kind in Arcade.KINDS:
+			var a=app.model.state.camp.activity;var direction=-1 if event.keycode in [KEY_LEFT,KEY_A] else 1
+			app.model.camp_goals.activity_input(Vector2(a.pet_x+18*direction,180));get_viewport().set_input_as_handled();return
+	if pressed and event is InputEventMouseMotion:
+		pointer_offset+=event.screen_relative
+		move_character(pointer_offset)
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and pressed:release_character()
+func _process(dt: float) -> void:
+	if app==null or not app.small_mode():return
+	var camp=app.model.state.camp
+	if not app.minimized_to_tray and app.model.state.mode=="pet" and not app.modal_open and not pressed and camp.activity.is_empty() and not camp.sleep:
+		autonomous_time+=minf(dt,0.1)
+		if autonomous_time>=75 and camp.life_clip=="idle":
+			autonomous_time=0;autonomous_index=(autonomous_index+1)%2
+			app.model.camp_goals.animate(["wake","drowsy"][autonomous_index],"idle")
+	var has_activity=not app.model.state.camp.activity.is_empty()
+	if was_activity and not has_activity and not camp.get("activity_result",{}).is_empty() and app.companion_window.visible and app.companion_window.mode!=Window.MODE_MINIMIZED:app.resize_companion()
+	was_activity=has_activity
+	if has_activity and not Arcade.Slots.is_slot(camp.activity) and not Arcade.is_modern(camp.activity):
+		var a=camp.activity;var direction=float(Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A))
+		if direction!=0:app.model.camp_goals.activity_input(Vector2(a.pet_x+direction*240*minf(dt,.1),180))
+		if sprite!=null:sprite.position=Vector2(a.pet_x,170)
+	if pressed:
+		held_for+=dt;var mouse=DisplayServer.mouse_get_position();var movement=mouse.distance_to(down)
+		if movement>=6:move_character(Vector2(mouse-down))
+		if not dragging and held_for>=.28 and not pet_started:
+			if app.model.care("pet"):camp.pet_held=true;pet_started=true;app.commit()
+	refresh()
+	if sprite!=null and app.model.state.mode=="pet" and camp.activity.is_empty():
+		sprite.position.x=foot_position().x
+func input_polygon() -> PackedVector2Array:
+	var factor=window_factor()
+	if app.model.state.mode=="garden" or activity_open():
+		var sz=Vector2(app.companion_window.size);return PackedVector2Array([Vector2.ZERO,Vector2(sz.x,0),sz,Vector2(0,sz.y)])
+	var points=PackedVector2Array()
+	if app.toast.visible and app.toast_back!=null:
+		var r=app.toast_back.get_rect()
+		for p in [r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)]:points.append(p*factor)
+	# Windows clips drawing to this OS region. Keep it stable across all frames,
+	# including the small autonomous walk, and include the whole input target.
+	var foot=foot_position();var pet_rect=Rect2(foot-Vector2(72,122),Vector2(144,144))
+	for p in [pet_rect.position,Vector2(pet_rect.end.x,pet_rect.position.y),pet_rect.end,Vector2(pet_rect.position.x,pet_rect.end.y)]:points.append(p*factor)
+	for btn in buttons:
+		if not is_instance_valid(btn):continue
+		var rect=btn.get_rect()
+		for p in [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]:points.append(p*factor)
+	if points.size()<3:
+		for p in [Vector2(15,40),Vector2(145,40),Vector2(145,180),Vector2(15,180)]:points.append(p*factor)
+	return Geometry2D.convex_hull(points)
+func _draw() -> void:
+	if app==null:return
+	var a=app.model.state.camp.activity
+	if a.is_empty() or Arcade.Slots.is_slot(a) or Arcade.is_modern(a):return
+	if a.kind=="play_pea":
+		if not a.pea.is_empty():
+			var pea=app.art.texture("s5_camp_pea")
+			if pea:draw_texture_rect(pea,Rect2(a.pea.x-12,a.pea.y-12,24,24),false)
+	else:
+		var ball=app.art.texture("s5_camp_ball")
+		if ball:draw_texture_rect(ball,Rect2(a.ball[0]-7,a.ball[1]-7,14,14),false)
+		for brick in a.get("bricks",[]):
+			if brick.hp>0:draw_style_box(arcade_brick(Color("c3d39e") if brick.y<80 else Color("f0c68f") if brick.y<98 else Color("d1c1dd")),Rect2(brick.x,brick.y,54,15))
+		draw_style_box(arcade_brick(Color("99b68b")),Rect2(a.pet_x-(40 if a.easy else 30),181,80 if a.easy else 60,8))
+	if a.get("feedback_for",0)>0:draw_string(app.ui_theme.default_font,Vector2(clampf(a.pet_x-48,14,190),130),a.feedback,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("507559"))
+func arcade_brick(color: Color) -> StyleBoxFlat:
+	var style=StyleBoxFlat.new();style.bg_color=color;style.border_color=Color("795247");style.set_border_width_all(1);style.set_corner_radius_all(5);return style

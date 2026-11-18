@@ -1,0 +1,555 @@
+extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
+const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
+const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
+const S5Combat=preload("res://scripts/garden_guard/s5_combat.gd")
+const WHISTLE_DAMAGE=8
+const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
+const Campaign=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
+var campaign: RefCounted
+var starting_snapshot: Dictionary={}
+var s5: Dictionary
+var s4_data: Dictionary
+var legacy_combat: RefCounted
+var geometry_route: Dictionary = {}
+var geometry_map: Dictionary = {}
+var lane_lengths=[]
+
+func _init() -> void:
+	super()
+	old_data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s2_frozen/content.json")))
+	s4_data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s4_frozen/content.json")))
+	data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/content.json")))
+	s5=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_rules.json")))
+	apply_feedback_balance()
+	campaign=Campaign.new();campaign.install(self)
+	rules.wishes+=s5.wishes_added;rules.forms+=s5.forms_added
+	camp_goals=Companion.new(self);legacy_combat=combat;combat=S5Combat.new(self);state=fresh()
+func apply_feedback_balance() -> void:
+	var bigmouth=lookup(data.guardians,"bigmouth")
+	bigmouth.cost=2
+	bigmouth.damage=3
+	bigmouth.interval_ticks=32
+	bigmouth.role="近战迎击"
+	var tool_copy={
+		"whistle_focus":"立即打击一名敌人，造成%d点伤害（受护甲影响），并集火3秒。" % WHISTLE_DAMAGE,
+		"radish_aid":"立即为一名受伤守卫回复6点生命。",
+		"bean_bomb":"爆炸范围内的敌人受到12点伤害（受护甲影响）。",
+		"radish_decoy":"附近最多3名敌人停留1.5秒。",
+		"grass_hedge":"附近最多3名敌人定身2秒。"
+	}
+	lookup(s5.tools,"whistle_focus").name="哨声突击"
+	for tool in s5.tools:tool.effect=tool_copy[tool.id]
+
+func fresh() -> Dictionary:
+	var s=super.fresh();s.schema_version=5;s.content_version="GG1.3.0-s5";Companion.install_s5(s,true);Progress.install(s);return s
+func is_s5() -> bool:return state.battle.get("ruleset","")=="S5"
+func is_s4() -> bool:return state.battle.get("ruleset","S5") in ["S4","S5"]
+func is_s3() -> bool:return state.battle.get("ruleset","S5") in ["S3","S4","S5"]
+func active_data() -> Dictionary:return data if is_s5() or state.battle.is_empty() else s4_data if is_s4() else s3_data if is_s3() else old_data
+func definition(actor: String, guardian: bool = true) -> Dictionary:return lookup(active_data().guardians if guardian else active_data().enemies,actor)
+func level(id: String = "") -> Dictionary:
+	if not starting_snapshot.is_empty() and (id.is_empty() or id==starting_snapshot.level.id):return starting_snapshot.level
+	if id.is_empty() and state.battle.get("campaign_snapshot") is Dictionary and state.battle.campaign_snapshot.get("level") is Dictionary:return state.battle.campaign_snapshot.level
+	return lookup(data.levels,id) if not id.is_empty() else lookup(active_data().levels,state.battle.get("level","L01"))
+func map_data() -> Dictionary:
+	if is_s5() and state.battle.has("route"):
+		# Routes are replaced atomically on mission changes. No deep copy in
+		# per-enemy movement, targeting, or range previews.
+		if not is_same(geometry_route,state.battle.route):
+			geometry_route=state.battle.route
+			geometry_map=lookup(data.maps,state.battle.map).duplicate(true)
+			geometry_map.paths=geometry_route.lanes;geometry_map.pads=geometry_route.pads;geometry_map.facility_path_fraction=[.4,.6]
+			lane_lengths=[]
+			for path in geometry_map.paths:
+				var length=0.0
+				for i in range(1,path.size()):length+=Vector2(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]).length()
+				lane_lengths.append(length)
+		return geometry_map
+	return lookup(active_data().maps,state.battle.get("map","M01"))
+func path_length(lane: int) -> float:
+	if not is_s5():return super.path_length(lane)
+	map_data();return lane_lengths[lane]
+func migrate(old: Dictionary) -> Dictionary:
+	if old.get("schema_version",0)==5:
+		var current: Dictionary=normalize(old.duplicate(true))
+		Progress.install(current)
+		Companion.Arcade.Slots.migrate(current.camp.activity,current.profile)
+		# Keep the field for old save validation while loading every round as playable.
+		if not current.camp.activity.is_empty():
+			current.camp.activity.paused = false
+		return current
+	var s=super.migrate(old);Companion.install_s5(s,false);s.schema_version=5;s.content_version="GG1.3.0-s5"
+	if not s.battle.is_empty() and not s.battle.has("ruleset"):s.battle.ruleset="S4"
+	var previous=state;state=s;grant_s5();Progress.install(s);state=previous;return s
+func grant_s5() -> void:
+	if s5==null:return
+	grant_s3()
+	if not state.profile.has("coins"):grant_points()
+	for t in s5.tools:
+		if t.id in ["bean_bomb","grass_hedge"]:continue
+		if (t.unlock_after==null or t.unlock_after in state.profile.cleared) and not t.id in state.profile.tools:state.profile.tools.append(t.id)
+func add_coins(amount: int) -> void:
+	state.profile.coins=mini(1000000000,state.profile.coins+amount)
+
+func guard_unlock_hint(actor: String) -> String:
+	if actor in ["deepseek","claude"]:return "天赋树解锁"
+	return "通关 "+unlock_requirement(actor)+" 解锁"
+
+func talent_tree_status(id: String) -> String:
+	var p: Dictionary=state.profile
+	var node: Dictionary=Progress.NODES.get(id,{})
+	if node.is_empty():return "未知天赋"
+	if id in p.tree:return "已解锁"
+	if not node.parent.is_empty() and not node.parent in p.tree:return "需要先解锁「%s」" % Progress.NODES[node.parent].name
+	if p.coins<node.cost:return "还差 %d 金币" % (node.cost-p.coins)
+	return ""
+
+func buy_tree_talent(id: String) -> bool:
+	last_error=talent_tree_status(id)
+	if not last_error.is_empty():return false
+	var node: Dictionary=Progress.NODES[id]
+	var p: Dictionary=state.profile
+	p.coins-=node.cost
+	p.tree.append(id)
+	if node.has("actor") and not node.actor in p.unlocked:p.unlocked.append(node.actor)
+	if node.has("tool") and not node.tool in p.tools:p.tools.append(node.tool)
+	update_achievements()
+	return true
+
+func talent(id: String) -> bool:
+	if state.battle.has("tree"):return false
+	return super.talent(id)
+
+func achievement_progress() -> Dictionary:
+	var p: Dictionary=state.profile
+	var best: Dictionary=state.camp.get("arcade_best",{})
+	var arcade_kinds := 0
+	var arcade_high := 0
+	for kind in Companion.Arcade.GOALS:
+		var score: int=best.get(kind,0)
+		if score>=Companion.Arcade.GOALS[kind][0]:arcade_kinds+=1
+		if score>=Companion.Arcade.GOALS[kind][1]:arcade_high+=1
+	return {
+		"wins":p.settled.size(),
+		"campaign":p.cleared.filter(func(id):return id.begins_with("G")).size(),
+		"harvests":p.garden_harvests,
+		"games":p.arcade_completed,
+		"talents":p.tree.size(),
+		"arcade_kinds":arcade_kinds,
+		"arcade_high":arcade_high,
+	}
+
+func update_achievements() -> void:
+	var p: Dictionary=state.profile
+	var progress=achievement_progress()
+	for entry in Progress.ACHIEVEMENTS:
+		if entry[0] in p.achievements or progress[entry[3]]<entry[4]:continue
+		p.achievements.append(entry[0])
+		p.achievement_tips.append(entry[0])
+
+func unlock_clear(id: String) -> void:
+	super.unlock_clear(id)
+	if campaign!=null and campaign.is_campaign(id):
+		var milestone=campaign.levels[id].get("legacy_milestone","")
+		if not milestone.is_empty() and not milestone in state.profile.cleared:state.profile.cleared.append(milestone);super.unlock_clear(milestone)
+	grant_s5()
+func start_mission(assist: bool = false, level_id: String = "L01", modifier: String = "", elite: bool = false, retry: bool = false) -> bool:
+	var previous=state.battle.duplicate(true)
+	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
+	if not super.start_mission(assist,level_id,modifier,elite,retry):starting_snapshot={};return false
+	var b=state.battle;b.ruleset="S5";b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
+	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:b.seed=previous.seed
+	var custom=campaign.is_campaign(level_id)
+	var recipe=level().get("recipe",{}) if custom else {}
+	var recipe_id=recipe.id if custom else Routes.select(s5,level_id,b.seed,state.profile.route_history,level_id in state.profile.cleared)
+	var variant="A"
+	if retry and previous.get("ruleset")=="S5" and previous.level==level_id:recipe_id=previous.route.recipe_id;variant=previous.route.variant
+	if not custom:recipe=lookup(s5.routes,recipe_id)
+	b.route=Routes.resolve(recipe,variant,level().goal=="dual")
+	var problem=Routes.validate(b.route)
+	if not problem.is_empty():state.battle=previous;last_error=problem;starting_snapshot={};return false
+	state.profile.route_history.append(recipe_id);state.profile.route_history=state.profile.route_history.slice(-24)
+	b.tree=state.profile.tree.duplicate()
+	b.talents=[]
+	b.lane_rules="simultaneous_v1"
+	b.tools=["whistle_focus","radish_aid"]
+	b.tool_capacity=3 if "commands" in b.tree else 2
+	b.commands_left=b.tool_capacity
+	b.food+=starting_food_bonus(b.tree)
+	b.harvest_count=0;b.goal={"kind":level().goal,"hp":[6,6] if level().goal=="dual" else [],"cart":{"spawned":false,"hp":6,"distance":0.0,"arrived":false},"result":"pending"}
+	b.seals=[];b.tool_events=[];b.reward_rng=Routes.stream(b.seed,b.level,"reward");b.report.route=recipe_id;b.report.variant=variant;b.report.tool_hits=0;b.report.push_distance=0.0;b.report.seal_shield=0;b.report.contacts=[];b.report.harvest=0;b.report.basket_damage=[];b.last_basket_used=false
+	if custom:b.campaign_snapshot={"level":level().duplicate(true)}
+	starting_snapshot={}
+	return true
+
+func starting_food_bonus(tree: Array) -> int:
+	return (2 if "nurture" in tree else 0)+(1 if "pantry" in tree else 0)
+
+func wave_queue() -> Array:
+	var queue=super.wave_queue()
+	# Old battles keep their original queue and cursor. Only new missions use
+	# simultaneous entrances; never rewrite saved enemy positions or geometry.
+	if not is_s5() or state.battle.get("lane_rules","")!="simultaneous_v1" or queue.is_empty():return queue
+	var first={}
+	for s in queue:
+		if not first.has(s.lane):first[s.lane]=s.at_tick
+	# L01's original first wave has two upper-lane slimes. Split that pair
+	# between the entrances without adding enemies or changing their stats.
+	if first.size()==1 and queue.size()>=2:
+		queue[1].lane=1-int(queue[0].lane)
+		first[queue[1].lane]=queue[1].at_tick
+	for i in range(queue.size()):
+		queue[i].at_tick-=first[queue[i].lane];queue[i].order=i
+	queue.sort_custom(func(a,c):return a.at_tick<c.at_tick if a.at_tick!=c.at_tick else a.order<c.order)
+	return queue
+func equip_tools(tools: Array) -> bool:
+	var b=state.battle
+	if not is_s5() or b.started or tools.size()!=2 or tools[0]==tools[1]:return false
+	for id in tools:
+		if not id in state.profile.tools:return false
+	b.tools=tools.duplicate();return true
+func facility_position(slot: int) -> Vector2:
+	if not is_s5():return super.facility_position(slot)
+	return enemy_position({"lane":slot,"distance":path_length(slot)*(.4 if slot%2==0 else .6)})
+func equip_facility(slot: int,id: String) -> bool:
+	if not is_s5():return super.equip_facility(slot,id)
+	var b=state.battle
+	if b.phase!="prep":last_error="准备期才能布设设施";return false
+	if slot<0 or slot>=b.route.paths.size():last_error="这条路线不存在";return false
+	var proposed=b.facilities.duplicate(true);var existing={};var total=b.food
+	for f in proposed:
+		total+=f.paid
+		if f.slot_id==slot:existing=f
+	if not existing.is_empty() and existing.facility_id==id:last_error="这条路已经布设该设施";return false
+	if existing.is_empty() and id.is_empty():last_error="这条路没有设施可撤下";return false
+	if not existing.is_empty():proposed.erase(existing)
+	if not id.is_empty():
+		if lookup(data.facilities,id).is_empty():last_error="未知设施";return false
+		proposed.append({"slot_id":slot,"facility_id":id,"wave_id":b.wave,"state":"armed","trigger_event":"","paid":0})
+	proposed.sort_custom(func(a,c):return a.slot_id<c.slot_id)
+	var discount=talent("discount") and not b.talent_used.has("discount")
+	for f in proposed:f.paid=maxi(1,lookup(data.facilities,f.facility_id).cost-(1 if discount else 0));discount=false;total-=f.paid
+	if total<0:last_error="粮不足，设施未改变";return false
+	b.food=total;b.facilities=proposed;last_error="";return true
+func stats(actor: String) -> Dictionary:
+	if not is_s5():return super.stats(actor)
+	var d=super.stats(actor)
+	# S5 feedback balance; the approved content file and all legacy rules stay frozen.
+	d.radius+={"bigmouth":32,"healer":-50,"longneck":-60,"fog":-20,"mushroom":-40,"bell":-20,"deepseek":-40,"claude":-40}.get(actor,0)
+	if actor in ["longneck","mushroom"]:d.damage+=1
+	var tree: Array=state.battle.get("tree",[])
+	if "roots" in tree:d.radius+=8
+	if "watch" in tree:
+		if actor=="bigmouth":d.damage+=1
+		if actor=="healer":d.heal+=1
+	if actor in ["longneck","mushroom","deepseek","claude"]:
+		if "reach" in tree:d.radius+=12
+		if "strike" in tree:d.damage+=1
+	match actor:
+		"deepseek":
+			d.push=mini(80,48+(16 if "tidal_push" in state.battle.upgrades else 0))
+			if "tide_reach" in tree:d.radius+=12
+			if "tide_damage" in tree:d.damage+=1
+			if "tide_health" in tree:d.hp+=2
+		"claude":
+			if "paper_reach" in tree:d.radius+=12
+			if "paper_damage" in tree:d.damage+=1
+			if "paper_health" in tree:d.hp+=2
+		"bigmouth":
+			if "front_guard" in tree:d.hp+=2
+	return d
+func guardian_stats(g: Dictionary) -> Dictionary:
+	var d=stats(g.actor)
+	if is_s5() and "highground" in level().enabled_terrain and g.pad==state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:d.radius+=32
+	return d
+func effective_interval(g: Dictionary) -> int:
+	if not is_s5():return super.effective_interval(g)
+	var base=float(definition(g.actor).get("interval_ticks",1));var multiplier=1.0
+	if g.actor=="deepseek" and "tide_speed" in state.battle.get("tree",[]):base-=2
+	for id in state.battle.upgrades:
+		var u=lookup(data.upgrades,id)
+		if u.get("target")==g.actor and u.get("stat")=="cooldown_multiplier":multiplier*=u.amount
+	if g.buff_until>state.battle.tick:multiplier*=g.buff_multiplier
+	if "highground" in level().enabled_terrain and g.pad==state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:multiplier*=1.1
+	return maxi(1,int(round(base*multiplier)))
+func place(actor: String, pad: int, moving_id: int = -1) -> bool:
+	if is_s5() and moving_id>=0:return false
+	if not super.place(actor,pad,moving_id):return false
+	if is_s5():
+		for g in state.battle.guardians:
+			if not g.has("skill_in"):
+				g.skill_in=0;g.seal_point=[]
+				g.paid=definition(g.actor).cost
+	return true
+
+func recall(id: int) -> bool:
+	if not is_s5():return super.recall(id)
+	var b=state.battle
+	if b.phase!="prep":return false
+	for index in range(b.guardians.size()):
+		var guard=b.guardians[index]
+		if guard.id!=id:continue
+		# S5 saves written before the rebalance recruited bigmouth for 3粮.
+		b.food+=guard.get("paid",3 if guard.actor=="bigmouth" else definition(guard.actor).cost)
+		b.guardians.remove_at(index)
+		return true
+	return false
+
+func road_nearest(p: Vector2) -> Vector2:
+	var nearest=Vector2.INF;var distance=INF
+	for path in map_data().paths:
+		for i in range(path.size()-1):
+			var q=Geometry2D.get_closest_point_to_segment(p,Vector2(path[i][0],path[i][1]),Vector2(path[i+1][0],path[i+1][1]))
+			if p.distance_squared_to(q)<distance:distance=p.distance_squared_to(q);nearest=q
+	return nearest
+func set_seal(id: int, p: Vector2) -> bool:
+	if not is_s5() or state.battle.phase!="prep":return false
+	var q=road_nearest(p)
+	if p.distance_to(q)>28:return false
+	for g in state.battle.guardians:
+		if g.id==id and g.actor=="claude" and pad_position(g.pad).distance_to(q)<=stats("claude").radius:g.seal_point=[q.x,q.y];return true
+	return false
+func start_wave() -> bool:
+	if not is_s5():return super.start_wave()
+	for g in state.battle.guardians:
+		if g.actor=="claude":
+			var p=pad_position(g.pad)
+			if g.seal_point.is_empty() or p.distance_to(Vector2(g.seal_point[0],g.seal_point[1]))>stats("claude").radius:
+				var q=road_nearest(p);g.seal_point=[q.x,q.y]
+	if not super.start_wave():return false
+	var b=state.battle;b.seals=[];b.last_basket_used=false
+	for g in b.guardians:g.skill_in=0;g.seal_shield_pool=0
+	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(1)*.15
+	return true
+func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
+	if not is_s5():return super.farm(index,clear,crop_id)
+	var b=state.battle
+	if index<0 or index>=b.plots.size():return "田格不存在"
+	var handling=b.phase=="goal";var old_phase=b.phase
+	if handling and not mature(index):return "目标处理只允许收获成熟作物"
+	if handling:b.phase="prep"
+	var ripe=mature(index);var before=b.plots[index];var result=super.farm(index,clear,crop_id)
+	if handling:b.phase=old_phase
+	if ripe and before>=0 and b.plots[index]==-1:
+		b.harvest_count+=1;b.report.harvest=b.harvest_count
+		if "fertile" in level().enabled_terrain and index==b.route.fertile_plot:b.food+=1;result+=" · 沃土 +1粮"
+		var tree: Array=b.get("tree",[])
+		if "harvest_yield" in tree:
+			b.food+=1
+			result+=" · 实穗 +1粮"
+		if b.harvest_count==1 and "harvest_shield" in tree:
+			for guard in b.guardians:
+				if guard.hp>0:add_shield(guard,2)
+			if b.guardians.any(func(guard):return guard.hp>0):result+=" · 丰收护阵"
+		if "harvest_guard" in b.upgrades:
+			for g in b.guardians:
+				if g.hp>0:g.cooldown=maxi(0,g.cooldown-10)
+		if handling:complete_goal()
+	return result
+func repair(basket: int = -1) -> bool:
+	if not is_s5() or state.battle.goal.kind!="dual":return super.repair()
+	var b=state.battle
+	if b.phase!="prep" or not basket in [0,1] or b.goal.hp[basket]>=6 or b.food<2 or b.repair_used:return false
+	b.food-=2;b.goal.hp[basket]=mini(6,b.goal.hp[basket]+2);b.repair_used=true;return true
+func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
+	var b=state.battle;var tool=lookup(s5.tools,id);var targets=[]
+	if not is_s5() or b.phase!="battle" or not id in b.tools or b.commands_left<=0:return []
+	if tool.is_empty():return []
+	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and targetable(e))
+	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<stats(g.actor).hp)
+	if p.x<0 or p.x>960 or p.y<0 or p.y>540:return []
+	if tool.target=="road" and p.distance_to(road_nearest(p))>28:return []
+	var radius: float=tool_radius(id)
+	for e in b.enemies:
+		if targetable(e) and enemy_position(e).distance_to(p)<=radius:targets.append(e)
+	targets.sort_custom(func(a,c):return enemy_position(a).distance_squared_to(p)<enemy_position(c).distance_squared_to(p) if not is_equal_approx(enemy_position(a).distance_squared_to(p),enemy_position(c).distance_squared_to(p)) else a.id<c.id)
+	return targets if id=="bean_bomb" else targets.slice(0,3)
+func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
+	var b=state.battle
+	var tool=lookup(s5.tools,id)
+	if tool.is_empty() or b.phase!="battle" or b.commands_left<=0:return {}
+	var ally=id=="radish_aid"
+	var best: Dictionary={}
+	var best_score=INF
+	for entity in b.guardians if ally else b.enemies:
+		if ally:
+			if entity.hp<=0 or entity.hp>=stats(entity.actor).hp:continue
+		elif not targetable(entity):continue
+		var point=pad_position(entity.pad) if ally else enemy_position(entity)
+		# Prefer a unit under the cursor. Otherwise heal the weakest ally or
+		# strike the enemy closest to its own lane's exit.
+		var distance=point.distance_to(cursor)
+		var priority=float(entity.hp)/stats(entity.actor).hp if ally else 1.0-entity.distance/path_length(entity.lane)
+		var score=distance if distance<=55 else 100.0+priority
+		if score<best_score:
+			best={"point":point,"id":entity.id};best_score=score
+	if best.is_empty() or tool.target in ["enemy","guardian"]:return best
+	if cursor.is_finite():
+		var aim=road_nearest(cursor) if tool.target=="road" else cursor
+		if aim.distance_to(cursor)<=28 and not tool_preview(id,aim).is_empty():return {"point":aim,"id":-1}
+	var fallback: Vector2=best.point
+	if tool.target=="road":fallback=road_nearest(fallback)
+	return {"point":fallback,"id":-1}
+
+func whistle_damage() -> int:
+	var tree: Array=state.battle.get("tree",[])
+	return WHISTLE_DAMAGE+(4 if "signal" in tree else 0)+(2 if "whistle_force" in tree else 0)
+
+func whistle_seconds() -> int:
+	return 4 if "whistle_duration" in state.battle.get("tree",[]) else 3
+
+func bomb_damage() -> int:
+	var tree: Array=state.battle.get("tree",[])
+	return 12+(2 if "bomb_force" in tree else 0)+(2 if "bomb_finish" in tree else 0)
+
+func tool_radius(id: String) -> float:
+	var radius: float=lookup(s5.tools,id).get("radius",32)
+	return radius+12 if id=="bean_bomb" and "bomb_reach" in state.battle.get("tree",[]) else radius
+
+func tool_effect(id: String) -> String:
+	if id=="whistle_focus":
+		return "立即打击一名敌人，造成%d点伤害（受护甲影响），并集火%d秒。" % [whistle_damage(),whistle_seconds()]
+	if id=="bean_bomb":
+		return "半径%d像素内的敌人受到%d点伤害（受护甲影响）。" % [tool_radius(id),bomb_damage()]
+	return lookup(s5.tools,id).effect
+
+func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
+	var targets=tool_preview(id,p,target_id)
+	if targets.is_empty():return false
+	var b=state.battle
+	if id in ["whistle_focus","radish_aid"]:
+		var target: Dictionary=targets[0]
+		var before: int=target.hp
+		if not super.command(id,target_id):return false
+		if id=="whistle_focus":
+			b.focus_until=b.tick+whistle_seconds()*20
+			var damage=mini(target.hp,maxi(1,whistle_damage()-definition(target.actor,false).get("armor",0)))
+			target.hp-=damage
+			metric("damage",damage)
+			if target.hp>0:pose(target,"hurt",5)
+		var impact=pad_position(target.pad) if id=="radish_aid" else enemy_position(target)
+		events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":target.hp-before})
+		return true
+	var event_id=b.id+"_tool_"+str(b.tool_events.size());b.tool_events.append(event_id);b.commands_left-=1
+	for e in targets:
+		if id=="bean_bomb":
+			var amount=mini(e.hp,maxi(1,bomb_damage()-definition(e.actor,false).get("armor",0)));e.hp-=amount;metric("damage",amount)
+		else:e.control_until=maxi(e.get("control_until",0),b.tick+(30 if id=="radish_decoy" else 40))
+	b.report.tool_hits+=targets.size();b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
+	events=[{"kind":"s5_tool","tool":id,"position":[p.x,p.y]}];return true
+func command(id: String, target_id: int) -> bool:
+	if not is_s5():return super.command(id,target_id)
+	return use_tool(id,Vector2.ZERO,target_id)
+func reward_candidates() -> Array:
+	if not is_s5():
+		var current=data;data=active_data();var result=super.reward_candidates();data=current;return result
+	var b=state.battle;var pool=[]
+	for u in data.upgrades:
+		if u.id in b.upgrades:continue
+		if u.target in s5.companions and not u.target in state.profile.unlocked:continue
+		if u.id=="double_block" and stats("bigmouth").block>=2:continue
+		if u.id=="tidal_push" and b.form=="deepseek_pool":continue
+		if u.id=="paper_shield" and b.form=="claude_trap":continue
+		if u.id=="repair" and (b.goal.hp.min()>=6 if b.goal.kind=="dual" else b.hp>=10):continue
+		var rarity=lookup(s5.rarities,s5.rarity_by_upgrade[u.id])
+		if rarity.unlock_after!=null and not rarity.unlock_after in state.profile.cleared:continue
+		pool.append({"id":u.id,"rarity":rarity.id,"weight":rarity.weight})
+	var rng=[b.reward_rng];var result=[]
+	while not pool.is_empty() and result.size()<3:
+		var groups=[];var total=0
+		for rarity in s5.rarities:
+			if not pool.filter(func(item):return item.rarity==rarity.id).is_empty():groups.append(rarity);total+=rarity.weight
+		var n=Routes.uniform(rng,total);var index=0
+		while n>=groups[index].weight:n-=groups[index].weight;index+=1
+		var choices=pool.filter(func(item):return item.rarity==groups[index].id);var selected=choices[Routes.uniform(rng,choices.size())];result.append(selected.id);pool.erase(selected)
+	b.reward_rng=rng[0];return result if not result.is_empty() else ["field_rations"]
+func offer(source: String, kind: String = "ordinary") -> void:
+	if not is_s5():super.offer(source,kind);return
+	var b=state.battle;var options=[]
+	if kind=="form":
+		var rng=[b.reward_rng];var actors=["bigmouth","mushroom","bell","deepseek","claude"].filter(func(id):return id in state.profile.unlocked)
+		while not actors.is_empty() and options.size()<3:
+			var i=Routes.uniform(rng,actors.size());var actor=actors.pop_at(i);var forms=rules.forms.filter(func(f):return f.actor==actor);options.append(forms[Routes.uniform(rng,forms.size())].id)
+		b.reward_rng=rng[0]
+	else:options=reward_candidates()
+	while options.size()<3:options.append("field_rations")
+	b.reward_queue.append({"source":source,"kind":kind,"candidates":options,"rarities":options.map(func(id):return "form" if kind=="form" else s5.rarity_by_upgrade.get(id,"common"))})
+func choose_upgrade(id: String, source: String = "") -> bool:
+	var b=state.battle;var repair_dual=is_s5() and id=="repair" and b.goal.kind=="dual"
+	if not super.choose_upgrade(id,source):return false
+	if repair_dual:
+		var target=0 if b.goal.hp[0]<=b.goal.hp[1] else 1;b.goal.hp[target]=mini(6,b.goal.hp[target]+2)
+	if is_s5() and b.phase=="goal":complete_goal()
+	return true
+func finish_wave() -> void:
+	if not is_s5():super.finish_wave();return
+	var b=state.battle
+	if b.phase!="battle" or b.wave in b.grown_waves:return
+	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
+	if b.wave+1==level().waves.size():
+		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(1)
+		if b.goal.kind=="harvest" and b.harvest_count<2:
+			b.goal.result="needs_harvest"
+			# Parent must not settle a premature victory; defer the final transition.
+			b.goal_deferred=true
+		else:b.goal.result="success"
+	super.finish_wave()
+	if b.get("goal_deferred",false):
+		b.after_rewards="goal"
+		if b.phase=="victory":b.phase="goal"
+		if not b.reward_queue.is_empty():b.phase="reward"
+		complete_goal()
+	elif b.phase=="victory":b.goal.result="success"
+func settle() -> bool:
+	if is_s5() and state.battle.get("goal_deferred",false):return false
+	if not super.settle():return false
+	state.profile.last_coin_mission=state.battle.id
+	if is_s5():state.battle.coins_earned=Progress.CLEAR_COINS
+	add_coins(Progress.CLEAR_COINS)
+	update_achievements()
+	return true
+func archive_report() -> void:
+	if is_s5() and state.battle.get("goal_deferred",false) and state.battle.phase!="defeat":return
+	if is_s5():state.battle.report.goal=state.battle.goal.duplicate(true)
+	super.archive_report()
+func complete_goal() -> void:
+	var b=state.battle
+	if b.phase!="goal":return
+	if b.harvest_count>=2:b.goal_deferred=false;b.goal.result="success";b.phase="victory";settle();archive_report();return
+	var mature_count=0
+	for i in range(b.plots.size()):
+		if mature(i):mature_count+=1
+	if b.harvest_count+mature_count<2:b.goal.result="failed_harvest";b.phase="defeat";archive_report()
+func tick() -> void:
+	if is_s5():combat.tick()
+	else:
+		var current=data;data=active_data()
+		if state.battle.get("ruleset")=="S4":legacy_combat.tick()
+		else:super.tick()
+		data=current
+func save_preset(slot: int) -> bool:
+	if not super.save_preset(slot):return false
+	if is_s5():state.profile.presets[slot].route_recipe_id=state.battle.route.recipe_id
+	return true
+func preset_preview(slot: int) -> Array:
+	if slot<0 or slot>2:return []
+	var preset=state.profile.presets[slot]
+	if preset.is_empty():return []
+	var result=[];var used=[]
+	for unit in preset.units:
+		var pad=int(unit.pad)
+		if is_s5() and preset.get("route_recipe_id","")!=state.battle.route.recipe_id:
+			pad=0
+			while pad in used:pad+=1
+		if pad>=map_data().pads.size():continue
+		used.append(pad);result.append({"actor":unit.actor,"pad":pad,"original_pad":unit.pad})
+	return result
+func apply_preset(slot: int, fill: bool = false) -> bool:
+	if is_s5() and not state.profile.presets[slot].is_empty() and state.profile.presets[slot].get("route_recipe_id","")!=state.battle.route.recipe_id:last_error="配方不同：请先预览映射，再明确应用";return false
+	return super.apply_preset(slot,fill)
+func apply_mapped_preset(slot: int) -> bool:
+	if not is_s5() or state.battle.phase!="prep":return false
+	var mapping=preset_preview(slot)
+	if mapping.is_empty():return false
+	var original=state.profile.presets[slot].duplicate(true);var adapted=original.duplicate(true);adapted.map_id=state.battle.map;adapted.route_recipe_id=state.battle.route.recipe_id;adapted.units=mapping.map(func(u):return {"actor":u.actor,"pad":u.pad});state.profile.presets[slot]=adapted
+	var result=super.apply_preset(slot,false);state.profile.presets[slot]=original;return result

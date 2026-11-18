@@ -1,0 +1,109 @@
+extends RefCounted
+## Editable authored maps, validation and atomic local overrides; no art registration changes.
+const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
+const OVERRIDES="user://garden_guard_campaign/maps.json"
+const ENEMIES=["slime","armadillo","shell_slime","roller","sprout_slime","herb_snail","burrow_mole"]
+static var shipped: Dictionary={}
+var levels: Dictionary={}
+var error=""
+func _init() -> void:
+	if shipped.is_empty():
+		var index=JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign100/index.json"))
+		for id in index.ids:shipped[id]=norm(JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign100/"+id.to_lower()+".json")))
+	levels=shipped.duplicate()
+	if FileAccess.file_exists(OVERRIDES):
+		var saved=norm(JSON.parse_string(FileAccess.get_file_as_string(OVERRIDES)))
+		if saved is Dictionary and saved.get("version")==1 and saved.get("maps") is Dictionary:
+			for id in saved.maps:
+				if id in shipped and saved.maps[id] is Dictionary and saved.maps[id].get("id")==id and validate(saved.maps[id]).is_empty():levels[id]=saved.maps[id]
+				else:error="部分自定义关卡无效，已使用对应内置关卡。原文件保留，可在编辑器重新导入修正。"
+		else:error="自定义关卡文件无法读取，已使用内置100关，原文件保留。"
+func install(m: RefCounted) -> void:
+	m.data.levels=m.data.levels.filter(func(l):return not l.id.begins_with("G"))
+	for id in levels:m.data.levels.append(levels[id])
+func is_campaign(id: String) -> bool:return levels.has(id)
+static func norm(value: Variant) -> Variant:
+	if value is float and is_finite(value) and value==floor(value):return int(value)
+	if value is Array:return value.map(norm)
+	if value is Dictionary:
+		var result={}
+		for key in value:result[key]=norm(value[key])
+		return result
+	return value
+static func integer(value: Variant, low: int, high: int) -> bool:
+	return (value is int or value is float) and is_finite(value) and value==floor(value) and value>=low and value<=high
+static func cell(value: Variant) -> bool:return value is Array and value.size()==2 and integer(value[0],0,14) and integer(value[1],0,7)
+static func validate(l: Variant) -> String:
+	if not l is Dictionary:return "关卡必须为JSON对象"
+	l=norm(l)
+	if not l.get("id") is String or not l.id.begins_with("G") or not integer(l.id.substr(1).to_int(),1,100) or l.id!="G%03d" % l.id.substr(1).to_int():return "关卡编号须为G001至G100"
+	if not l.get("name") is String or l.name.strip_edges().is_empty() or l.name.length()>48:return "关卡名需要1至48个字符"
+	if not l.get("map") in ["M01","M02","M03"] or not l.get("goal") in ["survive","harvest","escort","dual"]:return "场景或目标无效"
+	if not integer(l.get("initial_food"),4,40) or not integer(l.get("team_cap"),4,8) or l.get("granary_hp")!=10:return "初粮须4至40、人数4至8、仓库生命10"
+	if not (l.get("hp_multiplier") is int or l.get("hp_multiplier") is float) or not is_finite(l.hp_multiplier) or l.hp_multiplier<.6 or l.hp_multiplier>3:return "生命倍率须0.6至3"
+	if not integer(l.get("chapter"),1,10) or not l.get("chapter_name") is String:return "章节信息无效"
+	if l.get("unlock_after")!=(null if l.id=="G001" else "G%03d" % (l.id.substr(1).to_int()-1)):return "前置关卡须为上一关"
+	var number=l.id.substr(1).to_int()
+	if l.get("legacy_milestone")!=("L%02d" % number if number<=9 else ""):return "首通里程碑与关卡编号不符"
+	if not l.get("enabled_terrain") is Array:return "地形列表无效"
+	for terrain in l.enabled_terrain:
+		if not terrain in ["highground","wetland","fertile"]:return "未知地形"
+	if not l.get("first_clear_unlocks") is Array or not l.get("recipe") is Dictionary:return "缺少解锁或道路数据"
+	for id in l.first_clear_unlocks:
+		if not id in ["longneck","fog","leafy","edamame","third_plot"] and not id.begins_with("camp_decor_"):return "未知首通奖励"
+	var r=l.recipe
+	if r.get("id")!=l.id+"_map" or r.get("campaign")!=true or l.get("route_pool")!=[r.id]:return "地图编号不匹配"
+	if not r.get("variants") is Array or r.variants.size()!=1 or not r.variants[0] is Dictionary or r.variants[0].get("id")!="A":return "每关只保留一个固定路网"
+	var paths=r.variants[0].get("paths")
+	if not paths is Array or paths.size()<2 or paths.size()>4:return "需要2至4条路线"
+	var entries=[]
+	for lane in range(paths.size()):
+		var path=paths[lane]
+		if not path is Array or path.size()<2 or path.size()>40:return "每条路需要2至40个折点"
+		for p in path:
+			if not cell(p):return "道路坐标超出15×8网格"
+		for i in range(1,path.size()):
+			if path[i]==path[i-1] or (path[i][0]!=path[i-1][0] and path[i][1]!=path[i-1][1]):return "道路须沿横向或纵向连接，不可重复折点"
+		if path[0][0]!=0 or path[-1][0]!=14 or path[0] in entries:return "路线须从左侧独立入口到右侧基地"
+		entries.append(path[0])
+		if l.goal=="dual" and path[-1]!=[14,2 if lane%2==0 else 5]:return "双筐路线须交替通向右侧第3/6行粮筐"
+		if l.goal!="dual" and path[-1]!=paths[0][-1]:return "同仓路线须到达同一个基地"
+	if not r.get("pad_cells") is Array or r.pad_cells.size()<8 or r.pad_cells.size()>16:return "需要8至16个守位"
+	var pads=[]
+	for p in r.pad_cells:
+		if not cell(p) or p in pads:return "守位越界或重复"
+		pads.append(p)
+	if not integer(r.get("highground_pad"),0,pads.size()-1) or not integer(r.get("fertile_plot"),0,2) or not r.get("wetland_cells") is Array:return "地形位置无效"
+	for p in r.wetland_cells:
+		if not cell(p):return "湿地越界"
+	var geometry=Routes.resolve(r,"A",l.goal=="dual");var problem=Routes.validate(geometry)
+	if not problem.is_empty():return problem
+	if not l.get("waves") is Array or l.waves.size()<3 or l.waves.size()>8:return "需要3至8波"
+	for w in range(l.waves.size()):
+		var wave=l.waves[w]
+		if not wave is Dictionary or wave.get("wave")!=w+1 or not wave.get("spawns") is Array or wave.spawns.size()<paths.size() or wave.spawns.size()>80:return "波次或来敌数量无效"
+		var first=[];var previous=-1
+		for s in wave.spawns:
+			if not s is Dictionary or not s.get("enemy") in ENEMIES or not integer(s.get("lane"),0,paths.size()-1) or not integer(s.get("at_tick"),0,3600):return "来敌类型、路线或出场时间无效"
+			if s.at_tick<previous:return "来敌须按出场时间排序"
+			previous=s.at_tick
+			if s.at_tick==0 and not s.lane in first:first.append(s.lane)
+		if first.size()!=paths.size():return "每波各入口的第一名来敌须同时在0帧出场"
+	return ""
+func save_override(level: Dictionary) -> bool:
+	error=validate(level)
+	if not error.is_empty():return false
+	var maps={}
+	for id in levels:
+		if levels[id]!=shipped[id]:maps[id]=levels[id]
+	maps[level.id]=level
+	var folder=OVERRIDES.get_base_dir();DirAccess.make_dir_recursive_absolute(folder)
+	var temporary=OVERRIDES+".tmp";var file=FileAccess.open(temporary,FileAccess.WRITE)
+	if file==null:error="无法写入自定义关卡目录";return false
+	file.store_string(JSON.stringify({"version":1,"maps":maps},"\t"));file.close()
+	var checked=norm(JSON.parse_string(FileAccess.get_file_as_string(temporary)))
+	if not checked is Dictionary or checked.get("maps")!=maps:error="写入回读失败，原文件保留";return false
+	if FileAccess.file_exists(OVERRIDES):
+		if DirAccess.copy_absolute(OVERRIDES,OVERRIDES+".bak")!=OK:error="备份失败，原文件保留";return false
+	if DirAccess.rename_absolute(temporary,OVERRIDES)!=OK:error="替换失败，原文件保留";return false
+	levels[level.id]=level.duplicate(true);return true

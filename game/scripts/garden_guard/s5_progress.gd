@@ -1,0 +1,66 @@
+extends RefCounted
+
+const CLEAR_COINS := 12
+const HARVEST_COINS := 3
+const ARCADE_COINS := [2, 4, 7]
+const PROFILE_KEYS := ["coins","last_coin_mission","tree","achievements","achievement_tips","garden_harvests","arcade_completed"]
+
+# Layout runs from the shared root into guardians (left), field (center), and tools (right).
+const NODES := {
+	"roots": {"name":"扎根", "parent":"", "cost":6, "at":Vector2(345,755), "icon":"sprout_icon", "effect":"所有守卫的作用范围 +8。"},
+	"watch": {"name":"守望", "parent":"roots", "cost":12, "at":Vector2(108,651), "icon":"heart_icon", "effect":"大嘴兔攻击伤害 +1，小护士每次治疗 +1。"},
+	"orbit": {"name":"潮汐来客", "parent":"watch", "cost":24, "at":Vector2(67,536), "actor":"deepseek", "effect":"解锁潮汐守卫，可在出征时招募，也可邀请至小院。"},
+	"paper": {"name":"纸叶来客", "parent":"watch", "cost":24, "at":Vector2(214,566), "actor":"claude", "effect":"解锁纸叶结界师，可在出征时招募，也可邀请至小院。"},
+	"reach": {"name":"高枝", "parent":"roots", "cost":12, "at":Vector2(346,647), "icon":"crop_edamame", "effect":"长颈、菇灵、潮汐守卫和结界师的攻击范围再 +12。"},
+	"strike": {"name":"强韧枝芽", "parent":"reach", "cost":20, "at":Vector2(371,544), "icon":"leaf_projectile", "effect":"长颈、菇灵、潮汐守卫和结界师伤害 +1。"},
+	"nurture": {"name":"厚土", "parent":"strike", "cost":30, "at":Vector2(328,442), "icon":"crop_daikon", "effect":"每次出征的初始粮食 +2。"},
+	"commands": {"name":"默契口令", "parent":"roots", "cost":12, "at":Vector2(570,650), "icon":"shield_icon", "effect":"战斗工具次数上限 +1，出征时补满。"},
+	"bomb": {"name":"豆弹配方", "parent":"commands", "cost":20, "at":Vector2(466,552), "tool":"bean_bomb", "icon":"s5_tool_bomb", "effect":"解锁主动技能豆弹，可在「选带工具」中装备。"},
+	"hedge": {"name":"叶篱配方", "parent":"commands", "cost":20, "at":Vector2(620,529), "tool":"grass_hedge", "icon":"s5_tool_hedge", "effect":"解锁主动技能草篱，可在「选带工具」中装备。"},
+	"signal": {"name":"长鸣哨", "parent":"hedge", "cost":30, "at":Vector2(584,437), "icon":"shield_icon", "effect":"哨声突击的直接伤害 +4。"},
+
+	"tide_reach": {"name":"探潮", "parent":"orbit", "cost":18, "at":Vector2(106,438), "icon":"leaf_projectile", "effect":"潮汐守卫的作用范围 +12。"},
+	"paper_reach": {"name":"展纸", "parent":"paper", "cost":18, "at":Vector2(197,462), "icon":"leaf_projectile", "effect":"纸叶结界师的攻击与布置结界范围 +12。"},
+	"bomb_force": {"name":"饱豆", "parent":"bomb", "cost":18, "at":Vector2(506,458), "icon":"s5_tool_bomb", "effect":"豆弹伤害 +2，仍受护甲影响。"},
+	"tide_damage": {"name":"浪刃", "parent":"tide_reach", "cost":24, "at":Vector2(65,339), "icon":"leaf_projectile", "effect":"潮汐守卫的普通攻击伤害 +1。"},
+	"paper_guard": {"name":"叠叶", "parent":"paper_reach", "cost":24, "at":Vector2(230,361), "icon":"shield_icon", "effect":"结界每次为受益守卫多提供 1 点护盾，护盾上限仍是 6。"},
+	"pantry": {"name":"备仓", "parent":"nurture", "cost":24, "at":Vector2(362,347), "icon":"supply_satchel", "effect":"每次出征的初始粮食再 +1。"},
+	"bomb_reach": {"name":"广撒", "parent":"bomb_force", "cost":24, "at":Vector2(455,359), "icon":"s5_tool_bomb", "effect":"豆弹爆炸半径 +12 像素。"},
+	"whistle_force": {"name":"响哨", "parent":"signal", "cost":24, "at":Vector2(619,332), "icon":"shield_icon", "effect":"哨声突击的直接伤害再 +2。"},
+	"tide_health": {"name":"厚鳍", "parent":"tide_damage", "cost":28, "at":Vector2(111,244), "icon":"heart_icon", "effect":"潮汐守卫的生命上限 +2。"},
+	"paper_damage": {"name":"纸刃", "parent":"paper_guard", "cost":28, "at":Vector2(183,260), "icon":"leaf_projectile", "effect":"纸叶结界师的普通攻击伤害 +1。"},
+	"harvest_yield": {"name":"实穗", "parent":"pantry", "cost":28, "at":Vector2(312,247), "icon":"crop_daikon", "effect":"主战场每次收获额外获得 1 粮。"},
+	"bomb_finish": {"name":"熟豆", "parent":"bomb_reach", "cost":28, "at":Vector2(503,256), "icon":"s5_tool_bomb", "effect":"豆弹伤害再 +2，仍受护甲影响。"},
+	"whistle_duration": {"name":"余音", "parent":"whistle_force", "cost":28, "at":Vector2(586,230), "icon":"shield_icon", "effect":"哨声突击的集火时间延长 1 秒。"},
+	"tide_speed": {"name":"追浪", "parent":"tide_health", "cost":34, "at":Vector2(74,140), "icon":"rapid_icon", "effect":"潮汐守卫的普通攻击基础间隔缩短 0.1 秒。"},
+	"paper_health": {"name":"韧纸", "parent":"paper_damage", "cost":34, "at":Vector2(218,158), "icon":"heart_icon", "effect":"纸叶结界师的生命上限 +2。"},
+	"front_guard": {"name":"壮身", "parent":"harvest_yield", "cost":34, "at":Vector2(363,152), "icon":"heart_icon", "effect":"大嘴兔的生命上限 +2。"},
+	"harvest_shield": {"name":"丰收护阵", "parent":"front_guard", "cost":42, "at":Vector2(319,54), "icon":"shield_icon", "effect":"本场首次在主战场收获时，所有在场且存活的守卫各获 2 点护盾。"},
+}
+
+const ACHIEVEMENTS := [
+	["first_clear","第一夜","通关任意一场塔防", "wins",1],
+	["ten_clears","守夜人","累计通关 10 场塔防","wins",10],
+	["campaign","百田巡守","通关全部 100 个主线关卡","campaign",100],
+	["first_crop","第一篮收成","在小院收获 1 次","harvests",1],
+	["twenty_crops","满篱菜香","在小院累计收获 20 次","harvests",20],
+	["first_arcade","小院开场","结算 1 局小游戏","games",1],
+	["all_arcade","五项全能","五种小游戏均达到第一档分数","arcade_kinds",5],
+	["arcade_master","小院高手","五种小游戏均达到第二档分数","arcade_high",5],
+	["first_talent","新枝","解锁 1 项天赋","talents",1],
+	["all_talents","枝繁叶茂","解锁 11 项天赋","talents",11],
+	["full_tree","满树新芽","解锁整棵天赋树","talents",28],
+]
+
+static func install(state: Dictionary) -> void:
+	var profile: Dictionary=state.profile
+	if profile.has("coins"):return
+	var camp: Dictionary=state.camp
+	profile.coins=mini(1000000000,profile.settled.size()*CLEAR_COINS+profile.point_events.size()*4)
+	profile.last_coin_mission=""
+	profile.tree=[]
+	profile.achievements=[]
+	profile.achievement_tips=[]
+	profile.garden_harvests=camp.harvested.size()
+	profile.arcade_completed=camp.activity_done.size()
+
