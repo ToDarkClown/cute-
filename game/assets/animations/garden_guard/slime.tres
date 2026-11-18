@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" load_steps=100 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png" id="t0"]
+
+[ext_resource type="Texture2D" path="res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png" id="t1"]
+
+[ext_resource type="Texture2D" path="res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png" id="t2"]
+
+[ext_resource type="Texture2D" path="res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png" id="t3"]
+
+[sub_resource type="AtlasTexture" id="f0_0"]
+atlas = ExtResource("t0")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_1"]
+atlas = ExtResource("t0")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_2"]
+atlas = ExtResource("t0")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1_0"]
+atlas = ExtResource("t1")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1_1"]
+atlas = ExtResource("t1")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_0"]
+atlas = ExtResource("t2")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_1"]
+atlas = ExtResource("t2")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_2"]
+atlas = ExtResource("t2")
+region = Rect2(256, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_3"]
+atlas = ExtResource("t2")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_4"]
+atlas = ExtResource("t2")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_5"]
+atlas = ExtResource("t2")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3_0"]
+atlas = ExtResource("t3")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3_1"]
+atlas = ExtResource("t3")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("f0_0")}, {"duration": 1.0, "texture": SubResource("f0_1")}, {"duration": 1.0, "texture": SubResource("f0_2")}], "loop": true, "name": &"idle", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f1_0")}, {"duration": 1.0, "texture": SubResource("f1_1")}], "loop": true, "name": &"move", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f2_0")}, {"duration": 1.0, "texture": SubResource("f2_1")}, {"duration": 1.0, "texture": SubResource("f2_2")}, {"duration": 1.0, "texture": SubResource("f2_3")}, {"duration": 1.0, "texture": SubResource("f2_4")}, {"duration": 1.0, "texture": SubResource("f2_5")}], "loop": false, "name": &"attack", "speed": 8.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f3_0")}, {"duration": 1.0, "texture": SubResource("f3_1")}], "loop": false, "name": &"hurt", "speed": 6.0}]
