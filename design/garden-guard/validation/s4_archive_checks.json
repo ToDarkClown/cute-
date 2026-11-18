@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "zip_crc": true,
+  "zip_sha256": "2c6d5768282374091feeba3448cc7071dac127c2580f08e036fbbc106906c7da",
+  "bytes": 64046823,
+  "extracted_binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "37e76ef35bdfc08e5e268c31edd4481bd0141621501e0c3ba4938a9cb2aa40fa"
+  },
+  "source_receipt_matches": true,
+  "extracted_runtime": {
+    "fresh": {
+      "passed": true,
+      "schema": 4,
+      "ruleset": "S4",
+      "save_sequence": 2,
+      "original_preserved": false,
+      "environment_notes": []
+    },
+    "s3_migration": {
+      "passed": true,
+      "schema": 4,
+      "ruleset": "S3",
+      "save_sequence": 2,
+      "original_preserved": true,
+      "environment_notes": []
+    }
+  },
+  "frozen_archives_unchanged": true
+}

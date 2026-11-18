@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "signal_checks": [
+    {
+      "sound": "bell_chime",
+      "sample_rate": 22050,
+      "channels": 1,
+      "duration": 0.6,
+      "peak": 12662,
+      "non_silent": true
+    },
+    {
+      "sound": "pod_snap",
+      "sample_rate": 22050,
+      "channels": 1,
+      "duration": 0.18997732426303854,
+      "peak": 8182,
+      "non_silent": true
+    },
+    {
+      "sound": "root_rustle",
+      "sample_rate": 22050,
+      "channels": 1,
+      "duration": 0.32,
+      "peak": 4422,
+      "non_silent": true
+    },
+    {
+      "sound": "spore_pop",
+      "sample_rate": 22050,
+      "channels": 1,
+      "duration": 0.24,
+      "peak": 8336,
+      "non_silent": true
+    }
+  ],
+  "native_playback": {
+    "checks": [
+      {
+        "native_player_started": true,
+        "sound": "spore_pop"
+      },
+      {
+        "native_player_started": true,
+        "sound": "bell_chime"
+      },
+      {
+        "native_player_started": true,
+        "sound": "root_rustle"
+      },
+      {
+        "native_player_started": true,
+        "sound": "pod_snap"
+      }
+    ],
+    "human_listening_quality_claimed": false
+  },
+  "human_audio_quality_judgement": false
+}

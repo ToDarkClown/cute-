@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-12",
+  "stage": "S4",
+  "issues": [
+    "post-victory next level and fixed embark actions",
+    "tooltip Chinese font and contrast",
+    "localized reward effects and queue labels",
+    "stale mission options isolation",
+    "preserve storage failure dialog"
+  ],
+  "regressions": {
+    "s4_bugfix_test": 45,
+    "s4_model_test": 2622,
+    "s4_campaign_test": 1016,
+    "s4_app_test": 77,
+    "s4_legacy_save_test": 71
+  },
+  "failures": [],
+  "native_mouse": {
+    "tooltip": true,
+    "victory_next_night_to_L02_prep": true,
+    "preview_no_player_save": true,
+    "L02_harvest_place_start": true
+  },
+  "source_sha256": {
+    "game/scripts/garden_guard/app.gd": "e57bdb4a376b8d86e547443b8094b7f2a8b29e44fd608f8f8308fb38b451227c",
+    "game/scripts/garden_guard/main_view.gd": "29539fef35dc73298ae86e2197946e4e741bd28811a6abc86b62c40b250d70fc",
+    "game/scripts/garden_guard/s4_menus.gd": "dff058a8bf656f196b50c62313f9ff9fe8707e2b8a785890b5497e2cfbafc29f"
+  },
+  "archive_crc": true,
+  "extracted_runtime": {
+    "fresh": {
+      "passed": true,
+      "schema": 4,
+      "ruleset": "S4",
+      "save_sequence": 2,
+      "original_preserved": false,
+      "environment_notes": []
+    },
+    "s3_migration": {
+      "passed": true,
+      "schema": 4,
+      "ruleset": "S3",
+      "save_sequence": 2,
+      "original_preserved": true,
+      "environment_notes": []
+    }
+  },
+  "binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "37e76ef35bdfc08e5e268c31edd4481bd0141621501e0c3ba4938a9cb2aa40fa"
+  },
+  "archive_receipt": "builds/garden_guard_s4_windows.verification.json (external to avoid self-hash cycle)"
+}

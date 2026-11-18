@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-09",
+  "scope": "Design documents after main-branch cleanup; no new game implementation is claimed.",
+  "plan_checks": {
+    "passed": 21,
+    "failed": 0,
+    "report": "plan_checks.json"
+  },
+  "pdfs": [
+    {
+      "file": "守住萝卜田_双模式开发总纲.pdf",
+      "pages": 12,
+      "sha256": "015cd48dfaf3f48b18c554f3ac85acaa5233ac74c82f28a83a1457b3d83da397",
+      "all_pages_nonempty": true,
+      "chapter_bookmarks_present": true,
+      "visual_review": "All pages rendered at 90 DPI with Poppler and visually inspected after cleanup path updates."
+    },
+    {
+      "file": "素材调用与登记规范.pdf",
+      "pages": 12,
+      "sha256": "3ac16abfbbd37f68311d9b0067e3349bcf008c23cd4a6ddb4ac36907daca5d24",
+      "all_pages_nonempty": true,
+      "chapter_bookmarks_present": true,
+      "visual_review": "All pages rendered at 90 DPI with Poppler and visually inspected after cleanup path updates."
+    }
+  ],
+  "not_verified": [
+    "New game playability",
+    "Game balance",
+    "New desktop-window behavior",
+    "S1 user acceptance"
+  ],
+  "generated_art_status": "Required in S1/S2; not yet created."
+}

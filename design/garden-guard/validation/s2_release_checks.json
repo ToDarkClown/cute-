@@ -1,0 +1,25 @@
+{
+  "stage": "S2",
+  "version": "1.0.0",
+  "ok": true,
+  "platform": "this Windows x86_64 computer only",
+  "binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "111e7dfa0bae6ccf40c1200a1fd84622928e6d9d25d51db818f8d6cdf00448c1"
+  },
+  "independent_exe_pck_launch": true,
+  "fresh_save_schema": 2,
+  "fresh_save_sequence": 2,
+  "normal_save_exit": true,
+  "environment_notes": [
+    "System certificate store unavailable; offline resource checks do not test TLS."
+  ],
+  "frozen_s1_zip_sha256": "dc11849774382cc184ad96291709d0b3ec5a93e9761456c64527d29a98814bea",
+  "not_claimed": [
+    "second computer",
+    "physical system suspend",
+    "multi-monitor removal",
+    "human audio quality",
+    "user S2 acceptance"
+  ]
+}

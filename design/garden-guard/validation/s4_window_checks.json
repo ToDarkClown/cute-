@@ -1,0 +1,75 @@
+{
+  "stage": "S4",
+  "operator": "agent using native Windows mouse via @oai/sky",
+  "source_preview_mouse": {
+    "speed_cycle": [
+      1.5,
+      2,
+      3,
+      1
+    ],
+    "one_step_per_click": true,
+    "first_guide_opened": true,
+    "camp_menu_opened": true,
+    "first_wish_selected": true,
+    "goal_and_reward_visible": true
+  },
+  "native_controller_assertions": 77,
+  "final_tested_binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "e92c25716049c713e4219606b935268d4dda80f79fb891796088dfb336834856"
+  },
+  "user_experience_acceptance": false,
+  "unverified": [
+    "Human new-player 30-second comprehension study",
+    "Second physical computer",
+    "Actual hardware sleep and monitor removal"
+  ],
+  "final_restart": {
+    "speed_index": 3,
+    "phase": "reward",
+    "same_candidates": true,
+    "normal_exit_and_restart": true
+  },
+  "final_exe_mouse": {
+    "initial_speed": 0,
+    "observed_click_indices": [
+      1,
+      2,
+      3
+    ],
+    "normal_harvest_food_delta": 5,
+    "drag_guardian_food_delta": -3,
+    "first_wave_won_at_tick": 362,
+    "pending_reward_preserved_in_desktop": true,
+    "speed_index_in_desktop": 3,
+    "battle_snapshot_equal": true
+  },
+  "final_desktop_clock": {
+    "online_delta": 56.35277777780129,
+    "remaining_delta": 56.35277777780283,
+    "battle_unchanged": true,
+    "main_speed_index": 3
+  },
+  "native_drag": {
+    "observed_origin_before": [
+      2940,
+      1062
+    ],
+    "observed_origin_after": [
+      2880,
+      1062
+    ]
+  },
+  "native_passthrough_probe": {
+    "background_received_real_click": true,
+    "game_local_point": [
+      5,
+      5
+    ],
+    "probe_window_local_point": [
+      486,
+      548
+    ]
+  }
+}

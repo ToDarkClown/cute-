@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "stage": "S3",
+  "version": "GG1.1.0-s3",
+  "platform": "this Windows x86_64 computer",
+  "binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "50b5f7cfa54073697d08af5d558c04551ffaed6e40474ebed262f437d3fb27be"
+  },
+  "independent_exe_pck": {
+    "fresh": {
+      "passed": true,
+      "schema": 3,
+      "ruleset": "S3",
+      "save_sequence": 2,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ]
+    },
+    "s2_migration": {
+      "passed": true,
+      "schema": 3,
+      "ruleset": "S2",
+      "save_sequence": 2,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ]
+    }
+  },
+  "frozen_archives": {
+    "garden_guard_s1_windows.zip": "dc11849774382cc184ad96291709d0b3ec5a93e9761456c64527d29a98814bea",
+    "garden_guard_full_windows.zip": "8ad08ad9b7ca7181109890b46bbd4b040c57cd7615be04062fb8088e58f230b6"
+  },
+  "user_experience_acceptance": false,
+  "not_verified": [
+    "second physical computer",
+    "physical system sleep/resume",
+    "monitor removal",
+    "human audio quality judgement"
+  ]
+}

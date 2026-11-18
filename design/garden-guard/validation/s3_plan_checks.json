@@ -1,0 +1,89 @@
+{
+  "version": "S3-PLAN-1.0",
+  "date": "2026-11-10",
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "document-only state",
+      "passed": true
+    },
+    {
+      "check": "S2 audit and frozen content baseline unchanged",
+      "passed": true
+    },
+    {
+      "check": "6 guardian types / 16 upgrades",
+      "passed": true
+    },
+    {
+      "check": "6/8/10 pads and 4/5/5 caps",
+      "passed": true
+    },
+    {
+      "check": "preserved old pad indices, paths and valid new bounds",
+      "passed": true
+    },
+    {
+      "check": "12 missions / 57 waves",
+      "passed": true
+    },
+    {
+      "check": "12 explicit challenge waves and closed spawn references",
+      "passed": true
+    },
+    {
+      "check": "25 required images /14 PNG /11 SVG",
+      "passed": true
+    },
+    {
+      "check": "no invented finished art hashes",
+      "passed": true
+    },
+    {
+      "check": "unique source aliases and target paths",
+      "passed": true
+    },
+    {
+      "check": "8 actor clips /32 frames",
+      "passed": true
+    },
+    {
+      "check": "all actor/effect frame grids match planned canvases",
+      "passed": true
+    },
+    {
+      "check": "full non-loop pose durations",
+      "passed": true
+    },
+    {
+      "check": "new semantic bindings have declared assets",
+      "passed": true
+    },
+    {
+      "check": "39 total sprite clips /115 frames",
+      "passed": true
+    },
+    {
+      "check": "2 facilities / 3 desktop slots / no offline inflation",
+      "passed": true
+    },
+    {
+      "check": "4 new sounds",
+      "passed": true
+    },
+    {
+      "check": "reference artwork exists",
+      "passed": true
+    },
+    {
+      "check": "all 25 targets and 12 wave lines documented",
+      "passed": true
+    },
+    {
+      "check": "no unexpanded appendix placeholder",
+      "passed": true
+    }
+  ],
+  "scope": "Proposed document, source references and arithmetic only; no S3 gameplay/art acceptance."
+}

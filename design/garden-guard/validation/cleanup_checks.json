@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-09",
+  "branch": "main",
+  "backup_branch": "backup/pre-garden-guard-cleanup-20261109",
+  "backup_commit": "8973c45f36580a7c9efbb371e4346f95392785e5",
+  "backup_unchanged": true,
+  "backup_lfs_fsck": "Git LFS fsck OK",
+  "historical_catalog_and_policy": "JSON content unchanged; historical catalog moved to research/brown-bunny/legacy-baseline/",
+  "new_content_plan": "Identical to backup; gameplay and numerical scope unchanged",
+  "retained_font_license_and_audio": "Compared with backup; SHA-256 identical",
+  "removed": [
+    "Old game project, scripts, runtime textures, animations and import sidecars",
+    "Old weather-dice and route-A gameplay designs and validation",
+    "Old builds and playtests",
+    "Old game build/balance/playtest scripts",
+    "Superseded early five-direction proposals"
+  ],
+  "preserved": [
+    "New garden-guard documents, PDFs, plans, generators and validation",
+    "Original Brown Bunny archive, artwork, provenance, inventory and gallery",
+    "Frozen historical catalog, material appendix and independent asset policy",
+    "Noto font/OFL and 9 original effects plus garden_loop",
+    "Asset checker and regression fixtures, adapted only to relocated baseline paths"
+  ],
+  "verification": {
+    "plan_consistency": {
+      "passed": 21,
+      "failed": 0
+    },
+    "asset_preflight": {
+      "passed": true,
+      "images": 148,
+      "appendix_rows": 148,
+      "game": "NOT_CHECKED - no project exists"
+    },
+    "checker_unit_tests": {
+      "command": "python -m unittest discover -s tools/tests -v",
+      "passed": 19,
+      "failed": 0
+    },
+    "godot_integration": {
+      "command": "python tools/test_godot_checker.py --godot <local engine>",
+      "valid_clips": 7,
+      "valid_frames": 25,
+      "rejected_faults": [
+        "wrong slice height",
+        "wrong speed",
+        "wrong loop",
+        "wrong atlas source"
+      ]
+    },
+    "audio_reproduction": {
+      "files": 10,
+      "sha256_identical": true,
+      "no_game_created": true
+    }
+  },
+  "environment_note": "Sandbox Python tempfile ACL access failed on the first unittest run; the unchanged tests passed under normal local permissions. No validation criteria or approved baseline were weakened.",
+  "ignored_cache_cleanup": "Temporary files were removed. Two empty Windows runtime cache directories under ignored tmp remain permission-protected; no source files or documents remain in them.",
+  "history_rewritten": false,
+  "remote_push": "Not performed by this task."
+}

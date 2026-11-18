@@ -1,0 +1,1873 @@
+{
+  "version": "S3-PLAN-1.0",
+  "date": "2026-11-10",
+  "status": "proposed_document_only",
+  "baseline_commit": "097910c",
+  "baseline_files": {
+    "game/data/content.json": "c818fd8c087ba38515e85c6bce94fc10504d9c2993b7a48f6a3dee08ee01d5a0",
+    "research/garden-guard/catalog_garden_guard_full.json": "21c8d4f4da136ef806953e23c12e05a608b38c67b49e9b07ab2984d90c570ad9",
+    "research/garden-guard/generated_art_manifest_full.json": "428729eac0db714b999d2b1cc81802c0cefd6baf91a9816ca0753e702061bdab",
+    "tools/policy_garden_guard_full.json": "3772d6b458dfb87a841f8f3e09b254f568b64069a75229d48cd7374efc0dca38"
+  },
+  "main_missions": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09"
+  ],
+  "main_waves": 45,
+  "main_hp_multipliers": {
+    "M01": 1.0,
+    "M02": 1.15,
+    "M03": 1.25
+  },
+  "maps": [
+    {
+      "id": "M01",
+      "paths": [
+        [
+          [
+            20,
+            130
+          ],
+          [
+            420,
+            130
+          ],
+          [
+            680,
+            220
+          ],
+          [
+            900,
+            270
+          ]
+        ],
+        [
+          [
+            20,
+            410
+          ],
+          [
+            420,
+            410
+          ],
+          [
+            680,
+            320
+          ],
+          [
+            900,
+            270
+          ]
+        ]
+      ],
+      "original_pad_count": 4,
+      "pads": [
+        [
+          430,
+          155
+        ],
+        [
+          430,
+          385
+        ],
+        [
+          630,
+          270
+        ],
+        [
+          760,
+          270
+        ],
+        [
+          230,
+          180
+        ],
+        [
+          120,
+          465
+        ]
+      ],
+      "team_cap": 4,
+      "facility_path_fraction": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "id": "M02",
+      "paths": [
+        [
+          [
+            20,
+            100
+          ],
+          [
+            300,
+            100
+          ],
+          [
+            300,
+            250
+          ],
+          [
+            690,
+            250
+          ],
+          [
+            900,
+            270
+          ]
+        ],
+        [
+          [
+            20,
+            440
+          ],
+          [
+            540,
+            440
+          ],
+          [
+            540,
+            300
+          ],
+          [
+            900,
+            270
+          ]
+        ]
+      ],
+      "original_pad_count": 6,
+      "pads": [
+        [
+          280,
+          145
+        ],
+        [
+          370,
+          220
+        ],
+        [
+          525,
+          385
+        ],
+        [
+          590,
+          300
+        ],
+        [
+          720,
+          270
+        ],
+        [
+          850,
+          270
+        ],
+        [
+          460,
+          185
+        ],
+        [
+          330,
+          495
+        ]
+      ],
+      "team_cap": 5,
+      "facility_path_fraction": [
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "id": "M03",
+      "paths": [
+        [
+          [
+            20,
+            120
+          ],
+          [
+            650,
+            120
+          ],
+          [
+            650,
+            270
+          ],
+          [
+            900,
+            270
+          ]
+        ],
+        [
+          [
+            20,
+            420
+          ],
+          [
+            650,
+            420
+          ],
+          [
+            650,
+            270
+          ],
+          [
+            900,
+            270
+          ]
+        ]
+      ],
+      "original_pad_count": 6,
+      "pads": [
+        [
+          420,
+          150
+        ],
+        [
+          420,
+          390
+        ],
+        [
+          620,
+          200
+        ],
+        [
+          620,
+          340
+        ],
+        [
+          760,
+          250
+        ],
+        [
+          860,
+          290
+        ],
+        [
+          130,
+          175
+        ],
+        [
+          130,
+          365
+        ],
+        [
+          530,
+          125
+        ],
+        [
+          530,
+          415
+        ]
+      ],
+      "team_cap": 5,
+      "facility_path_fraction": [
+        0.25,
+        0.25
+      ]
+    }
+  ],
+  "guardians_added": [
+    {
+      "id": "mushroom",
+      "name": "蘑菇投手",
+      "unlock_after": "L02",
+      "cost": 5,
+      "hp": 18,
+      "damage": 4,
+      "interval_ticks": 40,
+      "radius": 240,
+      "splash_radius": 72,
+      "max_targets": 4,
+      "block": 0
+    },
+    {
+      "id": "bell",
+      "name": "铃铛团子",
+      "unlock_after": "L04",
+      "cost": 3,
+      "hp": 16,
+      "damage": 0,
+      "pulse_ticks": 60,
+      "buff_ticks": 60,
+      "radius": 200,
+      "max_targets": 3,
+      "interval_multiplier": 0.8,
+      "block": 0
+    }
+  ],
+  "upgrades_added": [
+    {
+      "id": "s3_spore_power",
+      "target": "mushroom",
+      "stat": "damage",
+      "amount": 1
+    },
+    {
+      "id": "s3_spore_area",
+      "target": "mushroom",
+      "stat": "splash_radius",
+      "amount": 18
+    },
+    {
+      "id": "s3_bell_range",
+      "target": "bell",
+      "stat": "radius",
+      "amount": 30
+    },
+    {
+      "id": "s3_bell_group",
+      "target": "bell",
+      "stat": "max_targets",
+      "amount": 1
+    }
+  ],
+  "facilities": [
+    {
+      "id": "root_trap",
+      "name": "缠脚草环",
+      "cost": 2,
+      "radius": 70,
+      "max_targets": 4,
+      "slow": 0.35,
+      "duration_ticks": 60,
+      "damage": 0
+    },
+    {
+      "id": "pod_trap",
+      "name": "豆荚陷阱",
+      "cost": 3,
+      "radius": 70,
+      "damage": 8
+    }
+  ],
+  "challenges": [
+    {
+      "id": "C01",
+      "name": "孢子小试",
+      "map": "M01",
+      "unlock_after": "L03",
+      "team_cap": 4,
+      "initial_food": 4,
+      "granary_hp": 10,
+      "hp_multiplier": 1.05,
+      "badge": "s3_badge_c01",
+      "waves": [
+        {
+          "index": 1,
+          "spawns": [
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 80
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 88
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 160
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 168
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 240
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 248
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "spawns": [
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 80
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 88
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 160
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 168
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 240
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 248
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 320
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 328
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "spawns": [
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 80
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 88
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 160
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 168
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 240
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 248
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 320
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 328
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 400
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 408
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "spawns": [
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 80
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 88
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 160
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 168
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 240
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 248
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 320
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 328
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 400
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 408
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 480
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 488
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "两路合拍",
+      "map": "M02",
+      "unlock_after": "L06",
+      "team_cap": 5,
+      "initial_food": 4,
+      "granary_hp": 10,
+      "hp_multiplier": 1.2,
+      "badge": "s3_badge_c02",
+      "waves": [
+        {
+          "index": 1,
+          "spawns": [
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 70
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 78
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 140
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 148
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 210
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 218
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 280
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 288
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "spawns": [
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 70
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 78
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 140
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 148
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 210
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 218
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 280
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 288
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 350
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 358
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "spawns": [
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 70
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 78
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 140
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 148
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 210
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 218
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 280
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 288
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 350
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 358
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 420
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 428
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "spawns": [
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 70
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 78
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 140
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 148
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 210
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 218
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 280
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 288
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 350
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 358
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 1,
+              "at_tick": 420
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 1,
+              "at_tick": 428
+            },
+            {
+              "enemy": "roller",
+              "lane": 0,
+              "at_tick": 490
+            },
+            {
+              "enemy": "slime",
+              "lane": 0,
+              "at_tick": 498
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "四席守夜",
+      "map": "M03",
+      "unlock_after": "L09",
+      "team_cap": 4,
+      "initial_food": 4,
+      "granary_hp": 10,
+      "hp_multiplier": 1.3,
+      "badge": "s3_badge_c03",
+      "waves": [
+        {
+          "index": 1,
+          "spawns": [
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 64
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 72
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 128
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 136
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 192
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 200
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 256
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 264
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 320
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 328
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "spawns": [
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 64
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 72
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 128
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 136
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 192
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 200
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 256
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 264
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 320
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 328
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 384
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 392
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "spawns": [
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 0
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 8
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 64
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 72
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 128
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 136
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 192
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 200
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 256
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 264
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 320
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 328
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 384
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 392
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 448
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 456
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "spawns": [
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 0
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 8
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 64
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 72
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 128
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 136
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 192
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 200
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 256
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 264
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 320
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 328
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 384
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 392
+            },
+            {
+              "enemy": "roller",
+              "lane": 1,
+              "at_tick": 448
+            },
+            {
+              "enemy": "armadillo",
+              "lane": 0,
+              "at_tick": 456
+            },
+            {
+              "enemy": "slime",
+              "lane": 1,
+              "at_tick": 512
+            },
+            {
+              "enemy": "shell_slime",
+              "lane": 0,
+              "at_tick": 520
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "desktop": {
+    "plot_count": 1,
+    "guardian_count": 1,
+    "decor_slots": [
+      {
+        "id": "A",
+        "rect": [
+          240,
+          90,
+          64,
+          64
+        ]
+      },
+      {
+        "id": "B",
+        "rect": [
+          25,
+          100,
+          60,
+          60
+        ]
+      },
+      {
+        "id": "C",
+        "rect": [
+          405,
+          180,
+          60,
+          60
+        ]
+      }
+    ],
+    "decor_items": 8,
+    "supply_cap": 3,
+    "offline_progress": false
+  },
+  "actors_added": [
+    {
+      "id": "mushroom",
+      "resource": "res://assets/animations/garden_guard/s3/mushroom.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s3_mushroom_idle",
+          "frames": 4,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "pose_ticks": 0
+        },
+        {
+          "name": "attack",
+          "source_alias": "s3_mushroom_attack",
+          "frames": 6,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "pose_ticks": 15
+        },
+        {
+          "name": "hurt",
+          "source_alias": "s3_mushroom_hurt",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "pose_ticks": 5
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s3_mushroom_celebrate",
+          "frames": 4,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": false,
+          "pose_ticks": 14
+        }
+      ]
+    },
+    {
+      "id": "bell",
+      "resource": "res://assets/animations/garden_guard/s3/bell.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s3_bell_idle",
+          "frames": 4,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "pose_ticks": 0
+        },
+        {
+          "name": "attack",
+          "source_alias": "s3_bell_attack",
+          "frames": 6,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "pose_ticks": 15
+        },
+        {
+          "name": "hurt",
+          "source_alias": "s3_bell_hurt",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "pose_ticks": 5
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s3_bell_celebrate",
+          "frames": 4,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": false,
+          "pose_ticks": 14
+        }
+      ]
+    }
+  ],
+  "effects_added": [
+    {
+      "resource": "res://assets/animations/garden_guard/s3/fx_spore_burst.tres",
+      "clip": "play",
+      "source_alias": "s3_spore_burst",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    {
+      "resource": "res://assets/animations/garden_guard/s3/fx_bell_wave.tres",
+      "clip": "play",
+      "source_alias": "s3_bell_wave",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "fps": 12,
+      "loop": false
+    }
+  ],
+  "images_added": [
+    {
+      "id": "s3_mushroom_idle",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "蘑菇投手 idle；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_mushroom_attack",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/attack.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "brief": "蘑菇投手 attack；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 6,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_mushroom_hurt",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "brief": "蘑菇投手 hurt；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 2,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_mushroom_celebrate",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "蘑菇投手 celebrate；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_mushroom_portrait",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/portrait.png",
+      "canvas": [
+        96,
+        96
+      ],
+      "brief": "蘑菇投手头像，与动作同一角色",
+      "method": "imagegen",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_idle",
+      "target": "res://assets/garden_guard_s3/actors/bell/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "铃铛团子 idle；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_attack",
+      "target": "res://assets/garden_guard_s3/actors/bell/attack.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "brief": "铃铛团子 attack；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 6,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_hurt",
+      "target": "res://assets/garden_guard_s3/actors/bell/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "brief": "铃铛团子 hurt；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 2,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_celebrate",
+      "target": "res://assets/garden_guard_s3/actors/bell/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "铃铛团子 celebrate；透明横条，固定造型与脚底，不把镜像计为新动作",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_portrait",
+      "target": "res://assets/garden_guard_s3/actors/bell/portrait.png",
+      "canvas": [
+        96,
+        96
+      ],
+      "brief": "铃铛团子头像，与动作同一角色",
+      "method": "imagegen",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_spore_projectile",
+      "target": "res://assets/garden_guard_s3/fx/spore_projectile.png",
+      "canvas": [
+        64,
+        64
+      ],
+      "brief": "一颗柔和浅粉孢子，飞行轨迹仅负责表现",
+      "method": "imagegen",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_spore_burst",
+      "target": "res://assets/garden_guard_s3/fx/spore_burst.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "四格孢子散开；只表达一次已结算范围攻击",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_bell_wave",
+      "target": "res://assets/garden_guard_s3/fx/bell_wave.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "brief": "四格浅金音波，透明柔边，无伤害含义",
+      "method": "imagegen",
+      "frames": 4,
+      "cell": [
+        128,
+        128
+      ],
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_haste_mark",
+      "target": "res://assets/garden_guard_s3/fx/haste_mark.png",
+      "canvas": [
+        32,
+        32
+      ],
+      "brief": "短时加速标记，与护甲、减速清晰区分",
+      "method": "imagegen",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_splash_icon",
+      "target": "res://assets/garden_guard_s3/ui/splash_icon.svg",
+      "canvas": [
+        32,
+        32
+      ],
+      "brief": "范围攻击图标",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_haste_icon",
+      "target": "res://assets/garden_guard_s3/ui/haste_icon.svg",
+      "canvas": [
+        32,
+        32
+      ],
+      "brief": "节拍辅助图标",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_root_ready",
+      "target": "res://assets/garden_guard_s3/facilities/root_ready.svg",
+      "canvas": [
+        96,
+        64
+      ],
+      "brief": "缠脚草环待触发",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_root_used",
+      "target": "res://assets/garden_guard_s3/facilities/root_used.svg",
+      "canvas": [
+        96,
+        64
+      ],
+      "brief": "草环已经展开，不可再次触发",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_pod_ready",
+      "target": "res://assets/garden_guard_s3/facilities/pod_ready.svg",
+      "canvas": [
+        96,
+        64
+      ],
+      "brief": "豆荚陷阱待触发",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_pod_used",
+      "target": "res://assets/garden_guard_s3/facilities/pod_used.svg",
+      "canvas": [
+        96,
+        64
+      ],
+      "brief": "豆荚打开后的已使用状态",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_facility_socket",
+      "target": "res://assets/garden_guard_s3/facilities/socket.svg",
+      "canvas": [
+        96,
+        64
+      ],
+      "brief": "设施落点，与守卫草垫不同形状",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_badge_c01",
+      "target": "res://assets/garden_guard_s3/ui/badge_c01.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "brief": "孢子纪念章，无文字烘焙",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_badge_c02",
+      "target": "res://assets/garden_guard_s3/ui/badge_c02.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "brief": "铃铛纪念章，无文字烘焙",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_badge_c03",
+      "target": "res://assets/garden_guard_s3/ui/badge_c03.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "brief": "守夜纪念章，无文字烘焙",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s3_desktop_island",
+      "target": "res://assets/garden_guard_s3/desktop/island.svg",
+      "canvas": [
+        480,
+        240
+      ],
+      "brief": "沿用原岛风格重新留出三个摆件位；透明边缘，保留互动区域",
+      "method": "native_svg",
+      "frames": 1,
+      "cell": null,
+      "status": "required_not_created",
+      "sha256": null
+    }
+  ],
+  "bindings": {
+    "guardians": {
+      "mushroom": {
+        "portrait": "s3_mushroom_portrait",
+        "role_icon": "s3_splash_icon"
+      },
+      "bell": {
+        "portrait": "s3_bell_portrait",
+        "role_icon": "s3_haste_icon"
+      }
+    },
+    "facilities": {
+      "root_trap": {
+        "armed": "s3_root_ready",
+        "used": "s3_root_used"
+      },
+      "pod_trap": {
+        "armed": "s3_pod_ready",
+        "used": "s3_pod_used"
+      }
+    },
+    "facility_socket": "s3_facility_socket",
+    "desktop_island": "s3_desktop_island",
+    "upgrades": {
+      "s3_spore_power": "attack_icon",
+      "s3_spore_area": "s3_splash_icon",
+      "s3_bell_range": "range_icon",
+      "s3_bell_group": "s3_haste_icon"
+    },
+    "events": {
+      "mushroom_attack": [
+        "s3_spore_projectile",
+        "s3_spore_burst"
+      ],
+      "bell_pulse": [
+        "s3_bell_wave",
+        "s3_haste_mark"
+      ]
+    }
+  },
+  "audio_added": [
+    {
+      "id": "spore_pop",
+      "target": "res://assets/audio/s3/spore_pop.wav",
+      "status": "required_not_created"
+    },
+    {
+      "id": "bell_chime",
+      "target": "res://assets/audio/s3/bell_chime.wav",
+      "status": "required_not_created"
+    },
+    {
+      "id": "root_rustle",
+      "target": "res://assets/audio/s3/root_rustle.wav",
+      "status": "required_not_created"
+    },
+    {
+      "id": "pod_snap",
+      "target": "res://assets/audio/s3/pod_snap.wav",
+      "status": "required_not_created"
+    }
+  ],
+  "reference_images": [
+    "research/brown-bunny/assets/BunnyPopulationSprites/Creatures Animated/Big Mouth/BigMouth_idle.png",
+    "research/brown-bunny/assets/BunnyPopulationSprites/Creatures Animated/Healer/Healer_Idle.png",
+    "research/brown-bunny/assets/BunnyPopulationSprites/Creatures Animated/Long neck/LongNeck_idle.png",
+    "research/brown-bunny/assets/BunnyPopulationSprites/Creatures Animated/Fog/Fog_idle.png"
+  ],
+  "expected": {
+    "guardian_types": 6,
+    "missions": 12,
+    "waves": 57,
+    "upgrades": 16,
+    "new_png": 14,
+    "new_svg": 11,
+    "new_images": 25,
+    "all_images": 110,
+    "actor_resources": 9,
+    "actor_clips": 37,
+    "actor_frames": 107,
+    "effect_resources_added": 2,
+    "all_sprite_resources": 11,
+    "all_sprite_clips": 39,
+    "all_sprite_frames": 115,
+    "all_wav": 15
+  }
+}

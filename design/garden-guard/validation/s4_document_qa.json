@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-12",
+  "document": "S4-完整设计与开发文档.pdf",
+  "version": "S4-PLAN-1.0",
+  "pages": 23,
+  "bytes": 775085,
+  "sha256": "4664edecc6d3cd40177db08dcf0b2d5e2e10794d99efb4aeecc60d2a58e4095f",
+  "plan_sha256": "0009a02eb9a6eb53a4f7cf24b62997743b6106dc993d1367d95b33bfe717dd38",
+  "all_pages_nonempty": true,
+  "bookmarks_present": true,
+  "bookmarks_top_level_entries": 34,
+  "page_format": "A4 portrait",
+  "visual_review": {
+    "renderer": "Poppler pdftoppm, 105 DPI",
+    "inspected_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    "checks": "Chinese glyphs, speed/talent/camp diagrams, page breaks, headings, source paths, animation grids, execution prompt and footers inspected. No clipping or diagram overlap observed.",
+    "final_revision": "Pages 18 and 19 were rendered and inspected again after correcting the appendix heading and actor-specific art briefs. Extracted text on all other pages is unchanged from their inspected render."
+  },
+  "s4_plan_checks": {"passed": 33, "failed": 0, "report": "s4_plan_checks.json"},
+  "existing_plan_checks": {"passed": 21, "failed": 0, "report": "plan_checks.json"},
+  "current_s3_runtime_matches_design_input_snapshot": true,
+  "scope": "Complete S4 planning documents and proposed data only. No game, asset, save, approved-policy or release-package changes in this documentation task. Existing uncommitted S3 work is preserved.",
+  "not_completed": [
+    "S4 artwork and sound production",
+    "S4 game implementation",
+    "S4 combat balance and solvability",
+    "S4 save migration runtime verification",
+    "S4 Windows behavior and release package",
+    "User S4 experience acceptance"
+  ]
+}

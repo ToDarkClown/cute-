@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-10",
+  "document": "S3-扩展设计与素材制作文档.pdf",
+  "pages": 11,
+  "sha256": "70c133719bf50d6006bc160ec877d2b944f05ff6f4900976c4d4d03c3a29b992",
+  "all_pages_nonempty": true,
+  "bookmarks_present": true,
+  "visual_review": "All 11 pages rendered with Poppler at 105 DPI and inspected. Board diagram, page breaks, asset descriptions/target paths, Chinese text, code instruction and footers checked. No source game screenshots presented as S3 gameplay.",
+  "s3_plan_checks": {"passed": 20, "failed": 0, "report": "s3_plan_checks.json"},
+  "existing_plan_checks": {"passed": 21, "failed": 0, "report": "plan_checks.json"},
+  "scope": "New planning documents only. S2 runtime, approved baselines and source artwork remain unchanged.",
+  "not_completed": ["S3 artwork generation", "S3 game implementation", "S3 balance and solvability", "S3 Windows package", "User S3 experience acceptance"]
+}

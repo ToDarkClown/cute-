@@ -1,0 +1,142 @@
+{
+  "version": "S4-PLAN-1.0",
+  "date": "2026-11-12",
+  "passed": 33,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "planning state and frozen input",
+      "passed": true
+    },
+    {
+      "check": "speed button exact cycle",
+      "passed": true
+    },
+    {
+      "check": "20Hz and separate desktop clock",
+      "passed": true
+    },
+    {
+      "check": "12 talents / 3 free / 2 equipped",
+      "passed": true
+    },
+    {
+      "check": "finite talent points and parent references",
+      "passed": true
+    },
+    {
+      "check": "6 exclusive forms and 1 fallback",
+      "passed": true
+    },
+    {
+      "check": "3 new enemy families / 4 new definitions",
+      "passed": true
+    },
+    {
+      "check": "non-recursive slime children",
+      "passed": true
+    },
+    {
+      "check": "2 shared commands / 2 baseline charges",
+      "passed": true
+    },
+    {
+      "check": "12 missions / 57 authored base waves",
+      "passed": true
+    },
+    {
+      "check": "all authored queues closed and sorted",
+      "passed": true
+    },
+    {
+      "check": "new enemy introductions have fixed waves",
+      "passed": true
+    },
+    {
+      "check": "3 optional modifiers / 3 seedling objectives",
+      "passed": true
+    },
+    {
+      "check": "main layout and roster unchanged",
+      "passed": true
+    },
+    {
+      "check": "one plot / 3 material capacities / no offline growth",
+      "passed": true
+    },
+    {
+      "check": "18 wishes / 3 per companion",
+      "passed": true
+    },
+    {
+      "check": "wish prerequisites, ingredients and actions closed",
+      "passed": true
+    },
+    {
+      "check": "6 visitor records with no expiry",
+      "passed": true
+    },
+    {
+      "check": "6 photos / 6 hangings / 6 themes",
+      "passed": true
+    },
+    {
+      "check": "3 preset slots / 3 report history entries",
+      "passed": true
+    },
+    {
+      "check": "78 new images / 31 PNG / 47 SVG",
+      "passed": true
+    },
+    {
+      "check": "unique aliases and target paths",
+      "passed": true
+    },
+    {
+      "check": "all new art explicitly not produced",
+      "passed": true
+    },
+    {
+      "check": "all wish rewards have declared art",
+      "passed": true
+    },
+    {
+      "check": "new enemy portrait and clip bindings declared",
+      "passed": true
+    },
+    {
+      "check": "17 new enemy clips / 62 frames",
+      "passed": true
+    },
+    {
+      "check": "new actor and effect grids match canvases",
+      "passed": true
+    },
+    {
+      "check": "19 resources / 61 clips / 197 frames",
+      "passed": true
+    },
+    {
+      "check": "188 total images /22 WAV",
+      "passed": true
+    },
+    {
+      "check": "all asset paths are documented",
+      "passed": true
+    },
+    {
+      "check": "all wishes and forms documented",
+      "passed": true
+    },
+    {
+      "check": "full delivery has no prototype acceptance gate",
+      "passed": true
+    },
+    {
+      "check": "no unexpanded appendix marker",
+      "passed": true
+    }
+  ],
+  "current_s3_tree_matches_snapshot": true,
+  "scope": "Document and proposed data only; not art, game balance, Windows behavior or S4 acceptance."
+}

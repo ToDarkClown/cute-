@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "version": "GG1.3.0-s5",
+  "independent_exe_pck": {
+    "fresh": {
+      "passed": true,
+      "schema": 5,
+      "ruleset": "S5",
+      "save_sequence": 1,
+      "s4_original_preserved": false,
+      "environment_notes": []
+    },
+    "s4_migration": {
+      "passed": true,
+      "schema": 5,
+      "ruleset": "S4",
+      "save_sequence": 1,
+      "s4_original_preserved": true,
+      "environment_notes": []
+    }
+  },
+  "frozen_archives": {
+    "garden_guard_s1_windows.zip": "dc11849774382cc184ad96291709d0b3ec5a93e9761456c64527d29a98814bea",
+    "garden_guard_full_windows.zip": "8ad08ad9b7ca7181109890b46bbd4b040c57cd7615be04062fb8088e58f230b6",
+    "garden_guard_s3_windows.zip": "c97a72ca65b6da0eed3bd06c282dae5670fdc02abb2026e8cfc96a3e2ab3408f",
+    "garden_guard_s4_windows.zip": "2c6d5768282374091feeba3448cc7071dac127c2580f08e036fbbc106906c7da",
+    "garden_guard_s5_windows.zip": "e28696244c1ba757e08b2eac1fa3e400558369b1f1f5e05e0faa3be2270d08a3",
+    "garden_guard_s5_fix1_windows.zip": "79b446bf8f9fd3b31d362d2e6b4699a42089ebcd2bb7c1219e66d08cef38c11c",
+    "garden_guard_s5_fix2_windows.zip": "074307ff74260e823ca5cd0b7dfe05fe397ddc643d67335a97f0a8411d542b3a"
+  },
+  "manual_play_performed": false,
+  "user_acceptance_claimed": false,
+  "unverified": [
+    "New-player comprehension study",
+    "Physical second PC",
+    "Hardware sleep/resume, DPI changes and monitor removal",
+    "Manual native mouse/passthrough acceptance",
+    "Human audio preference"
+  ]
+}

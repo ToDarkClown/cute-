@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "zip_crc": true,
+  "zip_sha256": "c97a72ca65b6da0eed3bd06c282dae5670fdc02abb2026e8cfc96a3e2ab3408f",
+  "bytes": 58141683,
+  "extracted_binary_sha256": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "50b5f7cfa54073697d08af5d558c04551ffaed6e40474ebed262f437d3fb27be"
+  },
+  "source_receipt_matches": true,
+  "extracted_runtime": {
+    "fresh": {
+      "passed": true,
+      "schema": 3,
+      "ruleset": "S3",
+      "save_sequence": 2,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ]
+    },
+    "s2_migration": {
+      "passed": true,
+      "schema": 3,
+      "ruleset": "S2",
+      "save_sequence": 2,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ]
+    }
+  },
+  "frozen_archives_unchanged": true
+}

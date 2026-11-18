@@ -1,0 +1,104 @@
+{
+  "document_version": "GG1.0.0",
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "source-file counts",
+      "passed": true
+    },
+    {
+      "check": "unique aliases and source files",
+      "passed": true
+    },
+    {
+      "check": "all 54 source hashes, sizes and non-preview/non-death selections",
+      "passed": true
+    },
+    {
+      "check": "7 actors and 29 clips",
+      "passed": true
+    },
+    {
+      "check": "S1 actor and clip coverage",
+      "passed": true
+    },
+    {
+      "check": "all animation frame grids and stage bindings",
+      "passed": true
+    },
+    {
+      "check": "generated-art counts",
+      "passed": true
+    },
+    {
+      "check": "unique planned SVG targets",
+      "passed": true
+    },
+    {
+      "check": "full-content scope",
+      "passed": true
+    },
+    {
+      "check": "12 upgrades and S1 exact 3 choices",
+      "passed": true
+    },
+    {
+      "check": "all 45 waves and map routes have closed references",
+      "passed": true
+    },
+    {
+      "check": "stage subsets and S1 spawn support",
+      "passed": true
+    },
+    {
+      "check": "desktop and mission caps",
+      "passed": true
+    },
+    {
+      "check": "every source and generated target documented",
+      "passed": true
+    },
+    {
+      "check": "45 explicit wave rows in main document",
+      "passed": true
+    },
+    {
+      "check": "no unexpanded document markers",
+      "passed": true
+    },
+    {
+      "check": "document exists: 执行入口.md",
+      "passed": true
+    },
+    {
+      "check": "document exists: 阶段交付清单.md",
+      "passed": true
+    },
+    {
+      "check": "document exists: 守住萝卜田_双模式开发总纲.md",
+      "passed": true
+    },
+    {
+      "check": "document exists: 素材调用与登记规范.md",
+      "passed": true
+    },
+    {
+      "check": "two stage commands",
+      "passed": true
+    }
+  ],
+  "source_status_counts": {
+    "use": 30,
+    "reserve": 24
+  },
+  "new_art_status": "31 required items not created in this documentation task",
+  "not_validated": [
+    "new game implementation",
+    "new battle balance and solvability",
+    "new art appearance",
+    "real desktop windows",
+    "new save migration",
+    "user experience approval"
+  ]
+}

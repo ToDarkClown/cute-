@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "date": "2026-11-10",
+  "method": "computer-use sky API; real Windows mouse on independent EXE/PCK, isolated APPDATA",
+  "user_window_access_authorized": true,
+  "tested_binaries": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "5e159b32cfc8da794ba890c7cf1d7d7473d148c4ddd3d0deaa82fac7316375bb"
+  },
+  "verified": [
+    "1280x720 six-card main view",
+    "harvest +5 food (4 to 9)",
+    "drag mushroom to appended M02 pad7 (9 to 4 food, 1/5 team)",
+    "buy root for 2 food and place on upper independent socket",
+    "start wave and observe expanded used root",
+    "switch running battle to transparent borderless desktop",
+    "choose bell duty and display it",
+    "simultaneously place flower A, mushroom house B and banner C",
+    "drag desktop by handle",
+    "transparent corner resolves to underlying application, click rejected without entering its content",
+    "return to paused main with mushroom, food2, used root and same team",
+    "return again retains three decorations and bell duty",
+    "normal exit confirmed by absence from window inventory"
+  ],
+  "game_owned_screenshot": "s3_screenshots/native_mouse_return.png",
+  "separate_automated_scope": [
+    "all six duties",
+    "all eight decorations at all three slots",
+    "complete state equality on mode switch",
+    "minimize, focus loss and long-frame pause",
+    "1920x1080, 1280x800, large text"
+  ],
+  "not_claimed": [
+    "user experience acceptance",
+    "second physical computer",
+    "physical sleep/resume",
+    "human audio quality judgement"
+  ],
+  "final_export_mouse_recheck": {
+    "ok": true,
+    "tested_binaries": {
+      "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+      "GardenGuard.pck": "e7a8aefb2f73938a96be7bbbd00142f190e60afdde43748b80a6eed7dde49da8"
+    },
+    "verified": [
+      "12 mission cards and close button independent",
+      "C03 shows maximum4 in selection and entry prompt",
+      "C03 HUD 0/4",
+      "harvest4 to9",
+      "drag mushroom to tenth M03 pad: food4, 1/4",
+      "drag bell to M03 fourth pad: food1, 2/4",
+      "normal exit"
+    ],
+    "game_owned_screenshot": "s3_screenshots/main_prep_71510.png"
+  },
+  "release_byte_mouse_smoke": {
+    "ok": true,
+    "tested_binaries": {
+      "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+      "GardenGuard.pck": "50b5f7cfa54073697d08af5d558c04551ffaed6e40474ebed262f437d3fb27be"
+    },
+    "verified": [
+      "main window visible",
+      "transparent desktop switch",
+      "return to same prep state",
+      "normal exit confirmed absent from window inventory"
+    ],
+    "pose_duration_evidence": "s3_app_tests.json: six actual SpriteFrames/FPS comparisons"
+  }
+}

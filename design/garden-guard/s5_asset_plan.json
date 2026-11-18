@@ -1,0 +1,5976 @@
+{
+  "version": "S5-ASSET-PLAN-1.0",
+  "date": "2026-11-16",
+  "status": "proposed_not_approval",
+  "snapshot_sha256": "3d66d5ff7a332cca359c47333250345457623abde59bfdfc77617391067f0f1b",
+  "inherited_images": [
+    {
+      "id": "bunny_portrait",
+      "target": "res://assets/brown_bunny/BunnySprite.png",
+      "sha256": "ea7779739fda13b173c848374105a1ed6d08f54fa641ba05082bbc9489252fd7",
+      "status": "inherited_s4_read_only",
+      "use": "原营地兔与冻结场景；S5守卫互动用独立life资源"
+    },
+    {
+      "id": "bunny_shock",
+      "target": "res://assets/brown_bunny/BunnySprite_Shock.png",
+      "sha256": "9ff1377f8a16a7ac1bb2d6fc5abbc0f8a48ffeb3498af78a35e0e78150b251a6",
+      "status": "inherited_s4_read_only",
+      "use": "原营地兔与冻结场景；S5守卫互动用独立life资源"
+    },
+    {
+      "id": "planter",
+      "target": "res://assets/brown_bunny/Farming/bambooPlanter.png",
+      "sha256": "2626442357e34cae6ff5fd8026822013704ac7df45b6e886e862c0459232dfb0",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "crop_leafy",
+      "target": "res://assets/brown_bunny/Farming/leafy.png",
+      "sha256": "a5943e9d92f42bf8e19838a11be14d321ebc8513adb3c9d364f44eabb3c25687",
+      "status": "inherited_s4_read_only",
+      "use": "主田/小院成熟作物及材料需求图；不能表示免费点心"
+    },
+    {
+      "id": "crop_daikon",
+      "target": "res://assets/brown_bunny/Farming/daikon.png",
+      "sha256": "555f670c03bf6e0e4a834187695006280e2f2d200910f88d236b8f2d434a215b",
+      "status": "inherited_s4_read_only",
+      "use": "主田/小院成熟作物及材料需求图；不能表示免费点心"
+    },
+    {
+      "id": "crop_edamame",
+      "target": "res://assets/brown_bunny/Farming/edamame.png",
+      "sha256": "2cc7d65af445959132423ff2251b6adf2359daa2937380af7423d3894a081183",
+      "status": "inherited_s4_read_only",
+      "use": "主田/小院成熟作物及材料需求图；不能表示免费点心"
+    },
+    {
+      "id": "watering_frame_1",
+      "target": "res://assets/brown_bunny/Farming/WateringCan_Animation1.png",
+      "sha256": "6c80108a236fb6063b7bf7152ac4157280968e891d565bbfad1faf163aeb3cc6",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "watering_frame_2",
+      "target": "res://assets/brown_bunny/Farming/WateringCan_Animation2.png",
+      "sha256": "f52969149aeb0b9f16abdc841ffbaf46019339843e8591bd4d8d33abb6e1d882",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "flower_decoration",
+      "target": "res://assets/brown_bunny/Flower.png",
+      "sha256": "63daf5c1e3e080ebcef66a472d1ef446a39aa6805d45f7abcde00c44d676b86f",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "tree_decoration",
+      "target": "res://assets/brown_bunny/Tree.png",
+      "sha256": "da853ec465781c4204a2ed421f1228d87039850c5c377bd02c337dde04cd3ad5",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "sprout_icon",
+      "target": "res://assets/brown_bunny/UI/UI_Icon0.png",
+      "sha256": "0e76a6cc4b2310f3423df237b6ff6b99339e78971b4cbd642f6f472216a2b5e0",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "water_icon",
+      "target": "res://assets/brown_bunny/UI/UI_Icon2.png",
+      "sha256": "4f7c077065957ed04f93734ced9841f74ec85666a68e717db302f58b293000b4",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "harvest_icon",
+      "target": "res://assets/brown_bunny/UI/UI_Icon3.png",
+      "sha256": "73efbdcd5889cea84c0880f4ec3e7ca65766e6822cb8a4da02e089f1671f837b",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "popup_background",
+      "target": "res://assets/brown_bunny/UI/UI_PopupBox.png",
+      "sha256": "b25408ac9189d63225c8caaad493616dbdf784c6785f39256a72476bf6208ccc",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "speech_bubble",
+      "target": "res://assets/brown_bunny/UI/sprite_22.png",
+      "sha256": "e7789d0c6a3a0c9ca1f577de23d287c31b564aeda099039a086feeaea4b5f492",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "restart_button",
+      "target": "res://assets/brown_bunny/UI/UI_Restart.png",
+      "sha256": "eef02fa0cbd8a99b24c9163e4ff4bf32a91e05b79d88922dda26b65b3b00c4c9",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "play_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (1).png",
+      "sha256": "2950aa905a253b46ce03ec41338b9f53eaee0bae7dae12cfb9d1bc5ec4f800e1",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "settings_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (2).png",
+      "sha256": "1e8d0a574ee90f1421da68a49596eefb2ca648d5a6aedae03d7f668a2a8398ea",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "sound_on_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (3).png",
+      "sha256": "29bf04546cb83be0197a79bac0c8f217b4daacd8c0882afdb4e75fa2d32a8685",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "sound_off_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (4).png",
+      "sha256": "95c599e9c5b64f5308b24f7ea97f2f85bc5844e5ede3051f18aa15c3eff8f80a",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "confirm_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (5).png",
+      "sha256": "e575232a4e18f783120d7ac0a2dcf175b28d22c605f7a68f83dd08fa09ee0684",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "cancel_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (6).png",
+      "sha256": "f0bb50e35c2dbf7e5bf6b1a6259c6ca4862d46e8a7af6665c6e1d333ee0a0133",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "next_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (7).png",
+      "sha256": "236c80e44541d0fb3828f66f4583ef15cb1acafcbd5581d770cf15c2037b0c41",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "pause_button",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (8).png",
+      "sha256": "ce9c4a43ac63531d4d6084c21bc903706e7507e7750aacea2cab5b4539e32b9e",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "gg_bunny_idle",
+      "target": "res://assets/brown_bunny/Bunny Animation/Bunny_Idle.png",
+      "sha256": "76844a6124f2fc5e587bfaee1cdc850974c3d59c24705b32a3ad22268ac97daa",
+      "status": "inherited_s4_read_only",
+      "use": "原营地兔与冻结场景；S5守卫互动用独立life资源"
+    },
+    {
+      "id": "gg_bunny_sleep",
+      "target": "res://assets/brown_bunny/Bunny Animation/Bunny_Sleep.png",
+      "sha256": "62130bf255dbf3a33e40cca41ed16684363e4a2db2753855e573bb80d328c661",
+      "status": "inherited_s4_read_only",
+      "use": "原营地兔与冻结场景；S5守卫互动用独立life资源"
+    },
+    {
+      "id": "gg_bigmouth_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+      "sha256": "368afd597e94d0a212b03b702c45efa92753d322dc68972927891c9f1bc9ee86",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_bigmouth_move",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png",
+      "sha256": "254ac947912d9aec8381ad3d63ba82778fc6c6f70f49b8e4ee730af8251dcb1a",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_bigmouth_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png",
+      "sha256": "f759b8445d79616064e74830853eed4047e7ccea0f11215dfaa58afc6a4d275f",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_bigmouth_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png",
+      "sha256": "cbcd3af5b891344a9bb5adc30d44a8951b7c7edd0a6c115b5bceebd308b62036",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_healer_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png",
+      "sha256": "8586f96ff8b51e44bd6532b5653c3d4a173db97dd147e0c849c88fc96c1f3c25",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_healer_move",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png",
+      "sha256": "f5e00c63e7767e01b4e8418e7660b4eb87b7a41ec3f73e7300d0ed7fd544ae50",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_healer_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png",
+      "sha256": "b34f4b0ddd2dbeee06de576d69a24a17a9294490bcca53c98b8749278e1061e0",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_healer_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png",
+      "sha256": "98c0a19c17591ae8f484f5eff5f69dc368ceea28e981b71af8b3c7952e8d1fd9",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_healer_heal",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png",
+      "sha256": "44a544b15c86a5520bb4d9331351a208fb0492dfe84116af5c7642dc91eda2a3",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_heal_particle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer particle.png",
+      "sha256": "09292375e35c1dde71ecbbcc4f5e69c8f03f20b02a74f6f5c6703608d9546a3f",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_slime_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png",
+      "sha256": "921c4c65322c95cfc2f819956e292e0e81f390d520ff5f9addc58fe219b26a48",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_slime_move",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png",
+      "sha256": "a143bcd84cd85d070385686d22c22de7576e36b4c1c212ed21dd5ea33b9280ab",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_slime_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png",
+      "sha256": "47cd4706a2e42ea24076b20e76c8c635f14e342b2d04f8947addd020d2665d5c",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_slime_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png",
+      "sha256": "5a211654cb50c310b934e9cdd1b4126b424535c252cd1a7872d6c6e35bb4f09d",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png",
+      "sha256": "b9ee047ac6995353ae9c594d32695f0dfa113ffe73cfbf0df3cd7a4145a457a6",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_move",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png",
+      "sha256": "575a122f57f2b2ab9958b76338cb4dbe8e42e23acc4fb7395cec6a5e179ef389",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png",
+      "sha256": "4fb21223adc84ae7973249f26cfc2bc0c20b18bdfe25c89aaaa576a25e3b510a",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png",
+      "sha256": "d24586f420cad303223ba6796334c890b230551d73d74e76be6908d2e82c8009",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_curl",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png",
+      "sha256": "bab5aa8fe550d9ad5186562ae5476579b9283a791f84fab52bbf94ad00102856",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_armadillo_curled",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png",
+      "sha256": "979d7d026f09d48eb3240733f07266c76ec04fa185dbdc417b6a36e01ba9a7e3",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_longneck_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png",
+      "sha256": "796e561845df0149eb0cdb8a77dfaba18c41529e4b23736385f4a97d9b98a1ba",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_longneck_move",
+      "target": "res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_move.png",
+      "sha256": "cd67526942ac62ecc1c521901525cf9cf37e98a30ed204c82f0cb28c17f1dc22",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_longneck_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png",
+      "sha256": "591bc28d134f24e4e8f3bb21010c417d88df122220d3d61d1c335cb2af892039",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_longneck_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_hurt.png",
+      "sha256": "c6226fa13b69563aa2ab94206871316b123aa7d3b61f6b01f9069ed34a236f18",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_fog_idle",
+      "target": "res://assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png",
+      "sha256": "ddf503b8356e75199cb6a13e5c9ede16efcd4a81d587a05c2798e57dd87f6c19",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_fog_attack",
+      "target": "res://assets/brown_bunny/Creatures Animated/Fog/Fog_atk.png",
+      "sha256": "c99e1137caaf9ee2d5c5bb2f095f59af1c01f96095f5ce931c296e030b6a0c2c",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_fog_hurt",
+      "target": "res://assets/brown_bunny/Creatures Animated/Fog/Fog_hurt.png",
+      "sha256": "533b05ea6a211465a375506e36152ff295df0c636ec03b080b959ffc32825713",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "gg_fog_aura",
+      "target": "res://assets/brown_bunny/Creatures Animated/Fog/Fog_special.png",
+      "sha256": "d737c77575fd5c5ea70aefffbc107fe9e2f004a67720aa184139d79cce7ad655",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "scene_garden_01",
+      "target": "res://assets/garden_guard/scene_garden_01.svg",
+      "sha256": "f7f0f6fe3af50856d31346e0d522d57d47d403d0bfdd22e65c779602222473bf",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "road_overlay_01",
+      "target": "res://assets/garden_guard/road_overlay_01.svg",
+      "sha256": "68c0c9b988d5fbb7ec05c48952c02748ed23d8bb5cfabc28edc6c36fc2406c2a",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "granary",
+      "target": "res://assets/garden_guard/granary.svg",
+      "sha256": "c4e9a1e851c0690387b396074a158d4ba226be4efd9773cfb73efbfff8b3f9ea",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "guard_pad",
+      "target": "res://assets/garden_guard/guard_pad.svg",
+      "sha256": "6454be3674fb3d83370450d4e5d46bd3bebd7f5cdc8cf2e415defaa035764a0d",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "desktop_island",
+      "target": "res://assets/garden_guard/desktop_island.svg",
+      "sha256": "f52f5171fde61c446e05bce016d57c4f76ed493f7abde3477cdabc79deaf8f16",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "food_bowl",
+      "target": "res://assets/garden_guard/food_bowl.svg",
+      "sha256": "47829ff665829a4a01548702386b0c6891b34e49883b938aa37dd97ccf6bb462",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "rest_mat",
+      "target": "res://assets/garden_guard/rest_mat.svg",
+      "sha256": "a85b21f65f2db25bb59eb0263f4b781cd743a4172b884bc815d32527461384c8",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "hand_icon",
+      "target": "res://assets/garden_guard/hand_icon.svg",
+      "sha256": "63a114b16d6487dd25d6c99d7a69415a3ab7053189533f86c227222392971ac5",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "heart_icon",
+      "target": "res://assets/garden_guard/heart_icon.svg",
+      "sha256": "43e95e710df40f88eb0b9fd04a9804999efd50b61114660fe7d61f40ea0fe4cf",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "shield_icon",
+      "target": "res://assets/garden_guard/shield_icon.svg",
+      "sha256": "fe3e0ad172715860fe6ca3df194a09bf6e0ec5cb0a0dde0ef458fbc37f835e3d",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "attack_icon",
+      "target": "res://assets/garden_guard/attack_icon.svg",
+      "sha256": "fdac310070b3074bd583559bd8c6bac55d7a4463afdce031f800a2e1e09bf15d",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "heal_icon",
+      "target": "res://assets/garden_guard/heal_icon.svg",
+      "sha256": "9a765c1ec0313a8ad6b09a9a3d27dabfebb5b445108d8d7eb109ec4052c3ac64",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "supply_satchel",
+      "target": "res://assets/garden_guard/supply_satchel.svg",
+      "sha256": "df847aa75e64372a8e94c63aa5313d13bfc480866ee25396280326f5cead922e",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "retreat_icon",
+      "target": "res://assets/garden_guard/retreat_icon.svg",
+      "sha256": "e00850fd78e475a3660e8f718eafd4542bbafebbd9b0623db1955bd364d9aaa3",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "scene_garden_02",
+      "target": "res://assets/garden_guard/scene_garden_02.svg",
+      "sha256": "2447f095fd55759de9f6529ea52bf0399cd0753fedd1590c4eeb41d3c0faa2a7",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "road_overlay_02",
+      "target": "res://assets/garden_guard/road_overlay_02.svg",
+      "sha256": "8c45d40456ee52a480e967be8c4b72f28caf3a7934a2e0abf8c16ce7a3780be7",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "scene_garden_03",
+      "target": "res://assets/garden_guard/scene_garden_03.svg",
+      "sha256": "c7b51abc014fc48cfa3f69b1fc24ab15c0a2c5709c9cd4b49699eb9e6ea73437",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "road_overlay_03",
+      "target": "res://assets/garden_guard/road_overlay_03.svg",
+      "sha256": "c3d63ffb66fa9a5b93819cee99cb1a235a6e1c73ce8231d208677900c0ab4550",
+      "status": "inherited_s4_read_only",
+      "use": "冻结S4场景专用；S5改用模块道路和新底景"
+    },
+    {
+      "id": "slow_icon",
+      "target": "res://assets/garden_guard/slow_icon.svg",
+      "sha256": "d42394f6a624789235fd57c25b7cf061adb542d69a2d1ba0f96de7dadc0ee825",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "range_icon",
+      "target": "res://assets/garden_guard/range_icon.svg",
+      "sha256": "e874553a74819aac461637c9ba0a7b0a06adb649201d062c8d73101f7ee372b4",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "armor_icon",
+      "target": "res://assets/garden_guard/armor_icon.svg",
+      "sha256": "27bf2c78c4fa4a076f67e08bdbbfb5586a6425375e140574edec658be9b48745",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "rapid_icon",
+      "target": "res://assets/garden_guard/rapid_icon.svg",
+      "sha256": "7a4efcc46c5186e408eed3f7505daf54600ea8dd2739440ce88fe229c2d15427",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "leaf_projectile",
+      "target": "res://assets/garden_guard/leaf_projectile.svg",
+      "sha256": "feb1a1eaa7409145143f393873e0bdab45a854653ce2202abc72f91f762bca97",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "camp_decor_01",
+      "target": "res://assets/garden_guard/camp_decor_01.svg",
+      "sha256": "e3f4db9ccf106310522073da5f2975ea7cdc4e3cac4f84cd9f9ee28771f016a7",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_02",
+      "target": "res://assets/garden_guard/camp_decor_02.svg",
+      "sha256": "88bc0ffa931aa882df1d56dca50161d30e0acd6472370c098bc64fc279d6892b",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_03",
+      "target": "res://assets/garden_guard/camp_decor_03.svg",
+      "sha256": "acc810b877fa304745964f359c801385bc19eeb2ddfb980b9ad4378656b650e1",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_04",
+      "target": "res://assets/garden_guard/camp_decor_04.svg",
+      "sha256": "e90e728298ee2fd170f98d17f2a10155b9cfba34557a265e4d6e863c2c94a7f2",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_05",
+      "target": "res://assets/garden_guard/camp_decor_05.svg",
+      "sha256": "49e14697e3b9cc32406fad614284444db420934813eaf3c4a2a53463f1a84c11",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_06",
+      "target": "res://assets/garden_guard/camp_decor_06.svg",
+      "sha256": "07e9ebf279b68a7966af0f2ebd3185eafc4d3be2e3c6f9a0b3cf239e496aec54",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_07",
+      "target": "res://assets/garden_guard/camp_decor_07.svg",
+      "sha256": "d35bfdce5edb8e3ea93594c3498ed7d483f6c048e6e5534a91b4bf5356c4c73c",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "camp_decor_08",
+      "target": "res://assets/garden_guard/camp_decor_08.svg",
+      "sha256": "00d59a471da63fcb39ebb0d8bbe223d6e9e8c793bd217964172284ff7fa8ddca",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s3_mushroom_idle",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/idle.png",
+      "sha256": "55b7b79dfeb87950d2812bd8d48003fb19bdc6d2677b7ea7af5f24b1355bd8f7",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_mushroom_attack",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/attack.png",
+      "sha256": "a357167ccee22184abfc57f4202d4815a2cd40c93d76ce3808375d368a6729be",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_mushroom_hurt",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/hurt.png",
+      "sha256": "9a7bad50bf2f1da0ed71835741ae12ce07629ad31419df9b68d7df945d889f0e",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_mushroom_celebrate",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/celebrate.png",
+      "sha256": "8a736d52fcd4f52334671e47563b553e2c432c3148dfffe3e1ded16f780d7b93",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_mushroom_portrait",
+      "target": "res://assets/garden_guard_s3/actors/mushroom/portrait.png",
+      "sha256": "14f29dc01872f43e785f8576bf11279d1886fa18786649e242fee4adb929f4cb",
+      "status": "inherited_s4_read_only",
+      "use": "对应原角色头像，图鉴/来客预告/卡片按身份调用"
+    },
+    {
+      "id": "s3_bell_idle",
+      "target": "res://assets/garden_guard_s3/actors/bell/idle.png",
+      "sha256": "9bff9a72039c70c052180268a77c6cf0254e5a0edfec6aa980b5ff1cba31ae67",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_bell_attack",
+      "target": "res://assets/garden_guard_s3/actors/bell/attack.png",
+      "sha256": "f0510a843a39b9425f05623e22807a5d5ff6436e582d8d25e078115e03658525",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_bell_hurt",
+      "target": "res://assets/garden_guard_s3/actors/bell/hurt.png",
+      "sha256": "282361284ea9c121d28354c43b71a0574fdc5698e4c602b9e5160f2200fd1964",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_bell_celebrate",
+      "target": "res://assets/garden_guard_s3/actors/bell/celebrate.png",
+      "sha256": "c6be238009c1cae5fe8066f99d11e50e1cb7bfd7a03401e9285410dab290c517",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s3_bell_portrait",
+      "target": "res://assets/garden_guard_s3/actors/bell/portrait.png",
+      "sha256": "c73f07b379c64d68732dcb6b1bb865e02bb4c1a28f9bd910bacb7980fece299c",
+      "status": "inherited_s4_read_only",
+      "use": "对应原角色头像，图鉴/来客预告/卡片按身份调用"
+    },
+    {
+      "id": "s3_spore_projectile",
+      "target": "res://assets/garden_guard_s3/fx/spore_projectile.png",
+      "sha256": "1a1561c3af5d084ded494bd80db06a496d69fb30bfdb3a4c17f1e2e76bc68b13",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s3_spore_burst",
+      "target": "res://assets/garden_guard_s3/fx/spore_burst.png",
+      "sha256": "37bcd83bcf11786bded7b5d5abc38e911ac27b219187c08de0471c10fe61810e",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s3_bell_wave",
+      "target": "res://assets/garden_guard_s3/fx/bell_wave.png",
+      "sha256": "c45d486df7196aa46b84e4b847c08b7bcf0cea6eacc1d669f5d19df9469b1922",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s3_haste_mark",
+      "target": "res://assets/garden_guard_s3/fx/haste_mark.png",
+      "sha256": "d9fdae492df0565b5e2242edc60bb49f894981d7becd4e9588ca77c666e898ee",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s3_splash_icon",
+      "target": "res://assets/garden_guard_s3/ui/splash_icon.svg",
+      "sha256": "954fa7b60dc8f2f308159909c09e04d8f02e7c0a390e16653ecee43472025c35",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_haste_icon",
+      "target": "res://assets/garden_guard_s3/ui/haste_icon.svg",
+      "sha256": "74271e14ee037b7d3fa21154fbf9b6081fb83133cda958115eae77c90134f1bd",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_root_ready",
+      "target": "res://assets/garden_guard_s3/facilities/root_ready.svg",
+      "sha256": "8b90e8d3c827cfebcf1008091389031d451fc29f07d75ba96770f9cb95c74ec3",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_root_used",
+      "target": "res://assets/garden_guard_s3/facilities/root_used.svg",
+      "sha256": "90bdc84f9f780be5d43fd8cf571f523b6cdd02df3e8110d412c6fda10949938c",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_pod_ready",
+      "target": "res://assets/garden_guard_s3/facilities/pod_ready.svg",
+      "sha256": "476c021092a970aca899634ca8a8680d440b6a9fa457e884c0873ab0552657e5",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_pod_used",
+      "target": "res://assets/garden_guard_s3/facilities/pod_used.svg",
+      "sha256": "5551fe20118aec18ddbc195ffdedf037ce37c020e4a06d7731312ccda3f0fd58",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_facility_socket",
+      "target": "res://assets/garden_guard_s3/facilities/socket.svg",
+      "sha256": "8669f78643ad16ad3b23053caec5345f4e03b89cc50fb864232af76c29c2ca35",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_badge_c01",
+      "target": "res://assets/garden_guard_s3/ui/badge_c01.svg",
+      "sha256": "eb614b07c70328aee2afc52ded7e785ee5325bc92153ab16b89d7804e6eb8fbc",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_badge_c02",
+      "target": "res://assets/garden_guard_s3/ui/badge_c02.svg",
+      "sha256": "240f6a3f179cfd8f2ddf984b81485a801998979403dd578683538af8135035f4",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_badge_c03",
+      "target": "res://assets/garden_guard_s3/ui/badge_c03.svg",
+      "sha256": "c8b124f4a7ffcbb6f0002b246ca1b74ae1874899bb7bc3d86032a44837f5bafc",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s3_desktop_island",
+      "target": "res://assets/garden_guard_s3/desktop/island.svg",
+      "sha256": "0823c49817dd10455bc1f61499b20bb953add572be2f9a71b24484badfc59d96",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_sprout_slime_idle",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/idle.png",
+      "sha256": "0998312cf04296a7e5b045d2cd4e04813611cdb11fe926e9e8e17559faaca5e3",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_sprout_slime_move",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/move.png",
+      "sha256": "0c3e6106690681f14b05ec8d0363814ccbf3d2a22562f8ec995f521c18aceb03",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_sprout_slime_attack",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/attack.png",
+      "sha256": "0b9d204eb4e480c41717c4541797ea0802994a280efd5ed644744d18e040f116",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_sprout_slime_hurt",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/hurt.png",
+      "sha256": "339886a17e4762fc9737df5e7b303efe626d0e5339a9f552f36d4ce2581708aa",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_sprout_slime_split",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/split.png",
+      "sha256": "f26ee9cdd3174b8c21527b0d0b70c78e99489950978fc3520a5e6cdb61533ffd",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_sprout_slime_portrait",
+      "target": "res://assets/garden_guard_s4/actors/sprout_slime/portrait.png",
+      "sha256": "76fc35e41b1f4201013cd3e3ade86f5ff0e6756cf0776392a0630b758aa37d17",
+      "status": "inherited_s4_read_only",
+      "use": "对应原角色头像，图鉴/来客预告/卡片按身份调用"
+    },
+    {
+      "id": "s4_herb_snail_idle",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/idle.png",
+      "sha256": "d2cc96ae2d9670958467bdff73858eb1dba18df7056d397211cebe9aae1b2005",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_herb_snail_move",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/move.png",
+      "sha256": "4e45fc8ce2f6e1b7f76edce7db663f96822c97285a6764a01cda1cf7fef02407",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_herb_snail_attack",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/attack.png",
+      "sha256": "16aa5ff74658936ad9c3c5372b1f90f752fb64aecef8275f49c58ba25b923315",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_herb_snail_hurt",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/hurt.png",
+      "sha256": "9ddb81df81c29ecbfd7981afa983f99d2aa5b39cbd19bd07fee363a5dd1ccb27",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_herb_snail_heal",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/heal.png",
+      "sha256": "96b483c433930d62c49190bdcf814076b4e1fe8b025ab72cd8236ce80e5cfdb0",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_herb_snail_portrait",
+      "target": "res://assets/garden_guard_s4/actors/herb_snail/portrait.png",
+      "sha256": "35a2100e774043c4a22b46c16151b2face6d04b1394ebae8d37bf2d52b16d66b",
+      "status": "inherited_s4_read_only",
+      "use": "对应原角色头像，图鉴/来客预告/卡片按身份调用"
+    },
+    {
+      "id": "s4_burrow_mole_idle",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/idle.png",
+      "sha256": "e5941650c93075b3c56a48ea72ab687b488b2f02fce3b35196687d0f4abd2106",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_move",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/move.png",
+      "sha256": "f9ed3a3dfb3f64b9459421266fa1d9cf75c227322521244aeaafa9e56624d38b",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_attack",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/attack.png",
+      "sha256": "e991bac5208329fb74281815b1f707d6e440cf4602987f07f120230f7ff51af6",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_hurt",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/hurt.png",
+      "sha256": "ff40130a2b2592ba3d631dd5c1be5a290a56c6e6a729336acaa013ced4fe0264",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_dive",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/dive.png",
+      "sha256": "a805c11333a0849085df943f0da54380d54ca79de8954e2cff79741f0f5abf0e",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_burrow",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/burrow.png",
+      "sha256": "983ad26e921bc6cb846567dee342ef10a1fcc444ddcad14b0661fd7bec4f991f",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_emerge",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/emerge.png",
+      "sha256": "cc7610d9b435fba6d7086d5eb1a2735fe01a116ad251ecd6ae5131750768dd95",
+      "status": "inherited_s4_read_only",
+      "use": "原战斗动作或效果；切格仍遵守S4登记，不作新生活动作"
+    },
+    {
+      "id": "s4_burrow_mole_portrait",
+      "target": "res://assets/garden_guard_s4/actors/burrow_mole/portrait.png",
+      "sha256": "ef65ddabff1d7532ac476d1b69e47e3fe255f0783e1f291930029ec4c22e86f7",
+      "status": "inherited_s4_read_only",
+      "use": "对应原角色头像，图鉴/来客预告/卡片按身份调用"
+    },
+    {
+      "id": "s4_photo_bigmouth",
+      "target": "res://assets/garden_guard_s4/album/bigmouth.png",
+      "sha256": "46f8cdb7446880ea0edb26b9c5169c7bd259f17e7563a0f43300524339afb67c",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_bigmouth",
+      "target": "res://assets/garden_guard_s4/camp/hanging_bigmouth.svg",
+      "sha256": "4b0d67d2c70cf7fb372dfac1e9617202e9b704803155f99baeb9d99ee2f170ee",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_bigmouth",
+      "target": "res://assets/garden_guard_s4/camp/island_bigmouth.svg",
+      "sha256": "033b62777ccc487d094758f7f68354ae9b61fd1ba9cf8a73df79ba85e248016c",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_photo_healer",
+      "target": "res://assets/garden_guard_s4/album/healer.png",
+      "sha256": "aeeea2068349b131088ed7e5aaa4d6a4823d3d4991def689ee68589bbd8ffad7",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_healer",
+      "target": "res://assets/garden_guard_s4/camp/hanging_healer.svg",
+      "sha256": "be62ad64af85034e007d4e0416ccf1024dbedd700eba9db7fc18b95cc3666990",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_healer",
+      "target": "res://assets/garden_guard_s4/camp/island_healer.svg",
+      "sha256": "651b3a8fa4a171a3e9c3113c509576d80f9b8ad35e5ef63499912fc7fc212e6f",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_photo_longneck",
+      "target": "res://assets/garden_guard_s4/album/longneck.png",
+      "sha256": "4bdaa408de7a6f8cb00bd12e768817000cd1d327f21a88a2dfb27c64a4fa8019",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_longneck",
+      "target": "res://assets/garden_guard_s4/camp/hanging_longneck.svg",
+      "sha256": "bccc4bce1c63e9abe5a58b63e7941e2b8a4ab54d307b812a72c471ad90a4ebad",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_longneck",
+      "target": "res://assets/garden_guard_s4/camp/island_longneck.svg",
+      "sha256": "b6b3e47cfd8a4984e3135183c638f94583fddaec40dc54fbaa51598f0763eb59",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_photo_fog",
+      "target": "res://assets/garden_guard_s4/album/fog.png",
+      "sha256": "c5b0715f210e86eebfd9d1a5e5bee0db3f9914c70f9553bf0bcc8c7ce7f69eca",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_fog",
+      "target": "res://assets/garden_guard_s4/camp/hanging_fog.svg",
+      "sha256": "e7a7ef3830708306cc7f393e28acd2e87099e44edf27c52b24b6455c86da7282",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_fog",
+      "target": "res://assets/garden_guard_s4/camp/island_fog.svg",
+      "sha256": "b48a0f2a911832f5b5d15cb1ce85a1ed8b0a5d65279028e487946ab6eeca263a",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_photo_mushroom",
+      "target": "res://assets/garden_guard_s4/album/mushroom.png",
+      "sha256": "05151fd000a77517745b1cec235cbdbd85bdc51968382bdeaea5aecf832cf0a7",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_mushroom",
+      "target": "res://assets/garden_guard_s4/camp/hanging_mushroom.svg",
+      "sha256": "5ee121b00cbb746aeb7ce63a86a69f1ade331f300ffdf7a19496b34b5728a431",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_mushroom",
+      "target": "res://assets/garden_guard_s4/camp/island_mushroom.svg",
+      "sha256": "2ec178bc751d6f5adde3f7382e42a533d6e41e7505e74e5b4d69295a4c690bad",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_photo_bell",
+      "target": "res://assets/garden_guard_s4/album/bell.png",
+      "sha256": "76ffec00dd0ff806e45dff4a1f3b225b23d7834bdd9a360fdd1394acf26a3a49",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_hanging_bell",
+      "target": "res://assets/garden_guard_s4/camp/hanging_bell.svg",
+      "sha256": "7160f0b6b5f58541b1f9bec0ce826a40bfb0ce921567cfb00f83ff0ca36996e9",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_theme_bell",
+      "target": "res://assets/garden_guard_s4/camp/island_bell.svg",
+      "sha256": "12b171a84259fabf7f78a7f3a7dcf0af1446db7563f073c1e80abcc8fc6f450e",
+      "status": "inherited_s4_read_only",
+      "use": "已解锁相册/挂饰/配色/摆饰，保留原收藏ID"
+    },
+    {
+      "id": "s4_fx_split_pop",
+      "target": "res://assets/garden_guard_s4/fx/split_pop.png",
+      "sha256": "aed629fc948b76848c949f8f0b8d57282bf60c250f3c7ea799a22a41855f8294",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s4_fx_heal_leaf",
+      "target": "res://assets/garden_guard_s4/fx/heal_leaf.png",
+      "sha256": "0c946b4c1348818ea91365787aab5b4b96e797af40f9bbbdd155e9115418a1d3",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s4_fx_burrow_dust",
+      "target": "res://assets/garden_guard_s4/fx/burrow_dust.png",
+      "sha256": "801b56edbe2b2cb8b21c45713a33fa7ed06a9b8696445cbd40dbf0bfc48055bd",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s4_fx_shield_glint",
+      "target": "res://assets/garden_guard_s4/fx/shield_glint.png",
+      "sha256": "9404fe0523ef58648469673472d0f54c4b65fe24d6e13a16656800653804af9f",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s4_fx_rescue_leaf",
+      "target": "res://assets/garden_guard_s4/fx/rescue_leaf.png",
+      "sha256": "6f649165c0e543724ad1b8106000eedb046413adfa820799fc808191e7bac6b1",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    },
+    {
+      "id": "s4_talent_first_shield",
+      "target": "res://assets/garden_guard_s4/ui/talent_first_shield.svg",
+      "sha256": "1a693688ed47c913df826605157eb13b60e9e5f0be9b9b2be91364dc447baa0c",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_overflow_shield",
+      "target": "res://assets/garden_guard_s4/ui/talent_overflow_shield.svg",
+      "sha256": "9e229a9bc49a10a4d9654b8bf443e3d5e10fc6712fcd6ced0fa97821c8da5167",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_rally",
+      "target": "res://assets/garden_guard_s4/ui/talent_rally.svg",
+      "sha256": "8874d9b98c80d57c5f305dd93a19c3466d2e4a51b8a71988a97b802ca5afc0d4",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_granary_rescue",
+      "target": "res://assets/garden_guard_s4/ui/talent_granary_rescue.svg",
+      "sha256": "4585c713db542c7f25a605b1c640a031007d1e65dac209cb7306697fa18ede6d",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_first_harvest",
+      "target": "res://assets/garden_guard_s4/ui/talent_first_harvest.svg",
+      "sha256": "8c7097515c3607c9177f6f9c649789a494efdfeef633a807bbd5735cf0be833b",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_rotation",
+      "target": "res://assets/garden_guard_s4/ui/talent_rotation.svg",
+      "sha256": "f554e8a0a9c6f982e7931ec24e3e290a8135e77716dee50345776ef54a270c5c",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_stored_grain",
+      "target": "res://assets/garden_guard_s4/ui/talent_stored_grain.svg",
+      "sha256": "ea5ce11cfaed39c8539f87ea3143c9f0cd275f59f3153e72a8358a9479cd7afb",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_early_sprout",
+      "target": "res://assets/garden_guard_s4/ui/talent_early_sprout.svg",
+      "sha256": "77d062b84245c3cbbe45f69b6948f6973bc726f5cca1758eb1a686767f99fed5",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_refund",
+      "target": "res://assets/garden_guard_s4/ui/talent_refund.svg",
+      "sha256": "b74b5663c8df1d0c8bfeeb389a364a342be0bdb501d255baa5cb6151447f7a46",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_discount",
+      "target": "res://assets/garden_guard_s4/ui/talent_discount.svg",
+      "sha256": "d5f41f9b02b37b813accd92aba6d625bbab9579ea381e1aaf690ce370e7ccdb9",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_pod_afterglow",
+      "target": "res://assets/garden_guard_s4/ui/talent_pod_afterglow.svg",
+      "sha256": "66acd10209f2b8b39d7138ce8e8fb4478b1925e868e14985a33200b05aa95d8f",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_talent_extra_command",
+      "target": "res://assets/garden_guard_s4/ui/talent_extra_command.svg",
+      "sha256": "02c93773af51c0262f1f04c0b29d34f20417b9664aa009b2f19ca9d820fa750a",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_bigmouth_bastion",
+      "target": "res://assets/garden_guard_s4/ui/form_bigmouth_bastion.svg",
+      "sha256": "13e4117a10d518f5e515edd9cee05569566e283e364e44834d5650de17373fd6",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_bigmouth_counter",
+      "target": "res://assets/garden_guard_s4/ui/form_bigmouth_counter.svg",
+      "sha256": "5b0f278a83aeaa83ec9fd1b907da23f398db6b0587bfb7b3677f2a0e2dc55e68",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_mushroom_chain",
+      "target": "res://assets/garden_guard_s4/ui/form_mushroom_chain.svg",
+      "sha256": "6b5714ddb4e05cbda15aa860515270e7b063ea3fbdbdc54672a375e71783059d",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_mushroom_mycelium",
+      "target": "res://assets/garden_guard_s4/ui/form_mushroom_mycelium.svg",
+      "sha256": "a6096e30a4e3f4fb3b167e2c0c9f76b72706868846f4179eaf371dd5e6136e01",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_bell_resonance",
+      "target": "res://assets/garden_guard_s4/ui/form_bell_resonance.svg",
+      "sha256": "8e92294d84967b9297f3e78546ab48de8204541f0336cd4964946758d6e768d9",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_form_bell_calm",
+      "target": "res://assets/garden_guard_s4/ui/form_bell_calm.svg",
+      "sha256": "80339fd6937540837381b9e13aae7c4f3e6897aeeb6883b61af8d439bf14c073",
+      "status": "inherited_s4_read_only",
+      "use": "原天赋或互斥改造图标，按原效果ID调用"
+    },
+    {
+      "id": "s4_command_focus",
+      "target": "res://assets/garden_guard_s4/ui/command_focus.svg",
+      "sha256": "e5fc1a178722b783550671f1b55af673786fd3b50ea459c81d0dcbfa1ade5877",
+      "status": "inherited_s4_read_only",
+      "use": "原集火/救援工具图标，S5直接选目标复用"
+    },
+    {
+      "id": "s4_command_aid",
+      "target": "res://assets/garden_guard_s4/ui/command_aid.svg",
+      "sha256": "00251ce0712b061bbcf2c338665c2827710c2704720a6bac8669637cc0755b8b",
+      "status": "inherited_s4_read_only",
+      "use": "原集火/救援工具图标，S5直接选目标复用"
+    },
+    {
+      "id": "s4_modifier_lean",
+      "target": "res://assets/garden_guard_s4/ui/modifier_lean.svg",
+      "sha256": "516a54c9ac06a2c71e0b90d05ec305652e5979c19d4eac530da3fec3b2664ff7",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_modifier_rich",
+      "target": "res://assets/garden_guard_s4/ui/modifier_rich.svg",
+      "sha256": "9d33596e7799a9091839aaca2cb8871928364b1102661b39fb145dc48e454400",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_modifier_dual",
+      "target": "res://assets/garden_guard_s4/ui/modifier_dual.svg",
+      "sha256": "9682786b4072b41c1c232de1d1146870440a88fd44b459fa7266a34d0e210a99",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_elite_badge",
+      "target": "res://assets/garden_guard_s4/ui/elite_badge.svg",
+      "sha256": "006972c54cc96b55f7bdae477e4013a7da1faf5c88bb226f72810d6cc45ac533",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_focus_ring",
+      "target": "res://assets/garden_guard_s4/ui/focus_ring.svg",
+      "sha256": "d007a4941a326bc61eff9a83860bcbc16f2e3a5ef0bdf842745ba4ff98213264",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_wish_card",
+      "target": "res://assets/garden_guard_s4/ui/wish_card.svg",
+      "sha256": "a7ab8418b7ef47ad7614a773527406ded6b7b1de3f7d0be83f81a8f421825ab2",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_album",
+      "target": "res://assets/garden_guard_s4/ui/album.svg",
+      "sha256": "cf0e15245ec1d2c46f6895d512d699a57cc2bcc4878dc70bcce4189b62c49688",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_auto_care",
+      "target": "res://assets/garden_guard_s4/ui/auto_care.svg",
+      "sha256": "9b26699c4b54310fcca01ba328495882ee9e8178d901cef8f4589d8646447dbe",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_visitor_note",
+      "target": "res://assets/garden_guard_s4/ui/visitor_note.svg",
+      "sha256": "5c216844dd8be53c55ed0d92406e9c7ea4611c81838a9b8598fe2f3a67811e1d",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_preset",
+      "target": "res://assets/garden_guard_s4/ui/preset.svg",
+      "sha256": "2344a7f3c20734fac409ff1830a80f55c2e028e4e55111ab6b2ef73e7c752fde",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_report",
+      "target": "res://assets/garden_guard_s4/ui/report.svg",
+      "sha256": "4830bbc4f48aa21e034f354b6ea5ba134bf2af5fa1114e81010afc9fd83844dd",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_speed",
+      "target": "res://assets/garden_guard_s4/ui/speed.svg",
+      "sha256": "17cd97e6f95cbb029ac9461b11a6573e688f7443425305ac477079951224b135",
+      "status": "inherited_s4_read_only",
+      "use": "按S4原别名含义复用的界面/场景物件；不改写业务用途"
+    },
+    {
+      "id": "s4_seedling_healthy",
+      "target": "res://assets/garden_guard_s4/objectives/seedling_healthy.svg",
+      "sha256": "3e3fc664dffc0b73b4a5f9fb3a06b3258f557b06a9ad4d2691597a75501b7653",
+      "status": "inherited_s4_read_only",
+      "use": "第3波可选任务幼苗，不与主田或主目标物混淆"
+    },
+    {
+      "id": "s4_seedling_wilted",
+      "target": "res://assets/garden_guard_s4/objectives/seedling_wilted.svg",
+      "sha256": "1b0e7119db6e06a4862d30da63761c8400031221c2da8674cbb7f395c7534fca",
+      "status": "inherited_s4_read_only",
+      "use": "第3波可选任务幼苗，不与主田或主目标物混淆"
+    },
+    {
+      "id": "s4_mycelium_zone",
+      "target": "res://assets/garden_guard_s4/fx/mycelium_zone.svg",
+      "sha256": "2f035aa3d3b4e89fc467967ce592876e0bd6d981645742969055d6e8e565b016",
+      "status": "inherited_s4_read_only",
+      "use": "原模型事件的表现，不能执行伤害或奖励"
+    }
+  ],
+  "new_images": [
+    {
+      "id": "s5_life_bigmouth_idle",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_walk",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "大嘴守卫：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_pet_start",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "大嘴守卫：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_pet_end",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "大嘴守卫：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_eat",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "大嘴守卫：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_play",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "大嘴守卫：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_held",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "大嘴守卫：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_land",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "大嘴守卫：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_drowsy",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "大嘴守卫：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_wake",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bigmouth_celebrate",
+      "target": "res://assets/garden_guard_s5/life/bigmouth/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "大嘴守卫：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_idle",
+      "target": "res://assets/garden_guard_s5/life/healer/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_walk",
+      "target": "res://assets/garden_guard_s5/life/healer/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "叶帽医师：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_pet_start",
+      "target": "res://assets/garden_guard_s5/life/healer/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "叶帽医师：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/healer/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_pet_end",
+      "target": "res://assets/garden_guard_s5/life/healer/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "叶帽医师：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_eat",
+      "target": "res://assets/garden_guard_s5/life/healer/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "叶帽医师：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_play",
+      "target": "res://assets/garden_guard_s5/life/healer/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "叶帽医师：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_held",
+      "target": "res://assets/garden_guard_s5/life/healer/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "叶帽医师：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_land",
+      "target": "res://assets/garden_guard_s5/life/healer/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "叶帽医师：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_drowsy",
+      "target": "res://assets/garden_guard_s5/life/healer/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/healer/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "叶帽医师：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/healer/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_wake",
+      "target": "res://assets/garden_guard_s5/life/healer/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_healer_celebrate",
+      "target": "res://assets/garden_guard_s5/life/healer/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "叶帽医师：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_idle",
+      "target": "res://assets/garden_guard_s5/life/longneck/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_walk",
+      "target": "res://assets/garden_guard_s5/life/longneck/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "长颈哨兵：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_pet_start",
+      "target": "res://assets/garden_guard_s5/life/longneck/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "长颈哨兵：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/longneck/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_pet_end",
+      "target": "res://assets/garden_guard_s5/life/longneck/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "长颈哨兵：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_eat",
+      "target": "res://assets/garden_guard_s5/life/longneck/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "长颈哨兵：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_play",
+      "target": "res://assets/garden_guard_s5/life/longneck/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "长颈哨兵：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_held",
+      "target": "res://assets/garden_guard_s5/life/longneck/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "长颈哨兵：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_land",
+      "target": "res://assets/garden_guard_s5/life/longneck/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "长颈哨兵：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_drowsy",
+      "target": "res://assets/garden_guard_s5/life/longneck/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/longneck/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "长颈哨兵：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/longneck/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_wake",
+      "target": "res://assets/garden_guard_s5/life/longneck/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_longneck_celebrate",
+      "target": "res://assets/garden_guard_s5/life/longneck/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "长颈哨兵：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_idle",
+      "target": "res://assets/garden_guard_s5/life/fog/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_walk",
+      "target": "res://assets/garden_guard_s5/life/fog/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "雾团守护：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_pet_start",
+      "target": "res://assets/garden_guard_s5/life/fog/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "雾团守护：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/fog/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_pet_end",
+      "target": "res://assets/garden_guard_s5/life/fog/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "雾团守护：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_eat",
+      "target": "res://assets/garden_guard_s5/life/fog/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "雾团守护：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_play",
+      "target": "res://assets/garden_guard_s5/life/fog/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "雾团守护：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_held",
+      "target": "res://assets/garden_guard_s5/life/fog/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "雾团守护：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_land",
+      "target": "res://assets/garden_guard_s5/life/fog/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "雾团守护：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_drowsy",
+      "target": "res://assets/garden_guard_s5/life/fog/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/fog/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "雾团守护：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/fog/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_wake",
+      "target": "res://assets/garden_guard_s5/life/fog/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_fog_celebrate",
+      "target": "res://assets/garden_guard_s5/life/fog/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "雾团守护：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_idle",
+      "target": "res://assets/garden_guard_s5/life/mushroom/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_walk",
+      "target": "res://assets/garden_guard_s5/life/mushroom/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "蘑菇投手：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_pet_start",
+      "target": "res://assets/garden_guard_s5/life/mushroom/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "蘑菇投手：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/mushroom/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_pet_end",
+      "target": "res://assets/garden_guard_s5/life/mushroom/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "蘑菇投手：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_eat",
+      "target": "res://assets/garden_guard_s5/life/mushroom/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "蘑菇投手：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_play",
+      "target": "res://assets/garden_guard_s5/life/mushroom/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "蘑菇投手：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_held",
+      "target": "res://assets/garden_guard_s5/life/mushroom/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "蘑菇投手：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_land",
+      "target": "res://assets/garden_guard_s5/life/mushroom/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "蘑菇投手：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_drowsy",
+      "target": "res://assets/garden_guard_s5/life/mushroom/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/mushroom/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "蘑菇投手：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/mushroom/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_wake",
+      "target": "res://assets/garden_guard_s5/life/mushroom/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_mushroom_celebrate",
+      "target": "res://assets/garden_guard_s5/life/mushroom/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "蘑菇投手：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_idle",
+      "target": "res://assets/garden_guard_s5/life/bell/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_walk",
+      "target": "res://assets/garden_guard_s5/life/bell/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "铃铛团子：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_pet_start",
+      "target": "res://assets/garden_guard_s5/life/bell/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "铃铛团子：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/bell/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_pet_end",
+      "target": "res://assets/garden_guard_s5/life/bell/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "铃铛团子：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_eat",
+      "target": "res://assets/garden_guard_s5/life/bell/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "铃铛团子：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_play",
+      "target": "res://assets/garden_guard_s5/life/bell/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "铃铛团子：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_held",
+      "target": "res://assets/garden_guard_s5/life/bell/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "铃铛团子：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_land",
+      "target": "res://assets/garden_guard_s5/life/bell/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "铃铛团子：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_drowsy",
+      "target": "res://assets/garden_guard_s5/life/bell/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/bell/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "铃铛团子：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/bell/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_wake",
+      "target": "res://assets/garden_guard_s5/life/bell/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_bell_celebrate",
+      "target": "res://assets/garden_guard_s5/life/bell/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "铃铛团子：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_idle",
+      "target": "res://assets/garden_guard_s5/life/deepseek/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_walk",
+      "target": "res://assets/garden_guard_s5/life/deepseek/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "DeepSeek·潮汐引路员：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_pet_start",
+      "target": "res://assets/garden_guard_s5/life/deepseek/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/deepseek/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_pet_end",
+      "target": "res://assets/garden_guard_s5/life/deepseek/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_eat",
+      "target": "res://assets/garden_guard_s5/life/deepseek/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "DeepSeek·潮汐引路员：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_play",
+      "target": "res://assets/garden_guard_s5/life/deepseek/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "DeepSeek·潮汐引路员：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_held",
+      "target": "res://assets/garden_guard_s5/life/deepseek/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_land",
+      "target": "res://assets/garden_guard_s5/life/deepseek/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_drowsy",
+      "target": "res://assets/garden_guard_s5/life/deepseek/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/deepseek/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/deepseek/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_wake",
+      "target": "res://assets/garden_guard_s5/life/deepseek/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_deepseek_celebrate",
+      "target": "res://assets/garden_guard_s5/life/deepseek/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_idle",
+      "target": "res://assets/garden_guard_s5/life/claude/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：待机眨眼与呼吸；不代表任务完成",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_walk",
+      "target": "res://assets/garden_guard_s5/life/claude/walk.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "Claude·纸叶结界师：主动漫步或追玩具；不改变战斗位置",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_pet_start",
+      "target": "res://assets/garden_guard_s5/life/claude/pet_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师：摸头开始，低头迎接手势",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_pet_loop",
+      "target": "res://assets/garden_guard_s5/life/claude/pet_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：持续摸头的满足反应",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_pet_end",
+      "target": "res://assets/garden_guard_s5/life/claude/pet_end.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师：手离开后恢复；业务摸摸已在有效开始时记一次",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_eat",
+      "target": "res://assets/garden_guard_s5/life/claude/eat.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "Claude·纸叶结界师：拿起点心、咀嚼、吞咽；食物在事务成功后展示",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_play",
+      "target": "res://assets/garden_guard_s5/life/claude/play.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "Claude·纸叶结界师：追球或接豆豆的专属动作；结算不靠动画结束",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_held",
+      "target": "res://assets/garden_guard_s5/life/claude/held.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师：被提起时四肢轻摆；暂停漫步和当前游戏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_land",
+      "target": "res://assets/garden_guard_s5/life/claude/land.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师：轻柔落地；不得触发伤害或补发奖励",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_drowsy",
+      "target": "res://assets/garden_guard_s5/life/claude/drowsy.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：困倦待机；只表达状态，无离线惩罚",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_sleep_start",
+      "target": "res://assets/garden_guard_s5/life/claude/sleep_start.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师：趴下或坐下准备睡觉",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_sleep_loop",
+      "target": "res://assets/garden_guard_s5/life/claude/sleep_loop.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：睡眠呼吸循环；不等于暂停在线农田",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_wake",
+      "target": "res://assets/garden_guard_s5/life/claude/wake.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：伸展和醒来；不重置农田或照料冷却",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_life_claude_celebrate",
+      "target": "res://assets/garden_guard_s5/life/claude/celebrate.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "life",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师：心愿领取或首次口味记录成功后的庆祝",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_idle",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员战斗动作 idle；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_move",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "DeepSeek·潮汐引路员战斗动作 move；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_attack",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员战斗动作 attack；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_hurt",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "DeepSeek·潮汐引路员战斗动作 hurt；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_skill",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "DeepSeek·潮汐引路员战斗动作 skill；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_deepseek_retreat",
+      "target": "res://assets/garden_guard_s5/battle/deepseek/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek·潮汐引路员战斗动作 retreat；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_portrait_deepseek",
+      "target": "res://assets/garden_guard_s5/portraits/deepseek.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "portrait",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "DeepSeek·潮汐引路员头像：卡片、图鉴、解锁与心愿共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_photo_deepseek",
+      "target": "res://assets/garden_guard_s5/album/deepseek.png",
+      "canvas": [
+        384,
+        256
+      ],
+      "kind": "collection",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "DeepSeek·潮汐引路员第一阶段伙伴照片，原画不烘焙文字",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_idle",
+      "target": "res://assets/garden_guard_s5/battle/claude/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师战斗动作 idle；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_move",
+      "target": "res://assets/garden_guard_s5/battle/claude/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "Claude·纸叶结界师战斗动作 move；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_attack",
+      "target": "res://assets/garden_guard_s5/battle/claude/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师战斗动作 attack；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_hurt",
+      "target": "res://assets/garden_guard_s5/battle/claude/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 2,
+      "use": "Claude·纸叶结界师战斗动作 hurt；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_skill",
+      "target": "res://assets/garden_guard_s5/battle/claude/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 6,
+      "use": "Claude·纸叶结界师战斗动作 skill；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_battle_claude_retreat",
+      "target": "res://assets/garden_guard_s5/battle/claude/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "battle",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude·纸叶结界师战斗动作 retreat；技能、伤害和退场由模型先提交",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_portrait_claude",
+      "target": "res://assets/garden_guard_s5/portraits/claude.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "portrait",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "Claude·纸叶结界师头像：卡片、图鉴、解锁与心愿共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_photo_claude",
+      "target": "res://assets/garden_guard_s5/album/claude.png",
+      "canvas": [
+        384,
+        256
+      ],
+      "kind": "collection",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "Claude·纸叶结界师第一阶段伙伴照片，原画不烘焙文字",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_bean_burst",
+      "target": "res://assets/garden_guard_s5/fx/bean_burst.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "爆豆荚范围爆散，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_decoy_leaf",
+      "target": "res://assets/garden_guard_s5/fx/decoy_leaf.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "诱饵聚拢提示，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_hedge_grow",
+      "target": "res://assets/garden_guard_s5/fx/hedge_grow.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "草篱定身起效，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_tide_wave",
+      "target": "res://assets/garden_guard_s5/fx/tide_wave.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "DeepSeek潮线推进方向，首格亦可作停泊泡湾静态标记，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_paper_seal",
+      "target": "res://assets/garden_guard_s5/fx/paper_seal.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "Claude结界首格为待机纸叶标记，触发后播放四格，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fx_catch_spark",
+      "target": "res://assets/garden_guard_s5/fx/catch_spark.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "kind": "fx",
+      "method": "imagegen",
+      "frames": 4,
+      "use": "小游戏接住玩具的反馈，仅表现已成功业务事件",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_growth_leafy",
+      "target": "res://assets/garden_guard_s5/crops/leafy_middle.png",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "growth",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "叶菜中期生长；前期复用sprout_icon，成熟复用原作物图",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_growth_daikon",
+      "target": "res://assets/garden_guard_s5/crops/daikon_middle.png",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "growth",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "萝卜中期生长；前期复用sprout_icon，成熟复用原作物图",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_growth_edamame",
+      "target": "res://assets/garden_guard_s5/crops/edamame_middle.png",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "growth",
+      "method": "imagegen",
+      "frames": 1,
+      "use": "毛豆中期生长；前期复用sprout_icon，成熟复用原作物图",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_backdrop_yard",
+      "target": "res://assets/garden_guard_s5/routes/yard/backdrop.svg",
+      "canvas": [
+        960,
+        540
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院不含道路、守位或烘焙文字的底景",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_straight",
+      "target": "res://assets/garden_guard_s5/routes/yard/straight.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院直路；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_corner",
+      "target": "res://assets/garden_guard_s5/routes/yard/corner.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院转弯；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_tee",
+      "target": "res://assets/garden_guard_s5/routes/yard/tee.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院三通；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_cross",
+      "target": "res://assets/garden_guard_s5/routes/yard/cross.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院十字；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_entry",
+      "target": "res://assets/garden_guard_s5/routes/yard/entry.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院入口；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_yard_exit",
+      "target": "res://assets/garden_guard_s5/routes/yard/exit.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院终点；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_backdrop_bamboo",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/backdrop.svg",
+      "canvas": [
+        960,
+        540
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱不含道路、守位或烘焙文字的底景",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_straight",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/straight.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱直路；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_corner",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/corner.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱转弯；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_tee",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/tee.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱三通；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_cross",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/cross.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱十字；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_entry",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/entry.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱入口；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_bamboo_exit",
+      "target": "res://assets/garden_guard_s5/routes/bamboo/exit.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "竹篱终点；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_backdrop_storehouse",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/backdrop.svg",
+      "canvas": [
+        960,
+        540
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓不含道路、守位或烘焙文字的底景",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_straight",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/straight.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓直路；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_corner",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/corner.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓转弯；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_tee",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/tee.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓三通；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_cross",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/cross.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓十字；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_entry",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/entry.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓入口；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_road_storehouse_exit",
+      "target": "res://assets/garden_guard_s5/routes/storehouse/exit.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "route",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜仓终点；按路网连接掩码旋转/拼接，运行时显示56×56",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_highground",
+      "target": "res://assets/garden_guard_s5/terrain/highground.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "高台守位，标出远程射程增益和节奏代价",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_wetland",
+      "target": "res://assets/garden_guard_s5/terrain/wetland.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "湿地路面，地上移动减速",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_fertile",
+      "target": "res://assets/garden_guard_s5/terrain/fertile.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "沃土田格，每次主田收获额外1粮",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_gate_open",
+      "target": "res://assets/garden_guard_s5/terrain/gate_open.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "当前开放岔路",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_gate_closed",
+      "target": "res://assets/garden_guard_s5/terrain/gate_closed.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "关闭岔路及可切换把手",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_bridge",
+      "target": "res://assets/garden_guard_s5/terrain/bridge.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "terrain",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "桥头路面，规则同普通道路",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_cart_ok",
+      "target": "res://assets/garden_guard_s5/objectives/cart_ok.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "objectives",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "运菜车正常状态，生命条由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_cart_broken",
+      "target": "res://assets/garden_guard_s5/objectives/cart_broken.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "objectives",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "运菜车目标失败，柔和散落蔬菜",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_basket_ok",
+      "target": "res://assets/garden_guard_s5/objectives/basket_ok.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "objectives",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "双粮筐的正常状态，A/B文字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_basket_hurt",
+      "target": "res://assets/garden_guard_s5/objectives/basket_hurt.svg",
+      "canvas": [
+        128,
+        128
+      ],
+      "kind": "objectives",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "粮筐受损提示，A/B与血量由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_goal_flag",
+      "target": "res://assets/garden_guard_s5/objectives/goal_flag.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "objectives",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "本关硬目标标记",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_common",
+      "target": "res://assets/garden_guard_s5/ui/card_common.svg",
+      "canvas": [
+        320,
+        440
+      ],
+      "kind": "card",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "不透明common卡框；12像素九宫格边距，等级文字、图标和数字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_uncommon",
+      "target": "res://assets/garden_guard_s5/ui/card_uncommon.svg",
+      "canvas": [
+        320,
+        440
+      ],
+      "kind": "card",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "不透明uncommon卡框；12像素九宫格边距，等级文字、图标和数字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_rare",
+      "target": "res://assets/garden_guard_s5/ui/card_rare.svg",
+      "canvas": [
+        320,
+        440
+      ],
+      "kind": "card",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "不透明rare卡框；12像素九宫格边距，等级文字、图标和数字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_epic",
+      "target": "res://assets/garden_guard_s5/ui/card_epic.svg",
+      "canvas": [
+        320,
+        440
+      ],
+      "kind": "card",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "不透明epic卡框；12像素九宫格边距，等级文字、图标和数字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_form",
+      "target": "res://assets/garden_guard_s5/ui/card_form.svg",
+      "canvas": [
+        320,
+        440
+      ],
+      "kind": "card",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "不透明form卡框；12像素九宫格边距，等级文字、图标和数字由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_tool_bomb",
+      "target": "res://assets/garden_guard_s5/ui/tool_bomb.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "tool",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "爆豆荚快捷栏与卡片图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_tool_decoy",
+      "target": "res://assets/garden_guard_s5/ui/tool_decoy.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "tool",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜诱饵快捷栏与卡片图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_tool_hedge",
+      "target": "res://assets/garden_guard_s5/ui/tool_hedge.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "tool",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "临时草篱快捷栏与卡片图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_form_deepseek_fan",
+      "target": "res://assets/garden_guard_s5/ui/form_deepseek_fan.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "form",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "分流潮线互斥改造图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_form_deepseek_pool",
+      "target": "res://assets/garden_guard_s5/ui/form_deepseek_pool.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "form",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "停泊泡湾互斥改造图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_form_claude_fold",
+      "target": "res://assets/garden_guard_s5/ui/form_claude_fold.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "form",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "折页护角互斥改造图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_form_claude_trap",
+      "target": "res://assets/garden_guard_s5/ui/form_claude_trap.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "form",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "纸叶绊脚互斥改造图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_tidal_power",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_tidal_power.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "潮音叶刃普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_tidal_push",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_tidal_push.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "回潮余力普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_paper_range",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_paper_range.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "展开书页普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_paper_shield",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_paper_shield.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "叠纸护身普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_harvest_guard",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_harvest_guard.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "丰收共鸣普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_upgrade_last_basket",
+      "target": "res://assets/garden_guard_s5/ui/upgrade_last_basket.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "upgrade",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "最后一筐普通改良图标",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_meal_leaf_roll",
+      "target": "res://assets/garden_guard_s5/camp/meal_leaf_roll.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "meal",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "叶叶卷；制作选择、食物栏、投喂与口味记录共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_meal_root_bun",
+      "target": "res://assets/garden_guard_s5/camp/meal_root_bun.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "meal",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "萝卜小包；制作选择、食物栏、投喂与口味记录共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_meal_bean_cookie",
+      "target": "res://assets/garden_guard_s5/camp/meal_bean_cookie.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "meal",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "豆豆饼；制作选择、食物栏、投喂与口味记录共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_meal_garden_plate",
+      "target": "res://assets/garden_guard_s5/camp/meal_garden_plate.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "meal",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "小院拼盘；制作选择、食物栏、投喂与口味记录共用",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_snack",
+      "target": "res://assets/garden_guard_s5/camp/snack.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "免费小点心，与材料萝卜区分",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_ball",
+      "target": "res://assets/garden_guard_s5/camp/ball.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "滚球玩具",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_pea",
+      "target": "res://assets/garden_guard_s5/camp/pea.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "接豆豆玩具，与可消耗豆粒区分",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_affection",
+      "target": "res://assets/garden_guard_s5/camp/affection.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "摸头反应气泡",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_sleep",
+      "target": "res://assets/garden_guard_s5/camp/sleep.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "睡意气泡",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_goal_slot",
+      "target": "res://assets/garden_guard_s5/camp/goal_slot.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "材料需求格，不烘焙数量",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_wish_done",
+      "target": "res://assets/garden_guard_s5/camp/wish_done.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "心愿已满足状态",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_camp_inventory_full",
+      "target": "res://assets/garden_guard_s5/camp/inventory_full.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "材料或料理已满状态",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_hanging_deepseek",
+      "target": "res://assets/garden_guard_s5/camp/hanging_deepseek.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "collection",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "deepseek第二阶段挂饰，使用原三槽",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_theme_deepseek",
+      "target": "res://assets/garden_guard_s5/camp/island_deepseek.svg",
+      "canvas": [
+        480,
+        240
+      ],
+      "kind": "collection",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "deepseek第三阶段营地配色，保持原岛形与交互布局",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_hanging_claude",
+      "target": "res://assets/garden_guard_s5/camp/hanging_claude.svg",
+      "canvas": [
+        64,
+        64
+      ],
+      "kind": "collection",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "claude第二阶段挂饰，使用原三槽",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_theme_claude",
+      "target": "res://assets/garden_guard_s5/camp/island_claude.svg",
+      "canvas": [
+        480,
+        240
+      ],
+      "kind": "collection",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "claude第三阶段营地配色，保持原岛形与交互布局",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_mode_main",
+      "target": "res://assets/garden_guard_s5/ui/mode_main.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "mode",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "返回主战斗",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_mode_garden",
+      "target": "res://assets/garden_guard_s5/ui/mode_garden.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "mode",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "进入小院",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_mode_pet",
+      "target": "res://assets/garden_guard_s5/ui/mode_pet.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "mode",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "进入最小桌宠",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_route_preview",
+      "target": "res://assets/garden_guard_s5/ui/route_preview.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "ui",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "查看下波路线与地形",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_relocate",
+      "target": "res://assets/garden_guard_s5/ui/relocate.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "ui",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "准备期搬动已有守卫",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_meal_menu",
+      "target": "res://assets/garden_guard_s5/ui/meal_menu.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "ui",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "打开做饭与食物栏",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_play_menu",
+      "target": "res://assets/garden_guard_s5/ui/play_menu.svg",
+      "canvas": [
+        48,
+        48
+      ],
+      "kind": "ui",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "选择接豆豆或滚球",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_cooking_board",
+      "target": "res://assets/garden_guard_s5/camp/cooking_board.svg",
+      "canvas": [
+        128,
+        96
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "料理材料操作台，数量和确认由UI绘制",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_cook_pot",
+      "target": "res://assets/garden_guard_s5/camp/cook_pot.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "kind": "camp",
+      "method": "native_svg",
+      "frames": 1,
+      "use": "三次搅拌的锅具，手势由程序显示",
+      "status": "required_not_created",
+      "sha256": null
+    }
+  ],
+  "new_resources": [
+    {
+      "id": "life_bigmouth",
+      "actor": "bigmouth",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/bigmouth.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_bigmouth_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_bigmouth_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_bigmouth_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_bigmouth_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_bigmouth_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_bigmouth_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_bigmouth_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_bigmouth_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_bigmouth_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_bigmouth_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_bigmouth_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_bigmouth_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_bigmouth_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_bigmouth_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_healer",
+      "actor": "healer",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/healer.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_healer_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_healer_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_healer_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_healer_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_healer_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_healer_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_healer_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_healer_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_healer_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_healer_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_healer_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_healer_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_healer_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_healer_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_longneck",
+      "actor": "longneck",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/longneck.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_longneck_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_longneck_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_longneck_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_longneck_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_longneck_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_longneck_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_longneck_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_longneck_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_longneck_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_longneck_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_longneck_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_longneck_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_longneck_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_longneck_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_fog",
+      "actor": "fog",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/fog.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_fog_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_fog_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_fog_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_fog_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_fog_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_fog_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_fog_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_fog_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_fog_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_fog_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_fog_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_fog_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_fog_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_fog_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_mushroom",
+      "actor": "mushroom",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/mushroom.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_mushroom_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_mushroom_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_mushroom_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_mushroom_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_mushroom_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_mushroom_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_mushroom_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_mushroom_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_mushroom_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_mushroom_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_mushroom_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_mushroom_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_mushroom_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_mushroom_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_bell",
+      "actor": "bell",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/bell.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_bell_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_bell_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_bell_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_bell_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_bell_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_bell_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_bell_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_bell_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_bell_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_bell_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_bell_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_bell_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_bell_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_bell_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_deepseek",
+      "actor": "deepseek",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/deepseek.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_deepseek_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_deepseek_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_deepseek_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_deepseek_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_deepseek_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_deepseek_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_deepseek_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_deepseek_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_deepseek_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_deepseek_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_deepseek_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_deepseek_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_deepseek_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_deepseek_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_claude",
+      "actor": "claude",
+      "context": "life",
+      "target": "res://assets/animations/garden_guard/s5/life/claude.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_life_claude_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "walk",
+          "source_alias": "s5_life_claude_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "s5_life_claude_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "s5_life_claude_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "s5_life_claude_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "eat",
+          "source_alias": "s5_life_claude_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "play",
+          "source_alias": "s5_life_claude_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "held",
+          "source_alias": "s5_life_claude_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "land",
+          "source_alias": "s5_life_claude_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "s5_life_claude_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "s5_life_claude_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "s5_life_claude_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "wake",
+          "source_alias": "s5_life_claude_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "s5_life_claude_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "actor": "deepseek",
+      "context": "battle",
+      "target": "res://assets/animations/garden_guard/s5/battle/deepseek.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_battle_deepseek_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "s5_battle_deepseek_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "s5_battle_deepseek_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "s5_battle_deepseek_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "skill",
+          "source_alias": "s5_battle_deepseek_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "retreat",
+          "source_alias": "s5_battle_deepseek_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "actor": "claude",
+      "context": "battle",
+      "target": "res://assets/animations/garden_guard/s5/battle/claude.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "s5_battle_claude_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "s5_battle_claude_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "s5_battle_claude_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "s5_battle_claude_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "skill",
+          "source_alias": "s5_battle_claude_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "retreat",
+          "source_alias": "s5_battle_claude_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_bean_burst",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_bean_burst.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_bean_burst",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_decoy_leaf",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_decoy_leaf.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_decoy_leaf",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_hedge_grow",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_hedge_grow.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_hedge_grow",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_tide_wave",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_tide_wave.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_tide_wave",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_paper_seal",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_paper_seal.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_paper_seal",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx_catch_spark",
+      "context": "fx",
+      "target": "res://assets/animations/garden_guard/s5/fx_catch_spark.tres",
+      "clips": [
+        {
+          "name": "play",
+          "source_alias": "s5_fx_catch_spark",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    }
+  ],
+  "new_audio": [
+    {
+      "id": "s5_route_gate",
+      "target": "res://assets/audio/s5/route_gate.wav",
+      "use": "岔路切换成功",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_bean_burst",
+      "target": "res://assets/audio/s5/bean_burst.wav",
+      "use": "爆豆荚命中",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_decoy",
+      "target": "res://assets/audio/s5/decoy.wav",
+      "use": "诱饵施放",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_hedge",
+      "target": "res://assets/audio/s5/hedge.wav",
+      "use": "草篱施放",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_tide",
+      "target": "res://assets/audio/s5/tide.wav",
+      "use": "潮线起效",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_paper_seal",
+      "target": "res://assets/audio/s5/paper_seal.wav",
+      "use": "结界触发",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_cook_done",
+      "target": "res://assets/audio/s5/cook_done.wav",
+      "use": "料理事务完成",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_pet_eat",
+      "target": "res://assets/audio/s5/pet_eat.wav",
+      "use": "有效投喂反馈",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_pet_play",
+      "target": "res://assets/audio/s5/pet_play.wav",
+      "use": "接住玩具",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_pet_sleep",
+      "target": "res://assets/audio/s5/pet_sleep.wav",
+      "use": "睡觉切换",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_new_friend",
+      "target": "res://assets/audio/s5/new_friend.wav",
+      "use": "新伙伴解锁",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    },
+    {
+      "id": "s5_card_flip",
+      "target": "res://assets/audio/s5/card_flip.wav",
+      "use": "奖励卡片出现，不抢占连续奖励",
+      "format": "44100Hz / PCM16 / mono / <=2s",
+      "status": "required_not_created",
+      "sha256": null
+    }
+  ],
+  "excluded_concept_art": [
+    {
+      "id": "s5_design_deepseek",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "use": "角色定稿与配色参考，不直接进运行库"
+    },
+    {
+      "id": "s5_design_claude",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "use": "角色定稿与配色参考，不直接进运行库"
+    }
+  ],
+  "expected": {
+    "new_images": 212,
+    "new_png": 137,
+    "new_svg": 75,
+    "total_images": 400,
+    "total_png": 236,
+    "total_svg": 164,
+    "total_resources": 35,
+    "total_clips": 191,
+    "total_frames": 689,
+    "total_wav": 34
+  }
+}

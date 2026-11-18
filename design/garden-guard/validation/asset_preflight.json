@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "stages": {
+    "source_catalog": {
+      "status": "checked",
+      "images": 148,
+      "adopted": 46
+    },
+    "document": {
+      "status": "checked",
+      "rows": 148
+    },
+    "game": {
+      "status": "not_checked",
+      "reason": "game/project.godot does not exist"
+    }
+  },
+  "errors": [],
+  "limits": [
+    "Static literal references only; dynamically constructed paths require code review.",
+    "No visual, input, font/audio licensing, gameplay or export acceptance checks."
+  ]
+}

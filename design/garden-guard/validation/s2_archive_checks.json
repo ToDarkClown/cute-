@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "stage": "S2",
+  "version": "1.0.0",
+  "zip": "garden_guard_full_windows.zip",
+  "zip_sha256": "8ad08ad9b7ca7181109890b46bbd4b040c57cd7615be04062fb8088e58f230b6",
+  "bytes": 56027226,
+  "crc_valid": true,
+  "extracted_binary_hashes_valid": true,
+  "source_independent": true,
+  "runs": [
+    {
+      "case": "fresh",
+      "ok": true,
+      "schema_version": 2,
+      "save_sequence": 2,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ]
+    },
+    {
+      "case": "s1_migration",
+      "ok": true,
+      "schema_version": 2,
+      "save_sequence": 226,
+      "environment_notes": [
+        "System certificate store unavailable; offline resource checks do not test TLS."
+      ],
+      "original_s1_preserved": true,
+      "battle_tick_preserved": 235,
+      "supply_preserved": true
+    }
+  ],
+  "scope": "this Windows computer only; no user S2 approval inferred"
+}

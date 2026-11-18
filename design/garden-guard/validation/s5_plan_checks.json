@@ -1,0 +1,147 @@
+{
+  "version": "S5-PLAN-1.0",
+  "date": "2026-11-16",
+  "passed": 34,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "documents-only state and immutable input hash",
+      "passed": true
+    },
+    {
+      "check": "actual input is implemented S4",
+      "passed": true
+    },
+    {
+      "check": "three modes, one clock and no offline catch-up",
+      "passed": true
+    },
+    {
+      "check": "speed cycle unchanged",
+      "passed": true
+    },
+    {
+      "check": "eight companions and two complete new NPCs",
+      "passed": true
+    },
+    {
+      "check": "ten forms and twenty-two ordinary upgrades",
+      "passed": true
+    },
+    {
+      "check": "rarity data closes over all ordinary upgrades",
+      "passed": true
+    },
+    {
+      "check": "five tools and two equipped slots",
+      "passed": true
+    },
+    {
+      "check": "twelve road recipes and two gates each",
+      "passed": true
+    },
+    {
+      "check": "96 lane geometries continuous, bounded, acyclic and have melee coverage",
+      "passed": true
+    },
+    {
+      "check": "12 missions / 57 preserved S4 waves",
+      "passed": true
+    },
+    {
+      "check": "82 baseline mission/recipe/gate combinations",
+      "passed": true
+    },
+    {
+      "check": "four rarity counts match the 22 ordinary upgrades",
+      "passed": true
+    },
+    {
+      "check": "road sprites and actor heads have board margins",
+      "passed": true
+    },
+    {
+      "check": "terrain introductions are explicit per mission",
+      "passed": true
+    },
+    {
+      "check": "every recipe has two visible wetland cells",
+      "passed": true
+    },
+    {
+      "check": "exact queues and route-pool references",
+      "passed": true
+    },
+    {
+      "check": "four explicit objective types and C03 four-unit cap",
+      "passed": true
+    },
+    {
+      "check": "four recipes and capped material quantities",
+      "passed": true
+    },
+    {
+      "check": "24 wishes and eight actors",
+      "passed": true
+    },
+    {
+      "check": "14 life clips /52 frames per companion",
+      "passed": true
+    },
+    {
+      "check": "32 tasting records, 2 games and 6 meal cap",
+      "passed": true
+    },
+    {
+      "check": "212 new images:137 PNG and75 SVG",
+      "passed": true
+    },
+    {
+      "check": "new aliases and paths unique, isolated from inherited files",
+      "passed": true
+    },
+    {
+      "check": "new art and sounds not represented as already produced",
+      "passed": true
+    },
+    {
+      "check": "112 complete life clip files",
+      "passed": true
+    },
+    {
+      "check": "every animation binds a declared source, exact grid, FPS and loop",
+      "passed": true
+    },
+    {
+      "check": "all wish rewards and tool icons have sources",
+      "passed": true
+    },
+    {
+      "check": "complete output totals",
+      "passed": true
+    },
+    {
+      "check": "inherited image bytes still match",
+      "passed": true
+    },
+    {
+      "check": "S4 runtime, policies, documents and packages unchanged",
+      "passed": true
+    },
+    {
+      "check": "every new and inherited image target appears in manual",
+      "passed": true
+    },
+    {
+      "check": "every new resource and sound target appears in manual",
+      "passed": true
+    },
+    {
+      "check": "full scope, migration and no prototype gate documented",
+      "passed": true
+    }
+  ],
+  "geometry_lane_cases": 96,
+  "s4_protected_files_unchanged": true,
+  "scope": "Proposed document/data consistency and inherited bytes only; not S5 art, gameplay, balance, native windows, migration runtime or release acceptance."
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "version": "1.3.2",
+  "zip_sha256": "074307ff74260e823ca5cd0b7dfe05fe397ddc643d67335a97f0a8411d542b3a",
+  "method": "Computer Use SendInput against the exported EXE/PCK, using an isolated save copy",
+  "native_fast_drag": {
+    "before": [
+      806,
+      571
+    ],
+    "after": [
+      831,
+      591
+    ],
+    "delta": [
+      25,
+      20
+    ]
+  },
+  "native_right_click_menu": {
+    "visible": true,
+    "position": [
+      771,
+      463
+    ],
+    "size": [
+      280,
+      320
+    ]
+  },
+  "original_player_save_written": false,
+  "manual_play_performed": false
+}

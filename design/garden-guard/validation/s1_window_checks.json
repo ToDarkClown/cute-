@@ -1,0 +1,134 @@
+{
+  "stage": "S1",
+  "version": "S1.0.1",
+  "date": "2026-11-09",
+  "operator": "Codex developer via real Windows input; not user acceptance",
+  "engine": "Godot 4.7.2 Standard / Compatibility",
+  "checks": [
+    {
+      "id": "mouse_placement",
+      "method": "real pointer",
+      "result": "pass",
+      "evidence": "Harvest food 4->9; bigmouth placement 9->6; invalid drop stays 6; two guards and healer visibly placed."
+    },
+    {
+      "id": "reward",
+      "method": "real pointer",
+      "result": "pass",
+      "evidence": "First wave completed and bite chosen once; F12 main_reward screenshot."
+    },
+    {
+      "id": "transparent_window",
+      "method": "real independent native window",
+      "result": "pass",
+      "evidence": "480x300 transparent borderless island above another app; 720x450 setting observed."
+    },
+    {
+      "id": "click_through",
+      "method": "real pointer and keyboard in local input probe",
+      "result": "pass",
+      "evidence": "Transparent corner permitted focus in underlying probe LineEdit; text 'focus stays here' entered."
+    },
+    {
+      "id": "desktop_drag",
+      "method": "real pointer",
+      "result": "pass",
+      "before_origin": [
+        2940,
+        1062
+      ],
+      "after_origin": [
+        2985,
+        1073
+      ]
+    },
+    {
+      "id": "camp_feed_rest",
+      "method": "real pointer and persisted state",
+      "result": "pass",
+      "evidence": "Feed care cooldown ~20, food 6 and supply 0 unchanged; rest saved sleep=true."
+    },
+    {
+      "id": "camp_online",
+      "method": "real online observation plus production model",
+      "result": "pass",
+      "evidence": "180-second cycle, once-only 15-second watering; source test session recorded harvest cycle; model covers full bag and idempotency."
+    },
+    {
+      "id": "automatic_guard",
+      "method": "visible event and saved state",
+      "result": "pass",
+      "evidence": "Raid id 3 observed at elapsed ~6.67 seconds, visitor retreating; supply stayed 0 and battle frozen."
+    },
+    {
+      "id": "explicit_minimize",
+      "method": "real pointer",
+      "result": "pass",
+      "frozen_online_seconds": 331.1843212223385,
+      "limits": "Computer-use tool excludes minimized windows; taskbar click restore not manually claimed. Native Window restoration covered by controller test."
+    },
+    {
+      "id": "battle_return",
+      "method": "real pointer and full snapshot comparison",
+      "result": "pass",
+      "tick": 235,
+      "numeric_tolerance": 1e-10,
+      "max_observed_json_position_difference": 3e-14,
+      "screenshot": "screenshots/05_return_main.png"
+    },
+    {
+      "id": "crash_recovery",
+      "method": "Terminate verified task-owned PID then restart",
+      "result": "pass",
+      "evidence": "Restored complete battle and supply; initial online delta zero; separate test user directory."
+    },
+    {
+      "id": "normal_exit",
+      "method": "real pointer",
+      "result": "pass",
+      "evidence": "Close saved sequence 228, desktop mode and battle tick 235; no script/resource errors in exit log."
+    },
+    {
+      "id": "standalone",
+      "method": "EXE plus PCK in independent directory",
+      "result": "pass",
+      "evidence": "Final ZIP CRC and binary hashes verified; unpacked EXE started independently, wrote schema-1 save sequence 2, and saved/exited via smoke-test. See s1_release_checks.json."
+    },
+    {
+      "id": "layout",
+      "method": "rendered runtime images and visual inspection",
+      "result": "pass",
+      "window_sizes": [
+        [
+          1280,
+          720
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          480,
+          300
+        ],
+        [
+          720,
+          450
+        ]
+      ],
+      "limits": "1024x768 uses letterboxing; captured content texture is 1024x576."
+    }
+  ],
+  "not_claimed": [
+    "user experience approval",
+    "second computer verification",
+    "physical system suspend/resume",
+    "multi-monitor unplug",
+    "human audio quality judgment"
+  ],
+  "scope_stop": "S1 only; S2 requires explicit user approval"
+}

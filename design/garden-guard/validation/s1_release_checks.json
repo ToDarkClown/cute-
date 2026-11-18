@@ -1,0 +1,21 @@
+{
+  "stage": "S1",
+  "version": "S1.0.1",
+  "zip_crc": "pass",
+  "binary_hashes_match_version_json": true,
+  "independent_exe_smoke": "pass",
+  "independent_user_save_sequence": 2,
+  "five_required_screenshot_classes": true,
+  "runtime_errors": [],
+  "environment_notes": [
+    "System certificate store unavailable; offline resource checks do not test TLS."
+  ],
+  "files": {
+    "GardenGuard.exe": "d34d36f3be1a6c49c56525ae86469b92e4f417ddf0b43cf00dd80c385c4b0562",
+    "GardenGuard.pck": "e4822c34d1ff50cd74482f6f6c92fc7dbbfb42d636791eab533fdc97c6d73ac2"
+  },
+  "limits": [
+    "This is the same computer, not a second-computer test.",
+    "No user experience approval implied."
+  ]
+}

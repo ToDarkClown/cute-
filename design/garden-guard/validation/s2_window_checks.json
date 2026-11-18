@@ -1,0 +1,19 @@
+{
+  "stage":"S2",
+  "version":"1.0.0",
+  "date":"2026-11-09",
+  "operator":"Codex developer using real Windows input; not user S2 acceptance",
+  "initial_test_progress":"production model legally cleared all nine levels; separate APPDATA and --test-user",
+  "checks":[
+    {"id":"level_replay","method":"real mouse","result":"pass","evidence":"Opened nine-level selector, selected L04, confirmed no supply; M02 appeared with six pads, four cards, three plots."},
+    {"id":"crop_selection","method":"real mouse and state","result":"pass","evidence":"Main picker showed all three crops; selected edamame with 0/3 progress. Camp picker selected leafy, 120s duration; watering once saved watered=true."},
+    {"id":"new_guardian_placement","method":"real mouse drag","result":"pass","evidence":"Harvest 4->9 food; longneck to pad5 costs4 (9->5), fog to pad4 costs3 (5->2); actual wave starts."},
+    {"id":"desktop_customization","method":"real mouse and visible native window","result":"pass","evidence":"Actual transparent 480x300 overlay; selected longneck duty and camp_decor_08 trophy, both visible and persisted."},
+    {"id":"battle_return","method":"real input and full saved dictionary comparison","result":"pass","tick":184,"battle_exact_equal":true,"evidence_files":["tmp/checks/full_manual_desktop_before.json","tmp/checks/full_manual_return.json"],"screenshot":"screenshots/main_battle_498277.png"},
+    {"id":"save_exit_restart","method":"real pointer exit then independent source runtime restart","result":"pass","evidence":"Loaded schema2, main mode paused at184, leafy, longneck, camp_decor_08 retained; exited normally again."},
+    {"id":"long_text","method":"actual restarted window and rendered ending","result":"pass","evidence":"Mission body and ending prose wrap inside modal; fixed Label minimum width before insertion into scene tree."},
+    {"id":"layouts","method":"rendered runtime images inspected separately from real input","result":"pass","sizes":[[1280,720],[1920,1080],[1024,768],[480,300]],"limits":"1024x768 window letterboxes content; preview captures are explicitly fixed QA states."}
+  ],
+  "inherited_s1_evidence":"s1_window_checks.json: click-through probe, native drag, pet/feed/rest, auto-guard, minimize, crash recovery; unchanged mechanisms rerun in S2 controller tests",
+  "not_claimed":["user S2 acceptance","second computer","physical system sleep","monitor unplug","human audio listening judgment","manual taskbar restore"]
+}
