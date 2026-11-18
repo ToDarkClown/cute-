@@ -1,0 +1,229 @@
+[
+  {
+    "path": "res://assets/audio/battle_loop.wav",
+    "sha256": "9a6dbaf8734fa891c428a39ef49991ca1468c5efbff94cc5197c118f64e8598d",
+    "source": "tools/build_s1_assets.py; 32s pentatonic bells, bass, soft sine percussion; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/care.wav",
+    "sha256": "e38f8a0f881619064bc4bed254cec8d10f3cdac2109177b0a45b6efefb663e7f",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/click.wav",
+    "sha256": "5e6ff98a1e28e9ef679581c25c90cfe8fd1234ce209399de36d1ebb25f1d74ab",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/garden_loop.wav",
+    "sha256": "e3077aa5214287bc9ed3bc119db59a02da3fafe7df2fb03bef27ee5530644298",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/guard.wav",
+    "sha256": "4a330c8fa164807727eb21c80b8e758f8b5d94b8623c86c971c4a67e255963da",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/harvest.wav",
+    "sha256": "724bc927275a5aae7a1ab6e42c6fe0d27d5218618857acf392c8c6daf144c7d9",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/night.wav",
+    "sha256": "487c3c66f757a0da7073fb6346631217aafe2e91b1d6b84728e4dd7bbedea5a3",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/order.wav",
+    "sha256": "06881f04e828ff60e2b83d9746e8209c40a29b3efc20342dbd5fbc026a3c23ba",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/raid.wav",
+    "sha256": "5d8ef66a480d210eee26b539e70199af174276fedd84ea7b5c5d1557c1b360b3",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/sow.wav",
+    "sha256": "66019822ec4ece33a2fa2673a480183d4e88ba362db18db58dbcb2933141bcc5",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "path": "res://assets/audio/water.wav",
+    "sha256": "2b06fda0d2933f9ce15ac243a3684a84bb344bd27e27f13afc7f9d640793da87",
+    "source": "research/shared-assets/audio",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "spore_pop",
+    "path": "res://assets/audio/s3/spore_pop.wav",
+    "sha256": "23bcbcb5693a33304a50fc6de0091b6d1928097c7f286d39cbde71776134dcc7",
+    "source": "tools/build_s3_art.py: deterministic sine/noise synthesis; 22050Hz mono PCM16; seed3110; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "bell_chime",
+    "path": "res://assets/audio/s3/bell_chime.wav",
+    "sha256": "09aaa36fbffe1fc472033ba1034213c30878b33e87d6c42b02409b26ccc0d791",
+    "source": "tools/build_s3_art.py: deterministic sine/noise synthesis; 22050Hz mono PCM16; seed3110; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "root_rustle",
+    "path": "res://assets/audio/s3/root_rustle.wav",
+    "sha256": "73784edec263172e0c1192b72b23ac0fa76fdea99385571695be93adbfee141c",
+    "source": "tools/build_s3_art.py: deterministic sine/noise synthesis; 22050Hz mono PCM16; seed3110; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "pod_snap",
+    "path": "res://assets/audio/s3/pod_snap.wav",
+    "sha256": "4b2f4f811614a918449a7286fda7b7a2a8c175009a80b3a2f08e0009fbfb887b",
+    "source": "tools/build_s3_art.py: deterministic sine/noise synthesis; 22050Hz mono PCM16; seed3110; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "split_soft",
+    "path": "res://assets/audio/s4/split_soft.wav",
+    "sha256": "9d7386b804c9c5bb3bd4cc48ef06d70960af8041b1ec0334615f87d039086183",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "heal_blossom",
+    "path": "res://assets/audio/s4/heal_blossom.wav",
+    "sha256": "33b16fe88d8f433917985a4136a99b46cd548a36985ef92b2f1e83eadc3aa933",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "dig_soft",
+    "path": "res://assets/audio/s4/dig_soft.wav",
+    "sha256": "dbf5226e639ca57ad1b29a0c3ab2f3195b338486b139ca3a7a0227232cf4174f",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "focus_whistle",
+    "path": "res://assets/audio/s4/focus_whistle.wav",
+    "sha256": "751d0e25e541d00f137953aeb236f20fca249ae9ae88444c2545a4e1c431728a",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "aid_pop",
+    "path": "res://assets/audio/s4/aid_pop.wav",
+    "sha256": "0345a7ab093daf64307d8ab3d82ecdbcfa7f8069a57761e6dbfc37f0d6069897",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "wish_complete",
+    "path": "res://assets/audio/s4/wish_complete.wav",
+    "sha256": "fa94510f8b31942fc1fe5b472efacb13d9a0cf0cc356ef82106714ae88a2af00",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "visitor_note",
+    "path": "res://assets/audio/s4/visitor_note.wav",
+    "sha256": "0316d5865fb620d807b9e4e6a76ceffba153e2fb5bac5067861ad9a069c705bf",
+    "source": "tools/build_s4_art.py: deterministic synthesis, seed4112+, mono22050Hz PCM16; no external samples",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "s5_route_gate",
+    "path": "res://assets/audio/s5/route_gate.wav",
+    "sha256": "ea50ef3944e450b9576854613d39dd151689da313de29fdea3df2fc65e4ca68c",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_bean_burst",
+    "path": "res://assets/audio/s5/bean_burst.wav",
+    "sha256": "d63f7f7bacc1fc887fb506ca76e6d1124b4677eaaa668b30b44ab7351f8f7de0",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_decoy",
+    "path": "res://assets/audio/s5/decoy.wav",
+    "sha256": "edcfdd1c3f65fd22d16a943b107edd2f6b124c1855d18247003e04afb8cc4735",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_hedge",
+    "path": "res://assets/audio/s5/hedge.wav",
+    "sha256": "90b3837549e4f2ede09aa60af2b13de37b9c6793d8bf9c41ab34cc11222fd81e",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_tide",
+    "path": "res://assets/audio/s5/tide.wav",
+    "sha256": "2d979c699047575d1bc747934513671b75a830ec9a1dfd9d91b064af6c59488d",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_paper_seal",
+    "path": "res://assets/audio/s5/paper_seal.wav",
+    "sha256": "ef709e17030b6184a7f38f8ef3080283ca4a94d3501f9fc560bf75d770c5093f",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_cook_done",
+    "path": "res://assets/audio/s5/cook_done.wav",
+    "sha256": "e38a6899233a57b7e322ae9754109aa6ce1caa5a0715670f836033169ced2eba",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_pet_eat",
+    "path": "res://assets/audio/s5/pet_eat.wav",
+    "sha256": "1b49776a090decfc5beabe16d19a48df2e096da205cca816e675251605a1bd3f",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_pet_play",
+    "path": "res://assets/audio/s5/pet_play.wav",
+    "sha256": "5bea9fd24e269e3a0203094082816e3fe9361cdca6dc7116045d6b61624c224d",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_pet_sleep",
+    "path": "res://assets/audio/s5/pet_sleep.wav",
+    "sha256": "d935aa131e431e11d552ca51c48f091690c5a7f0244f5cc6e7af5f52df3bfe81",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_new_friend",
+    "path": "res://assets/audio/s5/new_friend.wav",
+    "sha256": "d55a74dbcc6675cf9ff944e552629d95a48ee2a43b76ca244956df2fe0a48591",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  },
+  {
+    "id": "s5_card_flip",
+    "path": "res://assets/audio/s5/card_flip.wav",
+    "sha256": "004c6b34e9a506b0be307dc02a9025073e7f51f459e3c00fdfb1e0babd6578c7",
+    "source": "original synthesis tools/build_s5_art.py",
+    "license": "Project original synthesized audio"
+  }
+]

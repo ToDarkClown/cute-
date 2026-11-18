@@ -1,0 +1,240 @@
+[
+  {
+    "id": "scene_garden_01",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/scene_garden_01.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "完整暖色菜园场景；土面、篱笆、草丛、远景；不能画入可点按钮或固定文字",
+    "status": "complete",
+    "sha256": "f7f0f6fe3af50856d31346e0d522d57d47d403d0bfdd22e65c779602222473bf",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "road_overlay_01",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/road_overlay_01.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M01两条真实路径的透明道路图层，与数据折线完全对齐",
+    "status": "complete",
+    "sha256": "68c0c9b988d5fbb7ec05c48952c02748ed23d8bb5cfabc28edc6c36fc2406c2a",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "granary",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/granary.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "圆润萝卜仓，终点与受守护目标，能辨认入口",
+    "status": "complete",
+    "sha256": "c4e9a1e851c0690387b396074a158d4ba226be4efd9773cfb73efbfff8b3f9ea",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "guard_pad",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/guard_pad.svg",
+    "format": "SVG",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "可落位的守护草垫；以不同程序描边表达有效和无效",
+    "status": "complete",
+    "sha256": "6454be3674fb3d83370450d4e5d46bd3bebd7f5cdc8cf2e415defaa035764a0d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "desktop_island",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/desktop_island.svg",
+    "format": "SVG",
+    "canvas": [
+      480,
+      240
+    ],
+    "brief": "透明边缘小营地，放得下兔子、一田和一个守护位",
+    "status": "complete",
+    "sha256": "f52f5171fde61c446e05bce016d57c4f76ed493f7abde3477cdabc79deaf8f16",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "food_bowl",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/food_bowl.svg",
+    "format": "SVG",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "有辨识度的食物碗，不是英文骰袋或金币框",
+    "status": "complete",
+    "sha256": "47829ff665829a4a01548702386b0c6891b34e49883b938aa37dd97ccf6bb462",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "rest_mat",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/rest_mat.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      64
+    ],
+    "brief": "兔子睡垫，静态不暗示额外数值",
+    "status": "complete",
+    "sha256": "a85b21f65f2db25bb59eb0263f4b781cd743a4172b884bc815d32527461384c8",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "hand_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/hand_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "摸摸操作手形",
+    "status": "complete",
+    "sha256": "63a114b16d6487dd25d6c99d7a69415a3ab7053189533f86c227222392971ac5",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "heart_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/heart_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "陪伴与开心反应",
+    "status": "complete",
+    "sha256": "43e95e710df40f88eb0b9fd04a9804999efd50b61114660fe7d61f40ea0fe4cf",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "shield_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/shield_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "萝卜仓保护与一次桌边护盾",
+    "status": "complete",
+    "sha256": "fe3e0ad172715860fe6ca3df194a09bf6e0ec5cb0a0dde0ef458fbc37f835e3d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "attack_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/attack_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "伤害与攻击角色标识",
+    "status": "complete",
+    "sha256": "fdac310070b3074bd583559bd8c6bac55d7a4463afdce031f800a2e1e09bf15d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "heal_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/heal_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "治疗角色与回复标识，不替代文字数量",
+    "status": "complete",
+    "sha256": "9a765c1ec0313a8ad6b09a9a3d27dabfebb5b445108d8d7eb109ec4052c3ac64",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "supply_satchel",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/supply_satchel.svg",
+    "format": "SVG",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "营地补给小袋，与骰袋和货币明确区分",
+    "status": "complete",
+    "sha256": "df847aa75e64372a8e94c63aa5313d13bfc480866ee25396280326f5cead922e",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "retreat_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/retreat_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "退出当前出征的入口，须确认",
+    "status": "complete",
+    "sha256": "e00850fd78e475a3660e8f718eafd4542bbafebbd9b0623db1955bd364d9aaa3",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  }
+]

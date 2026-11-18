@@ -1,0 +1,3812 @@
+{
+  "summary": {
+    "image_files": 148,
+    "extensions": {
+      ".png": 146,
+      ".gif": 2
+    },
+    "decoded_image_frames": 222,
+    "animated_image_files": 11,
+    "unique_file_hashes": 146,
+    "category_counts": {
+      "01 Characters and props": 10,
+      "02 Background layers": 11,
+      "03 Farming": 6,
+      "04 Dice": 8,
+      "05 UI": 34,
+      "06 Creature sprite sheets": 43,
+      "07 Animated previews": 11,
+      "08 Legacy bunny animations": 15,
+      "09 Tree growth": 10
+    },
+    "exact_file_duplicates": [
+      [
+        "Bunny Animation/Bunny_Hurt.png",
+        "Bunny Animation/Hurt/BunnyAnim_Hurt.png"
+      ],
+      [
+        "Bunny Animation/Bunny_Sleep.png",
+        "Bunny Animation/Idle/Bunny_Idle.png"
+      ]
+    ],
+    "audio_files": 0,
+    "font_files": 0,
+    "engine_project_files": 0
+  },
+  "files": [
+    {
+      "path": "Bg/Bunny_Bg (1).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          123,
+          226,
+          725,
+          600
+        ]
+      ],
+      "bytes": 23352,
+      "sha256": "9c8afd71f6cd68084c5c2e65e2c7d2450e97eb4269c898a1657ec4f6813cbf3f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (2).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          355,
+          334,
+          799,
+          538
+        ]
+      ],
+      "bytes": 21972,
+      "sha256": "7f1651688b02387bbaa030ac984d81ffb4313e2464609184d18f5bec65c09c6a",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (3).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          242,
+          306,
+          494
+        ]
+      ],
+      "bytes": 25308,
+      "sha256": "f0ced7c25938acbee44aadf080ee3410f10fd2b4d405d4d7237ff4cc62036ad7",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (4).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          305,
+          631,
+          600
+        ]
+      ],
+      "bytes": 33435,
+      "sha256": "5f6a6b219ddadf3f2a7dce085f4f4dd8e64c80d9980828eda4d75d33621d405a",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (5).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          299,
+          307,
+          800,
+          600
+        ]
+      ],
+      "bytes": 27545,
+      "sha256": "05e58386a7104e94e6fd9b07787be0234bdaf248ede4456e33097df8b8c933ad",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (6).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          472,
+          134
+        ]
+      ],
+      "bytes": 18630,
+      "sha256": "3ee71d0ba3057cc106386396d9d8a1f20f175520076e92e00d2738aeea9f4fbf",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (7).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          532,
+          12,
+          800,
+          153
+        ]
+      ],
+      "bytes": 18915,
+      "sha256": "5ac029809caa9eb6016c90e1e919575c597cac1b9290016c799c939f10232984",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (8).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          344,
+          0,
+          800,
+          135
+        ]
+      ],
+      "bytes": 22083,
+      "sha256": "adc935331dceffa53272a962cbcefe7b7a821e6f2b2005b8110991573fe64d11",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (9).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          423,
+          163
+        ]
+      ],
+      "bytes": 19951,
+      "sha256": "cf9850a929914ecd13771fa51036a000efacba7bf84ceac949c45b2191f34d10",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/Bunny_Bg (10).png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          8,
+          453,
+          790,
+          600
+        ]
+      ],
+      "bytes": 43841,
+      "sha256": "a8e8b091186b71846524b18c27791d349c2175bd428673cf29e91262f84984fd",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bg/sprite_2.png",
+      "category": "02 Background layers",
+      "width": 800,
+      "height": 600,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          800,
+          600
+        ]
+      ],
+      "bytes": 369591,
+      "sha256": "1b87ebcbf208ec457cf2228858381c60df161a3e80d5224ac6e1997af1c4ffe3",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Bunny_Hurt.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          25,
+          8,
+          91,
+          57
+        ]
+      ],
+      "bytes": 5598,
+      "sha256": "bcaecea0d37e6e13a78c6022482472ab9d2e630cac809db21bae3254fad6b47f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Bunny_Idle.png",
+      "category": "08 Legacy bunny animations",
+      "width": 512,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          7,
+          478,
+          58
+        ]
+      ],
+      "bytes": 3959,
+      "sha256": "76844a6124f2fc5e587bfaee1cdc850974c3d59c24705b32a3ad22268ac97daa",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Bunny_Sleep.png",
+      "category": "08 Legacy bunny animations",
+      "width": 768,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          10,
+          743,
+          58
+        ]
+      ],
+      "bytes": 6503,
+      "sha256": "62130bf255dbf3a33e40cca41ed16684363e4a2db2753855e573bb80d328c661",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Hurt/BunnyAnim_Hurt.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          25,
+          8,
+          91,
+          57
+        ]
+      ],
+      "bytes": 5598,
+      "sha256": "bcaecea0d37e6e13a78c6022482472ab9d2e630cac809db21bae3254fad6b47f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Idle/Bunny_Idle.png",
+      "category": "08 Legacy bunny animations",
+      "width": 768,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          10,
+          743,
+          58
+        ]
+      ],
+      "bytes": 6503,
+      "sha256": "62130bf255dbf3a33e40cca41ed16684363e4a2db2753855e573bb80d328c661",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Idle/BunnyAnim_Idle-1.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          10,
+          94,
+          58
+        ]
+      ],
+      "bytes": 5568,
+      "sha256": "e4ebed9cadbab57dc79d04c3a88ccbc8b7a5b50c28f53fbdce46f42ea306565c",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Idle/BunnyAnim_Idle-2.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          7,
+          94,
+          58
+        ]
+      ],
+      "bytes": 5555,
+      "sha256": "032d1e4a9c8f976f2ee2d589c1177b860615c903e8a9f238a89cbcd7235faa67",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Idle/BunnyAnim_Idle-3.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          8,
+          94,
+          58
+        ]
+      ],
+      "bytes": 5630,
+      "sha256": "416f50b41d0d0f7e95b5852a0546d8722d57873b2af71491f8341aa57a9cd668",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Idle/BunnyAnim_Idle-4.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          7,
+          94,
+          58
+        ]
+      ],
+      "bytes": 5527,
+      "sha256": "ed292b5b3049a8c2aa9ff9c99402649a6efa532981580b2e964bcf4a5205e717",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-1.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          10,
+          94,
+          58
+        ]
+      ],
+      "bytes": 5575,
+      "sha256": "08c73540892a9eb4a13704174ced3f82ee7df047977fa7fb2f13992908d804e9",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-2.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          12,
+          94,
+          57
+        ]
+      ],
+      "bytes": 5260,
+      "sha256": "502596143e6ee5826b9bf32e4d4672a4cb9492cbc0203c62ac8ac7cf2fea9ddc",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-3.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          27,
+          15,
+          100,
+          57
+        ]
+      ],
+      "bytes": 5220,
+      "sha256": "cbc271b6fe28e91539ab87f03fd00601e43d056bb8ea262a05f8476a687b7975",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-4.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          13,
+          103,
+          58
+        ]
+      ],
+      "bytes": 5155,
+      "sha256": "d775a6e6756000a53d906a219577ffc662c426e55039a933f88b142e9771adb7",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-5.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          27,
+          15,
+          100,
+          57
+        ]
+      ],
+      "bytes": 5220,
+      "sha256": "fbc3bfaece37d454accb57e441cf802c5a313dc870d4924591d89d0d8fa5ae97",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Bunny Animation/Sleep/BunnyAnim_Sleep-6.png",
+      "category": "08 Legacy bunny animations",
+      "width": 128,
+      "height": 64,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          13,
+          103,
+          58
+        ]
+      ],
+      "bytes": 5155,
+      "sha256": "6bae71400455fbe60137d3a74bc5021757af26cfbcbf038065cbf0f24d8f6ab3",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "BunnySprite.png",
+      "category": "01 Characters and props",
+      "width": 66,
+      "height": 48,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          66,
+          48
+        ]
+      ],
+      "bytes": 4222,
+      "sha256": "ea7779739fda13b173c848374105a1ed6d08f54fa641ba05082bbc9489252fd7",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "BunnySprite_Shock.png",
+      "category": "01 Characters and props",
+      "width": 70,
+      "height": 86,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          70,
+          86
+        ]
+      ],
+      "bytes": 7330,
+      "sha256": "9ff1377f8a16a7ac1bb2d6fc5abbc0f8a48ffeb3498af78a35e0e78150b251a6",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "BunnySprite_Young.png",
+      "category": "01 Characters and props",
+      "width": 56,
+      "height": 45,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          56,
+          45
+        ]
+      ],
+      "bytes": 3813,
+      "sha256": "ed5bafade42de43017ee76e420663204091b8779c34c332fb0a341fbe23477aa",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/Atk_8fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 5,
+      "duration_ms": [
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          33,
+          66,
+          119,
+          126
+        ],
+        [
+          46,
+          31,
+          127,
+          121
+        ],
+        [
+          15,
+          42,
+          99,
+          114
+        ],
+        [
+          29,
+          54,
+          105,
+          121
+        ]
+      ],
+      "bytes": 40025,
+      "sha256": "be1a0fdabfdbc41b87f40cb592a38d9399151521c5bfec2dab04bedb674153c6",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/CurlUp_8fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 24,
+      "duration_ms": [
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          18,
+          65,
+          124,
+          126
+        ],
+        [
+          29,
+          51,
+          111,
+          122
+        ],
+        [
+          46,
+          31,
+          127,
+          121
+        ],
+        [
+          37,
+          47,
+          118,
+          119
+        ],
+        [
+          22,
+          64,
+          110,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          28,
+          59,
+          109,
+          125
+        ],
+        [
+          22,
+          64,
+          110,
+          125
+        ],
+        [
+          37,
+          47,
+          118,
+          119
+        ],
+        [
+          46,
+          31,
+          127,
+          121
+        ],
+        [
+          29,
+          51,
+          111,
+          122
+        ],
+        [
+          18,
+          65,
+          124,
+          126
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ]
+      ],
+      "bytes": 172381,
+      "sha256": "570ac10159f83242f2012a5ea19c977ae0cad6b0005bb501cba1461af185277e",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/Dead_8fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 16,
+      "duration_ms": [
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          17,
+          69,
+          117,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          17,
+          69,
+          117,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ]
+      ],
+      "bytes": 119166,
+      "sha256": "1ce699e093f69cfa86cedaf62003aa87465e31bba7dcd674b0fccc0ae41bb05a",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/Hurt.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 6,
+      "duration_ms": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "alpha_bounds": [
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ]
+      ],
+      "bytes": 49100,
+      "sha256": "ef450e8a5c7d5981ae4efb3396c7d0b95b005c24951c2d9aea35977fc792814c",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/HurtThenDead_8fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 13,
+      "duration_ms": [
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0,
+        125.0
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          30,
+          60,
+          123,
+          126
+        ],
+        [
+          17,
+          69,
+          117,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ],
+        [
+          14,
+          77,
+          126,
+          124
+        ]
+      ],
+      "bytes": 90168,
+      "sha256": "76dbdfa209e36c6d7518dd919541691cbcc18489d3270eb85343d426cd349e11",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/Idle_4fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 3,
+      "duration_ms": [
+        250.0,
+        250.0,
+        250.0
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          122,
+          124
+        ],
+        [
+          20,
+          64,
+          122,
+          124
+        ],
+        [
+          21,
+          64,
+          122,
+          124
+        ]
+      ],
+      "bytes": 24804,
+      "sha256": "770fd120e1bc9c7043d9a58e0dba10a9e030a0d6ee8dc125627d842273420917",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Anim Previews/Walk_8fps.png",
+      "category": "07 Animated previews",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 2,
+      "duration_ms": [
+        125.0,
+        125.0
+      ],
+      "alpha_bounds": [
+        [
+          21,
+          62,
+          122,
+          125
+        ],
+        [
+          24,
+          60,
+          119,
+          126
+        ]
+      ],
+      "bytes": 17042,
+      "sha256": "942553223c84c5b1c2412eeb75f470f8c507d47fce6f753b8e5f6fbd4f25c162",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 640,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          31,
+          617,
+          126
+        ]
+      ],
+      "bytes": 41058,
+      "sha256": "4fb21223adc84ae7973249f26cfc2bc0c20b18bdfe25c89aaaa576a25e3b510a",
+      "format": "PNG",
+      "strip_frames_if_128px": 5
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          17,
+          69,
+          254,
+          124
+        ]
+      ],
+      "bytes": 15044,
+      "sha256": "75596ed361450cdab1ec2203a7476e8b3b559c7c20e0c2d378ecd5f96e6375b9",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_hurt2.png",
+      "category": "06 Creature sprite sheets",
+      "width": 512,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          30,
+          60,
+          511,
+          126
+        ]
+      ],
+      "bytes": 13048,
+      "sha256": "de304034714b3f2fbb80f77e0df2ab64bb19bc0fd2a8ad584a53cd538e9ff39d",
+      "format": "PNG",
+      "strip_frames_if_128px": 4
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          30,
+          60,
+          123,
+          126
+        ]
+      ],
+      "bytes": 9249,
+      "sha256": "d24586f420cad303223ba6796334c890b230551d73d74e76be6908d2e82c8009",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 384,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          63,
+          378,
+          124
+        ]
+      ],
+      "bytes": 16211,
+      "sha256": "b9ee047ac6995353ae9c594d32695f0dfa113ffe73cfbf0df3cd7a4145a457a6",
+      "format": "PNG",
+      "strip_frames_if_128px": 3
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_move.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          21,
+          60,
+          247,
+          126
+        ]
+      ],
+      "bytes": 13359,
+      "sha256": "575a122f57f2b2ab9958b76338cb4dbe8e42e23acc4fb7395cec6a5e179ef389",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadillo_Special.png",
+      "category": "06 Creature sprite sheets",
+      "width": 768,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          18,
+          31,
+          749,
+          126
+        ]
+      ],
+      "bytes": 45301,
+      "sha256": "bab5aa8fe550d9ad5186562ae5476579b9283a791f84fab52bbf94ad00102856",
+      "format": "PNG",
+      "strip_frames_if_128px": 6
+    },
+    {
+      "path": "Creatures Animated/Armadillo/Armadilloed_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          59,
+          237,
+          125
+        ]
+      ],
+      "bytes": 11666,
+      "sha256": "979d7d026f09d48eb3240733f07266c76ec04fa185dbdc417b6a36e01ba9a7e3",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          24,
+          49,
+          245,
+          127
+        ]
+      ],
+      "bytes": 14808,
+      "sha256": "f759b8445d79616064e74830853eed4047e7ccea0f11215dfaa58afc6a4d275f",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          69,
+          126,
+          126
+        ]
+      ],
+      "bytes": 5861,
+      "sha256": "140dbae6a133dd775ed555004f458cd3db30aaeb91e7d290e63614b6be351b6b",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          59,
+          121,
+          126
+        ]
+      ],
+      "bytes": 6951,
+      "sha256": "cbcd3af5b891344a9bb5adc30d44a8951b7c7edd0a6c115b5bceebd308b62036",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          13,
+          49,
+          243,
+          126
+        ]
+      ],
+      "bytes": 13637,
+      "sha256": "368afd597e94d0a212b03b702c45efa92753d322dc68972927891c9f1bc9ee86",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_move.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          14,
+          48,
+          244,
+          126
+        ]
+      ],
+      "bytes": 13754,
+      "sha256": "254ac947912d9aec8381ad3d63ba82778fc6c6f70f49b8e4ee730af8251dcb1a",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Big Mouth/BigMouth_special.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          14,
+          6,
+          242,
+          128
+        ]
+      ],
+      "bytes": 24356,
+      "sha256": "06569ce354724b5328a8321bf34fd3569b49f3dcede7b45578220f9d2cf94ff8",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Bunny/Bunny_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          31,
+          63,
+          228,
+          122
+        ]
+      ],
+      "bytes": 8969,
+      "sha256": "a9791b35baf4dbf7ac798095df4793cb8a61d126a3b5c886156b291dd8678608",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Bunny/Bunny_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          29,
+          79,
+          101,
+          122
+        ]
+      ],
+      "bytes": 5837,
+      "sha256": "acf24478843074198c5b3c7712c4f84972ab5d941c17827fcd84987b51397fe9",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Bunny/Bunny_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          37,
+          69,
+          103,
+          121
+        ]
+      ],
+      "bytes": 5952,
+      "sha256": "d19d43f25f066ccf4661905b47fce22bcca68de1394f41d4b79e05a2fc2b76b8",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Bunny/Bunny_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 512,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          34,
+          71,
+          484,
+          122
+        ]
+      ],
+      "bytes": 16308,
+      "sha256": "62116d1684068992e10569f2c62eaf8491be46190df1070eaa5c5dd802b9a939",
+      "format": "PNG",
+      "strip_frames_if_128px": 4
+    },
+    {
+      "path": "Creatures Animated/Fog/Fog_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          3,
+          254,
+          122
+        ]
+      ],
+      "bytes": 19962,
+      "sha256": "c99e1137caaf9ee2d5c5bb2f095f59af1c01f96095f5ce931c296e030b6a0c2c",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Fog/Fog_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          11,
+          7,
+          256,
+          107
+        ]
+      ],
+      "bytes": 13864,
+      "sha256": "4d4de16ece1f23469fa9bf4d219e4a1b59514a0987ef82a15f6620f254839e4b",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Fog/Fog_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          8,
+          13,
+          256,
+          111
+        ]
+      ],
+      "bytes": 19670,
+      "sha256": "533b05ea6a211465a375506e36152ff295df0c636ec03b080b959ffc32825713",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Fog/Fog_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          4,
+          24,
+          250,
+          111
+        ]
+      ],
+      "bytes": 15281,
+      "sha256": "ddf503b8356e75199cb6a13e5c9ede16efcd4a81d587a05c2798e57dd87f6c19",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Fog/Fog_special.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          255,
+          128
+        ]
+      ],
+      "bytes": 24079,
+      "sha256": "d737c77575fd5c5ea70aefffbc107fe9e2f004a67720aa184139d79cce7ad655",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer particle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          51,
+          60,
+          79,
+          88
+        ]
+      ],
+      "bytes": 2684,
+      "sha256": "09292375e35c1dde71ecbbcc4f5e69c8f03f20b02a74f6f5c6703608d9546a3f",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_Atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          26,
+          26,
+          234,
+          125
+        ]
+      ],
+      "bytes": 14811,
+      "sha256": "b34f4b0ddd2dbeee06de576d69a24a17a9294490bcca53c98b8749278e1061e0",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          24,
+          48,
+          101,
+          126
+        ]
+      ],
+      "bytes": 8153,
+      "sha256": "135fbeb2641c0e5357231261e6522ea6cbad2a5338f8ed78f0329ccca737f970",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          26,
+          25,
+          106,
+          125
+        ]
+      ],
+      "bytes": 9744,
+      "sha256": "98c0a19c17591ae8f484f5eff5f69dc368ceea28e981b71af8b3c7952e8d1fd9",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_Idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          24,
+          43,
+          234,
+          125
+        ]
+      ],
+      "bytes": 12556,
+      "sha256": "8586f96ff8b51e44bd6532b5653c3d4a173db97dd147e0c849c88fc96c1f3c25",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_move.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          22,
+          44,
+          234,
+          126
+        ]
+      ],
+      "bytes": 12947,
+      "sha256": "f5e00c63e7767e01b4e8418e7660b4eb87b7a41ec3f73e7300d0ed7fd544ae50",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_PreviewGIF.gif",
+      "category": "07 Animated previews",
+      "width": 640,
+      "height": 128,
+      "decoded_frames": 6,
+      "duration_ms": [
+        250,
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      "alpha_bounds": [
+        [
+          13,
+          22,
+          604,
+          124
+        ],
+        [
+          10,
+          15,
+          617,
+          124
+        ],
+        [
+          13,
+          14,
+          619,
+          124
+        ],
+        [
+          10,
+          17,
+          611,
+          124
+        ],
+        [
+          13,
+          14,
+          619,
+          124
+        ],
+        [
+          10,
+          18,
+          607,
+          124
+        ]
+      ],
+      "bytes": 60065,
+      "sha256": "24c88d41808629fa33f8b8beab9c908cd8fe8337bb7e227ed51ff2c298ba27bf",
+      "format": "GIF",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_PreviewPNG.png",
+      "category": "07 Animated previews",
+      "width": 640,
+      "height": 128,
+      "decoded_frames": 6,
+      "duration_ms": [
+        250.0,
+        250.0,
+        250.0,
+        250.0,
+        250.0,
+        250.0
+      ],
+      "alpha_bounds": [
+        [
+          11,
+          21,
+          605,
+          125
+        ],
+        [
+          9,
+          14,
+          618,
+          125
+        ],
+        [
+          11,
+          13,
+          620,
+          125
+        ],
+        [
+          9,
+          16,
+          612,
+          125
+        ],
+        [
+          11,
+          13,
+          620,
+          125
+        ],
+        [
+          9,
+          16,
+          608,
+          125
+        ]
+      ],
+      "bytes": 200589,
+      "sha256": "5f9392ddd04129662ce1159373b9799d3db5061c9d518bb5e1a46628249b6504",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Healer/Healer_special.png",
+      "category": "06 Creature sprite sheets",
+      "width": 640,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          13,
+          624,
+          125
+        ]
+      ],
+      "bytes": 27662,
+      "sha256": "44a544b15c86a5520bb4d9331351a208fb0492dfe84116af5c7642dc91eda2a3",
+      "format": "PNG",
+      "strip_frames_if_128px": 5
+    },
+    {
+      "path": "Creatures Animated/Long neck/LongNeck_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          3,
+          2,
+          99,
+          126
+        ]
+      ],
+      "bytes": 12253,
+      "sha256": "591bc28d134f24e4e8f3bb21010c417d88df122220d3d61d1c335cb2af892039",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Long neck/LongNeck_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          16,
+          23,
+          120,
+          126
+        ]
+      ],
+      "bytes": 11198,
+      "sha256": "695fea8e82aa00bb2811bc7ef819da53cec52561222c3059b18c76db31f088b5",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Long neck/LongNeck_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          26,
+          2,
+          120,
+          126
+        ]
+      ],
+      "bytes": 12463,
+      "sha256": "c6226fa13b69563aa2ab94206871316b123aa7d3b61f6b01f9069ed34a236f18",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "Creatures Animated/Long neck/LongNeck_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          5,
+          6,
+          250,
+          125
+        ]
+      ],
+      "bytes": 19777,
+      "sha256": "796e561845df0149eb0cdb8a77dfaba18c41529e4b23736385f4a97d9b98a1ba",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Long neck/LongNeck_move.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          5,
+          6,
+          250,
+          125
+        ]
+      ],
+      "bytes": 18748,
+      "sha256": "cd67526942ac62ecc1c521901525cf9cf37e98a30ed204c82f0cb28c17f1dc22",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Slime/slime_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 768,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          20,
+          38,
+          735,
+          126
+        ]
+      ],
+      "bytes": 27499,
+      "sha256": "47cd4706a2e42ea24076b20e76c8c635f14e342b2d04f8947addd020d2665d5c",
+      "format": "PNG",
+      "strip_frames_if_128px": 6
+    },
+    {
+      "path": "Creatures Animated/Slime/slime_dead.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          24,
+          67,
+          235,
+          126
+        ]
+      ],
+      "bytes": 9111,
+      "sha256": "d2f46d37a325193fc818157abe6b43b7b0ec259d68c2fc1e9fc1bba28f6cd666",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Slime/slime_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          25,
+          66,
+          231,
+          126
+        ]
+      ],
+      "bytes": 8582,
+      "sha256": "5a211654cb50c310b934e9cdd1b4126b424535c252cd1a7872d6c6e35bb4f09d",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Slime/slime_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 384,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          28,
+          64,
+          361,
+          128
+        ]
+      ],
+      "bytes": 12058,
+      "sha256": "921c4c65322c95cfc2f819956e292e0e81f390d520ff5f9addc58fe219b26a48",
+      "format": "PNG",
+      "strip_frames_if_128px": 3
+    },
+    {
+      "path": "Creatures Animated/Slime/slime_move.png",
+      "category": "06 Creature sprite sheets",
+      "width": 256,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          23,
+          63,
+          240,
+          127
+        ]
+      ],
+      "bytes": 8691,
+      "sha256": "a143bcd84cd85d070385686d22c22de7576e36b4c1c212ed21dd5ea33b9280ab",
+      "format": "PNG",
+      "strip_frames_if_128px": 2
+    },
+    {
+      "path": "Creatures Animated/Wolf/Preview/Wolf_4fps_gif.gif",
+      "category": "07 Animated previews",
+      "width": 886,
+      "height": 256,
+      "decoded_frames": 2,
+      "duration_ms": [
+        250,
+        250
+      ],
+      "alpha_bounds": [
+        [
+          8,
+          14,
+          862,
+          251
+        ],
+        [
+          8,
+          7,
+          869,
+          251
+        ]
+      ],
+      "bytes": 53984,
+      "sha256": "4f3b2ee84f3d44cdbbb08b04f7bb759d5e4503d3767d93d15e3a3cb1e5c4d351",
+      "format": "GIF",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Wolf/Preview/Wolf_4fps_png.png",
+      "category": "07 Animated previews",
+      "width": 886,
+      "height": 256,
+      "decoded_frames": 2,
+      "duration_ms": [
+        250.0,
+        250.0
+      ],
+      "alpha_bounds": [
+        [
+          7,
+          13,
+          863,
+          253
+        ],
+        [
+          6,
+          5,
+          871,
+          253
+        ]
+      ],
+      "bytes": 205749,
+      "sha256": "45cb25e9ddab5d637cc9082fe5d0b45bac4b20338d38f8231ef3b70ab6809abe",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Wolf/Wolf_atk.png",
+      "category": "06 Creature sprite sheets",
+      "width": 1232,
+      "height": 512,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          78,
+          6,
+          1154,
+          498
+        ]
+      ],
+      "bytes": 236693,
+      "sha256": "457d263c3b6ec46f675a866d7b3721f331dacfd36093de6381eb1d525884459a",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Wolf/Wolf_hurt.png",
+      "category": "06 Creature sprite sheets",
+      "width": 1232,
+      "height": 512,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          59,
+          78,
+          1158,
+          505
+        ]
+      ],
+      "bytes": 144727,
+      "sha256": "59826d6dcb7dc217253925ceac986364bbccfb271e686662a340ce421f162710",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Creatures Animated/Wolf/Wolf_idle.png",
+      "category": "06 Creature sprite sheets",
+      "width": 1232,
+      "height": 512,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          14,
+          51,
+          1229,
+          495
+        ]
+      ],
+      "bytes": 199907,
+      "sha256": "c10fff13b0ec93ac97ec10bd8dae605b52c5ae4f02d37418762910ad2342f181",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice0.png",
+      "category": "04 Dice",
+      "width": 49,
+      "height": 49,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          49,
+          49
+        ]
+      ],
+      "bytes": 3434,
+      "sha256": "62068443b310b351e8fc84e603b8f452e0fb5deedae4138683ecd73ecfc746b2",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice1.png",
+      "category": "04 Dice",
+      "width": 49,
+      "height": 49,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          49,
+          49
+        ]
+      ],
+      "bytes": 3291,
+      "sha256": "988915860496f606d3402c7d0d600b5cf02c6aad8882a9b948067d1c8be9e2b8",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice2.png",
+      "category": "04 Dice",
+      "width": 49,
+      "height": 49,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          49,
+          49
+        ]
+      ],
+      "bytes": 3256,
+      "sha256": "42833f8b23525d5b823f5a6bcacf9a557a0ffafda235820979bd2dc228f1cd25",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice3.png",
+      "category": "04 Dice",
+      "width": 49,
+      "height": 49,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          49,
+          49
+        ]
+      ],
+      "bytes": 3224,
+      "sha256": "5bfb4c99b2f37fc85547a8f2d20ba8bf68516e34dc871ac2443f29de12226af8",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice_Layer_Color.png",
+      "category": "04 Dice",
+      "width": 46,
+      "height": 45,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          46,
+          45
+        ]
+      ],
+      "bytes": 628,
+      "sha256": "11be8e9e491be099f8cfe243438bfca98123fd01ed1db2a2abd2e280bf873a68",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Dice_Layer_Lineart.png",
+      "category": "04 Dice",
+      "width": 49,
+      "height": 49,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          49,
+          49
+        ]
+      ],
+      "bytes": 3222,
+      "sha256": "52df3a9d1089d5733e88fae6e9c8e004b8f54873068e95b8e66b8592a663626f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/diceBag.png",
+      "category": "04 Dice",
+      "width": 74,
+      "height": 112,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          74,
+          112
+        ]
+      ],
+      "bytes": 13292,
+      "sha256": "642ab63bd4394ecfb716c0834ccb1931d00e373b79150f86afd739e390a50be7",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Dice/Outline.png",
+      "category": "04 Dice",
+      "width": 59,
+      "height": 58,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          59,
+          58
+        ]
+      ],
+      "bytes": 3109,
+      "sha256": "088301660d441cd9c6e5eccb1f1658f9918431bd0e6f0cadb25e65a585aafaec",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/bambooPlanter.png",
+      "category": "03 Farming",
+      "width": 117,
+      "height": 33,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          117,
+          33
+        ]
+      ],
+      "bytes": 4260,
+      "sha256": "2626442357e34cae6ff5fd8026822013704ac7df45b6e886e862c0459232dfb0",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/daikon.png",
+      "category": "03 Farming",
+      "width": 62,
+      "height": 81,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          62,
+          81
+        ]
+      ],
+      "bytes": 6091,
+      "sha256": "555f670c03bf6e0e4a834187695006280e2f2d200910f88d236b8f2d434a215b",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/edamame.png",
+      "category": "03 Farming",
+      "width": 67,
+      "height": 40,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          67,
+          40
+        ]
+      ],
+      "bytes": 4001,
+      "sha256": "2cc7d65af445959132423ff2251b6adf2359daa2937380af7423d3894a081183",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/leafy.png",
+      "category": "03 Farming",
+      "width": 69,
+      "height": 79,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          69,
+          79
+        ]
+      ],
+      "bytes": 7526,
+      "sha256": "a5943e9d92f42bf8e19838a11be14d321ebc8513adb3c9d364f44eabb3c25687",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/WateringCan_Animation1.png",
+      "category": "03 Farming",
+      "width": 81,
+      "height": 105,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          81,
+          105
+        ]
+      ],
+      "bytes": 6893,
+      "sha256": "6c80108a236fb6063b7bf7152ac4157280968e891d565bbfad1faf163aeb3cc6",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Farming/WateringCan_Animation2.png",
+      "category": "03 Farming",
+      "width": 81,
+      "height": 105,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          81,
+          105
+        ]
+      ],
+      "bytes": 6935,
+      "sha256": "f52969149aeb0b9f16abdc841ffbaf46019339843e8591bd4d8d33abb6e1d882",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Flower.png",
+      "category": "01 Characters and props",
+      "width": 38,
+      "height": 43,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          38,
+          43
+        ]
+      ],
+      "bytes": 3142,
+      "sha256": "63daf5c1e3e080ebcef66a472d1ef446a39aa6805d45f7abcde00c44d676b86f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Girl0.png",
+      "category": "01 Characters and props",
+      "width": 206,
+      "height": 159,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          206,
+          159
+        ]
+      ],
+      "bytes": 28258,
+      "sha256": "8a4be79cd4fee7bb6ede575642945c92355d8c06992746e0eec250a69a5d8671",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Girl1.png",
+      "category": "01 Characters and props",
+      "width": 206,
+      "height": 159,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          206,
+          159
+        ]
+      ],
+      "bytes": 28586,
+      "sha256": "e5cc40aa3310d56004e3995963f7a537bc50fee8e9921e35c1cab11d5977f046",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "OnsenOnna.png",
+      "category": "01 Characters and props",
+      "width": 204,
+      "height": 268,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          27,
+          13,
+          186,
+          255
+        ]
+      ],
+      "bytes": 34915,
+      "sha256": "40ec7c67be20835dc0640144c5282a341137e0f6253058beec5bfef05cefade9",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Slime.png",
+      "category": "01 Characters and props",
+      "width": 128,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          14,
+          35,
+          108,
+          110
+        ]
+      ],
+      "bytes": 9326,
+      "sha256": "3dde6b672393df0aca255987390160d2999e5a4949ff608264c04ccb63d0cfbe",
+      "format": "PNG",
+      "strip_frames_if_128px": 1
+    },
+    {
+      "path": "snake.png",
+      "category": "01 Characters and props",
+      "width": 212,
+      "height": 183,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          212,
+          183
+        ]
+      ],
+      "bytes": 27620,
+      "sha256": "59d2251c1f9a178be53236ff665b882ccb2e2a31246ecaaf343a284bb55fd031",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (1).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          60,
+          104,
+          96,
+          130
+        ]
+      ],
+      "bytes": 2823,
+      "sha256": "445143bdeb637437914e520a91f3d69ece1fb878f3c0930a857aeb47a974cf7b",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (2).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          61,
+          71,
+          92,
+          130
+        ]
+      ],
+      "bytes": 4212,
+      "sha256": "ca7e58a79176690d17bff36c234c07ea1d1476cb8e98abbf1f5b88362f40aeec",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (3).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          53,
+          45,
+          101,
+          131
+        ]
+      ],
+      "bytes": 6593,
+      "sha256": "eda977ae8afd383659677326b9c049a9de4874dc3a03ed95617fd814f30c06f0",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (4).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          54,
+          24,
+          101,
+          132
+        ]
+      ],
+      "bytes": 8244,
+      "sha256": "8cc5b7d820fa411777dd0cb905e29e5f281b34e1064156577482446b532e2911",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (5).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          42,
+          0,
+          114,
+          131
+        ]
+      ],
+      "bytes": 12284,
+      "sha256": "a603c7be276e96a0ce3e6f0cc65e0b2adf26ee09e9df6a1c0f335bfe7da8b11f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (6).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          42,
+          0,
+          114,
+          131
+        ]
+      ],
+      "bytes": 12994,
+      "sha256": "18451bdd0c199b6837e7fd07bff8970392b39753158a39e9be30f94998406def",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (7).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          47,
+          2,
+          114,
+          133
+        ]
+      ],
+      "bytes": 14416,
+      "sha256": "3d2b135fb5862a679f5b5840b720ba29d7a897b221b1697d61a34870084b3d2d",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (8).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          46,
+          7,
+          113,
+          132
+        ]
+      ],
+      "bytes": 12572,
+      "sha256": "84159087c2dd39cd20abab7d23678f04067c71714117ee2673f817d13c1e3cb7",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (9).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          53,
+          16,
+          102,
+          130
+        ]
+      ],
+      "bytes": 7096,
+      "sha256": "d39c001af853b347ce650bd1fa3bd316f7d5a213867742c777c4b6209509a036",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree Animation/TreeGrowAnim (10).png",
+      "category": "09 Tree growth",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          49,
+          20,
+          115,
+          130
+        ]
+      ],
+      "bytes": 8841,
+      "sha256": "bf5c70f658177f68426384f52f28eeaac07ed592ee10280d04a662e39281a64d",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "Tree.png",
+      "category": "01 Characters and props",
+      "width": 89,
+      "height": 108,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          89,
+          108
+        ]
+      ],
+      "bytes": 9075,
+      "sha256": "da853ec465781c4204a2ed421f1228d87039850c5c377bd02c337dde04cd3ad5",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/Bar.png",
+      "category": "05 UI",
+      "width": 406,
+      "height": 34,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          406,
+          34
+        ]
+      ],
+      "bytes": 7394,
+      "sha256": "a73d0fd8d74499bfca062377383cbe1a4389d3a078e20fbf3f00f0599ed46d86",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/BarIndicator.png",
+      "category": "05 UI",
+      "width": 37,
+      "height": 56,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          37,
+          56
+        ]
+      ],
+      "bytes": 3829,
+      "sha256": "c7a8aa943eb00c57dcd45784253f2cff1d73c2377aa9114341819edb26fe23eb",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/Line.png",
+      "category": "05 UI",
+      "width": 107,
+      "height": 28,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          107,
+          28
+        ]
+      ],
+      "bytes": 2197,
+      "sha256": "7b3c11a7e0a9fad27fbf4815ed15d4cc375238f4980dad6f04104fa1077b87a0",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/ParticleEffect_Raindrop.png",
+      "category": "05 UI",
+      "width": 16,
+      "height": 16,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          3,
+          0,
+          13,
+          15
+        ]
+      ],
+      "bytes": 967,
+      "sha256": "721b1dd8ccf43dc53708e767772ee6e6a68e5eb44dce03055703ae1a89fad1c9",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/ParticleEffect_Snow.png",
+      "category": "05 UI",
+      "width": 16,
+      "height": 16,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          3,
+          3,
+          14,
+          14
+        ]
+      ],
+      "bytes": 1536,
+      "sha256": "4b4656ffa4f1429089f5a2929397c150e0a18179ebccb1684f8007088393e297",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/RainIcon.png",
+      "category": "05 UI",
+      "width": 36,
+      "height": 45,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          36,
+          45
+        ]
+      ],
+      "bytes": 3068,
+      "sha256": "d351edc60891ea336283f5ddd36d0698dd616a051eba4f4a7e9200553a3604e1",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/SnowflakeIcon.png",
+      "category": "05 UI",
+      "width": 36,
+      "height": 36,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          36,
+          36
+        ]
+      ],
+      "bytes": 3427,
+      "sha256": "bae2b1aadc085130ad2dead7773406ff23e54e38608843b6d6ff3d471238f8c9",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_1.png",
+      "category": "05 UI",
+      "width": 86,
+      "height": 85,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          86,
+          85
+        ]
+      ],
+      "bytes": 8722,
+      "sha256": "2f9e704cfc22bb05f1ab1980aed639c962c9488c15275ac4739b3deca9d578bc",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_7.png",
+      "category": "05 UI",
+      "width": 109,
+      "height": 35,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          109,
+          35
+        ]
+      ],
+      "bytes": 5390,
+      "sha256": "3b63fd78290027e4b718d0f308af8411abe2de7f4691a4b7ace38f70940e629f",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_8.png",
+      "category": "05 UI",
+      "width": 88,
+      "height": 37,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          88,
+          37
+        ]
+      ],
+      "bytes": 5370,
+      "sha256": "91c2a7a516787b8bc44d69743428073134498858f671abd496b8bda4b2b29749",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_22.png",
+      "category": "05 UI",
+      "width": 191,
+      "height": 100,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          191,
+          100
+        ]
+      ],
+      "bytes": 9350,
+      "sha256": "e7789d0c6a3a0c9ca1f577de23d287c31b564aeda099039a086feeaea4b5f492",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_24.png",
+      "category": "05 UI",
+      "width": 240,
+      "height": 121,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          240,
+          121
+        ]
+      ],
+      "bytes": 26845,
+      "sha256": "0a497723223e8cbddb5fc66db0187fe563475580bd8a59c3a8b36f0e341e3e4b",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_25.png",
+      "category": "05 UI",
+      "width": 212,
+      "height": 128,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          212,
+          128
+        ]
+      ],
+      "bytes": 21679,
+      "sha256": "ff0193198b30dd3bf48bcface2c4028a1e4e7ed85e02d46caf2bcd41422b5b96",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/sprite_27.png",
+      "category": "05 UI",
+      "width": 72,
+      "height": 95,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          72,
+          95
+        ]
+      ],
+      "bytes": 7104,
+      "sha256": "6ce7ff06588bb462fbab3bae5551059ab0dfcdaf3410edd5145e0fa26ec17119",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/SunIcon.png",
+      "category": "05 UI",
+      "width": 68,
+      "height": 70,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          68,
+          70
+        ]
+      ],
+      "bytes": 5782,
+      "sha256": "22b3afa315c006800515664147e96417e8321e45bb197ae4220e064a29fe86a6",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon0.png",
+      "category": "05 UI",
+      "width": 24,
+      "height": 18,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          24,
+          18
+        ]
+      ],
+      "bytes": 986,
+      "sha256": "0e76a6cc4b2310f3423df237b6ff6b99339e78971b4cbd642f6f472216a2b5e0",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon1.png",
+      "category": "05 UI",
+      "width": 18,
+      "height": 28,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          18,
+          28
+        ]
+      ],
+      "bytes": 1423,
+      "sha256": "6c58f19a5961d1bdf3152eaa52da4d9fba13d79381eb0073d67ee0e3d860a71e",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon2.png",
+      "category": "05 UI",
+      "width": 15,
+      "height": 27,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          15,
+          27
+        ]
+      ],
+      "bytes": 1019,
+      "sha256": "4f7c077065957ed04f93734ced9841f74ec85666a68e717db302f58b293000b4",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon3.png",
+      "category": "05 UI",
+      "width": 31,
+      "height": 28,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          31,
+          28
+        ]
+      ],
+      "bytes": 1591,
+      "sha256": "73efbdcd5889cea84c0880f4ec3e7ca65766e6822cb8a4da02e089f1671f837b",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon4.png",
+      "category": "05 UI",
+      "width": 32,
+      "height": 23,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          32,
+          23
+        ]
+      ],
+      "bytes": 1640,
+      "sha256": "d44bc32f775da31f019beae113866bc4405ac1b783ee099ec8c7f4c69a6e0ef5",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Icon5.png",
+      "category": "05 UI",
+      "width": 27,
+      "height": 27,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          27,
+          27
+        ]
+      ],
+      "bytes": 1810,
+      "sha256": "9ad8e9863a5845fec0660adfa44183950ee074563fd4bea0419995220bf63fd3",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_PopupBox.png",
+      "category": "05 UI",
+      "width": 502,
+      "height": 405,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          502,
+          405
+        ]
+      ],
+      "bytes": 44700,
+      "sha256": "b25408ac9189d63225c8caaad493616dbdf784c6785f39256a72476bf6208ccc",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_Restart.png",
+      "category": "05 UI",
+      "width": 70,
+      "height": 71,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          70,
+          71
+        ]
+      ],
+      "bytes": 5420,
+      "sha256": "eef02fa0cbd8a99b24c9163e4ff4bf32a91e05b79d88922dda26b65b3b00c4c9",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (1).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 12689,
+      "sha256": "2950aa905a253b46ce03ec41338b9f53eaee0bae7dae12cfb9d1bc5ec4f800e1",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (2).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 14047,
+      "sha256": "1e8d0a574ee90f1421da68a49596eefb2ca648d5a6aedae03d7f668a2a8398ea",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (3).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 12717,
+      "sha256": "29bf04546cb83be0197a79bac0c8f217b4daacd8c0882afdb4e75fa2d32a8685",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (4).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 13332,
+      "sha256": "95c599e9c5b64f5308b24f7ea97f2f85bc5844e5ede3051f18aa15c3eff8f80a",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (5).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 11541,
+      "sha256": "e575232a4e18f783120d7ac0a2dcf175b28d22c605f7a68f83dd08fa09ee0684",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (6).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 12786,
+      "sha256": "f0bb50e35c2dbf7e5bf6b1a6259c6ca4862d46e8a7af6665c6e1d333ee0a0133",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (7).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 11531,
+      "sha256": "236c80e44541d0fb3828f66f4583ef15cb1acafcbd5581d770cf15c2037b0c41",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (8).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 11640,
+      "sha256": "ce9c4a43ac63531d4d6084c21bc903706e7507e7750aacea2cab5b4539e32b9e",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/UI_RoundButton (9).png",
+      "category": "05 UI",
+      "width": 156,
+      "height": 156,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          12,
+          13,
+          145,
+          146
+        ]
+      ],
+      "bytes": 13860,
+      "sha256": "b7c6815794345d383bbe409e689099889c18531e739a3c2752396856ecce3e43",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/Words (1).png",
+      "category": "05 UI",
+      "width": 95,
+      "height": 19,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          95,
+          19
+        ]
+      ],
+      "bytes": 3572,
+      "sha256": "ca48c7b5de88c0707c21922886343e9cd11fd9a6e533df6082aa0d4ec0bd9e91",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    },
+    {
+      "path": "UI/Words (2).png",
+      "category": "05 UI",
+      "width": 42,
+      "height": 17,
+      "decoded_frames": 1,
+      "duration_ms": [
+        null
+      ],
+      "alpha_bounds": [
+        [
+          0,
+          0,
+          42,
+          17
+        ]
+      ],
+      "bytes": 1775,
+      "sha256": "3ef22e48f046befc7fc40b6937c7d1ea96bf2d1aecd705ee7d455abdb0089414",
+      "format": "PNG",
+      "strip_frames_if_128px": null
+    }
+  ]
+}

@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "scene_garden_01",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/scene_garden_01.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "完整暖色菜园场景；土面、篱笆、草丛、远景；不能画入可点按钮或固定文字",
+    "status": "complete",
+    "sha256": "f7f0f6fe3af50856d31346e0d522d57d47d403d0bfdd22e65c779602222473bf",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "road_overlay_01",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/road_overlay_01.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M01两条真实路径的透明道路图层，与数据折线完全对齐",
+    "status": "complete",
+    "sha256": "68c0c9b988d5fbb7ec05c48952c02748ed23d8bb5cfabc28edc6c36fc2406c2a",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "granary",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/granary.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "圆润萝卜仓，终点与受守护目标，能辨认入口",
+    "status": "complete",
+    "sha256": "c4e9a1e851c0690387b396074a158d4ba226be4efd9773cfb73efbfff8b3f9ea",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "guard_pad",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/guard_pad.svg",
+    "format": "SVG",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "可落位的守护草垫；以不同程序描边表达有效和无效",
+    "status": "complete",
+    "sha256": "6454be3674fb3d83370450d4e5d46bd3bebd7f5cdc8cf2e415defaa035764a0d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "desktop_island",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/desktop_island.svg",
+    "format": "SVG",
+    "canvas": [
+      480,
+      240
+    ],
+    "brief": "透明边缘小营地，放得下兔子、一田和一个守护位",
+    "status": "complete",
+    "sha256": "f52f5171fde61c446e05bce016d57c4f76ed493f7abde3477cdabc79deaf8f16",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "food_bowl",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/food_bowl.svg",
+    "format": "SVG",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "有辨识度的食物碗，不是英文骰袋或金币框",
+    "status": "complete",
+    "sha256": "47829ff665829a4a01548702386b0c6891b34e49883b938aa37dd97ccf6bb462",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "rest_mat",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/rest_mat.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      64
+    ],
+    "brief": "兔子睡垫，静态不暗示额外数值",
+    "status": "complete",
+    "sha256": "a85b21f65f2db25bb59eb0263f4b781cd743a4172b884bc815d32527461384c8",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "hand_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/hand_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "摸摸操作手形",
+    "status": "complete",
+    "sha256": "63a114b16d6487dd25d6c99d7a69415a3ab7053189533f86c227222392971ac5",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "heart_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/heart_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "陪伴与开心反应",
+    "status": "complete",
+    "sha256": "43e95e710df40f88eb0b9fd04a9804999efd50b61114660fe7d61f40ea0fe4cf",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "shield_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/shield_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "萝卜仓保护与一次桌边护盾",
+    "status": "complete",
+    "sha256": "fe3e0ad172715860fe6ca3df194a09bf6e0ec5cb0a0dde0ef458fbc37f835e3d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "attack_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/attack_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "伤害与攻击角色标识",
+    "status": "complete",
+    "sha256": "fdac310070b3074bd583559bd8c6bac55d7a4463afdce031f800a2e1e09bf15d",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "heal_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/heal_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "治疗角色与回复标识，不替代文字数量",
+    "status": "complete",
+    "sha256": "9a765c1ec0313a8ad6b09a9a3d27dabfebb5b445108d8d7eb109ec4052c3ac64",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "supply_satchel",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/supply_satchel.svg",
+    "format": "SVG",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "营地补给小袋，与骰袋和货币明确区分",
+    "status": "complete",
+    "sha256": "df847aa75e64372a8e94c63aa5313d13bfc480866ee25396280326f5cead922e",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "retreat_icon",
+    "stage": "S1",
+    "target": "res://assets/garden_guard/retreat_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "退出当前出征的入口，须确认",
+    "status": "complete",
+    "sha256": "e00850fd78e475a3660e8f718eafd4542bbafebbd9b0623db1955bd364d9aaa3",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "scene_garden_02",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/scene_garden_02.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M02完整场地，延续M01色彩与视角，不预画道路",
+    "status": "complete",
+    "sha256": "2447f095fd55759de9f6529ea52bf0399cd0753fedd1590c4eeb41d3c0faa2a7",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "road_overlay_02",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/road_overlay_02.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M02真实折线道路透明层，跟随同一坐标变换",
+    "status": "complete",
+    "sha256": "8c45d40456ee52a480e967be8c4b72f28caf3a7934a2e0abf8c16ce7a3780be7",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "scene_garden_03",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/scene_garden_03.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M03完整场地，延续M01色彩与视角，不预画道路",
+    "status": "complete",
+    "sha256": "c7b51abc014fc48cfa3f69b1fc24ab15c0a2c5709c9cd4b49699eb9e6ea73437",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "road_overlay_03",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/road_overlay_03.svg",
+    "format": "SVG",
+    "canvas": [
+      960,
+      540
+    ],
+    "brief": "M03真实折线道路透明层，跟随同一坐标变换",
+    "status": "complete",
+    "sha256": "c3d63ffb66fa9a5b93819cee99cb1a235a6e1c73ce8231d208677900c0ab4550",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "slow_icon",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/slow_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "减速状态",
+    "status": "complete",
+    "sha256": "d42394f6a624789235fd57c25b7cf061adb542d69a2d1ba0f96de7dadc0ee825",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "range_icon",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/range_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "远程与攻击范围",
+    "status": "complete",
+    "sha256": "e874553a74819aac461637c9ba0a7b0a06adb649201d062c8d73101f7ee372b4",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "armor_icon",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/armor_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "硬壳史莱姆的护甲徽记",
+    "status": "complete",
+    "sha256": "27bf2c78c4fa4a076f67e08bdbbfb5586a6425375e140574edec658be9b48745",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "rapid_icon",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/rapid_icon.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "卷球来客的加速状态",
+    "status": "complete",
+    "sha256": "7a4efcc46c5186e408eed3f7505daf54600ea8dd2739440ce88fe229c2d15427",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "leaf_projectile",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/leaf_projectile.svg",
+    "format": "SVG",
+    "canvas": [
+      32,
+      16
+    ],
+    "brief": "长颈哨兵的叶片投射表现",
+    "status": "complete",
+    "sha256": "feb1a1eaa7409145143f393873e0bdab45a854653ce2202abc72f91f762bca97",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_01",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_01.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "小花盆；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "e3f4db9ccf106310522073da5f2975ea7cdc4e3cac4f84cd9f9ee28771f016a7",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_02",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_02.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "蘑菇灯；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "88bc0ffa931aa882df1d56dca50161d30e0acd6472370c098bc64fc279d6892b",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_03",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_03.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "矮木牌；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "acc810b877fa304745964f359c801385bc19eeb2ddfb980b9ad4378656b650e1",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_04",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_04.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "小风车；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "e90e728298ee2fd170f98d17f2a10155b9cfba34557a265e4d6e863c2c94a7f2",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_05",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_05.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "圆坐垫；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "49e14697e3b9cc32406fad614284444db420934813eaf3c4a2a53463f1a84c11",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_06",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_06.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "篱笆花环；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "07e9ebf279b68a7966af0f2ebd3185eafc4d3be2e3c6f9a0b3cf239e496aec54",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_07",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_07.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "挂旗；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "d35bfdce5edb8e3ea93594c3498ed7d483f6c048e6e5534a91b4bf5356c4c73c",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "camp_decor_08",
+    "stage": "S2",
+    "target": "res://assets/garden_guard/camp_decor_08.svg",
+    "format": "SVG",
+    "canvas": [
+      128,
+      128
+    ],
+    "brief": "菜园奖杯；纯外观，可点触播放摆动；不增加战力",
+    "status": "complete",
+    "sha256": "00d59a471da63fcb39ebb0d8bbe223d6e9e8c793bd217964172284ff7fa8ddca",
+    "author": "Codex / original hand-authored SVG geometry",
+    "license": "CC0-1.0",
+    "external_content": false,
+    "date": "2026-11-09"
+  },
+  {
+    "id": "s3_mushroom_idle",
+    "target": "res://assets/garden_guard_s3/actors/mushroom/idle.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "蘑菇投手 idle；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "55b7b79dfeb87950d2812bd8d48003fb19bdc6d2677b7ea7af5f24b1355bd8f7",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_mushroom_attack",
+    "target": "res://assets/garden_guard_s3/actors/mushroom/attack.png",
+    "canvas": [
+      768,
+      128
+    ],
+    "brief": "蘑菇投手 attack；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 6,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "a357167ccee22184abfc57f4202d4815a2cd40c93d76ce3808375d368a6729be",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_mushroom_hurt",
+    "target": "res://assets/garden_guard_s3/actors/mushroom/hurt.png",
+    "canvas": [
+      256,
+      128
+    ],
+    "brief": "蘑菇投手 hurt；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 2,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "9a7bad50bf2f1da0ed71835741ae12ce07629ad31419df9b68d7df945d889f0e",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_mushroom_celebrate",
+    "target": "res://assets/garden_guard_s3/actors/mushroom/celebrate.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "蘑菇投手 celebrate；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "8a736d52fcd4f52334671e47563b553e2c432c3148dfffe3e1ded16f780d7b93",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_mushroom_portrait",
+    "target": "res://assets/garden_guard_s3/actors/mushroom/portrait.png",
+    "canvas": [
+      96,
+      96
+    ],
+    "brief": "蘑菇投手头像，与动作同一角色",
+    "method": "imagegen",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "14f29dc01872f43e785f8576bf11279d1886fa18786649e242fee4adb929f4cb",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_idle",
+    "target": "res://assets/garden_guard_s3/actors/bell/idle.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "铃铛团子 idle；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "9bff9a72039c70c052180268a77c6cf0254e5a0edfec6aa980b5ff1cba31ae67",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_attack",
+    "target": "res://assets/garden_guard_s3/actors/bell/attack.png",
+    "canvas": [
+      768,
+      128
+    ],
+    "brief": "铃铛团子 attack；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 6,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "f0510a843a39b9425f05623e22807a5d5ff6436e582d8d25e078115e03658525",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_hurt",
+    "target": "res://assets/garden_guard_s3/actors/bell/hurt.png",
+    "canvas": [
+      256,
+      128
+    ],
+    "brief": "铃铛团子 hurt；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 2,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "282361284ea9c121d28354c43b71a0574fdc5698e4c602b9e5160f2200fd1964",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_celebrate",
+    "target": "res://assets/garden_guard_s3/actors/bell/celebrate.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "铃铛团子 celebrate；透明横条，固定造型与脚底，不把镜像计为新动作",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "c6be238009c1cae5fe8066f99d11e50e1cb7bfd7a03401e9285410dab290c517",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_portrait",
+    "target": "res://assets/garden_guard_s3/actors/bell/portrait.png",
+    "canvas": [
+      96,
+      96
+    ],
+    "brief": "铃铛团子头像，与动作同一角色",
+    "method": "imagegen",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "c73f07b379c64d68732dcb6b1bb865e02bb4c1a28f9bd910bacb7980fece299c",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_spore_projectile",
+    "target": "res://assets/garden_guard_s3/fx/spore_projectile.png",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "一颗柔和浅粉孢子，飞行轨迹仅负责表现",
+    "method": "imagegen",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "1a1561c3af5d084ded494bd80db06a496d69fb30bfdb3a4c17f1e2e76bc68b13",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_spore_burst",
+    "target": "res://assets/garden_guard_s3/fx/spore_burst.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "四格孢子散开；只表达一次已结算范围攻击",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "37bcd83bcf11786bded7b5d5abc38e911ac27b219187c08de0471c10fe61810e",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_bell_wave",
+    "target": "res://assets/garden_guard_s3/fx/bell_wave.png",
+    "canvas": [
+      512,
+      128
+    ],
+    "brief": "四格浅金音波，透明柔边，无伤害含义",
+    "method": "imagegen",
+    "frames": 4,
+    "cell": [
+      128,
+      128
+    ],
+    "status": "complete",
+    "sha256": "c45d486df7196aa46b84e4b847c08b7bcf0cea6eacc1d669f5d19df9469b1922",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_haste_mark",
+    "target": "res://assets/garden_guard_s3/fx/haste_mark.png",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "短时加速标记，与护甲、减速清晰区分",
+    "method": "imagegen",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "d9fdae492df0565b5e2242edc60bb49f894981d7becd4e9588ca77c666e898ee",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / image_gen original generated output",
+    "license": "Project-use AI-generated output; distributed with this project",
+    "provenance": "research/garden-guard/s3/prompts/generation_log.md",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_splash_icon",
+    "target": "res://assets/garden_guard_s3/ui/splash_icon.svg",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "范围攻击图标",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "954fa7b60dc8f2f308159909c09e04d8f02e7c0a390e16653ecee43472025c35",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_haste_icon",
+    "target": "res://assets/garden_guard_s3/ui/haste_icon.svg",
+    "canvas": [
+      32,
+      32
+    ],
+    "brief": "节拍辅助图标",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "74271e14ee037b7d3fa21154fbf9b6081fb83133cda958115eae77c90134f1bd",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_root_ready",
+    "target": "res://assets/garden_guard_s3/facilities/root_ready.svg",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "缠脚草环待触发",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "8b90e8d3c827cfebcf1008091389031d451fc29f07d75ba96770f9cb95c74ec3",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_root_used",
+    "target": "res://assets/garden_guard_s3/facilities/root_used.svg",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "草环已经展开，不可再次触发",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "90bdc84f9f780be5d43fd8cf571f523b6cdd02df3e8110d412c6fda10949938c",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_pod_ready",
+    "target": "res://assets/garden_guard_s3/facilities/pod_ready.svg",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "豆荚陷阱待触发",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "476c021092a970aca899634ca8a8680d440b6a9fa457e884c0873ab0552657e5",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_pod_used",
+    "target": "res://assets/garden_guard_s3/facilities/pod_used.svg",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "豆荚打开后的已使用状态",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "5551fe20118aec18ddbc195ffdedf037ce37c020e4a06d7731312ccda3f0fd58",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_facility_socket",
+    "target": "res://assets/garden_guard_s3/facilities/socket.svg",
+    "canvas": [
+      96,
+      64
+    ],
+    "brief": "设施落点，与守卫草垫不同形状",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "8669f78643ad16ad3b23053caec5345f4e03b89cc50fb864232af76c29c2ca35",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_badge_c01",
+    "target": "res://assets/garden_guard_s3/ui/badge_c01.svg",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "孢子纪念章，无文字烘焙",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "eb614b07c70328aee2afc52ded7e785ee5325bc92153ab16b89d7804e6eb8fbc",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_badge_c02",
+    "target": "res://assets/garden_guard_s3/ui/badge_c02.svg",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "铃铛纪念章，无文字烘焙",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "240f6a3f179cfd8f2ddf984b81485a801998979403dd578683538af8135035f4",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_badge_c03",
+    "target": "res://assets/garden_guard_s3/ui/badge_c03.svg",
+    "canvas": [
+      64,
+      64
+    ],
+    "brief": "守夜纪念章，无文字烘焙",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "c8b124f4a7ffcbb6f0002b246ca1b74ae1874899bb7bc3d86032a44837f5bafc",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  },
+  {
+    "id": "s3_desktop_island",
+    "target": "res://assets/garden_guard_s3/desktop/island.svg",
+    "canvas": [
+      480,
+      240
+    ],
+    "brief": "沿用原岛风格重新留出三个摆件位；透明边缘，保留互动区域",
+    "method": "native_svg",
+    "frames": 1,
+    "cell": null,
+    "status": "complete",
+    "sha256": "0823c49817dd10455bc1f61499b20bb953add572be2f9a71b24484badfc59d96",
+    "date": "2026-11-10",
+    "approval": "Explicit complete S3 user instruction; agent visual review in native Godot scene",
+    "author": "Codex / original SVG geometry",
+    "license": "CC0-1.0",
+    "provenance": "tools/build_s3_art.py",
+    "processing": "tools/prepare_s3_sprites.py / tools/prepare_s3_effects.py; original outputs retained"
+  }
+]

@@ -1,0 +1,1019 @@
+{
+  "profile": "garden_guard",
+  "stage": "S1",
+  "source_archive_sha256": "8915db74ff0132653b3f2bdd38645fdee6e13e9ef8714ff5135f824992b7f0bc",
+  "files": [
+    {
+      "asset_id": "bb_0acf86e1920b",
+      "alias": "bunny_portrait",
+      "source_path": "BunnySprite.png",
+      "target": "res://assets/brown_bunny/BunnySprite.png",
+      "stage": "S1",
+      "width": 66,
+      "height": 48,
+      "sha256": "ea7779739fda13b173c848374105a1ed6d08f54fa641ba05082bbc9489252fd7",
+      "old_status": "use",
+      "proposed_use": "兔群头像和摸摸目标",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_c91ee28855d3",
+      "alias": "bunny_shock",
+      "source_path": "BunnySprite_Shock.png",
+      "target": "res://assets/brown_bunny/BunnySprite_Shock.png",
+      "stage": "S1",
+      "width": 70,
+      "height": 86,
+      "sha256": "9ff1377f8a16a7ac1bb2d6fc5abbc0f8a48ffeb3498af78a35e0e78150b251a6",
+      "old_status": "use",
+      "proposed_use": "漏菜的一次惊讶反馈，不表现死亡",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_0d3a5a5555f4",
+      "alias": "planter",
+      "source_path": "Farming/bambooPlanter.png",
+      "target": "res://assets/brown_bunny/Farming/bambooPlanter.png",
+      "stage": "S1",
+      "width": 117,
+      "height": 33,
+      "sha256": "2626442357e34cae6ff5fd8026822013704ac7df45b6e886e862c0459232dfb0",
+      "old_status": "use",
+      "proposed_use": "主场与桌边小田的槽底",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_f486ce16b486",
+      "alias": "crop_daikon",
+      "source_path": "Farming/daikon.png",
+      "target": "res://assets/brown_bunny/Farming/daikon.png",
+      "stage": "S1",
+      "width": 62,
+      "height": 81,
+      "sha256": "555f670c03bf6e0e4a834187695006280e2f2d200910f88d236b8f2d434a215b",
+      "old_status": "use",
+      "proposed_use": "白萝卜成熟态、拖动喂食与库存",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_29970c08a031",
+      "alias": "watering_frame_1",
+      "source_path": "Farming/WateringCan_Animation1.png",
+      "target": "res://assets/brown_bunny/Farming/WateringCan_Animation1.png",
+      "stage": "S1",
+      "width": 81,
+      "height": 105,
+      "sha256": "6c80108a236fb6063b7bf7152ac4157280968e891d565bbfad1faf163aeb3cc6",
+      "old_status": "use",
+      "proposed_use": "桌边浇水反馈第一帧",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_f18bfb60142a",
+      "alias": "watering_frame_2",
+      "source_path": "Farming/WateringCan_Animation2.png",
+      "target": "res://assets/brown_bunny/Farming/WateringCan_Animation2.png",
+      "stage": "S1",
+      "width": 81,
+      "height": 105,
+      "sha256": "f52969149aeb0b9f16abdc841ffbaf46019339843e8591bd4d8d33abb6e1d882",
+      "old_status": "use",
+      "proposed_use": "桌边浇水反馈第二帧",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_fe94686fe063",
+      "alias": "flower_decoration",
+      "source_path": "Flower.png",
+      "target": "res://assets/brown_bunny/Flower.png",
+      "stage": "S1",
+      "width": 38,
+      "height": 43,
+      "sha256": "63daf5c1e3e080ebcef66a472d1ef446a39aa6805d45f7abcde00c44d676b86f",
+      "old_status": "use",
+      "proposed_use": "小院与桌边岛上的固定花朵",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_e3700f9032f4",
+      "alias": "tree_decoration",
+      "source_path": "Tree.png",
+      "target": "res://assets/brown_bunny/Tree.png",
+      "stage": "S1",
+      "width": 89,
+      "height": 108,
+      "sha256": "da853ec465781c4204a2ed421f1228d87039850c5c377bd02c337dde04cd3ad5",
+      "old_status": "use",
+      "proposed_use": "场地与桌边营地固定树木",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_146693f8e072",
+      "alias": "sprout_icon",
+      "source_path": "UI/UI_Icon0.png",
+      "target": "res://assets/brown_bunny/UI/UI_Icon0.png",
+      "stage": "S1",
+      "width": 24,
+      "height": 18,
+      "sha256": "0e76a6cc4b2310f3423df237b6ff6b99339e78971b4cbd642f6f472216a2b5e0",
+      "old_status": "use",
+      "proposed_use": "未成熟作物和播种操作",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_9424301519ab",
+      "alias": "water_icon",
+      "source_path": "UI/UI_Icon2.png",
+      "target": "res://assets/brown_bunny/UI/UI_Icon2.png",
+      "stage": "S1",
+      "width": 15,
+      "height": 27,
+      "sha256": "4f7c077065957ed04f93734ced9841f74ec85666a68e717db302f58b293000b4",
+      "old_status": "use",
+      "proposed_use": "桌边一次加速浇水",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_72ec6fcb056e",
+      "alias": "harvest_icon",
+      "source_path": "UI/UI_Icon3.png",
+      "target": "res://assets/brown_bunny/UI/UI_Icon3.png",
+      "stage": "S1",
+      "width": 31,
+      "height": 28,
+      "sha256": "73efbdcd5889cea84c0880f4ec3e7ca65766e6822cb8a4da02e089f1671f837b",
+      "old_status": "use",
+      "proposed_use": "成熟田收获入口",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_6456e1f2dcee",
+      "alias": "popup_background",
+      "source_path": "UI/UI_PopupBox.png",
+      "target": "res://assets/brown_bunny/UI/UI_PopupBox.png",
+      "stage": "S1",
+      "width": 502,
+      "height": 405,
+      "sha256": "b25408ac9189d63225c8caaad493616dbdf784c6785f39256a72476bf6208ccc",
+      "old_status": "use",
+      "proposed_use": "短说明与设置弹窗",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_3fcdc1fa1d4a",
+      "alias": "speech_bubble",
+      "source_path": "UI/sprite_22.png",
+      "target": "res://assets/brown_bunny/UI/sprite_22.png",
+      "stage": "S1",
+      "width": 191,
+      "height": 100,
+      "sha256": "e7789d0c6a3a0c9ca1f577de23d287c31b564aeda099039a086feeaea4b5f492",
+      "old_status": "use",
+      "proposed_use": "兔子愿望气泡，配图形与短词",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_d4b1f27c18ed",
+      "alias": "restart_button",
+      "source_path": "UI/UI_Restart.png",
+      "target": "res://assets/brown_bunny/UI/UI_Restart.png",
+      "stage": "S1",
+      "width": 70,
+      "height": 71,
+      "sha256": "eef02fa0cbd8a99b24c9163e4ff4bf32a91e05b79d88922dda26b65b3b00c4c9",
+      "old_status": "use",
+      "proposed_use": "重试当前关卡，须确认",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_6b584aa8ff03",
+      "alias": "play_button",
+      "source_path": "UI/UI_RoundButton (1).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (1).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "2950aa905a253b46ce03ec41338b9f53eaee0bae7dae12cfb9d1bc5ec4f800e1",
+      "old_status": "use",
+      "proposed_use": "开始守护或返回主模式",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_9cff7218be67",
+      "alias": "settings_button",
+      "source_path": "UI/UI_RoundButton (2).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (2).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "1e8d0a574ee90f1421da68a49596eefb2ca648d5a6aedae03d7f668a2a8398ea",
+      "old_status": "use",
+      "proposed_use": "设置入口",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_71db7f49df5d",
+      "alias": "sound_on_button",
+      "source_path": "UI/UI_RoundButton (3).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (3).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "29bf04546cb83be0197a79bac0c8f217b4daacd8c0882afdb4e75fa2d32a8685",
+      "old_status": "use",
+      "proposed_use": "声音开启状态",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_65a5c1bece19",
+      "alias": "sound_off_button",
+      "source_path": "UI/UI_RoundButton (4).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (4).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "95c599e9c5b64f5308b24f7ea97f2f85bc5844e5ede3051f18aa15c3eff8f80a",
+      "old_status": "use",
+      "proposed_use": "静音状态",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_5c38fbb4949b",
+      "alias": "confirm_button",
+      "source_path": "UI/UI_RoundButton (5).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (5).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "e575232a4e18f783120d7ac0a2dcf175b28d22c605f7a68f83dd08fa09ee0684",
+      "old_status": "use",
+      "proposed_use": "确认准备或选择",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_92c237472f5a",
+      "alias": "cancel_button",
+      "source_path": "UI/UI_RoundButton (6).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (6).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "f0bb50e35c2dbf7e5bf6b1a6259c6ca4862d46e8a7af6665c6e1d333ee0a0133",
+      "old_status": "use",
+      "proposed_use": "取消与关闭",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_63e386aea8f0",
+      "alias": "next_button",
+      "source_path": "UI/UI_RoundButton (7).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (7).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "236c80e44541d0fb3828f66f4583ef15cb1acafcbd5581d770cf15c2037b0c41",
+      "old_status": "use",
+      "proposed_use": "下一准备阶段",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_cb8941d11653",
+      "alias": "pause_button",
+      "source_path": "UI/UI_RoundButton (8).png",
+      "target": "res://assets/brown_bunny/UI/UI_RoundButton (8).png",
+      "stage": "S1",
+      "width": 156,
+      "height": 156,
+      "sha256": "ce9c4a43ac63531d4d6084c21bc903706e7507e7750aacea2cab5b4539e32b9e",
+      "old_status": "use",
+      "proposed_use": "暂停与桌边切换",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_04f3841e8faa",
+      "alias": "gg_bunny_idle",
+      "source_path": "Bunny Animation/Bunny_Idle.png",
+      "target": "res://assets/brown_bunny/Bunny Animation/Bunny_Idle.png",
+      "stage": "S1",
+      "width": 512,
+      "height": 64,
+      "sha256": "76844a6124f2fc5e587bfaee1cdc850974c3d59c24705b32a3ad22268ac97daa",
+      "old_status": "use",
+      "proposed_use": "营地团子兔 / idle；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_4ca987b99a30",
+      "alias": "gg_bunny_sleep",
+      "source_path": "Bunny Animation/Bunny_Sleep.png",
+      "target": "res://assets/brown_bunny/Bunny Animation/Bunny_Sleep.png",
+      "stage": "S1",
+      "width": 768,
+      "height": 64,
+      "sha256": "62130bf255dbf3a33e40cca41ed16684363e4a2db2753855e573bb80d328c661",
+      "old_status": "use",
+      "proposed_use": "营地团子兔 / sleep；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_1b7abab84213",
+      "alias": "gg_bigmouth_idle",
+      "source_path": "Creatures Animated/Big Mouth/BigMouth_idle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "368afd597e94d0a212b03b702c45efa92753d322dc68972927891c9f1bc9ee86",
+      "old_status": "reserve",
+      "proposed_use": "大嘴守卫 / idle；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_d345c96799d6",
+      "alias": "gg_bigmouth_move",
+      "source_path": "Creatures Animated/Big Mouth/BigMouth_move.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "254ac947912d9aec8381ad3d63ba82778fc6c6f70f49b8e4ee730af8251dcb1a",
+      "old_status": "reserve",
+      "proposed_use": "大嘴守卫 / move；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_29c1c1a85690",
+      "alias": "gg_bigmouth_attack",
+      "source_path": "Creatures Animated/Big Mouth/BigMouth_atk.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "f759b8445d79616064e74830853eed4047e7ccea0f11215dfaa58afc6a4d275f",
+      "old_status": "reserve",
+      "proposed_use": "大嘴守卫 / attack；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_0588b8ed22d2",
+      "alias": "gg_bigmouth_hurt",
+      "source_path": "Creatures Animated/Big Mouth/BigMouth_hurt.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png",
+      "stage": "S1",
+      "width": 128,
+      "height": 128,
+      "sha256": "cbcd3af5b891344a9bb5adc30d44a8951b7c7edd0a6c115b5bceebd308b62036",
+      "old_status": "reserve",
+      "proposed_use": "大嘴守卫 / hurt；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_c9e27b59f711",
+      "alias": "gg_healer_idle",
+      "source_path": "Creatures Animated/Healer/Healer_Idle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "8586f96ff8b51e44bd6532b5653c3d4a173db97dd147e0c849c88fc96c1f3c25",
+      "old_status": "reserve",
+      "proposed_use": "叶帽医师 / idle；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_52bc4e908da1",
+      "alias": "gg_healer_move",
+      "source_path": "Creatures Animated/Healer/Healer_move.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "f5e00c63e7767e01b4e8418e7660b4eb87b7a41ec3f73e7300d0ed7fd544ae50",
+      "old_status": "reserve",
+      "proposed_use": "叶帽医师 / move；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_a5157535bb5b",
+      "alias": "gg_healer_attack",
+      "source_path": "Creatures Animated/Healer/Healer_Atk.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "b34f4b0ddd2dbeee06de576d69a24a17a9294490bcca53c98b8749278e1061e0",
+      "old_status": "reserve",
+      "proposed_use": "叶帽医师 / attack；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_f48721e6db99",
+      "alias": "gg_healer_hurt",
+      "source_path": "Creatures Animated/Healer/Healer_hurt.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png",
+      "stage": "S1",
+      "width": 128,
+      "height": 128,
+      "sha256": "98c0a19c17591ae8f484f5eff5f69dc368ceea28e981b71af8b3c7952e8d1fd9",
+      "old_status": "reserve",
+      "proposed_use": "叶帽医师 / hurt；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_30fe0535e091",
+      "alias": "gg_healer_heal",
+      "source_path": "Creatures Animated/Healer/Healer_special.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png",
+      "stage": "S1",
+      "width": 640,
+      "height": 128,
+      "sha256": "44a544b15c86a5520bb4d9331351a208fb0492dfe84116af5c7642dc91eda2a3",
+      "old_status": "reserve",
+      "proposed_use": "叶帽医师 / heal；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_2aaefb893418",
+      "alias": "gg_heal_particle",
+      "source_path": "Creatures Animated/Healer/Healer particle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Healer/Healer particle.png",
+      "stage": "S1",
+      "width": 128,
+      "height": 128,
+      "sha256": "09292375e35c1dde71ecbbcc4f5e69c8f03f20b02a74f6f5c6703608d9546a3f",
+      "old_status": "reserve",
+      "proposed_use": "治疗绿十字，限定为治疗表现",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_95393aca0df0",
+      "alias": "gg_slime_idle",
+      "source_path": "Creatures Animated/Slime/slime_idle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png",
+      "stage": "S1",
+      "width": 384,
+      "height": 128,
+      "sha256": "921c4c65322c95cfc2f819956e292e0e81f390d520ff5f9addc58fe219b26a48",
+      "old_status": "reserve",
+      "proposed_use": "史莱姆来客 / idle；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_6bffb4135dfe",
+      "alias": "gg_slime_move",
+      "source_path": "Creatures Animated/Slime/slime_move.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "a143bcd84cd85d070385686d22c22de7576e36b4c1c212ed21dd5ea33b9280ab",
+      "old_status": "reserve",
+      "proposed_use": "史莱姆来客 / move；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_e21efd909719",
+      "alias": "gg_slime_attack",
+      "source_path": "Creatures Animated/Slime/slime_atk.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png",
+      "stage": "S1",
+      "width": 768,
+      "height": 128,
+      "sha256": "47cd4706a2e42ea24076b20e76c8c635f14e342b2d04f8947addd020d2665d5c",
+      "old_status": "reserve",
+      "proposed_use": "史莱姆来客 / attack；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_9dfb345fe33e",
+      "alias": "gg_slime_hurt",
+      "source_path": "Creatures Animated/Slime/slime_hurt.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "5a211654cb50c310b934e9cdd1b4126b424535c252cd1a7872d6c6e35bb4f09d",
+      "old_status": "reserve",
+      "proposed_use": "史莱姆来客 / hurt；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_0c6c2a24442e",
+      "alias": "gg_armadillo_idle",
+      "source_path": "Creatures Animated/Armadillo/Armadillo_idle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png",
+      "stage": "S1",
+      "width": 384,
+      "height": 128,
+      "sha256": "b9ee047ac6995353ae9c594d32695f0dfa113ffe73cfbf0df3cd7a4145a457a6",
+      "old_status": "use",
+      "proposed_use": "犰狳来客 / idle；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_dd2806a1564b",
+      "alias": "gg_armadillo_move",
+      "source_path": "Creatures Animated/Armadillo/Armadillo_move.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "575a122f57f2b2ab9958b76338cb4dbe8e42e23acc4fb7395cec6a5e179ef389",
+      "old_status": "use",
+      "proposed_use": "犰狳来客 / move；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_59da01a7c78f",
+      "alias": "gg_armadillo_attack",
+      "source_path": "Creatures Animated/Armadillo/Armadillo_atk.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png",
+      "stage": "S1",
+      "width": 640,
+      "height": 128,
+      "sha256": "4fb21223adc84ae7973249f26cfc2bc0c20b18bdfe25c89aaaa576a25e3b510a",
+      "old_status": "reserve",
+      "proposed_use": "犰狳来客 / attack；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_cec2dbc14477",
+      "alias": "gg_armadillo_hurt",
+      "source_path": "Creatures Animated/Armadillo/Armadillo_hurt.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png",
+      "stage": "S1",
+      "width": 128,
+      "height": 128,
+      "sha256": "d24586f420cad303223ba6796334c890b230551d73d74e76be6908d2e82c8009",
+      "old_status": "reserve",
+      "proposed_use": "犰狳来客 / hurt；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_18fa7d8f7d75",
+      "alias": "gg_armadillo_curl",
+      "source_path": "Creatures Animated/Armadillo/Armadillo_Special.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png",
+      "stage": "S1",
+      "width": 768,
+      "height": 128,
+      "sha256": "bab5aa8fe550d9ad5186562ae5476579b9283a791f84fab52bbf94ad00102856",
+      "old_status": "use",
+      "proposed_use": "犰狳来客 / curl；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    },
+    {
+      "asset_id": "bb_7e192a60c223",
+      "alias": "gg_armadillo_curled",
+      "source_path": "Creatures Animated/Armadillo/Armadilloed_idle.png",
+      "target": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png",
+      "stage": "S1",
+      "width": 256,
+      "height": 128,
+      "sha256": "979d7d026f09d48eb3240733f07266c76ec04fa185dbdc417b6a36e01ba9a7e3",
+      "old_status": "use",
+      "proposed_use": "犰狳来客 / curled；只播放表现，命中由固定逻辑时钟结算",
+      "approval": "approved_s1_user_instruction_20261109"
+    }
+  ],
+  "actors": [
+    {
+      "id": "bunny",
+      "name": "营地团子兔",
+      "stage": "S1",
+      "resource": "res://assets/animations/garden_guard/bunny.tres",
+      "cell": [
+        128,
+        64
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "gg_bunny_idle",
+          "frames": 4,
+          "cell": [
+            128,
+            64
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "sleep",
+          "source_alias": "gg_bunny_sleep",
+          "frames": 6,
+          "cell": [
+            128,
+            64
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bigmouth",
+      "name": "大嘴守卫",
+      "stage": "S1",
+      "resource": "res://assets/animations/garden_guard/bigmouth.tres",
+      "cell": [
+        128,
+        128
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "gg_bigmouth_idle",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "gg_bigmouth_move",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "gg_bigmouth_attack",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "gg_bigmouth_hurt",
+          "frames": 1,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healer",
+      "name": "叶帽医师",
+      "stage": "S1",
+      "resource": "res://assets/animations/garden_guard/healer.tres",
+      "cell": [
+        128,
+        128
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "gg_healer_idle",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "gg_healer_move",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "gg_healer_attack",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "gg_healer_hurt",
+          "frames": 1,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "heal",
+          "source_alias": "gg_healer_heal",
+          "frames": 5,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slime",
+      "name": "史莱姆来客",
+      "stage": "S1",
+      "resource": "res://assets/animations/garden_guard/slime.tres",
+      "cell": [
+        128,
+        128
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "gg_slime_idle",
+          "frames": 3,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "gg_slime_move",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "gg_slime_attack",
+          "frames": 6,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "gg_slime_hurt",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 6,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armadillo",
+      "name": "犰狳来客",
+      "stage": "S1",
+      "resource": "res://assets/animations/garden_guard/armadillo.tres",
+      "cell": [
+        128,
+        128
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "gg_armadillo_idle",
+          "frames": 3,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "gg_armadillo_move",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "gg_armadillo_attack",
+          "frames": 5,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "gg_armadillo_hurt",
+          "frames": 1,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "curl",
+          "source_alias": "gg_armadillo_curl",
+          "frames": 6,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 8,
+          "loop": false,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "curled",
+          "source_alias": "gg_armadillo_curled",
+          "frames": 2,
+          "cell": [
+            128,
+            128
+          ],
+          "fps": 4,
+          "loop": true,
+          "frame_order": "left_to_right",
+          "margin": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

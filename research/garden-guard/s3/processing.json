@@ -1,0 +1,298 @@
+[
+  {
+    "source": "research\\garden-guard\\s3\\originals\\mushroom_idle.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\mushroom\\idle.png",
+    "scale": 0.22148394241417496,
+    "bounds": [
+      [
+        14,
+        24,
+        99,
+        92
+      ],
+      [
+        13,
+        20,
+        101,
+        96
+      ],
+      [
+        14,
+        25,
+        100,
+        91
+      ],
+      [
+        14,
+        24,
+        100,
+        92
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\mushroom_attack.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\mushroom\\attack.png",
+    "scale": 0.31746031746031744,
+    "bounds": [
+      [
+        14,
+        34,
+        99,
+        82
+      ],
+      [
+        13,
+        18,
+        101,
+        98
+      ],
+      [
+        9,
+        18,
+        110,
+        98
+      ],
+      [
+        8,
+        16,
+        111,
+        100
+      ],
+      [
+        17,
+        28,
+        94,
+        88
+      ],
+      [
+        15,
+        21,
+        97,
+        95
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\mushroom_hurt.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\mushroom\\hurt.png",
+    "scale": 0.18018018018018017,
+    "bounds": [
+      [
+        15,
+        18,
+        98,
+        98
+      ],
+      [
+        13,
+        18,
+        102,
+        98
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\mushroom_celebrate.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\mushroom\\celebrate.png",
+    "scale": 0.22002200220022003,
+    "bounds": [
+      [
+        13,
+        19,
+        101,
+        97
+      ],
+      [
+        15,
+        13,
+        98,
+        103
+      ],
+      [
+        14,
+        17,
+        99,
+        99
+      ],
+      [
+        13,
+        19,
+        101,
+        97
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\bell_idle.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\bell\\idle.png",
+    "scale": 0.18928571428571428,
+    "bounds": [
+      [
+        25,
+        13,
+        77,
+        103
+      ],
+      [
+        25,
+        10,
+        78,
+        106
+      ],
+      [
+        25,
+        13,
+        77,
+        103
+      ],
+      [
+        25,
+        13,
+        77,
+        103
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\bell_attack.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\bell\\attack.png",
+    "scale": 0.2663316582914573,
+    "bounds": [
+      [
+        25,
+        10,
+        78,
+        106
+      ],
+      [
+        26,
+        10,
+        75,
+        106
+      ],
+      [
+        24,
+        10,
+        79,
+        106
+      ],
+      [
+        18,
+        10,
+        92,
+        106
+      ],
+      [
+        21,
+        10,
+        86,
+        106
+      ],
+      [
+        25,
+        10,
+        78,
+        106
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\bell_hurt.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\bell\\hurt.png",
+    "scale": 0.150997150997151,
+    "bounds": [
+      [
+        23,
+        10,
+        82,
+        106
+      ],
+      [
+        24,
+        10,
+        79,
+        106
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  },
+  {
+    "source": "research\\garden-guard\\s3\\originals\\bell_celebrate.png",
+    "target": "game\\assets\\garden_guard_s3\\actors\\bell\\celebrate.png",
+    "scale": 0.19887429643527205,
+    "bounds": [
+      [
+        25,
+        10,
+        78,
+        106
+      ],
+      [
+        20,
+        11,
+        87,
+        105
+      ],
+      [
+        16,
+        13,
+        95,
+        103
+      ],
+      [
+        25,
+        10,
+        78,
+        106
+      ]
+    ],
+    "operations": [
+      "equal-column slice",
+      "uniform clip scale",
+      "foot y=116",
+      "Lanczos downsample"
+    ]
+  }
+]

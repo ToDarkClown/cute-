@@ -1,0 +1,5912 @@
+[
+  {
+    "id": "s5_life_bigmouth_idle",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_idle.json",
+    "source_sha256": "7e2fe105ee9b0f05a7be63139ed9a5523617a443a1803caadd955379f0aaf52c",
+    "sha256": "e21e0bfc573cea074c196d141dadaa106e0bd0cd765fa66fa3403a23bf892a3c",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        29,
+        110,
+        83
+      ],
+      [
+        9,
+        18,
+        109,
+        94
+      ],
+      [
+        9,
+        26,
+        110,
+        86
+      ],
+      [
+        9,
+        31,
+        110,
+        81
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_walk",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_walk.json",
+    "source_sha256": "6cd41e0028d988cfbee661c1c7176b1095780ff3954bc92dacbbe95cc37bcb37",
+    "sha256": "ba348e442fe5ad79561d53ce2fe0b5001d4bf19a802cdc0ca1d93840cfb54811",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        11,
+        30,
+        106,
+        82
+      ],
+      [
+        11,
+        28,
+        106,
+        84
+      ],
+      [
+        9,
+        29,
+        110,
+        83
+      ],
+      [
+        11,
+        31,
+        106,
+        81
+      ],
+      [
+        12,
+        28,
+        104,
+        84
+      ],
+      [
+        11,
+        27,
+        106,
+        85
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_pet_start",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_pet_start.json",
+    "source_sha256": "1af362a46128c815a73661998c5f7e41adce46069bd6f4cc8247e2cedeeb5969",
+    "sha256": "951e3275464d90cf607bbcf21deb79beecde3e4a944dba44ea749c584028d1a0",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        12,
+        19,
+        104,
+        93
+      ],
+      [
+        9,
+        35,
+        110,
+        77
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_pet_loop.json",
+    "source_sha256": "b2324f5415705b005c8d73e7cb20bab704083056cc23dda55bc48b50be3e8e7a",
+    "sha256": "c5a177fc166eed4ea319ad7ea48fc4aa0daebfab8edebc09f10080335f774d39",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        13,
+        31,
+        102,
+        81
+      ],
+      [
+        9,
+        36,
+        110,
+        76
+      ],
+      [
+        11,
+        31,
+        105,
+        81
+      ],
+      [
+        16,
+        26,
+        95,
+        86
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_pet_end",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_pet_end.json",
+    "source_sha256": "209be8fdabcfaad0d0799e045d79fb4d27f0e4c0350012daff540df0683ae7d6",
+    "sha256": "5325fb37790c57e432efab36405dc05886fd3ecb494b18ee0a5ed7602430149e",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        11,
+        18,
+        105,
+        94
+      ],
+      [
+        9,
+        34,
+        110,
+        78
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_eat",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_eat.json",
+    "source_sha256": "81017455d0314ae8a1a5d4151ccc6f13942b6093b82734d736b2354979f404a4",
+    "sha256": "854b22c5d87f4a81ca039aa4c196c964793bdb9d257e5c2d2fad85073694686e",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        11,
+        18,
+        105,
+        94
+      ],
+      [
+        11,
+        11,
+        105,
+        101
+      ],
+      [
+        9,
+        24,
+        110,
+        88
+      ],
+      [
+        11,
+        24,
+        105,
+        88
+      ],
+      [
+        12,
+        23,
+        103,
+        89
+      ],
+      [
+        12,
+        15,
+        104,
+        97
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_play",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_play.json",
+    "source_sha256": "6cb6317b047a72e20df44ab955fffac7f47b881058d7b118bedeedd68c987df7",
+    "sha256": "48c9ce07f92dbcb1e307a8b1fba09799f876562ec3c6d441e0312afceb0ed0e9",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        15,
+        34,
+        97,
+        78
+      ],
+      [
+        9,
+        39,
+        110,
+        73
+      ],
+      [
+        11,
+        27,
+        106,
+        85
+      ],
+      [
+        12,
+        9,
+        104,
+        103
+      ],
+      [
+        16,
+        25,
+        95,
+        87
+      ],
+      [
+        14,
+        35,
+        100,
+        77
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_held",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_held.json",
+    "source_sha256": "c18dfb2dd459a694d566b060b9841083bf1c36b9d09738a51ee701829f2b86d2",
+    "sha256": "6fb83251127f8d706ed253ac5058f2d0be79e8f4700a9d8dc5de1a31c18d1254",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        13,
+        10,
+        101,
+        102
+      ],
+      [
+        9,
+        20,
+        109,
+        92
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_land",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_land.json",
+    "source_sha256": "0096ea5727c304aaa4c9e66224ceb4eff30a63d72ec86d62ba08d665c74296e0",
+    "sha256": "38841f1d758072af69582683113bd5b542a628568f5bf1207990ec226386d2de",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        9,
+        44,
+        110,
+        68
+      ],
+      [
+        11,
+        37,
+        105,
+        75
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_drowsy",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_drowsy.json",
+    "source_sha256": "2f271a0b067873f57f0af1fa5df570c3e683f3da2840c3a440ea56340476e868",
+    "sha256": "3f65205ebed66631bd814234802f68f1aa09ef244faec0cedc3ac25c01d6e85a",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        32,
+        105,
+        80
+      ],
+      [
+        11,
+        28,
+        105,
+        84
+      ],
+      [
+        11,
+        24,
+        105,
+        88
+      ],
+      [
+        9,
+        43,
+        110,
+        69
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_sleep_start.json",
+    "source_sha256": "dc9c5670eeeff45a67d3fa9de723892590066df5b0594debbe6c5ac747b792a3",
+    "sha256": "54abc3680bf675129294ec88ba4e8f37554d14c24bc0f3a649b1e921fc18f849",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        15,
+        25,
+        98,
+        87
+      ],
+      [
+        9,
+        45,
+        110,
+        67
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_sleep_loop.repair2.json",
+    "source_sha256": "8f74d2f7c18a26aca5d8ab4c384b23e77b3d0b4c9246c59a860d0814b8626b73",
+    "sha256": "0c35380df9910d6f56a5038d74f8c02ccba14c91c8ae561de1dd48d6551aadcc",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        12,
+        53,
+        103,
+        59
+      ],
+      [
+        12,
+        51,
+        104,
+        61
+      ],
+      [
+        12,
+        48,
+        104,
+        64
+      ],
+      [
+        11,
+        51,
+        105,
+        61
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_wake",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_wake.repair2.json",
+    "source_sha256": "c80534a58e36f3c64feb763cf8c5ca1aacc7b291aea6b7ae19752fed70a7126c",
+    "sha256": "1e825d2ca3b5fdf277295a631de8dccc1c84001a9f0b1ad3fcf1f8c440b0a6b5",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        46,
+        110,
+        66
+      ],
+      [
+        11,
+        28,
+        106,
+        84
+      ],
+      [
+        17,
+        12,
+        94,
+        100
+      ],
+      [
+        14,
+        24,
+        99,
+        88
+      ]
+    ],
+    "frame_order": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bigmouth_celebrate",
+    "target": "res://assets/garden_guard_s5/life/bigmouth/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bigmouth_celebrate.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bigmouth_celebrate.retry1.json",
+    "source_sha256": "18eec27489ab1a502f3105ad25b3438080df06046f02377b4519f48862cbb102",
+    "sha256": "3b94812b00d431df0f4c640d8d6c65745480d962e2086a65e4111a7db365c5de",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        24,
+        110,
+        88
+      ],
+      [
+        12,
+        12,
+        104,
+        100
+      ],
+      [
+        9,
+        15,
+        110,
+        97
+      ],
+      [
+        10,
+        24,
+        108,
+        88
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_idle",
+    "target": "res://assets/garden_guard_s5/life/healer/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_idle.json",
+    "source_sha256": "3c145d4f231e01dcbc3ccbbee1ae5209a36cdc41ea90ff69876abd2a970457de",
+    "sha256": "c790040624de2cc64a9c311d4996f496dbb20c994b4f2db9b6ae2b60e08a33b5",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        14,
+        10,
+        99,
+        102
+      ],
+      [
+        13,
+        5,
+        101,
+        107
+      ],
+      [
+        14,
+        9,
+        99,
+        103
+      ],
+      [
+        9,
+        10,
+        110,
+        102
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_walk",
+    "target": "res://assets/garden_guard_s5/life/healer/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_walk.json",
+    "source_sha256": "8ae4d76ed6bf0a1c9d96adc781b54b97f6eeef7fcd6dd73a2afc7200a9551183",
+    "sha256": "0ae9f039f75e1d093f9ca0b47f03984c2d7e679b3fb4fac6160e7d62878ad95b",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        12,
+        7,
+        104,
+        105
+      ],
+      [
+        13,
+        4,
+        101,
+        108
+      ],
+      [
+        13,
+        6,
+        101,
+        106
+      ],
+      [
+        12,
+        7,
+        104,
+        105
+      ],
+      [
+        11,
+        7,
+        105,
+        105
+      ],
+      [
+        13,
+        4,
+        101,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_pet_start",
+    "target": "res://assets/garden_guard_s5/life/healer/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_pet_start.json",
+    "source_sha256": "ea674ddc102c8e5d897b97b9c1355544fedefcb8e8253636de39097be4f0b1ef",
+    "sha256": "7d31cc2be0778f9e97b71c78dbe214070600f47f9a1a34381ffd439a3b93a67e",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        9,
+        13,
+        110,
+        99
+      ],
+      [
+        10,
+        19,
+        107,
+        93
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/healer/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_pet_loop.json",
+    "source_sha256": "4908f417ccff05f21445537dd6c959fe9db46018d632cf7a5503094033a2ffde",
+    "sha256": "af574704c4f0a1ee5cea8fd9339c0db15251bfb75a46ac6a255ea80404f1258e",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        17,
+        16,
+        94,
+        96
+      ],
+      [
+        17,
+        16,
+        94,
+        96
+      ],
+      [
+        15,
+        16,
+        97,
+        96
+      ],
+      [
+        15,
+        20,
+        97,
+        92
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_pet_end",
+    "target": "res://assets/garden_guard_s5/life/healer/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_pet_end.json",
+    "source_sha256": "798bcfd2d56da6595e64a38938d02c8d988d2cdc3df21f87359ceb8e0603afa6",
+    "sha256": "7979388d6d4e72873d4adafb93df0fb52a1c206430e9fa9df5458ede557b53a6",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        10,
+        7,
+        107,
+        105
+      ],
+      [
+        9,
+        13,
+        110,
+        99
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_eat",
+    "target": "res://assets/garden_guard_s5/life/healer/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_eat.json",
+    "source_sha256": "aa81a4f9a058d136ad9fe5dd3480754474f11dc5bebd9544fde607fc147076b6",
+    "sha256": "7a2273d937a9d1357afb8efc59051aca4cc5cce4d40cd822ce1858b071619a6b",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        14,
+        4,
+        99,
+        108
+      ],
+      [
+        13,
+        4,
+        101,
+        108
+      ],
+      [
+        10,
+        4,
+        107,
+        108
+      ],
+      [
+        14,
+        4,
+        99,
+        108
+      ],
+      [
+        15,
+        4,
+        97,
+        108
+      ],
+      [
+        13,
+        4,
+        102,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_play",
+    "target": "res://assets/garden_guard_s5/life/healer/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_play.json",
+    "source_sha256": "f0eddeb8058126e01d5833429e593582da8e5892fb88b7980c6ba5298ea67c7a",
+    "sha256": "8b51594c74853355515dfe634e614155e97fc56269f8eba932b39c6db76f9e5d",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        14,
+        17,
+        100,
+        95
+      ],
+      [
+        18,
+        13,
+        92,
+        99
+      ],
+      [
+        16,
+        6,
+        95,
+        106
+      ],
+      [
+        18,
+        6,
+        91,
+        106
+      ],
+      [
+        16,
+        4,
+        95,
+        108
+      ],
+      [
+        18,
+        7,
+        92,
+        105
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_held",
+    "target": "res://assets/garden_guard_s5/life/healer/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_held.json",
+    "source_sha256": "4341d3ed81b12d6ff41208d67f85d039b95b2f6ef16312b85224c5fbd4bf11b0",
+    "sha256": "9857753fe2afcc5ed8602aa7983676c8b61567b933b01f7a2ff01baba958546e",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        18,
+        10,
+        91,
+        102
+      ],
+      [
+        17,
+        14,
+        93,
+        98
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_land",
+    "target": "res://assets/garden_guard_s5/life/healer/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_land.json",
+    "source_sha256": "b5ae702add54f5f8ad6f2e8d899661c5585b9df11d4f1133bfa4e936f7d0e68c",
+    "sha256": "68cb51e9192f9e71811c12f05aee0b1b094aa53824bad8c28995f6adfd0a5e71",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        13,
+        40,
+        101,
+        72
+      ],
+      [
+        20,
+        23,
+        87,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_drowsy",
+    "target": "res://assets/garden_guard_s5/life/healer/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_drowsy.json",
+    "source_sha256": "94990a3f401df9a1929a4b533bd5412fea45f26f3f5a89d8c699b97fd1036d8f",
+    "sha256": "74200f6e70e2c7d825ab1d86f0fc788df4fd4f46dcd2901aa810242800a18b3b",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        12,
+        5,
+        103,
+        107
+      ],
+      [
+        13,
+        5,
+        101,
+        107
+      ],
+      [
+        10,
+        4,
+        107,
+        108
+      ],
+      [
+        12,
+        4,
+        103,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/healer/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_sleep_start.json",
+    "source_sha256": "88d8dccb1454d29e33f391de37930cd8f8b0d2b05ee3f506b32ca6c92024bc3a",
+    "sha256": "f47fd8a6708b2c85f6a191ea7bc73a6697c0523af7f237d8442b4abde3284abe",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        20,
+        23,
+        88,
+        89
+      ],
+      [
+        14,
+        35,
+        99,
+        77
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/healer/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_sleep_loop.repair2.json",
+    "source_sha256": "bc25a23e13768260b8b47d688fb3890fa85dc7183a8d69bf60c05603201aec9d",
+    "sha256": "49cacdd540ec49aeee3287b298112260a7d90ce5b0c42aea2b3f7f5d7db7f120",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        23,
+        48,
+        82,
+        64
+      ],
+      [
+        23,
+        48,
+        82,
+        64
+      ],
+      [
+        23,
+        48,
+        82,
+        64
+      ],
+      [
+        22,
+        49,
+        83,
+        63
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_wake",
+    "target": "res://assets/garden_guard_s5/life/healer/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_wake.repair3.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_wake.repair3.json",
+    "source_sha256": "eb55ce45ab13ab3a621cb897348e6cf2c7021bec93e8369a3b808adc547d8e1e",
+    "sha256": "3ae50e9e9706445170f079621111fc48bfa1745a1f1699cd2f99294c910a8112",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        12,
+        26,
+        104,
+        86
+      ],
+      [
+        18,
+        16,
+        92,
+        96
+      ],
+      [
+        11,
+        4,
+        106,
+        108
+      ],
+      [
+        16,
+        8,
+        96,
+        104
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_healer_celebrate",
+    "target": "res://assets/garden_guard_s5/life/healer/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_healer_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_healer_celebrate.json",
+    "source_sha256": "0392049ea6ec400dd69129b0db62d60ffb83122417d995ddd879395da352fa0b",
+    "sha256": "f5e53cee7157114e7d05d19c80a635d9f2570c7660db75a92add4f5e78c7b2a2",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        19,
+        31,
+        90,
+        81
+      ],
+      [
+        16,
+        16,
+        96,
+        96
+      ],
+      [
+        18,
+        4,
+        91,
+        108
+      ],
+      [
+        13,
+        19,
+        102,
+        93
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_idle",
+    "target": "res://assets/garden_guard_s5/life/longneck/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_idle.json",
+    "source_sha256": "d61791c71a66456a3e13322e37257b2a9f047dbd489e730b332568fc2dfa1338",
+    "sha256": "2426b86125a5230c990511f5fc6fbb5c918bd70ff8cd3c07c53a974433aca463",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        19,
+        9,
+        89,
+        103
+      ],
+      [
+        19,
+        4,
+        89,
+        108
+      ],
+      [
+        19,
+        4,
+        90,
+        108
+      ],
+      [
+        20,
+        10,
+        88,
+        102
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_walk",
+    "target": "res://assets/garden_guard_s5/life/longneck/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_walk.json",
+    "source_sha256": "255e1dd7d123709d59351f30e60a06d0477d71e6bbdf9016f6d099ea6282e274",
+    "sha256": "68ad230e6e8d123c68505acd35d766e533601b6043038eacb2c98b4f0ca45b99",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        18,
+        7,
+        91,
+        105
+      ],
+      [
+        18,
+        5,
+        91,
+        107
+      ],
+      [
+        18,
+        4,
+        91,
+        108
+      ],
+      [
+        18,
+        11,
+        91,
+        101
+      ],
+      [
+        19,
+        6,
+        90,
+        106
+      ],
+      [
+        17,
+        6,
+        93,
+        106
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_pet_start",
+    "target": "res://assets/garden_guard_s5/life/longneck/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_pet_start.json",
+    "source_sha256": "6f4d09b89c4911554a273a5ce751be6f292e32c3735d57ccea8cea938fd021b1",
+    "sha256": "977446e1ca107fcf843669ac9f5ad08e8084b82de85f2d2a3e4199687e169d19",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        27,
+        12,
+        73,
+        100
+      ],
+      [
+        26,
+        31,
+        75,
+        81
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/longneck/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_pet_loop.json",
+    "source_sha256": "0ec1292a4190504a538fc1770b7cfed400165377891fce80cce42d4a089dbccf",
+    "sha256": "97e292f285d262f15ac0c321b428192443be1199178e089e2d13951a04b9e366",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        25,
+        20,
+        77,
+        92
+      ],
+      [
+        27,
+        16,
+        74,
+        96
+      ],
+      [
+        25,
+        21,
+        77,
+        91
+      ],
+      [
+        28,
+        16,
+        71,
+        96
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_pet_end",
+    "target": "res://assets/garden_guard_s5/life/longneck/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_pet_end.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_pet_end.repair2.json",
+    "source_sha256": "86353b84663632ffee1b7df33fd33f0dcef990f356ff02ee3859bcc79d4e4ce3",
+    "sha256": "83e5b60698e1563b2eb92031ba0eebba907493b493700f1e1b81d72ffe410a24",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        25,
+        4,
+        78,
+        108
+      ],
+      [
+        24,
+        24,
+        79,
+        88
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_eat",
+    "target": "res://assets/garden_guard_s5/life/longneck/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_eat.json",
+    "source_sha256": "be3a21a20fee18f592a6e6c1f066a8ba5414421717d4bb61c13f3b624a16f558",
+    "sha256": "db5fec64301a332daf49186827d341757e3145bd415faa73fc8af8b01e418d47",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        22,
+        4,
+        83,
+        108
+      ],
+      [
+        23,
+        4,
+        82,
+        108
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        23,
+        4,
+        82,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_play",
+    "target": "res://assets/garden_guard_s5/life/longneck/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_play.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_play.retry1.json",
+    "source_sha256": "79742a690482b0aa8f76b0abb5911f7129966e6386b07ff66db792f3d8824716",
+    "sha256": "5c49aa81d161832c2341e96095eee2bc3db264e392d7905801f0b90579065d02",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        23,
+        50,
+        81,
+        62
+      ],
+      [
+        15,
+        36,
+        98,
+        76
+      ],
+      [
+        11,
+        27,
+        105,
+        85
+      ],
+      [
+        15,
+        12,
+        98,
+        100
+      ],
+      [
+        21,
+        4,
+        85,
+        108
+      ],
+      [
+        22,
+        18,
+        83,
+        94
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_held",
+    "target": "res://assets/garden_guard_s5/life/longneck/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_held.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_held.retry1.json",
+    "source_sha256": "3b704d0d163048c22615df2d49bdd378a17ae327e2e7e057b6d9511d2be59e74",
+    "sha256": "e0eff309edcce9df7f7916199a22425414dbc1781abb6021bff5aaa7454a1359",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        23,
+        11,
+        82,
+        101
+      ],
+      [
+        22,
+        10,
+        84,
+        102
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_land",
+    "target": "res://assets/garden_guard_s5/life/longneck/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_land.json",
+    "source_sha256": "8124981d974449298e236951c95470f67a814b0571f574f245027f5e4bd991e1",
+    "sha256": "f183437b6c8f0c07e88ebc267e493b025ef5680851b1228d09937b7b4abd66e7",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        19,
+        45,
+        89,
+        67
+      ],
+      [
+        18,
+        23,
+        91,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_drowsy",
+    "target": "res://assets/garden_guard_s5/life/longneck/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_drowsy.json",
+    "source_sha256": "4ad0e198eb2e3d3c1a85e5b7832f58475248184644e7e15967787aa2b46ee670",
+    "sha256": "3595f9c412e7728e5ec1bd1e385eb2fe46170a53516915311d6a08bc77efafee",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        23,
+        10,
+        81,
+        102
+      ],
+      [
+        23,
+        10,
+        81,
+        102
+      ],
+      [
+        22,
+        4,
+        83,
+        108
+      ],
+      [
+        22,
+        13,
+        83,
+        99
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/longneck/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_sleep_start.json",
+    "source_sha256": "271a78701df0fd577aec5ba3eee3d73bdcf369c17f8877bf3445cb41d4a97feb",
+    "sha256": "0e6c111095632933573c74922260488774f80afefb2e5f171d34b426e71d74d3",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        19,
+        23,
+        90,
+        89
+      ],
+      [
+        21,
+        47,
+        86,
+        65
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/longneck/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_sleep_loop.repair2.json",
+    "source_sha256": "ceb6b576932cb4537340f156d2b48900d1ed373d0d53d5d7b328b4b52f6eb2a2",
+    "sha256": "0e4a786735f83e55a476b3ccd97c44e75225ab4638ce9b8f240a6faca314519d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        20,
+        52,
+        87,
+        60
+      ],
+      [
+        20,
+        50,
+        87,
+        62
+      ],
+      [
+        20,
+        48,
+        87,
+        64
+      ],
+      [
+        20,
+        52,
+        87,
+        60
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_wake",
+    "target": "res://assets/garden_guard_s5/life/longneck/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_wake.repair2.json",
+    "source_sha256": "f8306b01c9bbaff6f9c185e97879b19529a4f8088392b26de981f9f42caaa9b5",
+    "sha256": "0e874dadf8486e2e494e1ebe3e02781957116e0d9516b0a6d27ad9902f0cbb20",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        17,
+        41,
+        93,
+        71
+      ],
+      [
+        18,
+        23,
+        92,
+        89
+      ],
+      [
+        16,
+        4,
+        95,
+        108
+      ],
+      [
+        16,
+        11,
+        95,
+        101
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_longneck_celebrate",
+    "target": "res://assets/garden_guard_s5/life/longneck/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_longneck_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_longneck_celebrate.json",
+    "source_sha256": "715be79965326b46bb03fae5717b53dac2a80c691e66615c51405a34784e1784",
+    "sha256": "771ce2ebe52a735889518b06eb9132df0aaf71b9f2f41fea1337726d5dcb3928",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        21,
+        33,
+        86,
+        79
+      ],
+      [
+        22,
+        8,
+        84,
+        104
+      ],
+      [
+        22,
+        4,
+        84,
+        108
+      ],
+      [
+        22,
+        12,
+        84,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_idle",
+    "target": "res://assets/garden_guard_s5/life/fog/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_idle.json",
+    "source_sha256": "a518c9596da2a0ec4c91cc0315768cbddd3486f532726a074fb57cf7038ac652",
+    "sha256": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        36,
+        105,
+        76
+      ],
+      [
+        9,
+        28,
+        110,
+        84
+      ],
+      [
+        10,
+        44,
+        107,
+        68
+      ],
+      [
+        12,
+        37,
+        104,
+        75
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_walk",
+    "target": "res://assets/garden_guard_s5/life/fog/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_walk.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_walk.retry1.json",
+    "source_sha256": "0a0c07e3824ed9fad68a928fe10e4a1483a92c4521b8ccf0ed9e664d7f05806f",
+    "sha256": "5f4b886150dd36977795ff4c512b55c67a4bef769ae91f153550fa0266c35c3f",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        9,
+        24,
+        110,
+        88
+      ],
+      [
+        11,
+        24,
+        105,
+        88
+      ],
+      [
+        9,
+        28,
+        109,
+        84
+      ],
+      [
+        9,
+        26,
+        109,
+        86
+      ],
+      [
+        11,
+        25,
+        105,
+        87
+      ],
+      [
+        9,
+        30,
+        109,
+        82
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_pet_start",
+    "target": "res://assets/garden_guard_s5/life/fog/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_pet_start.json",
+    "source_sha256": "ebd9d2e4e68b2208bf9c377c70b2cc3b212c4c1158e8ff67e50e64ee80a25fcc",
+    "sha256": "4ec3a61cb331b4636422eb893ae8218cf633481e0bda0556e739b3e7263422b3",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        9,
+        32,
+        110,
+        80
+      ],
+      [
+        9,
+        42,
+        110,
+        70
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/fog/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_pet_loop.json",
+    "source_sha256": "762f918aca56a02b486c5fefa1016666e91e397ed20cf6eb7f9b65a1ce4f66f9",
+    "sha256": "6ae37be66325f364f90f6453e0ba4431671524ee96e18baf7395cc457c7f7b83",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        29,
+        110,
+        83
+      ],
+      [
+        9,
+        30,
+        109,
+        82
+      ],
+      [
+        9,
+        28,
+        110,
+        84
+      ],
+      [
+        9,
+        29,
+        110,
+        83
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_pet_end",
+    "target": "res://assets/garden_guard_s5/life/fog/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_pet_end.json",
+    "source_sha256": "9cf1b027059e8161f9bc405067c855b8cc0848af2fcf4a6dba3de4806901613b",
+    "sha256": "a9b7593d949a61d34a4e508466fface0bfc27d9f1dcc62643e2193f00c83e8dc",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        10,
+        32,
+        108,
+        80
+      ],
+      [
+        9,
+        37,
+        110,
+        75
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_eat",
+    "target": "res://assets/garden_guard_s5/life/fog/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_eat.json",
+    "source_sha256": "d726a963ed8481c8643057a150589001cd21bf5f670d0aeebb59e9b9ba9ede73",
+    "sha256": "037ba7d39e4a14db10c09acfc3959ab4f837cde929a45633793c724a8d841a00",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        9,
+        24,
+        110,
+        88
+      ],
+      [
+        9,
+        24,
+        109,
+        88
+      ],
+      [
+        9,
+        23,
+        110,
+        89
+      ],
+      [
+        9,
+        23,
+        109,
+        89
+      ],
+      [
+        9,
+        24,
+        110,
+        88
+      ],
+      [
+        9,
+        24,
+        109,
+        88
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_play",
+    "target": "res://assets/garden_guard_s5/life/fog/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_play.json",
+    "source_sha256": "0d1623de48c9eb5e0a74bb20ec9f5b673950f300ba7a783a6f5b097bd9124362",
+    "sha256": "94b04d6e1e6208151c8c8f580f1ae137f1ef4fa95e133acef87d756a23836519",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        12,
+        42,
+        104,
+        70
+      ],
+      [
+        14,
+        34,
+        100,
+        78
+      ],
+      [
+        9,
+        30,
+        110,
+        82
+      ],
+      [
+        18,
+        35,
+        92,
+        77
+      ],
+      [
+        10,
+        33,
+        107,
+        79
+      ],
+      [
+        13,
+        35,
+        101,
+        77
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_held",
+    "target": "res://assets/garden_guard_s5/life/fog/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_held.json",
+    "source_sha256": "4d63bad206c2d84a95e2863aa9de875273a556925ba85329afe68f9866ef2e4a",
+    "sha256": "6db721eef847ef418f6623b9f74bdc940d31d0aefff542b7a9522d612e6124ac",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        10,
+        24,
+        107,
+        88
+      ],
+      [
+        9,
+        26,
+        110,
+        86
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_land",
+    "target": "res://assets/garden_guard_s5/life/fog/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_land.json",
+    "source_sha256": "60741207b4d95b7306053764b58e8673574a48f5a114a74d09d5f014b3deb4d5",
+    "sha256": "e86861adaeabaef9809ea5d4cd97028f380b234392290b14080c9bc96a798e4f",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        9,
+        49,
+        110,
+        63
+      ],
+      [
+        9,
+        37,
+        110,
+        75
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_drowsy",
+    "target": "res://assets/garden_guard_s5/life/fog/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_drowsy.json",
+    "source_sha256": "d3dddea17446d587c3cf5214976e0b21fe55c6c5d3e28eb8c992c06788037340",
+    "sha256": "157e513739fec63ae84a6efa22c61c184cbf01fdecb8585e29a6b2c6235738e8",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        34,
+        110,
+        78
+      ],
+      [
+        9,
+        33,
+        109,
+        79
+      ],
+      [
+        9,
+        30,
+        109,
+        82
+      ],
+      [
+        10,
+        38,
+        107,
+        74
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/fog/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_sleep_start.json",
+    "source_sha256": "2e41ce4631f8936a95fa4a850f7b01f23b5154820e944281e1b0e4b7aaf743a3",
+    "sha256": "00cf0068900a52af466b3c22303d54c4754b77756b5455156969e03530e9ba62",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        13,
+        27,
+        102,
+        85
+      ],
+      [
+        9,
+        40,
+        110,
+        72
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/fog/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_sleep_loop.repair2.json",
+    "source_sha256": "66e851f27faf78191478cfd4e6b7cb885b14fc3da83ced05e8b3763e3ee00a07",
+    "sha256": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        15,
+        52,
+        97,
+        60
+      ],
+      [
+        15,
+        50,
+        97,
+        62
+      ],
+      [
+        16,
+        48,
+        96,
+        64
+      ],
+      [
+        15,
+        54,
+        97,
+        58
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_wake",
+    "target": "res://assets/garden_guard_s5/life/fog/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_wake.repair2.json",
+    "source_sha256": "d0bc311f272048153577c7e6f133978a93a28885c491eb8e7fe3d9cd787c1bae",
+    "sha256": "d5be8e0362559c3ebb05ea63523ca030299370887212009f2fca133fdd32f578",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        13,
+        43,
+        101,
+        69
+      ],
+      [
+        18,
+        33,
+        91,
+        79
+      ],
+      [
+        9,
+        17,
+        110,
+        95
+      ],
+      [
+        17,
+        17,
+        94,
+        95
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_fog_celebrate",
+    "target": "res://assets/garden_guard_s5/life/fog/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_fog_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_fog_celebrate.json",
+    "source_sha256": "897e7dcabba659734df8ab0455d6aa13324f33b24b1a9a0af13178289852a94e",
+    "sha256": "752401e8241d5486242f1f0b4d220d9d9ecf2104172e5eeec0a417769afb4b1e",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        12,
+        48,
+        104,
+        64
+      ],
+      [
+        10,
+        24,
+        108,
+        88
+      ],
+      [
+        9,
+        12,
+        110,
+        100
+      ],
+      [
+        10,
+        38,
+        107,
+        74
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_idle",
+    "target": "res://assets/garden_guard_s5/life/mushroom/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_idle.json",
+    "source_sha256": "07088e3959f12a6ed4e3f6c1f5f549f8b746a461b99e67a669bcce588d20ee9b",
+    "sha256": "285051db3028b48c49b8a8dd1fce8dfb7ac2ba08aa5513fab32cad7d7ec9688d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        11,
+        106,
+        101
+      ],
+      [
+        10,
+        4,
+        108,
+        108
+      ],
+      [
+        10,
+        8,
+        107,
+        104
+      ],
+      [
+        11,
+        12,
+        106,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_walk",
+    "target": "res://assets/garden_guard_s5/life/mushroom/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_walk.json",
+    "source_sha256": "2a5aa14824edb183a2a2be9b447fcad0afc8260576d1deb8d64d05c49776d7d1",
+    "sha256": "fc8513c22a79342471d4185a3a7e1d8845a0f7244efd3bf60b6e87cb6e92b171",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        9,
+        9,
+        110,
+        103
+      ],
+      [
+        9,
+        9,
+        109,
+        103
+      ],
+      [
+        9,
+        8,
+        110,
+        104
+      ],
+      [
+        9,
+        8,
+        109,
+        104
+      ],
+      [
+        9,
+        9,
+        109,
+        103
+      ],
+      [
+        9,
+        9,
+        110,
+        103
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_pet_start",
+    "target": "res://assets/garden_guard_s5/life/mushroom/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_pet_start.json",
+    "source_sha256": "fadb1a28a3bb8345cf581c2d39173734751fbc90702fa7e90917ec458d8f1b35",
+    "sha256": "2136f955f4b71f425567bdbec51740c7d746994645ab88010c9b6719874dba11",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        10,
+        12,
+        107,
+        100
+      ],
+      [
+        12,
+        23,
+        104,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/mushroom/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_pet_loop.json",
+    "source_sha256": "0405b996f27266587ee98ee59053ba4cc84d11edfaa03f47299f34e356435be9",
+    "sha256": "a687eda58a33ea878643c939a7e51419cae3f1d95fe5bbe4a0d99075717b45c4",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        15,
+        16,
+        97,
+        96
+      ],
+      [
+        15,
+        16,
+        97,
+        96
+      ],
+      [
+        13,
+        17,
+        102,
+        95
+      ],
+      [
+        17,
+        16,
+        93,
+        96
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_pet_end",
+    "target": "res://assets/garden_guard_s5/life/mushroom/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_pet_end.json",
+    "source_sha256": "dd1f6d18cc6c5f7c39459b9244594d3cb6cf5bc1562dd2fc540edbd67b9e3a26",
+    "sha256": "697d5acf51b95ac2a162f9abcbda83eb37e0ae2479b0014067ebfa3789d9d8be",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        12,
+        4,
+        103,
+        108
+      ],
+      [
+        11,
+        13,
+        106,
+        99
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_eat",
+    "target": "res://assets/garden_guard_s5/life/mushroom/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_eat.json",
+    "source_sha256": "1901d40c314b5669a03d50e697e4dd8dc03e96f5fa30e73dfd7638a62d034cc5",
+    "sha256": "ad59fec28c88a91db70b2282c03fe4821d37e54fae700ae9b2d12987e5e4c149",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        9,
+        4,
+        110,
+        108
+      ],
+      [
+        9,
+        5,
+        110,
+        107
+      ],
+      [
+        9,
+        4,
+        110,
+        108
+      ],
+      [
+        9,
+        5,
+        110,
+        107
+      ],
+      [
+        9,
+        4,
+        109,
+        108
+      ],
+      [
+        9,
+        4,
+        110,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_play",
+    "target": "res://assets/garden_guard_s5/life/mushroom/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_play.json",
+    "source_sha256": "ad6c5a37f97578428d54b97ce2f919570ebfd5a2424a0138caeb85957ee24fdf",
+    "sha256": "0f38ddb1c658273860f57be8681af5ed81b3e4aa22b1fba5770e3328888baaa2",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        10,
+        22,
+        107,
+        90
+      ],
+      [
+        14,
+        19,
+        100,
+        93
+      ],
+      [
+        9,
+        14,
+        110,
+        98
+      ],
+      [
+        11,
+        15,
+        105,
+        97
+      ],
+      [
+        14,
+        4,
+        99,
+        108
+      ],
+      [
+        11,
+        16,
+        106,
+        96
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_held",
+    "target": "res://assets/garden_guard_s5/life/mushroom/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_held.json",
+    "source_sha256": "4b9c07f2b3a2a0f2137f871733e0d013367baf5b30e2bdba9845660321da82d0",
+    "sha256": "75bdac69b938925872c5d180f18225a2d9b74e3eebfc4565f05816a582671560",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        11,
+        10,
+        105,
+        102
+      ],
+      [
+        15,
+        10,
+        97,
+        102
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_land",
+    "target": "res://assets/garden_guard_s5/life/mushroom/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_land.json",
+    "source_sha256": "b1aa287c6f4c03c7940668a74fb90409dc8047f029450a552ff124da2221cce1",
+    "sha256": "b724bd6a34d0eef4908098746a32d5dbfb9392412d6ea15178bb347bd93836f7",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        10,
+        38,
+        108,
+        74
+      ],
+      [
+        16,
+        23,
+        95,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_drowsy",
+    "target": "res://assets/garden_guard_s5/life/mushroom/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_drowsy.json",
+    "source_sha256": "2e916b7ac5434973e6f54e8f36ac992f6b88db2acb949c3133a9b4efc88b98a2",
+    "sha256": "dd2ae58a3b13ef2ddcc3ad94e951866c6e5fa4482822d898f1722441e8eccea0",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        8,
+        106,
+        104
+      ],
+      [
+        9,
+        5,
+        109,
+        107
+      ],
+      [
+        9,
+        7,
+        110,
+        105
+      ],
+      [
+        9,
+        18,
+        109,
+        94
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/mushroom/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_sleep_start.json",
+    "source_sha256": "92b6e367fafa861ffafedad0268c4a6aa6f0293ca3bb8fde5856088e6b83f18f",
+    "sha256": "e7e9b9d90e5c2881d248aa4aec593d15c0b325d46344a6bf621bd25390a11ea2",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        18,
+        23,
+        92,
+        89
+      ],
+      [
+        16,
+        34,
+        96,
+        78
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/mushroom/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_sleep_loop.repair2.json",
+    "source_sha256": "8541fb1264d874063ce775b81a3ec4a0026d3a95431c327f15c02826f4654212",
+    "sha256": "d3d5531cd19cb7951d4d7ecbf650c3ea81dffbe1055eba955956b939f49dd141",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        27,
+        52,
+        74,
+        60
+      ],
+      [
+        26,
+        51,
+        75,
+        61
+      ],
+      [
+        26,
+        48,
+        75,
+        64
+      ],
+      [
+        26,
+        52,
+        76,
+        60
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_wake",
+    "target": "res://assets/garden_guard_s5/life/mushroom/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_wake.repair2.json",
+    "source_sha256": "984e9c26d5415d40da51f030af1dec783783e3ec5d3ebc5ad59dd90098174068",
+    "sha256": "0f9b97b6fce1b4d79060a21cbe71fb0531a264dc8f9db6b23755cb6d8801991e",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        14,
+        28,
+        100,
+        84
+      ],
+      [
+        15,
+        16,
+        98,
+        96
+      ],
+      [
+        14,
+        4,
+        99,
+        108
+      ],
+      [
+        14,
+        6,
+        99,
+        106
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_mushroom_celebrate",
+    "target": "res://assets/garden_guard_s5/life/mushroom/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_mushroom_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_mushroom_celebrate.json",
+    "source_sha256": "4742610c83cb1253eaa204a1497dd1931ba9a532ebe5beacf6990b9587584876",
+    "sha256": "53bf1aaac715cb0d3f040bc7b504a91f41fffee05770f9658d4241d6625cbf13",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        14,
+        23,
+        100,
+        89
+      ],
+      [
+        11,
+        11,
+        106,
+        101
+      ],
+      [
+        12,
+        4,
+        104,
+        108
+      ],
+      [
+        13,
+        16,
+        101,
+        96
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_idle",
+    "target": "res://assets/garden_guard_s5/life/bell/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_idle.json",
+    "source_sha256": "837fb7f16954fb39a627974f84a4666fc47eb495a66556b460d5b71d8e8ff43e",
+    "sha256": "124c59dbde126c3292e00b16cf36c646f6b51146d3342feb46cf509b34aa16a5",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        26,
+        11,
+        76,
+        101
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        19,
+        12,
+        89,
+        100
+      ],
+      [
+        26,
+        11,
+        76,
+        101
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_walk",
+    "target": "res://assets/garden_guard_s5/life/bell/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_walk.json",
+    "source_sha256": "99210ea2c41537cccc26f217eee26cb32a9426d8320c39fbff87a34aa177c28f",
+    "sha256": "0a8119a35cf3c2fc7eaafbea6467ba398e100c833c2274b82752ef4aa2d493d7",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        24,
+        5,
+        80,
+        107
+      ],
+      [
+        23,
+        5,
+        81,
+        107
+      ],
+      [
+        23,
+        5,
+        82,
+        107
+      ],
+      [
+        25,
+        5,
+        78,
+        107
+      ],
+      [
+        24,
+        4,
+        80,
+        108
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_pet_start",
+    "target": "res://assets/garden_guard_s5/life/bell/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_pet_start.json",
+    "source_sha256": "c35a5d59076e1a097ffab28ed1304004d62a5e274a6a73b2c70d891cd2cd2966",
+    "sha256": "cc25444b1d43a9241568aa3ec9b9f184c8c566b3f431a9774eb17515085adecf",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        22,
+        12,
+        83,
+        100
+      ],
+      [
+        24,
+        24,
+        80,
+        88
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/bell/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_pet_loop.json",
+    "source_sha256": "64ad7eae7e50f92f62b6ad4a61a9a4f505143ea3b37d25805316818c652231ff",
+    "sha256": "6e3f169375331005dcf5e9343c06816f80feddf439c9934d6e9b3bf83c22837a",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        28,
+        16,
+        71,
+        96
+      ],
+      [
+        25,
+        16,
+        78,
+        96
+      ],
+      [
+        28,
+        16,
+        72,
+        96
+      ],
+      [
+        27,
+        17,
+        74,
+        95
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_pet_end",
+    "target": "res://assets/garden_guard_s5/life/bell/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_pet_end.json",
+    "source_sha256": "96b24bfa0ddda1cb53044b88b7dacaa754a0a1ba22c0f3551076ac54eb53ad34",
+    "sha256": "f6645203c71d536ee732b8a379f9218e3b1d71e21ae11490e61c222adbbf23b5",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        25,
+        8,
+        78,
+        104
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_eat",
+    "target": "res://assets/garden_guard_s5/life/bell/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_eat.json",
+    "source_sha256": "a19bd0d6c1c3f3c62041528ae84720a142782a475e48316b32c5e70d7d6c3bfe",
+    "sha256": "cf4825df1aaed8c98d945e8d725b4178d17f07ff70c76097a03cedd0fb8ee3ac",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        21,
+        4,
+        85,
+        108
+      ],
+      [
+        23,
+        4,
+        82,
+        108
+      ],
+      [
+        23,
+        4,
+        82,
+        108
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        21,
+        4,
+        85,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_play",
+    "target": "res://assets/garden_guard_s5/life/bell/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_play.json",
+    "source_sha256": "5fae3abf2b722a1a85177f1a61cc1714dc349b7467955b9307bb6a10bae6713f",
+    "sha256": "08d31b06b5d4af356d2182c00ff394a18b19c4e02cbb55b2f47333be4c81a587",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        19,
+        20,
+        89,
+        92
+      ],
+      [
+        19,
+        17,
+        89,
+        95
+      ],
+      [
+        21,
+        16,
+        85,
+        96
+      ],
+      [
+        20,
+        16,
+        87,
+        96
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        25,
+        14,
+        77,
+        98
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_held",
+    "target": "res://assets/garden_guard_s5/life/bell/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_held.json",
+    "source_sha256": "37e5b105c293b878f9d7a7299369aa840a1e36a5ebb418bfc03fcd4406ab5430",
+    "sha256": "fff9eba4fc51afaec3dbce70544e69d01e4c6a3c9b5996d3bcab2a98b000a5e4",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        26,
+        12,
+        76,
+        100
+      ],
+      [
+        24,
+        10,
+        79,
+        102
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_land",
+    "target": "res://assets/garden_guard_s5/life/bell/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_land.json",
+    "source_sha256": "87036c50e4dd4befbf544f76e96aa3f0758e81b0f9d66563c314c403dabe5df1",
+    "sha256": "b6279ce00ced6d944e8c73803395da1e782e6ada1ad8c56fcbe691e4f4044872",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        13,
+        36,
+        102,
+        76
+      ],
+      [
+        29,
+        23,
+        70,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_drowsy",
+    "target": "res://assets/garden_guard_s5/life/bell/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_drowsy.json",
+    "source_sha256": "97681e330008e727f2b42527e493ad7919d0c0358d0ec07451094119b82e4fd9",
+    "sha256": "0a7625d7d1b9c422dce256cb70013fdb1d397a8a548bf19c96ea0e1e33fff6e0",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        24,
+        5,
+        79,
+        107
+      ],
+      [
+        19,
+        4,
+        90,
+        108
+      ],
+      [
+        18,
+        5,
+        92,
+        107
+      ],
+      [
+        20,
+        12,
+        88,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/bell/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_sleep_start.json",
+    "source_sha256": "fbc9201de3efaaa507855d4c23d1bb912eb8867e0df6b66d194b16b0456242fd",
+    "sha256": "012cf53573a3f489c3c31d3bafa9783cfa89cbd925059e81f127a924c469f0bb",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        30,
+        23,
+        67,
+        89
+      ],
+      [
+        21,
+        50,
+        85,
+        62
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/bell/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_sleep_loop.repair2.json",
+    "source_sha256": "c64552b1c1b33011649129f1789baef6c1fe3974125cab598cb5bf7e79bbede3",
+    "sha256": "3616cfd7f34634650c6823da33594769c30d55db076ab01d9c0ffb805d65ced3",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        18,
+        52,
+        91,
+        60
+      ],
+      [
+        18,
+        50,
+        91,
+        62
+      ],
+      [
+        19,
+        48,
+        90,
+        64
+      ],
+      [
+        18,
+        52,
+        91,
+        60
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_wake",
+    "target": "res://assets/garden_guard_s5/life/bell/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_wake.repair2.json",
+    "source_sha256": "b042f9c328309db5b6041263ce2e0ae1a2ae074ae423eb70bcb6320981d854cb",
+    "sha256": "164b0cab03b4d1164b2d8f177c31e58efe7177f63e7a87e8468dceb474a398a1",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        38,
+        105,
+        74
+      ],
+      [
+        12,
+        17,
+        104,
+        95
+      ],
+      [
+        19,
+        4,
+        90,
+        108
+      ],
+      [
+        21,
+        4,
+        85,
+        108
+      ]
+    ],
+    "frame_order": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_bell_celebrate",
+    "target": "res://assets/garden_guard_s5/life/bell/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_bell_celebrate.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_bell_celebrate.retry1.json",
+    "source_sha256": "8e247d908bbac891e8dea6477a6f0337b9b1ffeeb87a85edd09d50ece2484e8b",
+    "sha256": "8882a3063ee138105f96a17ebb2bddd62bba4e60569ee343271ab0271610eadd",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        23,
+        30,
+        81,
+        82
+      ],
+      [
+        19,
+        12,
+        90,
+        100
+      ],
+      [
+        19,
+        4,
+        89,
+        108
+      ],
+      [
+        23,
+        18,
+        82,
+        94
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_idle",
+    "target": "res://assets/garden_guard_s5/life/deepseek/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_idle.json",
+    "source_sha256": "aa66b08bc82c9973585fdc7a7e79be80c30ec25a9fd622c6b2528bf962b16c40",
+    "sha256": "c33dc33816c00b170dcc64f3f1bc4c8f8871ffc106b6a805dc4adff97d804320",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        26,
+        4,
+        76,
+        108
+      ],
+      [
+        28,
+        5,
+        72,
+        107
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_walk",
+    "target": "res://assets/garden_guard_s5/life/deepseek/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_walk.json",
+    "source_sha256": "82f7527432c9b178b3870ef3a7a5eda2de9110186a015f40f8fc7900a844fda4",
+    "sha256": "8aa69d0b3e53a51bef87b1817d792c814dd3c39ec4ad5f36e39df9a1e5945b1b",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        29,
+        4,
+        70,
+        108
+      ],
+      [
+        29,
+        4,
+        69,
+        108
+      ],
+      [
+        29,
+        5,
+        70,
+        107
+      ],
+      [
+        29,
+        4,
+        69,
+        108
+      ],
+      [
+        29,
+        4,
+        69,
+        108
+      ],
+      [
+        29,
+        5,
+        69,
+        107
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_pet_start",
+    "target": "res://assets/garden_guard_s5/life/deepseek/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_pet_start.json",
+    "source_sha256": "7a7844ac58a43969883011c4b1743fb7b571cd9b74efed1410ccb0827df033b2",
+    "sha256": "f9f1758355b6321f54b8cc885910b8835a8df7317a149f3dca377a93dc343bf9",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        29,
+        12,
+        70,
+        100
+      ],
+      [
+        27,
+        20,
+        73,
+        92
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/deepseek/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_pet_loop.json",
+    "source_sha256": "c628f89e259bfc1541cdb9e71996e92cbadea7cf2f80b0a8bf61bccdc613cf94",
+    "sha256": "4d7dee8258738bbbbaeb0c55316a58ff60186f26267c5042c86ec6b7d3cdf972",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        33,
+        16,
+        62,
+        96
+      ],
+      [
+        32,
+        19,
+        63,
+        93
+      ],
+      [
+        32,
+        17,
+        64,
+        95
+      ],
+      [
+        30,
+        17,
+        67,
+        95
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_pet_end",
+    "target": "res://assets/garden_guard_s5/life/deepseek/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_pet_end.json",
+    "source_sha256": "9d07826da60bbf6e7b9cc2b53b49028ecdc3c1cd4de1ab748b48a6d2ff95fdad",
+    "sha256": "ecadd0a491f675d16097acd25d1aa66e3823a28a71c7df977df96b570c87ed9a",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        26,
+        4,
+        76,
+        108
+      ],
+      [
+        26,
+        6,
+        75,
+        106
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_eat",
+    "target": "res://assets/garden_guard_s5/life/deepseek/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_eat.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_eat.json",
+    "source_sha256": "b7f79547b24442c7306e8daaf06fa6329fa89dc09c02b1d5ae4eaf41573dfbf9",
+    "sha256": "42544f5775eb30e6463b474edc188c1757144e2c20d05036577cd09fda2e16a3",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_play",
+    "target": "res://assets/garden_guard_s5/life/deepseek/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_play.json",
+    "source_sha256": "a58714993f0629916500afe147f78e1efff6d9c3dfb33d843536483abb7e0251",
+    "sha256": "eeaec83343f3244894580f99b1074229bd752875d212b9bd87b198899d9c52a0",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        25,
+        12,
+        77,
+        100
+      ],
+      [
+        23,
+        13,
+        81,
+        99
+      ],
+      [
+        22,
+        8,
+        83,
+        104
+      ],
+      [
+        28,
+        7,
+        72,
+        105
+      ],
+      [
+        28,
+        4,
+        72,
+        108
+      ],
+      [
+        24,
+        7,
+        80,
+        105
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_held",
+    "target": "res://assets/garden_guard_s5/life/deepseek/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_held.json",
+    "source_sha256": "1c6d9ecf17d3a86e7c92b39ecb7635671ac3a49fe893883f9dc4fae14bdc6b1b",
+    "sha256": "642cad90d4c157d109981445eb136966bccd8d1c2c00335d1405b62f348e0874",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        24,
+        10,
+        79,
+        102
+      ],
+      [
+        26,
+        11,
+        76,
+        101
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_land",
+    "target": "res://assets/garden_guard_s5/life/deepseek/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_land.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_land.repair2.json",
+    "source_sha256": "d34ab5fce8d1cf8eabf5f5ec0d1f96e28f2839acb5d82fa6ba88a82e6b50f9cd",
+    "sha256": "094b4415d96828e24a1d1a800fa129eda5159e820aa1daa90450dc54d269ed0c",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        22,
+        31,
+        83,
+        81
+      ],
+      [
+        31,
+        23,
+        66,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_drowsy",
+    "target": "res://assets/garden_guard_s5/life/deepseek/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_drowsy.json",
+    "source_sha256": "f6ed1f6fb0863b364a9b527a259e7e370cda0ddf8d0a20c0a09add75bc2ac4c3",
+    "sha256": "91fe9429f185f8a2baf9ae81dea0572e8c34e02065ec834756ad816bdde0e2e7",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        6,
+        73,
+        106
+      ],
+      [
+        25,
+        8,
+        77,
+        104
+      ],
+      [
+        28,
+        13,
+        72,
+        99
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/deepseek/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_sleep_start.json",
+    "source_sha256": "4757de6bb98239a2a84b35ccb3ca9809f0b492476132d6c5e8c1e9733a160ec3",
+    "sha256": "2ffff4b623ca884789531ac53119285e12b658589a88b4b3165459822aa775bb",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        28,
+        23,
+        72,
+        89
+      ],
+      [
+        18,
+        50,
+        92,
+        62
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/deepseek/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_sleep_loop.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_sleep_loop.repair2.json",
+    "source_sha256": "c9a6ec5bf413c48fa5b6d457d95ad20e8aa29b0652620ec61f54fb3661c2f649",
+    "sha256": "d322585ec4fe5686a1570c2948e3f1f105a19560a1aba37dcff9687a375ce85d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        17,
+        50,
+        93,
+        62
+      ],
+      [
+        17,
+        49,
+        93,
+        63
+      ],
+      [
+        17,
+        48,
+        93,
+        64
+      ],
+      [
+        17,
+        51,
+        93,
+        61
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_wake",
+    "target": "res://assets/garden_guard_s5/life/deepseek/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_wake.repair2.json",
+    "source_sha256": "916a06e8e2b9b8add3e79bc5cd49285a4336225d4ac8d164306a1ec6faaace4a",
+    "sha256": "9b3054619fc1b322abf923f49264a92d18ca241ea7732c98f6de023054452beb",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        14,
+        45,
+        99,
+        67
+      ],
+      [
+        17,
+        22,
+        93,
+        90
+      ],
+      [
+        19,
+        6,
+        89,
+        106
+      ],
+      [
+        20,
+        4,
+        87,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_deepseek_celebrate",
+    "target": "res://assets/garden_guard_s5/life/deepseek/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_deepseek_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_deepseek_celebrate.json",
+    "source_sha256": "4e1528b43f05934b9df5649823b776d082c73f598ab4ef760e0db41bd902ef06",
+    "sha256": "7d5d22b0c5fd85db0d565bcde79aae3fc8d0017691b105bd0178a8dfc6de5450",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        28,
+        21,
+        72,
+        91
+      ],
+      [
+        24,
+        12,
+        79,
+        100
+      ],
+      [
+        25,
+        4,
+        78,
+        108
+      ],
+      [
+        25,
+        12,
+        77,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_idle",
+    "target": "res://assets/garden_guard_s5/life/claude/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_idle.json",
+    "source_sha256": "c87271a1800d3cc7f9a844604fe701800c28aa164c092edd7b11d9f3dbcffe92",
+    "sha256": "4161dbdecd1cbcbd56572ead7140e557fa7e94605e502af679ffb424398da83f",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        26,
+        4,
+        76,
+        108
+      ],
+      [
+        25,
+        4,
+        78,
+        108
+      ],
+      [
+        26,
+        6,
+        76,
+        106
+      ],
+      [
+        26,
+        7,
+        76,
+        105
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_walk",
+    "target": "res://assets/garden_guard_s5/life/claude/walk.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_walk.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_walk.json",
+    "source_sha256": "a541f4452b15e0b20ea69c8f6e6a04294b895283cc9340acc548349a96c61af4",
+    "sha256": "2985a6b06cc99f68f9237413a02b14800143ce70a4fd1a15d1953d7eea187ef2",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        27,
+        5,
+        73,
+        107
+      ],
+      [
+        28,
+        4,
+        72,
+        108
+      ],
+      [
+        28,
+        5,
+        72,
+        107
+      ],
+      [
+        27,
+        6,
+        74,
+        106
+      ],
+      [
+        28,
+        4,
+        71,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_pet_start",
+    "target": "res://assets/garden_guard_s5/life/claude/pet_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_pet_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_pet_start.json",
+    "source_sha256": "c6a4c72c24a795aeeaaafdb777401b77a303e95d55f5e36db496f08b86ed35af",
+    "sha256": "2e983a7922a799d745033092840a621cd91d3941ceea210a1944c5c091060b61",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        28,
+        12,
+        71,
+        100
+      ],
+      [
+        28,
+        24,
+        72,
+        88
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_pet_loop",
+    "target": "res://assets/garden_guard_s5/life/claude/pet_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_pet_loop.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_pet_loop.json",
+    "source_sha256": "973e1a159ce97c81ec3805cff001d46757ceb67f5363c47d9295e5b9c2bec723",
+    "sha256": "33c8416e1901943b9f5a28f381e39a1ebde64aa9cb4dc7d0b601f38fbbd904ea",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        30,
+        17,
+        68,
+        95
+      ],
+      [
+        28,
+        18,
+        71,
+        94
+      ],
+      [
+        30,
+        16,
+        68,
+        96
+      ],
+      [
+        28,
+        18,
+        72,
+        94
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_pet_end",
+    "target": "res://assets/garden_guard_s5/life/claude/pet_end.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_pet_end.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_pet_end.json",
+    "source_sha256": "b05a3a6fbc45e3c778380e090c0873683ffd7e289208e74b810c1c04b6b29513",
+    "sha256": "822031e017d8431026ccdb4aee005c2906a15420b40ffd017aa6fdd4a79f3925",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_eat",
+    "target": "res://assets/garden_guard_s5/life/claude/eat.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_eat.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_eat.retry1.json",
+    "source_sha256": "c3d79aadd22cab7f1e6151f689e5418c28a6f26a45004bcc4fc4f5346ee99f36",
+    "sha256": "9d6e4a924268f3e644ccba3a91aab65424e9edc6d04e08fc93278025ca67c75e",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        26,
+        4,
+        76,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_play",
+    "target": "res://assets/garden_guard_s5/life/claude/play.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_play.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_play.json",
+    "source_sha256": "a95453866d6c7742f7c4d3c9884fa340a912ddf6ef2f2745e8ba804b6f95812a",
+    "sha256": "16b70128bbe42165a42128a1bb5d41aef9244ff3a4739cdde7b4683b18efe71e",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        27,
+        14,
+        73,
+        98
+      ],
+      [
+        23,
+        13,
+        82,
+        99
+      ],
+      [
+        25,
+        12,
+        78,
+        100
+      ],
+      [
+        27,
+        9,
+        73,
+        103
+      ],
+      [
+        25,
+        4,
+        77,
+        108
+      ],
+      [
+        28,
+        11,
+        71,
+        101
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_held",
+    "target": "res://assets/garden_guard_s5/life/claude/held.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_held.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_held.json",
+    "source_sha256": "e68911d5d17b9ad917cd2e37b4e5442902d6a6409cd34d04cbd0853bd7d8da54",
+    "sha256": "edeab83a8632d66371644d606a545b26e244fd352cd4c90f165e087bd6832832",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        18,
+        10,
+        91,
+        102
+      ],
+      [
+        22,
+        11,
+        83,
+        101
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_land",
+    "target": "res://assets/garden_guard_s5/life/claude/land.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_land.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_land.json",
+    "source_sha256": "5178f296a3528b1f9cb640715c0dd52cf1e68ec91983f6dbcfd0219a821d02c6",
+    "sha256": "2f5556a5681bc311061231fd085444bbf6f890278150f7d916e580b3c9d1f46f",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        22,
+        31,
+        84,
+        81
+      ],
+      [
+        32,
+        23,
+        63,
+        89
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_drowsy",
+    "target": "res://assets/garden_guard_s5/life/claude/drowsy.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_drowsy.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_drowsy.json",
+    "source_sha256": "72bc62d86e0590eb288dcc3cce502496c509a7d07890a0cffee8e1e2e4c7f35c",
+    "sha256": "c6b5fa65b402f82577c3b8aa7e75e17dcb077ae5d754ab31b00a3d101fdb2627",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        26,
+        7,
+        76,
+        105
+      ],
+      [
+        26,
+        12,
+        76,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_sleep_start",
+    "target": "res://assets/garden_guard_s5/life/claude/sleep_start.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_sleep_start.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_sleep_start.json",
+    "source_sha256": "3284fb04caad2a9ce74478bd8bc02784223d614b3d2293dca22703cc976debeb",
+    "sha256": "5bc2a306bd9651fbe60b32e3aee45c79384943ced5e7873288c08c9941e31075",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        28,
+        23,
+        71,
+        89
+      ],
+      [
+        18,
+        42,
+        91,
+        70
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_sleep_loop",
+    "target": "res://assets/garden_guard_s5/life/claude/sleep_loop.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_sleep_loop.repair3.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_sleep_loop.repair3.json",
+    "source_sha256": "eb78432108d8886dd530336bbbd98b4c7dc656bd77d2ef98dc44d5ac77786d28",
+    "sha256": "8835b140aaa87ad30d2ea86ee2fc881eb234f88ce9dd8f9ec3ad2d3fc3dfb1ad",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        21,
+        50,
+        85,
+        62
+      ],
+      [
+        21,
+        49,
+        85,
+        63
+      ],
+      [
+        21,
+        48,
+        85,
+        64
+      ],
+      [
+        21,
+        50,
+        85,
+        62
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_wake",
+    "target": "res://assets/garden_guard_s5/life/claude/wake.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_wake.repair2.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_wake.repair2.json",
+    "source_sha256": "639c4d1f3ebc4f249b4d2c77a701da3e28e1e9403e99ac94969a8cd9b082fff2",
+    "sha256": "1cb7e9b83a4f6ca4f1bd5abcc070adb595730d5d01ccef7cce5c331db2130fb7",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        10,
+        33,
+        108,
+        79
+      ],
+      [
+        20,
+        20,
+        87,
+        92
+      ],
+      [
+        23,
+        11,
+        81,
+        101
+      ],
+      [
+        21,
+        4,
+        85,
+        108
+      ]
+    ],
+    "frame_order": [
+      3,
+      2,
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_life_claude_celebrate",
+    "target": "res://assets/garden_guard_s5/life/claude/celebrate.png",
+    "source": "research/garden-guard/s5/originals/s5_life_claude_celebrate.png",
+    "job": "research/garden-guard/s5/jobs/s5_life_claude_celebrate.json",
+    "source_sha256": "5f3aa572cbfa5f999648abf580cbc2b055fa09cd79c5047490aed2edacb26ad8",
+    "sha256": "a4e2c656e3e3a9b356569ad74c54027ffb699b48a691e6634faf8dc93bbc06c3",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        22,
+        17,
+        83,
+        95
+      ],
+      [
+        25,
+        8,
+        77,
+        104
+      ],
+      [
+        24,
+        4,
+        80,
+        108
+      ],
+      [
+        22,
+        7,
+        84,
+        105
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_idle",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_idle.json",
+    "source_sha256": "a102f36f74aeed787ccbb3c6649a600c62a4bd8eebf4e6ef679cc9484260e38b",
+    "sha256": "93aeee8f057d785590f8a33e5883b222da572986a8c9279bb782919ca44ed05d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        28,
+        4,
+        72,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        29,
+        4,
+        70,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_move",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/move.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_move.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_move.json",
+    "source_sha256": "216ee9bd60ad590fbcb3042d0329bc69b4b7a22bb1c577ffcf7eb9e1be319c94",
+    "sha256": "4df53411b0bf4f62051eac96a51e8b9028a0beabd3eaa6147eca831c7da5ceab",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        29,
+        4,
+        69,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        27,
+        4,
+        73,
+        108
+      ],
+      [
+        29,
+        4,
+        70,
+        108
+      ],
+      [
+        28,
+        5,
+        71,
+        107
+      ],
+      [
+        29,
+        5,
+        69,
+        107
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_attack",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/attack.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_attack.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_attack.json",
+    "source_sha256": "1703acdc5421af507d955231f3651c82716a0732e5f797507f9063ba28a12c7f",
+    "sha256": "df96248febd78c178881d9f761863a6ac1555f4c3ab352f9162677f041b01677",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        24,
+        4,
+        79,
+        108
+      ],
+      [
+        18,
+        5,
+        91,
+        107
+      ],
+      [
+        18,
+        5,
+        92,
+        107
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_hurt",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/hurt.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_hurt.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_hurt.json",
+    "source_sha256": "b126687bb109c2573fb6e589a13c6d8354f4f207f04a91eb8a38660b9e940d70",
+    "sha256": "8fb87e47e95e087616568d8fc9cdc00403e7daf989b766749c82f61d41b9459f",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        24,
+        4,
+        80,
+        108
+      ],
+      [
+        28,
+        4,
+        72,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_skill",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/skill.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_skill.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_skill.json",
+    "source_sha256": "4b394b5a3c28d87e3d5e56b4b3eb90fdef9901f5c794cb1cd9ef6e59efc3ac9a",
+    "sha256": "4bbdf5c8830794d3df970ad923adf4d4aa979dd1e4053faa83df99b89df58ca2",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        28,
+        4,
+        72,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        27,
+        4,
+        74,
+        108
+      ],
+      [
+        23,
+        4,
+        81,
+        108
+      ],
+      [
+        25,
+        4,
+        78,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_deepseek_retreat",
+    "target": "res://assets/garden_guard_s5/battle/deepseek/retreat.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_deepseek_retreat.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_deepseek_retreat.json",
+    "source_sha256": "f594d06f11b7800c2fa7cd60d6ae42dbc755208f224f50ddd3f9c2fda25903fd",
+    "sha256": "cea737225efa27a676857b18423cdf1e20b44a4a5a373c0d2fdc16726deb9a15",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        25,
+        5,
+        78,
+        107
+      ],
+      [
+        24,
+        4,
+        79,
+        108
+      ],
+      [
+        22,
+        5,
+        84,
+        107
+      ],
+      [
+        22,
+        16,
+        84,
+        96
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_portrait_deepseek",
+    "target": "res://assets/garden_guard_s5/portraits/deepseek.png",
+    "source": "research/garden-guard/s5/originals/s5_portrait_deepseek.png",
+    "job": "research/garden-guard/s5/jobs/s5_portrait_deepseek.json",
+    "source_sha256": "183f0761c15f5421fff267564e5767b125a1cdbc4b4d8be19b6c312768a4324a",
+    "sha256": "ab5c12cb4075634038478bb070cbdb235be20ab0f9203e9b1ce8a2432007489e",
+    "canvas": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_photo_deepseek",
+    "target": "res://assets/garden_guard_s5/album/deepseek.png",
+    "source": "research/garden-guard/s5/originals/s5_photo_deepseek.png",
+    "job": "research/garden-guard/s5/jobs/s5_photo_deepseek.json",
+    "source_sha256": "ec95b6645b3e762c79b57429d84fa664b982984467c5841463421e792e7317fc",
+    "sha256": "8b59a881231cbfcd086906a53aabbe3cd4bab159ea140a58b3e77854d2b1518f",
+    "canvas": [
+      384,
+      256
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_idle",
+    "target": "res://assets/garden_guard_s5/battle/claude/idle.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_idle.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_idle.json",
+    "source_sha256": "54f0eef75874c0c106764346d1404b818c2799f72ffdf6f8cdcf46a4f391ba73",
+    "sha256": "029fc28070cca6fca915603ff8058a9fece65b4224f810b80e0f76020ed029da",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        25,
+        4,
+        78,
+        108
+      ],
+      [
+        26,
+        5,
+        76,
+        107
+      ],
+      [
+        27,
+        5,
+        74,
+        107
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_move",
+    "target": "res://assets/garden_guard_s5/battle/claude/move.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_move.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_move.json",
+    "source_sha256": "09e6482200b99896801dc41960cfb8c25d0e315b84a432dae5c362835a8267df",
+    "sha256": "75dae3bf6142a4a2dd2ef7cd1daab0b457605097150ce8bdd7f0c2050e53aa79",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        29,
+        5,
+        70,
+        107
+      ],
+      [
+        28,
+        5,
+        72,
+        107
+      ],
+      [
+        27,
+        5,
+        73,
+        107
+      ],
+      [
+        27,
+        5,
+        74,
+        107
+      ],
+      [
+        27,
+        5,
+        73,
+        107
+      ],
+      [
+        28,
+        4,
+        72,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_attack",
+    "target": "res://assets/garden_guard_s5/battle/claude/attack.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_attack.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_attack.json",
+    "source_sha256": "8cf26c8183ec16d3c4878874237ba2d75abb8df02828888a91217af1b5dc4a61",
+    "sha256": "09118fd7f8fbc1124083b32432357708c560c8f3369cc991266884785b04d56c",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        25,
+        4,
+        77,
+        108
+      ],
+      [
+        24,
+        4,
+        80,
+        108
+      ],
+      [
+        20,
+        4,
+        87,
+        108
+      ],
+      [
+        25,
+        4,
+        77,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_hurt",
+    "target": "res://assets/garden_guard_s5/battle/claude/hurt.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_hurt.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_hurt.json",
+    "source_sha256": "fc618d807718eb6c93f1a2df42d78847a3e69ed7d002ac3901ae719a7ef35938",
+    "sha256": "8b74bcde11cb80cedb85d24aceeb33778eff7e90b1597de5d00797119a75d3b1",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "bounds": [
+      [
+        16,
+        4,
+        96,
+        108
+      ],
+      [
+        22,
+        4,
+        83,
+        108
+      ]
+    ],
+    "frame_order": [
+      0,
+      1
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_skill",
+    "target": "res://assets/garden_guard_s5/battle/claude/skill.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_skill.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_skill.json",
+    "source_sha256": "5ce11743f386750d4968c813b7e1c0b9c4eba665d1ce3b64a1e4c8568d35f430",
+    "sha256": "fcc772d784e48de41bd8637e504dc5f85ed77ed526136482998e77a9c648c87a",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "bounds": [
+      [
+        30,
+        14,
+        68,
+        98
+      ],
+      [
+        30,
+        14,
+        67,
+        98
+      ],
+      [
+        27,
+        14,
+        73,
+        98
+      ],
+      [
+        28,
+        14,
+        72,
+        98
+      ],
+      [
+        26,
+        4,
+        75,
+        108
+      ],
+      [
+        29,
+        14,
+        69,
+        98
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_battle_claude_retreat",
+    "target": "res://assets/garden_guard_s5/battle/claude/retreat.png",
+    "source": "research/garden-guard/s5/originals/s5_battle_claude_retreat.png",
+    "job": "research/garden-guard/s5/jobs/s5_battle_claude_retreat.json",
+    "source_sha256": "5e84f64ab3dfcb4284aed401c8b79a85cd020a8e1c4a89d4e89dc2bfcdeef7e1",
+    "sha256": "5ab9038e38ac7d66d929fdf34fd73a44e685d319aaf5e5adb9a64af814046d4d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        24,
+        4,
+        79,
+        108
+      ],
+      [
+        23,
+        4,
+        82,
+        108
+      ],
+      [
+        22,
+        5,
+        83,
+        107
+      ],
+      [
+        25,
+        12,
+        78,
+        100
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_portrait_claude",
+    "target": "res://assets/garden_guard_s5/portraits/claude.png",
+    "source": "research/garden-guard/s5/originals/s5_portrait_claude.png",
+    "job": "research/garden-guard/s5/jobs/s5_portrait_claude.json",
+    "source_sha256": "794ec4814f3421cccdc70f4535118add45476f37d6adf02a497e2000939b30a3",
+    "sha256": "a6b3f1ef952661ea8a1954453088a6ed3da0d717ca559b7e94a4343135ee3336",
+    "canvas": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_photo_claude",
+    "target": "res://assets/garden_guard_s5/album/claude.png",
+    "source": "research/garden-guard/s5/originals/s5_photo_claude.png",
+    "job": "research/garden-guard/s5/jobs/s5_photo_claude.json",
+    "source_sha256": "0febb47300849cc47b96fe0e4fcdc30bbcc29028b91a2cc3bb5deaf04bec906d",
+    "sha256": "37d42f546d3f9b093ba4d9f2d48bed4a81cc8f548afe9980da0826aa5ed00fb5",
+    "canvas": [
+      384,
+      256
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_bean_burst",
+    "target": "res://assets/garden_guard_s5/fx/bean_burst.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_bean_burst.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_bean_burst.retry1.json",
+    "source_sha256": "eadf0923871eb85c120bfccf8ff951ba90eb26ee9a576fe3abca75ec10a80ac0",
+    "sha256": "7250a7542045ce5e78e9c4369a6c22afe719289bc21f22a3efc3ba715a8d8d22",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        33,
+        40,
+        62,
+        48
+      ],
+      [
+        12,
+        29,
+        104,
+        69
+      ],
+      [
+        9,
+        32,
+        110,
+        63
+      ],
+      [
+        15,
+        34,
+        97,
+        60
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_decoy_leaf",
+    "target": "res://assets/garden_guard_s5/fx/decoy_leaf.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_decoy_leaf.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_decoy_leaf.json",
+    "source_sha256": "655df0a2cbc4814339c0b4003bea7df07f3bb067f3cb8be0032f03ffa9794cd9",
+    "sha256": "d6a9f9131d92bf83c62944928f66329c445e2af559a9f54654b67a16f31652bf",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        9,
+        18,
+        110,
+        91
+      ],
+      [
+        11,
+        24,
+        105,
+        80
+      ],
+      [
+        13,
+        22,
+        102,
+        83
+      ],
+      [
+        18,
+        29,
+        92,
+        69
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_hedge_grow",
+    "target": "res://assets/garden_guard_s5/fx/hedge_grow.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_hedge_grow.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_hedge_grow.json",
+    "source_sha256": "b8deadf82760dd4792cf4e27e5450d60272e92d60fc646cfbe028a0dc1803c22",
+    "sha256": "09fbd47bf145ed69ac0674e82856328ff12e4de273008823ab74bd70f5159487",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        15,
+        29,
+        97,
+        70
+      ],
+      [
+        9,
+        17,
+        110,
+        93
+      ],
+      [
+        9,
+        23,
+        110,
+        82
+      ],
+      [
+        13,
+        32,
+        101,
+        64
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_tide_wave",
+    "target": "res://assets/garden_guard_s5/fx/tide_wave.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_tide_wave.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_tide_wave.json",
+    "source_sha256": "513b5d3ab3f4c4680b0847d0f0637e7e1c1a0605cea51414e1e365b69480349c",
+    "sha256": "6565764e5a0b5d4fe137f7dceed7f927631b72531bea7c9292305d89a7304c2d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        11,
+        39,
+        106,
+        50
+      ],
+      [
+        10,
+        30,
+        108,
+        68
+      ],
+      [
+        9,
+        21,
+        110,
+        86
+      ],
+      [
+        9,
+        37,
+        109,
+        54
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_paper_seal",
+    "target": "res://assets/garden_guard_s5/fx/paper_seal.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_paper_seal.retry1.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_paper_seal.retry1.json",
+    "source_sha256": "ee43c2a716ee2375fc78c43d790e546381dee1bc7dd97b550746c3724d43fcd4",
+    "sha256": "323f5cccb6d2bafc31e5bfaa8f55027db077bfdfce6a9f71e419bd95920f0d6d",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        23,
+        30,
+        82,
+        67
+      ],
+      [
+        9,
+        14,
+        110,
+        100
+      ],
+      [
+        16,
+        30,
+        96,
+        68
+      ],
+      [
+        28,
+        38,
+        71,
+        52
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_fx_catch_spark",
+    "target": "res://assets/garden_guard_s5/fx/catch_spark.png",
+    "source": "research/garden-guard/s5/originals/s5_fx_catch_spark.png",
+    "job": "research/garden-guard/s5/jobs/s5_fx_catch_spark.json",
+    "source_sha256": "57e26c2bc09fb30f0b640490e86bd14d08c7be891e6e6df9b624bc35576c8684",
+    "sha256": "6a98e5ca6b8d50c8bc1cd8f783b94d39825811057a683b99619197c54b3a7cd9",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "bounds": [
+      [
+        17,
+        36,
+        93,
+        56
+      ],
+      [
+        10,
+        15,
+        108,
+        97
+      ],
+      [
+        9,
+        25,
+        110,
+        78
+      ],
+      [
+        20,
+        37,
+        87,
+        53
+      ]
+    ],
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_growth_leafy",
+    "target": "res://assets/garden_guard_s5/crops/leafy_middle.png",
+    "source": "research/garden-guard/s5/originals/s5_growth_leafy.png",
+    "job": "research/garden-guard/s5/jobs/s5_growth_leafy.json",
+    "source_sha256": "f41a3b76870911d87e6c7c7618b11ebbcc6d8f8d5b5e823578a995aa8a8c206a",
+    "sha256": "4944a247c3772ddb7876950479e20b4352d9b279c6ff74a5eeb99eeafff6b073",
+    "canvas": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_growth_daikon",
+    "target": "res://assets/garden_guard_s5/crops/daikon_middle.png",
+    "source": "research/garden-guard/s5/originals/s5_growth_daikon.png",
+    "job": "research/garden-guard/s5/jobs/s5_growth_daikon.json",
+    "source_sha256": "9964eab907e2e3d417a6def5b29bbe66c0004417baf61a746edb7893982282f7",
+    "sha256": "3f93b5be9eb03b4f2053c698e83de5fda526fb0d1f3ef7abb1d29d4028400011",
+    "canvas": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  },
+  {
+    "id": "s5_growth_edamame",
+    "target": "res://assets/garden_guard_s5/crops/edamame_middle.png",
+    "source": "research/garden-guard/s5/originals/s5_growth_edamame.png",
+    "job": "research/garden-guard/s5/jobs/s5_growth_edamame.json",
+    "source_sha256": "2a21fe7da61abacf1fa426e3797a0286511dc6cf87b9bde70dc836e90e9b5e52",
+    "sha256": "9b52029d80e97145c8b7fdb7cfa6ea73ea03baa5dc4b9434eba078844ccd9eaf",
+    "canvas": [
+      64,
+      64
+    ],
+    "frames": 1,
+    "bounds": [],
+    "frame_order": [
+      0
+    ],
+    "processing": "equal horizontal cells, recorded real-pose order, alpha bounds, common scale per strip, feet y112, no fabricated or duplicated poses"
+  }
+]
