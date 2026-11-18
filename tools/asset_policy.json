@@ -1,0 +1,134 @@
+{
+  "policy_version": 1,
+  "note": "Reviewed MVP baseline. Change only with a documented design decision; never regenerate as a repair step.",
+  "image_count": 148,
+  "archive_sha256": "8915db74ff0132653b3f2bdd38645fdee6e13e9ef8714ff5135f824992b7f0bc",
+  "approved_aliases": {
+    "garden_backdrop": "Bg/Bunny_Bg (1).png",
+    "garden_cloud_2": "Bg/Bunny_Bg (2).png",
+    "garden_cloud_3": "Bg/Bunny_Bg (3).png",
+    "garden_cloud_6": "Bg/Bunny_Bg (6).png",
+    "bunny_idle": "Bunny Animation/Bunny_Idle.png",
+    "bunny_sleep": "Bunny Animation/Bunny_Sleep.png",
+    "bunny_portrait": "BunnySprite.png",
+    "bunny_shock": "BunnySprite_Shock.png",
+    "visitor_idle": "Creatures Animated/Armadillo/Armadillo_idle.png",
+    "visitor_move": "Creatures Animated/Armadillo/Armadillo_move.png",
+    "visitor_curl": "Creatures Animated/Armadillo/Armadillo_Special.png",
+    "visitor_curled": "Creatures Animated/Armadillo/Armadilloed_idle.png",
+    "die_base": "Dice/Dice0.png",
+    "die_selection_outline": "Dice/Outline.png",
+    "planter": "Farming/bambooPlanter.png",
+    "crop_daikon": "Farming/daikon.png",
+    "crop_edamame": "Farming/edamame.png",
+    "crop_leafy": "Farming/leafy.png",
+    "watering_frame_1": "Farming/WateringCan_Animation1.png",
+    "watering_frame_2": "Farming/WateringCan_Animation2.png",
+    "flower_decoration": "Flower.png",
+    "guide_portrait": "Girl0.png",
+    "tree_decoration": "Tree.png",
+    "happiness_track": "UI/Bar.png",
+    "happiness_marker": "UI/BarIndicator.png",
+    "ui_divider": "UI/Line.png",
+    "rain_particle": "UI/ParticleEffect_Raindrop.png",
+    "weather_rain": "UI/RainIcon.png",
+    "calendar": "UI/sprite_1.png",
+    "speech_bubble": "UI/sprite_22.png",
+    "weather_sun": "UI/SunIcon.png",
+    "sprout_icon": "UI/UI_Icon0.png",
+    "die_lock_icon": "UI/UI_Icon1.png",
+    "water_icon": "UI/UI_Icon2.png",
+    "harvest_icon": "UI/UI_Icon3.png",
+    "popup_background": "UI/UI_PopupBox.png",
+    "restart_button": "UI/UI_Restart.png",
+    "play_button": "UI/UI_RoundButton (1).png",
+    "settings_button": "UI/UI_RoundButton (2).png",
+    "sound_on_button": "UI/UI_RoundButton (3).png",
+    "sound_off_button": "UI/UI_RoundButton (4).png",
+    "confirm_button": "UI/UI_RoundButton (5).png",
+    "cancel_button": "UI/UI_RoundButton (6).png",
+    "next_button": "UI/UI_RoundButton (7).png",
+    "pause_button": "UI/UI_RoundButton (8).png",
+    "reroll_button": "UI/UI_RoundButton (9).png"
+  },
+  "animations": [
+    {
+      "resource": "res://assets/animations/bunny_legacy.tres",
+      "catalog_clip": {
+        "name": "bunny_idle",
+        "source_aliases_in_order": [
+          "bunny_idle"
+        ],
+        "fps_initial": 4,
+        "loop": true
+      }
+    },
+    {
+      "resource": "res://assets/animations/bunny_legacy.tres",
+      "catalog_clip": {
+        "name": "bunny_sleep",
+        "source_aliases_in_order": [
+          "bunny_sleep"
+        ],
+        "fps_initial": 4,
+        "loop": true
+      }
+    },
+    {
+      "resource": "res://assets/animations/watering.tres",
+      "catalog_clip": {
+        "name": "watering",
+        "source_aliases_in_order": [
+          "watering_frame_1",
+          "watering_frame_2"
+        ],
+        "fps_initial": 6,
+        "loop": false
+      }
+    },
+    {
+      "resource": "res://assets/animations/armadillo_visitor.tres",
+      "catalog_clip": {
+        "name": "visitor_idle",
+        "source_aliases_in_order": [
+          "visitor_idle"
+        ],
+        "fps_initial": 4,
+        "loop": true
+      }
+    },
+    {
+      "resource": "res://assets/animations/armadillo_visitor.tres",
+      "catalog_clip": {
+        "name": "visitor_move",
+        "source_aliases_in_order": [
+          "visitor_move"
+        ],
+        "fps_initial": 8,
+        "loop": true
+      }
+    },
+    {
+      "resource": "res://assets/animations/armadillo_visitor.tres",
+      "catalog_clip": {
+        "name": "visitor_curl",
+        "source_aliases_in_order": [
+          "visitor_curl"
+        ],
+        "fps_initial": 8,
+        "loop": false
+      }
+    },
+    {
+      "resource": "res://assets/animations/armadillo_visitor.tres",
+      "catalog_clip": {
+        "name": "visitor_curled",
+        "source_aliases_in_order": [
+          "visitor_curled"
+        ],
+        "fps_initial": 4,
+        "loop": true
+      }
+    }
+  ]
+}
