@@ -1,0 +1,10 @@
+tmp/
+__pycache__/
+*.pyc
+.godot/
+
+# 本地整工作区归档（含 ZIP 与整份拷贝，体积超 1G），仅保存在本机
+backup/
+
+# 本地协作记录与 memory，不入库
+.workbuddy/

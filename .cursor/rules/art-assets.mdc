@@ -1,0 +1,29 @@
+---
+description: 守住萝卜田的素材来源、调用、审核和表现规则
+alwaysApply: true
+---
+
+# 素材使用规则
+
+- 当前S5由用户2026-11-16完整授权，默认garden_guard/S5，400图/35资源/191动画689帧/34 WAV。独立S5登记与policy已建，拒绝自动刷新。Claude与DeepSeek按用户提供的动漫参考改绘，修订记录与提示词、原输出、候选、真实帧序及处理记录在research/garden-guard/s5；旧概念板和参考原件不进运行库。S1–S4原件与基线冻结。
+
+- 当前S4已由用户于2026-11-12完整授权。默认检查garden_guard/S4：188图（99 PNG/89 SVG）、19资源、61动画197帧、22 WAV；S4独立policy/catalog/generated-art/audio登记，原S1/S2/S3基线不得刷新。新增78图与7音效的源图、提示词和处理记录在research/garden-guard/s4。以下原阶段描述保留为历史事实。
+
+- 先读 `design/garden-guard/素材调用与登记规范.md`，按“玩家行为 → 稳定别名/角色动画 → 集中素材库 → 审核清单 → Godot资源”选图。
+- 原件在 `research/brown-bunny/assets/BunnyPopulationSprites/`，原 ZIP 和原件只读保留，不重命名、不裁边、不覆盖。来源见同层 `SOURCE.md`。
+- `asset_plan.json` 是 S1/S2 拟定用途；其中54个原图、31项新图形、29条动画不表示已制作或导入。
+- S1 建立新玩法独立的实际 catalog、人工批准 policy、新增美术 manifest。历史 catalog 在 `research/brown-bunny/legacy-baseline/asset_catalog.json`，旧 policy 仍在 `tools/asset_policy.json`，不得覆盖它们掩盖错误。
+- 未审核图片、预览/APNG/GIF、`__MACOSX`、死亡图、烘焙英文 UI 不进入新游戏。原始研究库保留完整包。
+- 原图复制到 `res://assets/brown_bunny/` 时保留原相对路径、大小写、空格、画布和内容。新文件用小写下划线；工程不引用 research 或电脑绝对路径。
+- 用 ArtLibrary 等只读配置集中调用，业务存档只保存 actor_id、crop_id、map_id 等稳定 ID。不得根据显示图片猜业务状态。
+- 营地兔 idle 使用 `Bunny Animation/Bunny_Idle.png` 四格128×64，sleep 六格128×64；`Bunny Animation/Idle/Bunny_Idle.png` 实际是睡觉重复条，不能作待机。
+- 其余本方案角色128×128；逐条依素材手册切格，不猜通用尺寸。单格姿势不伪称多帧动画，程序动作保持独立命中时钟。
+- SpriteFrames 资源按新手册放在 `res://assets/animations/garden_guard/`，逐条固定来源、格数、顺序、FPS、循环与零 margin。
+- 任何动画结束、粒子回调、跳过表现都不扣粮、发奖、造成伤害或推进作物；先提交业务状态，再播放表现。
+- 原包没有完整新场地、道路、仓库、桌边岛和全部图标；按31项新美术清单制作成品，不用文字牌或灰盒替代。新图完成后登记来源、画布、哈希和许可。
+- UI_Icon1 是锁，UI_Icon2 是水滴，UI_Icon3 是镰刀；不用金币表示补给。装饰 Control 使用 mouse_filter=IGNORE，无效操作不播放成功反馈。
+- 待复用输入素材在 `research/shared-assets/`，许可见同层 `README.md`；S1 按 manifest 复制到游戏 fonts/audio 目录，不引用研究目录。
+- 涉及素材或工程变更后执行 `tools/check.ps1`；新工程和可玩交付必须加 `-RequireGame` 并完成 Godot 资源检查。
+- 当前默认检查 garden_guard/S3：68 PNG、42 SVG、39动画115帧（含2特效），独立基线 tools/policy_garden_guard_s3.json；S1／S2及历史基线冻结保留。S3实际登记与图像生成原始、提示词在 research/garden-guard/ 对应 s3 文件与目录。修改 profile 必须通过 Python 故障回归和真实 Godot 资源测试，不放宽旧基线。
+- 静态检查不代替实际画面、中文容量、拖放、穿透、存档恢复和 Windows 独立运行验收。
+
