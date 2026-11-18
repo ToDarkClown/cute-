@@ -174,6 +174,17 @@ func check_seed_rules() -> void:
 
 func run() -> void:
 	check_seed_rules()
+	for x in [174.0, 306.0]:
+		var table := Rules.new_game("play_pinball", 982, false)
+		table.ready_for = 0.0
+		table.await_launch = false
+		table.ball = [x, 311.0]
+		table.velocity = [0.0, 250.0]
+		Rules.input(table, Vector2(x, 310.0), true)
+		Rules.tick(table, 1.0 / 120)
+		check(table.velocity[1] < -550.0 and events(table, "flipper").size() == 1, "strong upward strike at x=" + str(x))
+		Rules.tick(table, 1.0 / 120)
+		check(table.velocity[1] < -550.0 and Rules.valid(table), "boosted ball keeps its speed and passes save validation at x=" + str(x))
 	var m := Model.new()
 	m.start_mission()
 	m.state.mode = "pet"

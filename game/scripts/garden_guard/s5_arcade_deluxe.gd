@@ -8,6 +8,8 @@ const BUMPERS=[Vector2(151,139),Vector2(280,130),Vector2(231,191)]
 const LANTERNS=[Vector2(113,85),Vector2(185,77),Vector2(262,77),Vector2(336,85)]
 const PIVOTS=[Vector2(114,304),Vector2(366,304)]
 const FLIPPER_LENGTH=96.0
+const FLIPPER_UPSTROKE_BOOST := 1.35
+const PINBALL_MAX_SPEED := 650.0
 const SHOOTER=Vector2(423,307)
 const SERVE_DURATION := .73
 const SHOOTER_GATE=[Vector2(396,124),Vector2(446,103)]
@@ -326,7 +328,7 @@ static func pinball_contact(p: Vector2, v: Vector2, from: Vector2, to: Vector2, 
 	var offset=p-contact
 	if offset.length_squared()>=radius*radius:return [p,v,false]
 	var normal=offset.normalized() if offset.length_squared()>.0001 else (to-from).orthogonal().normalized()
-	var surface_velocity=(contact-from).orthogonal()*angular_speed
+	var surface_velocity=(from-contact).orthogonal()*angular_speed
 	var relative=v-surface_velocity
 	var closing=relative.dot(normal)
 	var bounced=closing<0.0
@@ -416,8 +418,10 @@ static func pinball_step(a: Dictionary, step: float) -> void:
 	for side in range(2):
 		var powered=a.left_for>0 if side==0 else a.right_for>0
 		var angle: float=a.flipper_angles[side]
-		var angular_speed=a.flipper_speeds[side]*(-1.0 if side==1 else 1.0)
-		var result=pinball_contact(p,v,PIVOTS[side],pinball_flipper_tip(side,angle),13.0,.65,angular_speed)
+		var stroke_speed: float = a.flipper_speeds[side]
+		var angular_speed := stroke_speed * (-1.0 if side == 1 else 1.0)
+		var impact_speed := angular_speed * FLIPPER_UPSTROKE_BOOST if stroke_speed < 0.0 else angular_speed
+		var result=pinball_contact(p,v,PIVOTS[side],pinball_flipper_tip(side,angle),13.0,.65,impact_speed)
 		p=result[0];v=result[1]
 		if result[2] and (powered or a.easy) and absf(angular_speed)>1.5:
 			emit(a,"flipper",p)
@@ -435,7 +439,7 @@ static func pinball_step(a: Dictionary, step: float) -> void:
 		a.multiplier=1
 		emit(a,"hurt",p)
 		feedback(a,"落球 · Enter 再发球")
-	v=v.limit_length(490.0)
+	v=v.limit_length(PINBALL_MAX_SPEED)
 	a.ball=[p.x,p.y]
 	a.velocity=[v.x,v.y]
 	if a.lives<=0:end(a)
@@ -496,8 +500,9 @@ static func valid(a: Dictionary) -> bool:
 	else:
 		for key in ["ball","velocity"]:
 			if not a.get(key) is Array or a[key].size()!=2:return false
+			var limit := PINBALL_MAX_SPEED + 1.0 if key == "velocity" and a.kind == "play_pinball" else 500.0
 			for v in a[key]:
-				if not finite(v,-500,500):return false
+				if not finite(v,-limit,limit):return false
 		if a.kind=="play_ball":
 			if not finite(a.get("pet_x"),54,426) or not finite(a.get("wide_for"),0,12) or not finite(a.get("slow_for"),0,10) or not a.get("shield") in [0,1] or not a.get("bricks") is Array or a.bricks.size()>24 or not a.get("powerups") is Array or a.powerups.size()>24:return false
 			for b in a.bricks:
