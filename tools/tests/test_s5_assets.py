@@ -10,13 +10,48 @@ class S5ProfileTests(unittest.TestCase):
   for rel in ['tools/policy_garden_guard_s5.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop.json',self.root/'tools/policy_garden_guard_s5_shop.json')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
+  shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
+  extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises.json',self.root/'tools/policy_garden_guard_s5_shop_disguises.json')
+  shutil.copytree(ROOT/'research/garden-guard/shop_disguises',self.root/'research/garden-guard/shop_disguises')
+  for path in set(extension['evidence'])|set(extension['source_masters']):
+   dest=self.root/path
+   if dest.exists():continue
+   dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,dest)
  def tearDown(self):self.temp.cleanup()
  def checker(self):
   checker=S5Checker(self.root);approved=checker.check_profile();return checker,approved
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
- def test_complete_400_images(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),400)
+ def test_complete_frozen_baseline_plus_independent_shop(self):
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),781)
+ def test_disguise_missing_skin_pose(self):
+  self.mutate('game/data/s5_shop_disguises.json',lambda d:d['poses']['deepseek/deepseek_gqt/life']['held'].pop('1'))
+  c,_=self.checker();self.assertIn('disguise_poses',{e['code'] for e in c.errors})
+ def test_shop_png_tampering(self):
+  p=self.root/'game/assets/garden_guard_s5_shop/skins/claude/life/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('shop_image_hash',{e['code'] for e in c.errors})
+ def test_shop_missing_head_pose(self):
+  self.mutate('game/data/s5_cosmetic_art.json',lambda d:d['poses']['claude/claude_garden/life']['held'].pop('1'));c,a=self.checker();self.assertIn('shop_pose_frames',{e['code'] for e in c.errors})
+ def test_shop_wrong_skin_binding(self):
+  self.mutate('game/data/s5_cosmetic_art.json',lambda d:d['frames'].update({'slime/slime_garden/battle':d['frames']['armadillo/armadillo_garden/battle']}));c,a=self.checker();self.assertIn('shop_pose_coverage',{e['code'] for e in c.errors})
+ def test_shop_price_drift(self):
+  self.mutate('game/data/s5_shop_catalog.json',lambda d:d['items'][0].update(price=0));c,a=self.checker();self.assertIn('shop_evidence',{e['code'] for e in c.errors})
+ def test_shop_resource_drift(self):
+  p=self.root/'game/assets/animations/garden_guard/s5_shop/slime_battle.tres';p.write_text(p.read_text('utf8').replace('128, 128)','64, 128)',1),'utf8');c,a=self.checker();self.assertIn('shop_resource_hash',{e['code'] for e in c.errors})
+ def test_second_collection_pose_is_bound_to_approval(self):
+  self.mutate('game/data/s5_shop_expansion.json',lambda d:d['poses']['roller/default/battle']['curl'].pop('0'));c,a=self.checker();self.assertIn('shop_expansion_hash',{e['code'] for e in c.errors});self.assertIn('shop_expansion_frames',{e['code'] for e in c.errors})
+ def test_hd_png_tampering(self):
+  p=self.root/'game/assets/garden_guard_s5/life_hd/claude/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('hd_hash',{e['code'] for e in c.errors})
+ def test_hd_wrong_binding(self):
+  self.mutate('game/data/art_library.json',lambda d:d['life_hd']['claude'].update(wake=d['life_hd']['deepseek']['wake']));c,a=self.checker();self.assertIn('hd_binding',{e['code'] for e in c.errors})
+ def test_hd_missing_clip(self):
+  self.mutate('tools/policy_garden_guard_s5_hd.json',lambda d:d['files'].pop());c,a=self.checker();self.assertIn('hd_mapping',{e['code'] for e in c.errors})
+ def test_hd_wrong_frame_order(self):
+  self.mutate('tools/policy_garden_guard_s5_hd.json',lambda d:d['files'][0]['frame_order'].reverse());c,a=self.checker();self.assertIn('hd_provenance',{e['code'] for e in c.errors})
  def test_wrong_life_actor_binding(self):
   c,a=self.checker();self.mutate('game/data/art_library.json',lambda d:d['life'].update(claude=d['life']['deepseek']));c.check_new_game(a,True,None);self.assertIn('life_mapping',{e['code'] for e in c.errors})
  def test_wrong_card_rarity_binding(self):

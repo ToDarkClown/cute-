@@ -11,11 +11,16 @@ def main():
  for p in (ROOT/'tools').glob('*.json'):shutil.copyfile(p,root/'tools'/p.name)
  for p in (ROOT/'tools/tests').glob('*_runtime_fixture.zip'):shutil.copyfile(p,root/'tools/tests'/p.name)
  shutil.copyfile(ROOT/'tools/check_godot_assets.gd',root/'tools/check_godot_assets.gd')
- good=S5Checker(root).run(True,GODOT);assert good['ok'],json.dumps(good,ensure_ascii=False);assert good['stages']['godot']['frames']==689;print('PASS: 191 clips / 689 frames accepted',flush=True)
+ extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
+ for rel in extension['evidence']:
+  dest=root/rel
+  if dest.exists():continue
+  dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
+ good=S5Checker(root).run(True,GODOT);assert good['ok'],json.dumps(good,ensure_ascii=False);assert good['stages']['godot']['frames']==1170;print('PASS: frozen 191 clips / 689 frames plus shop 128 / 481 accepted',flush=True)
  p=root/'game/assets/animations/garden_guard/s5/life/claude.tres';original=p.read_text('utf8')
  cases={'life wrong actor':original.replace('/life/claude/idle.png','/life/deepseek/idle.png'),'life wrong slice':original.replace('128, 128)','128, 64)',1),'life wrong fps':original.replace('"speed": 4.0','"speed": 99.0',1),'life wrong loop':original.replace('"loop": true','"loop": false',1)}
  for name,broken in cases.items():
   assert broken!=original;p.write_text(broken,'utf8');r=S5Checker(root).run(True,GODOT);assert not r['ok'] and any(e['code']=='godot_resource' for e in r['errors']),(name,r);print('PASS: rejected '+name,flush=True)
  p.write_text(original,'utf8')
- (ROOT/'design/garden-guard/validation/s5_engine_fault_checks.json').write_text(json.dumps({'ok':True,'accepted_animations':191,'accepted_frames':689,'rejected':list(cases)},indent=2)+'\n','utf8')
+ (ROOT/'design/garden-guard/validation/s5_engine_fault_checks.json').write_text(json.dumps({'ok':True,'baseline_animations':191,'baseline_frames':689,'accepted_animations':319,'accepted_frames':1170,'rejected':list(cases)},indent=2)+'\n','utf8')
 if __name__=='__main__':main()
