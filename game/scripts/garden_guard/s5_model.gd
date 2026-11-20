@@ -1,9 +1,12 @@
 extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
-const S5Combat=preload("res://scripts/garden_guard/s5_combat.gd")
+const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
 const WHISTLE_DAMAGE=8
+const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
+const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
+var cosmetic_shop = Cosmetics.new()
 const Campaign=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
 var campaign: RefCounted
 var starting_snapshot: Dictionary={}
@@ -13,6 +16,8 @@ var legacy_combat: RefCounted
 var geometry_route: Dictionary = {}
 var geometry_map: Dictionary = {}
 var lane_lengths=[]
+var balance_stats_cache={}
+var balance_stats_key=""
 
 func _init() -> void:
 	super()
@@ -20,6 +25,8 @@ func _init() -> void:
 	s4_data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s4_frozen/content.json")))
 	data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/content.json")))
 	s5=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_rules.json")))
+	for actor in Balance.GUARDIAN_DISPLAY_NAMES:
+		lookup(data.guardians,actor).name=Balance.GUARDIAN_DISPLAY_NAMES[actor]
 	apply_feedback_balance()
 	campaign=Campaign.new();campaign.install(self)
 	rules.wishes+=s5.wishes_added;rules.forms+=s5.forms_added
@@ -41,13 +48,17 @@ func apply_feedback_balance() -> void:
 	for tool in s5.tools:tool.effect=tool_copy[tool.id]
 
 func fresh() -> Dictionary:
-	var s=super.fresh();s.schema_version=5;s.content_version="GG1.3.0-s5";Companion.install_s5(s,true);Progress.install(s);return s
+	var s=super.fresh();s.schema_version=5;s.content_version="GG1.3.0-s5";Companion.install_s5(s,true);Progress.install(s);Cosmetics.install(s.profile);return s
 func is_s5() -> bool:return state.battle.get("ruleset","")=="S5"
 func is_s4() -> bool:return state.battle.get("ruleset","S5") in ["S4","S5"]
 func is_s3() -> bool:return state.battle.get("ruleset","S5") in ["S3","S4","S5"]
 func active_data() -> Dictionary:return data if is_s5() or state.battle.is_empty() else s4_data if is_s4() else s3_data if is_s3() else old_data
-func definition(actor: String, guardian: bool = true) -> Dictionary:return lookup(active_data().guardians if guardian else active_data().enemies,actor)
+func is_balance_v2() -> bool:return Balance.active(self)
+func definition(actor: String, guardian: bool = true) -> Dictionary:
+	if state.battle.is_empty() or is_balance_v2():return Balance.definition(self,actor,guardian)
+	return lookup(active_data().guardians if guardian else active_data().enemies,actor)
 func level(id: String = "") -> Dictionary:
+	if id.is_empty() and is_balance_v2() and state.battle.has("balance_level"):return state.battle.balance_level
 	if not starting_snapshot.is_empty() and (id.is_empty() or id==starting_snapshot.level.id):return starting_snapshot.level
 	if id.is_empty() and state.battle.get("campaign_snapshot") is Dictionary and state.battle.campaign_snapshot.get("level") is Dictionary:return state.battle.campaign_snapshot.level
 	return lookup(data.levels,id) if not id.is_empty() else lookup(active_data().levels,state.battle.get("level","L01"))
@@ -73,6 +84,8 @@ func migrate(old: Dictionary) -> Dictionary:
 	if old.get("schema_version",0)==5:
 		var current: Dictionary=normalize(old.duplicate(true))
 		Progress.install(current)
+		Cosmetics.install(current.profile)
+		cosmetic_shop.migrate_fieldwear(current.profile)
 		Companion.Arcade.Slots.migrate(current.camp.activity,current.profile)
 		# Keep the field for old save validation while loading every round as playable.
 		if not current.camp.activity.is_empty():
@@ -80,7 +93,7 @@ func migrate(old: Dictionary) -> Dictionary:
 		return current
 	var s=super.migrate(old);Companion.install_s5(s,false);s.schema_version=5;s.content_version="GG1.3.0-s5"
 	if not s.battle.is_empty() and not s.battle.has("ruleset"):s.battle.ruleset="S4"
-	var previous=state;state=s;grant_s5();Progress.install(s);state=previous;return s
+	var previous=state;state=s;grant_s5();Progress.install(s);Cosmetics.install(s.profile);state=previous;return s
 func grant_s5() -> void:
 	if s5==null:return
 	grant_s3()
@@ -158,6 +171,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
 	if not super.start_mission(assist,level_id,modifier,elite,retry):starting_snapshot={};return false
 	var b=state.battle;b.ruleset="S5";b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
+	b.armor_revision=1
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:b.seed=previous.seed
 	var custom=campaign.is_campaign(level_id)
 	var recipe=level().get("recipe",{}) if custom else {}
@@ -179,6 +193,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.harvest_count=0;b.goal={"kind":level().goal,"hp":[6,6] if level().goal=="dual" else [],"cart":{"spawned":false,"hp":6,"distance":0.0,"arrived":false},"result":"pending"}
 	b.seals=[];b.tool_events=[];b.reward_rng=Routes.stream(b.seed,b.level,"reward");b.report.route=recipe_id;b.report.variant=variant;b.report.tool_hits=0;b.report.push_distance=0.0;b.report.seal_shield=0;b.report.contacts=[];b.report.harvest=0;b.report.basket_damage=[];b.last_basket_used=false
 	if custom:b.campaign_snapshot={"level":level().duplicate(true)}
+	Balance.install(self,previous,retry)
 	starting_snapshot={}
 	return true
 
@@ -186,10 +201,15 @@ func starting_food_bonus(tree: Array) -> int:
 	return (2 if "nurture" in tree else 0)+(1 if "pantry" in tree else 0)
 
 func wave_queue() -> Array:
+	if is_balance_v2():
+		var b=state.battle
+		return b.balance_level.waves[b.wave].spawns.duplicate(true) if b.wave<b.balance_level.waves.size() else []
 	var queue=super.wave_queue()
+	apply_progressive_armor(queue)
 	# Old battles keep their original queue and cursor. Only new missions use
 	# simultaneous entrances; never rewrite saved enemy positions or geometry.
 	if not is_s5() or state.battle.get("lane_rules","")!="simultaneous_v1" or queue.is_empty():return queue
+	if state.battle.has("campaign_snapshot"):return queue
 	var first={}
 	for s in queue:
 		if not first.has(s.lane):first[s.lane]=s.at_tick
@@ -202,6 +222,28 @@ func wave_queue() -> Array:
 		queue[i].at_tick-=first[queue[i].lane];queue[i].order=i
 	queue.sort_custom(func(a,c):return a.at_tick<c.at_tick if a.at_tick!=c.at_tick else a.order<c.order)
 	return queue
+func armor_percent() -> int:
+	var number: int=armor_stage_index()
+	if number<3:return 0
+	return mini(65,10+(number-3)*2)
+
+func armor_stage_index() -> int:
+	var id: String=state.battle.level
+	return id.substr(1).to_int()+(9 if id.begins_with("C") else 0)
+
+func apply_progressive_armor(queue: Array) -> void:
+	if not is_s5() or state.battle.get("armor_revision",0)!=1 or queue.is_empty():return
+	var count: int=ceili(queue.size()*armor_percent()/100.0)
+	var number: int=armor_stage_index()
+	# Even spacing avoids an armored opening pack and consumes no gameplay RNG.
+	for i in range(queue.size()):
+		var armored: bool=(i+1)*count/queue.size()>i*count/queue.size()
+		queue[i].armor_bonus=(2 if number>=31 and i%3==0 else 1) if armored else 0
+
+func enemy_armor(enemy: Dictionary) -> int:
+	if is_balance_v2():return definition(enemy.actor,false).physical_resist_pct
+	return int(definition(enemy.actor,false).get("armor",0))+int(enemy.get("armor_bonus",0))
+
 func equip_tools(tools: Array) -> bool:
 	var b=state.battle
 	if not is_s5() or b.started or tools.size()!=2 or tools[0]==tools[1]:return false
@@ -210,6 +252,10 @@ func equip_tools(tools: Array) -> bool:
 	b.tools=tools.duplicate();return true
 func facility_position(slot: int) -> Vector2:
 	if not is_s5():return super.facility_position(slot)
+	var cells: Array=level().get("recipe",{}).get("facility_cells",[])
+	if slot < cells.size():
+		var point := Routes.point(cells[slot])
+		return Vector2(point[0], point[1])
 	return enemy_position({"lane":slot,"distance":path_length(slot)*(.4 if slot%2==0 else .6)})
 func equip_facility(slot: int,id: String) -> bool:
 	if not is_s5():return super.equip_facility(slot,id)
@@ -232,6 +278,12 @@ func equip_facility(slot: int,id: String) -> bool:
 	if total<0:last_error="粮不足，设施未改变";return false
 	b.food=total;b.facilities=proposed;last_error="";return true
 func stats(actor: String) -> Dictionary:
+	if state.battle.is_empty() or is_balance_v2():
+		var b=state.battle
+		var key=str(b.get("id",""))+"/"+b.get("form","")+"/"+str(b.get("tree",[]).hash())+"/"+str(b.get("upgrades",[]).hash())
+		if key!=balance_stats_key:balance_stats_key=key;balance_stats_cache.clear()
+		if not balance_stats_cache.has(actor):balance_stats_cache[actor]=Balance.stats(self,actor)
+		return balance_stats_cache[actor].duplicate()
 	if not is_s5():return super.stats(actor)
 	var d=super.stats(actor)
 	# S5 feedback balance; the approved content file and all legacy rules stay frozen.
@@ -263,6 +315,7 @@ func guardian_stats(g: Dictionary) -> Dictionary:
 	if is_s5() and "highground" in level().enabled_terrain and g.pad==state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:d.radius+=32
 	return d
 func effective_interval(g: Dictionary) -> int:
+	if is_balance_v2():return Balance.interval(self,g)
 	if not is_s5():return super.effective_interval(g)
 	var base=float(definition(g.actor).get("interval_ticks",1));var multiplier=1.0
 	if g.actor=="deepseek" and "tide_speed" in state.battle.get("tree",[]):base-=2
@@ -280,6 +333,7 @@ func place(actor: String, pad: int, moving_id: int = -1) -> bool:
 			if not g.has("skill_in"):
 				g.skill_in=0;g.seal_point=[]
 				g.paid=definition(g.actor).cost
+				if is_balance_v2():combat.init_guardian(g)
 	return true
 
 func recall(id: int) -> bool:
@@ -290,7 +344,9 @@ func recall(id: int) -> bool:
 		var guard=b.guardians[index]
 		if guard.id!=id:continue
 		# S5 saves written before the rebalance recruited bigmouth for 3粮.
-		b.food+=guard.get("paid",3 if guard.actor=="bigmouth" else definition(guard.actor).cost)
+		var refund=guard.get("paid",3 if guard.actor=="bigmouth" else definition(guard.actor).cost)
+		if is_balance_v2() and b.started:refund=maxi(0,refund-1)
+		b.food+=refund
 		b.guardians.remove_at(index)
 		return true
 	return false
@@ -318,7 +374,9 @@ func start_wave() -> bool:
 				var q=road_nearest(p);g.seal_point=[q.x,q.y]
 	if not super.start_wave():return false
 	var b=state.battle;b.seals=[];b.last_basket_used=false
-	for g in b.guardians:g.skill_in=0;g.seal_shield_pool=0
+	for g in b.guardians:
+		g.skill_in=0;g.seal_shield_pool=0
+		if is_balance_v2():combat.prepare_guardian(g)
 	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(1)*.15
 	return true
 func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
@@ -352,6 +410,7 @@ func repair(basket: int = -1) -> bool:
 	if b.phase!="prep" or not basket in [0,1] or b.goal.hp[basket]>=6 or b.food<2 or b.repair_used:return false
 	b.food-=2;b.goal.hp[basket]=mini(6,b.goal.hp[basket]+2);b.repair_used=true;return true
 func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
+	if is_balance_v2():return combat.tool_preview(id,p,target_id)
 	var b=state.battle;var tool=lookup(s5.tools,id);var targets=[]
 	if not is_s5() or b.phase!="battle" or not id in b.tools or b.commands_left<=0:return []
 	if tool.is_empty():return []
@@ -400,6 +459,7 @@ func whistle_seconds() -> int:
 
 func bomb_damage() -> int:
 	var tree: Array=state.battle.get("tree",[])
+	if is_balance_v2():return 18+(3 if "bomb_force" in tree else 0)+(3 if "bomb_finish" in tree else 0)
 	return 12+(2 if "bomb_force" in tree else 0)+(2 if "bomb_finish" in tree else 0)
 
 func tool_radius(id: String) -> float:
@@ -407,6 +467,13 @@ func tool_radius(id: String) -> float:
 	return radius+12 if id=="bean_bomb" and "bomb_reach" in state.battle.get("tree",[]) else radius
 
 func tool_effect(id: String) -> String:
+	if state.battle.is_empty() or is_balance_v2():
+		match id:
+			"whistle_focus":return "单体%d物理伤害，穿透30百分点；集火%d秒，仍受射程限制。" % [whistle_damage(),whistle_seconds()]
+			"radish_aid":return "为一名受伤存活守卫回复14生命；不复活。"
+			"bean_bomb":return "半径%d内最近8名地上敌人各受%d物理伤害。" % [tool_radius(id),bomb_damage() if is_balance_v2() else 18]
+			"radish_decoy":return "未阻挡地上目标最多3名停留1.5秒；受共享硬控间隔限制。"
+			"grass_hedge":return "未阻挡地上目标最多3名定身2秒；精英折半，共享硬控间隔。"
 	if id=="whistle_focus":
 		return "立即打击一名敌人，造成%d点伤害（受护甲影响），并集火%d秒。" % [whistle_damage(),whistle_seconds()]
 	if id=="bean_bomb":
@@ -414,6 +481,7 @@ func tool_effect(id: String) -> String:
 	return lookup(s5.tools,id).effect
 
 func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
+	if is_balance_v2():return combat.use_tool(id,p,target_id)
 	var targets=tool_preview(id,p,target_id)
 	if targets.is_empty():return false
 	var b=state.battle
@@ -423,7 +491,7 @@ func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
 		if not super.command(id,target_id):return false
 		if id=="whistle_focus":
 			b.focus_until=b.tick+whistle_seconds()*20
-			var damage=mini(target.hp,maxi(1,whistle_damage()-definition(target.actor,false).get("armor",0)))
+			var damage=mini(target.hp,maxi(1,whistle_damage()-enemy_armor(target)))
 			target.hp-=damage
 			metric("damage",damage)
 			if target.hp>0:pose(target,"hurt",5)
@@ -433,7 +501,7 @@ func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
 	var event_id=b.id+"_tool_"+str(b.tool_events.size());b.tool_events.append(event_id);b.commands_left-=1
 	for e in targets:
 		if id=="bean_bomb":
-			var amount=mini(e.hp,maxi(1,bomb_damage()-definition(e.actor,false).get("armor",0)));e.hp-=amount;metric("damage",amount)
+			var amount=mini(e.hp,maxi(1,bomb_damage()-enemy_armor(e)));e.hp-=amount;metric("damage",amount)
 		else:e.control_until=maxi(e.get("control_until",0),b.tick+(30 if id=="radish_decoy" else 40))
 	b.report.tool_hits+=targets.size();b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
 	events=[{"kind":"s5_tool","tool":id,"position":[p.x,p.y]}];return true
@@ -447,7 +515,7 @@ func reward_candidates() -> Array:
 	for u in data.upgrades:
 		if u.id in b.upgrades:continue
 		if u.target in s5.companions and not u.target in state.profile.unlocked:continue
-		if u.id=="double_block" and stats("bigmouth").block>=2:continue
+		if u.id=="double_block" and stats("bigmouth").block>=(3 if is_balance_v2() else 2):continue
 		if u.id=="tidal_push" and b.form=="deepseek_pool":continue
 		if u.id=="paper_shield" and b.form=="claude_trap":continue
 		if u.id=="repair" and (b.goal.hp.min()>=6 if b.goal.kind=="dual" else b.hp>=10):continue
@@ -475,8 +543,16 @@ func offer(source: String, kind: String = "ordinary") -> void:
 	while options.size()<3:options.append("field_rations")
 	b.reward_queue.append({"source":source,"kind":kind,"candidates":options,"rarities":options.map(func(id):return "form" if kind=="form" else s5.rarity_by_upgrade.get(id,"common"))})
 func choose_upgrade(id: String, source: String = "") -> bool:
+	if is_balance_v2():return choose_balance_upgrade(id,source)
 	var b=state.battle;var repair_dual=is_s5() and id=="repair" and b.goal.kind=="dual"
+	var before={}
+	if is_balance_v2():
+		for g in b.guardians:before[g.id]={"hp":g.hp,"max":stats(g.actor).hp}
 	if not super.choose_upgrade(id,source):return false
+	if is_balance_v2():
+		for g in b.guardians:
+			var old=before[g.id]
+			g.hp=mini(stats(g.actor).hp,old.hp+maxi(0,stats(g.actor).hp-old.max)) if old.hp>0 else 0
 	if repair_dual:
 		var target=0 if b.goal.hp[0]<=b.goal.hp[1] else 1;b.goal.hp[target]=mini(6,b.goal.hp[target]+2)
 	if is_s5() and b.phase=="goal":complete_goal()
@@ -485,6 +561,9 @@ func finish_wave() -> void:
 	if not is_s5():super.finish_wave();return
 	var b=state.battle
 	if b.phase!="battle" or b.wave in b.grown_waves:return
+	var wounds={}
+	if is_balance_v2():
+		for g in b.guardians:wounds[g.id]=g.hp
 	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
 	if b.wave+1==level().waves.size():
 		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(1)
@@ -494,6 +573,8 @@ func finish_wave() -> void:
 			b.goal_deferred=true
 		else:b.goal.result="success"
 	super.finish_wave()
+	if is_balance_v2():
+		for g in b.guardians:g.hp=wounds[g.id];g.shield_pools={};g.shield=0
 	if b.get("goal_deferred",false):
 		b.after_rewards="goal"
 		if b.phase=="victory":b.phase="goal"
@@ -553,3 +634,55 @@ func apply_mapped_preset(slot: int) -> bool:
 	if mapping.is_empty():return false
 	var original=state.profile.presets[slot].duplicate(true);var adapted=original.duplicate(true);adapted.map_id=state.battle.map;adapted.route_recipe_id=state.battle.route.recipe_id;adapted.units=mapping.map(func(u):return {"actor":u.actor,"pad":u.pad});state.profile.presets[slot]=adapted
 	var result=super.apply_preset(slot,false);state.profile.presets[slot]=original;return result
+
+func add_shield(g: Dictionary, amount: int) -> void:
+	if not is_balance_v2():super.add_shield(g,amount);return
+	var granted=Balance.shield(g,amount,state.battle.tick,"harvest")
+	metric("shield_granted",granted,g.actor)
+
+func choose_balance_upgrade(id: String,source: String) -> bool:
+	var b=state.battle
+	if b.phase!="reward" or b.reward_queue.is_empty() or not id in b.candidates:return false
+	if not source.is_empty() and source!=b.reward_queue[0].source:return false
+	var is_form=b.reward_kind=="form"
+	if is_form:
+		if not b.form.is_empty() or (id!="field_rations" and lookup(rules.forms,id).is_empty()):return false
+	elif id!="field_rations":
+		if id in b.upgrades or lookup(data.upgrades,id).is_empty():return false
+		if id=="double_block" and stats("bigmouth").block>=3:return false
+	var before={}
+	for g in b.guardians:before[g.id]={"hp":g.hp,"max":stats(g.actor).hp}
+	if is_form:b.form=id
+	elif id!="field_rations":b.upgrades.append(id)
+	if id in ["field_rations","food_bonus"]:b.food+=2
+	if id=="repair":
+		if b.goal.kind=="dual":
+			var basket=0 if b.goal.hp[0]<=b.goal.hp[1] else 1;b.goal.hp[basket]=mini(6,b.goal.hp[basket]+2)
+		else:b.hp=mini(10,b.hp+2)
+	for g in b.guardians:
+		var prior=before[g.id]
+		g.hp=mini(stats(g.actor).hp,prior.hp+maxi(0,stats(g.actor).hp-prior.max)) if prior.hp>0 else 0
+	b.reward_queue.pop_front()
+	for reward in b.reward_queue:
+		if reward.kind!="ordinary":continue
+		reward.candidates=reward.candidates.filter(func(candidate):return not candidate in b.upgrades and not (candidate=="double_block" and stats("bigmouth").block>=3) and not (candidate=="paper_shield" and b.form=="claude_trap") and not (candidate=="tidal_push" and b.form=="deepseek_pool"))
+		while reward.candidates.size()<3:reward.candidates.append("field_rations")
+	next_reward()
+	if b.phase=="victory":settle();archive_report()
+	if b.phase=="goal":complete_goal()
+	return true
+
+
+func recall_refund(g: Dictionary) -> int:
+	return maxi(0,int(g.get("paid",definition(g.actor).cost))-(1 if is_balance_v2() and state.battle.started else 0))
+
+func swap_guardian(id: int,to_pad: int) -> bool:
+	if not is_balance_v2() or state.battle.phase!="prep" or to_pad<0 or to_pad>=map_data().pads.size():return false
+	var source={};var destination={}
+	for g in state.battle.guardians:
+		if g.id==id:source=g
+		if g.pad==to_pad:destination=g
+	if source.is_empty() or source.pad==to_pad:return false
+	if not destination.is_empty():destination.pad=source.pad
+	source.pad=to_pad
+	return true

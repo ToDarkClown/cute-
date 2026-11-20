@@ -52,11 +52,11 @@ func battle_transactions() -> void:
 	for form in m.rules.forms:
 		m=fresh();m.state.battle.form=form.id;m.state.battle.upgrades=m.data.upgrades.map(func(u):return u.id)
 		for actor in m.s5.companions:
-			var d=m.stats(actor);check(d.get("damage",0)>=0 and d.get("block",0)<=2 and d.get("slow",0)<=.5 and d.interval_ticks>=1,"bounded combinations "+form.id+actor)
+			var d=m.stats(actor);check(d.get("damage",0)>=0 and d.get("block",0)<=3 and d.get("slow",0)<=.5 and d.interval_ticks>=1,"bounded combinations "+form.id+actor)
 func living() -> void:
 	var m=fresh();m.state.mode="garden";var c=m.state.camp;valid(m,"S5 garden")
 	var remaining=c.remaining;c.crop=true;c.remaining=100;m.camp_tick(1);check(c.remaining==99,"visible real time")
-	m.state.mode="main";m.camp_tick(1);check(c.remaining==99,"main freezes life");m.state.mode="pet";m.camp_tick(1);check(c.remaining==98,"pet same clock");m.camp_tick(1,false);m.camp_tick(3);check(c.remaining==98,"hidden sleep gap no catchup")
+	m.state.mode="main";m.camp_tick(1);check(c.remaining==99,"main freezes life");m.state.mode="pet";m.camp_tick(1);check(c.remaining==98,"pet same clock");m.camp_tick(1,false);check(c.remaining==97,"hidden companion continues life");m.camp_tick(3);check(c.remaining==97,"sleep gap has no catchup")
 	for w in m.rules.wishes:
 		check(m.camp_goals.select_wish(w.id),"select invite "+w.id)
 		for material in w.materials:c.materials[material]=w.materials[material]

@@ -1,9 +1,14 @@
 extends "res://scripts/garden_guard/s4_app_base.gd"
+const ShopView=preload("res://scripts/garden_guard/s5_shop_view.gd")
+const CosmeticVisuals=preload("res://scripts/garden_guard/s5_cosmetic_visuals.gd")
+var shop_view: Control
+var cosmetic_visuals: RefCounted
 const Main5=preload("res://scripts/garden_guard/s5_main_view.gd")
 const Companion5=preload("res://scripts/garden_guard/s5_companion_view.gd")
 const Menus5=preload("res://scripts/garden_guard/s5_menus.gd")
 const MapEditor=preload("res://scripts/garden_guard/s5_map_editor.gd")
 const CampaignView=preload("res://scripts/garden_guard/s5_campaign_view.gd")
+const ResourceFloat=preload("res://scripts/garden_guard/s5_resource_float.gd")
 var campaign_view: RefCounted
 var editor_layer: Control
 var editor_test_backup: Dictionary={}
@@ -50,7 +55,7 @@ var tray_menu=RID()
 var minimized_to_tray=false
 var toast_back: Panel
 var startup_restoring=true
-var resource_badges: HBoxContainer
+var resource_badges: Control
 var observed_battle: Dictionary={}
 var observed_profile: Dictionary={}
 var observed_food := 0
@@ -59,11 +64,13 @@ var arcade_return_to_main := false
 func small_mode() -> bool:return model.state.mode!="main"
 func current_window() -> Window:return companion_window if small_mode() else get_window()
 func _ready() -> void:
+	cosmetic_visuals=CosmeticVisuals.new(art)
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=Vector2i(1280,720)
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
 	var loaded=store.load_state() if not preview else null
 	if loaded!=null:model.state=loaded
+	if preview and "--qa-large-text" in args:model.state.settings.large_text=true
 	model.state.camp.pet_held=false
 	if model.state.mode=="desktop":model.state.mode="garden"
 	if model.state.camp.activity.is_empty() and not model.state.camp.sleep and model.state.camp.life_clip in ["walk","play","drowsy"]:model.camp_goals.animate("idle")
@@ -134,6 +141,7 @@ func _ready() -> void:
 	companion_window.window_input.connect(func(event):
 		if event is InputEventKey and handle_boss_key(event):
 			companion_window.set_input_as_handled())
+	companion_window.size_changed.connect(remember_arcade_size)
 	modal=Control.new();modal.z_index=50;modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.visible=false;root.add_child(modal)
 	toast=label(root,"",Vector2(300,684),17);toast.z_index=100
 	toast_back=panel(root,Rect2(),Color("fff3db"));toast_back.name="NotificationBackground";toast_back.z_index=99;toast_back.visible=false
@@ -141,12 +149,10 @@ func _ready() -> void:
 	notice_style.border_color=Color("795247");notice_style.set_corner_radius_all(12);notice_style.shadow_color=Color(.35,.2,.12,.12);notice_style.shadow_size=3
 	toast_back.add_theme_stylebox_override("panel",notice_style)
 	toast.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;toast.add_theme_color_override("font_color",Color("493126"));toast.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;toast.vertical_alignment=VERTICAL_ALIGNMENT_CENTER;toast.visible=false
-	resource_badges=HBoxContainer.new()
+	resource_badges=Control.new()
 	resource_badges.name="ResourceChanges"
 	resource_badges.z_index=110
 	resource_badges.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	resource_badges.alignment=BoxContainer.ALIGNMENT_END
-	resource_badges.add_theme_constant_override("separation",8)
 	root.add_child(resource_badges)
 	setup_tray()
 	if tray != null:boss_key.start(boss_binding(), get_window())
@@ -160,6 +166,13 @@ func _ready() -> void:
 		win.close_requested.connect(quit_game)
 	if model.state.settings.has("main_window"):
 		var w=model.state.settings.main_window;main_size=Vector2i(w.size[0],w.size[1]);main_position=Vector2i(w.position[0],w.position[1])
+	# Upgrade the old tiny defaults once; later user sizes remain saved.
+	if model.state.settings.get("window_size_revision",0)<1:
+		main_size=Vector2i(1600,900)
+		model.state.settings.garden_scale=2.0
+		model.state.settings.pet_scale=2.0
+		model.state.settings.arcade_scale=1.5
+		model.state.settings.window_size_revision=1
 	if preview and "--qa-all" in args:
 		model.state.profile.unlocked=model.s5.companions.duplicate();model.state.profile.crops=["daikon","leafy","edamame"];model.state.profile.third_plot=true
 		for l in model.data.levels:
@@ -168,7 +181,6 @@ func _ready() -> void:
 	if preview and "--qa-level" in args:model.start_mission(false,args[args.find("--qa-level")+1])
 	if preview and "--qa-size" in args:
 		var d=args[args.find("--qa-size")+1].split("x");main_size=Vector2i(int(d[0]),int(d[1]))
-	if preview and "--qa-large-text" in args:model.state.settings.large_text=true
 	if preview and "--camp" in args:model.state.mode="garden"
 	if preview and "--pet" in args:model.state.mode="pet"
 	show_resource_changes()
@@ -177,6 +189,11 @@ func _ready() -> void:
 	call_deferred("finish_startup")
 	if not store.error.is_empty():show_storage_problem()
 	elif model.state.battle.phase=="reward" and not small_mode():show_reward()
+	var editor_arg := args.find("--qa-editor")
+	if preview and editor_arg >= 0 and editor_arg + 1 < args.size():
+		var level_id: String = args[editor_arg + 1]
+		if model.campaign.is_campaign(level_id):
+			open_editor(level_id)
 	if "--smoke-test" in args:await get_tree().create_timer(2).timeout;quit_game()
 func finish_startup() -> void:
 	# The first native ShowWindow may inherit a launcher's minimized state.
@@ -225,31 +242,17 @@ func resource_badge(currency: String, amount: int) -> void:
 		var oldest := resource_badges.get_child(0)
 		resource_badges.remove_child(oldest)
 		oldest.queue_free()
-	var result_open: bool=in_companion and not model.state.camp.get("activity_result",{}).is_empty()
-	var in_garden: bool=in_companion and model.state.mode=="garden" and not desktop_view.activity_open()
-	resource_badges.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	resource_badges.offset_right=-(134 if in_garden else 26 if result_open else 12)
-	resource_badges.offset_top=88 if result_open else 8 if in_companion else 59
-	resource_badges.offset_bottom=resource_badges.offset_top
-
-	var badge := PanelContainer.new()
-	badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var style := StyleBoxFlat.new()
-	style.bg_color=Color("23533a") if amount>0 else Color("822e28")
-	style.border_color=Color("dfd7b4")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(10)
-	style.set_content_margin_all(6 if in_companion else 9)
-	style.shadow_color=Color(0,0,0,.25)
-	style.shadow_size=3
-	badge.add_theme_stylebox_override("panel",style)
-	resource_badges.add_child(badge)
-	var value := label(badge,"%s%+d" % [currency,amount],Vector2.ZERO,21 if in_companion else 26)
-	value.add_theme_color_override("font_color",Color("fff0ad") if amount>0 and currency=="金币" else Color("ffffff"))
-	var fade := badge.create_tween()
-	fade.tween_interval(1.75)
-	fade.tween_property(badge,"modulate:a",0.0,.3)
-	fade.tween_callback(badge.queue_free)
+	resource_badges.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if not in_companion:
+		var battle_rect: Rect2=root.get_global_transform().affine_inverse()*main_view.board.get_global_rect()
+		resource_badges.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		resource_badges.position=battle_rect.position
+		resource_badges.size=battle_rect.size
+	var reduced_motion: bool=model.state.settings.reduced_motion
+	for child in resource_badges.get_children():child.lift_for_next(reduced_motion)
+	var value := ResourceFloat.new()
+	resource_badges.add_child(value)
+	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion)
 func request_save() -> void:
 	if preview or not editor_test_backup.is_empty():return
 	pending_save=model.state.duplicate(true)
@@ -345,7 +348,7 @@ func park_main_window() -> void:
 func minimize_to_tray() -> void:
 	if minimized_to_tray:return
 	if not small_mode():main_size=get_window().size;main_position=get_window().position
-	remember_window();paused=true;accumulator=0;cancel_aim();main_view.cancel_drag();model.camp_goals.end_pet()
+	remember_window();cancel_aim();main_view.cancel_drag();model.camp_goals.end_pet()
 	close_modal()
 	if tray==null:
 		current_window().unfocusable=false;current_window().mode=Window.MODE_MINIMIZED;return
@@ -365,14 +368,20 @@ func set_companion_scale(mode: String, value: float) -> void:
 	if model.state.mode==mode and not minimized_to_tray:resize_companion()
 	commit()
 func arcade_scale() -> float:
-	return clampf(float(model.state.settings.get("arcade_scale",companion_scale(model.state.mode))),.6,2.5)
+	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,2.5)
 func adjust_arcade_scale(amount: float) -> void:
 	if not small_mode() or not desktop_view.activity_open():return
 	var next:=snappedf(clampf(arcade_scale()+amount,.6,2.5),.05)
 	if is_equal_approx(next,arcade_scale()):return
 	model.state.settings.arcade_scale=next
+	model.state.settings.arcade_window_sizes={}
 	apply_mode()
 	commit()
+func remember_arcade_size() -> void:
+	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
+	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
+	sizes[str(companion_window.content_scale_size)]=[companion_window.size.x,companion_window.size.y]
+	model.state.settings.arcade_window_sizes=sizes
 func remember_window() -> void:
 	if companion_window==null:return
 	var win=current_window()
@@ -389,11 +398,12 @@ func show_storage_problem() -> void:
 	if minimized_to_tray:restore_from_tray()
 	if save_thread!=null:flush_save()
 	var body=s4_menu.page("存档需要处理",false,false)
-	s4_menu.text(body,store.error)
-	s4_menu.choice(body,"重试保存",func():
+	var issue=s4_menu.info_card(body,"保存遇到问题",store.error,art.texture("settings_button"))
+	s4_menu.choice(issue,"重试保存",func():
 		if not store.blocked and store.save(model.state):save_failure=false;autosave_error=false;close_modal();notify("保存成功")
 		else:show_storage_problem())
-	s4_menu.choice(body,"保留原档，使用独立新档",func():
+	var recovery=s4_menu.info_card(body,"使用独立新档","保留原存档文件，另开一份全新进度。")
+	s4_menu.choice(recovery,"保留原档，使用独立新档",func():
 		store.folder="user://garden_guard_recovery_%d" % Time.get_unix_time_from_system();store.blocked=false;save_failure=false;autosave_error=false;pending_save={};model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
@@ -434,7 +444,7 @@ func layout_notice() -> void:
 	var text_height=ceilf(toast.get_minimum_size().y)
 	toast.size=Vector2(width,text_height)
 	var extent=Vector2(width,text_height)+padding*2
-	var position_value=Vector2((canvas.x-extent.x)*.5,maxf(692.0,canvas.y-extent.y-1) if footer else canvas.y-extent.y-2)
+	var position_value=Vector2((canvas.x-extent.x)*.5,canvas.y-extent.y-1 if footer else canvas.y-extent.y-2)
 	if in_menu:
 		position_value.y=0
 		menu_notice_slot.custom_minimum_size.y=extent.y
@@ -451,11 +461,12 @@ func switch_mode(mode: String) -> void:
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
 	if mode=="desktop":mode="garden"
 	if not mode in ["main","garden","pet"] or mode==model.state.mode:return
-	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet();paused=true;accumulator=0
+	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet()
 	var win=current_window();model.state.settings["main_window" if not small_mode() else "companion_window"]={"size":[win.size.x,win.size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen)}
 	if not small_mode():main_size=win.size;main_position=win.position
-	close_modal();minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode();commit("现场已保留 · 战斗请点继续" if mode=="main" else "")
+	close_modal();minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode();commit()
 	if mode=="main" and model.state.battle.phase=="reward":show_reward()
+	elif mode=="main" and model.state.battle.phase in ["victory","defeat"]:show_result()
 func apply_mode() -> void:
 	if applying_window:return
 	applying_window=true
@@ -473,17 +484,26 @@ func apply_mode() -> void:
 		# Layout changes do not need to reapply the main window's native flags.
 		park_main_window();companion_root.visible=true
 		if win.always_on_top!=model.state.settings.topmost:win.always_on_top=model.state.settings.topmost
-		set_companion_unfocusable(not desktop_view.activity_open());win.transparent=true;win.transparent_bg=not model.state.settings.compatibility
+		set_companion_unfocusable(not desktop_view.activity_open())
+		var arcade_open: bool=desktop_view.activity_open()
+		win.borderless=not arcade_open
+		win.unresizable=not arcade_open
+		win.transparent=not arcade_open
+		win.transparent_bg=not arcade_open and not model.state.settings.compatibility
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else Vector2i(160,192)
 		if desktop_view.activity_open():logical=Vector2i(320,240)
 		if model.camp_goals.Arcade.is_modern(model.state.camp.activity) or model.state.camp.get("activity_result",{}).get("version")==4:logical=Vector2i(480,400)
 		if model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
 		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS;win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
 		win.content_scale_size=logical;companion_root.size=Vector2(logical);desktop_view.size=Vector2(logical)
+		win.min_size=logical if arcade_open else Vector2i.ZERO
 		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
 		var preferred:=arcade_scale() if desktop_view.activity_open() else companion_scale(model.state.mode)
 		var factor=minf(preferred,minf(area.size.x/float(logical.x),area.size.y/float(logical.y)))
 		win.size=Vector2i(Vector2(logical)*factor)
+		if arcade_open:
+			var saved_extent: Array=model.state.settings.get("arcade_window_sizes",{}).get(str(logical),[])
+			if saved_extent.size()==2:win.size=Vector2i(saved_extent[0],saved_extent[1]).min(area.size-Vector2i(0,40)).max(logical)
 		var saved=model.state.settings.companion_window
 		if not win.visible:
 			win.position=Vector2i(saved.position[0],saved.position[1]) if saved.has("position") else DisplayServer.screen_get_usable_rect().end-win.size-Vector2i(24,32)
@@ -499,7 +519,8 @@ func apply_mode() -> void:
 		if restoring:
 			main.mode = Window.MODE_WINDOWED
 			main.content_scale_size = Vector2i(1280,720)
-			main.size = main_size
+			var area := DisplayServer.screen_get_usable_rect(main.current_screen)
+			main.size = main_size.min(area.size-Vector2i(0,40)).max(Vector2i(1280,720))
 			main.position = main_position
 		focused=true
 	clamp_window();desktop_view.refresh();main_view.refresh()
@@ -520,10 +541,11 @@ func clamp_window() -> void:
 	if win.position!=target:win.position=target
 	if companion_menu.visible:place_companion_menu()
 
-func enable_window_drag(handle: Control) -> void:
+func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
 	handle.mouse_filter = Control.MOUSE_FILTER_STOP
 	handle.mouse_default_cursor_shape = Control.CURSOR_MOVE
-	handle.tooltip_text = "按住左键拖动窗口"
+	if show_hint:
+		handle.tooltip_text = "按住左键拖动窗口"
 	handle.gui_input.connect(window_drag_input.bind(handle))
 	handle.tree_exiting.connect(func():
 		if window_drag_handle == handle:
@@ -566,7 +588,7 @@ func restore_companion_visibility() -> void:
 	# Godot 4.7.2's Windows style refresh clears WS_VISIBLE for borderless /
 	# no-focus windows. Reapplying BORDERLESS uses SW_SHOWNOACTIVATE and
 	# restores the same HWND without stealing keyboard focus or recreating it.
-	if OS.get_name()=="Windows":DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,true,companion_window.get_window_id())
+	if OS.get_name()=="Windows" and companion_window.borderless:DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,true,companion_window.get_window_id())
 func set_companion_unfocusable(value: bool) -> void:
 	if companion_window==null or companion_window.unfocusable==value:return
 	companion_window.unfocusable=value;restore_companion_visibility()
@@ -579,7 +601,6 @@ func flush_passthrough() -> void:
 	if companion_window.mouse_passthrough_polygon!=polygon:companion_window.mouse_passthrough_polygon=polygon
 func on_focus_exited() -> void:
 	focused=false
-	if not small_mode() and model.state.battle.phase=="battle" and not modal_open and (editor_layer==null or not editor_layer.visible):paused=true;accumulator=0
 func use_tool_slot(slot: int, quick: bool = false) -> void:
 	if small_mode() or not model.is_s5() or model.state.battle.phase!="battle" or modal_open:return
 	if model.state.battle.commands_left<=0:
@@ -626,14 +647,13 @@ func _process(dt: float) -> void:
 	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
 	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute;audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
-	if dt>2:paused=true;accumulator=0
+	if dt>2:accumulator=0;battle_clock.reset()
 	else:
 		if editor_test_backup.is_empty():
 			var activity_running: bool = not model.state.camp.activity.is_empty()
 			model.camp_tick(dt,visible)
 			if activity_running and not model.state.camp.activity_result.is_empty():request_save()
-		if not small_mode() and focused and visible and not paused and not modal_open and (editor_layer==null or not editor_layer.visible) and model.state.battle.phase=="battle":battle_clock.accumulator=accumulator;battle_clock.advance(dt,speed,combat_step);accumulator=battle_clock.accumulator
-		if not visible and not small_mode():paused=true
+		if not paused and not modal_open and (editor_layer==null or not editor_layer.visible) and model.state.battle.phase=="battle":battle_clock.accumulator=accumulator;battle_clock.advance(dt,speed,combat_step);accumulator=battle_clock.accumulator
 	show_resource_changes()
 	refresh_timer+=dt;save_timer+=dt;toast_time-=dt;toast.visible=toast_time>0;toast_back.visible=toast.visible
 	if is_instance_valid(menu_notice_slot) and menu_notice_slot.visible!=toast.visible:
@@ -651,6 +671,16 @@ func _process(dt: float) -> void:
 	if refresh_timer>=.1:refresh_timer=0;main_view.refresh();desktop_view.refresh();update_passthrough()
 	if not small_mode():main_view.sync_actors()
 	if save_timer>=5:save_timer=0;request_save()
+func combat_step() -> bool:
+	if model.state.battle.phase!="battle":return false
+	model.tick();present_events()
+	if model.state.battle.phase!="battle":
+		if not commit(model.state.battle.get("feedback","守住了这一波"),"order"):return false
+		if not small_mode():
+			if model.state.battle.phase=="reward":show_reward()
+			elif model.state.battle.phase in ["victory","defeat"]:show_result()
+	return true
+
 func present_events() -> void:
 	for event in model.events:
 		if event.kind=="s5_tide":audio.sound("s5_tide",false)
@@ -719,8 +749,8 @@ func fit_content_modal() -> void:
 
 func confirm(message: String, action: Callable) -> void:
 	var body=s4_menu.page("确认",false,false,460)
-	s4_menu.text(body,message,18)
-	var row=modal_actions if not small_mode() else body
+	s4_menu.info_card(body,"请确认操作",message)
+	var row=modal_actions
 	s4_menu.menu_button(row,"确认",func():close_modal();action.call(),"confirm_button")
 	s4_menu.menu_button(row,"取消",close_modal,"cancel_button")
 
@@ -764,18 +794,18 @@ func open_companion_menu(title: String, dismiss: bool, height: int, show_quit: b
 	menu_notice_slot.hide()
 	menu_notice_slot.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	layout.add_child(menu_notice_slot)
+	modal_actions=HBoxContainer.new()
+	modal_actions.alignment=BoxContainer.ALIGNMENT_END
+	modal_actions.add_theme_constant_override("separation",10)
+	layout.add_child(modal_actions)
 	if dismiss:
-		var actions := HBoxContainer.new()
-		actions.alignment = BoxContainer.ALIGNMENT_END
-		actions.add_theme_constant_override("separation", 10)
-		layout.add_child(actions)
 		if show_quit:
-			var quit_button := button(actions, "退出游戏", Rect2(), quit_game)
+			var quit_button := button(modal_actions, "退出游戏", Rect2(), quit_game)
 			quit_button.name = "QuitGameButton"
 			quit_button.tooltip_text = "保存进度并退出游戏"
 			quit_button.custom_minimum_size = Vector2(140, 44)
 			quit_button.theme_type_variation = "CompanionMenuButton"
-		var close_button := button(actions,"返回游戏",Rect2(),close_modal)
+		var close_button := button(modal_actions,"返回游戏",Rect2(),close_modal)
 		close_button.custom_minimum_size=Vector2(140,44)
 		close_button.theme_type_variation="CompanionMenuButton"
 	if not companion_menu.visible:
@@ -790,8 +820,7 @@ func place_companion_menu() -> void:
 	var area := DisplayServer.screen_get_usable_rect(screen)
 	if area.size.x<=0 or area.size.y<=0:
 		area=Rect2i(0,0,1280,720)
-	var dpi_scale := clampf(DisplayServer.screen_get_dpi(screen)/96.0,1.0,2.0)
-	var scale := minf(dpi_scale,minf(area.size.x/440.0,area.size.y/360.0))
+	var scale := minf(1.25,minf(area.size.x/548.0,area.size.y/360.0))
 	var desired_height=menu_height
 	if is_instance_valid(companion_menu_body):
 		var chrome=companion_menu_layout.get_combined_minimum_size().y-companion_menu_scroll.get_combined_minimum_size().y+40
@@ -827,6 +856,7 @@ func dismiss_companion_menu() -> void:
 	if companion_menu.visible and menu_dismissible:close_modal()
 
 func dismiss_unfocused_menu() -> void:
+	if shop_open():return
 	if not companion_menu.has_focus():dismiss_companion_menu()
 
 func reset_modal(host: Node) -> void:
@@ -874,19 +904,21 @@ func start_or_resume() -> void:
 	if b.phase in ["victory","defeat"]:show_result();return
 	if b.phase=="prep":
 		if not model.start_wave():notify("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
+		var active_lanes := {}
 		for spawn in model.wave_queue():
+			active_lanes[spawn.lane]=true
 			if spawn.enemy in model.rules.enemy_families_added and not spawn.enemy in model.state.settings.seen_enemies:model.state.settings.seen_enemies.append(spawn.enemy)
-		paused=false;accumulator=0;commit("第%d波开始 · %d路同时来敌" % [b.wave+1,b.route.paths.size()],"night")
+		paused=false;accumulator=0;commit("第%d波开始 · %d路来敌" % [b.wave+1,active_lanes.size()],"night")
 	elif b.phase=="battle":paused=not paused;accumulator=0;commit()
 func show_result() -> void:
 	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("今夜守住了" if won else "调整布阵，再来一次",false,false,650)
-	s4_menu.text(body,"%s · 路线 %s · 赶走%d位 · 漏菜%d位" % [model.level().name,b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],22)
-	if model.is_s5():s4_menu.text(body,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
+	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
+	if model.is_s5():s4_menu.text(summary,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
 	var feedback: String=b.get("feedback","")
 	if won and (b.has("coins_earned") or model.state.profile.last_coin_mission==b.id):
-		s4_menu.text(body,"通关金币 +%d  ·  余额 %d" % [model.Progress.CLEAR_COINS,model.state.profile.coins],21)
-	if not feedback.is_empty():s4_menu.text(body,feedback)
-	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.text(body,"缺少生产准备：初始萝卜后仍须播种；最终清场不会再推进生长。")
+		s4_menu.text(summary,"通关金币 +%d  ·  余额 %d" % [model.Progress.CLEAR_COINS,model.state.profile.coins],21)
+	if not feedback.is_empty():s4_menu.text(summary,feedback)
+	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	s4_menu.menu_button(modal_actions,"原路重试",func():
 		var previous=b.duplicate(true)
 		if model.start_mission(false,previous.level,previous.get("modifier",""),previous.get("elite",false),true):close_modal();paused=false;main_view.rebuild();commit("原路重试，重新布阵"))
@@ -906,44 +938,81 @@ func scale_slider(body: VBoxContainer, title: String, mode: String, minimum: flo
 	var slider=HSlider.new();slider.name=mode+"_scale_slider";slider.min_value=minimum;slider.max_value=maximum;slider.step=.05;slider.value=companion_scale(mode);slider.custom_minimum_size=Vector2(190,32);body.add_child(slider)
 	if small_mode():slider.theme_type_variation="CompanionMenuSlider"
 	slider.value_changed.connect(func(value):value_label.text=title+" · %d%%" % roundi(value*100);set_companion_scale(mode,value))
-func open_settings() -> void:
-	var body=s4_menu.page("设置 · 三个模式共用")
-	var hotkey := Button.new()
+func settings_toggle(parent: Container, title: String, key: String, description: String) -> void:
+	var card=s4_menu.info_card(parent,title,description)
+	var check=CheckBox.new()
+	check.name="Setting_"+key
+	check.text="已开启" if model.state.settings[key] else "已关闭"
+	check.button_pressed=model.state.settings[key]
+	check.custom_minimum_size.y=42
+	if small_mode():check.theme_type_variation="CompanionMenuCheck"
+	card.add_child(check)
+	check.toggled.connect(func(on):
+		model.state.settings[key]=on
+		check.text="已开启" if on else "已关闭"
+		commit("设置已更新")
+		if key=="large_text":
+			var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
+			var offset=scroll.scroll_vertical
+			refresh_text_size()
+			open_settings(offset)
+		elif key in ["topmost","compatibility"]:apply_mode())
+
+func open_settings(scroll_offset: int = 0) -> void:
+	var body=s4_menu.page("设置 · 三个模式共用",false,true,800)
+	var shortcut=s4_menu.info_card(body,"老板键","按下快捷键可隐藏或恢复游戏窗口。",art.texture("settings_button"))
+	var hotkey=Button.new()
 	hotkey.name="BossKey"
 	hotkey.text="老板键 · "+BossKey.label(boss_binding())
 	hotkey.custom_minimum_size.y=42
+	hotkey.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hotkey.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if small_mode():hotkey.theme_type_variation="CompanionMenuButton"
-	body.add_child(hotkey)
+	shortcut.add_child(hotkey)
 	hotkey.pressed.connect(func():
 		boss_key_capture=hotkey
 		boss_key.command("0 0")
-		hotkey.text="按下新的老板键 · 可组合 Ctrl、Alt、Shift、Win"
-		hotkey.grab_focus())
-	s4_menu.choice(body,"恢复老板键为 Esc",func():
+		boss_key_capture.text="按下新的老板键 · 可组合 Ctrl、Alt、Shift、Win"
+		boss_key_capture.grab_focus())
+	s4_menu.choice(shortcut,"恢复老板键为 Esc",func():
 		model.state.settings.boss_key=BossKey.DEFAULT.duplicate()
 		boss_key.configure(boss_binding())
 		commit()
 		open_settings())
-	scale_slider(body,"小院大小","garden",.75,2.0);scale_slider(body,"桌宠大小","pet",.5,3.0)
-	s4_menu.text(body,"小窗中可用 Ctrl＋滚轮调大小；两种模式分别保存。",13 if small_mode() else 17)
-	s4_menu.choice(body,"恢复默认大小",func():set_companion_scale("garden",1);set_companion_scale("pet",1);open_settings())
-	for entry in [["桌边环境静音","camp_mute"],["减少动作","reduced_motion"],["大字号","large_text"],["小窗置顶","topmost"],["轻松陪玩","easy_play"],["新规则引导","tutorial"]]:
-		var key=entry[1];var check=CheckBox.new();check.text=entry[0];check.button_pressed=model.state.settings[key];body.add_child(check)
-		if small_mode():
-			check.theme_type_variation="CompanionMenuCheck"
-			check.custom_minimum_size.y=42
-		check.toggled.connect(func(on):
-			model.state.settings[key]=on;commit("设置已更新")
-			if key=="large_text":refresh_text_size()
-			elif key in ["topmost","compatibility"]:apply_mode())
-	s4_menu.text(body,"音量",14 if small_mode() else 18)
-	var volume=HSlider.new();volume.min_value=0;volume.max_value=1;volume.step=.05;volume.value=model.state.settings.volume;volume.custom_minimum_size=Vector2(200,32);body.add_child(volume);volume.value_changed.connect(func(v):model.state.settings.volume=v);volume.drag_ended.connect(func(_changed):commit("音量已保存"))
+	var sizes=s4_menu.info_card(body,"窗口大小","小窗中可用 Ctrl＋滚轮调大小；两种模式分别保存。",art.texture("s5_mode_garden"))
+	scale_slider(sizes,"小院大小","garden",.75,2.0)
+	scale_slider(sizes,"桌宠大小","pet",.5,3.0)
+	s4_menu.choice(sizes,"恢复默认大小",func():set_companion_scale("garden",2);set_companion_scale("pet",2);open_settings())
+	var sound=s4_menu.info_card(body,"声音","调整游戏总音量；环境静音只作用于桌边模式。")
+	var volume_label=s4_menu.text(sound,"音量 · %d%%" % roundi(model.state.settings.volume*100))
+	var volume=HSlider.new()
+	volume.name="VolumeSlider"
+	volume.min_value=0;volume.max_value=1;volume.step=.05;volume.value=model.state.settings.volume
+	volume.custom_minimum_size=Vector2(200,32)
+	sound.add_child(volume)
+	volume.value_changed.connect(func(v):model.state.settings.volume=v;volume_label.text="音量 · %d%%" % roundi(v*100))
+	volume.drag_ended.connect(func(_changed):commit("音量已保存"))
 	if small_mode():volume.theme_type_variation="CompanionMenuSlider"
-	s4_menu.choice(body,"透明兼容底板 · "+("开" if model.state.settings.compatibility else "关"),func():model.state.settings.compatibility=not model.state.settings.compatibility;commit();apply_mode())
-	s4_menu.choice(body,"重看生活引导",s4_menu.guide)
-	if not small_mode():s4_menu.choice(body,"地图编辑器 · 100关",func():open_editor())
-	s4_menu.choice(body,"隐藏到托盘",func():call_deferred("minimize_to_tray"))
-	s4_menu.choice(body,"退出并保存",quit_game)
+	settings_toggle(body,"桌边环境静音","camp_mute","在小院与桌宠模式中关闭环境声音。")
+	var options=s4_menu.card_grid(body,2)
+	for entry in [
+		["减少动作","reduced_motion","减少装饰动作与表现。"],
+		["大字号","large_text","放大界面文字，长内容可滚动查看。"],
+		["小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。"],
+		["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。"],
+		["新规则引导","tutorial","开启新规则的操作提示。"],
+		["透明兼容底板","compatibility","为透明窗口显示兼容底板。"]
+	]:settings_toggle(options,entry[0],entry[1],entry[2])
+	var help=s4_menu.info_card(body,"帮助与工具","重看小院和桌宠操作说明，或编辑百夜守田关卡。")
+	s4_menu.choice(help,"重看生活引导",s4_menu.guide)
+	if not small_mode():s4_menu.choice(help,"地图编辑器 · 100关",func():open_editor())
+	var session=s4_menu.info_card(body,"托盘与退出","隐藏后可从系统托盘恢复；退出时保存进度。")
+	s4_menu.choice(session,"隐藏到托盘",func():call_deferred("minimize_to_tray"))
+	s4_menu.choice(session,"退出并保存",quit_game)
+	if scroll_offset>0:
+		var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
+		scroll.set_deferred("scroll_vertical",scroll_offset)
+
 func show_codex() -> void:
 	var body=s4_menu.page("伙伴与来客图鉴",false,true,800)
 	s4_menu.text(body,"守卫",20)
@@ -952,14 +1021,17 @@ func show_codex() -> void:
 		var definition=model.definition(g.id)
 		var stats=model.stats(g.id) if not definition.is_empty() else g
 		var detail="%d粮 · 生命%d · 范围%d" % [stats.cost,stats.hp,stats.radius]
-		var role=g.get("role","潮汐推退来客" if g.id=="deepseek" else "纸叶结界减速并授盾")
+		var role=definition.get("role",g.get("role",""))
+		if state_v2_codex():role+="\n"+definition.skill.trigger
 		if not g.id in model.state.profile.unlocked:role+=" · "+model.guard_unlock_hint(g.id)
 		s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id))
 	s4_menu.text(body,"来客",20)
 	var enemy_cards=s4_menu.card_grid(body,2)
-	for enemy in model.data.enemies:
-		if enemy.id=="slimelet":continue
-		s4_menu.info_card(enemy_cards,enemy.name,enemy.get("rule",enemy.get("role","沿所在线路向基地行进")),art.portrait(enemy.get("actor",enemy.id)))
+	for original in model.data.enemies:
+		var enemy=model.definition(original.id,false) if state_v2_codex() else original
+		var detail=enemy.get("rule",enemy.get("role","沿所在线路向基地行进"))
+		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏怪%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,enemy.skill,enemy.counter]
+		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)))
 	s4_menu.choice(body,"查看下一波来客",s4_menu.encounter)
 
 func refresh_text_size() -> void:
@@ -992,14 +1064,20 @@ func _input(event: InputEvent) -> void:
 			if event.keycode in [KEY_SPACE,KEY_Q,KEY_W,KEY_DELETE]:get_viewport().set_input_as_handled()
 func show_levels() -> void:campaign_view.show_levels()
 func choose_seed(index: int=0,desktop: bool=false) -> void:
-	if model.state.profile.crops.size()==1:notify("当前只有萝卜种子；左键田地直接播种或收获");return
 	if (desktop and model.state.camp.crop) or (not desktop and model.state.battle.plots[index]>=0):notify("这块田已有作物，收获后再换种子");return
-	var body=s4_menu.page("换种并播种 · 之后左键沿用此种子")
+	var body=s4_menu.page("换种并播种 · 之后左键沿用此种子",false,true,760)
+	var current: String=model.state.camp.crop_id if desktop else model.state.battle.plot_crops[index]
+	s4_menu.info_card(body,"选择作物","点卡片内的按钮立即播种；之后左键空田会沿用所选种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),art.texture("sprout_icon"))
+	var seeds=s4_menu.card_grid(body,3)
 	for id in model.state.profile.crops:
 		var crop_id=id;var spec=model.crop(id)
-		s4_menu.choice(body,model.crop_name(id)+(" · %d秒" % spec.desktop_seconds if desktop else " · %d波成熟 / %d粮" % [spec.main_waves,spec.main_food]),func():
+		var detail="%d 秒成熟" % spec.desktop_seconds if desktop else "%d 波成熟 · 收获 %d 粮" % [spec.main_waves,spec.main_food]
+		if crop_id==current:detail+="\n当前沿用的种子"
+		var packet = cosmetic_visuals.scene_image(model.state.profile, "scene_seed", id)
+		var card=s4_menu.info_card(seeds,model.crop_name(id),detail,packet,Color("e7edce") if crop_id==current else Color("fff9eb"))
+		s4_menu.choice(card,"播种"+model.crop_name(id),func():
 			var result=model.camp_farm(crop_id) if desktop else model.farm(index,false,crop_id)
-			close_modal();commit(result,"sow"),"crop_"+crop_id)
+			close_modal();commit(result,"sow"))
 func next_level_id() -> String:
 	var id=model.state.battle.get("level","")
 	if id.begins_with("G"):
@@ -1052,3 +1130,22 @@ func style_form_controls() -> void:
 		for kind in ["font_selected_color","font_unselected_color","font_hovered_color"]:ui_theme.set_color(kind,type,Color("493126"))
 		for kind in ["tab_selected","tab_unselected","tab_hovered","tab_disabled"]:
 			var style=StyleBoxFlat.new();style.bg_color=Color("fff8e9") if kind=="tab_selected" else Color("e8ddc4");style.set_content_margin_all(10);ui_theme.set_stylebox(kind,type,style)
+
+func state_v2_codex() -> bool:
+	return model.state.battle.is_empty() or model.is_balance_v2()
+
+func shop_open() -> bool:
+	return is_instance_valid(shop_view) and not shop_view.is_queued_for_deletion() and shop_view.active
+
+func open_shop() -> void:
+	if not cosmetic_visuals.ready():
+		notify("商城素材正在制作，当前未开放购买。")
+		return
+	if not model.state.camp.activity.is_empty():return
+	main_view.cancel_drag()
+	reset_modal(companion_menu if small_mode() else root)
+	if small_mode():
+		menu_height=760;menu_dismissible=true;companion_menu.title="萝卜小铺";place_companion_menu();companion_menu.show()
+	else:
+		var dim=ColorRect.new();dim.color=Color(.2,.12,.07,.3);dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.add_child(dim)
+	shop_view=ShopView.new();shop_view.theme=ui_theme;modal.add_child(shop_view);shop_view.setup(self)

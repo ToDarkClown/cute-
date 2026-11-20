@@ -86,7 +86,7 @@ func run() -> void:
 	await check_boss_key()
 	check(app.tray_menu.is_valid() and NativeMenu.get_item_count(app.tray_menu)==7,"tray offers restore, modes, size, hide and quit")
 	check(app.tray.icon==app.art.texture("crop_daikon"),"tray reuses approved radish icon")
-	check(app.companion_scale("garden")==1 and app.companion_scale("pet")==1,"old default sizes preserved")
+	check(app.companion_scale("garden")==2 and app.companion_scale("pet")==2,"fresh startup uses the revised readable window defaults")
 	var battle=app.model.state.battle.duplicate(true)
 	for mode in ["garden","pet","garden","pet"]:
 		app.switch_mode(mode);await frames();sample(mode)

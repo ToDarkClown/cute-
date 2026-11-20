@@ -43,6 +43,8 @@ func screenshot(name: String) -> void:
 	root.get_texture().get_image().save_png(folder.path_join("s5_feedback_" + name + ".png"))
 
 func find_text(node: Node, value: String) -> Control:
+	if node == null:
+		return null
 	if (node is Label or node is Button) and value in node.text:
 		return node
 	for child in node.get_children():
@@ -51,13 +53,20 @@ func find_text(node: Node, value: String) -> Control:
 			return match_node
 	return null
 
+func open_reports() -> bool:
+	var button := find_text(app.main_view, "战报") as Button
+	if button == null:
+		return false
+	await click(button.get_global_rect().get_center())
+	return app.content_body != null
+
 func check_reports(battle: Dictionary) -> void:
 	var profile: Dictionary = app.model.state.profile
 	var original_reports: Array = profile.reports
 	var original_report: Dictionary = battle.report.duplicate(true)
 	profile.reports = []
 	battle.report_saved = true
-	await click(Vector2(900, 34))
+	await open_reports()
 	check(find_text(app.content_body, "暂无战报") != null, "empty report page opens from the battlefield")
 	app.close_modal()
 	battle.erase("report_saved")
@@ -75,13 +84,20 @@ func check_reports(battle: Dictionary) -> void:
 		app.model.state.settings.large_text = large_text
 		app.refresh_text_size()
 		await frames()
-		await click(Vector2(900, 34))
+		var opened := await open_reports()
+		check(opened, "report action opens the current battle report")
+		if not opened:
+			break
 		check(app.content_body.get_child_count() == 3, "report list shows at most three cards including current battle")
-		check(find_text(app.content_body.get_child(0), "布阵中") != null and find_text(app.content_body.get_child(0), "第1关道路") != null, "current report shows phase and route name")
+		var route_name: String = app.model.level().recipe.name
+		check(find_text(app.content_body.get_child(0), "布阵中") != null and find_text(app.content_body.get_child(0), route_name) != null, "current report shows phase and route name")
 		check(find_text(app.content_body.get_child(1), "未守住") != null and find_text(app.content_body.get_child(2), "守住了") != null, "history distinguishes defeat and victory")
 		if not large_text:
 			await screenshot("report_list")
 		var detail := find_text(app.content_body.get_child(0), "查看详情")
+		if detail == null:
+			check(false, "current battle report has a detail action")
+			break
 		await click(detail.get_global_rect().get_center())
 		check(find_text(app.content_body, "漏防 36 次 · 实际损失 37 点") != null, "detail sums actual leak losses")
 		check(find_text(app.content_body, "第 1 波 · 第 5 路　｜　漏防 2 次 · 损失 3 点") != null, "detail groups repeated leaks by actual wave and lane")
@@ -126,7 +142,11 @@ func run() -> void:
 	for screen in [view.base_info, app.s4_menu.presets, app.s4_menu.tools, app.s4_menu.facilities, app.show_codex]:
 		screen.call()
 		await frames()
-		check(app.content_body != null and app.content_body.get_child_count() > 0, "dialog has visible content")
+		var opened: bool = app.content_body != null and app.content_scroll != null
+		check(opened and app.content_body.get_child_count() > 0, "dialog has visible content: " + str(screen.get_method()))
+		if not opened:
+			app.close_modal()
+			continue
 		check(app.active_box.size.y <= 660 and app.active_box.get_global_rect().end.y <= 720, "dialog fits the viewport")
 		check(app.content_scroll.get_v_scroll_bar().max_value >= app.content_scroll.get_v_scroll_bar().page, "dialog can scroll when necessary")
 		if screen == view.base_info:
@@ -159,10 +179,10 @@ func run() -> void:
 	model.farm(0)
 	var food: int = battle.food
 	check(model.place("bigmouth", 0), "bigmouth can recruit")
-	check(battle.food == food - 2 and model.stats("bigmouth").damage == 3 and model.stats("bigmouth").interval_ticks == 32, "rebalanced price and attack profile")
+	check(battle.food == food - 2 and model.stats("bigmouth").damage == 8 and model.stats("bigmouth").interval_ticks == 22, "rebalanced price and attack profile")
 	var old_guard: Dictionary = battle.guardians[0]
-	old_guard.erase("paid")
-	check(model.recall(old_guard.id) and battle.food == food + 1, "a pre-rebalance guardian refunds its original three grain")
+	old_guard.paid=2
+	check(model.recall(old_guard.id) and battle.food == food, "before first wave withdrawal refunds its paid two grain")
 	check(model.place("bigmouth", 0), "recruit after recall")
 	var guard: Dictionary = battle.guardians[0]
 	var click_point: Vector2 = view.MAP_ORIGIN + model.pad_position(guard.pad)
@@ -181,14 +201,14 @@ func run() -> void:
 	enemy.target = guard.id
 	var distance: float = enemy.distance
 	model.combat.move_enemies()
-	check(enemy.distance > distance, "a melee contact keeps moving")
+	check(enemy.distance == distance, "a blocked melee contact stops moving")
 	var hp: int = enemy.hp
 	press(KEY_Q)
 	check(enemy.hp < hp and battle.commands_left == remaining - 1 and app.aim_tool.is_empty(), "Q deals damage immediately and spends one charge")
-	guard.hp -= 9
+	guard.hp -= 20
 	var injured_hp: int = guard.hp
 	press(KEY_W)
-	check(guard.hp == injured_hp + 6 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
+	check(guard.hp == injured_hp + 14 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
 	press(KEY_Q)
 	check(battle.commands_left == 0, "empty charges cannot be spent")
 

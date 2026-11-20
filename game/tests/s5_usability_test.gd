@@ -20,6 +20,11 @@ func click(win: Window,p: Vector2) -> void:
 	var motion=InputEventMouseMotion.new();motion.position=p;win.push_input(motion,true)
 	var down=InputEventMouseButton.new();down.position=p;down.button_index=MOUSE_BUTTON_LEFT;down.pressed=true;win.push_input(down,true)
 	var up=InputEventMouseButton.new();up.position=p;up.button_index=MOUSE_BUTTON_LEFT;win.push_input(up,true);await frames()
+func click_exit() -> void:
+	var toolbar=app.desktop_view.find_child("ArcadeToolbar",true,false)
+	var button=toolbar.get_node("Exit") as Button if toolbar!=null else null
+	check(button!=null,"arcade exit button is present")
+	if button!=null:await click(app.companion_window,button.get_global_rect().get_center())
 func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	app.current_window().get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_usability_"+name+".png")
@@ -108,12 +113,12 @@ func run() -> void:
 	app.switch_mode("main");elapsed=a.elapsed;app._process(.25)
 	check(a.elapsed>elapsed and not a.paused,"activity advances after switching to main")
 	app.switch_mode("pet");await frames()
-	await click(app.companion_window,Vector2(260,219));check(app.model.state.camp.activity.is_empty() and app.companion_window.content_scale_size==Vector2i(160,192),"actual GUI exit restores pet size")
+	await click_exit();check(app.model.state.camp.activity.is_empty() and app.companion_window.content_scale_size==Vector2i(160,192),"actual GUI exit restores pet size")
 	await fresh_game("play_ball");await shot("ball_game")
-	await click(app.companion_window,Vector2(260,219));check(app.model.state.camp.activity.is_empty(),"ball exit button works")
+	await click_exit();check(app.model.state.camp.activity.is_empty(),"ball exit button works")
 	await fresh_game("play_pea");a=app.model.state.camp.activity;a.score=12;a.elapsed=29.99;app.model.camp_goals.activity_tick(.05);await frames();app.desktop_view.refresh();await shot("result")
 	check(app.desktop_view.activity_open() and app.model.state.camp.activity.is_empty(),"completion screen remains until player leaves")
-	await click(app.companion_window,Vector2(250,219));check(not app.desktop_view.activity_open(),"result return closes both result and game")
+	await click_exit();check(not app.desktop_view.activity_open(),"result return closes both result and game")
 	await fresh_game("play_bubble")
 	check(not find_text(app.desktop_view,"暂停") and not find_text(app.desktop_view,"继续"),"version 3 arcade view omits pause and resume controls")
 	var legacy: Dictionary=app.model.state.camp.activity

@@ -16,7 +16,10 @@ func find(node: Node,needle: String) -> Node:
 		if result!=null:return result
 	return null
 func press(needle: String) -> void:
-	var button=find(app.modal,needle)
+	# Card headings may repeat the action's crop name. Select the clickable
+	# control rather than stopping at the first matching Label.
+	var matches=app.modal.find_children("*","Button",true,false).filter(func(button):return needle in button.text)
+	var button=matches[0] if not matches.is_empty() else null
 	check(button is Button,"button exists: "+needle)
 	if button is Button:button.pressed.emit();await frames()
 func run() -> void:

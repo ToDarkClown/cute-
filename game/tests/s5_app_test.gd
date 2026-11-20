@@ -10,6 +10,24 @@ func check(ok: bool, message: String) -> void:
 func _initialize() -> void:call_deferred("run")
 func frames() -> void:
 	await process_frame;await process_frame;await process_frame
+func mouse_at(point: Vector2, pressed: bool) -> void:
+	var event:=InputEventMouseButton.new()
+	event.position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+	app.companion_window.push_input(event,true)
+func click_board(point: Vector2) -> void:
+	var event := InputEventMouseButton.new()
+	event.position=app.main_view.board.get_global_transform_with_canvas() * point
+	event.button_index=MOUSE_BUTTON_LEFT
+	event.pressed=true
+	root.push_input(event,true)
+	event.pressed=false
+	root.push_input(event,true)
+func native_style(window: Window) -> Dictionary:
+	if OS.get_name()!="Windows":return {}
+	var handle:=DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE,window.get_window_id())
+	var output:=[]
+	OS.execute("python",["-c","import ctypes,json,sys;u=ctypes.windll.user32;u.GetWindowLongW.argtypes=[ctypes.c_void_p,ctypes.c_int];u.IsWindowVisible.argtypes=[ctypes.c_void_p];h=int(sys.argv[1]);s=u.GetWindowLongW(h,-16);print(json.dumps(dict(visible=bool(u.IsWindowVisible(h)),resize_border=bool(s&0x40000),caption=bool(s&0xC00000))))",str(handle)],output)
+	return JSON.parse_string(output[0]) if not output.is_empty() else {}
 func capture(name: String, viewport: Viewport) -> void:
 	await RenderingServer.frame_post_draw
 	var path=folder+"/"+name+".png";var image=viewport.get_texture().get_image()
@@ -24,6 +42,40 @@ func run() -> void:
 	app.model.add_coins(66)
 	for talent_id in ["roots","watch","orbit","paper"]:
 		check(app.model.buy_tree_talent(talent_id),"fixture unlocks "+talent_id)
+	app.model.start_mission(false,"G098")
+	app.main_view.rebuild()
+	app.main_view.refresh()
+	await frames()
+	check(app.main_view.entry_lanes.size()==4 and app.main_view.entry_fade==1.0,"all four active entrances highlight during preparation")
+	await capture("campaign098_preparation",root)
+	var socket: Vector2=app.model.facility_position(1)
+	click_board(socket)
+	await frames()
+	var facility_labels: Array=app.modal.find_children("*","Label",true,false) if app.modal_open else []
+	check(app.modal_open and facility_labels.any(func(label):return label.text=="路线设施"),"clicking a road socket opens facilities")
+	var route_labels: Array=facility_labels.filter(func(label):return label.text.begins_with("路线 "))
+	check(route_labels.size()==1 and route_labels[0].text.begins_with("路线 2 ·"),"facility panel shows only the clicked route")
+	app.close_modal()
+	var campaign_battle: Dictionary=app.model.state.battle
+	# New balance missions read their installed level snapshot; legacy campaign
+	# snapshots are retained for migration, but no longer drive these missions.
+	var tested_level: Dictionary=campaign_battle.balance_level if app.model.is_balance_v2() else campaign_battle.campaign_snapshot.level
+	tested_level.waves[1].spawns=[
+		{"enemy":"slime","lane":0,"at_tick":0},{"enemy":"slime","lane":2,"at_tick":70}
+	]
+	campaign_battle.wave=1
+	app.main_view.refresh()
+	await frames()
+	check(app.main_view.entry_lanes==PackedInt32Array([0,2]),"only entrances used by the next wave highlight, including delayed arrivals")
+	await capture("campaign098_selective_entrances",root)
+	check(app.model.place("bigmouth",0) and app.model.start_wave(),"start from highlighted preparation")
+	app.paused=true
+	app.main_view.update_entry_light(.2)
+	check(app.main_view.entry_fade>0.0 and app.main_view.entry_fade<1.0,"entry highlight dims after wave start")
+	app.main_view.update_entry_light(.45)
+	check(is_zero_approx(app.main_view.entry_fade),"entry highlight fades completely")
+	await capture("campaign098_battle",root)
+	app.paused=false
 	app.model.start_mission(false,"L09");app.main_view.rebuild();app.model.farm(0);app.model.place("deepseek",0);app.model.place("claude",1)
 	app.main_view.refresh();await frames();await capture("main_dual",root)
 	for size_value in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(1280,800)]:
@@ -35,21 +87,38 @@ func run() -> void:
 		await capture("cards_"+str(size_value.x)+"x"+str(size_value.y),root);app.close_modal()
 	app.model.state.settings.large_text=true;app.refresh_text_size();app.show_reward();await frames();await capture("cards_large_text",root);check(app.reward_buttons.size()==3,"large text three cards");app.close_modal()
 	var b=app.model.state.battle;var snapshot=b.duplicate(true);app.switch_mode("garden");await frames()
-	check(app.companion_window.visible and root.mode==Window.MODE_MINIMIZED and app.companion_window.size==Vector2i(480,300),"exclusive native garden")
+	check(app.companion_window.visible and root.mode==Window.MODE_MINIMIZED and app.companion_window.size==Vector2i(960,600),"exclusive native garden uses readable fixed pixel size")
 	check(app.model.state.battle==snapshot,"switch keeps exact battle")
+	for point in [Vector2(2,2),Vector2(240,65),Vector2(470,225),Vector2(250,296)]:
+		mouse_at(point,true)
+		check(is_instance_valid(app.window_drag_handle),"garden background drag at "+str(point))
+		mouse_at(point,false)
+		check(app.window_drag_handle==null,"garden background drag releases")
 	await capture("garden",app.companion_window)
-	app.switch_mode("pet");await frames();check(app.companion_window.size==Vector2i(160,192),"native pet size")
+	app.switch_mode("pet");await frames();check(app.companion_window.size==Vector2i(320,384),"native pet size")
+	check(app.companion_window.unresizable and app.companion_window.borderless,"pet has no native resize border")
+	if OS.get_name()=="Windows":
+		var style:=native_style(app.companion_window)
+		check(style.get("visible",false) and not style.get("resize_border",true) and not style.get("caption",true),"actual pet HWND is visible without border or caption")
 	var pet_bounds=Rect2i(app.companion_window.position,app.companion_window.size)
 	app.s4_menu.pet_menu();await frames()
 	check(Rect2i(app.companion_window.position,app.companion_window.size)==pet_bounds,"menu preserves physical pet position and size")
-	check(app.companion_menu.visible and app.companion_menu.size.x>pet_bounds.size.x*2,"pet menu has its own wider window")
+	check(app.companion_menu.visible and app.companion_menu.size.x>=685,"pet menu has its own readable fixed pixel width")
 	await capture("pet_menu",app.companion_menu)
 	app.close_modal()
 	for actor in app.model.s5.companions:
 		app.model.camp_goals.animate("idle");app.model.camp_goals.select_actor(actor);await frames()
+		if actor in ["deepseek","claude"]:
+			check(app.desktop_view.sprite.sprite_frames.get_frame_texture("idle",0).get_size()==Vector2(512,512),"HD life frame "+actor)
+			check(is_equal_approx(app.desktop_view.sprite.scale.x,.25),"HD art preserves logical actor size "+actor)
 		for clip in app.model.s5.life_clips:
 			app.model.camp_goals.animate(clip.name);app.desktop_view.refresh();await frames();check(app.desktop_view.sprite.animation==clip.name,"life rendered "+actor+clip.name)
+			if actor in ["deepseek","claude"]:
+				check(app.desktop_view.sprite.sprite_frames.get_frame_texture(clip.name,0).get_size()==Vector2(512,512),"HD all clips "+actor+clip.name)
 		app.model.camp_goals.animate("idle");await frames();await capture("pet_"+actor,app.companion_window)
 	app.model.camp_goals.animate("idle");check(app.model.camp_goals.start_activity("play_pea",true),"start accessible activity");app.resize_companion();await frames();check(app.companion_window.content_scale_size==Vector2i(480,400),"activity arcade area");await capture("activity_pea",app.companion_window)
+	if OS.get_name()=="Windows":
+		var style:=native_style(app.companion_window)
+		check(style.get("visible",false) and style.get("resize_border",false) and style.get("caption",false),"actual arcade HWND has visible native resizable frame")
 	app.model.camp_goals.stop_activity();app.resize_companion();app.switch_mode("main");await frames();check(root.visible and not app.companion_window.visible,"main exclusive restore");check(app.model.state.battle.phase==snapshot.phase,"reward survives modes")
 	app.audio.stop_all();var report={"assertions":assertions,"failures":failures,"captures":captures,"verification":"automated native Window and view checks; no manual play or human acceptance claimed"};var f=FileAccess.open(args[0],FileAccess.WRITE);f.store_string(JSON.stringify(report,"\t"));f.close();print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)

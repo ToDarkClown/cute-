@@ -212,7 +212,7 @@ func activity_tick(dt: float) -> void:
 	if a.elapsed>=30-.000001:a.elapsed=30;finish_activity()
 func tick(dt: float, visible: bool = true) -> void:
 	if dt>2 or dt<0:return
-	if visible and m.state.mode in ["desktop","garden","pet"]:
+	if m.state.mode in ["desktop","garden","pet"]:
 		var mode=m.state.mode;m.state.mode="desktop";super.tick(dt,true);m.state.mode=mode
 		var c=m.state.camp;c.life_elapsed+=dt
 		if not c.life_follow.is_empty():

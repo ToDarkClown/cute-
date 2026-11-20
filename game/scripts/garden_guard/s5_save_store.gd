@@ -1,4 +1,6 @@
 extends "res://scripts/garden_guard/s3_frozen/save_store.gd"
+const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
+const BalanceSave=preload("res://scripts/garden_guard/s5_balance_save.gd")
 const Model5=preload("res://scripts/garden_guard/model.gd")
 const Store4=preload("res://scripts/garden_guard/s4_frozen/s4_save_store.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
@@ -63,6 +65,9 @@ func valid_serial(value: Variant) -> bool:
 	if not p.has("coins") and progress_rules.PROFILE_KEYS.any(func(key):return p.has(key)):
 		return reject("金币进度缺失")
 	progress_rules.install(s)
+	var cosmetic_problem = model.cosmetic_shop.validate(p)
+	if not cosmetic_problem.is_empty():return reject(cosmetic_problem)
+	Cosmetics.install(p)
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
@@ -174,8 +179,13 @@ func valid_serial(value: Variant) -> bool:
 		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
 		var problem=model.Campaign.validate(b.campaign_snapshot.get("level"))
 		if not problem.is_empty():return reject("关卡快照："+problem)
-	if b.get("balance_revision")!="S5-1" or model.level().is_empty() or b.get("map")!=model.level().map or not b.get("phase") in ["prep","battle","reward","goal","victory","defeat"]:return reject("S5战斗版本无效")
-	if b.has("lane_rules") and b.lane_rules!="simultaneous_v1":return reject("出怪规则版本无效")
+	var balance_v2=b.get("balance_revision")=="S5-2"
+	if balance_v2:
+		var balance_issue=BalanceSave.validate(model,b)
+		if not balance_issue.is_empty():return reject(balance_issue)
+	if not b.get("balance_revision") in ["S5-1","S5-2"] or model.level().is_empty() or b.get("map")!=model.level().map or not b.get("phase") in ["prep","battle","reward","goal","victory","defeat"]:return reject("S5战斗版本无效")
+	if b.has("lane_rules") and b.lane_rules!=("authored_v2" if balance_v2 else "simultaneous_v1"):return reject("出怪规则版本无效")
+	if b.has("armor_revision") and not number(b.armor_revision,2 if balance_v2 else 1,2 if balance_v2 else 1,true):return reject("护甲规则版本无效")
 	if not b.get("route") is Dictionary:return reject("缺少路网")
 	if not b.route.get("recipe_id") is String or not b.route.get("variant") in ["A","B"]:return reject("路网ID类型错误")
 	var recipe=model.lookup(model.s5.routes,b.route.get("recipe_id",""))
@@ -202,14 +212,15 @@ func valid_serial(value: Variant) -> bool:
 	if b.guardians.size()>model.team_cap() or b.enemies.size()>100 or b.pending.size()>100 or b.seals.size()>model.team_cap():return reject("实体容量越界")
 	var entity_ids=[];var pads=[]
 	for g in b.guardians:
-		if not g is Dictionary or not g.get("actor") in p.unlocked or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,6,true):return reject("守卫状态无效")
+		if not g is Dictionary or not g.get("actor") in p.unlocked or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,10 if balance_v2 else 6,true):return reject("守卫状态无效")
 		pads.append(g.pad)
 		if g.has("paid"):
 			var cost=model.definition(g.actor).cost
 			if not number(g.paid,cost,3 if g.actor=="bigmouth" else cost,true):return reject("守卫招募费用无效")
-		if not number(g.get("skill_in"),0,120,true) or not g.get("seal_point") is Array or not g.seal_point.size() in [0,2]:return reject("技能状态无效")
+		if not number(g.get("skill_in"),0,160 if balance_v2 else 120,true) or not g.get("seal_point") is Array or not g.seal_point.size() in [0,2]:return reject("技能状态无效")
 	for e in b.enemies:
 		if not e is Dictionary or model.definition(e.get("actor",""),false).is_empty() or not number(e.get("lane"),0,b.route.paths.size()-1,true):return reject("来客ID或道路无效")
+		if not number(e.get("armor_bonus",0),0,2,true):return reject("来客护甲无效")
 		if not number(e.get("hp"),0,e.get("max_hp",0)) or not number(e.get("distance"),0,model.path_length(e.lane)+4) or not e.get("cart_contact") is bool:return reject("来客状态无效")
 		if not e.get("burrow_state") in ["ground","warning","underground","emerging"] or not number(e.get("control_until"),0,1e12,true) or not number(e.get("push_distance"),0,80):return reject("来客控制无效")
 	for e in b.guardians+b.enemies:
@@ -236,6 +247,10 @@ func load_state() -> Variant:
 	return result
 func load_serial() -> Variant:
 	error="";var path=folder+"/save.json";var s=read_file(path)
+	if s is Dictionary and s.get("profile") is Dictionary:
+		var cosmetics = s.profile.get("cosmetics",{})
+		if cosmetics is Dictionary and typeof(cosmetics.get("version",1)) in [TYPE_INT,TYPE_FLOAT] and cosmetics.get("version",1)>1:
+			blocked=true;error="这是更新版本的外观存档，已保留原文件。";return null
 	if s is Dictionary and number(s.get("schema_version"),6,1e12,true):blocked=true;error="这是更新版本的存档，已保留原文件。";return null
 	if valid(s):error="";return Model5.new().migrate(s)
 	var backup=read_file(folder+"/save.bak.json")

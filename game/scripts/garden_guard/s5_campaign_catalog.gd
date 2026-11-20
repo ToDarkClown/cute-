@@ -3,6 +3,7 @@ extends RefCounted
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const OVERRIDES="user://garden_guard_campaign/maps.json"
 const ENEMIES=["slime","armadillo","shell_slime","roller","sprout_slime","herb_snail","burrow_mole"]
+const CLEAR_UNLOCKS=["longneck","fog","leafy","edamame","third_plot","camp_decor_01","camp_decor_02","camp_decor_03","camp_decor_04","camp_decor_05","camp_decor_06","camp_decor_07","camp_decor_08"]
 static var shipped: Dictionary={}
 var levels: Dictionary={}
 var error=""
@@ -36,6 +37,8 @@ static func cell(value: Variant) -> bool:return value is Array and value.size()=
 static func validate(l: Variant) -> String:
 	if not l is Dictionary:return "关卡必须为JSON对象"
 	l=norm(l)
+	if l.has("balance_revision") or l.has("schedule_revision"):
+		if l.get("balance_revision")!="S5-2" or l.get("schedule_revision")!="authored_v2":return "未知战斗或出怪版本"
 	if not l.get("id") is String or not l.id.begins_with("G") or not integer(l.id.substr(1).to_int(),1,100) or l.id!="G%03d" % l.id.substr(1).to_int():return "关卡编号须为G001至G100"
 	if not l.get("name") is String or l.name.strip_edges().is_empty() or l.name.length()>48:return "关卡名需要1至48个字符"
 	if not l.get("map") in ["M01","M02","M03"] or not l.get("goal") in ["survive","harvest","escort","dual"]:return "场景或目标无效"
@@ -50,8 +53,9 @@ static func validate(l: Variant) -> String:
 		if not terrain in ["highground","wetland","fertile"]:return "未知地形"
 	if not l.get("first_clear_unlocks") is Array or not l.get("recipe") is Dictionary:return "缺少解锁或道路数据"
 	for id in l.first_clear_unlocks:
-		if not id in ["longneck","fog","leafy","edamame","third_plot"] and not id.begins_with("camp_decor_"):return "未知首通奖励"
+		if not id is String or not id in CLEAR_UNLOCKS:return "未知首通奖励"
 	var r=l.recipe
+	if not r.get("name") is String or r.name.strip_edges().is_empty() or r.name.length()>48:return "道路名称需要1至48个字符"
 	if r.get("id")!=l.id+"_map" or r.get("campaign")!=true or l.get("route_pool")!=[r.id]:return "地图编号不匹配"
 	if not r.get("variants") is Array or r.variants.size()!=1 or not r.variants[0] is Dictionary or r.variants[0].get("id")!="A":return "每关只保留一个固定路网"
 	var paths=r.variants[0].get("paths")
@@ -78,17 +82,29 @@ static func validate(l: Variant) -> String:
 		if not cell(p):return "湿地越界"
 	var geometry=Routes.resolve(r,"A",l.goal=="dual");var problem=Routes.validate(geometry)
 	if not problem.is_empty():return problem
+	if r.has("facility_cells"):
+		if not r.facility_cells is Array or r.facility_cells.size()!=paths.size():return "每条路线需要一个设施槽"
+		for lane in range(paths.size()):
+			var slot=r.facility_cells[lane]
+			if not cell(slot) or not slot in geometry.cells[lane]:return "设施槽须放在对应路线内"
+			if slot==paths[lane][0] or slot==paths[lane][-1] or slot in r.wetland_cells:return "设施槽须避开入口、目标和湿地"
+			for i in range(lane):
+				var other=r.facility_cells[i]
+				if Vector2(slot[0]-other[0],slot[1]-other[1]).length_squared()<9:return "设施槽之间至少相隔三格"
 	if not l.get("waves") is Array or l.waves.size()<3 or l.waves.size()>8:return "需要3至8波"
 	for w in range(l.waves.size()):
 		var wave=l.waves[w]
-		if not wave is Dictionary or wave.get("wave")!=w+1 or not wave.get("spawns") is Array or wave.spawns.size()<paths.size() or wave.spawns.size()>80:return "波次或来敌数量无效"
-		var first=[];var previous=-1
+		if not wave is Dictionary or wave.get("wave")!=w+1 or not wave.get("spawns") is Array or wave.spawns.is_empty() or wave.spawns.size()>80:return "波次或来敌数量无效"
+		var previous=-1
 		for s in wave.spawns:
 			if not s is Dictionary or not s.get("enemy") in ENEMIES or not integer(s.get("lane"),0,paths.size()-1) or not integer(s.get("at_tick"),0,3600):return "来敌类型、路线或出场时间无效"
 			if s.at_tick<previous:return "来敌须按出场时间排序"
 			previous=s.at_tick
-			if s.at_tick==0 and not s.lane in first:first.append(s.lane)
-		if first.size()!=paths.size():return "每波各入口的第一名来敌须同时在0帧出场"
+			if s.has("elite") and (not s.elite is bool or (s.elite and s.enemy in ["herb_snail","burrow_mole"])):return "精英标志或类型无效"
+		if wave.spawns[0].at_tick!=0:return "每波至少一名来敌须在0帧出场"
+		if l.get("balance_revision","")=="S5-2":
+			if wave.spawns.size()+2*wave.spawns.filter(func(s):return s.enemy=="sprout_slime").size()>56:return "含分裂子体的潜在实体超过56，请分散为多个波次"
+			if wave.spawns.filter(func(s):return s.get("elite",false)).size()>1:return "每波最多一名精英"
 	return ""
 func save_override(level: Dictionary) -> bool:
 	error=validate(level)
@@ -107,3 +123,13 @@ func save_override(level: Dictionary) -> bool:
 		if DirAccess.copy_absolute(OVERRIDES,OVERRIDES+".bak")!=OK:error="备份失败，原文件保留";return false
 	if DirAccess.rename_absolute(temporary,OVERRIDES)!=OK:error="替换失败，原文件保留";return false
 	levels[level.id]=level.duplicate(true);return true
+
+static func convert_balance_v2(level: Dictionary) -> Dictionary:
+	var converted=level.duplicate(true)
+	converted.balance_revision="S5-2";converted.schedule_revision="authored_v2"
+	return converted
+
+static func sort_spawns(spawns: Array) -> void:
+	for i in range(spawns.size()):spawns[i].editor_order=i
+	spawns.sort_custom(func(a,b):return a.at_tick<b.at_tick if a.at_tick!=b.at_tick else a.lane<b.lane if a.lane!=b.lane else a.editor_order<b.editor_order)
+	for spawn in spawns:spawn.erase("editor_order")

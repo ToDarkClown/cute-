@@ -26,9 +26,11 @@ func run() -> void:
 		check(app.desktop_view.buttons.is_empty(),"saved pet mode starts without garden layout")
 		check(Rect2(Vector2.ZERO,Vector2(160,192)).has_point(app.desktop_view.sprite.position),"saved selected NPC remains inside pet viewport")
 		await shot("startup")
+	app.switch_mode("garden");await frames()
 	for clip in ["pet_start","pet_end","eat","land","sleep_start","wake","celebrate"]:
 		app.model.camp_goals.animate(clip,"sleep_loop" if clip=="sleep_start" else "idle")
-		for i in range(24):app.model.camp_tick(.05,true)
+		var spec: Dictionary=app.model.s5.life_clips.filter(func(entry):return entry.name==clip)[0]
+		for i in range(ceili(float(spec.frames)/spec.fps/.7/.05)+1):app.model.camp_tick(.05,true)
 		check(app.model.state.camp.life_clip==("sleep_loop" if clip=="sleep_start" else "idle"),"real-time transition completes "+clip)
 	app.model.camp_goals.animate("idle")
 	app.switch_mode("garden");await frames()

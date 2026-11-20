@@ -13,8 +13,22 @@ func actor_frames(actor: String) -> SpriteFrames:
 	return frames[actor]
 func life_frames(actor: String) -> SpriteFrames:
 	var key="life_"+actor
-	if not frames.has(key):frames[key]=load(config.life[actor])
+	if not frames.has(key):
+		var life: SpriteFrames=load(config.life[actor])
+		if config.get("life_hd",{}).has(actor):
+			life=life.duplicate()
+			for clip in config.life_hd[actor]:
+				var sheet: Texture2D=load(config.life_hd[actor][clip])
+				for i in range(life.get_frame_count(clip)):
+					var atlas:=AtlasTexture.new()
+					atlas.atlas=sheet
+					atlas.region=Rect2(i*512,0,512,512)
+					atlas.filter_clip=true
+					life.set_frame(clip,i,atlas,life.get_frame_duration(clip,i))
+		frames[key]=life
 	return frames[key]
+func life_render_scale(actor: String) -> float:
+	return .25 if config.get("life_hd",{}).has(actor) else 1.0
 func portrait(actor: String) -> Texture2D:
 	if actor in ["deepseek","claude"]:return texture("s5_portrait_"+actor)
 	if actor in ["mushroom","bell"]: return texture("s3_"+actor+"_portrait")

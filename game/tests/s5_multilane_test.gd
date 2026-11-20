@@ -33,14 +33,14 @@ func schedule_checks() -> void:
 			var queue=m.wave_queue();var lanes=[]
 			for s in queue:
 				if s.at_tick==0 and not s.lane in lanes:lanes.append(s.lane)
-			check(queue.size()==l.waves[w].spawns.size(),"enemy count preserved "+l.id+str(w))
-			check(0 in lanes and 1 in lanes,"both entrances start at tick zero "+l.id+str(w))
+			check(queue.size()==m.level().waves[w].spawns.size(),"enemy count preserved "+l.id+str(w))
+			check(not lanes.is_empty() and queue[0].at_tick==0,"explicit first entrance starts at tick zero "+l.id+str(w))
 			var foods=b.food
 			check(m.start_wave(),"wave starts without selecting a road "+l.id+str(w))
 			m.tick()
-			check(b.enemies.any(func(e):return e.lane==0) and b.enemies.any(func(e):return e.lane==1),"production tick spawns both lanes "+l.id+str(w))
+			check(b.enemies.map(func(e):return e.lane).all(func(lane):return lane in lanes) and b.enemies.size()==queue.filter(func(s):return s.at_tick==0).size(),"production respects authored first spawns "+l.id+str(w))
 			check(b.route==roads and b.food==foods,"wave never reroutes or charges food "+l.id+str(w))
-			wave_checks.append({"level":l.id,"wave":w+1,"enemies":queue.size(),"both_entrances_tick":0})
+			wave_checks.append({"level":l.id,"wave":w+1,"enemies":queue.size(),"first_entrances":lanes})
 	check(wave_checks.size()==57,"all 57 waves covered")
 	# Both modifier queues preserve their intended count; simultaneous spawning
 	# also applies to rich's extra enemies and elite waves without duplicating them.
@@ -48,9 +48,9 @@ func schedule_checks() -> void:
 		m.start_mission(false,"L05",modifier,true)
 		for w in range(m.level().waves.size()):
 			m.state.battle.wave=w
-			var queue=m.wave_queue();var count=m.level().waves[w].spawns.size()+(2 if modifier=="rich" else 0)+(1 if w==1 else 0)
+			var queue=m.wave_queue();var count=m.lookup(m.data.levels,"L05").waves[w].spawns.size()+(2 if modifier=="rich" else 0)+(1 if w==1 else 0)
 			check(queue.size()==count,"modifier and elite counts "+modifier+str(w))
-			check(queue.any(func(s):return s.lane==0 and s.at_tick==0) and queue.any(func(s):return s.lane==1 and s.at_tick==0),"modifier entrances simultaneous "+modifier+str(w))
+			check(queue==m.level().waves[w].spawns,"modifier respects frozen v2 schedule "+modifier+str(w))
 func save_checks() -> void:
 	var m=Model.new();unlock(m);m.start_mission(false,"L01")
 	var b=m.state.battle;var store=Store.new();store.folder="user://multilane_saves"
@@ -63,6 +63,8 @@ func save_checks() -> void:
 	var bad=m.state.duplicate(true);bad.battle.lane_rules="future";check(not store.valid(bad),"unknown lane rule rejected")
 	# Reconstruct a pre-change S5 battle, including B geometry and a spent gate.
 	m.start_mission(false,"L01");b=m.state.battle;b.erase("lane_rules")
+	for key in ["balance_snapshot","balance_level","schedule_revision"]:b.erase(key)
+	b.balance_revision="S5-1";b.armor_revision=1
 	b.route=m.Routes.resolve(m.lookup(m.s5.routes,b.route.recipe_id),"B");b.report.variant="B";b.gate_changed=true
 	m.state.profile.s5_events.append("gate_L02")
 	expected=m.wave_queue();check(expected[1].lane==0 and expected[1].at_tick==120,"old queue still uses original timing")
@@ -85,12 +87,12 @@ func view_checks() -> void:
 	for btn in app.main_view.tool_buttons:
 		check(btn.get_rect().position.x>=0 and btn.get_rect().end.x<388,"tools fit reclaimed bottom row")
 	app.s4_menu.mission("L01");await frames()
-	check(text_contains(app.modal,"上下两路同时出怪"),"mission explains simultaneous paths and player placement")
+	check(text_contains(app.modal,"2个入口 · 分段错峰"),"mission explains simultaneous paths and player placement")
 	check(not text_contains(app.modal,"两路齐来"),"redundant simultaneous modifier not offered")
 	app.close_modal();app.model.farm(0);app.model.place("bigmouth",0);app.model.place("bigmouth",1)
 	check(app.model.state.battle.guardians.size()==2,"player can defend two chosen pads")
 	app.model.start_wave();app.model.tick();app.main_view.refresh();app.main_view.sync_actors();await frames()
-	check(app.model.state.battle.enemies.size()==2,"view receives both actual first-wave enemies")
+	check(app.model.state.battle.enemies.size()==app.model.wave_queue().filter(func(s):return s.at_tick==0).size(),"view receives only authored tick-zero enemies")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_multilane_main.png")
 	facing_checks()

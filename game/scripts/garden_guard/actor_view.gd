@@ -18,6 +18,8 @@ var shadow_color := Color("536047")
 var sprite_factor := 1.0
 var idle_clock := 0.0
 var shield=0
+var armor=0
+var armor_texture: Texture2D
 var focused=false
 var underground=false
 var focus_texture: Texture2D
@@ -65,6 +67,10 @@ func _draw() -> void:
 	if slowed:draw_arc(Vector2.ZERO,32,0,TAU,36,Color("b9bfd1"),3,true)
 	if actor=="fog":draw_circle(Vector2(0,-15),38,Color(.7,.73,.83,.13))
 	if badge_texture:draw_texture_rect(badge_texture,Rect2(14,-67,22,22),false)
+	if armor>0 and armor_texture:
+		draw_texture_rect(armor_texture,Rect2(-35,-65,20,20),false)
+		# One or two studs distinguish the stronger armor without color alone.
+		for i in range(mini(armor,3)):draw_circle(Vector2(-30+i*5,-41),1.8,Color("fff3db"),true,-1,true)
 	if show_bar:
 		if grounded:
 			draw_style_box(bar_style(Color("72694f")),Rect2(-15,13,30,5))

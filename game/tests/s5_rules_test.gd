@@ -35,7 +35,7 @@ func skills() -> void:
 	for form in ["","claude_fold","claude_trap"]:
 		var m=fresh();var b=m.state.battle;b.form=form;m.place("claude",0);var g=b.guardians[0];var p=m.road_nearest(m.pad_position(0));check(m.set_seal(g.id,p),"explicit valid seal point");m.start_wave();b.spawn_cursor=m.wave_queue().size();m.combat.spawn({"enemy":"armadillo","lane":0,"distance":closest_distance(m,0,p)});m.tick()
 		check(b.seals.is_empty() and g.skill_in==120,"seal triggers once and cooldown starts")
-		check(g.shield==(0 if form=="claude_trap" else 0 if form=="claude_fold" else 3),"seal radius and shape shield "+form)
+		check(g.shield==(0 if form=="claude_trap" else 7 if form=="claude_fold" else 5),"seal radius and shape shield "+form)
 		var e=b.enemies[0];check(e.s5_slows.size()==1 and e.s5_slows[0].slow==(.4 if form=="claude_trap" else .3),"shape slow "+form)
 		var shield=g.shield;m.tick();check(g.shield==shield and b.seals.is_empty(),"no repeated seal trigger")
 func objectives() -> void:

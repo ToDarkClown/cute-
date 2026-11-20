@@ -3,6 +3,16 @@ extends "res://scripts/garden_guard/s4_frozen/s4_combat.gd"
 func spawn(s: Dictionary) -> void:
 	super.spawn(s)
 	var e=m.state.battle.enemies[-1];e.cart_contact=s.get("cart_contact",false);e.control_until=0;e.push_at=-1;e.push_distance=0.0;e.s5_slows=[]
+	e.armor_bonus=s.get("armor_bonus",0)
+
+func hit(from: int, to: int, amount: int, actor: String, kind: String = "normal") -> Dictionary:
+	# Inherited attacks already subtract species armor. Apply extra armor once.
+	if kind!="enemy":
+		for enemy in m.state.battle.enemies:
+			if enemy.id==to:
+				amount=maxi(1,amount-int(enemy.get("armor_bonus",0)))
+				break
+	return super.hit(from,to,amount,actor,kind)
 func move_enemies() -> void:
 	var b=m.state.battle
 	var original_slows=[]

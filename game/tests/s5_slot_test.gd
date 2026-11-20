@@ -291,7 +291,16 @@ func check_view() -> void:
 	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 32, "three lines pay sixteen times the wager once")
 	reel_view.celebrate = .30
 	await frames()
+	var lit_tiles:=0
+	for column in reel_view.strips_tiles:
+		check(not column[0].visible,"recycled offscreen tile stays hidden during celebration")
+		for tile in column:
+			if tile.scale.x>1.0 and tile.modulate.r>1.0:lit_tiles+=1
+	check(lit_tiles>0,"winning squares grow and brighten")
 	await snapshot("s5_slots_reels", app.companion_window)
+	reel_view.celebrate=reel_view.celebration_time
+	reel_view.refresh()
+	check(reel_view.strips_tiles.all(func(column):return column.all(func(tile):return tile.scale==Vector2.ONE and tile.modulate==Color.WHITE)),"all winning squares restore size and brightness")
 	await click(Vector2(641, 31))
 	check(app.model.state.camp.activity.is_empty(), "return closes reel cabinet")
 	await open_from_menu(Slots.FRUIT)
@@ -334,12 +343,16 @@ func check_view() -> void:
 	app.companion_window.focus_exited.emit()
 	await press(KEY_SPACE)
 	check(not fruit.paused and fruit_view.elapsed > fruit_time, "fruit lights keep running after focus loss")
-	var previous_scale: float = app.arcade_scale()
 	var previous_setting: float = app.companion_scale("pet")
 	var previous_size: Vector2i = app.companion_window.size
-	await click(Vector2(599, 31))
-	check(app.arcade_scale() > previous_scale and app.companion_scale("pet") == previous_setting and
-		app.companion_window.size.x >= previous_size.x, "window size button uses separate arcade scale")
+	check(not app.companion_window.borderless and not app.companion_window.unresizable,"arcade uses native resizable frame")
+	app.companion_window.size=previous_size+Vector2i(50,40)
+	await frames()
+	check(app.companion_scale("pet") == previous_setting and app.companion_window.size.x>previous_size.x,"native resize leaves pet size unchanged")
+	var resized: Vector2i=app.companion_window.size
+	app.apply_mode()
+	await frames()
+	check(app.companion_window.size==resized,"native arcade size survives window layout refresh")
 	check(app.desktop_view.get_child(0) == fruit_view and fruit_view.motion == "spin", "resizing retains the spinning view")
 	var awarded: int = fruit.paid
 	check(app.model.state.profile.coins == after_spin - 8 + awarded and Slots.bet_total(fruit.bets) == 0, "fruit winnings go directly to the wallet")
@@ -389,7 +402,7 @@ func check_view() -> void:
 		"one press plays the previous bets and settles the second spin")
 	await click(first)
 	var toolbar: HBoxContainer = fruit_view.find_child("ArcadeToolbar", true, false)
-	check(toolbar.get_children().map(func(button): return str(button.name)) == ["ZoomOut","ZoomIn","Exit"], "slot toolbar packs three icon controls")
+	check(toolbar.get_children().map(func(button): return str(button.name)) == ["Exit"], "slot toolbar keeps only exit")
 	await click(Vector2(641,31))
 	check(app.model.state.camp.activity.is_empty() and app.model.state.profile.coins == after_spin - 16 + awarded * 2, "exit icon refunds only the newly funded bet")
 	await check_jackpots()

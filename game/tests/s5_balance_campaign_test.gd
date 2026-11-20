@@ -1,0 +1,53 @@
+extends "res://tests/s5_campaign_test.gd"
+## Two actual production-model strategies, zero supply/tree bonuses. No stat,
+## HP, food, target, cooldown, spawn or outcome mutation during a trajectory.
+func spend(m: RefCounted,strategy: int) -> void:
+	var b=m.state.battle
+	for index in range(b.plots.size()):
+		if m.mature(index):m.farm(index)
+		if b.plots[index]==-1:m.farm(index,false,"leafy" if "leafy" in m.state.profile.crops else "daikon")
+	for g in b.guardians.duplicate():
+		if g.hp<=0:m.recall(g.id)
+	var roster=["bigmouth","longneck","healer","mushroom","longneck","fog","mushroom","longneck"] if strategy==0 else ["longneck","mushroom","longneck","fog","mushroom","longneck","bell","longneck"]
+	if not "longneck" in m.state.profile.unlocked:roster=["bigmouth","bigmouth","healer","bigmouth"]
+	for index in range(b.guardians.size(),m.team_cap()):
+		var actor=roster[index%roster.size()]
+		if not actor in m.state.profile.unlocked:actor="longneck" if "longneck" in m.state.profile.unlocked else "bigmouth"
+		var pads=[]
+		for pad in range(m.map_data().pads.size()):
+			if not b.guardians.any(func(g):return g.pad==pad):pads.append({"pad":pad,"score":score_pad(m,actor,pad)})
+		pads.sort_custom(func(a,c):return a.score>c.score if not is_equal_approx(a.score,c.score) else a.pad<c.pad)
+		if pads.is_empty() or not m.place(actor,pads[0].pad):break
+	if b.goal.kind=="dual":
+		var basket=0 if b.goal.hp[0]<b.goal.hp[1] else 1
+		if b.goal.hp[basket]<6:m.repair(basket)
+	elif b.hp<10:m.repair()
+	# Full teams can invest ordinary earned grain in the visible road sockets.
+	# This is a regular player action, not extra food or invisible combat power.
+	if b.guardians.size()==m.team_cap():
+		var pressure=[]
+		for lane in range(b.route.paths.size()):pressure.append({"lane":lane,"count":m.wave_queue().filter(func(s):return s.lane==lane).size()})
+		pressure.sort_custom(func(a,c):return a.count>c.count if a.count!=c.count else a.lane<c.lane)
+		for road in pressure:
+			if b.food>=3:m.equip_facility(road.lane,"pod_trap")
+
+func run() -> void:
+	var source=Model.new();var quick="--quick" in OS.get_cmdline_user_args()
+	var ids=["G001","G005","G011","G020","G031","G041","G046","G060","G071","G090","G100"] if quick else source.campaign.levels.keys()
+	var strategies=[0,1]
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--level="):ids=[arg.get_slice("=",1)]
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--strategy="):strategies=[arg.get_slice("=",1).to_int()]
+	for id in ids:
+		for strategy in strategies:
+			var level=source.campaign.levels[id]
+			var result=play(id,level.recipe.id,"A",strategy)
+			traces.append(result)
+			check(result.outcome=="victory","v2 campaign "+id+" strategy="+str(strategy)+" "+result.get("error",""))
+			check(not result.get("supply_used",true) and result.get("talents",[])==[],"zero supply/talents "+id)
+			print("V2 ",id," strategy=",strategy," ",result.outcome," hp=",result.get("hp")," leaks=",result.get("leaks")," ",result.get("error",""))
+			checkpoint()
+	var report={"complete":true,"assertions":assertions,"failures":failures,"traces":traces,"levels":ids.size(),"strategies":strategies,"method":"production v2 model; strategy 0 frontline/healing, strategy 1 ranged/group-control; both may buy ordinary facilities from earned grain; early tutorial uses unlocked roster; zero supplies, tree and equipped talents; no manual play"}
+	var file=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close()
+	print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)

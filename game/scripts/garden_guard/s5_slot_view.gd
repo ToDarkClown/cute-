@@ -34,8 +34,6 @@ const BRAKE_STEPS = 24
 const MIN_LAMP_STEPS = BRAKE_STEPS * 2
 const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
-const LINE_COLORS = [Color("ffcc69"), Color("9cf1c7"), Color("ffe48d"), Color("ffaba3"),
-	Color("bdadff"), Color("fce87a"), Color("aaebff"), Color("ffbfe0")]
 const REPEAT_DELAY = .35
 const REPEAT_INTERVAL = .075
 const CELEBRATION_TIME = 1.05
@@ -57,7 +55,6 @@ var counter: Label
 var start_button: Button
 var mutations: Array[Button] = []
 var details_button: Button
-var payline_overlay: Control
 var fruit_lights: Control
 var fruit_fanfare: AudioStreamPlayer
 var portraits: Array[Texture2D] = []
@@ -159,10 +156,6 @@ func setup_reels() -> void:
 			icon.size = Vector2(72, 72)
 			tile.add_child(icon)
 		strips_tiles.append(tiles)
-	payline_overlay = Control.new()
-	payline_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	payline_overlay.draw.connect(draw_paylines)
-	add_child(payline_overlay)
 	lever_hit = key("", Rect2(473, 130, 178, 266), start)
 	lever_hit.flat = true
 	lever_hit.tooltip_text = "拉摇杆或按 Enter"
@@ -454,12 +447,18 @@ func refresh() -> void:
 		mutations[0].disabled = not allowed or a.stake == 1
 		mutations[1].disabled = not allowed or a.stake == Rules.MAX_BET
 		update_reels(a.grid)
-		payline_overlay.queue_redraw()
 	queue_redraw()
 
 func update_reels(grid: Array) -> void:
+	var winners := []
+	if motion.is_empty() and celebrate < celebration_time:
+		for line in Rules.winning_lines(grid):
+			for index in line:
+				if not index in winners:winners.append(index)
+	var pulse := sin(clampf(celebrate / celebration_time,0.0,1.0)*PI)
 	for col in range(3):
 		var steps := 9 + 3 * col
+		strips_tiles[col][0].get_parent().clip_contents=motion=="spin"
 		var travel := float(steps)
 		if motion == "spin":
 			var delay := .10 * col
@@ -469,6 +468,7 @@ func update_reels(grid: Array) -> void:
 		for i in range(4):
 			var tile: Panel = strips_tiles[col][i]
 			var row := i - 1
+			tile.visible=motion=="spin" or row>=0
 			var index := row - whole
 			var final_row := index + steps
 			var symbol := posmod(index + col * 7, portraits.size())
@@ -477,7 +477,12 @@ func update_reels(grid: Array) -> void:
 			if final_row >= 0 and final_row < 3:
 				symbol = int(grid[final_row * 3 + col])
 			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y
-			tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol], Color("a7895c"), 10))
+			var lit: bool=motion.is_empty() and row*3+col in winners
+			tile.pivot_offset=tile.size*.5
+			tile.scale=Vector2.ONE*(1.0+.13*pulse if lit else 1.0)
+			tile.modulate=Color(1.0+.35*pulse,1.0+.35*pulse,1.0+.2*pulse) if lit else Color.WHITE
+			tile.z_index=1 if lit else 0
+			tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol].lerp(Color("fff5b5"),.5*pulse if lit else 0.0), GOLD if lit else Color("a7895c"), 10))
 			tile.get_child(0).texture = portraits[symbol]
 
 func lamp_position(index: int) -> Vector2:
@@ -592,23 +597,6 @@ func draw_reels() -> void:
 		hint = "金币不足，下局需 %d 金币" % a.stake
 	ink(hint, Vector2(28, 523), 14, CREAM if won else MINT, 622, true)
 
-func draw_paylines() -> void:
-	var a := activity()
-	if not motion.is_empty() or a.is_empty() or not a.spun:
-		return
-	var lines := Rules.winning_lines(a.grid)
-	var shown := mini(lines.size(), 1 + floori(celebrate / .065))
-	for i in range(shown):
-		var line: Array = lines[i]
-		var shade: Color = LINE_COLORS[Rules.LINES.find(line)]
-		var offset := Vector2(0, 25) if line[0] + 2 == line[2] else Vector2.ZERO
-		var first := reel_center(line[0]) + offset
-		var last := reel_center(line[2]) + offset
-		payline_overlay.draw_line(first, last, Color("503820"), 6.0, true)
-		payline_overlay.draw_line(first, last, shade, 3.0, true)
-		for index in line:
-			payline_overlay.draw_circle(reel_center(index) + offset, 5, shade, true, -1, true)
-
 func draw_coin_burst() -> void:
 	var t := celebrate / celebration_time
 	for i in range(16):
@@ -618,9 +606,6 @@ func draw_coin_burst() -> void:
 		var shade := Color(GOLD, (1.0 - t) * .95)
 		draw_circle(point, 3 + i % 3, shade, true, -1, true)
 		draw_arc(point, 3 + i % 3, -PI, 0, 8, Color(CREAM, shade.a), 1, true)
-
-func reel_center(index: int) -> Vector2:
-	return REEL_ORIGIN + Vector2((index % 3) * 132, floorf(index / 3.0) * REEL_SIZE.y) + REEL_SIZE * .5
 
 static func trim_lamp_portrait(portrait: Texture2D) -> Texture2D:
 	var sheet := portrait

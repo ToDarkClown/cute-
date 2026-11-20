@@ -2,6 +2,7 @@ extends Control
 ## In-game editing of the same authored data used by the campaign and validator.
 const Catalog=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
+const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 class MapBoard extends Control:
 	var editor: Control
 	var moving_point=-1
@@ -29,15 +30,26 @@ class MapBoard extends Control:
 			var path=r.variants[0].paths[lane];var points=PackedVector2Array()
 			for p in path:points.append(Vector2(60+56*p[0],88+56*p[1])*factor)
 			var color=Color("795247") if lane==editor.lane else Color("b59d7a")
-			if points.size()>1:draw_polyline(points,color,10 if lane==editor.lane else 5,true)
+			if points.size()>1:
+				draw_polyline(points,color,10 if lane==editor.lane else 5,true)
+				var direction := points[0].direction_to(points[1])
+				GroundArt.route_entry(self, points[0]+direction*18.0, direction, 1.0 if lane==editor.lane else 0.0, .74)
 			for i in range(points.size()):draw_circle(points[i],5 if lane==editor.lane else 3,color)
-			if not points.is_empty():
-				draw_string(editor.app.ui_theme.default_font,points[0]+Vector2(0,-14),"入口%d" % (lane+1),HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("493126"))
 		for i in range(r.pad_cells.size()):
 			var p=r.pad_cells[i];var point=Vector2(60+56*p[0],88+56*p[1])*factor
 			draw_circle(point,17,Color("bac996"));draw_arc(point,17,0,TAU,32,Color("795247"),2,true)
 			draw_string(editor.app.ui_theme.default_font,point+Vector2(-6,5),str(i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("493126"))
 		for p in r.wetland_cells:draw_rect(Rect2(Vector2(44+56*p[0],72+56*p[1])*factor,Vector2(32,32)*factor),Color(.25,.55,.62,.5))
+		var slots: Array=r.get("facility_cells",[])
+		for i in range(slots.size()):
+			if not Catalog.cell(slots[i]):continue
+			var p: Array=slots[i]
+			var point: Vector2 = Vector2(60+56*p[0],88+56*p[1])*factor
+			var tint := Color("704c3a") if i==editor.lane else Color("9b8068")
+			draw_circle(point,9,Color("ecdcbb"),true,-1,true)
+			draw_arc(point,9,0,TAU,24,tint,1.5,true)
+			draw_line(point-Vector2(4,0),point+Vector2(4,0),tint,1.5,true)
+			draw_line(point-Vector2(0,4),point+Vector2(0,4),tint,1.5,true)
 var app: Node
 var draft: Dictionary={}
 var original: Dictionary={}
@@ -87,7 +99,7 @@ func rebuild() -> void:
 	panel_body=scroll_tab(tabs,"地图与参数");build_properties()
 	wave_body=scroll_tab(tabs,"波次");build_waves()
 	var help=scroll_tab(tabs,"使用说明")
-	app.s4_menu.text(help,"地图：移动折点工具可直接拖动转角，相邻线段跟随；重画工具点击添加折点，斜点自动补一个直角。入口在左边界、基地在右边界。保存检查断路、自交、守位压路和各路出怪。\n\n守位：切换到守位工具，点网格增加或删除。湿地工具同理。\n\n波次：按入口指定敌人和出场帧，20帧=1秒。每条路首怪在0帧，保证同时进攻。\n\n保存只写入本机自定义关卡，不改内置原件；正在进行的战斗保留快照。导出全部可得到100个可直接编辑的JSON。验证游玩不写入玩家进度。",16)
+	app.s4_menu.text(help,"地图：拖动折点会带动相邻线段。添加斜向折点会自动补一个直角。入口在左边界，基地在右边界。\n\n守位和湿地：切换工具后点击网格增删。设施槽：选中路线，再点该路线内的道路，为每条路线指定一个相隔足够远的设施槽。\n\n波次：按入口指定敌人和出场帧，20帧=1秒。每波至少一名来敌在0帧出场，其余入口可错开或留空。\n\n保存只写入本机自定义关卡，正在进行的战斗保留快照。验证游玩不写入玩家进度。",16)
 	status=app.label(self,"",Vector2(24,555),17);status.size=Vector2(790,80);status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	feedback("编辑 "+draft.id+" · "+str(draft.recipe.variants[0].paths.size())+"路 / "+str(draft.waves.size())+"波。保存前可随时撤销本次改动。")
 	app.button(self,"撤销本次修改",Rect2(840,646,200,44),func():draft=original.duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];dirty=false;rebuild())
@@ -105,10 +117,15 @@ func number(body: VBoxContainer,title: String,value: float,low: float,high: floa
 	var row=HBoxContainer.new();body.add_child(row);var label=Label.new();label.text=title;label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(label)
 	var spin=SpinBox.new();spin.min_value=low;spin.max_value=high;spin.step=step;spin.value=value;spin.custom_minimum_size=Vector2(140,36);row.add_child(spin);spin.value_changed.connect(action);return spin
 func build_properties() -> void:
+	var is_v2=draft.get("balance_revision","")=="S5-2"
+	app.s4_menu.text(panel_body,"S5新战斗属性 · 显式错峰队列" if is_v2 else "旧S5自定义图 · 保留原战斗规则",15)
+	if not is_v2:
+		app.s4_menu.choice(panel_body,"转为S5新规则副本",func():draft=Catalog.convert_balance_v2(draft);changed();rebuild())
 	var count=draft.recipe.variants[0].paths.size();var names=[]
 	for i in range(count):names.append("路线%d" % (i+1))
 	option(panel_body,"当前路线",names,lane,func(i):lane=i;board.queue_redraw())
-	option(panel_body,"编辑工具",["添加道路折点","拖动道路折点","守位增删","湿地增删","指定高台"],["path","move","pads","wetland","highground"].find(tool),func(i):tool=["path","move","pads","wetland","highground"][i])
+	var tools := ["path","move","pads","wetland","highground","facility"]
+	option(panel_body,"编辑工具",["添加道路折点","拖动道路折点","守位增删","湿地增删","指定高台","指定设施槽"],tools.find(tool),func(i):tool=tools[i])
 	var row=HBoxContainer.new();panel_body.add_child(row)
 	for entry in [["重画选中路线","clear"],["删除末点","pop"]]:
 		var action=entry[1];var button=Button.new();button.text=entry[0];button.custom_minimum_size.y=38;button.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(button)
@@ -142,6 +159,7 @@ func set_lanes(count: int) -> void:
 	while paths.size()>count:paths.pop_back()
 	while paths.size()<count:
 		var y=[0,2,5,7][paths.size()];paths.append([[0,y],[7,y],[7,3],[14,3]])
+	if draft.recipe.has("facility_cells"):draft.recipe.facility_cells.resize(count)
 	lane=mini(lane,count-1);align_exits();changed();rebuild()
 func edit_cell(cell: Array) -> void:
 	var r=draft.recipe
@@ -155,6 +173,11 @@ func edit_cell(cell: Array) -> void:
 		if cell in points:points.erase(cell)
 		else:points.append(cell)
 		r.highground_pad=mini(r.highground_pad,maxi(0,r.pad_cells.size()-1))
+	elif tool=="facility":
+		if not r.has("facility_cells"):
+			r.facility_cells=[]
+			r.facility_cells.resize(r.variants[0].paths.size())
+		r.facility_cells[lane]=cell
 	else:
 		if not cell in r.pad_cells:feedback("高台需要点在一个已有守位上。",true);return
 		r.highground_pad=r.pad_cells.find(cell)
@@ -191,12 +214,19 @@ func build_waves() -> void:
 		var index=i;var spawn=spawns[index];app.s4_menu.text(wave_body,"来敌%d" % (i+1),16)
 		option(wave_body,"类型",Catalog.ENEMIES,Catalog.ENEMIES.find(spawn.enemy),func(value):spawn.enemy=Catalog.ENEMIES[value];changed())
 		number(wave_body,"入口",spawn.lane+1,1,draft.recipe.variants[0].paths.size(),1,func(value):spawn.lane=int(value)-1;changed())
-		number(wave_body,"出场帧 · 20帧/秒",spawn.at_tick,0,3600,10,func(value):spawn.at_tick=int(value);changed())
+		number(wave_body,"出场秒数 · 精确到0.05秒",spawn.at_tick*.05,0,180,.05,func(value):spawn.at_tick=roundi(value*20);changed())
+		if draft.get("balance_revision","")=="S5-2":
+			var elite=CheckBox.new();elite.text="精英 · 生命×1.6／漏怪+1";elite.button_pressed=spawn.get("elite",false);wave_body.add_child(elite)
+			elite.disabled=spawn.enemy in ["herb_snail","burrow_mole"]
+			elite.toggled.connect(func(value):spawn.elite=value;changed())
 		app.s4_menu.choice(wave_body,"删除这名来敌",func():spawns.remove_at(index);changed();build_waves())
 	app.s4_menu.choice(wave_body,"添加来敌",func():
 		if spawns.size()>=80:feedback("每波最多80名来敌。",true);return
 		spawns.append({"enemy":"slime","lane":0,"at_tick":0 if spawns.is_empty() else spawns[-1].at_tick+60});changed();build_waves())
 func changed() -> void:
+	# Derived design annotations cannot outlive edits to their actual flat queue.
+	for edited_wave in draft.waves:
+		for key in ["groups","count","total_entities_upper_bound","resolved_threat","target_threat_budget","first_spawn_tick_by_lane","last_spawn_tick","raw_hp_including_children","free_arrival_sync"]:edited_wave.erase(key)
 	if draft!=checkpoint:undo_stack.append(checkpoint);undo_stack=undo_stack.slice(-64);redo_stack=[];checkpoint=draft.duplicate(true)
 	dirty=draft!=original;board.queue_redraw()
 	if undo_button!=null:undo_button.disabled=undo_stack.is_empty();redo_button.disabled=redo_stack.is_empty()
@@ -211,7 +241,7 @@ func redo() -> void:
 func feedback(message: String,_failure: bool=false) -> void:
 	if status!=null:status.text=message
 func save_map() -> bool:
-	for w in draft.waves:w.spawns.sort_custom(func(a,b):return a.at_tick<b.at_tick)
+	for w in draft.waves:Catalog.sort_spawns(w.spawns)
 	if not app.model.campaign.save_override(draft):feedback("未保存："+app.model.campaign.error,true);return false
 	app.model.campaign.install(app.model);original=draft.duplicate(true);dirty=false
 	feedback("已保存 "+draft.id+"。当前进行中的战斗保留原地图，新出征使用修改后的版本。");app.audio.sound("order");return true
@@ -220,8 +250,10 @@ func request_close() -> void:
 	else:app.close_editor()
 func file_menu() -> void:
 	var body=app.s4_menu.page("关卡文件")
-	for entry in [["导入一个JSON关卡","import"],["导出当前关卡JSON","one"],["导出全部100关到文件夹","all"]]:
-		var mode=entry[1];app.s4_menu.choice(body,entry[0],func():app.close_modal();choose_file(mode))
+	for entry in [["导入一个JSON关卡","import","检查文件后载入编辑器；点保存后才应用。"],["导出当前关卡JSON","one","将当前编辑的关卡另存为 JSON 文件。"],["导出全部100关到文件夹","all","选择目标文件夹，分别保存全部关卡。"]]:
+		var mode=entry[1]
+		var card=app.s4_menu.info_card(body,entry[0],entry[2])
+		app.s4_menu.choice(card,"选择文件夹" if mode=="all" else "选择文件",func():app.close_modal();choose_file(mode))
 func choose_file(mode: String) -> void:
 	export_mode=mode;var dialog=FileDialog.new();dialog.access=FileDialog.ACCESS_FILESYSTEM;dialog.use_native_dialog=true
 	dialog.file_mode=FileDialog.FILE_MODE_OPEN_FILE if mode=="import" else FileDialog.FILE_MODE_OPEN_DIR if mode=="all" else FileDialog.FILE_MODE_SAVE_FILE

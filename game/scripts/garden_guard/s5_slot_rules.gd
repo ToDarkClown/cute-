@@ -9,7 +9,7 @@ const MAX_COINS = 1000000000
 const MAX_BET = 50
 const REEL_ACTORS = ["bigmouth", "slime", "mushroom"]
 const FRUIT_ACTORS = ["claude", "deepseek", "bell", "armadillo", "healer", "herb_snail", "longneck", "slime"]
-const FRUIT_LABELS = ["纸叶", "潮汐", "铃铛", "犰狳", "叶帽", "蜗牛", "哨兵", "史莱姆"]
+const FRUIT_LABELS = ["克劳德", "大肥鱼", "铃铛", "犰狳", "叶帽", "蜗牛", "哨兵", "史莱姆"]
 const REPLAY = -1
 const DRAW_CELLS = [9, 21]
 const SMALL_MULTIPLIER = 2
@@ -30,7 +30,7 @@ const SPECIAL_LAMPS = {"super": [3, 15, 19, 7, 1, 6, 0, 5], "large_triple": [7, 
 const SPECIAL_RULES = {
 	"super": "全盘亮灯。八位角色各取最高倍率，合计派彩再翻倍。",
 	"train": "从抽奖格向前连续占 1–24 格，每格按倍率派奖。经过抽奖格时继续前进。",
-	"large_triple": "依次点亮犰狳 20 倍、铃铛 30 倍、潮汐 40 倍。",
+	"large_triple": "依次点亮犰狳 20 倍、铃铛 30 倍、大肥鱼 40 倍。",
 	"small_triple": "依次点亮哨兵 10 倍、叶帽 20 倍、蜗牛 15 倍。",
 }
 # Percent chances after the main lamp stops at an eligible draw cell.

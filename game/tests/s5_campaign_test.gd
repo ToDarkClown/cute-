@@ -81,7 +81,7 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 		while b.phase=="battle" and ticks<10000:m.tick();ticks+=1
 		var v=Store.new()
 		if not v.valid(m.state):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":v.error}
-		samples.append({"wave":b.wave,"ticks":ticks,"hp":b.hp,"food":b.food,"leaks":b.leaks,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"pad":g.pad}),"goal":b.goal.duplicate(true)})
+		samples.append({"wave":b.wave,"ticks":ticks,"hp":b.hp,"food":b.food,"leaks":b.leaks,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"pad":g.pad}),"goal":b.goal.duplicate(true),"damage":b.report.damage,"heal":b.report.heal,"snail_heal":b.report.snail_heal,"shield_absorbed":b.report.shield_absorbed,"skills":b.report.get("skills",{}).duplicate(true)})
 		var reward_count=0
 		while b.phase=="reward":
 			reward_count+=1
@@ -93,7 +93,7 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 			m.complete_goal()
 		if b.phase=="prep":spend(m,strategy)
 		if ticks>=10000:break
-	return {"level":level_id,"route":recipe_id,"variant":variant,"strategy":strategy,"modifier":modifier,"elite":elite,"outcome":b.phase,"hp":b.hp,"leaks":b.leaks,"goal":b.goal,"supply_used":b.assist_used,"talents":b.talents,"samples":samples}
+	return {"level":level_id,"route":recipe_id,"variant":variant,"strategy":strategy,"modifier":modifier,"elite":elite,"outcome":b.phase,"hp":b.hp,"leaks":b.leaks,"goal":b.goal,"supply_used":b.assist_used,"talents":b.talents,"tree":b.get("tree",[]),"balance_revision":b.balance_revision,"report":b.report.duplicate(true),"samples":samples}
 func checkpoint() -> void:
 	var args=OS.get_cmdline_user_args()
 	if args.is_empty():return
