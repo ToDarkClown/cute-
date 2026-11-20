@@ -1,0 +1,1211 @@
+{
+  "approval": "User requested sharper DeepSeek and Claude life art 2026-11-19",
+  "method": "Retained imagegen masters, original frame order, 4x recorded bounds and foot baseline; no invented poses",
+  "license": "Same project-generated art and user character references as S5",
+  "files": [
+    {
+      "actor": "deepseek",
+      "clip": "idle",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "e99b1c5a68fd93cdc757205c297d6de28a3d11791222ff47ef4cd5d8a65283ad",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_idle.png",
+      "source_sha256": "aa66b08bc82c9973585fdc7a7e79be80c30ec25a9fd622c6b2528bf962b16c40",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          26,
+          4,
+          76,
+          108
+        ],
+        [
+          28,
+          5,
+          72,
+          107
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "walk",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "f709ab0d59e08015a9741d55ffeda13254d2353a784e705194ae50de7c828927",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_walk.png",
+      "source_sha256": "82f7527432c9b178b3870ef3a7a5eda2de9110186a015f40f8fc7900a844fda4",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          29,
+          4,
+          70,
+          108
+        ],
+        [
+          29,
+          4,
+          69,
+          108
+        ],
+        [
+          29,
+          5,
+          70,
+          107
+        ],
+        [
+          29,
+          4,
+          69,
+          108
+        ],
+        [
+          29,
+          4,
+          69,
+          108
+        ],
+        [
+          29,
+          5,
+          69,
+          107
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "pet_start",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "9abe4ecdebbe84b50544c3ebbd1fab5ef7edf2ed5eccef3f75deffde77df3464",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_start.png",
+      "source_sha256": "7a7844ac58a43969883011c4b1743fb7b571cd9b74efed1410ccb0827df033b2",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          29,
+          12,
+          70,
+          100
+        ],
+        [
+          27,
+          20,
+          73,
+          92
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "pet_loop",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "bbe9bc022a30ffc3ae6757c1d68f3be75d66a33a0b29baaaf86a4cbc7bbd6819",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_loop.png",
+      "source_sha256": "c628f89e259bfc1541cdb9e71996e92cbadea7cf2f80b0a8bf61bccdc613cf94",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          33,
+          16,
+          62,
+          96
+        ],
+        [
+          32,
+          19,
+          63,
+          93
+        ],
+        [
+          32,
+          17,
+          64,
+          95
+        ],
+        [
+          30,
+          17,
+          67,
+          95
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "pet_end",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "96f1c7c78c7e4f910b435fd852d97438b1bc76bff06eccefce2c65876708f0d7",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_pet_end.png",
+      "source_sha256": "9d07826da60bbf6e7b9cc2b53b49028ecdc3c1cd4de1ab748b48a6d2ff95fdad",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          26,
+          4,
+          76,
+          108
+        ],
+        [
+          26,
+          6,
+          75,
+          106
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "eat",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "853705b3dbf0204ee627cd5cebc66530fe496189d55d9c93873f5936295487f9",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_eat.png",
+      "source_sha256": "b7f79547b24442c7306e8daaf06fa6329fa89dc09c02b1d5ae4eaf41573dfbf9",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "play",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "ef87023da89e07b235802254ffa546031398c3983b3818724538694d89cb1a09",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_play.png",
+      "source_sha256": "a58714993f0629916500afe147f78e1efff6d9c3dfb33d843536483abb7e0251",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          25,
+          12,
+          77,
+          100
+        ],
+        [
+          23,
+          13,
+          81,
+          99
+        ],
+        [
+          22,
+          8,
+          83,
+          104
+        ],
+        [
+          28,
+          7,
+          72,
+          105
+        ],
+        [
+          28,
+          4,
+          72,
+          108
+        ],
+        [
+          24,
+          7,
+          80,
+          105
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "held",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "8929e82dee307ca9b1d27620ecda323330090b3a9cccdfb9d7aa74ac8710d58b",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_held.png",
+      "source_sha256": "1c6d9ecf17d3a86e7c92b39ecb7635671ac3a49fe893883f9dc4fae14bdc6b1b",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          24,
+          10,
+          79,
+          102
+        ],
+        [
+          26,
+          11,
+          76,
+          101
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "land",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "c6aa7fc646ff0795cd90fb8de0b8e849839b01600f40796892af7aeefb0d57dc",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_land.repair2.png",
+      "source_sha256": "d34ab5fce8d1cf8eabf5f5ec0d1f96e28f2839acb5d82fa6ba88a82e6b50f9cd",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          22,
+          31,
+          83,
+          81
+        ],
+        [
+          31,
+          23,
+          66,
+          89
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "drowsy",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "0244de7da41062044fa392fdaae011b33e82bd4d40f96f446debfcac1eaae2c1",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_drowsy.png",
+      "source_sha256": "f6ed1f6fb0863b364a9b527a259e7e370cda0ddf8d0a20c0a09add75bc2ac4c3",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          27,
+          6,
+          73,
+          106
+        ],
+        [
+          25,
+          8,
+          77,
+          104
+        ],
+        [
+          28,
+          13,
+          72,
+          99
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "sleep_start",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "b2d6804a05268e420655ec647cd01487faf607b0a2a9e554b698e6346d72b586",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_sleep_start.png",
+      "source_sha256": "4757de6bb98239a2a84b35ccb3ca9809f0b492476132d6c5e8c1e9733a160ec3",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          28,
+          23,
+          72,
+          89
+        ],
+        [
+          18,
+          50,
+          92,
+          62
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "sleep_loop",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "a57e4b8eed84fbc0e85fd9dfb1eac5250e398c0fb23f559c41939a4222c67e07",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_sleep_loop.repair2.png",
+      "source_sha256": "c9a6ec5bf413c48fa5b6d457d95ad20e8aa29b0652620ec61f54fb3661c2f649",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          17,
+          50,
+          93,
+          62
+        ],
+        [
+          17,
+          49,
+          93,
+          63
+        ],
+        [
+          17,
+          48,
+          93,
+          64
+        ],
+        [
+          17,
+          51,
+          93,
+          61
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "wake",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "626802812a572b6a889060255792f39576b2462c998240a9e0e1e524e9b44fdb",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_wake.repair2.png",
+      "source_sha256": "916a06e8e2b9b8add3e79bc5cd49285a4336225d4ac8d164306a1ec6faaace4a",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          14,
+          45,
+          99,
+          67
+        ],
+        [
+          17,
+          22,
+          93,
+          90
+        ],
+        [
+          19,
+          6,
+          89,
+          106
+        ],
+        [
+          20,
+          4,
+          87,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "clip": "celebrate",
+      "target": "res://assets/garden_guard_s5/life_hd/deepseek/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "d16bca4ea0bd665202ea595906b28a40f0c34b9648c66d2884c0a1d4246833ba",
+      "source": "research/garden-guard/s5/originals/s5_life_deepseek_celebrate.png",
+      "source_sha256": "4e1528b43f05934b9df5649823b776d082c73f598ab4ef760e0db41bd902ef06",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          28,
+          21,
+          72,
+          91
+        ],
+        [
+          24,
+          12,
+          79,
+          100
+        ],
+        [
+          25,
+          4,
+          78,
+          108
+        ],
+        [
+          25,
+          12,
+          77,
+          100
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "idle",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "06fbdf5a9256a0ee81c5f09fb0be549bd4518bdec7f8c44c1b793a308b49209d",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_idle.png",
+      "source_sha256": "c87271a1800d3cc7f9a844604fe701800c28aa164c092edd7b11d9f3dbcffe92",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          26,
+          4,
+          76,
+          108
+        ],
+        [
+          25,
+          4,
+          78,
+          108
+        ],
+        [
+          26,
+          6,
+          76,
+          106
+        ],
+        [
+          26,
+          7,
+          76,
+          105
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "walk",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "d45070c4145fdaa96d808e69033e8a1c357b9e207980eba53ddfa73ca5c9bf53",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_walk.png",
+      "source_sha256": "a541f4452b15e0b20ea69c8f6e6a04294b895283cc9340acc548349a96c61af4",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          27,
+          4,
+          74,
+          108
+        ],
+        [
+          27,
+          5,
+          73,
+          107
+        ],
+        [
+          28,
+          4,
+          72,
+          108
+        ],
+        [
+          28,
+          5,
+          72,
+          107
+        ],
+        [
+          27,
+          6,
+          74,
+          106
+        ],
+        [
+          28,
+          4,
+          71,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "pet_start",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "c4ad41dcc7d1e9713747bcfc85a607d96cc2336eb690799c4326af204c74dba9",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_pet_start.png",
+      "source_sha256": "c6a4c72c24a795aeeaaafdb777401b77a303e95d55f5e36db496f08b86ed35af",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          28,
+          12,
+          71,
+          100
+        ],
+        [
+          28,
+          24,
+          72,
+          88
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "pet_loop",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "87c91a6912473b1af3414c7b820df3c8c5d1a766693e64fd4f4ff89a9f61c07b",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_pet_loop.png",
+      "source_sha256": "973e1a159ce97c81ec3805cff001d46757ceb67f5363c47d9295e5b9c2bec723",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          30,
+          17,
+          68,
+          95
+        ],
+        [
+          28,
+          18,
+          71,
+          94
+        ],
+        [
+          30,
+          16,
+          68,
+          96
+        ],
+        [
+          28,
+          18,
+          72,
+          94
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "pet_end",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "ddc710b0b46999522e9fce923285b879568161779df3aca4774e8e7a66ca5be7",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_pet_end.png",
+      "source_sha256": "b05a3a6fbc45e3c778380e090c0873683ffd7e289208e74b810c1c04b6b29513",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          26,
+          4,
+          75,
+          108
+        ],
+        [
+          27,
+          4,
+          74,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "eat",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "6f2c96d5c7be946cb56c22154fee29e8942a1de8bf7c48695fcadc82de5d7e94",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_eat.retry1.png",
+      "source_sha256": "c3d79aadd22cab7f1e6151f689e5418c28a6f26a45004bcc4fc4f5346ee99f36",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          26,
+          4,
+          76,
+          108
+        ],
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          27,
+          4,
+          73,
+          108
+        ],
+        [
+          27,
+          4,
+          73,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "play",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "37915049788e4cb91b764fc1a79c56b6d7600d2bb39ee1252037d264419ad7a3",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_play.png",
+      "source_sha256": "a95453866d6c7742f7c4d3c9884fa340a912ddf6ef2f2745e8ba804b6f95812a",
+      "frames": 6,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bounds": [
+        [
+          27,
+          14,
+          73,
+          98
+        ],
+        [
+          23,
+          13,
+          82,
+          99
+        ],
+        [
+          25,
+          12,
+          78,
+          100
+        ],
+        [
+          27,
+          9,
+          73,
+          103
+        ],
+        [
+          25,
+          4,
+          77,
+          108
+        ],
+        [
+          28,
+          11,
+          71,
+          101
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "held",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "c1eed5329f7b06b431996a3789daf46312639e001b9b72b9d12beb94ed5c6a2d",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_held.png",
+      "source_sha256": "e68911d5d17b9ad917cd2e37b4e5442902d6a6409cd34d04cbd0853bd7d8da54",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          18,
+          10,
+          91,
+          102
+        ],
+        [
+          22,
+          11,
+          83,
+          101
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "land",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "e7f85e52a71d88877674c3d641015face921359734ade7ace7e91109801aa21d",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_land.png",
+      "source_sha256": "5178f296a3528b1f9cb640715c0dd52cf1e68ec91983f6dbcfd0219a821d02c6",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          22,
+          31,
+          84,
+          81
+        ],
+        [
+          32,
+          23,
+          63,
+          89
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "drowsy",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "90528d6b4f39cf3296aab463e0ccb4d7b1bce6adbfd9fafcfb597be2c1202823",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_drowsy.png",
+      "source_sha256": "72bc62d86e0590eb288dcc3cce502496c509a7d07890a0cffee8e1e2e4c7f35c",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          27,
+          4,
+          74,
+          108
+        ],
+        [
+          26,
+          4,
+          75,
+          108
+        ],
+        [
+          26,
+          7,
+          76,
+          105
+        ],
+        [
+          26,
+          12,
+          76,
+          100
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "sleep_start",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "bb89a0323ef72e02f68e672e569d8e3e26949731ad6123e003123297727983b7",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_sleep_start.png",
+      "source_sha256": "3284fb04caad2a9ce74478bd8bc02784223d614b3d2293dca22703cc976debeb",
+      "frames": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          28,
+          23,
+          71,
+          89
+        ],
+        [
+          18,
+          42,
+          91,
+          70
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "sleep_loop",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "f45bb8528e1da5ac21f4f8f61d6757a3b064183655ad4efe181ea34074b7cb30",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_sleep_loop.repair3.png",
+      "source_sha256": "eb78432108d8886dd530336bbbd98b4c7dc656bd77d2ef98dc44d5ac77786d28",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          21,
+          50,
+          85,
+          62
+        ],
+        [
+          21,
+          49,
+          85,
+          63
+        ],
+        [
+          21,
+          48,
+          85,
+          64
+        ],
+        [
+          21,
+          50,
+          85,
+          62
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "wake",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "f07e0d9e96158dfac25b153df75cfb1285453f3be99f7d1c1bd7574039a683e0",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_wake.repair2.png",
+      "source_sha256": "639c4d1f3ebc4f249b4d2c77a701da3e28e1e9403e99ac94969a8cd9b082fff2",
+      "frames": 4,
+      "frame_order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "bounds": [
+        [
+          10,
+          33,
+          108,
+          79
+        ],
+        [
+          20,
+          20,
+          87,
+          92
+        ],
+        [
+          23,
+          11,
+          81,
+          101
+        ],
+        [
+          21,
+          4,
+          85,
+          108
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "clip": "celebrate",
+      "target": "res://assets/garden_guard_s5/life_hd/claude/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "82261d939b19535b7bfe1184dca89fd8a025fa9c7a174d98bdd5ef1dee8c3ca6",
+      "source": "research/garden-guard/s5/originals/s5_life_claude_celebrate.png",
+      "source_sha256": "5f3aa572cbfa5f999648abf580cbc2b055fa09cd79c5047490aed2edacb26ad8",
+      "frames": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bounds": [
+        [
+          22,
+          17,
+          83,
+          95
+        ],
+        [
+          25,
+          8,
+          77,
+          104
+        ],
+        [
+          24,
+          4,
+          80,
+          108
+        ],
+        [
+          22,
+          7,
+          84,
+          105
+        ]
+      ]
+    }
+  ]
+}

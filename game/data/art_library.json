@@ -441,5 +441,39 @@
     "bell": "res://assets/animations/garden_guard/s5/life/bell.tres",
     "deepseek": "res://assets/animations/garden_guard/s5/life/deepseek.tres",
     "claude": "res://assets/animations/garden_guard/s5/life/claude.tres"
+  },
+  "life_hd": {
+    "deepseek": {
+      "idle": "res://assets/garden_guard_s5/life_hd/deepseek/idle.png",
+      "walk": "res://assets/garden_guard_s5/life_hd/deepseek/walk.png",
+      "pet_start": "res://assets/garden_guard_s5/life_hd/deepseek/pet_start.png",
+      "pet_loop": "res://assets/garden_guard_s5/life_hd/deepseek/pet_loop.png",
+      "pet_end": "res://assets/garden_guard_s5/life_hd/deepseek/pet_end.png",
+      "eat": "res://assets/garden_guard_s5/life_hd/deepseek/eat.png",
+      "play": "res://assets/garden_guard_s5/life_hd/deepseek/play.png",
+      "held": "res://assets/garden_guard_s5/life_hd/deepseek/held.png",
+      "land": "res://assets/garden_guard_s5/life_hd/deepseek/land.png",
+      "drowsy": "res://assets/garden_guard_s5/life_hd/deepseek/drowsy.png",
+      "sleep_start": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_start.png",
+      "sleep_loop": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png",
+      "wake": "res://assets/garden_guard_s5/life_hd/deepseek/wake.png",
+      "celebrate": "res://assets/garden_guard_s5/life_hd/deepseek/celebrate.png"
+    },
+    "claude": {
+      "idle": "res://assets/garden_guard_s5/life_hd/claude/idle.png",
+      "walk": "res://assets/garden_guard_s5/life_hd/claude/walk.png",
+      "pet_start": "res://assets/garden_guard_s5/life_hd/claude/pet_start.png",
+      "pet_loop": "res://assets/garden_guard_s5/life_hd/claude/pet_loop.png",
+      "pet_end": "res://assets/garden_guard_s5/life_hd/claude/pet_end.png",
+      "eat": "res://assets/garden_guard_s5/life_hd/claude/eat.png",
+      "play": "res://assets/garden_guard_s5/life_hd/claude/play.png",
+      "held": "res://assets/garden_guard_s5/life_hd/claude/held.png",
+      "land": "res://assets/garden_guard_s5/life_hd/claude/land.png",
+      "drowsy": "res://assets/garden_guard_s5/life_hd/claude/drowsy.png",
+      "sleep_start": "res://assets/garden_guard_s5/life_hd/claude/sleep_start.png",
+      "sleep_loop": "res://assets/garden_guard_s5/life_hd/claude/sleep_loop.png",
+      "wake": "res://assets/garden_guard_s5/life_hd/claude/wake.png",
+      "celebrate": "res://assets/garden_guard_s5/life_hd/claude/celebrate.png"
+    }
   }
 }
