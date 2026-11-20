@@ -16,9 +16,10 @@ def main():
   with (root/(name+'.log')).open('w',encoding='utf8') as log:r=subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=600)
   out=(root/(name+'.log')).read_text('utf8');fatal,_=engine_errors(out);assert not r.returncode and not fatal,(name,out[-3000:])
  execute([GODOT,'--headless','--path',str(game),'--editor','--import'],'import');receipts=[]
+ report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks');report_dir.mkdir(parents=True,exist_ok=True)
  for name,headless in [('s3_model',True),('s3_campaign',True),('s3_app',False)]:
-  report=ROOT/'tmp/checks'/('s5_frozen_'+name+'.json');report.unlink(missing_ok=True)
+  report=report_dir/('s5_frozen_'+name+'.json');report.unlink(missing_ok=True)
   execute([GODOT,'--path',str(game),'--script','res://tests/'+name+'_test.gd']+(['--headless'] if headless else [])+['--']+([str(report)] if headless else ['--preview','--report',str(report)]),name)
   d=json.loads(report.read_text('utf8'));assert not d['failures'];receipts.append({'suite':name,'assertions':d['assertions']});print(name,d['assertions'],'passed',flush=True)
- (ROOT/'design/garden-guard/validation/s5_frozen_s3_checks.json').write_text(json.dumps(receipts,indent=2)+'\n','utf8')
+ (report_dir if os.environ.get('GARDEN_GUARD_REPORT_DIR') else ROOT/'design/garden-guard/validation').joinpath('s5_frozen_s3_checks.json').write_text(json.dumps(receipts,indent=2)+'\n','utf8')
 if __name__=='__main__':main()

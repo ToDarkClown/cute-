@@ -1,0 +1,382 @@
+extends "res://tests/s5_campaign_test.gd"
+
+const Art = preload("res://scripts/garden_guard/art_library.gd")
+var options: Dictionary
+var output: String
+var command_path: String
+var app: Node
+var command_id := ""
+var capture_pending := false
+var frame_times: Array[float] = []
+var began := 0
+var observations: Array = []
+var last_state := {}
+var completed_cycles := 0
+
+func run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() < 2:
+		quit(2)
+		return
+	output = args[0]
+	options = Model.normalize(JSON.parse_string(FileAccess.get_file_as_string(args[1])))
+	command_path = output.get_base_dir().path_join("command.json")
+	match options.action:
+		"preview", "performance":
+			await preview()
+		"simulate":
+			simulate()
+		"validate":
+			validate_maps()
+		"save":
+			verify_save()
+		"fixture":
+			make_fixture()
+		_:
+			finish({"error":"未知工作台任务"}, 2)
+
+func write_report(report: Dictionary) -> void:
+	var file := FileAccess.open(output, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(report, "\t"))
+
+func finish(report: Dictionary, code: int = 0) -> void:
+	write_report(report)
+	if report.has("error"):
+		print(report.error)
+	else:
+		print("工作台任务完成，报告见 ", output)
+	quit(code)
+
+func setup_game(model: RefCounted, id: String) -> bool:
+	var level: Dictionary = model.level(id)
+	if level.is_empty() or level.get("id", "") != id:
+		return false
+	if options.get("unlock", "progress") != "fresh":
+		profile_for(model, id)
+	if options.get("unlock") == "all":
+		model.state.profile.unlocked = model.s5.companions.duplicate()
+		model.state.profile.crops = ["daikon", "leafy", "edamame"]
+		model.state.profile.third_plot = true
+		for entry in model.data.levels:
+			if not entry.id in model.state.profile.cleared:
+				model.state.profile.cleared.append(entry.id)
+				model.unlock_clear(entry.id)
+	if options.get("unlock") == "selected":
+		for actor in options.get("unlocked_actors", []):
+			if not actor in model.s5.companions:
+				return false
+			if not actor in model.state.profile.unlocked:
+				model.state.profile.unlocked.append(actor)
+	if not model.start_mission(false, id):
+		return false
+	var b: Dictionary = model.state.battle
+	if options.has("seed"):
+		b.seed = int(options.seed) & 0xffffffff
+		b.reward_rng = Routes.stream(b.seed, id, "reward")
+		b.report.seed = b.seed
+		if not model.campaign.is_campaign(id):
+			var recipe_id: String = Routes.select(model.s5, id, b.seed, [], false)
+			b.route = Routes.resolve(model.lookup(model.s5.routes, recipe_id), "A", level.goal == "dual")
+			b.report.route = recipe_id
+	return true
+
+func prepare(model: RefCounted) -> bool:
+	var b: Dictionary = model.state.battle
+	var lineup: Array = options.get("lineup", [])
+	if lineup.is_empty():
+		spend(model, int(options.get("strategy", 0)))
+		return true
+	if not b.guardians.is_empty():
+		return true
+	for entry in lineup:
+		if not model.place(str(entry.actor), int(entry.pad)):
+			return false
+	return true
+
+func resolve_wave(model: RefCounted) -> void:
+	var b: Dictionary = model.state.battle
+	for _tick in range(10000):
+		if b.phase != "battle":
+			return
+		model.tick()
+		model.events.clear()
+
+func advance_reward(model: RefCounted) -> void:
+	var b: Dictionary = model.state.battle
+	for _reward in range(8):
+		if b.phase != "reward" or b.candidates.is_empty() or b.reward_queue.is_empty():
+			break
+		if not model.choose_upgrade(upgrade(model), b.reward_queue[0].source):
+			break
+	if b.phase == "goal":
+		for index in range(b.plots.size()):
+			if model.mature(index):
+				model.farm(index)
+		model.complete_goal()
+
+func simulate() -> void:
+	var results: Array = []
+	for id in options.levels:
+		var model := Model.new()
+		if not setup_game(model, id):
+			results.append({"level":id, "outcome":"invalid"})
+			continue
+		var b: Dictionary = model.state.battle
+		var samples: Array = []
+		for _wave in range(model.level().waves.size()):
+			if b.phase != "prep" or not prepare(model) or not model.start_wave():
+				break
+			var before: int = b.report.damage
+			var wave: int = b.wave
+			resolve_wave(model)
+			var leaks: Array = b.report.leaks.filter(func(leak): return leak.wave == wave)
+			samples.append({"wave":wave + 1, "food":b.food, "hp":b.hp, "leaks":leaks,
+				"damage":b.report.damage - before, "actors":b.report.actors.duplicate(true),
+				"goal":b.goal.duplicate(true), "guardians":b.guardians.map(func(g): return {"actor":g.actor,"pad":g.pad})})
+			advance_reward(model)
+		results.append({"level":id, "outcome":b.phase, "samples":samples, "stats":b.report,
+			"first_leak": b.report.leaks.front() if not b.report.leaks.is_empty() else null})
+		print(id, "  ", b.phase, "  HP ", b.hp, "  粮 ", b.food)
+		write_report({"complete":false, "conditions":options, "traces":results})
+	finish({"complete":true, "conditions":options, "traces":results})
+
+func validate_maps() -> void:
+	var model := Model.new()
+	var issues := {}
+	var levels: Dictionary = model.campaign.levels.duplicate()
+	# Validate raw overrides as well so rejected drafts remain visible in the report.
+	var path: String = model.Campaign.OVERRIDES
+	if FileAccess.file_exists(path):
+		var saved = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if saved is Dictionary and saved.get("maps") is Dictionary:
+			levels.merge(saved.maps, true)
+		else:
+			issues["maps.json"] = "无法读取自定义地图"
+	for id in levels:
+		var problem: String = model.Campaign.validate(levels[id])
+		if problem.is_empty() and (id != levels[id].id or not model.campaign.is_campaign(id)):
+			problem = "覆盖记录的关卡编号与内置索引不一致"
+		if not problem.is_empty():
+			issues[id] = problem
+	finish({"levels":levels.size(), "issues":issues}, 0 if issues.is_empty() else 1)
+
+func snapshot(model: RefCounted) -> Dictionary:
+	var b: Dictionary = model.state.battle
+	return {"level":b.get("level"), "wave":b.get("wave"), "phase":b.get("phase"),
+		"tick":b.get("tick"), "food":b.get("food"), "hp":b.get("hp"), "coins":model.state.profile.coins,
+		"rewards":b.get("reward_queue", []).duplicate(true), "progress":model.state.profile.cleared.duplicate(),
+		"settings":model.state.settings.duplicate(true), "report":b.get("report", {}).duplicate(true)}
+
+func verify_save() -> void:
+	var store := Store.new()
+	store.folder = "user://workbench_save_probe"
+	DirAccess.make_dir_recursive_absolute(store.folder)
+	var target: String = store.folder.path_join("save.json")
+	if DirAccess.copy_absolute(options.sample, target) != OK:
+		finish({"error":"无法复制样本"}, 1)
+		return
+	if options.has("backup") and DirAccess.copy_absolute(options.backup, store.folder.path_join("save.bak.json")) != OK:
+		finish({"error":"无法复制恢复备份"}, 1)
+		return
+	var state = store.load_state()
+	var load_note: String = store.error
+	if state == null:
+		finish({"accepted":false, "reason":store.error, "blocked":store.blocked})
+		return
+	var model := Model.new()
+	model.state = state
+	var before := snapshot(model)
+	var once := false
+	var duplicate := false
+	if options.get("claim", false) and model.state.battle.get("phase") == "reward":
+		var id := upgrade(model)
+		var source: String = model.state.battle.reward_queue[0].source
+		once = model.choose_upgrade(id, source)
+		duplicate = model.choose_upgrade(id, source)
+	var after := snapshot(model)
+	var saved: bool = store.save(model.state)
+	var reloaded = store.load_state() if saved else null
+	var equal := false
+	if reloaded is Dictionary:
+		model.state = reloaded
+		equal = snapshot(model) == after
+	finish({"accepted":true, "schema":state.schema_version, "before":before, "after":after,
+		"claimed":once, "repeat_claimed":duplicate, "roundtrip":equal, "load_note":load_note, "error_detail":store.error},
+		0 if equal and not duplicate and (before.phase != "reward" or not options.get("claim", false) or once) else 1)
+
+func make_fixture() -> void:
+	var kind: String = options.kind
+	var model: RefCounted = Store.Store4.S4Model.new() if kind == "s4_reward" else Model.new()
+	model.start_mission()
+	match kind:
+		"battle", "reward", "s4_reward":
+			model.farm(0)
+			model.place("bigmouth", 0)
+			model.place("bigmouth", 1)
+			model.place("healer", 2)
+			model.start_wave()
+			if kind != "battle":
+				resolve_wave(model)
+				if model.state.battle.phase != "reward":
+					finish({"error":"样本未到达领奖阶段"}, 1)
+					return
+		"future":
+			model.state.schema_version = 99
+	var destination: String = options.destination
+	if FileAccess.file_exists(destination):
+		finish({"error":"样本路径已存在"}, 1)
+		return
+	var sample := FileAccess.open(destination, FileAccess.WRITE)
+	if sample == null:
+		finish({"error":"无法写入样本"}, 1)
+		return
+	sample.store_string("{broken" if kind == "corrupt" else JSON.stringify(model.state, "\t"))
+	sample.close()
+	finish({"fixture":destination,"kind":kind})
+
+func preview() -> void:
+	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	await process_frame
+	if app.get("main_view") == null or app.get("desktop_view") == null:
+		finish({"error":"游戏视图初始化失败，请检查本次引擎日志"}, 1)
+		return
+	var id: String = options.get("level", "G001")
+	if not setup_game(app.model, id):
+		finish({"error":"当前进度无法进入 " + id}, 1)
+		return
+	var b: Dictionary = app.model.state.battle
+	var wanted_wave: int = int(options.get("wave", 1)) - 1
+	var wanted_phase: String = options.get("phase", "prep")
+	var max_waves: int = app.model.level().waves.size()
+	if wanted_wave >= max_waves:
+		finish({"error":"指定波次超过关卡总波次"}, 1)
+		return
+	if options.get("direct_wave", false):
+		b.wave = wanted_wave
+	while b.phase == "prep" and (b.wave < wanted_wave or wanted_phase != "prep"):
+		if not prepare(app.model) or not app.model.start_wave():
+			break
+		if b.wave == wanted_wave and wanted_phase == "battle":
+			break
+		resolve_wave(app.model)
+		if wanted_phase == "reward" and b.phase == "reward" and b.wave >= wanted_wave:
+			break
+		advance_reward(app.model)
+	var reached: bool = b.phase == wanted_phase or (wanted_phase == "result" and b.phase in ["victory", "defeat"])
+	if not reached:
+		finish({"error":"正式模型未到达指定阶段，可改用波次直达或调整阵容", "actual":snapshot(app.model)}, 1)
+		return
+	if b.phase == "prep" and not options.get("lineup", []).is_empty() and not prepare(app.model):
+		finish({"error":"阵容的伙伴、守位或粮食不符合关卡条件"}, 1)
+		return
+	var actor: String = options.get("actor", "")
+	if not actor.is_empty():
+		if not app.art.config.life.has(actor):
+			finish({"error":"未知伙伴 " + actor}, 1)
+			return
+		if not actor in app.model.state.profile.unlocked:
+			app.model.state.profile.unlocked.append(actor)
+		if not app.model.camp_goals.select_actor(actor):
+			finish({"error":"无法切换到伙伴 " + actor}, 1)
+			return
+	var clip: String = options.get("clip", "")
+	if not clip.is_empty():
+		actor = app.model.state.camp.selected_companion_id
+		if not app.art.life_frames(actor).has_animation(clip):
+			finish({"error":"伙伴没有指定动作 " + clip}, 1)
+			return
+		app.model.camp_goals.animate(clip)
+	if options.get("activity", "") != "" and options.has("seed"):
+		seed(int(options.seed))
+		app.model.state.camp.activity_counter = int(options.seed) & 0x7ffffffe
+	if options.get("activity", "") != "" and not app.model.camp_goals.start_activity(options.activity):
+		finish({"error":"无法打开小游戏 " + options.activity}, 1)
+		return
+	var mode: String = options.get("mode", "main")
+	app.model.state.mode = mode
+	app.paused = options.get("start_paused", true)
+	app.main_view.rebuild()
+	app.apply_mode()
+	if options.has("extent") and mode != "main":
+		var size_pair: Array = options.extent
+		var win: Window = app.current_window()
+		if app.desktop_view.activity_open():
+			app.model.state.settings.arcade_window_sizes[str(win.content_scale_size)] = size_pair
+			app.apply_mode()
+		else:
+			app.set_companion_scale(mode, float(size_pair[0]) / win.content_scale_size.x)
+	if options.get("editor", false):
+		app.open_editor(id)
+	elif b.phase == "reward" and mode == "main":
+		app.show_reward()
+	elif b.phase in ["victory", "defeat"] and mode == "main":
+		app.show_result()
+	if options.get("notice", "") != "":
+		app.notify(options.notice)
+	began = Time.get_ticks_msec()
+	var native: Window = app.current_window()
+	write_report({"actual":snapshot(app.model), "conditions":options, "ready":true,
+		"companion":{"actor":app.model.state.camp.selected_companion_id,"clip":app.model.state.camp.life_clip,
+			"activity":app.model.state.camp.activity.get("kind","")},
+		"window":{"size":[native.size.x,native.size.y],"position":[native.position.x,native.position.y],
+			"dpi":DisplayServer.screen_get_dpi(native.current_screen),"mode":mode,
+			"borderless":native.borderless,"unresizable":native.unresizable}})
+	process_frame.connect(observe)
+	if options.get("capture", false):
+		await screenshot()
+
+func screenshot() -> void:
+	if capture_pending or DisplayServer.get_name() == "headless":
+		return
+	capture_pending = true
+	await RenderingServer.frame_post_draw
+	var win: Window = app.current_window()
+	win.get_texture().get_image().save_png(output.get_base_dir().path_join("scene_%d.png" % Time.get_ticks_msec()))
+	capture_pending = false
+
+func observe() -> void:
+	if not is_instance_valid(app):
+		return
+	var elapsed := Time.get_ticks_msec() - began
+	if options.action == "performance":
+		frame_times.append(root.get_process_delta_time() * 1000.0)
+		if options.get("cycle_windows", false) and elapsed >= (completed_cycles + 1) * 1250:
+			completed_cycles += 1
+			app.switch_mode(["main", "garden", "pet"][completed_cycles % 3])
+		if elapsed >= int(options.get("seconds", 10)) * 1000:
+			frame_times.sort()
+			finish({"elapsed_ms":elapsed, "frames":frame_times.size(),
+				"p50_ms":frame_times[floori(frame_times.size() * .5)], "p95_ms":frame_times[int((frame_times.size() - 1) * .95)],
+				"static_memory_bytes":OS.get_static_memory_usage(), "video_memory_bytes":Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED),
+				"window_switches":completed_cycles, "engine":Engine.get_version_info().string, "conditions":options})
+			return
+	if FileAccess.file_exists(command_path):
+		var command = JSON.parse_string(FileAccess.get_file_as_string(command_path))
+		if command is Dictionary and command.get("id") != command_id:
+			command_id = command.id
+			match command.action:
+				"pause": app.paused = not app.paused
+				"step":
+					app.paused = true
+					if app.model.state.battle.phase == "battle":
+						app.combat_step()
+				"speed": app.speed = int(command.get("value", 1))
+				"capture": screenshot()
+				"close": app.quit_game()
+	var b: Dictionary = app.model.state.battle
+	var current := {"phase":b.phase, "wave":b.wave, "food":b.food, "hp":b.hp,
+		"enemy_ids":b.get("enemies", []).map(func(e): return e.id),
+		"reward_count":b.get("reward_queue", []).size(), "damage":b.report.get("damage", 0), "leaks":b.get("leaks", 0)}
+	if current != last_state:
+		observations.append({"tick":b.tick, "ms":elapsed, "state":current})
+		last_state = current
+		var file := FileAccess.open(output.get_base_dir().path_join("events.jsonl"), FileAccess.READ_WRITE)
+		if file == null:
+			file = FileAccess.open(output.get_base_dir().path_join("events.jsonl"), FileAccess.WRITE)
+		if file != null:
+			file.seek_end()
+			file.store_line(JSON.stringify(observations.pop_back()))
+

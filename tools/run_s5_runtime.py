@@ -3,18 +3,24 @@ import argparse,json,os,subprocess,time
 from pathlib import Path
 from check_assets import engine_errors
 ROOT=Path(__file__).resolve().parents[1]
-GODOT='E:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe'
+DEFAULT_GODOT='E:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe'
+GODOT=os.environ.get('GODOT_BIN') or DEFAULT_GODOT
 def run(name,visible=False,extra=(),timeout=600,project=None):
  runtime=ROOT/'tmp'/('s5_'+name+'_'+str(time.time_ns()));runtime.mkdir(parents=True);env=dict(os.environ)
  for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
   p=runtime/key.lower();p.mkdir();env[key]=str(p)
- report=ROOT/'tmp/checks'/(name+'.json');report.parent.mkdir(exist_ok=True);report.unlink(missing_ok=True)
+ # Godot changes its working directory to --path. Resolve reports before
+ # handing paths to it so relative CLI/workbench destinations still work.
+ report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks').resolve()
+ report=report_dir/(name+'.json');report.parent.mkdir(parents=True,exist_ok=True);report.unlink(missing_ok=True)
  cmd=[GODOT,'--path',str(project or ROOT/'game'),'--script','res://tests/'+name+'.gd']
  if not visible:cmd.append('--headless')
  with (runtime/'engine.log').open('w',encoding='utf8') as log:
   result=subprocess.run(cmd+['--',str(report),*extra],env=env,stdout=log,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',timeout=timeout)
  output=(runtime/'engine.log').read_text('utf8');fatal,notes=engine_errors(output)
  print(output[-9000:],flush=True)
+ if os.environ.get('GARDEN_GUARD_REPORT_DIR'):
+  (report_dir/(name+'.engine.log')).write_text(output,encoding='utf8')
  if result.returncode or fatal:raise RuntimeError('Automated engine check failed; '+str(runtime/'engine.log'))
  if not report.exists():raise RuntimeError('Missing fresh report')
  data=json.loads(report.read_text('utf8'))

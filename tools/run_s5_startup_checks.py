@@ -83,7 +83,7 @@ def run(executable=None, project=None):
     project = Path(project) if project is not None else ROOT / 'game'
     executable = Path(executable or GODOT).resolve()
     standalone = executable != Path(GODOT).resolve()
-    output = ROOT / 'tmp/checks'
+    output = Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT / 'tmp/checks')
     output.mkdir(parents=True, exist_ok=True)
     results = []
     native_results = []

@@ -16,13 +16,14 @@ def main(views_only=False):
   r=subprocess.run(cmd,env=env,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=timeout);out=r.stdout+r.stderr;(root/(name+'.log')).write_text(out,'utf8');fatal,_=engine_errors(out);assert not r.returncode and not fatal,(name,out[-4000:])
  execute([GODOT,'--headless','--path',str(game),'--editor','--import'],'import')
  receipts=[]
+ report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks');report_dir.mkdir(parents=True,exist_ok=True)
  if views_only:
   for name in ['s4_model_test','s4_campaign_test']:
    d=json.loads((ROOT/'tmp/checks'/('frozen_'+name+'.json')).read_text('utf8'));assert not d['failures'];receipts.append({'suite':name,'assertions':d['assertions']})
  for name in (['s4_app_test','s4_bugfix_test'] if views_only else ['s4_model_test','s4_campaign_test','s4_app_test','s4_bugfix_test']):
-  report=ROOT/'tmp/checks'/('frozen_'+name+'.json');report.unlink(missing_ok=True)
+  report=report_dir/('frozen_'+name+'.json');report.unlink(missing_ok=True)
   execute([GODOT]+(['--headless'] if name in ['s4_model_test','s4_campaign_test'] else [])+['--path',str(game),'--script','res://tests/'+name+'.gd','--',str(report)],name)
   d=json.loads(report.read_text('utf8'));assert not d['failures'],d['failures'];receipts.append({'suite':name,'assertions':d['assertions']});print(name,d['assertions'],'passed',flush=True)
- p=ROOT/'design/garden-guard/validation/s5_frozen_s4_checks.json';p.write_text(json.dumps(receipts,indent=2)+'\n','utf8')
+ p=(report_dir if os.environ.get('GARDEN_GUARD_REPORT_DIR') else ROOT/'design/garden-guard/validation')/'s5_frozen_s4_checks.json';p.write_text(json.dumps(receipts,indent=2)+'\n','utf8')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--views-only',action='store_true');a=p.parse_args();main(a.views_only)

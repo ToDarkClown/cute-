@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter
 import hashlib
 import json
+import os
 import re
 
 ROOT=Path(__file__).resolve().parent
@@ -80,5 +81,7 @@ report={"document_version":"GG1.0.0","passed":len(checks),"failed":0,"checks":ch
  "new_art_status":"31 required items not created in this documentation task",
  "not_validated":["new game implementation","new battle balance and solvability","new art appearance","real desktop windows","new save migration","user experience approval"]}
 (ROOT/"validation").mkdir(exist_ok=True)
-(ROOT/"validation/plan_checks.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+report_directory = Path(os.environ.get("GARDEN_GUARD_REPORT_DIR") or ROOT / "validation")
+report_directory.mkdir(parents=True, exist_ok=True)
+(report_directory / "plan_checks.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 print(json.dumps({"passed":len(checks),"failed":0,"scope":"planned data and source facts only"},ensure_ascii=False))
