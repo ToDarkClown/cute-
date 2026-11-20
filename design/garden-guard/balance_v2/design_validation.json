@@ -1,0 +1,19 @@
+{
+  "result": "PASS_DESIGN_ONLY",
+  "levels": 100,
+  "waves": 516,
+  "all_lane_first_spawns_same_tick": 1,
+  "checks": [
+    "100关及既有516波全覆盖",
+    "仅已存在的怪物ID和守卫ID",
+    "完整展开为确定的at_tick/lane/enemy队列",
+    "组内间隔和跨路线时差可重建",
+    "每波至少一只在0帧入场",
+    "敌人不早于教学关",
+    "蜗牛数量和同路并发上限",
+    "分裂子体只乘一次倍率",
+    "开局双大嘴及各路覆盖预算可解释",
+    "所有修改均在设计目录，冻结登记不更新"
+  ],
+  "runtime_status": "NOT_IMPLEMENTED_NOT_TESTED"
+}

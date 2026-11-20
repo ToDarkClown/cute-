@@ -1,0 +1,68 @@
+{
+  "accessed": "2026-11-19",
+  "method": "在线检索、阅读官方规则／开发者更新与GitHub实际源码；本项目属性为自主提出的设计值。没有复制外部游戏代码或素材，没有以社区推测冒充官方规则。",
+  "sources": [
+    {
+      "id": "mindustry_spawn",
+      "title": "Mindustry · SpawnGroup.java",
+      "publisher": "Anuken / Mindustry",
+      "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/core/src/mindustry/game/SpawnGroup.java",
+      "commit": "19a0f40d44514f4802a8b79770456e7e32e34da0",
+      "sha256": "8f85766a4b42113ffd384e80d41ffa1a8a28698ff550e8e1bda059a4b43cc213",
+      "observed": "出怪组分别定义物种、起止波、跨波间距、初始数量、增长与数量上限，且可限制出生点。spacing在这里是波与波之间的间隔，不是两只怪之间的秒数。",
+      "adapted": "把怪物模板、波次组、路线、强度预算拆开；本项目另用20Hz帧明确组内秒数，避免混淆。",
+      "limit": "Mindustry是工厂与防守混合游戏，地形、经济和单位规模不同；不照搬其数值增长。"
+    },
+    {
+      "id": "mindustry_waves",
+      "title": "Mindustry · Waves.java",
+      "publisher": "Anuken / Mindustry",
+      "url": "https://github.com/Anuken/Mindustry/blob/19a0f40d44514f4802a8b79770456e7e32e34da0/core/src/mindustry/game/Waves.java",
+      "commit": "19a0f40d44514f4802a8b79770456e7e32e34da0",
+      "sha256": "7ee1be7e9518f00d35ec64faa82ed1c61b05f84ab7165e7475f771a097f5e8f5",
+      "observed": "实际波次配置让不同单位在不同波段开始与结束；生成器单独组织首领波及首领间隔。",
+      "adapted": "分批引入威胁，使用低压波与明示精英压力波，后期通过组合与时序增加难度。",
+      "limit": "没有把其随机生成结果当成本项目人工关卡的通关证据。"
+    },
+    {
+      "id": "unity_spawner",
+      "title": "tower-defense-unity · EnemySpawner.cs",
+      "publisher": "davda54",
+      "url": "https://github.com/davda54/tower-defense-unity/blob/83e353efedd3815c276a7c94f7a01fd3ef8a0d5e/Assets/Scripts/EnemySpawner.cs",
+      "commit": "83e353efedd3815c276a7c94f7a01fd3ef8a0d5e",
+      "sha256": "196d53de3af50818cf2e9c7c6becf7f239d32cc47345be2033e84fee8577007b",
+      "observed": "简单教学项目将数量、物种、出生间隔和休息时长作为独立字段。",
+      "adapted": "明确区分组内间隔、路线首发时差与清场后的准备期；扩展为每波多个路线组。",
+      "limit": "这是2019年的小型教学示例，不视作成熟商业平衡样本；其单物种单列表和帧率驱动计时不直接移植。"
+    },
+    {
+      "id": "ironhide_armor",
+      "title": "Armor Types Breakdown – Kingdom Rush Battles Guide",
+      "publisher": "Ironhide Game Studio 官方支持",
+      "url": "https://support.ironhidegames.com/support/solutions/articles/4000223666-armor-types-breakdown-kingdom-rush-battles-guide",
+      "published_or_updated": "2025-11-03",
+      "observed": "官方说明物理护甲与魔法抗性分别对应不同伤害来源，建议组合不同塔类别应对。",
+      "adapted": "8名守卫保留物理／术式分工，重甲与抗术式支援怪有不同克制；图鉴显示具体抗性。",
+      "limit": "该页是Kingdom Rush Battles的指南，不用于断言系列所有作品使用完全相同的伤害公式；本方案百分比与上限均为自定。"
+    },
+    {
+      "id": "ironhide_beginners",
+      "title": "Kingdom Rush Battles Beginners Guide",
+      "publisher": "Ironhide Game Studio 官方支持",
+      "url": "https://support.ironhidegames.com/support/solutions/articles/4000223620-kingdom-rush-battles-beginners-guide",
+      "observed": "官方入门说明建议将远程英雄放在兵营后方提供受保护的火力。",
+      "adapted": "大嘴拦截、远程在后、医师维持续航；布局会决定输出时间和承伤。",
+      "limit": "只借用布阵协同原理，不引入PVP、卡组和对战经济。"
+    },
+    {
+      "id": "btd6_v42",
+      "title": "Bloons TD 6 · Version 42.0 官方更新公告",
+      "publisher": "Ninja Kiwi / Steam 开发者公告",
+      "url": "https://store.steampowered.com/news/posts/?appids=960090&enddate=1715632434&feed=steam_community_announcements",
+      "published_or_updated": "2024-04-07",
+      "observed": "开发者分别调整伤害、攻击间隔、射程、价格和目标优先级，并明确保留群攻路线对强化目标的弱点。",
+      "adapted": "按单体、群体、控制和支援的实际任务定价；用离散命中次数检查改动，保留职业短板。",
+      "limit": "阅读的是明确版本的历史公告，用作设计案例；不宣称是2026年最新版本，不照搬猴塔价格或气球血量。"
+    }
+  ]
+}

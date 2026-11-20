@@ -1,0 +1,674 @@
+{
+  "version": "S5-BALANCE-DESIGN-2.0",
+  "date": "2026-11-19",
+  "status": "proposed_not_runtime",
+  "scope": "S5现有8守卫、7种可编队怪物及分裂子体、现有100关；研究及可审阅设计，不代表已经接入游戏或通过实战平衡验收。",
+  "simulation_hz": 20,
+  "units": {
+    "health": "HP",
+    "damage": "每次命中HP",
+    "speed": "逻辑像素/秒",
+    "interval_ticks": "20Hz逻辑帧",
+    "radius": "逻辑像素",
+    "resistance": "百分比点",
+    "cost": "筹备粮"
+  },
+  "combat": {
+    "damage_formula": "max(1, floor(raw_damage * (100 - max(0, resistance_pct - penetration_pp)) / 100 + 0.5))；先算命中，再扣盾，再扣血；同一次命中仅计算一次抗性。",
+    "damage_types": [
+      "physical",
+      "arcane"
+    ],
+    "guard_move_speed": 0,
+    "guard_move_rule": "战斗固定守位；准备期交换位置保留当前生命与已支付费用，不靠搬位刷新技能。",
+    "block_rule": "大嘴范围内按至出口剩余路程/当前移速升序、距离、稳定ID分配最多2个地上目标；成功阻挡停止目标沿路位移，溢出者继续前进。攻击范围与阻挡范围均为96。",
+    "targeting": "默认优先自己阻挡者，再哨声集火者，再预计抵达出口最早者，最后稳定ID。射程与可选中状态始终有效。",
+    "slow_rule": "取所有仍有效减速中的最强值，不相乘、不相加；普通目标上限50%，精英35%；只影响移速，不影响攻速；地下鼹鼠不受地上控制。",
+    "hard_control_rule": "草篱/诱饵对同一敌人共享2秒再控制间隔；推退共享3秒再推间隔，最多每6秒接受两次硬控；普通控制最长2秒，精英折半；阻挡不计硬控。",
+    "shield_rule": "同名护盾刷新到较高值，不累加；总盾上限10，护盾6秒失效；护盾吸收不触发受伤反击。",
+    "bell_rule": "节拍只取最强一份；普通攻/治疗间隔最多缩短30%，不加快自动技能、控制、作物和工具充能；冷却按一次乘积四舍五入，不重置已排定攻击。",
+    "tick_rule": "固定20Hz；同帧先确认治疗、技能与攻击事件，治疗后统一结算伤害，再处理退场和下一帧分裂/推退；表演只消费事件。",
+    "first_attack_rule": "进入射程且冷却就绪可立即普通攻击；普通攻击没有随机暴击；目标失效则重选，不把跨目标普攻计数清零。",
+    "enemy_first_attack_rule": "首次被阻挡后等待一个完整攻击间隔才挥击；脱离阻挡不刷新攻击就绪时间。",
+    "between_wave_rule": "存活守卫保留伤势；准备期交换位置不回血、不刷新技能计数。首次开波前撤回全额返还；开始过战斗后撤回返还max(0,已支付粮-1)，整备费1粮；重新招募按原价获得满HP新单位，无战斗中复活。",
+    "resistance_cap_pct": 60,
+    "speed_scaling": false,
+    "attack_scaling": false,
+    "kill_food": 0
+  },
+  "guardians": [
+    {
+      "id": "bigmouth",
+      "name": "大嘴守卫",
+      "role": "拦截／承伤",
+      "cost": 2,
+      "hp": 72,
+      "damage": 8,
+      "damage_type": "physical",
+      "interval_ticks": 22,
+      "radius": 96,
+      "block": 2,
+      "physical_resist_pct": 15,
+      "arcane_resist_pct": 0,
+      "skill": {
+        "id": "brace",
+        "name": "护田架势",
+        "cooldown_ticks": 160,
+        "duration_ticks": 40,
+        "damage_reduction_pct": 30,
+        "trigger": "至少阻挡1名敌人且生命低于60%时自动触发；进波首次就绪；减伤在抗性后按整数四舍五入。"
+      },
+      "strength": "把两只怪留在远程火力内；配医师承接持续压力。",
+      "weakness": "单体输出和短射程；群怪溢出、鼹鼠绕行、三名以上攻击者仍需群攻处理。"
+    },
+    {
+      "id": "healer",
+      "name": "叶帽医师",
+      "role": "单体治疗／急救",
+      "cost": 2,
+      "hp": 38,
+      "damage": 0,
+      "heal": 5,
+      "damage_type": "none",
+      "interval_ticks": 30,
+      "radius": 196,
+      "block": 0,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 10,
+      "skill": {
+        "id": "triage",
+        "name": "急救叶片",
+        "cooldown_ticks": 100,
+        "bonus_heal": 3,
+        "trigger": "普通治疗命中前目标生命低于35%时，本次治疗+3；不复活，不治疗仓库、粮筐或推车；无伤员时不消耗治疗冷却。"
+      },
+      "strength": "持续3.33 HP/秒，帮助前排度过多次接战。",
+      "weakness": "没有伤害且占一个人数位；不能抵消一切爆发伤害。"
+    },
+    {
+      "id": "longneck",
+      "name": "长颈哨兵",
+      "role": "单体点杀",
+      "cost": 4,
+      "hp": 40,
+      "damage": 8,
+      "damage_type": "physical",
+      "interval_ticks": 18,
+      "radius": 224,
+      "block": 0,
+      "penetration_pp": 0,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 0,
+      "skill": {
+        "id": "aimed_leaf",
+        "name": "定心叶刃",
+        "every_attacks": 4,
+        "bonus_damage": 4,
+        "trigger": "每第4次有效普通攻击伤害8→12；整次命中计算一次抗性；没有目标不计数，跨波保留计数。"
+      },
+      "strength": "高单体输出，优先点掉药篓蜗牛与快怪。",
+      "weakness": "密集小团子会浪费火力；重甲60%物抗显著压低输出，需要术式配合。"
+    },
+    {
+      "id": "fog",
+      "name": "雾团守护",
+      "role": "持续软控／延长覆盖",
+      "cost": 3,
+      "hp": 40,
+      "damage": 2,
+      "damage_type": "arcane",
+      "interval_ticks": 30,
+      "radius": 160,
+      "block": 0,
+      "slow_pct": 25,
+      "slow_targets": 6,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 15,
+      "skill": {
+        "id": "thick_mist",
+        "name": "浓雾脉冲",
+        "cooldown_ticks": 160,
+        "duration_ticks": 40,
+        "slow_pct": 40,
+        "max_targets": 4,
+        "trigger": "范围内至少3名地上敌人时自动触发；优先预计出口时间最短者；首次进波就绪；不与25%常驻减速相加。"
+      },
+      "strength": "为远程争取攻击次数，适合转角和合流。",
+      "weakness": "自身输出低；分散路线和地下目标不吃满控制收益。"
+    },
+    {
+      "id": "mushroom",
+      "name": "蘑菇投手",
+      "role": "密集清群",
+      "cost": 5,
+      "hp": 36,
+      "damage": 10,
+      "damage_type": "physical",
+      "interval_ticks": 40,
+      "radius": 208,
+      "block": 0,
+      "splash_radius": 76,
+      "max_targets": 4,
+      "secondary_damage_pct": 70,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 0,
+      "skill": {
+        "id": "spore_burst",
+        "name": "爆散孢子",
+        "trigger": "普通攻击主目标10伤害；半径76内最近3名次目标各7伤害。主目标必入选，再按距爆心与稳定ID选次目标；不因低ID挤掉主目标。"
+      },
+      "strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+      "weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+    },
+    {
+      "id": "bell",
+      "name": "铃铛团子",
+      "role": "成阵增益",
+      "cost": 3,
+      "hp": 36,
+      "damage": 0,
+      "damage_type": "none",
+      "interval_ticks": 60,
+      "radius": 184,
+      "block": 0,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 10,
+      "skill": {
+        "id": "tempo",
+        "name": "丰收节拍",
+        "cooldown_ticks": 60,
+        "duration_ticks": 60,
+        "interval_multiplier": 0.8,
+        "max_targets": 3,
+        "trigger": "给范围内最多3名其他非铃铛守卫普通攻/治疗间隔×0.8；按可获得的基础有效攻/治疗提升量、稳定ID选择；至少2名可受益伙伴才自动脉冲。"
+      },
+      "strength": "三个输出位稳定覆盖时接近增加0.75个输出位。",
+      "weakness": "单输出队或分路站位会亏粮与人数位；不加速技能。"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek·潮汐引路员",
+      "role": "术式输出／短距推退",
+      "cost": 4,
+      "hp": 42,
+      "damage": 6,
+      "damage_type": "arcane",
+      "interval_ticks": 24,
+      "radius": 208,
+      "block": 0,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 15,
+      "skill": {
+        "id": "tidal",
+        "name": "回潮",
+        "cooldown_ticks": 140,
+        "push_distance": 48,
+        "path_radius": 88,
+        "max_targets": 3,
+        "trigger": "以射程内预计抵达出口最早的目标为中心，推退同路线距离88内最多3名未被阻挡地上敌人；下一帧生效；无合格目标不耗冷却；精英推24。"
+      },
+      "strength": "给漏网快怪补救，提供对重甲稳定的术式伤害。",
+      "weakness": "一次只处理一路；推退不能永久锁定，不能推地下或已阻挡者。"
+    },
+    {
+      "id": "claude",
+      "name": "Claude·纸叶结界师",
+      "role": "术式输出／定点防护",
+      "cost": 4,
+      "hp": 42,
+      "damage": 5,
+      "damage_type": "arcane",
+      "interval_ticks": 28,
+      "radius": 200,
+      "block": 0,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 15,
+      "skill": {
+        "id": "seal",
+        "name": "纸叶结界",
+        "cooldown_ticks": 120,
+        "duration_ticks": 100,
+        "trigger_radius": 64,
+        "slow_pct": 30,
+        "slow_ticks": 40,
+        "enemy_targets": 3,
+        "shield": 5,
+        "shield_targets": 2,
+        "shield_radius": 112,
+        "trigger": "准备期标定路面点；首次进波就绪，一人只保留一枚。首名地上怪进入64内触发，给附近最多3怪减速，并给距结界112内最近2名守卫5盾；触发后开始6秒冷却；未触发5秒到期也开始6秒冷却。"
+      },
+      "strength": "保护拦截者并控制同一接战点；伤害与防护兼顾。",
+      "weakness": "单体输出低，守位不在护盾半径内则无护盾收益；敌人可走另一条路。"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "slime",
+      "name": "慢悠悠史莱姆",
+      "role": "基础步兵",
+      "hp": 24,
+      "speed": 36,
+      "damage": 4,
+      "interval_ticks": 26,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 0,
+      "leak": 1,
+      "threat": 1.0,
+      "intro_level": 1,
+      "skill": "无技能；用于教学、填充与压力恢复。",
+      "counter": "任何输出；零散时单体，成团时群攻。"
+    },
+    {
+      "id": "armadillo",
+      "name": "犰狳侦察员",
+      "role": "快攻近战",
+      "hp": 32,
+      "speed": 54,
+      "damage": 7,
+      "interval_ticks": 22,
+      "physical_resist_pct": 10,
+      "arcane_resist_pct": 0,
+      "leak": 1,
+      "threat": 1.6,
+      "intro_level": 5,
+      "skill": "无隐形加速；基础高速，遭阻挡时更快攻击。",
+      "counter": "先减速再点杀，或用健康大嘴拦截。"
+    },
+    {
+      "id": "shell_slime",
+      "name": "硬壳史莱姆",
+      "role": "重甲承伤",
+      "hp": 56,
+      "speed": 26,
+      "damage": 6,
+      "interval_ticks": 32,
+      "physical_resist_pct": 60,
+      "arcane_resist_pct": 0,
+      "leak": 2,
+      "threat": 2.6,
+      "intro_level": 11,
+      "skill": "60%物理抗性；不再给所有物种随机增加同一种固定护甲。",
+      "counter": "潮汐／结界术式伤害；前排拦住后集中术式火力。"
+    },
+    {
+      "id": "roller",
+      "name": "卷球来客",
+      "role": "蓄势冲线",
+      "hp": 28,
+      "speed": 42,
+      "charge_speed": 72,
+      "damage": 5,
+      "interval_ticks": 20,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 0,
+      "leak": 1,
+      "threat": 1.6,
+      "intro_level": 15,
+      "skill": "连续未阻挡行进3秒后，先0.75秒卷球警示（保持42移速），随后72移速冲线；首次撞到大嘴追加6伤害，每生一次；成功阻挡立即取消冲线且本生不再蓄势。",
+      "counter": "提前阻挡、范围减速或推退；大嘴需留血迎接冲撞。"
+    },
+    {
+      "id": "sprout_slime",
+      "name": "花苞史莱姆",
+      "role": "一次分裂",
+      "hp": 36,
+      "speed": 32,
+      "damage": 4,
+      "interval_ticks": 28,
+      "physical_resist_pct": 15,
+      "arcane_resist_pct": 0,
+      "leak": 1,
+      "threat": 2.2,
+      "intro_level": 31,
+      "skill": "被击败后下一帧在原路位置后退8像素产生2只12HP小团子；每条谱系一代；漏怪不分裂；计入波次潜在威胁和存活上限。",
+      "counter": "在群攻范围内击败，预留子体补刀。"
+    },
+    {
+      "id": "herb_snail",
+      "name": "药篓蜗牛",
+      "role": "续航支援",
+      "hp": 40,
+      "speed": 28,
+      "damage": 2,
+      "interval_ticks": 40,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 25,
+      "leak": 1,
+      "threat": 2.4,
+      "intro_level": 41,
+      "skill": "每4秒给同路线距离100内至多2名受伤同伴各治疗5；排除自己、其他蜗牛、地下者；先1秒可见治疗警示，完成后结算；无伤员不耗治疗冷却；每路同时最多1只。",
+      "counter": "长颈物理点杀或哨声集火；不要平均磨血。"
+    },
+    {
+      "id": "burrow_mole",
+      "name": "掘地小鼹鼠",
+      "role": "绕过前排",
+      "hp": 34,
+      "speed": 40,
+      "burrow_speed": 48,
+      "damage": 5,
+      "interval_ticks": 24,
+      "physical_resist_pct": 15,
+      "arcane_resist_pct": 15,
+      "leak": 1,
+      "threat": 2.0,
+      "intro_level": 46,
+      "skill": "沿路35%处停1秒警示，未阻挡才下潜，至60%处停1秒钻出；钻出时可选中但不移动；每生仅一次；地下不可攻击、不可治疗、不可减速和推退。",
+      "counter": "35%前布前哨或60%后留后排覆盖；波次预告显示钻出点。"
+    },
+    {
+      "id": "slimelet",
+      "name": "小花苞团子",
+      "role": "分裂子体",
+      "hp": 12,
+      "speed": 50,
+      "damage": 2,
+      "interval_ticks": 24,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 0,
+      "leak": 1,
+      "threat": 0.5,
+      "intro_level": 31,
+      "spawn_only": true,
+      "skill": "只由花苞产生；不再分裂，不产粮；只套用父体已经解析的关卡／精英倍率一次。",
+      "counter": "群攻、后置清漏。"
+    }
+  ],
+  "elite": {
+    "hp_multiplier": 1.6,
+    "damage_multiplier": 1.2,
+    "speed_multiplier": 1.0,
+    "leak_bonus": 1,
+    "max_per_wave": 1,
+    "first_level": 21,
+    "rule": "只在章末压力波或明示精英挑战使用；不叠隐形护甲；不可挑选蜗牛或鼹鼠为精英；分裂子体继承已解析倍率一次，不继承精英漏怪加成。"
+  },
+  "tools": [
+    {
+      "id": "whistle_focus",
+      "damage": 8,
+      "damage_type": "physical",
+      "penetration_pp": 30,
+      "duration_ticks": 60,
+      "rule": "即时单体伤害并集火3秒；不能选地下目标；不绕过射程。"
+    },
+    {
+      "id": "radish_aid",
+      "heal": 14,
+      "rule": "单守卫即时回复14，受伤目标有效才扣次数。"
+    },
+    {
+      "id": "bean_bomb",
+      "damage": 18,
+      "damage_type": "physical",
+      "radius": 96,
+      "max_targets": 8,
+      "rule": "优先距爆心近者；主目标18，其他同样18；承担救急清群，不取代持续输出。"
+    },
+    {
+      "id": "radish_decoy",
+      "duration_ticks": 30,
+      "max_targets": 3,
+      "radius": 80,
+      "rule": "对未被阻挡的地上目标停留1.5秒；遵循共享硬控间隔。"
+    },
+    {
+      "id": "grass_hedge",
+      "duration_ticks": 40,
+      "max_targets": 3,
+      "radius": 72,
+      "rule": "地上目标定身2秒；不封路，不影响攻击速度。"
+    }
+  ],
+  "forms": [
+    {
+      "id": "bigmouth_bastion",
+      "effect": "阻挡2→3，普通伤害8→6；护田架势不变；阻挡总上限3。"
+    },
+    {
+      "id": "bigmouth_counter",
+      "effect": "阻挡2→1，HP72→80；受到真实生命伤害后反击5物理，1秒内最多一次；反击不再触发反击。"
+    },
+    {
+      "id": "mushroom_chain",
+      "effect": "普通伤害10→9、次目标仍为主伤害的70%；本次普通攻击击败主目标则下一帧爆散4物理，半径54最多3目标，一次原攻击最多一次，不递归。"
+    },
+    {
+      "id": "mushroom_mycelium",
+      "effect": "普通伤害10→8、次目标仍为70%；半径60留下20%减速2秒，一人仅最新一块，取最强减速。"
+    },
+    {
+      "id": "bell_resonance",
+      "effect": "间隔倍率0.8→0.7，持续2秒、每3秒脉冲，受益人数3→2；最高30%普通间隔缩短。"
+    },
+    {
+      "id": "bell_calm",
+      "effect": "完全替代节拍：每4秒给最多3名其他伙伴4盾，总盾上限10、6秒到期；优先缺盾者。"
+    },
+    {
+      "id": "deepseek_fan",
+      "effect": "回潮人数3→5，推距48→32；精英推16；共享再推间隔不变。"
+    },
+    {
+      "id": "deepseek_pool",
+      "effect": "回潮改为半径88、30%减速3秒的地面区，冷却7秒；一人仅最新一处；没有推退。"
+    },
+    {
+      "id": "claude_fold",
+      "effect": "结界盾5→7、护盾人数2→1、护盾半径112→128，触发半径64→48；普通攻击不变。"
+    },
+    {
+      "id": "claude_trap",
+      "effect": "结界不授盾；敌人上限3→4、减速30%→40%、持续2→3秒、触发半径64→80；仍受精英35%减速上限。"
+    }
+  ],
+  "upgrade_policy": {
+    "flat_damage": "现有+1普通攻击改为+15%基础普通伤害（四舍五入）；长颈第4击附加4不乘此加成；每类只生效一次。",
+    "health": "现有大嘴厚皮+8改为基础HP+16；新增上限同步增加当前生命同量一次；医师不额外乘倍率。",
+    "block": "双重阻挡改为额外+1、总上限3；护田形态已达3时从候选移除。",
+    "heal": "医师草药+1治疗改为+2治疗；急救固定附加3。",
+    "speed": "现有攻速改良仍为普通间隔×0.9；与铃铛相乘后整体最低0.7，技能不受影响。",
+    "slow": "浓雾改良仅使25%常驻变30%；不再提升浓雾脉冲；仍取最强且封顶。",
+    "shield": "纸盾改良+1盾；纸护形态与天赋合计仍受总盾10上限；不适配的形态不出候选。",
+    "talents": "保留现有解锁树；伤害、HP、治疗、射程等数值天赋逐项映射为新基准的百分比或明示固定值；基础100关预算按零已装备天赋、零桌边带入设计；上线前必须跑全组合边界检查。"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "levels": [
+        1,
+        10
+      ],
+      "lanes": 2,
+      "budget_first": 3,
+      "budget_last": 9,
+      "gap_ticks": 64,
+      "lane_offset_ticks": 100,
+      "initial_food_floor": 4,
+      "peak_active_lanes": 1,
+      "lesson": "先看路与拦截，G005首次高速；G001专用2／4／6只教学波。"
+    },
+    {
+      "chapter": 2,
+      "levels": [
+        11,
+        20
+      ],
+      "lanes": 2,
+      "budget_first": 8,
+      "budget_last": 14,
+      "gap_ticks": 56,
+      "lane_offset_ticks": 80,
+      "initial_food_floor": 10,
+      "peak_active_lanes": 2,
+      "lesson": "重甲与术式、卷球警示；避免重甲和卷球首次同波教学。"
+    },
+    {
+      "chapter": 3,
+      "levels": [
+        21,
+        30
+      ],
+      "lanes": 2,
+      "budget_first": 10,
+      "budget_last": 18,
+      "gap_ticks": 48,
+      "lane_offset_ticks": 70,
+      "initial_food_floor": 10,
+      "peak_active_lanes": 2,
+      "lesson": "疏密变化、侧路突袭、明示精英；不增加新物种。"
+    },
+    {
+      "chapter": 4,
+      "levels": [
+        31,
+        40
+      ],
+      "lanes": 2,
+      "budget_first": 12,
+      "budget_last": 22,
+      "gap_ticks": 42,
+      "lane_offset_ticks": 65,
+      "initial_food_floor": 10,
+      "peak_active_lanes": 2,
+      "lesson": "分裂母体与子体清理，先单种教学再混编。"
+    },
+    {
+      "chapter": 5,
+      "levels": [
+        41,
+        50
+      ],
+      "lanes": 3,
+      "budget_first": 15,
+      "budget_last": 26,
+      "gap_ticks": 42,
+      "lane_offset_ticks": 80,
+      "initial_food_floor": 14,
+      "peak_active_lanes": 2,
+      "lesson": "G041先教第三路和低密度蜗牛，G046再教钻地；第三路后入场。"
+    },
+    {
+      "chapter": 6,
+      "levels": [
+        51,
+        60
+      ],
+      "lanes": 3,
+      "budget_first": 18,
+      "budget_last": 30,
+      "gap_ticks": 38,
+      "lane_offset_ticks": 70,
+      "initial_food_floor": 14,
+      "peak_active_lanes": 2,
+      "lesson": "护送支援怪、前哨和后置守位、资源分配。"
+    },
+    {
+      "chapter": 7,
+      "levels": [
+        61,
+        70
+      ],
+      "lanes": 3,
+      "budget_first": 20,
+      "budget_last": 34,
+      "gap_ticks": 36,
+      "lane_offset_ticks": 60,
+      "initial_food_floor": 14,
+      "peak_active_lanes": 3,
+      "lesson": "三路轮攻与预告后的三路压力峰。"
+    },
+    {
+      "chapter": 8,
+      "levels": [
+        71,
+        80
+      ],
+      "lanes": 4,
+      "budget_first": 23,
+      "budget_last": 38,
+      "gap_ticks": 36,
+      "lane_offset_ticks": 80,
+      "initial_food_floor": 18,
+      "peak_active_lanes": 2,
+      "lesson": "先分两组双路，第四路并非每波开局齐出。"
+    },
+    {
+      "chapter": 9,
+      "levels": [
+        81,
+        90
+      ],
+      "lanes": 4,
+      "budget_first": 26,
+      "budget_last": 42,
+      "gap_ticks": 34,
+      "lane_offset_ticks": 65,
+      "initial_food_floor": 18,
+      "peak_active_lanes": 3,
+      "lesson": "主攻＋佯攻＋恢复空档，四路之间轮换。"
+    },
+    {
+      "chapter": 10,
+      "levels": [
+        91,
+        100
+      ],
+      "lanes": 4,
+      "budget_first": 28,
+      "budget_last": 46,
+      "gap_ticks": 32,
+      "lane_offset_ticks": 60,
+      "initial_food_floor": 18,
+      "peak_active_lanes": 3,
+      "lesson": "预告后四路总攻，穿插低压波；通过组合而非速度／攻击全属性膨胀收尾。"
+    }
+  ],
+  "wave_rules": {
+    "manual_start": true,
+    "separate_recovery_wave_budget_multiplier": 0.78,
+    "ordinary_group_gap_ticks": [
+      24,
+      80
+    ],
+    "rush_gap_ticks": [
+      16,
+      24
+    ],
+    "support_max_ratio": 0.15,
+    "special_max_ratio": 0.35,
+    "hp_multiplier_formula": "1 + 0.025*(chapter-1) + 0.002*(index_within_chapter-1)，最大1.243；替换旧倍率，不相乘。",
+    "preview": "开波前显示各路怪物、总数、精英、分裂后上限、首怪秒数、组间空档、主攻箭头与鼹鼠钻出点；战斗显示未来8秒入口预告。",
+    "ordering": "at_tick、lane、group_order、index_in_group稳定排序；明确schedule_revision=authored_v2后不执行simultaneous_v1首怪归零。",
+    "support_escort": "以实际路程位置计算同路100像素治疗覆盖；蜗牛比26移速重甲快，安排在重甲后约4秒入场；仅作为初始规划，不假定战斗后永远保持队形。",
+    "arrival_sync": "只在真实共用路面存在时安排合流；按各路至同一锚点的自由行走时间反推入场时差；堵截、减速会改变实际到达，UI不宣称必定同步。",
+    "alive_cap": 56,
+    "cap_rule": "56为审查阈值，计入待生成分裂子体；不可在运行中静默推迟既定出场。超限先修改编排并重新审查。",
+    "time_limits": "波次出场队列最长70秒，单关目标3至6分钟，普通波预计30至55秒；有意的后期总攻可到75秒。后两项是待实战测量目标。",
+    "objective_rules": "仓库10、双筐各6、推车6和收获条件沿用；未持有对应职责角色前不排必须使用该角色的怪物组合；不新增击杀产粮。",
+    "peak_active_lanes_definition": "章节peak_active_lanes限制同时处于出怪组时间窗内的路线数，不是场上存在活怪的路线数；组间交接至少3秒。全路线合流预测仅在该章并行组上限允许时使用。"
+  },
+  "acceptance": {
+    "design_checks": [
+      "100关及既有516波全覆盖",
+      "仅已存在的怪物ID和守卫ID",
+      "完整展开为确定的at_tick/lane/enemy队列",
+      "组内间隔和跨路线时差可重建",
+      "每波至少一只在0帧入场",
+      "敌人不早于教学关",
+      "蜗牛数量和同路并发上限",
+      "分裂子体只乘一次倍率",
+      "开局双大嘴及各路覆盖预算可解释",
+      "所有修改均在设计目录，冻结登记不更新"
+    ],
+    "runtime_pending": [
+      "正式Godot模型按新规则执行100关并输出逐波伤害、漏怪、治疗与技能轨迹",
+      "两套不同核心阵容按零已装备天赋、零带入补给过全部关卡",
+      "G001至G010稳定且不要求每次精准使用工具",
+      "所有形态／天赋／工具组合边界与护甲重复扣减回归",
+      "1倍／3倍／暂停／保存读回重放同一事件序列",
+      "各类失败可追溯到缺少伤害、覆盖、承伤或处理支援怪，而非未预告变化",
+      "原生界面中文容量、控制免疫提示与攻击反馈检查"
+    ]
+  }
+}

@@ -1,0 +1,479 @@
+extends "res://scripts/garden_guard/s5_combat_v1.gd"
+## Fixed 20 Hz confirmed actions. Unversioned S5 saves use the exact v1 resolver.
+const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+var guardian_values: Dictionary={}
+
+func init_guardian(g: Dictionary) -> void:
+	g.attack_count=0;g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
+	g.seal_point=[];g.counter_until=0;g.retreated=false
+
+func prepare_guardian(g: Dictionary) -> void:
+	g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
+	g.counter_until=0;g.retreated=g.hp<=0
+
+func rebuild_values() -> void:
+	guardian_values.clear()
+	for g in m.state.battle.guardians:guardian_values[g.id]=m.guardian_stats(g)
+
+func values(g: Dictionary) -> Dictionary:
+	return guardian_values[g.id] if guardian_values.has(g.id) else m.guardian_stats(g)
+
+func spawn(s: Dictionary) -> void:
+	if not m.is_balance_v2():super.spawn(s);return
+	super.spawn(s)
+	var b=m.state.battle;var e=b.enemies[-1];var d=m.definition(s.enemy,false)
+	var factor=s.get("resolved_factor",b.hp_multiplier*(1.6 if s.get("elite",false) else 1.0))
+	e.hp=ceili(d.hp*factor);e.max_hp=e.hp;e.resolved_factor=factor
+	e.armor_bonus=0;e.cooldown=0;e.heal_in=60;e.heal_warning=0;e.heal_targets=[]
+	e.last_blocker=-1;e.first_contact=false;e.charge_warning=0;e.charge_spent=false;e.impact_done=false;e.collision_pending=0
+	e.control_history=[];e.hard_ready=0;e.push_ready=0;e.push_at=-1;e.push_distance=0.0
+	e.cart_contact=s.get("cart_contact",false)
+
+func speed(e: Dictionary) -> float:
+	var d=m.definition(e.actor,false)
+	return (d.get("charge_speed",d.speed) if e.charged else d.speed)*(1.0-e.get("slow",0.0))
+
+func eta(e: Dictionary) -> float:
+	return (m.path_length(e.lane)-e.distance)/maxf(1.0,speed(e)) if e.target==-1 else INF
+
+func urgent(a: Dictionary,c: Dictionary) -> bool:
+	var x=eta(a);var y=eta(c)
+	return x<y if x!=y else a.id<c.id
+
+func valid_enemies(g: Dictionary) -> Array:
+	var d=values(g)
+	var result=m.state.battle.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(pad(g))<=d.radius)
+	var b=m.state.battle
+	result.sort_custom(func(a,c):
+		if (a.target==g.id)!=(c.target==g.id):return a.target==g.id
+		if (a.id==b.focus_id)!=(c.id==b.focus_id):return a.id==b.focus_id
+		return urgent(a,c))
+	return result
+
+func tick() -> void:
+	if not m.is_balance_v2():super.tick();return
+	var b=m.state.battle
+	if b.phase!="battle":return
+	m.events=[];rebuild_values()
+	var key=b.id+"_"+str(b.wave)+"_v2"
+	if queue_key!=key:queue_key=key;queue_cache=m.wave_queue()
+	while b.spawn_cursor<queue_cache.size() and queue_cache[b.spawn_cursor].at_tick<=b.tick:
+		spawn(queue_cache[b.spawn_cursor]);b.spawn_cursor+=1
+	for pending in b.pending.duplicate():
+		if pending.at_tick<=b.tick:spawn(pending);b.pending.erase(pending)
+	var attacks=[];var heals=[]
+	for g in b.guardians:
+		for key_name in ["skill_in","triage_in","cooldown"]:g[key_name]=maxi(0,g[key_name]-1)
+		if g.pose_until<=b.tick:g.pose="idle"
+		expire_shield(g)
+	for e in b.enemies:
+		e.cooldown=maxi(0,e.cooldown-1)
+		if e.pose_until<=b.tick:e.pose="curled" if e.charged else "move"
+	process_followups(attacks)
+	b.zones=b.zones.filter(func(z):return z.until>b.tick)
+	if b.focus_until<=b.tick:b.focus_id=-1
+	block_enemies();fog_fields();move_enemies();block_enemies();objectives()
+	facilities(attacks);snails(heals);bells();guardians(attacks,heals)
+	for e in b.enemies:
+		if e.hp<=0 or e.target==-1:continue
+		if e.collision_pending>0:attacks.append(action(e.id,e.target,e.collision_pending,e.actor,"enemy"));e.collision_pending=0
+		if e.cooldown==0:
+			var d=m.definition(e.actor,false)
+			e.cooldown=d.interval_ticks
+			attacks.append(action(e.id,e.target,ceili(d.damage*(1.2 if e.elite else 1.0)),e.actor,"enemy"));m.pose(e,"attack",12)
+	settle_heals(heals)
+	attacks.sort_custom(func(a,c):return a.from<c.from if a.from!=c.from else a.to<c.to)
+	var chain_sources={}
+	for attack in attacks:apply_attack(attack,chain_sources)
+	departures()
+	var live={}
+	for entity in b.enemies+b.guardians:
+		if entity.hp>0:live[entity.id]=true
+	for entity in b.enemies+b.guardians:
+		if not live.has(entity.target):entity.target=-1
+	if not live.has(b.focus_id):b.focus_id=-1
+	b.tick+=1
+	if b.hp<=0:b.phase="defeat";m.archive_report();m.events.append({"kind":"defeat"})
+	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty():m.finish_wave()
+
+func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
+	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}
+
+func process_followups(attacks: Array) -> void:
+	var b=m.state.battle
+	for followup in b.followups.duplicate():
+		if followup.at_tick>b.tick:continue
+		b.followups.erase(followup)
+		match followup.kind:
+			"rally":
+				for g in b.guardians:grant_shield(g,3,"basket")
+			"counter":
+				for e in b.enemies:
+					if e.id==followup.target and m.targetable(e):attacks.append(action(followup.source,e.id,5,"bigmouth","counter"))
+			"chain":
+				var point=Vector2(followup.x,followup.y)
+				var targets=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=54)
+				targets.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
+				for e in targets.slice(0,3):attacks.append(action(followup.source,e.id,4,"mushroom","chain"))
+
+func block_enemies() -> void:
+	if not m.is_balance_v2():super.block_enemies();return
+	var b=m.state.battle;var occupied={};var order=b.enemies.filter(func(e):return e.hp>0)
+	order.sort_custom(func(a,c):
+		var x=(m.path_length(a.lane)-a.distance)/maxf(1.0,speed(a))
+		var y=(m.path_length(c.lane)-c.distance)/maxf(1.0,speed(c))
+		return x<y if x!=y else a.id<c.id)
+	for e in order:
+		var prior=e.target;e.target=-1
+		if e.burrow_state in ["underground","emerging"]:e.last_blocker=-1;continue
+		var candidates=[]
+		for g in b.guardians:
+			if g.hp<=0 or g.actor!="bigmouth":continue
+			var d=values(g);var distance=pos(e).distance_to(pad(g))
+			if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
+		candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
+		if not candidates.is_empty():
+			e.target=candidates[0].g.id;occupied[e.target]=occupied.get(e.target,0)+1
+			if not e.first_contact:e.cooldown=maxi(e.cooldown,m.definition(e.actor,false).interval_ticks);e.first_contact=true
+			if e.charged and not e.impact_done:e.collision_pending=6;e.impact_done=true
+			e.free_ticks=0;e.charged=false;e.charge_warning=0;e.charge_spent=true
+			if prior!=e.target:m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
+		e.last_blocker=e.target
+
+func fog_fields() -> void:
+	var b=m.state.battle
+	for e in b.enemies:e.s5_slows=e.s5_slows.filter(func(s):return s.until>b.tick)
+	for g in b.guardians:
+		if g.hp<=0 or g.actor!="fog":continue
+		var candidates=valid_enemies(g);var d=values(g)
+		for e in candidates.slice(0,6):e.s5_slows.append({"slow":d.slow,"until":b.tick+1})
+		if candidates.size()>=3 and g.skill_in==0:
+			g.skill_in=160
+			for e in candidates.slice(0,4):e.s5_slows.append({"slow":.4,"until":b.tick+40})
+			m.pose(g,"aura",12);skill_event(g,"thick_mist")
+
+func move_enemies() -> void:
+	if not m.is_balance_v2():super.move_enemies();return
+	var b=m.state.battle
+	for e in b.enemies:
+		if e.hp<=0:continue
+		e.slow=0.0
+		if e.burrow_state!="underground":
+			if e.trap_until>b.tick:e.slow=e.trap_slow
+			for slow in e.s5_slows:e.slow=maxf(e.slow,slow.slow)
+			for zone in b.zones:
+				if pos(e).distance_to(Vector2(zone.x,zone.y))<=zone.radius:e.slow=maxf(e.slow,zone.slow)
+			if "wetland" in m.level().enabled_terrain:
+				for cell in b.route.wetland_cells:
+					if pos(e).distance_to(Vector2(60+56*cell[0],88+56*cell[1]))<=29:e.slow=maxf(e.slow,.15)
+			e.slow=minf(.35 if e.elite else .5,e.slow)
+		if e.slow>0 and not e.id in b.report.slow_targets:b.report.slow_targets.append(e.id)
+		if e.push_at==b.tick:
+			var pushed=minf(e.distance,e.push_distance);e.distance-=pushed;b.report.push_distance+=pushed;e.push_distance=0;e.push_at=-1
+			continue
+		if e.target!=-1 or e.control_until>b.tick:continue
+		if e.actor=="burrow_mole" and move_mole(e):continue
+		if e.actor=="roller" and not e.charge_spent:
+			if e.charge_warning>0:
+				e.charge_warning-=1
+				if e.charge_warning==0:e.charged=true;e.charge_spent=true
+			else:
+				e.free_ticks+=1
+				if e.free_ticks>=60:e.charge_warning=15;m.pose(e,"curl",15);m.events.append({"kind":"s5_charge_warning","id":e.id})
+		e.distance=minf(m.path_length(e.lane),e.distance+speed(e)*m.STEP)
+
+func move_mole(e: Dictionary) -> bool:
+	var length=m.path_length(e.lane)
+	match e.burrow_state:
+		"ground":
+			if not e.burrow_done and e.distance>=length*.35:e.burrow_state="warning";e.stage_ticks=20;m.pose(e,"dive",20);m.events.append({"kind":"burrow","id":e.id});return true
+		"warning":
+			e.stage_ticks-=1
+			if e.stage_ticks<=0:e.burrow_state="underground"
+			return true
+		"underground":
+			e.distance=minf(length*.6,e.distance+48*m.STEP);e.pose="burrow"
+			if e.distance>=length*.6:e.burrow_state="emerging";e.stage_ticks=20;e.burrow_done=true;m.pose(e,"emerge",20)
+			return true
+		"emerging":
+			e.stage_ticks-=1
+			if e.stage_ticks<=0:e.burrow_state="ground"
+			return true
+	return false
+
+func objectives() -> void:
+	var b=m.state.battle
+	for e in b.enemies:
+		if b.objective.active and not b.objective.done and not e.crossed and e.lane==0 and e.distance>=m.path_length(0)*.55:
+			e.crossed=true
+			if e.burrow_state!="underground":b.objective.hp=maxi(0,b.objective.hp-1);m.events.append({"kind":"objective","from":e.id,"amount":1})
+	var cart=b.goal.cart
+	if b.goal.kind=="escort" and cart.spawned and not cart.arrived:
+		cart.distance=minf(m.path_length(1),cart.distance+24*m.STEP)
+		if cart.distance>=m.path_length(1):cart.arrived=true
+		for e in b.enemies:
+			if e.hp>0 and e.lane==1 and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
+				e.cart_contact=true;cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
+				if cart.hp==0:b.goal.result="cart_lost";b.hp=0
+
+func snails(heals: Array) -> void:
+	var b=m.state.battle
+	for e in b.enemies:
+		if e.hp<=0 or e.actor!="herb_snail":continue
+		if e.heal_warning>0:
+			e.heal_warning-=1
+			if e.heal_warning==0:
+				for target in b.enemies:
+					if target.id in e.heal_targets and snail_target(e,target):heals.append({"from":e.id,"to":target.id,"amount":5,"snail":true})
+				e.heal_in=60;e.heal_targets=[]
+			continue
+		e.heal_in=maxi(0,e.heal_in-1)
+		if e.heal_in>0:continue
+		var nearby=b.enemies.filter(func(target):return snail_target(e,target) and target.hp<target.max_hp)
+		nearby.sort_custom(func(a,c):return float(a.hp)/a.max_hp<float(c.hp)/c.max_hp if float(a.hp)/a.max_hp!=float(c.hp)/c.max_hp else a.id<c.id)
+		if not nearby.is_empty():e.heal_targets=nearby.slice(0,2).map(func(t):return t.id);e.heal_warning=20;m.pose(e,"heal",20);m.events.append({"kind":"s5_heal_warning","id":e.id})
+
+func snail_target(source: Dictionary,target: Dictionary) -> bool:
+	return target.actor!="herb_snail" and target.lane==source.lane and m.targetable(target) and absf(target.distance-source.distance)<=100
+
+func bells() -> void:
+	if not m.is_balance_v2():super.bells();return
+	var b=m.state.battle
+	for g in b.guardians:
+		if g.hp<=0 or g.actor!="bell" or g.cooldown>0:continue
+		var d=values(g);var calm=b.form=="bell_calm"
+		var nearby=b.guardians.filter(func(other):return other.hp>0 and other.actor!="bell" and (calm or m.stats(other.actor).get("damage",0)>0 or other.actor=="healer") and pad(other).distance_to(pad(g))<=d.radius)
+		if nearby.size()<(1 if calm else 2):continue
+		nearby.sort_custom(func(a,c):
+			if calm:return a.shield<c.shield if a.shield!=c.shield else a.id<c.id
+			var da=values(a);var dc=values(c)
+			var va=float(da.get("heal",da.damage))/da.interval_ticks;var vc=float(dc.get("heal",dc.damage))/dc.interval_ticks
+			return va>vc if va!=vc else a.id<c.id)
+		var targets=[]
+		for other in nearby.slice(0,3 if calm else d.max_targets):
+			if calm:grant_shield(other,4,"calm")
+			else:
+				other.buff_multiplier=minf(other.buff_multiplier if other.buff_until>b.tick else 1.0,d.interval_multiplier)
+				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks)
+			targets.append(other.id)
+			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
+		g.cooldown=80 if calm else 60;m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"position":[pad(g).x,pad(g).y]})
+
+func guardians(attacks: Array,heals: Array) -> void:
+	if not m.is_balance_v2():super.guardians(attacks,heals);return
+	var b=m.state.battle
+	for g in b.guardians:
+		if g.hp<=0:continue
+		g.target=-1
+		var d=values(g)
+		if g.actor=="bigmouth" and g.skill_in==0 and g.hp<d.hp*.6 and b.enemies.any(func(e):return e.target==g.id):
+			g.brace_until=b.tick+40;g.skill_in=160;skill_event(g,"brace")
+		if g.actor=="deepseek" and g.skill_in==0:tidal(g)
+		if g.actor=="claude":paper(g)
+		if g.actor=="bell":continue
+		var candidates=[]
+		if g.actor=="healer":
+			candidates=b.guardians.filter(func(f):return f.hp>0 and f.hp<m.stats(f.actor).hp and pad(f).distance_to(pad(g))<=d.radius)
+			candidates.sort_custom(func(a,c):return float(a.hp)/m.stats(a.actor).hp<float(c.hp)/m.stats(c.actor).hp if float(a.hp)/m.stats(a.actor).hp!=float(c.hp)/m.stats(c.actor).hp else a.id<c.id)
+		else:candidates=valid_enemies(g)
+		if candidates.is_empty():continue
+		var target=candidates[0];g.target=target.id
+		if g.cooldown>0:continue
+		g.cooldown=m.effective_interval(g)
+		if g.actor=="healer":
+			var amount=d.heal
+			if g.triage_in==0 and target.hp<m.stats(target.actor).hp*.35:amount+=3;g.triage_in=100;skill_event(g,"triage")
+			heals.append({"from":g.id,"to":target.id,"amount":amount,"snail":false});m.pose(g,"heal",13)
+		else:
+			g.attack_count+=1
+			var raw=d.damage+(4 if g.actor=="longneck" and g.attack_count%4==0 else 0)
+			m.pose(g,"attack",7)
+			if g.buff_until>b.tick:m.metric("buffed_attacks",1)
+			var targets=[target]
+			if g.actor=="mushroom":
+				var others=b.enemies.filter(func(e):return e.id!=target.id and m.targetable(e) and pos(e).distance_to(pos(target))<=d.splash_radius)
+				others.sort_custom(func(a,c):return pos(a).distance_to(pos(target))<pos(c).distance_to(pos(target)) if pos(a).distance_to(pos(target))!=pos(c).distance_to(pos(target)) else a.id<c.id)
+				targets+=others.slice(0,d.max_targets-1)
+				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y]})
+				if b.form=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
+			for e in targets:
+				var amount=raw if e.id==target.id else roundi(d.damage*.7)
+				var attack=action(g.id,e.id,amount,g.actor,"normal",d.damage_type)
+				attack.primary=e.id==target.id;attack.x=pos(target).x;attack.y=pos(target).y;attacks.append(attack)
+
+func tidal(g: Dictionary) -> void:
+	if not m.is_balance_v2():super.tidal(g);return
+	var b=m.state.battle;var d=values(g);var pool=b.form=="deepseek_pool"
+	var nearby=valid_enemies(g).filter(func(e):return pool or (e.target==-1 and can_control(e,true)))
+	if nearby.is_empty():return
+	var target=nearby[0];var point=pos(target)
+	if pool:
+		b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":point.x,"y":point.y,"radius":88,"slow":.3,"until":b.tick+60,"kind":"tide"})
+	else:
+		var targets=b.enemies.filter(func(e):return m.targetable(e) and e.lane==target.lane and e.target==-1 and absf(e.distance-target.distance)<=88 and can_control(e,true))
+		targets.sort_custom(urgent)
+		for e in targets.slice(0,5 if b.form=="deepseek_fan" else 3):
+			reserve_control(e,true)
+			var distance=mini(80,(32 if b.form=="deepseek_fan" else 48)+(16 if "tidal_push" in b.upgrades else 0))
+			e.push_at=b.tick+1;e.push_distance=distance*.5 if e.elite else float(distance)
+	g.skill_in=140;m.pose(g,"skill",15);m.events.append({"kind":"s5_tide","position":[point.x,point.y]});skill_event(g,"tidal")
+
+func paper(g: Dictionary) -> void:
+	var b=m.state.battle
+	var owned=b.seals.filter(func(s):return s.owner==g.id)
+	if owned.is_empty() and g.skill_in==0 and g.seal_point.size()==2:b.seals.append({"owner":g.id,"x":g.seal_point[0],"y":g.seal_point[1],"until":b.tick+100})
+	for seal in b.seals.duplicate():
+		if seal.owner!=g.id:continue
+		if seal.until<=b.tick:b.seals.erase(seal);g.skill_in=120;continue
+		var point=Vector2(seal.x,seal.y);var trap=b.form=="claude_trap";var fold=b.form=="claude_fold"
+		var radius=80 if trap else 48 if fold else 64
+		var enemies=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=radius)
+		if enemies.is_empty():continue
+		enemies.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
+		for e in enemies.slice(0,4 if trap else 3):e.s5_slows.append({"slow":.4 if trap else .3,"until":b.tick+(60 if trap else 40)})
+		if not trap:
+			var friends=b.guardians.filter(func(f):return f.hp>0 and pad(f).distance_to(point)<=(128 if fold else 112))
+			friends.sort_custom(func(a,c):return pad(a).distance_to(point)<pad(c).distance_to(point) if pad(a).distance_to(point)!=pad(c).distance_to(point) else a.id<c.id)
+			for friend in friends.slice(0,1 if fold else 2):
+				var granted=grant_shield(friend,values(g).seal_shield,"seal");b.report.seal_shield+=granted
+		b.seals.erase(seal);g.skill_in=120;m.pose(g,"skill",15);m.events.append({"kind":"s5_seal","position":[point.x,point.y]});skill_event(g,"seal")
+
+func skill_event(g: Dictionary,skill: String) -> void:
+	var b=m.state.battle
+	if not b.report.has("skills"):b.report.skills={}
+	b.report.skills[skill]=b.report.skills.get(skill,0)+1
+	m.events.append({"kind":"s5_skill","from":g.id,"skill":skill})
+
+func expire_shield(g: Dictionary) -> void:
+	var b=m.state.battle;var pools=g.shield_pools
+	for key in pools.keys():
+		if pools[key].until<=b.tick:pools.erase(key)
+	g.shield=0
+	for pool in pools.values():g.shield+=pool.amount
+	g.shield=mini(10,g.shield)
+
+func grant_shield(g: Dictionary,amount: int,source: String) -> int:
+	var granted=Balance.shield(g,amount,m.state.battle.tick,source)
+	m.metric("shield_granted",granted,g.actor)
+	return granted
+
+func settle_heals(heals: Array) -> void:
+	var b=m.state.battle
+	for h in heals:
+		for target in b.enemies if h.snail else b.guardians:
+			if target.id!=h.to:continue
+			var amount=mini(h.amount,(target.max_hp if h.snail else m.stats(target.actor).hp)-target.hp)
+			target.hp+=amount;m.metric("snail_heal" if h.snail else "heal",amount,"" if h.snail else "healer")
+			m.events.append({"kind":"heal","from":h.from,"to":h.to,"amount":amount,"snail":h.snail})
+
+func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
+	var b=m.state.battle
+	for entity in b.guardians+b.enemies:
+		if entity.id!=attack.to:continue
+		var d=m.stats(entity.actor) if entity.has("pad") else m.definition(entity.actor,false)
+		var amount=Balance.damage(attack.amount,d.get(attack.damage_type+"_resist_pct",0),attack.get("penetration",0))
+		var before=maxi(0,entity.hp)
+		if entity.has("pad"):
+			if entity.actor=="bigmouth" and entity.brace_until>b.tick:amount=maxi(1,roundi(amount*.7))
+			var absorb=mini(entity.shield,amount);var remaining=absorb
+			var keys=entity.shield_pools.keys();keys.sort()
+			for key in keys:
+				var consumed=mini(entity.shield_pools[key].amount,remaining);entity.shield_pools[key].amount-=consumed;remaining-=consumed
+				if key=="seal":b.report.seal_absorbed=b.report.get("seal_absorbed",0)+consumed
+			entity.shield-=absorb;amount-=absorb;m.metric("shield_absorbed",absorb,entity.actor)
+			entity.hp=maxi(0,entity.hp-amount)
+			if before>entity.hp and entity.actor=="bigmouth" and b.form=="bigmouth_counter" and attack.kind=="enemy" and entity.counter_until<=b.tick:entity.counter_until=b.tick+20;b.followups.append({"kind":"counter","at_tick":b.tick+1,"source":entity.id,"target":attack.from})
+		else:
+			entity.hp=maxi(0,entity.hp-amount);m.metric("damage",before-entity.hp,attack.actor)
+			if before>0 and entity.hp==0 and attack.actor=="mushroom" and attack.kind=="normal" and attack.get("primary",false) and b.form=="mushroom_chain" and not chain_sources.has(attack.from):chain_sources[attack.from]=true;b.followups.append({"kind":"chain","at_tick":b.tick+1,"source":attack.from,"x":attack.x,"y":attack.y})
+		m.events.append({"kind":"hit","from":attack.from,"to":attack.to,"amount":amount})
+		if entity.hp>0 and amount>0 and not entity.pose in ["attack","heal","burrow","dive","emerge"]:m.pose(entity,"hurt",5)
+		return before-entity.hp
+	return 0
+
+func facilities(attacks: Array) -> void:
+	if not m.is_balance_v2():super.facilities(attacks);return
+	var b=m.state.battle
+	for f in b.facilities:
+		if f.state!="armed":continue
+		var d=m.lookup(m.data.facilities,f.facility_id);var point=m.facility_position(f.slot_id)
+		var nearby=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=d.radius)
+		nearby.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
+		if nearby.is_empty():continue
+		f.state="used";f.trigger_event=b.id+"_w%d_f%d" % [b.wave,f.slot_id]
+		for e in nearby.slice(0,d.get("max_targets",8)):
+			if f.facility_id=="root_trap":e.trap_slow=d.slow;e.trap_until=b.tick+d.duration_ticks
+			else:attacks.append(action(-2-f.slot_id,e.id,18,"pod_trap","facility"))
+		m.events.append({"kind":"facility","facility":f.facility_id,"slot":f.slot_id,"event_id":f.trigger_event,"targets":nearby.map(func(e):return e.id),"position":[point.x,point.y]})
+
+func departures() -> void:
+	if not m.is_balance_v2():super.departures();return
+	var b=m.state.battle
+	b.seals=b.seals.filter(func(s):return b.guardians.any(func(g):return g.id==s.owner and g.hp>0))
+	for g in b.guardians:
+		if g.hp<=0 and not g.retreated:g.hp=0;g.retreated=true;var point=pad(g);m.events.append({"kind":"retreat","id":g.id,"actor":g.actor,"position":[point.x,point.y]})
+	for i in range(b.enemies.size()-1,-1,-1):
+		var e=b.enemies[i];var point=pos(e)
+		if e.hp<=0:
+			b.kills+=1
+			if e.elite:b.elite_killed=true
+			if e.actor=="sprout_slime":
+				for child in range(2):b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":maxf(0,e.distance-8),"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
+				m.events.append({"kind":"split","position":[point.x,point.y]})
+			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"position":[point.x,point.y]});b.enemies.remove_at(i)
+		elif e.distance>=m.path_length(e.lane):
+			var amount=m.definition(e.actor,false).leak+(1 if e.elite else 0);var absorbed=mini(amount,b.shield);b.shield-=absorbed;var lost=amount-absorbed
+			if b.goal.kind=="dual":
+				var basket=int(e.lane)%2;lost=mini(b.goal.hp[basket],lost);b.goal.hp[basket]-=lost
+				b.report.basket_damage.append({"basket":basket,"amount":lost,"enemy":e.id,"wave":b.wave})
+				if b.goal.hp[basket]==0:b.goal.result="basket_lost";b.hp=0
+			else:
+				lost=mini(b.hp,lost);b.hp-=lost
+				if lost>0 and "last_basket" in b.upgrades and not b.last_basket_used:b.last_basket_used=true;b.followups.append({"kind":"rally","at_tick":b.tick+1})
+			b.leaks+=1;b.report.leaks.append({"actor":e.actor,"lane":e.lane,"wave":b.wave,"tick":b.tick,"amount":lost})
+			m.events.append({"kind":"leak","lane":e.lane,"amount":lost});b.enemies.remove_at(i)
+
+func can_control(e: Dictionary,push: bool = false) -> bool:
+	var b=m.state.battle
+	if not m.targetable(e) or e.target!=-1:return false
+	var history=e.control_history.filter(func(t):return t>b.tick-120)
+	return history.size()<2 and (e.push_ready if push else e.hard_ready)<=b.tick
+
+func reserve_control(e: Dictionary,push: bool) -> void:
+	var b=m.state.battle
+	e.control_history=e.control_history.filter(func(t):return t>b.tick-120);e.control_history.append(b.tick)
+	if push:e.push_ready=b.tick+60
+	else:e.hard_ready=b.tick+40
+
+func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
+	var b=m.state.battle
+	if b.phase!="battle" or not id in b.tools or b.commands_left<=0:return []
+	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and m.targetable(e))
+	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<m.stats(g.actor).hp)
+	if not point.is_finite() or point.x<0 or point.y<0 or point.x>960 or point.y>540:return []
+	if id in ["radish_decoy","grass_hedge"] and point.distance_to(m.road_nearest(point))>28:return []
+	var nearby=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=m.tool_radius(id) and (id=="bean_bomb" or can_control(e)))
+	nearby.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
+	return nearby.slice(0,8 if id=="bean_bomb" else 3)
+
+func use_tool(id: String,point: Vector2,target_id: int) -> bool:
+	var targets=tool_preview(id,point,target_id)
+	if targets.is_empty():return false
+	var b=m.state.battle;var event_id=b.id+"_tool_"+str(b.tool_events.size())
+	b.tool_events.append(event_id);b.commands_left-=1;m.events=[]
+	for target in targets:
+		if id=="radish_aid":
+			var amount=mini(14,m.stats(target.actor).hp-target.hp);target.hp+=amount;m.metric("heal",amount);m.events.append({"kind":"aid","to":target.id,"amount":amount})
+		elif id in ["whistle_focus","bean_bomb"]:
+			apply_attack(action(-99,target.id,m.whistle_damage() if id=="whistle_focus" else m.bomb_damage(),"tool","tool","physical",30 if id=="whistle_focus" else 0),{})
+			if id=="whistle_focus":b.focus_id=target.id;b.focus_until=b.tick+m.whistle_seconds()*20
+		else:
+			reserve_control(target,false)
+			var duration=30 if id=="radish_decoy" else 40
+			target.control_until=b.tick+duration/(2 if target.elite else 1)
+	b.report.tool_hits+=targets.size();b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
+	var impact=point
+	if id=="whistle_focus":impact=pos(targets[0])
+	if id=="radish_aid":impact=pad(targets[0])
+	m.events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y]})
+	return true

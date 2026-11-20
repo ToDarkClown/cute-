@@ -8,593 +8,1688 @@
   "waves": [
     {
       "wave": 1,
+      "profile": "probe",
+      "name": "逐路试探",
+      "target_threat_budget": 27.04,
+      "resolved_threat": 26.6,
+      "count": 23,
+      "total_entities_upper_bound": 23,
+      "raw_hp_including_children": 744,
+      "first_spawn_tick_by_lane": {
+        "3": 0,
+        "0": 230,
+        "1": 460,
+        "2": 690
+      },
+      "last_spawn_tick": 826,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 3,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 1,
+          "lane": 0,
+          "start_tick": 230,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 2,
+          "lane": 1,
+          "start_tick": 460,
+          "enemy_sequence": [
+            "armadillo",
+            "armadillo",
+            "armadillo",
+            "armadillo",
+            "armadillo",
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 3,
+          "lane": 2,
+          "start_tick": 690,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136
+          ],
+          "default_interval_ticks": 34
+        }
+      ],
       "spawns": [
         {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 70
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 1,
-          "at_tick": 70
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 2,
-          "at_tick": 70
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 70
+          "at_tick": 34,
+          "group_order": 0,
+          "index_in_group": 1
         },
         {
-          "enemy": "roller",
-          "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 1,
-          "at_tick": 140
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 2,
-          "at_tick": 140
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 140
+          "at_tick": 68,
+          "group_order": 0,
+          "index_in_group": 2
         },
         {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 210
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 1,
-          "at_tick": 210
-        },
-        {
-          "enemy": "roller",
-          "lane": 2,
-          "at_tick": 210
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 210
+          "at_tick": 102,
+          "group_order": 0,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 136,
+          "group_order": 0,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 170,
+          "group_order": 0,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 230,
+          "group_order": 1,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 264,
+          "group_order": 1,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 298,
+          "group_order": 1,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 332,
+          "group_order": 1,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 366,
+          "group_order": 1,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 400,
+          "group_order": 1,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 460,
+          "group_order": 2,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 494,
+          "group_order": 2,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 528,
+          "group_order": 2,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 562,
+          "group_order": 2,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 596,
+          "group_order": 2,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 630,
+          "group_order": 2,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 690,
+          "group_order": 3,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 724,
+          "group_order": 3,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 758,
+          "group_order": 3,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 792,
+          "group_order": 3,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 826,
+          "group_order": 3,
+          "index_in_group": 4
         }
       ]
     },
     {
       "wave": 2,
+      "profile": "rush",
+      "name": "侧路快攻",
+      "target_threat_budget": 30.37,
+      "resolved_threat": 29.8,
+      "count": 25,
+      "total_entities_upper_bound": 25,
+      "raw_hp_including_children": 802,
+      "first_spawn_tick_by_lane": {
+        "0": 0,
+        "1": 65,
+        "2": 130,
+        "3": 195
+      },
+      "last_spawn_tick": 280,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 0,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "armadillo",
+            "slime",
+            "slime",
+            "armadillo",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            17,
+            34,
+            51,
+            68,
+            85,
+            102
+          ],
+          "default_interval_ticks": 17
+        },
+        {
+          "id": 1,
+          "lane": 1,
+          "start_tick": 65,
+          "enemy_sequence": [
+            "roller",
+            "slime",
+            "slime",
+            "roller",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            17,
+            34,
+            51,
+            68,
+            85
+          ],
+          "default_interval_ticks": 17
+        },
+        {
+          "id": 2,
+          "lane": 2,
+          "start_tick": 130,
+          "enemy_sequence": [
+            "armadillo",
+            "slime",
+            "slime",
+            "armadillo",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            17,
+            34,
+            51,
+            68,
+            85
+          ],
+          "default_interval_ticks": 17
+        },
+        {
+          "id": 3,
+          "lane": 3,
+          "start_tick": 195,
+          "enemy_sequence": [
+            "slime",
+            "roller",
+            "slime",
+            "slime",
+            "roller",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            17,
+            34,
+            51,
+            68,
+            85
+          ],
+          "default_interval_ticks": 17
+        }
+      ],
       "spawns": [
         {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "herb_snail",
-          "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 3,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 70
+          "at_tick": 17,
+          "group_order": 0,
+          "index_in_group": 1
         },
         {
-          "enemy": "sprout_slime",
-          "lane": 1,
-          "at_tick": 70
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 34,
+          "group_order": 0,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 51,
+          "group_order": 0,
+          "index_in_group": 3
         },
         {
           "enemy": "roller",
-          "lane": 2,
-          "at_tick": 70
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 3,
-          "at_tick": 70
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "shell_slime",
           "lane": 1,
-          "at_tick": 140
+          "at_tick": 65,
+          "group_order": 1,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 68,
+          "group_order": 0,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 82,
+          "group_order": 1,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 85,
+          "group_order": 0,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 99,
+          "group_order": 1,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 102,
+          "group_order": 0,
+          "index_in_group": 6
         },
         {
           "enemy": "roller",
-          "lane": 2,
-          "at_tick": 140
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 3,
-          "at_tick": 140
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 0,
-          "at_tick": 210
-        },
-        {
-          "enemy": "burrow_mole",
           "lane": 1,
-          "at_tick": 210
+          "at_tick": 116,
+          "group_order": 1,
+          "index_in_group": 3
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "armadillo",
           "lane": 2,
-          "at_tick": 210
+          "at_tick": 130,
+          "group_order": 2,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 133,
+          "group_order": 1,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 147,
+          "group_order": 2,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 150,
+          "group_order": 1,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 164,
+          "group_order": 2,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 181,
+          "group_order": 2,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 195,
+          "group_order": 3,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 198,
+          "group_order": 2,
+          "index_in_group": 4
         },
         {
           "enemy": "roller",
           "lane": 3,
-          "at_tick": 210
+          "at_tick": 212,
+          "group_order": 3,
+          "index_in_group": 1
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 280
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 215,
+          "group_order": 2,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 229,
+          "group_order": 3,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 246,
+          "group_order": 3,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 263,
+          "group_order": 3,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 280,
+          "group_order": 3,
+          "index_in_group": 5
         }
       ]
     },
     {
       "wave": 3,
+      "profile": "recovery",
+      "name": "低压恢复",
+      "target_threat_budget": 23.24,
+      "resolved_threat": 22.6,
+      "count": 19,
+      "total_entities_upper_bound": 19,
+      "raw_hp_including_children": 624,
+      "first_spawn_tick_by_lane": {
+        "1": 0,
+        "2": 65,
+        "3": 130,
+        "0": 260
+      },
+      "last_spawn_tick": 410,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 1,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "armadillo",
+            "slime",
+            "slime",
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "default_interval_ticks": 50
+        },
+        {
+          "id": 1,
+          "lane": 2,
+          "start_tick": 65,
+          "enemy_sequence": [
+            "armadillo",
+            "slime",
+            "slime",
+            "armadillo",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "default_interval_ticks": 50
+        },
+        {
+          "id": 2,
+          "lane": 3,
+          "start_tick": 130,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "armadillo",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            50,
+            100,
+            150,
+            200
+          ],
+          "default_interval_ticks": 50
+        },
+        {
+          "id": 3,
+          "lane": 0,
+          "start_tick": 260,
+          "enemy_sequence": [
+            "slime",
+            "armadillo",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            50,
+            100,
+            150
+          ],
+          "default_interval_ticks": 50
+        }
+      ],
       "spawns": [
         {
-          "enemy": "herb_snail",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "herb_snail",
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 50,
+          "group_order": 0,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "armadillo",
           "lane": 2,
-          "at_tick": 0
+          "at_tick": 65,
+          "group_order": 1,
+          "index_in_group": 0
         },
         {
-          "enemy": "herb_snail",
-          "lane": 3,
-          "at_tick": 0
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 70
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 70
+          "at_tick": 100,
+          "group_order": 0,
+          "index_in_group": 2
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 2,
-          "at_tick": 70
+          "at_tick": 115,
+          "group_order": 1,
+          "index_in_group": 1
         },
         {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 70
+          "at_tick": 130,
+          "group_order": 2,
+          "index_in_group": 0
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "sprout_slime",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 140
+          "at_tick": 150,
+          "group_order": 0,
+          "index_in_group": 3
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 2,
-          "at_tick": 140
+          "at_tick": 165,
+          "group_order": 1,
+          "index_in_group": 2
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 140
+          "at_tick": 180,
+          "group_order": 2,
+          "index_in_group": 1
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 210
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "armadillo",
           "lane": 1,
-          "at_tick": 210
+          "at_tick": 200,
+          "group_order": 0,
+          "index_in_group": 4
         },
         {
-          "enemy": "herb_snail",
+          "enemy": "armadillo",
           "lane": 2,
-          "at_tick": 210
+          "at_tick": 215,
+          "group_order": 1,
+          "index_in_group": 3
         },
         {
-          "enemy": "roller",
+          "enemy": "armadillo",
           "lane": 3,
-          "at_tick": 210
+          "at_tick": 230,
+          "group_order": 2,
+          "index_in_group": 2
         },
         {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 280
+          "at_tick": 260,
+          "group_order": 3,
+          "index_in_group": 0
         },
         {
-          "enemy": "shell_slime",
-          "lane": 1,
-          "at_tick": 280
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 265,
+          "group_order": 1,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 280,
+          "group_order": 2,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 310,
+          "group_order": 3,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 330,
+          "group_order": 2,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 360,
+          "group_order": 3,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 410,
+          "group_order": 3,
+          "index_in_group": 3
         }
       ]
     },
     {
       "wave": 4,
+      "profile": "support",
+      "name": "重甲护送",
+      "target_threat_budget": 37.02,
+      "resolved_threat": 35.8,
+      "count": 22,
+      "total_entities_upper_bound": 22,
+      "raw_hp_including_children": 963,
+      "first_spawn_tick_by_lane": {
+        "2": 0,
+        "3": 65,
+        "0": 130,
+        "1": 230
+      },
+      "last_spawn_tick": 378,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 2,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "shell_slime",
+            "slime",
+            "shell_slime",
+            "slime",
+            "shell_slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 1,
+          "lane": 3,
+          "start_tick": 65,
+          "enemy_sequence": [
+            "slime",
+            "shell_slime",
+            "slime",
+            "shell_slime",
+            "slime",
+            "shell_slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 2,
+          "lane": 0,
+          "start_tick": 130,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 3,
+          "lane": 1,
+          "start_tick": 230,
+          "enemy_sequence": [
+            "shell_slime",
+            "herb_snail",
+            "armadillo",
+            "slime",
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0,
+            76,
+            100,
+            124,
+            148
+          ],
+          "default_interval_ticks": 34
+        }
+      ],
       "spawns": [
         {
-          "enemy": "sprout_slime",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
           "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 34,
+          "group_order": 0,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 0
-        },
-        {
-          "enemy": "roller",
-          "lane": 0,
-          "at_tick": 70
-        },
-        {
-          "enemy": "roller",
-          "lane": 1,
-          "at_tick": 70
+          "at_tick": 65,
+          "group_order": 1,
+          "index_in_group": 0
         },
         {
           "enemy": "shell_slime",
           "lane": 2,
-          "at_tick": 70
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 3,
-          "at_tick": 70
+          "at_tick": 68,
+          "group_order": 0,
+          "index_in_group": 2
         },
         {
           "enemy": "shell_slime",
-          "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 1,
-          "at_tick": 140
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 2,
-          "at_tick": 140
-        },
-        {
-          "enemy": "roller",
           "lane": 3,
-          "at_tick": 140
+          "at_tick": 99,
+          "group_order": 1,
+          "index_in_group": 1
         },
         {
-          "enemy": "roller",
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 102,
+          "group_order": 0,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 210
+          "at_tick": 130,
+          "group_order": 2,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 133,
+          "group_order": 1,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 136,
+          "group_order": 0,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 164,
+          "group_order": 2,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 167,
+          "group_order": 1,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 170,
+          "group_order": 0,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 198,
+          "group_order": 2,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 201,
+          "group_order": 1,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 230,
+          "group_order": 3,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 232,
+          "group_order": 2,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 235,
+          "group_order": 1,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 266,
+          "group_order": 2,
+          "index_in_group": 4
         },
         {
           "enemy": "herb_snail",
           "lane": 1,
-          "at_tick": 210
+          "at_tick": 306,
+          "group_order": 3,
+          "index_in_group": 1
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 2,
-          "at_tick": 210
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 3,
-          "at_tick": 210
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 0,
-          "at_tick": 280
-        },
-        {
-          "enemy": "herb_snail",
+          "enemy": "armadillo",
           "lane": 1,
-          "at_tick": 280
+          "at_tick": 330,
+          "group_order": 3,
+          "index_in_group": 2
         },
         {
-          "enemy": "roller",
-          "lane": 2,
-          "at_tick": 280
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 354,
+          "group_order": 3,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 378,
+          "group_order": 3,
+          "index_in_group": 4
         }
       ]
     },
     {
       "wave": 5,
+      "profile": "swarm",
+      "name": "密集团",
+      "target_threat_budget": 40.35,
+      "resolved_threat": 38.2,
+      "count": 31,
+      "total_entities_upper_bound": 39,
+      "raw_hp_including_children": 1142,
+      "first_spawn_tick_by_lane": {
+        "3": 0,
+        "0": 65,
+        "1": 130,
+        "2": 228
+      },
+      "last_spawn_tick": 372,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 3,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "armadillo",
+            "sprout_slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168
+          ],
+          "default_interval_ticks": 24
+        },
+        {
+          "id": 1,
+          "lane": 0,
+          "start_tick": 65,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "armadillo",
+            "sprout_slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168
+          ],
+          "default_interval_ticks": 24
+        },
+        {
+          "id": 2,
+          "lane": 1,
+          "start_tick": 130,
+          "enemy_sequence": [
+            "slime",
+            "armadillo",
+            "sprout_slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144,
+            168
+          ],
+          "default_interval_ticks": 24
+        },
+        {
+          "id": 3,
+          "lane": 2,
+          "start_tick": 228,
+          "enemy_sequence": [
+            "sprout_slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0,
+            24,
+            48,
+            72,
+            96,
+            120,
+            144
+          ],
+          "default_interval_ticks": 24
+        }
+      ],
       "spawns": [
         {
-          "enemy": "roller",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "roller",
-          "lane": 2,
-          "at_tick": 0
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "herb_snail",
-          "lane": 0,
-          "at_tick": 70
-        },
-        {
-          "enemy": "roller",
-          "lane": 1,
-          "at_tick": 70
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 2,
-          "at_tick": 70
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 70
+          "at_tick": 24,
+          "group_order": 0,
+          "index_in_group": 1
         },
         {
-          "enemy": "roller",
-          "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "roller",
-          "lane": 1,
-          "at_tick": 140
-        },
-        {
-          "enemy": "sprout_slime",
-          "lane": 2,
-          "at_tick": 140
-        },
-        {
-          "enemy": "herb_snail",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 140
+          "at_tick": 48,
+          "group_order": 0,
+          "index_in_group": 2
         },
         {
-          "enemy": "roller",
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 210
+          "at_tick": 65,
+          "group_order": 1,
+          "index_in_group": 0
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 1,
-          "at_tick": 210
-        },
-        {
-          "enemy": "shell_slime",
-          "lane": 2,
-          "at_tick": 210
-        },
-        {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 3,
-          "at_tick": 210
+          "at_tick": 72,
+          "group_order": 0,
+          "index_in_group": 3
         },
         {
-          "enemy": "sprout_slime",
+          "enemy": "slime",
           "lane": 0,
-          "at_tick": 280
+          "at_tick": 89,
+          "group_order": 1,
+          "index_in_group": 1
         },
         {
-          "enemy": "sprout_slime",
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 96,
+          "group_order": 0,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 113,
+          "group_order": 1,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 120,
+          "group_order": 0,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 280
+          "at_tick": 130,
+          "group_order": 2,
+          "index_in_group": 0
         },
         {
-          "enemy": "sprout_slime",
-          "lane": 2,
-          "at_tick": 280
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 137,
+          "group_order": 1,
+          "index_in_group": 3
         },
         {
           "enemy": "sprout_slime",
           "lane": 3,
-          "at_tick": 280
+          "at_tick": 144,
+          "group_order": 0,
+          "index_in_group": 6
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 154,
+          "group_order": 2,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 0,
+          "at_tick": 161,
+          "group_order": 1,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 168,
+          "group_order": 0,
+          "index_in_group": 7
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 178,
+          "group_order": 2,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 185,
+          "group_order": 1,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 202,
+          "group_order": 2,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 209,
+          "group_order": 1,
+          "index_in_group": 6
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 226,
+          "group_order": 2,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 228,
+          "group_order": 3,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 233,
+          "group_order": 1,
+          "index_in_group": 7
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 250,
+          "group_order": 2,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 252,
+          "group_order": 3,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 274,
+          "group_order": 2,
+          "index_in_group": 6
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 276,
+          "group_order": 3,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 298,
+          "group_order": 2,
+          "index_in_group": 7
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 300,
+          "group_order": 3,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 324,
+          "group_order": 3,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 348,
+          "group_order": 3,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 372,
+          "group_order": 3,
+          "index_in_group": 6
         }
       ]
     },
     {
       "wave": 6,
+      "profile": "finale",
+      "name": "分段总攻",
+      "target_threat_budget": 43.68,
+      "resolved_threat": 42.2,
+      "count": 26,
+      "total_entities_upper_bound": 32,
+      "raw_hp_including_children": 1118,
+      "first_spawn_tick_by_lane": {
+        "0": 0,
+        "1": 16,
+        "2": 280,
+        "3": 528
+      },
+      "last_spawn_tick": 698,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 0,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "shell_slime",
+            "herb_snail",
+            "roller",
+            "burrow_mole",
+            "sprout_slime",
+            "shell_slime",
+            "roller"
+          ],
+          "offset_ticks": [
+            0,
+            76,
+            100,
+            124,
+            148,
+            172,
+            204
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 1,
+          "lane": 1,
+          "start_tick": 16,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "armadillo",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170,
+            204
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 2,
+          "lane": 2,
+          "start_tick": 280,
+          "enemy_sequence": [
+            "shell_slime",
+            "herb_snail",
+            "sprout_slime",
+            "roller",
+            "burrow_mole",
+            "sprout_slime"
+          ],
+          "offset_ticks": [
+            0,
+            76,
+            100,
+            124,
+            148,
+            172
+          ],
+          "default_interval_ticks": 34
+        },
+        {
+          "id": 3,
+          "lane": 3,
+          "start_tick": 528,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "armadillo",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            34,
+            68,
+            102,
+            136,
+            170
+          ],
+          "default_interval_ticks": 34
+        }
+      ],
       "spawns": [
         {
           "enemy": "shell_slime",
           "lane": 0,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "shell_slime",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
+          "at_tick": 16,
+          "group_order": 1,
+          "index_in_group": 0
         },
         {
-          "enemy": "burrow_mole",
-          "lane": 2,
-          "at_tick": 0
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 50,
+          "group_order": 1,
+          "index_in_group": 1
         },
         {
-          "enemy": "shell_slime",
-          "lane": 3,
-          "at_tick": 0
+          "enemy": "herb_snail",
+          "lane": 0,
+          "at_tick": 76,
+          "group_order": 0,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 84,
+          "group_order": 1,
+          "index_in_group": 2
         },
         {
           "enemy": "roller",
           "lane": 0,
-          "at_tick": 70
+          "at_tick": 100,
+          "group_order": 0,
+          "index_in_group": 2
         },
         {
-          "enemy": "burrow_mole",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 70
+          "at_tick": 118,
+          "group_order": 1,
+          "index_in_group": 3
         },
         {
           "enemy": "burrow_mole",
-          "lane": 2,
-          "at_tick": 70
-        },
-        {
-          "enemy": "burrow_mole",
-          "lane": 3,
-          "at_tick": 70
-        },
-        {
-          "enemy": "roller",
           "lane": 0,
-          "at_tick": 140
-        },
-        {
-          "enemy": "roller",
-          "lane": 1,
-          "at_tick": 140
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 2,
-          "at_tick": 140
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 3,
-          "at_tick": 140
+          "at_tick": 124,
+          "group_order": 0,
+          "index_in_group": 3
         },
         {
           "enemy": "sprout_slime",
           "lane": 0,
-          "at_tick": 210
+          "at_tick": 148,
+          "group_order": 0,
+          "index_in_group": 4
         },
         {
-          "enemy": "roller",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 210
+          "at_tick": 152,
+          "group_order": 1,
+          "index_in_group": 4
         },
         {
-          "enemy": "roller",
-          "lane": 2,
-          "at_tick": 210
-        },
-        {
-          "enemy": "herb_snail",
-          "lane": 3,
-          "at_tick": 210
-        },
-        {
-          "enemy": "burrow_mole",
+          "enemy": "shell_slime",
           "lane": 0,
-          "at_tick": 280
+          "at_tick": 172,
+          "group_order": 0,
+          "index_in_group": 5
         },
         {
-          "enemy": "herb_snail",
+          "enemy": "slime",
           "lane": 1,
-          "at_tick": 280
+          "at_tick": 186,
+          "group_order": 1,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 204,
+          "group_order": 0,
+          "index_in_group": 6
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 220,
+          "group_order": 1,
+          "index_in_group": 6
         },
         {
           "enemy": "shell_slime",
           "lane": 2,
-          "at_tick": 280
+          "at_tick": 280,
+          "group_order": 2,
+          "index_in_group": 0
         },
         {
-          "enemy": "shell_slime",
-          "lane": 3,
-          "at_tick": 280
+          "enemy": "herb_snail",
+          "lane": 2,
+          "at_tick": 356,
+          "group_order": 2,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 380,
+          "group_order": 2,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 404,
+          "group_order": 2,
+          "index_in_group": 3
         },
         {
           "enemy": "burrow_mole",
-          "lane": 0,
-          "at_tick": 350
+          "lane": 2,
+          "at_tick": 428,
+          "group_order": 2,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 2,
+          "at_tick": 452,
+          "group_order": 2,
+          "index_in_group": 5
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 528,
+          "group_order": 3,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 562,
+          "group_order": 3,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 596,
+          "group_order": 3,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 630,
+          "group_order": 3,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 664,
+          "group_order": 3,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 698,
+          "group_order": 3,
+          "index_in_group": 5
         }
       ]
     }
   ],
   "unlock_after": "G087",
   "first_clear_unlocks": [],
-  "hp_multiplier": 1.44,
+  "hp_multiplier": 1.214,
   "team_cap": 8,
   "elite_offer": true,
   "seedling_objective": true,
@@ -603,7 +1698,7 @@
   ],
   "goal": "survive",
   "teach": [],
-  "note": "4个入口同时来敌；交叉火线，自主分配守位。",
+  "note": "两股来路的防区相距较远，先看哪一侧更缺火力。",
   "enabled_terrain": [
     "highground",
     "wetland",
@@ -614,7 +1709,7 @@
   "chapter_name": "交叉火线",
   "recipe": {
     "id": "G088_map",
-    "name": "第88关道路",
+    "name": "错位火力",
     "campaign": true,
     "variants": [
       {
@@ -626,48 +1721,24 @@
               0
             ],
             [
-              4,
+              10,
               0
             ],
             [
-              4,
-              4
-            ],
-            [
-              5,
-              4
-            ],
-            [
-              5,
+              10,
               3
-            ],
-            [
-              6,
-              3
-            ],
-            [
-              6,
-              7
-            ],
-            [
-              8,
-              7
-            ],
-            [
-              8,
-              1
-            ],
-            [
-              13,
-              1
             ],
             [
               13,
               3
+            ],
+            [
+              13,
+              4
             ],
             [
               14,
-              3
+              4
             ]
           ],
           [
@@ -676,98 +1747,66 @@
               2
             ],
             [
-              4,
+              7,
               2
             ],
             [
-              4,
-              4
-            ],
-            [
-              5,
-              4
-            ],
-            [
-              5,
+              7,
               0
             ],
             [
-              6,
+              10,
               0
             ],
             [
-              6,
+              10,
               3
-            ],
-            [
-              8,
-              3
-            ],
-            [
-              8,
-              7
-            ],
-            [
-              13,
-              7
             ],
             [
               13,
               3
+            ],
+            [
+              13,
+              4
             ],
             [
               14,
-              3
+              4
             ]
           ],
           [
             [
               0,
-              5
+              4
             ],
             [
-              4,
-              5
+              7,
+              4
             ],
             [
-              4,
+              7,
               7
             ],
             [
-              5,
+              10,
               7
             ],
             [
-              5,
-              1
-            ],
-            [
-              6,
-              1
-            ],
-            [
-              6,
-              5
-            ],
-            [
-              8,
-              5
-            ],
-            [
-              8,
-              2
-            ],
-            [
-              13,
-              2
+              10,
+              3
             ],
             [
               13,
               3
+            ],
+            [
+              13,
+              4
             ],
             [
               14,
-              3
+              4
             ]
           ],
           [
@@ -776,48 +1815,24 @@
               7
             ],
             [
-              4,
+              10,
               7
             ],
             [
-              4,
-              2
-            ],
-            [
-              5,
-              2
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              6,
-              5
-            ],
-            [
-              6,
-              6
-            ],
-            [
-              8,
-              6
-            ],
-            [
-              8,
-              2
-            ],
-            [
-              13,
-              2
+              10,
+              3
             ],
             [
               13,
               3
+            ],
+            [
+              13,
+              4
             ],
             [
               14,
-              3
+              4
             ]
           ]
         ]
@@ -825,62 +1840,82 @@
     ],
     "pad_cells": [
       [
-        1,
+        2,
         1
       ],
       [
-        1,
+        5,
         3
       ],
       [
         1,
-        4
+        5
       ],
       [
-        1,
+        4,
         6
       ],
       [
         9,
-        0
-      ],
-      [
-        3,
-        4
-      ],
-      [
-        3,
-        6
+        2
       ],
       [
         12,
+        4
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        8,
         5
       ],
       [
         11,
-        3
+        1
+      ],
+      [
+        4,
+        1
       ],
       [
         7,
-        2
-      ],
-      [
-        9,
-        4
-      ],
-      [
-        2,
-        1
+        3
       ]
     ],
     "highground_pad": 4,
     "wetland_cells": [
       [
+        10,
+        3
+      ]
+    ],
+    "facility_cells": [
+      [
         6,
-        5
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        5,
+        7
       ]
     ],
     "fertile_plot": 1
   },
-  "legacy_milestone": ""
+  "legacy_milestone": "",
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2"
 }

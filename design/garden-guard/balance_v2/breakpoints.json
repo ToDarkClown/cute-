@@ -1,0 +1,386 @@
+[
+  {
+    "guardian": "bigmouth",
+    "enemy": "slime",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 3,
+    "time_from_first_hit_seconds": 2.2,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 4.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 3,
+    "attacks_to_defeat_parent": 19,
+    "time_from_first_hit_seconds": 19.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "roller",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 3.3,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 6,
+    "time_from_first_hit_seconds": 5.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 4.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 4.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "bigmouth",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 2,
+    "time_from_first_hit_seconds": 1.1,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "slime",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 3,
+    "time_from_first_hit_seconds": 1.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 2.7,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 3,
+    "attacks_to_defeat_parent": 16,
+    "time_from_first_hit_seconds": 13.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "roller",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 2.7,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 3.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 3.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 7,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 3.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "longneck",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 8,
+    "attacks_to_defeat_parent": 2,
+    "time_from_first_hit_seconds": 0.9,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "slime",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 12,
+    "time_from_first_hit_seconds": 16.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 16,
+    "time_from_first_hit_seconds": 22.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 28,
+    "time_from_first_hit_seconds": 40.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "roller",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 14,
+    "time_from_first_hit_seconds": 19.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 18,
+    "time_from_first_hit_seconds": 25.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 20,
+    "time_from_first_hit_seconds": 28.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 17,
+    "time_from_first_hit_seconds": 24.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "fog",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 2,
+    "attacks_to_defeat_parent": 6,
+    "time_from_first_hit_seconds": 7.5,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "slime",
+    "damage_per_normal_hit": 10,
+    "attacks_to_defeat_parent": 3,
+    "time_from_first_hit_seconds": 4.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 9,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 4,
+    "attacks_to_defeat_parent": 14,
+    "time_from_first_hit_seconds": 26.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "roller",
+    "damage_per_normal_hit": 10,
+    "attacks_to_defeat_parent": 3,
+    "time_from_first_hit_seconds": 4.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 9,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 10,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 9,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "mushroom",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 10,
+    "attacks_to_defeat_parent": 2,
+    "time_from_first_hit_seconds": 2.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "slime",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 4,
+    "time_from_first_hit_seconds": 3.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 6,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 10,
+    "time_from_first_hit_seconds": 10.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "roller",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 4.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 6,
+    "time_from_first_hit_seconds": 6.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 8,
+    "time_from_first_hit_seconds": 8.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 7,
+    "time_from_first_hit_seconds": 7.2,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "deepseek",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 6,
+    "attacks_to_defeat_parent": 2,
+    "time_from_first_hit_seconds": 1.2,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "slime",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 5,
+    "time_from_first_hit_seconds": 5.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "armadillo",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 7,
+    "time_from_first_hit_seconds": 8.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "shell_slime",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 12,
+    "time_from_first_hit_seconds": 15.4,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "roller",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 6,
+    "time_from_first_hit_seconds": 7.0,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "sprout_slime",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 8,
+    "time_from_first_hit_seconds": 9.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "herb_snail",
+    "damage_per_normal_hit": 4,
+    "attacks_to_defeat_parent": 10,
+    "time_from_first_hit_seconds": 12.6,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "burrow_mole",
+    "damage_per_normal_hit": 4,
+    "attacks_to_defeat_parent": 9,
+    "time_from_first_hit_seconds": 11.2,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  },
+  {
+    "guardian": "claude",
+    "enemy": "slimelet",
+    "damage_per_normal_hit": 5,
+    "attacks_to_defeat_parent": 3,
+    "time_from_first_hit_seconds": 2.8,
+    "assumptions": "1倍HP、无改良无增益、首次攻击计数为1、目标持续可选且在射程；不算技能/治疗/子体/走位；蘑菇只计主目标。"
+  }
+]

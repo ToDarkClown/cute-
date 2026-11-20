@@ -1,0 +1,66 @@
+extends RefCounted
+## Presentation only: immediate HP, a short damage trail, no gameplay callbacks.
+var hp := -1
+var maximum := 10
+var trail := 0.0
+var hold := 0.0
+var hit_time := 0.0
+var frame := StyleBoxFlat.new()
+var track := StyleBoxFlat.new()
+var fill := StyleBoxFlat.new()
+var chip := StyleBoxFlat.new()
+var shine := StyleBoxFlat.new()
+
+func _init() -> void:
+	frame.bg_color=Color("fff3db")
+	frame.border_color=Color("795b46")
+	frame.set_border_width_all(2)
+	frame.set_corner_radius_all(10)
+	frame.shadow_color=Color("584639",.18)
+	frame.shadow_size=3
+	frame.shadow_offset=Vector2(0,2)
+	track.bg_color=Color("d7c7a6")
+	track.set_corner_radius_all(3)
+	fill.set_corner_radius_all(2)
+	chip.bg_color=Color("dfb471")
+	chip.set_corner_radius_all(2)
+	shine.bg_color=Color("fff8dd",.24)
+	shine.set_corner_radius_all(2)
+
+func set_value(value: int, cap: int, reduced: bool = false) -> void:
+	value=clampi(value,0,cap)
+	if hp<0 or cap!=maximum or value>hp or reduced:
+		trail=value;hold=0.0;hit_time=0.0
+	elif value<hp:
+		hold=.32;hit_time=.45
+	hp=value;maximum=cap
+
+func advance(dt: float, reduced: bool) -> void:
+	if reduced:trail=hp;hold=0.0;hit_time=0.0;return
+	hit_time=maxf(0.0,hit_time-dt)
+	var drain_time := maxf(0.0,dt-hold)
+	hold=maxf(0.0,hold-dt)
+	if drain_time>0.0:trail=move_toward(trail,float(hp),maximum*drain_time/.55)
+
+func draw_bar(canvas: CanvasItem, center: Vector2, font: Font, icon: Texture2D, title: String, large: bool = false) -> void:
+	var critical := hp*10<=maximum*3
+	frame.border_color=Color("ac6750") if critical else Color("795b46")
+	canvas.draw_style_box(frame,Rect2(center+Vector2(-72,-20),Vector2(144,44)))
+	if icon:canvas.draw_texture_rect(icon,Rect2(center+Vector2(-62,-14),Vector2(18,18)),false)
+	var font_size := 17 if large else 15
+	var baseline := center+Vector2(-39,0)
+	var status := "失守" if hp==0 else "告急" if critical else title
+	canvas.draw_string(font,baseline,status,HORIZONTAL_ALIGNMENT_LEFT,49,font_size,Color("98523d") if critical else Color("69533c"))
+	canvas.draw_string(font,center+Vector2(9,0),"%d/%d" % [hp,maximum],HORIZONTAL_ALIGNMENT_RIGHT,52,font_size,Color("49372d"))
+	var bar := Rect2(center+Vector2(-62,8),Vector2(124,9))
+	canvas.draw_style_box(track,bar.grow(2))
+	var color := Color("91aa6b") if hp*2>maximum else Color("c5a160") if not critical else Color("cc8a70")
+	fill.bg_color=color.lightened(hit_time*.3)
+	var cell_width := (bar.size.x-2*(maximum-1))/maximum
+	for i in range(maximum):
+		var cell := Rect2(bar.position+Vector2(i*(cell_width+2),0),Vector2(cell_width,bar.size.y))
+		var remaining := clampf(trail-i,0.0,1.0)
+		if remaining>0.0:canvas.draw_style_box(chip,Rect2(cell.position,Vector2(cell_width*remaining,cell.size.y)))
+		if i<hp:
+			canvas.draw_style_box(fill,cell)
+			canvas.draw_style_box(shine,Rect2(cell.position,Vector2(cell_width,3)))

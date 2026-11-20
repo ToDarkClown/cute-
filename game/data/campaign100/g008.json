@@ -8,131 +8,310 @@
   "waves": [
     {
       "wave": 1,
+      "profile": "probe",
+      "name": "逐路试探",
+      "target_threat_budget": 3.12,
+      "resolved_threat": 2.0,
+      "count": 2,
+      "total_entities_upper_bound": 2,
+      "raw_hp_including_children": 50,
+      "first_spawn_tick_by_lane": {
+        "1": 0,
+        "0": 100
+      },
+      "last_spawn_tick": 100,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 1,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime"
+          ],
+          "offset_ticks": [
+            0
+          ],
+          "default_interval_ticks": 64
+        },
+        {
+          "id": 1,
+          "lane": 0,
+          "start_tick": 100,
+          "enemy_sequence": [
+            "slime"
+          ],
+          "offset_ticks": [
+            0
+          ],
+          "default_interval_ticks": 64
+        }
+      ],
       "spawns": [
         {
           "enemy": "slime",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 110
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 110
+          "at_tick": 100,
+          "group_order": 1,
+          "index_in_group": 0
         }
       ]
     },
     {
       "wave": 2,
+      "profile": "rush",
+      "name": "侧路快攻",
+      "target_threat_budget": 5.2,
+      "resolved_threat": 4.6,
+      "count": 4,
+      "total_entities_upper_bound": 4,
+      "raw_hp_including_children": 108,
+      "first_spawn_tick_by_lane": {
+        "0": 0,
+        "1": 100
+      },
+      "last_spawn_tick": 124,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 0,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0,
+            24
+          ],
+          "default_interval_ticks": 24
+        },
+        {
+          "id": 1,
+          "lane": 1,
+          "start_tick": 100,
+          "enemy_sequence": [
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            24
+          ],
+          "default_interval_ticks": 24
+        }
+      ],
       "spawns": [
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 24,
+          "group_order": 0,
+          "index_in_group": 1
         },
         {
           "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 110
+          "at_tick": 100,
+          "group_order": 1,
+          "index_in_group": 0
         },
         {
           "enemy": "slime",
           "lane": 1,
-          "at_tick": 110
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 220
+          "at_tick": 124,
+          "group_order": 1,
+          "index_in_group": 1
         }
       ]
     },
     {
       "wave": 3,
+      "profile": "recovery",
+      "name": "低压恢复",
+      "target_threat_budget": 3.59,
+      "resolved_threat": 2.6,
+      "count": 2,
+      "total_entities_upper_bound": 2,
+      "raw_hp_including_children": 58,
+      "first_spawn_tick_by_lane": {
+        "1": 0,
+        "0": 100
+      },
+      "last_spawn_tick": 100,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 1,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime"
+          ],
+          "offset_ticks": [
+            0
+          ],
+          "default_interval_ticks": 80
+        },
+        {
+          "id": 1,
+          "lane": 0,
+          "start_tick": 100,
+          "enemy_sequence": [
+            "armadillo"
+          ],
+          "offset_ticks": [
+            0
+          ],
+          "default_interval_ticks": 80
+        }
+      ],
       "spawns": [
         {
           "enemy": "slime",
-          "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
           "lane": 1,
-          "at_tick": 0
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
-          "enemy": "slime",
+          "enemy": "armadillo",
           "lane": 0,
-          "at_tick": 110
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 110
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 220
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 220
+          "at_tick": 100,
+          "group_order": 1,
+          "index_in_group": 0
         }
       ]
     },
     {
       "wave": 4,
+      "profile": "finale",
+      "name": "分段总攻",
+      "target_threat_budget": 9.36,
+      "resolved_threat": 9.0,
+      "count": 9,
+      "total_entities_upper_bound": 9,
+      "raw_hp_including_children": 225,
+      "first_spawn_tick_by_lane": {
+        "0": 0,
+        "1": 316
+      },
+      "last_spawn_tick": 508,
+      "groups": [
+        {
+          "id": 0,
+          "lane": 0,
+          "start_tick": 0,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            64,
+            128,
+            192,
+            256
+          ],
+          "default_interval_ticks": 64
+        },
+        {
+          "id": 1,
+          "lane": 1,
+          "start_tick": 316,
+          "enemy_sequence": [
+            "slime",
+            "slime",
+            "slime",
+            "slime"
+          ],
+          "offset_ticks": [
+            0,
+            64,
+            128,
+            192
+          ],
+          "default_interval_ticks": 64
+        }
+      ],
       "spawns": [
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 0
-        },
-        {
-          "enemy": "slime",
-          "lane": 0,
-          "at_tick": 110
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 110
+          "at_tick": 0,
+          "group_order": 0,
+          "index_in_group": 0
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 220
-        },
-        {
-          "enemy": "slime",
-          "lane": 1,
-          "at_tick": 220
+          "at_tick": 64,
+          "group_order": 0,
+          "index_in_group": 1
         },
         {
           "enemy": "slime",
           "lane": 0,
-          "at_tick": 330
+          "at_tick": 128,
+          "group_order": 0,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 192,
+          "group_order": 0,
+          "index_in_group": 3
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 256,
+          "group_order": 0,
+          "index_in_group": 4
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 316,
+          "group_order": 1,
+          "index_in_group": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 380,
+          "group_order": 1,
+          "index_in_group": 1
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 444,
+          "group_order": 1,
+          "index_in_group": 2
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 508,
+          "group_order": 1,
+          "index_in_group": 3
         }
       ]
     }
@@ -141,7 +320,7 @@
   "first_clear_unlocks": [
     "camp_decor_07"
   ],
-  "hp_multiplier": 1.0,
+  "hp_multiplier": 1.014,
   "team_cap": 4,
   "elite_offer": true,
   "seedling_objective": false,
@@ -150,14 +329,14 @@
   ],
   "goal": "survive",
   "teach": [],
-  "note": "2个入口同时来敌；小院起步，自主分配守位。",
+  "note": "先在两条入口路段各放一个守卫，合流后留一个守位补漏。",
   "enabled_terrain": [],
   "allow_gate_switch": false,
   "chapter": 1,
   "chapter_name": "小院起步",
   "recipe": {
     "id": "G008_map",
-    "name": "第8关道路",
+    "name": "双路入田",
     "campaign": true,
     "variants": [
       {
@@ -166,22 +345,22 @@
           [
             [
               0,
-              1
+              0
             ],
             [
-              4,
-              1
+              6,
+              0
             ],
             [
-              4,
+              6,
               2
             ],
             [
-              11,
+              8,
               2
             ],
             [
-              11,
+              8,
               3
             ],
             [
@@ -189,8 +368,12 @@
               3
             ],
             [
+              13,
+              4
+            ],
+            [
               14,
-              3
+              4
             ]
           ],
           [
@@ -199,32 +382,32 @@
               6
             ],
             [
-              4,
+              7,
               6
             ],
             [
-              4,
+              7,
               5
             ],
             [
-              11,
+              8,
               5
             ],
             [
-              11,
-              4
-            ],
-            [
-              13,
-              4
+              8,
+              3
             ],
             [
               13,
               3
+            ],
+            [
+              13,
+              4
             ],
             [
               14,
-              3
+              4
             ]
           ]
         ]
@@ -232,51 +415,51 @@
     ],
     "pad_cells": [
       [
-        1,
-        0
+        2,
+        1
       ],
       [
-        1,
-        5
-      ],
-      [
-        10,
-        3
+        5,
+        7
       ],
       [
         8,
-        3
+        1
+      ],
+      [
+        12,
+        4
       ],
       [
         6,
         3
       ],
       [
-        11,
-        6
-      ],
-      [
-        4,
-        3
+        2,
+        5
       ],
       [
         5,
-        4
+        1
       ],
       [
-        8,
-        4
+        11,
+        2
       ],
       [
         4,
-        4
+        5
+      ],
+      [
+        8,
+        6
       ],
       [
         9,
-        3
+        4
       ],
       [
-        12,
+        6,
         5
       ]
     ],
@@ -284,10 +467,22 @@
     "wetland_cells": [
       [
         8,
+        3
+      ]
+    ],
+    "facility_cells": [
+      [
+        6,
+        2
+      ],
+      [
+        8,
         5
       ]
     ],
     "fertile_plot": 2
   },
-  "legacy_milestone": "L08"
+  "legacy_milestone": "L08",
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2"
 }
