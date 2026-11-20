@@ -1,0 +1,21 @@
+{
+  "tool": "built-in imagegen",
+  "reference": "garden_idle_candidate.png",
+  "clips": {
+    "idle": "exec-b2632294-1788-4168-b6ed-3412a317bef8.png",
+    "walk": "exec-586f4e89-9969-42bc-9706-d223c26eebe2.png",
+    "eat": "exec-2e2494a5-26cd-481b-8ea1-cefe7624f815.png",
+    "pet_start": "exec-9035776f-5c73-4305-b759-3b6252825f7b.png",
+    "pet_loop": "exec-d54fb28f-699f-422f-a5f1-29a2670de4bd.png",
+    "pet_end": "exec-7c26fe71-2635-4224-9f0b-ca4b691fc0a5.png",
+    "play": "exec-edf5976c-3211-4ec5-8c76-96b1b7a88718.png",
+    "held": "exec-c14ed9de-0942-4de9-b3e9-874ba7417beb.png",
+    "land": "exec-361ba1f0-cc05-4f34-ba45-63f81fb039f7.png",
+    "drowsy": "exec-392f74f9-7c1b-480b-8fc2-3fca78aed6b3.png",
+    "sleep_start": "exec-b2e689e2-cbc9-4384-8031-b6f2b2be35f6.png",
+    "sleep_loop": "exec-ed4b30e5-84f2-4fbd-a5a9-24abbb091aa7.png",
+    "wake": "exec-4f9c88a1-1cd9-42da-b2d2-9089396d1bce.png",
+    "celebrate": "exec-a8dd42e6-1d08-4543-9308-40e75cbcabba.png"
+  },
+  "status": "candidates_not_runtime"
+}

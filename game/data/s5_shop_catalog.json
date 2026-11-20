@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "straw_hat",
+      "name": "迷你草帽",
+      "kind": "hat",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "bigmouth",
+        "claude"
+      ]
+    },
+    {
+      "id": "night_cap",
+      "name": "小睡帽",
+      "kind": "hat",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "bigmouth"
+      ]
+    },
+    {
+      "id": "leaf_cap",
+      "name": "叶片小帽",
+      "kind": "hat",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "slime"
+      ]
+    },
+    {
+      "id": "sprout_clip",
+      "name": "叶芽发夹",
+      "kind": "hair",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "bigmouth",
+        "claude"
+      ]
+    },
+    {
+      "id": "paper_bow",
+      "name": "纸叶蝴蝶结",
+      "kind": "hair",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "flower_clip",
+      "name": "小花发饰",
+      "kind": "hair",
+      "slot": "head",
+      "price": 18,
+      "targets": [
+        "bigmouth",
+        "claude"
+      ]
+    },
+    {
+      "id": "fireflies",
+      "name": "萤光点点",
+      "kind": "aura",
+      "slot": "aura",
+      "price": 24,
+      "targets": [
+        "bigmouth",
+        "claude",
+        "slime",
+        "armadillo"
+      ]
+    },
+    {
+      "id": "falling_leaves",
+      "name": "飘叶小风景",
+      "kind": "aura",
+      "slot": "aura",
+      "price": 24,
+      "targets": [
+        "bigmouth",
+        "claude",
+        "slime",
+        "armadillo"
+      ]
+    },
+    {
+      "id": "bubbles",
+      "name": "轻泡泡",
+      "kind": "aura",
+      "slot": "aura",
+      "price": 24,
+      "targets": [
+        "bigmouth",
+        "claude",
+        "slime",
+        "armadillo"
+      ]
+    },
+    {
+      "id": "paper_ring",
+      "name": "纸叶环",
+      "kind": "aura",
+      "slot": "aura",
+      "price": 24,
+      "targets": [
+        "bigmouth",
+        "claude",
+        "slime",
+        "armadillo"
+      ]
+    },
+    {
+      "id": "bigmouth_palette",
+      "name": "暖杏配色",
+      "kind": "color",
+      "slot": "color",
+      "price": 12,
+      "targets": [
+        "bigmouth"
+      ]
+    },
+    {
+      "id": "claude_palette",
+      "name": "嫩叶衣色",
+      "kind": "color",
+      "slot": "color",
+      "price": 12,
+      "targets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "slime_palette",
+      "name": "青芽配色",
+      "kind": "color",
+      "slot": "color",
+      "price": 12,
+      "targets": [
+        "slime"
+      ]
+    },
+    {
+      "id": "armadillo_palette",
+      "name": "苔绿甲色",
+      "kind": "color",
+      "slot": "color",
+      "price": 12,
+      "targets": [
+        "armadillo"
+      ]
+    },
+    {
+      "id": "bigmouth_garden",
+      "name": "萝卜巡田装",
+      "kind": "skin",
+      "slot": "skin",
+      "price": 60,
+      "targets": [
+        "bigmouth"
+      ]
+    },
+    {
+      "id": "claude_garden",
+      "name": "纸叶园艺服",
+      "kind": "skin",
+      "slot": "skin",
+      "price": 60,
+      "targets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "slime_garden",
+      "name": "叶托软糖",
+      "kind": "skin",
+      "slot": "skin",
+      "price": 60,
+      "targets": [
+        "slime"
+      ]
+    },
+    {
+      "id": "armadillo_garden",
+      "name": "田间邮差",
+      "kind": "skin",
+      "slot": "skin",
+      "price": 60,
+      "targets": [
+        "armadillo"
+      ]
+    }
+  ]
+}

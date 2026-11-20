@@ -1,0 +1,126 @@
+extends RefCounted
+## Cosmetic transactions are synchronous model operations. The app persists the
+## resulting complete snapshot before acknowledging a purchase to the player.
+const SLOTS = ["skin", "head", "color", "aura"]
+const TARGETS = ["bigmouth", "claude", "slime", "armadillo"]
+const GUARDIANS = ["bigmouth", "claude"]
+const EXPANSION_PATH = "res://data/s5_shop_expansion.json"
+const DISGUISES_PATH = "res://data/s5_shop_disguises.json"
+const SCENES_PATH = "res://data/s5_shop_scenes.json"
+var items: Array = []
+var by_id: Dictionary = {}
+var targets: Array
+var guardians: Array
+var replaced_fieldwear: Dictionary = {}
+var scene_targets: Dictionary
+
+static func expansion() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(EXPANSION_PATH))
+
+static func disguises() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(DISGUISES_PATH))
+
+static func scenes() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(SCENES_PATH))
+
+func _init() -> void:
+	var catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shop_catalog.json"))
+	items = catalog.items
+	targets = TARGETS.duplicate()
+	guardians = GUARDIANS.duplicate()
+	var second_collection = expansion()
+	items.append_array(second_collection.items)
+	items.append_array(disguises().items)
+	var scene_catalog = scenes()
+	scene_targets = scene_catalog.targets
+	items.append_array(scene_catalog.items)
+	for id in second_collection.visuals:
+		if second_collection.visuals[id].get("replaces_fieldwear", false):
+			replaced_fieldwear[id] = true
+	for id in second_collection.targets:
+		targets.append(id)
+		if second_collection.targets[id].guardian: guardians.append(id)
+	for item in items:
+		by_id[item.id] = item
+
+static func install(profile: Dictionary) -> void:
+	if not profile.has("cosmetics"):
+		profile.cosmetics = {"version": 1, "owned": [], "equipped": {}}
+
+func validate(profile: Dictionary) -> String:
+	if not profile.has("cosmetics"):
+		return ""
+	var data = profile.cosmetics
+	if not data is Dictionary or data.get("version") != 1:
+		return "外观存档版本不支持"
+	if not data.get("owned") is Array or not data.get("equipped") is Dictionary:
+		return "外观存档结构无效"
+	var seen = {}
+	for id in data.owned:
+		if not id is String or not by_id.has(id) or seen.has(id):
+			return "外观所有权无效"
+		seen[id] = true
+	for target in data.equipped:
+		if not target is String: return "外观目标无效"
+		var problem = validate_loadout(profile, target, data.equipped[target], true)
+		if not problem.is_empty():
+			return problem
+	return ""
+
+func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allow_legacy_slot: bool = false) -> String:
+	if (not target in targets and not scene_targets.has(target)) or not outfit is Dictionary:
+		return "外观目标或搭配无效"
+	for slot in outfit:
+		var id = outfit[slot]
+		if not slot in SLOTS or not id is String or not by_id.has(id):
+			return "外观槽位或商品无效"
+		var item = by_id[id]
+		var legacy_slot = allow_legacy_slot and slot == "skin" and replaced_fieldwear.has(id)
+		if (item.slot != slot and not legacy_slot) or not target in item.targets:
+			return "外观与角色不兼容"
+		if not id in profile.get("cosmetics", {}).get("owned", []):
+			return "搭配中有尚未购买的商品"
+	return ""
+
+func purchase(profile: Dictionary, id: String) -> String:
+	if not by_id.has(id):
+		return "商品不存在"
+	var problem = validate(profile)
+	if not problem.is_empty():
+		return problem
+	var item = by_id[id]
+	if item.targets.all(func(target): return target in guardians and not target in profile.get("unlocked", [])):
+		return "请先解锁适用的守卫"
+	var owned = profile.get("cosmetics", {}).get("owned", [])
+	if id in owned:
+		return "商品已拥有"
+	if profile.get("coins", 0) < item.price:
+		return "金币不足，还差 %d" % (item.price - profile.get("coins", 0))
+	install(profile)
+	profile.coins -= item.price
+	profile.cosmetics.owned.append(id)
+	return ""
+
+func apply_outfit(profile: Dictionary, target: String, outfit: Dictionary) -> String:
+	var problem = validate(profile)
+	if not problem.is_empty():
+		return problem
+	problem = validate_loadout(profile, target, outfit)
+	if not problem.is_empty():
+		return problem
+	install(profile)
+	profile.cosmetics.equipped[target] = outfit.duplicate(true)
+	return ""
+
+func outfit(profile: Dictionary, target: String) -> Dictionary:
+	var result: Dictionary = profile.get("cosmetics", {}).get("equipped", {}).get(target, {}).duplicate(true)
+	var old_item = result.get("skin", "")
+	if replaced_fieldwear.has(old_item):
+		if not result.has("head"):
+			result.head = old_item
+		result.erase("skin")
+	return result
+
+func migrate_fieldwear(profile: Dictionary) -> void:
+	for target in profile.cosmetics.equipped:
+		profile.cosmetics.equipped[target] = outfit(profile, target)

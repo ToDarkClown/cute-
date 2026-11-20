@@ -1,0 +1,4753 @@
+[
+  {
+    "actor": "bigmouth",
+    "context": "battle",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/bigmouth/battle/garden_idle_candidate.png",
+    "source_sha256": "212f852b725e6f1f861bfe6fe4becd6ec42e4127e7e1649e5e3c5f5e1f13d1b4",
+    "target": "research/garden-guard/shop/normalized/bigmouth/battle/idle.png",
+    "sha256": "7d6d3f9c1eb2affd63089e0fd57533be00ddf1c7b23a34cf4abb837238401b5c",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          210,
+          225,
+          799,
+          658
+        ],
+        "base_footprint": [
+          14,
+          50,
+          112,
+          125
+        ],
+        "position": [
+          14,
+          53
+        ],
+        "size": [
+          98,
+          72
+        ]
+      },
+      {
+        "master_bounds": [
+          60,
+          238,
+          630,
+          658
+        ],
+        "base_footprint": [
+          15,
+          52,
+          114,
+          125
+        ],
+        "position": [
+          15,
+          52
+        ],
+        "size": [
+          99,
+          73
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "battle",
+    "clip": "move",
+    "source": "research/garden-guard/shop/bigmouth/battle/garden_move_candidate.png",
+    "source_sha256": "3e8dfad24011f271096019b4c6f7d760de47eb47efcf34dfa39927d297274171",
+    "target": "research/garden-guard/shop/normalized/bigmouth/battle/move.png",
+    "sha256": "5e39817aa34de744ca9df0bac0a618067ab0d54ee144f73f82c692d14c67d73c",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          150,
+          229,
+          754,
+          721
+        ],
+        "base_footprint": [
+          17,
+          50,
+          114,
+          125
+        ],
+        "position": [
+          20,
+          50
+        ],
+        "size": [
+          92,
+          75
+        ]
+      },
+      {
+        "master_bounds": [
+          89,
+          171,
+          707,
+          722
+        ],
+        "base_footprint": [
+          20,
+          49,
+          115,
+          124
+        ],
+        "position": [
+          26,
+          49
+        ],
+        "size": [
+          84,
+          75
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "battle",
+    "clip": "attack",
+    "source": "research/garden-guard/shop/bigmouth/battle/garden_attack_candidate.png",
+    "source_sha256": "ec44d9eab7cbc93ee7fd6eb9716fd113831c59565e8b60b5cbb1e8c0d33b9b91",
+    "target": "research/garden-guard/shop/normalized/bigmouth/battle/attack.png",
+    "sha256": "947ea732347ff399a3713d170da12213893f5fcb02d5dfbe641fcd3e720f07c0",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          203,
+          217,
+          797,
+          675
+        ],
+        "base_footprint": [
+          25,
+          50,
+          112,
+          125
+        ],
+        "position": [
+          25,
+          58
+        ],
+        "size": [
+          87,
+          67
+        ]
+      },
+      {
+        "master_bounds": [
+          67,
+          248,
+          662,
+          675
+        ],
+        "base_footprint": [
+          24,
+          55,
+          116,
+          126
+        ],
+        "position": [
+          24,
+          60
+        ],
+        "size": [
+          92,
+          66
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "battle",
+    "clip": "hurt",
+    "source": "research/garden-guard/shop/bigmouth/battle/garden_hurt_candidate.png",
+    "source_sha256": "6e0c845bef4d9e140a046adf861f9c6e9cce3b697ca6e71598b9abb09f372567",
+    "target": "research/garden-guard/shop/normalized/bigmouth/battle/hurt.png",
+    "sha256": "bbea8a7d95f513a57a313d1cb62fc9d8294f2ffe3a8153bdf111b127e1e64be5",
+    "canvas": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "frame_order": [
+      0
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          216,
+          581,
+          1140,
+          1186
+        ],
+        "base_footprint": [
+          23,
+          61,
+          120,
+          125
+        ],
+        "position": [
+          23,
+          61
+        ],
+        "size": [
+          97,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/bigmouth/garden_idle_candidate.png",
+    "source_sha256": "2d681107536ff73dda0a3eba30962e5570df66bf987aed5ed7e9173ffee63deb",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/idle.png",
+    "sha256": "7fe99950046313960bc420141983b4e7f111f597faa72a652fa8ff2882c51abe",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          39,
+          209,
+          510,
+          568
+        ],
+        "base_footprint": [
+          9,
+          29,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          29
+        ],
+        "size": [
+          109,
+          83
+        ]
+      },
+      {
+        "master_bounds": [
+          42,
+          159,
+          511,
+          568
+        ],
+        "base_footprint": [
+          9,
+          18,
+          118,
+          112
+        ],
+        "position": [
+          10,
+          18
+        ],
+        "size": [
+          108,
+          94
+        ]
+      },
+      {
+        "master_bounds": [
+          43,
+          200,
+          510,
+          568
+        ],
+        "base_footprint": [
+          9,
+          26,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          26
+        ],
+        "size": [
+          109,
+          86
+        ]
+      },
+      {
+        "master_bounds": [
+          40,
+          219,
+          509,
+          568
+        ],
+        "base_footprint": [
+          9,
+          31,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          31
+        ],
+        "size": [
+          109,
+          81
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "walk",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_walk_candidate.png",
+    "source_sha256": "cb7a69d04a7c72453a058d58bbee5e46be68d8e6122dfcb64d5705d86473049d",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/walk.png",
+    "sha256": "41ecbf356de61e6c2f7be349714743404e31f41908335497c61ad089b42478c1",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          49,
+          261,
+          356,
+          488
+        ],
+        "base_footprint": [
+          11,
+          30,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          34
+        ],
+        "size": [
+          106,
+          78
+        ]
+      },
+      {
+        "master_bounds": [
+          36,
+          246,
+          342,
+          489
+        ],
+        "base_footprint": [
+          11,
+          28,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          28
+        ],
+        "size": [
+          106,
+          84
+        ]
+      },
+      {
+        "master_bounds": [
+          22,
+          252,
+          347,
+          490
+        ],
+        "base_footprint": [
+          9,
+          29,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          31
+        ],
+        "size": [
+          110,
+          81
+        ]
+      },
+      {
+        "master_bounds": [
+          32,
+          264,
+          342,
+          490
+        ],
+        "base_footprint": [
+          11,
+          31,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          35
+        ],
+        "size": [
+          106,
+          77
+        ]
+      },
+      {
+        "master_bounds": [
+          17,
+          250,
+          321,
+          490
+        ],
+        "base_footprint": [
+          12,
+          28,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          30
+        ],
+        "size": [
+          104,
+          82
+        ]
+      },
+      {
+        "master_bounds": [
+          7,
+          260,
+          316,
+          490
+        ],
+        "base_footprint": [
+          11,
+          27,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          33
+        ],
+        "size": [
+          106,
+          79
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "pet_start",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_pet_start_candidate.png",
+    "source_sha256": "993f258277f3c5eeed09ee6f2e550975449a65eaf6b90701c477a3b662f2345e",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/pet_start.png",
+    "sha256": "78bf44581c49b5e6c5cc966358296e160d60e6613dee0fbc5ee4fd6b089f049d",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          84,
+          112,
+          820,
+          764
+        ],
+        "base_footprint": [
+          12,
+          19,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          20
+        ],
+        "size": [
+          104,
+          92
+        ]
+      },
+      {
+        "master_bounds": [
+          38,
+          211,
+          805,
+          770
+        ],
+        "base_footprint": [
+          9,
+          35,
+          119,
+          112
+        ],
+        "position": [
+          11,
+          35
+        ],
+        "size": [
+          106,
+          77
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "pet_loop",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_pet_loop_candidate.png",
+    "source_sha256": "e1481333826d24788177afeba7538e7c7cbf98dfbeed05e5ba24ea8ceb1fd62a",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/pet_loop.png",
+    "sha256": "79386cc7ff15876a0f26c1d0243ee1d9999370d05749a2e7876abbdb0b25634c",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          51,
+          211,
+          489,
+          545
+        ],
+        "base_footprint": [
+          13,
+          31,
+          115,
+          112
+        ],
+        "position": [
+          13,
+          34
+        ],
+        "size": [
+          102,
+          78
+        ]
+      },
+      {
+        "master_bounds": [
+          19,
+          226,
+          500,
+          543
+        ],
+        "base_footprint": [
+          9,
+          36,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          40
+        ],
+        "size": [
+          110,
+          72
+        ]
+      },
+      {
+        "master_bounds": [
+          27,
+          204,
+          484,
+          546
+        ],
+        "base_footprint": [
+          11,
+          31,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          33
+        ],
+        "size": [
+          105,
+          79
+        ]
+      },
+      {
+        "master_bounds": [
+          39,
+          189,
+          471,
+          545
+        ],
+        "base_footprint": [
+          16,
+          26,
+          111,
+          112
+        ],
+        "position": [
+          16,
+          34
+        ],
+        "size": [
+          95,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "pet_end",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_pet_end_candidate.png",
+    "source_sha256": "8e296882f69cb8ad3a8138a9a603e955e27bc85670340656b042744376d0d075",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/pet_end.png",
+    "sha256": "d5058b34dacf0222465027bda707bf35ef9eba61c423b120ab98c6d1c4edbbe0",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          69,
+          101,
+          782,
+          749
+        ],
+        "base_footprint": [
+          11,
+          18,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          18
+        ],
+        "size": [
+          103,
+          94
+        ]
+      },
+      {
+        "master_bounds": [
+          16,
+          198,
+          782,
+          749
+        ],
+        "base_footprint": [
+          9,
+          34,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          34
+        ],
+        "size": [
+          108,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "eat",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_eat_candidate.png",
+    "source_sha256": "900ed254b84451a2adc8a0306a33cae60681998e69f46f39945aeea03c902e6a",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/eat.png",
+    "sha256": "6cc4d4c0e7d2bffe70f07ed3855d1e374c10e237c6f7c5755180e485af77876f",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          32,
+          193,
+          342,
+          459
+        ],
+        "base_footprint": [
+          11,
+          18,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          22
+        ],
+        "size": [
+          105,
+          90
+        ]
+      },
+      {
+        "master_bounds": [
+          24,
+          173,
+          337,
+          459
+        ],
+        "base_footprint": [
+          11,
+          11,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          16
+        ],
+        "size": [
+          105,
+          96
+        ]
+      },
+      {
+        "master_bounds": [
+          18,
+          212,
+          333,
+          459
+        ],
+        "base_footprint": [
+          9,
+          24,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          26
+        ],
+        "size": [
+          110,
+          86
+        ]
+      },
+      {
+        "master_bounds": [
+          17,
+          211,
+          337,
+          458
+        ],
+        "base_footprint": [
+          11,
+          24,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          31
+        ],
+        "size": [
+          105,
+          81
+        ]
+      },
+      {
+        "master_bounds": [
+          22,
+          209,
+          318,
+          459
+        ],
+        "base_footprint": [
+          12,
+          23,
+          115,
+          112
+        ],
+        "position": [
+          12,
+          25
+        ],
+        "size": [
+          103,
+          87
+        ]
+      },
+      {
+        "master_bounds": [
+          20,
+          186,
+          319,
+          459
+        ],
+        "base_footprint": [
+          12,
+          15,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          17
+        ],
+        "size": [
+          104,
+          95
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "play",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_play_candidate.png",
+    "source_sha256": "7946fd15e6f8925ec5bebcfcb2060a88824082e8f97c86d3047cf48518adb335",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/play.png",
+    "sha256": "34de2e2acf114fb5c83a43a5d046bc1df8119190b4fc35bc57851f1604e7a07a",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          50,
+          272,
+          342,
+          490
+        ],
+        "base_footprint": [
+          15,
+          34,
+          112,
+          112
+        ],
+        "position": [
+          15,
+          40
+        ],
+        "size": [
+          97,
+          72
+        ]
+      },
+      {
+        "master_bounds": [
+          32,
+          278,
+          341,
+          490
+        ],
+        "base_footprint": [
+          9,
+          39,
+          119,
+          112
+        ],
+        "position": [
+          11,
+          39
+        ],
+        "size": [
+          106,
+          73
+        ]
+      },
+      {
+        "master_bounds": [
+          24,
+          250,
+          330,
+          490
+        ],
+        "base_footprint": [
+          11,
+          27,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          29
+        ],
+        "size": [
+          106,
+          83
+        ]
+      },
+      {
+        "master_bounds": [
+          18,
+          190,
+          329,
+          490
+        ],
+        "base_footprint": [
+          12,
+          9,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          12
+        ],
+        "size": [
+          104,
+          100
+        ]
+      },
+      {
+        "master_bounds": [
+          20,
+          238,
+          305,
+          491
+        ],
+        "base_footprint": [
+          16,
+          25,
+          111,
+          112
+        ],
+        "position": [
+          16,
+          28
+        ],
+        "size": [
+          95,
+          84
+        ]
+      },
+      {
+        "master_bounds": [
+          14,
+          272,
+          312,
+          490
+        ],
+        "base_footprint": [
+          14,
+          35,
+          114,
+          112
+        ],
+        "position": [
+          14,
+          39
+        ],
+        "size": [
+          100,
+          73
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "held",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_held_candidate.png",
+    "source_sha256": "20e4060a1c584fffe23a5ba304de5e8c0309a0ba7b302079ba2df0cd542b2562",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/held.png",
+    "sha256": "63b12cd47e516d39b7a0d1eb826867d406c0b6acb3285d8ac6b4179312bf7c41",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          78,
+          52,
+          779,
+          734
+        ],
+        "base_footprint": [
+          13,
+          10,
+          114,
+          112
+        ],
+        "position": [
+          13,
+          14
+        ],
+        "size": [
+          101,
+          98
+        ]
+      },
+      {
+        "master_bounds": [
+          23,
+          105,
+          762,
+          727
+        ],
+        "base_footprint": [
+          9,
+          20,
+          118,
+          112
+        ],
+        "position": [
+          9,
+          20
+        ],
+        "size": [
+          109,
+          92
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "land",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_land_candidate.png",
+    "source_sha256": "bdee752d50ca98a0810a6a1a4d8ec138fcad5142148ba7f95d93b4c8d5ed478b",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/land.png",
+    "sha256": "d3a227740a25c8a0e39c230a288c6d7f076367824008c87ec4102fb332646e2a",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          61,
+          263,
+          817,
+          734
+        ],
+        "base_footprint": [
+          9,
+          44,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          44
+        ],
+        "size": [
+          109,
+          68
+        ]
+      },
+      {
+        "master_bounds": [
+          66,
+          217,
+          798,
+          734
+        ],
+        "base_footprint": [
+          11,
+          37,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          38
+        ],
+        "size": [
+          105,
+          74
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "drowsy",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_drowsy_candidate.png",
+    "source_sha256": "f84e517395c7ac9cffc8ab451021c5667c464d68c18bac409f112659ceb2360c",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/drowsy.png",
+    "sha256": "7598b8f478028fba15851e03e1961cdda621a4c92eee3c667e603762b1b44530",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          36,
+          213,
+          509,
+          565
+        ],
+        "base_footprint": [
+          11,
+          32,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          34
+        ],
+        "size": [
+          105,
+          78
+        ]
+      },
+      {
+        "master_bounds": [
+          26,
+          196,
+          512,
+          565
+        ],
+        "base_footprint": [
+          11,
+          28,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          32
+        ],
+        "size": [
+          105,
+          80
+        ]
+      },
+      {
+        "master_bounds": [
+          18,
+          188,
+          489,
+          565
+        ],
+        "base_footprint": [
+          11,
+          24,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          28
+        ],
+        "size": [
+          105,
+          84
+        ]
+      },
+      {
+        "master_bounds": [
+          2,
+          241,
+          488,
+          565
+        ],
+        "base_footprint": [
+          9,
+          43,
+          119,
+          112
+        ],
+        "position": [
+          12,
+          43
+        ],
+        "size": [
+          104,
+          69
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "sleep_start",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_sleep_start_candidate.png",
+    "source_sha256": "9c23afa7939a44e685f0236d8d218983d13c90da006c091fbdb2cc82bc266ce4",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/sleep_start.png",
+    "sha256": "c4b2aa06257d05c21274c3a0a7ddff7501765ad1005c8d4cda22d30049c78a11",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          90,
+          126,
+          807,
+          738
+        ],
+        "base_footprint": [
+          15,
+          25,
+          113,
+          112
+        ],
+        "position": [
+          15,
+          28
+        ],
+        "size": [
+          98,
+          84
+        ]
+      },
+      {
+        "master_bounds": [
+          24,
+          275,
+          770,
+          738
+        ],
+        "base_footprint": [
+          9,
+          45,
+          119,
+          112
+        ],
+        "position": [
+          10,
+          45
+        ],
+        "size": [
+          108,
+          67
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "sleep_loop",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_sleep_loop_candidate.png",
+    "source_sha256": "0f3f5aa508503ba5e73b298b2b75b182bb6ba9e6a103a524ca0d64245280e3a5",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/sleep_loop.png",
+    "sha256": "a84cb6c1dcf4b7edd023fabfb38481ef07a36a7346bcfe65ef14d5852dacde04",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          30,
+          260,
+          512,
+          544
+        ],
+        "base_footprint": [
+          12,
+          53,
+          115,
+          112
+        ],
+        "position": [
+          14,
+          53
+        ],
+        "size": [
+          100,
+          59
+        ]
+      },
+      {
+        "master_bounds": [
+          31,
+          259,
+          512,
+          544
+        ],
+        "base_footprint": [
+          12,
+          51,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          51
+        ],
+        "size": [
+          103,
+          61
+        ]
+      },
+      {
+        "master_bounds": [
+          28,
+          215,
+          501,
+          544
+        ],
+        "base_footprint": [
+          12,
+          48,
+          116,
+          112
+        ],
+        "position": [
+          18,
+          48
+        ],
+        "size": [
+          92,
+          64
+        ]
+      },
+      {
+        "master_bounds": [
+          5,
+          258,
+          503,
+          544
+        ],
+        "base_footprint": [
+          11,
+          51,
+          116,
+          112
+        ],
+        "position": [
+          11,
+          52
+        ],
+        "size": [
+          105,
+          60
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "wake",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_wake_candidate.png",
+    "source_sha256": "a32c2c4a7f85a4af864c6ba6a010e4a8634b73de43007171bc383e3836af176c",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/wake.png",
+    "sha256": "d481aff63c7e2047b1485e6bd639f93e257064132d2c642bfb917e4a6210c981",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          51,
+          275,
+          518,
+          555
+        ],
+        "base_footprint": [
+          9,
+          46,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          46
+        ],
+        "size": [
+          110,
+          66
+        ]
+      },
+      {
+        "master_bounds": [
+          35,
+          182,
+          519,
+          555
+        ],
+        "base_footprint": [
+          11,
+          28,
+          117,
+          112
+        ],
+        "position": [
+          11,
+          30
+        ],
+        "size": [
+          106,
+          82
+        ]
+      },
+      {
+        "master_bounds": [
+          35,
+          129,
+          473,
+          555
+        ],
+        "base_footprint": [
+          17,
+          12,
+          111,
+          112
+        ],
+        "position": [
+          17,
+          21
+        ],
+        "size": [
+          94,
+          91
+        ]
+      },
+      {
+        "master_bounds": [
+          29,
+          203,
+          488,
+          555
+        ],
+        "base_footprint": [
+          14,
+          24,
+          113,
+          112
+        ],
+        "position": [
+          14,
+          36
+        ],
+        "size": [
+          99,
+          76
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "clip": "celebrate",
+    "source": "research/garden-guard/shop/bigmouth/life/garden_celebrate_candidate.png",
+    "source_sha256": "525a0fd570aa424201dd33a37a36e39a8229937d9c6bc8ce75b495e15f9665da",
+    "target": "research/garden-guard/shop/normalized/bigmouth/life/celebrate.png",
+    "sha256": "9161882f0d83456e25ebc5868a0358e95de428710f119586520c8c4f327bc1bb",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          43,
+          228,
+          499,
+          565
+        ],
+        "base_footprint": [
+          9,
+          24,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          31
+        ],
+        "size": [
+          110,
+          81
+        ]
+      },
+      {
+        "master_bounds": [
+          29,
+          172,
+          483,
+          566
+        ],
+        "base_footprint": [
+          12,
+          12,
+          116,
+          112
+        ],
+        "position": [
+          12,
+          22
+        ],
+        "size": [
+          104,
+          90
+        ]
+      },
+      {
+        "master_bounds": [
+          17,
+          174,
+          458,
+          564
+        ],
+        "base_footprint": [
+          9,
+          15,
+          119,
+          112
+        ],
+        "position": [
+          9,
+          15
+        ],
+        "size": [
+          110,
+          97
+        ]
+      },
+      {
+        "master_bounds": [
+          7,
+          226,
+          476,
+          566
+        ],
+        "base_footprint": [
+          10,
+          24,
+          118,
+          112
+        ],
+        "position": [
+          10,
+          34
+        ],
+        "size": [
+          108,
+          78
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/claude/battle/garden_idle_candidate.png",
+    "source_sha256": "d9543fba60b66bf3ac5e5f3c2d913d6abb09cfe07059628b29d5c8aaa9875fe4",
+    "target": "research/garden-guard/shop/normalized/claude/battle/idle.png",
+    "sha256": "674d8dc2ef9fa0a4a602559a9dbf083fcfd486635ec06c84f9afb6e258633488",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          118,
+          105,
+          437,
+          572
+        ],
+        "base_footprint": [
+          26,
+          4,
+          101,
+          112
+        ],
+        "position": [
+          26,
+          4
+        ],
+        "size": [
+          74,
+          108
+        ]
+      },
+      {
+        "master_bounds": [
+          106,
+          104,
+          440,
+          572
+        ],
+        "base_footprint": [
+          25,
+          4,
+          103,
+          112
+        ],
+        "position": [
+          26,
+          4
+        ],
+        "size": [
+          77,
+          108
+        ]
+      },
+      {
+        "master_bounds": [
+          101,
+          113,
+          439,
+          572
+        ],
+        "base_footprint": [
+          26,
+          5,
+          102,
+          112
+        ],
+        "position": [
+          26,
+          9
+        ],
+        "size": [
+          76,
+          103
+        ]
+      },
+      {
+        "master_bounds": [
+          105,
+          115,
+          428,
+          572
+        ],
+        "base_footprint": [
+          27,
+          5,
+          101,
+          112
+        ],
+        "position": [
+          27,
+          7
+        ],
+        "size": [
+          74,
+          105
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "move",
+    "source": "research/garden-guard/shop/claude/battle/garden_move_candidate.png",
+    "source_sha256": "7bbe8e40d99a39eb410baac88e7c2355eb22759264c628ed0edf0b0fdfed48c1",
+    "target": "research/garden-guard/shop/normalized/claude/battle/move.png",
+    "sha256": "58fdb53d0acd259c66e1bd2afedc1a43fe6605f357d6bf231be04eaf36e5ede8",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          66,
+          150,
+          299,
+          501
+        ],
+        "base_footprint": [
+          29,
+          5,
+          99,
+          112
+        ],
+        "position": [
+          29,
+          7
+        ],
+        "size": [
+          70,
+          105
+        ]
+      },
+      {
+        "master_bounds": [
+          63,
+          150,
+          303,
+          494
+        ],
+        "base_footprint": [
+          28,
+          5,
+          100,
+          112
+        ],
+        "position": [
+          28,
+          9
+        ],
+        "size": [
+          72,
+          103
+        ]
+      },
+      {
+        "master_bounds": [
+          60,
+          150,
+          314,
+          499
+        ],
+        "base_footprint": [
+          27,
+          5,
+          100,
+          112
+        ],
+        "position": [
+          27,
+          12
+        ],
+        "size": [
+          73,
+          100
+        ]
+      },
+      {
+        "master_bounds": [
+          65,
+          152,
+          308,
+          500
+        ],
+        "base_footprint": [
+          27,
+          5,
+          101,
+          112
+        ],
+        "position": [
+          27,
+          6
+        ],
+        "size": [
+          74,
+          106
+        ]
+      },
+      {
+        "master_bounds": [
+          64,
+          152,
+          306,
+          499
+        ],
+        "base_footprint": [
+          27,
+          5,
+          100,
+          112
+        ],
+        "position": [
+          27,
+          7
+        ],
+        "size": [
+          73,
+          105
+        ]
+      },
+      {
+        "master_bounds": [
+          66,
+          150,
+          305,
+          502
+        ],
+        "base_footprint": [
+          28,
+          4,
+          100,
+          112
+        ],
+        "position": [
+          28,
+          6
+        ],
+        "size": [
+          72,
+          106
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "attack",
+    "source": "research/garden-guard/shop/claude/battle/garden_attack_candidate.png",
+    "source_sha256": "578e97f5ff06ff6f7c01c363d52db09e91cc5201c2af6af49202f2b9e3a26a51",
+    "target": "research/garden-guard/shop/normalized/claude/battle/attack.png",
+    "sha256": "4af808459f774ed5b94b4f279004864daa5a74f773e3974ce799c497cb7d27bb",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          121,
+          106,
+          435,
+          571
+        ],
+        "base_footprint": [
+          25,
+          4,
+          102,
+          112
+        ],
+        "position": [
+          27,
+          4
+        ],
+        "size": [
+          73,
+          108
+        ]
+      },
+      {
+        "master_bounds": [
+          83,
+          108,
+          428,
+          571
+        ],
+        "base_footprint": [
+          24,
+          4,
+          104,
+          112
+        ],
+        "position": [
+          24,
+          5
+        ],
+        "size": [
+          80,
+          107
+        ]
+      },
+      {
+        "master_bounds": [
+          49,
+          108,
+          456,
+          571
+        ],
+        "base_footprint": [
+          20,
+          4,
+          107,
+          112
+        ],
+        "position": [
+          20,
+          13
+        ],
+        "size": [
+          87,
+          99
+        ]
+      },
+      {
+        "master_bounds": [
+          86,
+          106,
+          395,
+          571
+        ],
+        "base_footprint": [
+          25,
+          4,
+          102,
+          112
+        ],
+        "position": [
+          28,
+          4
+        ],
+        "size": [
+          72,
+          108
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "hurt",
+    "source": "research/garden-guard/shop/claude/battle/garden_hurt_candidate.png",
+    "source_sha256": "bbbcb6770285e35fb9cdd8dba88017b336076b1af3c91945c0d36948faaa0c75",
+    "target": "research/garden-guard/shop/normalized/claude/battle/hurt.png",
+    "sha256": "74d4a4cd2a685b9bed73d46afe1fd0e07d9cfe625e94cd218791e856cdab922a",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          175,
+          41,
+          799,
+          783
+        ],
+        "base_footprint": [
+          16,
+          4,
+          112,
+          112
+        ],
+        "position": [
+          18,
+          4
+        ],
+        "size": [
+          91,
+          108
+        ]
+      },
+      {
+        "master_bounds": [
+          131,
+          41,
+          696,
+          783
+        ],
+        "base_footprint": [
+          22,
+          4,
+          105,
+          112
+        ],
+        "position": [
+          22,
+          4
+        ],
+        "size": [
+          82,
+          108
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "skill",
+    "source": "research/garden-guard/shop/claude/battle/garden_skill_candidate.png",
+    "source_sha256": "3cfe0f7c81784b303e1583dcf3ea4fbdc7db2ebe9ce2ec980df54e1423943f26",
+    "target": "research/garden-guard/shop/normalized/claude/battle/skill.png",
+    "sha256": "13d28b552f7fa82883a3ae007571cae7a2780d893c545fc65d9aec9a2ed43d3b",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          69,
+          182,
+          305,
+          519
+        ],
+        "base_footprint": [
+          30,
+          14,
+          98,
+          112
+        ],
+        "position": [
+          30,
+          15
+        ],
+        "size": [
+          68,
+          97
+        ]
+      },
+      {
+        "master_bounds": [
+          62,
+          182,
+          306,
+          520
+        ],
+        "base_footprint": [
+          30,
+          14,
+          97,
+          112
+        ],
+        "position": [
+          30,
+          19
+        ],
+        "size": [
+          67,
+          93
+        ]
+      },
+      {
+        "master_bounds": [
+          57,
+          182,
+          302,
+          520
+        ],
+        "base_footprint": [
+          27,
+          14,
+          100,
+          112
+        ],
+        "position": [
+          28,
+          14
+        ],
+        "size": [
+          71,
+          98
+        ]
+      },
+      {
+        "master_bounds": [
+          41,
+          183,
+          297,
+          520
+        ],
+        "base_footprint": [
+          28,
+          14,
+          100,
+          112
+        ],
+        "position": [
+          28,
+          17
+        ],
+        "size": [
+          72,
+          95
+        ]
+      },
+      {
+        "master_bounds": [
+          46,
+          160,
+          294,
+          518
+        ],
+        "base_footprint": [
+          26,
+          4,
+          101,
+          112
+        ],
+        "position": [
+          26,
+          4
+        ],
+        "size": [
+          75,
+          108
+        ]
+      },
+      {
+        "master_bounds": [
+          54,
+          183,
+          296,
+          520
+        ],
+        "base_footprint": [
+          29,
+          14,
+          98,
+          112
+        ],
+        "position": [
+          29,
+          16
+        ],
+        "size": [
+          69,
+          96
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "clip": "retreat",
+    "source": "research/garden-guard/shop/claude/battle/garden_retreat_candidate.png",
+    "source_sha256": "112be94904cfcf7cfe3e6adb94ebe6a69ad7d7c0a9ce373607e4ab1edb4efa5a",
+    "target": "research/garden-guard/shop/normalized/claude/battle/retreat.png",
+    "sha256": "f77738b17866cd1be3e69fed6578d3118b400b64fb78819e3c2c7bc884e6b989",
+    "canvas": [
+      512,
+      128
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          103,
+          105,
+          465,
+          590
+        ],
+        "base_footprint": [
+          24,
+          4,
+          103,
+          112
+        ],
+        "position": [
+          24,
+          6
+        ],
+        "size": [
+          79,
+          106
+        ]
+      },
+      {
+        "master_bounds": [
+          85,
+          105,
+          463,
+          590
+        ],
+        "base_footprint": [
+          23,
+          4,
+          105,
+          112
+        ],
+        "position": [
+          23,
+          7
+        ],
+        "size": [
+          82,
+          105
+        ]
+      },
+      {
+        "master_bounds": [
+          101,
+          113,
+          476,
+          589
+        ],
+        "base_footprint": [
+          22,
+          5,
+          105,
+          112
+        ],
+        "position": [
+          22,
+          7
+        ],
+        "size": [
+          83,
+          105
+        ]
+      },
+      {
+        "master_bounds": [
+          105,
+          138,
+          465,
+          590
+        ],
+        "base_footprint": [
+          25,
+          12,
+          103,
+          112
+        ],
+        "position": [
+          25,
+          14
+        ],
+        "size": [
+          78,
+          98
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/claude/garden_idle_candidate.png",
+    "source_sha256": "b3358c04b50f64b3aacfa880246919b48bbfcbbe485bee8d48d9ca95ad8cd416",
+    "target": "research/garden-guard/shop/normalized/claude/life/idle.png",
+    "sha256": "87ed98d680040321a42393909c7ad2626b6ae88fbf5d5e8e21e81e2c0b3a9380",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          111,
+          105,
+          433,
+          568
+        ],
+        "base_footprint": [
+          104,
+          16,
+          408,
+          448
+        ],
+        "position": [
+          106,
+          16
+        ],
+        "size": [
+          300,
+          432
+        ]
+      },
+      {
+        "master_bounds": [
+          106,
+          105,
+          437,
+          568
+        ],
+        "base_footprint": [
+          100,
+          16,
+          412,
+          448
+        ],
+        "position": [
+          102,
+          16
+        ],
+        "size": [
+          309,
+          432
+        ]
+      },
+      {
+        "master_bounds": [
+          111,
+          114,
+          433,
+          568
+        ],
+        "base_footprint": [
+          104,
+          24,
+          408,
+          448
+        ],
+        "position": [
+          106,
+          24
+        ],
+        "size": [
+          301,
+          424
+        ]
+      },
+      {
+        "master_bounds": [
+          111,
+          117,
+          434,
+          569
+        ],
+        "base_footprint": [
+          104,
+          28,
+          408,
+          448
+        ],
+        "position": [
+          106,
+          28
+        ],
+        "size": [
+          300,
+          420
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "walk",
+    "source": "research/garden-guard/shop/claude/garden_walk_candidate.png",
+    "source_sha256": "00ba38f379df197baf1395b187c4314d8ae7eea6a9fbf22e3446e3a8f1208d94",
+    "target": "research/garden-guard/shop/normalized/claude/life/walk.png",
+    "sha256": "d37143d00ff964e91f9203a29aabadd5124ca2c08ece3ebeb6e3f9f3aa4bd621",
+    "canvas": [
+      3072,
+      512
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          76,
+          190,
+          286,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          404,
+          448
+        ],
+        "position": [
+          108,
+          16
+        ],
+        "size": [
+          295,
+          432
+        ]
+      },
+      {
+        "master_bounds": [
+          74,
+          193,
+          284,
+          499
+        ],
+        "base_footprint": [
+          108,
+          20,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          23
+        ],
+        "size": [
+          292,
+          425
+        ]
+      },
+      {
+        "master_bounds": [
+          80,
+          191,
+          288,
+          499
+        ],
+        "base_footprint": [
+          113,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          113,
+          23
+        ],
+        "size": [
+          287,
+          425
+        ]
+      },
+      {
+        "master_bounds": [
+          79,
+          193,
+          288,
+          499
+        ],
+        "base_footprint": [
+          112,
+          20,
+          400,
+          448
+        ],
+        "position": [
+          112,
+          26
+        ],
+        "size": [
+          288,
+          422
+        ]
+      },
+      {
+        "master_bounds": [
+          79,
+          195,
+          288,
+          499
+        ],
+        "base_footprint": [
+          108,
+          24,
+          404,
+          448
+        ],
+        "position": [
+          110,
+          24
+        ],
+        "size": [
+          292,
+          424
+        ]
+      },
+      {
+        "master_bounds": [
+          81,
+          192,
+          290,
+          499
+        ],
+        "base_footprint": [
+          112,
+          16,
+          396,
+          448
+        ],
+        "position": [
+          112,
+          31
+        ],
+        "size": [
+          284,
+          417
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "pet_start",
+    "source": "research/garden-guard/shop/claude/garden_pet_start_candidate.png",
+    "source_sha256": "f3df1c73648592fd1a5d713d6284c52054e9e48a5728e8fa38d61ae8c02956ab",
+    "target": "research/garden-guard/shop/normalized/claude/life/pet_start.png",
+    "sha256": "6e627a2d0fd886d3a6ece685f3239b87f39e7666c7a66ae6882996bd5ee45586",
+    "canvas": [
+      1024,
+      512
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          194,
+          70,
+          687,
+          771
+        ],
+        "base_footprint": [
+          112,
+          48,
+          396,
+          448
+        ],
+        "position": [
+          114,
+          48
+        ],
+        "size": [
+          281,
+          400
+        ]
+      },
+      {
+        "master_bounds": [
+          192,
+          157,
+          695,
+          771
+        ],
+        "base_footprint": [
+          112,
+          96,
+          400,
+          448
+        ],
+        "position": [
+          112,
+          96
+        ],
+        "size": [
+          288,
+          352
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "pet_loop",
+    "source": "research/garden-guard/shop/claude/garden_pet_loop_candidate.png",
+    "source_sha256": "e8142eb11520000709039bd614fe88961cab9fe79801cccdfc86b1fd962c1bf6",
+    "target": "research/garden-guard/shop/normalized/claude/life/pet_loop.png",
+    "sha256": "d002788b53c415d73184a61d779629425d222beebb3060ab31b88d9bd2d68175",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          125,
+          156,
+          412,
+          561
+        ],
+        "base_footprint": [
+          120,
+          68,
+          392,
+          448
+        ],
+        "position": [
+          122,
+          68
+        ],
+        "size": [
+          269,
+          380
+        ]
+      },
+      {
+        "master_bounds": [
+          99,
+          160,
+          407,
+          561
+        ],
+        "base_footprint": [
+          112,
+          72,
+          396,
+          448
+        ],
+        "position": [
+          112,
+          78
+        ],
+        "size": [
+          284,
+          370
+        ]
+      },
+      {
+        "master_bounds": [
+          106,
+          150,
+          398,
+          561
+        ],
+        "base_footprint": [
+          120,
+          64,
+          392,
+          448
+        ],
+        "position": [
+          120,
+          65
+        ],
+        "size": [
+          272,
+          383
+        ]
+      },
+      {
+        "master_bounds": [
+          96,
+          160,
+          411,
+          560
+        ],
+        "base_footprint": [
+          112,
+          72,
+          400,
+          448
+        ],
+        "position": [
+          112,
+          82
+        ],
+        "size": [
+          288,
+          366
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "pet_end",
+    "source": "research/garden-guard/shop/claude/garden_pet_end_candidate.png",
+    "source_sha256": "4dbb1815250dac25c6a9b5e56c728ecba9ab470cd0f89f341694e000cf8298a8",
+    "target": "research/garden-guard/shop/normalized/claude/life/pet_end.png",
+    "sha256": "7be0fa0399069ac188cf70cf6c62eff4e4e60d5882af2d8d1827bcce96c72642",
+    "canvas": [
+      1024,
+      512
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          173,
+          25,
+          700,
+          780
+        ],
+        "base_footprint": [
+          104,
+          16,
+          404,
+          448
+        ],
+        "position": [
+          104,
+          18
+        ],
+        "size": [
+          300,
+          430
+        ]
+      },
+      {
+        "master_bounds": [
+          188,
+          25,
+          717,
+          779
+        ],
+        "base_footprint": [
+          108,
+          16,
+          404,
+          448
+        ],
+        "position": [
+          108,
+          26
+        ],
+        "size": [
+          296,
+          422
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "eat",
+    "source": "research/garden-guard/shop/claude/garden_eat_candidate.png",
+    "source_sha256": "36b7d736923f4b6530424d86646135ca2b53a8af4aee1ace35e571b465024333",
+    "target": "research/garden-guard/shop/normalized/claude/life/eat.png",
+    "sha256": "552a790843b78c506d519eceb0dc279a1fe70eb6fded0fe0420b82b89ab64197",
+    "canvas": [
+      3072,
+      512
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          72,
+          192,
+          289,
+          498
+        ],
+        "base_footprint": [
+          104,
+          16,
+          408,
+          448
+        ],
+        "position": [
+          104,
+          19
+        ],
+        "size": [
+          304,
+          429
+        ]
+      },
+      {
+        "master_bounds": [
+          74,
+          193,
+          290,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          36
+        ],
+        "size": [
+          292,
+          412
+        ]
+      },
+      {
+        "master_bounds": [
+          75,
+          192,
+          290,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          32
+        ],
+        "size": [
+          292,
+          416
+        ]
+      },
+      {
+        "master_bounds": [
+          75,
+          192,
+          290,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          32
+        ],
+        "size": [
+          292,
+          416
+        ]
+      },
+      {
+        "master_bounds": [
+          75,
+          192,
+          289,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          30
+        ],
+        "size": [
+          292,
+          418
+        ]
+      },
+      {
+        "master_bounds": [
+          74,
+          192,
+          290,
+          498
+        ],
+        "base_footprint": [
+          108,
+          16,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          34
+        ],
+        "size": [
+          292,
+          414
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "play",
+    "source": "research/garden-guard/shop/claude/garden_play_candidate.png",
+    "source_sha256": "77257609228b6e6e6bb478ff9005bfa0d719417aa2e21d6746eaf3b4e2db7c03",
+    "target": "research/garden-guard/shop/normalized/claude/life/play.png",
+    "sha256": "db8c17b6a6cf6fd1ce3424e84f60847838f5d48b728961851fc766ea5c6a8ef7",
+    "canvas": [
+      3072,
+      512
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          75,
+          220,
+          284,
+          502
+        ],
+        "base_footprint": [
+          108,
+          57,
+          400,
+          448
+        ],
+        "position": [
+          109,
+          57
+        ],
+        "size": [
+          290,
+          391
+        ]
+      },
+      {
+        "master_bounds": [
+          63,
+          218,
+          288,
+          502
+        ],
+        "base_footprint": [
+          92,
+          52,
+          420,
+          448
+        ],
+        "position": [
+          99,
+          52
+        ],
+        "size": [
+          314,
+          396
+        ]
+      },
+      {
+        "master_bounds": [
+          63,
+          214,
+          291,
+          501
+        ],
+        "base_footprint": [
+          100,
+          48,
+          412,
+          448
+        ],
+        "position": [
+          100,
+          55
+        ],
+        "size": [
+          312,
+          393
+        ]
+      },
+      {
+        "master_bounds": [
+          75,
+          208,
+          286,
+          501
+        ],
+        "base_footprint": [
+          108,
+          37,
+          400,
+          448
+        ],
+        "position": [
+          108,
+          43
+        ],
+        "size": [
+          292,
+          405
+        ]
+      },
+      {
+        "master_bounds": [
+          56,
+          193,
+          275,
+          500
+        ],
+        "base_footprint": [
+          100,
+          17,
+          408,
+          448
+        ],
+        "position": [
+          100,
+          17
+        ],
+        "size": [
+          307,
+          431
+        ]
+      },
+      {
+        "master_bounds": [
+          76,
+          213,
+          281,
+          502
+        ],
+        "base_footprint": [
+          113,
+          44,
+          396,
+          448
+        ],
+        "position": [
+          113,
+          49
+        ],
+        "size": [
+          283,
+          399
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "held",
+    "source": "research/garden-guard/shop/claude/garden_held_candidate.png",
+    "source_sha256": "ee70e787055122d2754a34d0bf1ef172abf0d238575559565fbed55cc9649f40",
+    "target": "research/garden-guard/shop/normalized/claude/life/held.png",
+    "sha256": "02312a43682476a559a65fbb837a0661909b8c5fef5c36a092e5945e0df07d53",
+    "canvas": [
+      1024,
+      512
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          123,
+          63,
+          758,
+          778
+        ],
+        "base_footprint": [
+          72,
+          40,
+          436,
+          448
+        ],
+        "position": [
+          73,
+          40
+        ],
+        "size": [
+          362,
+          408
+        ]
+      },
+      {
+        "master_bounds": [
+          151,
+          70,
+          730,
+          782
+        ],
+        "base_footprint": [
+          88,
+          44,
+          420,
+          448
+        ],
+        "position": [
+          90,
+          44
+        ],
+        "size": [
+          329,
+          404
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "land",
+    "source": "research/garden-guard/shop/claude/garden_land_candidate.png",
+    "source_sha256": "3ac52bc6dc2a629db34b857756b30dc8a75acb6436ebdbfcd7c4a3049ce59807",
+    "target": "research/garden-guard/shop/normalized/claude/life/land.png",
+    "sha256": "7989e14c94c4894d7738fa96a147a9bf22d7058164612e2ec474ca0d2a8dc550",
+    "canvas": [
+      1024,
+      512
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          157,
+          187,
+          751,
+          747
+        ],
+        "base_footprint": [
+          88,
+          124,
+          424,
+          448
+        ],
+        "position": [
+          88,
+          131
+        ],
+        "size": [
+          336,
+          317
+        ]
+      },
+      {
+        "master_bounds": [
+          208,
+          128,
+          653,
+          745
+        ],
+        "base_footprint": [
+          128,
+          92,
+          380,
+          448
+        ],
+        "position": [
+          128,
+          99
+        ],
+        "size": [
+          252,
+          349
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "drowsy",
+    "source": "research/garden-guard/shop/claude/garden_drowsy_candidate.png",
+    "source_sha256": "88f4b8902e99b1647ae2ca660f700562e5543a1d15d53623a72a37c4b047e1c9",
+    "target": "research/garden-guard/shop/normalized/claude/life/drowsy.png",
+    "sha256": "e7e8955317d91e75bdf74214469a46500f5819dcf5287a67afcf0262207cda25",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          104,
+          104,
+          433,
+          570
+        ],
+        "base_footprint": [
+          108,
+          16,
+          404,
+          448
+        ],
+        "position": [
+          108,
+          29
+        ],
+        "size": [
+          296,
+          419
+        ]
+      },
+      {
+        "master_bounds": [
+          95,
+          103,
+          423,
+          570
+        ],
+        "base_footprint": [
+          104,
+          16,
+          404,
+          448
+        ],
+        "position": [
+          104,
+          21
+        ],
+        "size": [
+          300,
+          427
+        ]
+      },
+      {
+        "master_bounds": [
+          122,
+          116,
+          453,
+          570
+        ],
+        "base_footprint": [
+          104,
+          28,
+          408,
+          448
+        ],
+        "position": [
+          104,
+          31
+        ],
+        "size": [
+          304,
+          417
+        ]
+      },
+      {
+        "master_bounds": [
+          106,
+          137,
+          440,
+          571
+        ],
+        "base_footprint": [
+          104,
+          48,
+          408,
+          448
+        ],
+        "position": [
+          104,
+          53
+        ],
+        "size": [
+          304,
+          395
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "sleep_start",
+    "source": "research/garden-guard/shop/claude/garden_sleep_start_candidate.png",
+    "source_sha256": "f2fa92421ee9a5db4e903c2917f7e1222065b483d94fb4e679943bba74736304",
+    "target": "research/garden-guard/shop/normalized/claude/life/sleep_start.png",
+    "sha256": "1b8dd40e9bbcb743bf9a4fa295303ad1daf3bdc6bea22f23fe08c6f5adc0729a",
+    "canvas": [
+      1024,
+      512
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          188,
+          143,
+          693,
+          776
+        ],
+        "base_footprint": [
+          112,
+          92,
+          396,
+          448
+        ],
+        "position": [
+          112,
+          92
+        ],
+        "size": [
+          284,
+          356
+        ]
+      },
+      {
+        "master_bounds": [
+          110,
+          273,
+          761,
+          772
+        ],
+        "base_footprint": [
+          72,
+          168,
+          436,
+          448
+        ],
+        "position": [
+          72,
+          169
+        ],
+        "size": [
+          364,
+          279
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "sleep_loop",
+    "source": "research/garden-guard/shop/claude/garden_sleep_loop_candidate.png",
+    "source_sha256": "c4aa97dd5e05221aa591cee05dff90be4b9e905ed3e7dd4924b436b0a4b61c37",
+    "target": "research/garden-guard/shop/normalized/claude/life/sleep_loop.png",
+    "sha256": "5e067cdbbdd033a95c954516ba4c9f591ad32dbfa19a28a9b83179b54e9532eb",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          88,
+          293,
+          443,
+          551
+        ],
+        "base_footprint": [
+          84,
+          200,
+          424,
+          448
+        ],
+        "position": [
+          84,
+          201
+        ],
+        "size": [
+          340,
+          247
+        ]
+      },
+      {
+        "master_bounds": [
+          73,
+          289,
+          429,
+          551
+        ],
+        "base_footprint": [
+          84,
+          196,
+          424,
+          448
+        ],
+        "position": [
+          84,
+          198
+        ],
+        "size": [
+          340,
+          250
+        ]
+      },
+      {
+        "master_bounds": [
+          87,
+          284,
+          442,
+          550
+        ],
+        "base_footprint": [
+          84,
+          192,
+          424,
+          448
+        ],
+        "position": [
+          84,
+          193
+        ],
+        "size": [
+          340,
+          255
+        ]
+      },
+      {
+        "master_bounds": [
+          72,
+          293,
+          430,
+          553
+        ],
+        "base_footprint": [
+          84,
+          200,
+          424,
+          448
+        ],
+        "position": [
+          84,
+          201
+        ],
+        "size": [
+          340,
+          247
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "wake",
+    "source": "research/garden-guard/shop/claude/garden_wake_candidate.png",
+    "source_sha256": "efec6b9083d5e1b50125f765cc9703bafb1a9270ca69f9ceaa26996a651ee445",
+    "target": "research/garden-guard/shop/normalized/claude/life/wake.png",
+    "sha256": "c445910db78285bd9e0fb58cac683d280ce96d7e0d4157623ad5ce30e0e1c5b8",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          47,
+          225,
+          495,
+          551
+        ],
+        "base_footprint": [
+          40,
+          132,
+          472,
+          447
+        ],
+        "position": [
+          40,
+          133
+        ],
+        "size": [
+          432,
+          314
+        ]
+      },
+      {
+        "master_bounds": [
+          79,
+          168,
+          445,
+          556
+        ],
+        "base_footprint": [
+          80,
+          80,
+          428,
+          448
+        ],
+        "position": [
+          80,
+          80
+        ],
+        "size": [
+          347,
+          368
+        ]
+      },
+      {
+        "master_bounds": [
+          113,
+          133,
+          459,
+          556
+        ],
+        "base_footprint": [
+          92,
+          44,
+          415,
+          448
+        ],
+        "position": [
+          92,
+          53
+        ],
+        "size": [
+          323,
+          395
+        ]
+      },
+      {
+        "master_bounds": [
+          105,
+          105,
+          461,
+          555
+        ],
+        "base_footprint": [
+          84,
+          17,
+          424,
+          448
+        ],
+        "position": [
+          84,
+          18
+        ],
+        "size": [
+          340,
+          430
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "clip": "celebrate",
+    "source": "research/garden-guard/shop/claude/garden_celebrate_candidate.png",
+    "source_sha256": "1bb056298e29ed133909fca8628f8cdba97307b99bae3bf6cb87753904bd40d8",
+    "target": "research/garden-guard/shop/normalized/claude/life/celebrate.png",
+    "sha256": "c7a2cd039c0cd52da214bf94d6025081b6b2cdd11d570df256a622e7f9fd4753",
+    "canvas": [
+      2048,
+      512
+    ],
+    "frames": 4,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          87,
+          157,
+          439,
+          563
+        ],
+        "base_footprint": [
+          88,
+          68,
+          420,
+          448
+        ],
+        "position": [
+          90,
+          68
+        ],
+        "size": [
+          329,
+          380
+        ]
+      },
+      {
+        "master_bounds": [
+          92,
+          119,
+          418,
+          559
+        ],
+        "base_footprint": [
+          100,
+          32,
+          408,
+          448
+        ],
+        "position": [
+          100,
+          32
+        ],
+        "size": [
+          308,
+          416
+        ]
+      },
+      {
+        "master_bounds": [
+          109,
+          102,
+          440,
+          556
+        ],
+        "base_footprint": [
+          96,
+          16,
+          416,
+          448
+        ],
+        "position": [
+          98,
+          16
+        ],
+        "size": [
+          315,
+          432
+        ]
+      },
+      {
+        "master_bounds": [
+          118,
+          119,
+          476,
+          562
+        ],
+        "base_footprint": [
+          88,
+          28,
+          424,
+          448
+        ],
+        "position": [
+          88,
+          32
+        ],
+        "size": [
+          336,
+          416
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "slime",
+    "context": "battle",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/slime/battle/garden_idle_candidate.png",
+    "source_sha256": "c2cabdf85595c233b4ce1060279c3d9df70ffe016530e6673eb73ee381e68075",
+    "target": "research/garden-guard/shop/normalized/slime/battle/idle.png",
+    "sha256": "bcbcbf8542a127321ec045287ec3793ae7178da56ca458b51b7de43125ee91d3",
+    "canvas": [
+      384,
+      128
+    ],
+    "frames": 3,
+    "frame_order": [
+      0,
+      1,
+      2
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          144,
+          335,
+          590,
+          697
+        ],
+        "base_footprint": [
+          29,
+          65,
+          103,
+          126
+        ],
+        "position": [
+          29,
+          66
+        ],
+        "size": [
+          74,
+          60
+        ]
+      },
+      {
+        "master_bounds": [
+          137,
+          374,
+          596,
+          695
+        ],
+        "base_footprint": [
+          30,
+          65,
+          103,
+          127
+        ],
+        "position": [
+          30,
+          76
+        ],
+        "size": [
+          73,
+          51
+        ]
+      },
+      {
+        "master_bounds": [
+          139,
+          341,
+          590,
+          697
+        ],
+        "base_footprint": [
+          29,
+          65,
+          104,
+          127
+        ],
+        "position": [
+          29,
+          68
+        ],
+        "size": [
+          75,
+          59
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "slime",
+    "context": "battle",
+    "clip": "move",
+    "source": "research/garden-guard/shop/slime/battle/garden_move_candidate.png",
+    "source_sha256": "4612687cf574431cfb7679f7198c663b43cf72933cc1eeaabaabad360485b969",
+    "target": "research/garden-guard/shop/normalized/slime/battle/move.png",
+    "sha256": "dad3899e57609da1cbf079527d7bdf8e823e9b1c33f9a53168157974051b6e72",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          163,
+          362,
+          737,
+          824
+        ],
+        "base_footprint": [
+          25,
+          64,
+          106,
+          126
+        ],
+        "position": [
+          27,
+          64
+        ],
+        "size": [
+          77,
+          62
+        ]
+      },
+      {
+        "master_bounds": [
+          141,
+          415,
+          774,
+          809
+        ],
+        "base_footprint": [
+          23,
+          69,
+          111,
+          125
+        ],
+        "position": [
+          23,
+          70
+        ],
+        "size": [
+          88,
+          55
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "slime",
+    "context": "battle",
+    "clip": "attack",
+    "source": "research/garden-guard/shop/slime/battle/garden_attack_candidate.png",
+    "source_sha256": "d0feb671723a5ff6b894cd6e121e14e67bd55c903736258b89986c0e6d450f9e",
+    "target": "research/garden-guard/shop/normalized/slime/battle/attack.png",
+    "sha256": "f75c837f59f66643058f1f2be65c5b0a9a55fa783d7c5a0b69cd768a18e8a05c",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          47,
+          420,
+          331,
+          574
+        ],
+        "base_footprint": [
+          21,
+          85,
+          107,
+          125
+        ],
+        "position": [
+          27,
+          85
+        ],
+        "size": [
+          74,
+          40
+        ]
+      },
+      {
+        "master_bounds": [
+          52,
+          437,
+          332,
+          576
+        ],
+        "base_footprint": [
+          21,
+          92,
+          107,
+          125
+        ],
+        "position": [
+          31,
+          92
+        ],
+        "size": [
+          66,
+          33
+        ]
+      },
+      {
+        "master_bounds": [
+          76,
+          297,
+          303,
+          537
+        ],
+        "base_footprint": [
+          30,
+          42,
+          96,
+          112
+        ],
+        "position": [
+          30,
+          42
+        ],
+        "size": [
+          66,
+          70
+        ]
+      },
+      {
+        "master_bounds": [
+          62,
+          291,
+          303,
+          521
+        ],
+        "base_footprint": [
+          26,
+          40,
+          96,
+          103
+        ],
+        "position": [
+          28,
+          40
+        ],
+        "size": [
+          66,
+          63
+        ]
+      },
+      {
+        "master_bounds": [
+          72,
+          293,
+          311,
+          522
+        ],
+        "base_footprint": [
+          29,
+          40,
+          98,
+          104
+        ],
+        "position": [
+          30,
+          40
+        ],
+        "size": [
+          67,
+          64
+        ]
+      },
+      {
+        "master_bounds": [
+          100,
+          313,
+          299,
+          548
+        ],
+        "base_footprint": [
+          39,
+          46,
+          94,
+          114
+        ],
+        "position": [
+          39,
+          49
+        ],
+        "size": [
+          55,
+          65
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "slime",
+    "context": "battle",
+    "clip": "hurt",
+    "source": "research/garden-guard/shop/slime/battle/garden_hurt_candidate.png",
+    "source_sha256": "d7c12e3f0a5c9b0c3a2f9a4cec78e721ab8edc458b12324e2d7777dbd1bc187e",
+    "target": "research/garden-guard/shop/normalized/slime/battle/hurt.png",
+    "sha256": "6d12f8fbe14d7415ad0af80d05faf1a2ca3c80cd21c20d11f33026bb75a2e752",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          164,
+          398,
+          749,
+          813
+        ],
+        "base_footprint": [
+          26,
+          69,
+          105,
+          125
+        ],
+        "position": [
+          26,
+          69
+        ],
+        "size": [
+          79,
+          56
+        ]
+      },
+      {
+        "master_bounds": [
+          140,
+          387,
+          726,
+          820
+        ],
+        "base_footprint": [
+          23,
+          67,
+          102,
+          124
+        ],
+        "position": [
+          24,
+          67
+        ],
+        "size": [
+          77,
+          57
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "idle",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_idle_candidate.png",
+    "source_sha256": "a9d866f9b93a183dfbd1346a1b90bc35fb9b2937555cdf02deb9e9931ee10fe2",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/idle.png",
+    "sha256": "9bf9f8ce6ba0c968e6ac703a275d82c4e652e863092465b5e69df86044f62289",
+    "canvas": [
+      384,
+      128
+    ],
+    "frames": 3,
+    "frame_order": [
+      0,
+      1,
+      2
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          127,
+          357,
+          682,
+          698
+        ],
+        "base_footprint": [
+          23,
+          63,
+          120,
+          124
+        ],
+        "position": [
+          23,
+          64
+        ],
+        "size": [
+          97,
+          60
+        ]
+      },
+      {
+        "master_bounds": [
+          126,
+          362,
+          681,
+          699
+        ],
+        "base_footprint": [
+          22,
+          64,
+          120,
+          124
+        ],
+        "position": [
+          22,
+          64
+        ],
+        "size": [
+          98,
+          60
+        ]
+      },
+      {
+        "master_bounds": [
+          126,
+          363,
+          682,
+          700
+        ],
+        "base_footprint": [
+          22,
+          64,
+          120,
+          124
+        ],
+        "position": [
+          22,
+          65
+        ],
+        "size": [
+          98,
+          59
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "move",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_move_candidate.png",
+    "source_sha256": "ccdc108789ed74cddb6588c2de490795b23387287a270f114bc06ccbb0c553b5",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/move.png",
+    "sha256": "d5e37aa1bbe67cbdc05352d6505c5b6587757b517e760ef3901ad2cd42f8cb4d",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          148,
+          428,
+          821,
+          844
+        ],
+        "base_footprint": [
+          22,
+          62,
+          120,
+          124
+        ],
+        "position": [
+          22,
+          63
+        ],
+        "size": [
+          98,
+          61
+        ]
+      },
+      {
+        "master_bounds": [
+          168,
+          417,
+          810,
+          862
+        ],
+        "base_footprint": [
+          25,
+          60,
+          117,
+          125
+        ],
+        "position": [
+          25,
+          61
+        ],
+        "size": [
+          92,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "attack",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_attack_candidate.png",
+    "source_sha256": "94f8a5f5b7697e8dd7d58bd7d3a885bd32eb2bd23bdf2dc8eb1079785cbb1f98",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/attack.png",
+    "sha256": "51ec3fbee51d2094ff03167c7b6c44cd4a8bfc4177fd73f7699fca265e73d354",
+    "canvas": [
+      640,
+      128
+    ],
+    "frames": 5,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          74,
+          354,
+          410,
+          563
+        ],
+        "base_footprint": [
+          23,
+          63,
+          120,
+          124
+        ],
+        "position": [
+          23,
+          64
+        ],
+        "size": [
+          97,
+          60
+        ]
+      },
+      {
+        "master_bounds": [
+          117,
+          371,
+          411,
+          564
+        ],
+        "base_footprint": [
+          34,
+          67,
+          118,
+          124
+        ],
+        "position": [
+          34,
+          69
+        ],
+        "size": [
+          84,
+          55
+        ]
+      },
+      {
+        "master_bounds": [
+          162,
+          258,
+          426,
+          553
+        ],
+        "base_footprint": [
+          48,
+          32,
+          126,
+          120
+        ],
+        "position": [
+          48,
+          33
+        ],
+        "size": [
+          78,
+          87
+        ]
+      },
+      {
+        "master_bounds": [
+          55,
+          299,
+          327,
+          525
+        ],
+        "base_footprint": [
+          16,
+          43,
+          97,
+          112
+        ],
+        "position": [
+          16,
+          45
+        ],
+        "size": [
+          81,
+          67
+        ]
+      },
+      {
+        "master_bounds": [
+          99,
+          331,
+          363,
+          552
+        ],
+        "base_footprint": [
+          30,
+          55,
+          104,
+          120
+        ],
+        "position": [
+          30,
+          58
+        ],
+        "size": [
+          74,
+          62
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "hurt",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_hurt_candidate.png",
+    "source_sha256": "e6e99c54aaa05125dcd2a8a1c473c2775110aa892ea7abc4bc4d9843b902aee0",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/hurt.png",
+    "sha256": "4f6728d2dd7dc04e9fd6f1fb6a10fb69211857e8e84815389a542c985faad8fb",
+    "canvas": [
+      128,
+      128
+    ],
+    "frames": 1,
+    "frame_order": [
+      0
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          335,
+          532,
+          1136,
+          1115
+        ],
+        "base_footprint": [
+          31,
+          61,
+          121,
+          125
+        ],
+        "position": [
+          32,
+          61
+        ],
+        "size": [
+          88,
+          64
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "curl",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_curl_candidate.png",
+    "source_sha256": "886a51e12a77b796968f3d685e5f339ba34f108fb2b071f2b0f3ce04631c0470",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/curl.png",
+    "sha256": "f9b57c4e713a0a3c7fe462e944e1cdde306a4745d414f28dc8acc0853f4c5f95",
+    "canvas": [
+      768,
+      128
+    ],
+    "frames": 6,
+    "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          57,
+          369,
+          349,
+          532
+        ],
+        "base_footprint": [
+          20,
+          66,
+          123,
+          125
+        ],
+        "position": [
+          20,
+          68
+        ],
+        "size": [
+          103,
+          57
+        ]
+      },
+      {
+        "master_bounds": [
+          79,
+          322,
+          327,
+          516
+        ],
+        "base_footprint": [
+          30,
+          52,
+          110,
+          121
+        ],
+        "position": [
+          30,
+          58
+        ],
+        "size": [
+          80,
+          63
+        ]
+      },
+      {
+        "master_bounds": [
+          129,
+          275,
+          362,
+          521
+        ],
+        "base_footprint": [
+          48,
+          32,
+          126,
+          120
+        ],
+        "position": [
+          48,
+          38
+        ],
+        "size": [
+          78,
+          82
+        ]
+      },
+      {
+        "master_bounds": [
+          0,
+          315,
+          336,
+          517
+        ],
+        "base_footprint": [
+          38,
+          48,
+          117,
+          118
+        ],
+        "position": [
+          38,
+          71
+        ],
+        "size": [
+          79,
+          47
+        ]
+      },
+      {
+        "master_bounds": [
+          88,
+          362,
+          308,
+          532
+        ],
+        "base_footprint": [
+          32,
+          66,
+          109,
+          124
+        ],
+        "position": [
+          33,
+          66
+        ],
+        "size": [
+          75,
+          58
+        ]
+      },
+      {
+        "master_bounds": [
+          90,
+          341,
+          301,
+          532
+        ],
+        "base_footprint": [
+          37,
+          60,
+          107,
+          124
+        ],
+        "position": [
+          37,
+          61
+        ],
+        "size": [
+          70,
+          63
+        ]
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "clip": "curled",
+    "source": "research/garden-guard/shop/armadillo/battle/garden_curled_candidate.png",
+    "source_sha256": "e12ffc4281c91958ad75fe0990380cd1afd84d0aa8fe7c15517b071bc7c6a610",
+    "target": "research/garden-guard/shop/normalized/armadillo/battle/curled.png",
+    "sha256": "e8681ba7756534f715a49df23867fa72fc2a5ddd1fa870d8e4b622970f7a4cc0",
+    "canvas": [
+      256,
+      128
+    ],
+    "frames": 2,
+    "frame_order": [
+      0,
+      1
+    ],
+    "registrations": [
+      {
+        "master_bounds": [
+          221,
+          442,
+          745,
+          851
+        ],
+        "base_footprint": [
+          32,
+          66,
+          109,
+          124
+        ],
+        "position": [
+          34,
+          66
+        ],
+        "size": [
+          74,
+          58
+        ]
+      },
+      {
+        "master_bounds": [
+          221,
+          401,
+          718,
+          859
+        ],
+        "base_footprint": [
+          37,
+          60,
+          107,
+          124
+        ],
+        "position": [
+          38,
+          60
+        ],
+        "size": [
+          69,
+          64
+        ]
+      }
+    ]
+  }
+]

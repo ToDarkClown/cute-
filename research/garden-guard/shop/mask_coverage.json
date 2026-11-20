@@ -1,0 +1,1012 @@
+[
+  {
+    "key": "bigmouth/default/battle",
+    "clip": "idle",
+    "pixels": [
+      755,
+      928
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/battle",
+    "clip": "move",
+    "pixels": [
+      683,
+      730
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/battle",
+    "clip": "attack",
+    "pixels": [
+      645,
+      822
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/battle",
+    "clip": "hurt",
+    "pixels": [
+      496
+    ],
+    "frames": 1
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/battle",
+    "clip": "idle",
+    "pixels": [
+      466,
+      492
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/battle",
+    "clip": "move",
+    "pixels": [
+      291,
+      245
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/battle",
+    "clip": "attack",
+    "pixels": [
+      284,
+      316
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/battle",
+    "clip": "hurt",
+    "pixels": [
+      91
+    ],
+    "frames": 1
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "idle",
+    "pixels": [
+      1299,
+      1324,
+      1329,
+      1336
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "walk",
+    "pixels": [
+      1105,
+      1154,
+      1097,
+      1125,
+      1058,
+      1101
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "pet_start",
+    "pixels": [
+      1058,
+      1080
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "pet_loop",
+    "pixels": [
+      817,
+      974,
+      881,
+      696
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "pet_end",
+    "pixels": [
+      1031,
+      1136
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "eat",
+    "pixels": [
+      974,
+      930,
+      910,
+      387,
+      944,
+      1058
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "play",
+    "pixels": [
+      752,
+      1114,
+      918,
+      671,
+      582,
+      887
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "held",
+    "pixels": [
+      951,
+      1300
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "land",
+    "pixels": [
+      888,
+      999
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "drowsy",
+    "pixels": [
+      968,
+      974,
+      966,
+      1070
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "sleep_start",
+    "pixels": [
+      749,
+      1073
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "sleep_loop",
+    "pixels": [
+      726,
+      769,
+      851,
+      857
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "wake",
+    "pixels": [
+      1072,
+      922,
+      336,
+      850
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/default/life",
+    "clip": "celebrate",
+    "pixels": [
+      1075,
+      675,
+      395,
+      1046
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "idle",
+    "pixels": [
+      555,
+      557,
+      573,
+      545
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "walk",
+    "pixels": [
+      487,
+      486,
+      412,
+      458,
+      417,
+      452
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "pet_start",
+    "pixels": [
+      410,
+      433
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "pet_loop",
+    "pixels": [
+      389,
+      336,
+      331,
+      317
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "pet_end",
+    "pixels": [
+      402,
+      395
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "eat",
+    "pixels": [
+      349,
+      333,
+      371,
+      270,
+      372,
+      368
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "play",
+    "pixels": [
+      339,
+      360,
+      342,
+      359,
+      266,
+      345
+    ],
+    "frames": 6
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "held",
+    "pixels": [
+      406,
+      460
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "land",
+    "pixels": [
+      379,
+      424
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "drowsy",
+    "pixels": [
+      348,
+      336,
+      332,
+      319
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "sleep_start",
+    "pixels": [
+      381,
+      443
+    ],
+    "frames": 2
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "sleep_loop",
+    "pixels": [
+      432,
+      447,
+      384,
+      427
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "wake",
+    "pixels": [
+      452,
+      466,
+      354,
+      401
+    ],
+    "frames": 4
+  },
+  {
+    "key": "bigmouth/bigmouth_garden/life",
+    "clip": "celebrate",
+    "pixels": [
+      416,
+      367,
+      264,
+      476
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "idle",
+    "pixels": [
+      321,
+      310,
+      293,
+      297
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "move",
+    "pixels": [
+      284,
+      219,
+      274,
+      257,
+      200,
+      250
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "attack",
+    "pixels": [
+      302,
+      331,
+      323,
+      301
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "hurt",
+    "pixels": [
+      272,
+      277
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "skill",
+    "pixels": [
+      267,
+      301,
+      285,
+      287,
+      283,
+      284
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/default/battle",
+    "clip": "retreat",
+    "pixels": [
+      218,
+      243,
+      222,
+      193
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "idle",
+    "pixels": [
+      136,
+      160,
+      132,
+      138
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "move",
+    "pixels": [
+      29,
+      15,
+      9,
+      8,
+      9,
+      12
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "attack",
+    "pixels": [
+      51,
+      35,
+      48,
+      47
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "hurt",
+    "pixels": [
+      126,
+      131
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "skill",
+    "pixels": [
+      10,
+      10,
+      10,
+      10,
+      12,
+      7
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/claude_garden/battle",
+    "clip": "retreat",
+    "pixels": [
+      23,
+      28,
+      20,
+      17
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "idle",
+    "pixels": [
+      5476,
+      5359,
+      5130,
+      5118
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "walk",
+    "pixels": [
+      4481,
+      4354,
+      3956,
+      3850,
+      4102,
+      3889
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "pet_start",
+    "pixels": [
+      4531,
+      3538
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "pet_loop",
+    "pixels": [
+      4258,
+      4263,
+      4522,
+      3835
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "pet_end",
+    "pixels": [
+      5522,
+      5463
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "eat",
+    "pixels": [
+      4653,
+      4613,
+      4723,
+      4696,
+      4539,
+      4568
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "play",
+    "pixels": [
+      4110,
+      3052,
+      4509,
+      4627,
+      1086,
+      4667
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "held",
+    "pixels": [
+      3151,
+      3223
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "land",
+    "pixels": [
+      4077,
+      4024
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "drowsy",
+    "pixels": [
+      4939,
+      4816,
+      4712,
+      4490
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "sleep_start",
+    "pixels": [
+      3108,
+      2036
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "sleep_loop",
+    "pixels": [
+      1017,
+      1177,
+      1219,
+      1220
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "wake",
+    "pixels": [
+      2907,
+      2184,
+      2233,
+      3714
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/default/life",
+    "clip": "celebrate",
+    "pixels": [
+      4393,
+      5092,
+      1463,
+      4913
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "idle",
+    "pixels": [
+      720,
+      685,
+      679,
+      598
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "walk",
+    "pixels": [
+      166,
+      397,
+      183,
+      308,
+      263,
+      145
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "pet_start",
+    "pixels": [
+      2889,
+      1607
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "pet_loop",
+    "pixels": [
+      1733,
+      1686,
+      1721,
+      1480
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "pet_end",
+    "pixels": [
+      1295,
+      973
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "eat",
+    "pixels": [
+      3943,
+      3690,
+      3598,
+      3390,
+      3335,
+      3123
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "play",
+    "pixels": [
+      313,
+      474,
+      522,
+      536,
+      684,
+      536
+    ],
+    "frames": 6
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "held",
+    "pixels": [
+      3169,
+      3107
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "land",
+    "pixels": [
+      718,
+      1557
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "drowsy",
+    "pixels": [
+      1275,
+      828,
+      680,
+      547
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "sleep_start",
+    "pixels": [
+      1938,
+      1574
+    ],
+    "frames": 2
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "sleep_loop",
+    "pixels": [
+      624,
+      589,
+      709,
+      605
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "wake",
+    "pixels": [
+      111,
+      59,
+      204,
+      253
+    ],
+    "frames": 4
+  },
+  {
+    "key": "claude/claude_garden/life",
+    "clip": "celebrate",
+    "pixels": [
+      1657,
+      4682,
+      4321,
+      3299
+    ],
+    "frames": 4
+  },
+  {
+    "key": "slime/default/battle",
+    "clip": "idle",
+    "pixels": [
+      3195,
+      3303,
+      3273
+    ],
+    "frames": 3
+  },
+  {
+    "key": "slime/default/battle",
+    "clip": "move",
+    "pixels": [
+      3407,
+      3486
+    ],
+    "frames": 2
+  },
+  {
+    "key": "slime/default/battle",
+    "clip": "attack",
+    "pixels": [
+      2288,
+      1551,
+      3148,
+      2956,
+      3108,
+      2485
+    ],
+    "frames": 6
+  },
+  {
+    "key": "slime/default/battle",
+    "clip": "hurt",
+    "pixels": [
+      2827,
+      3198
+    ],
+    "frames": 2
+  },
+  {
+    "key": "slime/slime_garden/battle",
+    "clip": "idle",
+    "pixels": [
+      1948,
+      1675,
+      1959
+    ],
+    "frames": 3
+  },
+  {
+    "key": "slime/slime_garden/battle",
+    "clip": "move",
+    "pixels": [
+      2313,
+      2321
+    ],
+    "frames": 2
+  },
+  {
+    "key": "slime/slime_garden/battle",
+    "clip": "attack",
+    "pixels": [
+      1066,
+      625,
+      2013,
+      1841,
+      1921,
+      1549
+    ],
+    "frames": 6
+  },
+  {
+    "key": "slime/slime_garden/battle",
+    "clip": "hurt",
+    "pixels": [
+      2039,
+      2276
+    ],
+    "frames": 2
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "idle",
+    "pixels": [
+      1619,
+      1598,
+      1592
+    ],
+    "frames": 3
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "move",
+    "pixels": [
+      1719,
+      1673
+    ],
+    "frames": 2
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "attack",
+    "pixels": [
+      1619,
+      1510,
+      2695,
+      1824,
+      2185
+    ],
+    "frames": 5
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "hurt",
+    "pixels": [
+      1507
+    ],
+    "frames": 1
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "curl",
+    "pixels": [
+      1306,
+      2000,
+      2695,
+      2967,
+      2206,
+      2421
+    ],
+    "frames": 6
+  },
+  {
+    "key": "armadillo/default/battle",
+    "clip": "curled",
+    "pixels": [
+      2206,
+      2421
+    ],
+    "frames": 2
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "idle",
+    "pixels": [
+      1175,
+      1205,
+      1198
+    ],
+    "frames": 3
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "move",
+    "pixels": [
+      1245,
+      1336
+    ],
+    "frames": 2
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "attack",
+    "pixels": [
+      1155,
+      990,
+      2045,
+      1156,
+      1490
+    ],
+    "frames": 5
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "hurt",
+    "pixels": [
+      1117
+    ],
+    "frames": 1
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "curl",
+    "pixels": [
+      1033,
+      1320,
+      1784,
+      980,
+      1445,
+      1665
+    ],
+    "frames": 6
+  },
+  {
+    "key": "armadillo/armadillo_garden/battle",
+    "clip": "curled",
+    "pixels": [
+      1686,
+      1944
+    ],
+    "frames": 2
+  }
+]

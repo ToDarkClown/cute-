@@ -1,0 +1,182 @@
+[
+  {
+    "clip": "idle",
+    "source": "exec-b2632294-1788-4168-b6ed-3412a317bef8.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_idle_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "b3358c04b50f64b3aacfa880246919b48bbfcbbe485bee8d48d9ca95ad8cd416",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "walk",
+    "source": "exec-586f4e89-9969-42bc-9706-d223c26eebe2.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_walk_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "00ba38f379df197baf1395b187c4314d8ae7eea6a9fbf22e3446e3a8f1208d94",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "eat",
+    "source": "exec-2e2494a5-26cd-481b-8ea1-cefe7624f815.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_eat_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "36b7d736923f4b6530424d86646135ca2b53a8af4aee1ace35e571b465024333",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "pet_start",
+    "source": "exec-9035776f-5c73-4305-b759-3b6252825f7b.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_pet_start_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "f3df1c73648592fd1a5d713d6284c52054e9e48a5728e8fa38d61ae8c02956ab",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "pet_loop",
+    "source": "exec-d54fb28f-699f-422f-a5f1-29a2670de4bd.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_pet_loop_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "e8142eb11520000709039bd614fe88961cab9fe79801cccdfc86b1fd962c1bf6",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "pet_end",
+    "source": "exec-7c26fe71-2635-4224-9f0b-ca4b691fc0a5.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_pet_end_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "4dbb1815250dac25c6a9b5e56c728ecba9ab470cd0f89f341694e000cf8298a8",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "play",
+    "source": "exec-edf5976c-3211-4ec5-8c76-96b1b7a88718.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_play_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      9,
+      255
+    ],
+    "sha256": "11b50195ab875e6e58fdf467394c521bc2859c9af365d0f1c4514b211a502640",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "held",
+    "source": "exec-c14ed9de-0942-4de9-b3e9-874ba7417beb.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_held_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "ee70e787055122d2754a34d0bf1ef172abf0d238575559565fbed55cc9649f40",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "land",
+    "source": "exec-361ba1f0-cc05-4f34-ba45-63f81fb039f7.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_land_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "3ac52bc6dc2a629db34b857756b30dc8a75acb6436ebdbfcd7c4a3049ce59807",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "drowsy",
+    "source": "exec-392f74f9-7c1b-480b-8fc2-3fca78aed6b3.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_drowsy_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      9,
+      255
+    ],
+    "sha256": "032b75accfdeab2a6805ef60d1529edcfe0e883134819dbaecce26d1c2dc690b",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "sleep_start",
+    "source": "exec-b2e689e2-cbc9-4384-8031-b6f2b2be35f6.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_sleep_start_candidate.png",
+    "size": [
+      1774,
+      887
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "f2fa92421ee9a5db4e903c2917f7e1222065b483d94fb4e679943bba74736304",
+    "status": "candidate_not_imported"
+  },
+  {
+    "clip": "sleep_loop",
+    "source": "exec-ed4b30e5-84f2-4fbd-a5a9-24abbb091aa7.png",
+    "candidate": "research\\garden-guard\\shop\\claude\\garden_sleep_loop_candidate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha_range": [
+      0,
+      255
+    ],
+    "sha256": "c4aa97dd5e05221aa591cee05dff90be4b9e905ed3e7dd4924b436b0a4b61c37",
+    "status": "candidate_not_imported"
+  }
+]

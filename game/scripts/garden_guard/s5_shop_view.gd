@@ -1,0 +1,613 @@
+extends Control
+## Browse products and preview a draft before saving an outfit.
+var app: Node
+var target = "bigmouth"
+var category = "all"
+var scope = "guardian"
+var query = ""
+var drafts: Dictionary = {}
+var selected: Dictionary = {}
+var grid: GridContainer
+var scroll: ScrollContainer
+var wallet: Label
+var detail: Label
+var notice: Label
+var buy_button: Button
+var apply_button: Button
+var targets: OptionButton
+var preview_panel: PanelContainer
+var preview_area: Control
+var preview_sprite: AnimatedSprite2D
+var slots: HBoxContainer
+var compare_button: Button
+var reset_button: Button
+var fitting_status: Label
+var active = true
+var action_left = 0.0
+var last_action = ""
+var small = false
+var comparing = false
+var preview_dragging = false
+var preview_drag_start = Vector2.ZERO
+var preview_origin = Vector2.ZERO
+var action_queue: Array = []
+var clip_picker: OptionButton
+var scope_buttons: Dictionary = {}
+var category_picker: OptionButton
+var scene_preview: TextureRect
+var scene_variant = "default"
+var previously_previewed_scene = false
+
+func box(color: Color, border: Color = Color("d7c7a9")) -> StyleBoxFlat:
+	var style = StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(10)
+	style.set_content_margin_all(12)
+	return style
+
+func column(parent: Node) -> VBoxContainer:
+	var node = VBoxContainer.new()
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.add_theme_constant_override("separation", 10)
+	parent.add_child(node)
+	return node
+
+func row(parent: Node) -> HBoxContainer:
+	var node = HBoxContainer.new()
+	node.add_theme_constant_override("separation", 10)
+	parent.add_child(node)
+	return node
+
+func label(parent: Node, value: String, font_size: int = 18) -> Label:
+	var node = Label.new()
+	node.text = value
+	node.add_theme_font_size_override("font_size", font_size + (2 if app != null and app.model.state.settings.large_text else 0))
+	parent.add_child(node)
+	return node
+
+func button(parent: Node, value: String, action: Callable, primary: bool = false) -> Button:
+	var node = Button.new()
+	node.text = value
+	node.custom_minimum_size.y = 40
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var style = box(Color("526b41") if primary else Color("f4ebd8"))
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	node.add_theme_stylebox_override("normal", style)
+	if primary: node.add_theme_color_override("font_color", Color("fff9ed"))
+	node.pressed.connect(action)
+	parent.add_child(node)
+	return node
+
+func setup(controller: Node) -> void:
+	app = controller
+	small = app.small_mode()
+	target = app.model.state.camp.selected_companion_id
+	if not target in app.model.cosmetic_shop.targets: target = "bigmouth"
+	add_theme_color_override("font_color", Color("513c30"))
+	add_theme_color_override("font_hover_color", Color("314625"))
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var margin = MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 16 if small else 24)
+	add_child(margin)
+	var content = row(margin)
+	if not small: build_preview(content)
+	var panel = PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", box(Color("fff9ed"), Color("795247")))
+	content.add_child(panel)
+	var shop = column(panel)
+	shop.add_theme_constant_override("separation", 7 if small else 8)
+	var heading = row(shop)
+	var title = label(heading, "萝卜小铺", 26)
+	if small: app.enable_window_drag(title)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wallet = label(heading, "", 20)
+	var close_button = button(heading, "关闭", app.close_modal)
+	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	var tabs = row(shop)
+	for entry in [["守卫", "guardian"], ["怪物", "monster"], ["场景装扮", "scene"], ["已拥有", "owned"]]:
+		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
+		tab.toggle_mode = true
+		tab.add_theme_stylebox_override("pressed", box(Color("526b41")))
+		tab.add_theme_color_override("font_pressed_color", Color("fff9ed"))
+		scope_buttons[entry[1]] = tab
+	var filter_row = row(shop)
+	targets = OptionButton.new()
+	targets.clip_text = true
+	targets.fit_to_longest_item = false
+	targets.custom_minimum_size.x = 150
+	targets.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	filter_row.add_child(targets)
+	targets.item_selected.connect(func(index):
+		target = targets.get_item_metadata(index)
+		selected = {}
+		scene_variant = "default"
+		comparing = false
+		notice.text = ""
+		refresh())
+	var search = LineEdit.new()
+	search.placeholder_text = "搜装扮"
+	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	filter_row.add_child(search)
+	search.text_changed.connect(func(value): query = value; refresh())
+	var filters = row(shop) if small else filter_row
+	var categories = OptionButton.new()
+	category_picker = categories
+	categories.tooltip_text = "装扮分类"
+	for entry in [["全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
+		categories.add_item(entry[0])
+		categories.set_item_metadata(categories.item_count - 1, entry[1])
+	categories.item_selected.connect(func(index): category = categories.get_item_metadata(index); refresh())
+	filters.add_child(categories)
+	var sort = OptionButton.new()
+	sort.add_item("推荐")
+	sort.add_item("低价优先")
+	sort.add_item("已拥有优先")
+	sort.item_selected.connect(func(index): set_meta("sort", index); refresh())
+	filters.add_child(sort)
+	if small:
+		var fitting_panel = PanelContainer.new()
+		fitting_panel.add_theme_stylebox_override("panel", box(Color("f4ebd8")))
+		shop.add_child(fitting_panel)
+		build_fitting_controls(column(fitting_panel))
+	scroll = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	shop.add_child(scroll)
+	grid = GridContainer.new()
+	grid.columns = 2 if small else 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	scroll.add_child(grid)
+	shop.add_child(HSeparator.new())
+	var transaction_row = row(shop)
+	transaction_row.custom_minimum_size.y = 40
+	var message = column(transaction_row)
+	message.alignment = BoxContainer.ALIGNMENT_CENTER
+	detail = label(message, "选择一件装扮试穿", 17)
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice = label(message, "", 17)
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.hide()
+	buy_button = button(transaction_row, "购买", buy_selected, true)
+	buy_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	populate_targets()
+	tree_exiting.connect(restore_live_view)
+	refresh()
+
+func build_preview(parent: Node) -> void:
+	var dock = Control.new()
+	dock.custom_minimum_size.x = 310
+	dock.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(dock)
+	preview_panel = PanelContainer.new()
+	preview_panel.custom_minimum_size.x = 310
+	preview_panel.add_theme_stylebox_override("panel", box(Color("fff9ed"), Color("795247")))
+	dock.add_child(preview_panel)
+	preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var body = column(preview_panel)
+	var title = label(body, "试衣间", 23)
+	title.tooltip_text = "拖动标题可移动试衣间"
+	title.mouse_filter = Control.MOUSE_FILTER_STOP
+	title.gui_input.connect(drag_preview)
+	preview_area = Control.new()
+	preview_area.custom_minimum_size.y = 280
+	preview_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview_area.mouse_filter = Control.MOUSE_FILTER_STOP
+	preview_area.tooltip_text = "点击角色预览一个动作"
+	preview_area.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			random_action())
+	preview_area.clip_contents = true
+	body.add_child(preview_area)
+	var backdrop = Panel.new()
+	backdrop.add_theme_stylebox_override("panel", box(Color("f4ebd7"), Color("eee2c8")))
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview_area.add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	preview_sprite = AnimatedSprite2D.new()
+	preview_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	preview_area.add_child(preview_sprite)
+	scene_preview = make_scene_preview(preview_area)
+	scene_preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	preview_area.resized.connect(func(): preview_sprite.position = preview_area.size * 0.5)
+	build_fitting_controls(body)
+
+func build_fitting_controls(body: VBoxContainer) -> void:
+	var status_row = row(body)
+	fitting_status = label(status_row, "", 15)
+	fitting_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fitting_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var tools = row(body)
+	tools.add_theme_constant_override("separation", 6)
+	clip_picker = OptionButton.new()
+	clip_picker.clip_text = true
+	clip_picker.fit_to_longest_item = false
+	clip_picker.custom_minimum_size.x = 135
+	clip_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clip_picker.add_theme_font_size_override("font_size", 16 + (2 if app.model.state.settings.large_text else 0))
+	clip_picker.tooltip_text = "预览角色动作"
+	tools.add_child(clip_picker)
+	clip_picker.item_selected.connect(func(index):
+		var value: String = clip_picker.get_item_metadata(index)
+		if is_scene_target():
+			scene_variant = value
+			refresh_preview()
+		else:
+			show_action(value))
+	compare_button = button(tools, "对比", func():
+		comparing = compare_button.button_pressed
+		refresh())
+	compare_button.toggle_mode = true
+	compare_button.tooltip_text = "切换查看正式搭配和试穿搭配"
+	reset_button = button(tools, "还原", reset_preview)
+	reset_button.tooltip_text = "撤销本次试穿，恢复正式搭配"
+	for control in [clip_picker, compare_button, reset_button]:
+		control.custom_minimum_size.y = 34
+	for control in [compare_button, reset_button]:
+		control.flat = true
+		control.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	slots = row(body)
+	slots.add_theme_constant_override("separation", 5)
+	if small:
+		scene_preview = make_scene_preview(body)
+		scene_preview.custom_minimum_size.y = 86
+	apply_button = button(status_row if small else body, "应用搭配", apply_outfit, true)
+	if small:
+		apply_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+
+func drag_preview(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		preview_dragging = event.pressed
+		preview_drag_start = get_global_mouse_position()
+		preview_origin = preview_panel.global_position
+	if event is InputEventMouseMotion and preview_dragging:
+		var point = preview_origin + get_global_mouse_position() - preview_drag_start
+		point.x = clampf(point.x, 0, maxf(0, size.x - preview_panel.size.x))
+		point.y = clampf(point.y, 0, maxf(0, size.y - preview_panel.size.y))
+		preview_panel.global_position = point
+
+func target_name(id: String) -> String:
+	var scenes: Dictionary = app.model.cosmetic_shop.scene_targets
+	if scenes.has(id): return scenes[id].name
+	var guardian: bool = id in app.model.cosmetic_shop.guardians
+	var entry: Dictionary = app.model.lookup(app.model.data.guardians,id) if guardian else app.model.definition(id,false)
+	return {"bigmouth": "大嘴守卫", "slime": "慢悠悠史莱姆", "armadillo": "犰狳侦察员"}.get(id, entry.get("name", id))
+
+func change_scope(value: String) -> void:
+	scope = value
+	selected = {}
+	scene_variant = "default"
+	category = "all"
+	category_picker.select(0)
+	comparing = false
+	notice.text = ""
+	if scope == "guardian" and not target in app.model.cosmetic_shop.guardians: target = "bigmouth"
+	if scope == "monster" and (target in app.model.cosmetic_shop.guardians or is_scene_target()): target = "slime"
+	if scope == "scene" and not is_scene_target(): target = "scene_plot"
+	category_picker.visible = scope != "scene"
+	populate_targets()
+	refresh()
+
+func populate_targets() -> void:
+	targets.clear()
+	var ids: Array = app.model.cosmetic_shop.targets + app.model.cosmetic_shop.scene_targets.keys()
+	for id in ids:
+		var scene: bool = app.model.cosmetic_shop.scene_targets.has(id)
+		if scope == "guardian" and not id in app.model.cosmetic_shop.guardians: continue
+		if scope == "monster" and (scene or id in app.model.cosmetic_shop.guardians): continue
+		if scope == "scene" and not scene: continue
+		targets.add_item(target_name(id))
+		targets.set_item_metadata(targets.item_count - 1, id)
+		if id == target: targets.select(targets.item_count - 1)
+
+func draft() -> Dictionary:
+	if not drafts.has(target): drafts[target] = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
+	return drafts[target]
+
+func refresh() -> void:
+	for id in scope_buttons: scope_buttons[id].set_pressed_no_signal(id == scope)
+	var profile = app.model.state.profile
+	var owned = profile.cosmetics.owned
+	wallet.text = "%d 金币" % profile.coins
+	var old_scroll = scroll.scroll_vertical
+	for child in grid.get_children(): grid.remove_child(child); child.queue_free()
+	var visible_items = app.model.cosmetic_shop.items.filter(func(item): return target in item.targets and (category == "all" or item.kind == category) and (query.is_empty() or query in item.name) and (scope != "owned" or item.id in owned))
+	if get_meta("sort", 0) == 1: visible_items.sort_custom(func(a,b): return a.price < b.price)
+	if get_meta("sort", 0) == 2: visible_items.sort_custom(func(a,b): return (a.id in owned) and not (b.id in owned))
+	var formal = app.model.cosmetic_shop.outfit(profile, target)
+	for item in visible_items: build_tile(item, owned, formal)
+	if visible_items.is_empty():
+		label(grid, "没有符合筛选条件的装扮", 17)
+	refresh_fitting_controls(formal, owned)
+	refresh_purchase(profile, owned)
+	scroll.set_deferred("scroll_vertical", old_scroll)
+	refresh_preview()
+	populate_clips()
+
+func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
+	var outfit = draft()
+	var changed = outfit != formal
+	if not changed:
+		comparing = false
+	compare_button.disabled = not changed
+	compare_button.set_pressed_no_signal(comparing)
+	reset_button.disabled = not changed
+	for child in slots.get_children(): slots.remove_child(child); child.queue_free()
+	var shown_outfit = formal if comparing else outfit
+	slots.visible = not shown_outfit.is_empty()
+	for slot in ["skin", "head", "color", "aura"]:
+		var id = shown_outfit.get(slot, "")
+		if id.is_empty(): continue
+		var item_name: String = app.model.cosmetic_shop.by_id[id].name
+		var btn = button(slots, "", func(): draft().erase(slot); refresh())
+		btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		btn.custom_minimum_size = Vector2(50, 36)
+		btn.icon = app.cosmetic_visuals.item_texture(id)
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.expand_icon = true
+		btn.add_theme_constant_override("icon_max_width", 28)
+		btn.disabled = comparing
+		btn.tooltip_text = item_name if comparing else "移除「%s」" % item_name
+		btn.accessibility_name = btn.tooltip_text
+	var unowned = outfit.values().filter(func(id): return not id in owned)
+	fitting_status.text = "正式搭配" if comparing or not changed else "试穿中" if unowned.is_empty() else "试穿中 · 有未购装扮"
+	if small and not is_scene_target(): fitting_status.text = "桌边预览 · " + fitting_status.text
+	fitting_status.tooltip_text = fitting_status.text
+	apply_button.disabled = not changed or comparing or not unowned.is_empty() or app.save_failure or app.store.blocked
+	apply_button.tooltip_text = "尚未购买：" + "、".join(unowned.map(func(id): return app.model.cosmetic_shop.by_id[id].name)) if not unowned.is_empty() else "将当前搭配保存为正式外观"
+
+func refresh_purchase(profile: Dictionary, owned: Array) -> void:
+	buy_button.visible = not selected.is_empty() and not selected.id in owned
+	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
+	detail.text = "选择一件装扮试穿"
+	if selected.is_empty(): return
+	detail.text = selected.name
+	if selected.id in owned:
+		detail.text += " · 已拥有"
+		return
+	buy_button.text = "购买 · %d 金币" % selected.price
+	if selected.targets.all(func(id): return id in app.model.cosmetic_shop.guardians and not id in profile.unlocked):
+		buy_button.disabled = true
+		detail.text += " · 需先解锁适用守卫"
+	elif profile.coins < selected.price:
+		buy_button.disabled = true
+		detail.text += " · 还差 %d 金币" % (selected.price - profile.coins)
+
+func populate_clips() -> void:
+	if clip_picker == null: return
+	clip_picker.clear()
+	if is_scene_target():
+		var variants = {"scene_seed":{"daikon":"萝卜种子","leafy":"叶菜种子","edamame":"毛豆种子"},
+			"scene_home":{"default":"完好","damaged":"受损"},
+			"scene_cart":{"default":"完好","damaged":"损坏"},
+			"scene_basket":{"default":"完好","damaged":"受损"}}.get(target, {})
+		for variant in variants:
+			clip_picker.add_item(variants[variant])
+			clip_picker.set_item_metadata(clip_picker.item_count-1, variant)
+			if variant == scene_variant: clip_picker.select(clip_picker.item_count-1)
+		clip_picker.visible = not variants.is_empty()
+		clip_picker.tooltip_text = "预览物件状态"
+		return
+	clip_picker.show()
+	clip_picker.tooltip_text = "预览角色动作"
+	var sprite = preview_actor_sprite()
+	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
+	var frames = sprite.sprite_frames
+	var names = {"idle":"待机", "walk":"小步", "move":"移动", "celebrate":"庆祝", "play":"陪玩", "wake":"醒来", "pet_start":"摸摸开始", "pet_loop":"摸摸", "pet_end":"摸摸结束", "eat":"吃东西", "held":"被提起", "land":"落地", "drowsy":"犯困", "sleep_start":"入睡", "sleep_loop":"熟睡", "attack":"攻击", "hurt":"受击", "skill":"技能", "retreat":"后退", "curl":"卷球", "curled":"蜷缩"}
+	for clip in frames.get_animation_names():
+		clip_picker.add_item("动作 · " + names.get(str(clip), str(clip)))
+		clip_picker.set_item_metadata(clip_picker.item_count - 1, str(clip))
+	sync_clip_label(sprite)
+
+func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
+	var tile = Button.new()
+	tile.name = "Product_" + item.id
+	tile.custom_minimum_size = Vector2(150 if small else 175, 190)
+	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var focused_item = selected.get("id") == item.id
+	tile.add_theme_stylebox_override("normal", box(Color("e4ecd8"), Color("526b41")) if focused_item else box(Color("fffaf0")))
+	grid.add_child(tile)
+	var content = column(tile)
+	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	content.offset_left = 10
+	content.offset_top = 8
+	content.offset_right = -10
+	content.offset_bottom = -8
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var picture = TextureRect.new()
+	picture.texture = app.cosmetic_visuals.item_texture(item.id)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = Vector2(100, 96)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(picture)
+	var name_label = label(content, item.name, 17)
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var price_text = "已拥有" if item.id in owned else "%d 金币" % item.price
+	var shown_outfit = formal if comparing else draft()
+	if shown_outfit.get(item.slot) == item.id:
+		price_text += " · " + ("已搭配" if formal.get(item.slot) == item.id else "试穿中")
+	var price = label(content, price_text, 15)
+	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tile.pressed.connect(func():
+		selected = item
+		comparing = false
+		notice.text = ""
+		draft()[item.slot] = item.id
+		refresh())
+
+func preview_context() -> String:
+	return "life" if target in app.model.cosmetic_shop.guardians else "battle"
+
+func preview_actor_sprite() -> AnimatedSprite2D:
+	if is_scene_target(): return null
+	return app.desktop_view.sprite if small else preview_sprite
+
+func is_scene_target() -> bool:
+	return app.model.cosmetic_shop.scene_targets.has(target)
+
+func make_scene_preview(parent: Node) -> TextureRect:
+	var image = TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.hide()
+	parent.add_child(image)
+	return image
+
+func refresh_preview() -> void:
+	var scene = is_scene_target()
+	scene_preview.visible = scene
+	if is_instance_valid(preview_sprite): preview_sprite.visible = not scene
+	if scene:
+		if small and not previously_previewed_scene:
+			app.desktop_view.layout_key = ""
+			app.desktop_view.refresh()
+		previously_previewed_scene = true
+		action_left = 0
+		action_queue.clear()
+		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
+		var id: String = loadout.get("skin", "")
+		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
+		scene_preview.texture = app.cosmetic_visuals.scene_texture(target, id, variant)
+		scene_preview.modulate = app.cosmetic_visuals.scene_tint(id, variant == "damaged")
+		return
+	previously_previewed_scene = false
+	var sprite = preview_actor_sprite()
+	if not is_instance_valid(sprite): return
+	live_preview_sprite_id = sprite.get_instance_id()
+	var context = preview_context()
+	var outfit = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
+	var frames = app.cosmetic_visuals.frames(target, context, outfit)
+	if sprite.get_meta("shop_preview_actor", "") != target + "/" + context:
+		sprite.sprite_frames = frames
+		sprite.speed_scale = 1.0
+		sprite.play("idle")
+		sprite.set_meta("shop_preview_actor", target + "/" + context)
+		action_left = 0
+		action_queue.clear()
+	var factor = 2.0
+	if small:
+		factor = 0.9 if app.model.state.mode == "garden" else 1.0
+	else:
+		sprite.position = preview_area.size * 0.5
+	sprite.scale = Vector2.ONE * factor * (app.art.life_render_scale(target) if context == "life" else 1.0)
+	app.cosmetic_visuals.apply(sprite, target, context, outfit, app.model.state.settings.reduced_motion)
+	static_if_reduced(sprite)
+
+func static_if_reduced(sprite: AnimatedSprite2D) -> void:
+	if app.model.state.settings.reduced_motion and action_left <= 0:
+		sprite.play("idle")
+		sprite.set_frame_and_progress(0, 0)
+		sprite.pause()
+
+func random_action() -> void:
+	var sprite = preview_actor_sprite()
+	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
+	var pool = ["walk", "celebrate", "play", "wake", "pet_start"] if preview_context() == "life" else ["move", "attack", "curl"]
+	pool = pool.filter(func(clip): return sprite.sprite_frames.has_animation(clip) and clip != last_action)
+	last_action = "idle" if pool.is_empty() else pool.pick_random()
+	show_action(last_action)
+
+func show_action(clip: String) -> void:
+	var sprite = preview_actor_sprite()
+	if not is_instance_valid(sprite) or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(clip): return
+	action_queue.clear()
+	if clip == "pet_start": action_queue = ["pet_loop", "pet_end"]
+	elif clip == "curl": action_queue = ["curled"]
+	play_preview_clip(sprite, clip)
+
+func play_preview_clip(sprite: AnimatedSprite2D, clip: String) -> void:
+	sprite.speed_scale = 1.0
+	sprite.play(clip)
+	sprite.set_frame_and_progress(0, 0.0)
+	sync_clip_label(sprite)
+	var frames = sprite.sprite_frames
+	var duration = 0.0
+	for i in range(frames.get_frame_count(clip)): duration += frames.get_frame_duration(clip, i) / frames.get_animation_speed(clip)
+	action_left = maxf(1.3, duration) if frames.get_animation_loop(clip) else duration
+
+func sync_clip_label(sprite: AnimatedSprite2D) -> void:
+	if clip_picker == null: return
+	for i in range(clip_picker.item_count):
+		if clip_picker.get_item_metadata(i) == str(sprite.animation): clip_picker.select(i); return
+
+var live_preview_sprite_id = 0
+
+func _process(delta: float) -> void:
+	if not active: return
+	if small:
+		var live_sprite = preview_actor_sprite()
+		if is_instance_valid(live_sprite) and live_sprite.get_instance_id() != live_preview_sprite_id:
+			refresh_preview()
+	notice.visible = not notice.text.is_empty()
+	detail.visible = not notice.visible
+	if action_left > 0:
+		action_left -= minf(delta, 0.1)
+		if action_left <= 0:
+			var sprite = preview_actor_sprite()
+			if is_instance_valid(sprite):
+				if not action_queue.is_empty(): play_preview_clip(sprite, action_queue.pop_front())
+				else:
+					sprite.play("idle")
+					static_if_reduced(sprite)
+					sync_clip_label(sprite)
+
+func persist(message: String) -> bool:
+	if app.preview: notice.text = message; return true
+	var snapshot = app.model.state.duplicate(true)
+	if not app.store.save(snapshot):
+		app.save_failure = true
+		app.paused = true
+		notice.text = "保存失败，请在保存错误界面重试；本次操作尚未确认。"
+		app.if_storage_error()
+		return false
+	app.model.state.save_sequence = maxi(app.model.state.save_sequence, snapshot.save_sequence)
+	notice.text = message
+	return true
+
+func buy_selected() -> void:
+	if selected.is_empty() or app.save_failure or app.store.blocked: return
+	if not app.flush_save(): notice.text = "保存尚未完成，请先处理保存问题。"; return
+	var problem = app.model.cosmetic_shop.purchase(app.model.state.profile, selected.id)
+	if not problem.is_empty(): notice.text = problem; return
+	if not persist("已购买 " + selected.name): return
+	refresh()
+
+func apply_outfit() -> void:
+	if app.save_failure or app.store.blocked: return
+	if not app.flush_save(): notice.text = "请先处理保存问题。"; return
+	var problem = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, draft())
+	if not problem.is_empty(): notice.text = problem; return
+	if not persist("搭配已保存"): return
+	app.main_view.refresh()
+	refresh()
+
+func reset_preview() -> void:
+	drafts[target] = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
+	selected = {}
+	comparing = false
+	notice.text = ""
+	refresh()
+
+func _input(event: InputEvent) -> void:
+	if active and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		app.close_modal()
+
+func restore_live_view() -> void:
+	active = false
+	if app.shop_view == self: app.shop_view = null
+	if small and is_instance_valid(app.desktop_view):
+		app.desktop_view.layout_key = ""
+		app.desktop_view.refresh()

@@ -1,0 +1,766 @@
+[
+  {
+    "actor": "bigmouth",
+    "context": "battle",
+    "base_resource": "res://assets/animations/garden_guard/bigmouth.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "gg_bigmouth_idle",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+        "candidate": "research/garden-guard/shop/bigmouth/battle/garden_idle_candidate.png"
+      },
+      {
+        "name": "move",
+        "source_alias": "gg_bigmouth_move",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 6,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png",
+        "candidate": "research/garden-guard/shop/bigmouth/battle/garden_move_candidate.png"
+      },
+      {
+        "name": "attack",
+        "source_alias": "gg_bigmouth_attack",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 6,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png",
+        "candidate": "research/garden-guard/shop/bigmouth/battle/garden_attack_candidate.png"
+      },
+      {
+        "name": "hurt",
+        "source_alias": "gg_bigmouth_hurt",
+        "frames": 1,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png",
+        "candidate": "research/garden-guard/shop/bigmouth/battle/garden_hurt_candidate.png"
+      }
+    ]
+  },
+  {
+    "actor": "bigmouth",
+    "context": "life",
+    "base_resource": "res://assets/animations/garden_guard/s5/life/bigmouth.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "s5_life_bigmouth_idle",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/idle.png",
+        "candidate": "research/garden-guard/shop/bigmouth/garden_idle_candidate.png"
+      },
+      {
+        "name": "walk",
+        "source_alias": "s5_life_bigmouth_walk",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/walk.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_walk_candidate.png"
+      },
+      {
+        "name": "pet_start",
+        "source_alias": "s5_life_bigmouth_pet_start",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/pet_start.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_pet_start_candidate.png"
+      },
+      {
+        "name": "pet_loop",
+        "source_alias": "s5_life_bigmouth_pet_loop",
+        "frames": 4,
+        "fps": 6,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/pet_loop.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_pet_loop_candidate.png"
+      },
+      {
+        "name": "pet_end",
+        "source_alias": "s5_life_bigmouth_pet_end",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/pet_end.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_pet_end_candidate.png"
+      },
+      {
+        "name": "eat",
+        "source_alias": "s5_life_bigmouth_eat",
+        "frames": 6,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/eat.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_eat_candidate.png"
+      },
+      {
+        "name": "play",
+        "source_alias": "s5_life_bigmouth_play",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/play.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_play_candidate.png"
+      },
+      {
+        "name": "held",
+        "source_alias": "s5_life_bigmouth_held",
+        "frames": 2,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/held.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_held_candidate.png"
+      },
+      {
+        "name": "land",
+        "source_alias": "s5_life_bigmouth_land",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/land.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_land_candidate.png"
+      },
+      {
+        "name": "drowsy",
+        "source_alias": "s5_life_bigmouth_drowsy",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/drowsy.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_drowsy_candidate.png"
+      },
+      {
+        "name": "sleep_start",
+        "source_alias": "s5_life_bigmouth_sleep_start",
+        "frames": 2,
+        "fps": 6,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/sleep_start.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_sleep_start_candidate.png"
+      },
+      {
+        "name": "sleep_loop",
+        "source_alias": "s5_life_bigmouth_sleep_loop",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_sleep_loop_candidate.png"
+      },
+      {
+        "name": "wake",
+        "source_alias": "s5_life_bigmouth_wake",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/wake.png",
+        "candidate": "research/garden-guard/shop/bigmouth/life/garden_wake_candidate.png"
+      },
+      {
+        "name": "celebrate",
+        "source_alias": "s5_life_bigmouth_celebrate",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/life/bigmouth/celebrate.png",
+        "candidate": "research/garden-guard/shop/bigmouth/garden_celebrate_candidate.png"
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "battle",
+    "base_resource": "res://assets/animations/garden_guard/s5/battle/claude.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "s5_battle_claude_idle",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/idle.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_idle_candidate.png"
+      },
+      {
+        "name": "move",
+        "source_alias": "s5_battle_claude_move",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/move.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_move_candidate.png"
+      },
+      {
+        "name": "attack",
+        "source_alias": "s5_battle_claude_attack",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/attack.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_attack_candidate.png"
+      },
+      {
+        "name": "hurt",
+        "source_alias": "s5_battle_claude_hurt",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/hurt.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_hurt_candidate.png"
+      },
+      {
+        "name": "skill",
+        "source_alias": "s5_battle_claude_skill",
+        "frames": 6,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/skill.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_skill_candidate.png"
+      },
+      {
+        "name": "retreat",
+        "source_alias": "s5_battle_claude_retreat",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          128,
+          128
+        ],
+        "source": "res://assets/garden_guard_s5/battle/claude/retreat.png",
+        "candidate": "research/garden-guard/shop/claude/battle/garden_retreat_candidate.png"
+      }
+    ]
+  },
+  {
+    "actor": "claude",
+    "context": "life",
+    "base_resource": "res://assets/animations/garden_guard/s5/life/claude.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "s5_life_claude_idle",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/idle.png",
+        "candidate": "research/garden-guard/shop/claude/garden_idle_candidate.png"
+      },
+      {
+        "name": "walk",
+        "source_alias": "s5_life_claude_walk",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/walk.png",
+        "candidate": "research/garden-guard/shop/claude/garden_walk_candidate.png"
+      },
+      {
+        "name": "pet_start",
+        "source_alias": "s5_life_claude_pet_start",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/pet_start.png",
+        "candidate": "research/garden-guard/shop/claude/garden_pet_start_candidate.png"
+      },
+      {
+        "name": "pet_loop",
+        "source_alias": "s5_life_claude_pet_loop",
+        "frames": 4,
+        "fps": 6,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/pet_loop.png",
+        "candidate": "research/garden-guard/shop/claude/garden_pet_loop_candidate.png"
+      },
+      {
+        "name": "pet_end",
+        "source_alias": "s5_life_claude_pet_end",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/pet_end.png",
+        "candidate": "research/garden-guard/shop/claude/garden_pet_end_candidate.png"
+      },
+      {
+        "name": "eat",
+        "source_alias": "s5_life_claude_eat",
+        "frames": 6,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/eat.png",
+        "candidate": "research/garden-guard/shop/claude/garden_eat_candidate.png"
+      },
+      {
+        "name": "play",
+        "source_alias": "s5_life_claude_play",
+        "frames": 6,
+        "fps": 8,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/play.png",
+        "candidate": "research/garden-guard/shop/claude/garden_play_candidate.png"
+      },
+      {
+        "name": "held",
+        "source_alias": "s5_life_claude_held",
+        "frames": 2,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/held.png",
+        "candidate": "research/garden-guard/shop/claude/garden_held_candidate.png"
+      },
+      {
+        "name": "land",
+        "source_alias": "s5_life_claude_land",
+        "frames": 2,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/land.png",
+        "candidate": "research/garden-guard/shop/claude/garden_land_candidate.png"
+      },
+      {
+        "name": "drowsy",
+        "source_alias": "s5_life_claude_drowsy",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/drowsy.png",
+        "candidate": "research/garden-guard/shop/claude/garden_drowsy_candidate.png"
+      },
+      {
+        "name": "sleep_start",
+        "source_alias": "s5_life_claude_sleep_start",
+        "frames": 2,
+        "fps": 6,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/sleep_start.png",
+        "candidate": "research/garden-guard/shop/claude/garden_sleep_start_candidate.png"
+      },
+      {
+        "name": "sleep_loop",
+        "source_alias": "s5_life_claude_sleep_loop",
+        "frames": 4,
+        "fps": 4,
+        "loop": true,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/sleep_loop.png",
+        "candidate": "research/garden-guard/shop/claude/garden_sleep_loop_candidate.png"
+      },
+      {
+        "name": "wake",
+        "source_alias": "s5_life_claude_wake",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/wake.png",
+        "candidate": "research/garden-guard/shop/claude/garden_wake_candidate.png"
+      },
+      {
+        "name": "celebrate",
+        "source_alias": "s5_life_claude_celebrate",
+        "frames": 4,
+        "fps": 8,
+        "loop": false,
+        "cell": [
+          512,
+          512
+        ],
+        "source": "res://assets/garden_guard_s5/life_hd/claude/celebrate.png",
+        "candidate": "research/garden-guard/shop/claude/garden_celebrate_candidate.png"
+      }
+    ]
+  },
+  {
+    "actor": "slime",
+    "context": "battle",
+    "base_resource": "res://assets/animations/garden_guard/slime.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "gg_slime_idle",
+        "frames": 3,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png",
+        "candidate": "research/garden-guard/shop/slime/battle/garden_idle_candidate.png"
+      },
+      {
+        "name": "move",
+        "source_alias": "gg_slime_move",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 6,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png",
+        "candidate": "research/garden-guard/shop/slime/battle/garden_move_candidate.png"
+      },
+      {
+        "name": "attack",
+        "source_alias": "gg_slime_attack",
+        "frames": 6,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 8,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png",
+        "candidate": "research/garden-guard/shop/slime/battle/garden_attack_candidate.png"
+      },
+      {
+        "name": "hurt",
+        "source_alias": "gg_slime_hurt",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 6,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png",
+        "candidate": "research/garden-guard/shop/slime/battle/garden_hurt_candidate.png"
+      }
+    ]
+  },
+  {
+    "actor": "armadillo",
+    "context": "battle",
+    "base_resource": "res://assets/animations/garden_guard/armadillo.tres",
+    "clips": [
+      {
+        "name": "idle",
+        "source_alias": "gg_armadillo_idle",
+        "frames": 3,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_idle_candidate.png"
+      },
+      {
+        "name": "move",
+        "source_alias": "gg_armadillo_move",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 8,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_move_candidate.png"
+      },
+      {
+        "name": "attack",
+        "source_alias": "gg_armadillo_attack",
+        "frames": 5,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 8,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_attack_candidate.png"
+      },
+      {
+        "name": "hurt",
+        "source_alias": "gg_armadillo_hurt",
+        "frames": 1,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_hurt_candidate.png"
+      },
+      {
+        "name": "curl",
+        "source_alias": "gg_armadillo_curl",
+        "frames": 6,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 8,
+        "loop": false,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_curl_candidate.png"
+      },
+      {
+        "name": "curled",
+        "source_alias": "gg_armadillo_curled",
+        "frames": 2,
+        "cell": [
+          128,
+          128
+        ],
+        "fps": 4,
+        "loop": true,
+        "frame_order": "left_to_right",
+        "margin": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": "res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png",
+        "candidate": "research/garden-guard/shop/armadillo/battle/garden_curled_candidate.png"
+      }
+    ]
+  }
+]

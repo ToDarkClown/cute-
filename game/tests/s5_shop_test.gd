@@ -1,0 +1,375 @@
+extends SceneTree
+var app: Node
+var assertions = 0
+var failures: Array = []
+var captures: Array = []
+var folder: String
+func _initialize() -> void: call_deferred("run")
+func check(value: bool, message: String) -> void:
+	assertions += 1
+	if not value: failures.append(message); push_error(message)
+func settle() -> void:
+	for i in range(5): await process_frame
+func click(control: Control, mouse_button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
+	if control.name.begins_with("Product_"):
+		app.shop_view.scroll.ensure_control_visible(control)
+		await settle()
+	var event = InputEventMouseButton.new()
+	event.position = control.get_global_rect().get_center()
+	event.button_index = mouse_button
+	event.pressed = true
+	control.get_window().push_input(event, true)
+	event.pressed = false
+	control.get_window().push_input(event, true)
+	await settle()
+func button_with_text(parent: Node, title: String) -> Button:
+	for button in parent.find_children("*", "Button", true, false):
+		if button.text == title: return button
+	return null
+func product(id: String) -> Control:
+	return app.shop_view.grid.find_child("Product_" + id, false, false)
+func capture(name: String, viewport: Viewport) -> void:
+	await RenderingServer.frame_post_draw
+	var path = folder + "/" + name + ".png"
+	viewport.get_texture().get_image().save_png(path)
+	captures.append(path)
+func fit(shop: Control, description: String) -> void:
+	for control in [shop.wallet, shop.targets, shop.grid.get_parent(), shop.slots, shop.buy_button, shop.apply_button, shop.clip_picker, shop.compare_button, shop.reset_button]:
+		var rect: Rect2 = control.get_global_rect()
+		check(rect.position.x >= -1 and rect.end.x <= shop.size.x + 1 and rect.position.y >= -1 and rect.end.y <= shop.size.y + 1, description + " control stays inside window: " + str(control))
+func run() -> void:
+	var report = OS.get_cmdline_user_args()[0]
+	folder = report.get_base_dir() + "/shop_screenshots"
+	DirAccess.make_dir_recursive_absolute(folder)
+	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	root.add_child(app)
+	await settle()
+	app.set_process(false)
+	app.close_modal()
+	app.model.add_coins(1000)
+	var guardian_names := {"deepseek":"大肥鱼", "claude":"克劳德"}
+	for actor in guardian_names:
+		var expected: String = guardian_names[actor]
+		check(app.model.lookup(app.model.data.guardians,actor).name == expected, "recruit and companion use " + expected)
+		check(app.model.definition(actor).name == expected, "current battle definition uses " + expected)
+	check(app.cosmetic_visuals.ready(), "all production artwork installed")
+	app.open_shop()
+	await settle()
+	check(app.shop_open(), "main storefront opens")
+	fit(app.shop_view, "main")
+	await capture("main_storefront", root)
+	var shop = app.shop_view
+	check(not shop.buy_button.visible and shop.apply_button.disabled, "empty selection hides purchase and disables apply")
+	check(shop.preview_panel.is_ancestor_of(shop.slots) and shop.preview_panel.is_ancestor_of(shop.apply_button)
+		and shop.preview_panel.is_ancestor_of(shop.clip_picker), "fitting tools sit with the main character preview")
+	var original_coins = app.model.state.profile.coins
+	var original_camp = app.model.state.camp.duplicate(true)
+	await click(product("straw_hat"))
+	check(shop.draft().head == "straw_hat", "actual product click immediately tries on hat")
+	check(app.model.cosmetic_shop.outfit(app.model.state.profile, "bigmouth").is_empty(), "try-on does not equip")
+	check(app.model.state.profile.coins == original_coins, "try-on does not spend")
+	check(not shop.buy_button.disabled, "unowned affordable product can be purchased")
+	var rig = shop.preview_sprite.get_meta("cosmetic_rig")
+	await click(shop.compare_button)
+	check(shop.comparing and not rig.head.visible and shop.draft().head == "straw_hat", "compare displays saved appearance without changing the draft")
+	await click(shop.compare_button)
+	check(not shop.comparing and rig.head.visible, "compare returns to the try-on")
+	await click(shop.reset_button)
+	check(shop.draft().is_empty() and not shop.buy_button.visible, "reset clears the draft and the purchase selection")
+	app.model.state.profile.coins = 0
+	await click(product("straw_hat"))
+	check(shop.buy_button.disabled and "还差 18 金币" in shop.detail.text, "unaffordable product shows the amount missing")
+	await capture("main_try_on", root)
+	app.model.state.profile.coins = original_coins
+	shop.refresh()
+	await settle()
+	await click(shop.buy_button)
+	check(app.model.state.profile.coins == original_coins - 18, "actual purchase charges exactly once")
+	check("straw_hat" in app.model.state.profile.cosmetics.owned, "actual purchase grants ownership")
+	check(shop.buy_button.disabled, "owned purchase button disabled")
+	shop.buy_selected()
+	check(app.model.state.profile.coins == original_coins - 18, "duplicate callback cannot charge twice")
+	await click(shop.apply_button)
+	check(app.model.cosmetic_shop.outfit(app.model.state.profile, "bigmouth").head == "straw_hat", "apply saves formal outfit")
+	check(app.store.load_state().profile.cosmetics.equipped.bigmouth.head == "straw_hat", "formal outfit survives disk read")
+	shop.query = "小睡"
+	shop.refresh()
+	await settle()
+	check(shop.grid.get_child_count()==1 and product("night_cap")!=null,"search filters the shelf")
+	check(shop.draft().head=="straw_hat","search preserves try-on combination")
+	shop.query = ""
+	shop.change_scope("owned")
+	await settle()
+	check(shop.grid.get_child_count()==1 and product("straw_hat")!=null,"wardrobe shows only purchased applicable products")
+	shop.change_scope("guardian")
+	shop.target = "claude"
+	shop.change_scope("guardian")
+	await settle()
+	check(shop.target_name("claude") == "克劳德", "shop uses the guardian display name")
+	check(shop.target_name("deepseek") == "大肥鱼", "shop uses the expanded guardian display name")
+	await click(product("claude_garden"))
+	check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("claude", "life", {"skin":"claude_garden"}), "complete skin uses its actual animation resource")
+	check(shop.buy_button.disabled, "locked guardian skin purchase gated")
+	check(shop.apply_button.disabled, "unowned combination cannot be applied")
+	shop.show_action("eat")
+	await settle()
+	check(shop.clip_picker.get_item_metadata(shop.clip_picker.selected)=="eat" and shop.notice.text.is_empty(),"action label matches preview and old transaction notices do not carry to another product")
+	check(app.model.state.camp == original_camp, "preview eating and actions do not alter real camp state")
+	await capture("main_claude_skin", root)
+	shop.preview_sprite.pause()
+	shop.preview_sprite.set_frame_and_progress(2, .35)
+	await click(product("claude_coco"))
+	check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("claude", "life", {"skin":"claude_coco"}), "disguise uses its own life animation")
+	check(shop.preview_sprite.animation == "eat" and shop.preview_sprite.frame == 2
+		and is_equal_approx(shop.preview_sprite.frame_progress, .35), "same guardian try-on preserves the current action and phase")
+	check(shop.buy_button.disabled, "disguise follows Claude's unlock gate")
+	await capture("main_claude_coco", root)
+	app.close_modal()
+	await settle()
+	check(not app.shop_open(), "closing shop ends preview")
+	app.open_shop()
+	await settle()
+	shop = app.shop_view
+	shop.change_scope("monster")
+	for i in range(shop.targets.item_count):
+		if shop.targets.get_item_metadata(i) == "shell_slime":
+			shop.targets.select(i)
+			shop.targets.item_selected.emit(i)
+			break
+	await settle()
+	check(shop.target == "shell_slime", "new monster is selectable from the normal storefront")
+	await click(product("shell_slime_fieldwear"))
+	check(shop.preview_sprite.get_meta("cosmetic_rig").head.visible, "new costume appears immediately")
+	await click(shop.buy_button)
+	await click(product("dew_charms"))
+	await click(shop.buy_button)
+	await click(shop.apply_button)
+	var new_outfits: Dictionary = app.store.load_state().profile.cosmetics.equipped
+	check(new_outfits.shell_slime == {"head":"shell_slime_fieldwear","aura":"dew_charms"}, "new costume and accessory purchase persist together")
+	check(not new_outfits.has("slime"), "purchasing a shell slime outfit leaves plain slime unchanged")
+	await capture("main_shell_slime_fieldwear", root)
+	app.close_modal()
+	await settle()
+	var original_battle: Dictionary = app.model.state.battle.duplicate(true)
+	app.model.combat.spawn({"enemy":"shell_slime","lane":0})
+	app.model.combat.spawn({"enemy":"slime","lane":0})
+	var enemies: Array = app.model.state.battle.enemies
+	app.main_view.sync_actors()
+	var shell_sprite: AnimatedSprite2D = app.main_view.nodes[enemies[-2].id].sprite
+	var slime_sprite: AnimatedSprite2D = app.main_view.nodes[enemies[-1].id].sprite
+	check(shell_sprite.sprite_frames == slime_sprite.sprite_frames, "battle sprites share the original animation timing")
+	check(shell_sprite.get_meta("cosmetic_rig").head.visible and not slime_sprite.get_meta("cosmetic_rig").head.visible, "battle equips the correct logical monster type on spawn")
+	app.model.state.battle = original_battle
+	app.main_view.sync_actors()
+	app.switch_mode("garden")
+	await settle()
+	var garden_title := app.desktop_view.get_node_or_null("GardenTitle") as Label
+	check(is_instance_valid(garden_title) and garden_title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
+		and garden_title.vertical_alignment == VERTICAL_ALIGNMENT_CENTER, "garden title is centered in its plaque")
+	await click(app.desktop_view.garden_menu_button)
+	check(app.companion_menu.visible and not app.shop_open()
+		and button_with_text(app.modal,"萝卜小铺 · 装扮商城") == null, "garden menu has no storefront link")
+	app.close_modal()
+	await settle()
+	for mode in ["garden", "pet"]:
+		var shop_entry: Button
+		if mode == "garden":
+			shop_entry = button_with_text(app.desktop_view,"商城")
+		else:
+			var pet_entry := button_with_text(app.desktop_view,"桌宠模式")
+			check(is_instance_valid(pet_entry), "garden header exposes desktop pet mode")
+			if not is_instance_valid(pet_entry): break
+			await click(pet_entry)
+			check(app.model.state.mode == "pet", "garden button switches directly to desktop pet mode")
+			await click(app.desktop_view.character, MOUSE_BUTTON_RIGHT)
+			shop_entry = button_with_text(app.modal,"萝卜小铺 · 装扮商城")
+			check(is_instance_valid(shop_entry) and shop_entry.icon != null, "desktop pet context menu shows the shop icon")
+		check(is_instance_valid(shop_entry), mode + " exposes its shop entry")
+		if not is_instance_valid(shop_entry): break
+		await click(shop_entry)
+		check(app.shop_open(), mode + " shop entry opens the storefront")
+		if not app.shop_open(): break
+		if mode == "garden":
+			var drag_regions: Array = app.desktop_view.find_children("*", "Control", false, false)
+			drag_regions = drag_regions.filter(func(node): return node.mouse_default_cursor_shape == Control.CURSOR_MOVE)
+			check(drag_regions.size() == 2 and drag_regions.all(func(node): return node.tooltip_text.is_empty()),
+				"garden drag regions remain available without showing hover hints over the shop preview")
+		await settle()
+		shop = app.shop_view
+		fit(shop, mode)
+		check(shop.preview_sprite == null, mode + " reuses existing actor window")
+		var real_actor = app.model.state.camp.selected_companion_id
+		shop.change_scope("monster")
+		await settle()
+		await click(product("slime_garden"))
+		check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), mode + " previews monster in existing actor window")
+		await click(shop.compare_button)
+		check(shop.comparing and app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {}), mode + " compares the saved look in the actor window")
+		await click(shop.compare_button)
+		check(not shop.comparing and app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), mode + " restores the draft on the actor window")
+		var before_feed = app.model.state.camp.duplicate(true)
+		app.desktop_view.feed_selected("snack")
+		check(app.model.state.camp == before_feed, mode + " ignores real feeding during preview")
+		app.dismiss_unfocused_menu()
+		check(app.shop_open(), mode + " store persists through focus change")
+		await capture(mode + "_storefront", app.companion_menu)
+		await capture(mode + "_actor", app.companion_window)
+		app.close_modal()
+		await settle()
+		check(app.model.state.camp.selected_companion_id == real_actor, mode + " preserves real companion selection")
+		check(app.desktop_view.sprite.sprite_frames == app.art.life_frames(real_actor), mode + " restores real actor after preview")
+	app.switch_mode("main")
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	app.open_shop()
+	await settle()
+	fit(app.shop_view, "large text")
+	await capture("main_large_text", root)
+	var escape=InputEventKey.new()
+	escape.keycode=KEY_ESCAPE; escape.pressed=true
+	root.push_input(escape,true)
+	await settle()
+	check(not app.shop_open(),"Escape closes storefront")
+	app.model.state.settings.large_text = false
+	app.model.state.settings.reduced_motion = true
+	app.refresh_text_size()
+	app.open_shop()
+	await settle()
+	shop = app.shop_view
+	await click(product("night_cap"))
+	check(not shop.preview_sprite.is_playing() and shop.action_left<=0,"reduced motion keeps product try-on static")
+	shop.show_action("play")
+	check(shop.preview_sprite.is_playing() and shop.preview_sprite.speed_scale>0,"manual action remains available with reduced motion")
+	var coins_before_failure = app.model.state.profile.coins
+	var original_folder = app.store.folder
+	var blocker = "user://shop_write_failure"
+	var blocked_file = FileAccess.open(blocker,FileAccess.WRITE)
+	blocked_file.store_string("occupied by test fixture")
+	blocked_file.close()
+	app.store.folder = blocker
+	shop.buy_selected()
+	await settle()
+	check(app.save_failure and app.paused and not app.shop_open(),"failed transaction save opens recovery and stops further purchases")
+	check(app.model.state.profile.coins==coins_before_failure-18,"failed write keeps one pending atomic transaction")
+	var disk = load("res://scripts/garden_guard/s5_save_store.gd").new()
+	disk.folder = original_folder
+	check(not "night_cap" in disk.load_state().profile.cosmetics.owned,"failed write does not alter previous disk ownership")
+	app.store.folder = original_folder
+	var retry_buttons = app.modal.find_children("*","Button",true,false).filter(func(node):return node.text=="重试保存")
+	check(retry_buttons.size()==1,"storage recovery offers a concrete retry")
+	if not retry_buttons.is_empty(): await click(retry_buttons[0])
+	check(not app.save_failure and "night_cap" in app.store.load_state().profile.cosmetics.owned and app.model.state.profile.coins==coins_before_failure-18,"retry saves pending purchase without charging again")
+	await verify_disguise_equipment()
+	await verify_scene_equipment()
+	var file = FileAccess.open(report, FileAccess.WRITE)
+	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures}, "  "))
+	print("Shop UI: ", assertions, " assertions; ", failures)
+	app.queue_free()
+	await settle()
+	quit(0 if failures.is_empty() else 1)
+
+func verify_disguise_equipment() -> void:
+	app.close_modal()
+	app.model.state.settings.reduced_motion = false
+	for actor in ["deepseek", "claude"]:
+		if not actor in app.model.state.profile.unlocked:
+			app.model.state.profile.unlocked.append(actor)
+	app.open_shop()
+	await settle()
+	var shop = app.shop_view
+	shop.target = "deepseek"
+	shop.change_scope("guardian")
+	await settle()
+	for id in ["deepseek_gqt", "deepseek_gamini"]:
+		await click(product(id))
+		check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", {"skin":id}), "DeepSeek preview equips " + id)
+	var coins = app.model.state.profile.coins
+	await click(shop.buy_button)
+	check(app.model.state.profile.coins == coins - 60, "disguise purchase charges 60 coins")
+	await click(shop.apply_button)
+	var outfit = {"skin":"deepseek_gamini"}
+	check(app.store.load_state().profile.cosmetics.equipped.deepseek == outfit, "purchased disguise survives reload")
+	app.close_modal()
+	app.model.state.battle.food = 100
+	check(app.model.place("deepseek", 0), "place equipped guardian in battle")
+	app.main_view.sync_actors()
+	var guard: Dictionary = app.model.state.battle.guardians.back()
+	var battle_sprite: AnimatedSprite2D = app.main_view.nodes[guard.id].sprite
+	check(battle_sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "battle", outfit), "main field renders the purchased disguise")
+	app.model.state.camp.selected_companion_id = "deepseek"
+	app.switch_mode("garden")
+	await settle()
+	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "garden renders the saved disguise")
+	app.switch_mode("pet")
+	await settle()
+	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "desktop pet renders the saved disguise")
+
+func select_scene(id: String) -> void:
+	var shop = app.shop_view
+	for i in range(shop.targets.item_count):
+		if shop.targets.get_item_metadata(i) == id:
+			shop.targets.select(i)
+			shop.targets.item_selected.emit(i)
+			await settle()
+			return
+	check(false, "scene category contains "+id)
+
+func verify_scene_equipment() -> void:
+	app.switch_mode("main")
+	await settle()
+	app.open_shop()
+	await settle()
+	var shop = app.shop_view
+	await click(shop.scope_buttons.scene)
+	check(shop.target=="scene_plot" and shop.targets.item_count==5, "scene tab filters to five scene types")
+	var battle_before: Dictionary = app.model.state.battle.duplicate(true)
+	for row in [["scene_plot","moss"],["scene_seed","river"],["scene_home","berry"],["scene_cart","river"],["scene_basket","moss"]]:
+		var id: String = row[0]+"_"+row[1]
+		await select_scene(row[0])
+		await click(product(id))
+		check(shop.scene_preview.visible and not shop.preview_sprite.visible, "static art replaces the character preview")
+		check(shop.scene_preview.texture == app.cosmetic_visuals.item_texture(id), "selected scene art appears in preview")
+		check(app.model.cosmetic_shop.outfit(app.model.state.profile,row[0]).is_empty() and shop.apply_button.disabled,
+			"unbought scene preview leaves the official appearance unchanged")
+		if row[0]=="scene_plot":
+			print("scene purchase fixture ",shop.buy_button.disabled," / ",shop.buy_button.visible," / ",shop.buy_button.get_global_rect()," / ",shop.selected," / ",shop.detail.text)
+			await capture("scene_skins_plot_selected",root)
+		await click(shop.buy_button)
+		check(id in app.model.state.profile.cosmetics.owned, "scene purchase succeeds from the storefront: "+id)
+		await click(shop.apply_button)
+		var stored = app.store.load_state().profile.cosmetics.equipped
+		check(stored.get(row[0], {}).get("skin", "") == id, "scene appearance persists after disk reload: "+id+" · "+shop.notice.text)
+	check(app.model.state.battle == battle_before, "equipping static visuals does not change battle state")
+	await select_scene("scene_home")
+	await capture("scene_skins_shop",root)
+	shop.clip_picker.select(1)
+	shop.clip_picker.item_selected.emit(1)
+	check(shop.scene_preview.modulate != Color.WHITE, "warehouse damaged preview is distinct")
+	app.close_modal()
+	await settle()
+	var plot: Button = app.main_view.plot_buttons[0]
+	check(plot.get_theme_stylebox("normal") is StyleBoxTexture, "main field renders equipped terrain design")
+	var crop_id: String = app.model.state.battle.plot_crops[0]
+	app.model.state.battle.plots[0] = -1
+	app.main_view.refresh()
+	check(plot.icon == app.cosmetic_visuals.scene_texture("scene_seed","scene_seed_river",crop_id),"empty battle field shows its selected seed packet")
+	app.choose_seed(0)
+	await settle()
+	check(app.modal_open, "normal seed-picker opens with the equipped packets")
+	await capture("scene_skins_seed_picker",root)
+	app.close_modal()
+	await capture("scene_skins_battle",root)
+	app.switch_mode("garden")
+	await settle()
+	check(app.desktop_view.planter_picture.texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_moss"),"garden renders the saved field design")
+	app.open_shop()
+	await settle()
+	shop = app.shop_view
+	await click(shop.scope_buttons.scene)
+	await select_scene("scene_seed")
+	await click(product("scene_seed_honey"))
+	check(shop.scene_preview.visible and app.desktop_view.sprite.visible, "small shop previews static art beside the real companion")
+	check(app.model.state.profile.cosmetics.equipped.scene_seed.skin == "scene_seed_river","small shop also keeps trial state separate")
+	fit(shop,"small scene store")
+	await capture("scene_skins_small_shop",app.companion_menu)
+	app.close_modal()
