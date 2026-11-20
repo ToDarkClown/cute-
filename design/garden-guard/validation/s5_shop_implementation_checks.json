@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-20",
+  "status": "complete",
+  "delivery": "game source project; no export or release package",
+  "reports": {
+    "s5_cosmetics_test": {
+      "assertions": 54,
+      "failures": [],
+      "report": "tmp/checks/s5_cosmetics_test.json",
+      "sha256": "0e0f2350cfd35cefbec9d4218d6b7384a0c1db957501e1eaad04b0d449d2499e"
+    },
+    "s5_shop_test": {
+      "assertions": 65,
+      "failures": [],
+      "report": "tmp/checks/s5_shop_test.json",
+      "sha256": "7a23a36e8ccfdabc78112672857c1a5159e89d929ef516ed5fefceb93611c493"
+    },
+    "s5_cosmetic_visuals_test": {
+      "assertions": 6038,
+      "failures": [],
+      "report": "tmp/checks/s5_cosmetic_visuals_test.json",
+      "sha256": "be7836e79f932f290b938ce96c03de106867fa85faa74012f8621b3aa739c117"
+    },
+    "s5_model_test": {
+      "assertions": 974,
+      "failures": [],
+      "report": "tmp/checks/s5_model_test.json",
+      "sha256": "3c990dadeb4436ab4f8262e3a72da4ae86b5e981978e210249eada84e28700ef"
+    },
+    "s5_rules_test": {
+      "assertions": 133,
+      "failures": [],
+      "report": "tmp/checks/s5_rules_test.json",
+      "sha256": "9a1e934c37613404632d454060fcc68d3801e25b20aa39e6910658ac57f2a0a8"
+    },
+    "s5_compatibility_test": {
+      "assertions": 296,
+      "failures": [],
+      "report": "tmp/checks/s5_compatibility_test.json",
+      "sha256": "280ac2440ad16cedf21c599eba5f789df132b2b0e26469380edb4081314fd1df"
+    },
+    "s5_app_test": {
+      "assertions": 189,
+      "failures": [],
+      "report": "tmp/checks/s5_app_test.json",
+      "sha256": "f16984143a897daf8fd558a467bf91cd69776994f40fc1ae3432db00ea1721f6"
+    }
+  },
+  "asset_check": {
+    "ok": true,
+    "profile": {
+      "status": "checked",
+      "images": 590,
+      "baseline_images": 400,
+      "hd_images": 28,
+      "shop_images": 162,
+      "png": 408,
+      "svg": 182,
+      "resources": 41,
+      "animations": 239,
+      "frames": 858
+    },
+    "shop": {
+      "status": "checked",
+      "images": 162,
+      "png": 144,
+      "svg": 18,
+      "resources": 6,
+      "animations": 48,
+      "frames": 169,
+      "body_poses": 338,
+      "head_poses": 300,
+      "products": 18
+    },
+    "godot": {
+      "status": "checked",
+      "animations": 239,
+      "frames": 858,
+      "environment_notes": []
+    }
+  },
+  "python_checker_tests": {
+    "tests": 67,
+    "passed": true,
+    "log": "tmp/shop_unittest.log"
+  },
+  "legacy_godot_checker": {
+    "passed": true,
+    "log": "tmp/shop_legacy_checker.log"
+  },
+  "s5_engine_faults": {
+    "ok": true,
+    "baseline_animations": 191,
+    "baseline_frames": 689,
+    "accepted_animations": 239,
+    "accepted_frames": 858,
+    "rejected": [
+      "life wrong actor",
+      "life wrong slice",
+      "life wrong fps",
+      "life wrong loop"
+    ]
+  },
+  "workbench": {
+    "passed": true,
+    "profiles": 12,
+    "features": [
+      "per-frame selection",
+      "drag anchor",
+      "angle and scale",
+      "previous-frame copy",
+      "play/pause",
+      "mask and palette preview",
+      "missing scan",
+      "draft save with production hash unchanged"
+    ],
+    "screenshot": "tmp/checks/shop_editor_test/cosmetic_workbench.png"
+  },
+  "source_hashes": {
+    "game/scripts/garden_guard/s5_cosmetics.gd": "c8a206e50c4e6bcf21c080927e288fec18354b12726a78657128bffbd0499f6f",
+    "game/scripts/garden_guard/s5_cosmetic_rig.gd": "6480152feec86bf116a8e76b7f5d6829c2042716386cf6bba7189ad02a73195f",
+    "game/scripts/garden_guard/s5_cosmetic_visuals.gd": "9497c309863ddc5d490c60ac4472c2238e4ca51a9ef4b1e60913559a9143945e",
+    "game/scripts/garden_guard/s5_shop_view.gd": "8a9b02ab280add45c47fbc0ec974123fa49f1a0fe96f7b75f7dd3750a678942f",
+    "game/scripts/garden_guard/s5_save_store.gd": "56ecadcd069f246ad54048deb3f55f363d65a232b92a5b0b116fb100a5f2f5cf",
+    "game/data/s5_cosmetic_art.json": "0a73f5fe0ce7036cb8c1b66f0050e9a671144152271fc4a842fdc9ae46b9bd93",
+    "game/data/s5_shop_catalog.json": "5375bdf1631041f21d83e0128fd74e440d8e95cddbc9bbda62295e4d45b3aff0",
+    "tools/workbench_cosmetics.gd": "89d1e067f3e5f4fc07d80863382bc670559de5c7417be0b1da71749d794a92ce",
+    "tools/policy_garden_guard_s5_shop.json": "6012829594574d3e806e34eb9edaf230eacdf0b49f1f0414d9f5258ccc26dfcc"
+  },
+  "limits": [
+    "Source execution and automated native rendering checks; no release build or user playtest acceptance.",
+    "First 18 products support bigmouth, claude, slime and armadillo according to the catalog; other actors need their own art and pose data."
+  ]
+}
