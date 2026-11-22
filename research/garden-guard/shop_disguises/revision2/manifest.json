@@ -1,0 +1,3702 @@
+{
+  "images": [
+    {
+      "id": "disguise_deepseek_gamini_battle_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "3700b3bf5b9d91c8c70aa115466e3095511b66095d1f1ee1e3e2c243b6b32f07",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_battle_move",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "4c71e1a0aa02f413a91b8a84600c110625c6c45e956952e792fdf7ee126ce4ee",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_battle_attack",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "f76c92ee262d48a32d06e824f22078869da4620c713111264081aa39415dbf48",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "D",
+          "E",
+          "g7",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_battle_hurt",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "769d029af190683ae4bda4037263b3f66450457d494b4380ef2672a37e5f8612",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "F",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_battle_skill",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "d764a7b27896d5d550ee834e6df8dfc28b07ccdc5c5084661a13614ac251cd44",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "g8",
+          "D",
+          "L",
+          "g9",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_battle_retreat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "c61fec09b22a159bdbdc3c1f00504f7851395c5b941685d7a717e5fa9c2acde9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "g6",
+          "g5",
+          "g4",
+          "g3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "96e2a5f0575abb5de2aedac08489d6c99a552f56c1fb0256f6993eff60e2a9c7",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_walk",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "7b2fb64d4b167c56a2cf0c0623cb2d1a996cac72162c9673c8dc7a07d454adac",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_pet_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "858ed573fef12eac2c0526333b48bb8f51a1a9a0852329dbf0f79bbca0bd3218",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "M"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_pet_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "778d6ec380df4c67bd29ee2f7c8da2cc3a45c919809be29b62386612ef9ad2a2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "M",
+          "s7",
+          "s8",
+          "s6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_pet_end",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "ef9d2d9140131cc057c5adcd7d415824c34a99ce00924c39844682986ea2f7e1",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "s6",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_eat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "80a52dcbdeb059342bc2c2b6f957e02b78475e81a7bfc7b6d219173dd6e51c1a",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s1",
+          "H",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_play",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "d8e9b26812efcb01eaeae6d8697211dd1f694bbecd58810815e5c31cc4de2f9d",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "g3",
+          "G",
+          "r8",
+          "g4",
+          "L",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_held",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "7d38214136413cb501495f525f46f3d16b4df520007141f5831b1a3c8a3764fd",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "N",
+          "r4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_land",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "28d902457db27b97fa2e8a6bba2e71042e2985ff26c65b0b4f70f4f161fef9a4",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "O",
+          "r9"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_drowsy",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "29230ff758c0bb880b4df2a4bc4bdb499765047e4436c2706688138c7cdf224b",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "J",
+          "s9",
+          "P",
+          "r7"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_sleep_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "7cf642817dd4e1f52dce939cc9b8771818ccfe53e73dd233d17cfd21d0230c13",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "P",
+          "Q"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_sleep_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "8e934cd8263d4f1484ff8a53f147a43360522bcc15aa1022b73eba6a5592b81c",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "R",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_wake",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "587bbf31ec8ae8d2e7fcd1edc471fb95fa2ba65f7e592d67853447ca1df1f97e",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "r3",
+          "Q",
+          "r5",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gamini_life_celebrate",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "f769912d8ca916db506cffc2252bd1f686581f9ef6b826b4f30b557869254faa",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gamini/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "G",
+          "r8",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "afc4a621723c1351b3da22522e09c4952c914eeebcc8b366998c14140c9bf0a4",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_move",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "1a422a6360fca5491831bffffe5f09fb5035c23894ed8cfcf3f54b79770971d4",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_attack",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "ee4d90e853a720cedc592cb0d6abc856e45ee14f1174701f3e5e160f3ffef7fa",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "D",
+          "E",
+          "g7",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_hurt",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "2e769c35e9f15644619a1e88e6c7fd783aba9469bf39c2f90fd9b414b350e3d0",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "F",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_skill",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "f46840d27d54ce67f1559243b5f39c3ccdba178c76905a2aceed86d02f8bc374",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "g8",
+          "D",
+          "L",
+          "g9",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_battle_retreat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "f92ed3d9a91637527ead373c6cffd2b72a90487561096dd57ff856d90b22d35a",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "g6",
+          "g5",
+          "g4",
+          "g3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/deepseek/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "c77a2daa8c29038564ebf1fc8c2d5207c2e8f47de1cd30f701a0b961a9afcca5",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_walk",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "a49c349cc69dbaf59372b58e2cb1392988e136f7e4220c685aa14a52b88a4537",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_pet_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "7c90d352eb1867c181626e214064ed419ee8ebf8fc7190094e779aebf628d62d",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "M"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_pet_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "48f665adb84c80ffda883f0dde72307d6e744a50c2e2d42bbacacc2c31df3312",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "M",
+          "s7",
+          "s8",
+          "s6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_pet_end",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "4de024fa1be55465d131cc527291e919583f63f117d31b463ced0c32d31eb6e0",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "s6",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_eat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "931a2fc25af5199b863bac31728721961e971bf451fcc6c0d464303a091abcd3",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s1",
+          "H",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_play",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "3e1bd7abb1e6484b45f1ec59510ab418f99541273e7721af694b734be50b4c3b",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "g3",
+          "G",
+          "r8",
+          "g4",
+          "L",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_held",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "3ff42363596850fc17799f0d46a958d47306211ed0ed92af27f7261a801e3c95",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "N",
+          "r4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_land",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "ac519b5ca5356fb40ef1968d6699c7705b6e358e21ac77b797bdc152adc2f5d2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "O",
+          "r9"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_drowsy",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "836cc81eee32dc6c77d189ec25b91a37ff71d6bb18adf21a3f55fa0264d266b0",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "J",
+          "s9",
+          "P",
+          "r7"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_sleep_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "157194aff45348ec4df42e40b17629614da526773f03dd18a1aaa8d377b11464",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "P",
+          "Q"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_sleep_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "670222fef5b298196b786ab76e51bd37afc1c618ee18a66c47feca7a82556392",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "R",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_wake",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "e43e1373c21ee3170b3661621d04f328722001dcbeb50810f6f31bf35ea57528",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "r3",
+          "Q",
+          "r5",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_deepseek_gqt_life_celebrate",
+      "target": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "56d2fd8a902e282e83efb07c1047684fc5fc4118025f3c6bc7bb244e61256d92",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/deepseek_gqt/main.png",
+          "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png",
+          "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "G",
+          "r8",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/deepseek/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "73e0aaa1bbf8c2bd6f19a8403ea7fb9b2f2176ea01a11e3c824764ae5e6ba204",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_idle_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "91db8b15daabae34e48df466fccce1f4a8ecacfcd59441e3e32eeafe50455bac",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_move",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "45cf5074d9cf6f62052d0038d0abbd29eb2ab1cbf08dfb563fa8c93dc6b6e38b",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_move_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/move_mask.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "2a707e83f0b4d4b61cb9d2bbd3119e7d08a006920acef4b71b008b624318b216",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_attack",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "1b39defae688b04ea986cb7295c0576ae2c8929b94701d66b962870a9c5692be",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "D",
+          "E",
+          "g7",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_attack_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "7a3006a8dc3f748bf44f4f54b4c99952ed39032997a168ef96b2f2cb1b9f59d9",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_hurt",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "4c9b4ee6f4b0656edae2f8dc1d4cf94e81d8ad1782bbbcf0ebad3c565a58e9fe",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "F",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_hurt_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt_mask.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "8f0a0a768d5561182f5f7df9fe1d17a3e6b0fe803e57182681c0615a9ecfc13c",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_skill",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "fef8a3254a69fbe193fcaab17d8886693f667cd97d6bcf3749ba1251fa2c7907",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "D",
+          "g8",
+          "E",
+          "g9",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_skill_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill_mask.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "55217ede317b706645f1ee37f1e27c789ee78a4fec6fd26ce075fa0f754d1dcd",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_retreat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "ab71435ac00c70682604db3abf760914d177e3959175f2d75f96b773ad425f6a",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "g6",
+          "g5",
+          "g4",
+          "g3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_battle_retreat_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "93726697bb2ab9f724318dfdbc82476d504e2d210799d53d1060d65c49fa5652",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "c31254058afa99182ed2ca4457120bf551752eff6453e9c3cab6dbef33098160",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_idle_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/idle_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "f5e08dc24243501b370ae85b33b9dff4f98ce2f340662a4961f8c85f2ab6c863",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_walk",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "9b0739d53527502f38876d89c817c5ef368ec3dc847c4a8029e870eeb2e2a1d2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_walk_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/walk_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "d75e615ee83f859c5c880762774fa25b9adc35c788c9a3b4a322736723cbc49f",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "47e5e46cbd7b23b336ea3910f1c32d197f9484439e158d7000e4c1dede7a2e3c",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "M"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_start_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "035f07f4cc518ca7ee369ea729c3962cdc5e6ef3d85cfe6aa5f69a333dd67097",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "4d91d5c1b1b2bfa3a0c80e0c890b87352e4a930c609bd0169f9a5a7a44457ed6",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "M",
+          "s7",
+          "s8",
+          "s6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_loop_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "dae8966de6b253df5dc0a05e15bba179659abe850360a4756c292fd2f93323e6",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_end",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "261eace6625e1f968a1fb36064e1362b937c9b01a6310258d9b9dd8dd33e7eaf",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "s6",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_pet_end_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "322f8ca010f124d3e284ffdb1392944ee7b0664e43751b4073498d19df587c59",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_eat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "53ec7cc13972e5360cf07365afa15af9307fba545da4b3743e2ba4705534008b",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s1",
+          "H",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_eat_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/eat_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "d89fb5b68ae6a32320522b8e537d02c421b3b23974ff851a6712f2bd95dea87e",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_play",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "98ba045c99cc686e441dcd964f3473d7d41da2792e113aaa4dc0381200f3e3d3",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "g3",
+          "G",
+          "r8",
+          "g4",
+          "L",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_play_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/play_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "fa84aa548d1b482dce6753f1cbc601ef173b0128fd678de4274df256203480e7",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_held",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "0004baf05329b47420557a537062635f3833eae60f06b559d1b5b9d78cb3ddd9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "N",
+          "r4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_held_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/held_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "da45d4a7244f40dbbe62afa7c78603cc0dc8d305b861549f5c6542f214239a8d",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_land",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "b11de1cc32b0366ce8e4e83cee650c7e7ee8c4c4ae4e44599dadc2bb9f56abb8",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "O",
+          "r9"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_land_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/land_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "10d16bb46adc664d4d202aa83ced1aabfc53442a3040111628c35a2111e0c813",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_drowsy",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "e2d98588082d3469b543a2c8c2fd4e0e56c44429c5c40ed934a3aca21b2b8da8",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "J",
+          "s9",
+          "P",
+          "r7"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_drowsy_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "f16bb25baebbba1fd0b08e6a557e29c266302005de103672743255ca2e2f0dac",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_sleep_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "634a6551980dfc77a9800a647ee707c3075a915aefb6f172be5b236010f07ccc",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "P",
+          "Q"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_sleep_start_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "d47a837a8b818c7928b6389620dc70844e05e3e82304eb0d75ba8f5607bd84bc",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_sleep_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "6420a11ffdae8a82e12953eca3a916163693a552c645453a6bb4e9f6375c99b9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "R",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_sleep_loop_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "43bc0e2f36e514ee18ce75b72f585176f603188ea0ebb33b5aef67f55d473691",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_wake",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "fb34b13fe6f7eb373c5bc2dd0612d0579bc0fb81a37ebac0802f6c3665ccedac",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "r3",
+          "Q",
+          "r5",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_wake_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/wake_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "82f1a9d4974406642c3f72a704ebc7b7e3b57d1355f5c8a1c90fbaa2ebeeb094",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_celebrate",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "ffc459b2d48b19cbd17b5dd2aafed25414a8ee54f41c45648ff7317d8fa553c9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_coco/main.png",
+          "research/garden-guard/shop_disguises/claude_coco/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "G",
+          "r8",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_coco_life_celebrate_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "b1dd7590aa617ca326608d9a6f64944b26e04aec9fb4e4fad2a179cbe0385d23",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "018a97a2ebd52555074e270903187261b9b6f46a94496bcb065224ceb61cadf2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_idle_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "0a3e20a436e9b4a5a0406a906c2033405380d714c9f8f34397ebd12fcc2ee926",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_move",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "fd8812802329aeb2f0c779f4ea08334f81dd0dd1675a864e002ceed9576b8481",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_move_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move_mask.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "816119ca6cad896c44fd4655bcabc3e21219967cc06fd72140d7f0a7c231d545",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_attack",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "da2a345c5e7dba7abc6439cc116e49923d6b9d84c599dd38e4877d402cb0e0f9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "D",
+          "E",
+          "g7",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_attack_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "fb1a5dc20e871253baca9deccafedf91d8193f3e3525453c52aa94c06677901c",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_hurt",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "e59a426a6bcc28191dcd2ac59b5b295e70188662669b9f2abec732e52cf81c2a",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "F",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_hurt_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt_mask.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "c04a6a0061578b145581fc6ad68e6b06138d08805ab66efc2cd13e930748f0ab",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_skill",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "c84c90f7623cb40e49b421b42bcb4fe09c283488e08faeb32e747dd9a2cb4cf2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "g8",
+          "D",
+          "L",
+          "g9",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_skill_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill_mask.png",
+      "canvas": [
+        768,
+        128
+      ],
+      "sha256": "084c9a60f7effbcb0cabd0a84fa4d7365eafee3b50890eaa8bc05ae029a2c7e2",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_retreat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "d8e9d620500c6f6aa7b79b7f993113a299fdd8949bbb4255e00b995e81ec5291",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "g6",
+          "g5",
+          "g4",
+          "g3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/battle/claude/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_battle_retreat_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat_mask.png",
+      "canvas": [
+        512,
+        128
+      ],
+      "sha256": "162ce2a7672097c871cd065c9e418fde3233aa7a80d87e6308a4096dc7ee0dda",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_idle",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "bea59f7fbe9b7db6522f3c0380c5dc1f3de5662897f62197f68dd7734d92ba5e",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s4",
+          "s5",
+          "J"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_idle_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "5588a5c79c8efb3661678d2298f8787b80ff26f0c18bbbe88c0c67da21a7f265",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_walk",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "9c4f04933fa51599f8e4d952f2cdffb291924ddd887a8440a140477c99d4d0fd",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "g1",
+          "g2",
+          "g3",
+          "g4",
+          "g5",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_walk_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "ef25b6f13a848c7a0a80e98f18921b8e09209a8ea28f71dc83b34115c92816e4",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "6788d142d9f8d4b552d145a4f5d8dce5a0c10386a8233d3152da4d3e0c1b3b1e",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "M"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_start_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "e821f86f1aed99510a7bb635884f81822054384fbf5ab8dd00020a06a7a065cf",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "5a7340d30a011d16de2ca5aef96ca88d6a02327ca392f2751424e5f2f4bc45e9",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "M",
+          "s7",
+          "s8",
+          "s6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_loop_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "ca4417b684c9a937b04df9aa0aa3eb84eeb56e22c44c2fb367b3224dc563c429",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_end",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "eaab5234efac47f8fc378b20a54f9fcb1163905b6e9734a10cf1c6c2faa0b6e4",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "s6",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_pet_end_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "f8769254938db39c22fea4fc7b2c5e754a6a8121c7e1502b20dada0dab1915a4",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_eat",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "3ace20f7e6a51a271dd7d35fe3f76e724bfc971d409f4311512cbd19324b00b7",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "s1",
+          "H",
+          "s2",
+          "s3",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_eat_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "f8afd7cf138ab5785dbc9aed73a36143c7556a224748071e0d8da2086501123f",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_play",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/play.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "a07c6123dcdb1a4ce481643756d8701e00b7153e795441d023400c6e0a81c1c1",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "g3",
+          "G",
+          "r8",
+          "g4",
+          "L",
+          "g6"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_play_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/play_mask.png",
+      "canvas": [
+        3072,
+        512
+      ],
+      "sha256": "83b134d14886f94e238914c3e5670d741007f8a7e371861bb267fda24af86ff5",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/play.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_held",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/held.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "8cf1538d3b61ded11ec36912347adeeaf38ada5e4ac83f13cb72bb4c6a26ee9a",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "N",
+          "r4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_held_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/held_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "837c2a1e5930e832d35f7d87ac971641cc34d1e911b87b545745aae7eb74a6b1",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/held.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_land",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/land.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "ea7fe825d0d4a12b3210b735f03f1cc5096d15f18157ff4b5e5815a4487f1463",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "O",
+          "r9"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_land_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/land_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "40e77b486259f39e02d4d3ca21669e2a8a8079c82af8c8b4180b77272651ce85",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/land.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_drowsy",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "18a22ae7cc972ec02f4d87eb5a3884d8b8f555bdc67b4da092907991d54b2296",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "J",
+          "s9",
+          "P",
+          "r7"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_drowsy_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "81a3d6aeccf4d03ba75ac1f327295dd97c16becedd8ebe5576be4d72ae3e86b8",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_sleep_start",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "fca36c7cdbd235e4da30a1b79fadf824a5a0dcf3ee297069ff5db3fa19a7c3d2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "P",
+          "Q"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_sleep_start_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start_mask.png",
+      "canvas": [
+        1024,
+        512
+      ],
+      "sha256": "42200dc29cb18027a6b30aa13585d90fa5b05c91d039a6cb651f787eba52c779",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_sleep_loop",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "127a0e2dd102cf0a5409dffecc817935919277164037646f50e208a67ceb44e2",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "R",
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_sleep_loop_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "01d26ee2d14ea5c35dd3a1187b123ae4de8bfb42eecfbd91260fb82db1cea8c3",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_wake",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "72a9e25ef026df589767b8739c269a4c3aed158793585965359a4327f31d9e0c",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "r3",
+          "Q",
+          "r5",
+          "A"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_wake_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "9481407956d0196d8bf92c7eddfd46b4b5617dc505aa68b9aec50bcd028e6851",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_celebrate",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "203df8dc9946eb083161a8da7a9c9aa6a15a84c7ef6c4f8596708d0995dd5caf",
+      "provenance": {
+        "masters": [
+          "research/garden-guard/shop_disguises/claude_doubao/main.png",
+          "research/garden-guard/shop_disguises/claude_doubao/interactions.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png",
+          "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png"
+        ],
+        "timeline": [
+          "A",
+          "G",
+          "r8",
+          "s4"
+        ],
+        "registration_source": "res://assets/garden_guard_s5/life_hd/claude/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    },
+    {
+      "id": "disguise_claude_doubao_life_celebrate_mask",
+      "target": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate_mask.png",
+      "canvas": [
+        2048,
+        512
+      ],
+      "sha256": "7fbc1bde78b946545b5350725f3bc9ef0f27bacac810f51e163f0c2a963f2a78",
+      "provenance": {
+        "method": "frame-local dark fabric mask",
+        "strip": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate.png"
+      },
+      "license": "Project-generated art derived from user-supplied visual references."
+    }
+  ],
+  "resources": [
+    {
+      "id": "deepseek_gamini_battle",
+      "product": "deepseek_gamini",
+      "actor": "deepseek",
+      "context": "battle",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/deepseek_gamini_battle.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_deepseek_gamini_battle_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/idle.png"
+        },
+        {
+          "name": "move",
+          "source_alias": "disguise_deepseek_gamini_battle_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/move.png"
+        },
+        {
+          "name": "attack",
+          "source_alias": "disguise_deepseek_gamini_battle_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/attack.png"
+        },
+        {
+          "name": "hurt",
+          "source_alias": "disguise_deepseek_gamini_battle_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/hurt.png"
+        },
+        {
+          "name": "skill",
+          "source_alias": "disguise_deepseek_gamini_battle_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/skill.png"
+        },
+        {
+          "name": "retreat",
+          "source_alias": "disguise_deepseek_gamini_battle_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/retreat.png"
+        }
+      ],
+      "sha256": "46cb7e17dea03c9f7ff31feb565cc571ff539352bf7775d99c053d677edadab0"
+    },
+    {
+      "id": "deepseek_gamini_life",
+      "product": "deepseek_gamini",
+      "actor": "deepseek",
+      "context": "life",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/deepseek_gamini_life.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_deepseek_gamini_life_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/idle.png"
+        },
+        {
+          "name": "walk",
+          "source_alias": "disguise_deepseek_gamini_life_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/walk.png"
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "disguise_deepseek_gamini_life_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_start.png"
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "disguise_deepseek_gamini_life_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_loop.png"
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "disguise_deepseek_gamini_life_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_end.png"
+        },
+        {
+          "name": "eat",
+          "source_alias": "disguise_deepseek_gamini_life_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/eat.png"
+        },
+        {
+          "name": "play",
+          "source_alias": "disguise_deepseek_gamini_life_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/play.png"
+        },
+        {
+          "name": "held",
+          "source_alias": "disguise_deepseek_gamini_life_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/held.png"
+        },
+        {
+          "name": "land",
+          "source_alias": "disguise_deepseek_gamini_life_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/land.png"
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "disguise_deepseek_gamini_life_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/drowsy.png"
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "disguise_deepseek_gamini_life_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_start.png"
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "disguise_deepseek_gamini_life_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_loop.png"
+        },
+        {
+          "name": "wake",
+          "source_alias": "disguise_deepseek_gamini_life_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/wake.png"
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "disguise_deepseek_gamini_life_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/celebrate.png"
+        }
+      ],
+      "sha256": "fb94ba1905fa96e1326ce5766bf30026e997de9c6af78d8a7fde70a32e11bab6"
+    },
+    {
+      "id": "deepseek_gqt_battle",
+      "product": "deepseek_gqt",
+      "actor": "deepseek",
+      "context": "battle",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/deepseek_gqt_battle.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_deepseek_gqt_battle_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/idle.png"
+        },
+        {
+          "name": "move",
+          "source_alias": "disguise_deepseek_gqt_battle_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/move.png"
+        },
+        {
+          "name": "attack",
+          "source_alias": "disguise_deepseek_gqt_battle_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/attack.png"
+        },
+        {
+          "name": "hurt",
+          "source_alias": "disguise_deepseek_gqt_battle_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/hurt.png"
+        },
+        {
+          "name": "skill",
+          "source_alias": "disguise_deepseek_gqt_battle_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/skill.png"
+        },
+        {
+          "name": "retreat",
+          "source_alias": "disguise_deepseek_gqt_battle_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/retreat.png"
+        }
+      ],
+      "sha256": "18bafa4105362dffeea7ecbb618e98510a0760fc6c260c8f24462f1031ffdd87"
+    },
+    {
+      "id": "deepseek_gqt_life",
+      "product": "deepseek_gqt",
+      "actor": "deepseek",
+      "context": "life",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/deepseek_gqt_life.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_deepseek_gqt_life_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/idle.png"
+        },
+        {
+          "name": "walk",
+          "source_alias": "disguise_deepseek_gqt_life_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/walk.png"
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "disguise_deepseek_gqt_life_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_start.png"
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "disguise_deepseek_gqt_life_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_loop.png"
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "disguise_deepseek_gqt_life_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_end.png"
+        },
+        {
+          "name": "eat",
+          "source_alias": "disguise_deepseek_gqt_life_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/eat.png"
+        },
+        {
+          "name": "play",
+          "source_alias": "disguise_deepseek_gqt_life_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/play.png"
+        },
+        {
+          "name": "held",
+          "source_alias": "disguise_deepseek_gqt_life_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/held.png"
+        },
+        {
+          "name": "land",
+          "source_alias": "disguise_deepseek_gqt_life_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/land.png"
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "disguise_deepseek_gqt_life_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/drowsy.png"
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "disguise_deepseek_gqt_life_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_start.png"
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "disguise_deepseek_gqt_life_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_loop.png"
+        },
+        {
+          "name": "wake",
+          "source_alias": "disguise_deepseek_gqt_life_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/wake.png"
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "disguise_deepseek_gqt_life_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/celebrate.png"
+        }
+      ],
+      "sha256": "3fb73a37bb7b862e91264e6bc515d6cf4cdc40bed8ad36ab13999b75fac5ece0"
+    },
+    {
+      "id": "claude_coco_battle",
+      "product": "claude_coco",
+      "actor": "claude",
+      "context": "battle",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/claude_coco_battle.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_claude_coco_battle_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle.png"
+        },
+        {
+          "name": "move",
+          "source_alias": "disguise_claude_coco_battle_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/move.png"
+        },
+        {
+          "name": "attack",
+          "source_alias": "disguise_claude_coco_battle_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack.png"
+        },
+        {
+          "name": "hurt",
+          "source_alias": "disguise_claude_coco_battle_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt.png"
+        },
+        {
+          "name": "skill",
+          "source_alias": "disguise_claude_coco_battle_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill.png"
+        },
+        {
+          "name": "retreat",
+          "source_alias": "disguise_claude_coco_battle_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat.png"
+        }
+      ],
+      "sha256": "4a15964505dca864e4fd74ccc40e22b7efed80fc0e9c21d00c41752da59eec92"
+    },
+    {
+      "id": "claude_coco_life",
+      "product": "claude_coco",
+      "actor": "claude",
+      "context": "life",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/claude_coco_life.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_claude_coco_life_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/idle.png"
+        },
+        {
+          "name": "walk",
+          "source_alias": "disguise_claude_coco_life_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/walk.png"
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "disguise_claude_coco_life_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start.png"
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "disguise_claude_coco_life_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop.png"
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "disguise_claude_coco_life_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end.png"
+        },
+        {
+          "name": "eat",
+          "source_alias": "disguise_claude_coco_life_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/eat.png"
+        },
+        {
+          "name": "play",
+          "source_alias": "disguise_claude_coco_life_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/play.png"
+        },
+        {
+          "name": "held",
+          "source_alias": "disguise_claude_coco_life_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/held.png"
+        },
+        {
+          "name": "land",
+          "source_alias": "disguise_claude_coco_life_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/land.png"
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "disguise_claude_coco_life_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy.png"
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "disguise_claude_coco_life_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start.png"
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "disguise_claude_coco_life_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop.png"
+        },
+        {
+          "name": "wake",
+          "source_alias": "disguise_claude_coco_life_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/wake.png"
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "disguise_claude_coco_life_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate.png"
+        }
+      ],
+      "sha256": "ea767cd21feb30bd89cffd3e33d8ba0273b384ec72ab7a41a99a4fa42e41e566"
+    },
+    {
+      "id": "claude_doubao_battle",
+      "product": "claude_doubao",
+      "actor": "claude",
+      "context": "battle",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/claude_doubao_battle.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_claude_doubao_battle_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle.png"
+        },
+        {
+          "name": "move",
+          "source_alias": "disguise_claude_doubao_battle_move",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move.png"
+        },
+        {
+          "name": "attack",
+          "source_alias": "disguise_claude_doubao_battle_attack",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack.png"
+        },
+        {
+          "name": "hurt",
+          "source_alias": "disguise_claude_doubao_battle_hurt",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt.png"
+        },
+        {
+          "name": "skill",
+          "source_alias": "disguise_claude_doubao_battle_skill",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill.png"
+        },
+        {
+          "name": "retreat",
+          "source_alias": "disguise_claude_doubao_battle_retreat",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat.png"
+        }
+      ],
+      "sha256": "f38d08c127d571e74318a3079936abf4547d1db76c77fe02b1aa6acdeb249db8"
+    },
+    {
+      "id": "claude_doubao_life",
+      "product": "claude_doubao",
+      "actor": "claude",
+      "context": "life",
+      "resource": "res://assets/animations/garden_guard/s5_shop_disguises/claude_doubao_life.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "disguise_claude_doubao_life_idle",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle.png"
+        },
+        {
+          "name": "walk",
+          "source_alias": "disguise_claude_doubao_life_walk",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk.png"
+        },
+        {
+          "name": "pet_start",
+          "source_alias": "disguise_claude_doubao_life_pet_start",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start.png"
+        },
+        {
+          "name": "pet_loop",
+          "source_alias": "disguise_claude_doubao_life_pet_loop",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop.png"
+        },
+        {
+          "name": "pet_end",
+          "source_alias": "disguise_claude_doubao_life_pet_end",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end.png"
+        },
+        {
+          "name": "eat",
+          "source_alias": "disguise_claude_doubao_life_eat",
+          "frames": 6,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat.png"
+        },
+        {
+          "name": "play",
+          "source_alias": "disguise_claude_doubao_life_play",
+          "frames": 6,
+          "fps": 8,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/play.png"
+        },
+        {
+          "name": "held",
+          "source_alias": "disguise_claude_doubao_life_held",
+          "frames": 2,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/held.png"
+        },
+        {
+          "name": "land",
+          "source_alias": "disguise_claude_doubao_life_land",
+          "frames": 2,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/land.png"
+        },
+        {
+          "name": "drowsy",
+          "source_alias": "disguise_claude_doubao_life_drowsy",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy.png"
+        },
+        {
+          "name": "sleep_start",
+          "source_alias": "disguise_claude_doubao_life_sleep_start",
+          "frames": 2,
+          "fps": 6,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start.png"
+        },
+        {
+          "name": "sleep_loop",
+          "source_alias": "disguise_claude_doubao_life_sleep_loop",
+          "frames": 4,
+          "fps": 4,
+          "loop": true,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop.png"
+        },
+        {
+          "name": "wake",
+          "source_alias": "disguise_claude_doubao_life_wake",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake.png"
+        },
+        {
+          "name": "celebrate",
+          "source_alias": "disguise_claude_doubao_life_celebrate",
+          "frames": 4,
+          "fps": 8,
+          "loop": false,
+          "cell": [
+            512,
+            512
+          ],
+          "source": "res://assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate.png"
+        }
+      ],
+      "sha256": "4a88609919e45f82ea94bb5e8bb4522ad756a3a64ef8e1bd3b0f264ace03a244"
+    }
+  ],
+  "source_masters": {
+    "research/garden-guard/shop_disguises/revision2/head_landmarks.json": "464b3d0da7c6bae0dafeb2d49c0c5614c010d6495ae336acf53fcf7dd316a012",
+    "research/garden-guard/shop_disguises/deepseek_gamini/main.png": "6cec1aca3e04cc4a922603edfd3e1e139eb232ad8252b0ce1864fce61060db65",
+    "research/garden-guard/shop_disguises/deepseek_gamini/interactions.png": "f9cdb4be3bf7062104b445b62841a8e79e31f4638863bbeacbe6b4aa889aaf5c",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gamini/gait.png": "18bd2e863017aab8b6afba106578afa71a076b4a4483031be3a4c2f8d9614b61",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gamini/social.png": "ff0eeb56ab27b504be0b7a35031a2655ac0e3e9270252adfe187dc8352846f6d",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gamini/rest.png": "70fa10b1558d3075160a14d56ecb285bfc7077590375c95a52959ea792cf0b44",
+    "research/garden-guard/shop_disguises/deepseek_gqt/main.png": "3146dc605cc58869c733b5a85222c46aab6ecc782952e023ac121b3ebec42d58",
+    "research/garden-guard/shop_disguises/deepseek_gqt/interactions.png": "05db5451390df0ddd41ad6ff811e677b1700f56a0d6eb4b32229ed1f31a07d76",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gqt/gait.png": "480272790c7c8d4a7fc1d3af741e79040a7b1c1ea9126ef9d412cbf38047a386",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gqt/social.png": "24a42b1eb2af159be96ee6548c6b5bf4691509f57029c329e8a1113c6f2a2efe",
+    "research/garden-guard/shop_disguises/revision2/deepseek_gqt/rest.png": "b82c96cdde769304643b47f8e719d7c2676e072cfd3327a14785c6e56b9c3bca",
+    "research/garden-guard/shop_disguises/claude_coco/main.png": "9f55796cb808979123e9cbf923a8614254d25f19e29bd55c3023c173d646d0a6",
+    "research/garden-guard/shop_disguises/claude_coco/interactions.png": "2684a8a2bb24403d0d83060f1b1774953b7d829e89325c61eec39daf3d99801b",
+    "research/garden-guard/shop_disguises/revision2/claude_coco/gait.png": "ef0b952ea1a51b283d9a55f2be8eec62ec5df91866d27f90bfc9c32206b12ac9",
+    "research/garden-guard/shop_disguises/revision2/claude_coco/social.png": "174240fb62008664f496b1b73dd713024c671458f4279bd4776dc68d0ed46389",
+    "research/garden-guard/shop_disguises/revision2/claude_coco/rest.png": "532b4008add5f37f97a3c88f2b99a87ca2ab5c3f7dc3d8e4bdc7a50b0690ecea",
+    "research/garden-guard/shop_disguises/claude_doubao/main.png": "7051b0f3b7116dc3f9969080c3572280e3ca7e68aa8d10d86d2f7a25fcc87641",
+    "research/garden-guard/shop_disguises/claude_doubao/interactions.png": "eb9cd2a0ec9abe258832b7bad26c4f0149e9e9e842d00908636196b9ae7185ac",
+    "research/garden-guard/shop_disguises/revision2/claude_doubao/gait.png": "cc7bb902896dcf10087403e09b1d312debb4f5071dcb0e19dcae397951e3cd9a",
+    "research/garden-guard/shop_disguises/revision2/claude_doubao/social.png": "c95f0849a4550896559317efa26e6eb4378482e75c6a37a0a3a41e147499bb59",
+    "research/garden-guard/shop_disguises/revision2/claude_doubao/rest.png": "4faff3fad639329bf6e3f0d85c8f4998d72547067cb2103f6bda5e9a42e6a7e3"
+  },
+  "catalog_sha256": "1a93ce07c139b4847faaca9770647305eac2007dbbfe3e777984c19de0a50bdc"
+}
