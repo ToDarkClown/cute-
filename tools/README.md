@@ -1,5 +1,19 @@
 # 素材与文档检查工具
 
+## S5-2 战斗与百关回归（2026-11-21）
+
+守卫、怪物、拦截、技能、天赋和100关516波使用独立的S5-2运行配置；原方案及输入快照保留在 `design/garden-guard/balance_v2/`。实装与证据入口为 `design/garden-guard/S5-战斗重设计实装报告.md`。
+
+- `python -X utf8 tools/check_s5_balance.py` 核对运行属性、28个天赋映射和全部确定出怪队列；默认 `check.ps1` 已包含此检查。
+- `python -X utf8 tools/run_s5_runtime.py s5_balance_v2_test` 验证真实拦截、抗性、分裂、护盾、存档回放和旧版解析；`s5_balance_skills_test` 验证实际技能结算与12组帧率／倍速轨迹。
+- `python -X utf8 tools/run_s5_runtime.py s5_balance_campaign_test --timeout 1800` 验证两套阵容各跑完整百关，均不带补给和天赋。工作台的百关通关检查也调用这一正式模型脚本；报告保存在当前运行的独立目录。
+- `python -X utf8 design/garden-guard/balance_v2/build_review.py --check` 只复现11月19日的原方案，不重新读取当前游戏覆盖原审计；运行配置检查使用上面的 `check_s5_balance.py`。
+- 完成专项、百关与工程检查后，`python -X utf8 tools/record_s5_balance_validation.py --reports tmp/checks/s5_balance_final` 可归档逐关证据与源码哈希；它拒绝未完成、重复或缺少关卡的通关记录，并核对引擎错误日志。完整百关可以用 `--levels=G001,G002,…` 分批，归档时仍要求两套阵容各覆盖100关。
+
+这些命令均使用源码工程和隔离用户目录，不导出、不打包，也不执行人工试玩。
+
+萝卜小铺「场景装扮」提供56件皮肤。第一批26件配色由 `policy_garden_guard_s5_scene_shop.json` 独立登记。第二批为田地、种袋、主线仓库、运菜车和粮筐各添6种造型，由 `tools/build_s5_scene_models.py` 绘制并登记在 `policy_garden_guard_s5_scene_models.json`，含免费默认田地共43张图。种袋按当前作物显示对应图案，仓库、车和筐保留受损提示。商城窗口专项 `s5_shop_test --visible` 覆盖默认外观、预览、购买、实景显示和读档。
+
 商城第二批修订为12顶专属帽、10顶共享帽款、8件发卡与发饰、3件悬浮配饰，游戏内共51件商品。旧披肩等商品 ID 和所有权保留，原服装槽的穿戴记录读档时迁移至头部槽。帽饰沿用角色动作，每个适用造型提供对应锚点。第二批独立审核位于 `policy_garden_guard_s5_shop_expansion.json`，完整素材检查为623张图片、41个动画资源、239条动画和858帧。
 
 2026-11-20金币装扮商城：源码工程加入首批18件商品。原S5的400图与28张高清增量保持原批准，商城由`policy_garden_guard_s5_shop.json`独立审核162图与6个皮肤资源；当前完整检查为590图、41资源、239动画858帧。源码入口为主战场「装扮商城」，小院／桌宠菜单「萝卜小铺」。本轮不导出或打包。
