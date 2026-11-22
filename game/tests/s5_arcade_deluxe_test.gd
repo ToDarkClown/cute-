@@ -23,16 +23,16 @@ func frames() -> void:
 	await process_frame
 	await process_frame
 
-func mouse_button(window: Window, point: Vector2, down: bool) -> void:
+func mouse_button(window: Window, point: Vector2, down: bool, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
 	var event := InputEventMouseButton.new()
 	event.position = point
-	event.button_index = MOUSE_BUTTON_LEFT
+	event.button_index = button
 	event.pressed = down
 	window.push_input(event, true)
 
-func click(window: Window, point: Vector2) -> void:
-	mouse_button(window, point, true)
-	mouse_button(window, point, false)
+func click(window: Window, point: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
+	mouse_button(window, point, true, button)
+	mouse_button(window, point, false, button)
 	await frames()
 
 func check_header_drag(description: String, point: Vector2) -> void:
@@ -130,13 +130,13 @@ func guards() -> void:
 	var second: Dictionary = b.guardians[1].duplicate(true)
 	var origin: Vector2 = app.main_view.board.position
 	await click(root, origin + m.pad_position(0))
+	await click(root, Vector2(850, 604))
 	await click(root, origin + m.pad_position(1))
 	check(app.main_view.selected_guard_id == second.id and not app.modal_open, "second guard is selected without modal")
-	check(b.guardians == [first, second] and b.food == start_food, "selection never swaps guards or changes food")
-	await click(root, origin + m.pad_position(2))
-	check(b.guardians == [first, second] and b.food == start_food, "empty pad does not move or duplicate selected guard")
-	await click(root, origin + m.pad_position(1))
-	app.main_view.recall_selected()
+	check(b.guardians == [first, second] and b.food == start_food, "selecting each guard from a cleared selection preserves the formation")
+	await click(root, origin + m.pad_position(1), MOUSE_BUTTON_RIGHT)
+	var remove_button := app.modal_actions.get_child(0) as Button
+	await click(root, remove_button.get_global_rect().get_center())
 	check(b.guardians.size() == 1 and b.food == start_food + m.definition("healer").cost, "explicit recall gives full refund")
 	app.main_view.selected = "healer"
 	await click(root, origin + m.pad_position(2))

@@ -53,6 +53,30 @@ func find_text(node: Node, value: String) -> Control:
 			return match_node
 	return null
 
+func check_sidebar(view: Control) -> void:
+	var sidebar := view.find_child("BattleSidebar", true, false) as VBoxContainer
+	var board: Rect2 = view.board.get_global_rect()
+	var bounds := sidebar.get_global_rect()
+	var shortcuts := sidebar.get_node("BattleShortcuts") as GridContainer
+	check(bounds.position.y == board.position.y and bounds.end.y == board.end.y,
+		"sidebar aligns with the battlefield top and bottom")
+	check(bounds.end.x == view.start.get_global_rect().end.x
+		and bounds.end.x == view.get_node("MainHelpButton").get_global_rect().end.x,
+		"sidebar, header and start button share a right edge")
+	var previous_bottom := bounds.position.y
+	for section in sidebar.get_children():
+		var rect: Rect2 = section.get_global_rect()
+		var gap: float = 0.0 if section == sidebar.get_child(0) else sidebar.get_theme_constant("separation")
+		check(rect.position.y == previous_bottom + gap and rect.size.x == bounds.size.x,
+			"sidebar section has even spacing and full width: " + str(section.name))
+		previous_bottom = rect.end.y
+	var levels := find_text(shortcuts, "关卡") as Button
+	var reports := find_text(shortcuts, "战报") as Button
+	check(levels != null and reports != null and levels.get_rect().position.y == reports.get_rect().position.y,
+		"levels and reports share the first shortcut row")
+	for button in shortcuts.get_children():
+		check(bounds.encloses(button.get_global_rect()), "shortcut fits inside the sidebar: " + button.text)
+
 func open_reports() -> bool:
 	var button := find_text(app.main_view, "战报") as Button
 	if button == null:
@@ -137,9 +161,35 @@ func run() -> void:
 	app.new_mission(false, "G001")
 	await frames()
 	var battle: Dictionary = model.state.battle
+	check_sidebar(view)
+	await screenshot("battle_sidebar")
+	await click(find_text(view, "关卡").get_global_rect().get_center())
+	check(app.modal_open and find_text(app.modal, "百夜守田") != null, "sidebar levels button opens the campaign")
+	app.close_modal()
 	await check_reports(battle)
+	check(find_text(view, "成就") == null, "achievements moved out of the main navigation")
+	var help: Button = view.get_node("MainHelpButton")
+	await click(help.get_global_rect().get_center())
+	var achievements := find_text(app.content_body, "成就")
+	check(achievements is Button, "help offers the achievements page")
+	if achievements is Button:
+		await click(achievements.get_global_rect().get_center())
+		var back := find_text(app.content_body, "返回帮助")
+		check(back is Button and app.content_body.get_child_count() > 1, "achievement list opens and can return to help")
+		if back is Button: await click(back.get_global_rect().get_center())
+	app.close_modal()
+	for removed_entry in ["移除守卫","草案","基地说明"]:
+		check(not find_text(view,removed_entry),"battlefield omits " + removed_entry)
+	for entry in ["设施","图鉴"]:
+		check(find_text(view,entry) is Button,"battlefield retains " + entry)
+	var skills := find_text(view, "主动技能")
+	check(skills is Button, "the battlefield has an active skills button")
+	if skills is Button:
+		await click(skills.get_global_rect().get_center())
+		check(find_text(app.content_body, "消耗 2 粮") != null, "skill menu explains the grain cost")
+		app.close_modal()
 
-	for screen in [view.base_info, app.s4_menu.presets, app.s4_menu.tools, app.s4_menu.facilities, app.show_codex]:
+	for screen in [app.s4_menu.tools, app.s4_menu.facilities, app.show_codex]:
 		screen.call()
 		await frames()
 		var opened: bool = app.content_body != null and app.content_scroll != null
@@ -149,9 +199,6 @@ func run() -> void:
 			continue
 		check(app.active_box.size.y <= 660 and app.active_box.get_global_rect().end.y <= 720, "dialog fits the viewport")
 		check(app.content_scroll.get_v_scroll_bar().max_value >= app.content_scroll.get_v_scroll_bar().page, "dialog can scroll when necessary")
-		if screen == view.base_info:
-			check(app.active_box.size.y < 350, "short base dialog shrinks")
-			await screenshot("base_compact")
 		if screen == app.s4_menu.tools:
 			await screenshot("tools_cards")
 		app.notify("弹窗内的提示单独占一行")
@@ -174,7 +221,19 @@ func run() -> void:
 	app.refresh_text_size()
 	app.notify("行动提示不盖住战场底部操作按钮")
 	await frames()
+	check_sidebar(view)
+	await screenshot("battle_sidebar_large")
 	check(app.toast_back.get_global_rect().position.y >= view.start.get_global_rect().end.y, "large-text notice below combat buttons")
+	var shop: Button = view.get_node("CosmeticShopButton")
+	var arcade: Button = view.get_node("ArcadeMenuButton")
+	check(shop.icon != null and arcade.icon != null and shop.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT
+		and arcade.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT, "shop and arcade have leading icons")
+	for button in [shop, arcade]:
+		var overlaps := false
+		for other in view.get_children():
+			if other is Button and other != button and button.get_rect().intersects(other.get_rect()):
+				overlaps = true
+		check(not overlaps, "navigation icon button fits with large text: " + button.text)
 
 	model.farm(0)
 	var food: int = battle.food
@@ -193,9 +252,10 @@ func run() -> void:
 
 	check(model.start_wave(), "start wave")
 	app.paused = true
+	battle.food = 4
 	var remaining: int = battle.commands_left
 	press(KEY_Q)
-	check(battle.commands_left == remaining and app.aim_tool.is_empty(), "Q on empty wave preserves charges")
+	check(battle.food == 4 and battle.commands_left == remaining and app.aim_tool.is_empty(), "Q on empty wave preserves grain and charges")
 	model.combat.spawn({"enemy": model.data.enemies[0].id, "lane": 0, "distance": 80.0})
 	var enemy: Dictionary = battle.enemies[0]
 	enemy.target = guard.id
@@ -204,11 +264,11 @@ func run() -> void:
 	check(enemy.distance == distance, "a blocked melee contact stops moving")
 	var hp: int = enemy.hp
 	press(KEY_Q)
-	check(enemy.hp < hp and battle.commands_left == remaining - 1 and app.aim_tool.is_empty(), "Q deals damage immediately and spends one charge")
-	guard.hp -= 20
+	check(enemy.hp < hp and battle.food == 2 and battle.commands_left == remaining - 1 and app.aim_tool.is_empty(), "Q deals damage immediately and spends grain and one charge")
+	guard.hp -= 40
 	var injured_hp: int = guard.hp
 	press(KEY_W)
-	check(guard.hp == injured_hp + 14 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
+	check(guard.hp == injured_hp + 32 and battle.food == 0 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
 	press(KEY_Q)
 	check(battle.commands_left == 0, "empty charges cannot be spent")
 

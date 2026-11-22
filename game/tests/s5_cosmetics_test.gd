@@ -9,7 +9,7 @@ func check(value: bool, message: String = "transaction assertion") -> void:
 	if not value: failures.append(message); push_error(message)
 func _initialize() -> void:
 	var shop = Cosmetics.new()
-	check(shop.items.size() == 81 and shop.targets.size() == 16)
+	check(shop.items.size() == 111 and shop.targets.size() == 16)
 	var profile = {"coins": 100, "unlocked": ["bigmouth", "claude"]}
 	check(shop.validate(profile).is_empty())
 	check(shop.purchase(profile, "straw_hat").is_empty())
@@ -52,7 +52,7 @@ func _initialize() -> void:
 	var old_camp = full.camp.duplicate(true)
 	for item in shop.items:
 		check(shop.purchase(full.profile,item.id).is_empty(), "purchase " + item.id)
-	check(full.profile.coins == 944 and full.profile.cosmetics.owned.size()==81,"exact total cost for all 81 products")
+	check(full.profile.coins == 128 and full.profile.cosmetics.owned.size()==111,"exact total cost for all 111 products")
 	for target in shop.TARGETS:
 		var outfit = {"skin":target+"_garden","color":target+"_palette","aura":"paper_ring"}
 		if target in shop.GUARDIANS: outfit.head = "straw_hat"
@@ -70,7 +70,7 @@ func _initialize() -> void:
 	check(full.battle==old_battle and full.camp==old_camp,"purchases and outfits do not change gameplay")
 	check(store.save(full),store.error)
 	var loaded = store.load_state()
-	check(loaded.profile.cosmetics==full.profile.cosmetics and loaded.profile.coins==944,"all ownership and sixteen outfits survive disk reload")
+	check(loaded.profile.cosmetics==full.profile.cosmetics and loaded.profile.coins==128,"all ownership and sixteen outfits survive disk reload")
 	for scene in shop.scene_targets:
 		check(shop.apply_outfit(full.profile,scene,{"skin":scene+"_straw"}).is_empty(),"equip static scene skin "+scene)
 	check(not shop.apply_outfit(full.profile,"scene_plot",{"skin":"scene_home_straw"}).is_empty(),"scene products cannot cross object types")
@@ -80,7 +80,7 @@ func _initialize() -> void:
 	old_fieldwear.profile.cosmetics.equipped.roller = {"skin":"roller_fieldwear","aura":"dew_charms"}
 	check(store.save(old_fieldwear),"previous collection save is still valid")
 	var upgraded = store.load_state().profile
-	check(upgraded.coins == 944 and "roller_fieldwear" in upgraded.cosmetics.owned,"hat conversion preserves balance and ownership")
+	check(upgraded.coins == 128 and "roller_fieldwear" in upgraded.cosmetics.owned,"hat conversion preserves balance and ownership")
 	check(upgraded.cosmetics.equipped.roller == {"head":"roller_fieldwear","aura":"dew_charms"},"old equipped fieldwear moves to the head slot")
 	for data in [{"version":2,"owned":[],"equipped":{}},{"version":1,"owned":["straw_hat","straw_hat"],"equipped":{}},{"version":1,"owned":[],"equipped":{4:{}}},{"version":1,"owned":[],"equipped":{"slime":{"skin":"claude_garden"}}}]:
 		var broken=full.duplicate(true)

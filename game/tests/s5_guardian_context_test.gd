@@ -38,6 +38,10 @@ func find_text(node: Node, value: String) -> Control:
 		if found!=null:return found
 	return null
 
+func has_metric(caption: String, value: String) -> bool:
+	var label := find_text(app.content_body, caption)
+	return label != null and find_text(label.get_parent(), value) != null
+
 func capture(suffix: String) -> void:
 	if DisplayServer.get_name()=="headless":return
 	# Let recruitment/refund feedback finish before recording the property card.
@@ -75,20 +79,26 @@ func run() -> void:
 			check(app.modal_open and find_text(app.content_body,definition.name)!=null,"right click opens "+definition.id)
 			check(b==before,"inspection does not change combat state")
 			var d: Dictionary=m.guardian_stats(g)
-			check(find_text(app.content_body,"生命　%d / %d" % [g.hp,d.hp])!=null,"shows current and maximum life")
-			check(find_text(app.content_body,"护盾　2")!=null,"shows current shield")
-			check(find_text(app.content_body,"范围　%d 像素" % d.radius)!=null,"shows actual range")
+			check(has_metric("生命", "%d / %d" % [g.hp,d.hp]),"shows current and maximum life")
+			check(find_text(app.content_body,"护盾 2")!=null,"shows current shield")
+			check(has_metric("范围", "%d 像素" % d.radius),"shows actual range")
 			check(find_text(app.content_body,"行动间隔")!=null,"shows action interval")
-			var action: String="治疗量　%d / 次" % d.heal if g.actor=="healer" else "伤害　%d / 次" % d.get("damage",0)
-			check(find_text(app.content_body,action)!=null,"shows damage or healing")
+			var action: String = "治疗量" if g.actor=="healer" else "支援效果" if g.actor=="bell" else "伤害"
+			var amount: String = "加快行动" if g.actor=="bell" else "%d / 次" % d.get("heal" if g.actor=="healer" else "damage",0)
+			check(has_metric(action, amount),"shows damage, healing or support")
 			check((find_text(app.content_body,"指定结界点")!=null)==(g.actor=="claude"),"seal action belongs to Claude")
 			check(app.content_body.size.x<=app.content_scroll.size.x+1,"content fits width")
 			check(app.active_box.size.y<=660 and app.modal_actions.get_global_rect().end.y<=app.active_box.get_global_rect().end.y,"dialog and footer fit viewport")
 			if g.actor in ["bigmouth","claude"]:await capture(g.actor+("_large" if large else ""))
-			var remove: Button=find_text(app.content_body,"移除守卫")
+			var remove: Button=find_text(app.modal_actions,"移除守卫")
 			check(remove!=null and not remove.disabled,"preparation enables remove")
-			app.content_scroll.ensure_control_visible(remove)
-			await frames()
+			var back: Button=find_text(app.modal_actions,"返回游戏")
+			check(back!=null and remove.get_global_rect().position.y==back.get_global_rect().position.y
+				and remove.get_global_rect().end.x<=back.get_global_rect().position.x,"remove and return share one row")
+			await click(back.get_global_rect().get_center())
+			check(not app.modal_open and b==before,"return closes without modifying the guardian")
+			await click(point,MOUSE_BUTTON_RIGHT)
+			remove=find_text(app.modal_actions,"移除守卫")
 			var food: int=b.food
 			var paid: int=g.paid
 			await click(remove.get_global_rect().get_center())
@@ -114,7 +124,7 @@ func run() -> void:
 	g.paid=7
 	await click(point,MOUSE_BUTTON_RIGHT)
 	var food: int=b.food
-	await click(find_text(app.content_body,"移除守卫").get_global_rect().get_center())
+	await click(find_text(app.modal_actions,"移除守卫").get_global_rect().get_center())
 	check(b.food==food+7,"refund uses actual paid food")
 	check(not m.recall(g.id) and b.food==food+7,"repeated removal cannot refund twice")
 
@@ -124,8 +134,8 @@ func run() -> void:
 	g.buff_until=b.tick+100;g.buff_multiplier=.5
 	var before: Dictionary=b.duplicate(true)
 	await click(point,MOUSE_BUTTON_RIGHT)
-	check(app.modal_open and find_text(app.content_body,"行动间隔　%.2f 秒" % (m.effective_interval(g)*m.STEP))!=null,"combat inspection uses buffed interval")
-	var remove: Button=find_text(app.content_body,"移除守卫")
+	check(app.modal_open and has_metric("行动间隔", "%.2f 秒" % (m.effective_interval(g)*m.STEP)),"combat inspection uses buffed interval")
+	var remove: Button=find_text(app.modal_actions,"移除守卫")
 	seal=find_text(app.content_body,"指定结界点")
 	check(remove.disabled and seal.disabled,"combat disables removal and seal editing")
 	await click(remove.get_global_rect().get_center())
@@ -149,8 +159,14 @@ func run() -> void:
 	point=view.MAP_ORIGIN+m.pad_position(elevated)
 	await click(point,MOUSE_BUTTON_RIGHT)
 	check(m.guardian_stats(g).radius==m.stats("claude").radius+32,"high ground grants actual range bonus")
-	check(find_text(app.content_body,"范围　%d 像素" % m.guardian_stats(g).radius)!=null,"card includes high ground range")
-	check(find_text(app.content_body,"结界点范围 %d 像素" % m.stats("claude").radius)!=null,"seal keeps its separate base range")
+	check(has_metric("范围", "%d 像素" % m.guardian_stats(g).radius),"card includes high ground range")
+	var fold: FoldableContainer = app.content_body.find_children("*", "FoldableContainer", false, false)[0]
+	var seal_range := find_text(fold,"结界点范围 %d 像素" % m.stats("claude").radius)
+	var collapsed_height: float = app.active_box.size.y
+	check(fold.folded and seal_range != null and not seal_range.is_visible_in_tree(),"skill details start folded")
+	await click(fold.get_global_rect().get_center())
+	check(not fold.folded and seal_range.is_visible_in_tree() and app.active_box.size.y > collapsed_height,"expanding details reveals the separate seal range and fits the panel")
+	await capture("expanded_large")
 	app.close_modal()
 	check(m.place("bell",0 if elevated!=0 else 1),"recruit bell for form checks")
 	g=b.guardians.back()
@@ -158,8 +174,8 @@ func run() -> void:
 		b.form=form
 		await click(view.MAP_ORIGIN+m.pad_position(g.pad),MOUSE_BUTTON_RIGHT)
 		var interval: int=80 if form=="bell_calm" else m.stats("bell").pulse_ticks
-		check(find_text(app.content_body,"行动间隔　%.2f 秒" % (interval*m.STEP))!=null,"bell uses its pulse interval: "+form)
-		check(find_text(app.content_body,"补充护盾" if form=="bell_calm" else "攻击间隔缩短 30%")!=null,"bell describes current form: "+form)
+		check(has_metric("行动间隔", "%.2f 秒" % (interval*m.STEP)),"bell uses its pulse interval: "+form)
+		check(has_metric("支援效果", "补护盾" if form=="bell_calm" else "加快行动"),"bell summarizes current form: "+form)
 		app.close_modal()
 	app.audio.stop_all()
 	var report=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)

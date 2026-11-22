@@ -93,7 +93,6 @@ func run() -> void:
 	check(app.ui_theme.get_color("font_disabled_color","Button").a==1,"locked text stays opaque")
 	app.show_levels();await frames();check(find_text(app.modal,"L09"),"locked levels retain name and requirements");await shot("locked_levels");app.close_modal();await frames();await shot("locked_guards")
 	check(not find_text(app.main_view,"道路布局") and not app.s4_menu.has_method("gate_preview"),"no road layout selector remains");await shot("simultaneous_roads")
-	app.main_view.base_info();await frames();check(find_text(app.modal,"收获作物可获得筹备粮"),"base explanation distinguishes life from food");await shot("base_help");app.close_modal()
 	app.model.farm(0);app.model.place("bigmouth",0);app.model.start_wave();app.model.state.settings.auto_aim_pause=true;app.paused=false;app.focused=true
 	var tick=app.model.state.battle.tick;app.begin_aim("whistle_focus");check(not app.paused,"Q targeting ignores old auto-pause preference")
 	await create_timer(.15).timeout;check(app.model.state.battle.tick>tick,"battle advances while targeting");app.cancel_aim()

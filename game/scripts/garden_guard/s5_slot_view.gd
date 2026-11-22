@@ -11,6 +11,9 @@ const GREEN = Color("233f36")
 const BED = Color("152e29")
 const BARK = Color("704b38")
 const REEL_SIZE = Vector2(124, 84)
+const REEL_STEP = Vector2(132, REEL_SIZE.y)
+const REEL_TILE_SIZE = REEL_SIZE - Vector2(0, 4)
+const REEL_ICON_SIZE = Vector2(58, 58)
 const REEL_ORIGIN = Vector2(26, 137)
 const LAMP_ORIGIN = Vector2(25, 118)
 const LAMP_STEP = Vector2(92, 41)
@@ -34,6 +37,11 @@ const BRAKE_STEPS = 24
 const MIN_LAMP_STEPS = BRAKE_STEPS * 2
 const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
+const REEL_WIN_BEAT = .07
+const REEL_WIN_STAGGER = .045
+const REEL_WIN_RISE = .14
+const REEL_WIN_HOLD = .12
+const REEL_WIN_SETTLE = .30
 const REPEAT_DELAY = .35
 const REPEAT_INTERVAL = .075
 const CELEBRATION_TIME = 1.05
@@ -60,6 +68,7 @@ var fruit_fanfare: AudioStreamPlayer
 var portraits: Array[Texture2D] = []
 var replay_portrait: Texture2D
 var strips_tiles: Array = []
+var reel_lines: Array = []
 var styles: Dictionary = {}
 var motion := ""
 var elapsed := 0.0
@@ -93,9 +102,9 @@ func setup(controller: Node, parent_view: Control) -> void:
 	font_size_bonus = 2 if app.model.state.settings.large_text else 0
 	for actor in Rules.FRUIT_ACTORS if fruit else Rules.REEL_ACTORS:
 		var portrait: Texture2D = app.art.portrait(actor)
-		portraits.append(trim_lamp_portrait(portrait) if fruit else portrait)
+		portraits.append(trim_portrait(portrait))
 	if fruit:
-		replay_portrait = trim_lamp_portrait(app.art.portrait("burrow_mole"))
+		replay_portrait = trim_portrait(app.art.portrait("burrow_mole"))
 		setup_fruit()
 	else:
 		setup_reels()
@@ -136,7 +145,7 @@ func setup_reels() -> void:
 	# CadanoX/Godot-Slot-Machine (MIT). See GODOT-SLOT-MACHINE-LICENSE.txt.
 	for col in range(3):
 		var strip := Control.new()
-		strip.position = REEL_ORIGIN + Vector2(col * 132, 0)
+		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0)
 		strip.size = Vector2(REEL_SIZE.x, REEL_SIZE.y * 3)
 		strip.clip_contents = true
 		strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -145,16 +154,22 @@ func setup_reels() -> void:
 		for row in range(4):
 			var tile := Panel.new()
 			tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			tile.size = REEL_SIZE - Vector2(0, 4)
+			tile.size = REEL_TILE_SIZE
 			strip.add_child(tile)
 			tiles.append(tile)
 			var icon := TextureRect.new()
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			icon.position = Vector2(26, 4)
-			icon.size = Vector2(72, 72)
+			icon.position = (REEL_TILE_SIZE - REEL_ICON_SIZE) * .5
+			icon.size = REEL_ICON_SIZE
+			icon.pivot_offset = icon.size * .5
 			tile.add_child(icon)
+			var rim := Panel.new()
+			rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			rim.size = tile.size
+			rim.add_theme_stylebox_override("panel", cabinet_style(Color.TRANSPARENT, GOLD, 10))
+			tile.add_child(rim)
 		strips_tiles.append(tiles)
 	lever_hit = key("", Rect2(473, 130, 178, 266), start)
 	lever_hit.flat = true
@@ -442,6 +457,7 @@ func refresh() -> void:
 		details_button.disabled = not motion.is_empty()
 		fruit_lights.queue_redraw()
 	else:
+		reel_lines = Rules.winning_lines(a.grid) if motion.is_empty() and a.spun and a.paid > 0 else []
 		start_button.disabled = not allowed or balance() < a.stake
 		lever_hit.disabled = start_button.disabled
 		mutations[0].disabled = not allowed or a.stake == 1
@@ -451,14 +467,10 @@ func refresh() -> void:
 
 func update_reels(grid: Array) -> void:
 	var winners := []
-	if motion.is_empty() and celebrate < celebration_time:
-		for line in Rules.winning_lines(grid):
-			for index in line:
-				if not index in winners:winners.append(index)
-	var pulse := sin(clampf(celebrate / celebration_time,0.0,1.0)*PI)
+	for line in reel_lines:
+		winners.append_array(line)
 	for col in range(3):
 		var steps := 9 + 3 * col
-		strips_tiles[col][0].get_parent().clip_contents=motion=="spin"
 		var travel := float(steps)
 		if motion == "spin":
 			var delay := .10 * col
@@ -477,13 +489,37 @@ func update_reels(grid: Array) -> void:
 			if final_row >= 0 and final_row < 3:
 				symbol = int(grid[final_row * 3 + col])
 			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y
-			var lit: bool=motion.is_empty() and row*3+col in winners
-			tile.pivot_offset=tile.size*.5
-			tile.scale=Vector2.ONE*(1.0+.13*pulse if lit else 1.0)
-			tile.modulate=Color(1.0+.35*pulse,1.0+.35*pulse,1.0+.2*pulse) if lit else Color.WHITE
-			tile.z_index=1 if lit else 0
-			tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol].lerp(Color("fff5b5"),.5*pulse if lit else 0.0), GOLD if lit else Color("a7895c"), 10))
-			tile.get_child(0).texture = portraits[symbol]
+			var icon: TextureRect = tile.get_child(0)
+			var rim: Panel = tile.get_child(1)
+			var lit := row * 3 + col in winners
+			var time := celebrate - REEL_WIN_BEAT - (col + row) * REEL_WIN_STAGGER
+			var raised := 0.0
+			var glow := 0.0
+			if lit:
+				if time < REEL_WIN_RISE:
+					raised = ease(clampf(time / REEL_WIN_RISE, 0, 1), .42)
+				else:
+					var settle := smoothstep(REEL_WIN_HOLD, REEL_WIN_HOLD + REEL_WIN_SETTLE, time - REEL_WIN_RISE)
+					raised = 1.0 - settle
+				glow = smoothstep(.04, REEL_WIN_RISE + .04, time)
+				glow *= 1.0 - smoothstep(REEL_WIN_RISE + REEL_WIN_HOLD, REEL_WIN_RISE + REEL_WIN_HOLD + REEL_WIN_SETTLE, time)
+			icon.texture = portraits[symbol]
+			icon.scale = Vector2.ONE * (1.0 + .16 * raised)
+			rim.visible = lit
+			rim.modulate.a = .56 * smoothstep(0.0, REEL_WIN_RISE, time) + .44 * glow
+			tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol], Color("a7895c"), 10))
+
+func draw_reel_lines() -> void:
+	for line in reel_lines:
+		for i in range(line.size() - 1):
+			var first: int = line[i]
+			var next: int = line[i + 1]
+			var start := Vector2(first % 3, floori(first / 3.0))
+			var end := Vector2(next % 3, floori(next / 3.0))
+			var origin := REEL_ORIGIN + REEL_TILE_SIZE * .5
+			var start_time := REEL_WIN_BEAT + (start.x + start.y) * REEL_WIN_STAGGER
+			var light := smoothstep(start_time + .03, start_time + .16, celebrate)
+			draw_line(origin + start * REEL_STEP, origin + end * REEL_STEP, Color(GOLD, .72 * light), 2.5, true)
 
 func lamp_position(index: int) -> Vector2:
 	if index < 7:
@@ -566,6 +602,7 @@ func _draw() -> void:
 func draw_reels() -> void:
 	var a := activity()
 	box(Rect2(17, 106, 430, 289), BED, Color("9c8050"), 14)
+	draw_reel_lines()
 	ink("横、竖、斜共 8 条线路", Vector2(27, 127), 13, MINT)
 	var lever_base := Vector2(561, 340)
 	var pressed := lever_hit.is_pressed() or motion == "spin" and elapsed < .2
@@ -607,7 +644,7 @@ func draw_coin_burst() -> void:
 		draw_circle(point, 3 + i % 3, shade, true, -1, true)
 		draw_arc(point, 3 + i % 3, -PI, 0, 8, Color(CREAM, shade.a), 1, true)
 
-static func trim_lamp_portrait(portrait: Texture2D) -> Texture2D:
+static func trim_portrait(portrait: Texture2D) -> Texture2D:
 	var sheet := portrait
 	var frame := Rect2i(Vector2i.ZERO, Vector2i(portrait.get_size()))
 	if portrait is AtlasTexture:

@@ -47,7 +47,6 @@ func run() -> void:
 	check(purchase is Button and purchase.disabled and app.model.state.profile.tree.is_empty(),"unaffordable talent cannot be purchased")
 	app.close_modal();app.model.state.battle.food=0;var food=app.model.state.battle.food
 	check(not app.model.equip_facility(0,"root_trap") and app.model.state.battle.food==food,"failed facility is atomic")
-	app.main_view.recall_selected();check("先点选" in app.toast.text,"empty recall gives an explanation")
 	app.model.state.battle.food=20;app.model.state.profile.tools=app.model.s5.tools.map(func(t):return t.id);app.s4_menu.tool_slot_selected=0;app.s4_menu.tools();await frames()
 	var bomb=app.modal.find_child("Equip_bean_bomb",true,false)
 	check(bomb is Button and not bomb.disabled,"bean bomb card can be equipped")

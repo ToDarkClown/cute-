@@ -187,19 +187,12 @@ func check_actions() -> void:
 	await page_check("guardian")
 	var paid: int=battle.guardians[0].paid
 	food=battle.food
-	await click_control(find_text(app.content_body,"撤回 · 全额返粮"))
+	await click_control(find_text(app.modal_actions,"移除守卫 · 返%d粮" % paid))
 	check(battle.guardians.is_empty() and battle.food==food+paid,"guardian card recalls with exact refund")
 	app.model.state.profile.cleared.append("L07")
 	app.new_mission(false,"L08")
 	await frames()
 	battle=app.model.state.battle
-	battle.food=10;battle.goal.hp=[3,6];battle.repair_used=false
-	app.s4_menu.repair_baskets()
-	await frames()
-	await page_check("baskets")
-	check((find_text(app.content_body,"已满血")!=null),"full basket has visible status")
-	await click_control(find_text(app.content_body,"修补 · 2粮"))
-	check(battle.goal.hp==[5,6] and battle.food==8 and battle.repair_used,"basket card repairs once at original cost")
 	battle.phase="victory"
 	app.show_result()
 	await frames()

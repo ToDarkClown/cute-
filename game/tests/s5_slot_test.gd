@@ -279,28 +279,46 @@ func check_view() -> void:
 	var after_spin: int = app.model.state.profile.coins
 	check(not app.resource_badges.visible, "wallet change badge leaves the cabinet exit visible")
 	reel_view.elapsed = .22
-	await frames()
+	reel_view.refresh()
 	var panel: Panel = reel_view.strips_tiles[0][1]
-	check(not is_equal_approx(panel.position.y, 0.0) and panel.get_child(0).position.y == 4.0,
-		"reel background travels with its portrait")
+	var spinning_icon: TextureRect = panel.get_child(0)
+	check(not is_zero_approx(panel.position.y), "reel travels between rows while spinning")
+	check((spinning_icon.position + spinning_icon.size * .5).is_equal_approx(panel.size * .5), "portrait stays centered on its moving cell")
 	await snapshot("s5_slots_reels_spinning", app.companion_window)
 	await press(KEY_ENTER)
 	check(app.model.state.profile.coins == after_spin, "enter during animation cannot debit again")
 	reel_view.elapsed = reel_view.duration
 	await frames()
 	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 32, "three lines pay sixteen times the wager once")
-	reel_view.celebrate = .30
-	await frames()
-	var lit_tiles:=0
-	for column in reel_view.strips_tiles:
-		check(not column[0].visible,"recycled offscreen tile stays hidden during celebration")
-		for tile in column:
-			if tile.scale.x>1.0 and tile.modulate.r>1.0:lit_tiles+=1
-	check(lit_tiles>0,"winning squares grow and brighten")
-	await snapshot("s5_slots_reels", app.companion_window)
-	reel_view.celebrate=reel_view.celebration_time
+	var lines := Slots.winning_lines(reel.grid)
+	var winner_indices := []
+	for line in lines:
+		winner_indices.append_array(line)
+	reel_view.celebrate = 0.0
 	reel_view.refresh()
-	check(reel_view.strips_tiles.all(func(column):return column.all(func(tile):return tile.scale==Vector2.ONE and tile.modulate==Color.WHITE)),"all winning squares restore size and brightness")
+	check(reel_view.strips_tiles.all(func(column): return column.all(func(tile): return tile.get_child(0).scale == Vector2.ONE)),
+		"the last reel stop leaves a short beat before the portraits grow")
+	reel_view.celebrate = .40
+	reel_view.refresh()
+	check(reel_view.reel_lines == lines, "the display follows the committed winning paths")
+	for col in range(3):
+		var column: Array = reel_view.strips_tiles[col]
+		check(not column[0].visible, "recycled offscreen tile stays hidden during celebration")
+		for row in range(3):
+			var tile: Panel = column[row + 1]
+			var icon: TextureRect = tile.get_child(0)
+			var rim: Panel = tile.get_child(1)
+			var won := row * 3 + col in winner_indices
+			check((icon.scale.x > 1.0) == won and rim.visible == won, "only winning symbols grow and receive a rim")
+			check(tile.modulate == Color.WHITE and icon.modulate == Color.WHITE and tile.scale == Vector2.ONE, "celebration preserves colors and cell geometry")
+	await snapshot("s5_slots_reels", app.companion_window)
+	app.model.state.settings.reduced_motion = true
+	reel_view.celebrate = .40
+	reel_view._process(.01)
+	check(reel_view.strips_tiles.all(func(column): return column.all(func(tile): return tile.get_child(0).scale == Vector2.ONE)),
+		"reduced motion settles every symbol immediately")
+	check(reel_view.reel_lines == lines and app.model.state.profile.coins == after_spin, "static result keeps the winning paths and credited payout")
+	app.model.state.settings.reduced_motion = false
 	await click(Vector2(641, 31))
 	check(app.model.state.camp.activity.is_empty(), "return closes reel cabinet")
 	await open_from_menu(Slots.FRUIT)

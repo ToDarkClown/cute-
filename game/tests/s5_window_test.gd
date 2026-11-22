@@ -100,6 +100,9 @@ func run() -> void:
 	check(foot.distance_to(next_foot)<=2,"size change keeps pet foot anchored")
 	right_click_at(Vector2(80,110));await frames()
 	check_quit_button("pet")
+	var return_button := app.modal_actions.get_child(0) as Button
+	check(app.modal_actions.get_child_count() == 3 and return_button != null and return_button.text == "回主线"
+		and return_button.is_visible_in_tree(), "return to main is in the fixed pet menu footer alongside quit and close")
 	var menu: Window=app.companion_menu
 	check(app.companion_window.size==Vector2i(320,384),"pet stays at the chosen size while menu is open")
 	check(menu.borderless and menu.always_on_top and not menu.is_embedded() and native(menu).get("visible",false),"independent borderless menu is visible above the companion in Windows")
@@ -112,6 +115,10 @@ func run() -> void:
 	await shot("pet_size_settings");app.close_modal()
 	var wheel=InputEventMouseButton.new();wheel.button_index=MOUSE_BUTTON_WHEEL_DOWN;wheel.ctrl_pressed=true;wheel.pressed=true;wheel.position=Vector2(80,110);app.companion_window.push_input(wheel,true);await frames()
 	check(is_equal_approx(app.companion_scale("pet"),1.9),"Ctrl wheel adjusts pet by ten percent")
+	right_click_at(Vector2(80,110));await frames()
+	return_button = app.modal_actions.get_child(0) as Button
+	return_button.pressed.emit();await frames()
+	check(app.model.state.mode == "main" and not menu.visible, "footer button returns to main and closes the pet menu")
 	app.switch_mode("garden");app.set_companion_scale("garden",1.25);await frames()
 	check(app.companion_window.size==Vector2i(600,375) and is_equal_approx(app.companion_scale("pet"),1.9),"garden and pet size preferences stay independent")
 	right_click_at(Vector2(28,66));await frames()
