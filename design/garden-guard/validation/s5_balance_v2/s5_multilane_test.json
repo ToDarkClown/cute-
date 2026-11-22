@@ -1,0 +1,467 @@
+{
+	"assertions": 442,
+	"failures": [],
+	"verification": "automated production ticks, save compatibility and native view; no manual play",
+	"waves": [
+		{
+			"enemies": 2,
+			"first_entrances": [
+				0
+			],
+			"level": "L01",
+			"wave": 1
+		},
+		{
+			"enemies": 3,
+			"first_entrances": [
+				0
+			],
+			"level": "L01",
+			"wave": 2
+		},
+		{
+			"enemies": 5,
+			"first_entrances": [
+				0,
+				1
+			],
+			"level": "L01",
+			"wave": 3
+		},
+		{
+			"enemies": 6,
+			"first_entrances": [
+				1
+			],
+			"level": "L02",
+			"wave": 1
+		},
+		{
+			"enemies": 7,
+			"first_entrances": [
+				0
+			],
+			"level": "L02",
+			"wave": 2
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				1
+			],
+			"level": "L02",
+			"wave": 3
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L02",
+			"wave": 4
+		},
+		{
+			"enemies": 6,
+			"first_entrances": [
+				0
+			],
+			"level": "L03",
+			"wave": 1
+		},
+		{
+			"enemies": 7,
+			"first_entrances": [
+				1
+			],
+			"level": "L03",
+			"wave": 2
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "L03",
+			"wave": 3
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0,
+				1
+			],
+			"level": "L03",
+			"wave": 4
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L03",
+			"wave": 5
+		},
+		{
+			"enemies": 7,
+			"first_entrances": [
+				1
+			],
+			"level": "L04",
+			"wave": 1
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "L04",
+			"wave": 2
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L04",
+			"wave": 3
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L04",
+			"wave": 4
+		},
+		{
+			"enemies": 7,
+			"first_entrances": [
+				0
+			],
+			"level": "L05",
+			"wave": 1
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "L05",
+			"wave": 2
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L05",
+			"wave": 3
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L05",
+			"wave": 4
+		},
+		{
+			"enemies": 11,
+			"first_entrances": [
+				0
+			],
+			"level": "L05",
+			"wave": 5
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 1
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 2
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 3
+		},
+		{
+			"enemies": 11,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 4
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 5
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L06",
+			"wave": 6
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "L07",
+			"wave": 1
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L07",
+			"wave": 2
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L07",
+			"wave": 3
+		},
+		{
+			"enemies": 11,
+			"first_entrances": [
+				0
+			],
+			"level": "L07",
+			"wave": 4
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L07",
+			"wave": 5
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 1
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 2
+		},
+		{
+			"enemies": 11,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 3
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 4
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 5
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L08",
+			"wave": 6
+		},
+		{
+			"enemies": 9,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 1
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 2
+		},
+		{
+			"enemies": 11,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 3
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 4
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 5
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 6
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "L09",
+			"wave": 7
+		},
+		{
+			"enemies": 8,
+			"first_entrances": [
+				0
+			],
+			"level": "C01",
+			"wave": 1
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0,
+				1
+			],
+			"level": "C01",
+			"wave": 2
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "C01",
+			"wave": 3
+		},
+		{
+			"enemies": 14,
+			"first_entrances": [
+				0,
+				1
+			],
+			"level": "C01",
+			"wave": 4
+		},
+		{
+			"enemies": 10,
+			"first_entrances": [
+				0
+			],
+			"level": "C02",
+			"wave": 1
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "C02",
+			"wave": 2
+		},
+		{
+			"enemies": 14,
+			"first_entrances": [
+				0
+			],
+			"level": "C02",
+			"wave": 3
+		},
+		{
+			"enemies": 16,
+			"first_entrances": [
+				0
+			],
+			"level": "C02",
+			"wave": 4
+		},
+		{
+			"enemies": 12,
+			"first_entrances": [
+				0
+			],
+			"level": "C03",
+			"wave": 1
+		},
+		{
+			"enemies": 14,
+			"first_entrances": [
+				0
+			],
+			"level": "C03",
+			"wave": 2
+		},
+		{
+			"enemies": 16,
+			"first_entrances": [
+				0
+			],
+			"level": "C03",
+			"wave": 3
+		},
+		{
+			"enemies": 18,
+			"first_entrances": [
+				0
+			],
+			"level": "C03",
+			"wave": 4
+		}
+	]
+}

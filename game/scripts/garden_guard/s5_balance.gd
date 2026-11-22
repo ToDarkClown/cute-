@@ -60,7 +60,7 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 	d.damage=roundi(base_damage*(1.0+damage_pct/100.0))
 	d.interval_ticks=maxi(1,roundi(d.interval_ticks*maxf(.7,multiplier)))
 	d.interval_multiplier_applied=maxf(.7,multiplier)
-	d.push=mini(80,48+(16 if "tidal_push" in upgrades else 0))
+	d.push=0 if form=="deepseek_pool" else mini(80,(32 if form=="deepseek_fan" else 48)+(16 if "tidal_push" in upgrades else 0))
 	if actor=="bigmouth":
 		if form=="bigmouth_bastion":d.block+=1;d.damage=maxi(1,d.damage-2)
 		if form=="bigmouth_counter":d.block=1;d.hp+=8
@@ -127,6 +127,7 @@ static func shield(g: Dictionary, amount: int, tick: int, source: String) -> int
 	return maxi(0,g.shield-mini(10,old))
 
 static func effect(m: RefCounted,id: String) -> String:
+	if id=="harvest_guard":return "准备期收获后，每名存活伙伴下一次普通行动后的冷却缩短0.5秒；不叠加，不加速独立技能。"
 	for form in spec(m).forms:
 		if form.id==id:return form.effect
 	var upgrade=m.lookup(m.data.upgrades,id)

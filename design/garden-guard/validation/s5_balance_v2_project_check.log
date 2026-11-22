@@ -1,0 +1,12 @@
+[CHECKED] source_catalog: {"status": "checked", "images": 148, "adopted": 46}
+[CHECKED] document: {"status": "checked", "rows": 148}
+[CHECKED] garden_guard_profile: {"status": "checked", "images": 824, "baseline_images": 400, "hd_images": 28, "shop_images": 396, "png": 528, "svg": 296, "resources": 49, "animations": 319, "frames": 1170}
+[CHECKED] shop: {"status": "checked", "images": 162, "png": 144, "svg": 18, "resources": 6, "animations": 48, "frames": 169, "body_poses": 338, "head_poses": 300, "products": 18}
+[CHECKED] shop_expansion: {"status": "checked", "products": 33, "targets": 12, "poses": 508}
+[CHECKED] shop_disguises: {"status": "checked", "products": 4, "images": 120, "resources": 8, "animations": 80, "frames": 312}
+[CHECKED] scene_shop: {"status": "checked", "products": 26, "images": 38}
+[CHECKED] scene_models: {"status": "checked", "products": 30, "images": 43}
+[CHECKED] game: {"status": "checked", "images": 824, "literal_references": 957}
+[CHECKED] godot: {"status": "checked", "animations": 319, "frames": 1170, "environment_notes": []}
+PASS (only the listed checked stages)
+{"complete": true, "assertions": 2621, "failures": [], "levels": 100, "waves": 516, "direct_count_range": [2, 38], "max_potential_entities": 45, "same_time_first_spawns": 1, "scope": "installed data, identities and numeric invariants; gameplay requires Godot trajectory reports"}

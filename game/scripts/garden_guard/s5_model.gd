@@ -2,7 +2,14 @@ extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
 const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
-const WHISTLE_DAMAGE=8
+const ACTIVE_SKILL_FOOD_COST=2
+const ACTIVE_SKILLS={
+	"whistle_focus":{"damage":24,"penetration":60,"seconds":6},
+	"radish_aid":{"heal":32},
+	"bean_bomb":{"damage":36,"radius":120,"max_targets":12},
+	"radish_decoy":{"duration_ticks":60,"radius":112,"max_targets":6},
+	"grass_hedge":{"duration_ticks":80,"radius":104,"max_targets":6},
+}
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
@@ -37,15 +44,7 @@ func apply_feedback_balance() -> void:
 	bigmouth.damage=3
 	bigmouth.interval_ticks=32
 	bigmouth.role="近战迎击"
-	var tool_copy={
-		"whistle_focus":"立即打击一名敌人，造成%d点伤害（受护甲影响），并集火3秒。" % WHISTLE_DAMAGE,
-		"radish_aid":"立即为一名受伤守卫回复6点生命。",
-		"bean_bomb":"爆炸范围内的敌人受到12点伤害（受护甲影响）。",
-		"radish_decoy":"附近最多3名敌人停留1.5秒。",
-		"grass_hedge":"附近最多3名敌人定身2秒。"
-	}
 	lookup(s5.tools,"whistle_focus").name="哨声突击"
-	for tool in s5.tools:tool.effect=tool_copy[tool.id]
 
 func fresh() -> Dictionary:
 	var s=super.fresh();s.schema_version=5;s.content_version="GG1.3.0-s5";Companion.install_s5(s,true);Progress.install(s);Cosmetics.install(s.profile);return s
@@ -83,6 +82,7 @@ func path_length(lane: int) -> float:
 func migrate(old: Dictionary) -> Dictionary:
 	if old.get("schema_version",0)==5:
 		var current: Dictionary=normalize(old.duplicate(true))
+		Companion.install_affection(current.camp)
 		Progress.install(current)
 		Cosmetics.install(current.profile)
 		cosmetic_shop.migrate_fieldwear(current.profile)
@@ -379,6 +379,20 @@ func start_wave() -> bool:
 		if is_balance_v2():combat.prepare_guardian(g)
 	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(1)*.15
 	return true
+func is_fertile_plot(index: int) -> bool:
+	return is_s5() and "fertile" in level().enabled_terrain and index == state.battle.route.fertile_plot
+
+func plot_harvest_food(index: int) -> int:
+	var battle: Dictionary = state.battle
+	var crop_id: String = battle.plot_crops[index]
+	var amount: int = crop(crop_id).main_food
+	amount += int("harvest_bonus" in battle.upgrades)
+	amount += int(talent("first_harvest") and not battle.get("talent_used", []).has("first_harvest"))
+	amount += int(talent("rotation") and battle.get("harvest_history", {}).get(str(index), crop_id) != crop_id)
+	amount += int(is_fertile_plot(index))
+	amount += int(is_s5() and "harvest_yield" in battle.get("tree", []))
+	return amount
+
 func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
 	if not is_s5():return super.farm(index,clear,crop_id)
 	var b=state.battle
@@ -390,7 +404,7 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 	if handling:b.phase=old_phase
 	if ripe and before>=0 and b.plots[index]==-1:
 		b.harvest_count+=1;b.report.harvest=b.harvest_count
-		if "fertile" in level().enabled_terrain and index==b.route.fertile_plot:b.food+=1;result+=" · 沃土 +1粮"
+		if is_fertile_plot(index):b.food+=1;result+=" · 沃土 +1粮"
 		var tree: Array=b.get("tree",[])
 		if "harvest_yield" in tree:
 			b.food+=1
@@ -401,7 +415,9 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 			if b.guardians.any(func(guard):return guard.hp>0):result+=" · 丰收护阵"
 		if "harvest_guard" in b.upgrades:
 			for g in b.guardians:
-				if g.hp>0:g.cooldown=maxi(0,g.cooldown-10)
+				if g.hp>0:
+					if is_balance_v2():g.harvest_recovery=10
+					else:g.cooldown=maxi(0,g.cooldown-10)
 		if handling:complete_goal()
 	return result
 func repair(basket: int = -1) -> bool:
@@ -412,17 +428,17 @@ func repair(basket: int = -1) -> bool:
 func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
 	if is_balance_v2():return combat.tool_preview(id,p,target_id)
 	var b=state.battle;var tool=lookup(s5.tools,id);var targets=[]
-	if not is_s5() or b.phase!="battle" or not id in b.tools or b.commands_left<=0:return []
+	if not is_s5() or b.phase!="battle" or not id in b.tools or b.commands_left<=0 or b.food<ACTIVE_SKILL_FOOD_COST:return []
 	if tool.is_empty():return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<stats(g.actor).hp)
-	if p.x<0 or p.x>960 or p.y<0 or p.y>540:return []
+	if not p.is_finite() or p.x<0 or p.x>960 or p.y<0 or p.y>540:return []
 	if tool.target=="road" and p.distance_to(road_nearest(p))>28:return []
 	var radius: float=tool_radius(id)
 	for e in b.enemies:
-		if targetable(e) and enemy_position(e).distance_to(p)<=radius:targets.append(e)
+		if targetable(e) and enemy_position(e).distance_to(p)<=radius and (id=="bean_bomb" or (e.target==-1 and e.control_until<=b.tick)):targets.append(e)
 	targets.sort_custom(func(a,c):return enemy_position(a).distance_squared_to(p)<enemy_position(c).distance_squared_to(p) if not is_equal_approx(enemy_position(a).distance_squared_to(p),enemy_position(c).distance_squared_to(p)) else a.id<c.id)
-	return targets if id=="bean_bomb" else targets.slice(0,3)
+	return targets.slice(0,ACTIVE_SKILLS[id].max_targets)
 func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 	var b=state.battle
 	var tool=lookup(s5.tools,id)
@@ -452,59 +468,77 @@ func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 
 func whistle_damage() -> int:
 	var tree: Array=state.battle.get("tree",[])
-	return WHISTLE_DAMAGE+(4 if "signal" in tree else 0)+(2 if "whistle_force" in tree else 0)
+	return ACTIVE_SKILLS.whistle_focus.damage+(4 if "signal" in tree else 0)+(2 if "whistle_force" in tree else 0)
 
 func whistle_seconds() -> int:
-	return 4 if "whistle_duration" in state.battle.get("tree",[]) else 3
+	return ACTIVE_SKILLS.whistle_focus.seconds+(1 if "whistle_duration" in state.battle.get("tree",[]) else 0)
 
 func bomb_damage() -> int:
 	var tree: Array=state.battle.get("tree",[])
-	if is_balance_v2():return 18+(3 if "bomb_force" in tree else 0)+(3 if "bomb_finish" in tree else 0)
-	return 12+(2 if "bomb_force" in tree else 0)+(2 if "bomb_finish" in tree else 0)
+	return ACTIVE_SKILLS.bean_bomb.damage+(3 if "bomb_force" in tree else 0)+(3 if "bomb_finish" in tree else 0)
 
 func tool_radius(id: String) -> float:
-	var radius: float=lookup(s5.tools,id).get("radius",32)
+	var radius: float=ACTIVE_SKILLS.get(id,{}).get("radius",32)
 	return radius+12 if id=="bean_bomb" and "bomb_reach" in state.battle.get("tree",[]) else radius
 
 func tool_effect(id: String) -> String:
-	if state.battle.is_empty() or is_balance_v2():
-		match id:
-			"whistle_focus":return "单体%d物理伤害，穿透30百分点；集火%d秒，仍受射程限制。" % [whistle_damage(),whistle_seconds()]
-			"radish_aid":return "为一名受伤存活守卫回复14生命；不复活。"
-			"bean_bomb":return "半径%d内最近8名地上敌人各受%d物理伤害。" % [tool_radius(id),bomb_damage() if is_balance_v2() else 18]
-			"radish_decoy":return "未阻挡地上目标最多3名停留1.5秒；受共享硬控间隔限制。"
-			"grass_hedge":return "未阻挡地上目标最多3名定身2秒；精英折半，共享硬控间隔。"
-	if id=="whistle_focus":
-		return "立即打击一名敌人，造成%d点伤害（受护甲影响），并集火%d秒。" % [whistle_damage(),whistle_seconds()]
-	if id=="bean_bomb":
-		return "半径%d像素内的敌人受到%d点伤害（受护甲影响）。" % [tool_radius(id),bomb_damage()]
-	return lookup(s5.tools,id).effect
+	var spec: Dictionary=ACTIVE_SKILLS.get(id,{})
+	match id:
+		"whistle_focus":
+			var armor="，穿透%d个百分点物抗" % spec.penetration if is_balance_v2() else "（受护甲影响）"
+			return "单体%d物理伤害%s；集火%d秒，仍受射程限制。" % [whistle_damage(),armor,whistle_seconds()]
+		"radish_aid":return "为一名受伤守卫回复%d生命。" % spec.heal
+		"bean_bomb":return "半径%d内最近%d名地上敌人各受%d物理伤害。" % [tool_radius(id),spec.max_targets,bomb_damage()]
+		"radish_decoy","grass_hedge":
+			return "半径%d内最多%d名未被阻挡的地上敌人停留%d秒。精英持续时间减半。" % [tool_radius(id),spec.max_targets,roundi(spec.duration_ticks*STEP)]
+	return ""
+
+func record_tool_cast(id: String, targets: Array) -> void:
+	var b=state.battle
+	var event_id=b.id+"_tool_"+str(b.tool_events.size())
+	b.food-=ACTIVE_SKILL_FOOD_COST
+	b.commands_left-=1
+	b.tool_events.append(event_id)
+	b.report.tool_hits+=targets.size()
+	b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
+	events=[]
+
+func apply_tool_aid(target: Dictionary) -> void:
+	var amount=mini(ACTIVE_SKILLS.radish_aid.heal,stats(target.actor).hp-target.hp)
+	target.hp+=amount
+	metric("heal",amount)
+	events.append({"kind":"aid","to":target.id,"amount":amount})
+
+func tool_control_ticks(id: String,target: Dictionary) -> int:
+	return ACTIVE_SKILLS[id].duration_ticks/(2 if target.get("elite",false) else 1)
 
 func use_tool(id: String, p: Vector2, target_id: int = -1) -> bool:
 	if is_balance_v2():return combat.use_tool(id,p,target_id)
 	var targets=tool_preview(id,p,target_id)
 	if targets.is_empty():return false
 	var b=state.battle
-	if id in ["whistle_focus","radish_aid"]:
-		var target: Dictionary=targets[0]
-		var before: int=target.hp
-		if not super.command(id,target_id):return false
-		if id=="whistle_focus":
-			b.focus_until=b.tick+whistle_seconds()*20
-			var damage=mini(target.hp,maxi(1,whistle_damage()-enemy_armor(target)))
-			target.hp-=damage
-			metric("damage",damage)
-			if target.hp>0:pose(target,"hurt",5)
-		var impact=pad_position(target.pad) if id=="radish_aid" else enemy_position(target)
-		events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":target.hp-before})
-		return true
-	var event_id=b.id+"_tool_"+str(b.tool_events.size());b.tool_events.append(event_id);b.commands_left-=1
-	for e in targets:
-		if id=="bean_bomb":
-			var amount=mini(e.hp,maxi(1,bomb_damage()-enemy_armor(e)));e.hp-=amount;metric("damage",amount)
-		else:e.control_until=maxi(e.get("control_until",0),b.tick+(30 if id=="radish_decoy" else 40))
-	b.report.tool_hits+=targets.size();b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
-	events=[{"kind":"s5_tool","tool":id,"position":[p.x,p.y]}];return true
+	var before: int=targets[0].hp
+	record_tool_cast(id,targets)
+	var impact=p
+	for target in targets:
+		match id:
+			"radish_aid":
+				apply_tool_aid(target)
+				impact=pad_position(target.pad)
+			"whistle_focus","bean_bomb":
+				var damage=whistle_damage() if id=="whistle_focus" else bomb_damage()
+				var amount=mini(target.hp,maxi(1,damage-enemy_armor(target)))
+				target.hp-=amount
+				metric("damage",amount)
+				if id=="whistle_focus":
+					b.focus_id=target.id
+					b.focus_until=b.tick+whistle_seconds()*20
+					impact=enemy_position(target)
+					if target.hp>0:pose(target,"hurt",5)
+			_:target.control_until=b.tick+tool_control_ticks(id,target)
+	var change: int=targets[0].hp-before if id in ["whistle_focus","radish_aid"] else 0
+	events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":change})
+	return true
 func command(id: String, target_id: int) -> bool:
 	if not is_s5():return super.command(id,target_id)
 	return use_tool(id,Vector2.ZERO,target_id)
@@ -608,33 +642,6 @@ func tick() -> void:
 		if state.battle.get("ruleset")=="S4":legacy_combat.tick()
 		else:super.tick()
 		data=current
-func save_preset(slot: int) -> bool:
-	if not super.save_preset(slot):return false
-	if is_s5():state.profile.presets[slot].route_recipe_id=state.battle.route.recipe_id
-	return true
-func preset_preview(slot: int) -> Array:
-	if slot<0 or slot>2:return []
-	var preset=state.profile.presets[slot]
-	if preset.is_empty():return []
-	var result=[];var used=[]
-	for unit in preset.units:
-		var pad=int(unit.pad)
-		if is_s5() and preset.get("route_recipe_id","")!=state.battle.route.recipe_id:
-			pad=0
-			while pad in used:pad+=1
-		if pad>=map_data().pads.size():continue
-		used.append(pad);result.append({"actor":unit.actor,"pad":pad,"original_pad":unit.pad})
-	return result
-func apply_preset(slot: int, fill: bool = false) -> bool:
-	if is_s5() and not state.profile.presets[slot].is_empty() and state.profile.presets[slot].get("route_recipe_id","")!=state.battle.route.recipe_id:last_error="配方不同：请先预览映射，再明确应用";return false
-	return super.apply_preset(slot,fill)
-func apply_mapped_preset(slot: int) -> bool:
-	if not is_s5() or state.battle.phase!="prep":return false
-	var mapping=preset_preview(slot)
-	if mapping.is_empty():return false
-	var original=state.profile.presets[slot].duplicate(true);var adapted=original.duplicate(true);adapted.map_id=state.battle.map;adapted.route_recipe_id=state.battle.route.recipe_id;adapted.units=mapping.map(func(u):return {"actor":u.actor,"pad":u.pad});state.profile.presets[slot]=adapted
-	var result=super.apply_preset(slot,false);state.profile.presets[slot]=original;return result
-
 func add_shield(g: Dictionary, amount: int) -> void:
 	if not is_balance_v2():super.add_shield(g,amount);return
 	var granted=Balance.shield(g,amount,state.battle.tick,"harvest")

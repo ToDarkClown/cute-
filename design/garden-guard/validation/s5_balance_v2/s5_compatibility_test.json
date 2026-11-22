@@ -1,0 +1,31 @@
+{
+	"assertions": 296,
+	"cases": [
+		{
+			"passed": true,
+			"phase": "prep",
+			"ruleset": "S4"
+		},
+		{
+			"passed": true,
+			"phase": "battle",
+			"ruleset": "S4"
+		},
+		{
+			"passed": true,
+			"phase": "reward",
+			"ruleset": "S4"
+		},
+		{
+			"passed": true,
+			"phase": "next_preparation",
+			"ruleset": "S4"
+		},
+		{
+			"passed": true,
+			"phase": "victory",
+			"ruleset": "S4"
+		}
+	],
+	"failures": []
+}

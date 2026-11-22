@@ -6,10 +6,20 @@ var guardian_values: Dictionary={}
 func init_guardian(g: Dictionary) -> void:
 	g.attack_count=0;g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
 	g.seal_point=[];g.counter_until=0;g.retreated=false
+	g.harvest_recovery=0
 
 func prepare_guardian(g: Dictionary) -> void:
+	# Farming happens in preparation; its shield starts its six-second life
+	# with the next wave, whose tick counter is reset by the parent model.
+	var harvest=g.get("shield_pools",{}).get("harvest",{}).get("amount",0)
 	g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
 	g.counter_until=0;g.retreated=g.hp<=0
+	if harvest>0:Balance.shield(g,harvest,m.state.battle.tick,"harvest")
+
+func recovery_interval(g: Dictionary,ordinary_ticks: int) -> int:
+	var reduction=g.get("harvest_recovery",0)
+	g.harvest_recovery=0
+	return maxi(1,ordinary_ticks-reduction)
 
 func rebuild_values() -> void:
 	guardian_values.clear()
@@ -257,7 +267,7 @@ func bells() -> void:
 				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks)
 			targets.append(other.id)
 			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
-		g.cooldown=80 if calm else 60;m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"position":[pad(g).x,pad(g).y]})
+		g.cooldown=recovery_interval(g,80 if calm else 60);m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"position":[pad(g).x,pad(g).y]})
 
 func guardians(attacks: Array,heals: Array) -> void:
 	if not m.is_balance_v2():super.guardians(attacks,heals);return
@@ -279,7 +289,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 		if candidates.is_empty():continue
 		var target=candidates[0];g.target=target.id
 		if g.cooldown>0:continue
-		g.cooldown=m.effective_interval(g)
+		g.cooldown=recovery_interval(g,m.effective_interval(g))
 		if g.actor=="healer":
 			var amount=d.heal
 			if g.triage_in==0 and target.hp<m.stats(target.actor).hp*.35:amount+=3;g.triage_in=100;skill_event(g,"triage")
@@ -314,7 +324,7 @@ func tidal(g: Dictionary) -> void:
 		targets.sort_custom(urgent)
 		for e in targets.slice(0,5 if b.form=="deepseek_fan" else 3):
 			reserve_control(e,true)
-			var distance=mini(80,(32 if b.form=="deepseek_fan" else 48)+(16 if "tidal_push" in b.upgrades else 0))
+			var distance=values(g).push
 			e.push_at=b.tick+1;e.push_distance=distance*.5 if e.elite else float(distance)
 	g.skill_in=140;m.pose(g,"skill",15);m.events.append({"kind":"s5_tide","position":[point.x,point.y]});skill_event(g,"tidal")
 
@@ -447,33 +457,34 @@ func reserve_control(e: Dictionary,push: bool) -> void:
 
 func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
 	var b=m.state.battle
-	if b.phase!="battle" or not id in b.tools or b.commands_left<=0:return []
+	if b.phase!="battle" or not id in b.tools or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and m.targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<m.stats(g.actor).hp)
 	if not point.is_finite() or point.x<0 or point.y<0 or point.x>960 or point.y>540:return []
 	if id in ["radish_decoy","grass_hedge"] and point.distance_to(m.road_nearest(point))>28:return []
-	var nearby=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=m.tool_radius(id) and (id=="bean_bomb" or can_control(e)))
+	var radius: float=m.tool_radius(id)
+	var nearby=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=radius and (id=="bean_bomb" or (e.control_until<=b.tick and can_control(e))))
 	nearby.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
-	return nearby.slice(0,8 if id=="bean_bomb" else 3)
+	return nearby.slice(0,m.ACTIVE_SKILLS[id].max_targets)
 
 func use_tool(id: String,point: Vector2,target_id: int) -> bool:
 	var targets=tool_preview(id,point,target_id)
 	if targets.is_empty():return false
-	var b=m.state.battle;var event_id=b.id+"_tool_"+str(b.tool_events.size())
-	b.tool_events.append(event_id);b.commands_left-=1;m.events=[]
+	var b=m.state.battle
+	var before: int=targets[0].hp
+	m.record_tool_cast(id,targets)
 	for target in targets:
 		if id=="radish_aid":
-			var amount=mini(14,m.stats(target.actor).hp-target.hp);target.hp+=amount;m.metric("heal",amount);m.events.append({"kind":"aid","to":target.id,"amount":amount})
+			m.apply_tool_aid(target)
 		elif id in ["whistle_focus","bean_bomb"]:
-			apply_attack(action(-99,target.id,m.whistle_damage() if id=="whistle_focus" else m.bomb_damage(),"tool","tool","physical",30 if id=="whistle_focus" else 0),{})
+			apply_attack(action(-99,target.id,m.whistle_damage() if id=="whistle_focus" else m.bomb_damage(),"tool","tool","physical",m.ACTIVE_SKILLS.whistle_focus.penetration if id=="whistle_focus" else 0),{})
 			if id=="whistle_focus":b.focus_id=target.id;b.focus_until=b.tick+m.whistle_seconds()*20
 		else:
 			reserve_control(target,false)
-			var duration=30 if id=="radish_decoy" else 40
-			target.control_until=b.tick+duration/(2 if target.elite else 1)
-	b.report.tool_hits+=targets.size();b.report.commands.append({"id":id,"event_id":event_id,"targets":targets.map(func(e):return e.id),"wave":b.wave,"tick":b.tick})
+			target.control_until=b.tick+m.tool_control_ticks(id,target)
 	var impact=point
 	if id=="whistle_focus":impact=pos(targets[0])
 	if id=="radish_aid":impact=pad(targets[0])
-	m.events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y]})
+	var change: int=targets[0].hp-before if id in ["whistle_focus","radish_aid"] else 0
+	m.events.append({"kind":"s5_tool","tool":id,"position":[impact.x,impact.y],"hp_change":change})
 	return true

@@ -18,6 +18,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SPEC = json.loads((HERE / "balance_spec.json").read_text(encoding="utf-8"))
+BASELINE = json.loads((HERE / "baseline_inputs.json").read_text(encoding="utf-8"))
+# Reproduce the approved Nov 19 proposal, without reinterpreting the running
+# game's newer maps as the original audit. Runtime checks live in tools/.
+for source_name, source_text in BASELINE["files"].items():
+    assert hashlib.sha256(source_text.encode("utf-8")).hexdigest() == BASELINE["source_sha256"][source_name], source_name
+
+
+def source_json(name):
+    return json.loads(BASELINE["files"][name])
+
+
 ENEMIES = {e["id"]: e for e in SPEC["enemies"]}
 GUARDS = {g["id"]: g for g in SPEC["guardians"]}
 PROFILES = {
@@ -317,7 +328,7 @@ def validate(proposal):
 
 
 def current_audit(levels):
-    content = json.loads((ROOT/"game/data/content.json").read_text(encoding="utf-8"))
+    content = source_json("game/data/content.json")
     guards = deepcopy(content["guardians"])
     offsets = {"bigmouth":32,"healer":-50,"longneck":-60,"fog":-20,"mushroom":-40,"bell":-20,"deepseek":-40,"claude":-40}
     for g in guards:
@@ -337,21 +348,19 @@ def current_audit(levels):
                 first.setdefault(s["lane"], s["at_tick"])
             sync += len(set(first.values())) == 1
         chapter_stats.append({"chapter":ch, "waves":len(waves), "min_enemies":min(len(w["spawns"]) for w in waves), "max_enemies":max(len(w["spawns"]) for w in waves), "simultaneous_first_spawns":sync})
-    files = ["game/data/content.json", "game/scripts/garden_guard/s5_model.gd", "game/scripts/garden_guard/s5_combat.gd", "game/scripts/garden_guard/s4_frozen/s4_combat.gd", "game/scripts/garden_guard/s5_campaign_catalog.gd"]
-    hashes = {f:sha(ROOT/f) for f in files}
-    hashes.update({str(p.relative_to(ROOT)).replace("\\","/"):sha(p) for p in sorted((ROOT/"game/data/campaign100").glob("g*.json"))})
+    hashes = BASELINE["source_sha256"]
     return {"date":"2026-11-19", "method":"读取当前工作区源码，应用S5反馈覆盖，计算零天赋／零改良／默认形态／非高地基础值；没有执行或修改游戏。", "guardians":guards, "chapters":chapter_stats, "all_lane_first_spawns_same_tick":sum(x["simultaneous_first_spawns"] for x in chapter_stats), "source_sha256":hashes, "findings":["现有100关516波均为所有已编队路线首怪同帧入场。", "S5Combat.move_enemies在调用父类移动前清空target；当前接触攻击不停止沿路移动。", "基础数据会被apply_feedback_balance、stats和effective_interval再次覆盖；只读content.json不能得到真实基础战斗值。", "硬壳固定护甲与关卡额外armor_bonus叠加，削弱小额高频攻击；各种普通守卫攻击尚未区分物理／术式。", "不同道路按归一化进度排序，未直接比较不同路长与速度下的预计出口时间。"]}
 
 
 def compile_all():
-    levels = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT/"game/data/campaign100").glob("g*.json"))]
+    levels = [source_json(name) for name in sorted(BASELINE["files"]) if name.startswith("game/data/campaign100/g")]
     result = {"version":SPEC["version"], "status":SPEC["status"], "simulation_hz":20, "schedule_revision":"authored_v2", "level_ids_unchanged":True, "geometry_source":"game/data/campaign100/g*.json 当前工作区；不写回", "levels":[]}
     for original in levels:
         chapter = SPEC["chapters"][original["chapter"]-1]
         waves = []
         for i in range(len(original["waves"])):
             waves.append(make_wave(original, i, chapter, waves[-1] if waves else None))
-        proposed = {"id":original["id"], "name":original["name"], "chapter":original["chapter"], "goal":original["goal"], "lane_count":len(original["recipe"]["variants"][0]["paths"]), "initial_food":max(original["initial_food"],chapter["initial_food_floor"]), "team_cap":original["team_cap"], "hp_multiplier":round(1+.025*(chapter["chapter"]-1)+.002*((int(original["id"][1:])-1) % 10),3), "source_level_sha256":sha(ROOT/f"game/data/campaign100/{original['id'].lower()}.json"), "opening_frontline":opening_coverage(original), "waves":waves}
+        proposed = {"id":original["id"], "name":original["name"], "chapter":original["chapter"], "goal":original["goal"], "lane_count":len(original["recipe"]["variants"][0]["paths"]), "initial_food":max(original["initial_food"],chapter["initial_food_floor"]), "team_cap":original["team_cap"], "hp_multiplier":round(1+.025*(chapter["chapter"]-1)+.002*((int(original["id"][1:])-1) % 10),3), "source_level_sha256":BASELINE['source_sha256'][f"game/data/campaign100/{original['id'].lower()}.json"], "opening_frontline":opening_coverage(original), "waves":waves}
         result["levels"].append(proposed)
     audit = current_audit(levels)
     validation = validate(result)

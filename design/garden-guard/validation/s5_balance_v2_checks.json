@@ -1,0 +1,506 @@
+{
+  "date": "2026-11-21",
+  "complete": true,
+  "manual_play_performed": false,
+  "export_or_package_performed": false,
+  "campaigns": [
+    {
+      "strategy": 0,
+      "victories": 100,
+      "total_leaks": 13,
+      "file": "s5_balance_v2_strategy0.json",
+      "sha256": "61ce939077504b7e74c0ec2a75f215e8a2689589c6211fd27b3127dca5e49809"
+    },
+    {
+      "strategy": 1,
+      "victories": 100,
+      "total_leaks": 2,
+      "file": "s5_balance_v2_strategy1.json",
+      "sha256": "01ab1e40336d67cb0fd861bc60d737040cb03b71c9ab1cb113102287164e290c"
+    }
+  ],
+  "classic": {
+    "trajectories": 131,
+    "assertions": 132,
+    "failures": []
+  },
+  "cases": {
+    "s5_balance_skills_test": {
+      "assertions": 165,
+      "failures": [],
+      "report_sha256": "9734529f59e4baa9ca270b3cae6d3fc7fe63251a2db99780a57fc6d508c25b76",
+      "file": "s5_balance_v2/s5_balance_skills_test.json"
+    },
+    "s5_balance_v2_test": {
+      "assertions": 1326,
+      "failures": [],
+      "report_sha256": "bed53ca6060a2b0cd795c46d0f195b6362c7888156d0085a692f275edc17aa26",
+      "file": "s5_balance_v2/s5_balance_v2_test.json"
+    },
+    "s5_campaign100_test": {
+      "assertions": 1901,
+      "failures": [],
+      "report_sha256": "ff38dfa58097a802cc6737b52c2e3c126ea377eb291aa0ff4a6d2469fa1b4f0e",
+      "file": "s5_balance_v2/s5_campaign100_test.json"
+    },
+    "s5_compatibility_test": {
+      "assertions": 296,
+      "failures": [],
+      "report_sha256": "280ac2440ad16cedf21c599eba5f789df132b2b0e26469380edb4081314fd1df",
+      "file": "s5_balance_v2/s5_compatibility_test.json"
+    },
+    "s5_model_test": {
+      "assertions": 974,
+      "failures": [],
+      "report_sha256": "3c990dadeb4436ab4f8262e3a72da4ae86b5e981978e210249eada84e28700ef",
+      "file": "s5_balance_v2/s5_model_test.json"
+    },
+    "s5_rules_test": {
+      "assertions": 133,
+      "failures": [],
+      "report_sha256": "9a1e934c37613404632d454060fcc68d3801e25b20aa39e6910658ac57f2a0a8",
+      "file": "s5_balance_v2/s5_rules_test.json"
+    },
+    "s5_app_test": {
+      "assertions": 189,
+      "failures": [],
+      "report_sha256": "77b85806738b6c65bb8992858cfd2c479df5146f8fc617f20bac1328cae3bea4",
+      "file": "s5_balance_v2/s5_app_test.json"
+    },
+    "s5_armor_background_test": {
+      "assertions": 9918,
+      "failures": [],
+      "report_sha256": "eab7029bbfdff6de8f2af8da34c7de8f602f6ff93bde4ca5a78fd8f2c72a6edc",
+      "file": "s5_balance_v2/s5_armor_background_test.json"
+    },
+    "s5_card_ui_test": {
+      "assertions": 655,
+      "failures": [],
+      "report_sha256": "c88f27480297b001d1a577336162ae3f8dec8450f260470ad9154fd2def9f5d8",
+      "file": "s5_balance_v2/s5_card_ui_test.json"
+    },
+    "s5_combat_ui_feedback_test": {
+      "assertions": 70,
+      "failures": [],
+      "report_sha256": "f1dd6c704ab077e48f8b683acd86576e5270199f4c71b42a4f82b656048e751c",
+      "file": "s5_balance_v2/s5_combat_ui_feedback_test.json"
+    },
+    "s5_editor_test": {
+      "assertions": 36,
+      "failures": [],
+      "report_sha256": "ccfa36c18ab0dec2fcfb435aee884d5d798db10b2d9a7f34e848b34f0953cb08",
+      "file": "s5_balance_v2/s5_editor_test.json"
+    },
+    "s5_guardian_context_test": {
+      "assertions": 246,
+      "failures": [],
+      "report_sha256": "8ff433a2d8cb4ad207ab65bb5f9a496394ecec1cd20f2228d55e75f8bd32bf38",
+      "file": "s5_balance_v2/s5_guardian_context_test.json"
+    },
+    "s5_multilane_test": {
+      "assertions": 442,
+      "failures": [],
+      "report_sha256": "f5c003e6487d75178f536bcc1a1dd36b6b7f87945b3ce4aca47b9e09c23eae0e",
+      "file": "s5_balance_v2/s5_multilane_test.json"
+    },
+    "s5_progress_test": {
+      "assertions": 153,
+      "failures": [],
+      "report_sha256": "54eaf2cedd24567cec6c3ed35a3ae08bcdd974650d519dbfa7d1ebeaec42af88",
+      "file": "s5_balance_v2/s5_progress_test.json"
+    },
+    "s5_recruit_preview_test": {
+      "assertions": 24,
+      "failures": [],
+      "report_sha256": "aa8a6474e4c947b195fa330529388b8d3360a8707f8dce6ec2f5f688839996df",
+      "file": "s5_balance_v2/s5_recruit_preview_test.json"
+    }
+  },
+  "installed_data": {
+    "complete": true,
+    "assertions": 2621,
+    "failures": [],
+    "levels": 100,
+    "waves": 516,
+    "direct_count_range": [
+      2,
+      38
+    ],
+    "max_potential_entities": 45,
+    "same_time_first_spawns": 1,
+    "scope": "installed data, identities and numeric invariants; gameplay requires Godot trajectory reports"
+  },
+  "free_arrival_geometry_checks": [
+    {
+      "level": "G031",
+      "wave": 2,
+      "cell": [
+        8,
+        3
+      ],
+      "arrival_ticks": [
+        374,
+        374
+      ]
+    },
+    {
+      "level": "G033",
+      "wave": 4,
+      "cell": [
+        8,
+        3
+      ],
+      "arrival_ticks": [
+        374,
+        374
+      ]
+    },
+    {
+      "level": "G035",
+      "wave": 2,
+      "cell": [
+        8,
+        3
+      ],
+      "arrival_ticks": [
+        343,
+        343
+      ]
+    },
+    {
+      "level": "G037",
+      "wave": 4,
+      "cell": [
+        9,
+        3
+      ],
+      "arrival_ticks": [
+        374,
+        374
+      ]
+    },
+    {
+      "level": "G039",
+      "wave": 2,
+      "cell": [
+        7,
+        3
+      ],
+      "arrival_ticks": [
+        312,
+        312
+      ]
+    },
+    {
+      "level": "G061",
+      "wave": 5,
+      "cell": [
+        11,
+        4
+      ],
+      "arrival_ticks": [
+        498,
+        498,
+        498
+      ]
+    },
+    {
+      "level": "G069",
+      "wave": 2,
+      "cell": [
+        10,
+        4
+      ],
+      "arrival_ticks": [
+        467,
+        467,
+        467
+      ]
+    }
+  ],
+  "project": {
+    "ok": true,
+    "profile": "garden_guard",
+    "stage": "S5",
+    "stages": {
+      "source_catalog": {
+        "status": "checked",
+        "images": 148,
+        "adopted": 46
+      },
+      "document": {
+        "status": "checked",
+        "rows": 148
+      },
+      "garden_guard_profile": {
+        "status": "checked",
+        "images": 824,
+        "baseline_images": 400,
+        "hd_images": 28,
+        "shop_images": 396,
+        "png": 528,
+        "svg": 296,
+        "resources": 49,
+        "animations": 319,
+        "frames": 1170
+      },
+      "shop": {
+        "status": "checked",
+        "images": 162,
+        "png": 144,
+        "svg": 18,
+        "resources": 6,
+        "animations": 48,
+        "frames": 169,
+        "body_poses": 338,
+        "head_poses": 300,
+        "products": 18
+      },
+      "shop_expansion": {
+        "status": "checked",
+        "products": 33,
+        "targets": 12,
+        "poses": 508
+      },
+      "shop_disguises": {
+        "status": "checked",
+        "products": 4,
+        "images": 120,
+        "resources": 8,
+        "animations": 80,
+        "frames": 312
+      },
+      "scene_shop": {
+        "status": "checked",
+        "products": 26,
+        "images": 38
+      },
+      "scene_models": {
+        "status": "checked",
+        "products": 30,
+        "images": 43
+      },
+      "game": {
+        "status": "checked",
+        "images": 824,
+        "literal_references": 957
+      },
+      "godot": {
+        "status": "checked",
+        "animations": 319,
+        "frames": 1170,
+        "environment_notes": []
+      }
+    },
+    "errors": [],
+    "limits": [
+      "Literal reference coverage plus code audit; actual visual/input/gameplay/export acceptance is recorded separately."
+    ]
+  },
+  "python": {
+    "tests": 69,
+    "initial_fixture_errors": 1,
+    "status": "passed_after_fixture_retry",
+    "retry_tests": 1,
+    "reason": "Godot import temporary files disappeared during source fixture copying; isolated repeat passed"
+  },
+  "logs": {
+    "python_unittest.log": {
+      "file": "s5_balance_v2_python_unittest.log",
+      "sha256": "c21e46f9bde643ce46938daf9558ab15125a3e55a7a7866dd8a698b784e68a44"
+    },
+    "python_unregistered_retry.log": {
+      "file": "s5_balance_v2_python_unregistered_retry.log",
+      "sha256": "8a617ef091bf084b5b221699f57f6d32e418b760afe7afb46c8d552ccdef81ff"
+    },
+    "godot_checker.log": {
+      "file": "s5_balance_v2_godot_checker.log",
+      "sha256": "f455808a3aa290af15076f8bc3c37492791df8dc89e268189319865b2a48e063"
+    },
+    "godot_checker_s5.log": {
+      "file": "s5_balance_v2_godot_checker_s5.log",
+      "sha256": "c36d5abaa31adea147506ca314298d01006eb8058af3c1c31d06e16970b19064"
+    },
+    "project_check.log": {
+      "file": "s5_balance_v2_project_check.log",
+      "sha256": "bca651e48897edfb8cddf4c3696e936ec212feebe37b50d16fc149fe8da65075"
+    },
+    "plan_check.log": {
+      "file": "s5_balance_v2_plan_check.log",
+      "sha256": "abdc0b2d9707731637407f8fd9accbdab682258181787efe1a697cbf8a92a2f3"
+    }
+  },
+  "source_sha256": {
+    "game/project.godot": "6f8b10a1a829f6f3216d96760fc2803ce22de774470c57c20303d7f1f85757f9",
+    "game/data/campaign100/g001.json": "dc1259c654a416a1b55b80a4aad71c3d87e40195cff40a01597b8662f4307d82",
+    "game/data/campaign100/g002.json": "62db6f9b90635d0a150787e83742c533deb9a88fbe92ced7227bf110ae8923bf",
+    "game/data/campaign100/g003.json": "2c6dab569ff1be36ea74fd520d4022ff32e45d5bc3b9ee5ee05d7b12445e2217",
+    "game/data/campaign100/g004.json": "f37c39a2173be34dbc768d4ed10189b2fd749e48d9f47c3fb19ee7a601c1fb0a",
+    "game/data/campaign100/g005.json": "bd5b7d5e9b4c90c61bcc67be32ad788ffc0d8b2f9afb564a7f23b6da5355009d",
+    "game/data/campaign100/g006.json": "6d5dfa0e12bef1dfe8f006281c488775e48638603e883e4a96b8339525f221d4",
+    "game/data/campaign100/g007.json": "cbbfded57e59d23921b0bfe630be4c85bfd0fa7088e5718f8c960350f4bbaabc",
+    "game/data/campaign100/g008.json": "40ab8fb609c125c97f78a355029e14e488efd82dfd3853b076d8dab4e98ecfab",
+    "game/data/campaign100/g009.json": "43ebdc970f859a18c71449bce259baf27646997fed7a795af0828d3e7c3384a0",
+    "game/data/campaign100/g010.json": "88f22c6b5de02b713f1737bbf441d30d86d35e39e38e4b692212edd5e482b3ad",
+    "game/data/campaign100/g011.json": "5fadf871136eb890d6f1f0d0c52e465a86e68a2d0c1b80852aab7f990fb653dd",
+    "game/data/campaign100/g012.json": "279608d11122b84b5b63f34538846631bc06d3bfd981e028ca2bb852fedabee0",
+    "game/data/campaign100/g013.json": "cdd9b66c154857b79b04f29ae608991bc38fc731214023a88a6ddc3e3772f372",
+    "game/data/campaign100/g014.json": "8b54d14988b399c6a050e7f7158069f65dd5f55dd853a68388c82b5354e3fa5d",
+    "game/data/campaign100/g015.json": "7b5baa47371e54a068ec3f4688205c467c4fcf86b383367be47b227b2ae53820",
+    "game/data/campaign100/g016.json": "aca070d30f4610612468955da0cb48291054779773ddf05c5bf36737d643cc6c",
+    "game/data/campaign100/g017.json": "d206dd95d13e0b3d6ebf1065c93b3694cdf212057a3e86cb51b59bc17b62cfe1",
+    "game/data/campaign100/g018.json": "54966f1134ef7324cd3d65c2af98dd8e586c5f290a7f05ad11c3eaaa316dae9f",
+    "game/data/campaign100/g019.json": "1a9032cc525da27e854910277b190184eb0e1450b90e417ea1b49e3063b80ccd",
+    "game/data/campaign100/g020.json": "a190ab0d1624ee1904b01888d27a5ee04a831e7fff88d06696a6548c2c2da33c",
+    "game/data/campaign100/g021.json": "f2995fc26701eba190c6083e28bf79b35aeae72bc73c271203ab531047cf3828",
+    "game/data/campaign100/g022.json": "34239afd7abd2654105b07f94ff4bb352850f865ea1b289b4979ae5475ef3019",
+    "game/data/campaign100/g023.json": "a38c929eaca9e93d50bca5b7121189c24e675ce92364000f484a80455e6baf92",
+    "game/data/campaign100/g024.json": "34d92e15cc63bf6c1c7b59f373f354f596121c9d9dba288975ae36e80a8e59bc",
+    "game/data/campaign100/g025.json": "20bc9d55d1ff5a3af55ae3241df82c6dda830d3e3b9baaf46a004228330477eb",
+    "game/data/campaign100/g026.json": "ee0058201cbe8d45525df85854a21a8eac896d1e0f747c9ea4dd9e28ada7b5b3",
+    "game/data/campaign100/g027.json": "abf584c1e45d425108e38b0ddcf0c13a1bd761a70e944936d27457442278448e",
+    "game/data/campaign100/g028.json": "92d97ef3b0af861c3534ec6cb01451003d0f0741c8fac8111c5c6c954189322a",
+    "game/data/campaign100/g029.json": "c62f12f620ded737c559c4fc8320e4a4d7d91441e149de36b4725cbffc00448f",
+    "game/data/campaign100/g030.json": "a44fcf41f195e8fcbedb22786957167da1758d44145132a616e49147ee7c2fe4",
+    "game/data/campaign100/g031.json": "9e451dba3c7b69951d20d66cde29b3134b31d5ea0610bf2872c03c7149cf5af9",
+    "game/data/campaign100/g032.json": "dab6465614989f94dda08af063fbef7a55c43288ac8036c3268a59e31c776976",
+    "game/data/campaign100/g033.json": "d6c18dbe1e357f0372f5cf442dc9b644c61ecef7aacea732bc08ab0229c2c58c",
+    "game/data/campaign100/g034.json": "9d4a392c1f4918ee3deb121ab4910c3966b10f7848491fef9107c86b51c75b8b",
+    "game/data/campaign100/g035.json": "633189b2d8f729202d9173d4bae71af4be83fc4c5059d98f2bf577c3d7c1a425",
+    "game/data/campaign100/g036.json": "34d9f1b470a506bf5acdbb6a2946dcb10e3bf8bc40c0f74d6616663a3a84a2ac",
+    "game/data/campaign100/g037.json": "5a553f6b9a3938d431b11657fcfd26dc37b97a7964f08d43703dbfa01f26adaa",
+    "game/data/campaign100/g038.json": "3902018c5d10ba5f66333d685b724bafb558677783664520a03b98ce9a74f6a1",
+    "game/data/campaign100/g039.json": "4960c327ef2b88ba996ede9fe2c4510075e518a80c9d9517b168a5ff0b93fc4f",
+    "game/data/campaign100/g040.json": "d9c6105fc5c1fc2923dc4631e45e6815a5314ab809e988c45b3662a98f051ff4",
+    "game/data/campaign100/g041.json": "50ddd183102e6cc1b9e8ebb67513863da2888eba3a1aabd18957dcdf0e096d1b",
+    "game/data/campaign100/g042.json": "a17637e164408a59b05bde8593510e0d8ce57400116638986ebd3f526a1c7faa",
+    "game/data/campaign100/g043.json": "c05ffa55a01df1a5fc71453a388d6ae38ca9d8e33bdba231141b49c79fe04b51",
+    "game/data/campaign100/g044.json": "1bf4cea657ae18d5e7fbe96fe847f2ab2f52e6ff3583379a784e90cc9e75e915",
+    "game/data/campaign100/g045.json": "f344ec66dc6ce186746f8092d958c80dc37385eae629dc3a8109d304e1d6351a",
+    "game/data/campaign100/g046.json": "7688c996dd348fb61b9a70ba3fe55dfaf7b1812dbec9d8fa908c9444a7717849",
+    "game/data/campaign100/g047.json": "3c469deb53581b5ea2ce3182314631587cedb7c1e6bd135776de235434f11dbd",
+    "game/data/campaign100/g048.json": "cfa1d165579b6cc9d08bfbce53447c3e44833f0c0556548d36418a72ad07594a",
+    "game/data/campaign100/g049.json": "61f81734a9d432aa50441ff3c2c703af43093d8ea2e28bab6199967300eec351",
+    "game/data/campaign100/g050.json": "51c8c7b8571cdf73115a7f0f769418fd1f55f3242492bb7d96eff2837c1df9e0",
+    "game/data/campaign100/g051.json": "ceff5b2134537186b140af522b0518b714d888d8ba6d251634a2c00b4cd2afa6",
+    "game/data/campaign100/g052.json": "6c81f2fed69ef443dbd107ecbc4dec2ee5e05dabe86f10360fd7bcd1f489086d",
+    "game/data/campaign100/g053.json": "5c520e4cdded08795f48ab2f975afb66894b7e586c2ddd1f2979068f6cc73e20",
+    "game/data/campaign100/g054.json": "57d61e884b189107dbe6273f463efb33a6a2ab3851dbb6bcd2a89e0294e141d3",
+    "game/data/campaign100/g055.json": "3d3213dda60e1eb8cb02d460fa2830e5ea96ec9a2608a3c4d1b59810beac6456",
+    "game/data/campaign100/g056.json": "395d8de293e78342917d0a1d498e94b48612eedff30dd555307f000fa241dfea",
+    "game/data/campaign100/g057.json": "0ca870733aca2a6c01d16a1434f788960ccbd276c0d1c57d59b9026bdb5166ff",
+    "game/data/campaign100/g058.json": "f2056fd4c0cf9ce509b62cfad2e97054e97c82444912181b2a5b0961f77ca741",
+    "game/data/campaign100/g059.json": "a14ff2489c949cf4c66cfcc33fa3fea91826a78cdf8b34cf5b96659c3b66b2d5",
+    "game/data/campaign100/g060.json": "ab78afc055ff1e1d06eb611cf820acb253ac50f0135e14df681ec1a35846ef99",
+    "game/data/campaign100/g061.json": "e49251387b541770cca7694dffec44ad22db0879854cfc62a73c467f30296b27",
+    "game/data/campaign100/g062.json": "a9ba53e261c6e7a6536339d386ec279d1d408a8d88c1ec94ab18ba8b223e3d29",
+    "game/data/campaign100/g063.json": "bbc26185e844b168ec24218ff6e309137825456a6e7ff2206975025e8f97ff32",
+    "game/data/campaign100/g064.json": "58386d54d4351a6fe5a5318f4756148a03f04e7fd12b58a63e17bb2d04d6d21e",
+    "game/data/campaign100/g065.json": "1949655efd5de9a013f9c06b9436a7198a71a51d22b5911969a0555fa108b83b",
+    "game/data/campaign100/g066.json": "f0ba73a16884ca2ebf228fa6406611f02350f92714e58532ea618e329ad562ec",
+    "game/data/campaign100/g067.json": "1c0ffa5449c607786b7bfa2452abdc07c61fbd9c7c07b8f156bdfab63566d539",
+    "game/data/campaign100/g068.json": "04f8153e76dbddb7fac036970cb0d2d28a23eda933176b577f5e9a6e9f89818c",
+    "game/data/campaign100/g069.json": "45bdf6089acdb6e4b99390aad4d5b073c811575f51c28828b6139d5433cf1d2f",
+    "game/data/campaign100/g070.json": "170ac52554e8d370a6a6d383ef5a7f7d83ee1b88658c76b9f21357017ffd5ed4",
+    "game/data/campaign100/g071.json": "a2898fa136dcefc1ccd2b24e924416f4c220ea0cbe57f97476b177c5af8ded4a",
+    "game/data/campaign100/g072.json": "f190e37f40d967315b2b7e96f16317ef13b58611d3eb0ed6656c5bf79cff2079",
+    "game/data/campaign100/g073.json": "279a8399c8a364b7c41f1f289ef99b4860d6eed0f4445c1e1c5c75a59a39f4f8",
+    "game/data/campaign100/g074.json": "b66666dafcdee0629531757771e598971c25e2f119c09ac66853d2ad90380761",
+    "game/data/campaign100/g075.json": "24ff91d95a2af9cf1ca7cb5f2fb1b0ee964a88de408e4516d7f480f85b15ef04",
+    "game/data/campaign100/g076.json": "c230978939c0a9d26f6ecfec0a6efdf57246a9231fda83cb15f01c61bdf2cb05",
+    "game/data/campaign100/g077.json": "c2d86f3ab8285d0eafe6965203493d9982d93acd18b89213d9905ecf0af88555",
+    "game/data/campaign100/g078.json": "b90f124c7ce7d4d0373524d6928e3264ebfb7708d62d629d1a7c6816c841e038",
+    "game/data/campaign100/g079.json": "c9fb7a1fb6f33d2bd3b57c5324a4cabfc6fdd43fa1c1702da0add8ede5545f25",
+    "game/data/campaign100/g080.json": "64cc82f8f55a553045021b49d7f1f23f53ab0b9ef59ed9942455490cce01fa7e",
+    "game/data/campaign100/g081.json": "90010f29ba0b8710d5ffb5746f2d36c76d7b68cb92aad652f6f6528ab07db70b",
+    "game/data/campaign100/g082.json": "01d9ba108920be3095844233c9e10bb9f9e28e5cc397137ce0512b81b68e314b",
+    "game/data/campaign100/g083.json": "2da3b725d426e0f3e8b8cb1ff173bdd3908bb36931cd58a05700d2d69e02fd68",
+    "game/data/campaign100/g084.json": "7ff296a6846d8f0dbace0b0047e1808d355700e8921d8955d336ca492b8c1dc0",
+    "game/data/campaign100/g085.json": "9edb8ec1b647578c9e37792344c724917b0bcc9bb6d85932ce27b991775428bb",
+    "game/data/campaign100/g086.json": "d6084b207af0ead7d5fa32005b64e0d4c3cc92378707567c42d8c43f3a3438f6",
+    "game/data/campaign100/g087.json": "766cfa430bb2a6dc126e11a9d546c271c2ba7cea6b8e664f8020093114db24f2",
+    "game/data/campaign100/g088.json": "98f856c7208b442c3a73e0a3530bc514d13fba9c708adf740f9e042c7f4dc0f3",
+    "game/data/campaign100/g089.json": "ca9dbe18ca4eaa56b897b3059b712ce7681c53000495d84ab1ff4727e3083778",
+    "game/data/campaign100/g090.json": "80817ff0864ffdd66fd99a7e81f4191f0e8987022977a946c197900f2ad4e6f6",
+    "game/data/campaign100/g091.json": "8b8ef4cd20bd17abe902f7650685345cf9d8ea0647835cf05a76586f0785f3d9",
+    "game/data/campaign100/g092.json": "eebc8fdd3af2a4a0caf00eb58e3259c212b70d78572947a989b194d9ca55fc29",
+    "game/data/campaign100/g093.json": "12c3be992059e9abe9127ccd46fb599ae20d3acc547a46877eb14e706b0852e8",
+    "game/data/campaign100/g094.json": "de2d916f24971bb6258caa418c1e36f0386b6801027feee31082138490d00f75",
+    "game/data/campaign100/g095.json": "132150794762662be67a9b919aadef20f10e8f2fbf0b55f00f4524d57ba0cf38",
+    "game/data/campaign100/g096.json": "2191448fd2c92e317d9bcb3f78aa5d5e717b5baa427e03e97d0270caaea50846",
+    "game/data/campaign100/g097.json": "fd0aa5ca52ec42e22d70e8e0187407635d126a9620f452f8af1fa23dc16bd0c7",
+    "game/data/campaign100/g098.json": "ed2e18c25b64bff1287e860f8fa041f40839703402ce29bd13b3c306724a3ec4",
+    "game/data/campaign100/g099.json": "09e39d9bf788d1d1aeaa89849412fa2005c1b6328d755565a2d58378f8634a14",
+    "game/data/campaign100/g100.json": "85111f39f0b41de67c62cd37b1954d0d0db5d15a1bacb6da5064b492ec7e544e",
+    "game/data/art_library.json": "17caf1f35348bc1e912ca11594bfb03e6b5938050bfdfafa448e66b3c12c671f",
+    "game/data/content.json": "4536e60e3df2f2f5b886429afbcadc028e363abe865409943a35fa09a86ea634",
+    "game/data/s4_rules.json": "05c64ab854a3493b83e68477d7677cc3508b214189395ee20da29aa71955986a",
+    "game/data/s5_balance_v2.json": "2be50ccb55e7b757f41258e0e3c45e7e8a5b9343b1fd436447837e4a4ec5202b",
+    "game/data/s5_cosmetic_art.json": "0a73f5fe0ce7036cb8c1b66f0050e9a671144152271fc4a842fdc9ae46b9bd93",
+    "game/data/s5_rules.json": "0f6c5bbcbe589a4ecccc0171de481369b324142b1adb1a31b68f836866d4773e",
+    "game/data/s5_shop_catalog.json": "5375bdf1631041f21d83e0128fd74e440d8e95cddbc9bbda62295e4d45b3aff0",
+    "game/data/s5_shop_disguises.json": "1a93ce07c139b4847faaca9770647305eac2007dbbfe3e777984c19de0a50bdc",
+    "game/data/s5_shop_expansion.json": "17acd75fe3db9b0d96836dd51fa4442ef9cdf3f697d8f5846d1f6357fb2fcaac",
+    "game/data/s5_shop_scenes.json": "7e881822f30797c95b548ed3e201bcb8335b94d894e4485e6990a67615c885af",
+    "game/data/s5_shop_scene_models.json": "c3a554aa3f6449f5844a42c6b263f90b8d9f1bbc1ac4182a9eaca6de624e07d6",
+    "game/scripts/garden_guard/s5_app.gd": "7c676688901cbc242e9d03e22a543cdb14739f16448445ba37ca9cd078bef128",
+    "game/scripts/garden_guard/s5_arcade.gd": "22d55175f36179f5fcefa32bf1a2ac11e7c3653cbb3858eadc28c6af3d636814",
+    "game/scripts/garden_guard/s5_arcade_deluxe.gd": "07871a7810b0235022dd88ef7640a5e3c8547bd9eb62bcfe3f93dd3a970208cb",
+    "game/scripts/garden_guard/s5_arcade_legacy_view.gd": "1dd0309c46ca06b401d2fe32cd7422c5567f46b9ca8c1de28702e5e464be3a42",
+    "game/scripts/garden_guard/s5_arcade_view.gd": "739ceb2f85606b9572ba778a0cf6eafe3cc30405531434d834fd859c168eab86",
+    "game/scripts/garden_guard/s5_balance.gd": "0c4fc4db000756eead1ed07c012cfd14cd1f07b20b81e58094d7eb984de94beb",
+    "game/scripts/garden_guard/s5_balance_save.gd": "203304d51678ba8ea2e4d604d8af1349088eaf6c011185b4fa53dd3e4a442454",
+    "game/scripts/garden_guard/s5_boss_key.gd": "1b4bda9fb3d3ab0d432f7b857aa3d1c45423a3a993b7977d97ae41a61b5922a9",
+    "game/scripts/garden_guard/s5_campaign_catalog.gd": "4a222b922ed8355330fe89a7c40937cb92b0cafbd8fbd615cd99bd2605e12d25",
+    "game/scripts/garden_guard/s5_campaign_view.gd": "dec4d947b4535bb59120e2d66d7878846d8f46be75cdfbb25b8b0d92d974c55c",
+    "game/scripts/garden_guard/s5_combat.gd": "f2bba39de9ad1972d88411ed5669aaef543abcfbbe685c2fa368c133d65e1559",
+    "game/scripts/garden_guard/s5_combat_v1.gd": "f2bba39de9ad1972d88411ed5669aaef543abcfbbe685c2fa368c133d65e1559",
+    "game/scripts/garden_guard/s5_combat_v2.gd": "37e9bd6b5770ca214ae41363d9fdefb688f17f4bbec42e91f3f65ae50c4ee673",
+    "game/scripts/garden_guard/s5_companion.gd": "18291dcd6b99b57d51f0ebdc60db161796325ff37605854b4fb742033374f10c",
+    "game/scripts/garden_guard/s5_companion_view.gd": "7f7face0f5fafe8dc3e62557cb6d4e1705e8cc024cafd359e4e18e275ea27dc4",
+    "game/scripts/garden_guard/s5_cosmetics.gd": "35521ce34d8eaec22ea4a042b4919d8516eeb723e8eeb4694fb8261fa4169808",
+    "game/scripts/garden_guard/s5_cosmetic_rig.gd": "6480152feec86bf116a8e76b7f5d6829c2042716386cf6bba7189ad02a73195f",
+    "game/scripts/garden_guard/s5_cosmetic_visuals.gd": "4eafdb1b2d17434e255a87ed5cca6e3b35e0718af8b12c80b4d3c88b388f3b2a",
+    "game/scripts/garden_guard/s5_goal_health.gd": "84781e252878494ce19fef89423e78f8227b878f0a63b241dfd5f9e4967ae427",
+    "game/scripts/garden_guard/s5_ground_art.gd": "b70ad20c24850b527aec478871a254d385058482f2485dbe49324974d58967b0",
+    "game/scripts/garden_guard/s5_main_view.gd": "2b4287e958a968b0c87d1e50a2fccbd9264e1eb6b8a852ab2f8b75891ac04986",
+    "game/scripts/garden_guard/s5_map_editor.gd": "6ac6029e4c0070026539d4022d79aa2dc254a9a9b16d49b2b8fd14820d22f252",
+    "game/scripts/garden_guard/s5_menus.gd": "acf680f5a15921268ee73609dee7200f57d74c29efd94954d102ae59d46fb0a2",
+    "game/scripts/garden_guard/s5_model.gd": "a4a8bb3a882602507512ee3ff3d6885c38a8195485eb2e8aefaec9d2fe48a9f7",
+    "game/scripts/garden_guard/s5_progress.gd": "82cff67efff9f8089ff46ca7f86df4d8202f93ec0e053f568b38fe4b8e57636c",
+    "game/scripts/garden_guard/s5_resource_float.gd": "df107dc888084a44f6721b1ab35d93bce0a293a48618cea70c19e2462fa8eb53",
+    "game/scripts/garden_guard/s5_routes.gd": "f78377cca24088b93f1f4c03b4b8c9bedc6b5102586d6839372d83b172fd6933",
+    "game/scripts/garden_guard/s5_route_surface.gd": "eeb4610351452965531d6a17d0334f84c60a4b6bb99df44f503684b477ba024e",
+    "game/scripts/garden_guard/s5_save_store.gd": "f9c8c42f3d59f95cb513b43f37babb8fbfca83003684b879d2f9ec8c667c519d",
+    "game/scripts/garden_guard/s5_shop_view.gd": "b9582dce3dff6459f2bfaa5c53b72959db5601fd539c1e21cee2edfff0e63f26",
+    "game/scripts/garden_guard/s5_slot_rules.gd": "d2cec59d9498dc2415286eb6a9d310ab2027e2d665d8dc69268bef3acd4a66e6",
+    "game/scripts/garden_guard/s5_slot_sounds.gd": "7557b6a30a455d342f3e26832d14673ad9f06e63230483b98a31c67652e54153",
+    "game/scripts/garden_guard/s5_slot_view.gd": "d48fd8a40a4cc0938deabdb38b9f37506df7ca332385baf0cf6dd7b85f97d233",
+    "game/scripts/garden_guard/s5_talent_tree.gd": "8111faec8f52bec6d6a539d53e825cc67df9d3180bb63564feaf6f731d7442a1",
+    "game/scripts/garden_guard/model.gd": "14869b5bc1e465ed2a9b18ed910fecda5ab72534a5e30defa2a9fd239b563a98",
+    "game/scripts/garden_guard/save_store.gd": "e942d57801847c028b93e5b7792cfee79aebe54c3cf33cb26d2d3810554be526",
+    "game/scripts/garden_guard/battle_clock.gd": "da8e96e98c653d4fb833ded6fec5a32a0dcc834f42f3b715aa5c6ad160b0108b",
+    "game/tests/s5_balance_campaign_test.gd": "cc3ecbd3d90872aeb3ce292261ed4179ee83588734a030b463a532947c5f10d9",
+    "game/tests/s5_balance_probe.gd": "a7f84925978fa8e54cd10ab40639a18d3df0f129a9fc80da3ef285a1bce725ca",
+    "game/tests/s5_balance_skills_test.gd": "2c37d1773f59b71d105970209ec4a5826fe0feae10dab486bf492bc805d9cd95",
+    "game/tests/s5_balance_v2_test.gd": "a706718e56c1b20fa596fa943fc028ec49b67c0834806e0c28a58735963e47f0",
+    "tools/check_s5_balance.py": "09d24475bdff7ccd3570eed21c18486cbe3b29ae3ba56f5af52d5cdfaf13f37d",
+    "tools/install_s5_balance_v2.py": "87b62845a7c68d7776b5aa5c616cad854fa006450a6a6e878fc1f730ad1fce8b",
+    "tools/record_s5_balance_validation.py": "8e4ae8716ddb032ac5201c0a7f4ad7805c1fe38ab1790e2a6b484882c5c187d6",
+    "tools/policy_garden_guard_s5.json": "721376ff226e37637e4905f27ea25ac4b6567bfdc2e14dcd18657998e4450ab3",
+    "tools/policy_garden_guard_s5_hd.json": "fc6fd29714b9c76ca958981fc49a9a08daceed697d2ffab0519e7a4edb2f6957",
+    "tools/policy_garden_guard_s5_scene_models.json": "70113e897bc84287c915a160d478ebd630e236b027edc883a6585fbf7c2f648b",
+    "tools/policy_garden_guard_s5_scene_shop.json": "c4d938439cc3113cfce9e26b4ada9b87c8ccd65e5cdd7998c80e860224b4f72c",
+    "tools/policy_garden_guard_s5_shop.json": "6012829594574d3e806e34eb9edaf230eacdf0b49f1f0414d9f5258ccc26dfcc",
+    "tools/policy_garden_guard_s5_shop_disguises.json": "ba96c9aca6276b20c91db154560df6211ddbe6b57691ed92cd86edeac35713ab",
+    "tools/policy_garden_guard_s5_shop_disguises_v2.json": "5396eb00c55e8ba7c18d71454e9247e0db923b4d36c759536e3895833da3511a",
+    "tools/policy_garden_guard_s5_shop_expansion.json": "1baba0c05165ffa1f9e1ec2782ebd5259443ecf33bb4b16330d9c29123adcef0",
+    "design/garden-guard/balance_v2/balance_spec.json": "3185c9220b06aa305cf256a446df2ba8cf0d2f4bc5634a336f9a8893596d58dc",
+    "design/garden-guard/balance_v2/campaign_proposal.json": "38ce79544d76ee6b699892e55888abd002014a5645f0240c1c79cb6636380887",
+    "design/garden-guard/balance_v2/baseline_inputs.json": "f5c7db999ec01545dd0b3b7e1e2689984e395fe9a26945324ce587f3e9aaced0"
+  },
+  "limitations": [
+    "Automated solutions are not human difficulty or experience acceptance.",
+    "Active tools follow the current ACTIVE_SKILLS overlay; campaign trajectories never cast them."
+  ]
+}

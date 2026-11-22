@@ -49,6 +49,7 @@ func model_checks() -> void:
 	m.start_mission(false,"G031");pin_v1(m)
 	var b: Dictionary=m.state.battle
 	m.farm(0);m.place("bigmouth",0);m.start_wave()
+	b.food=8
 	for species in ["slime","shell_slime"]:
 		b.enemies=[]
 		m.combat.spawn({"enemy":species,"lane":0,"armor_bonus":2})
@@ -159,11 +160,16 @@ func background_checks() -> void:
 	b.goal.hp=[2,5];app.main_view.refresh();await frames()
 	check(app.main_view.goal_health[0].hp==2 and app.main_view.goal_health[1].hp==5,"dual bars bind to their own basket")
 	await capture("s5_basket_health")
-	app.model.start_mission(false,"G100");app.main_view.rebuild();await frames()
+	app.model.start_mission(false,"G100")
+	b=app.model.state.battle
+	for wave in range(app.model.level().waves.size()):
+		if app.model.level().waves[wave].spawns.any(func(s):return s.enemy=="shell_slime"):
+			b.wave=wave;break
+	app.main_view.rebuild();await frames()
 	for large in [false,true]:
 		app.model.state.settings.large_text=large;app.refresh_text_size()
 		app.s4_menu.wave_details();await frames()
-		check(has_text(app.content_body,"披甲"),"forecast labels armored variants")
+		check(has_text(app.content_body,"物抗60%"),"forecast shows actual percentage armor")
 		var cards: Array=get_nodes_in_group("wave_enemy_cards")
 		check(cards.size()>0,"forecast contains enemy cards")
 		for card in cards:

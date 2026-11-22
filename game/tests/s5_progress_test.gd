@@ -20,7 +20,7 @@ func model_checks() -> void:
 	var m := Model.new()
 	var p: Dictionary=m.state.profile
 	var store := Store.new()
-	check(m.start_mission(false,"G001"),"fresh campaign")
+	check(m.start_mission(false,"G001") and m.is_balance_v2(),"fresh campaign uses S5-2 balance")
 	check(not m.buy_tree_talent("roots"),"cannot overspend")
 	m.state.battle.phase="victory"
 	check(m.settle() and not m.settle() and p.coins==12,"settlement pays once")
@@ -28,7 +28,7 @@ func model_checks() -> void:
 	check(m.buy_tree_talent("roots") and p.coins==6 and not m.buy_tree_talent("roots"),"purchase pays once")
 	check(m.state.battle.tree.is_empty(),"running mission keeps talent snapshot")
 	check(m.start_mission(false,"G001") and "roots" in m.state.battle.tree,"tree is applied on new missions")
-	check(m.stats("bigmouth").radius==m.definition("bigmouth").radius+40,"root bonus applies to actual range")
+	check(m.stats("bigmouth").radius==m.definition("bigmouth").radius+8,"roots adds 8 pixels to actual range")
 	check(not m.buy_tree_talent("orbit") and not "deepseek" in p.unlocked,"parent and recruit gating")
 	m.add_coins(100)
 	for id in ["watch","orbit","paper","commands","bomb"]:
@@ -83,7 +83,7 @@ func expanded_tree_checks() -> void:
 	var m := Model.new()
 	var nodes: Dictionary=m.Progress.NODES
 	var mechanics:=0
-	m.start_mission(false,"G001")
+	check(m.start_mission(false,"G001") and m.is_balance_v2(),"expanded tree starts with S5-2 balance")
 	var base_food: int=m.state.battle.food
 	var base_health: int=m.stats("bigmouth").hp
 	var base_radius: float=m.tool_radius("bean_bomb")
@@ -95,11 +95,15 @@ func expanded_tree_checks() -> void:
 		check(m.buy_tree_talent(id),"expanded tree purchase "+id)
 	check(nodes.size()==28 and mechanics==5 and nodes.size()-mechanics>=4*mechanics,"mechanics stay within the requested share")
 	check("full_tree" in m.state.profile.achievements,"full tree achievement covers new nodes")
-	check(m.stats("bigmouth").hp==base_health and m.bomb_damage()==12,"purchases do not change current battle")
-	m.start_mission(false,"G001")
+	check(m.stats("bigmouth").hp==base_health,"purchases do not change current battle health")
+	check(m.bomb_damage()==36,"purchases leave current battle bomb damage at 36")
+	check(m.start_mission(false,"G001"),"start a new mission with the purchased talents")
 	var b: Dictionary=m.state.battle
-	check(b.food==base_food+3 and m.stats("bigmouth").hp==base_health+2,"new mission applies resource and hit point bonuses")
-	check(m.tool_radius("bean_bomb")==base_radius+12 and m.bomb_damage()==16 and m.whistle_damage()==14 and m.whistle_seconds()==4,"active tool upgrades are applied")
+	check(b.food==base_food+3,"new mission starts with 3 extra food")
+	check(m.stats("bigmouth").hp==base_health+12,"front guard adds 12 health in the new mission")
+	check(m.tool_radius("bean_bomb")==base_radius+12,"bomb reach adds 12 pixels")
+	check(m.bomb_damage()==42,"both bomb damage talents raise damage from 36 to 42")
+	check(m.whistle_damage()==30 and m.whistle_seconds()==7,"whistle talents give 30 damage and 7 seconds of focus")
 	check(m.place("bigmouth",0),"guard placed before harvest")
 	var guard: Dictionary=b.guardians[0]
 	var before: int=b.food

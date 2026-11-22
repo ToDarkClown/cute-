@@ -8,11 +8,17 @@ func spend(m: RefCounted,strategy: int) -> void:
 		if b.plots[index]==-1:m.farm(index,false,"leafy" if "leafy" in m.state.profile.crops else "daikon")
 	for g in b.guardians.duplicate():
 		if g.hp<=0:m.recall(g.id)
-	var roster=["bigmouth","longneck","healer","mushroom","longneck","fog","mushroom","longneck"] if strategy==0 else ["longneck","mushroom","longneck","fog","mushroom","longneck","bell","longneck"]
+	var roster=["bigmouth","longneck","healer","mushroom","longneck","mushroom","fog","longneck"] if strategy==0 else ["longneck","mushroom","longneck","fog","mushroom","longneck","bell","longneck"]
 	if not "longneck" in m.state.profile.unlocked:roster=["bigmouth","bigmouth","healer","bigmouth"]
-	for index in range(b.guardians.size(),m.team_cap()):
-		var actor=roster[index%roster.size()]
-		if not actor in m.state.profile.unlocked:actor="longneck" if "longneck" in m.state.profile.unlocked else "bigmouth"
+	var remaining={}
+	for existing in b.guardians:remaining[existing.actor]=remaining.get(existing.actor,0)+1
+	var missing=[]
+	for index in range(m.team_cap()):
+		var wanted=roster[index%roster.size()]
+		if not wanted in m.state.profile.unlocked:wanted="longneck" if "longneck" in m.state.profile.unlocked else "bigmouth"
+		if remaining.get(wanted,0)>0:remaining[wanted]-=1
+		else:missing.append(wanted)
+	for actor in missing:
 		var pads=[]
 		for pad in range(m.map_data().pads.size()):
 			if not b.guardians.any(func(g):return g.pad==pad):pads.append({"pad":pad,"score":score_pad(m,actor,pad)})
@@ -33,10 +39,11 @@ func spend(m: RefCounted,strategy: int) -> void:
 
 func run() -> void:
 	var source=Model.new();var quick="--quick" in OS.get_cmdline_user_args()
-	var ids=["G001","G005","G011","G020","G031","G041","G046","G060","G071","G090","G100"] if quick else source.campaign.levels.keys()
+	var ids=["G001","G005","G011","G020","G031","G041","G046","G060","G070","G071","G082","G090","G100"] if quick else source.campaign.levels.keys()
 	var strategies=[0,1]
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--level="):ids=[arg.get_slice("=",1)]
+		if arg.begins_with("--levels="):ids=arg.get_slice("=",1).split(",",false)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--strategy="):strategies=[arg.get_slice("=",1).to_int()]
 	for id in ids:
@@ -45,7 +52,7 @@ func run() -> void:
 			var result=play(id,level.recipe.id,"A",strategy)
 			traces.append(result)
 			check(result.outcome=="victory","v2 campaign "+id+" strategy="+str(strategy)+" "+result.get("error",""))
-			check(not result.get("supply_used",true) and result.get("talents",[])==[],"zero supply/talents "+id)
+			check(not result.get("supply_used",true) and result.get("talents",[])==[] and result.get("tree",["missing"])==[],"zero supply/talents/tree "+id)
 			print("V2 ",id," strategy=",strategy," ",result.outcome," hp=",result.get("hp")," leaks=",result.get("leaks")," ",result.get("error",""))
 			checkpoint()
 	var report={"complete":true,"assertions":assertions,"failures":failures,"traces":traces,"levels":ids.size(),"strategies":strategies,"method":"production v2 model; strategy 0 frontline/healing, strategy 1 ranged/group-control; both may buy ordinary facilities from earned grain; early tutorial uses unlocked roster; zero supplies, tree and equipped talents; no manual play"}

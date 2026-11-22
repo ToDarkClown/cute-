@@ -8,6 +8,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 	if not b.get("balance_snapshot") is Dictionary or b.balance_snapshot!=Balance.config():return "v2属性快照缺失、损坏或版本不支持"
 	if b.get("schedule_revision")!=Balance.SCHEDULE or b.get("lane_rules")!=Balance.SCHEDULE or b.get("armor_revision")!=2:return "v2出怪版本无效"
 	if not b.get("balance_level") is Dictionary:return "v2关卡快照缺失"
+	if not b.get("route") is Dictionary or not b.route.get("paths") is Array:return "v2道路快照缺失"
 	var level=b.balance_level
 	if level.get("id")!=b.get("level") or level.get("map")!=b.get("map") or not level.get("waves") is Array:return "v2关卡快照不符"
 	if not number(level.get("hp_multiplier"),.6,3,false) or b.get("hp_multiplier")!=level.hp_multiplier:return "v2生命倍率无效"
@@ -34,6 +35,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 		for key in ["attack_count","skill_in","triage_in","brace_until","counter_until"]:
 			if not number(g.get(key),0,1e12):return "v2守卫技能时钟无效"
 		if g.skill_in>160 or g.triage_in>100 or not g.get("shield_pools") is Dictionary:return "v2技能或护盾池无效"
+		if not number(g.get("harvest_recovery",0),0,10):return "v2收获回气无效"
 		var sum_shield=0
 		for key in g.shield_pools:
 			if not key in ["harvest","seal","calm","basket"]:return "v2护盾来源无效"
@@ -47,6 +49,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 			if not e.get(key) is bool:return "v2怪物标志无效"
 		for key in ["hard_ready","push_ready","heal_in","heal_warning","charge_warning","collision_pending"]:
 			if not number(e.get(key),0,1e12):return "v2怪物技能时钟无效"
+		if e.heal_in>60 or e.heal_warning>20 or e.charge_warning>15 or not number(e.get("push_at"),-1,1e12):return "v2怪物预警或后推时钟无效"
 		if not number(e.get("resolved_factor"),.6,4.8,false):return "v2怪物倍率无效"
 		var d=m.definition(e.get("actor",""),false)
 		if d.is_empty() or e.get("max_hp")!=ceili(d.hp*e.resolved_factor):return "v2怪物生命快照不同步"
@@ -58,4 +61,5 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 			if not slow is Dictionary or not number(slow.get("slow"),0,.5,false) or not number(slow.get("until"),0,1e12):return "v2减速无效"
 	for child in b.pending:
 		if not child is Dictionary or child.get("enemy")!="slimelet" or not number(child.get("resolved_factor"),.6,4.8,false) or not number(child.get("at_tick"),0,1e12):return "v2分裂事件无效"
+		if not number(child.get("lane"),0,b.route.paths.size()-1) or not number(child.get("distance"),0,m.path_length(child.lane)) or not child.get("crossed") is bool or not child.get("cart_contact") is bool:return "v2分裂位置无效"
 	return ""

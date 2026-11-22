@@ -1,0 +1,93 @@
+test_absolute_research_reference_is_rejected (test_check_assets.AssetPreflightTests.test_absolute_research_reference_is_rejected) ... ok
+test_adopted_runtime_copy_must_be_original_bytes (test_check_assets.AssetPreflightTests.test_adopted_runtime_copy_must_be_original_bytes) ... ok
+test_animated_preview_adoption_is_rejected (test_check_assets.AssetPreflightTests.test_animated_preview_adoption_is_rejected) ... ok
+test_broken_resource_reference_is_rejected (test_check_assets.AssetPreflightTests.test_broken_resource_reference_is_rejected) ... ok
+test_changed_source_bytes_are_rejected (test_check_assets.AssetPreflightTests.test_changed_source_bytes_are_rejected) ... ok
+test_comment_paths_do_not_produce_false_references (test_check_assets.AssetPreflightTests.test_comment_paths_do_not_produce_false_references) ... ok
+test_current_sources_pass_but_game_is_not_checked (test_check_assets.AssetPreflightTests.test_current_sources_pass_but_game_is_not_checked) ... ok
+test_document_status_drift_is_rejected (test_check_assets.AssetPreflightTests.test_document_status_drift_is_rejected) ... ok
+test_duplicate_registration_is_rejected (test_check_assets.AssetPreflightTests.test_duplicate_registration_is_rejected) ... ok
+test_fps_loop_and_order_cannot_drift_from_policy (test_check_assets.AssetPreflightTests.test_fps_loop_and_order_cannot_drift_from_policy) ... ok
+test_incomplete_game_directory_is_not_silently_skipped (test_check_assets.AssetPreflightTests.test_incomplete_game_directory_is_not_silently_skipped) ... ok
+test_inline_unregistered_spriteframes_is_rejected (test_check_assets.AssetPreflightTests.test_inline_unregistered_spriteframes_is_rejected) ... ok
+test_missing_game_fails_strict_mode (test_check_assets.AssetPreflightTests.test_missing_game_fails_strict_mode) ... ok
+test_offline_certificate_note_does_not_hide_resource_errors (test_check_assets.AssetPreflightTests.test_offline_certificate_note_does_not_hide_resource_errors) ... ok
+test_path_traversal_and_absolute_names_are_rejected (test_check_assets.AssetPreflightTests.test_path_traversal_and_absolute_names_are_rejected) ... ok
+test_reserve_image_cannot_enter_game (test_check_assets.AssetPreflightTests.test_reserve_image_cannot_enter_game) ... ok
+test_source_case_mismatch_is_rejected_on_windows_too (test_check_assets.AssetPreflightTests.test_source_case_mismatch_is_rejected_on_windows_too) ... ok
+test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog (test_check_assets.AssetPreflightTests.test_swapped_sleep_idle_aliases_cannot_be_blessed_by_catalog) ... ok
+test_wrong_frame_grid_is_rejected (test_check_assets.AssetPreflightTests.test_wrong_frame_grid_is_rejected) ... ok
+test_catalog_cannot_bless_wrong_idle (test_garden_guard.GardenProfileTests.test_catalog_cannot_bless_wrong_idle) ... ok
+test_generated_canvas_and_hash_drift (test_garden_guard.GardenProfileTests.test_generated_canvas_and_hash_drift) ... ok
+test_new_map_canvas_fault (test_garden_guard.GardenProfileTests.test_new_map_canvas_fault) ... ok
+test_runtime_wave_drift_rejected (test_garden_guard.GardenProfileTests.test_runtime_wave_drift_rejected) ... ok
+test_source_tampering (test_garden_guard.GardenProfileTests.test_source_tampering) ... ok
+test_stage_one_audit_still_checks_58_items (test_garden_guard.GardenProfileTests.test_stage_one_audit_still_checks_58_items) ... ok
+test_stage_two_has_separate_full_approval (test_garden_guard.GardenProfileTests.test_stage_two_has_separate_full_approval) ... ok
+test_unregistered_image (test_garden_guard.GardenProfileTests.test_unregistered_image) ... ERROR
+test_valid_profile (test_garden_guard.GardenProfileTests.test_valid_profile) ... ok
+test_wrong_scene_alias (test_garden_guard.GardenProfileTests.test_wrong_scene_alias) ... ok
+test_complete_profile (test_s3_assets.S3ProfileTests.test_complete_profile) ... ok
+test_new_image_tampering (test_s3_assets.S3ProfileTests.test_new_image_tampering) ... ok
+test_provenance_cannot_refresh_itself (test_s3_assets.S3ProfileTests.test_provenance_cannot_refresh_itself) ... ok
+test_s2_policy_is_still_frozen (test_s3_assets.S3ProfileTests.test_s2_policy_is_still_frozen) ... ok
+test_s2_runtime_is_still_frozen (test_s3_assets.S3ProfileTests.test_s2_runtime_is_still_frozen) ... ok
+test_undocumented_png (test_s3_assets.S3ProfileTests.test_undocumented_png) ... ok
+test_wrong_actor_binding (test_s3_assets.S3ProfileTests.test_wrong_actor_binding) ... ok
+test_wrong_effect_binding (test_s3_assets.S3ProfileTests.test_wrong_effect_binding) ... ok
+test_complete_188_images (test_s4_assets.S4ProfileTests.test_complete_188_images) ... ok
+test_derived_child_wrong_actor (test_s4_assets.S4ProfileTests.test_derived_child_wrong_actor) ... ok
+test_frozen_s3_loop (test_s4_assets.S4ProfileTests.test_frozen_s3_loop) ... ok
+test_s3_policy_frozen (test_s4_assets.S4ProfileTests.test_s3_policy_frozen) ... ok
+test_underground_wrong_actor_binding (test_s4_assets.S4ProfileTests.test_underground_wrong_actor_binding) ... ok
+test_unregistered_theme (test_s4_assets.S4ProfileTests.test_unregistered_theme) ... ok
+test_complete_frozen_baseline_plus_independent_shop (test_s5_assets.S5ProfileTests.test_complete_frozen_baseline_plus_independent_shop) ... ok
+test_disconnected_runtime_route (test_s5_assets.S5ProfileTests.test_disconnected_runtime_route) ... ok
+test_disguise_missing_skin_pose (test_s5_assets.S5ProfileTests.test_disguise_missing_skin_pose) ... ok
+test_final_png_tampering (test_s5_assets.S5ProfileTests.test_final_png_tampering) ... ok
+test_frozen_s4_code_drift (test_s5_assets.S5ProfileTests.test_frozen_s4_code_drift) ... ok
+test_hd_missing_clip (test_s5_assets.S5ProfileTests.test_hd_missing_clip) ... ok
+test_hd_png_tampering (test_s5_assets.S5ProfileTests.test_hd_png_tampering) ... ok
+test_hd_wrong_binding (test_s5_assets.S5ProfileTests.test_hd_wrong_binding) ... ok
+test_hd_wrong_frame_order (test_s5_assets.S5ProfileTests.test_hd_wrong_frame_order) ... ok
+test_second_collection_pose_is_bound_to_approval (test_s5_assets.S5ProfileTests.test_second_collection_pose_is_bound_to_approval) ... ok
+test_shop_missing_head_pose (test_s5_assets.S5ProfileTests.test_shop_missing_head_pose) ... ok
+test_shop_png_tampering (test_s5_assets.S5ProfileTests.test_shop_png_tampering) ... ok
+test_shop_price_drift (test_s5_assets.S5ProfileTests.test_shop_price_drift) ... ok
+test_shop_resource_drift (test_s5_assets.S5ProfileTests.test_shop_resource_drift) ... ok
+test_shop_wrong_skin_binding (test_s5_assets.S5ProfileTests.test_shop_wrong_skin_binding) ... ok
+test_wrong_card_rarity_binding (test_s5_assets.S5ProfileTests.test_wrong_card_rarity_binding) ... ok
+test_wrong_life_actor_binding (test_s5_assets.S5ProfileTests.test_wrong_life_actor_binding) ... ok
+test_wrong_objective (test_s5_assets.S5ProfileTests.test_wrong_objective) ... ok
+test_authored_stagger_cannot_be_replaced_with_simultaneous (test_s5_balance_data.BalanceDataTests.test_authored_stagger_cannot_be_replaced_with_simultaneous) ... ok
+test_enemy_resistance_drift_rejected (test_s5_balance_data.BalanceDataTests.test_enemy_resistance_drift_rejected) ... ok
+test_guardian_stat_drift_rejected (test_s5_balance_data.BalanceDataTests.test_guardian_stat_drift_rejected) ... ok
+test_reviewed_runtime_passes (test_s5_balance_data.BalanceDataTests.test_reviewed_runtime_passes) ... ok
+test_unknown_revision_rejected (test_s5_balance_data.BalanceDataTests.test_unknown_revision_rejected) ... ok
+test_unmapped_talent_rejected (test_s5_balance_data.BalanceDataTests.test_unmapped_talent_rejected) ... ok
+
+test_relative_report_is_absolute_in_engine_arguments (test_s5_runtime_runner.RuntimeReportPathTests.test_relative_report_is_absolute_in_engine_arguments) ... ok
+[1/1] model · example
+model · 通过 · 0.0s
+test_suite_resolves_report_before_constructing_child_commands (test_s5_runtime_runner.RuntimeReportPathTests.test_suite_resolves_report_before_constructing_child_commands) ... ok
+
+======================================================================
+ERROR: test_unregistered_image (test_garden_guard.GardenProfileTests.test_unregistered_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\game code\new game by art\tools\tests\test_garden_guard.py", line 21, in setUp
+    shutil.copytree(ROOT/'game',self.root/'game',ignore=shutil.ignore_patterns('.godot'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\python\Lib\shutil.py", line 593, in copytree
+    return _copytree(entries=entries, src=src, dst=dst, symlinks=symlinks,
+                     ignore=ignore, copy_function=copy_function,
+                     ignore_dangling_symlinks=ignore_dangling_symlinks,
+                     dirs_exist_ok=dirs_exist_ok)
+  File "H:\python\Lib\shutil.py", line 547, in _copytree
+    raise Error(errors)
+shutil.Error: [('E:\\game code\\new game by art\\game\\assets\\garden_guard_s5_shop_disguises\\claude_coco\\life\\pet_start_mask.png.import16878808.tmp', 'E:\\game code\\new game by art\\tmp\\checker-tests\\tmp5mud1kyd\\game\\assets\\garden_guard_s5_shop_disguises\\claude_coco\\life\\pet_start_mask.png.import16878808.tmp', '[WinError 2] 系统找不到指定的文件。'), ('E:\\game code\\new game by art\\game\\assets\\garden_guard_s5_shop_disguises\\claude_coco\\life\\pet_start_mask.png.import~RF17ebb7.TMP', 'E:\\game code\\new game by art\\tmp\\checker-tests\\tmp5mud1kyd\\game\\assets\\garden_guard_s5_shop_disguises\\claude_coco\\life\\pet_start_mask.png.import~RF17ebb7.TMP', '[WinError 2] 系统找不到指定的文件。'), ('E:\\game code\\new game by art\\game\\assets\\garden_guard_s5_shop_disguises\\deepseek_gamini\\life\\walk.png.import', 'E:\\game code\\new game by art\\tmp\\checker-tests\\tmp5mud1kyd\\game\\assets\\garden_guard_s5_shop_disguises\\deepseek_gamini\\life\\walk.png.import', '[WinError 2] 系统找不到指定的文件。')]
+
+----------------------------------------------------------------------
+Ran 69 tests in 1301.989s
+
+FAILED (errors=1)

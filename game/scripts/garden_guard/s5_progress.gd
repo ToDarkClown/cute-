@@ -14,9 +14,9 @@ const NODES := {
 	"reach": {"name":"高枝", "parent":"roots", "cost":12, "at":Vector2(346,647), "icon":"crop_edamame", "effect":"长颈、菇灵、大肥鱼和克劳德的攻击范围再 +12。"},
 	"strike": {"name":"强韧枝芽", "parent":"reach", "cost":20, "at":Vector2(371,544), "icon":"leaf_projectile", "effect":"长颈、菇灵、大肥鱼和克劳德的基础普通伤害 +15%。"},
 	"nurture": {"name":"厚土", "parent":"strike", "cost":30, "at":Vector2(328,442), "icon":"crop_daikon", "effect":"每次出征的初始粮食 +2。"},
-	"commands": {"name":"默契口令", "parent":"roots", "cost":12, "at":Vector2(570,650), "icon":"shield_icon", "effect":"战斗工具次数上限 +1，出征时补满。"},
-	"bomb": {"name":"豆弹配方", "parent":"commands", "cost":20, "at":Vector2(466,552), "tool":"bean_bomb", "icon":"s5_tool_bomb", "effect":"解锁主动技能豆弹，可在「选带工具」中装备。"},
-	"hedge": {"name":"叶篱配方", "parent":"commands", "cost":20, "at":Vector2(620,529), "tool":"grass_hedge", "icon":"s5_tool_hedge", "effect":"解锁主动技能草篱，可在「选带工具」中装备。"},
+	"commands": {"name":"默契口令", "parent":"roots", "cost":12, "at":Vector2(570,650), "icon":"shield_icon", "effect":"主动技能共享次数上限 +1，出征时补满。"},
+	"bomb": {"name":"豆弹配方", "parent":"commands", "cost":20, "at":Vector2(466,552), "tool":"bean_bomb", "icon":"s5_tool_bomb", "effect":"解锁爆豆荚，可在「主动技能」中装备。"},
+	"hedge": {"name":"叶篱配方", "parent":"commands", "cost":20, "at":Vector2(620,529), "tool":"grass_hedge", "icon":"s5_tool_hedge", "effect":"解锁临时草篱，可在「主动技能」中装备。"},
 	"signal": {"name":"长鸣哨", "parent":"hedge", "cost":30, "at":Vector2(584,437), "icon":"shield_icon", "effect":"哨声突击的直接伤害 +4。"},
 
 	"tide_reach": {"name":"探潮", "parent":"orbit", "cost":18, "at":Vector2(106,438), "icon":"leaf_projectile", "effect":"大肥鱼的作用范围 +12。"},

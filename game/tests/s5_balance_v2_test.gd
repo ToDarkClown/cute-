@@ -97,7 +97,7 @@ func run() -> void:
 	b.tools=["grass_hedge","radish_decoy"]
 	var e=unit(m,"roller",100,0,true);var point=m.enemy_position(e)
 	check(m.use_tool("grass_hedge",point),"first control")
-	check(e.control_until==b.tick+20,"elite half duration")
+	check(e.control_until==b.tick+40,"elite receives half of the four-second duration")
 	var charges=b.commands_left
 	check(not m.use_tool("radish_decoy",point) and b.commands_left==charges,"shared hard-control lock")
 	b.tick=40;check(m.combat.can_control(e),"control available after lock")
@@ -128,6 +128,13 @@ func run() -> void:
 	for key in ["balance_snapshot","balance_level"]:
 		var bad=m.state.duplicate(true);bad.battle[key]=[];check(not store.valid(bad),"reject malformed "+key)
 	var bad=m.state.duplicate(true);bad.battle.balance_snapshot.guardians[0].damage=999;check(not store.valid(bad),"reject mutated attribute snapshot")
+	bad=m.state.duplicate(true);bad.battle.route=[];check(not store.valid(bad),"malformed route rejects without script errors")
+	guard(m,"claude");sandbox(m);unit(m,"herb_snail",100)
+	bad=m.state.duplicate(true);bad.battle.guardians[0].skill_in=-1;check(not store.valid(bad),"reject negative skill clock")
+	bad=m.state.duplicate(true);bad.battle.enemies[0].heal_warning=21;check(not store.valid(bad),"reject overlong healing warning")
+	bad=m.state.duplicate(true);bad.battle.enemies[0].push_at=null;check(not store.valid(bad),"reject missing push clock")
+	var splitter=unit(m,"sprout_slime",200);splitter.hp=0;m.combat.departures();validate(m,"pending child validates")
+	bad=m.state.duplicate(true);bad.battle.pending[0].erase("lane");check(not store.valid(bad),"reject malformed pending split position")
 	var report={"complete":true,"assertions":assertions,"failures":failures,"method":"production Godot v2 mechanics, snapshot roundtrip and exact legacy replay; isolated user data"}
 	var file=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close()
 	print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

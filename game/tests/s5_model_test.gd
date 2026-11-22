@@ -39,13 +39,15 @@ func battle_transactions() -> void:
 	check(not m.place("longneck",1,g.id) and g.pad==0 and g.hp==m.stats("longneck").hp-1 and g.cooldown==17,"direct relocation leaves placement and state intact")
 	check(m.start_wave(),"battle starts");check(b.route==fixed_route,"battle retains both fixed roads")
 	m.combat.spawn({"enemy":"slime","lane":0,"distance":100});var e=b.enemies[-1];var charges=b.commands_left
-	check(not m.use_tool("radish_aid",Vector2.ZERO,-1) and b.commands_left==charges,"invalid aid no charge")
-	check(m.command("radish_aid",g.id) and b.commands_left==charges-1,"effective aid consumes once")
+	b.food=2
+	check(not m.use_tool("radish_aid",Vector2.ZERO,-1) and b.commands_left==charges and b.food==2,"invalid aid preserves grain and charges")
+	check(m.command("radish_aid",g.id) and b.commands_left==charges-1 and b.food==0,"effective aid consumes grain and a charge once")
 	check(not m.command("radish_aid",g.id),"full health aid invalid")
 	b.phase="prep";b.enemies=[];check(m.equip_tools(["bean_bomb","grass_hedge"])==false,"tools locked after first wave")
 	m=fresh("L09");b=m.state.battle;b.tools=["bean_bomb","grass_hedge"];m.farm(0);m.place("longneck",0);m.start_wave();m.combat.spawn({"enemy":"slime","lane":0,"distance":100});e=b.enemies[-1];var p=m.enemy_position(e)
+	b.food=4
 	check(not m.use_tool("bean_bomb",Vector2(-10,10)) and b.commands_left==2,"off board invalid")
-	check(m.use_tool("grass_hedge",p) and e.control_until==40,"hedge effective fixed logic frame")
+	check(m.use_tool("grass_hedge",p) and e.control_until==80,"hedge effective for four seconds")
 	var distance=e.distance;m.tick();check(e.distance==distance,"hedge prevents movement")
 	check(m.use_tool("bean_bomb",p) and not m.use_tool("bean_bomb",p),"bomb once shared charges")
 	m=fresh();b=m.state.battle;m.farm(0);m.place("deepseek",0);m.start_wave();b.spawn_cursor=m.wave_queue().size();m.combat.spawn({"enemy":"shell_slime","lane":0,"distance":m.path_length(0)-200});e=b.enemies[-1];e.crossed=true;e.cart_contact=true;e.push_at=b.tick;e.push_distance=48;distance=e.distance;m.tick();check(is_equal_approx(e.distance,distance-48) and e.crossed and e.cart_contact,"push skips movement and preserves marks")

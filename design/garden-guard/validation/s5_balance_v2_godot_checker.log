@@ -1,0 +1,17 @@
+PASS: valid 7-clip / 25-frame resources accepted by Godot
+PASS: rejected wrong slice height
+PASS: rejected wrong speed
+PASS: rejected wrong loop
+PASS: rejected wrong atlas source
+PASS: new S1 21-clip / 61-frame resources and runtime accepted
+PASS: frozen S1 model_test.gd 89 assertions
+PASS: frozen S1 app_test.gd 18 assertions
+PASS: rejected S1 wrong idle/sleep mapping
+PASS: rejected S1 wrong slice
+PASS: rejected S1 wrong FPS
+PASS: rejected S1 wrong loop
+PASS: full S2 29-clip / 75-frame resources and runtime accepted
+PASS: rejected S2 wrong aura source
+PASS: rejected S2 wrong cell
+PASS: rejected S2 wrong FPS
+PASS: rejected S2 wrong loop

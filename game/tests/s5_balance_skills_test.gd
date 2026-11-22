@@ -55,6 +55,7 @@ func run() -> void:
 	# Tide only pushes eligible same-lane, unblocked targets on the next step.
 	for form in ["","deepseek_fan","deepseek_pool"]:
 		m=fresh();g=guard(m,"deepseek");b=m.state.battle;b.form=form;sandbox(m);distance=nearest(m,g)
+		check(m.stats("deepseek").push==(0 if form=="deepseek_pool" else 32 if form=="deepseek_fan" else 48),"displayed push matches resolver "+form)
 		for i in range(6):unit(m,"shell_slime",distance+i*2)
 		m.tick();var pushed=b.enemies.filter(func(e):return e.push_at==1)
 		check(pushed.size()==(0 if form=="deepseek_pool" else 5 if form=="deepseek_fan" else 3),"tide target cap "+form)
@@ -97,10 +98,70 @@ func run() -> void:
 	unit(m,"slime",0,1);m.tick()
 	check(tank.hp==28 and g.triage_in==100,"triage adds3 to heal5")
 	validate(m,"skill clocks save")
+	# Bell needs a formation; only normal attack/heal intervals benefit.
+	m=fresh();g=guard(m,"bell",6);var ranged=guard(m,"longneck",4);sandbox(m);b=m.state.battle
+	m.combat.rebuild_values();m.combat.bells()
+	check(g.cooldown==0 and ranged.buff_until==0,"single ally does not consume tempo")
+	b.phase="prep";var splash=guard(m,"mushroom",11);var medic=guard(m,"healer",10);b.phase="battle"
+	m.combat.rebuild_values();m.combat.bells()
+	check(g.cooldown==60 and ranged.buff_until==60 and splash.buff_until==60 and medic.buff_until==60,"tempo affects three eligible partners for three seconds")
+	check(m.effective_interval(ranged)==14 and ranged.skill_in==0,"tempo changes ordinary interval only")
+	b.form="bell_resonance";g.cooldown=0
+	for other_guard in [ranged,splash,medic]:other_guard.buff_until=0
+	m.combat.rebuild_values();m.combat.bells()
+	check([ranged,splash,medic].filter(func(f):return f.buff_until==40 and is_equal_approx(f.buff_multiplier,.7)).size()==2,"resonance two targets for two seconds")
+	b.form="bell_calm";g.cooldown=0
+	for other_guard in [ranged,splash,medic]:other_guard.buff_until=0
+	m.combat.rebuild_values();m.combat.grant_shield(ranged,7,"seal");m.combat.bells()
+	check(g.cooldown==80 and ranged.shield==10 and splash.shield==4 and medic.shield==4,"calm grants4 shield with four-second interval and total10 cap")
+	check(ranged.buff_until==0 and splash.buff_until==0 and medic.buff_until==0,"calm replaces acceleration")
+	validate(m,"bell forms and shield pools save")
+	# Preparation benefits must survive the parent's wave initialization.
+	m=fresh();g=guard(m,"longneck");b=m.state.battle
+	b.tree=["harvest_shield"];m.state.profile.tree=m.Progress.NODES.keys();b.upgrades=["harvest_guard"]
+	check(m.mature(0),"initial harvest fixture is ripe");m.farm(0)
+	check(g.shield==2 and g.harvest_recovery==10,"harvest grants pending shield and recovery")
+	m.farm(0);check(g.harvest_recovery==10,"sowing does not stack harvest recovery")
+	var awarded=b.report.shield_granted;sandbox(m)
+	check(g.shield==2 and g.shield_pools.harvest.until==120 and b.report.shield_granted==awarded,"opening preserves harvest shield without duplicate award")
+	validate(m,"pending preparation effects save")
+	unit(m,"shell_slime",nearest(m,g));m.tick()
+	check(g.cooldown==8 and g.harvest_recovery==0,"first real shot consumes ten ticks of pending recovery")
+	m.combat.rebuild_values();check(m.combat.recovery_interval(g,18)==18,"recovery is consumed only once")
+	g.harvest_recovery=10
+	var recovered=Model.new();recovered.state=recovered.migrate(Model.normalize(JSON.parse_string(JSON.stringify(m.state))))
+	check(recovered.state.battle.guardians[0].harvest_recovery==10,"pending recovery survives save roundtrip")
+	b.tick=120;m.combat.expire_shield(g);check(g.shield==0,"harvest shield expires after six battle seconds")
+	# Brace resolves after resistance; a shielded hit cannot trigger counter.
+	m=fresh();g=guard(m,"bigmouth");g.hp=40;sandbox(m);b=m.state.battle;enemy=unit(m,"shell_slime",nearest(m,g))
+	m.combat.rebuild_values();m.combat.block_enemies();m.combat.guardians([],[])
+	check(g.skill_in==160 and g.brace_until==40,"injured blocking tank braces immediately")
+	m.combat.apply_attack(m.combat.action(enemy.id,g.id,10,enemy.actor,"enemy"),{})
+	check(g.hp==34,"brace30 percent follows15 percent resistance with integer rounding")
+	b.form="bigmouth_counter";g.brace_until=0;g.counter_until=0;m.combat.grant_shield(g,10,"seal")
+	m.combat.apply_attack(m.combat.action(enemy.id,g.id,4,enemy.actor,"enemy"),{})
+	check(b.followups.is_empty(),"fully absorbed hit cannot trigger counter")
+	m.combat.apply_attack(m.combat.action(enemy.id,g.id,20,enemy.actor,"enemy"),{})
+	m.combat.apply_attack(m.combat.action(enemy.id,g.id,4,enemy.actor,"enemy"),{})
+	check(b.followups.size()==1 and b.followups[0].at_tick==1,"counter confirms once and settles next step")
+	b.tick=1;shots=[];m.combat.process_followups(shots)
+	check(shots.size()==1 and shots[0].amount==5 and shots[0].kind=="counter","counter uses independent five-physical hit")
 	# Actual heal/shield commands use the v2 scale; armor is evaluated once.
 	m=fresh();g=guard(m,"longneck");sandbox(m);b=m.state.battle;enemy=unit(m,"shell_slime",100)
-	before=enemy.hp;check(m.use_tool("whistle_focus",Vector2.ZERO,enemy.id) and enemy.hp==before-6,"whistle30pp penetration")
-	g.hp-=20;before=g.hp;check(m.use_tool("radish_aid",Vector2.ZERO,g.id) and g.hp==before+14,"aid14 HP")
+	before=enemy.hp;b.food=1;var charges=b.commands_left
+	check(not m.use_tool("whistle_focus",Vector2.ZERO,enemy.id) and enemy.hp==before and b.food==1 and b.commands_left==charges,"unaffordable cast changes neither resources nor target")
+	b.food=4
+	check(m.use_tool("whistle_focus",Vector2.ZERO,enemy.id) and enemy.hp==before-24 and b.focus_until==b.tick+120,"whistle deals24 through60 physical resistance and focuses for six seconds")
+	check(b.food==2 and b.commands_left==charges-1,"successful whistle spends two grain and one charge")
+	g.hp=1;check(m.use_tool("radish_aid",Vector2.ZERO,g.id) and g.hp==33 and b.food==0,"aid heals32 HP and spends the remaining two grain")
+	m=fresh();guard(m,"longneck");sandbox(m);b=m.state.battle;b.food=4;b.tools=["bean_bomb","radish_decoy"]
+	for index in range(13):
+		var heavy=unit(m,"shell_slime",100+index)
+		heavy.hp=100
+	var center: Vector2=m.enemy_position(b.enemies[0])
+	check(m.use_tool("bean_bomb",center) and b.enemies.filter(func(e):return e.hp==86).size()==12,"bomb deals36 before resistance to the nearest twelve enemies")
+	check(m.use_tool("radish_decoy",center) and b.enemies.filter(func(e):return e.control_until==b.tick+60).size()==6,"decoy stops six unblocked enemies for three seconds")
+	check(b.food==0 and b.commands_left==0,"area skills each spend only two grain and one charge regardless of target count")
 	# First shot/cooldown state stays exact at every supported speed and FPS.
 	var expected={}
 	for fps in [15,30,60]:
