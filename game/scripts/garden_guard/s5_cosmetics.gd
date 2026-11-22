@@ -7,6 +7,7 @@ const GUARDIANS = ["bigmouth", "claude"]
 const EXPANSION_PATH = "res://data/s5_shop_expansion.json"
 const DISGUISES_PATH = "res://data/s5_shop_disguises.json"
 const SCENES_PATH = "res://data/s5_shop_scenes.json"
+const SCENE_MODELS_PATH = "res://data/s5_shop_scene_models.json"
 var items: Array = []
 var by_id: Dictionary = {}
 var targets: Array
@@ -21,7 +22,13 @@ static func disguises() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(DISGUISES_PATH))
 
 static func scenes() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(SCENES_PATH))
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SCENES_PATH))
+	var models: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SCENE_MODELS_PATH))
+	var items: Array = models.items
+	items.append_array(catalog.items)
+	catalog.items = items
+	catalog.visuals.merge(models.visuals)
+	return catalog
 
 func _init() -> void:
 	var catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shop_catalog.json"))

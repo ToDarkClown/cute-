@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "default_images": {
+    "scene_plot": "res://assets/garden_guard_s5_scene_models/field_default.svg"
+  },
+  "items": [
+    {
+      "id": "scene_plot_terraces",
+      "name": "溪谷梯田",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_plot_keyhole",
+      "name": "钥匙孔菜园",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_plot_canals",
+      "name": "十字水渠田",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_plot_hotbed",
+      "name": "半棚暖床",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_plot_stump",
+      "name": "树墩菜圃",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_plot_sundial",
+      "name": "向日轮作圃",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_plot"
+      ]
+    },
+    {
+      "id": "scene_seed_sack",
+      "name": "束口麻布种袋",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_seed_jar",
+      "name": "玻璃种子罐",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_seed_envelope",
+      "name": "种子邮封",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_seed_tin",
+      "name": "掀盖种子铁盒",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_seed_gourd",
+      "name": "葫芦种子瓶",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_seed_pouch",
+      "name": "叶片折叠种包",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 16,
+      "targets": [
+        "scene_seed"
+      ]
+    },
+    {
+      "id": "scene_home_toadstool",
+      "name": "蘑菇粮仓",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_home_silo",
+      "name": "麦穗圆筒仓",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_home_windmill",
+      "name": "风车粮仓",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_home_burrow",
+      "name": "山丘地窖",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_home_pagoda",
+      "name": "飞檐谷阁",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_home_pumpkin",
+      "name": "南瓜谷堡",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 40,
+      "targets": [
+        "scene_home"
+      ]
+    },
+    {
+      "id": "scene_cart_barrow",
+      "name": "独轮菜车",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_cart_covered",
+      "name": "布篷菜车",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_cart_tram",
+      "name": "田间小轨车",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_cart_handtruck",
+      "name": "立式推货车",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_cart_bicycle",
+      "name": "脚踏运菜三轮",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_cart_flatbed",
+      "name": "竹筐板车",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 32,
+      "targets": [
+        "scene_cart"
+      ]
+    },
+    {
+      "id": "scene_basket_crate",
+      "name": "木格粮箱",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    },
+    {
+      "id": "scene_basket_tub",
+      "name": "双耳存粮桶",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    },
+    {
+      "id": "scene_basket_crock",
+      "name": "陶瓮储粮筐",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    },
+    {
+      "id": "scene_basket_trug",
+      "name": "长柄扁篮",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    },
+    {
+      "id": "scene_basket_hamper",
+      "name": "掀盖藤粮箱",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    },
+    {
+      "id": "scene_basket_leafwrap",
+      "name": "荷叶兜粮篮",
+      "kind": "scene",
+      "slot": "skin",
+      "price": 24,
+      "targets": [
+        "scene_basket"
+      ]
+    }
+  ],
+  "visuals": {
+    "scene_plot_terraces": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_terraces.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_terraces.svg"
+      }
+    },
+    "scene_plot_keyhole": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_keyhole.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_keyhole.svg"
+      }
+    },
+    "scene_plot_canals": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_canals.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_canals.svg"
+      }
+    },
+    "scene_plot_hotbed": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_hotbed.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_hotbed.svg"
+      }
+    },
+    "scene_plot_stump": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_stump.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_stump.svg"
+      }
+    },
+    "scene_plot_sundial": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_plot_sundial.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_plot_sundial.svg"
+      }
+    },
+    "scene_seed_sack": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_sack_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_sack_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_sack_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_sack_edamame.svg"
+      }
+    },
+    "scene_seed_jar": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_jar_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_jar_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_jar_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_jar_edamame.svg"
+      }
+    },
+    "scene_seed_envelope": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_envelope_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_envelope_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_envelope_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_envelope_edamame.svg"
+      }
+    },
+    "scene_seed_tin": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_tin_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_tin_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_tin_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_tin_edamame.svg"
+      }
+    },
+    "scene_seed_gourd": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_gourd_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_gourd_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_gourd_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_gourd_edamame.svg"
+      }
+    },
+    "scene_seed_pouch": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_daikon.svg",
+      "variants": {
+        "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_daikon.svg",
+        "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_leafy.svg",
+        "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_edamame.svg"
+      }
+    },
+    "scene_home_toadstool": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_toadstool.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_toadstool.svg"
+      }
+    },
+    "scene_home_silo": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_silo.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_silo.svg"
+      }
+    },
+    "scene_home_windmill": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_windmill.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_windmill.svg"
+      }
+    },
+    "scene_home_burrow": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_burrow.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_burrow.svg"
+      }
+    },
+    "scene_home_pagoda": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_pagoda.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_pagoda.svg"
+      }
+    },
+    "scene_home_pumpkin": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_pumpkin.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_home_pumpkin.svg"
+      }
+    },
+    "scene_cart_barrow": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_barrow.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_barrow.svg"
+      }
+    },
+    "scene_cart_covered": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_covered.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_covered.svg"
+      }
+    },
+    "scene_cart_tram": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_tram.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_tram.svg"
+      }
+    },
+    "scene_cart_handtruck": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_handtruck.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_handtruck.svg"
+      }
+    },
+    "scene_cart_bicycle": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_bicycle.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_bicycle.svg"
+      }
+    },
+    "scene_cart_flatbed": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_cart_flatbed.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_cart_flatbed.svg"
+      }
+    },
+    "scene_basket_crate": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_crate.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_crate.svg"
+      }
+    },
+    "scene_basket_tub": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_tub.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_tub.svg"
+      }
+    },
+    "scene_basket_crock": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_crock.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_crock.svg"
+      }
+    },
+    "scene_basket_trug": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_trug.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_trug.svg"
+      }
+    },
+    "scene_basket_hamper": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_hamper.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_hamper.svg"
+      }
+    },
+    "scene_basket_leafwrap": {
+      "texture": "res://assets/garden_guard_s5_scene_models/scene_basket_leafwrap.svg",
+      "variants": {
+        "default": "res://assets/garden_guard_s5_scene_models/scene_basket_leafwrap.svg"
+      }
+    }
+  }
+}

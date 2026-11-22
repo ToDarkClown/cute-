@@ -4,6 +4,8 @@ const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
 const MAP_ORIGIN=Vector2(12,90)
+const SIDEBAR_WIDTH := 266
+const SIDEBAR_GAP := 8
 const GRANARY_SCALE := 1.5
 const ENTRY_FADE_TIME := .45
 const GUARD_ANIMATION_PACE={
@@ -44,13 +46,14 @@ var route_surface: Node2D
 var editor_return: Button
 var selected=""
 var guard_info: Label
-var recall_button: Button
 var selected_guard_id=-1
 var selected_pad=-1
 var dragging=false
 var route_key=""
 var controls: Control
 var plot_buttons=[]
+var farm_progress: Label
+var plot_styles: Dictionary
 var tool_buttons=[]
 var elapsed=0.0
 var entry_wave_key := ""
@@ -87,21 +90,24 @@ func rebuild() -> void:
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
 	hud=app.label(self,"",Vector2(18,14),23)
-	hud.size.x=528
+	hud.size.x=634
 	hud.clip_text=true
-	app.button(self,"成就",Rect2(552,12,76,44),app.s4_menu.achievements)
-	app.button(self,"关卡",Rect2(634,12,76,44),app.show_levels)
-	app.button(self,"天赋树",Rect2(716,12,90,44),app.s4_menu.talents)
-	app.button(self,"战报",Rect2(812,12,76,44),app.s4_menu.reports)
-	app.button(self,"小院",Rect2(894,12,82,44),func():app.switch_mode("garden"),"s5_mode_garden")
-	app.button(self,"桌宠",Rect2(982,12,82,44),func():app.switch_mode("pet"),"s5_mode_pet")
-	var arcade_button: Button=app.button(self,"小游戏",Rect2(1070,12,94,44),app.s4_menu.play_menu)
+	var shop_button: Button=app.button(self,"装扮商城",Rect2(664,12,120,44),app.open_shop,"supply_satchel")
+	shop_button.name="CosmeticShopButton"
+	shop_button.add_theme_constant_override("icon_max_width",18)
+	app.button(self,"天赋树",Rect2(790,12,90,44),app.s4_menu.talents)
+	app.button(self,"小院",Rect2(886,12,82,44),func():app.switch_mode("garden"),"s5_mode_garden")
+	app.button(self,"桌宠",Rect2(974,12,82,44),func():app.switch_mode("pet"),"s5_mode_pet")
+	var arcade_button: Button=app.button(self,"小游戏",Rect2(1062,12,94,44),app.s4_menu.play_menu,"s5_camp_ball")
 	arcade_button.name="ArcadeMenuButton"
-	var settings: Button=app.button(self,"",Rect2(1170,12,44,44),app.open_settings,"settings_button")
+	arcade_button.add_theme_constant_override("icon_max_width",16)
+	arcade_button.add_theme_constant_override("h_separation",2)
+	var settings: Button=app.button(self,"",Rect2(1162,12,44,44),app.open_settings,"settings_button")
 	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	settings.tooltip_text="设置"
-	var help: Button=app.button(self,"?",Rect2(1220,12,44,44),app.s4_menu.guide)
-	help.tooltip_text="帮助 · 小院与桌宠操作"
+	var help: Button=app.button(self,"?",Rect2(1212,12,44,44),app.s4_menu.guide)
+	help.name="MainHelpButton"
+	help.tooltip_text="帮助 · 操作说明与成就"
 	if not app.editor_test_backup.is_empty():
 		arcade_button.disabled=true
 		arcade_button.tooltip_text="结束关卡验证后可打开小游戏"
@@ -111,63 +117,14 @@ func rebuild() -> void:
 	board.add_child(actor_layer)
 	stage=board
 	controls=Control.new();controls.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(controls)
-	var m=app.model
-	for i in range(m.state.battle.plots.size()):
-		var idx=i;var b=app.button(controls,"",Rect2(18+132*i,56,126,33),func():plot_action(idx),"crop_daikon");b.add_theme_font_size_override("font_size",15);plot_buttons.append(b)
-		b.tooltip_text="左键快速播种/收获；右键更换本田种子。"
-		b.gui_input.connect(func(event):
-			if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT:app.choose_seed(idx,false);b.accept_event())
-	forecast=app.button(controls,"",Rect2(990,58,266,38),app.s4_menu.wave_details)
-	var shop_button = app.button(controls,"装扮商城",Rect2(846,58,132,33),app.open_shop)
-	shop_button.name = "CosmeticShopButton"
-	forecast.name="WaveForecast"
-	forecast.add_theme_font_size_override("font_size",15+(2 if m.state.settings.large_text else 0))
-	var resource_panel := PanelContainer.new()
-	resource_panel.position=Vector2(990,100)
-	resource_panel.size=Vector2(266,30)
-	resource_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	resource_panel.add_theme_stylebox_override("panel",app.ui_theme.get_stylebox("normal","Button"))
-	controls.add_child(resource_panel)
-	var resource_row := HBoxContainer.new()
-	resource_row.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	resource_panel.add_child(resource_row)
-	food_label=app.label(resource_row,"",Vector2.ZERO,15)
-	food_label.tooltip_text="收获战场作物得粮。"
-	coin_label=app.label(resource_row,"",Vector2.ZERO,15)
-	coin_label.tooltip_text="通关、小院收获、小游戏得金币。"
-	for resource_label in [food_label,coin_label]:
-		resource_label.clip_text=true
-		resource_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		resource_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-		resource_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		resource_label.mouse_filter=Control.MOUSE_FILTER_STOP
-	coin_label.custom_minimum_size.x=134
-	for i in range(m.data.guardians.size()):
-		var g=m.data.guardians[i];var current_definition=m.definition(g.id);var display_stats=m.stats(g.id) if not current_definition.is_empty() else g
-		var locked=not g.id in m.state.profile.unlocked;var unavailable=current_definition.is_empty()
-		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self;btn.position=Vector2(990+(i%2)*136,136+int(i/2)*85);btn.size=Vector2(130,78);btn.icon=app.art.portrait(g.id);btn.expand_icon=true;btn.add_theme_constant_override("icon_max_width",37);btn.add_theme_font_size_override("font_size",13);btn.text=g.name.split("·")[-1]+"\n%d粮" % g.cost;btn.disabled=locked or unavailable
-		if btn.disabled:btn.text=g.name.split("·")[-1]+"\n"+m.guard_unlock_hint(g.id)
-		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else guard_combat_description(g.id,display_stats)+"\n费用%d粮 · 范围%d像素" % [display_stats.cost,display_stats.radius]);btn.pressed.connect(func():
-			select_recruit(g.id));controls.add_child(btn);guard_buttons.append(btn)
-		# Fixed card contents prevent long locked descriptions from expanding
-		# Button's minimum size into the neighbouring column.
-		btn.text="";btn.icon=null
-		var portrait=app.picture(btn,"heart_icon",Rect2(5,20,31,39));portrait.texture=app.art.portrait(g.id);portrait.modulate.a=.45 if btn.disabled else 1.0
-		var title=app.label(btn,g.name.split("·")[-1],Vector2(39,13),12);title.size=Vector2(87,23)
-		var detail=app.label(btn,m.guard_unlock_hint(g.id) if locked else "新出征可用" if unavailable else "%d粮 · 范围%d" % [display_stats.cost,display_stats.radius],Vector2(39,45),11);detail.size=Vector2(87,21)
-		if btn.disabled:title.modulate=Color("887b6d");detail.modulate=Color("887b6d")
-	recall_button=app.button(controls,"移除守卫",Rect2(990,475,130,40),recall_selected,"retreat_icon")
-	app.button(controls,"草案",Rect2(1126,475,130,40),app.s4_menu.presets)
-	var base_button=app.button(controls,"基地说明 / 修补",Rect2(990,523,266,40),base_info,"shield_icon");base_button.tooltip_text="道路尽头的仓库是基地，敌人走到终点就扣生命；准备期可花2粮修补2点。"
-	app.button(controls,"设施",Rect2(990,571,130,40),app.s4_menu.facilities)
-	app.button(controls,"图鉴",Rect2(1126,571,130,40),app.show_codex)
+	build_sidebar()
 	start=app.button(controls,"开始守护",Rect2(1010,641,246,50),app.start_or_resume,"play_button")
 	speed_button=app.button(controls,"",Rect2(900,641,100,50),app.cycle_speed)
 	for i in range(2):
 		var slot=i;tool_buttons.append(app.button(controls,"",Rect2(12+188*i,641,178,50),func():
 			if app.model.is_s5():app.use_tool_slot(slot)
 			else:app.s4_menu.command_targets(["whistle_focus","radish_aid"][slot])))
-	app.button(controls,"选带工具",Rect2(388,641,150,50),app.s4_menu.tools)
+	app.button(controls,"主动技能",Rect2(388,641,150,50),app.s4_menu.tools)
 	hint=app.label(self,"",Vector2(550,644),14);hint.size=Vector2(335,48);hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	guard_info=app.label(self,"",Vector2(550,642),14);guard_info.size=Vector2(335,50);guard_info.hide()
 	editor_return=app.button(controls,"结束验证 · 返回地图编辑器",Rect2(550,641,335,50),func():app.open_editor(app.editor_current_id));editor_return.visible=not app.editor_test_backup.is_empty();hint.visible=not editor_return.visible
@@ -210,8 +167,17 @@ func update_recruit_preview() -> void:
 
 func guard_combat_description(actor: String, stats: Dictionary) -> String:
 	if app.model.state.battle.is_empty() or app.model.is_balance_v2():
-		var m=app.model;var definition=m.definition(actor);var form=m.state.battle.get("form","")
-		var effect=definition.skill.trigger
+		var m=app.model;var form=m.state.battle.get("form","")
+		var effect=""
+		match actor:
+			"bigmouth":effect="阻挡最多%d名地上敌人，溢出者继续前进。接战且生命低于60%%时减伤30%%、持续2秒，冷却8秒。" % stats.block
+			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于35%生命时额外回复3，急救冷却5秒。无伤员不耗冷却，不复活。"
+			"longneck":effect="优先点杀预计最早抵达出口的敌人；每第4次有效攻击额外4伤害，本次%d→%d，跨波保留计数。" % [stats.damage,stats.damage+4]
+			"fog":effect="范围内最多6名地上敌人常驻减速%d%%；至少3名时触发浓雾，使最多4名减速40%%、持续2秒，冷却8秒。减速取最强值。" % roundi(stats.slow*100)
+			"mushroom":effect="主目标%d物理伤害；爆心%d像素内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7)]
+			"bell":effect="每3秒给最多%d名其他伙伴普通攻击／治疗间隔缩短%d%%，持续%.1f秒；至少2名可受益伙伴才触发，不加速技能。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
+			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d像素，精英减半；优先救急出口前的目标。" % stats.push
+			"claude":effect="路面结界存在5秒，地上敌人进入64像素内触发：最多3名减速30%%、持续2秒；附近112像素内最近2名伙伴各得%d盾。护盾6秒到期、总上限10；结界触发或到期后冷却6秒。" % stats.seal_shield
 		var form_spec=m.lookup(m.rules.forms,form)
 		if form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
 		return ("治疗%d / 次" % stats.heal if actor=="healer" else "无直接攻击" if actor=="bell" else "%s伤害%d / 次" % ["物理" if stats.damage_type=="physical" else "术式",stats.damage])+"\n"+effect
@@ -254,8 +220,7 @@ func _input(event: InputEvent) -> void:
 	if visible and not app.small_mode() and not app.modal_open and selected_guard_id>=0 and selected!="seal":
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 			var point=board.get_global_transform_with_canvas().affine_inverse()*event.position
-			var recall_point=recall_button.get_global_transform_with_canvas().affine_inverse()*event.position
-			if not Rect2(Vector2.ZERO,board.size).has_point(point) and not Rect2(Vector2.ZERO,recall_button.size).has_point(recall_point):
+			if not Rect2(Vector2.ZERO,board.size).has_point(point):
 				cancel_drag()
 
 func nearest_pad(p: Vector2) -> int:
@@ -344,33 +309,170 @@ func board_input(event: InputEvent) -> void:
 			return
 		if selected_guard_id>=0:cancel_drag()
 	queue_redraw()
+func build_sidebar() -> void:
+	var sidebar := VBoxContainer.new()
+	sidebar.name = "BattleSidebar"
+	sidebar.position = Vector2(990, MAP_ORIGIN.y)
+	sidebar.custom_minimum_size.x = SIDEBAR_WIDTH
+	sidebar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sidebar.add_theme_constant_override("separation", SIDEBAR_GAP)
+	controls.add_child(sidebar)
+
+	var m = app.model
+	forecast = app.button(sidebar, "", Rect2(), app.s4_menu.wave_details)
+	forecast.name = "WaveForecast"
+	forecast.custom_minimum_size.y = 40
+	forecast.add_theme_font_size_override("font_size", 15 + (2 if m.state.settings.large_text else 0))
+	build_farm(sidebar, m.state.battle.plots.size())
+
+	var recruits := sidebar_grid(sidebar, "RecruitRoster")
+	for g in m.data.guardians:
+		var current_definition = m.definition(g.id)
+		var display_stats = m.stats(g.id) if not current_definition.is_empty() else g
+		var locked=not g.id in m.state.profile.unlocked;var unavailable=current_definition.is_empty()
+		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self;btn.custom_minimum_size.y=54;btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL;btn.disabled=locked or unavailable
+		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else guard_combat_description(g.id,display_stats)+"\n费用%d粮 · 范围%d像素" % [display_stats.cost,display_stats.radius]);btn.pressed.connect(func():
+			select_recruit(g.id));recruits.add_child(btn);guard_buttons.append(btn)
+		# Fixed card contents prevent long locked descriptions from expanding
+		# Button's minimum size into the neighbouring column.
+		var portrait=app.picture(btn,"heart_icon",Rect2(5,8,31,37));portrait.texture=app.art.portrait(g.id);portrait.modulate.a=.45 if btn.disabled else 1.0
+		var title=app.label(btn,g.name.split("·")[-1],Vector2(39,5),12);title.size=Vector2(87,23)
+		var detail=app.label(btn,m.guard_unlock_hint(g.id) if locked else "新出征可用" if unavailable else "%d粮 · 范围%d" % [display_stats.cost,display_stats.radius],Vector2(39,29),11);detail.size=Vector2(87,21)
+		if btn.disabled:title.modulate=Color("887b6d");detail.modulate=Color("887b6d")
+
+	var actions := sidebar_grid(sidebar, "BattleShortcuts")
+	for entry in [["关卡", app.show_levels], ["战报", app.s4_menu.reports],
+			["设施", app.s4_menu.facilities], ["图鉴", app.show_codex]]:
+		var button: Button = app.button(actions, entry[0], Rect2(), entry[1])
+		button.custom_minimum_size.y = 36
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+func sidebar_grid(parent: Container, node_name: String) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.name = node_name
+	grid.columns = 2
+	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	grid.add_theme_constant_override("h_separation", SIDEBAR_GAP)
+	grid.add_theme_constant_override("v_separation", SIDEBAR_GAP)
+	parent.add_child(grid)
+	return grid
+
+func build_farm(parent: Container, plot_count: int) -> void:
+	var farm := Panel.new()
+	farm.name = "MainFarm"
+	farm.custom_minimum_size.y = 156
+	farm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel_style: StyleBoxFlat = app.ui_theme.get_stylebox("normal", "Button").duplicate()
+	panel_style.bg_color = Color("faf0d8")
+	panel_style.border_color = Color("9c754e")
+	farm.add_theme_stylebox_override("panel", panel_style)
+	parent.add_child(farm)
+	app.label(farm, "主线菜地", Vector2(9, 5), 20)
+	farm_progress = app.label(farm, "", Vector2(10, 31), 11)
+	app.picture(farm, "supply_satchel", Rect2(135, 8, 19, 19))
+	food_label = app.label(farm, "", Vector2(157, 5), 15)
+	coin_label = app.label(farm, "", Vector2(133, 28), 11)
+	for label in [food_label, coin_label]:
+		label.size.x = 257 - label.position.x
+		label.clip_text = true
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.mouse_filter = Control.MOUSE_FILTER_STOP
+	food_label.tooltip_text = "收获主线作物得筹备粮。"
+	coin_label.tooltip_text = "通关、小院收获、小游戏得金币。"
+	plot_styles = {
+		"empty": farm_plot_styles(Color("f7eee0"), Color("bea084")),
+		"growing": farm_plot_styles(Color("eaf0d8"), Color("9ca87c")),
+		"ripe": farm_plot_styles(Color("f9e6ad"), Color("bc823b")),
+	}
+	var plot_width := floorf((248.0 - (plot_count - 1) * 6) / plot_count)
+	for index in range(plot_count):
+		var plot: Button = app.button(farm, "", Rect2(9 + index * (plot_width + 6), 50, plot_width, 101), plot_action.bind(index))
+		plot.name = "Plot%d" % (index + 1)
+		plot_buttons.append(plot)
+		plot.gui_input.connect(func(event):
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+				if app.model.state.battle.phase == "prep":
+					app.choose_seed(index)
+					plot.accept_event())
+		var title: Label = app.label(plot, "", Vector2(0, 2), 11)
+		title.name = "CropName"
+		title.size.x = plot_width
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var field: TextureRect = app.picture(plot, "planter", Rect2(4, 31, plot_width - 8, 34))
+		field.name = "ScenePlotSkin"
+		var crop: TextureRect = app.picture(plot, "sprout_icon", Rect2((plot_width - 38) / 2, 18, 38, 41))
+		crop.name = "CropArt"
+		var action: Label = app.label(plot, "", Vector2(0, 60), 13)
+		action.name = "PlotAction"
+		action.size.x = plot_width
+		action.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var change: Button = app.button(plot, "换种", Rect2((plot_width - 48) / 2, 77, 48, 21), app.choose_seed.bind(index))
+		change.name = "ChangeSeed"
+		change.flat = true
+		change.add_theme_font_size_override("font_size", 11 + (2 if app.model.state.settings.large_text else 0))
+		change.size = Vector2(48, 21)
+		change.tooltip_text = "为这块田换种并播种"
+
+func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
+	var styles := {}
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var style: StyleBoxFlat = app.ui_theme.get_stylebox(state, "Button").duplicate()
+		style.bg_color = fill.darkened(.08) if state in ["pressed", "hover_pressed"] else fill.lightened(.12) if state == "hover" else fill
+		style.border_color = border
+		styles[state] = style
+	return styles
+
+func refresh_farm(battle: Dictionary) -> void:
+	var model = app.model
+	var goal: Dictionary = battle.get("goal", {})
+	farm_progress.text = "已收获 %d / 2 株" % battle.get("harvest_count", 0) if goal.get("kind") == "harvest" else ""
+	var can_plant: bool = battle.phase == "prep"
+	var can_harvest: bool = can_plant or battle.phase == "goal"
+	var profile: Dictionary = model.state.profile
+	var field_texture: Texture2D = app.cosmetic_visuals.scene_image(profile, "scene_plot")
+	var seed_skin: String = app.cosmetic_visuals.scene_equipped(profile, "scene_seed")
+	for index in range(plot_buttons.size()):
+		var plot: Button = plot_buttons[index]
+		var crop_id: String = battle.plot_crops[index]
+		var empty: bool = battle.plots[index] < 0
+		var ripe: bool = model.mature(index)
+		var state := "empty" if empty else "ripe" if ripe else "growing"
+		var prior: String = plot.get_meta("crop_state", "")
+		var crop_art := plot.get_node("CropArt") as TextureRect
+		if state != prior:
+			for style in plot_styles[state]:
+				plot.add_theme_stylebox_override(style, plot_styles[state][style])
+			plot.set_meta("crop_state", state)
+			if prior == "growing" and ripe and not model.state.settings.reduced_motion:
+				crop_art.self_modulate = Color("ffeea0")
+				crop_art.create_tween().tween_property(crop_art, "self_modulate", Color.WHITE, .45)
+		plot.get_node("ScenePlotSkin").texture = field_texture
+		if empty:
+			crop_art.texture = app.art.texture("s4_talent_early_sprout") if seed_skin.is_empty() else app.cosmetic_visuals.scene_texture("scene_seed", seed_skin, crop_id)
+		else:
+			crop_art.texture = app.art.texture(CROP_ART[crop_id] if ripe else "sprout_icon")
+		var title: String = "空田" if empty else model.crop_name(crop_id)
+		if model.is_fertile_plot(index):
+			title += " · 沃土"
+		plot.get_node("CropName").text = title
+		var action: String
+		if ripe:
+			action = "收获 +%d粮" % model.plot_harvest_food(index) if can_harvest else "已成熟"
+		elif empty:
+			action = "播种" if can_plant else "等待布阵"
+		else:
+			action = "还 %d 波" % (model.crop(crop_id).main_waves - battle.plots[index])
+		plot.get_node("PlotAction").text = action
+		plot.get_node("ChangeSeed").visible = empty and can_plant
+		plot.disabled = not ((empty and can_plant) or (ripe and can_harvest))
+		plot.accessibility_name = title + "，" + action
+		plot.tooltip_text = "播种%s，也可右键换种" % model.crop_name(crop_id) if empty and can_plant else title + " · " + action
+
 func plot_action(index: int) -> void:
 	if selected_guard_id>=0:cancel_drag()
 	var m=app.model
 	if m.state.battle.plots[index]==-1:app.commit(m.farm(index,false,m.state.battle.plot_crops[index]),"sow")
 	else:app.commit(m.farm(index),"harvest" if m.state.battle.plots[index]>=m.crop(m.state.battle.plot_crops[index]).main_waves else "click")
-func recall_selected() -> void:
-	if selected_guard_id>=0 and app.model.recall(selected_guard_id):cancel_drag();app.commit("守卫已撤回 · 按页面所示返粮")
-	else:app.notify("准备期先点选一个场上伙伴，再撤回；战斗中不能撤回")
-func repair() -> void:
-	var m=app.model
-	if m.is_s5() and m.state.battle.goal.kind=="dual":app.s4_menu.repair_baskets()
-	elif m.repair():app.commit("仓库已修补")
-	else:app.notify("准备期可修补受损仓库 · 需要2粮")
-func base_info() -> void:
-	var m=app.model
-	var b=m.state.battle
-	var goal=b.get("goal",{}).get("kind","survive")
-	var dual=goal=="dual"
-	var title={"survive":"仓库","dual":"上下路粮筐","escort":"运菜车与仓库","harvest":"收获与守仓"}[goal]
-	var body=app.s4_menu.page("保卫目标",false,true,540)
-	var detail={"survive":"生命 %d/10 · 敌人抵达终点时扣生命。\n收获作物可获得筹备粮。" % b.hp,"dual":"上下路各守一个粮筐。任一归零，本场失败。","escort":"守住仓库并护送运菜车回仓。","harvest":"收获2株作物，并守住最后一波。"}[goal]
-	app.s4_menu.info_card(body,title,detail,app.art.texture("granary"))
-	app.s4_menu.text(body,"准备期每波可修补一次，花2粮恢复2点生命。",15)
-	app.s4_menu.choice(body,"选择粮筐修补" if dual else "花2粮修补仓库 +2生命",func():
-		if dual:app.s4_menu.repair_baskets()
-		elif m.repair():app.commit("仓库恢复2点生命");app.close_modal()
-		else:app.notify("准备期、基地受损且有2粮时可修补，每波一次"),"shield_icon",b.phase!="prep" or b.food<2 or b.repair_used or (not dual and b.hp>=10))
 func refresh() -> void:
 	if app==null or hud==null:return
 	var m=app.model;var b=m.state.battle
@@ -378,7 +480,7 @@ func refresh() -> void:
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		if selected!="seal":cancel_drag()
 	hud.text="%s　伙伴 %d/%d" % [m.level().name,b.guardians.size(),m.team_cap()]
-	food_label.text="粮 %d" % b.food
+	food_label.text="筹备粮 %d" % b.food
 	coin_label.text="金币 %d" % m.state.profile.coins
 	var wave_count: int=m.level().waves.size()
 	var enemy_count: int=m.wave_queue().size()
@@ -392,12 +494,7 @@ func refresh() -> void:
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
 	speed_button.text=str(app.speed)+"×"
 	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"重试 / 结算","goal":"收获成熟作物"}.get(b.phase,"继续")
-	for i in range(plot_buttons.size()):
-		var crop_id=b.plot_crops[i];var ripe=m.mature(i);plot_buttons[i].text="播种" if b.plots[i]<0 else "收获" if ripe else "生长 %d/%d" % [b.plots[i],m.crop(crop_id).main_waves];plot_buttons[i].icon=app.art.texture("crop_"+crop_id if ripe else "sprout_icon")
-		var seed_id: String = app.cosmetic_visuals.scene_equipped(m.state.profile, "scene_seed")
-		if b.plots[i] < 0 and not seed_id.is_empty():
-			plot_buttons[i].icon = app.cosmetic_visuals.scene_texture("scene_seed", seed_id, crop_id)
-		refresh_plot_skin(plot_buttons[i], m.state.profile)
+	refresh_farm(b)
 	for i in range(tool_buttons.size()):
 		var key="Q" if i==0 else "W"
 		var id=b.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
@@ -407,7 +504,9 @@ func refresh() -> void:
 		tool_buttons[i].expand_icon=true
 		tool_buttons[i].add_theme_constant_override("icon_max_width",28)
 		tool_buttons[i].disabled=b.phase!="battle" or b.get("commands_left",0)<=0
-		if m.is_s5():tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n按 "+key+" 立即施放，共用剩余次数。"
+		if m.is_s5():
+			tool_buttons[i].disabled=tool_buttons[i].disabled or b.food<m.ACTIVE_SKILL_FOOD_COST
+			tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,m.ACTIVE_SKILL_FOOD_COST]
 	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "右键守卫查看属性 / 移除\nQ/W 快速施放 · 空格暂停"
 	if selected=="seal":hint.text="左键点射程内道路，设置结界\n右键取消"
 	elif not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():hint.text="点草垫放置 "+m.definition(selected).name+"\n右键取消"
@@ -568,29 +667,6 @@ func sync_goal_health() -> void:
 		if not goal_health.has(index):goal_health[index]=GoalHealth.new()
 		goal_health[index].set_value(b.goal.hp[index] if dual else b.hp,6 if dual else 10,app.model.state.settings.reduced_motion)
 
-func refresh_plot_skin(button: Button, profile: Dictionary) -> void:
-	var id: String = app.cosmetic_visuals.scene_equipped(profile, "scene_plot")
-	if button.get_meta("scene_plot", "") == id: return
-	button.set_meta("scene_plot", id)
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		if id.is_empty():
-			button.remove_theme_stylebox_override(state)
-		else:
-			var style = StyleBoxTexture.new()
-			style.texture = app.cosmetic_visuals.scene_texture("scene_plot", id)
-			style.modulate_color = Color("f1dfba") if state == "pressed" or state == "hover_pressed" else Color.WHITE
-			for edge in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: style.set_content_margin(edge, 4)
-			button.add_theme_stylebox_override(state, style)
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		if id.is_empty(): button.remove_theme_color_override(state)
-		else: button.add_theme_color_override(state, Color("fff8df"))
-	if id.is_empty():
-		button.remove_theme_color_override("font_outline_color")
-		button.remove_theme_constant_override("outline_size")
-	else:
-		button.add_theme_color_override("font_outline_color", Color("644734"))
-		button.add_theme_constant_override("outline_size", 5)
-
 func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool) -> void:
 	var id: String = app.cosmetic_visuals.scene_equipped(profile, target)
 	var image: Texture2D = app.cosmetic_visuals.scene_texture(target, id, "damaged" if damaged else "default")
@@ -644,10 +720,6 @@ func _draw() -> void:
 				if facility.slot_id==slot:alias=("s3_root_" if facility.facility_id=="root_trap" else "s3_pod_")+("ready" if facility.state=="armed" else "used")
 			var texture=app.art.texture(alias);var p=origin+m.facility_position(slot)
 			if texture:draw_texture_rect(texture,Rect2(p-Vector2(22,22),Vector2(44,44)),false)
-	for ghost in b.get("ghosts",[]):
-		if ghost.pad>=0 and ghost.pad<m.map_data().pads.size():
-			var texture=app.art.portrait(ghost.actor);var p=origin+m.pad_position(ghost.pad)
-			if texture:draw_texture_rect(texture,Rect2(p-Vector2(25,47),Vector2(50,50)),false,Color(1,1,1,.4))
 	var preview_pad=selected_pad
 	if not selected.is_empty() and selected_guard_id<0 and board!=null:
 		var hover_pad=nearest_pad(board.get_local_mouse_position())
@@ -659,9 +731,6 @@ func _draw() -> void:
 		for q in road_samples:
 			if q.distance_to(p-origin)<=d.get("radius",90):draw_circle(q+origin,3,Color(.35,.57,.4,.7))
 	if m.is_s5():
-		if "fertile" in m.level().enabled_terrain:
-			var fertile=app.art.texture("s5_fertile")
-			if fertile:draw_texture_rect(fertile,Rect2(39+132*b.route.fertile_plot,origin.y-6,84,18),false)
 		if b.route.recipe_id in ["R04","R08","R12"]:
 			var bridge=app.art.texture("s5_bridge");var p=m.enemy_position({"lane":0,"distance":m.path_length(0)*.65})+origin
 			if bridge:draw_texture_rect(bridge,Rect2(p-Vector2(28,28),Vector2(56,56)),false)

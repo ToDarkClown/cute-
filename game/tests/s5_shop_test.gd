@@ -53,12 +53,21 @@ func run() -> void:
 		check(app.model.lookup(app.model.data.guardians,actor).name == expected, "recruit and companion use " + expected)
 		check(app.model.definition(actor).name == expected, "current battle definition uses " + expected)
 	check(app.cosmetic_visuals.ready(), "all production artwork installed")
-	app.open_shop()
-	await settle()
-	check(app.shop_open(), "main storefront opens")
+	var main_shop_button: Button = app.main_view.get_node("CosmeticShopButton")
+	var talents_button := button_with_text(app.main_view, "天赋树")
+	check(main_shop_button.position.y == talents_button.position.y
+		and main_shop_button.get_rect().end.x < talents_button.position.x,
+		"main shop and talents share the top navigation row")
+	await click(main_shop_button)
+	check(app.shop_open(), "main navigation opens the storefront")
 	fit(app.shop_view, "main")
 	await capture("main_storefront", root)
 	var shop = app.shop_view
+	var listed_guardians: Array = []
+	for index in range(shop.targets.item_count):
+		listed_guardians.append(shop.targets.get_item_metadata(index))
+	check(listed_guardians == app.main_view.guard_buttons.map(func(button): return button.actor_id),
+		"shop guardian dropdown follows the main field roster order")
 	check(not shop.buy_button.visible and shop.apply_button.disabled, "empty selection hides purchase and disables apply")
 	check(shop.preview_panel.is_ancestor_of(shop.slots) and shop.preview_panel.is_ancestor_of(shop.apply_button)
 		and shop.preview_panel.is_ancestor_of(shop.clip_picker), "fitting tools sit with the main character preview")
@@ -92,12 +101,13 @@ func run() -> void:
 	await click(shop.apply_button)
 	check(app.model.cosmetic_shop.outfit(app.model.state.profile, "bigmouth").head == "straw_hat", "apply saves formal outfit")
 	check(app.store.load_state().profile.cosmetics.equipped.bigmouth.head == "straw_hat", "formal outfit survives disk read")
-	shop.query = "小睡"
-	shop.refresh()
+	shop.category_picker.select(1)
+	shop.category_picker.item_selected.emit(1)
 	await settle()
-	check(shop.grid.get_child_count()==1 and product("night_cap")!=null,"search filters the shelf")
-	check(shop.draft().head=="straw_hat","search preserves try-on combination")
-	shop.query = ""
+	check(product("straw_hat") != null and shop.grid.get_child_count() > 0
+		and shop.grid.get_children().all(func(tile): return app.model.cosmetic_shop.by_id[str(tile.name).trim_prefix("Product_")].kind == "hat"),
+		"category filters the shelf")
+	check(shop.draft().head=="straw_hat","filtering preserves try-on combination")
 	shop.change_scope("owned")
 	await settle()
 	check(shop.grid.get_child_count()==1 and product("straw_hat")!=null,"wardrobe shows only purchased applicable products")
@@ -105,6 +115,7 @@ func run() -> void:
 	shop.target = "claude"
 	shop.change_scope("guardian")
 	await settle()
+	check(shop.targets.get_selected_metadata() == "claude", "guardian selection is preserved after rebuilding the ordered dropdown")
 	check(shop.target_name("claude") == "克劳德", "shop uses the guardian display name")
 	check(shop.target_name("deepseek") == "大肥鱼", "shop uses the expanded guardian display name")
 	await click(product("claude_garden"))
@@ -221,8 +232,9 @@ func run() -> void:
 	app.switch_mode("main")
 	app.model.state.settings.large_text = true
 	app.refresh_text_size()
-	app.open_shop()
 	await settle()
+	await click(app.main_view.get_node("CosmeticShopButton"))
+	check(app.shop_open(), "main navigation opens the storefront with large text")
 	fit(app.shop_view, "large text")
 	await capture("main_large_text", root)
 	var escape=InputEventKey.new()
@@ -259,8 +271,10 @@ func run() -> void:
 	check(retry_buttons.size()==1,"storage recovery offers a concrete retry")
 	if not retry_buttons.is_empty(): await click(retry_buttons[0])
 	check(not app.save_failure and "night_cap" in app.store.load_state().profile.cosmetics.owned and app.model.state.profile.coins==coins_before_failure-18,"retry saves pending purchase without charging again")
-	await verify_disguise_equipment()
 	await verify_scene_equipment()
+	app.switch_mode("main")
+	await settle()
+	await verify_disguise_equipment()
 	var file = FileAccess.open(report, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures}, "  "))
 	print("Shop UI: ", assertions, " assertions; ", failures)
@@ -317,13 +331,26 @@ func select_scene(id: String) -> void:
 func verify_scene_equipment() -> void:
 	app.switch_mode("main")
 	await settle()
+	var plot: Button = app.main_view.plot_buttons[0]
+	var default_field: Texture2D = app.cosmetic_visuals.scene_texture("scene_plot", "")
+	check(default_field.resource_path.ends_with("/field_default.svg"), "fresh outfits resolve to the new open field")
+	check(app.art.texture("planter") == default_field, "the shared planter alias resolves to the same default field")
+	check(plot.get_node("ScenePlotSkin").texture == default_field, "default artwork appears on battle plots")
+	await capture("field_default_battle",root)
+	app.switch_mode("garden")
+	await settle()
+	check(app.desktop_view.planter_picture.texture == default_field, "default artwork appears in the garden")
+	await capture("field_default_garden",app.companion_window)
+	app.switch_mode("main")
+	await settle()
+	plot = app.main_view.plot_buttons[0]
 	app.open_shop()
 	await settle()
 	var shop = app.shop_view
 	await click(shop.scope_buttons.scene)
 	check(shop.target=="scene_plot" and shop.targets.item_count==5, "scene tab filters to five scene types")
 	var battle_before: Dictionary = app.model.state.battle.duplicate(true)
-	for row in [["scene_plot","moss"],["scene_seed","river"],["scene_home","berry"],["scene_cart","river"],["scene_basket","moss"]]:
+	for row in [["scene_plot","terraces"],["scene_seed","jar"],["scene_home","toadstool"],["scene_cart","barrow"],["scene_basket","hamper"]]:
 		var id: String = row[0]+"_"+row[1]
 		await select_scene(row[0])
 		await click(product(id))
@@ -331,9 +358,6 @@ func verify_scene_equipment() -> void:
 		check(shop.scene_preview.texture == app.cosmetic_visuals.item_texture(id), "selected scene art appears in preview")
 		check(app.model.cosmetic_shop.outfit(app.model.state.profile,row[0]).is_empty() and shop.apply_button.disabled,
 			"unbought scene preview leaves the official appearance unchanged")
-		if row[0]=="scene_plot":
-			print("scene purchase fixture ",shop.buy_button.disabled," / ",shop.buy_button.visible," / ",shop.buy_button.get_global_rect()," / ",shop.selected," / ",shop.detail.text)
-			await capture("scene_skins_plot_selected",root)
 		await click(shop.buy_button)
 		check(id in app.model.state.profile.cosmetics.owned, "scene purchase succeeds from the storefront: "+id)
 		await click(shop.apply_button)
@@ -341,35 +365,53 @@ func verify_scene_equipment() -> void:
 		check(stored.get(row[0], {}).get("skin", "") == id, "scene appearance persists after disk reload: "+id+" · "+shop.notice.text)
 	check(app.model.state.battle == battle_before, "equipping static visuals does not change battle state")
 	await select_scene("scene_home")
-	await capture("scene_skins_shop",root)
+	await capture("scene_models_shop",root)
 	shop.clip_picker.select(1)
 	shop.clip_picker.item_selected.emit(1)
 	check(shop.scene_preview.modulate != Color.WHITE, "warehouse damaged preview is distinct")
 	app.close_modal()
 	await settle()
-	var plot: Button = app.main_view.plot_buttons[0]
-	check(plot.get_theme_stylebox("normal") is StyleBoxTexture, "main field renders equipped terrain design")
+	check(plot.get_node("ScenePlotSkin").texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"), "main field renders equipped terrain design")
 	var crop_id: String = app.model.state.battle.plot_crops[0]
 	app.model.state.battle.plots[0] = -1
 	app.main_view.refresh()
-	check(plot.icon == app.cosmetic_visuals.scene_texture("scene_seed","scene_seed_river",crop_id),"empty battle field shows its selected seed packet")
+	check(plot.get_node("CropArt").texture == app.cosmetic_visuals.scene_texture("scene_seed","scene_seed_jar",crop_id),"empty battle field shows its selected seed packet")
 	app.choose_seed(0)
 	await settle()
 	check(app.modal_open, "normal seed-picker opens with the equipped packets")
-	await capture("scene_skins_seed_picker",root)
+	await capture("scene_models_seed_picker",root)
 	app.close_modal()
-	await capture("scene_skins_battle",root)
+	await capture("scene_models_battle",root)
+	var goal: Dictionary = app.model.state.battle.goal.duplicate(true)
+	app.model.state.battle.goal.kind = "escort"
+	app.model.state.battle.goal.cart = {"spawned":true,"hp":0,"distance":45.0,"arrived":false}
+	app.main_view.refresh()
+	await settle()
+	await capture("scene_models_cart_damaged",root)
+	app.model.state.battle.goal.kind = "dual"
+	app.model.state.battle.goal.hp = [6,2]
+	app.main_view.refresh()
+	await settle()
+	await capture("scene_models_baskets",root)
+	app.model.state.battle.goal = goal
 	app.switch_mode("garden")
 	await settle()
-	check(app.desktop_view.planter_picture.texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_moss"),"garden renders the saved field design")
+	check(app.desktop_view.planter_picture.texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"),"garden renders the saved field design")
 	app.open_shop()
 	await settle()
 	shop = app.shop_view
 	await click(shop.scope_buttons.scene)
 	await select_scene("scene_seed")
 	await click(product("scene_seed_honey"))
-	check(shop.scene_preview.visible and app.desktop_view.sprite.visible, "small shop previews static art beside the real companion")
-	check(app.model.state.profile.cosmetics.equipped.scene_seed.skin == "scene_seed_river","small shop also keeps trial state separate")
+	check(shop.scene_preview == null and not shop.clip_picker.visible and app.desktop_view.sprite.visible,
+		"small scene shop reserves space for products and leaves the real companion visible")
+	var filter_row: HBoxContainer = shop.targets.get_parent()
+	var sort := filter_row.get_child(-1) as OptionButton
+	check(sort != null and sort.is_visible_in_tree() and sort.get_item_text(0) == "推荐",
+		"sort shares the scene selector row")
+	check(shop.find_children("*", "LineEdit", true, false).all(func(input): return input.placeholder_text != "搜装扮"),
+		"shop has no product search box")
+	check(app.model.cosmetic_shop.outfit(app.model.state.profile,"scene_seed").get("skin") == "scene_seed_jar","small shop also keeps trial state separate")
 	fit(shop,"small scene store")
-	await capture("scene_skins_small_shop",app.companion_menu)
+	await capture("scene_models_small_shop",app.companion_menu)
 	app.close_modal()
