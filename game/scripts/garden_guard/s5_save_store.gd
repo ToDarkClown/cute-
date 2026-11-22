@@ -54,7 +54,7 @@ func valid_serial(value: Variant) -> bool:
 	if s.get("schema_version")!=5 or s.get("content_version")!="GG1.3.0-s5":return reject("存档版本不支持")
 	for key in ["profile","camp","battle","settings"]:
 		if not s.get(key) is Dictionary:return reject("缺少"+key)
-	if not s.get("mode") in ["main","desktop","garden","pet"]:return reject("未知窗口模式")
+	if not s.get("mode") in ["main","desktop","garden","pet","typing"]:return reject("未知窗口模式")
 	if validation_model==null:validation_model=Model5.new();validation_defaults=validation_model.fresh()
 	var model=validation_model;model.state=s;var defaults=validation_defaults
 	var p=s.profile;var c=s.camp
@@ -68,6 +68,7 @@ func valid_serial(value: Variant) -> bool:
 	var cosmetic_problem = model.cosmetic_shop.validate(p)
 	if not cosmetic_problem.is_empty():return reject(cosmetic_problem)
 	Cosmetics.install(p)
+	Model5.Companion.install_affection(c)
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
@@ -101,6 +102,19 @@ func valid_serial(value: Variant) -> bool:
 		total+=c.meals[r.id]
 		for actor in model.s5.companions:taste_ids.append(actor+"|"+r.id)
 	if total>6 or not unique(c.tastes,taste_ids):return reject("料理容量或口味无效")
+	var affection = c.companion_affection
+	var pilots: Array = Model5.Companion.PLAY_PILOT_ACTORS
+	if not affection is Dictionary or not affection.get("experiences") is Dictionary:
+		return reject("伙伴好感度记录无效")
+	if not unique(affection.get("photos"), pilots) or not unique(affection.get("toys"), Model5.Companion.TOYS.keys()):
+		return reject("合照或玩具记录无效")
+	var experiences: Array = ["pet", "snack", "leaf", "play_pea", "play_ball"] + Arcade.KINDS
+	for actor in affection.experiences:
+		if actor not in pilots or actor not in p.unlocked or not unique(affection.experiences[actor], experiences):
+			return reject("伙伴互动经历无效")
+	for actor in affection.photos:
+		if actor not in p.unlocked or model.camp_goals.affection(actor) < Model5.Companion.AFFECTION_MAX:
+			return reject("合照解锁条件不满足")
 	if not unique(c.claimed,ids(model.rules.wishes)) or not unique(c.collections,model.rules.wishes.map(func(w):return w.reward_alias)):return reject("收藏ID无效")
 	if not c.active_wish in [""]+ids(model.rules.wishes):return reject("心愿ID无效")
 	for id in c.wishes:

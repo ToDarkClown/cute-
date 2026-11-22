@@ -1,10 +1,27 @@
 extends "res://scripts/garden_guard/s4_frozen/camp_goals.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const PLAY_PILOT_ACTORS = ["bigmouth", "healer", "bell"]
+const AFFECTION_GREETING = 2
+const AFFECTION_MAX = 5
+const TOYS = {
+	"bell_ball": {"name": "小铃球", "price": 30, "description": "拖开再松手，铃球滚回来，伙伴会追着它看。"},
+	"pinwheel": {"name": "纸风车", "price": 45, "description": "拖得越快转得越快，松手后风车慢慢停下。"},
+}
+const ENCOUNTER_PARTNERS = {"bigmouth": "healer", "healer": "bigmouth", "bell": "healer"}
 var animation_revision := 0
+var reaction_food := ""
+var affection_pose := ""
+var pending_affection := ""
+var pending_affection_actor := ""
+
+static func install_affection(camp: Dictionary) -> void:
+	if not camp.has("companion_affection"):
+		camp.companion_affection = {"experiences": {}, "photos": [], "toys": []}
 
 static func install_s5(s: Dictionary, new_profile: bool = false) -> void:
 	var c=s.camp
+	install_affection(c)
 	c.selected_companion_id=c.get("guardian","bigmouth");c.friendship.deepseek=0;c.friendship.claude=0
 	c.meals={"leaf_roll":0,"root_bun":0,"bean_cookie":0,"garden_plate":0};c.tastes=[];c.activity={};c.activity_counter=0;c.activity_done=[];c.activity_records=[]
 	c.cooking={"recipe":"","steps":0,"id":0};c.cooking_counter=0;c.cooked=[];c.life_clip="idle";c.life_elapsed=0.0;c.life_follow="";c.intro_seen=false;c.intro_seeded=false
@@ -14,6 +31,8 @@ static func install_s5(s: Dictionary, new_profile: bool = false) -> void:
 		c.crop=true;c.crop_id="daikon";c.remaining=0.0;c.watered=false;c.cycle+=1;c.intro_seeded=true;c.active_wish="wish_bigmouth_1"
 func select_actor(id: String) -> bool:
 	if not id in m.state.profile.unlocked or not m.state.camp.activity.is_empty():return false
+	if id != m.state.camp.selected_companion_id:
+		pending_affection = ""
 	var c=m.state.camp;c.selected_companion_id=id;c.guardian=id;c.sleep=false;animate("idle");return true
 func select_wish(id: String) -> bool:
 	var w=m.lookup(m.rules.wishes,id)
@@ -33,7 +52,91 @@ func status() -> String:
 	if not progress(w.id).action:parts.append({"pet":"摸摸","feed":"免费点心","water":"浇水","visitor":"招呼访客","meal":"喂料理","play_pea":"接种子","play_ball":"弹球消砖"}.get(w.action,w.action))
 	return w.title+" · "+" / ".join(parts)
 func animate(clip: String, follow: String = "") -> void:
-	var c=m.state.camp;c.life_clip=clip;c.life_elapsed=0.0;c.life_follow=follow;animation_revision+=1
+	var c=m.state.camp
+	if clip != "celebrate" or c.life_clip != "eat":
+		reaction_food = ""
+	affection_pose = ""
+	c.life_clip=clip;c.life_elapsed=0.0;c.life_follow=follow;animation_revision+=1
+
+func knows_favorite(actor: String) -> bool:
+	return ("%s|%s" % [actor, m.s5.favorite_meals[actor]]) in m.state.camp.tastes
+
+func affection(actor: String) -> int:
+	if actor not in PLAY_PILOT_ACTORS:
+		return 0
+	var camp: Dictionary = m.state.camp
+	var total: int = camp.companion_affection.experiences.get(actor, []).size()
+	for food in m.s5.recipes:
+		if actor + "|" + food.id in camp.tastes:
+			total += 1
+	return mini(AFFECTION_MAX, total)
+
+func record_experience(actor: String, experience: String) -> void:
+	if actor not in PLAY_PILOT_ACTORS:
+		return
+	var before := affection(actor)
+	var records: Dictionary = m.state.camp.companion_affection.experiences
+	var seen: Array = records.get(actor, [])
+	if experience not in seen and before < AFFECTION_MAX:
+		seen.append(experience)
+		records[actor] = seen
+		affection_milestone(actor, before)
+
+func affection_milestone(actor: String, before: int) -> void:
+	var after := affection(actor)
+	if before < AFFECTION_MAX and after >= AFFECTION_MAX:
+		pending_affection = "close"
+	elif before < AFFECTION_GREETING and after >= AFFECTION_GREETING:
+		pending_affection = "greet"
+	else:
+		return
+	pending_affection_actor = actor
+
+func show_affection(kind: String) -> bool:
+	var c: Dictionary = m.state.camp
+	var actor: String = c.selected_companion_id
+	if actor not in PLAY_PILOT_ACTORS or not c.activity.is_empty() or c.life_clip == "held":
+		return false
+	if affection(actor) < (AFFECTION_GREETING if kind == "greet" else AFFECTION_MAX):
+		return false
+	if pending_affection == kind and pending_affection_actor == actor:
+		pending_affection = ""
+	c.sleep = false
+	var clips := {"bigmouth": "celebrate", "healer": "pet_end", "bell": "play"}
+	animate("wake" if kind == "greet" else clips[actor], "idle")
+	affection_pose = kind
+	return true
+
+func take_photo(actor: String) -> bool:
+	var c: Dictionary = m.state.camp
+	if actor not in PLAY_PILOT_ACTORS or actor != c.selected_companion_id or not c.activity.is_empty() or affection(actor) < AFFECTION_MAX:
+		return false
+	if actor not in c.companion_affection.photos:
+		c.companion_affection.photos.append(actor)
+	return true
+
+func buy_toy(id: String) -> String:
+	if not TOYS.has(id):
+		return "找不到这件玩具"
+	var collection: Array = m.state.camp.companion_affection.toys
+	if id in collection:
+		return "已经拥有这件玩具"
+	var cost: int = TOYS[id].price
+	if m.state.profile.coins < cost:
+		return "还差 %d 金币" % (cost - m.state.profile.coins)
+	m.state.profile.coins -= cost
+	collection.append(id)
+	return ""
+
+func play_together(with_leaf: bool = false) -> bool:
+	var c: Dictionary = m.state.camp
+	if c.selected_companion_id not in PLAY_PILOT_ACTORS or not c.activity.is_empty() or c.life_clip == "held":
+		return false
+	c.sleep = false
+	if with_leaf:
+		record_experience(c.selected_companion_id, "leaf")
+	animate("play", "idle")
+	return true
 func busy() -> bool:
 	var c=m.state.camp
 	return not c.activity.is_empty() or c.life_clip in ["held","eat","pet_start","pet_loop","pet_end","land","celebrate","wake","sleep_start"]
@@ -43,8 +146,11 @@ func care(kind: String) -> bool:
 		if not c.activity.is_empty() or c.life_clip=="held":return false
 		c.sleep=not c.sleep;animate("sleep_start" if c.sleep else "wake","sleep_loop" if c.sleep else "idle");return true
 	if not kind in ["pet","feed"] or not c.activity.is_empty() or c.life_clip=="held":return false
+	if kind == "pet" and c.selected_companion_id in PLAY_PILOT_ACTORS and c.life_clip in ["pet_start", "pet_loop", "pet_end"]:
+		return false
 	c.sleep=false
 	c.care_in=20.0;action(kind)
+	record_experience(c.selected_companion_id, "pet" if kind == "pet" else "snack")
 	c.pet_release=false;c.pet_held=false;animate("pet_start" if kind=="pet" else "eat","pet_loop" if kind=="pet" else "idle");return true
 func end_pet() -> void:
 	var c=m.state.camp
@@ -98,10 +204,15 @@ func feed_meal(id: String) -> bool:
 	var c=m.state.camp
 	if not c.meals.has(id) or c.meals[id]<=0 or not c.activity.is_empty() or c.life_clip=="held":return false
 	c.sleep=false
+	var before := affection(c.selected_companion_id)
 	c.meals[id]-=1;var key=c.selected_companion_id+"|"+id;var first=not key in c.tastes
 	if first:c.tastes.append(key)
+	if first and c.selected_companion_id in PLAY_PILOT_ACTORS:
+		affection_milestone(c.selected_companion_id, before)
 	var favorite=m.s5.favorite_meals[c.selected_companion_id]==id
-	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle");return true
+	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle")
+	reaction_food = id
+	return true
 func start_activity(kind: String, easy: bool = false) -> bool:
 	var c=m.state.camp
 	if (kind not in Arcade.NAMES and kind not in Arcade.Slots.NAMES) or not c.activity.is_empty():return false
@@ -145,6 +256,7 @@ func finish_activity() -> void:
 	if a.is_empty() or Arcade.Slots.is_slot(a) or a.id in c.activity_done:return
 	c.activity_done.append(a.id);c.activity_done=c.activity_done.slice(-128)
 	if a.actor==c.selected_companion_id:action(a.kind)
+	record_experience(a.actor, a.kind)
 	var rewards=c.get("play_rewards",[]);var awarded=0;var full=false
 	for threshold in Arcade.GOALS[a.kind]:
 		var key=a.kind+"_"+str(threshold)
@@ -220,5 +332,7 @@ func tick(dt: float, visible: bool = true) -> void:
 			var spec=matches[0] if not matches.is_empty() else {}
 			if not spec.is_empty() and c.life_elapsed>=float(spec.frames)/spec.fps/.7:animate(c.life_follow,"idle" if c.life_follow=="celebrate" else "")
 		if c.life_clip=="pet_loop" and not c.get("pet_held",false) and c.life_elapsed>=(.8 if c.get("pet_release",false) else 1.1):animate("pet_end","idle")
+		if visible and c.get("activity_result", {}).is_empty() and c.life_clip == "idle" and not c.sleep and pending_affection_actor == c.selected_companion_id and not pending_affection.is_empty():
+			show_affection(pending_affection)
 	# The arcade clock also runs while the companion window is hidden.
 	activity_tick(dt)
