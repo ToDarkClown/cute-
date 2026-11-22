@@ -29,6 +29,237 @@ func click(win: Window,p: Vector2) -> void:
 	var motion=InputEventMouseMotion.new();motion.position=p;win.push_input(motion,true)
 	var down=InputEventMouseButton.new();down.button_index=MOUSE_BUTTON_LEFT;down.pressed=true;down.position=p;win.push_input(down,true)
 	var up=InputEventMouseButton.new();up.button_index=MOUSE_BUTTON_LEFT;up.position=p;win.push_input(up,true);await frames()
+func leaf_drag(win: Window, from: Vector2, to: Vector2) -> void:
+	var button := InputEventMouseButton.new()
+	button.position = from
+	button.button_index = MOUSE_BUTTON_LEFT
+	button.pressed = true
+	win.push_input(button, true)
+	var motion := InputEventMouseMotion.new()
+	motion.position = to
+	motion.relative = to - from
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	win.push_input(motion, true)
+	button = button.duplicate()
+	button.position = to
+	button.pressed = false
+	win.push_input(button, true)
+	await frames()
+
+func companion_pilot() -> void:
+	var m = app.model
+	var c: Dictionary = m.state.camp
+	var view = app.desktop_view
+	var goals = m.camp_goals
+	for actor in goals.PLAY_PILOT_ACTORS:
+		if actor not in m.state.profile.unlocked:
+			m.state.profile.unlocked.append(actor)
+		check(goals.select_actor(actor), "pilot actor can be selected " + actor)
+		await frames()
+		view.interact("pet")
+		var revision: int = goals.animation_revision
+		view.interact("pet")
+		check(c.life_clip == "pet_start" and goals.animation_revision == revision, "rapid petting does not restart the pilot reaction " + actor)
+		var food: String = m.s5.favorite_meals[actor]
+		c.tastes.erase(actor + "|" + food)
+		check(not goals.knows_favorite(actor), "favorite is hidden before discovery " + actor)
+		c.meals[food] = 1
+		view.feed_selected(food)
+		check(c.meals[food] == 0 and goals.knows_favorite(actor) and goals.reaction_food == food, "favorite feeding records taste and consumes one portion " + actor)
+		view.feed_selected(food)
+		check(c.meals[food] == 0 and c.tastes.count(actor + "|" + food) == 1, "empty inventory cannot spend or duplicate the taste " + actor)
+		app.toast_time = 0
+		for i in range(40):
+			if c.life_clip != "eat":
+				break
+			m.camp_tick(.05)
+		check(c.life_clip == "celebrate" and view.favorite_celebration(), "favorite has a follow-up reaction " + actor)
+		await shot("pilot_favorite_" + actor)
+		app.s4_menu.food()
+		await frames()
+		check(find_text(app.modal, "最喜欢"), "known favorite appears on the food menu " + actor)
+		app.close_modal()
+
+		for mode in ["pet", "garden"]:
+			app.switch_mode(mode)
+			await frames()
+			app.s4_menu.play_menu()
+			await frames()
+			var leaf_button := find_button(app.modal, "拿出叶片")
+			check(leaf_button != null, "play menu offers the toy in " + mode)
+			if leaf_button == null:
+				app.close_modal()
+				continue
+			await click(app.companion_menu, leaf_button.get_global_rect().get_center())
+			check(is_instance_valid(view.play_leaf), "toy appears inside the companion window in " + mode)
+			if not is_instance_valid(view.play_leaf):
+				continue
+			var start: Vector2 = view.play_leaf.get_global_rect().get_center()
+			var target: Vector2 = view.foot_position() + Vector2(40, -70)
+			var purse: int = m.state.profile.coins
+			var window_position: Vector2i = app.companion_window.position
+			await leaf_drag(app.companion_window, start, target)
+			check(c.life_clip == "play" and view.leaf_side > 0, "drag triggers the actor's play response in " + mode)
+			check(c.activity.is_empty() and m.state.profile.coins == purse and app.companion_window.position == window_position, "playing with the leaf leaves the window and wallet alone")
+			if actor == "bell":
+				await shot("pilot_leaf_" + mode)
+			var put_away := InputEventMouseButton.new()
+			put_away.button_index = MOUSE_BUTTON_RIGHT
+			put_away.position = view.play_leaf.get_global_rect().get_center()
+			put_away.pressed = true
+			app.companion_window.push_input(put_away, true)
+			await frames()
+			check(view.play_leaf == null and not app.modal_open, "right-click puts the leaf away without opening the menu in " + mode)
+
+	app.switch_mode("pet")
+	check(goals.start_activity("play_pea", true), "pilot arcade starts")
+	app.resize_companion()
+	goals.finish_activity()
+	app.resize_companion()
+	await frames()
+	check(find_text(view, "团子摇铃回应"), "zero-score completion receives a pilot reply")
+	var coins: int = m.state.profile.coins
+	view.exit_activity()
+	check(c.life_clip == "play" and m.state.profile.coins == coins, "return plays the pilot pose without another settlement")
+
+func open_partner_card(mode: String) -> void:
+	if mode == "pet":
+		app.s4_menu.pet_menu()
+	else:
+		app.s4_menu.garden_menu("伙伴")
+	await frames()
+
+func companion_affection() -> void:
+	var m = app.model
+	var goals = m.camp_goals
+	var camp: Dictionary = m.state.camp
+	var view = app.desktop_view
+	var old := Model.new().state.duplicate(true)
+	old.camp.erase("companion_affection")
+	old.camp.tastes = ["bigmouth|root_bun"]
+	check(Store.new().valid(old), "older S5 save without affection block still validates")
+	check(m.migrate(old).camp.companion_affection.photos.is_empty(), "old S5 save receives empty photos")
+
+	for actor in goals.PLAY_PILOT_ACTORS:
+		goals.select_actor(actor)
+		var before: int = goals.affection(actor)
+		check(before >= 3 and before < goals.AFFECTION_MAX, "petting, favorite, and free toy count once per actor")
+		check(not goals.take_photo(actor), "photos are locked before max affection")
+		goals.record_experience(actor, "leaf")
+		check(goals.affection(actor) == before, "repeated toy does not farm affection")
+		for mode in ["pet", "garden"]:
+			app.switch_mode(mode)
+			goals.animate("idle")
+			await frames()
+			check(goals.affection_pose == "greet" and view.presence == mode + "/" + actor, "familiar partner greets when entering " + mode)
+			await open_partner_card(mode)
+			var bar := app.modal.find_child("AffectionProgress", true, false) as ProgressBar
+			check(bar != null and bar.value == before and bar.max_value == 5 and find_text(app.modal, "好感度"), "affection meter shows progress in " + mode)
+			if actor == "bigmouth" and mode == "pet":
+				await shot("affection_progress")
+			app.close_modal()
+		goals.care("feed")
+		if goals.affection(actor) < goals.AFFECTION_MAX:
+			check(goals.start_activity("play_bubble"), "free arcade can contribute a new experience")
+			goals.finish_activity()
+			goals.stop_activity()
+		check(goals.affection(actor) == 5 and goals.pending_affection == "close", "varied free experiences unlock the last stage")
+		goals.animate("idle")
+		m.camp_tick(.05, true)
+		check(goals.affection_pose == "close", "new stage automatically previews its affection pose")
+		await open_partner_card("garden")
+		var action := find_button(app.modal, "亲昵互动")
+		check(action != null, "max stage offers a repeatable affectionate interaction")
+		app.companion_menu_scroll.ensure_control_visible(action)
+		await frames()
+		await click(app.companion_menu, action.get_global_rect().get_center())
+		check(not app.modal_open and goals.affection_pose == "close", "clicking the affection action plays the unlocked pose")
+		await open_partner_card("garden")
+		var photo := find_button(app.modal, "拍合照")
+		check(photo != null, "max stage offers a photo")
+		app.companion_menu_scroll.ensure_control_visible(photo)
+		await frames()
+		await click(app.companion_menu, photo.get_global_rect().get_center())
+		check(find_text(app.modal, "与团子兔") and actor in camp.companion_affection.photos, "taking a photo opens and records the portrait")
+		await shot("affection_photo_" + actor)
+		check(goals.take_photo(actor) and camp.companion_affection.photos.count(actor) == 1, "retakes do not duplicate the album entry")
+		app.close_modal()
+
+	goals.animate("idle")
+	view.encounter_delay = 0.0
+	view.update_ambient(.1)
+	check(is_instance_valid(view.encounter_sprite), "a compatible unlocked guardian visits the garden")
+	view.update_ambient(2.1)
+	check(view.encounter_sprite == null, "garden visitors leave after the short encounter")
+
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	app.open_shop()
+	await frames()
+	var shop = app.shop_view
+	var tabs: Control = shop.scope_buttons.toys.get_parent()
+	check(tabs.get_global_rect().end.x <= app.companion_menu.content_scale_size.x + 1, "all shop tabs fit the large text companion window")
+	await click(app.companion_menu, shop.scope_buttons.toys.get_global_rect().get_center())
+	check(shop.scope == "toys", "the real shop toy tab opens")
+	m.state.profile.coins = 1
+	var ball := shop.find_child("Product_bell_ball", true, false) as Button
+	await click(app.companion_menu, ball.get_global_rect().get_center())
+	check(shop.selected.get("id") == "bell_ball" and shop.buy_button.disabled and m.state.profile.coins == 1,
+		"insufficient coins leave the selected toy and wallet unchanged (%s)" % str(shop.selected))
+	m.state.profile.coins = 100
+	shop.refresh()
+	await frames()
+	for id in goals.TOYS:
+		var product := shop.grid.find_child("Product_" + id, false, false) as Button
+		app.shop_view.scroll.ensure_control_visible(product)
+		await frames()
+		var target_point := product.get_global_rect().get_center()
+		await click(app.companion_menu, target_point)
+		var balance: int = m.state.profile.coins
+		check(shop.selected.get("id") == id and shop.buy_button.visible and not shop.buy_button.disabled,
+			"purchase is actionable for %s at %s (selection %s)" % [id, target_point, shop.selected.get("id", "")])
+		if id == "bell_ball":
+			await shot("affection_shop_purchase")
+		await click(app.companion_menu, shop.buy_button.get_global_rect().get_center())
+		check(id in camp.companion_affection.toys and m.state.profile.coins == balance - goals.TOYS[id].price,
+			"purchases save permanent ownership and exact price for %s (%s / %d)" % [id, shop.notice.text, m.state.profile.coins])
+		if id in camp.companion_affection.toys:
+			check(not shop.buy_button.visible and not goals.buy_toy(id).is_empty() and m.state.profile.coins == balance - goals.TOYS[id].price, "owned toys cannot be charged again")
+	await shot("affection_toy_shop")
+	app.close_modal()
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+	for mode in ["pet", "garden"]:
+		app.switch_mode(mode)
+		await frames()
+		for id in goals.TOYS:
+			app.s4_menu.play_menu()
+			await frames()
+			var get_toy := find_button(app.modal, "拿出" + goals.TOYS[id].name)
+			check(get_toy != null, "owned toys appear in the play menu")
+			if get_toy == null:
+				app.close_modal()
+				continue
+			app.companion_menu_scroll.ensure_control_visible(get_toy)
+			await frames()
+			await click(app.companion_menu, get_toy.get_global_rect().get_center())
+			check(view.toy_kind == id and is_instance_valid(view.toy_art), "the purchased toy can be taken out in " + mode)
+			var target: Vector2 = view.foot_position() + Vector2(40, -70)
+			var balance: int = m.state.profile.coins
+			await leaf_drag(app.companion_window, view.play_leaf.get_global_rect().get_center(), target)
+			view._process(.18)
+			check(absf(view.toy_art.angle) > .01 and camp.life_clip == "play", id + " has its own motion and a companion response in " + mode)
+			check(m.state.profile.coins == balance and camp.companion_affection.toys.size() == 2, "using a toy is free and does not consume it")
+			if mode == "garden":
+				await shot("affection_" + id)
+			view.stop_leaf_play()
+	check(app.flush_save(), "pilot affection state can be saved")
+	var saved: Dictionary = app.store.load_state()
+	check(saved.camp.companion_affection == camp.companion_affection, "progress, photos, and permanent toys survive reloading")
+	var invalid := saved.duplicate(true)
+	invalid.camp.companion_affection.toys.append("unknown_toy")
+	check(not Store.new().valid(invalid), "save validation rejects unrecognized toys")
+
 func settle(a: Dictionary) -> void:
 	for i in range(70):
 		if a.shot.is_empty() or a.ended:break
@@ -108,7 +339,7 @@ func run() -> void:
 		check(not app.small_mode() and root.visible and not app.companion_window.visible,"exiting a game launched from the main window restores it")
 		check(app.model.state.battle==battle,"the arcade round preserves battle state")
 	app.switch_mode("garden");await frames()
-	check(app.desktop_view.buttons.size()==5,"garden exposes only plot, water, play, main and menu")
+	check(app.desktop_view.buttons.size()==7,"garden keeps its plot, water, play, main, shop, pet mode and menu buttons")
 	for btn in app.desktop_view.buttons:check(btn.get_rect().end.x<=480 and btn.get_rect().end.y<=300,"garden action within viewport "+btn.text)
 	var visitors=app.model.rules.visitors.duplicate();visitors.sort_custom(func(a,b):return a.name.length()>b.name.length())
 	app.model.state.camp.visitor=visitors[0].id;app.desktop_view.refresh();await shot("garden_clean")
@@ -177,8 +408,8 @@ func run() -> void:
 	await click(app.companion_menu,food.get_global_rect().get_center())
 	check(app.model.state.camp.life_clip=="eat" and not app.modal_open,"selecting food immediately plays eating and dismisses the window")
 	await shot("eat_reaction")
-	for i in range(30):app.model.camp_tick(.05)
-	check(app.model.state.camp.life_clip=="idle","eating finishes without being overwritten")
+	for i in range(65):app.model.camp_tick(.05)
+	check(app.model.state.camp.life_clip=="idle","eating and the first affection unlock finish naturally")
 	for kind in ["play_ball","play_pea"]+Arcade.KINDS:
 		app.model.camp_goals.stop_activity();app.model.camp_goals.animate("idle");app.model.camp_goals.start_activity_legacy(kind);app.resize_companion();await frames()
 		check(app.desktop_view.sprite==null if kind!="play_pea" else not app.desktop_view.sprite.is_playing(),"game avatar rule "+kind)
@@ -189,5 +420,7 @@ func run() -> void:
 		var exit_button := app.desktop_view.find_child("Exit",true,false) as Button
 		await click(app.companion_window,exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(),"exit icon closes "+kind)
+	await companion_pilot()
+	await companion_affection()
 	app.audio.stop_all();var report={"assertions":assertions,"failures":failures,"gameplay":gameplay};var file=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close();print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)
 func _initialize() -> void:call_deferred("run")

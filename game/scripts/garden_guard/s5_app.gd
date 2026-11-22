@@ -48,6 +48,10 @@ var saving_snapshot: Dictionary={}
 var save_failure=false
 const BossKey = preload("res://scripts/garden_guard/s5_boss_key.gd")
 var boss_key := BossKey.new()
+const TypingInput = preload("res://scripts/garden_guard/s5_typing_input.gd")
+var typing_input := TypingInput.new()
+var typing_listening := false
+
 var boss_key_capture: Button
 var native_root_hidden := false
 var tray: StatusIndicator
@@ -61,6 +65,20 @@ var observed_profile: Dictionary={}
 var observed_food := 0
 var observed_coins := 0
 var arcade_return_to_main := false
+func typing_mode() -> bool:
+	return model.state.mode == "typing"
+
+func sync_typing_input(active: bool) -> void:
+	if active == typing_listening:
+		return
+	typing_listening = active
+	if active:
+		typing_input.start()
+	else:
+		typing_input.stop()
+		if is_instance_valid(desktop_view.typing_view):
+			desktop_view.typing_view.reset()
+
 func small_mode() -> bool:return model.state.mode!="main"
 func current_window() -> Window:return companion_window if small_mode() else get_window()
 func _ready() -> void:
@@ -278,6 +296,7 @@ func flush_save() -> bool:
 		model.state.save_sequence=maxi(model.state.save_sequence,saving_snapshot.save_sequence);saving_snapshot={}
 	pending_save={};return not save_failure
 func _exit_tree() -> void:
+	typing_input.stop()
 	boss_key.stop()
 	if save_thread!=null:save_thread.wait_to_finish();save_thread=null
 	if tray_menu.is_valid():NativeMenu.free_menu(tray_menu);tray_menu=RID()
@@ -290,7 +309,7 @@ func setup_tray() -> void:
 	tray.visible = false
 	add_child(tray)
 	tray_menu=NativeMenu.create_menu()
-	for entry in [["恢复当前窗口","restore"],["主战场","main"],["小院","garden"],["桌宠","pet"],["窗口与桌宠大小…","size"],["隐藏到托盘","hide"],["退出并保存","quit"]]:
+	for entry in [["恢复当前窗口","restore"],["主战场","main"],["小院","garden"],["桌宠","pet"],["打字模式","typing"],["窗口与桌宠大小…","size"],["隐藏到托盘","hide"],["退出并保存","quit"]]:
 		NativeMenu.add_item(tray_menu,entry[0],func(action):call_deferred("tray_action",action),Callable(),entry[1])
 	tray.pressed.connect(func(mouse_button,mouse_position):
 		if mouse_button==MOUSE_BUTTON_LEFT:call_deferred("restore_from_tray")
@@ -298,7 +317,7 @@ func setup_tray() -> void:
 func tray_action(action: String) -> void:
 	if action=="quit":quit_game();return
 	if action=="hide":minimize_to_tray();return
-	if action in ["main","garden","pet"]:
+	if action in ["main","garden","pet","typing"]:
 		if action==model.state.mode:restore_from_tray()
 		else:switch_mode(action)
 	elif action=="size":restore_from_tray();open_settings()
@@ -365,7 +384,7 @@ func companion_scale(mode: String) -> float:
 func set_companion_scale(mode: String, value: float) -> void:
 	if not mode in ["garden","pet"] or not is_finite(value):return
 	model.state.settings["pet_scale" if mode=="pet" else "garden_scale"]=snappedf(clampf(value,.5 if mode=="pet" else .75,3 if mode=="pet" else 2),.05)
-	if model.state.mode==mode and not minimized_to_tray:resize_companion()
+	if (model.state.mode==mode or (typing_mode() and mode=="pet")) and not minimized_to_tray:resize_companion()
 	commit()
 func arcade_scale() -> float:
 	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,2.5)
@@ -460,8 +479,13 @@ func layout_notice() -> void:
 func switch_mode(mode: String) -> void:
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
 	if mode=="desktop":mode="garden"
-	if not mode in ["main","garden","pet"] or mode==model.state.mode:return
+	if not mode in ["main","garden","pet","typing"] or mode==model.state.mode:return
+	sync_typing_input(false)
+	if mode=="typing":
+		desktop_view.pressed=false
+		desktop_view.dragging=false
 	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet()
+	if mode=="typing" and model.state.battle.phase=="battle":paused=true
 	var win=current_window();model.state.settings["main_window" if not small_mode() else "companion_window"]={"size":[win.size.x,win.size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen)}
 	if not small_mode():main_size=win.size;main_position=win.position
 	close_modal();minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode();commit()
@@ -474,6 +498,7 @@ func apply_mode() -> void:
 		tray.visible = minimized_to_tray
 	var small=small_mode();var win=companion_window
 	if minimized_to_tray:
+		sync_typing_input(false)
 		companion_window.hide()
 		park_main_window()
 		applying_window=false
@@ -491,14 +516,15 @@ func apply_mode() -> void:
 		win.transparent=not arcade_open
 		win.transparent_bg=not arcade_open and not model.state.settings.compatibility
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else Vector2i(160,192)
-		if desktop_view.activity_open():logical=Vector2i(320,240)
-		if model.camp_goals.Arcade.is_modern(model.state.camp.activity) or model.state.camp.get("activity_result",{}).get("version")==4:logical=Vector2i(480,400)
-		if model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
+		if typing_mode():logical=desktop_view.TypingView.CANVAS
+		if arcade_open:logical=Vector2i(320,240)
+		if arcade_open and (model.camp_goals.Arcade.is_modern(model.state.camp.activity) or model.state.camp.get("activity_result",{}).get("version")==4):logical=Vector2i(480,400)
+		if arcade_open and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
 		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS;win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
 		win.content_scale_size=logical;companion_root.size=Vector2(logical);desktop_view.size=Vector2(logical)
 		win.min_size=logical if arcade_open else Vector2i.ZERO
 		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
-		var preferred:=arcade_scale() if desktop_view.activity_open() else companion_scale(model.state.mode)
+		var preferred:=arcade_scale() if desktop_view.activity_open() else companion_scale("pet" if typing_mode() else model.state.mode)
 		var factor=minf(preferred,minf(area.size.x/float(logical.x),area.size.y/float(logical.y)))
 		win.size=Vector2i(Vector2(logical)*factor)
 		if arcade_open:
@@ -604,7 +630,10 @@ func on_focus_exited() -> void:
 func use_tool_slot(slot: int, quick: bool = false) -> void:
 	if small_mode() or not model.is_s5() or model.state.battle.phase!="battle" or modal_open:return
 	if model.state.battle.commands_left<=0:
-		notify("工具用完了，守住本波后恢复1次")
+		notify("主动技能次数用完了，守住本波后恢复 1 次")
+		return
+	if model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:
+		notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
 		return
 	var id: String=model.state.battle.tools[slot]
 	if not quick and id not in ["whistle_focus","radish_aid"]:
@@ -632,7 +661,8 @@ func cancel_aim() -> void:
 func confirm_aim(p: Vector2, target: int) -> void:
 	if model.use_tool(aim_tool,p,target):
 		var id=aim_tool;cancel_aim();present_events();commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click"))
-	else:notify("没有有效目标 · 次数保留")
+	elif model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
+	else:notify("没有有效目标 · 粮和次数保留")
 func _process(dt: float) -> void:
 	if main_view==null:return
 	if not aim_tool.is_empty() and model.state.battle.phase!="battle":cancel_aim()
@@ -646,10 +676,11 @@ func _process(dt: float) -> void:
 		if not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
 	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
-	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute;audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
+	sync_typing_input(typing_mode() and visible)
+	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute or typing_mode();audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
-		if editor_test_backup.is_empty():
+		if editor_test_backup.is_empty() and not typing_mode():
 			var activity_running: bool = not model.state.camp.activity.is_empty()
 			model.camp_tick(dt,visible)
 			if activity_running and not model.state.camp.activity_result.is_empty():request_save()
@@ -661,7 +692,7 @@ func _process(dt: float) -> void:
 		if companion_menu.visible:place_companion_menu.call_deferred()
 	fit_content_modal()
 	var tips: Array=model.state.profile.achievement_tips
-	if visible and editor_test_backup.is_empty() and toast_time<=0 and not tips.is_empty() and (not desktop_view.activity_open() or arcade_achievement_slot()):
+	if visible and not typing_mode() and editor_test_backup.is_empty() and toast_time<=0 and not tips.is_empty() and (not desktop_view.activity_open() or arcade_achievement_slot()):
 		var id=tips.pop_front()
 		for entry in model.Progress.ACHIEVEMENTS:
 			if entry[0]==id:notify("成就达成 · "+entry[1]);break
@@ -1060,8 +1091,7 @@ func _input(event: InputEvent) -> void:
 		if not modal_open and not small_mode():
 			if event.keycode==KEY_SPACE:start_or_resume()
 			if event.keycode in [KEY_Q,KEY_W] and model.is_s5():use_tool_slot(0 if event.keycode==KEY_Q else 1,true)
-			if event.keycode==KEY_DELETE:main_view.recall_selected()
-			if event.keycode in [KEY_SPACE,KEY_Q,KEY_W,KEY_DELETE]:get_viewport().set_input_as_handled()
+			if event.keycode in [KEY_SPACE,KEY_Q,KEY_W]:get_viewport().set_input_as_handled()
 func show_levels() -> void:campaign_view.show_levels()
 func choose_seed(index: int=0,desktop: bool=false) -> void:
 	if (desktop and model.state.camp.crop) or (not desktop and model.state.battle.plots[index]>=0):notify("这块田已有作物，收获后再换种子");return
