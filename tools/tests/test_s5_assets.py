@@ -7,16 +7,18 @@ ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
   fixtures.S4ProfileTests.setUp(self)
-  for rel in ['tools/policy_garden_guard_s5.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
+  for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop.json',self.root/'tools/policy_garden_guard_s5_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
   extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises.json',self.root/'tools/policy_garden_guard_s5_shop_disguises.json')
+  shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises_v2.json',self.root/'tools/policy_garden_guard_s5_shop_disguises_v2.json')
   shutil.copytree(ROOT/'research/garden-guard/shop_disguises',self.root/'research/garden-guard/shop_disguises')
   for path in set(extension['evidence'])|set(extension['source_masters']):
    dest=self.root/path
@@ -28,10 +30,21 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),781)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),825)
+ def test_typing_sheet_is_frozen(self):
+  path=self.root/'game/assets/garden_guard_s5_typing/duet.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
  def test_disguise_missing_skin_pose(self):
   self.mutate('game/data/s5_shop_disguises.json',lambda d:d['poses']['deepseek/deepseek_gqt/life']['held'].pop('1'))
   c,_=self.checker();self.assertIn('disguise_poses',{e['code'] for e in c.errors})
+ def test_disguise_repeated_transition_pose(self):
+  def duplicate_pose(manifest):
+   image=next(row for row in manifest['images'] if row['id']=='disguise_deepseek_gamini_life_walk')
+   timeline=image['provenance']['timeline']
+   timeline[3]=timeline[0]
+  self.mutate('research/garden-guard/shop_disguises/revision2/manifest.json',duplicate_pose)
+  c,_=self.checker();self.assertIn('disguise_transition_coverage',{e['code'] for e in c.errors})
  def test_shop_png_tampering(self):
   p=self.root/'game/assets/garden_guard_s5_shop/skins/claude/life/wake.png';p.write_bytes(p.read_bytes()+b'fault');c,a=self.checker();self.assertIn('shop_image_hash',{e['code'] for e in c.errors})
  def test_shop_missing_head_pose(self):
@@ -56,6 +69,12 @@ class S5ProfileTests(unittest.TestCase):
   c,a=self.checker();self.mutate('game/data/art_library.json',lambda d:d['life'].update(claude=d['life']['deepseek']));c.check_new_game(a,True,None);self.assertIn('life_mapping',{e['code'] for e in c.errors})
  def test_wrong_card_rarity_binding(self):
   c,a=self.checker();self.mutate('game/data/art_library.json',lambda d:d['textures'].update(s5_card_epic=d['textures']['s5_card_common']));c.check_new_game(a,True,None);self.assertIn('alias_mapping',{e['code'] for e in c.errors})
+ def test_retired_planter_binding_is_rejected(self):
+  c,a=self.checker()
+  previous=next(entry['target'] for entry in c.policy['files'] if entry['alias']=='planter')
+  self.mutate('game/data/art_library.json',lambda d:d['textures'].update(planter=previous))
+  c.check_new_game(a,True,None)
+  self.assertTrue({'alias_mapping','retired_planter_reference'}<={e['code'] for e in c.errors})
  def test_wrong_objective(self):
   c,a=self.checker();self.mutate('game/data/content.json',lambda d:next(l for l in d['levels'] if l['id']=='L08').update(goal='survive'));c.check_new_game(a,True,None);self.assertIn('objective_mapping',{e['code'] for e in c.errors})
  def test_disconnected_runtime_route(self):

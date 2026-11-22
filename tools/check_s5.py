@@ -36,23 +36,47 @@ class S5Checker(S4Checker):
   self.check_shop(approved)
   self.check_shop_expansion(approved)
   self.check_shop_disguises(approved)
-  self.check_scene_shop(approved)
-  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':353,'png':528,'svg':253,'resources':49,'animations':319,'frames':1170};return approved
- def check_scene_shop(self, approved):
-  catalog_path='game/data/s5_shop_scenes.json'
+  counts={'scene_plot':6,'scene_seed':6,'scene_home':6,'scene_cart':4,'scene_basket':4}
+  self.check_scene_shop(approved, 'scene_shop', 's5_shop_scenes', counts)
+  self.check_scene_shop(approved, 'scene_models', 's5_shop_scene_models',
+                        dict.fromkeys(counts, 6), {'scene_plot': 'field_default.svg'})
+  typing=self.check_typing_art(approved)
+  png=sum(path.endswith('.png') for path in approved)
+  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-428-typing,'typing_images':typing,'png':png,'svg':len(approved)-png,'resources':49,'animations':319,'frames':1170};return approved
+ def typing_art(self):
+  return self.load('tools/policy_garden_guard_s5_typing.json')
+ def check_typing_art(self, approved):
+  item=self.typing_art()
+  relative='assets/garden_guard_s5_typing/duet.png'
+  self.require(item['id']=='s5_typing_duet' and item['target']=='res://'+relative,
+               'typing_art_binding',item['target'])
+  self.require(bool(item['license']) and bool(item['provenance']) and bool(item['prompt']),
+               'typing_art_provenance',relative)
+  raw=exact_file(self.root/'game',relative).read_bytes()
+  self.require(sha(raw)==item['sha256'],'typing_art_hash',relative)
+  self.require(image_metadata(raw)==(*item['canvas'],1),'typing_art_canvas',relative)
+  approved[relative]=item['sha256']
+  return 1
+ def check_scene_shop(self, approved, collection, catalog_name, counts, defaults=None):
+  catalog_path=f'game/data/{catalog_name}.json'
+  folder=f'assets/garden_guard_s5_{collection}/'
   catalog=self.load(catalog_path)
-  policy=self.load('tools/policy_garden_guard_s5_scene_shop.json')
+  policy=self.load(f'tools/policy_garden_guard_s5_{collection}.json')
   self.require(sha(exact_file(self.root,catalog_path).read_bytes())==policy['catalog_sha256'],
                'scene_shop_catalog',catalog_path)
-  counts={'scene_plot':6,'scene_seed':6,'scene_home':6,'scene_cart':4,'scene_basket':4}
   products={item['id']:item for item in catalog['items']}
-  self.require(catalog['version']==1 and len(products)==len(catalog['items'])==26
-               and set(products)==set(catalog['visuals']) and set(catalog['targets'])==set(counts),
+  self.require(catalog['version']==1 and len(products)==len(catalog['items'])==sum(counts.values())
+               and set(products)==set(catalog['visuals']),
                'scene_shop_products',catalog_path)
+  if defaults is None:
+   self.require(set(catalog['targets'])==set(counts),'scene_shop_targets',catalog_path)
+  else:
+   self.require(catalog.get('default_images')=={target:f'res://{folder}{name}' for target,name in defaults.items()}
+                and bool(policy.get('license')),'scene_shop_defaults',catalog_path)
   for target,count in counts.items():
    self.require(sum(item['targets']==[target] for item in products.values())==count,
                 'scene_shop_category',target)
-  referenced=set()
+  referenced={f'{folder}{name}' for name in (defaults or {}).values()}
   for id,item in products.items():
    self.require(item['slot']=='skin' and item['kind']=='scene' and item['price']>0,
                 'scene_shop_product',id)
@@ -62,10 +86,11 @@ class S5Checker(S4Checker):
    self.require(versions==required and visual['texture'] in visual['variants'].values(),
                 'scene_shop_variants',id)
    referenced.update(path.removeprefix('res://') for path in visual['variants'].values())
-  self.require(len(referenced)==38 and referenced==set(policy['images']) and bool(policy['provenance']),
-               'scene_shop_images','38 reviewed static images')
+  image_count=sum(counts.values())+counts['scene_seed']*2+len(defaults or {})
+  self.require(len(referenced)==image_count and referenced==set(policy['images']) and bool(policy['provenance']),
+               'scene_shop_images',catalog_path)
   for path,digest in policy['images'].items():
-   self.require(path.startswith('assets/garden_guard_s5_scene_shop/') and path not in approved,
+   self.require(path.startswith(folder) and path not in approved,
                 'scene_shop_path',path)
    raw=exact_file(self.root/'game',path).read_bytes()
    self.require(sha(raw)==digest,'scene_shop_image',path)
@@ -74,13 +99,15 @@ class S5Checker(S4Checker):
                 and 72<=int(svg.attrib['height'])<=120 and 112<=int(svg.attrib['width'])<=160,
                 'scene_shop_canvas',path)
    approved[path]=digest
-  self.stages['scene_shop']={'status':'checked','products':26,'images':38}
+  self.stages[collection]={'status':'checked','products':len(products),'images':image_count}
  def check_shop_disguises(self, approved):
-  manifest_path = 'research/garden-guard/shop_disguises/manifest.json'
+  manifest_path = 'research/garden-guard/shop_disguises/revision2/manifest.json'
   catalog_path = 'game/data/s5_shop_disguises.json'
-  approval = self.load('tools/policy_garden_guard_s5_shop_disguises.json')
+  approval = self.load('tools/policy_garden_guard_s5_shop_disguises_v2.json')
   manifest = self.load(manifest_path)
   data = self.load(catalog_path)
+  for path, digest in approval['previous_approval'].items():
+   self.require(sha(exact_file(self.root, path).read_bytes()) == digest, 'disguise_history', path)
   self.require(sha(exact_file(self.root, manifest_path).read_bytes()) == approval['manifest_sha256'],
                'disguise_manifest', manifest_path)
   self.require(sha(exact_file(self.root, catalog_path).read_bytes()) == manifest['catalog_sha256'],
@@ -123,6 +150,9 @@ class S5Checker(S4Checker):
     entries = data['poses'].get(key, {}).get(name, {})
     image = images[clip['source_alias']]
     used_images.add(clip['source'])
+    authored = image['provenance']['timeline']
+    self.require(len(authored) == len(set(authored)) == clip['frames'],
+                 'disguise_transition_coverage', key + '/' + name)
     self.require(all(clip[k] == old[k] for k in ['name', 'fps', 'loop', 'frames'])
                  and clip['cell'] == [cell, cell] and clip['source'] == image['target']
                  and image['canvas'] == [cell * clip['frames'], cell],
@@ -274,6 +304,12 @@ class S5Checker(S4Checker):
    self.stages['game']={'status':'not_checked','reason':'No project'}
    if require_game:self.error('game_missing','S5 project required')
    return
+  aliases={x['alias']:x['target'] for x in self.policy['files']}
+  aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
+  typing=self.typing_art()
+  aliases[typing['id']]=typing['target']
+  retired_planter=aliases['planter']
+  aliases['planter']=self.load('game/data/s5_shop_scene_models.json')['default_images']['scene_plot']
   refs=set()
   for p in game.rglob('*'):
    if not p.is_file() or '.godot' in p.relative_to(game).parts:continue
@@ -283,13 +319,15 @@ class S5Checker(S4Checker):
     if relative in approved:self.require(sha(p.read_bytes())==approved[relative],'deployed_hash',relative)
    if p.suffix.lower() in TEXT_SUFFIXES|{'.json'}:
     text=p.read_text('utf-8-sig');self.require(not re.search(r'(?:["\s][A-Za-z]:[\\/]|research/|\.\./)',text),'external_path',relative)
+    self.require(retired_planter not in text,'retired_planter_reference',relative)
     for path in re.findall(r'"(res://[^"\n]+)"',text):
      if '%' in path or path.endswith('/') or path=='res://assets/audio/':continue
      try:exact_file(game,path[6:])
      except ValueError as exc:self.error('missing_reference',str(exc))
      refs.add(path[6:])
-  for path in approved:self.require(path in refs,'missing_art_reference',path)
-  library=self.load('game/data/art_library.json');aliases={x['alias']:x['target'] for x in self.policy['files']};aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
+  for path in approved:
+   if path!=retired_planter[6:]:self.require(path in refs,'missing_art_reference',path)
+  library=self.load('game/data/art_library.json')
   self.require(library['textures']==aliases,'alias_mapping','S5 texture bindings')
   self.require(library['actors']=={a['id']:a['resource'] for a in self.policy['actors'] if a.get('context')!='life'},'actor_mapping','Battle binding')
   self.require(library['life']=={a['id'].removeprefix('life_'):a['resource'] for a in self.policy['actors'] if a.get('context')=='life'},'life_mapping','Life actor binding')
