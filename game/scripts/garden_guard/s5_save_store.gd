@@ -180,6 +180,7 @@ func valid_serial(value: Variant) -> bool:
 		if not s.settings[key] is bool:return reject("设置类型错误")
 	for key in ["garden_scale","pet_scale"]:
 		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,2 if key=="garden_scale" else 3):return reject("窗口缩放越界")
+	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("打字角色设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
 	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
 	var old=Store4.new()

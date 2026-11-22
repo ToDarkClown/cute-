@@ -1,7 +1,7 @@
 extends RefCounted
 
 # WinForms supplies a private message window in the existing Windows PowerShell
-# runtime. Only animation lanes cross the pipe, never text or key codes.
+# runtime. Only physical key identities and release flags cross the local pipe.
 const HELPER := """
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms
@@ -27,9 +27,7 @@ public sealed class TypingInput : NativeWindow {
     readonly int headerSize = 8 + 2 * IntPtr.Size;
     readonly byte[] data = new byte[64];
     readonly Stream output = Console.OpenStandardOutput();
-    // Active physical keys are kept only to model release and simultaneous presses.
-    readonly byte[] held = new byte[512];
-    readonly int[] counts = new int[3];
+    readonly byte[] packet = new byte[2];
 
     public static void Run(int parentId) {
         using (var parent = Process.GetProcessById(parentId))
@@ -41,7 +39,7 @@ public sealed class TypingInput : NativeWindow {
                 window.DestroyHandle();
                 return;
             }
-            window.Send(82);
+            window.Send(0);
             timer.Interval = 250;
             timer.Tick += delegate { if (parent.HasExited) Application.ExitThread(); };
             timer.Start();
@@ -49,19 +47,11 @@ public sealed class TypingInput : NativeWindow {
         }
     }
 
-    void Send(byte value) {
-        output.WriteByte(value);
+    void Send(int value) {
+        packet[0] = (byte)value;
+        packet[1] = (byte)(value >> 8);
+        output.Write(packet, 0, packet.Length);
         output.Flush();
-    }
-
-    static byte Lane(int scan, int flags) {
-        if (scan == 0x39 && (flags & 6) == 0) return 9; // Space
-        if (scan == 0x1C) return 3; // Enter, including the numeric keypad
-        if ((flags & 6) == 0 &&
-            (scan >= 0x02 && scan <= 0x06 || scan >= 0x10 && scan <= 0x14 ||
-             scan >= 0x1E && scan <= 0x22 || scan >= 0x2C && scan <= 0x30 ||
-             scan == 0x29 || scan == 0x0F || scan == 0x3A || scan == 0x2A)) return 1;
-        return 2;
     }
 
     protected override void WndProc(ref Message message) {
@@ -73,18 +63,9 @@ public sealed class TypingInput : NativeWindow {
                 int flags = BitConverter.ToUInt16(data, headerSize + 2);
                 int key = BitConverter.ToUInt16(data, headerSize + 6);
                 if (scan > 0 && scan < 128 && key != 255) {
-                    int index = scan | ((flags & 6) << 6);
-                    if ((flags & 1) == 0) {
-                        byte lane = Lane(scan, flags);
-                        int hand = lane == 9 ? 2 : lane == 1 ? 0 : 1;
-                        bool repeat = held[index] != 0;
-                        if (!repeat) { held[index] = lane; counts[hand]++; }
-                        Send(repeat ? (byte)(lane == 9 ? 11 : lane + 5) : lane);
-                    } else if (held[index] != 0) {
-                        int hand = held[index] == 9 ? 2 : held[index] == 1 ? 0 : 1;
-                        held[index] = 0;
-                        if (--counts[hand] == 0) Send((byte)(hand == 2 ? 10 : 4 + hand));
-                    }
+                    int id = (flags & 4) != 0 ? 0x145 : scan | ((flags & 2) << 6);
+                    Send(id | ((flags & 1) << 9));
+                    if (id == 0x145 && (flags & 1) == 0) Send(id | 512);
                 }
             }
         }
@@ -97,6 +78,7 @@ public sealed class TypingInput : NativeWindow {
 
 var runner: Dictionary = {}
 var ready := false
+var pending_byte := -1
 
 func start() -> void:
 	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless":
@@ -105,21 +87,30 @@ func start() -> void:
 	var encoded := Marshalls.raw_to_base64((HELPER % OS.get_process_id()).to_utf16_buffer())
 	runner = OS.execute_with_pipe(executable, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], false)
 
-func poll() -> PackedByteArray:
+func poll() -> PackedInt32Array:
+	var events := PackedInt32Array()
 	if runner.is_empty():
-		return PackedByteArray()
+		return events
 	var pipe: FileAccess = runner.stdio
-	var signals := pipe.get_buffer(256)
-	if 82 in signals:
-		ready = true
+	for byte in pipe.get_buffer(4096):
+		if pending_byte < 0:
+			pending_byte = byte
+			continue
+		var packet := pending_byte | (byte << 8)
+		pending_byte = -1
+		if packet == 0:
+			ready = true
+		else:
+			events.append(packet)
 	if not OS.is_process_running(runner.pid):
 		runner = {}
 		ready = false
-	return signals
+		pending_byte = -1
+	return events
 
 func stop() -> void:
 	if not runner.is_empty():
 		OS.kill(runner.pid)
 	runner = {}
 	ready = false
-
+	pending_byte = -1

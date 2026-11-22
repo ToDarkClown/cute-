@@ -73,7 +73,7 @@ window.destroy()
 	var deadline := Time.get_ticks_msec() + 3000
 	while not process.is_empty() and Time.get_ticks_msec() < deadline:
 		await process_frame
-		saw_both = saw_both or (view.hand_depth.x > 0.0 and view.hand_depth.y > 0.0)
+		saw_both = saw_both or (view.held.has(0x1e) and view.held.has(0x42))
 		if not OS.is_process_running(process.pid):
 			break
 	var received := ""
@@ -106,8 +106,8 @@ func run() -> void:
 		app.tray_action("typing")
 	await process_frame
 	var view: Control = app.desktop_view.typing_view
-	check(app.model.state.mode == "typing" and is_instance_valid(view), "tray action opens the typing duet")
-	check(app.companion_window.unfocusable and app.companion_window.content_scale_size == view.CANVAS, "duet uses the no-focus companion window and its own canvas")
+	check(app.model.state.mode == "typing" and is_instance_valid(view), "tray action opens typing mode")
+	check(app.companion_window.unfocusable and app.companion_window.content_scale_size == view.CANVAS, "typing uses the no-focus companion window and its own canvas")
 	check(view.get_node("TypingArtwork").texture.get_size() == Vector2(1774, 887), "integrated duet sheet loaded")
 	check(app.desktop_view.input_polygon().size() == 6, "separate native hit region")
 	check(app.audio.desktop_mute, "typing mode mutes desktop audio")
@@ -115,16 +115,33 @@ func run() -> void:
 	check(app.flush_save(), "typing mode saves successfully")
 	var saved = app.store.load_state()
 	check(saved is Dictionary and saved.get("mode") == "typing", "typing mode restores from disk")
-	view.advance(.2, Vector2(136, 45), false)
-	check(view.look[0].x > 0 and view.look[1].x < 0, "each character calculates the direction from its own position")
-	view.feed(PackedByteArray([1, 3, 4, 5]))
-	check(view.hand_depth.x > 0.0 and view.hand_depth.y > view.hand_depth.x, "overlapping lanes and heavier Enter")
-	check(view.rig.get_shader_parameter("blue_hands") == view.rig.get_shader_parameter("orange_hands"), "a shared key beat deforms both arms together")
+	check(view.actor_id == "deepseek" and view.get_child_count() == 2, "only one guard is rendered")
+	check(view.key_map.size() == 87 and view.key_map[0x11].label == "W" and view.key_map[0x20].label == "D", "87-key tenkeyless board has physical labels")
+	check(view.key_map[0x39].rect.position.y < view.key_map[0x01].rect.position.y and view.key_map[0x01].rect.position.x > view.key_map[0x1e].rect.position.x, "both keyboard axes face the guard")
+	check(not view.key_map.has(0x4f), "numeric keypad is absent")
+	view.advance(.2, Vector2(360, 65), false)
+	check(view.look.x > 0.0 and view.look.y < 0.0 and view.look.length() <= 1.0, "gaze follows a distant pointer with a bounded vector")
+	view.feed(PackedInt32Array([0x11, 0x19]))
+	view.advance(.08, Vector2(164, 135), false)
+	check(view.held.has(0x11) and view.held.has(0x19), "W and P are held independently")
+	check(view.hand_depth.x > 0.0 and view.hand_depth.y > 0.0, "opposite hands reach their keys")
+	var target: Vector2 = view.key_map[0x11].rect.get_center()
+	check(view.hands[1].distance_to(target) < 2.0, "right screen hand contacts W rather than a generic key")
+	check(view.floating_keys[0].text == "W" and view.floating_keys[1].text == "P", "floating glyphs match physical keys")
+	view.feed(PackedInt32Array([0x11 | 512, 0x19 | 512]))
+	for i in 8:
+		view.advance(.09, Vector2(164, 135), false)
+	check(view.hand_depth == Vector2.ZERO and view.held.is_empty() and view.floating_keys.is_empty(), "break clears held state and effects expire")
 	view.reset()
-	view.feed(PackedByteArray([9]))
-	check(view.rig.get_shader_parameter("blue_hands") == Vector2(0, 1) and view.rig.get_shader_parameter("orange_hands") == Vector2(1, 0), "space uses the two inner hands")
-	view.advance(.4, Vector2(136, 45), false)
-	check(view.hand_depth == Vector2.ZERO, "hands release after a quick press or missed break")
+	for id in [0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25]:
+		view.feed(PackedInt32Array([id, id | 512]))
+	check(not view.smoke.is_empty(), "eight separate taps within the burst window trigger smoke")
+	view.reset()
+	for i in 12:
+		view.feed(PackedInt32Array([0x11]))
+		view.advance(.075, Vector2(164, 135), false)
+	check(view.smoke.is_empty(), "one held key cannot trigger the fast typing smoke")
+	view.reset()
 	var right := InputEventMouseButton.new()
 	right.position = Vector2(90, 100)
 	right.button_index = MOUSE_BUTTON_RIGHT
@@ -133,6 +150,17 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	check(app.companion_menu.visible, "right click opens the typing mode menu")
+	var switch_button: Button
+	for button in app.companion_menu.find_children("*", "Button", true, false):
+		if button.text == "克劳德":
+			switch_button = button
+			break
+	check(switch_button != null, "both guards are available from the typing menu")
+	if switch_button != null:
+		switch_button.pressed.emit()
+	check(view.actor_id == "claude" and view.rig.get_shader_parameter("orange"), "switch chooses Claude on the same single artwork node")
+	app.request_save()
+	check(app.flush_save() and app.store.load_state().settings.get("typing_actor") == "claude", "typing guard choice persists separately")
 	app.close_modal()
 	var report := OS.get_cmdline_user_args()[0]
 	if DisplayServer.get_name() != "headless":
@@ -143,24 +171,29 @@ func run() -> void:
 		check(app.typing_input.ready, "Windows Raw Input helper registers its background window")
 		await verify_native_keys(app, view)
 		app.desktop_view.set_process(false)
-		view.reset()
+		view.select_actor("deepseek")
+		view.advance(.1, Vector2(-250, 122), false)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var neutral: Image = app.companion_window.get_texture().get_image()
 		neutral.save_png(report.get_basename() + ".png")
-		view.feed(PackedByteArray([1, 3]))
+		view.select_actor("claude")
+		for id in [0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x11, 0x19]:
+			view.feed(PackedInt32Array([id, id | 512]))
+			view.advance(.038, Vector2(500, 135), false)
+		view.advance(.040, Vector2(500, 135), false)
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var pressed: Image = app.companion_window.get_texture().get_image()
 		pressed.save_png(report.get_basename() + "_pressed.png")
-		check(neutral.get_data() != pressed.get_data(), "hand parameters change rendered pixels")
+		check(neutral.get_data() != pressed.get_data(), "actor and keyboard effects change rendered pixels")
 		app.desktop_view.set_process(true)
 	app.minimize_to_tray()
 	await process_frame
 	check(not app.typing_listening and app.typing_input.runner.is_empty() and view.hand_depth == Vector2.ZERO, "hide stops the native helper and clears the hands")
 	app.tray_action("typing")
 	await process_frame
-	check(app.typing_listening and app.companion_window.visible, "tray restores the duet")
+	check(app.typing_listening and app.companion_window.visible, "tray restores typing mode")
 	app.switch_mode("pet")
 	await process_frame
 	check(app.model.state.mode == "pet" and app.desktop_view.sprite != null and not app.typing_listening, "return restores the ordinary pet")

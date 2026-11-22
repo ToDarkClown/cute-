@@ -179,9 +179,15 @@ func menu_button(parent: Container, title: String, action: Callable, alias: Stri
 	return btn
 
 func typing_menu() -> void:
-	var body: VBoxContainer = app.open_companion_menu("打字模式", true, 420, true)
-	var card = info_card(body, "大肥鱼和克劳德", "两人看着鼠标，跟着你敲键盘。", app.art.portrait("deepseek"))
-	if not app.typing_input.ready:
+	if is_instance_valid(app.desktop_view.typing_view):
+		app.desktop_view.typing_view.reset()
+	var body: VBoxContainer = app.open_companion_menu("打字模式", true, 540, true)
+	var roster = info_card(body, "打字守卫", "")
+	for option in [["deepseek", "大肥鱼"], ["claude", "克劳德"]]:
+		var id: String = option[0]
+		choice(roster, option[1] + (" · 当前" if id == app.typing_actor() else ""), func(): app.select_typing_actor(id))
+	var card = info_card(body, "窗口", "")
+	if not app.typing_input.ready and app.typing_input.runner.is_empty():
 		text(card, "后台键盘输入不可用。可返回桌宠后重新进入。", 16)
 	choice(card, "返回桌宠", func(): app.switch_mode("pet"), "s5_mode_pet")
 	choice(card, "大小与设置", app.open_settings, "settings_button")

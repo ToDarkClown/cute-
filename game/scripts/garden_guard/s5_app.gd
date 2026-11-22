@@ -68,6 +68,21 @@ var arcade_return_to_main := false
 func typing_mode() -> bool:
 	return model.state.mode == "typing"
 
+func typing_actor() -> String:
+	return model.state.settings.get("typing_actor", "deepseek")
+
+func select_typing_actor(id: String) -> void:
+	if not typing_mode() or id not in ["deepseek", "claude"]:
+		return
+	model.state.settings.typing_actor = id
+	if is_instance_valid(desktop_view.typing_view):
+		desktop_view.typing_view.select_actor(id)
+	close_modal()
+	commit()
+
+func typing_keeps_plain_keys() -> bool:
+	return typing_mode() and not minimized_to_tray and not modal_open and boss_binding()[1] == 0
+
 func sync_typing_input(active: bool) -> void:
 	if active == typing_listening:
 		return
@@ -348,7 +363,7 @@ func handle_boss_key(event: InputEventKey) -> bool:
 			boss_key.configure(binding)
 			commit()
 		return true
-	if not matches_boss_key(event):
+	if typing_keeps_plain_keys() or not matches_boss_key(event):
 		return false
 	if not event.echo and not boss_key.ready:
 		toggle_boss_key.call_deferred()
@@ -668,7 +683,7 @@ func _process(dt: float) -> void:
 	if not aim_tool.is_empty() and model.state.battle.phase!="battle":cancel_aim()
 	poll_save()
 	var presses := boss_key.poll()
-	if not is_instance_valid(boss_key_capture):
+	if not is_instance_valid(boss_key_capture) and not typing_keeps_plain_keys():
 		for _press in range(presses):
 			toggle_boss_key()
 	if not applying_window:

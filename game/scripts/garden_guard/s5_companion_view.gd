@@ -110,7 +110,7 @@ func activity_open() -> bool:return not app.typing_mode() and (not app.model.sta
 func setup(controller: Node) -> void:app=controller;set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);mouse_filter=Control.MOUSE_FILTER_IGNORE;refresh()
 func window_factor() -> float:return app.companion_window.size.x/float(app.companion_window.content_scale_size.x)
 func foot_position() -> Vector2:
-	if app.typing_mode():return Vector2(136, 136)
+	if app.typing_mode():return Vector2(164, 280)
 	if activity_open():return Vector2(app.model.state.camp.activity.get("pet_x",160),194)
 	if app.model.state.mode=="garden":return Vector2(335,218)
 	return Vector2(80,169)
@@ -205,10 +205,10 @@ func rebuild() -> void:
 	clear_view();wish_counters=[];wish_action=null;pose_revision=-1;cached_polygon=PackedVector2Array();var c=app.model.state.camp;var activity=not c.activity.is_empty();var result=not c.get("activity_result",{}).is_empty();var garden=app.model.state.mode=="garden"
 	if app.typing_mode():
 		typing_view = TypingView.new()
-		typing_view.name = "TypingDuet"
+		typing_view.name = "TypingGuard"
 		add_child(typing_view)
-		typing_view.setup(app.art)
-		add_window_drag_region(self, Rect2(12, 4, 248, 141), false)
+		typing_view.setup(app.art, app.typing_actor(), app.ui_theme.default_font)
+		add_window_drag_region(self, Rect2(4, 16, 280, 270), false)
 		queue_redraw()
 		return
 	if activity and Arcade.Slots.is_slot(c.activity):
@@ -655,7 +655,7 @@ func _process(dt: float) -> void:
 			var mouse := DisplayServer.mouse_get_position()
 			var cursor := Vector2(mouse - app.companion_window.position) / window_factor()
 			typing_view.advance(dt, cursor, app.model.state.settings.reduced_motion)
-			var signals: PackedByteArray = app.typing_input.poll()
+			var signals: PackedInt32Array = app.typing_input.poll()
 			if not app.modal_open:
 				typing_view.feed(signals)
 		return
@@ -703,7 +703,7 @@ func _process(dt: float) -> void:
 func input_polygon() -> PackedVector2Array:
 	var factor=window_factor()
 	if app.typing_mode():
-		var outline := PackedVector2Array([Vector2(30, 4), Vector2(242, 4), Vector2(263, 63), Vector2(263, 146), Vector2(9, 146), Vector2(9, 63)])
+		var outline := PackedVector2Array([Vector2(75, 12), Vector2(242, 12), Vector2(284, 139), Vector2(284, 287), Vector2(4, 287), Vector2(4, 190)])
 		for i in outline.size():
 			outline[i] *= factor
 		return outline
