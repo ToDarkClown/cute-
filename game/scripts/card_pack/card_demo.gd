@@ -24,13 +24,14 @@ const SFX := {
 	"results": "res://assets/audio/s5/cook_done.wav",
 }
 const SFX_SSR_EXTRA := "res://assets/audio/s5/new_friend.wav"
-const CARDS_PER_PACK := 5
+const CARDS_PER_PACK := Collection.CARDS_PER_PACK
 
 var opening
 var art
 var pool: Array = []
 var coins := 200
 var collected := {}
+var pity := {}
 var font: Font
 var coin_label: Label
 var state_label: Label
@@ -267,10 +268,7 @@ func _buy(style: String, entry_from := Vector2.INF) -> void:
 		coins += price
 		_flash("开包忙，金币已退回")
 		return
-	coins += int(payload.meta.coin_total)
-	for card in payload.cards:
-		collected[card.card_id] = true
-	payload.meta.balance = coins
+	_record_payload(payload)
 	_set_shelf_visible(false)
 	_update_ui()
 
@@ -279,9 +277,7 @@ func _make_payload(style: String) -> Resource:
 	var payload = PayloadScript.new()
 	payload.pack_id = StringName("demo_%s_%d" % [style, Time.get_ticks_msec()])
 	payload.pack_style = style
-	var stars: Array = []
-	for i in CARDS_PER_PACK:
-		stars.append(Collection.roll_star(info.weights))
+	var stars := Collection.roll_pack(style, pity.get(style, 0))
 	if auto_shot and stars.size() >= 3:
 		stars[2] = 5
 	var new_ids: Array = []
@@ -297,12 +293,13 @@ func _make_payload(style: String) -> Resource:
 		card.kind = String(entry.get("kind", "guard"))
 		card.role_text = String(entry.get("role", ""))
 		if not entry.is_empty():
-			card.front_texture = art.portrait(entry.actor)
+			card.front_texture = art.card_portrait(entry.actor)
 		card.accent_color = card.star_color()
 		payload.cards.append(card)
-		card.coin_value = Collection.PAYOUTS[int(s) - 1]
+		var first_copy: bool = not card.star in collected.get(card.card_id, [])
+		card.coin_value = Collection.card_payout(info.pay[card.star - 1], first_copy)
 		refund += card.coin_value
-		if not collected.has(card.card_id):
+		if first_copy:
 			new_ids.append(card.card_id)
 	payload.meta = {
 		"coin_total": refund,
@@ -311,6 +308,19 @@ func _make_payload(style: String) -> Resource:
 		"price": info.price,
 	}
 	return payload
+
+func _record_payload(payload: Resource) -> void:
+	var stars: Array[int] = []
+	for card in payload.cards:
+		stars.append(card.star)
+		if not collected.has(card.card_id):
+			collected[card.card_id] = []
+		if not card.star in collected[card.card_id]:
+			collected[card.card_id].append(card.star)
+	var style: String = payload.pack_style
+	pity[style] = Collection.pity_after(pity.get(style, 0), stars)
+	coins += int(payload.meta.coin_total)
+	payload.meta.balance = coins
 
 func _pick_entry(used: Array) -> Dictionary:
 	if pool.is_empty():
@@ -341,6 +351,7 @@ func _reset() -> void:
 	_set_shelf_visible(true)
 	coins = 200
 	collected.clear()
+	pity.clear()
 	toast.text = ""
 	_update_ui()
 
@@ -710,9 +721,8 @@ func _open_stand() -> void:
 	# 选包台自带选档，demo 自己的调试货架要让位
 	_set_shelf_visible(false)
 	var items: Array = []
-	for style in ["normal", "premium", "deluxe"]:
-		var info: Dictionary = PACK_TIERS[style]
-		items.append({"style": style, "name": info.name, "price": int(info.price), "five_star": int(info.weights[4])})
+	for style in PACK_TIERS:
+		items.append(Collection.stand_item(style, pity.get(style, 0)))
 	opening.buy_hook = func(style: String) -> Dictionary: return _stand_buy(style)
 	opening.open_stand(items)
 
@@ -723,8 +733,7 @@ func _stand_buy(style: String) -> Dictionary:
 		return {"error": "金币不够，还差 %d" % (price - coins)}
 	coins -= price
 	var payload := _make_payload(style)
-	coins += int(payload.meta.coin_total)
-	payload.meta.balance = coins
+	_record_payload(payload)
 	return {"payload": payload}
 
 var _stand_step := 0

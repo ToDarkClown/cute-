@@ -1355,10 +1355,8 @@ func show_card_pack_shop() -> void:
 	resource_badges.hide()
 	reset_modal(root)
 	var items: Array=[]
-	for style in ["normal","premium","deluxe"]:
-		if not CardCollection.PACKS.has(style):continue
-		var pack: Dictionary=CardCollection.PACKS[style]
-		items.append({"style":style,"name":str(pack.name),"price":int(pack.price),"five_star":int(pack.weights[4])})
+	for style in CardCollection.PACKS:
+		items.append(CardCollection.stand_item(style, model.state.profile.card_pity[style]))
 	var opening: Control = script.new()
 	opening.reduced_motion=model.state.settings.reduced_motion
 	opening.buy_hook=func(style):return purchase_card_pack(style)
@@ -1402,12 +1400,38 @@ func mark_card_dex_seen() -> void:
 		request_save()
 
 func mark_card_dex_pages_viewed(indices: Array[int]) -> void:
-	var seen: Array = model.state.profile.card_dex_completed_seen
+	if not editor_test_backup.is_empty():
+		return
+	var profile: Dictionary = model.state.profile
+	var seen: Array = profile.card_dex_completed_seen
+	var pages := CardCollection.dex_pages()
+	var newly_seen: Array[int] = []
+	var reward := 0
 	for index in indices:
-		if index not in seen:
-			seen.append(index)
-	if editor_test_backup.is_empty():
-		request_save()
+		if index < 0 or index >= pages.size() or index in seen or index in newly_seen:
+			continue
+		if CardCollection.page_complete(pages[index], profile.card_dex):
+			newly_seen.append(index)
+			reward += CardCollection.PAGE_REWARD_PER_STAR * int(pages[index][0].star)
+	if newly_seen.is_empty():
+		return
+	if not preview and (store.blocked or not flush_save()):
+		notify("图鉴奖励尚未保存 · 重新打开图鉴后可重试")
+		return
+	var previous_coins: int = profile.coins
+	var previous_size := seen.size()
+	seen.append_array(newly_seen)
+	model.add_coins(reward)
+	if not preview:
+		var snapshot: Dictionary = model.state.duplicate(true)
+		if not store.save(snapshot):
+			seen.resize(previous_size)
+			profile.coins = previous_coins
+			notify("图鉴奖励尚未保存 · 重新打开图鉴后可重试")
+			return
+		model.state.save_sequence = maxi(model.state.save_sequence, snapshot.save_sequence)
+	main_view.refresh()
+	show_resource_changes()
 
 ## 开包台唯一的购买入口：扣费 → 抽卡 → 先存档 → 失败回滚。
 ## 返回 {"payload": Resource} 或 {"error": String}，演出层只认这两个字段。
@@ -1755,7 +1779,7 @@ func _input(event: InputEvent) -> void:
 			elif modal_open:
 				if small_mode():dismiss_companion_menu()
 				elif is_instance_valid(card_opening):
-					if not card_opening.close_dex():card_opening.close_opening()
+					if not card_opening.close_pack_odds() and not card_opening.close_dex():card_opening.close_opening()
 				else:close_modal()
 			elif not main_view.selected.is_empty():main_view.cancel_drag()
 			elif not small_mode():paused=not paused;main_view.refresh()

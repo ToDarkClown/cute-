@@ -27,6 +27,9 @@ const FontUI = preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
 
 const CARD_SIZE := Vector2(280, 392)
 const PACK_SIZE := Vector2(240, 340)
+const STAND_PACK_SCALE := 0.82
+const STAND_PACK_RISE := 22.0
+const STAND_TEXT_GAP := 14.0
 const FAN_SCALE := 0.72
 const FOCUS_SCALE := 1.15
 const FLY_STAGGER := 0.05
@@ -119,7 +122,7 @@ func open_pack(payload: Resource, entry_from: Vector2 = Vector2.INF) -> bool:
 	return true
 
 ## 选包台：同一个界面里选档位、撕包、翻卡，不再有单独的货架页。
-## items 每项 {"style": String, "name": String, "price": int, "five_star": int}
+## items 由购买方提供价格、概率、返币和保底展示数据。
 func open_stand(items: Array, entry_from: Vector2 = Vector2.INF) -> bool:
 	if state != State.IDLE or items.is_empty():
 		return false
@@ -189,7 +192,7 @@ func _build_stand_packs() -> void:
 	_stand_packs.clear()
 	var n := _stand_items.size()
 	var gap := 300.0
-	var cy: float = _pack_home().y + PACK_SIZE.y * 0.5
+	var cy: float = _pack_home().y + PACK_SIZE.y * 0.5 - STAND_PACK_RISE
 	for i in n:
 		var item: Dictionary = _stand_items[i]
 		var pack = TearablePackScript.new()
@@ -202,7 +205,7 @@ func _build_stand_packs() -> void:
 		pack.z_index = 5
 		_world.add_child(pack)
 		pack.pivot_offset = PACK_SIZE * 0.5
-		pack.scale = Vector2(0.82, 0.82)
+		pack.scale = Vector2.ONE * STAND_PACK_SCALE
 		var cx: float = size.x * 0.5 + (float(i) - (float(n) - 1.0) * 0.5) * gap
 		pack.position = Vector2(cx, cy) - PACK_SIZE * 0.5
 		pack.clicked.connect(_pick_stand.bind(i))
@@ -388,6 +391,7 @@ func _build_backdrop() -> void:
 	_hint.offset_bottom = -82
 	_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hint.z_index = 75
 	add_child(_hint)
 	_action = _button("撕开卡包",_advance)
@@ -409,7 +413,7 @@ func _build_backdrop() -> void:
 	_exit_button.offset_bottom = 62.0
 	add_child(_exit_button)
 
-## 选包台：顶部三档 tab + 卡包下方的价格行（金额后面跟金币徽标）
+## 卡包下方的文字可点击查看概率与返币详情。
 func _build_stand_bar() -> void:
 	_stand_bar = Control.new()
 	_stand_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -420,17 +424,26 @@ func _build_stand_bar() -> void:
 	_coin_tex = CoinIcon.texture()
 	var n := _stand_items.size()
 	var gap := 300.0
+	var pack_bottom := _pack_home().y + PACK_SIZE.y * (1.0 + STAND_PACK_SCALE) * 0.5 - STAND_PACK_RISE
 	for i in n:
 		var item: Dictionary = _stand_items[i]
 		var cx: float = size.x * 0.5 + (float(i) - (float(n) - 1.0) * 0.5) * gap
+		var details_button := _button("", _show_pack_odds.bind(item))
+		details_button.name = "PackOdds_" + str(item.style)
+		details_button.tooltip_text = "查看%s的概率与返币" % item.name
+		for mode in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+			details_button.add_theme_stylebox_override(mode, StyleBoxEmpty.new())
+		details_button.z_index = 0
+		details_button.position = Vector2(cx - 130.0, pack_bottom + STAND_TEXT_GAP)
+		details_button.size = Vector2(260, 100)
+		_stand_bar.add_child(details_button)
+
 		var box := VBoxContainer.new()
-		box.position = Vector2(cx - 130.0, _pack_home().y + PACK_SIZE.y * 0.5 + 148.0)
-		box.custom_minimum_size = Vector2(260, 96)
-		box.size = Vector2(260, 96)
+		box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		box.alignment = BoxContainer.ALIGNMENT_CENTER
 		box.add_theme_constant_override("separation", 2)
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_stand_bar.add_child(box)
+		details_button.add_child(box)
 
 		var title := _label(18, Color("cdbfa2"))
 		title.text = str(item.get("name", ""))
@@ -456,7 +469,92 @@ func _build_stand_bar() -> void:
 		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(coin)
 
+		var rate := _label(12, Color("f0e2bb"))
+		rate.name = "PackRate"
+		rate.text = "五星 %.1f%%/张 · 每包 %.1f%%" % [100.0 * item.card_five, 100.0 * item.pack_five]
+		box.add_child(rate)
 
+		var pity_line := _label(12, Color("e2cf9c"))
+		pity_line.name = "PackPity"
+		pity_line.text = "保底 %d/%d 包" % [item.missed, item.pity]
+		box.add_child(pity_line)
+
+func _show_pack_odds(item: Dictionary) -> void:
+	if _stand_bar.has_node("PackOddsDetails"):
+		return
+	var popup := ColorRect.new()
+	popup.name = "PackOddsDetails"
+	popup.color = Color(0.04, 0.055, 0.045, 0.76)
+	popup.z_index = 10
+	popup.mouse_filter = Control.MOUSE_FILTER_STOP
+	_stand_bar.add_child(popup)
+	popup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	popup.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var card := PanelContainer.new()
+	center.add_child(card)
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color("172f2b")
+	panel.border_color = Color("b6955e")
+	panel.set_border_width_all(1)
+	panel.set_corner_radius_all(10)
+	panel.set_content_margin_all(22)
+	card.add_theme_stylebox_override("panel", panel)
+
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	card.add_child(box)
+	var title := _label(24, Color("ffe9ad"))
+	title.text = "%s · %d 金币" % [item.name, item.price]
+	box.add_child(title)
+
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(grid)
+	for heading in ["星级", "单张概率", "基础返币"]:
+		var label := _label(16, Color("ffe9ad"))
+		label.text = heading
+		grid.add_child(label)
+	for i in item.probabilities.size():
+		for cell in ["%d★" % (i + 1), "%.1f%%" % (100.0 * item.probabilities[i]), "%d 金币" % item.pay[i]]:
+			var label := _label(16, Color("f6ecd8"))
+			label.text = cell
+			grid.add_child(label)
+
+	var notes := _label(16, Color("f0e2bb"))
+	notes.name = "PackOddsNotes"
+	notes.text = ("每组五张。自然出五星 %.1f%%，兑付保底后每包 %.1f%%。\n"
+		+ "五星返币 %d，是售价的 %.1f 倍。\n"
+		+ "同档已连续 %d 包无五星，最多再开 %d 包必出；各档独立，出五星清零。\n"
+		+ "五张全是一星时升一张为二星；首获该卡位返币 ×1.5 向上取整。\n"
+		+ "长期单包返还率 %.1f%%，含升星与保底，首获和图鉴奖励另计。") % [
+			100.0 * item.pack_five, 100.0 * item.five_star, item.pay[4],
+			float(item.pay[4]) / float(item.price), item.missed, item.pity - item.missed, 100.0 * item.rtp]
+	box.add_child(notes)
+	var close := _button("关闭", close_pack_odds)
+	close.name = "PackOddsClose"
+	close.focus_next = NodePath(".")
+	close.focus_previous = NodePath(".")
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.custom_minimum_size = Vector2(108, 38)
+	box.add_child(close)
+	close.grab_focus()
+
+func close_pack_odds() -> bool:
+	if not is_instance_valid(_stand_bar):
+		return false
+	var popup := _stand_bar.get_node_or_null("PackOddsDetails")
+	if popup == null:
+		return false
+	_stand_bar.remove_child(popup)
+	popup.queue_free()
+	return true
 
 func _update_tabs() -> void:
 	for i in _stand_tabs.size():
@@ -566,7 +664,10 @@ func _set_prompt(message: String, action := "", warning := false) -> void:
 		_hint_timer = null
 	_hint.text = message
 	_hint.visible = not message.is_empty()
-	if warning:
+	if _stand and _payload == null:
+		_hint.remove_theme_stylebox_override("normal")
+		_hint.add_theme_color_override("font_color", Color("f4ae78") if warning else Color("ffedc6"))
+	elif warning:
 		NoticeStyle.label_plate(_hint, Color("54352b"), Color("f4ae78"), Color("fff1da"), Vector2(16, 6))
 	else:
 		NoticeStyle.label_plate(_hint, Color("172f2b"), Color("b6955e"), Color("ffedc6"), Vector2(16, 6))

@@ -5,17 +5,23 @@ const Card = preload("res://scripts/card_pack/card_data.gd")
 const Payload = preload("res://scripts/card_pack/pack_payload.gd")
 
 const NAME = "萝卜卡包"
+## 三档是一条"稳 → 均衡 → 赌"的阶梯，不是同一件东西三个价：
+## 单张五星 0.4%/0.6%/1.0%，每包含金 5.0%/6.6%/9.8%，五星返币 3.6/4.2/4.3 倍包价，
+## 保底 25/20/14 包，最低返还 63%/46%/41%。越贵越空、越贵越赌、也越贵越容易见到金卡。
 const PACKS = {
-	"normal": {"name":"普通卡包","price":19,"weights":[77,12,9,1,1]},
-	"premium": {"name":"高级卡包","price":29,"weights":[53,26,16,3,2]},
-	"deluxe": {"name":"豪华卡包","price":59,"weights":[0,10,79,6,5]},
+	"normal": {"name":"普通卡包","price":19,"weights":[665,265,50,16,4],"pay":[2,4,5,14,68],"pity":25},
+	"premium": {"name":"高级卡包","price":39,"weights":[648,252,72,22,6],"pay":[3,6,11,30,164],"pity":20},
+	"deluxe": {"name":"豪华卡包","price":79,"weights":[630,252,88,20,10],"pay":[6,8,12,34,340],"pity":14},
 }
+const CARDS_PER_PACK := 5
+const PENDING_PAY_VERSION := 1
 const LEGACY_PACK_PRICES = {"normal": 20, "premium": 30, "deluxe": 59}
 const PAYOUTS = [2, 5, 8, 28, 66]
 const PREVIOUS_PAYOUTS = [1, 2, 4, 18, 70]
 const LEGACY_DUPLICATE_PAYOUTS = [3, 9, 22, 90, 350]
 const COUNT_LIMIT = 1000000000
 const PAGE_SIZE := 9
+const PAGE_REWARD_PER_STAR := 60
 ## The keys are permanent collection slots, including already purchased packs.
 const MONSTER_ART = {
 	"slime": ["shell_thrower", "果壳投筐怪", "远投后排"],
@@ -47,6 +53,10 @@ static func install(profile: Dictionary) -> void:
 	if not profile.has("card_dex_new"):profile.card_dex_new=[]
 	if not profile.has("card_dex_pages"):profile.card_dex_pages=[]
 	if not profile.has("card_dex_completed_seen"):profile.card_dex_completed_seen=[]
+	if not profile.has("card_pity"):
+		profile.card_pity = {}
+		for style in PACKS:
+			profile.card_pity[style] = 0
 
 ## 同一张卡每个星级各占一格：15 张 × 5 星 = 75 格，按星级分册，每册 9 格
 static func dex_pages() -> Array:
@@ -121,6 +131,12 @@ static func valid(profile: Dictionary, number: Callable) -> bool:
 	for id in fresh:
 		if not id is String or not dex.has(id) or seen.has(id):return false
 		seen[id]=true
+	var pity = profile.get("card_pity")
+	if not pity is Dictionary or pity.size() != PACKS.size():
+		return false
+	for style in PACKS:
+		if not number.call(pity.get(style), 0, int(PACKS[style].pity) - 1, true):
+			return false
 	return valid_pending(profile.get("card_pack_pending", {}), dex, number)
 
 static func valid_pending(value: Variant, dex: Dictionary, number: Callable) -> bool:
@@ -132,27 +148,41 @@ static func valid_pending(value: Variant, dex: Dictionary, number: Callable) -> 
 		return false
 	if value.has("price") and not number.call(value.price, 1, COUNT_LIMIT, true):
 		return false
+	var current: bool = value.has("pay_version")
 	var legacy: bool = value.has("bonus")
-	if (legacy and not value.bonus in [0, 30]) or not value.get("cards") is Array or value.cards.size() != 5:
+	var pack: Dictionary = PACKS[value.style]
+	if current and (value.pay_version != PENDING_PAY_VERSION or value.get("price") != pack.price or legacy):
+		return false
+	if (legacy and not value.bonus in [0, 30]) or not value.get("cards") is Array or value.cards.size() != CARDS_PER_PACK:
 		return false
 	var seen := {}
 	for card in value.cards:
 		if not card is Dictionary or not card.get("id") is String or seen.has(card.id):
 			return false
-		if not number.call(card.get("star"), 1, PAYOUTS.size(), true) or not has_cell(dex, card.id, int(card.star)):
+		if not number.call(card.get("star"), 1, pack.pay.size(), true) or not has_cell(dex, card.id, int(card.star)):
 			return false
 		var tier := int(card.star) - 1
-		var allowed := [0, LEGACY_DUPLICATE_PAYOUTS[tier]] if legacy else [PAYOUTS[tier], PREVIOUS_PAYOUTS[tier]]
-		if not card.get("coins") in allowed:
-			return false
+		if current:
+			if not card.get("first_copy") is bool or card.get("coins") != card_payout(pack.pay[tier], card.first_copy):
+				return false
+		else:
+			var allowed := [0, LEGACY_DUPLICATE_PAYOUTS[tier]] if legacy else [PAYOUTS[tier], PREVIOUS_PAYOUTS[tier]]
+			if not card.get("coins") in allowed:
+				return false
 		seen[card.id] = true
 	return true
 
 static func pending_record(payload: Resource) -> Dictionary:
 	var cards: Array = []
+	var record := {"id": String(payload.pack_id), "style": payload.pack_style, "price": payload.meta.price, "cards": cards}
+	if payload.meta.has("pay_version"):
+		record.pay_version = payload.meta.pay_version
 	for card in payload.cards:
-		cards.append({"id": String(card.card_id), "star": card.star, "coins": card.coin_value})
-	return {"id": String(payload.pack_id), "style": payload.pack_style, "price": payload.meta.price, "cards": cards}
+		var saved := {"id": String(card.card_id), "star": card.star, "coins": card.coin_value}
+		if record.has("pay_version"):
+			saved.first_copy = saved.id in payload.meta.new_ids
+		cards.append(saved)
+	return record
 
 static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 	var payload := Payload.new()
@@ -162,15 +192,21 @@ static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 	for entry in catalog():
 		entries[entry.id] = entry
 	var refund := 0
+	var new_ids: Array = []
 	for saved in record.cards:
 		var card := make_card(entries[saved.id], int(saved.star), art)
-		# 旧包保留已标明的金额，原本没有返币的卡按现行星级金额结算。
+		# 历史零金额沿用改版前的恢复规则。其余金额直接使用购买记录。
 		card.coin_value = int(saved.coins) if saved.coins > 0 else PAYOUTS[card.star - 1]
 		refund += card.coin_value
 		payload.cards.append(card)
+		if saved.get("first_copy", false):
+			new_ids.append(saved.id)
 	var pack: Dictionary = PACKS[record.style]
 	var price := int(record.get("price", LEGACY_PACK_PRICES[record.style]))
 	payload.meta = {"title": pack.name, "price": price, "coin_total": refund}
+	if record.has("pay_version"):
+		payload.meta.pay_version = record.pay_version
+		payload.meta.new_ids = new_ids
 	return payload
 
 static func make_card(entry: Dictionary, star: int, art: RefCounted) -> Resource:
@@ -184,11 +220,59 @@ static func make_card(entry: Dictionary, star: int, art: RefCounted) -> Resource
 	return card
 
 static func roll_star(weights: Array) -> int:
-	var roll := randi_range(1,100)
+	var roll := randi_range(1, weight_total(weights))
 	for i in weights.size():
 		roll-=int(weights[i])
 		if roll<=0:return i+1
 	return weights.size()
+
+static func weight_total(weights: Array) -> int:
+	var total := 0
+	for weight in weights:
+		total += int(weight)
+	return total
+
+static func roll_pack(style: String, missed: int) -> Array[int]:
+	var pack: Dictionary = PACKS[style]
+	var stars: Array[int] = []
+	for i in CARDS_PER_PACK:
+		stars.append(roll_star(pack.weights))
+	if stars.count(1) == CARDS_PER_PACK:
+		stars[randi_range(0, CARDS_PER_PACK - 1)] = 2
+	if missed + 1 >= int(pack.pity) and not 5 in stars:
+		stars[randi_range(0, CARDS_PER_PACK - 1)] = 5
+	return stars
+
+static func pity_after(missed: int, stars: Array[int]) -> int:
+	return 0 if 5 in stars else missed + 1
+
+static func card_payout(base: int, first_copy: bool) -> int:
+	return ceili(base * 1.5) if first_copy else base
+
+static func stand_item(style: String, missed: int) -> Dictionary:
+	var pack: Dictionary = PACKS[style]
+	var probabilities: Array[float] = []
+	var total := float(weight_total(pack.weights))
+	var mean := 0.0
+	for i in pack.weights.size():
+		var probability := float(pack.weights[i]) / total
+		probabilities.append(probability)
+		mean += probability * float(pack.pay[i])
+	var five := probabilities[4]
+	var no_five := pow(1.0 - five, CARDS_PER_PACK)
+	var limit: int = pack.pity
+	var next_five := 1.0 - no_five
+	# Each renewal cycle ends with a natural 5★ or with the hard guarantee.
+	var long_run_five := next_five / (1.0 - pow(no_five, limit))
+	var forced := long_run_five * pow(no_five, limit)
+	var floor_gain := pow(probabilities[0], CARDS_PER_PACK) * float(pack.pay[1] - pack.pay[0])
+	var replaced_mean := (mean - five * float(pack.pay[4])) / (1.0 - five)
+	replaced_mean += floor_gain / (no_five * CARDS_PER_PACK)
+	var pack_mean := CARDS_PER_PACK * mean + floor_gain + forced * (float(pack.pay[4]) - replaced_mean)
+	return {"style":style,"name":pack.name,"price":pack.price,"pay":pack.pay,
+		"probabilities":probabilities,"card_five":five,"pack_five":next_five,
+		"five_star":long_run_five,"next_five":1.0 if missed + 1 >= limit else next_five,
+		"missed":missed,"pity":limit,"rtp":pack_mean / float(pack.price)}
 
 # 购买时登记卡牌并确定返还金额，调用方在翻完后入账。
 static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: StringName) -> Resource:
@@ -200,25 +284,31 @@ static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: 
 	payload.pack_style=style
 	var pool := catalog()
 	pool.shuffle()
+	var missed: int = profile.card_pity[style]
+	var stars := roll_pack(style, missed)
+	profile.card_pity[style] = pity_after(missed, stars)
 	var refund := 0
 	var new_ids: Array = []
-	for entry in pool.slice(0,5):
+	for i in CARDS_PER_PACK:
+		var entry := pool[i]
 		var id: String = entry.id
-		var card := make_card(entry, roll_star(pack.weights), art)
-		card.coin_value = PAYOUTS[card.star - 1]
+		var card := make_card(entry, stars[i], art)
+		var first_copy := not has_cell(dex, id, card.star)
+		card.coin_value = card_payout(pack.pay[card.star - 1], first_copy)
+		if first_copy:
+			new_ids.append(id)
 		refund += card.coin_value
 		payload.cards.append(card)
 		if dex.has(id):
-			var stars: Array = dex[id].get("stars", [int(dex[id].best_star)])
-			if card.star not in stars:
-				stars.append(card.star)
-			dex[id].stars = stars
+			var collected_stars: Array = dex[id].get("stars", [int(dex[id].best_star)])
+			if card.star not in collected_stars:
+				collected_stars.append(card.star)
+			dex[id].stars = collected_stars
 			dex[id].count=mini(COUNT_LIMIT,int(dex[id].count)+1)
 			dex[id].best_star=maxi(dex[id].best_star,card.star)
 		else:
 			dex[id]={"count":1,"best_star":card.star,"stars":[card.star]}
 			profile.card_dex_new.append(id)
-			new_ids.append(id)
 	payload.meta={"title":pack.name,"price":pack.price,"coin_total":refund,
-		"balance":profile.coins,"new_ids":new_ids,"close_label":"返回机台"}
+		"balance":profile.coins,"new_ids":new_ids,"close_label":"返回机台","pay_version":PENDING_PAY_VERSION}
 	return payload
