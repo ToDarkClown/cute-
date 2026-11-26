@@ -13,6 +13,7 @@ def check(root=ROOT):
     spec=read("design/garden-guard/balance_v2/balance_spec.json")
     runtime=read("game/data/s5_balance_v2.json")
     proposal=read("design/garden-guard/balance_v2/campaign_proposal.json")
+    presentation=read("tools/policy_garden_guard_s5_guardian_refresh.json")["balance_text"]
     failures=[];assertions=0
     def expect(ok,label):
         nonlocal assertions
@@ -24,7 +25,12 @@ def check(root=ROOT):
         indexed={row["id"]:row for row in runtime[kind]}
         for design in spec[kind]:
             row=indexed.get(design["id"],{})
-            for key,value in design.items():expect(row.get(key)==value,kind+" "+design["id"]+" "+key)
+            for key,value in design.items():
+                if kind=="guardians" and design["id"] in presentation:
+                    labels=presentation[design["id"]]
+                    if key=="name":value=labels["name"]
+                    elif key=="skill":value={**value,"name":labels["skill_name"]}
+                expect(row.get(key)==value,kind+" "+design["id"]+" "+key)
     nodes=set(re.findall(r'^\t"([a-z_]+)":\s*\{',(root/"game/scripts/garden_guard/s5_progress.gd").read_text(encoding="utf-8"),re.M))
     expect(set(runtime["talent_mapping"])==nodes and len(nodes)==28,"all 28 talent nodes")
     for row in runtime["guardians"]:

@@ -105,7 +105,12 @@ class S3Checker(GardenChecker):
         for actor in self.policy['actors']:
             for clip in actor['clips']:
                 w,h=clip['cell']
-                expected.append({'resource':actor['resource'],'name':clip['name'],'fps_initial':clip['fps'],'loop':clip['loop'],'frames':[{'source':aliases[clip['source_alias']],'region':[i*w,0,w,h]} for i in range(clip['frames'])]})
+                order=clip.get('playback_cells', range(clip['frames']))
+                durations=clip.get('frame_durations', [1.0]*clip['frames'])
+                columns=clip.get('columns',max(order,default=0)+1)
+                frames=[{'source':aliases[clip['source_alias']],'region':[cell%columns*w,cell//columns*h,w,h],'duration':duration}
+                        for cell,duration in zip(order,durations,strict=True)]
+                expected.append({'resource':actor['resource'],'name':clip['name'],'fps_initial':clip['fps'],'loop':clip['loop'],'frames':frames})
         for clip in self.policy['effects']:
             w,h=clip['cell']
             expected.append({'resource':clip['resource'],'name':clip['clip'],'fps_initial':clip['fps'],'loop':clip['loop'],'frames':[{'source':aliases[clip['source_alias']],'region':[i*w,0,w,h]} for i in range(clip['frames'])]})

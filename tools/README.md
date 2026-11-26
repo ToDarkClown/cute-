@@ -1,5 +1,25 @@
 # 素材与文档检查工具
 
+## S5 支援怪上线后的关卡数值调整（2026-11-25）
+
+主线 G001–G100 和经典／挑战 L01–L09、C01–C03 的新出征读取 `game/data/s5_battle_tuning.json`。波次预告、地图编辑器、工作台的内置关卡信息和战斗共用同一出怪队列。新关按独立的数值版本保存生命、攻速和出场表，旧战斗快照保留原数值。
+
+- G005、G008、G022、G041、G053 各用一波引入投筐、加速、降攻速、治疗、冻结。后续高压波把多种支援效果分到不同入口。G060、G080、G100 各增加一轮分路缓冲，主线共 519 波。
+- 第 61 关起加强终波，章末终波的出怪更紧。双仓和护送主线开局多 1 粮。硬壳史莱姆保留 50% 物抗，术式守卫加伤，蘑菇扩大溅射，前排和后排提高了生命余量。
+- 摇杆老虎机、跑灯水果机、萝卜卡包采用当前的怪物立绘和名称。符号索引、卡牌 ID 和金币规则继续沿用，已有收藏可读。
+
+关卡安排参考《植物大战僵尸》逐步引入机制的做法。阵容克制参考 Ironhide 的物理与术式分工。对控制时长与高密度组合的调整参考 Ninja Kiwi 对连控的处理。 [George Fan 的 GDC 分享](https://www.gdcvault.com/play/1015541/How-I-Got-My-Mom) · [Ironhide 护甲说明](https://support.ironhidegames.com/support/solutions/articles/4000223666-armor-types-breakdown-kingdom-rush-battles-guide) · [Ninja Kiwi 平衡说明](https://store.steampowered.com/oldnews/?appgroupname=Bloons+TD+6&appids=960090&feed=steam_community_announcements&enddate=1672560000)
+
+复验使用 `s5_balance_campaign_test`、`s5_campaign_test` 和 `s5_battle_support_test`。波次与存档结构使用 `s5_campaign100_test`。小游戏使用 `s5_slot_test --visible`、`s5_arcade_deluxe_test --visible` 和 `s5_card_pack_test --visible`。通过 `python -X utf8 tools/run_s5_runtime.py <测试名>` 启动。
+
+## S5 战斗状态、支援来敌与投筐怪帽饰（2026-11-25）
+
+怪物技能说明见波次预告。角色状态图标可悬停查看名称和可计算的剩余持续时间。萝卜小铺的怪物分类可试穿四套新怪皮肤与四顶果壳投筐怪帽子。
+
+两张 ImageGen 原画保存在 `research/garden-guard/battle_support/`。使用 Agent Sprite Forge 的 `assemble_frames.py` 去底和切格，再做角色局部网格形变、帧图集与双造型逐帧帽饰锚点。可用 `python tools/prepare_s5_battle_support.py <新暂存目录> --forge-scripts <已安装的generate2dsprite/scripts目录>` 复现。新增美术由 `tools/policy_garden_guard_s5_battle_support.json` 独立登记。
+
+专项命令为 `python -X utf8 tools/run_s5_runtime.py s5_battle_support_test --visible`，覆盖替换波次、状态时钟、存档恢复、商城和实际画面取样。状态设计参考 Godot JRPG 的定时状态与属性修正方式。 [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge) · [Godot JRPG 状态系统](https://github.com/kuryart/godot-jrpg/blob/main/addons/godot_jrpg/docs/README.md)
+
 ## S5-2 战斗与百关回归（2026-11-21）
 
 守卫、怪物、拦截、技能、天赋和100关516波使用独立的S5-2运行配置；原方案及输入快照保留在 `design/garden-guard/balance_v2/`。实装与证据入口为 `design/garden-guard/S5-战斗重设计实装报告.md`。
@@ -108,6 +128,8 @@ python tools/test_godot_checker.py --godot '<godot_console.exe>'
 S2整体验证入口为tools/run_full_tests.ps1 -Godot <引擎路径>；tools/run_full_runtime_tests.py拒绝引擎脚本错误和旧报告假通过。full_model_test.gd直接运行正式模型的九关零补给轨迹、代表关卡不同阵容、4096升级组合、迁移和保存故障；app_test.gd验证真实Window与完整视图。tools/build_full_assets.py只导入已批准的S2增量，不刷新已有policy。tools/package_full.py导出Windows Full、完整许可、独立EXE/PCK启动和保存检查、ZIP CRC与哈希。官方4.7.2 Standard模板路径在game/export_presets.cfg中配置。S1构建脚本保留作历史生成源，勿在S2工程运行build_s1_assets.py；package_s1.py会拒绝覆盖冻结S1包，run_s1_tests.ps1转到隔离S1回归。
 
 ## 其他保留工具
+
+篮球鸡与萝卜猫的确认稿、动作母图和生成记录保存在 `research/garden-guard/guardian_refresh/`。`python tools/prepare_s5_guardian_refresh.py <空暂存目录>` 使用 Pillow、NumPy 和 SciPy 生成帧条、换装颜色及配件锚点。`tools/policy_garden_guard_s5_guardian_refresh.json` 单独记录替换，S5 历史登记继续冻结。
 
 最终归档另用python tools/verify_full_zip.py：检查ZIP CRC、安全解压与二进制哈希，直接运行解压后的EXE验证新档、真实S1中途档迁移与原档保留，收据在builds/garden_guard_full_windows.verification.json及design/garden-guard/validation/s2_archive_checks.json。含ZIP哈希的收据位于ZIP之外，避免自包含循环。
 

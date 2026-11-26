@@ -7,6 +7,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tkinter as tk
 from pathlib import Path
@@ -27,6 +28,7 @@ CATALOG = GAME / "data/campaign100"
 OVERRIDES = PROFILE / "appdata/GardenGuardS1/garden_guard_campaign/maps.json"
 MODES = ("主战场", "小院", "桌宠")
 SIZES = ("1600×900", "1280×720", "1440×900", "1920×1080")
+MAX_STARTING_COINS = 1_000_000_000
 PRESETS = {
     "主战场 · G001": (MODES[0], "G001", SIZES[0], False),
     "主战场 · G071 · 大字号": (MODES[0], "G071", SIZES[1], True),
@@ -59,6 +61,17 @@ def write_json(path, value):
         json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     temporary.replace(path)
+
+
+def parse_starting_coins(value):
+    value = value.strip()
+    if not value:
+        return None
+    if value.isdecimal() and len(value) <= len(str(MAX_STARTING_COINS)):
+        coins = int(value)
+        if coins <= MAX_STARTING_COINS:
+            return coins
+    raise ValueError(f"启动金币请输入 0–{MAX_STARTING_COINS:,} 之间的整数，或留空。")
 
 
 def previewable_level(level, level_id):
@@ -96,6 +109,20 @@ def find_godot():
         if executable:
             return str(Path(executable).resolve())
     raise OSError("找不到 Godot。请把 GODOT_BIN 设为 Godot 控制台可执行文件的路径。")
+
+
+def runtime_campaign():
+    with tempfile.TemporaryDirectory(prefix="garden_guard_catalog_") as temporary:
+        report, request = (Path(temporary) / name for name in ("catalog.json", "request.json"))
+        write_json(request, {"action": "catalog"})
+        command = [find_godot(), "--headless", "--path", str(GAME), "--script",
+                   str(TOOLS / "workbench_runtime.gd"), "--", str(report), str(request)]
+        result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
+                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=10)
+        fatal, _ = engine_errors(result.stdout + result.stderr)
+        if result.returncode or fatal:
+            raise OSError("Godot 无法读取当前关卡队列")
+        return read_json(report)["levels"]
 
 
 def check_command(check, godot):
@@ -160,6 +187,7 @@ class Workbench:
         self.level = tk.StringVar(value="G001")
         self.size = tk.StringVar(value=SIZES[0])
         self.large_text = tk.BooleanVar()
+        self.starting_coins = tk.StringVar()
         self.preset = tk.StringVar(value=next(iter(PRESETS)))
         fields = (
             ("预设", self.preset, tuple(PRESETS) + tuple(self.custom)),
@@ -181,9 +209,12 @@ class Workbench:
         ttk.Button(tools, text="保存预设", command=self.save_preset).pack(side="left")
         ttk.Button(tools, text="删除预设", command=self.delete_preset).pack(side="left", padx=6)
         ttk.Checkbutton(page, text="大字号", variable=self.large_text).grid(row=4, column=1, sticky="w", pady=8)
-        ttk.Button(page, text="启动场景", command=self.launch_scene).grid(row=5, column=1, sticky="w", pady=(12, 6))
+        ttk.Label(page, text="启动金币").grid(row=5, column=0, sticky="w", pady=8)
+        ttk.Entry(page, textvariable=self.starting_coins, width=16).grid(row=5, column=1, sticky="w")
+        ttk.Label(page, text="留空使用默认余额，仅对本次测试生效。").grid(row=5, column=2, sticky="w", padx=10)
+        ttk.Button(page, text="启动场景", command=self.launch_scene).grid(row=6, column=1, sticky="w", pady=(12, 6))
         self.scene_hint = tk.StringVar()
-        ttk.Label(page, textvariable=self.scene_hint).grid(row=6, column=1, columnspan=2, sticky="w", pady=6)
+        ttk.Label(page, textvariable=self.scene_hint).grid(row=7, column=1, columnspan=2, sticky="w", pady=6)
         self.update_scene_fields()
 
     def build_checks(self, tabs):
@@ -285,12 +316,18 @@ class Workbench:
         }[self.mode.get()])
 
     def apply_preset(self, _event=None):
-        mode, level, size, large_text = {**PRESETS, **self.custom}[self.preset.get()]
+        mode, level, size, large_text, *coins = {**PRESETS, **self.custom}[self.preset.get()]
         for variable, value in zip((self.mode, self.level, self.size, self.large_text), (mode, level, size, large_text)):
             variable.set(value)
+        self.starting_coins.set(str(coins[0]) if coins and coins[0] is not None else "")
         self.update_scene_fields()
 
     def save_preset(self):
+        try:
+            coins = parse_starting_coins(self.starting_coins.get())
+        except ValueError as error:
+            self.status.set(str(error))
+            return
         name = simpledialog.askstring("保存场景预设", "预设名称", parent=self.window)
         if not name or not name.strip():
             return
@@ -300,7 +337,7 @@ class Workbench:
             return
         if name in self.custom and not messagebox.askyesno("场景预设", f"覆盖「{name}」？", parent=self.window):
             return
-        values = (self.mode.get(), self.level.get(), self.size.get(), self.large_text.get())
+        values = (self.mode.get(), self.level.get(), self.size.get(), self.large_text.get(), coins)
         self.update_presets({**self.custom, name: values}, name)
 
     def delete_preset(self):
@@ -327,8 +364,16 @@ class Workbench:
 
     def reload_campaign(self):
         try:
-            ids = read_json(CATALOG / "index.json")["ids"]
-            self.levels = {level: read_json(CATALOG / f"{level.lower()}.json") for level in ids}
+            self.levels = runtime_campaign()
+            self.builtin_origin = "内置关卡"
+        except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+            self.builtin_origin = "内置地图底稿"
+            try:
+                ids = read_json(CATALOG / "index.json")["ids"]
+                self.levels = {level: read_json(CATALOG / f"{level.lower()}.json") for level in ids}
+            except (OSError, ValueError, KeyError) as error:
+                self.status.set(f"读取关卡失败 · {error}")
+        try:
             self.overrides = {}
             if OVERRIDES.is_file():
                 saved = read_json(OVERRIDES)
@@ -378,7 +423,7 @@ class Workbench:
         if level_id:
             level = self.overrides.get(level_id, self.levels[level_id])
             paths = level["recipe"]["variants"][0]["paths"]
-            origin = "工作台自定义关卡" if level_id in self.overrides else "内置关卡"
+            origin = "工作台自定义关卡" if level_id in self.overrides else self.builtin_origin
             self.level_title.configure(text=f"{level_id} · {level['name']}")
             self.level_info.configure(text=f"{len(paths)} 路 · {len(level['waves'])} 波 · {GOALS[level['goal']]} · {origin}")
         else:
@@ -493,14 +538,19 @@ class Workbench:
             write_json(Path(path), self.overrides[level])
 
     def launch_scene(self):
+        try:
+            coins = parse_starting_coins(self.starting_coins.get())
+        except ValueError as error:
+            self.status.set(str(error))
+            return
         self.launch_preview(
-            self.mode.get(), self.level.get(), self.size.get(), self.large_text.get()
+            self.mode.get(), self.level.get(), self.size.get(), self.large_text.get(), starting_coins=coins
         )
 
     def launch_level(self, editor):
         self.launch_preview("主战场", self.selected_level(), self.size.get(), self.large_text.get(), editor)
 
-    def launch_preview(self, mode, level, size, large_text, editor=False):
+    def launch_preview(self, mode, level, size, large_text, editor=False, *, starting_coins=None):
         if mode == "主战场" and level not in self.levels:
             self.status.set("请选择有效的百关编号。")
             return
@@ -508,6 +558,7 @@ class Workbench:
         self.launch_runtime(title, {
             "action":"preview", "level":level or "G001", "mode":{"主战场":"main", "小院":"garden", "桌宠":"pet"}[mode],
             "wave":1, "phase":"prep", "unlock":"all", "large":large_text, "editor":editor,
+            **({"starting_coins":starting_coins} if starting_coins is not None else {}),
             **({"extent":[int(part) for part in size.split("×")]} if mode == "主战场" else {}),
         })
 

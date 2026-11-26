@@ -81,7 +81,7 @@ func _check_clip(spec: Dictionary) -> void:
 		if texture == null:
 			errors.append("Missing texture: " + label)
 			continue
-		if not is_equal_approx(library.get_frame_duration(animation, i), 1.0):
+		if not is_equal_approx(library.get_frame_duration(animation, i), float(expected_frame.get("duration", 1.0))):
 			errors.append("Wrong relative frame duration: " + label)
 		if expected_frame["region"] == null:
 			if texture.resource_path != expected_frame["source"]:

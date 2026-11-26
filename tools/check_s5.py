@@ -5,8 +5,20 @@ from check_s4 import S4Checker
 from check_assets import IMAGE_SUFFIXES,TEXT_SUFFIXES,exact_file,image_metadata,sha
 class S5Checker(S4Checker):
  def __init__(self,root):super().__init__(root);self.stage='S5'
+ def refresh_hash(self,path,previous):
+  replacement=self.guardian_refresh['replacements'].get(path)
+  if replacement is None:return previous
+  self.require(replacement['previous_sha256']==previous,'guardian_refresh_base',path)
+  self.refresh_checked.add(path)
+  return replacement['sha256']
  def check_profile(self):
   approved=super().check_profile();old=self.policy;self.stage='S5'
+  self.guardian_refresh=self.load('tools/policy_garden_guard_s5_guardian_refresh.json')
+  self.refresh_checked=set()
+  self.require(set(self.guardian_refresh['actors'])=={'deepseek','claude'}
+               and bool(self.guardian_refresh['provenance']),'guardian_refresh_provenance','Two original character designs')
+  for path,digest in self.guardian_refresh['sources'].items():
+   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'guardian_refresh_source',path)
   policy=self.load('tools/policy_garden_guard_s5.json');catalog=self.load('research/garden-guard/catalog_garden_guard_s5.json');manifest=self.load('research/garden-guard/generated_art_manifest_s5.json');plan=self.load('design/garden-guard/s5_asset_plan.json')
   self.require(manifest[:134]==self.load('research/garden-guard/generated_art_manifest_s4.json') and len(manifest)==346,'s4_inheritance','S4 manifest frozen; exactly 212 S5 images')
   for key in ['files','actors','effects','generated_assets']:self.require(policy[key]==catalog[key],'profile_drift',key)
@@ -17,12 +29,14 @@ class S5Checker(S4Checker):
    self.require(item.get('status')=='complete' and bool(item.get('license')) and bool(item.get('provenance')),'unfinished_art',item['id'])
    self.require({k:item[k] for k in ['id','target','canvas','sha256']}==facts.get(item['id']),'art_drift',item['id'])
    self.require(all(item[k]==planned[item['id']][k] for k in ['target','canvas']),'approval_fact',item['id'])
-   f=exact_file(self.root/'game',item['target'][6:]);raw=f.read_bytes();self.require(sha(raw)==item['sha256'],'generated_hash',item['id'])
+   f=exact_file(self.root/'game',item['target'][6:]);raw=f.read_bytes()
+   digest=self.refresh_hash('game/'+item['target'][6:],item['sha256'])
+   self.require(sha(raw)==digest,'generated_hash',item['id'])
    if f.suffix=='.svg':
     tree=ET.fromstring(raw);size=[int(tree.attrib['width']),int(tree.attrib['height'])];self.require(not any(e.tag.endswith('text') for e in tree.iter()),'art_placeholder',item['id'])
    else:
     w,h,frames=image_metadata(raw);size=[w,h];self.require(frames==1,'preview_import',item['id'])
-   self.require(size==item['canvas'],'generated_canvas',item['id']);approved[item['target'][6:]]=item['sha256']
+   self.require(size==item['canvas'],'generated_canvas',item['id']);approved[item['target'][6:]]=digest
   for group in ['inherited_s4_audit','frozen_s4_runtime','s5_provenance']:
    for path,digest in policy[group].items():self.require(sha(exact_file(self.root,path).read_bytes())==digest,'frozen_drift',path)
   for r in plan['new_resources']:
@@ -32,6 +46,17 @@ class S5Checker(S4Checker):
     actual=next((x for x in policy['actors'] if x['resource']==r['target']),{});self.require(actual.get('clips')==r['clips'] and actual.get('context')==r['context'],'animation_mapping',r['id'])
   self.require(len(approved)==400 and len(policy['actors'])==22 and len(policy['effects'])==13,'counts','400 images/35 resources')
   self.policy=policy
+  timelines=self.guardian_refresh['timelines']
+  expected_timelines={}
+  for actor in policy['actors']:
+   guardian=actor['id'].removeprefix('life_')
+   if guardian not in self.guardian_refresh['actors']:continue
+   for clip in actor['clips']:
+    expected_timelines[f"{guardian}/{actor['context']}/{clip['name']}"]=clip['frames']
+  self.require(set(timelines)==set(expected_timelines),'guardian_refresh_clips','Both guardians have complete battle and life clips')
+  for path,count in expected_timelines.items():
+   sequence=timelines.get(path,[])
+   self.require(len(sequence)==len(set(sequence))==count,'guardian_refresh_timeline',path)
   self.check_hd_life(approved)
   self.check_shop(approved)
   self.check_shop_expansion(approved)
@@ -41,8 +66,160 @@ class S5Checker(S4Checker):
   self.check_scene_shop(approved, 'scene_models', 's5_shop_scene_models',
                         dict.fromkeys(counts, 6), {'scene_plot': 'field_default.svg'})
   typing=self.check_typing_art(approved)
+  card_pack=self.check_card_pack(approved)
+  garden_art=self.check_garden_art(approved)
+  self.check_root_bun_art(approved)
+  thrower=self.check_shell_thrower(approved)
+  self.check_radish_cat_idle(approved)
+  support=self.check_battle_support(approved)
   png=sum(path.endswith('.png') for path in approved)
-  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-428-typing,'typing_images':typing,'png':png,'svg':len(approved)-png,'resources':49,'animations':319,'frames':1170};return approved
+  clips=[clip for row in support['resources'] for clip in row['clips']]
+  support_images=len(support['images'])
+  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images,'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+
+ def check_battle_support(self,approved):
+  policy=self.load('tools/policy_garden_guard_s5_battle_support.json')
+  self.battle_support_policy=policy
+  self.require(bool(policy['license']) and bool(policy['provenance']) and len(policy['sources'])==2,
+               'battle_support_provenance','Two original source sheets')
+  for row in policy['sources']:
+   self.require(sha(exact_file(self.root,row['path']).read_bytes())==row['sha256'],'battle_support_source_hash',row['path'])
+  data_path='game/data/s5_battle_support.json'
+  data=self.load(data_path)
+  self.require(sha(exact_file(self.root,data_path).read_bytes())==policy['runtime_data'],'battle_support_data_hash',data_path)
+  images={row['id']:row for row in policy['images']}
+  resources={row['id']:row for row in policy['resources']}
+  self.require(len(images)==60 and len(resources)==8 and len(data['items'])==8,'battle_support_counts','Eight character looks and four hats')
+  for row in images.values():
+   relative=row['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s5_battle_support/') and relative not in approved,
+                'battle_support_image_path',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'] and image_metadata(raw)==(*row['canvas'],1),'battle_support_image_hash',relative)
+   approved[relative]=row['sha256']
+  bindings={row['resource'] for row in resources.values()}
+  self.require(bindings==set(data['frames'].values()),'battle_support_bindings','All eight looks bound to gameplay and shop')
+  for actor in data['enemies']:
+   self.require(data['frames'].get(actor+'/default/battle')==resources[actor]['resource'],'battle_support_default',actor)
+  for item in data['items']:
+   actor=item['targets'][0]
+   item_id=item['id']
+   if item['slot']=='skin':
+    self.require(data['frames'].get(f'{actor}/{item_id}/battle')==resources[item_id]['resource']
+                 and data['visuals'][item_id]['portrait_actor']==actor,'battle_support_skin',item_id)
+   else:
+    self.require(data['visuals'][item_id]['texture']==images[item_id]['target'] and actor=='shell_thrower','battle_support_hat',item_id)
+  for row in resources.values():
+   resource=row['resource']
+   self.require(sha(exact_file(self.root/'game',resource[6:]).read_bytes())==row['sha256'],'battle_support_resource_hash',resource)
+   self.require({clip['name'] for clip in row['clips']}=={'idle','move','attack','hurt','support_windup','support_cast','support_interrupt'}
+                and all(clip['fps']==60 for clip in row['clips']),'battle_support_clips',resource)
+  return policy
+ def check_radish_cat_idle(self,approved):
+  revision=self.load('tools/policy_garden_guard_s5_radish_cat_idle.json')
+  self.radish_cat_idle=revision
+  actor=next(row for row in self.policy['actors'] if row['id']=='claude')
+  clip=revision['clip']
+  self.require(revision['resource']==actor['resource'] and clip['name']=='idle'
+               and clip['fps']==4 and clip['loop'] is True and clip['cell']==[128,128],
+               'radish_cat_idle_binding',revision['resource'])
+  self.require(clip['frames']==len(clip['playback_cells'])==len(clip['frame_durations'])
+               and set(clip['playback_cells'])==set(range(10)) and clip['playback_cells'][0]==clip['playback_cells'][-1]==0
+               and all(weight>0 for weight in clip['frame_durations']) and abs(sum(clip['frame_durations'])-6)<1e-8,
+               'radish_cat_idle_timeline','Ten cells in a three-second battle loop')
+  for path,digest in revision['sources'].items():
+   self.require(approved.get(path)==digest,'radish_cat_idle_source',path)
+  self.require(bool(revision['license']) and bool(revision['provenance']) and len(revision['images'])==2,
+               'radish_cat_idle_provenance',revision['id'])
+  for image in revision['images']:
+   relative=image['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s5/battle/claude/') and relative not in approved,
+                'radish_cat_idle_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==image['sha256'],'radish_cat_idle_hash',relative)
+   self.require(image['canvas']==[1280,128] and image_metadata(raw)==(1280,128,1),'radish_cat_idle_canvas',relative)
+   approved[relative]=image['sha256']
+  cosmetics=revision['cosmetics']
+  self.require(sha(exact_file(self.root/'game',cosmetics['path']).read_bytes())==cosmetics['sha256'],
+               'radish_cat_idle_cosmetics',cosmetics['path'])
+  cosmetic_data=self.load('game/'+cosmetics['path'])
+  source_anchors=[1,2,1,1,1,1,1,1,1,3]
+  self.require(cosmetic_data['anchor_frames']==[source_anchors[cell] for cell in clip['playback_cells']]
+               and {row['id']:row['target'] for row in revision['images']}.get(clip['source_alias'])!=cosmetic_data['mask']
+               and cosmetic_data['mask'] in {row['target'] for row in revision['images']},
+               'radish_cat_idle_cosmetic_binding','Default battle look anchors and dye atlas')
+ def check_shell_thrower(self,approved):
+  policy=self.load('tools/policy_garden_guard_s5_shell_thrower.json')
+  self.thrower_policy=policy
+  self.require(bool(policy['license']) and bool(policy['provenance']),'thrower_provenance','Original attack and shop art')
+  for row in policy['sources']:
+   self.require(sha(exact_file(self.root,row['path']).read_bytes())==row['sha256'],'thrower_source_hash',row['path'])
+  for row in policy['images']:
+   relative=row['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s5/shell_thrower/') and relative not in approved,'thrower_art_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'thrower_art_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'thrower_art_canvas',relative)
+   approved[relative]=row['sha256']
+  self.require(len(policy['images'])==12 and len(policy['sources'])==2 and {r['id'] for r in policy['resources']}=={'shell_thrower','shell_thrower_harvest'},'thrower_art_count','Two complete looks')
+  self.require(all({c['name'] for c in row['clips']}=={'idle','move','windup','attack','interrupt','hurt'} for row in policy['resources']),'thrower_art_clips','Both looks have six clips')
+  data=self.load('game/data/s5_shell_thrower.json')
+  self.require(data['frames']=={f"shell_thrower/{'default' if r['id']=='shell_thrower' else r['id']}/battle":r['resource'] for r in policy['resources']} and data['item']['targets']==['shell_thrower'] and data['item']['id']=='shell_thrower_harvest','thrower_shop_binding','Skin and actor')
+  return len(policy['images'])
+ def garden_art(self):
+  return self.load('tools/policy_garden_guard_s5_garden.json')
+ def check_garden_art(self, approved):
+  policy=self.garden_art()
+  expected={}
+  for crop in ('carrot','tomato','pumpkin'):
+   expected['crop_'+crop]=f'res://assets/garden_guard_s5/crops/{crop}.svg'
+   expected['s5_growth_'+crop]=f'res://assets/garden_guard_s5/crops/{crop}_middle.svg'
+  rows=policy['images']
+  self.require(len(rows)==len(expected) and {row['id']:row['target'] for row in rows}==expected,
+               'garden_crop_binding','Three mature crops and their growing stages')
+  self.require(bool(policy['license']) and bool(policy['provenance']),'garden_crop_provenance','S5 garden crops')
+  for row in rows:
+   relative=row['target'][6:]
+   self.require(relative not in approved,'garden_crop_duplicate',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'garden_crop_hash',relative)
+   svg=ET.fromstring(raw)
+   self.require([int(svg.attrib['width']),int(svg.attrib['height'])]==row['canvas']==[96,96]
+                and svg.attrib['viewBox']=='0 0 96 96'
+                and not any(element.tag.endswith('text') for element in svg.iter()),'garden_crop_canvas',relative)
+   approved[relative]=row['sha256']
+  return len(rows)
+ def root_bun_art(self):
+  return self.load('tools/policy_garden_guard_s5_root_bun.json')
+ def check_root_bun_art(self, approved):
+  item=self.root_bun_art()
+  relative='assets/garden_guard_s5/camp/meal_root_bun_fixed.svg'
+  self.require(item['id']=='s5_meal_root_bun' and item['target']=='res://'+relative,
+               'meal_art_binding',item['target'])
+  self.require(bool(item['license']) and bool(item['provenance']),'meal_art_provenance',relative)
+  raw=exact_file(self.root/'game',relative).read_bytes()
+  self.require(sha(raw)==item['sha256'],'meal_art_hash',relative)
+  svg=ET.fromstring(raw)
+  self.require([int(svg.attrib['width']),int(svg.attrib['height'])]==item['canvas']==[64,64]
+               and svg.attrib['viewBox']=='0 0 64 64','meal_art_canvas',relative)
+  approved[relative]=item['sha256']
+ def card_pack_art(self):
+  return self.load('tools/policy_garden_guard_s5_card_pack.json')
+ def check_card_pack(self, approved):
+  policy=self.card_pack_art()
+  rows=policy['images']
+  self.require(len(rows)==4 and len({r['id'] for r in rows})==4,'card_pack_count','exactly 3 packs + 1 card back')
+  for row in rows:
+   self.require(row['target'].startswith('res://assets/garden_guard_s5/card_pack/'),'card_pack_target',row['id'])
+   self.require(bool(policy['license']) and bool(policy['provenance']) and bool(row['prompt']),'card_pack_provenance',row['id'])
+   relative=row['target'][6:]
+   self.require(relative not in approved,'card_pack_duplicate',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'card_pack_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'card_pack_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['card_pack']={'status':'checked','images':len(rows)}
+  return len(rows)
  def typing_art(self):
   return self.load('tools/policy_garden_guard_s5_typing.json')
  def check_typing_art(self, approved):
@@ -56,7 +233,48 @@ class S5Checker(S4Checker):
   self.require(sha(raw)==item['sha256'],'typing_art_hash',relative)
   self.require(image_metadata(raw)==(*item['canvas'],1),'typing_art_canvas',relative)
   approved[relative]=item['sha256']
-  return 1
+  cat=item['cat']
+  self.require(cat['actor']=='claude' and bool(cat['license']) and bool(cat['provenance']),
+               'typing_art_provenance',cat['master'])
+  for source in ('master','reference','anchors'):
+   self.require(sha(exact_file(self.root,cat[source]).read_bytes())==cat[source+'_sha256'],
+                'typing_art_source_hash',cat[source])
+  anchors=self.load(cat['anchors'])
+  layers={'body','head','eyes_open','eyes_closed','left_upper','right_upper','left_fore','right_fore'}
+  expected={f's5_typing_cat_{layer}':f'res://assets/garden_guard_s5_typing/{layer}.png' for layer in layers}
+  self.require(len(cat['images'])==8 and {row['id']:row['target'] for row in cat['images']}==expected,
+               'typing_art_binding',cat['master'])
+  self.require(set(anchors['layers'])==layers and
+               all(spec['alias']==f's5_typing_cat_{layer}' for layer,spec in anchors['layers'].items()),
+               'typing_art_anchors',cat['anchors'])
+  for row in cat['images']:
+   relative=row['target'][6:]
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'typing_art_hash',relative)
+   self.require(row['canvas']==anchors['canvas'] and image_metadata(raw)==(*row['canvas'],1),
+                'typing_art_canvas',relative)
+   approved[relative]=row['sha256']
+  slender=item['slender']
+  self.require(slender['actor']=='claude' and bool(slender['license']) and bool(slender['provenance']),
+               'typing_art_provenance',slender['anchors'])
+  for path,digest in slender['sources'].items():
+   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'typing_art_source_hash',path)
+  config=self.load(slender['anchors'])
+  poses={'head','blink','body','tail','sleep'}
+  expected={f's5_typing_slender_{pose}':f'res://assets/garden_guard_s5_typing/slender_{pose}.png' for pose in poses}
+  self.require(len(slender['images'])==len(poses) and
+               {row['id']:row['target'] for row in slender['images']}==expected,
+               'typing_art_binding',slender['anchors'])
+  self.require(set(config['layers'])==poses and
+               all(spec['alias']==f's5_typing_slender_{pose}' for pose,spec in config['layers'].items()),
+               'typing_art_anchors',slender['anchors'])
+  for row in slender['images']:
+   relative=row['target'][6:]
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'typing_art_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'typing_art_canvas',relative)
+   approved[relative]=row['sha256']
+  return 1+len(cat['images'])+len(slender['images'])
  def check_scene_shop(self, approved, collection, catalog_name, counts, defaults=None):
   catalog_path=f'game/data/{catalog_name}.json'
   folder=f'assets/garden_guard_s5_{collection}/'
@@ -110,7 +328,7 @@ class S5Checker(S4Checker):
    self.require(sha(exact_file(self.root, path).read_bytes()) == digest, 'disguise_history', path)
   self.require(sha(exact_file(self.root, manifest_path).read_bytes()) == approval['manifest_sha256'],
                'disguise_manifest', manifest_path)
-  self.require(sha(exact_file(self.root, catalog_path).read_bytes()) == manifest['catalog_sha256'],
+  self.require(sha(exact_file(self.root, catalog_path).read_bytes()) == self.refresh_hash(catalog_path,manifest['catalog_sha256']),
                'disguise_catalog', catalog_path)
   for path, digest in manifest['source_masters'].items():
    self.require(sha(exact_file(self.root, path).read_bytes()) == digest, 'disguise_master', path)
@@ -126,9 +344,10 @@ class S5Checker(S4Checker):
    self.require(path.startswith('assets/garden_guard_s5_shop_disguises/') and path not in approved,
                 'disguise_target', path)
    raw = exact_file(self.root / 'game', path).read_bytes()
-   self.require(sha(raw) == image['sha256'] and image_metadata(raw) == (*image['canvas'], 1),
+   digest=self.refresh_hash('game/'+path,image['sha256'])
+   self.require(sha(raw) == digest and image_metadata(raw) == (*image['canvas'], 1),
                 'disguise_image', path)
-   approved[path] = image['sha256']
+   approved[path] = digest
   originals = {actor['id']: actor for actor in self.policy['actors']}
   frames, masks, used_images = {}, set(), set()
   clips = count = 0
@@ -179,7 +398,7 @@ class S5Checker(S4Checker):
   policy=self.load('tools/policy_garden_guard_s5_shop_expansion.json')
   data=self.load('game/data/s5_shop_expansion.json')
   base=self.load('game/data/s5_shop_catalog.json')
-  self.require(sha(exact_file(self.root,'game/data/s5_shop_expansion.json').read_bytes())==policy['data_sha256'],'shop_expansion_hash','Second collection data')
+  self.require(sha(exact_file(self.root,'game/data/s5_shop_expansion.json').read_bytes())==self.refresh_hash('game/data/s5_shop_expansion.json',policy['data_sha256']),'shop_expansion_hash','Second collection data')
   self.require(data['version']==1 and len(data['items'])==policy['products']==33 and len(data['targets'])==12,'shop_expansion_products','22 hats, 8 hair accessories and 3 floating accessories')
   ids={row['id'] for row in data['items']}
   self.require(len(ids)==33 and ids==set(data['visuals']) and ids.isdisjoint(row['id'] for row in base['items']),'shop_expansion_ids','Distinct product identities')
@@ -195,10 +414,11 @@ class S5Checker(S4Checker):
    path=row['path']
    self.require(path.startswith('assets/garden_guard_s5_shop_expansion/') and path not in approved and bool(row['provenance']),'shop_expansion_art',path)
    raw=exact_file(self.root/'game',path).read_bytes()
-   self.require(sha(raw)==row['sha256'],'shop_expansion_image',path)
+   digest=self.refresh_hash('game/'+path,row['sha256'])
+   self.require(sha(raw)==digest,'shop_expansion_image',path)
    svg=ET.fromstring(raw)
    self.require(not any(e.tag.endswith('text') for e in svg.iter()) and int(svg.attrib['width'])==128 and int(svg.attrib['height']) in [64,128],'shop_expansion_canvas',path)
-   approved[path]=row['sha256'];paths.add('res://'+path)
+   approved[path]=digest;paths.add('res://'+path)
   self.require(len(paths)==33 and paths=={row['texture'] for row in data['visuals'].values()},'shop_expansion_textures','Every product has unique artwork')
   resources={row['resource']:row for row in self.policy['actors']}
   count=0
@@ -229,16 +449,19 @@ class S5Checker(S4Checker):
   self.require(rows==manifest and len(rows)==162,'shop_approval','Separate shop manifest must match its sealed increment')
   self.require(extension['counts']=={'images':162,'png':144,'svg':18,'resources':6,'animations':48,'frames':169,'body_poses':338,'head_poses':300,'products':18},'shop_counts','Exact reviewed first 18 products')
   for group in ['evidence','source_masters','frozen_baseline']:
-   for path,digest in extension[group].items():self.require(sha(exact_file(self.root,path).read_bytes())==digest,'shop_'+group,path)
+   for path,digest in extension[group].items():
+    reviewed=self.refresh_hash(path,digest) if group=='evidence' else digest
+    self.require(sha(exact_file(self.root,path).read_bytes())==reviewed,'shop_'+group,path)
   for row in rows:
    self.require(row['target'].startswith('res://assets/garden_guard_s5_shop/') and row.get('status')=='complete' and bool(row.get('provenance')) and bool(row.get('license')),'shop_art',row['id'])
    path=exact_file(self.root/'game',row['target'][6:]);raw=path.read_bytes()
-   self.require(sha(raw)==row['sha256'],'shop_image_hash',row['target'])
+   digest=self.refresh_hash('game/'+row['target'][6:],row['sha256'])
+   self.require(sha(raw)==digest,'shop_image_hash',row['target'])
    if path.suffix=='.svg':
     tree=ET.fromstring(raw);size=[int(tree.attrib['width']),int(tree.attrib['height'])];self.require(not any(e.tag.endswith('text') for e in tree.iter()),'shop_placeholder',row['id'])
    else:
     w,h,frames=image_metadata(raw);size=[w,h];self.require(frames==1,'shop_preview_import',row['id'])
-   self.require(size==row['canvas'],'shop_canvas',row['id']);approved[row['target'][6:]]=row['sha256']
+   self.require(size==row['canvas'],'shop_canvas',row['id']);approved[row['target'][6:]]=digest
   config=self.load('game/data/s5_cosmetic_art.json');catalog=self.load('game/data/s5_shop_catalog.json')
   self.require(config.get('ready') is True and config.get('version')==1 and catalog.get('version')==1,'shop_not_ready','Runtime shop art ready')
   self.require(len(catalog['items'])==18 and set(config['items'])=={x['id'] for x in catalog['items']},'shop_products','Every product has reviewed visual data')
@@ -275,6 +498,14 @@ class S5Checker(S4Checker):
    if hasattr(self, 'disguise_policy'):
     self.policy['actors'] += self.disguise_policy['resources']
     self.policy['generated_assets'] += self.disguise_policy['images']
+   self.policy['actors'] += self.thrower_policy['resources']
+   self.policy['generated_assets'] += self.thrower_policy['images']
+   self.policy['actors'] += self.battle_support_policy['resources']
+   self.policy['generated_assets'] += self.battle_support_policy['images']
+   for actor in self.policy['actors']:
+    if actor['resource']==self.radish_cat_idle['resource']:
+     actor['clips']=[self.radish_cat_idle['clip'] if clip['name']=='idle' else clip for clip in actor['clips']]
+   self.policy['generated_assets'] += self.radish_cat_idle['images']
   try:super().inspect_s3(binary,game)
   finally:self.policy=original
  def check_hd_life(self,approved):
@@ -293,9 +524,10 @@ class S5Checker(S4Checker):
    self.require(row['canvas']==[512*row['frames'],512],'hd_canvas',row['target'])
    self.require(sha(exact_file(self.root,row['source']).read_bytes())==row['source_sha256'],'hd_source_hash',row['source'])
    raw=exact_file(self.root/'game',row['target'][6:]).read_bytes()
-   self.require(sha(raw)==row['sha256'],'hd_hash',row['target'])
+   digest=self.refresh_hash('game/'+row['target'][6:],row['sha256'])
+   self.require(sha(raw)==digest,'hd_hash',row['target'])
    self.require(image_metadata(raw)==(row['canvas'][0],512,1),'hd_canvas',row['target'])
-   approved[row['target'][6:]]=row['sha256']
+   approved[row['target'][6:]]=digest
    bindings.setdefault(actor,{})[clip]=row['target']
   self.require(self.load('game/data/art_library.json').get('life_hd')==bindings,'hd_binding','HD sheet bindings exact')
  def check_new_game(self,approved,require_game,godot):
@@ -306,10 +538,16 @@ class S5Checker(S4Checker):
    return
   aliases={x['alias']:x['target'] for x in self.policy['files']}
   aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
+  aliases.update({row['id']:row['target'] for row in self.garden_art()['images']})
   typing=self.typing_art()
-  aliases[typing['id']]=typing['target']
+  aliases.update({row['id']:row['target'] for row in typing['slender']['images']})
+  retired_typing=[typing['target'],*(row['target'] for row in typing['cat']['images'])]
   retired_planter=aliases['planter']
   aliases['planter']=self.load('game/data/s5_shop_scene_models.json')['default_images']['scene_plot']
+  root_bun=self.root_bun_art()
+  retired_root_bun=aliases[root_bun['id']]
+  aliases[root_bun['id']]=root_bun['target']
+  retired_paths={retired_planter[6:],retired_root_bun[6:],*(path[6:] for path in retired_typing)}
   refs=set()
   for p in game.rglob('*'):
    if not p.is_file() or '.godot' in p.relative_to(game).parts:continue
@@ -320,25 +558,40 @@ class S5Checker(S4Checker):
    if p.suffix.lower() in TEXT_SUFFIXES|{'.json'}:
     text=p.read_text('utf-8-sig');self.require(not re.search(r'(?:["\s][A-Za-z]:[\\/]|research/|\.\./)',text),'external_path',relative)
     self.require(retired_planter not in text,'retired_planter_reference',relative)
+    self.require(retired_root_bun not in text,'retired_meal_reference',relative)
+    self.require(not any(path in text for path in retired_typing),'retired_typing_reference',relative)
     for path in re.findall(r'"(res://[^"\n]+)"',text):
      if '%' in path or path.endswith('/') or path=='res://assets/audio/':continue
      try:exact_file(game,path[6:])
      except ValueError as exc:self.error('missing_reference',str(exc))
      refs.add(path[6:])
   for path in approved:
-   if path!=retired_planter[6:]:self.require(path in refs,'missing_art_reference',path)
+   if path not in retired_paths:self.require(path in refs,'missing_art_reference',path)
   library=self.load('game/data/art_library.json')
   self.require(library['textures']==aliases,'alias_mapping','S5 texture bindings')
-  self.require(library['actors']=={a['id']:a['resource'] for a in self.policy['actors'] if a.get('context')!='life'},'actor_mapping','Battle binding')
+  actor_bindings={a['id']:a['resource'] for a in self.policy['actors'] if a.get('context')!='life'}
+  actor_bindings.update({a['id']:a['resource'] for a in self.thrower_policy['resources'] if a['id']=='shell_thrower'})
+  self.require(library['actors']==actor_bindings,'actor_mapping','Battle binding')
   self.require(library['life']=={a['id'].removeprefix('life_'):a['resource'] for a in self.policy['actors'] if a.get('context')=='life'},'life_mapping','Life actor binding')
   self.require(library['effects']=={Path(e['resource']).stem:e['resource'] for e in self.policy['effects']},'effect_mapping','Effect bindings')
-  for filename,key in [('content.json','runtime_content_sha256'),('s5_rules.json','rules_sha256')]:self.require(sha((game/'data'/filename).read_bytes())==self.policy[key],'content_drift',filename)
+  for filename,key in [('content.json','runtime_content_sha256'),('s5_rules.json','rules_sha256')]:
+   path='game/data/'+filename
+   self.require(sha(exact_file(self.root,path).read_bytes())==self.refresh_hash(path,self.policy[key]),'content_drift',filename)
+  self.require(self.refresh_checked==set(self.guardian_refresh['replacements']),'guardian_refresh_targets','Every replacement must match a frozen approval')
+  for path,digest in self.guardian_refresh['runtime_data'].items():
+   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'guardian_refresh_data',path)
   content=self.load('game/data/content.json');plan=self.load('design/garden-guard/s5_plan.json')
   expected=json.loads(json.dumps(plan))
-  # The user's explicit 2026-11-16 character-reference correction overrides
-  # only these two visual descriptions. Every gameplay field stays exact.
-  for npc in expected['npc_added']:npc['design']=next(g['design'] for g in content['guardians'] if g['id']==npc['id'])
-  self.require(self.load('game/data/s5_rules.json')==expected,'rule_drift','Runtime S5 gameplay plan exact; two reviewed visual descriptions follow user references')
+  characters=self.guardian_refresh['actors']
+  for npc in expected['npc_added']:
+   presentation=characters[npc['id']]
+   npc.update(presentation)
+   current=next(g for g in content['guardians'] if g['id']==npc['id'])
+   self.require(all(current[key]==value for key,value in presentation.items()),'guardian_refresh_display',npc['id'])
+  for section,entries in self.guardian_refresh['rules_text'].items():
+   for row in expected[section]:
+    row.update(entries.get(row['id'],{}))
+  self.require(self.load('game/data/s5_rules.json')==expected,'rule_drift','Runtime S5 gameplay plan exact with reviewed presentation changes')
   for l in content['levels']:
    spec=next(x for x in plan['levels'] if x['id']==l['id']);self.require(l['waves']==spec['waves'] and l['goal']==spec['goal'],'objective_mapping',l['id'])
   for audio in self.load('research/garden-guard/audio_manifest_s5.json'):self.require(sha(exact_file(game,audio['path'][6:]).read_bytes())==audio['sha256'],'audio_hash',audio['path'])

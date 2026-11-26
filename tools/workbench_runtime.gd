@@ -1,6 +1,7 @@
 extends "res://tests/s5_campaign_test.gd"
 
 const Art = preload("res://scripts/garden_guard/art_library.gd")
+const SlotRules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 var options: Dictionary
 var output: String
 var command_path: String
@@ -28,6 +29,12 @@ func run() -> void:
 			simulate()
 		"validate":
 			validate_maps()
+		"catalog":
+			var catalog := Model.Campaign.new()
+			var levels := {}
+			for id in catalog.ids():
+				levels[id] = catalog.shipped_level(id)
+			finish({"levels":levels})
 		"save":
 			verify_save()
 		"fixture":
@@ -236,6 +243,10 @@ func make_fixture() -> void:
 	finish({"fixture":destination,"kind":kind})
 
 func preview() -> void:
+	var starting_coins: Variant = options.get("starting_coins")
+	if options.has("starting_coins") and (not starting_coins is int or starting_coins < 0 or starting_coins > SlotRules.MAX_COINS):
+		finish({"error":"启动金币需为 0–%d 之间的整数" % SlotRules.MAX_COINS}, 1)
+		return
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
 	root.add_child(app)
 	await process_frame
@@ -289,6 +300,8 @@ func preview() -> void:
 			finish({"error":"伙伴没有指定动作 " + clip}, 1)
 			return
 		app.model.camp_goals.animate(clip)
+	if starting_coins != null:
+		app.model.state.profile.coins = starting_coins
 	if options.get("activity", "") != "" and options.has("seed"):
 		seed(int(options.seed))
 		app.model.state.camp.activity_counter = int(options.seed) & 0x7ffffffe

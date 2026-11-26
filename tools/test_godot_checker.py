@@ -32,6 +32,7 @@ def main():
         cases = {
             "wrong slice height": original.replace('128, 64)', '128, 128)', 1),
             "wrong speed": original.replace('"speed": 4.0', '"speed": 99.0', 1),
+            "wrong relative duration": original.replace('"duration": 1.0', '"duration": 2.0', 1),
             "wrong loop": original.replace('"loop": true', '"loop": false', 1),
             "wrong atlas source": original.replace('atlas = ExtResource("1")', 'atlas = ExtResource("2")', 1),
         }

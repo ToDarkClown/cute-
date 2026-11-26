@@ -15,11 +15,18 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
+  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support']:
+   rel=f'tools/policy_garden_guard_s5_{name}.json'
+   shutil.copyfile(ROOT/rel,self.root/rel)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
   extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises.json',self.root/'tools/policy_garden_guard_s5_shop_disguises.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises_v2.json',self.root/'tools/policy_garden_guard_s5_shop_disguises_v2.json')
   shutil.copytree(ROOT/'research/garden-guard/shop_disguises',self.root/'research/garden-guard/shop_disguises')
+  shutil.copytree(ROOT/'research/garden-guard/shell_thrower',self.root/'research/garden-guard/shell_thrower')
+  shutil.copytree(ROOT/'research/garden-guard/battle_support',self.root/'research/garden-guard/battle_support')
+  shutil.copytree(ROOT/'research/garden-guard/guardian_refresh',self.root/'research/garden-guard/guardian_refresh')
+  shutil.copytree(ROOT/'research/garden-guard/radish_cat_typing',self.root/'research/garden-guard/radish_cat_typing')
   for path in set(extension['evidence'])|set(extension['source_masters']):
    dest=self.root/path
    if dest.exists():continue
@@ -30,9 +37,39 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),825)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),923)
+ def test_battle_support_art_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5_battle_support/wind_hare_support_cast.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('battle_support_image_hash',{e['code'] for e in c.errors})
+ def test_radish_cat_idle_art_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5/battle/claude/idle_inbetweens.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('radish_cat_idle_hash',{e['code'] for e in c.errors})
+ def test_shell_thrower_art_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5/shell_thrower/shell_thrower_windup.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('thrower_art_hash',{e['code'] for e in c.errors})
+ def test_garden_crop_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5/crops/tomato.svg'
+  path.write_bytes(path.read_bytes()+b'\n')
+  c,_=self.checker();self.assertIn('garden_crop_hash',{e['code'] for e in c.errors})
+ def test_retired_root_bun_binding_is_rejected(self):
+  c,a=self.checker()
+  previous=next(entry['target'] for entry in c.policy['generated_assets'] if entry['id']=='s5_meal_root_bun')
+  self.mutate('game/data/art_library.json',lambda d:d['textures'].update(s5_meal_root_bun=previous))
+  c.check_new_game(a,True,None)
+  self.assertTrue({'alias_mapping','retired_meal_reference'}<={e['code'] for e in c.errors})
  def test_typing_sheet_is_frozen(self):
   path=self.root/'game/assets/garden_guard_s5_typing/duet.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
+ def test_typing_cat_layer_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5_typing/left_fore.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
+ def test_slender_typing_pose_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5_typing/slender_sleep.png'
   path.write_bytes(path.read_bytes()+b'changed')
   c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
  def test_disguise_missing_skin_pose(self):

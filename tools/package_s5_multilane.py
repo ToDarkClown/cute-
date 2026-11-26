@@ -8,6 +8,7 @@ import zipfile
 
 from check_assets import engine_errors
 from export_s3 import ROOT, sha, sources
+from export_s5 import runtime_binaries
 from package_s5 import dump, execute, independent
 from run_s5_runtime import GODOT
 
@@ -67,7 +68,7 @@ def main(campaign100=False, arcade=False, project=None):
     fatal, _ = engine_errors(log)
     assert result.returncode == 0 and not fatal, log[-4000:]
     assert sources(project) == snapshot, 'Source changed during export'
-    binaries = {name: sha(native / name) for name in ['GardenGuard.exe', 'GardenGuard.pck']}
+    binaries = runtime_binaries(native, snapshot)
     revision = 'S5-arcade-20261118' if arcade else 'S5-campaign100-20261117' if campaign100 else 'S5-multilane-20261117'
     receipt = {'revision': revision, 'sources': snapshot, 'binaries': binaries}
     output.mkdir(parents=True)

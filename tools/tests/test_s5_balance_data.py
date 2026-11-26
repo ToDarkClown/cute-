@@ -15,7 +15,7 @@ class BalanceDataTests(unittest.TestCase):
         self.temporary=tempfile.TemporaryDirectory(prefix="s5-balance-",dir=ROOT/"tmp")
         self.addCleanup(self.temporary.cleanup)
         self.root=Path(self.temporary.name)
-        files=["design/garden-guard/balance_v2/balance_spec.json","design/garden-guard/balance_v2/campaign_proposal.json","game/data/s5_balance_v2.json","game/scripts/garden_guard/s5_progress.gd"]
+        files=["design/garden-guard/balance_v2/balance_spec.json","design/garden-guard/balance_v2/campaign_proposal.json","game/data/s5_balance_v2.json","game/scripts/garden_guard/s5_progress.gd","tools/policy_garden_guard_s5_guardian_refresh.json"]
         files += [p.relative_to(ROOT).as_posix() for p in (ROOT/"game/data/campaign100").glob("g*.json")]
         for relative in files:
             destination=self.root/relative;destination.parent.mkdir(parents=True,exist_ok=True)
