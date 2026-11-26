@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/battle/claude/idle.png" id="t0"]
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/battle/claude/idle_inbetweens.png" id="t0"]
 
 [ext_resource type="Texture2D" path="res://assets/garden_guard_s5/battle/claude/move.png" id="t1"]
 
@@ -30,6 +30,36 @@ filter_clip = true
 [sub_resource type="AtlasTexture" id="f0_3"]
 atlas = ExtResource("t0")
 region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_4"]
+atlas = ExtResource("t0")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_5"]
+atlas = ExtResource("t0")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_6"]
+atlas = ExtResource("t0")
+region = Rect2(768, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_7"]
+atlas = ExtResource("t0")
+region = Rect2(896, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_8"]
+atlas = ExtResource("t0")
+region = Rect2(1024, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0_9"]
+atlas = ExtResource("t0")
+region = Rect2(1152, 0, 128, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="f1_0"]
@@ -143,7 +173,7 @@ region = Rect2(384, 0, 128, 128)
 filter_clip = true
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": SubResource("f0_0")}, {"duration": 1.0, "texture": SubResource("f0_1")}, {"duration": 1.0, "texture": SubResource("f0_2")}, {"duration": 1.0, "texture": SubResource("f0_3")}], "loop": true, "name": &"idle", "speed": 4.0},
+animations = [{"frames": [{"duration": 1.2, "texture": SubResource("f0_0")}, {"duration": 0.2, "texture": SubResource("f0_1")}, {"duration": 0.4, "texture": SubResource("f0_0")}, {"duration": 0.12, "texture": SubResource("f0_2")}, {"duration": 0.12, "texture": SubResource("f0_3")}, {"duration": 0.12, "texture": SubResource("f0_4")}, {"duration": 0.48, "texture": SubResource("f0_5")}, {"duration": 0.12, "texture": SubResource("f0_6")}, {"duration": 0.12, "texture": SubResource("f0_7")}, {"duration": 0.12, "texture": SubResource("f0_8")}, {"duration": 0.4, "texture": SubResource("f0_0")}, {"duration": 0.8, "texture": SubResource("f0_9")}, {"duration": 1.8, "texture": SubResource("f0_0")}], "loop": true, "name": &"idle", "speed": 4.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("f1_0")}, {"duration": 1.0, "texture": SubResource("f1_1")}, {"duration": 1.0, "texture": SubResource("f1_2")}, {"duration": 1.0, "texture": SubResource("f1_3")}, {"duration": 1.0, "texture": SubResource("f1_4")}, {"duration": 1.0, "texture": SubResource("f1_5")}], "loop": true, "name": &"move", "speed": 8.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("f2_0")}, {"duration": 1.0, "texture": SubResource("f2_1")}, {"duration": 1.0, "texture": SubResource("f2_2")}, {"duration": 1.0, "texture": SubResource("f2_3")}], "loop": false, "name": &"attack", "speed": 8.0},
 {"frames": [{"duration": 1.0, "texture": SubResource("f3_0")}, {"duration": 1.0, "texture": SubResource("f3_1")}], "loop": false, "name": &"hurt", "speed": 8.0},

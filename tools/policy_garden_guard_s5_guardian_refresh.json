@@ -1,0 +1,1437 @@
+{
+  "actors": {
+    "deepseek": {
+      "name": "篮球鸡",
+      "design": "奶油色小鸡，灰色中分羽毛、红鸡冠、黑白背带裤与小篮球。"
+    },
+    "claude": {
+      "name": "萝卜猫",
+      "design": "暖橘虎斑猫、奶油胸口、纸巾盒与萝卜，尾巴悄悄勾住萝卜。"
+    }
+  },
+  "rules_text": {
+    "levels": {
+      "L03": {
+        "note": "保留第3波幼苗可选目标；篮球鸡在天赋树解锁"
+      },
+      "L06": {
+        "note": "第2波起护送运菜车；幼苗可选目标保留；萝卜猫在天赋树解锁"
+      }
+    },
+    "wishes_added": {
+      "wish_deepseek_1": {
+        "title": "拍球前的点心",
+        "request": "想收下一颗萝卜，再轻轻摸摸鸡冠。",
+        "story": "篮球鸡把球夹在翅膀下，三两口吃完点心，才想起来擦擦嘴。"
+      },
+      "wish_deepseek_2": {
+        "story": "豆豆稳稳落进小碗，篮球鸡拍了两下球，把最圆的一颗留给你。"
+      },
+      "wish_deepseek_3": {
+        "title": "球赛后的晚饭",
+        "story": "小小的菜车旁多了一只空碗，篮球鸡把球抱好，等你一起开饭。"
+      },
+      "wish_claude_1": {
+        "title": "萝卜还是纸巾",
+        "request": "给叶菜浇一次水，挑一片最大的叶子铺在纸巾盒旁。",
+        "story": "萝卜猫伸爪碰了碰纸巾，尾巴却把萝卜偷偷勾了回来。"
+      },
+      "wish_claude_2": {
+        "story": "球滚回来时带着一片小叶子，萝卜猫用爪尖把它压在纸巾盒底下。"
+      },
+      "wish_claude_3": {
+        "title": "给萝卜留个位置",
+        "story": "萝卜猫把纸巾盒往旁边挪了一点，给你和最大的萝卜各腾了个位置。"
+      }
+    },
+    "forms_added": {
+      "deepseek_fan": {
+        "name": "多点反弹",
+        "effect": "震退目标上限3→5；后推48→32。"
+      },
+      "deepseek_pool": {
+        "name": "缓冲球印",
+        "effect": "取消后推；在目标处留半径96、持续60帧的减速30%地面区；每位只留最新一处。"
+      },
+      "claude_fold": {
+        "name": "叠巾护角"
+      },
+      "claude_trap": {
+        "name": "纸巾绊脚"
+      }
+    },
+    "upgrades_added": {
+      "tidal_power": {
+        "name": "弹力加练",
+        "effect": "篮球鸡普通伤害+1"
+      },
+      "tidal_push": {
+        "name": "回弹余力",
+        "effect": "存在后推时距离+16，最多80。缓冲球印形态时不进入候选"
+      },
+      "paper_range": {
+        "name": "抽出长纸巾",
+        "effect": "萝卜猫攻击与结界点可设置范围+30"
+      },
+      "paper_shield": {
+        "name": "叠巾护身",
+        "effect": "结界授盾+1，最终盾总上限6。纸巾绊脚形态时不进入候选"
+      }
+    }
+  },
+  "balance_text": {
+    "deepseek": {
+      "name": "篮球鸡",
+      "skill_name": "拍球震退"
+    },
+    "claude": {
+      "name": "萝卜猫",
+      "skill_name": "纸巾结界"
+    }
+  },
+  "source_license": "Project-use ImageGen output from user-approved character concepts",
+  "provenance": "User-approved concepts, ImageGen pose masters, transparent crop and original colorways",
+  "sources": {
+    "research/garden-guard/guardian_refresh/generation.json": "2f2073d7406f16fb5f13f930a72822f1f7a92b266747c7fb126826b1ce07810c",
+    "research/garden-guard/guardian_refresh/basketball_chicken/concept.png": "7bf3bbd66969a24c6843fe8d726e03fc6d2e96baa5a3af7d34831af7270b5352",
+    "research/garden-guard/guardian_refresh/basketball_chicken/battle.png": "9ce57f0424940c73caf542d0d729d7152dbdf96d3441ded8802df1b39e995183",
+    "research/garden-guard/guardian_refresh/basketball_chicken/movement.png": "7a88380879b2767b32443f07a8d27c9a34c400161252fa212d2aacb5d6e6bbed",
+    "research/garden-guard/guardian_refresh/basketball_chicken/social.png": "e7de9eeb8278d6d85ee24ba314732cd238f20b1260cad1e3515aa5f17b112058",
+    "research/garden-guard/guardian_refresh/basketball_chicken/rest.png": "553238a39c4be9dd751087218b1aafa0da947bd948024e9b8c348d6ba4d7733e",
+    "research/garden-guard/guardian_refresh/basketball_chicken/photo.png": "0fad4fdb3191edb1791868054457e43d4dd83440fd70a71515a38a04411507a2",
+    "research/garden-guard/guardian_refresh/radish_cat/concept.png": "e196798e4159ca5980fd9c6a3b8c8b7da24ed36713f07b3b5dcfef814c2104ac",
+    "research/garden-guard/guardian_refresh/radish_cat/battle.png": "773ba35a9f67cdf954da2326ead149a78c9c98a429cb0633b41558c2468462a1",
+    "research/garden-guard/guardian_refresh/radish_cat/movement.png": "fb84995d16d818b8eb415e55b958a7749a59a408a992b8cf843dfd287cb0e42d",
+    "research/garden-guard/guardian_refresh/radish_cat/social.png": "de3a6fef0d92d107f71ebf8eba9833ec4906e80f2d2fa181ffe59b0ceff4bd95",
+    "research/garden-guard/guardian_refresh/radish_cat/rest.png": "bc4aa3c83b5508a87a7f85995da395d84ab38dabc35de0fb68578e27d8afe818",
+    "research/garden-guard/guardian_refresh/radish_cat/photo.png": "04492917fff71e511d6ccc4af46120e5d5a83e9a14f4b17d6d71cc4f4b2f2dfd"
+  },
+  "replacements": {
+    "game/assets/garden_guard_s5/album/claude.png": {
+      "previous_sha256": "37d42f546d3f9b093ba4d9f2d48bed4a81cc8f548afe9980da0826aa5ed00fb5",
+      "sha256": "5ae9855adc090f345fc2821e5b01f690ee259e0853a71015c19e5f4b58567701"
+    },
+    "game/assets/garden_guard_s5/album/deepseek.png": {
+      "previous_sha256": "8b59a881231cbfcd086906a53aabbe3cd4bab159ea140a58b3e77854d2b1518f",
+      "sha256": "1fe1c6fa8886152b1961c07cdf27051bf04466893bad4372407c38b35c231064"
+    },
+    "game/assets/garden_guard_s5/battle/claude/attack.png": {
+      "previous_sha256": "09118fd7f8fbc1124083b32432357708c560c8f3369cc991266884785b04d56c",
+      "sha256": "ad6e19390498a5e8e9ec39512da7b9f1ba1645d7c9f0038052f0bc3dd781eb68"
+    },
+    "game/assets/garden_guard_s5/battle/claude/hurt.png": {
+      "previous_sha256": "8b74bcde11cb80cedb85d24aceeb33778eff7e90b1597de5d00797119a75d3b1",
+      "sha256": "cf3df7ab58273f14be7163079a039232763774958d7bfa5446245cb1c94471a5"
+    },
+    "game/assets/garden_guard_s5/battle/claude/idle.png": {
+      "previous_sha256": "029fc28070cca6fca915603ff8058a9fece65b4224f810b80e0f76020ed029da",
+      "sha256": "0d2f851e156283a44cd5f5294183af6c057e9cd6a9fc3af533182c5380dfcb91"
+    },
+    "game/assets/garden_guard_s5/battle/claude/move.png": {
+      "previous_sha256": "75dae3bf6142a4a2dd2ef7cd1daab0b457605097150ce8bdd7f0c2050e53aa79",
+      "sha256": "657f65a3277b242a4dd2fd8e4255c7fc0994215a1f7f2b91682c0f508b33085e"
+    },
+    "game/assets/garden_guard_s5/battle/claude/retreat.png": {
+      "previous_sha256": "5ab9038e38ac7d66d929fdf34fd73a44e685d319aaf5e5adb9a64af814046d4d",
+      "sha256": "43c2ce8a0e293acbd7e7c191612013548548ff7fdc23318176602600f3e15fad"
+    },
+    "game/assets/garden_guard_s5/battle/claude/skill.png": {
+      "previous_sha256": "fcc772d784e48de41bd8637e504dc5f85ed77ed526136482998e77a9c648c87a",
+      "sha256": "a849b85ec3ce22bcc9173763437c2bde458e1c509ee8cd0bee13dbea5b1794ec"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/attack.png": {
+      "previous_sha256": "df96248febd78c178881d9f761863a6ac1555f4c3ab352f9162677f041b01677",
+      "sha256": "e4a333cbe6a5fcb646eaeeaf524af96538bf059fdd7dbb2b6321de4edb6d235a"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/hurt.png": {
+      "previous_sha256": "8fb87e47e95e087616568d8fc9cdc00403e7daf989b766749c82f61d41b9459f",
+      "sha256": "36535c9f00d271f3b03dd9dd3f321f65f275f7f934cc91cc9ce4235deea27de5"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/idle.png": {
+      "previous_sha256": "93aeee8f057d785590f8a33e5883b222da572986a8c9279bb782919ca44ed05d",
+      "sha256": "32f8aef5dd473fe8dd92afea0ce4d6aaff604cd261a60b9e4c74394dc0643c8d"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/move.png": {
+      "previous_sha256": "4df53411b0bf4f62051eac96a51e8b9028a0beabd3eaa6147eca831c7da5ceab",
+      "sha256": "e216a4a0bde472fd0ce5da555f6c58a0ef07181dbe36ee8ba837554c44b80376"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/retreat.png": {
+      "previous_sha256": "cea737225efa27a676857b18423cdf1e20b44a4a5a373c0d2fdc16726deb9a15",
+      "sha256": "3a29dde7bba29a37c726af66e29da0e40e8bf3b5e2fe4d8cd6397c579440fac3"
+    },
+    "game/assets/garden_guard_s5/battle/deepseek/skill.png": {
+      "previous_sha256": "4bbdf5c8830794d3df970ad923adf4d4aa979dd1e4053faa83df99b89df58ca2",
+      "sha256": "72ce29ccab3d04ee6b54cea7b87f05ba0009bf2253a639a7b8b0107dcd1c1868"
+    },
+    "game/assets/garden_guard_s5/camp/hanging_claude.svg": {
+      "previous_sha256": "61c3c2ec6b7b09b0912b907c118a9881030ffe3d0fee549e09293d0d2267d5ba",
+      "sha256": "4aeabe4373449124747555344f6710be8e3645526caa75254010d6ef0b63843f"
+    },
+    "game/assets/garden_guard_s5/camp/hanging_deepseek.svg": {
+      "previous_sha256": "806d9e56af7fb8e897687ff9f6ff459bca69d6b8eb10750ece8d2549785db2de",
+      "sha256": "15068b2ee841d9372c66574bac8e924e4d82f3f1a06de2b26976586c2f8df7a7"
+    },
+    "game/assets/garden_guard_s5/camp/island_claude.svg": {
+      "previous_sha256": "2fc912fdba42e7e2011a8a23dc25ff4cb66c5be8cd8f3d2f344bc7824b8615d3",
+      "sha256": "581655afcbb00d8e5f1e58f51d5f2cdeb2dd1ef42a8f7f8625eaa73491f91228"
+    },
+    "game/assets/garden_guard_s5/camp/island_deepseek.svg": {
+      "previous_sha256": "f9bf99642fa96100483f55374f6e6966523cd4e93c749d05abfd5dc20671dffd",
+      "sha256": "149dc04702128e45b321555e52678ab0819acc3f3be32a061c36e9c8ee288c68"
+    },
+    "game/assets/garden_guard_s5/fx/paper_seal.png": {
+      "previous_sha256": "323f5cccb6d2bafc31e5bfaa8f55027db077bfdfce6a9f71e419bd95920f0d6d",
+      "sha256": "33c04895e3546fb343c3994d54d310fd36928aadb34ff46d0778017f19e036c5"
+    },
+    "game/assets/garden_guard_s5/fx/tide_wave.png": {
+      "previous_sha256": "6565764e5a0b5d4fe137f7dceed7f927631b72531bea7c9292305d89a7304c2d",
+      "sha256": "8185184e06ad21eff33a1a92936f4ce33fde263933b597a7a89d84a99ab0eb62"
+    },
+    "game/assets/garden_guard_s5/life/claude/celebrate.png": {
+      "previous_sha256": "a4e2c656e3e3a9b356569ad74c54027ffb699b48a691e6634faf8dc93bbc06c3",
+      "sha256": "e12511160831fbb57aa99a637c5e131d27fe5f107272cd12e27081683cb80f82"
+    },
+    "game/assets/garden_guard_s5/life/claude/drowsy.png": {
+      "previous_sha256": "c6b5fa65b402f82577c3b8aa7e75e17dcb077ae5d754ab31b00a3d101fdb2627",
+      "sha256": "e8480f49e11c5cac5d5982faf62f922833c8e707ec7568404045634df1360ec8"
+    },
+    "game/assets/garden_guard_s5/life/claude/eat.png": {
+      "previous_sha256": "9d6e4a924268f3e644ccba3a91aab65424e9edc6d04e08fc93278025ca67c75e",
+      "sha256": "16da44f17e9eecd565c6a7bff1337f392e7340dcd647004107c81a5abc58a2ab"
+    },
+    "game/assets/garden_guard_s5/life/claude/held.png": {
+      "previous_sha256": "edeab83a8632d66371644d606a545b26e244fd352cd4c90f165e087bd6832832",
+      "sha256": "495febd6ebabba48c77e44f46153416a5dcdba862ce2b65bfcd84016d3081db3"
+    },
+    "game/assets/garden_guard_s5/life/claude/idle.png": {
+      "previous_sha256": "4161dbdecd1cbcbd56572ead7140e557fa7e94605e502af679ffb424398da83f",
+      "sha256": "4837c88a2ac74f4e30fc92e4167e3101ff93b6571fead2d562e48263c7456dcf"
+    },
+    "game/assets/garden_guard_s5/life/claude/land.png": {
+      "previous_sha256": "2f5556a5681bc311061231fd085444bbf6f890278150f7d916e580b3c9d1f46f",
+      "sha256": "6515a10f6f50cb7a61841982d05414f7030ba47fa994eaab1d74f627023330ed"
+    },
+    "game/assets/garden_guard_s5/life/claude/pet_end.png": {
+      "previous_sha256": "822031e017d8431026ccdb4aee005c2906a15420b40ffd017aa6fdd4a79f3925",
+      "sha256": "570afe969ad4cc6486bc916d08cf036bd7c901694044283eed84b4452fcaa072"
+    },
+    "game/assets/garden_guard_s5/life/claude/pet_loop.png": {
+      "previous_sha256": "33c8416e1901943b9f5a28f381e39a1ebde64aa9cb4dc7d0b601f38fbbd904ea",
+      "sha256": "905bf38e17313d4bc549c5464ca95a3939680bdb9db29e7367b4775e1723f328"
+    },
+    "game/assets/garden_guard_s5/life/claude/pet_start.png": {
+      "previous_sha256": "2e983a7922a799d745033092840a621cd91d3941ceea210a1944c5c091060b61",
+      "sha256": "7ef8fc1157c2a15a85ed61e46df155b21be5212bc3d0e535c18c15adee648dbe"
+    },
+    "game/assets/garden_guard_s5/life/claude/play.png": {
+      "previous_sha256": "16b70128bbe42165a42128a1bb5d41aef9244ff3a4739cdde7b4683b18efe71e",
+      "sha256": "7f8cc3aaa32d7519e0a2ed964b3c3a82484399505b1eef07f50e487c5c091ba7"
+    },
+    "game/assets/garden_guard_s5/life/claude/sleep_loop.png": {
+      "previous_sha256": "8835b140aaa87ad30d2ea86ee2fc881eb234f88ce9dd8f9ec3ad2d3fc3dfb1ad",
+      "sha256": "74c099a3057062516b3034677f4c0093c7fe18938f51e6315110e42ae9b7cb91"
+    },
+    "game/assets/garden_guard_s5/life/claude/sleep_start.png": {
+      "previous_sha256": "5bc2a306bd9651fbe60b32e3aee45c79384943ced5e7873288c08c9941e31075",
+      "sha256": "ea88d1865485ceacf68dfecf6df99058e7f56ea09318943a80731741ed9bf344"
+    },
+    "game/assets/garden_guard_s5/life/claude/wake.png": {
+      "previous_sha256": "1cb7e9b83a4f6ca4f1bd5abcc070adb595730d5d01ccef7cce5c331db2130fb7",
+      "sha256": "025994b86324f7b2056b9edea764c0d17c006768e8bdebfabf065748307d3a4d"
+    },
+    "game/assets/garden_guard_s5/life/claude/walk.png": {
+      "previous_sha256": "2985a6b06cc99f68f9237413a02b14800143ce70a4fd1a15d1953d7eea187ef2",
+      "sha256": "f9f93a42b1f3c15b7ace329592a6b3c0a0e8be97a4d238285f1e361ea410f68c"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/celebrate.png": {
+      "previous_sha256": "7d5d22b0c5fd85db0d565bcde79aae3fc8d0017691b105bd0178a8dfc6de5450",
+      "sha256": "15a03b6d53777ca09b8fcf7eda6c43e60d17caa9fe6285ab67fe26a756c0a317"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/drowsy.png": {
+      "previous_sha256": "91fe9429f185f8a2baf9ae81dea0572e8c34e02065ec834756ad816bdde0e2e7",
+      "sha256": "73df7cb537b877d87b174980dc6839adb770e41f416211dac58aedfb0dd803b5"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/eat.png": {
+      "previous_sha256": "42544f5775eb30e6463b474edc188c1757144e2c20d05036577cd09fda2e16a3",
+      "sha256": "d8224e52846febc11bc771f7d5aee50f45f998b522ca3ccde17835513cf5ad27"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/held.png": {
+      "previous_sha256": "642cad90d4c157d109981445eb136966bccd8d1c2c00335d1405b62f348e0874",
+      "sha256": "8712803a76027994ffdbe7cc4e6d7ebfa21c48663551a153b21daa86ac5fefdb"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/idle.png": {
+      "previous_sha256": "c33dc33816c00b170dcc64f3f1bc4c8f8871ffc106b6a805dc4adff97d804320",
+      "sha256": "2c081ce896a3b42e4df559aeece551e3d5cfb0674d71f08af94d27210bac6142"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/land.png": {
+      "previous_sha256": "094b4415d96828e24a1d1a800fa129eda5159e820aa1daa90450dc54d269ed0c",
+      "sha256": "f770d26e18c545df1ace09de0e6838e8c6ecad7d6bce88b08162df509e7a88a4"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/pet_end.png": {
+      "previous_sha256": "ecadd0a491f675d16097acd25d1aa66e3823a28a71c7df977df96b570c87ed9a",
+      "sha256": "52e0b41dff462de44b602d527744dfda5447c34c55555374b8af4587dc315ee3"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/pet_loop.png": {
+      "previous_sha256": "4d7dee8258738bbbbaeb0c55316a58ff60186f26267c5042c86ec6b7d3cdf972",
+      "sha256": "a5e2b90bc2496487b77c229538a7bbe522cc82e3cb1641b39e08a7ad1b451ef8"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/pet_start.png": {
+      "previous_sha256": "f9f1758355b6321f54b8cc885910b8835a8df7317a149f3dca377a93dc343bf9",
+      "sha256": "1bc441d476f0fedcc84d2af9b9b2538fe1add5f14ad3e24c69daf32e3f7ff8c6"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/play.png": {
+      "previous_sha256": "eeaec83343f3244894580f99b1074229bd752875d212b9bd87b198899d9c52a0",
+      "sha256": "06a7340d16a5de714fd58598e29085bfc63cc3b515813600a838d18d1ecfed80"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/sleep_loop.png": {
+      "previous_sha256": "d322585ec4fe5686a1570c2948e3f1f105a19560a1aba37dcff9687a375ce85d",
+      "sha256": "70b37e8ed6b1d130f50b2d8bbfbb972f4ca1904ed3a99537e2f90a0fa9b6db45"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/sleep_start.png": {
+      "previous_sha256": "2ffff4b623ca884789531ac53119285e12b658589a88b4b3165459822aa775bb",
+      "sha256": "268c7934cf83296b8e1e2ea180765b132583c058d9b5635520062362066c763e"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/wake.png": {
+      "previous_sha256": "9b3054619fc1b322abf923f49264a92d18ca241ea7732c98f6de023054452beb",
+      "sha256": "46b30f00e23dad6d97e9c51c30ead3ab1d788d3a7197c9c66f7d402a9a009e27"
+    },
+    "game/assets/garden_guard_s5/life/deepseek/walk.png": {
+      "previous_sha256": "8aa69d0b3e53a51bef87b1817d792c814dd3c39ec4ad5f36e39df9a1e5945b1b",
+      "sha256": "cd80ffe8aab605990302b7264c9def98bb010082ffe9229579206668de6ea66a"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/celebrate.png": {
+      "previous_sha256": "82261d939b19535b7bfe1184dca89fd8a025fa9c7a174d98bdd5ef1dee8c3ca6",
+      "sha256": "48d792919970a618e5241cf8a6ff90a24b0fa5e5411ff6e769742bc6ae1db645"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/drowsy.png": {
+      "previous_sha256": "90528d6b4f39cf3296aab463e0ccb4d7b1bce6adbfd9fafcfb597be2c1202823",
+      "sha256": "2a7fd18401c40204455071099862ab465deebe4a8fed3fef95d3ffcfaf832304"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/eat.png": {
+      "previous_sha256": "6f2c96d5c7be946cb56c22154fee29e8942a1de8bf7c48695fcadc82de5d7e94",
+      "sha256": "10c1f91bb74aebc66342fc77828dc2ac3a009eb69d26ebbf3bd57b765b42e91a"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/held.png": {
+      "previous_sha256": "c1eed5329f7b06b431996a3789daf46312639e001b9b72b9d12beb94ed5c6a2d",
+      "sha256": "1d6e2056e7b846e4701a1120c63163310c5223b0c3802b40ee704178f9e4f51f"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/idle.png": {
+      "previous_sha256": "06fbdf5a9256a0ee81c5f09fb0be549bd4518bdec7f8c44c1b793a308b49209d",
+      "sha256": "947aa8950f923fff3839161d0df06ce7e5ab9575bbb2a3adaed10ff457881f15"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/land.png": {
+      "previous_sha256": "e7f85e52a71d88877674c3d641015face921359734ade7ace7e91109801aa21d",
+      "sha256": "cf785d438422626fa42f5bbcf0de15d8cdb3d7c9263441c009f387dae7449dc6"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/pet_end.png": {
+      "previous_sha256": "ddc710b0b46999522e9fce923285b879568161779df3aca4774e8e7a66ca5be7",
+      "sha256": "f4d04eed7596b71180657d488112dc9b74af2b256e8f44b2ef0f7a4d9b7555a5"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/pet_loop.png": {
+      "previous_sha256": "87c91a6912473b1af3414c7b820df3c8c5d1a766693e64fd4f4ff89a9f61c07b",
+      "sha256": "69ede85d772d1e4e4d2ca07cf67e10f472cea90848f57cc1f36ef8125cb02c56"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/pet_start.png": {
+      "previous_sha256": "c4ad41dcc7d1e9713747bcfc85a607d96cc2336eb690799c4326af204c74dba9",
+      "sha256": "991beda8e38995727e7ff7eaafe2da2b0d63d53d0e404a3e1c935803f0a13925"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/play.png": {
+      "previous_sha256": "37915049788e4cb91b764fc1a79c56b6d7600d2bb39ee1252037d264419ad7a3",
+      "sha256": "3000a7995adc57c9ec4170d4de4c809d8187d8d810bdc96a5ed25084292f91eb"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_loop.png": {
+      "previous_sha256": "f45bb8528e1da5ac21f4f8f61d6757a3b064183655ad4efe181ea34074b7cb30",
+      "sha256": "b23e169b2c5e6980dad5ed3949ba37dc73bd5932ac0796ed1fad52f9b87c33ab"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_start.png": {
+      "previous_sha256": "bb89a0323ef72e02f68e672e569d8e3e26949731ad6123e003123297727983b7",
+      "sha256": "35b5e9961ee7deb521eb41cf67d15b9fa8bedc8822c47f99e50cf7689a457f3e"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/wake.png": {
+      "previous_sha256": "f07e0d9e96158dfac25b153df75cfb1285453f3be99f7d1c1bd7574039a683e0",
+      "sha256": "9443e5bbf54d215351c3b97d18b7c654180d0651ba05cd2f0708648714b99f17"
+    },
+    "game/assets/garden_guard_s5/life_hd/claude/walk.png": {
+      "previous_sha256": "d45070c4145fdaa96d808e69033e8a1c357b9e207980eba53ddfa73ca5c9bf53",
+      "sha256": "7612688f9197fcbe2a70ca59bbc10ed03da2045167fe901fee3087ef08c1e274"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/celebrate.png": {
+      "previous_sha256": "d16bca4ea0bd665202ea595906b28a40f0c34b9648c66d2884c0a1d4246833ba",
+      "sha256": "f81cbb2623ece23a734ae72adba23cb7398323779a6cd528727bbd2604d61bfd"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/drowsy.png": {
+      "previous_sha256": "0244de7da41062044fa392fdaae011b33e82bd4d40f96f446debfcac1eaae2c1",
+      "sha256": "f9779d4630d364987e4534493ef71ffd430a70cfbda52a42d5617e9d2cb22fe4"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/eat.png": {
+      "previous_sha256": "853705b3dbf0204ee627cd5cebc66530fe496189d55d9c93873f5936295487f9",
+      "sha256": "6972ed3170048ab382f70e59a123fc6cf9139cbf234861f333cfb0114e59645e"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/held.png": {
+      "previous_sha256": "8929e82dee307ca9b1d27620ecda323330090b3a9cccdfb9d7aa74ac8710d58b",
+      "sha256": "870955f72761d2998602d0f48884b3edacb1b4a5720369bf2ccdbdeb452b7a33"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": {
+      "previous_sha256": "e99b1c5a68fd93cdc757205c297d6de28a3d11791222ff47ef4cd5d8a65283ad",
+      "sha256": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/land.png": {
+      "previous_sha256": "c6aa7fc646ff0795cd90fb8de0b8e849839b01600f40796892af7aeefb0d57dc",
+      "sha256": "fc94b1fc1cbb8f3bf0f990faf84d670482959849114f246ed644f723477129f7"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_end.png": {
+      "previous_sha256": "96f1c7c78c7e4f910b435fd852d97438b1bc76bff06eccefce2c65876708f0d7",
+      "sha256": "39225b1d5e0e0a2f25af151ec2130a8f00fb89f33b033189a963e8f82f15463e"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_loop.png": {
+      "previous_sha256": "bbe9bc022a30ffc3ae6757c1d68f3be75d66a33a0b29baaaf86a4cbc7bbd6819",
+      "sha256": "40ff63f47ebe2aafdcbcb15b9b86513ae67ba478bc0f29b4b4643f4f97da2894"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_start.png": {
+      "previous_sha256": "9abe4ecdebbe84b50544c3ebbd1fab5ef7edf2ed5eccef3f75deffde77df3464",
+      "sha256": "ae205cd5b94edc0438d396faba86a7d9041a4a52e4b0865ada564ffe34769564"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/play.png": {
+      "previous_sha256": "ef87023da89e07b235802254ffa546031398c3983b3818724538694d89cb1a09",
+      "sha256": "a3537e2571357e2cfec52e6d4f82dd80df3259a721345485c377425ea16c7412"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": {
+      "previous_sha256": "a57e4b8eed84fbc0e85fd9dfb1eac5250e398c0fb23f559c41939a4222c67e07",
+      "sha256": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_start.png": {
+      "previous_sha256": "b2d6804a05268e420655ec647cd01487faf607b0a2a9e554b698e6346d72b586",
+      "sha256": "9665008003fcd0df4575bce8a028e5817763a3d01d8d61d8b42cabb0294543c0"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/wake.png": {
+      "previous_sha256": "626802812a572b6a889060255792f39576b2462c998240a9e0e1e524e9b44fdb",
+      "sha256": "a1aee0523c42c36dd29d2a0fb820bf8b9515eb2293c030aaf15aa30b8d2434d2"
+    },
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": {
+      "previous_sha256": "f709ab0d59e08015a9741d55ffeda13254d2353a784e705194ae50de7c828927",
+      "sha256": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84"
+    },
+    "game/assets/garden_guard_s5/portraits/claude.png": {
+      "previous_sha256": "a6b3f1ef952661ea8a1954453088a6ed3da0d717ca559b7e94a4343135ee3336",
+      "sha256": "7d62c9196da28c0e499851ea7f2e408b95e0040684d3d298502cf6a8fda2444e"
+    },
+    "game/assets/garden_guard_s5/portraits/deepseek.png": {
+      "previous_sha256": "ab5c12cb4075634038478bb070cbdb235be20ab0f9203e9b1ce8a2432007489e",
+      "sha256": "1f55d7b139f489fd5799dbf931a555633e7ec4fde8aa60fc534fd737222ab0f1"
+    },
+    "game/assets/garden_guard_s5/ui/form_claude_fold.svg": {
+      "previous_sha256": "b84f780c98a294732c22dcb073f0bb2284d494777dddc8ebe94a2a3c628b051c",
+      "sha256": "e716369a094f8633c16de607e2e9c5ed53b86a632a79bc1db1e00635eecf723f"
+    },
+    "game/assets/garden_guard_s5/ui/form_claude_trap.svg": {
+      "previous_sha256": "df6e39209eca96eb0190b112fe3d67eafc415f06c92c80e25680aedc1e1171ec",
+      "sha256": "f599e9d7331078ff269f24f8fb51a9bb956519045d2b66dd825ecd0819a531d6"
+    },
+    "game/assets/garden_guard_s5/ui/form_deepseek_fan.svg": {
+      "previous_sha256": "323290b0fc20a6a25c8c749003d858efa07c25b8769bd65167445aa232fdf4f6",
+      "sha256": "58d4e0435f8170171845eb593ed355869b979c8d1515d77a3ccd74db61cc2c32"
+    },
+    "game/assets/garden_guard_s5/ui/form_deepseek_pool.svg": {
+      "previous_sha256": "28feb6801b3f66b37e496b205dbb406a0e77475344b4217923b444a5a51315b1",
+      "sha256": "70e1832fa9a33f692ef71ad8512c15e7a982459bd4abd87ebacbd4a2f1d98333"
+    },
+    "game/assets/garden_guard_s5/ui/upgrade_tidal_power.svg": {
+      "previous_sha256": "f4a52994fe942a09e7461ccdd04098520e7283834febc6459aba68ed5b92f1f0",
+      "sha256": "70e1832fa9a33f692ef71ad8512c15e7a982459bd4abd87ebacbd4a2f1d98333"
+    },
+    "game/assets/garden_guard_s5/ui/upgrade_tidal_push.svg": {
+      "previous_sha256": "0eec01a728398d5af01dcffd0e6ac2acc44d8cc415de3c1815ee0407f77147a7",
+      "sha256": "58d4e0435f8170171845eb593ed355869b979c8d1515d77a3ccd74db61cc2c32"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/attack.png": {
+      "previous_sha256": "16e594e14ad232d5d910dc02befd0f3f1556312be8c709bb41c681265cf897b4",
+      "sha256": "d31ecd038097848f33b1f43ec9b00f29732fb0ceed44b6a24d86881a77159690"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/hurt.png": {
+      "previous_sha256": "60c408b9f13ed67a43be43867abc4d9e12e0b3995f33f5bbee7838ceedda9554",
+      "sha256": "8a461fc3fbe8bcf68b8bb38dbb5bdbd7eac999dd490113018b471030591aad2d"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/idle.png": {
+      "previous_sha256": "d14fcfe08bfe0c7ba3a59fcf182025f22b824affac3a58fad55be1bbd3cfc471",
+      "sha256": "7c69efb33af1d9512fdf90a698b0537ae57fe7817b72608b412dd4de4638aee7"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/move.png": {
+      "previous_sha256": "e4e5567f2143e99e4b6f59ace461b035c48abf7593649b4d7ed4c3d0e1a49b03",
+      "sha256": "aa309ffc05d300ae7d0a9e788301a7cfafc96214a181db77242ae55a0ab1131d"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/retreat.png": {
+      "previous_sha256": "056dbe4452770d671536a4902edc75486d389f81bbbb06a9e5dc931458d868bd",
+      "sha256": "1ee0d61dcdc26a8611cf18367326fd5f19ca7a34f49691d91f7efae3bbcea459"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/battle/skill.png": {
+      "previous_sha256": "77d022322f1958ea814c7b6135f280b3341c237d0d8f91757775369e5beac50e",
+      "sha256": "90515f305a2ede1116f8d9d33d7865ba549ab16f95b1add79d9352164f368daf"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/celebrate.png": {
+      "previous_sha256": "86b92680446ad1a883c8673b97cb249d73229474339197f86633741396f0bcdf",
+      "sha256": "f0cb0e03846c4269654244c19901f7b1c67636be394f2d448024897f143ec173"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/drowsy.png": {
+      "previous_sha256": "cc883a42ba43c970eb4c7357a46bc16efd57ece69d8835bf6766a89f83c60499",
+      "sha256": "157a715aa2bde0a70a1c4b9ea4a4f0b3f1081d96adff4d55b92cd694e421f4ba"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/eat.png": {
+      "previous_sha256": "b965133c0122012a82de382c43a187a057ea89622bdc866347e92bd642af3ffc",
+      "sha256": "535fa5dc97aaf887758dd8704e2603f24ef609ee5c848df98e6850404ee5bb5f"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/held.png": {
+      "previous_sha256": "34a863eb2f939fd1440663ca07e76e9c36f403a4fb3a494025c06bc87cfd5f77",
+      "sha256": "fc35ac707ae7b1a6205fcf8ed8ffca5ae323cf5089e4a09e723c035fe5904512"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/idle.png": {
+      "previous_sha256": "1f7ad0f441d5a28ff2968da854986a362515256ceece3753817421daf01a2f7f",
+      "sha256": "989ddb74e013082bf59b54d71fd9c1dcae4953a101f92432fd81ba2b6db694bf"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/land.png": {
+      "previous_sha256": "d2086841de48ba12532059c5f659142f9f900cbf445d7f0a06fecc26dd6a82b1",
+      "sha256": "8bb05d47429e60776b1405400a746cf4879cacbf45a09f330fe7335032447ecb"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/pet_end.png": {
+      "previous_sha256": "2fbd88f1dbe514c26a85afd87d4c1defcf1e3f29ad6b4b966e96ca758fe5852f",
+      "sha256": "f1fd5b1d36885ec6c4bf51d2b9073e48cfa446790366189cefd9fb02cf64e984"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/pet_loop.png": {
+      "previous_sha256": "90928b8bac4dffb9d40584019deb2720816a73f0cf7f4137b75cdd65e327673e",
+      "sha256": "db454bdf9fec1d7e9e5134788502ec53f02da32d1cf83e69d7b13fb70012efac"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/pet_start.png": {
+      "previous_sha256": "c17eb0c3f8ec7c8674ffcb34b94d5ba3a8acac9b4bca3bf485c8a645795f9886",
+      "sha256": "9fe1802dd104bbaac68c440006d762ebfd531939d10ed06fc12a1568b065c609"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/play.png": {
+      "previous_sha256": "f93cbf379a1e3ff46f53cb034cfee28f7256bd7beb3b45248afebec7fddae384",
+      "sha256": "530cf522b102822fcc75fdf3261484389e2b2487c8ce189846d87b57b724cd68"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/sleep_loop.png": {
+      "previous_sha256": "be91b5699f477f6cad5b23db19b9328d34ef3fd269f1b6afecf4b8d59650e999",
+      "sha256": "d9731ed17233858df75d25ff6cac1e7bff429d1bd4f587d48a44fa8f1422b94e"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/sleep_start.png": {
+      "previous_sha256": "08ee519cfeb8f25afd252fa7d208f1e127080c5d8388c0e55c8c7d823d93dfcd",
+      "sha256": "e4666d56b6a089c4dd38281bdb194f310e01f49801a103584c283dac63507f30"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/wake.png": {
+      "previous_sha256": "ece2754a29a26e5c8f0906b1cd6af949d617c13ab4fdb81c522e517333fb54c4",
+      "sha256": "0a9afa882f2a08cbfb630b956e066456e45e2ce170dd6f0ef6b5e005183974c2"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/claude_garden/life/walk.png": {
+      "previous_sha256": "3f3731adc61c33bc1d0687dce9a00f7e4e9fc5c295a87aea8a2fe0d309cdec7f",
+      "sha256": "f68a28bf50c413ac517769967553fe644370a97a7ee069081a2c211d77c8159a"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/attack.png": {
+      "previous_sha256": "c9a8de5fde13f3c22b52b709425e1d2f4a84c5f237246fefb3b08edea98d5433",
+      "sha256": "d31ecd038097848f33b1f43ec9b00f29732fb0ceed44b6a24d86881a77159690"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/hurt.png": {
+      "previous_sha256": "00b3b823e604fab293b77f2169b973a54d24c8ccb43a8441409f9bb087db2bad",
+      "sha256": "8a461fc3fbe8bcf68b8bb38dbb5bdbd7eac999dd490113018b471030591aad2d"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/idle.png": {
+      "previous_sha256": "9e3c322d8b2e17ee0ce815e8c041f02cba6194e8408ce556c4caa69762add99d",
+      "sha256": "7c69efb33af1d9512fdf90a698b0537ae57fe7817b72608b412dd4de4638aee7"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/move.png": {
+      "previous_sha256": "dd6cd9f99816f6ab666e98e22311ce04c8faca1b4c1920cbe59040b0e3a0eb8e",
+      "sha256": "aa309ffc05d300ae7d0a9e788301a7cfafc96214a181db77242ae55a0ab1131d"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/retreat.png": {
+      "previous_sha256": "d32d8adf44928cb4b15a3133177d1cc4bf90e64842043251f5c1f106d30b0b91",
+      "sha256": "1ee0d61dcdc26a8611cf18367326fd5f19ca7a34f49691d91f7efae3bbcea459"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/battle/skill.png": {
+      "previous_sha256": "18e7579e299d424eeab238b4fc85ba70163317f5189caabd872eb446ba9386a2",
+      "sha256": "90515f305a2ede1116f8d9d33d7865ba549ab16f95b1add79d9352164f368daf"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/celebrate.png": {
+      "previous_sha256": "49b936c6152f8d19cb6c57e948c988c248e55f9459f76007994f47f9c6bc7b3d",
+      "sha256": "f0cb0e03846c4269654244c19901f7b1c67636be394f2d448024897f143ec173"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/drowsy.png": {
+      "previous_sha256": "ca455c9f5d7820ce9c381bc97f74e23574a2ef81c4f921aa056e7efa6629e3aa",
+      "sha256": "157a715aa2bde0a70a1c4b9ea4a4f0b3f1081d96adff4d55b92cd694e421f4ba"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/eat.png": {
+      "previous_sha256": "cabb28bb5a1d07f645fe8b3110733a4f1a5e4a77bd66b987c82c7bf01a817de9",
+      "sha256": "535fa5dc97aaf887758dd8704e2603f24ef609ee5c848df98e6850404ee5bb5f"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/held.png": {
+      "previous_sha256": "c5d348bbcb8069b2b2d59235ecbb6ff0b785fc6bcde7aba75c5ade7399b1ce07",
+      "sha256": "fc35ac707ae7b1a6205fcf8ed8ffca5ae323cf5089e4a09e723c035fe5904512"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/idle.png": {
+      "previous_sha256": "a1c68ac860e650a37ae6b56d9966760e28d453befbfc83466d9ebedbc9ecf864",
+      "sha256": "989ddb74e013082bf59b54d71fd9c1dcae4953a101f92432fd81ba2b6db694bf"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/land.png": {
+      "previous_sha256": "2cfe545c0c1a4f617f3a6b0cc995ce3327426e2d056863bd9733d0d67cccef61",
+      "sha256": "8bb05d47429e60776b1405400a746cf4879cacbf45a09f330fe7335032447ecb"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/pet_end.png": {
+      "previous_sha256": "2a59eec19dafab1363371850a105ce521705f397aec2c673e34ba5cbe5044a9a",
+      "sha256": "f1fd5b1d36885ec6c4bf51d2b9073e48cfa446790366189cefd9fb02cf64e984"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/pet_loop.png": {
+      "previous_sha256": "3790893bd49642f198e0885d0d286fed77ad48acf8bc32d6d484672f724942d8",
+      "sha256": "db454bdf9fec1d7e9e5134788502ec53f02da32d1cf83e69d7b13fb70012efac"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/pet_start.png": {
+      "previous_sha256": "892cdc56025b3bb6eb25dd01dc3af95a6964bb473b8815ba32f7130fb62a18eb",
+      "sha256": "9fe1802dd104bbaac68c440006d762ebfd531939d10ed06fc12a1568b065c609"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/play.png": {
+      "previous_sha256": "d767edbcccb690ce775bf47d3dc7aa429f8351d6d57205a07eea27fbfbaa37ab",
+      "sha256": "530cf522b102822fcc75fdf3261484389e2b2487c8ce189846d87b57b724cd68"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/sleep_loop.png": {
+      "previous_sha256": "8e2dcdffc0bf43a709b9391bf3287e049ff5e4aa359450f8f56e66b9b33e1638",
+      "sha256": "d9731ed17233858df75d25ff6cac1e7bff429d1bd4f587d48a44fa8f1422b94e"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/sleep_start.png": {
+      "previous_sha256": "e6fe836bee6db01a12f238d24f56736373e6dc53f4e1c60333da3e3fee0a5405",
+      "sha256": "e4666d56b6a089c4dd38281bdb194f310e01f49801a103584c283dac63507f30"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/wake.png": {
+      "previous_sha256": "a7bc5e488af14d966dba6b956fd35319d64328fb5728ba39b29d38867a7fca05",
+      "sha256": "0a9afa882f2a08cbfb630b956e066456e45e2ce170dd6f0ef6b5e005183974c2"
+    },
+    "game/assets/garden_guard_s5_shop/masks/claude/default/life/walk.png": {
+      "previous_sha256": "387079ed745f5cb651bce12fc3a838a4aaa7d0291241fff8f1128aa0b43a5c0e",
+      "sha256": "f68a28bf50c413ac517769967553fe644370a97a7ee069081a2c211d77c8159a"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/attack.png": {
+      "previous_sha256": "4af808459f774ed5b94b4f279004864daa5a74f773e3974ce799c497cb7d27bb",
+      "sha256": "0a0471392e650c21c08d50414bdc5b72cbdd5a7916351144857c5fed9d0d856f"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/hurt.png": {
+      "previous_sha256": "74d4a4cd2a685b9bed73d46afe1fd0e07d9cfe625e94cd218791e856cdab922a",
+      "sha256": "08d2f090f2f326ccea2c491f89f915e1ec50559225890d3ac4e495a922210169"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/idle.png": {
+      "previous_sha256": "674d8dc2ef9fa0a4a602559a9dbf083fcfd486635ec06c84f9afb6e258633488",
+      "sha256": "dd4e05a961b0e938b25ad87bbe35e90ed91e044cdc58b42a085b413fbf5c17e4"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/move.png": {
+      "previous_sha256": "58fdb53d0acd259c66e1bd2afedc1a43fe6605f357d6bf231be04eaf36e5ede8",
+      "sha256": "9534662d07f473db9a1d17aba5e57f5ab294f731e061f3810e73c662b25682b9"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/retreat.png": {
+      "previous_sha256": "f77738b17866cd1be3e69fed6578d3118b400b64fb78819e3c2c7bc884e6b989",
+      "sha256": "50c245fbce6452919cf1e833f60174036b7de9b93be1d57c5f4c975b2f84ce50"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/battle/skill.png": {
+      "previous_sha256": "13d28b552f7fa82883a3ae007571cae7a2780d893c545fc65d9aec9a2ed43d3b",
+      "sha256": "0771026f17216e4a55085fe1098efe5194099457bc51e99beb97f7c4257a4ace"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/celebrate.png": {
+      "previous_sha256": "c7a2cd039c0cd52da214bf94d6025081b6b2cdd11d570df256a622e7f9fd4753",
+      "sha256": "653c603f4f9bdd0626b007fdd78a541ff40169731bee137f25ab1ef5e1f8c3ed"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/drowsy.png": {
+      "previous_sha256": "e7e8955317d91e75bdf74214469a46500f5819dcf5287a67afcf0262207cda25",
+      "sha256": "26476e1b0acf3879636c16ab6c1978cbabbc5338eff78f3075c9c0e18f9e65a3"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/eat.png": {
+      "previous_sha256": "552a790843b78c506d519eceb0dc279a1fe70eb6fded0fe0420b82b89ab64197",
+      "sha256": "7d9bfd3190180862aa41633e1e131aba0f746fa9268de39998b63c1f0e46bb6a"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/held.png": {
+      "previous_sha256": "02312a43682476a559a65fbb837a0661909b8c5fef5c36a092e5945e0df07d53",
+      "sha256": "6b63a2c2c0e2602f24bbcf9d71ea0b82db0f9e2478b26e1d62cffdb3d92c47a0"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/idle.png": {
+      "previous_sha256": "87ed98d680040321a42393909c7ad2626b6ae88fbf5d5e8e21e81e2c0b3a9380",
+      "sha256": "99f6510d86d306c5b7f1e79354b4a2661202fac5242233315085788ec0f671ec"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/land.png": {
+      "previous_sha256": "7989e14c94c4894d7738fa96a147a9bf22d7058164612e2ec474ca0d2a8dc550",
+      "sha256": "58f98eb2896f18ee6ee95e75e7988d555a6ff378bc7f08ef79cdd21025550e57"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/pet_end.png": {
+      "previous_sha256": "7be0fa0399069ac188cf70cf6c62eff4e4e60d5882af2d8d1827bcce96c72642",
+      "sha256": "8b6bcbba30d8a0099651a0f0a4735a2201833b646432bcbfd03d282d7bfb2c36"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/pet_loop.png": {
+      "previous_sha256": "d002788b53c415d73184a61d779629425d222beebb3060ab31b88d9bd2d68175",
+      "sha256": "29f701391692d7d1c5ec86015ad735c7c7a4e8c6c07bc3433f9a0894a653bc84"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/pet_start.png": {
+      "previous_sha256": "6e627a2d0fd886d3a6ece685f3239b87f39e7666c7a66ae6882996bd5ee45586",
+      "sha256": "75799d3ddef066f2ed67f8684eba676ac3712d880c3be696077a8f3bebd40fbd"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/play.png": {
+      "previous_sha256": "db8c17b6a6cf6fd1ce3424e84f60847838f5d48b728961851fc766ea5c6a8ef7",
+      "sha256": "e3da6919359062a261eaf3c7fd7ca92cf24bf49a3bf8f1306c0d78d5feba68d4"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/sleep_loop.png": {
+      "previous_sha256": "5e067cdbbdd033a95c954516ba4c9f591ad32dbfa19a28a9b83179b54e9532eb",
+      "sha256": "2f701a622371a4c4d2adea272e4c00b6c35c923b2c596a8d566bd21292c28ac5"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/sleep_start.png": {
+      "previous_sha256": "1b8dd40e9bbcb743bf9a4fa295303ad1daf3bdc6bea22f23fe08c6f5adc0729a",
+      "sha256": "88a4dcdb0e794dc2670dd84f46dab7cf8aac4d20224c19e2081a62c639321903"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/wake.png": {
+      "previous_sha256": "c445910db78285bd9e0fb58cac683d280ce96d7e0d4157623ad5ce30e0e1c5b8",
+      "sha256": "aae212ebeb070651ecf4d116625de6cfc930328ed5b6a272f83e615ed5628bb8"
+    },
+    "game/assets/garden_guard_s5_shop/skins/claude/life/walk.png": {
+      "previous_sha256": "d37143d00ff964e91f9203a29aabadd5124ca2c08ece3ebeb6e3f9f3aa4bd621",
+      "sha256": "b7462ea11fd78c8e028f4993d804bb7a12973a035375ec6ca7950597153372e3"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack.png": {
+      "previous_sha256": "1b39defae688b04ea986cb7295c0576ae2c8929b94701d66b962870a9c5692be",
+      "sha256": "5739b8fda3e4aa2db1ab8497a7af063a3b2b871dc26a0fb429e8135dd4812fcc"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/attack_mask.png": {
+      "previous_sha256": "7a3006a8dc3f748bf44f4f54b4c99952ed39032997a168ef96b2f2cb1b9f59d9",
+      "sha256": "d31ecd038097848f33b1f43ec9b00f29732fb0ceed44b6a24d86881a77159690"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt.png": {
+      "previous_sha256": "4c9b4ee6f4b0656edae2f8dc1d4cf94e81d8ad1782bbbcf0ebad3c565a58e9fe",
+      "sha256": "db8e92863ccde33afac6fce76b71113a6fe5760b99a31020df09ca4c4c4901eb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/hurt_mask.png": {
+      "previous_sha256": "8f0a0a768d5561182f5f7df9fe1d17a3e6b0fe803e57182681c0615a9ecfc13c",
+      "sha256": "8a461fc3fbe8bcf68b8bb38dbb5bdbd7eac999dd490113018b471030591aad2d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle.png": {
+      "previous_sha256": "73e0aaa1bbf8c2bd6f19a8403ea7fb9b2f2176ea01a11e3c824764ae5e6ba204",
+      "sha256": "923372c9ac98a7edceab1ab6a37af62f7358edd497841d5713e585307a33ce16"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/idle_mask.png": {
+      "previous_sha256": "91db8b15daabae34e48df466fccce1f4a8ecacfcd59441e3e32eeafe50455bac",
+      "sha256": "7c69efb33af1d9512fdf90a698b0537ae57fe7817b72608b412dd4de4638aee7"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/move.png": {
+      "previous_sha256": "45cf5074d9cf6f62052d0038d0abbd29eb2ab1cbf08dfb563fa8c93dc6b6e38b",
+      "sha256": "6846493b00fe02ea127bfa2c7badde7ddf1ccf12163b29f5f50480cab76000cf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/move_mask.png": {
+      "previous_sha256": "2a707e83f0b4d4b61cb9d2bbd3119e7d08a006920acef4b71b008b624318b216",
+      "sha256": "aa309ffc05d300ae7d0a9e788301a7cfafc96214a181db77242ae55a0ab1131d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat.png": {
+      "previous_sha256": "ab71435ac00c70682604db3abf760914d177e3959175f2d75f96b773ad425f6a",
+      "sha256": "21e65878b7350499fe64f508e08c3f9cd348277d207c393c6b6ed64255197364"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/retreat_mask.png": {
+      "previous_sha256": "93726697bb2ab9f724318dfdbc82476d504e2d210799d53d1060d65c49fa5652",
+      "sha256": "1ee0d61dcdc26a8611cf18367326fd5f19ca7a34f49691d91f7efae3bbcea459"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill.png": {
+      "previous_sha256": "fef8a3254a69fbe193fcaab17d8886693f667cd97d6bcf3749ba1251fa2c7907",
+      "sha256": "35893973829a5435e6da26d5af15d4ca8252ce70e7dc2e7b7a50f476655003f3"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/battle/skill_mask.png": {
+      "previous_sha256": "55217ede317b706645f1ee37f1e27c789ee78a4fec6fd26ce075fa0f754d1dcd",
+      "sha256": "90515f305a2ede1116f8d9d33d7865ba549ab16f95b1add79d9352164f368daf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate.png": {
+      "previous_sha256": "ffc459b2d48b19cbd17b5dd2aafed25414a8ee54f41c45648ff7317d8fa553c9",
+      "sha256": "fd629d2ac051a92f6d3fc728895932943899466d0ce9e199023a0b44e2d5b62e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/celebrate_mask.png": {
+      "previous_sha256": "b1dd7590aa617ca326608d9a6f64944b26e04aec9fb4e4fad2a179cbe0385d23",
+      "sha256": "f0cb0e03846c4269654244c19901f7b1c67636be394f2d448024897f143ec173"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy.png": {
+      "previous_sha256": "e2d98588082d3469b543a2c8c2fd4e0e56c44429c5c40ed934a3aca21b2b8da8",
+      "sha256": "bf37cb41987ac931ab5a277914809c30249a866647974a87cbfb66c9b3dd9882"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/drowsy_mask.png": {
+      "previous_sha256": "f16bb25baebbba1fd0b08e6a557e29c266302005de103672743255ca2e2f0dac",
+      "sha256": "157a715aa2bde0a70a1c4b9ea4a4f0b3f1081d96adff4d55b92cd694e421f4ba"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/eat.png": {
+      "previous_sha256": "53ec7cc13972e5360cf07365afa15af9307fba545da4b3743e2ba4705534008b",
+      "sha256": "d9a3be6d595b5f9e7b7fd19e4bf7b20a59dc40bd0542d1a11caa001a6fa4d57e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/eat_mask.png": {
+      "previous_sha256": "d89fb5b68ae6a32320522b8e537d02c421b3b23974ff851a6712f2bd95dea87e",
+      "sha256": "535fa5dc97aaf887758dd8704e2603f24ef609ee5c848df98e6850404ee5bb5f"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/held.png": {
+      "previous_sha256": "0004baf05329b47420557a537062635f3833eae60f06b559d1b5b9d78cb3ddd9",
+      "sha256": "ef89c5892b9488b361226539aa28c4235b6b4668d2f811837b3c860a06f6dba6"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/held_mask.png": {
+      "previous_sha256": "da45d4a7244f40dbbe62afa7c78603cc0dc8d305b861549f5c6542f214239a8d",
+      "sha256": "fc35ac707ae7b1a6205fcf8ed8ffca5ae323cf5089e4a09e723c035fe5904512"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/idle.png": {
+      "previous_sha256": "c31254058afa99182ed2ca4457120bf551752eff6453e9c3cab6dbef33098160",
+      "sha256": "b0c257d738ab3ae3bf0d341627076cf797342df8d872875850e6e1f98a5f36b5"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/idle_mask.png": {
+      "previous_sha256": "f5e08dc24243501b370ae85b33b9dff4f98ce2f340662a4961f8c85f2ab6c863",
+      "sha256": "989ddb74e013082bf59b54d71fd9c1dcae4953a101f92432fd81ba2b6db694bf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/land.png": {
+      "previous_sha256": "b11de1cc32b0366ce8e4e83cee650c7e7ee8c4c4ae4e44599dadc2bb9f56abb8",
+      "sha256": "f1454366ba45fab7b0d8e374d27a6886393f1dc777714a30af17803ecbd58ecd"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/land_mask.png": {
+      "previous_sha256": "10d16bb46adc664d4d202aa83ced1aabfc53442a3040111628c35a2111e0c813",
+      "sha256": "8bb05d47429e60776b1405400a746cf4879cacbf45a09f330fe7335032447ecb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end.png": {
+      "previous_sha256": "261eace6625e1f968a1fb36064e1362b937c9b01a6310258d9b9dd8dd33e7eaf",
+      "sha256": "a25d1a65917bf1eeee57004d7b3616d89fd5c5f9cde1e46ab5c2f945f69f17f1"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_end_mask.png": {
+      "previous_sha256": "322f8ca010f124d3e284ffdb1392944ee7b0664e43751b4073498d19df587c59",
+      "sha256": "f1fd5b1d36885ec6c4bf51d2b9073e48cfa446790366189cefd9fb02cf64e984"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop.png": {
+      "previous_sha256": "4d91d5c1b1b2bfa3a0c80e0c890b87352e4a930c609bd0169f9a5a7a44457ed6",
+      "sha256": "12789e3cd9c12128f24352b4b211b0eec3a2b73a94ecba5dccb079c046ddf87d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_loop_mask.png": {
+      "previous_sha256": "dae8966de6b253df5dc0a05e15bba179659abe850360a4756c292fd2f93323e6",
+      "sha256": "db454bdf9fec1d7e9e5134788502ec53f02da32d1cf83e69d7b13fb70012efac"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start.png": {
+      "previous_sha256": "47e5e46cbd7b23b336ea3910f1c32d197f9484439e158d7000e4c1dede7a2e3c",
+      "sha256": "7f8e54d000f63bf1992f855b64593454cddd357b9cea21fe133f5c94c0f2ea5c"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/pet_start_mask.png": {
+      "previous_sha256": "035f07f4cc518ca7ee369ea729c3962cdc5e6ef3d85cfe6aa5f69a333dd67097",
+      "sha256": "9fe1802dd104bbaac68c440006d762ebfd531939d10ed06fc12a1568b065c609"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/play.png": {
+      "previous_sha256": "98ba045c99cc686e441dcd964f3473d7d41da2792e113aaa4dc0381200f3e3d3",
+      "sha256": "1fccc65cfef4b4a5932c9ed37958075229b272711fd1a9da2a51f3930bab38fc"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/play_mask.png": {
+      "previous_sha256": "fa84aa548d1b482dce6753f1cbc601ef173b0128fd678de4274df256203480e7",
+      "sha256": "530cf522b102822fcc75fdf3261484389e2b2487c8ce189846d87b57b724cd68"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop.png": {
+      "previous_sha256": "6420a11ffdae8a82e12953eca3a916163693a552c645453a6bb4e9f6375c99b9",
+      "sha256": "c98eaf16c384147ed5113c9fac95faa09e76d4343132f49f662a5568a8a12f6d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_loop_mask.png": {
+      "previous_sha256": "43bc0e2f36e514ee18ce75b72f585176f603188ea0ebb33b5aef67f55d473691",
+      "sha256": "d9731ed17233858df75d25ff6cac1e7bff429d1bd4f587d48a44fa8f1422b94e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start.png": {
+      "previous_sha256": "634a6551980dfc77a9800a647ee707c3075a915aefb6f172be5b236010f07ccc",
+      "sha256": "b7f5f96db7d5f0f2e96abe4bec125fc87bbad2591c949aad719d4fb8a3028852"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/sleep_start_mask.png": {
+      "previous_sha256": "d47a837a8b818c7928b6389620dc70844e05e3e82304eb0d75ba8f5607bd84bc",
+      "sha256": "e4666d56b6a089c4dd38281bdb194f310e01f49801a103584c283dac63507f30"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/wake.png": {
+      "previous_sha256": "fb34b13fe6f7eb373c5bc2dd0612d0579bc0fb81a37ebac0802f6c3665ccedac",
+      "sha256": "3688310358eaee1adcd5456a5a2bd390f6e199ab35eb274c5da86b663cdf607b"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/wake_mask.png": {
+      "previous_sha256": "82f1a9d4974406642c3f72a704ebc7b7e3b57d1355f5c8a1c90fbaa2ebeeb094",
+      "sha256": "0a9afa882f2a08cbfb630b956e066456e45e2ce170dd6f0ef6b5e005183974c2"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/walk.png": {
+      "previous_sha256": "9b0739d53527502f38876d89c817c5ef368ec3dc847c4a8029e870eeb2e2a1d2",
+      "sha256": "a04c56ec0b769446a6b621115eb56ccf1ba1013411c82fefa13d7760240140ab"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_coco/life/walk_mask.png": {
+      "previous_sha256": "d75e615ee83f859c5c880762774fa25b9adc35c788c9a3b4a322736723cbc49f",
+      "sha256": "f68a28bf50c413ac517769967553fe644370a97a7ee069081a2c211d77c8159a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack.png": {
+      "previous_sha256": "da2a345c5e7dba7abc6439cc116e49923d6b9d84c599dd38e4877d402cb0e0f9",
+      "sha256": "178e77aefd70db299bd5986584fe814099dbe55c91bc726c29ff3c6858618600"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/attack_mask.png": {
+      "previous_sha256": "fb1a5dc20e871253baca9deccafedf91d8193f3e3525453c52aa94c06677901c",
+      "sha256": "d31ecd038097848f33b1f43ec9b00f29732fb0ceed44b6a24d86881a77159690"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt.png": {
+      "previous_sha256": "e59a426a6bcc28191dcd2ac59b5b295e70188662669b9f2abec732e52cf81c2a",
+      "sha256": "50e09d5f8ee1eee4bc0f5bc4632e9edb10f2bec7f17beffb44c3801b6e31d5f4"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/hurt_mask.png": {
+      "previous_sha256": "c04a6a0061578b145581fc6ad68e6b06138d08805ab66efc2cd13e930748f0ab",
+      "sha256": "8a461fc3fbe8bcf68b8bb38dbb5bdbd7eac999dd490113018b471030591aad2d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle.png": {
+      "previous_sha256": "018a97a2ebd52555074e270903187261b9b6f46a94496bcb065224ceb61cadf2",
+      "sha256": "e2fbddd91279c09a3a4c9fd6cae4a07587733132b56784801b5da49411cba349"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/idle_mask.png": {
+      "previous_sha256": "0a3e20a436e9b4a5a0406a906c2033405380d714c9f8f34397ebd12fcc2ee926",
+      "sha256": "7c69efb33af1d9512fdf90a698b0537ae57fe7817b72608b412dd4de4638aee7"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move.png": {
+      "previous_sha256": "fd8812802329aeb2f0c779f4ea08334f81dd0dd1675a864e002ceed9576b8481",
+      "sha256": "07a3ced2d27dbe1a6374841e00f0848cf60d060585608040f0bc9c15f71376f6"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/move_mask.png": {
+      "previous_sha256": "816119ca6cad896c44fd4655bcabc3e21219967cc06fd72140d7f0a7c231d545",
+      "sha256": "aa309ffc05d300ae7d0a9e788301a7cfafc96214a181db77242ae55a0ab1131d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat.png": {
+      "previous_sha256": "d8e9d620500c6f6aa7b79b7f993113a299fdd8949bbb4255e00b995e81ec5291",
+      "sha256": "fb39209237b409963afbdbe995f4fb34a8f0cd309005fa2f09a650347c96efac"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/retreat_mask.png": {
+      "previous_sha256": "162ce2a7672097c871cd065c9e418fde3233aa7a80d87e6308a4096dc7ee0dda",
+      "sha256": "1ee0d61dcdc26a8611cf18367326fd5f19ca7a34f49691d91f7efae3bbcea459"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill.png": {
+      "previous_sha256": "c84c90f7623cb40e49b421b42bcb4fe09c283488e08faeb32e747dd9a2cb4cf2",
+      "sha256": "5885a74eb2b480ae1340fef911ffabad95d2bb53f8d8a245134c68009d74222a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/battle/skill_mask.png": {
+      "previous_sha256": "084c9a60f7effbcb0cabd0a84fa4d7365eafee3b50890eaa8bc05ae029a2c7e2",
+      "sha256": "90515f305a2ede1116f8d9d33d7865ba549ab16f95b1add79d9352164f368daf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate.png": {
+      "previous_sha256": "203df8dc9946eb083161a8da7a9c9aa6a15a84c7ef6c4f8596708d0995dd5caf",
+      "sha256": "05a6b7bfe5d5ef1879fe425e544efe25551bab864e85c47528751f38e37ec562"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/celebrate_mask.png": {
+      "previous_sha256": "7fbc1bde78b946545b5350725f3bc9ef0f27bacac810f51e163f0c2a963f2a78",
+      "sha256": "f0cb0e03846c4269654244c19901f7b1c67636be394f2d448024897f143ec173"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy.png": {
+      "previous_sha256": "18a22ae7cc972ec02f4d87eb5a3884d8b8f555bdc67b4da092907991d54b2296",
+      "sha256": "575cc385462a04a63af4bcec5a2150012a4e83d97c0396ef7fd563f8c40a8e5a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/drowsy_mask.png": {
+      "previous_sha256": "81a3d6aeccf4d03ba75ac1f327295dd97c16becedd8ebe5576be4d72ae3e86b8",
+      "sha256": "157a715aa2bde0a70a1c4b9ea4a4f0b3f1081d96adff4d55b92cd694e421f4ba"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat.png": {
+      "previous_sha256": "3ace20f7e6a51a271dd7d35fe3f76e724bfc971d409f4311512cbd19324b00b7",
+      "sha256": "878daf6428f8068b599a0ec64879aecc33f0e130d627e8e9fdb56975eac456bf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/eat_mask.png": {
+      "previous_sha256": "f8afd7cf138ab5785dbc9aed73a36143c7556a224748071e0d8da2086501123f",
+      "sha256": "535fa5dc97aaf887758dd8704e2603f24ef609ee5c848df98e6850404ee5bb5f"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/held.png": {
+      "previous_sha256": "8cf1538d3b61ded11ec36912347adeeaf38ada5e4ac83f13cb72bb4c6a26ee9a",
+      "sha256": "9aee0e4946e5a5e1f6c256f828c1a271b13c58016e00b091301067ff84fca6e9"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/held_mask.png": {
+      "previous_sha256": "837c2a1e5930e832d35f7d87ac971641cc34d1e911b87b545745aae7eb74a6b1",
+      "sha256": "fc35ac707ae7b1a6205fcf8ed8ffca5ae323cf5089e4a09e723c035fe5904512"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle.png": {
+      "previous_sha256": "bea59f7fbe9b7db6522f3c0380c5dc1f3de5662897f62197f68dd7734d92ba5e",
+      "sha256": "6537f996dc02f687d8e0b396920943705196886378529b16d03e4bfd790b5f9e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/idle_mask.png": {
+      "previous_sha256": "5588a5c79c8efb3661678d2298f8787b80ff26f0c18bbbe88c0c67da21a7f265",
+      "sha256": "989ddb74e013082bf59b54d71fd9c1dcae4953a101f92432fd81ba2b6db694bf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/land.png": {
+      "previous_sha256": "ea7fe825d0d4a12b3210b735f03f1cc5096d15f18157ff4b5e5815a4487f1463",
+      "sha256": "eabe683e544122a32346503206b1270615f13a49ab45c75c92550a95d3d5ff53"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/land_mask.png": {
+      "previous_sha256": "40e77b486259f39e02d4d3ca21669e2a8a8079c82af8c8b4180b77272651ce85",
+      "sha256": "8bb05d47429e60776b1405400a746cf4879cacbf45a09f330fe7335032447ecb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end.png": {
+      "previous_sha256": "eaab5234efac47f8fc378b20a54f9fcb1163905b6e9734a10cf1c6c2faa0b6e4",
+      "sha256": "0a521e684995335b131d4fa5b9d300b0ccdc8582b8eadeb8bdba8c248c44db35"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_end_mask.png": {
+      "previous_sha256": "f8769254938db39c22fea4fc7b2c5e754a6a8121c7e1502b20dada0dab1915a4",
+      "sha256": "f1fd5b1d36885ec6c4bf51d2b9073e48cfa446790366189cefd9fb02cf64e984"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop.png": {
+      "previous_sha256": "5a7340d30a011d16de2ca5aef96ca88d6a02327ca392f2751424e5f2f4bc45e9",
+      "sha256": "2768c6321ee1e43c1b3a3aa21546361d5f325bce36f6c0004c2cd595dee14929"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_loop_mask.png": {
+      "previous_sha256": "ca4417b684c9a937b04df9aa0aa3eb84eeb56e22c44c2fb367b3224dc563c429",
+      "sha256": "db454bdf9fec1d7e9e5134788502ec53f02da32d1cf83e69d7b13fb70012efac"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start.png": {
+      "previous_sha256": "6788d142d9f8d4b552d145a4f5d8dce5a0c10386a8233d3152da4d3e0c1b3b1e",
+      "sha256": "079e1a1e121dc6efe120f83d1c4613d956c86484c895edeb869cb24f2a307b67"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/pet_start_mask.png": {
+      "previous_sha256": "e821f86f1aed99510a7bb635884f81822054384fbf5ab8dd00020a06a7a065cf",
+      "sha256": "9fe1802dd104bbaac68c440006d762ebfd531939d10ed06fc12a1568b065c609"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/play.png": {
+      "previous_sha256": "a07c6123dcdb1a4ce481643756d8701e00b7153e795441d023400c6e0a81c1c1",
+      "sha256": "9d05e81df458a00454cbbbc27218d5528f18acdf93080d842bdc9a037d6f0174"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/play_mask.png": {
+      "previous_sha256": "83b134d14886f94e238914c3e5670d741007f8a7e371861bb267fda24af86ff5",
+      "sha256": "530cf522b102822fcc75fdf3261484389e2b2487c8ce189846d87b57b724cd68"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop.png": {
+      "previous_sha256": "127a0e2dd102cf0a5409dffecc817935919277164037646f50e208a67ceb44e2",
+      "sha256": "f508508347934c28fd8322acdc86a1be02216d8301ffd3f74500b0ab6928d7f5"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_loop_mask.png": {
+      "previous_sha256": "01d26ee2d14ea5c35dd3a1187b123ae4de8bfb42eecfbd91260fb82db1cea8c3",
+      "sha256": "d9731ed17233858df75d25ff6cac1e7bff429d1bd4f587d48a44fa8f1422b94e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start.png": {
+      "previous_sha256": "fca36c7cdbd235e4da30a1b79fadf824a5a0dcf3ee297069ff5db3fa19a7c3d2",
+      "sha256": "2a003e0e58c55a5bf1bb898b93e15498351d2c472a12ae87fd60829002107ebf"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/sleep_start_mask.png": {
+      "previous_sha256": "42200dc29cb18027a6b30aa13585d90fa5b05c91d039a6cb651f787eba52c779",
+      "sha256": "e4666d56b6a089c4dd38281bdb194f310e01f49801a103584c283dac63507f30"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake.png": {
+      "previous_sha256": "72a9e25ef026df589767b8739c269a4c3aed158793585965359a4327f31d9e0c",
+      "sha256": "cad803c93cdc395ecdedc0554baea4feaeef0529868ae21a4acb7a0694d2d4ee"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/wake_mask.png": {
+      "previous_sha256": "9481407956d0196d8bf92c7eddfd46b4b5617dc505aa68b9aec50bcd028e6851",
+      "sha256": "0a9afa882f2a08cbfb630b956e066456e45e2ce170dd6f0ef6b5e005183974c2"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk.png": {
+      "previous_sha256": "9c4f04933fa51599f8e4d952f2cdffb291924ddd887a8440a140477c99d4d0fd",
+      "sha256": "042c1c724b161c27d6fe9c3318148d155dbc14f8e2e86576c1b385d9a008214d"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/claude_doubao/life/walk_mask.png": {
+      "previous_sha256": "ef25b6f13a848c7a0a80e98f18921b8e09209a8ea28f71dc83b34115c92816e4",
+      "sha256": "f68a28bf50c413ac517769967553fe644370a97a7ee069081a2c211d77c8159a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/attack.png": {
+      "previous_sha256": "f76c92ee262d48a32d06e824f22078869da4620c713111264081aa39415dbf48",
+      "sha256": "00e45d5f14b55b8f6f1e293eb1cf2d3218254c4dc83474d3ea3b2ba68f5da7fa"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/hurt.png": {
+      "previous_sha256": "769d029af190683ae4bda4037263b3f66450457d494b4380ef2672a37e5f8612",
+      "sha256": "dd8565d433a5794231ad042a4af57379831bb9cb8426630dad548df113ef7e14"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/idle.png": {
+      "previous_sha256": "3700b3bf5b9d91c8c70aa115466e3095511b66095d1f1ee1e3e2c243b6b32f07",
+      "sha256": "5474867f570eb3216cc05b5abe6dd1fcedafadf9ea42bf18c04536d24586bdfa"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/move.png": {
+      "previous_sha256": "4c71e1a0aa02f413a91b8a84600c110625c6c45e956952e792fdf7ee126ce4ee",
+      "sha256": "64fc2daec72d869bc60ab74ac77d6de208cf0056cbb91872e964c3607faed0ce"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/retreat.png": {
+      "previous_sha256": "c61fec09b22a159bdbdc3c1f00504f7851395c5b941685d7a717e5fa9c2acde9",
+      "sha256": "957f4cfb1f38b37421af913c12da9fbf34ac60e31c2d541580408f8a8990dc8f"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/battle/skill.png": {
+      "previous_sha256": "d764a7b27896d5d550ee834e6df8dfc28b07ccdc5c5084661a13614ac251cd44",
+      "sha256": "4b86a5aec60feba18821ae71d8a1a43ed7f227c2928bf82396a85d388be3a0d2"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/celebrate.png": {
+      "previous_sha256": "f769912d8ca916db506cffc2252bd1f686581f9ef6b826b4f30b557869254faa",
+      "sha256": "8f91c06ce0559872783d90e7118c3097f3413eac49ae495a169298b60f171c96"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/drowsy.png": {
+      "previous_sha256": "29230ff758c0bb880b4df2a4bc4bdb499765047e4436c2706688138c7cdf224b",
+      "sha256": "b754f44c8a1c98a39af4392a7798679817a2c3afd78923a5c73362aeda49034f"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/eat.png": {
+      "previous_sha256": "80a52dcbdeb059342bc2c2b6f957e02b78475e81a7bfc7b6d219173dd6e51c1a",
+      "sha256": "4b0bf07fdb90379a30f7c617a3bf54434850305107b9389221114824cca732b5"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/held.png": {
+      "previous_sha256": "7d38214136413cb501495f525f46f3d16b4df520007141f5831b1a3c8a3764fd",
+      "sha256": "b3763ea5a7271dd2208477d76ce83ae56c7162d26d5aaa5c8c154a33d466df90"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/idle.png": {
+      "previous_sha256": "96e2a5f0575abb5de2aedac08489d6c99a552f56c1fb0256f6993eff60e2a9c7",
+      "sha256": "7572d2cf29bf9c5954e9099e3090dcfbcd6878595248ff8ff47b707f20f72cf4"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/land.png": {
+      "previous_sha256": "28d902457db27b97fa2e8a6bba2e71042e2985ff26c65b0b4f70f4f161fef9a4",
+      "sha256": "9ed14cb7521676a31adbd873a7ca3bf90f92b112c1732c0f9aa657027a3ea9ef"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_end.png": {
+      "previous_sha256": "ef9d2d9140131cc057c5adcd7d415824c34a99ce00924c39844682986ea2f7e1",
+      "sha256": "492051c236529526b0099250ae187c3517804a8e51851f6d9a84b63988be1fbb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_loop.png": {
+      "previous_sha256": "778d6ec380df4c67bd29ee2f7c8da2cc3a45c919809be29b62386612ef9ad2a2",
+      "sha256": "1eba5acac5c6b1891c5061873c9f59504162d11ee85c61e46f3c7e3277c84996"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/pet_start.png": {
+      "previous_sha256": "858ed573fef12eac2c0526333b48bb8f51a1a9a0852329dbf0f79bbca0bd3218",
+      "sha256": "12ac63df191eb2f5d0437c3c3fc0a73eeec7a22e2d2263d0ed4ab3821e5d35cb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/play.png": {
+      "previous_sha256": "d8e9b26812efcb01eaeae6d8697211dd1f694bbecd58810815e5c31cc4de2f9d",
+      "sha256": "f36c43370e5510e9a9c54bc6502ce5f9de56b883dc76d553989c6cf4a5c55044"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_loop.png": {
+      "previous_sha256": "8e934cd8263d4f1484ff8a53f147a43360522bcc15aa1022b73eba6a5592b81c",
+      "sha256": "b1b2119cef553e545db337139fc0eb8d5e33efc049ea9a57763335de3831bae8"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/sleep_start.png": {
+      "previous_sha256": "7cf642817dd4e1f52dce939cc9b8771818ccfe53e73dd233d17cfd21d0230c13",
+      "sha256": "1aedc26159d660feebb8a45136d068b07a393968bfc563ba4663428cdeed0d1a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/wake.png": {
+      "previous_sha256": "587bbf31ec8ae8d2e7fcd1edc471fb95fa2ba65f7e592d67853447ca1df1f97e",
+      "sha256": "8d228a1172d8fafcf910655d0ab6e29d97148fe96bbe1649644aa8e1e4b07dfd"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gamini/life/walk.png": {
+      "previous_sha256": "7b2fb64d4b167c56a2cf0c0623cb2d1a996cac72162c9673c8dc7a07d454adac",
+      "sha256": "8ceb4fd5b2e994039793626efee74ab4783312054f6b72162c1ded637f9a9987"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/attack.png": {
+      "previous_sha256": "ee4d90e853a720cedc592cb0d6abc856e45ee14f1174701f3e5e160f3ffef7fa",
+      "sha256": "1c36924f47500bdc728272b995de70c84cb70da6931644129e493c6e31c4f7c6"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/hurt.png": {
+      "previous_sha256": "2e769c35e9f15644619a1e88e6c7fd783aba9469bf39c2f90fd9b414b350e3d0",
+      "sha256": "2ea84263deb2ce1a537dec0e2c0b8e5bdde3d5e309bbb842f34757cd8729f429"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/idle.png": {
+      "previous_sha256": "afc4a621723c1351b3da22522e09c4952c914eeebcc8b366998c14140c9bf0a4",
+      "sha256": "702b53687400bde9212d2245a90a3e230254086b33cdbc30fa7c53573458a871"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/move.png": {
+      "previous_sha256": "1a422a6360fca5491831bffffe5f09fb5035c23894ed8cfcf3f54b79770971d4",
+      "sha256": "cbde7d96b91789c8e975c6519760934f3f6508847995d7e61727093e29086701"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/retreat.png": {
+      "previous_sha256": "f92ed3d9a91637527ead373c6cffd2b72a90487561096dd57ff856d90b22d35a",
+      "sha256": "ef5775d9d50320459b9ad9e7a5e1d49f364033e123c3a69e7cdfbc26713cb0fb"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/battle/skill.png": {
+      "previous_sha256": "f46840d27d54ce67f1559243b5f39c3ccdba178c76905a2aceed86d02f8bc374",
+      "sha256": "119c7b6d21a1fe966012684a22cf311eda9000606f0782ff00f150b1d88589d1"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/celebrate.png": {
+      "previous_sha256": "56d2fd8a902e282e83efb07c1047684fc5fc4118025f3c6bc7bb244e61256d92",
+      "sha256": "47eaf6bab1d3c73780fe14fea8c6594301d0267dea52e78771279d64a8270cd3"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/drowsy.png": {
+      "previous_sha256": "836cc81eee32dc6c77d189ec25b91a37ff71d6bb18adf21a3f55fa0264d266b0",
+      "sha256": "f6388c6e435b4dc053fde80c697d81306e3856d353795ffa1470db6c964e6342"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/eat.png": {
+      "previous_sha256": "931a2fc25af5199b863bac31728721961e971bf451fcc6c0d464303a091abcd3",
+      "sha256": "41aa002aa7e81fff42fa929b0c8e7328447702afc24001ab990709586a0b90e5"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/held.png": {
+      "previous_sha256": "3ff42363596850fc17799f0d46a958d47306211ed0ed92af27f7261a801e3c95",
+      "sha256": "6ea3f6baa105b02f35b39b8641aff8ed1a857c7957e0d832ea3166e1fe363b34"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/idle.png": {
+      "previous_sha256": "c77a2daa8c29038564ebf1fc8c2d5207c2e8f47de1cd30f701a0b961a9afcca5",
+      "sha256": "c25c7960d45c58efdb1093e53bfa7b89bc1c87de9fcd95e36e0ca3b74947104f"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/land.png": {
+      "previous_sha256": "ac519b5ca5356fb40ef1968d6699c7705b6e358e21ac77b797bdc152adc2f5d2",
+      "sha256": "74ed9fbdc3cc2f2282a04bd5b9a6f7541940f6015577a5d31d8c39a1321ea80e"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_end.png": {
+      "previous_sha256": "4de024fa1be55465d131cc527291e919583f63f117d31b463ced0c32d31eb6e0",
+      "sha256": "c615292ca58bd2aae12d4da760b998a7a46a48cfe4ccaf215185a196b4384c00"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_loop.png": {
+      "previous_sha256": "48f665adb84c80ffda883f0dde72307d6e744a50c2e2d42bbacacc2c31df3312",
+      "sha256": "89e15df47dfb7dff3860cc6151d532e9026b829032c79b3c23675b967b6fcfd5"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/pet_start.png": {
+      "previous_sha256": "7c90d352eb1867c181626e214064ed419ee8ebf8fc7190094e779aebf628d62d",
+      "sha256": "6f6a3439753ad8d38f6fc550596ff0957411fbcd075a8421bf300a4eff6870f1"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/play.png": {
+      "previous_sha256": "3e1bd7abb1e6484b45f1ec59510ab418f99541273e7721af694b734be50b4c3b",
+      "sha256": "239c2db023eb7351df5fb00c88856f028b0d7089c5380b958f5d17694fe41738"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_loop.png": {
+      "previous_sha256": "670222fef5b298196b786ab76e51bd37afc1c618ee18a66c47feca7a82556392",
+      "sha256": "1ed465f74a2ecb6c62f4f857abf19d13bb90529850a8372166c0aedb34f9500a"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/sleep_start.png": {
+      "previous_sha256": "157194aff45348ec4df42e40b17629614da526773f03dd18a1aaa8d377b11464",
+      "sha256": "4b8789e4a1a0bd40980a35ec43b10ce2fea057bccd65a3cdbf907983ab129003"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/wake.png": {
+      "previous_sha256": "e43e1373c21ee3170b3661621d04f328722001dcbeb50810f6f31bf35ea57528",
+      "sha256": "45134fb7da0d2942c490270c788f268c804cb5ae0496ef7843eb5aba292b8a28"
+    },
+    "game/assets/garden_guard_s5_shop_disguises/deepseek_gqt/life/walk.png": {
+      "previous_sha256": "a49c349cc69dbaf59372b58e2cb1392988e136f7e4220c685aa14a52b88a4537",
+      "sha256": "ea36cbedcfe3065f41f5ceb8315d2b0869e2258cea121409fe3a02b4df192a91"
+    },
+    "game/assets/garden_guard_s5_shop_expansion/deepseek_fieldwear.svg": {
+      "previous_sha256": "1d48b7b5cda4857aaac0817565f8bd4d9e3ba47153d2ae0de1cbb354edebcd86",
+      "sha256": "3adcbcfe7ba62153f4a01a26569092a8131c2546b7591c682b25df0f03482f57"
+    },
+    "game/data/content.json": {
+      "previous_sha256": "4536e60e3df2f2f5b886429afbcadc028e363abe865409943a35fa09a86ea634",
+      "sha256": "41dd3d14644dd299462f962d3932a3cb718a202c2a2f6b319fcbb850b4ef1233"
+    },
+    "game/data/s5_cosmetic_art.json": {
+      "previous_sha256": "0a73f5fe0ce7036cb8c1b66f0050e9a671144152271fc4a842fdc9ae46b9bd93",
+      "sha256": "6dec2388c6815fccd510a902ab7df4da954bae238744456849b0e76813e6b8ae"
+    },
+    "game/data/s5_rules.json": {
+      "previous_sha256": "0f6c5bbcbe589a4ecccc0171de481369b324142b1adb1a31b68f836866d4773e",
+      "sha256": "829c857558e108a9f4152232a0ab5d2488ce2999433e740ce95f12d159a483d3"
+    },
+    "game/data/s5_shop_catalog.json": {
+      "previous_sha256": "5375bdf1631041f21d83e0128fd74e440d8e95cddbc9bbda62295e4d45b3aff0",
+      "sha256": "e10116c53f5c4d89b545bff9d96c1d00c78b1f52e5ed4b50a1577a096a658e03"
+    },
+    "game/data/s5_shop_disguises.json": {
+      "previous_sha256": "1a93ce07c139b4847faaca9770647305eac2007dbbfe3e777984c19de0a50bdc",
+      "sha256": "57d2df1cedf2a323a77774a4959454a6a0e0c876c251383e04b73da87d39c668"
+    },
+    "game/data/s5_shop_expansion.json": {
+      "previous_sha256": "17acd75fe3db9b0d96836dd51fa4442ef9cdf3f697d8f5846d1f6357fb2fcaac",
+      "sha256": "80bce3525a0ff526ad2b3cccef022a096015b4bde295fe76d3a5cf39d42f89ef"
+    }
+  },
+  "runtime_data": {
+    "game/data/s5_balance_v2.json": "7e2cbda1d1294308210b18be5197098ebacdd7f976e913365676319d795e312b",
+    "game/data/s5_hat_fit.json": "531c4802d7875a7976bd8b7c9fced158e4bc2055678bf48d70f8f7c5d3d37263"
+  },
+  "timelines": {
+    "deepseek/battle/idle": [
+      "concept",
+      "b1",
+      "b2",
+      "b11"
+    ],
+    "deepseek/battle/move": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "deepseek/battle/attack": [
+      "b3",
+      "b4",
+      "b5",
+      "b9"
+    ],
+    "deepseek/battle/hurt": [
+      "b6",
+      "b12"
+    ],
+    "deepseek/battle/skill": [
+      "b7",
+      "b3",
+      "b8",
+      "b5",
+      "b9",
+      "b11"
+    ],
+    "deepseek/battle/retreat": [
+      "b12",
+      "b10",
+      "m4",
+      "m6"
+    ],
+    "deepseek/life/idle": [
+      "concept",
+      "s3",
+      "b2",
+      "m12"
+    ],
+    "deepseek/life/walk": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "deepseek/life/pet_start": [
+      "s3",
+      "s1"
+    ],
+    "deepseek/life/pet_loop": [
+      "s1",
+      "s2",
+      "b2",
+      "s3"
+    ],
+    "deepseek/life/pet_end": [
+      "s2",
+      "s3"
+    ],
+    "deepseek/life/eat": [
+      "s4",
+      "s5",
+      "s6",
+      "b2",
+      "m11",
+      "s3"
+    ],
+    "deepseek/life/play": [
+      "r7",
+      "r8",
+      "r6",
+      "concept",
+      "r9",
+      "m12"
+    ],
+    "deepseek/life/held": [
+      "m7",
+      "m8"
+    ],
+    "deepseek/life/land": [
+      "m9",
+      "m10"
+    ],
+    "deepseek/life/drowsy": [
+      "s3",
+      "m11",
+      "s7",
+      "s8"
+    ],
+    "deepseek/life/sleep_start": [
+      "s8",
+      "s9"
+    ],
+    "deepseek/life/sleep_loop": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "deepseek/life/wake": [
+      "r5",
+      "s11",
+      "s3",
+      "b11"
+    ],
+    "deepseek/life/celebrate": [
+      "s3",
+      "s12",
+      "b11",
+      "m11"
+    ],
+    "claude/battle/idle": [
+      "concept",
+      "b1",
+      "b2",
+      "b11"
+    ],
+    "claude/battle/move": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "claude/battle/attack": [
+      "b3",
+      "b4",
+      "b5",
+      "b9"
+    ],
+    "claude/battle/hurt": [
+      "b6",
+      "b12"
+    ],
+    "claude/battle/skill": [
+      "b7",
+      "b3",
+      "b8",
+      "b5",
+      "b9",
+      "b11"
+    ],
+    "claude/battle/retreat": [
+      "b12",
+      "b10",
+      "m4",
+      "m6"
+    ],
+    "claude/life/idle": [
+      "concept",
+      "s3",
+      "b2",
+      "m12"
+    ],
+    "claude/life/walk": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ],
+    "claude/life/pet_start": [
+      "s3",
+      "s1"
+    ],
+    "claude/life/pet_loop": [
+      "s1",
+      "s2",
+      "b2",
+      "s3"
+    ],
+    "claude/life/pet_end": [
+      "s2",
+      "s3"
+    ],
+    "claude/life/eat": [
+      "s4",
+      "s5",
+      "s6",
+      "b2",
+      "m11",
+      "s3"
+    ],
+    "claude/life/play": [
+      "r7",
+      "r8",
+      "r6",
+      "concept",
+      "r9",
+      "m12"
+    ],
+    "claude/life/held": [
+      "m7",
+      "m8"
+    ],
+    "claude/life/land": [
+      "m9",
+      "m10"
+    ],
+    "claude/life/drowsy": [
+      "s3",
+      "m11",
+      "s7",
+      "s8"
+    ],
+    "claude/life/sleep_start": [
+      "s8",
+      "s9"
+    ],
+    "claude/life/sleep_loop": [
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "claude/life/wake": [
+      "r5",
+      "s11",
+      "s3",
+      "b11"
+    ],
+    "claude/life/celebrate": [
+      "s3",
+      "s12",
+      "b11",
+      "m11"
+    ]
+  }
+}
