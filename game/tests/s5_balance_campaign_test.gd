@@ -1,6 +1,20 @@
 extends "res://tests/s5_campaign_test.gd"
-## Two actual production-model strategies, zero supply/tree bonuses. No stat,
-## HP, food, target, cooldown, spawn or outcome mutation during a trajectory.
+## Production-model lineups. Optional tree replay buys ordinary talents before
+## the mission. No combat-state shortcuts during a trajectory.
+const CAMPAIGN_TREE=["roots","watch","reach","strike","nurture","pantry","harvest_yield","front_guard","harvest_shield"]
+
+func profile_for(m: RefCounted, level_id: String) -> void:
+	super.profile_for(m,level_id)
+	var args:=OS.get_cmdline_user_args()
+	if "--before-support" in args or "--before-tuning" in args:
+		var old_level: Dictionary=m.campaign.base_level(level_id)
+		if "--before-tuning" in args:m.Balance.install_support_enemies(old_level)
+		m.campaign.overrides[level_id]=old_level
+	if not "--campaign-tree" in OS.get_cmdline_user_args():return
+	# The fixture grants earlier stage clears without playing those stages.
+	m.add_coins(m.state.profile.cleared.filter(func(id):return id.begins_with("G")).size()*m.Progress.CLEAR_COINS)
+	for id in CAMPAIGN_TREE:check(m.buy_tree_talent(id),"buy campaign talent "+id)
+
 func spend(m: RefCounted,strategy: int) -> void:
 	var b=m.state.battle
 	for index in range(b.plots.size()):
@@ -9,6 +23,8 @@ func spend(m: RefCounted,strategy: int) -> void:
 	for g in b.guardians.duplicate():
 		if g.hp<=0:m.recall(g.id)
 	var roster=["bigmouth","longneck","healer","mushroom","longneck","mushroom","fog","longneck"] if strategy==0 else ["longneck","mushroom","longneck","fog","mushroom","longneck","bell","longneck"]
+	if strategy==2:roster=["longneck","healer","longneck","mushroom","fog","healer","mushroom","longneck","bigmouth","longneck","mushroom","longneck"]
+	if strategy==3:roster=["longneck","mushroom","healer","fog","fog","longneck","mushroom","longneck","healer","mushroom","longneck","longneck"]
 	if not "longneck" in m.state.profile.unlocked:roster=["bigmouth","bigmouth","healer","bigmouth"]
 	var remaining={}
 	for existing in b.guardians:remaining[existing.actor]=remaining.get(existing.actor,0)+1
@@ -39,6 +55,7 @@ func spend(m: RefCounted,strategy: int) -> void:
 
 func run() -> void:
 	var source=Model.new();var quick="--quick" in OS.get_cmdline_user_args()
+	var expected_tree: Array=CAMPAIGN_TREE if "--campaign-tree" in OS.get_cmdline_user_args() else []
 	var ids=["G001","G005","G011","G020","G031","G041","G046","G060","G070","G071","G082","G090","G100"] if quick else source.campaign.levels.keys()
 	var strategies=[0,1]
 	for arg in OS.get_cmdline_user_args():
@@ -52,9 +69,9 @@ func run() -> void:
 			var result=play(id,level.recipe.id,"A",strategy)
 			traces.append(result)
 			check(result.outcome=="victory","v2 campaign "+id+" strategy="+str(strategy)+" "+result.get("error",""))
-			check(not result.get("supply_used",true) and result.get("talents",[])==[] and result.get("tree",["missing"])==[],"zero supply/talents/tree "+id)
+			check(not result.get("supply_used",true) and result.get("talents",[])==[] and result.get("tree",["missing"])==expected_tree,"expected supply and talent setup "+id)
 			print("V2 ",id," strategy=",strategy," ",result.outcome," hp=",result.get("hp")," leaks=",result.get("leaks")," ",result.get("error",""))
 			checkpoint()
-	var report={"complete":true,"assertions":assertions,"failures":failures,"traces":traces,"levels":ids.size(),"strategies":strategies,"method":"production v2 model; strategy 0 frontline/healing, strategy 1 ranged/group-control; both may buy ordinary facilities from earned grain; early tutorial uses unlocked roster; zero supplies, tree and equipped talents; no manual play"}
+	var report={"complete":true,"assertions":assertions,"failures":failures,"traces":traces,"levels":ids.size(),"strategies":strategies,"method":"production v2 model; strategy 0 frontline/healing, 1 ranged/group-control, 2 dual-healer, 3 healer/double-fog; ordinary facilities from earned grain; no supply, equipped talents, or manual play; optional campaign tree"}
 	var file=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close()
 	print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)

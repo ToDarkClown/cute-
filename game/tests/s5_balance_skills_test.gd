@@ -16,7 +16,169 @@ func adjacent_pad(m: RefCounted,pad: int) -> int:
 		if delta<distance:selected=i;distance=delta
 	return selected
 
+func campaign_throws() -> void:
+	for id in Balance.TRIAL_THROW_TICKS:
+		var m=fresh(id,true)
+		var seed: int=m.state.battle.seed
+		var route: Dictionary=m.state.battle.route.duplicate(true)
+		for wave in m.state.battle.balance_level.waves:
+			for spawn in wave.spawns:
+				if spawn.enemy==Balance.SHELL_THROWER:
+					spawn.enemy="slime"
+					spawn.erase("throw_damage")
+		validate(m,"pre-pilot save "+id)
+		check(m.start_mission(false,id,"",false,true),"retry pre-pilot save "+id)
+		check(m.state.battle.seed==seed and m.state.battle.route==route,"pilot retry retains route and seed "+id)
+		validate(m,"pilot retry save "+id)
+		for index in range(Balance.TRIAL_THROW_TICKS[id].size()):
+			m=fresh(id,true)
+			m.state.battle.wave=index
+			guard(m,"healer",1)
+			guard(m,"bigmouth",0)
+			var planned: Array=[Balance.TRIAL_THROW_TICKS[id][index]]
+			var queue: Array=m.wave_queue().filter(func(spawn):return spawn.enemy==Balance.SHELL_THROWER)
+			check(queue.map(func(spawn):return spawn.at_tick)==planned,"pilot queue %s/%d" % [id,index+1])
+			check(m.start_wave(),"start pilot wave")
+			var hits=[]
+			for tick in range(planned.back()+Balance.THROW_WINDUP+Balance.THROW_FLIGHT+1):
+				m.tick()
+				for event in m.events:
+					if event.kind=="s5_throw_hit":
+						hits.append(tick)
+						check(event.hp_lost==(10 if id=="G011" else 12),"landed seed deducts HP")
+			check(hits==planned.map(func(tick):return tick+34),"every seed hits on time %s/%d" % [id,index+1])
+
+	var m=fresh("G011",true)
+	m.state.battle.wave=1
+	var shooter=guard(m,"longneck",1)
+	check(m.start_wave(),"start G011 pilot for replay")
+	m.tick()
+	var enemy: Dictionary=m.state.battle.enemies[0]
+	check(enemy.actor==Balance.SHELL_THROWER and enemy.pose=="windup" and enemy.throw_target==shooter.id,"new actor winds up toward the exposed guardian")
+	var position: float=enemy.distance
+	validate(m,"saved mid-windup")
+	for i in range(24):m.tick()
+	check(enemy.distance==position and enemy.pose=="attack" and shooter.hp==40,"stop to wind up, then release without applying early damage")
+	validate(m,"saved in flight")
+	var recovered=Model.new()
+	recovered.state=recovered.migrate(Model.normalize(JSON.parse_string(JSON.stringify(m.state))))
+	for i in range(16):
+		m.tick()
+		recovered.tick()
+		check(m.events==recovered.events,"seed save resumes the exact impact")
+	check(shooter.hp==30 and recovered.state.battle.guardians[0].hp==30,"seed hits once after flight")
+
+	m=fresh("G011",true)
+	m.state.battle.wave=1
+	shooter=guard(m,"healer",1)
+	guard(m,"bigmouth",0)
+	check(m.start_wave(),"start pilot interrupt setup")
+	m.tick()
+	enemy=m.state.battle.enemies[0]
+	check(m.combat.use_tool("whistle_focus",m.enemy_position(enemy),enemy.id),"use focus whistle while the thrower winds up")
+	check(enemy.hp>0 and enemy.pose=="interrupt" and enemy.throw_at==Balance.THROW_INTERRUPTED,"tool interruption plays the stagger and cancels the current throw")
+	for i in range(37):m.tick()
+	check(shooter.hp==38 and m.state.battle.get("seed_projectiles",[]).is_empty(),"interrupted windup cannot launch")
+	var recovered_shot=false
+	for i in range(24):
+		m.tick()
+		for event in m.events:
+			if event.kind=="s5_throw_hit" and event.from==enemy.id and event.to==shooter.id:recovered_shot=true
+	check(recovered_shot,"a surviving thrower can aim and fire again after the whistle interruption")
+
+	m=fresh("G011",true)
+	m.state.battle.wave=1
+	var tank=guard(m,"bigmouth",1)
+	guard(m,"longneck",5)
+	check(m.start_wave(),"start intercept setup")
+	m.tick()
+	enemy=m.state.battle.enemies[0]
+	check(enemy.target==tank.id and enemy.pose=="interrupt" and enemy.throw_at==Balance.THROW_INTERRUPTED,"bigmouth visibly prevents a throw")
+	validate(m,"save a thrower stalled by bigmouth")
+	for i in range(16):m.tick()
+	check(enemy.throw_at==Balance.THROW_INTERRUPTED,"a thrower cannot rearm while still blocked")
+	tank.hp=0
+	for i in range(70):m.tick()
+	check(m.state.battle.guardians[-1].hp==30,"a thrower that gets free can hit the rear guard")
+
+	m=fresh("G032",true)
+	var front=guard(m,"bigmouth",8)
+	var back=guard(m,"healer",11)
+	check(m.start_wave(),"start G032 with the front guard entering range first")
+	var aimed_at_back=false
+	var hit_targets=[]
+	for i in range(155):
+		m.tick()
+		for thrower in m.state.battle.enemies:
+			if thrower.actor==Balance.SHELL_THROWER and thrower.pose=="windup" and thrower.throw_target==back.id:
+				aimed_at_back=true
+		for event in m.events:
+			if event.kind=="s5_throw_hit":hit_targets.append(event.to)
+	check(aimed_at_back and not hit_targets.is_empty() and hit_targets[0]==back.id,"reserve the first shot for a later reachable backline (front %d, rear %d, hit %s)" % [front.id,back.id,str(hit_targets)])
+
+	m=fresh("G032",true)
+	m.state.battle.wave=1
+	var midfield=guard(m,"healer",9)
+	guard(m,"bigmouth",0)
+	check(m.start_wave(),"start midfield pilot wave")
+	var aimed_beyond_entry=false
+	var midfield_hits=0
+	for i in range(440):
+		m.tick()
+		for e in m.state.battle.enemies:
+			if e.actor==Balance.SHELL_THROWER and e.pose=="windup" and e.throw_target==midfield.id and e.distance>Balance.THROW_SEGMENT:
+				aimed_beyond_entry=true
+		for event in m.events:
+			if event.kind=="s5_throw_hit" and event.to==midfield.id:midfield_hits+=1
+	check(aimed_beyond_entry and midfield_hits>=3,"G032 throws visibly work at a midfield pad outside the original window")
+
+	m=fresh("G032",true)
+	var nurse=guard(m,"healer",1)
+	guard(m,"bigmouth",0)
+	check(m.start_wave(),"start sustained ranged attack test")
+	m.tick()
+	enemy=m.state.battle.enemies[0]
+	var repeated_hits=[]
+	var walking_while_reloading=false
+	for tick in range(1,163):
+		m.tick()
+		if tick==48:
+			check(enemy.throw_ready==64 and enemy.throw_at==-2,"thrower is still reloading before the second aim")
+			walking_while_reloading=enemy.distance>0
+			validate(m,"save during thrower reload")
+			recovered=Model.new()
+			recovered.state=recovered.migrate(Model.normalize(JSON.parse_string(JSON.stringify(m.state))))
+		elif tick>48:
+			recovered.tick()
+			check(m.events==recovered.events,"reload save reproduces subsequent throws tick %d" % tick)
+		for event in m.events:
+			if event.kind=="s5_throw_hit" and event.from==enemy.id and event.to==nurse.id:repeated_hits.append(tick)
+	check(walking_while_reloading and repeated_hits==[34,98,162],"one creature walks between three throws at 3.2 second intervals")
+
+	m=fresh("G100",true)
+	guard(m,"healer")
+	guard(m,"longneck",1)
+	sandbox(m)
+	var spawn: Dictionary=m.wave_queue().filter(func(s):return s.enemy==Balance.SHELL_THROWER)[0]
+	m.combat.spawn(spawn)
+	enemy=m.state.battle.enemies.back()
+	check(m.enemy_armor(enemy)==30,"G100 shell thrower shows 30% physical armor")
+	var physical: Dictionary=m.combat.action(500,enemy.id,10,"longneck","normal")
+	var arcane: Dictionary=m.combat.action(500,enemy.id,10,"fog","normal","arcane")
+	check(m.combat.apply_attack(physical,{})==7 and m.combat.apply_attack(arcane,{})==10,"new armor reduces physical hits only")
+	validate(m,"armored thrower resume")
+	var old_trial=fresh("G032",true)
+	var legacy_wave: Array=old_trial.state.battle.balance_level.waves[1].spawns
+	for s in legacy_wave:
+		if s.lane==1 and s.at_tick in [125,155,185]:
+			s.enemy=Balance.SHELL_THROWER
+			s.throw_damage=15
+	validate(old_trial,"old G032 three-thrower snapshot")
+	check(old_trial.start_mission(false,"G032","",false,true),"retry old G032 snapshot")
+	check(old_trial.state.battle.balance_level.waves[1].spawns.filter(func(s):return s.enemy==Balance.SHELL_THROWER).size()==1,"retry updates G032 wave two to one thrower")
+
 func run() -> void:
+	campaign_throws()
 	# Longneck's fourth shot is one resistible hit, and survives wave boundaries.
 	var m=fresh();var g=guard(m,"longneck");sandbox(m);var b=m.state.battle
 	var target=unit(m,"herb_snail",nearest(m,g));var hits=[]
@@ -96,7 +258,7 @@ func run() -> void:
 	# Emergency healing uses the lowest HP ratio and has its own cooldown.
 	m=fresh();g=guard(m,"healer");var tank=guard(m,"bigmouth",adjacent_pad(m,g.pad));tank.hp=20;sandbox(m);b=m.state.battle
 	unit(m,"slime",0,1);m.tick()
-	check(tank.hp==28 and g.triage_in==100,"triage adds3 to heal5")
+	check(tank.hp==29 and g.triage_in==100,"triage adds three to the six-point heal")
 	validate(m,"skill clocks save")
 	# Bell needs a formation; only normal attack/heal intervals benefit.
 	m=fresh();g=guard(m,"bell",6);var ranged=guard(m,"longneck",4);sandbox(m);b=m.state.battle
@@ -159,7 +321,7 @@ func run() -> void:
 		var heavy=unit(m,"shell_slime",100+index)
 		heavy.hp=100
 	var center: Vector2=m.enemy_position(b.enemies[0])
-	check(m.use_tool("bean_bomb",center) and b.enemies.filter(func(e):return e.hp==86).size()==12,"bomb deals36 before resistance to the nearest twelve enemies")
+	check(m.use_tool("bean_bomb",center) and b.enemies.filter(func(e):return e.hp==82).size()==12,"bomb deals36 before 50% resistance to the nearest twelve enemies")
 	check(m.use_tool("radish_decoy",center) and b.enemies.filter(func(e):return e.control_until==b.tick+60).size()==6,"decoy stops six unblocked enemies for three seconds")
 	check(b.food==0 and b.commands_left==0,"area skills each spend only two grain and one charge regardless of target count")
 	# First shot/cooldown state stays exact at every supported speed and FPS.

@@ -11,12 +11,13 @@ func check(ok: bool,message: String) -> void:
 		failures.append(message)
 		if failures.size()<12:push_error(message)
 func _initialize() -> void:call_deferred("run")
-func fresh(id: String = "G001") -> RefCounted:
+func fresh(id: String = "G001", legacy_numbers: bool = false) -> RefCounted:
 	var m=Model.new()
 	for l in m.data.levels:
 		if l.id!=id and not l.id in m.state.profile.cleared:m.state.profile.cleared.append(l.id)
 	m.state.profile.unlocked=m.s5.companions.duplicate();m.state.profile.tools=m.s5.tools.map(func(t):return t.id)
 	m.state.profile.supply=0;m.state.profile.tree=[];m.state.profile.talent_equipped=[]
+	if legacy_numbers:m.campaign.overrides[id]=m.campaign.base_level(id)
 	check(m.start_mission(false,id),"mission "+id)
 	return m
 func guard(m: RefCounted,actor: String,pad: int = 0) -> Dictionary:
@@ -35,8 +36,8 @@ func validate(m: RefCounted,label: String) -> void:
 func run() -> void:
 	var m=fresh();var b=m.state.battle
 	check(m.is_balance_v2() and b.schedule_revision=="authored_v2","versioned new mission")
-	check(m.stats("bigmouth").hp==72 and m.stats("bigmouth").block==2,"new tank stats")
-	check(m.definition("shell_slime",false).physical_resist_pct==60,"percent armor")
+	check(m.stats("bigmouth").hp==78 and m.stats("bigmouth").block==2,"new tank stats")
+	check(m.definition("shell_slime",false).physical_resist_pct==50,"percent armor")
 	check(m.wave_queue()[1].at_tick==100,"authored stagger preserved")
 	validate(m,"new prep validates")
 	var waves=0
@@ -46,7 +47,14 @@ func run() -> void:
 		for wave in level.waves:
 			waves+=1
 			check(wave.spawns[0].at_tick==0,"first spawn "+id)
-	check(waves==516,"516 installed waves")
+	check(waves==519,"519 installed mainline waves")
+	var depleted = fresh()
+	var defeated_guard = guard(depleted, "bigmouth")
+	defeated_guard.hp = 0
+	check(not depleted.can_start() and not depleted.start_wave(), "a fallen defender cannot authorize a new wave")
+	check(depleted.state.battle.phase == "prep", "rejected start preserves preparation")
+	check(depleted.recall(defeated_guard.id) and depleted.place("bigmouth", 0), "replace a fallen defender in preparation")
+	check(depleted.can_start() and depleted.start_wave(), "a living replacement can start the wave")
 	# Discrete breakpoints and two damage types use a single settlement entry.
 	# Use runtime definitions instead of a res:// path outside the project.
 	for actor in ["bigmouth","longneck","fog","mushroom","deepseek","claude"]:
@@ -83,14 +91,14 @@ func run() -> void:
 	check(tank.shield==7,"same shield not additive")
 	m.combat.grant_shield(tank,7,"calm");check(tank.shield==10,"shield total cap")
 	m.combat.apply_attack(m.combat.action(500,tank.id,20,"slime","enemy"),{})
-	check(tank.shield==0 and tank.hp==65,"resistance once then shield")
+	check(tank.shield==0 and tank.hp==71,"resistance once then shield")
 	m.combat.grant_shield(tank,5,"seal");b.tick=120;m.combat.expire_shield(tank);check(tank.shield==0,"shield expiry")
 	# Split children inherit the resolved multiplier exactly once.
 	var parent=unit(m,"sprout_slime",500,0,true);parent.hp=0
 	m.combat.departures();check(b.pending.size()==2,"one split creates two")
 	var pending=b.pending.duplicate(true);b.pending=[]
 	for child in pending:m.combat.spawn(child)
-	check(b.enemies.all(func(e):return e.actor=="slimelet" and e.max_hp==20 and not e.elite),"elite child multiplier once")
+	check(b.enemies.all(func(e):return e.actor=="slimelet" and e.max_hp==19 and not e.elite),"elite child multiplier once")
 	b.enemies[0].hp=0;m.combat.departures();check(b.pending.is_empty(),"child never resplits")
 	# Shared control limits and elite duration; invalid use never spends charges.
 	m=fresh();guard(m,"longneck");sandbox(m);b=m.state.battle
@@ -119,6 +127,11 @@ func run() -> void:
 	for key in ["balance_snapshot","balance_level","schedule_revision"]:b.erase(key)
 	b.balance_revision="S5-1";b.lane_rules="simultaneous_v1";b.armor_revision=1
 	check(not m.is_balance_v2() and m.stats("bigmouth").hp==30,"old numeric rules retained")
+	var legacy_guard = guard(m,"bigmouth")
+	legacy_guard.erase("paid")
+	var food_before_recall: int = b.food
+	check(m.recall_refund(legacy_guard) == 3 and m.recall(legacy_guard.id)
+		and b.food == food_before_recall + 3, "old saves display and grant the same three grain refund")
 	guard(m,"bigmouth");m.start_wave()
 	copy=Model.new();copy.state=copy.migrate(m.state.duplicate(true));copy.combat=V1.new(copy)
 	for tick in range(300):m.tick();copy.tick();check(Model.normalize(m.state)==Model.normalize(copy.state) and Model.normalize(m.events)==Model.normalize(copy.events),"v1 exact replay "+str(tick))

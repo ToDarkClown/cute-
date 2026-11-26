@@ -14,6 +14,8 @@ func prepare_guardian(g: Dictionary) -> void:
 	var harvest=g.get("shield_pools",{}).get("harvest",{}).get("amount",0)
 	g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
 	g.counter_until=0;g.retreated=g.hp<=0
+	g.seal_point=[]
+	for key in ["attack_slow_until","freeze_until","freeze_ready"]:g.erase(key)
 	if harvest>0:Balance.shield(g,harvest,m.state.battle.tick,"harvest")
 
 func recovery_interval(g: Dictionary,ordinary_ticks: int) -> int:
@@ -38,10 +40,21 @@ func spawn(s: Dictionary) -> void:
 	e.last_blocker=-1;e.first_contact=false;e.charge_warning=0;e.charge_spent=false;e.impact_done=false;e.collision_pending=0
 	e.control_history=[];e.hard_ready=0;e.push_ready=0;e.push_at=-1;e.push_distance=0.0
 	e.cart_contact=s.get("cart_contact",false)
+	if e.actor in Balance.SUPPORT_ENEMIES:
+		e.cast_ready=b.tick+12
+		e.cast_at=-1
+		e.cast_targets=[]
+	if s.has("throw_damage"):
+		e.throw_damage=s.throw_damage
+		if s.has("throw_armor"):e.throw_armor=s.throw_armor
+		e.throw_target=-1
+		e.throw_at=-1
+		if e.actor==Balance.SHELL_THROWER:e.throw_ready=0
 
 func speed(e: Dictionary) -> float:
 	var d=m.definition(e.actor,false)
-	return (d.get("charge_speed",d.speed) if e.charged else d.speed)*(1.0-e.get("slow",0.0))
+	var haste:=1.22 if e.get("move_up_until",0)>m.state.battle.tick else 1.0
+	return (d.get("charge_speed",d.speed) if e.charged else d.speed)*(1.0-e.get("slow",0.0))*haste
 
 func eta(e: Dictionary) -> float:
 	return (m.path_length(e.lane)-e.distance)/maxf(1.0,speed(e)) if e.target==-1 else INF
@@ -73,19 +86,28 @@ func tick() -> void:
 		if pending.at_tick<=b.tick:spawn(pending);b.pending.erase(pending)
 	var attacks=[];var heals=[]
 	for g in b.guardians:
-		for key_name in ["skill_in","triage_in","cooldown"]:g[key_name]=maxi(0,g[key_name]-1)
-		if g.pose_until<=b.tick:g.pose="idle"
+		if g.get("attack_slow_until",0)==b.tick and g.has("attack_slow_until"):
+			g.cooldown=roundi(g.cooldown/Balance.attack_slow_multiplier(m))
+			g.erase("attack_slow_until")
+		if not Balance.frozen(g,b.tick):
+			for key_name in ["skill_in","triage_in","cooldown"]:g[key_name]=maxi(0,g[key_name]-1)
+			if g.pose_until<=b.tick:g.pose="idle"
 		expire_shield(g)
 	for e in b.enemies:
+		if Balance.frozen(e,b.tick):continue
 		e.cooldown=maxi(0,e.cooldown-1)
 		if e.pose_until<=b.tick:e.pose="curled" if e.charged else "move"
 	process_followups(attacks)
 	b.zones=b.zones.filter(func(z):return z.until>b.tick)
 	if b.focus_until<=b.tick:b.focus_id=-1
-	block_enemies();fog_fields();move_enemies();block_enemies();objectives()
+	block_enemies()
+	lock_throws()
+	support_casts(heals)
+	fog_fields();move_enemies();block_enemies();objectives()
 	facilities(attacks);snails(heals);bells();guardians(attacks,heals)
 	for e in b.enemies:
-		if e.hp<=0 or e.target==-1:continue
+		if e.hp<=0 or e.target==-1 or Balance.frozen(e,b.tick) or e.pose in ["support_windup","support_cast"]:continue
+		if e.actor==Balance.SHELL_THROWER:continue
 		if e.collision_pending>0:attacks.append(action(e.id,e.target,e.collision_pending,e.actor,"enemy"));e.collision_pending=0
 		if e.cooldown==0:
 			var d=m.definition(e.actor,false)
@@ -95,6 +117,8 @@ func tick() -> void:
 	attacks.sort_custom(func(a,c):return a.from<c.from if a.from!=c.from else a.to<c.to)
 	var chain_sources={}
 	for attack in attacks:apply_attack(attack,chain_sources)
+	settle_throws(chain_sources)
+	settle_seed_projectiles(chain_sources)
 	departures()
 	var live={}
 	for entity in b.enemies+b.guardians:
@@ -104,10 +128,111 @@ func tick() -> void:
 	if not live.has(b.focus_id):b.focus_id=-1
 	b.tick+=1
 	if b.hp<=0:b.phase="defeat";m.archive_report();m.events.append({"kind":"defeat"})
-	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty():m.finish_wave()
+	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty() and b.get("seed_projectiles",[]).is_empty():m.finish_wave()
 
 func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
 	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}
+
+func lock_throws() -> void:
+	var b=m.state.battle
+	for e in b.enemies:
+		if not e.has("throw_damage") or e.hp<=0 or e.target!=-1 or Balance.frozen(e,b.tick):continue
+		var shell_thrower: bool=e.actor==Balance.SHELL_THROWER
+		if shell_thrower and e.control_until>b.tick:continue
+		if shell_thrower and e.throw_at in [Balance.THROW_INTERRUPTED,-2] and e.get("throw_ready",e.pose_until)<=b.tick:
+			e.throw_at=-1
+			e.throw_target=-1
+		if e.throw_at!=-1:continue
+		if not shell_thrower and e.distance>Balance.THROW_SEGMENT:continue
+		var radius:=Balance.SHELL_THROW_RANGE if shell_thrower else Balance.THROW_RANGE
+		var origin:=pos(e)
+		var nearest={}
+		var best:=INF
+		var best_priority:=2
+		for g in b.guardians:
+			if g.hp<=0:continue
+			var priority:=1 if values(g).block>0 else 0
+			if priority>best_priority or (priority==1 and not shell_thrower):continue
+			var distance:=origin.distance_squared_to(pad(g))
+			if distance>radius*radius:continue
+			if priority<best_priority or distance<best or (distance==best and g.id<nearest.id):
+				nearest=g
+				best=distance
+				best_priority=priority
+		if nearest.is_empty():continue
+		if shell_thrower and best_priority==1 and reachable_backline(e,origin,radius*radius):continue
+		e.throw_target=nearest.id
+		e.throw_at=b.tick+Balance.THROW_WINDUP
+		if shell_thrower:m.pose(e,"windup",Balance.THROW_WINDUP+1)
+
+func reachable_backline(enemy: Dictionary, origin: Vector2, radius_squared: float) -> bool:
+	var backline: Array[Vector2]=[]
+	for guard in m.state.battle.guardians:
+		if guard.hp>0 and values(guard).block==0:backline.append(pad(guard))
+	if backline.is_empty():return false
+	var path: Array=m.map_data().paths[enemy.lane]
+	var traveled:=0.0
+	for i in range(1,path.size()):
+		var start:=Vector2(path[i-1][0],path[i-1][1])
+		var end:=Vector2(path[i][0],path[i][1])
+		var next_distance:=traveled+start.distance_to(end)
+		if next_distance>enemy.distance:
+			if traveled<enemy.distance:start=origin
+			for point in backline:
+				var nearest:=Geometry2D.get_closest_point_to_segment(point,start,end)
+				if point.distance_squared_to(nearest)<=radius_squared:return true
+		traveled=next_distance
+	return false
+
+func settle_throws(chain_sources: Dictionary) -> void:
+	var b=m.state.battle
+	for e in b.enemies:
+		var shell_thrower: bool=e.actor==Balance.SHELL_THROWER
+		if shell_thrower and e.hp>0 and e.target!=-1 and e.throw_at==-1:
+			e.throw_target=e.target
+			interrupt_throw(e)
+			continue
+		if e.get("throw_at",-1)<0:continue
+		var target={}
+		for g in b.guardians:
+			if g.id==e.throw_target and g.hp>0:
+				target=g
+				break
+		if e.hp<=0 or e.target!=-1 or target.is_empty() or Balance.frozen(e,b.tick) or (shell_thrower and e.control_until>b.tick):
+			interrupt_throw(e)
+		elif e.throw_at<=b.tick:
+			e.throw_at=-2
+			m.pose(e,"attack",12)
+			if shell_thrower:
+				var origin:=pos(e)
+				e.throw_ready=b.tick+Balance.THROW_RELOAD
+				if not b.has("seed_projectiles"):b.seed_projectiles=[]
+				b.seed_projectiles.append({"from":e.id,"to":target.id,"damage":e.throw_damage,"origin":[origin.x,origin.y],"land":b.tick+Balance.THROW_FLIGHT})
+			else:hit_throw(e.id,e.actor,e.throw_damage,target,chain_sources)
+
+func interrupt_throw(enemy: Dictionary) -> void:
+	if enemy.hp>0 and enemy.actor==Balance.SHELL_THROWER:
+		enemy.throw_at=Balance.THROW_INTERRUPTED
+		enemy.throw_ready=m.state.battle.tick+Balance.THROW_INTERRUPT_RECOVERY
+		m.pose(enemy,"interrupt",12)
+	else:enemy.throw_at=-2
+
+func settle_seed_projectiles(chain_sources: Dictionary) -> void:
+	var b=m.state.battle
+	if not b.has("seed_projectiles"):return
+	for seed in b.seed_projectiles.duplicate():
+		if seed.land>b.tick:continue
+		b.seed_projectiles.erase(seed)
+		for guard in b.guardians:
+			if guard.id==seed.to and guard.hp>0:
+				hit_throw(seed.from,Balance.SHELL_THROWER,seed.damage,guard,chain_sources)
+				break
+
+func hit_throw(source: int, actor: String, raw: int, target: Dictionary, chains: Dictionary) -> void:
+	var shield: int=target.shield
+	var damage:=apply_attack(action(source,target.id,raw,actor,"throw"),chains)
+	var point:=pad(target)
+	m.events.append({"kind":"s5_throw_hit","from":source,"to":target.id,"position":[point.x,point.y],"hp_lost":damage,"shield_lost":shield-target.shield})
 
 func process_followups(attacks: Array) -> void:
 	var b=m.state.battle
@@ -118,6 +243,7 @@ func process_followups(attacks: Array) -> void:
 			"rally":
 				for g in b.guardians:grant_shield(g,3,"basket")
 			"counter":
+				if b.guardians.any(func(g):return g.id==followup.source and Balance.frozen(g,b.tick)):continue
 				for e in b.enemies:
 					if e.id==followup.target and m.targetable(e):attacks.append(action(followup.source,e.id,5,"bigmouth","counter"))
 			"chain":
@@ -154,7 +280,7 @@ func fog_fields() -> void:
 	var b=m.state.battle
 	for e in b.enemies:e.s5_slows=e.s5_slows.filter(func(s):return s.until>b.tick)
 	for g in b.guardians:
-		if g.hp<=0 or g.actor!="fog":continue
+		if g.hp<=0 or g.actor!="fog" or Balance.frozen(g,b.tick):continue
 		var candidates=valid_enemies(g);var d=values(g)
 		for e in candidates.slice(0,6):e.s5_slows.append({"slow":d.slow,"until":b.tick+1})
 		if candidates.size()>=3 and g.skill_in==0:
@@ -181,7 +307,9 @@ func move_enemies() -> void:
 		if e.push_at==b.tick:
 			var pushed=minf(e.distance,e.push_distance);e.distance-=pushed;b.report.push_distance+=pushed;e.push_distance=0;e.push_at=-1
 			continue
-		if e.target!=-1 or e.control_until>b.tick:continue
+		if e.target!=-1 or e.control_until>b.tick or Balance.frozen(e,b.tick):continue
+		if e.pose in ["support_windup","support_cast","support_interrupt"]:continue
+		if e.actor==Balance.SHELL_THROWER and e.pose_until>b.tick and e.pose in ["windup","interrupt"]:continue
 		if e.actor=="burrow_mole" and move_mole(e):continue
 		if e.actor=="roller" and not e.charge_spent:
 			if e.charge_warning>0:
@@ -229,7 +357,7 @@ func objectives() -> void:
 func snails(heals: Array) -> void:
 	var b=m.state.battle
 	for e in b.enemies:
-		if e.hp<=0 or e.actor!="herb_snail":continue
+		if e.hp<=0 or e.actor!="herb_snail" or Balance.frozen(e,b.tick):continue
 		if e.heal_warning>0:
 			e.heal_warning-=1
 			if e.heal_warning==0:
@@ -246,11 +374,75 @@ func snails(heals: Array) -> void:
 func snail_target(source: Dictionary,target: Dictionary) -> bool:
 	return target.actor!="herb_snail" and target.lane==source.lane and m.targetable(target) and absf(target.distance-source.distance)<=100
 
+func support_casts(heals: Array) -> void:
+	var b=m.state.battle
+	for e in b.enemies:
+		if e.hp<=0 or not e.actor in Balance.SUPPORT_ENEMIES:continue
+		var cast: Dictionary=m.definition(e.actor,false).cast
+		if e.control_until>b.tick or Balance.frozen(e,b.tick):
+			interrupt_support(e)
+			continue
+		if e.cast_at>=0 and e.cast_at>b.tick:continue
+		if e.cast_at<0 and (e.cast_ready>b.tick or e.target!=-1):continue
+		var origin:=pos(e)
+		var allies: bool=cast.effect in ["heal","move_up"]
+		var candidates=[]
+		for target in b.enemies if allies else b.guardians:
+			if target.hp<=0:continue
+			if allies and (target.id==e.id or target.actor==e.actor or target.lane!=e.lane or not m.targetable(target)):continue
+			if cast.effect=="heal" and target.hp>=target.max_hp:continue
+			if cast.effect=="move_up" and target.get("move_up_until",0)>b.tick:continue
+			if cast.effect=="frozen" and target.get("freeze_ready",0)>b.tick:continue
+			var point:=pos(target) if allies else pad(target)
+			var distance:=point.distance_squared_to(origin)
+			if distance>cast.range*cast.range:continue
+			candidates.append({"entity":target,"point":point,"distance":distance})
+		if e.cast_at<0:
+			if candidates.is_empty():continue
+			candidates.sort_custom(func(a,c):
+				if cast.effect=="heal":
+					var left: int=a.entity.hp*c.entity.max_hp
+					var right: int=c.entity.hp*a.entity.max_hp
+					if left!=right:return left<right
+				return a.distance<c.distance if a.distance!=c.distance else a.entity.id<c.entity.id)
+			e.cast_targets=candidates.slice(0,cast.limit).map(func(candidate):return candidate.entity.id)
+			e.cast_at=b.tick+cast.windup
+			m.pose(e,"support_windup",cast.windup+1)
+			m.events.append({"kind":"s5_support_warning","from":e.id,"effect":cast.effect,"duration":cast.windup,"position":[origin.x,origin.y]})
+			continue
+		var impacts=[]
+		for candidate in candidates:
+			var target: Dictionary=candidate.entity
+			if not target.id in e.cast_targets:continue
+			match cast.effect:
+				"heal":heals.append({"from":e.id,"to":target.id,"amount":cast.amount,"snail":true})
+				"move_up":target.move_up_until=b.tick+cast.duration
+				"attack_down":
+					if target.get("attack_slow_until",0)<=b.tick:target.cooldown=roundi(target.cooldown*Balance.attack_slow_multiplier(m))
+					target.attack_slow_until=b.tick+cast.duration
+				"frozen":
+					target.freeze_until=b.tick+cast.duration
+					target.freeze_ready=target.freeze_until+40
+			impacts.append([candidate.point.x,candidate.point.y])
+		e.cast_at=-1
+		e.cast_targets=[]
+		e.cast_ready=b.tick+cast.reload
+		m.pose(e,"support_cast",10)
+		m.events.append({"kind":"s5_support_cast","from":e.id,"effect":cast.effect,"targets":impacts,"position":[origin.x,origin.y]})
+
+func interrupt_support(enemy: Dictionary) -> void:
+	if enemy.get("cast_at",-1)<0:return
+	enemy.cast_at=-1
+	enemy.cast_targets=[]
+	enemy.cast_ready=m.state.battle.tick+32
+	m.pose(enemy,"support_interrupt",10)
+	m.events.append({"kind":"s5_support_interrupt","from":enemy.id})
+
 func bells() -> void:
 	if not m.is_balance_v2():super.bells();return
 	var b=m.state.battle
 	for g in b.guardians:
-		if g.hp<=0 or g.actor!="bell" or g.cooldown>0:continue
+		if g.hp<=0 or g.actor!="bell" or g.cooldown>0 or Balance.frozen(g,b.tick):continue
 		var d=values(g);var calm=b.form=="bell_calm"
 		var nearby=b.guardians.filter(func(other):return other.hp>0 and other.actor!="bell" and (calm or m.stats(other.actor).get("damage",0)>0 or other.actor=="healer") and pad(other).distance_to(pad(g))<=d.radius)
 		if nearby.size()<(1 if calm else 2):continue
@@ -267,7 +459,7 @@ func bells() -> void:
 				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks)
 			targets.append(other.id)
 			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
-		g.cooldown=recovery_interval(g,80 if calm else 60);m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"position":[pad(g).x,pad(g).y]})
+		g.cooldown=recovery_interval(g,roundi((80 if calm else 60)*Balance.attack_slow(m,g,b.tick)));m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"effect":"shield" if calm else "attack_up","position":[pad(g).x,pad(g).y]})
 
 func guardians(attacks: Array,heals: Array) -> void:
 	if not m.is_balance_v2():super.guardians(attacks,heals);return
@@ -275,6 +467,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 	for g in b.guardians:
 		if g.hp<=0:continue
 		g.target=-1
+		if Balance.frozen(g,b.tick):continue
 		var d=values(g)
 		if g.actor=="bigmouth" and g.skill_in==0 and g.hp<d.hp*.6 and b.enemies.any(func(e):return e.target==g.id):
 			g.brace_until=b.tick+40;g.skill_in=160;skill_event(g,"brace")
@@ -296,7 +489,8 @@ func guardians(attacks: Array,heals: Array) -> void:
 			heals.append({"from":g.id,"to":target.id,"amount":amount,"snail":false});m.pose(g,"heal",13)
 		else:
 			g.attack_count+=1
-			var raw=d.damage+(4 if g.actor=="longneck" and g.attack_count%4==0 else 0)
+			var power_shot: bool=g.actor=="longneck" and g.attack_count%4==0
+			var raw=d.damage+(4 if power_shot else 0)
 			m.pose(g,"attack",7)
 			if g.buff_until>b.tick:m.metric("buffed_attacks",1)
 			var targets=[target]
@@ -309,6 +503,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 			for e in targets:
 				var amount=raw if e.id==target.id else roundi(d.damage*.7)
 				var attack=action(g.id,e.id,amount,g.actor,"normal",d.damage_type)
+				if power_shot:attack.visual="power_shot"
 				attack.primary=e.id==target.id;attack.x=pos(target).x;attack.y=pos(target).y;attacks.append(attack)
 
 func tidal(g: Dictionary) -> void:
@@ -330,29 +525,46 @@ func tidal(g: Dictionary) -> void:
 
 func paper(g: Dictionary) -> void:
 	var b=m.state.battle
-	var owned=b.seals.filter(func(s):return s.owner==g.id)
-	if owned.is_empty() and g.skill_in==0 and g.seal_point.size()==2:b.seals.append({"owner":g.id,"x":g.seal_point[0],"y":g.seal_point[1],"until":b.tick+100})
-	for seal in b.seals.duplicate():
-		if seal.owner!=g.id:continue
-		if seal.until<=b.tick:b.seals.erase(seal);g.skill_in=120;continue
-		var point=Vector2(seal.x,seal.y);var trap=b.form=="claude_trap";var fold=b.form=="claude_fold"
-		var radius=80 if trap else 48 if fold else 64
-		var enemies=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=radius)
-		if enemies.is_empty():continue
-		enemies.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
-		for e in enemies.slice(0,4 if trap else 3):e.s5_slows.append({"slow":.4 if trap else .3,"until":b.tick+(60 if trap else 40)})
-		if not trap:
-			var friends=b.guardians.filter(func(f):return f.hp>0 and pad(f).distance_to(point)<=(128 if fold else 112))
-			friends.sort_custom(func(a,c):return pad(a).distance_to(point)<pad(c).distance_to(point) if pad(a).distance_to(point)!=pad(c).distance_to(point) else a.id<c.id)
-			for friend in friends.slice(0,1 if fold else 2):
-				var granted=grant_shield(friend,values(g).seal_shield,"seal");b.report.seal_shield+=granted
-		b.seals.erase(seal);g.skill_in=120;m.pose(g,"skill",15);m.events.append({"kind":"s5_seal","position":[point.x,point.y]});skill_event(g,"seal")
+	# Finish any seal already placed in a saved battle.
+	var seal_index: int = b.seals.find_custom(func(s):return s.owner==g.id)
+	var point: Vector2
+	if seal_index>=0:
+		var seal: Dictionary=b.seals[seal_index]
+		if seal.until<=b.tick:
+			b.seals.remove_at(seal_index)
+			g.skill_in=120
+			return
+		point=Vector2(seal.x,seal.y)
+	else:
+		if g.skill_in>0:return
+		var origin: Vector2=pad(g)
+		var cast_range: float=m.stats(g.actor).radius
+		var target: Dictionary={}
+		for e in b.enemies:
+			if m.targetable(e) and origin.distance_to(pos(e))<=cast_range and (target.is_empty() or urgent(e,target)):
+				target=e
+		if target.is_empty():return
+		point=pos(target)
+	var trap=b.form=="claude_trap";var fold=b.form=="claude_fold"
+	var radius=80 if trap else 48 if fold else 64
+	var enemies=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=radius)
+	if enemies.is_empty():return
+	enemies.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
+	for e in enemies.slice(0,4 if trap else 3):e.s5_slows.append({"slow":.4 if trap else .3,"until":b.tick+(60 if trap else 40)})
+	if not trap:
+		var friends=b.guardians.filter(func(f):return f.hp>0 and pad(f).distance_to(point)<=(128 if fold else 112))
+		friends.sort_custom(func(a,c):return pad(a).distance_to(point)<pad(c).distance_to(point) if pad(a).distance_to(point)!=pad(c).distance_to(point) else a.id<c.id)
+		for friend in friends.slice(0,1 if fold else 2):
+			var granted=grant_shield(friend,values(g).seal_shield,"seal");b.report.seal_shield+=granted
+	if seal_index>=0:b.seals.remove_at(seal_index)
+	g.skill_in=120;m.pose(g,"skill",15);m.events.append({"kind":"s5_seal","radius":radius,"position":[point.x,point.y]});skill_event(g,"seal")
 
 func skill_event(g: Dictionary,skill: String) -> void:
 	var b=m.state.battle
 	if not b.report.has("skills"):b.report.skills={}
 	b.report.skills[skill]=b.report.skills.get(skill,0)+1
-	m.events.append({"kind":"s5_skill","from":g.id,"skill":skill})
+	var point:=pad(g)
+	m.events.append({"kind":"s5_skill","from":g.id,"skill":skill,"position":[point.x,point.y]})
 
 func expire_shield(g: Dictionary) -> void:
 	var b=m.state.battle;var pools=g.shield_pools
@@ -365,6 +577,9 @@ func expire_shield(g: Dictionary) -> void:
 func grant_shield(g: Dictionary,amount: int,source: String) -> int:
 	var granted=Balance.shield(g,amount,m.state.battle.tick,source)
 	m.metric("shield_granted",granted,g.actor)
+	if granted>0 and source in ["seal","calm"]:
+		var point:=pad(g)
+		m.events.append({"kind":"s5_shield_gain","position":[point.x,point.y]})
 	return granted
 
 func settle_heals(heals: Array) -> void:
@@ -373,15 +588,19 @@ func settle_heals(heals: Array) -> void:
 		for target in b.enemies if h.snail else b.guardians:
 			if target.id!=h.to:continue
 			var amount=mini(h.amount,(target.max_hp if h.snail else m.stats(target.actor).hp)-target.hp)
+			if amount<=0:break
 			target.hp+=amount;m.metric("snail_heal" if h.snail else "heal",amount,"" if h.snail else "healer")
 			m.events.append({"kind":"heal","from":h.from,"to":h.to,"amount":amount,"snail":h.snail})
+			break
 
 func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 	var b=m.state.battle
 	for entity in b.guardians+b.enemies:
 		if entity.id!=attack.to:continue
 		var d=m.stats(entity.actor) if entity.has("pad") else m.definition(entity.actor,false)
-		var amount=Balance.damage(attack.amount,d.get(attack.damage_type+"_resist_pct",0),attack.get("penetration",0))
+		var resistance: int=d.get(attack.damage_type+"_resist_pct",0)
+		if attack.damage_type=="physical" and not entity.has("pad"):resistance=m.enemy_armor(entity)
+		var amount=Balance.damage(attack.amount,resistance,attack.get("penetration",0))
 		var before=maxi(0,entity.hp)
 		if entity.has("pad"):
 			if entity.actor=="bigmouth" and entity.brace_until>b.tick:amount=maxi(1,roundi(amount*.7))
@@ -397,7 +616,18 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 			entity.hp=maxi(0,entity.hp-amount);m.metric("damage",before-entity.hp,attack.actor)
 			if before>0 and entity.hp==0 and attack.actor=="mushroom" and attack.kind=="normal" and attack.get("primary",false) and b.form=="mushroom_chain" and not chain_sources.has(attack.from):chain_sources[attack.from]=true;b.followups.append({"kind":"chain","at_tick":b.tick+1,"source":attack.from,"x":attack.x,"y":attack.y})
 		m.events.append({"kind":"hit","from":attack.from,"to":attack.to,"amount":amount})
-		if entity.hp>0 and amount>0 and not entity.pose in ["attack","heal","burrow","dive","emerge"]:m.pose(entity,"hurt",5)
+		var effect: String=attack.get("visual","")
+		if effect.is_empty() and attack.kind in ["chain","counter"]:effect=attack.kind
+		if not effect.is_empty() and before>0 and not entity.has("pad"):
+			var point:=pos(entity)
+			m.events.append({"kind":"s5_guard_impact","effect":effect,"position":[point.x,point.y]})
+		if entity.hp>0 and amount>0:
+			if entity.actor==Balance.SHELL_THROWER and entity.throw_at>=0 and attack.kind=="tool":
+				interrupt_throw(entity)
+			elif entity.get("cast_at",-1)>=0 and attack.kind=="tool":
+				interrupt_support(entity)
+			elif not entity.pose in ["attack","heal","burrow","dive","emerge","windup","interrupt","support_windup","support_cast","support_interrupt"]:
+				m.pose(entity,"hurt",5)
 		return before-entity.hp
 	return 0
 

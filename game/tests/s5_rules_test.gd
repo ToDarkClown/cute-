@@ -33,10 +33,26 @@ func skills() -> void:
 			var positions=targets.map(func(e):return e.distance);m.tick()
 			for i in range(targets.size()):check(is_equal_approx(targets[i].distance,maxf(0,positions[i]-(32 if form=="deepseek_fan" else 48))),"push effective next step, no move")
 	for form in ["","claude_fold","claude_trap"]:
-		var m=fresh();var b=m.state.battle;b.form=form;m.place("claude",0);var g=b.guardians[0];var p=m.road_nearest(m.pad_position(0));check(m.set_seal(g.id,p),"explicit valid seal point");m.start_wave();b.spawn_cursor=m.wave_queue().size();m.combat.spawn({"enemy":"armadillo","lane":0,"distance":closest_distance(m,0,p)});m.tick()
+		var m=fresh();var b=m.state.battle;b.form=form;m.place("claude",0)
+		var g: Dictionary=b.guardians[0]
+		var p: Vector2=m.road_nearest(m.pad_position(0))
+		m.start_wave()
+		b.spawn_cursor=m.wave_queue().size()
+		m.combat.spawn({"enemy":"armadillo","lane":0,"distance":m.path_length(0)*.85})
+		check(m.enemy_position(b.enemies[0]).distance_to(m.pad_position(0))>m.stats("claude").radius,"distant enemy starts outside cast range")
+		m.tick()
+		check(b.seals.is_empty() and g.skill_in==0,"seal stays ready without an enemy in range")
+		g.seal_point=[900,500]
+		var distance: float=closest_distance(m,0,p)
+		m.combat.spawn({"enemy":"armadillo","lane":0,"distance":distance-15.0})
+		m.combat.spawn({"enemy":"armadillo","lane":0,"distance":distance})
+		var e: Dictionary=b.enemies.back()
+		m.tick()
 		check(b.seals.is_empty() and g.skill_in==120,"seal triggers once and cooldown starts")
 		check(g.shield==(0 if form=="claude_trap" else 7 if form=="claude_fold" else 5),"seal radius and shape shield "+form)
-		var e=b.enemies[0];check(e.s5_slows.size()==1 and e.s5_slows[0].slow==(.4 if form=="claude_trap" else .3),"shape slow "+form)
+		check(e.s5_slows.size()==1 and e.s5_slows[0].slow==(.4 if form=="claude_trap" else .3),"shape slow "+form)
+		var casts: Array=m.events.filter(func(event):return event.kind=="s5_seal")
+		check(casts.size()==1 and Vector2(casts[0].position[0],casts[0].position[1]).is_equal_approx(m.enemy_position(e)),"seal picks the in-range enemy with the shortest time to the exit")
 		var shield=g.shield;m.tick();check(g.shield==shield and b.seals.is_empty(),"no repeated seal trigger")
 func objectives() -> void:
 	var m=fresh("L06");var b=m.state.battle;m.place("longneck",0);b.wave=1;m.start_wave();b.spawn_cursor=m.wave_queue().size();var cart=b.goal.cart;m.combat.spawn({"enemy":"sprout_slime","lane":1,"distance":cart.distance});var e=b.enemies[0];m.tick();check(cart.hp==5 and e.cart_contact,"one body cart contact");m.tick();check(cart.hp==5,"contact never repeats")

@@ -2,12 +2,188 @@ extends RefCounted
 ## Versioned combat values. Old S5 battles never enter these methods.
 const REVISION="S5-2"
 const SCHEDULE="authored_v2"
-const GUARDIAN_DISPLAY_NAMES={"deepseek":"大肥鱼","claude":"克劳德"}
+const WaveTuning=preload("res://scripts/garden_guard/s5_wave_tuning.gd")
+const TUNING_REVISION="support_20261125"
+const THROW_RANGE=84.0
+const THROW_SEGMENT=112.0
+const THROW_WINDUP=24
+const THROW_INTERRUPTED=-3
+const THROW_RELOAD=40
+const THROW_INTERRUPT_RECOVERY=20
+const SHELL_THROWER="shell_thrower"
+const SHELL_THROW_RANGE=196.0
+const THROW_FLIGHT=10
+const TRIAL_THROW_TICKS={
+	"G011":[80,0,152,56],
+	"G032":[0,125,0,86,126],
+}
+const GUARDIAN_DISPLAY_NAMES={"deepseek":"篮球鸡","claude":"萝卜猫"}
+const SUPPORT_ENEMIES=["clover_medic","wind_hare","brass_beetle","frost_moth"]
+const SUPPORT_WAVE_LIMITS={"G082":6,"G090":1,"G092":6}
 static var latest: Dictionary={}
+static var thrower_data: Dictionary={}
+static var support_data: Dictionary={}
+static var tuning_data: Dictionary={}
+static var tuned_values: Dictionary={}
+static var pre_refresh_values: Dictionary={}
+
+static func support() -> Dictionary:
+	if support_data.is_empty():
+		support_data=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_battle_support.json")))
+	return support_data
+
+static func install_support_enemies(level: Dictionary) -> void:
+	var number:=campaign_number(level.id)
+	if number==0:return
+	# Keep the authored peak by default. These stages were tuned against both lineups.
+	var setup_waves:=mini(level.waves.size(),SUPPORT_WAVE_LIMITS.get(level.id,level.waves.size()-1))
+	for index in range(setup_waves):
+		var used={}
+		for spawn in level.waves[index].spawns:
+			if spawn.get("elite",false):continue
+			var replacement: String
+			match spawn.enemy:
+				"armadillo":
+					if number>=8:
+						replacement="wind_hare" if number<22 or (index+spawn.lane)%2==0 else "brass_beetle"
+				"roller":
+					if number>=33 and (index+spawn.lane)%3==1:replacement="frost_moth"
+				"herb_snail":
+					replacement="clover_medic"
+			# Avoid piling up repeated casts on one lane in the same wave.
+			var key: String=replacement+str(spawn.lane)
+			if replacement.is_empty() or used.has(key):continue
+			spawn.enemy=replacement
+			used[key]=true
+
+static func shell_thrower() -> Dictionary:
+	if thrower_data.is_empty():
+		thrower_data=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shell_thrower.json")))
+	return thrower_data
+
+static func legacy_throw_damage(level_id: String, wave: int, spawn: Dictionary) -> int:
+	if wave!=2 or spawn.get("enemy")!="slime" or spawn.get("lane")!=1 or spawn.get("elite",false):return 0
+	var tick=spawn.get("at_tick")
+	if level_id=="G011" and tick==0:return 10
+	if level_id=="G032" and tick in [125,155,185]:return 15
+	return 0
+
+static func campaign_number(id: String) -> int:
+	return id.substr(1).to_int() if id.begins_with("G") else 0
+
+static func campaign_team_cap(number: int) -> int:
+	if number>=96:return 12
+	if number>=91:return 11
+	if number>=86:return 10
+	if number>=71:return 9
+	if number>=61:return 8
+	if number>=51:return 7
+	if number>=41:return 6
+	return 5 if number>=11 else 4
+
+static func peak_thrower_count(number: int) -> int:
+	if number>=96:return 5
+	if number>=86:return 4
+	if number>=61:return 3
+	if number>=36:return 2
+	return 1 if number>=5 else 0
+
+static func thrower_damage(number: int) -> int:
+	return 10 if number<=20 else 12
+
+static func thrower_armor(number: int) -> int:
+	return 30 if number>=96 else 20 if number>=86 else 0
+
+static func valid_throw_spawn(level: Dictionary, wave: int, spawn: Dictionary) -> bool:
+	var level_id: String=level.id
+	var number:=campaign_number(level_id)
+	var damage=spawn.get("throw_damage")
+	if level.get("tuning_revision")==TUNING_REVISION:
+		if spawn.enemy!=SHELL_THROWER or spawn.get("elite",false):return false
+		var rank: int=tuning().classic.get(level_id,{}).get("rank",number)
+		var stats:=WaveTuning.throw_stats(rank)
+		return rank>=5 and damage==stats.throw_damage and spawn.get("throw_armor",0)==stats.get("throw_armor",0)
+	if spawn.enemy!=SHELL_THROWER:
+		var legacy:=legacy_throw_damage(level_id,wave,spawn)
+		return not spawn.has("throw_armor") and legacy>0 and damage==legacy
+	if number<5 or spawn.get("elite",false):return false
+	if not spawn.has("throw_armor") and level_id=="G032" and spawn.lane==1 and damage==15:return true
+	return damage==thrower_damage(number) and spawn.get("throw_armor",0)==thrower_armor(number)
+
+static func install_campaign_throws(level: Dictionary) -> void:
+	var number:=campaign_number(level.id)
+	var peak:=peak_thrower_count(number)
+	if peak==0:return
+	var trial_ticks: Array=TRIAL_THROW_TICKS.get(level.id,[])
+	for index in range(level.waves.size()):
+		var count:=maxi(1,peak-1) if index<level.waves.size()-1 else peak
+		var queue: Array=level.waves[index].spawns
+		# Rebuild from the same slots on retry, including saves from the first trial.
+		for spawn in queue:
+			if not spawn.has("throw_damage"):continue
+			if spawn.enemy==SHELL_THROWER:spawn.enemy="slime"
+			spawn.erase("throw_damage")
+			spawn.erase("throw_armor")
+		var candidates:=queue.filter(func(s):return s.enemy=="slime" and not s.get("elite",false))
+		var lane_counts: Dictionary={}
+		var end_tick: int=queue.back().at_tick
+		for slot in range(mini(count,candidates.size())):
+			var desired_tick:=end_tick*float(slot+1)/(count+1)
+			var trial_tick: int=trial_ticks[index] if index<trial_ticks.size() else -1
+			var chosen: int=candidates.find_custom(func(s):return s.lane==1 and s.at_tick==trial_tick)
+			if chosen<0:
+				var best:=INF
+				for i in range(candidates.size()):
+					var candidate: Dictionary=candidates[i]
+					var score: float=absf(candidate.at_tick-desired_tick)+lane_counts.get(candidate.lane,0)*(end_tick+1)
+					if score<best:best=score;chosen=i
+			var spawn: Dictionary=candidates.pop_at(chosen)
+			lane_counts[spawn.lane]=lane_counts.get(spawn.lane,0)+1
+			spawn.enemy=SHELL_THROWER
+			spawn.erase("elite")
+			spawn.throw_damage=thrower_damage(number)
+			var armor:=thrower_armor(number)
+			if armor>0:spawn.throw_armor=armor
 
 static func config() -> Dictionary:
 	if latest.is_empty():latest=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_balance_v2.json")))
 	return latest
+
+static func tuning() -> Dictionary:
+	if tuning_data.is_empty():tuning_data=canonical(JSON.parse_string(FileAccess.get_file_as_string(WaveTuning.PATH)))
+	return tuning_data
+
+static func tuned_config() -> Dictionary:
+	if tuned_values.is_empty():
+		var data:=tuning()
+		tuned_values=config().duplicate(true)
+		tuned_values.tuning_revision=data.revision
+		tuned_values.attack_slow_multiplier=data.attack_slow_multiplier
+		for entry in tuned_values.guardians:entry.merge(data.guardian_overrides.get(entry.id,{}),true)
+		for entry in tuned_values.enemies:entry.merge(data.enemy_overrides.get(entry.id,{}),true)
+		var special:=support().enemies.duplicate(true) as Dictionary
+		special[SHELL_THROWER]=shell_thrower().enemy.duplicate(true)
+		for actor in data.special_overrides:
+			var changes: Dictionary=data.special_overrides[actor].duplicate()
+			if changes.has("cast"):
+				special[actor].cast.merge(changes.cast,true)
+				changes.erase("cast")
+			special[actor].merge(changes,true)
+		tuned_values.special_enemies=special
+	return tuned_values
+
+static func valid_snapshot(snapshot: Dictionary,tuned: bool) -> bool:
+	if tuned:return snapshot==tuned_config()
+	if snapshot==config():return true
+	if pre_refresh_values.is_empty():
+		pre_refresh_values=config().duplicate(true)
+		for guardian in pre_refresh_values.guardians:
+			match guardian.id:
+				"deepseek":guardian.name="DeepSeek·潮汐引路员";guardian.skill.name="回潮"
+				"claude":guardian.name="Claude·纸叶结界师";guardian.skill.name="纸叶结界"
+		for form in pre_refresh_values.forms:
+			if form.id in ["deepseek_fan","deepseek_pool","claude_fold","claude_trap"]:form.erase("name")
+	return snapshot==pre_refresh_values
 
 static func canonical(value: Variant) -> Variant:
 	if value is float and is_finite(value) and value==floor(value):return int(value)
@@ -21,11 +197,29 @@ static func canonical(value: Variant) -> Variant:
 static func active(m: RefCounted) -> bool:
 	return m.state.battle.get("balance_revision","")==REVISION
 
+static func guardian_ids_by_food(costs: Dictionary = {}) -> Array:
+	if costs.is_empty():
+		costs = {}
+		for guardian in tuned_config().guardians:
+			costs[guardian.id] = guardian.cost
+	var original := costs.keys()
+	var ordered := original.duplicate()
+	ordered.sort_custom(func(a, b):
+		if costs[a] == costs[b]:
+			return original.find(a) < original.find(b)
+		return costs[a] < costs[b])
+	return ordered
+
 static func spec(m: RefCounted) -> Dictionary:
-	return m.state.battle.get("balance_snapshot",config())
+	return m.state.battle.get("balance_snapshot",tuned_config())
 
 static func definition(m: RefCounted, actor: String, guardian: bool = true) -> Dictionary:
-	var entry: Dictionary=m.lookup(spec(m).guardians if guardian else spec(m).enemies,actor)
+	var values:=spec(m)
+	if not guardian:
+		if values.get("special_enemies",{}).has(actor):return values.special_enemies[actor]
+		if actor==SHELL_THROWER:return shell_thrower().enemy
+		if actor in SUPPORT_ENEMIES:return support().enemies[actor]
+	var entry: Dictionary=m.lookup(values.guardians if guardian else values.enemies,actor)
 	# A saved battle can carry the original display names in its balance snapshot.
 	if guardian and not entry.is_empty() and GUARDIAN_DISPLAY_NAMES.has(actor):
 		entry=entry.duplicate()
@@ -78,7 +272,16 @@ static func interval(m: RefCounted,g: Dictionary) -> int:
 	if g.get("buff_until",0)>m.state.battle.tick:multiplier*=g.buff_multiplier
 	var base=definition(m,g.actor).interval_ticks
 	if "highground" in m.level().enabled_terrain and g.pad==m.state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:multiplier*=1.1
-	return maxi(1,roundi(base*maxf(.7,multiplier)))
+	return maxi(1,roundi(base*maxf(.7,multiplier)*attack_slow(m,g,m.state.battle.tick)))
+
+static func attack_slow_multiplier(m: RefCounted) -> float:
+	return spec(m).get("attack_slow_multiplier",1.4)
+
+static func attack_slow(m: RefCounted,entity: Dictionary,tick: int) -> float:
+	return attack_slow_multiplier(m) if entity.get("attack_slow_until",0)>tick else 1.0
+
+static func frozen(entity: Dictionary,tick: int) -> bool:
+	return entity.get("freeze_until",0)>tick
 
 static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	var b=m.state.battle
@@ -86,19 +289,31 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 		if previous.get("balance_revision")==REVISION:
 			b.balance_revision=REVISION;b.balance_snapshot=previous.balance_snapshot.duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
 			b.balance_level=previous.balance_level.duplicate(true);b.hp_multiplier=b.balance_level.hp_multiplier
+			if not b.level.begins_with("G"):
+				b.food+=b.balance_level.initial_food-m.level(b.level).initial_food
+			if not b.balance_level.has("tuning_revision"):
+				if b.has("campaign_snapshot"):
+					var shipped: Dictionary=m.campaign.base_level(b.level)
+					var saved_level: Dictionary=b.campaign_snapshot.level
+					var updated:=saved_level.duplicate()
+					updated.team_cap=shipped.team_cap
+					updated.initial_food=shipped.initial_food
+					if updated==shipped:
+						b.campaign_snapshot.level=updated
+						b.balance_level.team_cap=updated.team_cap
+						b.balance_level.initial_food=updated.initial_food
+						b.food+=updated.initial_food-saved_level.initial_food
+				install_campaign_throws(b.balance_level)
+			b.team_cap=b.balance_level.team_cap
+		elif not b.level.begins_with("G"):
+			b.food+=m.lookup(m.data.levels,b.level).initial_food-m.level(b.level).initial_food
 		return
 	# Old editor overrides deliberately stay v1; built-ins and classic new
 	# expeditions enter v2. Conversion is an explicit editor operation.
 	if b.level.begins_with("G") and m.level().get("balance_revision","")!=REVISION:return
-	b.balance_revision=REVISION;b.balance_snapshot=config().duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
-	b.balance_level=m.level().duplicate(true)
-	if not b.level.begins_with("G"):
-		b.balance_level.hp_multiplier=1.0
-		for wave in b.balance_level.waves:
-			for spawn in wave.spawns:spawn.at_tick+=int(spawn.lane)*80
-			wave.spawns.sort_custom(func(a,c):return a.at_tick<c.at_tick if a.at_tick!=c.at_tick else a.lane<c.lane)
-			var first=wave.spawns[0].at_tick
-			for spawn in wave.spawns:spawn.at_tick-=first
+	b.balance_level=m.level(b.level).duplicate(true)
+	var tuned: bool=b.balance_level.get("tuning_revision")==TUNING_REVISION
+	b.balance_revision=REVISION;b.balance_snapshot=(tuned_config() if tuned else config()).duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
 	b.hp_multiplier=b.balance_level.hp_multiplier
 	# Freeze modifier/elite additions once, without the v1 first-spawn rewrite.
 	for index in range(b.balance_level.waves.size()):
@@ -108,6 +323,7 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 		if b.modifier=="rich":queue.append({"enemy":"slime","lane":0,"at_tick":end+40});queue.append({"enemy":"slime","lane":1,"at_tick":end+80})
 		if b.elite and index==1 and not queue.any(func(s):return s.get("elite",false)):queue.append({"enemy":"armadillo","lane":0,"at_tick":end+100,"elite":true})
 		queue.sort_custom(func(a,c):return a.at_tick<c.at_tick if a.at_tick!=c.at_tick else a.lane<c.lane)
+	if not tuned:install_campaign_throws(b.balance_level)
 
 static func damage(raw: int,resistance: int,penetration: int = 0) -> int:
 	return maxi(1,roundi(raw*(100-clampi(resistance-penetration,0,60))/100.0))
