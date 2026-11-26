@@ -1,0 +1,270 @@
+{
+  "provenance": "OpenAI ImageGen; transparent 3×2 cells, alpha cleanup, LANCZOS resizing and foot alignment.",
+  "license": "Project-generated original art.",
+  "images": [
+    {
+      "id": "shell_thrower_idle",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_idle.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "sha256": "ee1c37dae90a8f63d713486d7fa0676ab634e2c92dc57852d113df0670975a70"
+    },
+    {
+      "id": "shell_thrower_move",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_move.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "dc955294310fda396b485f182a6ac53d8ef3d8627736df94e06d0d000d8e1a70"
+    },
+    {
+      "id": "shell_thrower_windup",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_windup.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "b9360afb243b3e9b6f7f6700f95c43409097bbd6273904e10c9711fec2bcfc0b"
+    },
+    {
+      "id": "shell_thrower_attack",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_attack.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "6df6f373703e7d5773e470f8b3b6a0667fdefac7370aa5ab6d7e40b2014ef5af"
+    },
+    {
+      "id": "shell_thrower_interrupt",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_interrupt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "d3969461a07257522246a60c2df718b3a1a658265512867e385a6884a5edbb0d"
+    },
+    {
+      "id": "shell_thrower_hurt",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_hurt.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "sha256": "8aae01a075a6571eb1cedce8a36af532a256d9072c6cb6123c66fd1c24c54603"
+    },
+    {
+      "id": "shell_thrower_harvest_idle",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_idle.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "sha256": "54b2044a46682118d05dbc6fe77058d5f3efe37e9839d2053bbb1631d6d52fca"
+    },
+    {
+      "id": "shell_thrower_harvest_move",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_move.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "10ec6c2e256389799a8eba679375a82f09342881545852ebcb33d59f055810cc"
+    },
+    {
+      "id": "shell_thrower_harvest_windup",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_windup.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "08a923c921fd60334a75b3f41a3411f27aea3c49e709f811e1856d628b8f5632"
+    },
+    {
+      "id": "shell_thrower_harvest_attack",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_attack.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "31f7f2e346df5c224838128c4802bcbd51f0f4379e28921b3d48f4f689d6f6af"
+    },
+    {
+      "id": "shell_thrower_harvest_interrupt",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_interrupt.png",
+      "canvas": [
+        256,
+        128
+      ],
+      "sha256": "3797048a21442fa6b659fb0b6fab97a4f8827edb5d5434c6414f3c8f1f8333d6"
+    },
+    {
+      "id": "shell_thrower_harvest_hurt",
+      "target": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_harvest_hurt.png",
+      "canvas": [
+        128,
+        128
+      ],
+      "sha256": "f971ce29d9a94f05ad4dc8a9af3f06116aefab9882a9d694c5553888c5edefa0"
+    }
+  ],
+  "resources": [
+    {
+      "id": "shell_thrower",
+      "resource": "res://assets/animations/garden_guard/s5/shell_thrower.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "shell_thrower_idle",
+          "frames": 1,
+          "fps": 1,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "shell_thrower_move",
+          "frames": 2,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "windup",
+          "source_alias": "shell_thrower_windup",
+          "frames": 2,
+          "fps": 2,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "shell_thrower_attack",
+          "frames": 2,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "interrupt",
+          "source_alias": "shell_thrower_interrupt",
+          "frames": 2,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "shell_thrower_hurt",
+          "frames": 1,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shell_thrower_harvest",
+      "resource": "res://assets/animations/garden_guard/s5/shell_thrower_harvest.tres",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "shell_thrower_harvest_idle",
+          "frames": 1,
+          "fps": 1,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "move",
+          "source_alias": "shell_thrower_harvest_move",
+          "frames": 2,
+          "fps": 6,
+          "loop": true,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "windup",
+          "source_alias": "shell_thrower_harvest_windup",
+          "frames": 2,
+          "fps": 2,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "attack",
+          "source_alias": "shell_thrower_harvest_attack",
+          "frames": 2,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "interrupt",
+          "source_alias": "shell_thrower_harvest_interrupt",
+          "frames": 2,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        },
+        {
+          "name": "hurt",
+          "source_alias": "shell_thrower_harvest_hurt",
+          "frames": 1,
+          "fps": 4,
+          "loop": false,
+          "cell": [
+            128,
+            128
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "research/garden-guard/shell_thrower/shell_thrower_source.png",
+      "sha256": "1ff6ac5ebbd20957789862f2ee5d9c2e4c15426b94b4a14d6b1829eb4018a4c9"
+    },
+    {
+      "path": "research/garden-guard/shell_thrower/shell_thrower_harvest_source.png",
+      "sha256": "772ce879cb25710a37771ffa3f84b7846e3da7cae1f6b54cfa7f86188a143cbf"
+    }
+  ]
+}

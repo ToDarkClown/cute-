@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_idle.png" id="t0"]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_move.png" id="t1"]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_windup.png" id="t2"]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_attack.png" id="t3"]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_interrupt.png" id="t4"]
+
+[ext_resource type="Texture2D" path="res://assets/garden_guard_s5/shell_thrower/shell_thrower_hurt.png" id="t5"]
+
+[sub_resource type="AtlasTexture" id="f0_0"]
+atlas = ExtResource("t0")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1_0"]
+atlas = ExtResource("t1")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1_1"]
+atlas = ExtResource("t1")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_0"]
+atlas = ExtResource("t2")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2_1"]
+atlas = ExtResource("t2")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3_0"]
+atlas = ExtResource("t3")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3_1"]
+atlas = ExtResource("t3")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f4_0"]
+atlas = ExtResource("t4")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f4_1"]
+atlas = ExtResource("t4")
+region = Rect2(128, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f5_0"]
+atlas = ExtResource("t5")
+region = Rect2(0, 0, 128, 128)
+filter_clip = true
+
+[resource]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("f0_0")}], "loop": true, "name": &"idle", "speed": 1.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f1_0")}, {"duration": 1.0, "texture": SubResource("f1_1")}], "loop": true, "name": &"move", "speed": 6.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f2_0")}, {"duration": 1.0, "texture": SubResource("f2_1")}], "loop": false, "name": &"windup", "speed": 2.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f3_0")}, {"duration": 1.0, "texture": SubResource("f3_1")}], "loop": false, "name": &"attack", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f4_0")}, {"duration": 1.0, "texture": SubResource("f4_1")}], "loop": false, "name": &"interrupt", "speed": 4.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("f5_0")}], "loop": false, "name": &"hurt", "speed": 4.0}
+]

@@ -1,0 +1,11 @@
+# 果壳投筐怪原画
+
+使用内置 ImageGen。第一张作基础动作原画，第二张以第一张作参考制作商城皮肤。
+
+## 基础动作
+
+Game sprite atlas on transparent alpha, for an original hand-painted cozy Chinese vegetable-garden tower-defense game. Create ONE small lovable creature, a seed-throwing woodland field mouse with cream/apricot round pear-shaped body, a teal green neck ribbon, dark-brown thin clean outer line, two tiny feet, small round ears and brown oval eyes. Highly readable large saddle-like HALF WALNUT SHELL basket tied to its back with a rope, warm chestnut ridges and three ochre seeds inside. It faces LEFT at all times in clean SIDE VIEW. Flat soft pastel cel shading, quiet matte light, no floor, no cast shadow, fully transparent alpha. Precisely arranged 3 columns by 2 rows equal cells with ample transparent gutters, six distinct poses of the same creature at the same scale including the basket, each occupying at most 72% of its cell, centered exactly in each cell. Top left neutral standing and smiling, top center walking with foot forward, top right stopping and taking a seed out of its basket behind its head, bottom left leaning backward holding the large seed ready by its cheek, bottom center thrusting its arm forward to release a throw to the left (no flying seed in this sprite), bottom right wobbling with eyes squeezed, arms open, one seed visibly tumbling back into the basket. Fixed side-view proportions, same shapes, basket, cream feet and lighting in all six cells. Art only: no lettering, borders, grids, labels, props outside the sprite, or background patterns. 3:2 landscape sprite atlas.
+
+## 栗壳丰收装
+
+Edit the referenced original game sprite atlas as a purchasable cosmetic outfit called Chestnut Harvest. Preserve exact 3 columns by 2 rows, transparent alpha, frame positions, all six poses, same left-facing field mouse silhouette, body, hands, facial expressions and art style. Change only the teal neck ribbon into a deep berry-red neck ribbon with tiny yellow cross-stitch and the brown walnut basket into a warm honey-gold chestnut shell with a pale rope. Slightly deeper orange seeds. Each character stays inside its own cell with generous fully transparent gutter. No typography or backgrounds. Maintain especially the explicit seed held beside cheek in bottom-left, released empty hand in bottom-middle, and seed falling into basket in bottom-right. Real transparent PNG.
