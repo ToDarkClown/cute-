@@ -86,7 +86,7 @@
     },
     {
       "id": "deepseek",
-      "name": "DeepSeek·潮汐引路员",
+      "name": "篮球鸡",
       "unlock_after": "L03",
       "cost": 4,
       "hp": 22,
@@ -96,11 +96,11 @@
       "block": 0,
       "skill_interval_ticks": 120,
       "skill": "同路进度最高的射程内可选目标为中心，路径距离96内最多3名未阻挡的地上敌人后推48像素；最早下一帧生效。",
-      "design": "用户2026-11-16参考：深蓝渐浅蓝长发、白色褶边发箍、蓝蝴蝶结、蓝眼、海蓝裙与白围裙、鲸尾；柔和棕线两头身。"
+      "design": "奶油色小鸡，灰色中分羽毛、红鸡冠、黑白背带裤与小篮球。"
     },
     {
       "id": "claude",
-      "name": "Claude·纸叶结界师",
+      "name": "萝卜猫",
       "unlock_after": "L06",
       "cost": 4,
       "hp": 20,
@@ -110,7 +110,7 @@
       "block": 0,
       "skill_interval_ticks": 120,
       "skill": "准备期指定射程内路面结界点；开波就绪，其后每120帧可布一枚，存在80帧。首名地上敌人进入半径64触发：最多3敌减速30%持续40帧，并给结界附近最近3名存活守卫3盾。",
-      "design": "用户2026-11-16参考：橙色长发、琥珀眼、橙花发饰及黑白缎带、黑白橙裙装和书本；柔和棕线两头身。"
+      "design": "暖橘虎斑猫、奶油胸口、纸巾盒与萝卜，尾巴悄悄勾住萝卜。"
     }
   ],
   "enemies": [
@@ -1026,7 +1026,7 @@
       "teach": [
         "highground"
       ],
-      "note": "保留第3波幼苗可选目标；首通解锁DeepSeek",
+      "note": "保留第3波幼苗可选目标；篮球鸡在天赋树解锁",
       "enabled_terrain": [
         "highground"
       ],
@@ -1908,7 +1908,7 @@
       "teach": [
         "cart"
       ],
-      "note": "第2波起护送运菜车；幼苗可选目标保留；首通解锁Claude",
+      "note": "第2波起护送运菜车；幼苗可选目标保留；萝卜猫在天赋树解锁",
       "enabled_terrain": [
         "highground",
         "wetland",
@@ -4161,43 +4161,43 @@
     },
     {
       "id": "tidal_power",
-      "name": "潮音叶刃",
+      "name": "弹力加练",
       "rarity": "uncommon",
-      "effect": "引路员普通伤害+1",
+      "effect": "篮球鸡普通伤害+1",
       "target": "deepseek",
       "stat": "damage",
       "amount": 1,
-      "description": "引路员普通伤害+1"
+      "description": "篮球鸡普通伤害+1"
     },
     {
       "id": "tidal_push",
-      "name": "回潮余力",
+      "name": "回弹余力",
       "rarity": "rare",
-      "effect": "存在后推时距离+16，最多80；停泊泡湾形态时不进入候选",
+      "effect": "存在后推时距离+16，最多80。缓冲球印形态时不进入候选",
       "target": "deepseek",
       "stat": "push",
       "amount": 16,
-      "description": "存在后推时距离+16，最多80；停泊泡湾形态时不进入候选"
+      "description": "存在后推时距离+16，最多80。缓冲球印形态时不进入候选"
     },
     {
       "id": "paper_range",
-      "name": "展开书页",
+      "name": "抽出长纸巾",
       "rarity": "common",
-      "effect": "结界师攻击与结界点可设置范围+30",
+      "effect": "萝卜猫攻击与结界点可设置范围+30",
       "target": "claude",
       "stat": "radius",
       "amount": 30,
-      "description": "结界师攻击与结界点可设置范围+30"
+      "description": "萝卜猫攻击与结界点可设置范围+30"
     },
     {
       "id": "paper_shield",
-      "name": "叠纸护身",
+      "name": "叠巾护身",
       "rarity": "rare",
-      "effect": "结界授盾+1，最终盾总上限6；纸叶绊脚形态时不进入候选",
+      "effect": "结界授盾+1，最终盾总上限6。纸巾绊脚形态时不进入候选",
       "target": "claude",
       "stat": "seal_shield",
       "amount": 1,
-      "description": "结界授盾+1，最终盾总上限6；纸叶绊脚形态时不进入候选"
+      "description": "结界授盾+1，最终盾总上限6。纸巾绊脚形态时不进入候选"
     },
     {
       "id": "harvest_guard",

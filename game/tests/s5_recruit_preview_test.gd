@@ -49,6 +49,70 @@ func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir().path_join("recruit_"+name+".png"))
 
+func check_card_types() -> void:
+	var types := {"bigmouth": "近战拦截", "healer": "单体治疗", "longneck": "远程单体", "fog": "范围减速",
+		"mushroom": "范围伤害", "bell": "群体辅助", "deepseek": "远程控场", "claude": "结界控场"}
+	for large_text in [false, true]:
+		app.model.state.settings.large_text = large_text
+		app.refresh_text_size()
+		await frames()
+		for actor in types:
+			var button := card(actor)
+			var detail := button.get_node("RecruitDetails") as Label
+			var cost_label := button.get_node("RecruitCost") as Label
+			var cost: int = app.model.stats(actor).cost
+			check(detail.text == types[actor] and cost_label.text == "%d粮" % cost, actor + " displays its cost and combat role")
+			check(detail.position.x + detail.get_minimum_size().x <= button.size.x, actor + " role fits its card")
+			check(cost_label.position.x + cost_label.size.x <= button.size.x, actor + " cost fits its card")
+		await shot("roster_large" if large_text else "roster")
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+	await frames()
+
+func check_skin_preview() -> void:
+	var view: Control=app.main_view
+	var profile: Dictionary=app.model.state.profile
+	var shop: RefCounted=app.model.cosmetic_shop
+	profile.coins=10000
+	for item in ["bigmouth_garden","bigmouth_palette","straw_hat","paper_ring","claude_coco"]:
+		check(shop.purchase(profile,item).is_empty(),"purchase test appearance: "+item)
+	var outfit := {"skin":"bigmouth_garden","color":"bigmouth_palette","head":"straw_hat","aura":"paper_ring"}
+	check(shop.apply_outfit(profile,"bigmouth",outfit).is_empty(),"equip guardian skin with palette and accessories")
+	check(shop.apply_outfit(profile,"claude",{"skin":"claude_coco"}).is_empty(),"equip a distinct HD guardian skin")
+	await click(card("bigmouth").get_global_rect().get_center())
+	var sprite: AnimatedSprite2D=view.recruit_sprite
+	check(sprite.animation=="held" and sprite.sprite_frames==app.cosmetic_visuals.frames("bigmouth","life",outfit),"carried guardian uses the equipped skin's held animation")
+	check(sprite.material!=null and sprite.get_meta("cosmetic_palette_key","")=="bigmouth/bigmouth_garden/life/bigmouth_palette","carried guardian uses its equipped palette")
+	var rig: Node2D=sprite.get_meta("cosmetic_rig")
+	check(rig.head.visible and rig.aura.visible and rig.missing.is_empty(),"held skin retains head and floating accessories")
+	move_mouse(Vector2(450,350))
+	await frames()
+	await shot("skinned_carrying")
+	await click(card("claude").get_global_rect().get_center())
+	check(sprite.sprite_frames==app.cosmetic_visuals.frames("claude","life",{"skin":"claude_coco"}) and sprite.scale==Vector2.ONE*.75*app.art.life_render_scale("claude"),"switching guardian shows its own skin at the correct HD scale")
+	check(sprite.material==null and not rig.head.visible and not rig.aura.visible,"switching guardian clears the previous palette and accessories")
+	await click(card("healer").get_global_rect().get_center())
+	check(sprite.sprite_frames==app.art.life_frames("healer") and not rig.head.visible and not rig.aura.visible,"unskinned guardian keeps its default look without stale accessories")
+	await click(card("bigmouth").get_global_rect().get_center())
+	check(shop.apply_outfit(profile,"bigmouth",{}).is_empty(),"remove the selected guardian's outfit")
+	await frames()
+	check(sprite.animation=="held" and sprite.sprite_frames==app.art.life_frames("bigmouth") and sprite.material==null and not rig.head.visible and not rig.aura.visible,"changing the same guardian's equipment refreshes the pending preview")
+	shop.apply_outfit(profile,"bigmouth",outfit)
+	await frames()
+	var before_food: int=app.model.state.battle.food
+	await click(view.MAP_ORIGIN+app.model.pad_position(3))
+	var placed: Dictionary=app.model.state.battle.guardians.back()
+	var actor: Node2D=view.nodes[placed.id]
+	var landing: AnimatedSprite2D=actor.get_node_or_null("RecruitLanding")
+	check(placed.pad==3 and landing!=null and not view.recruit_preview.visible,"place the equipped guardian and remove its pointer preview")
+	if landing!=null:
+		check(landing.animation=="land" and landing.sprite_frames==app.cosmetic_visuals.frames("bigmouth","life",outfit) and landing.material!=null,"landing keeps the equipped skin and palette")
+		var landing_rig: Node2D=landing.get_meta("cosmetic_rig")
+		check(landing_rig.head.visible and landing_rig.aura.visible and landing_rig.missing.is_empty(),"landing accessories follow the land pose")
+	await create_timer(.4).timeout
+	check(actor.sprite.visible and actor.sprite.sprite_frames==app.cosmetic_visuals.frames("bigmouth","battle",outfit),"landing returns to the same equipped battle skin")
+	check(app.model.state.battle.food==before_food-app.model.stats("bigmouth").cost,"skin preview and landing spend only the single placement cost")
+
 func run() -> void:
 	app=load("res://scenes/garden_guard/app.tscn").instantiate()
 	app.store.folder="user://recruit_preview_isolated"
@@ -63,6 +127,7 @@ func run() -> void:
 	app.model.state.mode="main"
 	app.apply_mode()
 	await frames()
+	await check_card_types()
 	var view: Control=app.main_view
 	var battle: Dictionary=app.model.state.battle
 	battle.food=100
@@ -149,6 +214,7 @@ func run() -> void:
 	await click(view.MAP_ORIGIN+app.model.pad_position(2))
 	check(battle.guardians.size()==3 and not view.nodes[battle.guardians.back().id].has_node("RecruitLanding"),"reduced motion places immediately without landing animation")
 	app.model.state.settings.reduced_motion=false
+	await check_skin_preview()
 	await click(card("bigmouth").get_global_rect().get_center())
 	app.model.start_wave()
 	view.refresh()

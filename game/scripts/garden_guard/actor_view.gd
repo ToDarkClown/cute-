@@ -1,4 +1,6 @@
 extends Node2D
+const BattleFX = preload("res://scripts/garden_guard/s5_battle_fx.gd")
+const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 var sprite: AnimatedSprite2D
 var hp = 1.0
 var show_bar = true
@@ -23,9 +25,38 @@ var armor_texture: Texture2D
 var focused=false
 var underground=false
 var focus_texture: Texture2D
+var statuses: Array[String] = []
+var status_overlay: Node2D
+var status_clock := 0.0
+var support_art := false
+var observed_tick := -1
+var previous_distance := 0.0
+var current_distance := 0.0
+
+func rendered_distance(distance: float, tick: int, phase: float) -> float:
+	if observed_tick<0:current_distance=distance
+	if observed_tick!=tick:
+		previous_distance=current_distance
+		current_distance=distance
+		observed_tick=tick
+	return lerpf(previous_distance,current_distance,clampf(phase,0.0,1.0))
+
+func badge_height() -> float:
+	return maxf(-72.0,14.0-position.y)
+
+func set_statuses(active: Array[String]) -> void:
+	statuses = active
+	if status_overlay != null or active.is_empty(): return
+	status_overlay = Node2D.new()
+	status_overlay.z_index = 3
+	status_overlay.draw.connect(func():
+		BattleFX.draw_statuses(status_overlay,statuses,status_clock,badge_height(),ground_y if grounded else 0.0))
+	add_child(status_overlay)
 
 func setup(library: RefCounted, actor_id: String, factor: float = 1.0) -> void:
 	actor = actor_id
+	support_art = actor in Balance.SUPPORT_ENEMIES
+	if support_art: factor *= 128.0 / 192.0
 	sprite_factor = factor
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = library.actor_frames(actor)
@@ -51,6 +82,9 @@ func _process(dt: float) -> void:
 		var breath := sin(idle_clock*1.5+position.x*.025)*.012 if current_pose=="idle" and not reduced_motion else 0.0
 		sprite.scale=Vector2(1.0-breath*.5,1.0+breath)*sprite_factor
 		sprite.position.y=ground_y-foot_offset*sprite.scale.y
+	if status_overlay != null:
+		if not reduced_motion and combat_speed>0.0: status_clock = fmod(status_clock + dt * combat_speed, TAU * 10.0)
+		status_overlay.queue_redraw()
 	queue_redraw()
 
 func _draw() -> void:
@@ -60,8 +94,12 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO,19.0,Color(shadow_color,.22),true,-1,true)
 		draw_circle(Vector2(-2,-1),13.0,Color(shadow_color,.17),true,-1,true)
 		draw_set_transform(Vector2.ZERO)
+	elif support_art:
+		draw_set_transform(Vector2(1,2),0.0,Vector2(1,.27))
+		draw_circle(Vector2.ZERO,23,Color("564334",.26),true,-1,true)
+		draw_set_transform(Vector2.ZERO)
 	if focused and focus_texture:draw_texture_rect(focus_texture,Rect2(-38,-64,76,76),false)
-	if shield>0:draw_arc(Vector2(0,-34),42,0,TAU,48,Color("a1c6ca"),3,true)
+	if shield>0 and not "shield" in statuses:draw_arc(Vector2(0,-34),42,0,TAU,48,Color("a1c6ca"),3,true)
 	if underground:draw_arc(Vector2(0,-4),24,PI,TAU,24,Color("a58a6b"),4,true)
 	if hasted and haste_texture:draw_texture_rect(haste_texture,Rect2(-14,-116,28,28),false)
 	if slowed:draw_arc(Vector2.ZERO,32,0,TAU,36,Color("b9bfd1"),3,true)

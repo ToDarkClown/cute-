@@ -5,25 +5,135 @@ const SHADE := Color("a8a983")
 const PAD_TOP := Color("d6c699")
 const PAD_LIGHT := Color("efdfb3")
 const MOSS := Color("aab886")
+const ENTRY_CHEVRON_SIZE := Vector2(20,24)
+const FACILITY_STONE_SIZE := Vector2(38,38)
+const FACILITY_RIM_RADIUS := 17.6
+static var entry_chevron: Texture2D
+static var facility_stones: Array[Texture2D] = [null, null]
+static var facility_glow: GradientTexture2D
 
 static func oval(canvas: CanvasItem, at: Vector2, radii: Vector2, tint: Color) -> void:
 	canvas.draw_set_transform(at,0.0,radii/radii.x)
 	canvas.draw_circle(Vector2.ZERO,radii.x,tint,true,-1,true)
 	canvas.draw_set_transform(Vector2.ZERO)
 
-static func route_entry(canvas: CanvasItem, point: Vector2, direction: Vector2, strength: float, scale: float = 1.0) -> void:
-	var side := direction.orthogonal()
-	var ink := Color("a6876a").lerp(Color("9e4b2e"), strength)
-	var halo := Color("f7e5c8").lerp(Color("fff3b7"), strength)
-	if strength > 0.0:
-		oval(canvas, point, Vector2(21,18)*scale, Color("f8ce72", strength*.52))
-	for offset: float in [-5.0, 9.0]:
-		var tip := point + direction * offset * scale
-		var left := tip + (side * 8.0 - direction * 8.0) * scale
-		var right := tip - (side * 8.0 + direction * 8.0) * scale
-		var mark := PackedVector2Array([left, tip, right])
-		canvas.draw_polyline(mark, halo, (5.0+strength) * scale, true)
-		canvas.draw_polyline(mark, ink, 2.8 * scale, true)
+static func facility_marker(canvas: CanvasItem, point: Vector2, texture: Texture2D, hover: float, pulse: float) -> void:
+	var scale := 1.0 + .08 * hover
+	var rim := FACILITY_RIM_RADIUS * scale
+	var empty := texture == null
+	var breath := .5 - .5 * cos(TAU * pulse) if empty and pulse >= 0.0 else 0.0
+	var light := Color("afe1d7").lerp(Color("4ae3ff"), hover)
+	var halo := lerpf(.05 + .16 * breath, .91, hover)
+	var glow_size := Vector2.ONE * (57.0 + 8.0 * hover)
+	canvas.draw_texture_rect(facility_glow_texture(), Rect2(point - glow_size / 2, glow_size), false, Color(light, halo))
+	var size := FACILITY_STONE_SIZE * scale
+	var stone := Rect2(point - size / 2, size)
+	canvas.draw_texture_rect(facility_stone_texture(false), stone, false)
+	if empty:
+		canvas.draw_circle(point, rim - .35, Color(light, (.06 + .36 * breath) * (1.0 - hover)), false, 1.0, true)
+	if hover > 0.0:
+		canvas.draw_texture_rect(facility_stone_texture(true), stone, false, Color(1, 1, 1, hover))
+		canvas.draw_arc(point, rim + 3.6, -2.95, -1.88, 18, Color("a0f7ff", .62 * hover), 1.05, true)
+		canvas.draw_arc(point, rim + 4.8, .58, 1.43, 16, Color("79e9fc", .46 * hover), .85, true)
+	if texture != null:
+		var icon_size := Vector2.ONE * 44.0 * scale
+		canvas.draw_texture_rect(texture, Rect2(point - icon_size / 2, icon_size), false)
+	else:
+		var ink := Color("8a947b").lerp(Color("28788c"), hover)
+		for axis in [Vector2.RIGHT, Vector2.DOWN]:
+			var arm: Vector2 = axis * 5.8 * scale
+			canvas.draw_line(point - arm, point + arm, ink.darkened(.18), 2.8 * scale, true)
+		for axis in [Vector2.RIGHT, Vector2.DOWN]:
+			var arm: Vector2 = axis * 5.6 * scale
+			canvas.draw_line(point - arm, point + arm, ink, 2.1 * scale, true)
+	if hover > 0.0 or (empty and pulse >= 0.0):
+		draw_facility_motes(canvas, point, light, hover, pulse, empty)
+
+static func draw_facility_motes(canvas: CanvasItem, point: Vector2, light: Color, hover: float, pulse: float, empty: bool) -> void:
+	for i in range(9 if hover > 0.0 else 3):
+		var phase := TAU * (maxf(pulse, 0.0) + i * .382)
+		var shimmer := .5 + .5 * sin(phase)
+		var angle := i * 2.4 + .15 * cos(phase)
+		var distance := 22.5 + (i % 4) * 2.1 + 3.4 * shimmer
+		var at := point + Vector2.from_angle(angle) * distance
+		var idle_alpha := .17 * shimmer if empty and i < 3 and pulse >= 0.0 else 0.0
+		var alpha := lerpf(idle_alpha, .31 + .54 * shimmer, hover)
+		var radius := lerpf(.8, 1.1 + .6 * shimmer, hover)
+		canvas.draw_circle(at, radius + 1.2, Color(light, alpha * .26), true, -1, true)
+		canvas.draw_circle(at, radius, Color(light.lerp(Color("edffff"), .67), alpha), true, -1, true)
+
+static func facility_glow_texture() -> GradientTexture2D:
+	if facility_glow == null:
+		var falloff := Gradient.new()
+		falloff.offsets = PackedFloat32Array([0, .39, .59, .73, 1])
+		falloff.colors = PackedColorArray([Color(1,1,1,0), Color(1,1,1,0), Color(1,1,1,.78), Color(1,1,1,.31), Color(1,1,1,0)])
+		facility_glow = GradientTexture2D.new()
+		facility_glow.gradient = falloff
+		facility_glow.fill = GradientTexture2D.FILL_RADIAL
+		facility_glow.fill_from = Vector2(.5,.5)
+		facility_glow.fill_to = Vector2(1,.5)
+	return facility_glow
+
+static func facility_stone_texture(lit: bool) -> Texture2D:
+	var index := int(lit)
+	if facility_stones[index] != null:
+		return facility_stones[index]
+	var palette := {
+		"edge":"#4fd2e8", "rim_top":"#f0ffff", "rim_bottom":"#81f5ff", "groove":"#3da8bb",
+		"face_top":"#ebf4df", "face_bottom":"#cbe6d8", "fleck":"#9ec6bb", "shine":"#f3fff1",
+	} if lit else {
+		"edge":"#7a8573", "rim_top":"#abb6a0", "rim_bottom":"#708579", "groove":"#777d65",
+		"face_top":"#eee7c7", "face_bottom":"#dcd4ae", "fleck":"#ada27b", "shine":"#fff6d6",
+	}
+	var svg := """
+		<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38">
+			<defs>
+				<linearGradient id="rim" x2="18%" y2="100%">
+					<stop stop-color="{rim_top}"/><stop offset="1" stop-color="{rim_bottom}"/>
+				</linearGradient>
+				<linearGradient id="face" x2="34%" y2="100%">
+					<stop stop-color="{face_top}"/><stop offset="1" stop-color="{face_bottom}"/>
+				</linearGradient>
+			</defs>
+			<circle cx="19" cy="19" r="17.6" fill="url(#rim)" stroke="{edge}" stroke-width=".75"/>
+			<circle cx="19" cy="19.35" r="15.55" fill="{groove}"/>
+			<circle cx="19" cy="19.4" r="14.55" fill="url(#face)" stroke="{fleck}" stroke-width=".55"/>
+			<g fill="{fleck}">
+				<path d="M6.2 14Q8.3 8.8 13.6 6L17 6.1L14 8.3L12.6 10.6L9.2 12L7.9 15.1Z" opacity=".29"/>
+				<path d="M27 7.3Q30.2 9.1 32 12.1L30.5 13.3L27.4 11.7L25.8 9.3Z" opacity=".18"/>
+				<path d="M5.2 23.9L8.4 24.9L9.8 27.3L12.6 28.7L12.9 32.4Q7.4 29.4 5.2 23.9Z" opacity=".18"/>
+				<path d="M26 31.7L26.8 29L29.1 27.3L30.1 25.3L32.4 25Q30.8 29.2 26 31.7Z" opacity=".28"/>
+			</g>
+			<path d="M10.2 12.4Q14.5 6.5 22.8 7.2M25.4 31Q29.4 29.3 30.9 25.8" fill="none"
+				stroke="{shine}" opacity=".65" stroke-width=".8" stroke-linecap="round"/>
+			<path d="M10.4 29.6Q17.2 35 25 32.2" fill="none" stroke="{groove}" opacity=".21" stroke-width=".8"/>
+		</svg>
+	""".format(palette).strip_edges()
+	var image := Image.new()
+	image.load_svg_from_string(svg, 3.0)
+	facility_stones[index] = ImageTexture.create_from_image(image)
+	return facility_stones[index]
+
+static func route_entry(canvas: CanvasItem, point: Vector2, direction: Vector2, opacity: float, scale: float = 1.0, progress: float = 0.0) -> void:
+	if entry_chevron == null:
+		var image := Image.new()
+		# Rasterize the closed outline with its fill before applying the arrow's opacity.
+		image.load_svg_from_string("""
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="24">
+				<path d="M4 5 L7 2 L16 12 L7 22 L4 19 L10 12 Z"
+					fill="#fff0a2" stroke="#8e602d" stroke-width="1.8" stroke-linejoin="round"/>
+			</svg>
+		""".strip_edges(),3.0)
+		entry_chevron=ImageTexture.create_from_image(image)
+	canvas.draw_set_transform(point,direction.angle(),Vector2.ONE*scale)
+	for index in range(2):
+		var step := clampf((progress-float(index)*.19)/.55,0.0,1.0)
+		var lift := sin(PI*step)
+		var travel := 5.0*smoothstep(0.0,1.0,step)*lift
+		var rect := Rect2(Vector2(-18.5+17.0*index+travel,-12),ENTRY_CHEVRON_SIZE)
+		var tint := Color(1.0,lerpf(.94,1.0,lift),lerpf(.87,1.0,lift),opacity)
+		canvas.draw_texture_rect(entry_chevron,rect,false,tint)
+	canvas.draw_set_transform(Vector2.ZERO)
 
 static func granary(canvas: CanvasItem, point: Vector2, ground: Color, shadow: Color, scale: float) -> void:
 	oval(canvas, point + Vector2(5, 6)*scale, Vector2(47, 16)*scale, Color(shadow, .40))

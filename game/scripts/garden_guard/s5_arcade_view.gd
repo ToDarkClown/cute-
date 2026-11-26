@@ -1,6 +1,8 @@
 extends Control
 ## The activity owns all gameplay. This view plays back its numbered effects.
 const Arcade = preload("res://scripts/garden_guard/s5_arcade.gd")
+const NoticeStyle = preload("res://scripts/garden_guard/s5_notice_style.gd")
+const BubbleFeedback = preload("res://scripts/garden_guard/s5_bubble_feedback.gd")
 const Rules = Arcade.Deluxe
 const INK = Color("563a2c")
 const SEED_COLORS = [Color("db594e"), Color("438747")]
@@ -11,18 +13,21 @@ const FIELDS = {
 	"play_pinball": Color("dcebe2")
 }
 const TIPS = {
-	"play_bubble": "同色三连，悬空泡泡掉落得双倍分",
 	"play_marble": "同色三连，珠链收拢后可继续连锁",
 	"play_pea": "鼠标移动 · 左键切换红绿 · 连对 5 颗触发狂暴",
 	"play_ball": "用挡板边缘改变反弹角度，接住道具",
 	"play_pinball": "Enter 发球 · A / D 翻板 · 点亮四盏花灯提升倍率"
 }
 const ORIGIN = Vector2(240, 330)
+const CONTROL_ROW := Vector2(342, 29)
+const BUBBLE_CONTROL_ROW := Vector2(352, 34)
 var app: Node
 var owner_view: Control
 var status: Label
 var score_label: Label
 var detail: Label
+var footer: Label
+var bubble_feedback: BubbleFeedback
 var action: Button
 var seen_event := 0
 var effects: Array = []
@@ -42,7 +47,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var a: Dictionary = activity()
 	seen_event = a.event_seq
-	for key in ["outer", "field", "counter", "banner", "brick", "paddle"]:
+	for key in ["outer", "field", "banner", "brick", "paddle"]:
 		var style := StyleBoxFlat.new()
 		style.set_corner_radius_all(16 if key == "outer" else 7)
 		style.set_border_width_all(2)
@@ -56,6 +61,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 	detail = app.label(self, "", Vector2(251, 34), 12)
 	detail.size.x = 211
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
 		var left := button("左挡 A", 12, 84, func(): pass)
 		var right := button("右挡 D", 101, 84, func(): pass)
@@ -67,17 +73,29 @@ func setup(controller: Node, parent_view: Control) -> void:
 	elif a.kind == "play_ball":
 		action = button("发球 Enter", 12, 113, activate)
 	elif a.kind in ["play_bubble", "play_marble"]:
-		button("换色 X", 12, 92, swap_color)
-		button("发射 Enter", 111, 113, activate)
-	owner_view.add_arcade_toolbar(self, 468, 345)
+		button("换色 X", 12, 92, swap_color, row)
+		button("发射 Enter", 111, 113, activate, row)
+	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
 	get_window().focus_exited.connect(func():
 		left_held = false
 		right_held = false)
-	app.label(self, TIPS[a.kind], Vector2(16, 379), 12)
+	if a.kind == "play_bubble":
+		var guide: Label = app.label(self, "同色三连可消除\n掉落泡泡得双倍分", Vector2(148, 6), 12)
+		guide.name = "BubbleGuide"
+		guide.size.x = 150
+		guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		guide.add_theme_color_override("font_color", Color("6d5647"))
+		bubble_feedback = BubbleFeedback.new()
+		bubble_feedback.add_theme_font_size_override("font_size", 17 if app.model.state.settings.large_text else 15)
+		add_child(bubble_feedback)
+	else:
+		footer = app.label(self, "", Vector2(12, 375), 12)
+		footer.name = "ArcadeFooter"
+		footer.size = Vector2(456, 21)
 	refresh_hud(a)
 
-func button(title: String, x: float, width: float, handler: Callable) -> Button:
-	var control: Button = app.button(self, title, Rect2(x, 345, width, 29), handler)
+func button(title: String, x: float, width: float, handler: Callable, row: Vector2 = CONTROL_ROW) -> Button:
+	var control: Button = app.button(self, title, Rect2(x, row.x, width, row.y), handler)
 	control.add_theme_font_size_override("font_size", 13)
 	control.focus_mode = Control.FOCUS_NONE
 	return control
@@ -205,6 +223,11 @@ func refresh_hud(a: Dictionary) -> void:
 		status.text += "   ♥ %d" % a.lives
 	score_label.text = "%d 分" % a.score
 	detail.text = "最高 %d   目标 %d / %d" % [best, tier[0], tier[1]]
+	if bubble_feedback != null:
+		bubble_feedback.show_feedback(a.feedback, a.feedback_for, app.model.state.settings.reduced_motion)
+	else:
+		var has_feedback: bool = a.feedback_for > 0 and not a.feedback.is_empty()
+		NoticeStyle.arcade_footer(footer, a.kind, a.feedback if has_feedback else TIPS[a.kind], has_feedback)
 	if action != null:
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 
@@ -290,9 +313,6 @@ func _draw() -> void:
 		banner("好极了！", "下一关即将开始")
 	elif a.await_launch:
 		banner("准备发球", "点击场地或按 Enter")
-	elif a.feedback_for > 0 and not a.feedback.is_empty() and a.kind in ["play_bubble", "play_marble"]:
-		box("counter", Rect2(113, 253, 254, 26), Color("#fff5e6e8"))
-		centered(a.feedback, Vector2(240, 271), 12)
 
 func draw_foliage() -> void:
 	for i in range(18):

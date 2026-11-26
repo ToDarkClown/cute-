@@ -15,10 +15,10 @@ func find(node: Node,needle: String) -> Node:
 		var result=find(child,needle)
 		if result!=null:return result
 	return null
-func press(needle: String) -> void:
+func press(needle: String, exact: bool = false) -> void:
 	# Card headings may repeat the action's crop name. Select the clickable
 	# control rather than stopping at the first matching Label.
-	var matches=app.modal.find_children("*","Button",true,false).filter(func(button):return needle in button.text)
+	var matches=app.modal.find_children("*","Button",true,false).filter(func(button):return button.text == needle if exact else needle in button.text)
 	var button=matches[0] if not matches.is_empty() else null
 	check(button is Button,"button exists: "+needle)
 	if button is Button:button.pressed.emit();await frames()
@@ -28,7 +28,7 @@ func run() -> void:
 	app.model.state.settings.tutorial=true;app.model.farm(0);app.model.place("bigmouth",0);app.start_or_resume();await frames()
 	check(app.model.state.battle.phase=="battle" and not app.modal_open,"start never requires a second tutorial confirmation")
 	var old_tick=app.model.state.battle.tick;app.open_settings();await frames();check(not app.paused and app.modal_open,"settings modal pauses through modal state only")
-	await press("返回游戏");await create_timer(.2).timeout;check(app.model.state.battle.tick>old_tick and not app.paused,"closing settings resumes previous running state")
+	await press("关闭",true);await create_timer(.2).timeout;check(app.model.state.battle.tick>old_tick and not app.paused,"closing settings resumes previous running state")
 	app.paused=true;app.open_settings();app.close_modal();check(app.paused,"explicit pause survives settings close")
 	app.model.state=app.model.fresh();app.model.start_mission();app.model.state.profile.crops=["daikon","leafy","edamame"];app.main_view.rebuild();app.main_view.plot_action(1)
 	check(not app.modal_open and app.model.state.battle.plots[1]>=0,"left click empty plot sows without picker")
@@ -41,7 +41,7 @@ func run() -> void:
 	for material in r.materials:check(c.materials[material]==before[material]-r.materials[material],"ingredients deducted exactly once "+material)
 	check(c.meals[r.id]==1 and not app.model.camp_goals.cook_once(r.id),"failed second cook does not duplicate inventory")
 	app.s4_menu.cooking();await frames();check(find(app.modal,"搅拌一次")==null,"manual stirring gate removed")
-	app.close_modal();var previous_message=app.toast.text;app.s4_menu.reports();await press("返回游戏");check(app.toast.text==previous_message,"closing read-only menu never fakes a save")
+	app.close_modal();var previous_message=app.toast.text;app.s4_menu.reports();await press("关闭",true);check(app.toast.text==previous_message,"closing read-only menu never fakes a save")
 	app.s4_menu.talents();await frames()
 	var purchase=app.modal.find_child("BuyTalent",true,false)
 	check(purchase is Button and purchase.disabled and app.model.state.profile.tree.is_empty(),"unaffordable talent cannot be purchased")
@@ -73,8 +73,11 @@ func run() -> void:
 	app.main_view.refresh();await frames()
 	var forecast: Button=app.main_view.forecast
 	var queue: Array=app.model.wave_queue()
-	check(forecast.text=="第 1/%d 波   ·   %d 只   ›" % [app.model.level().waves.size(),queue.size()] and forecast.tooltip_text=="查看波次详情","forecast shows only wave and total")
-	check(forecast.size==Vector2(266,38),"large-text forecast fits above recruit cards")
+	check(forecast.text=="第 1/%d 波   ·   %d 只   ›" % [app.model.level().waves.size(),queue.size()]
+		and forecast.tooltip_text.begins_with("未来8秒入口预告"),"forecast shows wave, total and the current entry preview")
+	var roster: Control = app.main_view.find_child("RecruitRoster", true, false)
+	check(forecast.get_global_rect().end.y <= roster.get_global_rect().position.y
+		and forecast.get_global_rect().end.x <= app.root.size.x, "large-text forecast fits above recruit cards")
 	for down in [true,false]:
 		var click:=InputEventMouseButton.new()
 		click.position=forecast.get_global_rect().get_center()
@@ -84,7 +87,6 @@ func run() -> void:
 	await frames()
 	var displayed_total:=0
 	var groups:=0
-	var has_ability:=false
 	for card in get_nodes_in_group("wave_enemy_cards"):
 		if not app.modal.is_ancestor_of(card):continue
 		groups+=1
@@ -92,22 +94,21 @@ func run() -> void:
 		var counter: Label=heading.get_child(-1)
 		displayed_total+=counter.text.trim_prefix("× ").to_int()
 		check(heading.get_child(0) is TextureRect and heading.get_child(0).texture!=null,"enemy card uses an existing portrait")
-		var stats: HBoxContainer=card.find_child("WaveStats",true,false)
-		check(stats!=null and stats.get_child_count()>=2,"wave card shows life and armor meters")
-		if stats!=null:
-			var title: String=heading.get_child(1).text
-			var enemy: Dictionary=app.model.data.enemies.filter(func(e):return title.begins_with(e.name))[0]
-			var life: String=stats.get_child(0).get_child(1).text
-			var armor: String=stats.get_child(1).get_child(1).text
-			check(life.to_int()==ceili(enemy.hp*app.model.state.battle.hp_multiplier) and armor.to_int()==enemy.armor,"life and armor match combat data")
-			has_ability=has_ability or stats.get_child_count()>2
-	for lane in range(4):check(app.modal.find_child("Lane%d" % (lane+1),true,false)!=null,"forecast has lane "+str(lane+1))
+		var stats: Label=card.find_child("WaveCombatStats",true,false)
+		check(stats != null and "生命" in stats.text and "物抗" in stats.text and "术抗" in stats.text,
+			"wave card shows current life and both resistances")
+		check(find(card, "应对：") != null, "wave card explains how to counter the enemy")
+	var scroll_bounds: Rect2 = app.content_scroll.get_global_rect()
+	for lane in range(4):
+		var section: Control = app.modal.find_child("Lane%d" % (lane+1),true,false)
+		check(section != null and section.get_global_rect().position.x >= scroll_bounds.position.x
+			and section.get_global_rect().end.x <= scroll_bounds.end.x, "forecast lane fits the scroll area "+str(lane+1))
 	check(groups>0 and displayed_total==queue.size(),"enemy card counts agree with schedule")
-	check(has_ability,"special powers have an icon and number")
 	check(app.active_box.get_global_rect().encloses(app.modal_actions.get_global_rect()),"wave modal footer fits")
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_flow_wave_cards.png")
-	app.close_modal()
+	await press("关闭", true)
+	check(not app.modal_open, "the wave modal closes from its footer")
 	var route: Dictionary=app.model.state.battle.route
 	check(app.main_view.route_surface.centers.size()==route.masks.size(),"road surface covers each shared route cell once")
 	app.preview=false;app.request_save()

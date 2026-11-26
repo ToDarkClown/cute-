@@ -48,9 +48,10 @@ func model_checks() -> void:
 	camp.active_wish=""
 	camp.materials.root=3
 	p.supply=3
-	check("已满" in m.camp_farm() and camp.crop,"full storage preserves ripe crop")
-	check("金币 +3" in m.camp_goals.farm(camp.crop_id,false,true) and p.coins==before+6,"coin-only harvest works at full storage")
-	check(p.supply==3 and camp.materials.root==3,"coin-only harvest does not change full storage")
+	var harvest: String = m.camp_farm()
+	check("白萝卜 +1" in harvest and not camp.crop,"harvest directly adds one vegetable past the old stock limit")
+	check("金币 +3" in harvest and p.coins==before+6,"vegetable harvest grants the existing coin reward")
+	check(p.supply==3 and camp.materials.root==4,"full supplies do not cap vegetable stock")
 	before=p.coins
 	for kind in ["play_pea","play_ball","play_pinball","play_bubble","play_marble"]:
 		m.camp_goals.stop_activity()
@@ -64,7 +65,7 @@ func model_checks() -> void:
 	check(store.valid(m.state),"full profile valid "+store.error)
 
 	var old := Model.new().state
-	for key in ["coins","tree","achievements","achievement_tips","last_coin_mission","garden_harvests","arcade_completed"]:
+	for key in m.Progress.PROFILE_KEYS:
 		old.profile.erase(key)
 	old.profile.unlocked.append("deepseek")
 	old.profile.settled.append("mission_1")
@@ -168,7 +169,7 @@ func sortie_checks() -> void:
 	m.state.profile.cleared.append("L03")
 	app.s4_menu.mission("G001")
 	await frames()
-	var grid: GridContainer=app.content_body.get_child(2)
+	var grid: GridContainer=app.content_body.find_children("*", "GridContainer", true, false)[0]
 	button_with_text(grid.get_child(2),"选择").pressed.emit()
 	check(app.s4_menu.pending_modifier=="rich","modifier card selects rich expedition")
 	button_with_text(app.content_body,"已关闭 · 点击开启").pressed.emit()
@@ -224,10 +225,21 @@ func screen_checks() -> void:
 	await frames()
 	tree_scroll=app.modal.find_child("TalentBranches",true,false) as ScrollContainer
 	var talent_tree := tree_scroll.get_parent()
+	var tree_bounds: Rect2 = app.active_box.get_rect()
 	for entry in [["watch","守卫伙伴"],["reach","阵地强化"],["commands","战斗工具"]]:
 		var branch_button := tree_scroll.find_child("Talent_"+entry[0],true,false) as Button
 		branch_button.pressed.emit()
 		check(talent_tree.detail_title.text.begins_with(entry[1]),"branch detail identifies "+entry[1])
+		await frames()
+		check(app.active_box.get_rect() == tree_bounds,"talent details preserve the modal bounds")
+	talent_tree.select("orbit")
+	await frames()
+	check(talent_tree.buy.disabled and app.active_box.get_rect() == tree_bounds,"locked talent details preserve the same modal bounds")
+	app.notify("天赋树提示")
+	await frames()
+	check(app.active_box.get_rect() == tree_bounds, "talent notifications preserve the modal bounds")
+	check(app.content_scroll.get_global_rect().encloses(talent_tree.detail_status.get_global_rect()), "the requirement stays visible below long details")
+	check(app.content_scroll.get_global_rect().encloses(talent_tree.buy.get_global_rect()), "the purchase button remains visible below long details")
 	tree_scroll.scroll_vertical=0
 	await frames()
 	await capture("tree_large_tips")
@@ -271,7 +283,8 @@ func screen_checks() -> void:
 	app.desktop_view.interact("pet")
 	app.desktop_view.sprite.set_frame_and_progress(1,.6)
 	app.desktop_view.interact("pet")
-	check(app.desktop_view.sprite.frame==0 and app.desktop_view.sprite.frame_progress==0.0 and app.toast_time==0,"click restarts same clip without toast")
+	check(app.desktop_view.sprite.frame==1 and is_equal_approx(app.desktop_view.sprite.frame_progress,.6)
+		and app.toast_time==0,"repeated petting leaves the active clip running without a toast")
 	m.camp_goals.start_activity("play_pinball")
 	app.resize_companion()
 	m.state.camp.activity.score=150

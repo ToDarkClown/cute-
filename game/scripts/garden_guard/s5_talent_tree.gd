@@ -59,10 +59,11 @@ var selected := "roots"
 func setup(controller: Node, initial: String) -> void:
 	app=controller
 	selected=initial
+	size_flags_vertical = SIZE_EXPAND_FILL
 	add_theme_constant_override("separation",16)
 	var scroll := ScrollContainer.new()
 	scroll.name="TalentBranches"
-	scroll.custom_minimum_size=Vector2(710,442)
+	scroll.custom_minimum_size=Vector2(710,390)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus=true
 	add_child(scroll)
@@ -101,9 +102,17 @@ func setup(controller: Node, initial: String) -> void:
 	panel.size_flags_horizontal=SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel",surface(PAPER,Color("c8ad85"),18,16))
 	add_child(panel)
+	var detail_layout := VBoxContainer.new()
+	detail_layout.add_theme_constant_override("separation", 8)
+	panel.add_child(detail_layout)
+	var detail_scroll := ScrollContainer.new()
+	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	detail_scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	detail_layout.add_child(detail_scroll)
 	var detail := VBoxContainer.new()
-	detail.add_theme_constant_override("separation",14)
-	panel.add_child(detail)
+	detail.add_theme_constant_override("separation",8)
+	detail.size_flags_horizontal = SIZE_EXPAND_FILL
+	detail_scroll.add_child(detail)
 	balance=app.s4_menu.text(detail,"",24)
 	balance.add_theme_color_override("font_color",GREEN)
 	app.s4_menu.text(detail,"向上滚动查看后续天赋。",14)
@@ -111,10 +120,10 @@ func setup(controller: Node, initial: String) -> void:
 	detail.add_child(HSeparator.new())
 	detail_title=app.s4_menu.text(detail,"",24)
 	detail_effect=app.s4_menu.text(detail,"",17)
-	detail_status=app.s4_menu.text(detail,"",15)
-	buy=app.s4_menu.choice(detail,"",purchase)
+	detail_status=app.s4_menu.text(detail_layout,"",15)
+	buy=app.s4_menu.choice(detail_layout,"",purchase)
 	buy.name="BuyTalent"
-	app.s4_menu.text(detail,"战斗加成从下次出征生效。",14)
+	app.s4_menu.text(detail_layout,"战斗加成从下次出征生效。",14)
 	select(selected)
 	# The inner scroll range depends on the outer modal's deferred layout.
 	await get_tree().process_frame

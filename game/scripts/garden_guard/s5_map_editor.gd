@@ -33,7 +33,7 @@ class MapBoard extends Control:
 			if points.size()>1:
 				draw_polyline(points,color,10 if lane==editor.lane else 5,true)
 				var direction := points[0].direction_to(points[1])
-				GroundArt.route_entry(self, points[0]+direction*18.0, direction, 1.0 if lane==editor.lane else 0.0, .74)
+				GroundArt.route_entry(self, points[0]+direction*18.0, direction, .8 if lane==editor.lane else .4, .74)
 			for i in range(points.size()):draw_circle(points[i],5 if lane==editor.lane else 3,color)
 		for i in range(r.pad_cells.size()):
 			var p=r.pad_cells[i];var point=Vector2(60+56*p[0],88+56*p[1])*factor
@@ -58,7 +58,6 @@ var wave=0
 var tool="path"
 var dirty=false
 var board: Control
-var status: Label
 var panel_body: VBoxContainer
 var wave_body: VBoxContainer
 var selector: OptionButton
@@ -73,14 +72,14 @@ func setup(controller: Node,id: String) -> void:
 	app=controller;set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);z_index=40
 	load_level(id);rebuild()
 func load_level(id: String) -> void:
-	draft=app.model.campaign.levels[id].duplicate(true);original=draft.duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=false
+	draft=app.model.campaign.level(id).duplicate(true);original=draft.duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=false
 func rebuild() -> void:
 	for child in get_children():remove_child(child);child.queue_free()
 	app.panel(self,Rect2(0,0,1280,720),Color("f6ecd5"))
 	app.button(self,"返回关卡",Rect2(20,16,130,44),request_close)
 	selector=OptionButton.new();selector.position=Vector2(165,16);selector.size=Vector2(185,44);add_child(selector)
 	selector.get_popup().max_size=Vector2i(420,480)
-	for id in app.model.campaign.levels:selector.add_item(id+" · 第%d章" % app.model.campaign.levels[id].chapter)
+	for id in app.model.campaign.ids():selector.add_item(id+" · 第%d章" % app.model.campaign.chapter_number(id))
 	selector.select(draft.id.substr(1).to_int()-1)
 	selector.item_selected.connect(func(index):
 		var id="G%03d" % (index+1)
@@ -100,8 +99,10 @@ func rebuild() -> void:
 	wave_body=scroll_tab(tabs,"波次");build_waves()
 	var help=scroll_tab(tabs,"使用说明")
 	app.s4_menu.text(help,"地图：拖动折点会带动相邻线段。添加斜向折点会自动补一个直角。入口在左边界，基地在右边界。\n\n守位和湿地：切换工具后点击网格增删。设施槽：选中路线，再点该路线内的道路，为每条路线指定一个相隔足够远的设施槽。\n\n波次：按入口指定敌人和出场帧，20帧=1秒。每波至少一名来敌在0帧出场，其余入口可错开或留空。\n\n保存只写入本机自定义关卡，正在进行的战斗保留快照。验证游玩不写入玩家进度。",16)
-	status=app.label(self,"",Vector2(24,555),17);status.size=Vector2(790,80);status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	feedback("编辑 "+draft.id+" · "+str(draft.recipe.variants[0].paths.size())+"路 / "+str(draft.waves.size())+"波。保存前可随时撤销本次改动。")
+	var overview := "编辑 %s · %d 路 / %d 波。保存前可随时撤销本次改动。" % [draft.id,draft.recipe.variants[0].paths.size(),draft.waves.size()]
+	var summary: Label = app.label(self,overview,Vector2(24,555),17)
+	summary.size.x=790
+	summary.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	app.button(self,"撤销本次修改",Rect2(840,646,200,44),func():draft=original.duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];dirty=false;rebuild())
 	undo_button=app.button(self,"撤销一步",Rect2(20,646,140,44),undo);undo_button.disabled=undo_stack.is_empty()
 	redo_button=app.button(self,"重做一步",Rect2(172,646,140,44),redo);redo_button.disabled=redo_stack.is_empty()
@@ -137,7 +138,7 @@ func build_properties() -> void:
 	option(panel_body,"保卫目标",["守住仓库","收获2株并守住","护送运菜车","双粮筐"],["survive","harvest","escort","dual"].find(draft.goal),func(index):draft.goal=["survive","harvest","escort","dual"][index];align_exits();changed())
 	option(panel_body,"场景",["小院","竹林","粮仓"],["M01","M02","M03"].find(draft.map),func(index):draft.map=["M01","M02","M03"][index];changed())
 	number(panel_body,"初始粮",draft.initial_food,4,40,1,func(value):draft.initial_food=int(value);changed())
-	number(panel_body,"上场人数",draft.team_cap,4,8,1,func(value):draft.team_cap=int(value);changed())
+	number(panel_body,"上场人数",draft.team_cap,4,mini(12,draft.recipe.pad_cells.size()),1,func(value):draft.team_cap=int(value);changed())
 	number(panel_body,"生命倍率",draft.hp_multiplier,.6,3,.05,func(value):draft.hp_multiplier=value;changed())
 	for terrain in ["highground","wetland","fertile"]:
 		var id=terrain;var box=CheckBox.new();box.text={"highground":"启用高台","wetland":"启用湿地","fertile":"启用沃土"}[id];box.button_pressed=id in draft.enabled_terrain;panel_body.add_child(box)
@@ -210,14 +211,36 @@ func build_waves() -> void:
 		for i in range(draft.waves.size()):draft.waves[i].wave=i+1
 		changed();build_waves())
 	var spawns=draft.waves[wave].spawns
+	var v2: bool=draft.get("balance_revision","")==Catalog.Balance.REVISION
+	var enemy_ids: Array=Catalog.ENEMIES+Catalog.Balance.SUPPORT_ENEMIES if v2 else Catalog.ENEMIES
+	var ranked: int=Catalog.Balance.campaign_number(draft.id)
+	var is_tuned: bool=draft.get("tuning_revision")==Catalog.Balance.TUNING_REVISION
+	if v2 and ranked>=5 and (is_tuned or spawns.any(func(s):return s.enemy==Catalog.Balance.SHELL_THROWER)):
+		enemy_ids.append(Catalog.Balance.SHELL_THROWER)
+	var support: Dictionary=Catalog.Balance.support().enemies
+	var enemy_labels: Array=enemy_ids.map(func(id):
+		if id==Catalog.Balance.SHELL_THROWER:return Catalog.Balance.shell_thrower().enemy.name
+		return support[id].name if support.has(id) else app.model.definition(id,false).get("name",id))
 	for i in range(spawns.size()):
 		var index=i;var spawn=spawns[index];app.s4_menu.text(wave_body,"来敌%d" % (i+1),16)
-		option(wave_body,"类型",Catalog.ENEMIES,Catalog.ENEMIES.find(spawn.enemy),func(value):spawn.enemy=Catalog.ENEMIES[value];changed())
+		option(wave_body,"类型",enemy_labels,enemy_ids.find(spawn.enemy),func(value):
+			if spawn.enemy==enemy_ids[value]:return
+			spawn.enemy=enemy_ids[value]
+			spawn.erase("throw_damage")
+			spawn.erase("throw_armor")
+			if spawn.enemy in ["herb_snail","burrow_mole",Catalog.Balance.SHELL_THROWER]+Catalog.Balance.SUPPORT_ENEMIES:spawn.erase("elite")
+			if spawn.enemy==Catalog.Balance.SHELL_THROWER:
+				if is_tuned:spawn.merge(Catalog.Balance.WaveTuning.throw_stats(ranked))
+				else:
+					spawn.throw_damage=Catalog.Balance.thrower_damage(ranked)
+					var armor: int=Catalog.Balance.thrower_armor(ranked)
+					if armor>0:spawn.throw_armor=armor
+			changed();build_waves())
 		number(wave_body,"入口",spawn.lane+1,1,draft.recipe.variants[0].paths.size(),1,func(value):spawn.lane=int(value)-1;changed())
 		number(wave_body,"出场秒数 · 精确到0.05秒",spawn.at_tick*.05,0,180,.05,func(value):spawn.at_tick=roundi(value*20);changed())
 		if draft.get("balance_revision","")=="S5-2":
 			var elite=CheckBox.new();elite.text="精英 · 生命×1.6／漏怪+1";elite.button_pressed=spawn.get("elite",false);wave_body.add_child(elite)
-			elite.disabled=spawn.enemy in ["herb_snail","burrow_mole"]
+			elite.disabled=spawn.enemy in ["herb_snail","burrow_mole",Catalog.Balance.SHELL_THROWER]+Catalog.Balance.SUPPORT_ENEMIES
 			elite.toggled.connect(func(value):spawn.elite=value;changed())
 		app.s4_menu.choice(wave_body,"删除这名来敌",func():spawns.remove_at(index);changed();build_waves())
 	app.s4_menu.choice(wave_body,"添加来敌",func():
@@ -239,7 +262,7 @@ func redo() -> void:
 	if redo_stack.is_empty():return
 	undo_stack.append(draft.duplicate(true));draft=redo_stack.pop_back();checkpoint=draft.duplicate(true);dirty=draft!=original;rebuild();feedback("已重做一步。")
 func feedback(message: String,_failure: bool=false) -> void:
-	if status!=null:status.text=message
+	app.notify(message)
 func save_map() -> bool:
 	for w in draft.waves:Catalog.sort_spawns(w.spawns)
 	if not app.model.campaign.save_override(draft):feedback("未保存："+app.model.campaign.error,true);return false
@@ -267,15 +290,15 @@ func choose_file(mode: String) -> void:
 func import_file(path: String) -> bool:
 	var value=Catalog.norm(JSON.parse_string(FileAccess.get_file_as_string(path)));var issue=Catalog.validate(value)
 	if not issue.is_empty():feedback("导入失败："+issue,true);return false
-	draft=value;original=app.model.campaign.levels[draft.id].duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=true;rebuild();feedback("已导入 "+draft.id+"，检查通过。点保存后才应用。")
+	draft=value;original=app.model.campaign.level(draft.id).duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=true;rebuild();feedback("已导入 "+draft.id+"，检查通过。点保存后才应用。")
 	return true
 func export_one(path: String) -> bool:
 	var file=FileAccess.open(path,FileAccess.WRITE)
 	if file==null:feedback("导出失败：目录不可写。",true);return false
 	file.store_string(JSON.stringify(draft,"\t"));file.close();feedback("已导出当前关卡到 "+path);return true
 func export_all(folder: String) -> bool:
-	for id in app.model.campaign.levels:
+	for id in app.model.campaign.ids():
 		var file=FileAccess.open(folder.path_join(id.to_lower()+".json"),FileAccess.WRITE)
 		if file==null:feedback("无法写入 "+id+"，已停止导出。",true);return false
-		file.store_string(JSON.stringify(draft if draft.id==id else app.model.campaign.levels[id],"\t"));file.close()
+		file.store_string(JSON.stringify(draft if draft.id==id else app.model.campaign.level(id),"\t"));file.close()
 	feedback("已导出100个独立JSON关卡到 "+folder);return true

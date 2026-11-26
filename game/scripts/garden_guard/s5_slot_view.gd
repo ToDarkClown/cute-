@@ -2,11 +2,15 @@ extends Control
 ## Cabinet presentation. Outcomes are already committed when a reel or lamp starts moving.
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Sounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
+const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
+const ResultLight = preload("res://scripts/garden_guard/s5_result_light.gd")
 const CANVAS = Vector2i(680, 552)
 const INK = Color("382c25")
 const CREAM = Color("fff0cf")
 const GOLD = Color("f7c46b")
 const MINT = Color("c9e8a7")
+const WARNING_RIM = Color("efa77f")
+const WARNING_FILL = Color("523329")
 const GREEN = Color("233f36")
 const BED = Color("152e29")
 const BARK = Color("704b38")
@@ -31,8 +35,7 @@ const SPIN_TIME = 4.75
 const STOP_BEAT = .20
 const GIFT_TIME = .72
 const AWARD_FLIGHT = .23
-const SINGLE_COUNT_TIME = .82
-const COIN_TICK_INTERVAL = .047
+const SINGLE_COUNT_TIME = CoinCount.DURATION
 const BRAKE_STEPS = 24
 const MIN_LAMP_STEPS = BRAKE_STEPS * 2
 const REEL_STOPS = [1.08, 1.36, 1.64]
@@ -85,6 +88,7 @@ var last_coin_sound := -1.0
 var celebrate := CELEBRATION_TIME
 var celebration_time := CELEBRATION_TIME
 var special_tier := 0
+var result_light: ColorRect
 var held_index := -1
 var held_button := MOUSE_BUTTON_NONE
 var repeat_timer := 0.0
@@ -104,7 +108,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		var portrait: Texture2D = app.art.portrait(actor)
 		portraits.append(trim_portrait(portrait))
 	if fruit:
-		replay_portrait = trim_portrait(app.art.portrait("burrow_mole"))
+		replay_portrait = trim_portrait(app.art.portrait(Rules.REPLAY_ACTOR))
 		setup_fruit()
 	else:
 		setup_reels()
@@ -258,6 +262,10 @@ func start() -> void:
 	var profile: Dictionary = app.model.state.profile
 	var accepted: bool = Rules.spin_fruit(a, profile) if fruit else Rules.spin_reels(a, profile)
 	if accepted and app.commit("", ""):
+		if is_instance_valid(result_light):
+			remove_child(result_light)
+			result_light.queue_free()
+			result_light = null
 		elapsed = 0.0
 		lamp_step = 0
 		stops_played = 0
@@ -313,12 +321,15 @@ static func fruit_result_cue(a: Dictionary, tier: int) -> String:
 func finish_motion() -> void:
 	var a := activity()
 	motion = ""
+	var reduced_motion: bool = app.model.state.settings.reduced_motion
+	var featured: bool = fruit and not a.get("special", "").is_empty()
+	var rainbow := false
 	if fruit:
 		displayed_payout = int(a.paid)
 		special_tier = highest_special(a)
-		var feature: String = a.get("special", "")
-		if not feature.is_empty():
-			celebration_time = FEATURE_TIMES[feature] if a.paid > 0 else 1.2
+		rainbow = featured or special_tier > 0
+		if featured:
+			celebration_time = FEATURE_TIMES[a.special] if a.paid > 0 else 1.2
 		elif special_tier > 0:
 			celebration_time = JACKPOT_TIMES[special_tier] if a.staked[0] > 0 and a.paid > 0 else 1.2
 		if DisplayServer.get_name() != "headless" and app.audio.volume > 0:
@@ -326,10 +337,18 @@ func finish_motion() -> void:
 			fruit_fanfare.volume_db = linear_to_db(maxf(.0001, float(app.audio.volume)))
 			fruit_fanfare.play()
 	else:
-		var big := Rules.winning_lines(a.grid).size() >= 2
-		cue(("jackpot" if big else "win") if a.paid > 0 else "miss")
-	var featured: bool = fruit and not a.get("special", "").is_empty()
-	celebrate = 0.0 if (a.paid > 0 or special_tier > 0 or featured) and not app.model.state.settings.reduced_motion else celebration_time
+		var line_count := Rules.winning_lines(a.grid).size()
+		rainbow = line_count >= 3
+		cue(("jackpot" if line_count >= 2 else "win") if a.paid > 0 else "miss")
+	celebrate = 0.0 if (a.paid > 0 or special_tier > 0 or featured) and not reduced_motion else celebration_time
+	if rainbow:
+		var light := ResultLight.new()
+		light.name = "SlotResultLight"
+		light.z_index = 3
+		add_child(light)
+		# The cabinet art is rendered below the overlay, so keep the rays translucent over the controls.
+		light.play(ResultLight.RAINBOW, reduced_motion, 0.64)
+		result_light = light
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
@@ -411,9 +430,8 @@ func play_lamp_cues(previous: float) -> void:
 
 func count_coins(amount: int, clock: float) -> void:
 	# The model has already credited the result. This counter controls presentation only.
-	if amount > displayed_payout and clock - last_coin_sound >= COIN_TICK_INTERVAL:
-		var scale := clampf(float(amount) / maxf(1.0, activity().paid), 0.0, 1.0)
-		cue("coin_count", lerpf(.9, 1.24, scale))
+	if amount > displayed_payout and clock - last_coin_sound >= CoinCount.TICK_INTERVAL:
+		cue("coin_count", CoinCount.tick_pitch(amount, int(activity().paid)))
 		last_coin_sound = clock
 	displayed_payout = amount
 
@@ -422,7 +440,7 @@ func fruit_payout_at(a: Dictionary) -> int:
 	if age <= 0.0:
 		return 0
 	if a.gifts.is_empty():
-		return floori(int(a.paid) * ease(clampf(age / SINGLE_COUNT_TIME, 0.0, 1.0), .66))
+		return CoinCount.amount_at(int(a.paid), age)
 	var revealed := revealed_gifts()
 	var paid := 0
 	for i in range(revealed):
@@ -630,9 +648,11 @@ func draw_reels() -> void:
 			hint = "%d 条连线   ×%d   ·   本局净赚 %d 金币" % [lines, Rules.REEL_MULTIPLIERS[lines], maxi(0, a.paid - a.round_stake)]
 	box(Rect2(24, 461, 630, 75), Color("594322") if won else BED, GOLD if won else Color("52735b"))
 	ink(result, Vector2(28, 498), 29 if won else 20, GOLD, 622, true)
-	if motion.is_empty() and balance() < a.stake:
+	var short_of_coins: bool = motion.is_empty() and balance() < a.stake
+	if short_of_coins:
 		hint = "金币不足，下局需 %d 金币" % a.stake
-	ink(hint, Vector2(28, 523), 14, CREAM if won else MINT, 622, true)
+		box(Rect2(171, 502, 338, 29), WARNING_FILL, WARNING_RIM, 6)
+	ink(hint, Vector2(28, 523), 14, CREAM if short_of_coins or won else MINT, 622, true)
 
 func draw_coin_burst() -> void:
 	var t := celebrate / celebration_time
@@ -722,11 +742,13 @@ func draw_fruit() -> void:
 	var due := Rules.bet_total(a.repeat_bets)
 	var total := Rules.bet_total(bets)
 	var summary := "已押  %d 金币" % total
+	var short_of_coins := motion.is_empty() and due > balance()
 	if motion.is_empty() and due > 0:
 		summary = "押分 %d · 开局扣 %d 金币" % [total, due]
-		if due > balance():
-			summary = "差 %d 金币 · 右键减少押分" % (due - balance())
-	ink(summary, Vector2(361, 521), 13, GOLD)
+	if short_of_coins:
+		summary = "差 %d 金币 · 右键减少押分" % (due - balance())
+		box(Rect2(349, 502, 300, 29), WARNING_FILL, WARNING_RIM, 6)
+	ink(summary, Vector2(361, 522), 14, CREAM if short_of_coins else GOLD)
 	for i in range(Rules.FRUIT_ACTORS.size()):
 		var spot := bet_position(i)
 		var on: bool = bets[i] > 0
@@ -734,7 +756,9 @@ func draw_fruit() -> void:
 			GOLD if on else Color("52735b"), 10)
 		draw_texture_rect(portraits[i], fitted_portrait(portraits[i], spot + Vector2(24, 26), 34.0), false)
 		ink(str(bets[i]), spot + Vector2(36, 34), 18, GOLD if on else MINT, 35, true)
-		ink(Rules.FRUIT_LABELS[i], spot + Vector2(3, 60), 13, CREAM, 69, true)
+		var label: String = Rules.FRUIT_LABELS[i]
+		var label_size := 13 - font_size_bonus if label.length() >= 5 else 13
+		ink(label, spot + Vector2(3, 60), label_size, CREAM, 69, true)
 
 func draw_lamp_frame(rect: Rect2, palette: Array, lit: bool) -> void:
 	var points := PackedVector2Array()

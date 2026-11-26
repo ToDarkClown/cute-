@@ -1,4 +1,5 @@
 extends RefCounted
+const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 var config: Dictionary
 var textures: Dictionary = {}
 var frames: Dictionary = {}
@@ -9,7 +10,10 @@ func texture(alias: String) -> Texture2D:
 	if not textures.has(alias): textures[alias] = load(config.textures[alias])
 	return textures[alias]
 func actor_frames(actor: String) -> SpriteFrames:
-	if not frames.has(actor): frames[actor] = load(config.actors[actor])
+	if not frames.has(actor):
+		var path: String=config.actors.get(actor,"")
+		if path.is_empty() and actor in Balance.SUPPORT_ENEMIES:path=Balance.support().frames[actor+"/default/battle"]
+		frames[actor]=load(path)
 	return frames[actor]
 func life_frames(actor: String) -> SpriteFrames:
 	var key="life_"+actor
@@ -34,6 +38,11 @@ func portrait(actor: String) -> Texture2D:
 	if actor in ["mushroom","bell"]: return texture("s3_"+actor+"_portrait")
 	if actor in ["sprout_slime","herb_snail","burrow_mole"]:return texture("s4_"+actor+"_portrait")
 	return actor_frames(actor).get_frame_texture("idle",0)
+
+func card_portrait(actor: String) -> Texture2D:
+	if not actor.contains("/"):return portrait(actor)
+	if not frames.has(actor):frames[actor]=load(Balance.support().frames[actor+"/battle"])
+	return frames[actor].get_frame_texture("idle",0)
 
 func effect_frames(id: String) -> SpriteFrames:
 	if not frames.has(id): frames[id]=load(config.effects[id])

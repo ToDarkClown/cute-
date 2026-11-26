@@ -40,7 +40,9 @@ func find_text(node: Node, value: String) -> Control:
 
 func has_metric(caption: String, value: String) -> bool:
 	var label := find_text(app.content_body, caption)
-	return label != null and find_text(label.get_parent(), value) != null
+	if label == null:return false
+	var metric := find_text(label.get_parent(), value) as Label
+	return metric != null and metric.text == value
 
 func capture(suffix: String) -> void:
 	if DisplayServer.get_name()=="headless":return
@@ -81,18 +83,19 @@ func run() -> void:
 			var d: Dictionary=m.guardian_stats(g)
 			check(has_metric("生命", "%d / %d" % [g.hp,d.hp]),"shows current and maximum life")
 			check(find_text(app.content_body,"护盾 2")!=null,"shows current shield")
-			check(has_metric("范围", "%d 像素" % d.radius),"shows actual range")
+			check(has_metric("范围", "%d" % d.radius),"shows actual range as a number only")
+			check(find_text(app.content_body,"调整守位")==null,"inspection has no move button")
 			check(find_text(app.content_body,"行动间隔")!=null,"shows action interval")
 			var action: String = "治疗量" if g.actor=="healer" else "支援效果" if g.actor=="bell" else "伤害"
 			var amount: String = "加快行动" if g.actor=="bell" else "%d / 次" % d.get("heal" if g.actor=="healer" else "damage",0)
 			check(has_metric(action, amount),"shows damage, healing or support")
-			check((find_text(app.content_body,"指定结界点")!=null)==(g.actor=="claude"),"seal action belongs to Claude")
+			check(find_text(app.content_body,"指定结界点")==null,"inspection has no manual seal action")
 			check(app.content_body.size.x<=app.content_scroll.size.x+1,"content fits width")
 			check(app.active_box.size.y<=660 and app.modal_actions.get_global_rect().end.y<=app.active_box.get_global_rect().end.y,"dialog and footer fit viewport")
 			if g.actor in ["bigmouth","claude"]:await capture(g.actor+("_large" if large else ""))
 			var remove: Button=find_text(app.modal_actions,"移除守卫")
 			check(remove!=null and not remove.disabled,"preparation enables remove")
-			var back: Button=find_text(app.modal_actions,"返回游戏")
+			var back: Button=find_text(app.modal_actions,"关闭")
 			check(back!=null and remove.get_global_rect().position.y==back.get_global_rect().position.y
 				and remove.get_global_rect().end.x<=back.get_global_rect().position.x,"remove and return share one row")
 			await click(back.get_global_rect().get_center())
@@ -105,15 +108,9 @@ func run() -> void:
 			check(b.guardians.is_empty() and b.food==food+paid and not app.modal_open,"remove refunds once and closes")
 			check(view.selected_guard_id==-1,"remove clears selection and range")
 
-	check(m.place("claude",0),"recruit Claude for seal check")
+	check(m.place("claude",0),"recruit Claude for click checks")
 	var g: Dictionary=b.guardians.back()
 	var point: Vector2=view.MAP_ORIGIN+m.pad_position(0)
-	await click(point,MOUSE_BUTTON_RIGHT)
-	var seal: Button=find_text(app.content_body,"指定结界点")
-	await click(seal.get_global_rect().get_center())
-	check(not app.modal_open and view.selected=="seal" and view.selected_guard_id==g.id,"seal targeting is preserved")
-	await click(view.MAP_ORIGIN+m.road_nearest(m.pad_position(0)))
-	check(not g.seal_point.is_empty() and view.selected.is_empty(),"seal point can still be committed")
 	# Carrying keeps right-click cancellation; the next click opens inspection.
 	view.select_recruit("bigmouth")
 	await click(point,MOUSE_BUTTON_RIGHT)
@@ -136,8 +133,7 @@ func run() -> void:
 	await click(point,MOUSE_BUTTON_RIGHT)
 	check(app.modal_open and has_metric("行动间隔", "%.2f 秒" % (m.effective_interval(g)*m.STEP)),"combat inspection uses buffed interval")
 	var remove: Button=find_text(app.modal_actions,"移除守卫")
-	seal=find_text(app.content_body,"指定结界点")
-	check(remove.disabled and seal.disabled,"combat disables removal and seal editing")
+	check(remove.disabled and find_text(app.content_body,"指定结界点")==null,"combat disables removal and has no seal targeting action")
 	await click(remove.get_global_rect().get_center())
 	check(app.modal_open and b==before,"disabled removal preserves food and guardian")
 	await capture("combat_large")
@@ -159,13 +155,14 @@ func run() -> void:
 	point=view.MAP_ORIGIN+m.pad_position(elevated)
 	await click(point,MOUSE_BUTTON_RIGHT)
 	check(m.guardian_stats(g).radius==m.stats("claude").radius+32,"high ground grants actual range bonus")
-	check(has_metric("范围", "%d 像素" % m.guardian_stats(g).radius),"card includes high ground range")
+	check(has_metric("范围", "%d" % m.guardian_stats(g).radius),"card includes high ground range")
 	var fold: FoldableContainer = app.content_body.find_children("*", "FoldableContainer", false, false)[0]
-	var seal_range := find_text(fold,"结界点范围 %d 像素" % m.stats("claude").radius)
+	var seal_range := find_text(fold,"结界施放范围 %d，不获得高台额外范围。" % m.stats("claude").radius)
 	var collapsed_height: float = app.active_box.size.y
 	check(fold.folded and seal_range != null and not seal_range.is_visible_in_tree(),"skill details start folded")
 	await click(fold.get_global_rect().get_center())
 	check(not fold.folded and seal_range.is_visible_in_tree() and app.active_box.size.y > collapsed_height,"expanding details reveals the separate seal range and fits the panel")
+	check(find_text(fold,"自动施放结界")!=null,"skill details explain automatic casting")
 	await capture("expanded_large")
 	app.close_modal()
 	check(m.place("bell",0 if elevated!=0 else 1),"recruit bell for form checks")

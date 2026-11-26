@@ -19,7 +19,7 @@ func shot(name: String) -> void:
 func run() -> void:
 	app=load("res://scenes/garden_guard/app.tscn").instantiate();app.store.folder="user://editor_player";root.add_child(app);await frames()
 	app.close_modal();app.model.state=app.model.fresh();app.model.start_mission(false,"G001");app.main_view.rebuild();app.paused=true
-	app.open_editor("G001");await frames();var editor=app.editor_layer
+	await app.open_editor("G001");await frames();var editor=app.editor_layer
 	check(editor!=null and editor.visible and not app.main_view.visible,"editor opens without mutating battle")
 	check(editor.draft.id=="G001" and editor.selector.item_count==100,"100 editable entries")
 	await shot("initial")
@@ -52,18 +52,18 @@ func run() -> void:
 		malformed.first_clear_unlocks=[invalid]
 		var invalid_file=FileAccess.open("user://invalid_rewards.json",FileAccess.WRITE)
 		invalid_file.store_string(JSON.stringify(malformed));invalid_file.close()
-		check(not editor.import_file("user://invalid_rewards.json") and "未知首通奖励" in editor.status.text,"invalid imported reward gives visible failure: "+str(invalid))
+		check(not editor.import_file("user://invalid_rewards.json") and "未知首通奖励" in app.toast.text,"invalid imported reward gives visible failure: "+str(invalid))
 		check(editor.draft==saved and app.model.campaign.levels.G001==saved,"failed reward import preserves draft and saved map")
 	var unnamed: Dictionary=saved.duplicate(true)
 	unnamed.recipe.erase("name")
 	var unnamed_file=FileAccess.open("user://unnamed_road.json",FileAccess.WRITE)
 	unnamed_file.store_string(JSON.stringify(unnamed));unnamed_file.close()
-	check(not editor.import_file("user://unnamed_road.json") and "道路名称" in editor.status.text,"unnamed road fails before it can break chapter or sortie menus")
+	check(not editor.import_file("user://unnamed_road.json") and "道路名称" in app.toast.text,"unnamed road fails before it can break chapter or sortie menus")
 	check(editor.draft==saved,"missing name import preserves draft")
 	var folder="user://all_maps";DirAccess.make_dir_recursive_absolute(folder);check(editor.export_all(folder),"export all 100 files")
 	var files=DirAccess.get_files_at(folder);check(files.size()==100,"100 independent JSON files exported")
 	editor.draft.recipe.variants[0].paths[0]=[[0,1],[14,7]];editor.changed()
-	check(not editor.save_map() and "横向或纵向" in editor.status.text,"diagonal road fails visibly and does not save")
+	check(not editor.save_map() and "横向或纵向" in app.toast.text,"diagonal road fails visibly and does not save")
 	check(app.model.campaign.levels.G001==saved,"invalid edit cannot overwrite good map")
 	editor.draft=saved.duplicate(true);editor.changed();editor.rebuild();await frames()
 	var player=app.model.state.duplicate(true);app.start_editor_test(editor.draft);await frames()
@@ -72,7 +72,7 @@ func run() -> void:
 	app.model.farm(0);app.model.place("bigmouth",0);app.start_or_resume();await frames()
 	check(app.model.state.battle.phase=="battle" and not app.modal_open,"one click starts edited map")
 	await shot("validation")
-	app.open_editor("G001");await frames();check(app.model.state==player and app.editor_test_backup.is_empty(),"return restores exact player state")
+	await app.open_editor("G001");await frames();check(app.model.state==player and app.editor_test_backup.is_empty(),"return restores exact player state")
 	check(editor.visible,"returns to the same draft")
 	editor.load_level("G100");editor.rebuild();await frames()
 	check(editor.draft.recipe.variants[0].paths.size()==4,"late map editor supports four routes")

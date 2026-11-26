@@ -241,6 +241,7 @@ func run() -> void:
 	await frames()
 	await guards()
 	app.switch_mode("pet")
+	app.model.state.settings.large_text = true
 	for kind in Rules.KINDS:
 		app.model.camp_goals.stop_activity()
 		app.model.camp_goals.start_activity(kind)
@@ -258,12 +259,43 @@ func run() -> void:
 		check(app.companion_window.content_scale_size == Vector2i(480,400), kind + " opens standard arcade window")
 		check_header_edges(kind)
 		var view: Node = app.desktop_view.get_child(0)
+		var exit: Control = view.get_node("ArcadeToolbar/Exit")
+		if kind != "play_bubble":
+			var footer := view.get_node("ArcadeFooter") as Label
+			var idle_style := footer.get_theme_stylebox("normal")
+			check(footer.get_rect().end.y <= view.size.y and footer.mouse_filter == Control.MOUSE_FILTER_IGNORE
+				and footer.position.y > exit.get_global_rect().end.y, "大字号操作提示完整显示于退出按钮下方 " + kind)
+			Rules.feedback(active, "测试局内反馈")
+			view.refresh_hud(active)
+			check(footer.text == active.feedback and footer.get_theme_stylebox("normal") != idle_style,
+				"局内反馈在同一底栏切换为强调配色 " + kind)
+			active.feedback_for = 0.0
+			view.refresh_hud(active)
+			check(footer.text == view.TIPS[kind], "局内反馈到期恢复操作说明 " + kind)
 		if kind == "play_bubble":
+			var guide := view.get_node("BubbleGuide") as Label
+			var guide_bounds := guide.get_rect()
+			check(guide_bounds.end.y <= 55 and guide.text.contains("双倍分"), "泡泡龙规则位于棋盘上方，大字号完整可见")
+			check(view.get_node_or_null("ArcadeFooter") == null and view.find_children("*", "Label", true, false).all(
+				func(label: Label): return not label.visible or label.get_global_rect().end.y < exit.get_global_rect().position.y),
+				"底部操作区只有按钮")
+			var window_size: Vector2i = app.companion_window.size
 			active.grid = [{"id":101,"row":0,"col":2,"color":0},{"id":102,"row":1,"col":2,"color":1},{"id":103,"row":1,"col":3,"color":1},{"id":104,"row":2,"col":3,"color":2}]
 			active.next_id = 105
 			Rules.attach_bubble(active,Rules.bubble_position({"row":1,"col":1}),1)
 			await frames()
 			check(view.effects.any(func(effect): return effect.kind=="pop") and view.effects.any(func(effect): return effect.kind=="fall"), "visual layer receives both animations")
+			var tip := view.get_node("BubbleFeedback") as Label
+			check(tip.visible and tip.text == "消除3 · 掉落1 · 连击1" and tip.z_index > view.z_index
+				and Rect2(12, 55, 456, 284).encloses(tip.get_rect()), "消除与掉落提示浮在棋盘内")
+			check(guide.get_rect() == guide_bounds and app.companion_window.size == window_size,
+				"泡泡龙反馈不改变顶部说明或窗口尺寸")
+			var motion := InputEventMouseMotion.new()
+			motion.position = tip.get_rect().get_center()
+			app.companion_window.push_input(motion, true)
+			check(tip.mouse_filter == Control.MOUSE_FILTER_IGNORE and active.aim == [motion.position.x, motion.position.y],
+				"鼠标穿过浮层继续瞄准")
+			var tip_origin := tip.position
 			await shot("bubble_pop")
 			var drop: Dictionary = view.effects.filter(func(effect): return effect.kind=="fall")[0]
 			while drop.age < .35:
@@ -271,6 +303,16 @@ func run() -> void:
 				await process_frame
 			await shot("bubble_fall")
 			check(active.score == 50, "animation cannot modify score")
+			active.feedback_for = .1
+			view.refresh_hud(active)
+			check(tip.position.y < tip_origin.y and tip.modulate.a < 1.0, "泡泡龙浮层到期前上浮淡出")
+			app.model.state.settings.reduced_motion = true
+			view.refresh_hud(active)
+			check(tip.position == tip_origin and tip.modulate.a == 1.0, "减少动态效果时静止显示提示")
+			app.model.state.settings.reduced_motion = false
+			active.feedback_for = 0.0
+			view.refresh_hud(active)
+			check(not tip.visible and guide.get_rect() == guide_bounds, "到期收起浮层，顶部规则位置固定")
 			Rules.end(active, true)
 			active.end_for = 0.0
 			app.model.camp_goals.activity_tick(.01)
@@ -278,6 +320,14 @@ func run() -> void:
 			check(app.companion_window.content_scale_size == Vector2i(480,400), "modern result stays in same size window")
 			check(app.model.state.camp.activity_result.score == 50, "result shows committed score")
 			check_header_edges("arcade result")
+			app.notify("成就达成 · 陪玩有方")
+			var notice: Rect2 = app.toast_back.get_rect()
+			var result_toolbar: Control = app.desktop_view.find_child("ArcadeToolbar", true, false)
+			check(not notice.intersects(Rect2(24, 338, 130, 38)) and notice.end.y < result_toolbar.position.y,
+				"泡泡龙结算成就显示在按钮上方")
+			check(app.desktop_view.find_children("*", "Label", true, false).all(
+				func(label: Label): return not label.visible or label.get_global_rect().end.y < result_toolbar.position.y),
+				"泡泡龙结算底部也只有按钮")
 			await shot("result")
 			await click(app.companion_window, Vector2(76,358))
 			check(not app.model.state.camp.activity.is_empty() and app.model.state.camp.activity.score == 0, "replay starts fresh game from result")
@@ -300,6 +350,19 @@ func run() -> void:
 		check(toolbar.get_children().map(func(b): return str(b.name)) == ["Exit"], kind + " keeps only exit")
 		await click(app.companion_window,Vector2(450,359))
 		check(app.model.state.camp.activity.is_empty(), kind + " exits through visible control")
+	app.model.camp_goals.animate("idle")
+	check(app.model.camp_goals.start_activity_legacy("play_bubble"), "恢复旧版泡泡龙")
+	app.resize_companion()
+	await frames()
+	var legacy: Dictionary = app.model.state.camp.activity
+	Arcade.feedback(legacy, "+50 · 消除3  掉落1")
+	await frames()
+	var legacy_tip := app.desktop_view.find_child("BubbleFeedback", true, false) as Label
+	var legacy_guide := app.desktop_view.find_child("BubbleGuide", true, false) as Label
+	check(legacy_tip != null and legacy_tip.visible and legacy_tip.text == legacy.feedback
+		and legacy_guide != null and legacy_guide.get_rect().end.y <= 55
+		and app.desktop_view.find_child("ArcadeFooter", true, false) == null, "旧版泡泡龙的说明位于顶部，局内反馈在棋盘浮层")
+	app.model.camp_goals.stop_activity()
 	for kind in [Arcade.Slots.REELS, Arcade.Slots.FRUIT]:
 		check(app.model.camp_goals.start_activity(kind), kind + " opens cabinet")
 		app.resize_companion()

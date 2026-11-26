@@ -15,8 +15,10 @@ func mouse_at(point: Vector2, pressed: bool) -> void:
 	event.position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
 	app.companion_window.push_input(event,true)
 func click_board(point: Vector2) -> void:
+	click_main(app.main_view.board.get_global_transform_with_canvas() * point)
+func click_main(point: Vector2) -> void:
 	var event := InputEventMouseButton.new()
-	event.position=app.main_view.board.get_global_transform_with_canvas() * point
+	event.position=point
 	event.button_index=MOUSE_BUTTON_LEFT
 	event.pressed=true
 	root.push_input(event,true)
@@ -46,35 +48,89 @@ func run() -> void:
 	app.main_view.rebuild()
 	app.main_view.refresh()
 	await frames()
-	check(app.main_view.entry_lanes.size()==4 and app.main_view.entry_fade==1.0,"all four active entrances highlight during preparation")
+	check(app.main_view.entry_lanes.size()==4,"all four active entrances highlight during preparation")
+	var cue_start: float=app.main_view.entry_light_time
+	app.main_view.update_entry_light(app.main_view.ENTRY_CUE_PERIOD+.3)
+	check(is_equal_approx(app.main_view.entry_light_time,fposmod(cue_start+.3,app.main_view.ENTRY_CUE_PERIOD)),"entry chevrons advance and loop during preparation")
+	app.model.state.settings.reduced_motion=true
+	var cue_still: float=app.main_view.entry_light_time
+	var facility_still: float=app.main_view.facility_light_time
+	app.main_view.update_entry_light(.3)
+	await frames()
+	check(app.main_view.entry_light_time==cue_still and app.main_view.entry_lanes.size()==4,"reduced motion keeps the entrances visible and stops their cycle")
+	check(app.main_view.facility_light_time==facility_still,"reduced motion freezes the facility breathing and motes")
+	app.model.state.settings.reduced_motion=false
 	await capture("campaign098_preparation",root)
 	var socket: Vector2=app.model.facility_position(1)
+	var motion := InputEventMouseMotion.new()
+	motion.position=app.main_view.board.get_global_transform_with_canvas()*socket
+	root.push_input(motion,true)
+	check(app.main_view.hovered_facility==1 and app.main_view.board.mouse_default_cursor_shape==Control.CURSOR_POINTING_HAND,"road socket shows hover highlight and hand cursor")
+	await create_timer(app.main_view.FACILITY_HOVER_SECONDS+.05).timeout
+	check(is_equal_approx(app.main_view.facility_hover_strength,1.0),"facility highlight reaches full brightness while hovered")
+	await capture("campaign098_facility_hover",root)
 	click_board(socket)
 	await frames()
 	var facility_labels: Array=app.modal.find_children("*","Label",true,false) if app.modal_open else []
 	check(app.modal_open and facility_labels.any(func(label):return label.text=="路线设施"),"clicking a road socket opens facilities")
 	var route_labels: Array=facility_labels.filter(func(label):return label.text.begins_with("路线 "))
 	check(route_labels.size()==1 and route_labels[0].text.begins_with("路线 2 ·"),"facility panel shows only the clicked route")
-	app.close_modal()
 	var campaign_battle: Dictionary=app.model.state.battle
+	var choices: Array=app.modal.find_children("*","Button",true,false).filter(func(button):return button.text=="布设")
+	check(choices.size()==2,"route facility choices are available")
+	if choices.size()==2:
+		var deploy: Button=choices[0]
+		var point := deploy.get_global_rect().get_center()
+		var food: int=campaign_battle.food
+		campaign_battle.food=0
+		click_main(point)
+		check(app.modal_open and campaign_battle.facilities.is_empty() and app.toast.text=="粮不足，设施未改变","unaffordable facility keeps the same panel open and explains the failure")
+		campaign_battle.food=food
+		click_main(point)
+		var facilities: Array=campaign_battle.facilities
+		check(not app.modal_open and facilities.size()==1 and facilities[0].slot_id==1 and campaign_battle.food==food-facilities[0].paid,"deploying installs one facility, charges once and closes the panel")
+		check(app.toast.text.begins_with("已布设"),"successful deployment replaces the previous error notice")
+		await capture("campaign098_facility_placed",root)
+		if not facilities.is_empty():app.model.equip_facility(1,"")
+	if app.modal_open:app.close_modal()
 	# New balance missions read their installed level snapshot; legacy campaign
 	# snapshots are retained for migration, but no longer drive these missions.
 	var tested_level: Dictionary=campaign_battle.balance_level if app.model.is_balance_v2() else campaign_battle.campaign_snapshot.level
 	tested_level.waves[1].spawns=[
-		{"enemy":"slime","lane":0,"at_tick":0},{"enemy":"slime","lane":2,"at_tick":70}
+		{"enemy":"slime","lane":0,"at_tick":0},{"enemy":"slime","lane":2,"at_tick":35},
+		{"enemy":"slime","lane":0,"at_tick":70},{"enemy":"slime","lane":2,"at_tick":94}
 	]
 	campaign_battle.wave=1
 	app.main_view.refresh()
 	await frames()
 	check(app.main_view.entry_lanes==PackedInt32Array([0,2]),"only entrances used by the next wave highlight, including delayed arrivals")
+	check(not app.main_view.route_directions[0].is_empty() and not app.main_view.route_directions[2].is_empty(),"the fixture includes arrows beyond both active entrances")
 	await capture("campaign098_selective_entrances",root)
 	check(app.model.place("bigmouth",0) and app.model.start_wave(),"start from highlighted preparation")
 	app.paused=true
-	app.main_view.update_entry_light(.2)
-	check(app.main_view.entry_fade>0.0 and app.main_view.entry_fade<1.0,"entry highlight dims after wave start")
-	app.main_view.update_entry_light(.45)
-	check(is_zero_approx(app.main_view.entry_fade),"entry highlight fades completely")
+	app.main_view.update_entry_light(0.0)
+	check(app.main_view.entry_lanes.is_empty(),"battle entrances stay hidden before an enemy actually spawns")
+	app.model.tick()
+	app.main_view.update_entry_light(0.0)
+	check(app.main_view.entry_lanes==PackedInt32Array([0]),"only the entrance releasing the first enemy shows a cue")
+	for tick in range(1,35):app.model.tick()
+	var battle_cue_start: float=app.main_view.entry_light_time
+	app.paused=false
+	app.main_view.update_entry_light(.3)
+	app.paused=true
+	check(app.main_view.entry_lanes==PackedInt32Array([0]) and is_equal_approx(app.main_view.entry_light_time,fposmod(battle_cue_start+.3,app.main_view.ENTRY_CUE_PERIOD)),"lane zero keeps animating through the gap between enemies")
 	await capture("campaign098_battle",root)
+	app.model.tick()
+	app.main_view.update_entry_light(0.0)
+	check(app.main_view.entry_lanes==PackedInt32Array([0,2]),"the delayed route joins while the first route remains active")
+	for tick in range(36,71):app.model.tick()
+	app.main_view.update_entry_light(0.0)
+	check(app.main_view.entry_lanes==PackedInt32Array([2]),"the first route hides immediately after its last spawn while the other route stays active")
+	await capture("campaign098_delayed_entrance",root)
+	for tick in range(71,95):app.model.tick()
+	app.main_view.update_entry_light(0.0)
+	check(app.main_view.entry_lanes.is_empty() and not campaign_battle.enemies.is_empty(),"the remaining route hides on its last spawn while enemies are still on the map")
+	await capture("campaign098_spawn_complete",root)
 	app.paused=false
 	app.model.start_mission(false,"L09");app.main_view.rebuild();app.model.farm(0);app.model.place("deepseek",0);app.model.place("claude",1)
 	app.main_view.refresh();await frames();await capture("main_dual",root)

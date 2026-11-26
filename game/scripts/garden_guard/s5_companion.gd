@@ -1,14 +1,31 @@
 extends "res://scripts/garden_guard/s4_frozen/camp_goals.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
-const PLAY_PILOT_ACTORS = ["bigmouth", "healer", "bell"]
+const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const AFFECTION_GREETING = 2
 const AFFECTION_MAX = 5
 const TOYS = {
 	"bell_ball": {"name": "小铃球", "price": 30, "description": "拖开再松手，铃球滚回来，伙伴会追着它看。"},
 	"pinwheel": {"name": "纸风车", "price": 45, "description": "拖得越快转得越快，松手后风车慢慢停下。"},
 }
-const ENCOUNTER_PARTNERS = {"bigmouth": "healer", "healer": "bigmouth", "bell": "healer"}
+const REACTIONS = {
+	"bigmouth": {"close": "celebrate", "reply": "大嘴高兴地蹦了一下", "neighbor": "healer",
+		"photo": {"title": "挨在一起", "clip": "pet_end", "frame": 2, "text": "大嘴把脸凑过来，和团子兔挤在镜头前。", "x": 149}},
+	"healer": {"close": "pet_end", "reply": "医师朝你轻轻点头", "neighbor": "bigmouth",
+		"photo": {"title": "叶帽和小兔", "clip": "celebrate", "frame": 2, "text": "叶帽医师举起叶帽，团子兔在旁边抬头看。", "x": 169}},
+	"longneck": {"close": "pet_end", "reply": "长颈探头来看分数", "neighbor": "fog", "trim": "rapid_icon",
+		"photo": {"title": "把头凑低一点", "clip": "pet_start", "frame": 1, "text": "长颈把头放低，等团子兔也凑进镜头。", "x": 145}},
+	"fog": {"close": "play", "reply": "雾团轻轻晃了两下", "neighbor": "longneck", "trim": "slow_icon",
+		"photo": {"title": "雾里挨着坐", "clip": "play", "frame": 2, "text": "雾团贴在团子兔旁边，一起朝镜头看。", "x": 148}},
+	"mushroom": {"close": "celebrate", "reply": "蘑菇抖了抖伞帽", "neighbor": "bell", "trim": "flower_decoration",
+		"photo": {"title": "伞帽下的合照", "clip": "celebrate", "frame": 2, "text": "蘑菇投手摆好伞帽，团子兔在旁边等快门。", "x": 154}},
+	"bell": {"close": "play", "reply": "团子摇铃回应", "neighbor": "healer",
+		"photo": {"title": "铃声里的合照", "clip": "play", "frame": 2, "text": "铃铛响了一声，团子兔正好转过头来。", "x": 175}},
+	"deepseek": {"close": "play", "reply": "篮球鸡得意地拍了两下球", "neighbor": "claude", "trim": "s5_hanging_deepseek",
+		"photo": {"title": "小院里的投篮", "clip": "play", "frame": 3, "text": "篮球鸡拍了拍球，团子兔在旁边等着接。", "x": 158}},
+	"claude": {"close": "play", "reply": "萝卜猫碰了碰纸巾，尾巴悄悄往回勾", "neighbor": "deepseek", "trim": "s5_hanging_claude",
+		"photo": {"title": "萝卜还是纸巾", "clip": "play", "frame": 3, "text": "萝卜猫的爪子伸向纸巾盒，尾巴已经把萝卜勾回了身边。", "x": 157}},
+}
 var animation_revision := 0
 var reaction_food := ""
 var affection_pose := ""
@@ -44,13 +61,18 @@ func action(kind: String) -> void:
 	if kind=="visitor" or (not w.is_empty() and w.actor==m.state.camp.selected_companion_id):super.action(kind)
 func status() -> String:
 	var w=wish()
-	if w.is_empty():return "选择伙伴心愿 · 种菜、互动、收藏"
-	if ready():return w.title+" · 领取收藏"
-	var parts=[]
-	for material in w.materials:
-		if need(material)>0:parts.append({"leaf":"叶菜","root":"萝卜","bean":"毛豆"}[material]+str(need(material)))
-	if not progress(w.id).action:parts.append({"pet":"摸摸","feed":"免费点心","water":"浇水","visitor":"招呼访客","meal":"喂料理","play_pea":"接种子","play_ball":"弹球消砖"}.get(w.action,w.action))
-	return w.title+" · "+" / ".join(parts)
+	if w.is_empty():return "从下方选一个伙伴心愿。"
+	if ready():return w.title+" · 已完成，可领取奖励"
+	var parts: Array[String] = []
+	for id in Garden.CROP_MATERIALS:
+		var material: String = Garden.material(id)
+		if need(material) > 0:
+			parts.append("%s %d 份" % [m.crop_name(id), need(material)])
+	var lines: Array[String] = [w.title]
+	if not parts.is_empty():lines.append("还需交付："+"、".join(parts))
+	if not progress(w.id).action:
+		lines.append("还需互动："+{"pet":"摸摸伙伴","feed":"喂免费点心","water":"给作物浇水","visitor":"招呼访客","meal":"喂料理","play_pea":"玩接种子","play_ball":"玩弹球消砖"}.get(w.action,w.action))
+	return "\n".join(lines)
 func animate(clip: String, follow: String = "") -> void:
 	var c=m.state.camp
 	if clip != "celebrate" or c.life_clip != "eat":
@@ -62,7 +84,7 @@ func knows_favorite(actor: String) -> bool:
 	return ("%s|%s" % [actor, m.s5.favorite_meals[actor]]) in m.state.camp.tastes
 
 func affection(actor: String) -> int:
-	if actor not in PLAY_PILOT_ACTORS:
+	if actor not in m.s5.companions:
 		return 0
 	var camp: Dictionary = m.state.camp
 	var total: int = camp.companion_affection.experiences.get(actor, []).size()
@@ -72,7 +94,7 @@ func affection(actor: String) -> int:
 	return mini(AFFECTION_MAX, total)
 
 func record_experience(actor: String, experience: String) -> void:
-	if actor not in PLAY_PILOT_ACTORS:
+	if actor not in m.s5.companions:
 		return
 	var before := affection(actor)
 	var records: Dictionary = m.state.camp.companion_affection.experiences
@@ -95,21 +117,20 @@ func affection_milestone(actor: String, before: int) -> void:
 func show_affection(kind: String) -> bool:
 	var c: Dictionary = m.state.camp
 	var actor: String = c.selected_companion_id
-	if actor not in PLAY_PILOT_ACTORS or not c.activity.is_empty() or c.life_clip == "held":
+	if not REACTIONS.has(actor) or not c.activity.is_empty() or c.life_clip == "held":
 		return false
 	if affection(actor) < (AFFECTION_GREETING if kind == "greet" else AFFECTION_MAX):
 		return false
 	if pending_affection == kind and pending_affection_actor == actor:
 		pending_affection = ""
 	c.sleep = false
-	var clips := {"bigmouth": "celebrate", "healer": "pet_end", "bell": "play"}
-	animate("wake" if kind == "greet" else clips[actor], "idle")
+	animate("wake" if kind == "greet" else REACTIONS[actor].close, "idle")
 	affection_pose = kind
 	return true
 
 func take_photo(actor: String) -> bool:
 	var c: Dictionary = m.state.camp
-	if actor not in PLAY_PILOT_ACTORS or actor != c.selected_companion_id or not c.activity.is_empty() or affection(actor) < AFFECTION_MAX:
+	if actor != c.selected_companion_id or not c.activity.is_empty() or affection(actor) < AFFECTION_MAX:
 		return false
 	if actor not in c.companion_affection.photos:
 		c.companion_affection.photos.append(actor)
@@ -130,7 +151,7 @@ func buy_toy(id: String) -> String:
 
 func play_together(with_leaf: bool = false) -> bool:
 	var c: Dictionary = m.state.camp
-	if c.selected_companion_id not in PLAY_PILOT_ACTORS or not c.activity.is_empty() or c.life_clip == "held":
+	if not c.activity.is_empty() or c.life_clip == "held":
 		return false
 	c.sleep = false
 	if with_leaf:
@@ -146,7 +167,7 @@ func care(kind: String) -> bool:
 		if not c.activity.is_empty() or c.life_clip=="held":return false
 		c.sleep=not c.sleep;animate("sleep_start" if c.sleep else "wake","sleep_loop" if c.sleep else "idle");return true
 	if not kind in ["pet","feed"] or not c.activity.is_empty() or c.life_clip=="held":return false
-	if kind == "pet" and c.selected_companion_id in PLAY_PILOT_ACTORS and c.life_clip in ["pet_start", "pet_loop", "pet_end"]:
+	if kind == "pet" and c.life_clip in ["pet_start", "pet_loop", "pet_end"]:
 		return false
 	c.sleep=false
 	c.care_in=20.0;action(kind)
@@ -164,17 +185,33 @@ func meal_total() -> int:
 	var n=0
 	for v in m.state.camp.meals.values():n+=v
 	return n
-func farm(crop_id: String = "daikon", gift: bool = false, coins_only: bool = false) -> String:
-	var was_planted: bool=m.state.camp.crop
-	if coins_only and not was_planted:return "没有可收获的作物"
-	var message=super.farm(crop_id,gift or coins_only)
-	if was_planted and not m.state.camp.crop and not gift:
-		m.add_coins(m.Progress.HARVEST_COINS)
-		m.state.profile.garden_harvests+=1
-		m.update_achievements()
-		if coins_only:return "收获金币 +%d" % m.Progress.HARVEST_COINS
-		message=message.trim_prefix(" · ")+(" · " if not message.is_empty() else "")+"金币 +%d" % m.Progress.HARVEST_COINS
-	return message
+func farm(crop_id: String = "daikon", gift: bool = false) -> String:
+	var camp: Dictionary = m.state.camp
+	if not camp.crop or gift:
+		return super.farm(crop_id, gift)
+	var name: String = m.crop_name(camp.crop_id)
+	if camp.remaining > 0:
+		return name + "正在慢慢长大"
+	if camp.cycle in camp.harvested:
+		return "已经收下这一株"
+
+	camp.crop = false
+	camp.harvested.append(camp.cycle)
+	if camp.harvested.size() > 128:
+		camp.harvested = camp.harvested.slice(-128)
+	var material := Garden.material(camp.crop_id)
+	var stock: int = camp.materials.get(material, 0)
+	var message := "已收获" + name
+	if stock < Garden.CAPACITY:
+		camp.materials[material] = stock + 1
+		message = name + " +1"
+	if m.state.profile.supply < 3:
+		m.state.profile.supply += 1
+		message += " · 补给 +1"
+	m.add_coins(m.Progress.HARVEST_COINS)
+	m.state.profile.garden_harvests += 1
+	m.update_achievements()
+	return message + " · 金币 +%d" % m.Progress.HARVEST_COINS
 
 func begin_cooking(id: String) -> bool:
 	if m.lookup(m.s5.recipes,id).is_empty():return false
@@ -207,7 +244,7 @@ func feed_meal(id: String) -> bool:
 	var before := affection(c.selected_companion_id)
 	c.meals[id]-=1;var key=c.selected_companion_id+"|"+id;var first=not key in c.tastes
 	if first:c.tastes.append(key)
-	if first and c.selected_companion_id in PLAY_PILOT_ACTORS:
+	if first:
 		affection_milestone(c.selected_companion_id, before)
 	var favorite=m.s5.favorite_meals[c.selected_companion_id]==id
 	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle")
@@ -322,10 +359,60 @@ func activity_tick(dt: float) -> void:
 			a.ball=[p.x,p.y];a.velocity=[v.x,v.y]
 			if a.lives<=0 or a.bricks.all(func(brick):return brick.hp==0):finish_activity();return
 	if a.elapsed>=30-.000001:a.elapsed=30;finish_activity()
+func auto_seed() -> String:
+	var camp: Dictionary = m.state.camp
+	var unlocked: Array = m.state.profile.crops
+	if camp.auto_mode == "fixed":
+		return camp.auto_seed if camp.auto_seed in unlocked else ""
+	var current_wish := wish()
+	if current_wish.is_empty():
+		return ""
+	for id in Garden.CROP_MATERIALS:
+		if id in unlocked and need(Garden.material(id)) > 0:
+			return id
+	if current_wish.action == "water" and not progress(current_wish.id).action:
+		return camp.crop_id
+	return ""
+
+func advance_garden(dt: float) -> void:
+	var camp: Dictionary = m.state.camp
+	camp.online += dt
+	camp.care_in = maxf(0.0, camp.care_in - dt)
+	if camp.crop:
+		camp.remaining = maxf(0.0, camp.remaining - dt)
+	if not camp.visitor.is_empty():
+		camp.raid_elapsed = minf(8.0, camp.raid_elapsed + dt)
+	else:
+		camp.raid_in = maxf(0.0, camp.raid_in - dt)
+		if camp.raid_in <= 0.0:
+			camp.visitor = m.rules.visitors[camp.visitor_counter % m.rules.visitors.size()].id
+			camp.visitor_counter += 1
+			camp.raid_id += 1
+			camp.raid_elapsed = 0.0
+	camp.auto_status = auto_plant() if camp.auto_care else "自动种植已关闭"
+
+func auto_plant() -> String:
+	var camp: Dictionary = m.state.camp
+	if camp.auto_mode == "wish":
+		deliver()
+	if camp.crop:
+		if camp.remaining > 0:
+			if not camp.watered and water():
+				return "已自动浇水"
+			return m.crop_name(camp.crop_id) + "正在生长"
+		return farm(camp.crop_id)
+	var seed := auto_seed()
+	if seed.is_empty():
+		if camp.auto_mode == "fixed":return "等待种子解锁"
+		if wish().is_empty():return "等待选择伙伴心愿"
+		if ready():return "心愿已完成，等待领取奖励"
+		return "等待所需种子或伙伴互动"
+	return farm(seed)
+
 func tick(dt: float, visible: bool = true) -> void:
 	if dt>2 or dt<0:return
 	if m.state.mode in ["desktop","garden","pet"]:
-		var mode=m.state.mode;m.state.mode="desktop";super.tick(dt,true);m.state.mode=mode
+		advance_garden(dt)
 		var c=m.state.camp;c.life_elapsed+=dt
 		if not c.life_follow.is_empty():
 			var matches=m.s5.life_clips.filter(func(clip):return clip.name==c.life_clip)

@@ -1,6 +1,11 @@
 extends Node
+
+const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+
 var garden: AudioStreamPlayer
 var battle: AudioStreamPlayer
+var main_story_music: AudioStreamPlayer
+var main_story_active := false
 var effects: Array = []
 var current = ""
 var volume = .65
@@ -18,11 +23,29 @@ func _ready() -> void:
 		else: battle = player
 	for i in range(6):
 		var player = AudioStreamPlayer.new(); add_child(player); effects.append(player)
+func load_main_story_music() -> void:
+	if not ResourceLoader.exists(MAIN_STORY_MUSIC):
+		return
+	var stream := load(MAIN_STORY_MUSIC) as AudioStreamMP3
+	if stream == null:
+		return
+	stream.loop = true
+	main_story_music = AudioStreamPlayer.new()
+	main_story_music.stream = stream
+	main_story_music.volume_db = -80
+	add_child(main_story_music)
+	if DisplayServer.get_name() != "headless":
+		main_story_music.play()
+
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
 	var quiet = desktop and desktop_mute
-	garden.volume_db = move_toward(garden.volume_db,target if current != "battle" and not quiet else -80,dt*90)
-	battle.volume_db = move_toward(battle.volume_db,target if current == "battle" and not quiet else -80,dt*90)
+	var fade_speed := 150.0 if current == "result" else 90.0
+	var use_main_story := main_story_active and main_story_music != null
+	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
+	battle.volume_db = move_toward(battle.volume_db,target if not use_main_story and current == "battle" and not quiet else -80,dt*fade_speed)
+	if main_story_music != null:
+		main_story_music.volume_db = move_toward(main_story_music.volume_db, target if use_main_story and current != "result" and not quiet else -80, dt * fade_speed)
 func sound(name: String, active: bool = true) -> void:
 	if DisplayServer.get_name() == "headless": return
 	if volume <= 0 or (desktop and desktop_mute and not active): return
@@ -44,13 +67,26 @@ func play_effect(player: AudioStreamPlayer, stream: AudioStream, pitch: float, g
 	player.pitch_scale=pitch
 	player.play()
 
+func battle_outcome(won: bool) -> void:
+	if DisplayServer.get_name() == "headless" or volume <= 0:
+		return
+	var cue: AudioStream = preload("res://assets/audio/s4/wish_complete.wav") if won else preload("res://assets/audio/raid.wav")
+	if not won:
+		for effect in effects:
+			if effect.playing and effect.stream == cue:
+				effect.stop()
+	var player := free_effect()
+	if player == null:
+		player = effects[0]
+	play_effect(player, cue, 1.0 if won else 0.72, 0.86)
+
 func cabinet_sound(stream: AudioStream, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name()=="headless" or volume<=0:return
 	var player := free_effect()
 	if player!=null:play_effect(player,stream,pitch,.82)
 
 func stop_all() -> void:
-	for player in [garden,battle]+effects:
+	for player in [garden,battle,main_story_music]+effects:
 		if is_instance_valid(player): player.stop(); player.stream = null
 
 func _exit_tree() -> void:

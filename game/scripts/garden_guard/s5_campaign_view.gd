@@ -17,11 +17,11 @@ func show_levels() -> void:
 func show_chapter(index: int) -> void:
 	chapter=clampi(index,0,9);var body=app.s4_menu.page("百夜守田 · 100关",false,false,1120);var m=app.model
 	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN;body.add_child(selector)
-	for i in range(10):selector.add_item("第%d章 · %s · %03d–%03d" % [i+1,m.campaign.levels["G%03d" % (i*10+1)].chapter_name,i*10+1,i*10+10])
+	for i in range(10):selector.add_item("第%d章 · %s · %03d–%03d" % [i+1,m.campaign.level("G%03d" % (i*10+1)).chapter_name,i*10+1,i*10+10])
 	selector.select(chapter);selector.item_selected.connect(show_chapter)
 	var grid=app.s4_menu.card_grid(body,5)
 	for number in range(chapter*10+1,chapter*10+11):
-		var id="G%03d" % number;var l=m.campaign.levels[id];var available=m.available_level(id);var won=id in m.state.profile.cleared
+		var id="G%03d" % number;var l=m.campaign.level(id);var available=m.available_level(id);var won=id in m.state.profile.cleared
 		var card=Button.new();card.custom_minimum_size=Vector2(204,204);card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.disabled=not available;grid.add_child(card)
 		card.tooltip_text="%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s\n%s" % [l.name,l.recipe.variants[0].paths.size(),l.waves.size(),l.initial_food,l.team_cap,l.get("note",l.recipe.name),"已通关，可重玩" if won else "点选进入布阵" if available else "先通关 "+str(l.unlock_after)]
 		var title=app.label(card,l.name,Vector2(9,8),14);title.size=Vector2(185,25);title.clip_text=true
@@ -33,14 +33,14 @@ func show_chapter(index: int) -> void:
 	app.s4_menu.menu_button(app.modal_actions,"上一章",func():show_chapter(chapter-1)).disabled=chapter==0
 	app.s4_menu.menu_button(app.modal_actions,"下一章",func():show_chapter(chapter+1)).disabled=chapter==9
 	app.s4_menu.menu_button(app.modal_actions,"地图编辑器",func():app.open_editor("G%03d" % (chapter*10+1)))
-	app.s4_menu.menu_button(app.modal_actions,"经典关卡 L01–L09",legacy_levels)
+	app.s4_menu.menu_button(app.modal_actions,"重玩本关",app.retry_current_mission)
 	app.s4_menu.menu_button(app.modal_actions,"高级出征",func():app.s4_menu.mission(m.state.battle.level))
 	app.s4_menu.menu_button(app.modal_actions,"返回战场",app.close_modal)
 func enter(id: String) -> void:
 	var b=app.model.state.battle
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
-		if current.get("recipe",{})!=app.model.campaign.levels[id].recipe:
+		if current.get("recipe",{})!=app.model.campaign.level(id).recipe:
 			app.confirm("当前守护使用旧地图。结束这场守护，用新版地图重新布阵？",func():app.new_mission(false,id))
 		else:app.close_modal()
 		return

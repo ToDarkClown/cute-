@@ -287,9 +287,11 @@ func check_view() -> void:
 	await snapshot("s5_slots_reels_spinning", app.companion_window)
 	await press(KEY_ENTER)
 	check(app.model.state.profile.coins == after_spin, "enter during animation cannot debit again")
+	check(reel_view.get_node_or_null("SlotResultLight") == null, "reel jackpot light waits for the last stop")
 	reel_view.elapsed = reel_view.duration
 	await frames()
 	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 32, "three lines pay sixteen times the wager once")
+	check_rainbow(reel_view, false, "three winning reel lines")
 	var lines := Slots.winning_lines(reel.grid)
 	var winner_indices := []
 	for line in lines:
@@ -318,6 +320,11 @@ func check_view() -> void:
 	check(reel_view.strips_tiles.all(func(column): return column.all(func(tile): return tile.get_child(0).scale == Vector2.ONE)),
 		"reduced motion settles every symbol immediately")
 	check(reel_view.reel_lines == lines and app.model.state.profile.coins == after_spin, "static result keeps the winning paths and credited payout")
+	reel.rng = seed_for_lines(2)
+	await press(KEY_ENTER)
+	check(Slots.winning_lines(reel.grid).size() == 2 and reel_view.get_node_or_null("SlotResultLight") == null,
+		"two lines keep the regular result and clear the previous jackpot light")
+	after_spin = app.model.state.profile.coins
 	app.model.state.settings.reduced_motion = false
 	await click(Vector2(641, 31))
 	check(app.model.state.camp.activity.is_empty(), "return closes reel cabinet")
@@ -327,6 +334,11 @@ func check_view() -> void:
 	if fruit.is_empty():
 		return
 	var fruit_view: Control = app.desktop_view.get_child(0)
+	for index in [3, 5, 7]:
+		var expected: AtlasTexture=app.art.portrait(Slots.FRUIT_ACTORS[index])
+		check(fruit_view.portraits[index].atlas==expected.atlas,"current monster image in fixed betting slot "+str(index))
+	var replay: AtlasTexture=app.art.portrait(Slots.REPLAY_ACTOR)
+	check(fruit_view.replay_portrait.atlas==replay.atlas,"current monster image in draw slots")
 	check(fruit_view.find_children("*", "Button", true, false).all(
 		func(button): return not (button.text.begins_with("暂停") or button.text.begins_with("继续"))),
 		"fruit cabinet omits pause and resume controls")
@@ -390,6 +402,7 @@ func check_view() -> void:
 	app.model.state.settings.reduced_motion = true
 	await frames()
 	check(fruit_view.motion.is_empty() and app.model.state.profile.coins == after_spin - 8 + awarded, "reduced motion does not pay again")
+	check(fruit_view.get_node_or_null("SlotResultLight") == null, "ordinary fruit win keeps its regular result")
 	if DisplayServer.get_name() != "headless":
 		for cue in ["fruit_start", "tick", "lamp_stop", "award_fly", "gift", "coin_count", "fruit_win"]:
 			check(fruit_view.sounds.streams.has(cue), "fruit plays its cabinet cue " + cue)
@@ -425,6 +438,17 @@ func check_view() -> void:
 	check(app.model.state.camp.activity.is_empty() and app.model.state.profile.coins == after_spin - 16 + awarded * 2, "exit icon refunds only the newly funded bet")
 	await check_jackpots()
 
+func check_rainbow(view: Control, reduced_motion: bool, result: String) -> void:
+	var light := view.get_node_or_null("SlotResultLight") as ColorRect
+	check(light != null, "shared jackpot light appears for " + result)
+	if light == null:
+		return
+	var material := light.material as ShaderMaterial
+	check(material.shader == View.ResultLight.RESULT_SHADER and material.get_shader_parameter("tier") == View.ResultLight.RAINBOW,
+		"uses the card pack's full rainbow effect for " + result)
+	check(light.size == view.size and light.mouse_filter == Control.MOUSE_FILTER_IGNORE and material.get_shader_parameter("reduced_motion") == reduced_motion,
+		"covers the cabinet without blocking controls and respects motion settings for " + result)
+
 func check_jackpots() -> void:
 	app.model.state.settings.reduced_motion = false
 	await open_from_menu(Slots.FRUIT)
@@ -439,9 +463,11 @@ func check_jackpots() -> void:
 		var old_coins: int = app.model.state.profile.coins
 		await press(KEY_ENTER)
 		check(view.motion == "spin" and fruit.stop == index and fruit.paid == tier, "special outcome is committed before showing %d×" % tier)
+		check(view.get_node_or_null("SlotResultLight") == null, "Claude light waits for the result %d×" % tier)
 		view.elapsed = view.duration
 		view._process(.01)
 		check(view.special_tier == tier and view.celebrate < view.celebration_time, "special lamp triggers whole-cabinet celebration %d×" % tier)
+		check_rainbow(view, false, "Claude %d×" % tier)
 		check(app.model.state.profile.coins == old_coins - 8 + tier, "celebration does not settle special prize again")
 		if DisplayServer.get_name() != "headless":
 			var cue := View.fruit_result_cue(fruit, tier)
@@ -461,10 +487,12 @@ func check_jackpots() -> void:
 	check(view.special_tier == 100 and fruit.paid == 0 and View.fruit_result_cue(fruit, 100) == "fruit_special",
 		"unbacked special lamp still flashes with a landing cue")
 	check(app.model.state.profile.coins == before_unbacked - 7, "unbacked special never pays fantasy coins")
+	check_rainbow(view, false, "Claude landing without a matching bet")
 	fruit.rng = seed_for_lamp(4)
 	app.model.state.settings.reduced_motion = true
 	await press(KEY_ENTER)
 	check(view.special_tier == 25 and view.celebrate == view.celebration_time, "reduced motion keeps the result and skips flashing")
+	check_rainbow(view, true, "reduced-motion Claude landing")
 	await check_features(view, fruit)
 
 func check_features(view: Control, fruit: Dictionary) -> void:
@@ -487,6 +515,7 @@ func check_features(view: Control, fruit: Dictionary) -> void:
 		view._process(.01)
 		check(view.flight_index() == 0 and view.revealed_gifts() == 0 and fruit.stop in Slots.DRAW_CELLS,
 			"special starts with a flight from the draw lamp " + feature)
+		check(view.get_node_or_null("SlotResultLight") == null, "feature light waits for the prize reveal " + feature)
 		if feature == "large_triple":
 			await snapshot("s5_slots_fruit_triple_flight", app.companion_window)
 		for i in range(fruit.gifts.size()):
@@ -499,6 +528,7 @@ func check_features(view: Control, fruit: Dictionary) -> void:
 		view._process(.01)
 		check(view.celebrate < view.celebration_time and app.model.state.profile.coins == before - 8 + fruit.paid,
 			"feature celebration plays without a duplicate debit or payout " + feature)
+		check_rainbow(view, false, feature)
 		if DisplayServer.get_name() != "headless":
 			check(view.fruit_fanfare.stream == view.sounds.clip("fruit_" + feature), "feature has a dedicated cue " + feature)
 			if feature == "super":

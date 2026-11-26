@@ -10,7 +10,7 @@ var text_extent := Vector2.ZERO
 var accent := Color.WHITE
 var stack_tween: Tween
 
-func setup(base_font: Font, currency: String, amount: int, compact: bool, large_text: bool, reduced_motion: bool) -> void:
+func setup(base_font: Font, currency: String, amount: int, compact: bool, large_text: bool, reduced_motion: bool, amount_first: bool = false) -> void:
 	name="ResourceFloat"
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var font := FontVariation.new()
@@ -32,7 +32,7 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	settings.shadow_offset=Vector2(1,4)
 	var value := Label.new()
 	value.name="Value"
-	value.text="%s%+d" % [currency,amount]
+	value.text="%+d%s" % [amount,currency] if amount_first else "%s%+d" % [currency,amount]
 	value.label_settings=settings
 	value.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

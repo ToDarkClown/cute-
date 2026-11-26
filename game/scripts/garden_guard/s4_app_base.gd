@@ -1,9 +1,9 @@
 extends Node
-const Model = preload("res://scripts/garden_guard/model.gd")
+const Model = preload("res://scripts/garden_guard/s5_model.gd")
 const Store = preload("res://scripts/garden_guard/save_store.gd")
 const Art = preload("res://scripts/garden_guard/art_library.gd")
-const Main = preload("res://scripts/garden_guard/main_view.gd")
-const Desktop = preload("res://scripts/garden_guard/desktop_view.gd")
+const MAIN_VIEW_PATH = "res://scripts/garden_guard/main_view.gd"
+const DESKTOP_VIEW_PATH = "res://scripts/garden_guard/desktop_view.gd"
 const Audio = preload("res://scripts/garden_guard/audio_service.gd")
 const Menus = preload("res://scripts/garden_guard/s4_menus.gd")
 const Clock = preload("res://scripts/garden_guard/battle_clock.gd")
@@ -79,8 +79,8 @@ func _ready() -> void:
 		ui_theme.set_stylebox(type,"Button",style)
 	root = Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.theme = ui_theme; add_child(root)
 	audio = Audio.new(); add_child(audio)
-	main_view = Main.new(); root.add_child(main_view); main_view.setup(self)
-	desktop_view = Desktop.new(); root.add_child(desktop_view); desktop_view.setup(self)
+	main_view = load(MAIN_VIEW_PATH).new(); root.add_child(main_view); main_view.setup(self)
+	desktop_view = load(DESKTOP_VIEW_PATH).new(); root.add_child(desktop_view); desktop_view.setup(self)
 	modal = Control.new(); modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); modal.visible = false; root.add_child(modal)
 	toast = label(root,"",Vector2(300,600),17); toast.add_theme_color_override("font_color",Color("fff5dc")); toast.add_theme_color_override("font_shadow_color",Color("795247")); toast.add_theme_constant_override("shadow_offset_x",2); toast.add_theme_constant_override("shadow_offset_y",2); toast.z_index = 50
 	get_window().focus_exited.connect(on_focus_exited)
@@ -508,8 +508,8 @@ func refresh_text_size() -> void:
 	ui_theme.default_font_size = 20 if model.state.settings.large_text else 18
 	ui_theme.set_font_size("font_size","TooltipLabel",ui_theme.default_font_size)
 	main_view.queue_free(); desktop_view.queue_free()
-	main_view = Main.new(); root.add_child(main_view); root.move_child(main_view,0); main_view.setup(self)
-	desktop_view = Desktop.new(); root.add_child(desktop_view); root.move_child(desktop_view,1); desktop_view.setup(self)
+	main_view = load(MAIN_VIEW_PATH).new(); root.add_child(main_view); root.move_child(main_view,0); main_view.setup(self)
+	desktop_view = load(DESKTOP_VIEW_PATH).new(); root.add_child(desktop_view); root.move_child(desktop_view,1); desktop_view.setup(self)
 
 func show_storage_problem() -> void:
 	var box = open_modal("存档需要处理",store.error)

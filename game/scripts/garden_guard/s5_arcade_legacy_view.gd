@@ -1,21 +1,39 @@
 extends Control
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
+const BubbleFeedback=preload("res://scripts/garden_guard/s5_bubble_feedback.gd")
 const COLORS=[Color("e68676"),Color("81b59b"),Color("8badd3"),Color("c5a2ce")]
 var app: Node
 var owner_view: Control
 var heading: Label
 var status: Label
+var footer: Label
+var bubble_feedback: BubbleFeedback
+var controls_tip: String
 var last_score=0
 func setup(controller: Node,parent_view: Control) -> void:
 	app=controller;owner_view=parent_view;size=Vector2(480,400);mouse_filter=Control.MOUSE_FILTER_STOP
 	var kind=app.model.state.camp.activity.kind;heading=app.label(self,Arcade.NAMES[kind],Vector2(16,9),21);status=app.label(self,"",Vector2(16,38),14)
+	var row := Vector2(352, 34) if kind=="play_bubble" else Vector2(342, 29)
 	if kind=="play_pinball":
-		app.button(self,"A / 左挡板",Rect2(12,346,108,30),func():fire(Vector2(140,310)))
-		app.button(self,"D / 右挡板",Rect2(130,346,108,30),func():fire(Vector2(340,310)))
+		app.button(self,"A / 左挡板",Rect2(12,342,108,29),func():fire(Vector2(140,310)))
+		app.button(self,"D / 右挡板",Rect2(130,342,108,29),func():fire(Vector2(340,310)))
 	else:
-		app.button(self,"换色 X",Rect2(12,346,100,30),func():var a=app.model.state.camp.activity;Arcade.input(a,Vector2(a.aim[0],a.aim[1]),false,true))
-	owner_view.add_arcade_toolbar(self, 468, 345)
-	app.label(self,"A / D或点击挡板击球 · 3次机会 · 碰撞弹台得分" if kind=="play_pinball" else "移动鼠标瞄准，左键发射 · ← → 调方向，Enter发射 · X换色",Vector2(13,380),12)
+		app.button(self,"换色 X",Rect2(12,row.x,100,row.y),func():var a=app.model.state.camp.activity;Arcade.input(a,Vector2(a.aim[0],a.aim[1]),false,true))
+	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
+	if kind == "play_bubble":
+		var guide: Label = app.label(self, "鼠标 / ← → 瞄准\n左键 / Enter 发射", Vector2(284, 7), 12)
+		guide.name = "BubbleGuide"
+		guide.add_theme_color_override("font_color", Color("6d5647"))
+		bubble_feedback = BubbleFeedback.new()
+		bubble_feedback.add_theme_font_size_override("font_size", 17 if app.model.state.settings.large_text else 15)
+		add_child(bubble_feedback)
+	else:
+		controls_tip = "A / D 或点击挡板击球 · 碰撞弹台得分" if kind=="play_pinball" else "鼠标 / ← → 瞄准 · 左键 / Enter 发射 · X 换色"
+		footer = app.label(self, "", Vector2(12, 375), 12)
+		footer.name = "ArcadeFooter"
+		footer.size = Vector2(456, 21)
+		NoticeStyle.arcade_footer(footer, kind, controls_tip, false)
 func fire(p: Vector2) -> void:
 	var a=app.model.state.camp.activity
 	if not a.is_empty():Arcade.input(a,p,true)
@@ -38,6 +56,11 @@ func _process(_dt: float) -> void:
 	if a.score>last_score:app.audio.sound("s5_pet_play")
 	last_score=a.score
 	status.text="%d分　剩余%d秒" % [a.score,maxi(0,ceili(a.duration-a.elapsed))]+("　♥ %d" % a.lives if a.kind=="play_pinball" else "　射出%d球" % a.shots)
+	if bubble_feedback != null:
+		bubble_feedback.show_feedback(a.feedback, a.feedback_for, app.model.state.settings.reduced_motion)
+	else:
+		var has_feedback: bool = a.feedback_for > 0 and not a.feedback.is_empty()
+		NoticeStyle.arcade_footer(footer, a.kind, a.feedback if has_feedback else controls_tip, has_feedback)
 	if app.small_mode() and a.kind=="play_pinball":
 		var left=Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT);var right=Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)
 		if left or right:fire(Vector2(240 if left and right else 140 if left else 340,310))
@@ -74,4 +97,3 @@ func _draw() -> void:
 			draw_circle(p,1.5,Color("9b8d76"))
 		ball(origin,a.color);ball(Vector2(288,330),a.next,11)
 		if not a.shot.is_empty():ball(Vector2(a.shot.x,a.shot.y),a.shot.color,15)
-	if a.feedback_for>0:draw_string(app.ui_theme.default_font,Vector2(150,272 if a.kind!="play_pinball" else 245),a.feedback,HORIZONTAL_ALIGNMENT_LEFT,310,15,Color("4e7058"))

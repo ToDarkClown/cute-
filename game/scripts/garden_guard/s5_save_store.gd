@@ -6,6 +6,7 @@ const Store4=preload("res://scripts/garden_guard/s4_frozen/s4_save_store.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 var validation_model: RefCounted
 var validation_defaults: Dictionary
 var inherited_wishes: Array=[]
@@ -21,7 +22,22 @@ func unique(items: Variant, allowed: Array) -> bool:
 	return true
 func project4(s: Dictionary) -> Dictionary:
 	var p=s.duplicate(true);p.schema_version=4;p.content_version="GG1.2.0-s4";p.mode="desktop" if s.mode!="main" else "main"
+	p.profile.erase("card_dex")
+	p.profile.erase("card_dex_new")
+	p.profile.erase("card_dex_completed_seen")
 	p.profile.unlocked=p.profile.unlocked.filter(func(id):return not id in ["deepseek","claude"])
+	p.profile.crops = p.profile.crops.filter(func(id): return not Garden.NEW_CROPS.has(id))
+	if Garden.NEW_CROPS.has(p.camp.crop_id):
+		p.camp.crop_id = "daikon"
+		p.camp.remaining = 0
+	if Garden.NEW_CROPS.has(p.camp.auto_seed):
+		p.camp.auto_seed = "daikon"
+	for id in Garden.NEW_CROPS:
+		p.camp.materials.erase(id)
+	# The frozen S4 validator only sees this copy. S5 validates the actual stock separately.
+	for material in Garden.CROP_MATERIALS.values():
+		if p.camp.materials.has(material):
+			p.camp.materials[material] = mini(p.camp.materials[material], 3)
 	if inherited_wishes.is_empty():inherited_wishes=Store4.S4Model.new().rules.wishes
 	var wishes=inherited_wishes;var wish_ids=ids(wishes);var aliases=wishes.map(func(w):return w.reward_alias)
 	p.camp.claimed=p.camp.claimed.filter(func(id):return id in wish_ids);p.camp.collections=p.camp.collections.filter(func(id):return id in aliases)
@@ -36,6 +52,9 @@ func project4(s: Dictionary) -> Dictionary:
 	p.camp.decor=p.camp.decor_slots.A
 	for i in range(p.profile.presets.size()):
 		if p.profile.presets[i].has("route_recipe_id"):p.profile.presets[i]={}
+		elif p.profile.presets[i].get("crops") is Array:
+			var crops: Array = p.profile.presets[i].crops
+			p.profile.presets[i].crops = crops.map(func(id): return "daikon" if Garden.NEW_CROPS.has(id) else id)
 	p.profile.reports=p.profile.reports.filter(func(r):return not r.has("route"))
 	p.profile.cleared=p.profile.cleared.filter(func(id):return not id.begins_with("G"))
 	p.profile.modifier_marks=p.profile.modifier_marks.filter(func(id):return not id.begins_with("G"))
@@ -49,13 +68,19 @@ func valid(value: Variant) -> bool:
 func valid_serial(value: Variant) -> bool:
 	if not value is Dictionary:return reject("存档不是对象")
 	var s=Model5.normalize(value)
-	if s.get("schema_version",0)<5:
+	var version = s.get("schema_version")
+	if not version is int:return reject("存档版本无效")
+	if version<5:
 		var old=Store4.new();var ok=old.valid(s);error=old.error;return ok
-	if s.get("schema_version")!=5 or s.get("content_version")!="GG1.3.0-s5":return reject("存档版本不支持")
+	if version!=5 or s.get("content_version")!="GG1.3.0-s5":return reject("存档版本不支持")
 	for key in ["profile","camp","battle","settings"]:
 		if not s.get(key) is Dictionary:return reject("缺少"+key)
 	if not s.get("mode") in ["main","desktop","garden","pet","typing"]:return reject("未知窗口模式")
-	if validation_model==null:validation_model=Model5.new();validation_defaults=validation_model.fresh()
+	if validation_model==null:
+		validation_model=Model5.new()
+		validation_defaults=validation_model.fresh()
+		# Older S5 saves validate before migration adds this optional preference.
+		validation_defaults.settings.erase("typing_key_feedback")
 	var model=validation_model;model.state=s;var defaults=validation_defaults
 	var p=s.profile;var c=s.camp
 	for key in ["settled","point_events"]:
@@ -65,6 +90,7 @@ func valid_serial(value: Variant) -> bool:
 	if not p.has("coins") and progress_rules.PROFILE_KEYS.any(func(key):return p.has(key)):
 		return reject("金币进度缺失")
 	progress_rules.install(s)
+	if not progress_rules.Cards.valid(p,number):return reject("卡牌图鉴数据无效")
 	var cosmetic_problem = model.cosmetic_shop.validate(p)
 	if not cosmetic_problem.is_empty():return reject(cosmetic_problem)
 	Cosmetics.install(p)
@@ -85,6 +111,19 @@ func valid_serial(value: Variant) -> bool:
 	if not unique(p.achievements,achievement_ids) or not unique(p.achievement_tips,p.achievements):return reject("成就记录无效")
 	for key in ["materials","wishes","friendship","decor_slots","meals","cooking","activity"]:
 		if not c[key] is Dictionary:return reject("生活对象类型错误："+key)
+	for key in ["decor", "modifier_marks"]:
+		if not p[key] is Array or p[key].any(func(id): return not id is String):
+			return reject("进度列表类型错误："+key)
+	for slot in ["A","B","C"]:
+		if not c.decor_slots.get(slot) is String:return reject("装饰槽数据无效")
+	var crop_ids := ids(model.data.crops)
+	if not unique(p.crops, crop_ids) or not c.crop_id in p.crops or not c.auto_seed in crop_ids:
+		return reject("作物或种子选择无效")
+	if not number(c.remaining, 0, model.crop(c.crop_id).desktop_seconds):
+		return reject("作物生长时间无效")
+	for id in c.materials:
+		if not id in Garden.CROP_MATERIALS.values() + Garden.NEW_CROPS.keys() or not number(c.materials[id], 0, Garden.CAPACITY, true):
+			return reject("蔬菜库存无效")
 	for key in ["claimed","collections","tastes","activity_done","activity_records","cooked","harvested","visitor_seen","visitor_gifted"]:
 		if not c[key] is Array:return reject("生活列表类型错误："+key)
 	for key in ["presets","reports","s5_events","route_history"]:
@@ -93,6 +132,9 @@ func valid_serial(value: Variant) -> bool:
 	if not unique(p.cleared,ids(model.data.levels)):return reject("未知或重复的通关关卡")
 	for item in p.presets+p.reports:
 		if not item is Dictionary:return reject("草案或战报类型错误")
+	for preset in p.presets:
+		if preset.has("crops") and (not preset.crops is Array or preset.crops.any(func(id): return not id in crop_ids)):
+			return reject("草案种子无效")
 	if not unique(p.unlocked,ids(model.data.guardians)) or not unique(p.tools,ids(model.s5.tools)):return reject("未知伙伴或工具")
 	if not c.selected_companion_id in p.unlocked or c.guardian!=c.selected_companion_id:return reject("生活伙伴不同步")
 	if not c.meals is Dictionary or c.meals.size()!=4 or not c.tastes is Array:return reject("料理记录无效")
@@ -103,14 +145,14 @@ func valid_serial(value: Variant) -> bool:
 		for actor in model.s5.companions:taste_ids.append(actor+"|"+r.id)
 	if total>6 or not unique(c.tastes,taste_ids):return reject("料理容量或口味无效")
 	var affection = c.companion_affection
-	var pilots: Array = Model5.Companion.PLAY_PILOT_ACTORS
+	var companions: Array = model.s5.companions
 	if not affection is Dictionary or not affection.get("experiences") is Dictionary:
 		return reject("伙伴好感度记录无效")
-	if not unique(affection.get("photos"), pilots) or not unique(affection.get("toys"), Model5.Companion.TOYS.keys()):
+	if not unique(affection.get("photos"), companions) or not unique(affection.get("toys"), Model5.Companion.TOYS.keys()):
 		return reject("合照或玩具记录无效")
 	var experiences: Array = ["pet", "snack", "leaf", "play_pea", "play_ball"] + Arcade.KINDS
 	for actor in affection.experiences:
-		if actor not in pilots or actor not in p.unlocked or not unique(affection.experiences[actor], experiences):
+		if actor not in companions or actor not in p.unlocked or not unique(affection.experiences[actor], experiences):
 			return reject("伙伴互动经历无效")
 	for actor in affection.photos:
 		if actor not in p.unlocked or model.camp_goals.affection(actor) < Model5.Companion.AFFECTION_MAX:
@@ -178,9 +220,10 @@ func valid_serial(value: Variant) -> bool:
 	if not c.life_clip in model.s5.life_clips.map(func(clip):return clip.name) or not number(c.life_elapsed,0,1e12):return reject("生活动作无效")
 	for key in ["auto_aim_pause","easy_play","pet_large"]:
 		if not s.settings[key] is bool:return reject("设置类型错误")
-	for key in ["garden_scale","pet_scale"]:
+	for key in ["garden_scale","pet_scale","typing_scale"]:
 		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,2 if key=="garden_scale" else 3):return reject("窗口缩放越界")
-	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("打字角色设置无效")
+	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("旧打字角色设置无效")
+	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
 	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
 	var old=Store4.new()
@@ -190,6 +233,8 @@ func valid_serial(value: Variant) -> bool:
 	if b.has("tree") and not unique(b.tree,p.tree):return reject("出征天赋快照无效")
 	if b.has("coins_earned") and b.coins_earned!=progress_rules.CLEAR_COINS:return reject("出征金币无效")
 	if not b.get("level") is String:return reject("关卡编号类型错误")
+	for key in ["food","hp","shield","wave","tick","spawn_cursor","next_id","kills","leaks","commands_left","focus_until","harvest_count"]:
+		if not number(b.get(key),0,1e12,true):return reject("战斗计数无效"+key)
 	if b.get("level","").begins_with("G"):
 		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
 		var problem=model.Campaign.validate(b.campaign_snapshot.get("level"))
@@ -213,13 +258,17 @@ func valid_serial(value: Variant) -> bool:
 	if recipe.is_empty() or not recipe.id in model.level().route_pool:return reject("路网未获本关许可")
 	var expected=Routes.resolve(recipe,b.route.get("variant",""),model.level().goal=="dual")
 	if b.route!=expected or not Routes.validate(b.route).is_empty():return reject("路线几何被改写")
-	for key in ["food","hp","shield","wave","tick","spawn_cursor","next_id","kills","leaks","commands_left","focus_until","harvest_count"]:
-		if not number(b.get(key),0,1e12,true):return reject("战斗计数无效"+key)
-	if b.hp>10 or b.shield>1 or b.food>1000 or b.commands_left>b.tool_capacity or not b.tool_capacity in [2,3] or b.wave>model.level().waves.size():return reject("战斗数值越界")
-	if not unique(b.tools,p.tools) or b.tools.size()!=2 or not unique(b.upgrades,ids(model.data.upgrades)):return reject("战斗工具或改良无效")
-	if not b.form in ["","field_rations"]+ids(model.rules.forms):return reject("未知改造")
+	if b.hp>10 or b.shield>1 or b.food>1000 or not b.get("tool_capacity") in [2,3] or b.commands_left>b.tool_capacity or b.wave>model.level().waves.size():return reject("战斗数值越界")
+	if not unique(b.get("tools"),p.tools) or b.tools.size()!=2 or not unique(b.get("upgrades"),ids(model.data.upgrades)):return reject("战斗工具或改良无效")
+	if not b.get("form") in ["","field_rations"]+ids(model.rules.forms):return reject("未知改造")
 	for key in ["guardians","enemies","plots","plot_crops","facilities","pending","followups","zones","seals","reward_queue","candidates"]:
 		if not b.get(key) is Array:return reject("缺少战斗数组"+key)
+	if b.plots.size() not in [2,3] or b.plot_crops.size() != b.plots.size():
+		return reject("战斗田格数量无效")
+	for i in b.plots.size():
+		var id = b.plot_crops[i]
+		if not id in p.crops or not number(b.plots[i], -1, model.crop(id).main_waves, true):
+			return reject("战斗田格或种子无效")
 	var facility_slots=[]
 	for f in b.facilities:
 		if not f is Dictionary or not number(f.get("slot_id"),0,b.route.paths.size()-1,true) or f.slot_id in facility_slots or model.lookup(model.data.facilities,f.get("facility_id","")).is_empty() or not number(f.get("paid"),0,20,true) or not f.get("state") in ["armed","used"]:return reject("设施位置或状态无效")
@@ -243,17 +292,17 @@ func valid_serial(value: Variant) -> bool:
 		entity_ids.append(e.id)
 	for e in b.guardians+b.enemies:
 		if e.target!=-1 and not e.target in entity_ids:return reject("悬空目标")
-	if not b.goal is Dictionary or b.goal.get("kind")!=model.level().goal:return reject("关卡目标不符")
+	if not b.get("goal") is Dictionary or b.goal.get("kind")!=model.level().goal:return reject("关卡目标不符")
 	if b.goal.kind=="dual":
-		if not b.goal.hp is Array or b.goal.hp.size()!=2:return reject("双筐缺失")
+		if not b.goal.get("hp") is Array or b.goal.hp.size()!=2:return reject("双筐缺失")
 		for hp in b.goal.hp:
 			if not number(hp,0,6,true):return reject("粮筐生命越界")
-	if not b.goal.cart is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(1)):return reject("运菜车无效")
-	if b.phase=="reward" and (b.reward_queue.is_empty() or b.candidates!=b.reward_queue[0].candidates):return reject("领奖队列不同步")
+	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(1)):return reject("运菜车无效")
 	for reward in b.reward_queue:
 		if not reward is Dictionary or not reward.get("source") is String or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
 		for id in reward.candidates:
 			if not id in ["field_rations"]+ids(model.rules.forms)+ids(model.data.upgrades):return reject("未知候选ID")
+	if b.phase=="reward" and (b.reward_queue.is_empty() or b.candidates!=b.reward_queue[0].candidates):return reject("领奖队列不同步")
 	return true
 func load_state() -> Variant:
 	io_mutex.lock()
@@ -282,7 +331,7 @@ func save_serial(s: Dictionary) -> bool:
 	if blocked or not valid(s):return false
 	if DirAccess.make_dir_recursive_absolute(folder)!=OK:return reject("无法创建存档目录")
 	var dest=folder+"/save.json";var old=read_file(dest)
-	if old is Dictionary and old.get("schema_version",0)<=4 and valid(old):
+	if old is Dictionary and number(old.get("schema_version"),1,4,true) and valid(old):
 		for stage in [3,4]:
 			var backup=folder+"/save.s%d-original.json" % stage
 			if old.schema_version<=stage and not FileAccess.file_exists(backup):

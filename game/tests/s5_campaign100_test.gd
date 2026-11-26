@@ -9,6 +9,9 @@ func check(ok: bool,message: String) -> void:
 func _initialize() -> void:call_deferred("run")
 func run() -> void:
 	var m=Model.new();var store=Store.new();var seen=[]
+	var last_cap:=0
+	check(m.campaign.cached_levels.is_empty() and m.campaign.ids().size()==100,"startup loads only the campaign index")
+	check(m.level("G055").id=="G055" and m.campaign.cached_levels.size()==1,"looking up one map loads only that map")
 	check(m.campaign.levels.size()==100,"100 authored levels")
 	for id in m.campaign.levels:
 		var l=m.campaign.levels[id];var issue=m.Campaign.validate(l)
@@ -17,6 +20,9 @@ func run() -> void:
 		if l.unlock_after!=null and not l.unlock_after in m.state.profile.cleared:m.state.profile.cleared.append(l.unlock_after);m.unlock_clear(l.unlock_after)
 		check(m.start_mission(false,id),"start "+id)
 		var b=m.state.battle
+		check(m.team_cap()==l.team_cap and m.team_cap()>=last_cap and m.team_cap()<=b.route.pads.size(),id+" progressive cap matches deployment and map")
+		last_cap=m.team_cap()
+		check(b.balance_level.waves==l.waves,id+" preview and runtime use the same queue")
 		var sockets: Array[Vector2]=[]
 		for lane in range(b.route.paths.size()):
 			var cell: Array=l.recipe.facility_cells[lane]
@@ -31,6 +37,17 @@ func run() -> void:
 			var expected=m.wave_queue().any(func(s):return s.lane==lane and s.at_tick==0)
 			check(b.enemies.any(func(e):return e.lane==lane)==expected,"authored entrance time "+id+str(lane))
 		check(store.valid(m.state),"valid active "+id+" "+store.error)
+	check(m.start_mission(false,"G100"),"start endgame deployment")
+	for pad in range(12):check(m.place("bigmouth",pad),"G100 deploys guard %d" % (pad+1))
+	check(store.valid(m.state),"full 12-guard endgame formation saves "+store.error)
+	var shipped_g100: Dictionary=Model.normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign100/g100.json")))
+	var saved_route: Dictionary=m.state.battle.route.duplicate(true)
+	m.state.battle.campaign_snapshot.level=shipped_g100
+	m.state.battle.balance_level=shipped_g100.duplicate(true)
+	m.state.battle.balance_snapshot=m.Balance.config().duplicate(true)
+	m.state.battle.team_cap=8
+	check(m.start_mission(false,"G100","",false,true),"retry old G100 snapshot")
+	check(m.team_cap()==12 and m.state.battle.food==36 and m.state.battle.route==saved_route,"retry applies new cap and food to old G100 layout")
 	check(m.start_mission(false,"G001"),"start compatibility fixture")
 	# This block exercises old snapshots that predate explicit facility cells.
 	for key in ["balance_snapshot","balance_level","schedule_revision"]:m.state.battle.erase(key)

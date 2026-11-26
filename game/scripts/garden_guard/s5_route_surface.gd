@@ -155,9 +155,4 @@ func draw_surface_marks(index: int) -> void:
 	for i in range(3):
 		var point := center+Vector2(posmod(pattern*7+i*13,27)-13,posmod(pattern*3+i*11,25)-12)
 		draw_line(point,point+Vector2(2+i,0.6),Color(palette[5],.55),1.2,true)
-	if mask in [1,2,4,8]:
-		var outward: Vector2={1:Vector2.DOWN,2:Vector2.LEFT,4:Vector2.UP,8:Vector2.RIGHT}[mask]
-		var threshold := center+outward*8.0
-		draw_line(threshold-outward.orthogonal()*15,threshold+outward.orthogonal()*15,palette[5],2,true)
-		draw_line(threshold+outward*3-outward.orthogonal()*13,threshold+outward*3+outward.orthogonal()*13,palette[6],1.5,true)
 

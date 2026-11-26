@@ -3,6 +3,7 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const SlotView=preload("res://scripts/garden_guard/s5_slot_view.gd")
 const ArcadeView=preload("res://scripts/garden_guard/s5_arcade_view.gd")
 const LegacyArcadeView=preload("res://scripts/garden_guard/s5_arcade_legacy_view.gd")
+const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 class FoodButton extends Button:
 	var owner_view: Control
@@ -20,8 +21,9 @@ class ReactionOverlay extends Control:
 		var goals = owner_view.app.model.camp_goals
 		var actor: String = c.selected_companion_id
 		var reduced: bool = owner_view.app.model.state.settings.reduced_motion
+		var trim: String = goals.REACTIONS.get(actor, {}).get("trim", "")
 		if not goals.affection_pose.is_empty():
-			var heart = owner_view.app.art.texture("heart_icon")
+			var heart = owner_view.app.art.texture("heart_icon" if trim.is_empty() else trim)
 			if actor == "bell":
 				draw_chime(foot + Vector2(36, -105), Color("ab7339"))
 			elif heart:
@@ -41,10 +43,15 @@ class ReactionOverlay extends Control:
 			var food = owner_view.app.art.texture("s5_camp_snack" if food_id.is_empty() else "s5_meal_" + food_id)
 			var drift := 0.0 if reduced else sin(c.life_elapsed * 8) * 2
 			if food:draw_texture_rect(food,Rect2(foot+Vector2(-12+drift,-78),Vector2(24,24)),false)
-		elif actor in goals.PLAY_PILOT_ACTORS and (c.life_clip == "play" or owner_view.favorite_celebration()):
+		elif c.life_clip == "play" or owner_view.favorite_celebration():
 			var color := Color("5a8647") if actor == "healer" else Color("ab7339")
 			if actor == "bell":
 				draw_chime(foot + Vector2(36, -103), color)
+			elif not trim.is_empty():
+				var mark: Texture2D = owner_view.app.art.texture(trim)
+				if mark != null:
+					var rise := 0.0 if reduced else 6 * smoothstep(0.0, .55, c.life_elapsed)
+					draw_texture_rect(mark, Rect2(foot + Vector2(29, -104 - rise), Vector2(23, 23)), false)
 			else:
 				for offset in [Vector2(30, -106), Vector2(42, -94)]:
 					var center: Vector2 = foot + offset
@@ -64,14 +71,15 @@ var shop_down = Vector2i.ZERO
 var shop_window_down = Vector2i.ZERO
 var dragging=false
 var pressed=false
-var down=Vector2i.ZERO
-var window_down=Vector2i.ZERO
+var down := Vector2i.ZERO
+var window_down := Vector2i.ZERO
 var held_for=0.0
 var pet_started=false
 var hold_attempted := false
 var wish_label: Label
 var farm_label: Label
 var activity_label: Label
+var activity_tip: Label
 var crop_picture: TextureRect
 var planter_picture: TextureRect
 var character: Control
@@ -85,9 +93,10 @@ var silhouette_cache={}
 var autonomous_time=0.0
 var autonomous_index=0
 var autonomous_offset=0.0
-var pointer_offset=Vector2.ZERO
 var result_was_shown=false
 var garden_menu_button: Button
+var garden_plot_button: Button
+var garden_decor := {}
 var pose_revision := -1
 var play_leaf: TextureRect
 var leaf_held := false
@@ -98,19 +107,24 @@ var toy_kind := ""
 var toy_art: Control
 var toy_spin := 0.0
 var release_position := Vector2.ZERO
+var facing_width := 1.0
 var presence := ""
 var encounter_delay := 15.0
 var encounter_clock := 0.0
 var encounter_sprite: AnimatedSprite2D
 
 const TypingView = preload("res://scripts/garden_guard/s5_typing_view.gd")
+const LEFT_FACING_PETS := ["bigmouth", "bell"]
 var typing_view: Control
 
 func activity_open() -> bool:return not app.typing_mode() and (not app.model.state.camp.activity.is_empty() or not app.model.state.camp.get("activity_result",{}).is_empty())
-func setup(controller: Node) -> void:app=controller;set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);mouse_filter=Control.MOUSE_FILTER_IGNORE;refresh()
+func setup(controller: Node) -> void:
+	app=controller
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	mouse_filter=Control.MOUSE_FILTER_IGNORE
 func window_factor() -> float:return app.companion_window.size.x/float(app.companion_window.content_scale_size.x)
 func foot_position() -> Vector2:
-	if app.typing_mode():return Vector2(164, 280)
+	if app.typing_mode():return Vector2(TypingView.GUARD_X, TypingView.FLOOR_Y)
 	if activity_open():return Vector2(app.model.state.camp.activity.get("pet_x",160),194)
 	if app.model.state.mode=="garden":return Vector2(335,218)
 	return Vector2(80,169)
@@ -119,7 +133,9 @@ func clear_view() -> void:
 	stop_leaf_play()
 	end_encounter()
 	for child in get_children():remove_child(child);child.queue_free()
-	buttons=[];wish_label=null;farm_label=null;activity_label=null;crop_picture=null;planter_picture=null;sprite=null;character=null;garden_menu_button=null
+	buttons=[];wish_label=null;farm_label=null;activity_label=null;activity_tip=null;crop_picture=null;planter_picture=null;sprite=null;character=null;garden_menu_button=null
+	garden_plot_button = null
+	garden_decor.clear()
 func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
 	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
 func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32) -> void:
@@ -156,10 +172,17 @@ func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true
 
 func refresh() -> void:
 	if app==null:return
-	var c=app.model.state.camp;var key=str([app.model.state.mode,c.activity.get("id",0),c.get("activity_result",{}).get("id",0),c.selected_companion_id,c.active_wish,c.claimed.size()])
+	if app.model.state.mode=="main":
+		presence=""
+		if get_child_count()>0:
+			clear_view()
+			layout_key=""
+		return
+	var c=app.model.state.camp;var key=str([app.model.state.mode,c.activity.get("id",0),c.get("activity_result",{}).get("id",0),c.selected_companion_id,c.active_wish,c.claimed.size(),c.theme])
 	if app.model.state.mode not in ["pet", "garden"]:
 		presence = ""
 	if app.typing_mode():
+		if app.typing_window_wait_until>0 and app.companion_window.visible:return
 		if not is_instance_valid(typing_view):
 			layout_key = key
 			rebuild()
@@ -181,13 +204,20 @@ func refresh() -> void:
 	if not previewing_actor and sprite != null and not activity_open():
 		update_reaction_pose()
 	if garden_menu_button!=null:garden_menu_button.text="菜单 · 访客" if not c.visitor.is_empty() else "☰ 菜单"
+	for slot in garden_decor:
+		var picture: TextureRect = garden_decor[slot]
+		var alias: String = c.decor_slots[slot]
+		if picture.get_meta("alias", "") != alias:
+			picture.set_meta("alias", alias)
+			picture.texture = app.art.texture(alias) if not alias.is_empty() else null
 	if wish_label!=null:
 		var w=app.model.camp_goals.wish();wish_label.text=w.get("title","选心愿 · 种菜与伙伴互动")+(" · 领取" if app.model.camp_goals.ready() else "")
 		for counter in wish_counters:counter.label.text="%d/%d" % [w.materials[counter.material]-app.model.camp_goals.need(counter.material),w.materials[counter.material]]
 		if wish_action!=null and not w.is_empty():wish_action.text={"pet":"摸摸","feed":"喂点心","water":"浇水","visitor":"招呼","meal":"喂料理","play_pea":"接种子","play_ball":"弹球消砖"}[w.action]+(" ✓" if app.model.camp_goals.progress(w.id).action else "")
 	if farm_label!=null:
-		farm_label.text="播种" if not c.crop else "收获" if c.remaining<=0 else "生长 %d秒" % int(ceil(c.remaining))
-		var material_alias={"leafy":"crop_leafy","daikon":"crop_daikon","edamame":"crop_edamame"}[c.crop_id]
+		farm_label.text="播种" if not c.crop else "收获" if c.remaining<=0 else ("%s %d秒" % ["生长" if c.watered else "浇水 ·", ceili(c.remaining)])
+		garden_plot_button.tooltip_text = "左键播种%s，右键换种" % app.model.crop_name(c.crop_id) if not c.crop else "左键收获" if c.remaining <= 0 else "本株已浇水" if c.watered else "左键浇水 · 生长缩短 15 秒"
+		var material_alias: String = "crop_" + c.crop_id
 		if c.crop and c.remaining>0:
 			var fraction=1-c.remaining/app.model.crop(c.crop_id).desktop_seconds
 			material_alias="s5_growth_"+c.crop_id if fraction>=1.0/3 else "sprout_icon"
@@ -200,6 +230,9 @@ func refresh() -> void:
 	if activity_label!=null and not c.activity.is_empty() and not Arcade.is_modern(c.activity):
 		activity_label.text=("接种子" if c.activity.kind=="play_pea" else "弹球消砖")+" · %d秒 · %d分" % [int(ceil(30-c.activity.elapsed)),c.activity.score]
 		if c.activity.kind=="play_ball":activity_label.text+=" · ♥%d" % c.activity.get("lives",3)
+		var tip := "鼠标 / ← → / A D · 接住种子" if c.activity.kind=="play_pea" else "鼠标 / ← → / A D · 反弹球消砖"
+		var has_feedback: bool = c.activity.get("feedback_for", 0) > 0 and not c.activity.feedback.is_empty()
+		NoticeStyle.arcade_footer(activity_tip, c.activity.kind, c.activity.feedback if has_feedback else tip, has_feedback)
 	queue_redraw()
 func rebuild() -> void:
 	clear_view();wish_counters=[];wish_action=null;pose_revision=-1;cached_polygon=PackedVector2Array();var c=app.model.state.camp;var activity=not c.activity.is_empty();var result=not c.get("activity_result",{}).is_empty();var garden=app.model.state.mode=="garden"
@@ -207,8 +240,9 @@ func rebuild() -> void:
 		typing_view = TypingView.new()
 		typing_view.name = "TypingGuard"
 		add_child(typing_view)
-		typing_view.setup(app.art, app.typing_actor(), app.ui_theme.default_font)
-		add_window_drag_region(self, Rect2(4, 16, 280, 270), false)
+		var settings: Dictionary = app.model.state.settings
+		typing_view.setup(app.art, settings.typing_key_feedback, settings.reduced_motion, app.ui_theme.default_font)
+		add_window_drag_region(self, Rect2(12, 19, TypingView.CANVAS.x - 24, TypingView.FLOOR_Y - 19), false)
 		queue_redraw()
 		return
 	if activity and Arcade.Slots.is_slot(c.activity):
@@ -224,7 +258,8 @@ func rebuild() -> void:
 		return
 	elif activity:
 		var bg=app.panel(self,Rect2(2,2,316,236),Color("fff3db"));bg.show_behind_parent=true;activity_label=app.label(self,"",Vector2(12,8),15)
-		app.label(self,"鼠标移动 / ← → / A D · 接住种子" if c.activity.kind=="play_pea" else "鼠标移动 / ← → / A D · 反弹球消砖",Vector2(12,32),12)
+		activity_tip=app.label(self,"",Vector2(12,32),12)
+		activity_tip.size=Vector2(296,21)
 		add_window_drag_region(self, Rect2(0, 0, 320, 32))
 		add_arcade_toolbar(self, 308, 205, 28)
 		var play_area=Control.new();play_area.position=Vector2(5,40);play_area.size=Vector2(310,160);play_area.mouse_filter=Control.MOUSE_FILTER_STOP;add_child(play_area)
@@ -252,6 +287,11 @@ func rebuild() -> void:
 		add_window_drag_region(self,Rect2(0,0,480,300),false)
 		var theme=c.theme;var background="desktop_island" if theme.is_empty() else theme
 		app.picture(self,background,Rect2(0,35,480,240))
+		for i in 3:
+			var slot: String = ["A", "B", "C"][i]
+			var decoration: TextureRect = app.picture(self, "", Rect2(196 + 28 * i, 187, 26, 28))
+			decoration.name = "GardenDecor" + slot
+			garden_decor[slot] = decoration
 		var title_rect := Rect2(12,8,146,42)
 		app.panel(self,title_rect,Color("fff3db"))
 		var title: Label = app.label(self,"萝卜小院",title_rect.position,20)
@@ -260,22 +300,23 @@ func rebuild() -> void:
 		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		add_window_drag_region(self,title_rect,false)
-		var shop_button := add_button("商城",Rect2(166,10,78,36),app.open_shop,"supply_satchel")
-		shop_button.add_theme_constant_override("icon_max_width",20)
+		add_button("打字模式",Rect2(166,10,78,36),func():app.switch_mode("typing"))
 		var pet_button := add_button("桌宠模式",Rect2(252,10,96,36),func():app.switch_mode("pet"),"s5_mode_pet")
 		pet_button.add_theme_constant_override("icon_max_width",20)
 		garden_menu_button=add_button("☰ 菜单",Rect2(356,10,108,36),func():app.s4_menu.garden_menu("伙伴" if not app.model.state.camp.visitor.is_empty() else ""))
 		var plot=add_button("",Rect2(48,102,144,124),farm)
+		garden_plot_button=plot
 		planter_picture=app.picture(plot,"planter",Rect2(8,38,128,60));crop_picture=app.picture(plot,"crop_daikon",Rect2(38,6,68,68));farm_label=app.label(plot,"",Vector2(12,98),14);farm_label.size=Vector2(120,24);farm_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		add_button("浇水",Rect2(48,244,128,40),func():
-			if app.model.water():app.commit("已浇水 · 生长缩短15秒")
-			else:app.notify("每株仅浇一次，成熟株无需浇水"),"water_icon")
-		add_button("陪玩",Rect2(192,244,128,40),app.s4_menu.play_menu)
-		add_button("主线",Rect2(336,244,128,40),func():app.switch_mode("main"))
+		add_button("小游戏",Rect2(48,244,128,40),app.s4_menu.play_menu)
+		add_button("塔防主线",Rect2(192,244,128,40),func():app.switch_mode("main"))
+		var shop_button := add_button("商城",Rect2(336,244,128,40),app.open_shop,"supply_satchel")
+		shop_button.add_theme_constant_override("icon_max_width",20)
 	if activity and c.activity.kind!="play_pea":return
 	sprite=AnimatedSprite2D.new();var actor=c.selected_companion_id
 	if app.art.config.get("life",{}).has(actor) and ResourceLoader.exists(app.art.config.life[actor]):sprite.sprite_frames=app.art.life_frames(actor)
 	sprite.position=foot_position()-Vector2(0,24 if activity else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else .9 if garden else 1.0)*app.art.life_render_scale(actor);sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR;add_child(sprite)
+	facing_width = 1.0
+	update_pet_facing(0.18)
 	if not activity:
 		var reaction=ReactionOverlay.new();reaction.name="InteractionFeedback";reaction.owner_view=self;reaction.mouse_filter=Control.MOUSE_FILTER_IGNORE;reaction.z_index=10;add_child(reaction)
 	if not activity and not result:
@@ -285,11 +326,29 @@ func favorite_celebration() -> bool:
 	var c: Dictionary = app.model.state.camp
 	return c.life_clip == "celebrate" and app.model.camp_goals.reaction_food == app.model.s5.favorite_meals.get(c.selected_companion_id)
 
+func update_pet_facing(dt: float) -> void:
+	if sprite == null or app.model.state.mode != "pet" or activity_open() or app.shop_open():
+		return
+	# These sprites are drawn facing left. The other companions face forward.
+	if app.model.state.camp.selected_companion_id not in LEFT_FACING_PETS:
+		return
+	var window: Window = app.companion_window
+	var screen := window.current_screen
+	var screen_width := DisplayServer.screen_get_size(screen).x
+	if screen_width <= 0:
+		return
+	var screen_center_x := DisplayServer.screen_get_position(screen).x + screen_width * 0.5
+	var pet_x := window.position.x + foot_position().x * window_factor()
+	var target := -1.0 if pet_x < screen_center_x else 1.0
+	facing_width = target if app.model.state.settings.reduced_motion else move_toward(facing_width, target, dt / 0.09)
+	sprite.flip_h = facing_width < 0.0
+	sprite.scale.x = sprite.scale.y * maxf(0.18, absf(facing_width))
+
 func update_reaction_pose() -> void:
 	var c: Dictionary = app.model.state.camp
 	sprite.position = foot_position() - Vector2(0, 48)
 	sprite.rotation = 0.0
-	if app.model.state.settings.reduced_motion or c.selected_companion_id not in app.model.camp_goals.PLAY_PILOT_ACTORS:
+	if app.model.state.settings.reduced_motion:
 		return
 	var time: float = c.life_elapsed
 	var affection_pose: String = app.model.camp_goals.affection_pose
@@ -305,8 +364,23 @@ func update_reaction_pose() -> void:
 			"healer":
 				sprite.rotation = -.19 * beat
 				sprite.position.y -= 5 * beat if close else 0
+			"longneck":
+				sprite.position += Vector2(9 if close else 3, 6 if close else -3) * beat
+				sprite.rotation = .11 * beat
+			"fog":
+				sprite.position += Vector2(-8 if close else 4, -3) * beat
+				sprite.rotation = -.10 * beat
+			"mushroom":
+				sprite.rotation = .20 * sin(time * 17) * beat
+				sprite.position.y -= 6 * beat
 			"bell":
 				sprite.rotation = (.22 if close else .13) * sin(time * 22) * (1.0 - smoothstep(.2, .65, time))
+			"deepseek":
+				sprite.rotation = .16 * sin(time * 13) * beat
+				sprite.position += Vector2(6 if close else -4, -7) * beat
+			"claude":
+				sprite.rotation = -.20 * beat
+				sprite.position += Vector2(-5, 4 if close else -5) * beat
 	elif c.life_clip == "pet_start":
 		match c.selected_companion_id:
 			"bigmouth":
@@ -314,8 +388,20 @@ func update_reaction_pose() -> void:
 				sprite.position += Vector2(5, 4) * lean
 			"healer":
 				sprite.rotation = -.10 * sin(PI * smoothstep(0.0, .63, time))
+			"longneck":
+				sprite.position += Vector2(7, 6) * sin(PI * smoothstep(0.0, .38, time))
+			"fog":
+				sprite.position.y -= 5 * sin(PI * smoothstep(0.0, .38, time))
+			"mushroom":
+				sprite.rotation = .16 * sin(time * 24) * (1.0 - smoothstep(.12, .35, time))
 			"bell":
 				sprite.rotation = .15 * sin(time * 19) * (1.0 - smoothstep(.14, .58, time))
+			"deepseek":
+				sprite.position.x += 5 * sin(PI * smoothstep(0.0, .40, time))
+				sprite.rotation = -.12 * sin(PI * smoothstep(0.0, .40, time))
+			"claude":
+				sprite.rotation = .16 * sin(PI * smoothstep(0.0, .40, time))
+				sprite.position.y += 3 * sin(PI * smoothstep(0.0, .40, time))
 	elif favorite_celebration() or c.life_clip == "play":
 		var bounce := sin(PI * clampf(time / .55, 0.0, 1.0))
 		match c.selected_companion_id:
@@ -324,8 +410,22 @@ func update_reaction_pose() -> void:
 			"healer":
 				sprite.position.y -= 4 * bounce
 				sprite.rotation = -.15 * bounce
+			"longneck":
+				sprite.position += Vector2(leaf_side * 12, -5) * bounce
+				sprite.rotation = .12 * bounce
+			"fog":
+				sprite.position += Vector2(sin(time * 15) * 7, -4) * bounce
+			"mushroom":
+				sprite.position.y -= 7 * absf(sin(time * 14)) * bounce
+				sprite.rotation = .12 * sin(time * 15) * bounce
 			"bell":
 				sprite.rotation = .18 * sin(time * 20) * (1.0 - smoothstep(.12, .66, time))
+			"deepseek":
+				sprite.position += Vector2(leaf_side * 8, -9) * bounce
+				sprite.rotation = .17 * sin(time * 17) * bounce
+			"claude":
+				sprite.position += Vector2(-4, -5) * bounce
+				sprite.rotation = -.20 * bounce
 		if c.life_clip == "play" and is_instance_valid(play_leaf):
 			if toy_kind == "bell_ball":
 				sprite.position.x += leaf_side * 5 * bounce
@@ -338,8 +438,6 @@ func update_reaction_pose() -> void:
 
 func start_leaf_play(kind: String = "leaf") -> void:
 	if app.model.state.mode not in ["pet", "garden"] or app.modal_open or activity_open() or character == null or pressed:
-		return
-	if app.model.state.camp.selected_companion_id not in app.model.camp_goals.PLAY_PILOT_ACTORS:
 		return
 	if kind != "leaf" and kind not in app.model.state.camp.companion_affection.toys:
 		return
@@ -444,13 +542,20 @@ func update_ambient(dt: float) -> void:
 			return
 	if mode != "garden":
 		return
-	var neighbor: String = goals.ENCOUNTER_PARTNERS.get(c.selected_companion_id, "")
-	if neighbor.is_empty() or neighbor not in app.model.state.profile.unlocked:
-		end_encounter()
-		return
 	if encounter_sprite == null:
 		encounter_delay -= dt
 		if encounter_delay > 0:
+			return
+		var unlocked: Array = app.model.state.profile.unlocked
+		var neighbor: String = goals.REACTIONS.get(c.selected_companion_id, {}).get("neighbor", "")
+		if neighbor not in unlocked:
+			neighbor = ""
+			for actor in app.model.s5.companions:
+				if actor != c.selected_companion_id and actor in unlocked:
+					neighbor = actor
+					break
+		if neighbor.is_empty():
+			encounter_delay = 15.0
 			return
 		encounter_delay = 55.0
 		encounter_sprite = AnimatedSprite2D.new()
@@ -501,13 +606,13 @@ func arcade_result(result: Dictionary) -> void:
 		if app.model.camp_goals.start_activity(result.kind,app.model.state.settings.easy_play):
 			app.resize_companion()
 			app.commit("新一局开始",""))
-	show_play_reply(result.actor, Vector2(168, 346))
+	show_play_reply(result.actor, Vector2(43, 178) if result.kind=="play_bubble" else Vector2(24, 377), 12)
 	add_arcade_toolbar(self, 456, 338, 38)
 
-func show_play_reply(actor: String, at: Vector2) -> void:
-	var reply := {"bigmouth": "大嘴高兴地蹦了一下", "healer": "医师朝你轻轻点头", "bell": "团子摇铃回应"}.get(actor, "") as String
+func show_play_reply(actor: String, at: Vector2, font_size: int = 14) -> void:
+	var reply: String = app.model.camp_goals.REACTIONS.get(actor, {}).get("reply", "")
 	if not reply.is_empty():
-		app.label(self, reply, at, 14)
+		app.label(self, reply, at, font_size)
 
 func exit_activity() -> void:
 	var active: Dictionary=app.model.state.camp.activity
@@ -532,21 +637,20 @@ func claim_or_manage() -> void:
 		var w=goals.wish().duplicate(true)
 		if goals.claim() and app.commit("心愿收藏已收下","wish_complete"):app.s4_menu.story(w)
 	else:app.s4_menu.camp_menu()
+func water_plot() -> void:
+	if app.model.water():
+		app.commit("已浇水 · 生长缩短15秒")
+	else:
+		app.notify("这株作物已经浇过水" if app.model.state.camp.watered else "作物生长时可浇水")
+
 func farm() -> void:
 	var c=app.model.state.camp
 	if not c.crop:app.commit(app.model.camp_farm(c.crop_id),"sow");return
-	var result=app.model.camp_farm(c.crop_id);app.commit(result,"harvest" if not c.crop else "click")
-	if "已满" in result:
-		var body=app.s4_menu.page("容量已满 · 成熟作物保留")
-		app.s4_menu.info_card(body,"成熟作物仍在田里","心愿需求、材料各3份、补给3份分别记账。选择下面一种方式处理收成。",app.art.texture("crop_"+c.crop_id))
-		var exchange=app.s4_menu.info_card(body,"兑换金币","只领取金币，本株不增加材料、补给或心愿进度。")
-		app.s4_menu.choice(exchange,"收成兑换 · 金币 +%d" % app.model.Progress.HARVEST_COINS,func():
-			app.close_modal()
-			app.commit(app.model.camp_goals.farm(c.crop_id,false,true),"harvest"))
-		var kitchen=app.s4_menu.info_card(body,"消耗库存材料","可做料理腾出材料空间，再回来收获。",app.art.texture("s5_cook_pot"))
-		app.s4_menu.choice(kitchen,"去料理台",app.s4_menu.cooking)
-		var gift=app.s4_menu.info_card(body,"赠送本株","不获得奖励；赠送后田地变为空田。")
-		app.s4_menu.choice(gift,"明确赠送本株 · 不获得奖励",func():app.commit(app.model.camp_goals.farm(c.crop_id,true));app.close_modal())
+	if c.remaining > 0:
+		water_plot()
+		return
+	var result: String = app.model.camp_farm(c.crop_id)
+	app.commit(result, "harvest" if not c.crop else "click")
 func interact(kind: String) -> void:
 	autonomous_time=0
 	if kind in ["garden","main"]:app.switch_mode(kind);return
@@ -581,23 +685,38 @@ func character_input(event: InputEvent) -> void:
 		return
 	if app.modal_open or not app.model.state.camp.activity.is_empty():return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and event.pressed and app.model.state.mode=="pet":
-		pressed=false;dragging=false;app.model.camp_goals.end_pet();app.s4_menu.call_deferred("pet_menu");accept_event();return
+		if pressed and dragging:release_character()
+		pressed=false;app.model.camp_goals.end_pet();app.s4_menu.call_deferred("pet_menu");accept_event();return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			stop_leaf_play()
-			pressed=true;down=DisplayServer.mouse_get_position();window_down=app.companion_window.position;held_for=0;pet_started=false;hold_attempted=false;pointer_offset=Vector2.ZERO
+			pressed=true;down=DisplayServer.mouse_get_position();window_down=app.companion_window.position;held_for=0;pet_started=false;hold_attempted=false
 		else:release_character()
-func move_character(offset: Vector2) -> void:
+func move_character(mouse: Vector2i) -> void:
 	if not pressed:return
+	var offset := mouse - down
 	if offset.length()>=6 and not dragging:
-		dragging=true;app.model.camp_goals.end_pet();app.model.camp_goals.animate("held");app.update_passthrough()
+		dragging=true;app.model.camp_goals.end_pet();app.model.camp_goals.animate("held")
 	if dragging:
-		app.companion_window.position=window_down+Vector2i(offset);app.clamp_window()
+		var target := window_down + offset
+		if app.companion_window.position != target:
+			app.companion_window.position = target
+
+func cancel_character_gesture() -> void:
+	pressed = false
+	if dragging:
+		dragging = false
+		app.model.camp_goals.animate("land", "idle")
+		app.clamp_window()
+		app.update_passthrough()
+
 func release_character() -> void:
 	if not pressed:return
-	pressed=false
 	if dragging:
-		dragging=false;app.model.camp_goals.animate("land","idle");app.clamp_window();app.commit();app.update_passthrough();return
+		cancel_character_gesture()
+		app.commit()
+		return
+	pressed=false
 	if pet_started:app.model.camp_goals.end_pet();app.commit();return
 	if not app.pending_food.is_empty():feed_selected(app.pending_food);return
 	if not hold_attempted:interact("pet")
@@ -630,24 +749,29 @@ func _input(event: InputEvent) -> void:
 	if app!=null and not app.modal_open and event is InputEventMouseButton and event.pressed:
 		var mode=app.model.state.mode
 		if mode in ["garden", "typing"] and not activity_open() and not pressed and event.button_index==MOUSE_BUTTON_RIGHT:
-			app.s4_menu.call_deferred("typing_menu" if mode=="typing" else "garden_menu")
+			if mode=="typing":
+				app.s4_menu.typing_menu.call_deferred()
+			elif is_instance_valid(garden_plot_button) and garden_plot_button.get_global_rect().has_point(event.position):
+				app.s4_menu.garden_plot_menu.call_deferred()
+			else:
+				app.s4_menu.garden_menu.call_deferred()
 			get_viewport().set_input_as_handled()
 			return
 		if event.ctrl_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
 			var amount:=.1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else -.1
 			if activity_open():app.call_deferred("adjust_arcade_scale",amount)
 			else:
-				var scale_mode = "pet" if mode=="typing" else mode
-				app.call_deferred("set_companion_scale",scale_mode,app.companion_scale(scale_mode)+amount)
+				app.call_deferred("set_companion_scale",mode,app.companion_scale(mode)+amount)
 			get_viewport().set_input_as_handled();return
 	if app!=null and activity_open() and not app.modal_open and event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_LEFT,KEY_A,KEY_RIGHT,KEY_D] and not app.model.state.camp.activity.is_empty() and not Arcade.Slots.is_slot(app.model.state.camp.activity) and not app.model.state.camp.activity.kind in Arcade.KINDS:
 			var a=app.model.state.camp.activity;var direction=-1 if event.keycode in [KEY_LEFT,KEY_A] else 1
 			app.model.camp_goals.activity_input(Vector2(a.pet_x+18*direction,180));get_viewport().set_input_as_handled();return
 	if pressed and event is InputEventMouseMotion:
-		pointer_offset+=event.screen_relative
-		move_character(pointer_offset)
-	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and pressed:release_character()
+		move_character(DisplayServer.mouse_get_position())
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and pressed:
+		move_character(DisplayServer.mouse_get_position())
+		release_character()
 func _process(dt: float) -> void:
 	if app==null or not app.small_mode():return
 	if app.typing_mode():
@@ -655,9 +779,6 @@ func _process(dt: float) -> void:
 			var mouse := DisplayServer.mouse_get_position()
 			var cursor := Vector2(mouse - app.companion_window.position) / window_factor()
 			typing_view.advance(dt, cursor, app.model.state.settings.reduced_motion)
-			var signals: PackedInt32Array = app.typing_input.poll()
-			if not app.modal_open:
-				typing_view.feed(signals)
 		return
 	if not app.shop_open(): shop_pressed = false
 	if shop_pressed:
@@ -693,24 +814,29 @@ func _process(dt: float) -> void:
 		if direction!=0:app.model.camp_goals.activity_input(Vector2(a.pet_x+direction*240*minf(dt,.1),180))
 		if sprite!=null:sprite.position=Vector2(a.pet_x,170)
 	if pressed:
-		held_for+=dt;var mouse=DisplayServer.mouse_get_position();var movement=mouse.distance_to(down)
-		if movement>=6:move_character(Vector2(mouse-down))
+		held_for+=dt
+		move_character(DisplayServer.mouse_get_position())
 		if not dragging and held_for>=.28 and not hold_attempted and app.pending_food.is_empty():
 			hold_attempted = true
 			if app.model.care("pet"):
 				camp.pet_held=true;pet_started=true;commit_pet_response()
 	refresh()
+	update_pet_facing(dt)
 func input_polygon() -> PackedVector2Array:
 	var factor=window_factor()
 	if app.typing_mode():
-		var outline := PackedVector2Array([Vector2(75, 12), Vector2(242, 12), Vector2(284, 139), Vector2(284, 287), Vector2(4, 287), Vector2(4, 190)])
+		var outline := PackedVector2Array([
+			Vector2(72, 10), Vector2(195, 10), Vector2(222, 105),
+			Vector2(241, 145), Vector2(241, 198), Vector2(227, 243),
+			Vector2(58, 247), Vector2(43, 196), Vector2(43, 131)
+		])
 		for i in outline.size():
 			outline[i] *= factor
 		return outline
 	if app.model.state.mode=="garden" or activity_open():
 		var sz=Vector2(app.companion_window.size);return PackedVector2Array([Vector2.ZERO,Vector2(sz.x,0),sz,Vector2(0,sz.y)])
 	var points=PackedVector2Array()
-	if app.toast.visible and app.toast_back!=null:
+	if app.toast_back.is_visible_in_tree() and app.toast_back.get_viewport()==app.companion_window:
 		var r=app.toast_back.get_rect()
 		for p in [r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)]:points.append(p*factor)
 	# Windows clips drawing to this OS region. Keep it stable across all frames,
@@ -738,6 +864,5 @@ func _draw() -> void:
 		for brick in a.get("bricks",[]):
 			if brick.hp>0:draw_style_box(arcade_brick(Color("c3d39e") if brick.y<80 else Color("f0c68f") if brick.y<98 else Color("d1c1dd")),Rect2(brick.x,brick.y,54,15))
 		draw_style_box(arcade_brick(Color("99b68b")),Rect2(a.pet_x-(40 if a.easy else 30),181,80 if a.easy else 60,8))
-	if a.get("feedback_for",0)>0:draw_string(app.ui_theme.default_font,Vector2(clampf(a.pet_x-48,14,190),130),a.feedback,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color("507559"))
 func arcade_brick(color: Color) -> StyleBoxFlat:
 	var style=StyleBoxFlat.new();style.bg_color=color;style.border_color=Color("795247");style.set_border_width_all(1);style.set_corner_radius_all(5);return style

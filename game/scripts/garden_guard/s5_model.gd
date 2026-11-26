@@ -1,6 +1,7 @@
 extends "res://scripts/garden_guard/s4_frozen/s4_model.gd"
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
+const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
 const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
 const ACTIVE_SKILL_FOOD_COST=2
 const ACTIVE_SKILLS={
@@ -13,9 +14,11 @@ const ACTIVE_SKILLS={
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
+const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 var cosmetic_shop = Cosmetics.new()
 const Campaign=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
 var campaign: RefCounted
+var classic_levels: Dictionary={}
 var starting_snapshot: Dictionary={}
 var s5: Dictionary
 var s4_data: Dictionary
@@ -31,6 +34,13 @@ func _init() -> void:
 	old_data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s2_frozen/content.json")))
 	s4_data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s4_frozen/content.json")))
 	data=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/content.json")))
+	for id in Garden.NEW_CROPS:
+		var crop_spec: Dictionary = Garden.NEW_CROPS[id].duplicate()
+		crop_spec.id = id
+		data.crops.append(crop_spec)
+		rules.camp.crop_materials[id] = id
+	for crop_spec in data.crops:
+		crop_spec.merge(Garden.BATTLE_HARVESTS[crop_spec.id], true)
 	s5=normalize(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_rules.json")))
 	for actor in Balance.GUARDIAN_DISPLAY_NAMES:
 		lookup(data.guardians,actor).name=Balance.GUARDIAN_DISPLAY_NAMES[actor]
@@ -47,7 +57,21 @@ func apply_feedback_balance() -> void:
 	lookup(s5.tools,"whistle_focus").name="哨声突击"
 
 func fresh() -> Dictionary:
-	var s=super.fresh();s.schema_version=5;s.content_version="GG1.3.0-s5";Companion.install_s5(s,true);Progress.install(s);Cosmetics.install(s.profile);return s
+	var s = super.fresh()
+	migrate_settings(s.settings)
+	s.schema_version = 5
+	s.content_version = "GG1.3.0-s5"
+	Companion.install_s5(s, true)
+	Garden.install(s)
+	Progress.install(s)
+	Cosmetics.install(s.profile)
+	return s
+func crop(id: String) -> Dictionary:
+	if not state.battle.is_empty() and not is_s5() and not Garden.NEW_CROPS.has(id):
+		return lookup(active_data().crops, id)
+	return super.crop(id)
+func crop_name(id: String) -> String:
+	return Garden.crop_name(id)
 func is_s5() -> bool:return state.battle.get("ruleset","")=="S5"
 func is_s4() -> bool:return state.battle.get("ruleset","S5") in ["S4","S5"]
 func is_s3() -> bool:return state.battle.get("ruleset","S5") in ["S3","S4","S5"]
@@ -56,11 +80,31 @@ func is_balance_v2() -> bool:return Balance.active(self)
 func definition(actor: String, guardian: bool = true) -> Dictionary:
 	if state.battle.is_empty() or is_balance_v2():return Balance.definition(self,actor,guardian)
 	return lookup(active_data().guardians if guardian else active_data().enemies,actor)
+func guardian_ids_by_food() -> Array:
+	var costs := {}
+	for guardian in data.guardians:
+		var current := definition(guardian.id)
+		costs[guardian.id] = stats(guardian.id).cost if not current.is_empty() else guardian.cost
+	return Balance.guardian_ids_by_food(costs)
 func level(id: String = "") -> Dictionary:
 	if id.is_empty() and is_balance_v2() and state.battle.has("balance_level"):return state.battle.balance_level
 	if not starting_snapshot.is_empty() and (id.is_empty() or id==starting_snapshot.level.id):return starting_snapshot.level
 	if id.is_empty() and state.battle.get("campaign_snapshot") is Dictionary and state.battle.campaign_snapshot.get("level") is Dictionary:return state.battle.campaign_snapshot.level
-	return lookup(data.levels,id) if not id.is_empty() else lookup(active_data().levels,state.battle.get("level","L01"))
+	var target: String = id if not id.is_empty() else state.battle.get("level","L01")
+	if campaign!=null and campaign.is_campaign(target):return campaign.level(target)
+	if not id.is_empty() and Balance.tuning().classic.has(id):
+		if not classic_levels.has(id):
+			var revised:=lookup(data.levels,id).duplicate(true)
+			Balance.WaveTuning.apply(revised,Balance.tuning())
+			classic_levels[id]=revised
+		return classic_levels[id]
+	return lookup(data.levels if not id.is_empty() else active_data().levels,target)
+func lookup(items: Array, id: String) -> Dictionary:
+	# The inherited mission setup also looks up S5 maps through data.levels.
+	if id.begins_with("G") and campaign!=null and is_same(items,data.levels) and campaign.is_campaign(id):
+		return campaign.level(id)
+	return super.lookup(items,id)
+
 func map_data() -> Dictionary:
 	if is_s5() and state.battle.has("route"):
 		# Routes are replaced atomically on mission changes. No deep copy in
@@ -82,7 +126,9 @@ func path_length(lane: int) -> float:
 func migrate(old: Dictionary) -> Dictionary:
 	if old.get("schema_version",0)==5:
 		var current: Dictionary=normalize(old.duplicate(true))
+		migrate_settings(current.settings)
 		Companion.install_affection(current.camp)
+		Garden.install(current)
 		Progress.install(current)
 		Cosmetics.install(current.profile)
 		cosmetic_shop.migrate_fieldwear(current.profile)
@@ -92,8 +138,17 @@ func migrate(old: Dictionary) -> Dictionary:
 			current.camp.activity.paused = false
 		return current
 	var s=super.migrate(old);Companion.install_s5(s,false);s.schema_version=5;s.content_version="GG1.3.0-s5"
+	migrate_settings(s.settings)
+	Garden.install(s)
 	if not s.battle.is_empty() and not s.battle.has("ruleset"):s.battle.ruleset="S4"
 	var previous=state;state=s;grant_s5();Progress.install(s);Cosmetics.install(s.profile);state=previous;return s
+func migrate_settings(settings: Dictionary) -> void:
+	settings.erase("typing_actor")
+	if not settings.has("typing_key_feedback"):
+		settings.typing_key_feedback = true
+	if settings.get("boss_key") == BossKey.LEGACY_DEFAULT:
+		settings.boss_key = BossKey.DEFAULT.duplicate()
+
 func grant_s5() -> void:
 	if s5==null:return
 	grant_s3()
@@ -163,7 +218,7 @@ func update_achievements() -> void:
 func unlock_clear(id: String) -> void:
 	super.unlock_clear(id)
 	if campaign!=null and campaign.is_campaign(id):
-		var milestone=campaign.levels[id].get("legacy_milestone","")
+		var milestone=campaign.level(id).get("legacy_milestone","")
 		if not milestone.is_empty() and not milestone in state.profile.cleared:state.profile.cleared.append(milestone);super.unlock_clear(milestone)
 	grant_s5()
 func start_mission(assist: bool = false, level_id: String = "L01", modifier: String = "", elite: bool = false, retry: bool = false) -> bool:
@@ -192,7 +247,9 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.food+=starting_food_bonus(b.tree)
 	b.harvest_count=0;b.goal={"kind":level().goal,"hp":[6,6] if level().goal=="dual" else [],"cart":{"spawned":false,"hp":6,"distance":0.0,"arrived":false},"result":"pending"}
 	b.seals=[];b.tool_events=[];b.reward_rng=Routes.stream(b.seed,b.level,"reward");b.report.route=recipe_id;b.report.variant=variant;b.report.tool_hits=0;b.report.push_distance=0.0;b.report.seal_shield=0;b.report.contacts=[];b.report.harvest=0;b.report.basket_damage=[];b.last_basket_used=false
-	if custom:b.campaign_snapshot={"level":level().duplicate(true)}
+	if custom:
+		b.campaign_snapshot={"level":level().duplicate(true)}
+		b.team_cap=b.campaign_snapshot.level.team_cap
 	Balance.install(self,previous,retry)
 	starting_snapshot={}
 	return true
@@ -241,7 +298,7 @@ func apply_progressive_armor(queue: Array) -> void:
 		queue[i].armor_bonus=(2 if number>=31 and i%3==0 else 1) if armored else 0
 
 func enemy_armor(enemy: Dictionary) -> int:
-	if is_balance_v2():return definition(enemy.actor,false).physical_resist_pct
+	if is_balance_v2():return int(definition(enemy.actor,false).physical_resist_pct)+int(enemy.get("throw_armor",0))
 	return int(definition(enemy.actor,false).get("armor",0))+int(enemy.get("armor_bonus",0))
 
 func equip_tools(tools: Array) -> bool:
@@ -343,10 +400,7 @@ func recall(id: int) -> bool:
 	for index in range(b.guardians.size()):
 		var guard=b.guardians[index]
 		if guard.id!=id:continue
-		# S5 saves written before the rebalance recruited bigmouth for 3粮.
-		var refund=guard.get("paid",3 if guard.actor=="bigmouth" else definition(guard.actor).cost)
-		if is_balance_v2() and b.started:refund=maxi(0,refund-1)
-		b.food+=refund
+		b.food+=recall_refund(guard)
 		b.guardians.remove_at(index)
 		return true
 	return false
@@ -358,21 +412,21 @@ func road_nearest(p: Vector2) -> Vector2:
 			var q=Geometry2D.get_closest_point_to_segment(p,Vector2(path[i][0],path[i][1]),Vector2(path[i+1][0],path[i+1][1]))
 			if p.distance_squared_to(q)<distance:distance=p.distance_squared_to(q);nearest=q
 	return nearest
-func set_seal(id: int, p: Vector2) -> bool:
-	if not is_s5() or state.battle.phase!="prep":return false
-	var q=road_nearest(p)
-	if p.distance_to(q)>28:return false
-	for g in state.battle.guardians:
-		if g.id==id and g.actor=="claude" and pad_position(g.pad).distance_to(q)<=stats("claude").radius:g.seal_point=[q.x,q.y];return true
-	return false
+func can_start() -> bool:
+	if not is_balance_v2():
+		return super.can_start()
+	return state.battle.guardians.any(func(guard):
+		return guard.hp > 0 and stats(guard.actor).get("damage", 0) > 0)
+
 func start_wave() -> bool:
 	if not is_s5():return super.start_wave()
-	for g in state.battle.guardians:
-		if g.actor=="claude":
-			var p=pad_position(g.pad)
-			if g.seal_point.is_empty() or p.distance_to(Vector2(g.seal_point[0],g.seal_point[1]))>stats("claude").radius:
-				var q=road_nearest(p);g.seal_point=[q.x,q.y]
 	if not super.start_wave():return false
+	if not is_balance_v2():
+		for g in state.battle.guardians:
+			if g.actor=="claude":
+				var p=pad_position(g.pad)
+				if g.seal_point.is_empty() or p.distance_to(Vector2(g.seal_point[0],g.seal_point[1]))>stats("claude").radius:
+					var q=road_nearest(p);g.seal_point=[q.x,q.y]
 	var b=state.battle;b.seals=[];b.last_basket_used=false
 	for g in b.guardians:
 		g.skill_in=0;g.seal_shield_pool=0
@@ -382,6 +436,11 @@ func start_wave() -> bool:
 func is_fertile_plot(index: int) -> bool:
 	return is_s5() and "fertile" in level().enabled_terrain and index == state.battle.route.fertile_plot
 
+func crop_terrain_bonus(index: int, crop_id: String) -> int:
+	if not is_fertile_plot(index):
+		return 0
+	return crop(crop_id).get("fertile_food", s5.terrain.fertile.food_per_harvest_add)
+
 func plot_harvest_food(index: int) -> int:
 	var battle: Dictionary = state.battle
 	var crop_id: String = battle.plot_crops[index]
@@ -389,12 +448,14 @@ func plot_harvest_food(index: int) -> int:
 	amount += int("harvest_bonus" in battle.upgrades)
 	amount += int(talent("first_harvest") and not battle.get("talent_used", []).has("first_harvest"))
 	amount += int(talent("rotation") and battle.get("harvest_history", {}).get(str(index), crop_id) != crop_id)
-	amount += int(is_fertile_plot(index))
+	amount += crop_terrain_bonus(index, crop_id)
 	amount += int(is_s5() and "harvest_yield" in battle.get("tree", []))
 	return amount
 
 func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
-	if not is_s5():return super.farm(index,clear,crop_id)
+	if not is_s5():
+		if Garden.NEW_CROPS.has(crop_id):return "新作物可在后续塔防主线种植"
+		return super.farm(index,clear,crop_id)
 	var b=state.battle
 	if index<0 or index>=b.plots.size():return "田格不存在"
 	var handling=b.phase=="goal";var old_phase=b.phase
@@ -404,7 +465,10 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 	if handling:b.phase=old_phase
 	if ripe and before>=0 and b.plots[index]==-1:
 		b.harvest_count+=1;b.report.harvest=b.harvest_count
-		if is_fertile_plot(index):b.food+=1;result+=" · 沃土 +1粮"
+		var terrain_bonus := crop_terrain_bonus(index, b.plot_crops[index])
+		if terrain_bonus > 0:
+			b.food += terrain_bonus
+			result += " · 沃土 +%d粮" % terrain_bonus
 		var tree: Array=b.get("tree",[])
 		if "harvest_yield" in tree:
 			b.food+=1
@@ -681,7 +745,10 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 
 
 func recall_refund(g: Dictionary) -> int:
-	return maxi(0,int(g.get("paid",definition(g.actor).cost))-(1 if is_balance_v2() and state.battle.started else 0))
+	# S5 saves written before the rebalance recruited bigmouth for 3粮.
+	var fallback_cost: int = 3 if is_s5() and g.actor == "bigmouth" else definition(g.actor).cost
+	var fee := 1 if is_balance_v2() and state.battle.started else 0
+	return maxi(0, int(g.get("paid", fallback_cost)) - fee)
 
 func swap_guardian(id: int,to_pad: int) -> bool:
 	if not is_balance_v2() or state.battle.phase!="prep" or to_pad<0 or to_pad>=map_data().pads.size():return false

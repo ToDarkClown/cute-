@@ -100,7 +100,12 @@ func checkpoint() -> void:
 	var f=FileAccess.open(args[0],FileAccess.WRITE);f.store_string(JSON.stringify({"complete":false,"assertions":assertions,"failures":failures,"traces":traces},"\t"));f.close()
 func run() -> void:
 	var source=Model.new();var combinations=0
-	for l in source.s5.levels:
+	var selected:=""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--level="):selected=arg.get_slice("=",1)
+	var levels: Array=source.s5.levels.filter(func(l):return selected.is_empty() or l.id==selected)
+	check(not levels.is_empty(),"requested classic level exists")
+	for l in levels:
 		for recipe_id in l.route_pool:
 			for variant in ["A","B"]:
 				var result={}
@@ -108,15 +113,17 @@ func run() -> void:
 					result=play(l.id,recipe_id,variant,strategy)
 					if result.outcome=="victory":break
 				combinations+=1;traces.append(result);print("BASE ",l.id," ",recipe_id,"/",variant," ",result.outcome," strategy=",result.get("strategy")," hp=",result.get("hp")," ",result.get("error",""));check(result.outcome=="victory","baseline "+l.id+recipe_id+variant);checkpoint()
-	check(combinations==82,"82 permitted combinations")
+	if selected.is_empty():check(combinations==82,"82 permitted combinations")
 	for modifier in ["lean","rich","dual"]:
-		for l in source.s5.levels:
+		for l in levels:
 			var result=play(l.id,l.route_pool[0],"A",0,modifier);traces.append(result);print("MOD ",l.id," ",modifier," ",result.outcome," ",result.get("error",""));check(result.outcome=="victory","modifier "+l.id+modifier);checkpoint()
 	for id in ["L03","L05","L06","L08","C01","C02","C03"]:
+		if not selected.is_empty() and id!=selected:continue
 		var l=source.lookup(source.s5.levels,id);var result=play(id,l.route_pool[0],"B",0,"",true);traces.append(result);check(result.outcome=="victory","elite "+id)
-	for route_id in ["R05","R07"]:
-		for strategy in range(3):
-			var result=play("L06",route_id,"A",strategy);traces.append(result);check(result.outcome=="victory","representative lineup "+route_id+str(strategy))
+	if selected in ["","L06"]:
+		for route_id in ["R05","R07"]:
+			for strategy in range(3):
+				var result=play("L06",route_id,"A",strategy);traces.append(result);check(result.outcome=="victory","representative lineup "+route_id+str(strategy))
 	var args=OS.get_cmdline_user_args();var report={"complete":true,"assertions":assertions,"failures":failures,"combinations":combinations,"traces":traces,"method":"automated production-model trajectories; no desktop supplies or equipped talents; no manual play"}
 	if not args.is_empty():var f=FileAccess.open(args[0],FileAccess.WRITE);f.store_string(JSON.stringify(report,"\t"));f.close()
 	print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)

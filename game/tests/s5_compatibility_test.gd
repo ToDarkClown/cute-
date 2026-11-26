@@ -25,7 +25,45 @@ func compare(old: RefCounted, phase: String) -> void:
 			var id=old.state.battle.candidates[0];old.choose_upgrade(id,old.state.battle.reward_queue[0].source);modern.choose_upgrade(id,modern.state.battle.reward_queue[0].source)
 		else:break
 	cases.append({"phase":phase,"ruleset":modern.state.battle.ruleset,"passed":true})
+
+func check_malformed_s5_recovery() -> void:
+	var model = Model.new()
+	var store = Store.new()
+	store.folder = "user://s5_malformed_recovery"
+	var backup = model.state.duplicate(true)
+	backup.profile.coins = 73
+	check(store.save(backup) and store.save(backup), "create valid S5 main and backup")
+	var cases_to_corrupt := {
+		"version type": func(s): s.schema_version = "5",
+		"decoration list type": func(s): s.profile.decor = {},
+		"decoration entry type": func(s): s.profile.decor = [42],
+		"modifier entry type": func(s): s.profile.modifier_marks = [42],
+		"decoration slot missing": func(s): s.camp.decor_slots.erase("A"),
+		"card star type": func(s): s.profile.card_dex = {"bigmouth": {"count": 1, "best_star": {}}},
+		"missing battle clock": func(s): s.battle.erase("tick"),
+		"missing tool capacity": func(s): s.battle.erase("tool_capacity"),
+		"missing battle goal": func(s): s.battle.erase("goal"),
+		"malformed reward queue": func(s):
+			s.battle.phase = "reward"
+			s.battle.reward_queue = [42],
+	}
+	model.start_mission()
+	for label in cases_to_corrupt:
+		var broken = model.state.duplicate(true)
+		cases_to_corrupt[label].call(broken)
+		var path = store.folder + "/save.json"
+		var file = FileAccess.open(path, FileAccess.WRITE)
+		if file == null:
+			check(false, "S5 malformed fixture path is writable")
+			return
+		file.store_string(JSON.stringify(broken))
+		file.close()
+		var recovered = store.load_state()
+		check(recovered is Dictionary and recovered.profile.coins == 73 and not store.blocked,
+			"fallback to valid S5 backup after " + label)
+
 func run() -> void:
+	check_malformed_s5_recovery()
 	for original in [Model.normalize(JSON.parse_string(FileAccess.get_file_as_string("res://tests/s1_active_save.json"))),Old2.new().state,Old3.new().state]:
 		var legacy=Model.new();legacy.state=legacy.migrate(original);var validation=Store.new();check(validation.valid(legacy.state),"legacy schema"+str(original.schema_version)+" migration "+validation.error)
 		if not legacy.state.battle.is_empty():legacy.tick();check(legacy.state.battle.ruleset in ["S1","S2","S3"],"old stage rules remain frozen")

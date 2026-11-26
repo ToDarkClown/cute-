@@ -15,9 +15,13 @@ func native_visible() -> bool:
 	return status==0 and not result.is_empty() and result[0].strip_edges()=="1"
 func run() -> void:
 	app=load("res://scenes/garden_guard/app.tscn").instantiate();app.store.folder="user://pet_regression";root.add_child(app)
-	app.switch_mode("pet");app.companion_window.position=Vector2i(600,400);await frames()
+	app.switch_mode("pet")
+	var win: Window = app.companion_window
+	var area := DisplayServer.screen_get_usable_rect(win.current_screen)
+	win.position = area.position + (area.size - win.size) / 2
+	await frames()
 	check(native_visible(),"Windows HWND visible at pet startup")
-	var view=app.desktop_view;var win=app.companion_window
+	var view=app.desktop_view
 	var region=view.input_polygon()
 	for clip in app.model.s5.life_clips:
 		app.model.camp_goals.animate(clip.name);view.refresh()
@@ -27,10 +31,22 @@ func run() -> void:
 	app.model.camp_goals.animate("idle");view.refresh()
 	var original=win.position
 	var down=InputEventMouseButton.new();down.position=Vector2(80,110);down.button_index=MOUSE_BUTTON_LEFT;down.pressed=true;win.push_input(down,true)
-	var motion=InputEventMouseMotion.new();motion.position=Vector2(105,130);motion.relative=Vector2(25,20);motion.screen_relative=Vector2(25,20);motion.button_mask=MOUSE_BUTTON_MASK_LEFT;win.push_input(motion,true)
+	# The window itself can generate relative motion events. Only screen cursor displacement counts.
+	var motion=InputEventMouseMotion.new();motion.position=Vector2(105,130);motion.relative=Vector2(90,-80);motion.screen_relative=motion.relative;motion.button_mask=MOUSE_BUTTON_MASK_LEFT
+	win.push_input(motion,true)
+	check(win.position==original and not view.dragging,"relative mouse event alone cannot move the window")
+	var offset := Vector2i(25,20)
+	view.down=DisplayServer.mouse_get_position()-offset
+	win.push_input(motion,true)
+	await frames()
+	check(win.position==original+offset and view.dragging,"position remains under the screen pointer across frame updates")
+	check(native_visible() and win.mouse_passthrough_polygon==region,"moving keeps the HWND visible and its input region intact")
+	view.down=DisplayServer.mouse_get_position()-offset
+	win.push_input(motion,true)
 	var up=InputEventMouseButton.new();up.position=motion.position;up.button_index=MOUSE_BUTTON_LEFT;up.pressed=false;win.push_input(up,true)
-	check(win.position==original+Vector2i(25,20),"drag motion and release within one frame moves the native window")
+	check(win.position==original+offset,"release keeps the final screen position (%s, expected %s)" % [win.position,original+offset])
 	check(not view.pressed and not view.dragging,"release clears capture after fast drag")
+	check(app.model.state.settings.companion_window.position==[win.position.x,win.position.y],"drop records the final window position")
 	for i in range(5):
 		var right=InputEventMouseButton.new();right.position=Vector2(80,110) if not app.companion_menu.visible else app.desktop_view.foot_position()-Vector2(0,48);right.button_index=MOUSE_BUTTON_RIGHT;right.pressed=true;win.push_input(right,true)
 		await frames();check(app.companion_menu.visible==bool((i+1)%2),"right click toggles native context without resizing during input "+str(i))
@@ -46,5 +62,19 @@ func run() -> void:
 	check(seen.has("idle0") and seen.has("idle2") and seen.size()<=3,"quiet pet stays neutral and briefly blinks during sustained unfocused mode")
 	check(max_gap<2,"native window updates do not stall the process loop")
 	check(win.mouse_passthrough_polygon==view.input_polygon(),"OS input region remains aligned after resize and animation")
+	for actor in ["bigmouth", "bell"]:
+		if actor not in app.model.state.profile.unlocked:
+			app.model.state.profile.unlocked.append(actor)
+		check(app.model.camp_goals.select_actor(actor), "select directional pet " + actor)
+		win.position.x = area.position.x
+		await create_timer(0.25).timeout
+		check(view.sprite.flip_h and is_equal_approx(view.sprite.scale.x, view.sprite.scale.y),"left-side pet turns right " + actor)
+		win.position.x = area.end.x - win.size.x
+		await create_timer(0.25).timeout
+		check(not view.sprite.flip_h and is_equal_approx(view.sprite.scale.x, view.sprite.scale.y),"right-side pet turns left " + actor)
+	app.model.state.settings.reduced_motion = true
+	win.position.x = area.position.x
+	view.update_pet_facing(0.0)
+	check(view.sprite.flip_h and is_equal_approx(view.sprite.scale.x, view.sprite.scale.y),"reduced motion changes facing immediately")
 	app.audio.stop_all();var f=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);f.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"observed_animation_frames":seen.size(),"max_gap_seconds":max_gap},"\t"));f.close();print(JSON.stringify({"assertions":assertions,"failures":failures}));quit(0 if failures.is_empty() else 1)
 func _initialize() -> void:call_deferred("run")

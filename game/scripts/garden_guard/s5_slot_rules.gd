@@ -7,9 +7,11 @@ const FRUIT = "play_fruit"
 const NAMES = {REELS: "摇杆老虎机", FRUIT: "跑灯水果机"}
 const MAX_COINS = 1000000000
 const MAX_BET = 50
-const REEL_ACTORS = ["bigmouth", "slime", "mushroom"]
-const FRUIT_ACTORS = ["claude", "deepseek", "bell", "armadillo", "healer", "herb_snail", "longneck", "slime"]
-const FRUIT_LABELS = ["克劳德", "大肥鱼", "铃铛", "犰狳", "叶帽", "蜗牛", "哨兵", "史莱姆"]
+const REEL_ACTORS = ["bigmouth", "shell_thrower", "mushroom"]
+const FRUIT_ACTORS = ["claude", "deepseek", "bell", "wind_hare", "healer", "clover_medic", "longneck", "shell_thrower"]
+const FRUIT_LABELS = ["萝卜猫", "篮球鸡", "铃铛", "顺风哨兔", "叶帽", "三叶药果", "哨兵", "果壳投筐怪"]
+const REPLAY_ACTOR = "frost_moth"
+const REPLAY_LABEL = "霜扇蛾"
 const REPLAY = -1
 const DRAW_CELLS = [9, 21]
 const SMALL_MULTIPLIER = 2
@@ -30,8 +32,8 @@ const SPECIAL_LAMPS = {"super": [3, 15, 19, 7, 1, 6, 0, 5], "large_triple": [7, 
 const SPECIAL_RULES = {
 	"super": "全盘亮灯。八位角色各取最高倍率，合计派彩再翻倍。",
 	"train": "从抽奖格向前连续占 1–24 格，每格按倍率派奖。经过抽奖格时继续前进。",
-	"large_triple": "依次点亮犰狳 20 倍、铃铛 30 倍、大肥鱼 40 倍。",
-	"small_triple": "依次点亮哨兵 10 倍、叶帽 20 倍、蜗牛 15 倍。",
+	"large_triple": "依次点亮顺风哨兔 20 倍、铃铛 30 倍、篮球鸡 40 倍。",
+	"small_triple": "依次点亮哨兵 10 倍、叶帽 20 倍、三叶药果 15 倍。",
 }
 # Percent chances after the main lamp stops at an eligible draw cell.
 const TEST_SPECIAL_ODDS = {"super": 2, "train": 8, "large_triple": 4, "small_triple": 4}
