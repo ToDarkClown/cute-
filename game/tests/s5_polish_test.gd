@@ -25,10 +25,82 @@ func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	var window=app.companion_menu if app.companion_menu.visible else app.current_window()
 	window.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_polish_"+name+".png")
-func click(win: Window,p: Vector2) -> void:
+func click(win: Window,p: Vector2, button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
 	var motion=InputEventMouseMotion.new();motion.position=p;win.push_input(motion,true)
-	var down=InputEventMouseButton.new();down.button_index=MOUSE_BUTTON_LEFT;down.pressed=true;down.position=p;win.push_input(down,true)
-	var up=InputEventMouseButton.new();up.button_index=MOUSE_BUTTON_LEFT;up.position=p;win.push_input(up,true);await frames()
+	var down=InputEventMouseButton.new();down.button_index=button;down.pressed=true;down.position=p;win.push_input(down,true)
+	var up=InputEventMouseButton.new();up.button_index=button;up.position=p;win.push_input(up,true);await frames()
+
+func garden_plot_cards() -> void:
+	var model = app.model
+	var camp: Dictionary = model.state.camp
+	var original_camp := camp.duplicate(true)
+	var original_profile: Dictionary = model.state.profile.duplicate(true)
+	var window: Window = app.companion_window
+	var plot: Button = app.desktop_view.garden_plot_button
+	var menu: Window = app.companion_menu
+	camp.auto_care = false
+	camp.auto_mode = "wish"
+	camp.crop = false
+	model.state.profile.crops = ["daikon", "leafy", "edamame"]
+	await click(window, plot.get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	check(menu.title == "田地" and find_text(app.modal, "空田"), "right-clicking the plot opens its empty-state crop menu")
+	check(find_button(app.modal, "伙伴") == null and find_button(app.modal, "仓库") == null
+		and not find_text(app.modal, "料理台"), "plot menu excludes the general garden categories and cooking")
+	await shot("garden_plot_empty")
+	var fixed := find_button(app.modal, "叶菜")
+	app.companion_menu_scroll.ensure_control_visible(fixed)
+	await frames()
+	await click(menu, fixed.get_global_rect().get_center())
+	var selected := find_button(app.modal, "叶菜 · 当前")
+	check(camp.auto_mode == "fixed" and camp.auto_seed == "leafy" and selected.disabled, "automatic care plan updates and marks the chosen crop")
+	var toggle := find_button(app.modal, "开启自动种植")
+	await click(menu, toggle.get_global_rect().get_center())
+	check(camp.auto_care and find_text(app.modal, "自动种植 · 已开启"), "automatic planting can be enabled from the plot")
+	toggle = find_button(app.modal, "关闭自动种植")
+	await click(menu, toggle.get_global_rect().get_center())
+	check(not camp.auto_care, "automatic care can be disabled from the plot")
+	camp.crop = false
+	await create_timer(0.3).timeout
+	var sow := find_button(app.modal, "选种播种")
+	await click(menu, sow.get_global_rect().get_center())
+	var seed := find_button(app.modal, "播种" + model.crop_name("daikon"))
+	await click(menu, seed.get_global_rect().get_center())
+	check(camp.crop and camp.crop_id == "daikon", "seed selection sows the chosen crop from the plot menu")
+	await click(window, plot.get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	var water := find_button(app.modal, "浇水")
+	var before: float = camp.remaining
+	await click(menu, water.get_global_rect().get_center())
+	await create_timer(0.3).timeout
+	check(camp.watered and camp.remaining <= before - 15 and water.disabled, "watering keeps its existing effect and updates the card")
+	camp.remaining = 0.0
+	await create_timer(0.3).timeout
+	var harvest := find_button(app.modal, "收获")
+	check(harvest.visible and not water.visible, "the open card changes to harvest when the crop matures")
+	var harvested: int = model.state.profile.garden_harvests
+	var material: String = model.rules.camp.crop_materials[camp.crop_id]
+	camp.materials[material] = 0
+	await click(menu, harvest.get_global_rect().get_center())
+	check(not camp.crop and model.state.profile.garden_harvests == harvested + 1, "crop-menu harvest awards the existing result once")
+	await click(window, plot.get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	sow = find_button(app.modal, "选种播种")
+	await click(menu, sow.get_global_rect().get_center())
+	model.camp_farm("leafy")
+	camp.remaining = 0.0
+	seed = find_button(app.modal, "播种" + model.crop_name("daikon"))
+	await click(menu, seed.get_global_rect().get_center())
+	check(camp.crop and camp.crop_id == "leafy", "stale seed picker cannot harvest a crop planted while the picker was open")
+	app.close_modal()
+	camp.active_wish = ""
+	camp.materials.leaf = 3
+	model.state.profile.supply = 3
+	await click(window, plot.get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	harvest = find_button(app.modal, "收获")
+	await click(menu, harvest.get_global_rect().get_center())
+	check(not camp.crop and camp.materials.leaf == 4 and not menu.visible,
+		"crop-menu harvest adds to existing stock directly with full supplies")
+	model.state.camp = original_camp
+	model.state.profile = original_profile
+	app.desktop_view.refresh()
 func leaf_drag(win: Window, from: Vector2, to: Vector2) -> void:
 	var button := InputEventMouseButton.new()
 	button.position = from
@@ -51,7 +123,9 @@ func companion_pilot() -> void:
 	var c: Dictionary = m.state.camp
 	var view = app.desktop_view
 	var goals = m.camp_goals
-	for actor in goals.PLAY_PILOT_ACTORS:
+	check(m.s5.companions.size() == m.data.guardians.size()
+		and m.s5.companions.all(func(actor): return goals.REACTIONS.has(actor)), "every current guardian has a companion reaction profile")
+	for actor in m.s5.companions:
 		if actor not in m.state.profile.unlocked:
 			m.state.profile.unlocked.append(actor)
 		check(goals.select_actor(actor), "pilot actor can be selected " + actor)
@@ -76,7 +150,6 @@ func companion_pilot() -> void:
 		check(c.life_clip == "celebrate" and view.favorite_celebration(), "favorite has a follow-up reaction " + actor)
 		await shot("pilot_favorite_" + actor)
 		app.s4_menu.food()
-		await frames()
 		check(find_text(app.modal, "最喜欢"), "known favorite appears on the food menu " + actor)
 		app.close_modal()
 
@@ -85,6 +158,7 @@ func companion_pilot() -> void:
 			await frames()
 			app.s4_menu.play_menu()
 			await frames()
+			await select_arcade_tab(app.companion_menu, "陪伴互动")
 			var leaf_button := find_button(app.modal, "拿出叶片")
 			check(leaf_button != null, "play menu offers the toy in " + mode)
 			if leaf_button == null:
@@ -112,6 +186,7 @@ func companion_pilot() -> void:
 			check(view.play_leaf == null and not app.modal_open, "right-click puts the leaf away without opening the menu in " + mode)
 
 	app.switch_mode("pet")
+	goals.select_actor("bell")
 	check(goals.start_activity("play_pea", true), "pilot arcade starts")
 	app.resize_companion()
 	goals.finish_activity()
@@ -140,7 +215,7 @@ func companion_affection() -> void:
 	check(Store.new().valid(old), "older S5 save without affection block still validates")
 	check(m.migrate(old).camp.companion_affection.photos.is_empty(), "old S5 save receives empty photos")
 
-	for actor in goals.PLAY_PILOT_ACTORS:
+	for actor in m.s5.companions:
 		goals.select_actor(actor)
 		var before: int = goals.affection(actor)
 		check(before >= 3 and before < goals.AFFECTION_MAX, "petting, favorite, and free toy count once per actor")
@@ -184,17 +259,19 @@ func companion_affection() -> void:
 		await shot("affection_photo_" + actor)
 		check(goals.take_photo(actor) and camp.companion_affection.photos.count(actor) == 1, "retakes do not duplicate the album entry")
 		app.close_modal()
-
-	goals.animate("idle")
-	view.encounter_delay = 0.0
-	view.update_ambient(.1)
-	check(is_instance_valid(view.encounter_sprite), "a compatible unlocked guardian visits the garden")
-	view.update_ambient(2.1)
-	check(view.encounter_sprite == null, "garden visitors leave after the short encounter")
+		goals.animate("idle")
+		view.encounter_delay = 0.0
+		view.update_ambient(.1)
+		var guest := view.encounter_sprite as AnimatedSprite2D
+		check(is_instance_valid(guest) and guest.sprite_frames == app.art.life_frames(goals.REACTIONS[actor].neighbor),
+			"the preferred unlocked guardian visits " + actor)
+		view.update_ambient(2.1)
+		check(view.encounter_sprite == null, "garden visitors leave after the short encounter")
+	check(camp.companion_affection.photos.size() == m.s5.companions.size(), "the album contains one photo for each guardian")
 
 	app.model.state.settings.large_text = true
 	app.refresh_text_size()
-	app.open_shop()
+	await app.open_shop()
 	await frames()
 	var shop = app.shop_view
 	var tabs: Control = shop.scope_buttons.toys.get_parent()
@@ -222,7 +299,7 @@ func companion_affection() -> void:
 			await shot("affection_shop_purchase")
 		await click(app.companion_menu, shop.buy_button.get_global_rect().get_center())
 		check(id in camp.companion_affection.toys and m.state.profile.coins == balance - goals.TOYS[id].price,
-			"purchases save permanent ownership and exact price for %s (%s / %d)" % [id, shop.notice.text, m.state.profile.coins])
+			"purchases save permanent ownership and exact price for %s (%s / %d)" % [id, app.toast.text, m.state.profile.coins])
 		if id in camp.companion_affection.toys:
 			check(not shop.buy_button.visible and not goals.buy_toy(id).is_empty() and m.state.profile.coins == balance - goals.TOYS[id].price, "owned toys cannot be charged again")
 	await shot("affection_toy_shop")
@@ -235,6 +312,7 @@ func companion_affection() -> void:
 		for id in goals.TOYS:
 			app.s4_menu.play_menu()
 			await frames()
+			await select_arcade_tab(app.companion_menu, "陪伴互动")
 			var get_toy := find_button(app.modal, "拿出" + goals.TOYS[id].name)
 			check(get_toy != null, "owned toys appear in the play menu")
 			if get_toy == null:
@@ -253,7 +331,20 @@ func companion_affection() -> void:
 			if mode == "garden":
 				await shot("affection_" + id)
 			view.stop_leaf_play()
-	check(app.flush_save(), "pilot affection state can be saved")
+	for actor in m.s5.companions:
+		goals.select_actor(actor)
+		view.refresh()
+		for id in goals.TOYS:
+			view.start_leaf_play(id)
+			var active_toy: TextureRect = view.play_leaf
+			check(is_instance_valid(active_toy) and view.toy_kind == id, "%s can use %s" % [actor, id])
+			if is_instance_valid(active_toy):
+				var target: Vector2 = view.foot_position() + Vector2(36, -75)
+				await leaf_drag(app.companion_window, active_toy.get_global_rect().get_center(), target)
+				check(camp.life_clip == "play", "%s reacts to %s" % [actor, id])
+				view.stop_leaf_play()
+	app.commit("", "")
+	check(app.flush_save(), "all guardian affection records can be saved")
 	var saved: Dictionary = app.store.load_state()
 	check(saved.camp.companion_affection == camp.companion_affection, "progress, photos, and permanent toys survive reloading")
 	var invalid := saved.duplicate(true)
@@ -322,6 +413,13 @@ func rules() -> void:
 	var real_model=Model.new();real_model.start_mission();real_model.state.mode="pet";real_model.state.profile.supply=0;real_model.camp_goals.start_activity_legacy("play_pinball");table.id=real_model.state.camp.activity.id;table.actor=real_model.state.camp.selected_companion_id;real_model.state.camp.activity=table;real_model.camp_goals.finish_activity()
 	check(real_model.state.profile.supply==1 and real_model.state.camp.activity_result.score==80,"real pinball trajectory awards exactly one earned milestone")
 	var malformed=Arcade.legacy_new_game("play_bubble",1,false);malformed.erase("duration");check(not Arcade.valid(malformed),"missing required game field is safely rejected")
+func select_arcade_tab(window: Window, section: String) -> void:
+	var tabs: Control = app.modal.find_child("ArcadeTabs", true, false)
+	var button := find_button(tabs, section)
+	check(button != null, "小游戏分类入口可见 " + section)
+	if button != null:
+		await click(window, button.get_global_rect().get_center())
+
 func run() -> void:
 	rules()
 	app=load("res://scenes/garden_guard/app.tscn").instantiate();root.add_child(app);await frames()
@@ -329,46 +427,86 @@ func run() -> void:
 	var arcade_entry:=app.main_view.get_node("ArcadeMenuButton") as Button
 	await click(root,arcade_entry.get_global_rect().get_center())
 	check(app.modal_open and not app.small_mode(),"main toolbar opens the arcade library in the main window")
+	await shot("main_arcade_cabinets")
+	await select_arcade_tab(root, "分数挑战")
 	var start_game:=app.modal.find_child("Arcade_play_pea",true,false) as Button
 	check(start_game!=null,"main arcade card has a start action")
 	await shot("main_game_library")
 	if start_game!=null:
+		app.content_scroll.ensure_control_visible(start_game)
+		await frames()
 		await click(root,start_game.get_global_rect().get_center())
 		check(app.companion_window.visible and app.model.state.camp.activity.get("kind")=="play_pea","main arcade card opens the existing game window")
 		app.desktop_view.exit_activity();await frames()
 		check(not app.small_mode() and root.visible and not app.companion_window.visible,"exiting a game launched from the main window restores it")
 		check(app.model.state.battle==battle,"the arcade round preserves battle state")
 	app.switch_mode("garden");await frames()
-	check(app.desktop_view.buttons.size()==7,"garden keeps its plot, water, play, main, shop, pet mode and menu buttons")
+	check(app.desktop_view.buttons.size()==7 and find_button(app.desktop_view, "浇水") == null,
+		"garden retains typing mode and removes the bottom watering button")
 	for btn in app.desktop_view.buttons:check(btn.get_rect().end.x<=480 and btn.get_rect().end.y<=300,"garden action within viewport "+btn.text)
+	var typing := find_button(app.desktop_view, "打字模式")
+	var shop := find_button(app.desktop_view, "商城")
+	var arcade := find_button(app.desktop_view, "小游戏")
+	var main := find_button(app.desktop_view, "塔防主线")
+	check(typing.position.y == app.desktop_view.garden_menu_button.position.y and shop.position.y == arcade.position.y
+		and arcade.position.y == main.position.y and typing.position.y < shop.position.y, "garden places typing in the header and shop beside the renamed bottom actions")
+	await click(app.companion_window, typing.get_global_rect().get_center())
+	check(app.model.state.mode == "typing" and is_instance_valid(app.desktop_view.typing_view), "garden button enters typing mode")
+	app.switch_mode("garden");await frames()
 	var visitors=app.model.rules.visitors.duplicate();visitors.sort_custom(func(a,b):return a.name.length()>b.name.length())
 	app.model.state.camp.visitor=visitors[0].id;app.desktop_view.refresh();await shot("garden_clean")
+	await garden_plot_cards()
 	await click(app.companion_window,Vector2(408,28));check(app.modal_open,"single menu entry opens categories")
 	app.s4_menu.garden_menu("伙伴");await frames();var visitor=app.model.lookup(app.model.rules.visitors,app.model.state.camp.visitor)
 	check(find_text(app.modal,visitor.name),"complete visitor name appears in wrapped list")
 	await shot("visitor_list");app.desktop_view.visitor_menu();await frames();check(find_text(app.modal,visitor.name),"visitor detail preserves full name")
 	await shot("visitor_detail");app.close_modal()
-	app.s4_menu.play_menu();await frames()
-	for kind in Arcade.NAMES.keys()+Arcade.Slots.NAMES.keys():
-		var title: String=(Arcade.NAMES if kind in Arcade.NAMES else Arcade.Slots.NAMES)[kind]
-		check(find_text(app.modal,title) and app.modal.find_child("Arcade_"+kind,true,false)!=null,"game library includes a card and action for "+title)
+	arcade = find_button(app.desktop_view, "小游戏")
+	await click(app.companion_window, arcade.get_global_rect().get_center())
+	for kind in Arcade.Slots.NAMES:
+		var title: String = Arcade.Slots.NAMES[kind]
+		check(find_text(app.modal,title) and app.modal.find_child("Arcade_"+kind,true,false)!=null,"game library includes a cabinet and action for "+title)
+	check(app.modal.find_child("Arcade_play_pack",true,false)!=null and app.modal.find_child("Arcade_play_pea",true,false)==null,"机台页单独展示金币项目")
 	await shot("game_library")
+	await select_arcade_tab(app.companion_menu, "分数挑战")
+	for kind in Arcade.NAMES:
+		var title: String = Arcade.NAMES[kind]
+		check(find_text(app.modal,title) and app.modal.find_child("Arcade_"+kind,true,false)!=null,"game library includes a challenge and action for "+title)
+	check(app.modal.find_child("Arcade_play_pack",true,false)==null,"挑战页不混入金币机台")
 	app.close_modal()
 	app.model.state.settings.large_text=true
 	app.refresh_text_size()
+	var unlocked_crops: Array = app.model.state.profile.crops
+	app.model.state.profile.crops = ["daikon", "leafy", "edamame"]
+	var plot: Button = app.desktop_view.garden_plot_button
+	await click(app.companion_window, plot.get_global_rect().get_center(), MOUSE_BUTTON_RIGHT)
+	var close_plot := find_button(app.modal, "返回游戏")
+	check(find_text(app.modal, "种植方案") and app.companion_menu_scroll.get_global_rect().end.y <= close_plot.get_global_rect().position.y,
+		"large-text plot cards retain their fixed return action")
+	await shot("garden_plot_large")
+	app.close_modal()
+	app.model.state.profile.crops = unlocked_crops
 	app.s4_menu.garden_menu("种植");await frames()
 	for section in [["种植","料理台"],["伙伴",visitor.name],["收藏","当前心愿"],["系统","窗口与桌宠"]]:
 		var tab:=find_button(app.modal,section[0])
+		check(tab != null, "garden section is selectable: " + str(section[0]))
+		if tab == null:continue
 		await click(app.companion_menu,tab.get_global_rect().get_center())
-		var close:=find_button(app.modal,"返回游戏")
-		check(find_text(app.modal,section[1]) and app.companion_menu_scroll.get_global_rect().end.y<=close.get_global_rect().position.y,"large-text garden cards keep tabs and return action available for "+section[0])
+		var return_button:=find_button(app.modal,"回主线")
+		check(return_button != null and find_text(app.modal,section[1])
+			and app.companion_menu_scroll.get_global_rect().end.y<=return_button.get_global_rect().position.y,
+			"large-text garden cards keep tabs and return action available for "+section[0])
 		await shot("garden_large_"+str(section[0]))
 	app.s4_menu.play_menu();await frames()
+	await shot("game_library_large_cabinets")
+	await select_arcade_tab(app.companion_menu, "分数挑战")
 	var scroll: ScrollContainer=app.companion_menu_scroll
 	var scrollbar:=scroll.get_v_scroll_bar()
 	check(scrollbar.max_value>scrollbar.page,"large-text arcade library scrolls")
 	scroll.scroll_vertical=roundi(scrollbar.max_value);await frames()
 	var easy:=find_button(app.modal,"轻松模式")
+	var tabs: Control = app.modal.find_child("ArcadeTabs",true,false)
+	check(tabs.get_global_rect().end.y <= scroll.get_global_rect().position.y,"滚动挑战列表时分类保持可点击")
 	check(scroll.get_global_rect().has_point(easy.get_global_rect().get_center()),"light mode action is reachable by scrolling")
 	var easy_before: bool=app.model.state.settings.easy_play
 	await shot("game_library_large_bottom")
@@ -377,6 +515,9 @@ func run() -> void:
 	app.close_modal()
 	app.model.state.settings.large_text=false
 	app.refresh_text_size()
+	main = find_button(app.desktop_view, "塔防主线")
+	await click(app.companion_window, main.get_global_rect().get_center())
+	check(app.model.state.mode == "main" and app.model.state.battle == battle, "tower defense action restores the existing battle")
 	app.switch_mode("pet");await frames()
 	app.notify("伙伴已放下");await frames();check(app.toast_back.visible and app.toast.get_theme_color("font_color").r<.4 and app.toast_back.get_theme_stylebox("panel").bg_color.r>.9,"pet notification uses cream panel and dark brown text")
 	check(app.toast_back.position.x>=0 and app.toast_back.get_rect().end.x<=160 and app.toast_back.get_rect().end.y<=192,"notification stays inside pet window")

@@ -140,7 +140,7 @@ func check_reports(battle: Dictionary) -> void:
 		var legacy_detail := find_text(app.content_body.get_child(1), "查看详情")
 		await click(legacy_detail.get_global_rect().get_center())
 		check(find_text(app.content_body, "使用指令　1 次") != null and find_text(app.content_body, "没有漏防记录") != null, "legacy detail does not present a command as a hit")
-		var close := find_text(app.modal_actions, "返回游戏")
+		var close := find_text(app.modal_actions, "关闭")
 		await click(close.get_global_rect().get_center())
 		check(not app.modal_open, "report closes using the fixed footer")
 	check(battle == before.battle and profile.reports == before.profile.reports, "viewing reports does not change battle data or history")
@@ -201,29 +201,66 @@ func run() -> void:
 		check(app.content_scroll.get_v_scroll_bar().max_value >= app.content_scroll.get_v_scroll_bar().page, "dialog can scroll when necessary")
 		if screen == app.s4_menu.tools:
 			await screenshot("tools_cards")
-		app.notify("弹窗内的提示单独占一行")
+		var dialog_bounds: Rect2 = app.active_box.get_rect()
+		var scroll_bounds: Rect2 = app.content_scroll.get_rect()
+		var action_bounds: Rect2 = app.modal_actions.get_rect()
+		app.notify("提示在独立图层")
+		await frames()
+		check(not app.toast_back.get_global_rect().intersects(app.active_box.get_global_rect()), "short notification stays outside the dialog")
+		app.notify("多行提示\n出现时弹窗和滚动区保持原位\n底部按钮仍可正常点击")
 		await frames()
 		check(not app.toast_back.get_global_rect().intersects(app.modal_actions.get_global_rect()), "notification leaves dialog actions clear")
-		app.close_modal()
+		check(app.active_box.get_rect() == dialog_bounds and app.content_scroll.get_rect() == scroll_bounds
+			and app.modal_actions.get_rect() == action_bounds, "showing a multiline notification leaves dialog layout unchanged")
 		app.toast_time = 0
 		await frames()
+		check(app.active_box.get_rect() == dialog_bounds and app.content_scroll.get_rect() == scroll_bounds
+			and app.modal_actions.get_rect() == action_bounds, "expiring a notification leaves dialog layout unchanged")
+		app.close_modal()
 
-	battle.phase = "victory"
-	model.state.profile.cleared.append("G001")
-	app.show_result()
+	check(model.place("bigmouth", 0), "deploy a guardian to celebrate the victory")
+	var winning_guard: Dictionary = battle.guardians[0]
+	battle.phase = "goal"
+	battle.wave = model.level().waves.size()
+	battle.goal_deferred = true
+	battle.harvest_count = 1
+	battle.plots[0] = model.crop(battle.plot_crops[0]).main_waves
+	var coins_before: int = model.state.profile.coins
+	view.plot_action(0)
 	await frames()
-	check(app.active_box.size.y < 320, "battle result hugs content")
-	check(app.modal_actions.get_child_count() == 4, "all result actions retained")
+	check(battle.phase == "victory" and "G001" in model.state.profile.cleared, "final harvest settles and unlocks the next level")
+	check(app.battle_result_effect != null and not app.modal_open and app.battle_result_effect.won,
+		"victory feedback plays over the field before the result dialog")
+	check(model.state.profile.coins == coins_before + model.Progress.CLEAR_COINS,
+		"victory coins are already credited while the animation plays")
+	await create_timer(0.40).timeout
+	check(view.nodes[winning_guard.id].position.y < model.pad_position(winning_guard.pad).y,
+		"a surviving guardian jumps on the field")
+	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "金币 +%d" % model.Progress.CLEAR_COINS) != null,
+		"the victory banner shows the coin reward without overlapping floating balances")
+	await screenshot("victory_feedback")
+	press(KEY_SPACE)
+	await frames()
+	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + model.Progress.CLEAR_COINS,
+		"skipping victory feedback clears the effect and preserves the single payout")
+	check(app.modal_open and app.modal_actions.get_child_count() == 2 and app.modal_actions.get_child(0).text == "下一关"
+		and app.modal_actions.get_child(1).text == "原路重试", "victory offers next level first and same-route retry")
+	app.toast_time = 0
+	await frames()
+	check(app.active_box.size.y < 320, "battle result hugs content after the notice")
 	await screenshot("result_compact")
 	app.close_modal()
 	battle.phase = "prep"
+	battle.wave = 0
+	check(model.recall(winning_guard.id), "clear the formation for the next checks")
 	app.model.state.settings.large_text = true
 	app.refresh_text_size()
 	app.notify("行动提示不盖住战场底部操作按钮")
 	await frames()
 	check_sidebar(view)
 	await screenshot("battle_sidebar_large")
-	check(app.toast_back.get_global_rect().position.y >= view.start.get_global_rect().end.y, "large-text notice below combat buttons")
+	check(app.toast_back.get_rect().end.y == view.command_note.get_rect().end.y
+		and not app.toast_back.get_rect().intersects(view.speed_button.get_rect()), "large-text notice stays docked beside combat buttons")
 	var shop: Button = view.get_node("CosmeticShopButton")
 	var arcade: Button = view.get_node("ArcadeMenuButton")
 	check(shop.icon != null and arcade.icon != null and shop.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT
@@ -238,7 +275,7 @@ func run() -> void:
 	model.farm(0)
 	var food: int = battle.food
 	check(model.place("bigmouth", 0), "bigmouth can recruit")
-	check(battle.food == food - 2 and model.stats("bigmouth").damage == 8 and model.stats("bigmouth").interval_ticks == 22, "rebalanced price and attack profile")
+	check(battle.food == food - 2 and model.stats("bigmouth").damage == 8 and model.stats("bigmouth").interval_ticks == 21, "rebalanced price and attack profile")
 	var old_guard: Dictionary = battle.guardians[0]
 	old_guard.paid=2
 	check(model.recall(old_guard.id) and battle.food == food, "before first wave withdrawal refunds its paid two grain")
@@ -271,6 +308,151 @@ func run() -> void:
 	check(guard.hp == injured_hp + 32 and battle.food == 0 and battle.commands_left == remaining - 2 and app.aim_tool.is_empty(), "W immediately heals one injured guardian")
 	press(KEY_Q)
 	check(battle.commands_left == 0, "empty charges cannot be spent")
+
+	if not "G010" in model.state.profile.cleared:model.state.profile.cleared.append("G010")
+	if not "longneck" in model.state.profile.unlocked:model.state.profile.unlocked.append("longneck")
+	model.campaign.overrides.G011=model.campaign.base_level("G011")
+	model.campaign.cached_levels.erase("G011")
+	app.new_mission(false,"G011")
+	model.state.battle.wave=1
+	await frames()
+	check(view.throw_preview.visible and "10 物理" in view.throw_preview.text,"pilot preparation has a damage preview")
+	await click(view.throw_preview.get_global_rect().get_center())
+	check(view.throw_preview.button_pressed,"pilot preview toggles from the battlefield")
+	app.s4_menu.wave_details()
+	await frames()
+	check(find_text(app.content_body,"0.00s 果壳投筐怪 · 远投 10 物理")!=null,"wave details show the named pilot spawn")
+	app.close_modal()
+	check(model.place("longneck",1),"place a pilot target")
+	check(model.start_wave(),"start pilot for native feedback")
+	app.paused=true
+	model.tick()
+	await frames()
+	check(not view.throw_preview.visible and view.entry_cues.visible,"live cue replaces prep preview")
+	check(view.nodes[model.state.battle.enemies[0].id].sprite.animation=="windup","battle actor plays the new windup art")
+	await screenshot("shell_thrower_windup")
+	for i in range(24):model.tick()
+	await frames()
+	check(model.state.battle.get("seed_projectiles",[]).size()==1,"new seed is in flight")
+	for i in range(5):model.tick()
+	await frames()
+	check(not app.modal_open,"projectile is visible without a storage modal")
+	await screenshot("shell_thrower_flight")
+	for i in range(5):model.tick()
+	app.present_events()
+	check(find_text(view.board,"生命 −10")!=null,"pilot damage has a separate health caption")
+
+	var previous_battle: Dictionary = model.state.battle
+	app.campaign_view.show_chapter(2)
+	await frames()
+	var replay_button := find_text(app.modal_actions, "重玩本关") as Button
+	check(replay_button != null, "chapter browser offers replay of the current level")
+	if replay_button != null:
+		await click(replay_button.get_global_rect().get_center())
+		var restarted: Dictionary = model.state.battle
+		check(not app.modal_open and restarted.level == "G011" and restarted.phase == "prep",
+			"replay returns to preparation for the current level even while browsing another chapter")
+		check(restarted.id != previous_battle.id and restarted.wave == 0
+			and restarted.guardians.is_empty() and restarted.enemies.is_empty(),
+			"replay starts a fresh deployment from the first wave")
+		check(restarted.seed == previous_battle.seed and restarted.route == previous_battle.route,
+			"replay keeps the current route and seed")
+
+	if not "G031" in model.state.profile.cleared:model.state.profile.cleared.append("G031")
+	model.campaign.overrides.G032=model.campaign.base_level("G032")
+	model.campaign.cached_levels.erase("G032")
+	app.new_mission(false,"G032")
+	model.state.battle.wave=3
+	for pad in [11,6,7]:check(model.place("bigmouth",pad),"place a bigmouth on the reported formation")
+	var lower_tank: Dictionary=model.state.battle.guardians[0]
+	check(model.start_wave(),"start G032 wave four with the reported all-bigmouth formation")
+	app.paused=true
+	var flight_seen:=false
+	var throw_damage:=0
+	for i in range(220):
+		model.tick()
+		var flight: Array=model.state.battle.get("seed_projectiles",[])
+		if not flight_seen and not flight.is_empty() and model.state.battle.tick==flight[0].land-4:
+			flight_seen=true
+			check(flight[0].to==lower_tank.id,"the seed is aimed at the lower bigmouth")
+			await frames()
+			await screenshot("shell_thrower_bigmouth_flight")
+		for event in model.events:
+			if event.kind=="s5_throw_hit" and event.to==lower_tank.id:throw_damage+=event.hp_lost
+	check(flight_seen and throw_damage==10,"the reported formation sees a launched seed and 10 damage after physical resistance")
+
+	if not "G099" in model.state.profile.cleared:model.state.profile.cleared.append("G099")
+	app.new_mission(false,"G100")
+	model.state.battle.wave=model.level().waves.size()-1
+	await frames()
+	check(view.throw_preview.visible and "×1" in view.throw_preview.text,"G100 previews the finale thrower")
+	check(view.throw_preview.tooltip_text.count("路")>=1,"late preparation identifies the throwing lane")
+	app.s4_menu.wave_details()
+	await frames()
+	check(find_text(app.content_body,"披甲 · 远投 10 物理")!=null and find_text(app.content_body,"物抗10%")!=null,"late wave details show actual thrower armor and damage")
+	app.close_modal()
+	check(model.place("longneck",1) and model.start_wave(),"start G100 to inspect the armored actor")
+	app.paused=true
+	var first_thrower: Dictionary=model.wave_queue().filter(func(s):return s.enemy=="shell_thrower")[0]
+	for i in range(first_thrower.at_tick+1):model.tick()
+	await frames()
+	var armored: Array=model.state.battle.enemies.filter(func(e):return e.actor=="shell_thrower")
+	check(not armored.is_empty() and view.nodes[armored[0].id].armor==10,"armored thrower has its battle badge")
+
+	app.new_mission(false, "G001")
+	battle = model.state.battle
+	app.paused = true
+	check(model.place("bigmouth", 0) and model.start_wave(), "start a battle to verify terminal leak feedback")
+	battle.hp = 1
+	battle.shield = 0
+	model.combat.spawn({"enemy": model.wave_queue()[0].enemy, "lane": 0, "distance": model.path_length(0)})
+	app.combat_step()
+	var defeat: Control = app.battle_result_effect
+	check(battle.phase == "defeat" and battle.report_saved and defeat != null and not defeat.won and not app.modal_open,
+		"the terminal leak archives defeat and starts feedback before showing the results")
+	check(find_text(defeat, "萝卜仓失守") != null, "defeat feedback names the failed objective")
+	await create_timer(0.52).timeout
+	await screenshot("defeat_feedback")
+	await create_timer(1.05).timeout
+	check(app.battle_result_effect == null and app.modal_open and find_text(app.active_box, "守护失败") != null,
+		"defeat automatically opens the result dialog when feedback finishes")
+	var retry := find_text(app.modal_actions, "原路重试")
+	check(retry is Button, "defeat offers a same-route retry")
+	if retry is Button:
+		await click(retry.get_global_rect().get_center())
+	check(model.state.battle.phase == "prep" and model.state.battle.id != battle.id and not app.modal_open,
+		"retry returns to deployment with a fresh battle")
+
+	battle = model.state.battle
+	battle.phase = "goal"
+	battle.goal_deferred = true
+	model.state.settings.reduced_motion = true
+	app.start_or_resume()
+	var gentle: Control = app.battle_result_effect
+	check(gentle != null and gentle.reduced_motion and gentle.duration < 1.0
+		and find_text(gentle, "成熟作物不足") != null, "reduced motion keeps the harvest failure reason in a shorter effect")
+	if gentle != null:
+		await click(gentle.center)
+	check(app.battle_result_effect == null and app.modal_open, "a click skips the reduced-motion effect")
+
+	app.close_modal()
+	app.new_mission(false, "G001")
+	battle = model.state.battle
+	battle.wave = model.level().waves.size()
+	battle.after_rewards = "victory"
+	var reward_source: String = battle.id + "_last_card"
+	model.offer(reward_source)
+	model.next_reward()
+	app.show_reward()
+	app.reward_ready_at = 0
+	app.s4_menu.select_reward(battle.candidates[0], reward_source)
+	check(battle.phase == "victory" and app.battle_result_effect != null and not app.modal_open,
+		"the last reward card hands off to victory feedback")
+	app.switch_mode("garden")
+	await create_timer(0.95).timeout
+	check(app.battle_result_effect == null and not app.modal_open, "leaving the field cancels the pending result dialog")
+	app.switch_mode("main")
+	check(app.battle_result_effect == null and app.modal_open, "returning to a completed mission opens the summary without replay")
 
 	await frames()
 	app.audio.stop_all()

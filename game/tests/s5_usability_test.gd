@@ -47,7 +47,7 @@ func fresh_game(kind: String) -> void:
 	await frames()
 func model_checks() -> void:
 	var m=Model.new();m.start_mission();m.state.mode="pet";var c=m.state.camp;var goals=m.camp_goals;var store=Store.new();store.folder="user://usability_model"
-	check(m.stats("bigmouth").radius==104 and m.stats("longneck").radius==210,"melee and ranged rebalance")
+	check(m.stats("bigmouth").radius==96 and m.stats("longneck").radius==224,"melee and ranged rebalance")
 	goals.start_activity_legacy("play_pea");var a=c.activity
 	check(store.valid(m.state),"new arcade save valid: "+store.error)
 	a.pea={"x":180.0,"y":151.0};goals.activity_input(Vector2(180,151))
@@ -91,7 +91,14 @@ func run() -> void:
 		if not id in app.model.state.profile.unlocked:
 			check(btn.disabled and find_text(btn,app.model.guard_unlock_hint(id)),"locked guardian requirement visible "+id)
 	check(app.ui_theme.get_color("font_disabled_color","Button").a==1,"locked text stays opaque")
-	app.show_levels();await frames();check(find_text(app.modal,"L09"),"locked levels retain name and requirements");await shot("locked_levels");app.close_modal();await frames();await shot("locked_guards")
+	app.show_levels();await frames()
+	var locked_level: Dictionary = app.model.campaign.levels.G009
+	var locked_cards: Array = app.modal.find_children("*", "Button", true, false).filter(func(button):
+		return button.disabled and button.tooltip_text.begins_with(locked_level.name + "\n"))
+	check(find_text(app.modal, locked_level.name) and locked_cards.size() == 1
+		and "先通关 " + locked_level.unlock_after in locked_cards[0].tooltip_text,
+		"locked campaign level retains its name and prerequisite")
+	await shot("locked_levels");app.close_modal();await frames();await shot("locked_guards")
 	check(not find_text(app.main_view,"道路布局") and not app.s4_menu.has_method("gate_preview"),"no road layout selector remains");await shot("simultaneous_roads")
 	app.model.farm(0);app.model.place("bigmouth",0);app.model.start_wave();app.model.state.settings.auto_aim_pause=true;app.paused=false;app.focused=true
 	var tick=app.model.state.battle.tick;app.begin_aim("whistle_focus");check(not app.paused,"Q targeting ignores old auto-pause preference")
