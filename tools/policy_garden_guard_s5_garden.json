@@ -1,0 +1,60 @@
+{
+  "license": "Original Guard the Radish Garden project artwork",
+  "provenance": "Original vector drawings for the S5 garden and tower-defense fields, with separate growing and mature stages.",
+  "images": [
+    {
+      "id": "crop_carrot",
+      "target": "res://assets/garden_guard_s5/crops/carrot.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "b4f2c4fca3c043db38e3450e4e3bab0d30b2f570bb861201b700a9d8cfd8dc57"
+    },
+    {
+      "id": "s5_growth_carrot",
+      "target": "res://assets/garden_guard_s5/crops/carrot_middle.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "9ad6a7f26db4582f94cf09558401fcc2a9b2fcaf0047fc584b5d72fd4531b551"
+    },
+    {
+      "id": "crop_tomato",
+      "target": "res://assets/garden_guard_s5/crops/tomato.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "7f2104bc5f6d39bd9d767fdfbc2686b45a3bcd03bc378b6251e7202d1eb511a5"
+    },
+    {
+      "id": "s5_growth_tomato",
+      "target": "res://assets/garden_guard_s5/crops/tomato_middle.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "706f56739f6e5dcbcbf4fcab04911fc1c528f05011ef109f1d2d5e2b5dca4b77"
+    },
+    {
+      "id": "crop_pumpkin",
+      "target": "res://assets/garden_guard_s5/crops/pumpkin.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "05fbc622a5caa3bc44fce826fce76947e3edc415a7ecee6568936cc911aee3e9"
+    },
+    {
+      "id": "s5_growth_pumpkin",
+      "target": "res://assets/garden_guard_s5/crops/pumpkin_middle.svg",
+      "canvas": [
+        96,
+        96
+      ],
+      "sha256": "55e076557e5d7babfd6abe7945daa393d90bc012c8e15b2f67d8f8646a3ba204"
+    }
+  ]
+}
