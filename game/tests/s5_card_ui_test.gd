@@ -29,7 +29,7 @@ func cards(node: Node) -> int:
 	for child in node.get_children():count+=cards(child)
 	return count
 
-func click_control(control: Control) -> void:
+func click_control(control: Control, button := MOUSE_BUTTON_LEFT) -> void:
 	if control==null:
 		check(false,"expected action exists")
 		return
@@ -41,7 +41,7 @@ func click_control(control: Control) -> void:
 	var point=control.get_global_rect().get_center()
 	var motion=InputEventMouseMotion.new();motion.position=point;window.push_input(motion,true)
 	for pressed in [true,false]:
-		var event=InputEventMouseButton.new();event.position=point;event.button_index=MOUSE_BUTTON_LEFT;event.pressed=pressed
+		var event=InputEventMouseButton.new();event.position=point;event.button_index=button;event.pressed=pressed
 		window.push_input(event,true)
 	await frames()
 
@@ -110,13 +110,62 @@ func check_screens() -> void:
 			await click_control(find_text(app.modal_actions,"取消"))
 			check(not app.modal_open and confirmed==0,"cancel preserves current work")
 			if mode=="pet":
-				app.s4_menu.pet_menu()
-				await frames()
-				await page_check("pet_menu_"+suffix)
-				await capture("pet_menu"+("_large" if large else ""))
-				await click_control(find_text(app.companion_menu_body,"大小与设置"))
-				check(find_text(app.companion_menu_body,"窗口大小")!=null,"pet menu opens settings through card action")
-				app.close_modal()
+				await check_pet_menu(large)
+
+func check_pet_menu(large: bool) -> void:
+	app.s4_menu.pet_menu()
+	await frames()
+	await page_check("pet_menu_large" if large else "pet_menu")
+	var body: VBoxContainer=app.companion_menu_body
+	var interaction: VBoxContainer=find_text(body,"伙伴互动").get_parent().get_parent()
+	var game: Control=find_text(body,"打开小游戏")
+	var shop: Control=find_text(body,"逛萝卜小铺")
+	for action in ["摸摸","喂食","休息","陪伴玩具","更换伙伴"]:
+		check(find_text(interaction,action)!=null,"pet interactions stay together: "+action)
+	check(game.get_parent()!=shop.get_parent() and game.get_parent().get_parent().get_meta("menu_card",false)
+		and shop.get_parent().get_parent().get_meta("menu_card",false),"arcade and shop have separate feature cards")
+	check(game.get_global_rect().position.y==shop.get_global_rect().position.y,"arcade and shop are visible side by side")
+	check(find_text(body,"卡牌图鉴").get_global_rect().position.y>game.get_global_rect().end.y,"collection comes after the main actions")
+	await capture("pet_menu_large" if large else "pet_menu")
+	await click_control(game)
+	check(app.modal.find_child("Arcade_play_pack",true,false)!=null,"pet menu opens the arcade library")
+	app.s4_menu.pet_menu()
+	await frames()
+	await click_control(find_text(app.companion_menu_body,"陪伴玩具"))
+	check(find_text(app.companion_menu_body,"拿出叶片")!=null,"companion interaction opens the toy list directly")
+	app.s4_menu.pet_menu()
+	await frames()
+	await click_control(find_text(app.companion_menu_body,"逛萝卜小铺"))
+	var shop_deadline := Time.get_ticks_msec()+3000
+	while not app.shop_open() and Time.get_ticks_msec()<shop_deadline:await process_frame
+	check(app.shop_open(),"shop feature card opens the shop")
+	app.close_modal()
+	app.s4_menu.pet_menu()
+	await frames()
+	await click_control(find_text(app.companion_menu_body,"卡牌图鉴"))
+	var book: Node=app.modal.find_child("CardDexBook",true,false)
+	check(is_instance_valid(book),"pet menu opens the card dex")
+	if is_instance_valid(book):
+		app.menu_height=410
+		await app.fit_companion_menu(app.companion_menu_body)
+		await frames()
+		var scroll: ScrollContainer=app.companion_menu_scroll
+		check(scroll.get_v_scroll_bar().max_value>scroll.get_v_scroll_bar().page,"short card dex scrolls the book")
+		check(not scroll.is_ancestor_of(book._next) and app.active_box.get_global_rect().encloses(book._next.get_global_rect()),"short card dex keeps next page inside the window")
+		scroll.scroll_vertical=roundi(scroll.get_v_scroll_bar().max_value)
+		await frames()
+		await capture("pet_dex_short_large" if large else "pet_dex_short")
+		var before: int=book.spread
+		await click_control(book._next)
+		await create_timer(.45).timeout
+		check(book.spread==before+1,"short card dex turns to the next page from the fixed footer")
+		await click_control(book._previous)
+		await create_timer(.45).timeout
+		check(book.spread==before,"short card dex returns to the previous page")
+		await click_control(find_text(app.modal_actions,"返回"))
+	await click_control(find_text(app.companion_menu_body,"设置"))
+	check(find_text(app.companion_menu_body,"窗口大小")!=null,"pet menu opens settings through card action")
+	app.close_modal()
 
 func check_actions() -> void:
 	app.switch_mode("main")
@@ -125,19 +174,48 @@ func check_actions() -> void:
 	await frames()
 	var battle: Dictionary=app.model.state.battle
 	battle.plots[0]=-1
-	app.choose_seed(0,false)
+	app.model.state.profile.crops = ["leafy", "carrot", "daikon", "tomato", "edamame", "pumpkin"]
+	app.main_view.refresh_farm(battle)
+	var plot: Button=app.main_view.plot_buttons[0]
+	var hint:=plot.get_node("SeedHint") as Label
+	check(hint.text=="右键换种" and hint.visible,"empty main plot shows a right-click hint")
+	await click_control(hint,MOUSE_BUTTON_RIGHT)
+	check(app.modal_open and battle.plots[0]==-1,"right-click opens the picker without planting")
+	check(cards(app.content_body) == 7, "seed picker shows all six crops")
+	for detail in ["1 波成熟 · 收获 1 粮", "1 波成熟 · 收获 2 粮", "2 波成熟 · 收获 2 粮",
+			"2 波成熟 · 收获 3 粮", "3 波成熟 · 收获 4 粮", "3 波成熟 · 收获 3 粮"]:
+		check(find_text(app.content_body, detail) != null, "seed picker lists " + detail)
+	await page_check("six_seed_choices")
+	await capture("seed_choices")
+	app.close_modal()
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	app.choose_seed(0, false)
 	await frames()
+	await page_check("six_seed_choices_large")
+	await capture("seed_choices_large")
+	app.close_modal()
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+	app.choose_seed(0, false)
+	await frames()
+	plot = app.main_view.plot_buttons[0]
+	hint = plot.get_node("SeedHint") as Label
 	var food: int=battle.food
 	await click_control(find_text(app.content_body,"播种叶菜"))
 	check(battle.plot_crops[0]=="leafy" and battle.plots[0]==0,"seed card plants chosen main crop")
 	check(battle.food==food and not app.modal_open,"planting keeps food and closes picker")
-	app.choose_seed(0,false)
+	await click_control(plot,MOUSE_BUTTON_RIGHT)
 	check(not app.modal_open and battle.plot_crops[0]=="leafy","occupied field rejects seed change")
 	battle.plots[0]=-1
 	app.choose_seed(0,false)
 	await frames()
 	check(find_text(app.content_body,"当前沿用的种子")!=null,"seed picker shows saved seed")
 	app.close_modal()
+	app.main_view.refresh_farm(battle)
+	await click_control(hint)
+	check(not app.modal_open and battle.plot_crops[0]=="leafy" and battle.plots[0]==0,"left-click through the hint plants the saved seed")
+	battle.plots[0]=-1
 	app.model.state.profile.crops=["daikon"]
 	app.choose_seed(0,false)
 	await frames()
@@ -172,7 +250,7 @@ func check_actions() -> void:
 	app.model.set_decor("A","camp_decor_01")
 	app.s4_menu.decor("B")
 	await frames()
-	await click_control(find_text(app.content_body,"放入 B 槽"))
+	await click_control(find_text(app.content_body,"挂在中间"))
 	check(app.model.state.camp.decor_slots.B=="camp_decor_01" and app.model.state.camp.decor_slots.A=="","decor card moves existing item once")
 	app.close_modal()
 	app.confirm("确认操作",func():confirmed+=1)
@@ -194,10 +272,16 @@ func check_actions() -> void:
 	await frames()
 	battle=app.model.state.battle
 	battle.phase="victory"
+	check(app.model.settle(),"classic victory unlocks the following level")
 	app.show_result()
 	await frames()
 	await page_check("result")
 	await capture("result")
+	var next := find_text(app.modal_actions,"下一关")
+	check(next != null and not next.disabled,"victory makes the next classic level available")
+	if next != null:
+		await click_control(next)
+		check(app.model.state.battle.level=="L09" and app.model.state.battle.phase=="prep","next level enters its deployment phase")
 	app.close_modal()
 
 func check_other_dialogs() -> void:
@@ -210,12 +294,10 @@ func check_other_dialogs() -> void:
 	var coins: int=app.model.state.profile.coins
 	app.desktop_view.farm()
 	await frames()
-	await page_check("full_harvest")
-	await capture("full_harvest")
-	check(camp.crop,"capacity warning preserves mature crop")
-	await click_control(find_text(app.companion_menu_body,"收成兑换"))
-	check(not camp.crop and app.model.state.profile.coins==coins+app.model.Progress.HARVEST_COINS,"harvest exchange awards coins once")
-	check(camp.materials=={"leaf":3,"root":3,"bean":3} and app.model.state.profile.supply==3,"coin exchange preserves full material and supply stock")
+	check(not app.companion_menu.visible and not camp.crop, "harvest completes directly in the garden window")
+	check(app.model.state.profile.coins == coins + app.model.Progress.HARVEST_COINS, "harvest awards coins once")
+	check(camp.materials == {"leaf":3,"root":4,"bean":3} and app.model.state.profile.supply == 3,
+		"harvest adds only the selected vegetable when supplies are full")
 	app.s4_menu.story(app.model.rules.wishes[0])
 	await frames()
 	await page_check("collection_story")
@@ -225,8 +307,9 @@ func check_other_dialogs() -> void:
 	app.s4_menu.decor("A")
 	await frames()
 	await page_check("empty_decor")
-	check(find_text(app.companion_menu_body,"还没有摆件")!=null,"empty decor shows acquisition hint")
+	check(find_text(app.companion_menu_body,"还没有挂饰")!=null,"empty decor shows acquisition hint")
 	app.close_modal()
+	check(app.flush_save(),"finish outstanding saves before injecting a storage error")
 	app.store.error="模拟保存失败，请检查存档目录。"
 	app.show_storage_problem()
 	await frames()
@@ -236,7 +319,7 @@ func check_other_dialogs() -> void:
 	app.store.error=""
 	app.switch_mode("main")
 	await frames()
-	app.open_editor("G001")
+	await app.open_editor("G001")
 	await frames()
 	var file_action=find_text(app.editor_layer,"导入 / 导出")
 	await click_control(file_action)
@@ -247,6 +330,27 @@ func check_other_dialogs() -> void:
 	check(app.flush_save(),"edited settings and UI actions can be saved")
 	var restored: Variant=app.store.load_state()
 	check(restored is Dictionary and is_equal_approx(restored.settings.volume,.35) and restored.settings.large_text,"settings survive save and reload")
+
+func check_seed_terrain() -> void:
+	app.model.state.profile.cleared.append("G021")
+	app.model.state.profile.crops = ["daikon", "leafy"]
+	app.new_mission(false, "G022")
+	var battle: Dictionary = app.model.state.battle
+	battle.plots[0] = -1
+	app.main_view.refresh_farm(battle)
+	await frames()
+	check(app.model.is_fertile_plot(1) and not app.model.is_fertile_plot(0), "G022 has a fertile and an ordinary plot")
+	await click_control(app.main_view.plot_buttons[1].get_node("SeedHint"), MOUSE_BUTTON_RIGHT)
+	check(app.modal_open and find_text(app.content_body, "2 波成熟 · 收获 5 粮\n含沃土 +3 粮") != null,
+		"fertile plot shows the increased daikon harvest")
+	await page_check("fertile_seed_choices")
+	app.close_modal()
+	await click_control(app.main_view.plot_buttons[0].get_node("SeedHint"), MOUSE_BUTTON_RIGHT)
+	check(app.modal_open and find_text(app.content_body, "2 波成熟 · 收获 2 粮") != null
+		and find_text(app.content_body, "1 波成熟 · 收获 1 粮") != null
+		and find_text(app.content_body, "沃土") == null, "ordinary plot shows only its own harvest after viewing fertile soil")
+	await page_check("ordinary_seed_choices_after_fertile")
+	app.close_modal()
 
 func run() -> void:
 	app=load("res://scenes/garden_guard/app.tscn").instantiate()
@@ -260,6 +364,7 @@ func run() -> void:
 	await check_screens()
 	await check_actions()
 	await check_other_dialogs()
+	await check_seed_terrain()
 	app.audio.stop_all()
 	var result={"assertions":assertions,"failures":failures}
 	var report=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)

@@ -1,0 +1,375 @@
+extends VBoxContainer
+
+signal spread_changed(index: int)
+signal completed_pages_viewed(indices: Array[int])
+
+const Collection = preload("res://scripts/garden_guard/s5_card_collection.gd")
+const CardData = preload("res://scripts/card_pack/card_data.gd")
+const RarityReveal = preload("res://scripts/card_pack/rarity_reveal.gd")
+const FontUI = preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
+const PALETTES := {
+	"arcade": {
+		"cover": Color("2b2118"),
+		"edge": Color("b58b42"),
+		"paper": Color("302a22"),
+		"ink": Color("f5e3bd"),
+		"muted": Color("baa98b"),
+		"binding": Color("30251b"),
+	},
+	"main": {
+		"cover": Color("895a3e"),
+		"edge": Color("cba475"),
+		"paper": Color("fff3da"),
+		"ink": Color("4d3126"),
+		"muted": Color("7b624c"),
+		"binding": Color("6c4632"),
+	},
+	"companion": {
+		"cover": Color("526447"),
+		"edge": Color("9ba671"),
+		"paper": Color("f1f3d9"),
+		"ink": Color("34452a"),
+		"muted": Color("5f6f4f"),
+		"binding": Color("425338"),
+	},
+}
+const LEAVES_PER_SPREAD := 2
+const TURN_HALF_TIME := 0.19
+
+var spread := 0
+var reduced_motion := false
+var large_text := false
+var skin := "main"
+var profile: Dictionary = {}
+var guardian_order: Array = []
+var portrait: Callable
+var navigation: HBoxContainer
+
+var _pages: Array
+var _colors: Dictionary
+var _book: Control
+var _leaves: Array[Panel] = []
+var _previous: Button
+var _next: Button
+var _summary: Label
+var _turn: Tween
+var _celebrated_here: Array[int] = []
+
+func _ready() -> void:
+	name = "CardDexBook"
+	_colors = PALETTES[skin]
+	_pages = Collection.dex_pages()
+	spread = clampi(spread, 0, _spread_count() - 1)
+	custom_minimum_size.y = 370 if skin == "companion" else 510
+	add_theme_constant_override("separation", 8)
+
+	_summary = _label("", 19, _colors.ink if skin == "arcade" else _colors.muted)
+	_summary.name = "CardDexInfo"
+	_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	add_child(_summary)
+
+	_book = _panel(_colors.cover, _colors.edge, 12, 3)
+	_book.size_flags_vertical = SIZE_EXPAND_FILL
+	add_child(_book)
+	for side in LEAVES_PER_SPREAD:
+		# Layered paper edges remain visible beneath the turning leaf.
+		var edges := _panel(_colors.paper.darkened(0.16), _colors.edge, 6)
+		_book.add_child(edges)
+		_place_leaf(edges, side, 2.0)
+
+	var seam := ColorRect.new()
+	seam.color = _colors.binding
+	seam.mouse_filter = MOUSE_FILTER_IGNORE
+	_book.add_child(seam)
+	seam.set_anchors_and_offsets_preset(PRESET_CENTER)
+	seam.anchor_top = 0.0
+	seam.anchor_bottom = 1.0
+	seam.offset_left = -2.0
+	seam.offset_right = 2.0
+	seam.offset_top = 7.0
+	seam.offset_bottom = -7.0
+	seam.z_index = 3
+
+	var nav := navigation
+	if nav == null:
+		nav = HBoxContainer.new()
+		nav.alignment = BoxContainer.ALIGNMENT_CENTER
+		nav.add_theme_constant_override("separation", 14)
+		add_child(nav)
+	_previous = _button("◀ 上一页", turn.bind(-1))
+	_previous.name = "CardDexPrevious"
+	nav.add_child(_previous)
+	_next = _button("下一页 ▶", turn.bind(1))
+	_next.name = "CardDexNext"
+	nav.add_child(_next)
+	if navigation != null:
+		for button in [_previous, _next]:
+			button.size_flags_horizontal = SIZE_EXPAND_FILL
+			button.custom_minimum_size.y = 44
+		nav.move_child(_previous, 0)
+		nav.move_child(_next, 1)
+	_show_spread(spread)
+	get_window().visibility_changed.connect(_queue_completion_effect)
+
+func _spread_count() -> int:
+	return ceili(float(_pages.size()) / LEAVES_PER_SPREAD)
+
+func turn(direction: int) -> void:
+	var target := spread + direction
+	if _turn != null or target < 0 or target >= _spread_count():
+		return
+	if reduced_motion:
+		_show_spread(target)
+		return
+
+	_previous.disabled = true
+	_next.disabled = true
+	var incoming := _make_spread(target)
+	var front_side := 1 if direction > 0 else 0
+	var back_side := 1 - front_side
+	var front := _leaves[front_side]
+	var back := incoming[back_side]
+	# The next sheet is uncovered on the departure side. The reverse face
+	# swings across the binding over the stationary sheet on the other side.
+	_book.move_child(incoming[front_side], front.get_index())
+	back.hide()
+	front.z_index = 2
+	back.z_index = 2
+	front.pivot_offset = Vector2(front.size.x if front_side == 0 else 0.0, front.size.y * 0.5)
+	back.resized.connect(func() -> void:
+		back.pivot_offset = Vector2(back.size.x if back_side == 0 else 0.0, back.size.y * 0.5))
+	back.pivot_offset = Vector2(back.size.x if back_side == 0 else 0.0, back.size.y * 0.5)
+	_turn = create_tween()
+	_turn.tween_method(_curl.bind(front), 1.0, 0.0, TURN_HALF_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_turn.tween_callback(func() -> void:
+		front.hide()
+		_curl(0.0, back)
+		back.show())
+	_turn.tween_method(_curl.bind(back), 0.0, 1.0, TURN_HALF_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_turn.tween_callback(func() -> void:
+		_turn = null
+		back.z_index = 0
+		_replace_spread(target, incoming))
+
+func _curl(width: float, leaf: Panel) -> void:
+	leaf.scale = Vector2(maxf(0.001, width), 1.0 + sin(width * PI) * 0.045)
+	var shade := lerpf(0.66, 1.0, width)
+	leaf.modulate = Color(shade, shade, shade)
+
+func _show_spread(index: int) -> void:
+	_replace_spread(index, _make_spread(index))
+
+func _replace_spread(index: int, incoming: Array[Panel]) -> void:
+	for leaf in _leaves:
+		_book.remove_child(leaf)
+		leaf.queue_free()
+	var changed := spread != index
+	spread = index
+	_leaves = incoming
+	_previous.disabled = spread == 0
+	_next.disabled = spread == _spread_count() - 1
+	var dex: Dictionary = profile.get("card_dex", {})
+	var total := 0
+	var owned := 0
+	for page in _pages:
+		total += page.size()
+		owned += _owned_on_page(page, dex)
+	var star := int(_pages[spread * LEAVES_PER_SPREAD][0].star)
+	_summary.text = "%d 星卡牌   ·   %d / %d 页   ·   总收集 %d / %d" % [star, spread + 1, _spread_count(), owned, total]
+	if changed:
+		spread_changed.emit(spread)
+	_queue_completion_effect()
+
+func _queue_completion_effect() -> void:
+	if is_inside_tree() and get_window().visible:
+		_celebrate_completed_pages.call_deferred(spread)
+
+func _celebrate_completed_pages(index: int) -> void:
+	if not is_inside_tree() or index != spread or _turn != null or not get_window().visible:
+		return
+	if _leaves.any(func(leaf: Panel) -> bool: return leaf.size.x < 64.0 or leaf.size.y < 64.0):
+		return
+	var dex: Dictionary = profile.get("card_dex", {})
+	var seen: Array = profile.get("card_dex_completed_seen", [])
+	var newly_visible: Array[int] = []
+	for side in _leaves.size():
+		var page_index := index * LEAVES_PER_SPREAD + side
+		if page_index in seen or page_index in _celebrated_here or not Collection.page_complete(_pages[page_index], dex):
+			continue
+		newly_visible.append(page_index)
+	if newly_visible.is_empty():
+		return
+	_celebrated_here.append_array(newly_visible)
+	completed_pages_viewed.emit(newly_visible)
+	for page_index in newly_visible:
+		var leaf := _leaves[page_index % LEAVES_PER_SPREAD]
+		var violet: Color = CardData.STAR_COLORS[3]
+		if reduced_motion:
+			leaf.add_theme_stylebox_override("panel", _style(_colors.paper, violet, 6, 3))
+			continue
+		var effect := RarityReveal.new()
+		effect.name = "PageCompletionReveal"
+		effect.z_index = 45
+		leaf.add_child(effect)
+		effect.finished.connect(effect.queue_free)
+		effect.play(leaf.size * Vector2(0.5, 0.45), RarityReveal.TIER_SR, violet)
+
+func _make_spread(index: int) -> Array[Panel]:
+	var leaves: Array[Panel] = []
+	for side in LEAVES_PER_SPREAD:
+		var page_index := index * LEAVES_PER_SPREAD + side
+		var leaf := _panel(_colors.paper, _colors.edge, 6)
+		leaf.clip_contents = true
+		_book.add_child(leaf)
+		_place_leaf(leaf, side)
+		leaf.resized.connect(_queue_completion_effect)
+		_build_leaf(leaf, page_index)
+		_add_binding_shadow(leaf, side)
+		leaves.append(leaf)
+	return leaves
+
+func _add_binding_shadow(leaf: Panel, side: int) -> void:
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(0.12, 0.08, 0.04, 0.23))
+	gradient.set_color(1, Color.TRANSPARENT)
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 24
+	texture.height = 1
+	texture.fill_from = Vector2(1.0, 0.0) if side == 0 else Vector2.ZERO
+	texture.fill_to = Vector2.ZERO if side == 0 else Vector2(1.0, 0.0)
+	var shadow := TextureRect.new()
+	shadow.texture = texture
+	shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shadow.mouse_filter = MOUSE_FILTER_IGNORE
+	leaf.add_child(shadow)
+	shadow.anchor_left = 1.0 - side
+	shadow.anchor_right = shadow.anchor_left
+	shadow.anchor_bottom = 1.0
+	shadow.offset_left = -15.0 if side == 0 else 0.0
+	shadow.offset_right = 0.0 if side == 0 else 15.0
+
+func _place_leaf(leaf: Control, side: int, paper_edge := 0.0) -> void:
+	leaf.anchor_left = side * 0.5
+	leaf.anchor_right = (side + 1) * 0.5
+	leaf.anchor_bottom = 1.0
+	leaf.offset_left = 9.0 - paper_edge if side == 0 else 3.0
+	leaf.offset_right = -3.0 if side == 0 else -9.0 + paper_edge
+	leaf.offset_top = 8.0
+	leaf.offset_bottom = -12.0 + paper_edge * 2.0
+
+func _build_leaf(leaf: Panel, page_index: int) -> void:
+	var dex: Dictionary = profile.get("card_dex", {})
+	var page: Array = _pages[page_index]
+	var content := VBoxContainer.new()
+	content.name = "Content"
+	content.add_theme_constant_override("separation", 6)
+	leaf.add_child(content)
+	_fill(content, 8.0)
+	var marks := "★".repeat(int(page[0].star))
+	content.add_child(_label("%s   %d / %d" % [marks, _owned_on_page(page, dex), page.size()], 15, _colors.ink))
+	var grid := GridContainer.new()
+	grid.name = "CardDexGrid"
+	grid.columns = 3
+	grid.size_flags_vertical = SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 5)
+	grid.add_theme_constant_override("v_separation", 5)
+	content.add_child(grid)
+	var cards := Collection.sort_page(page, dex, guardian_order)
+	for i in Collection.PAGE_SIZE:
+		var tile := _tile(cards[i], dex) if i < cards.size() else Control.new()
+		tile.size_flags_horizontal = SIZE_EXPAND_FILL
+		tile.size_flags_vertical = SIZE_EXPAND_FILL
+		grid.add_child(tile)
+
+func _tile(cell: Dictionary, dex: Dictionary) -> Control:
+	var star_color: Color = CardData.STAR_COLORS[int(cell.star) - 1]
+	var owned := Collection.has_cell(dex, str(cell.id), int(cell.star))
+	var paper: Color = _colors.paper
+	var tint := paper.lerp(star_color, 0.24) if owned else paper.darkened(0.045)
+	var border: Color = star_color.lerp(_colors.edge, 0.5) if owned else _colors.edge.lerp(paper, 0.55)
+	var tile := _panel(tint, border, 6)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 1)
+	tile.add_child(content)
+	_fill(content, 3.0)
+	var image := TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.size_flags_vertical = SIZE_EXPAND_FILL
+	image.mouse_filter = MOUSE_FILTER_IGNORE
+	if owned and portrait.is_valid():
+		image.texture = portrait.call(str(cell.entry.actor))
+	content.add_child(image)
+	if not owned:
+		var mark := _label("?", 24, _colors.muted)
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		image.add_child(mark)
+		mark.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var compact := skin == "companion"
+	var title := _label(str(cell.entry.name) if owned else "未收集", 12 if compact else 14, _colors.ink if owned else _colors.muted)
+	if compact:
+		title.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+		title.max_lines_visible = 2
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	content.add_child(title)
+	return tile
+
+func _owned_on_page(page: Array, dex: Dictionary) -> int:
+	var count := 0
+	for cell in page:
+		if Collection.has_cell(dex, str(cell.id), int(cell.star)):
+			count += 1
+	return count
+
+func _fill(control: Control, inset: float) -> void:
+	control.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	control.offset_left = inset
+	control.offset_top = inset
+	control.offset_right = -inset
+	control.offset_bottom = -inset
+
+func _label(value: String, font_size: int, ink: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", FontUI)
+	label.add_theme_font_size_override("font_size", font_size + (2 if large_text else 0))
+	label.add_theme_color_override("font_color", ink)
+	return label
+
+func _button(value: String, handler: Callable) -> Button:
+	var button := Button.new()
+	button.text = value
+	button.custom_minimum_size.y = 36
+	button.add_theme_font_override("font", FontUI)
+	button.add_theme_font_size_override("font_size", 15 + (2 if large_text else 0))
+	var surface: Color = _colors.binding
+	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var style := _style(surface, _colors.edge, 6)
+		style.content_margin_left = 10
+		style.content_margin_right = 10
+		match state:
+			"hover": style.bg_color = surface.lightened(0.15)
+			"pressed": style.bg_color = surface.darkened(0.12)
+			"disabled": style.bg_color = surface.lerp(_colors.paper, 0.25)
+			"focus": style.bg_color = Color.TRANSPARENT
+		button.add_theme_color_override("font_%s_color" % state if state != "normal" else "font_color", Color("fff4d9"))
+		button.add_theme_stylebox_override(state, style)
+	button.pressed.connect(handler)
+	return button
+
+func _panel(fill: Color, border: Color, radius: int, line := 1) -> Panel:
+	var panel := Panel.new()
+	panel.mouse_filter = MOUSE_FILTER_IGNORE
+	panel.add_theme_stylebox_override("panel", _style(fill, border, radius, line))
+	return panel
+
+func _style(fill: Color, border: Color, radius: int, line := 1) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_corner_radius_all(radius)
+	style.set_border_width_all(line)
+	return style

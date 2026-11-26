@@ -1,0 +1,38 @@
+{
+  "note": "S5 卡包/卡背美术。内置 ImageGen 生成后经 tools/ 外部流程裁掉水印带并居中裁切，未引入第三方素材。改动需同步 sha256 与 canvas。",
+  "date": "2026-11-22",
+  "author": "WorkBuddy built-in ImageGen",
+  "license": "Project-original generated artwork, derived from the approved S5 carrot/garden-guard art direction.",
+  "provenance": "Built-in imagegen text-to-image; post-processed offline (crop watermark band, center crop to target ratio, LANCZOS resize, RGB8) before deployment. No third-party model, code or artwork incorporated.",
+  "images": [
+    {
+      "id": "s5_card_pack_normal",
+      "target": "res://assets/garden_guard_s5/card_pack/pack_normal.png",
+      "canvas": [480, 680],
+      "sha256": "e5653ba82e258dec72bb0aee94679dce06a1a0802826f47a62591959e1e0cca7",
+      "prompt": "Vertical booster pack illustration, moss-green tooled leather with brass filigree frame, four-leaf clovers and ferns embossed, central octagonal brass plate with a single glossy carrot medallion, horizontal gold serrated tear strip across the upper third, riveted corners, cinematic warm rim light, shallow depth of field, painterly fantasy card game pack, no text, no logos, no watermark."
+    },
+    {
+      "id": "s5_card_pack_premium",
+      "target": "res://assets/garden_guard_s5/card_pack/pack_premium.png",
+      "canvas": [480, 680],
+      "size_note": "violet/silver",
+      "sha256": "82f8871b35dcab7a4579a19ebcb48f19e1325645587751e2a4aec6c99e70f244",
+      "prompt": "Vertical booster pack illustration, deep violet velvet with ornate silver filigree frame, crescent moons and constellation sparkles, central silver crescent ring holding a metallic carrot, brushed silver tear strip across the upper third, empty dark nameplate at the bottom, iridescent magical highlights, painterly fantasy card game pack, no text, no logos, no watermark."
+    },
+    {
+      "id": "s5_card_pack_deluxe",
+      "target": "res://assets/garden_guard_s5/card_pack/pack_deluxe.png",
+      "canvas": [480, 680],
+      "sha256": "aa2dfbbb59a3a6f080ec653eb19f495f38b6eaccda5a7ad827a4b81e3d4b628f",
+      "prompt": "Vertical booster pack illustration, black leather with heavy engraved gold baroque scrollwork, amber gem corner studs, central gold sunburst medallion with a gold carrot relief, crimped gold seal along the very top edge, empty dark nameplate at the bottom, dramatic warm gold rim light, luxurious limited-edition fantasy card game pack, no text, no logos, no watermark."
+    },
+    {
+      "id": "s5_card_back",
+      "target": "res://assets/garden_guard_s5/card_pack/card_back.png",
+      "canvas": [560, 784],
+      "sha256": "b8e6026641baf2a70374c25645cb20d7b65ae8615698b2ccaa09ca39b6035c04",
+      "prompt": "Trading card back illustration, portrait 5:7, forest-green woven paper texture, symmetrical gold filigree border with carrot tops and small clover motifs in the corners, ornate circular gold frame in the center containing a stylized carrot crest surrounded by radiating engraved lines, subtle floral damask filling the whole field, warm gold foil sheen, rich and dense ornamentation covering the entire surface, painterly fantasy card game card back, no text, no logos, no watermark."
+    }
+  ]
+}
