@@ -1,0 +1,468 @@
+{
+  "enemies": {
+    "clover_medic": {
+      "id": "clover_medic",
+      "actor": "clover_medic",
+      "name": "三叶药果",
+      "role": "后排治疗",
+      "hp": 40,
+      "speed": 28,
+      "damage": 2,
+      "interval_ticks": 40,
+      "leak": 1,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 25,
+      "cast": {
+        "effect": "heal",
+        "range": 112,
+        "limit": 2,
+        "windup": 20,
+        "reload": 64,
+        "amount": 5
+      },
+      "skill": "举起三叶草为同路最多两名受伤同伴各恢复5点生命，优先治疗生命比例最低的同伴。",
+      "counter": "看到叶帽发光时优先集火药果，诱饵和草墙也可打断施法。"
+    },
+    "wind_hare": {
+      "id": "wind_hare",
+      "actor": "wind_hare",
+      "name": "顺风哨兔",
+      "role": "同路加速",
+      "hp": 30,
+      "speed": 41,
+      "damage": 4,
+      "interval_ticks": 26,
+      "leak": 1,
+      "physical_resist_pct": 10,
+      "arcane_resist_pct": 0,
+      "cast": {
+        "effect": "move_up",
+        "range": 125,
+        "limit": 3,
+        "windup": 14,
+        "reload": 100,
+        "duration": 44
+      },
+      "skill": "吹响种荚哨，使同路最多三名同伴移速提高22%，持续2.2秒。",
+      "counter": "布置雾阵或根须陷阱减速，避免同路怪群快速经过火力区。"
+    },
+    "brass_beetle": {
+      "id": "brass_beetle",
+      "actor": "brass_beetle",
+      "name": "铜铃甲虫",
+      "role": "干扰攻速",
+      "hp": 33,
+      "speed": 37,
+      "damage": 4,
+      "interval_ticks": 26,
+      "leak": 1,
+      "physical_resist_pct": 10,
+      "arcane_resist_pct": 0,
+      "cast": {
+        "effect": "attack_down",
+        "range": 112,
+        "limit": 2,
+        "windup": 16,
+        "reload": 120,
+        "duration": 52
+      },
+      "skill": "敲响背甲，令最近两名守卫的普攻、治疗和铃铛节拍间隔延长40%，持续2.6秒。",
+      "counter": "分散守位，或在听到铃声、看到铜色波纹蓄力时打断。"
+    },
+    "frost_moth": {
+      "id": "frost_moth",
+      "actor": "frost_moth",
+      "name": "霜扇蛾",
+      "role": "冻结控制",
+      "hp": 31,
+      "speed": 36,
+      "damage": 4,
+      "interval_ticks": 24,
+      "leak": 1,
+      "physical_resist_pct": 0,
+      "arcane_resist_pct": 10,
+      "cast": {
+        "effect": "frozen",
+        "range": 118,
+        "limit": 1,
+        "windup": 20,
+        "reload": 135,
+        "duration": 24
+      },
+      "skill": "展开霜翼，冻结范围内最近的一名守卫1.2秒。冻结时无法移动、攻击、治疗或使用技能。",
+      "counter": "把关键守卫分开，或用主动技能打断蓝色蓄力。解冻后短时间内免疫再次冻结。"
+    }
+  },
+  "items": [
+    {
+      "id": "clover_medic_maple",
+      "name": "枫糖药果",
+      "kind": "skin",
+      "slot": "skin",
+      "targets": [
+        "clover_medic"
+      ],
+      "price": 46,
+      "description": "蜜杏果身和红枫叶帽，战场治疗动作沿用对应造型。"
+    },
+    {
+      "id": "wind_hare_twilight",
+      "name": "晚风哨兔",
+      "kind": "skin",
+      "slot": "skin",
+      "targets": [
+        "wind_hare"
+      ],
+      "price": 48,
+      "description": "青灰绒毛、落霞红巾和种荚风哨。"
+    },
+    {
+      "id": "brass_beetle_rose",
+      "name": "玫瑰铜铃",
+      "kind": "skin",
+      "slot": "skin",
+      "targets": [
+        "brass_beetle"
+      ],
+      "price": 52,
+      "description": "干玫瑰色甲衣搭配暖铜铃壳。"
+    },
+    {
+      "id": "frost_moth_pearl",
+      "name": "珠霜扇蛾",
+      "kind": "skin",
+      "slot": "skin",
+      "targets": [
+        "frost_moth"
+      ],
+      "price": 56,
+      "description": "青瓷色霜翼和带珠光的奶油绒领。"
+    },
+    {
+      "id": "shell_thrower_acorn_hat",
+      "name": "橡果贝雷帽",
+      "kind": "accessory",
+      "slot": "head",
+      "targets": [
+        "shell_thrower"
+      ],
+      "price": 22,
+      "description": "带卷叶梗的橘红贝雷帽。"
+    },
+    {
+      "id": "shell_thrower_sun_hat",
+      "name": "雏菊草帽",
+      "kind": "accessory",
+      "slot": "head",
+      "targets": [
+        "shell_thrower"
+      ],
+      "price": 26,
+      "description": "薄荷色帽带别着一朵雏菊。"
+    },
+    {
+      "id": "shell_thrower_court_cap",
+      "name": "种子球场帽",
+      "kind": "accessory",
+      "slot": "head",
+      "targets": [
+        "shell_thrower"
+      ],
+      "price": 28,
+      "description": "带月牙缝线的蓝帆布投篮帽。"
+    },
+    {
+      "id": "shell_thrower_night_cap",
+      "name": "星尖晚安帽",
+      "kind": "accessory",
+      "slot": "head",
+      "targets": [
+        "shell_thrower"
+      ],
+      "price": 30,
+      "description": "蓝紫布帽垂着一颗金色小星星。"
+    }
+  ],
+  "frames": {
+    "clover_medic/default/battle": "res://assets/animations/garden_guard/s5/battle_support/clover_medic.tres",
+    "clover_medic/clover_medic_maple/battle": "res://assets/animations/garden_guard/s5/battle_support/clover_medic_maple.tres",
+    "wind_hare/default/battle": "res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres",
+    "wind_hare/wind_hare_twilight/battle": "res://assets/animations/garden_guard/s5/battle_support/wind_hare_twilight.tres",
+    "brass_beetle/default/battle": "res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres",
+    "brass_beetle/brass_beetle_rose/battle": "res://assets/animations/garden_guard/s5/battle_support/brass_beetle_rose.tres",
+    "frost_moth/default/battle": "res://assets/animations/garden_guard/s5/battle_support/frost_moth.tres",
+    "frost_moth/frost_moth_pearl/battle": "res://assets/animations/garden_guard/s5/battle_support/frost_moth_pearl.tres"
+  },
+  "poses": {
+    "shell_thrower/default/battle": {
+      "idle": {
+        "0": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 8
+          }
+        }
+      },
+      "move": {
+        "0": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 8
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -11.52,
+              -39.68
+            ],
+            "rotation_deg": 2
+          }
+        }
+      },
+      "windup": {
+        "0": {
+          "head": {
+            "position": [
+              -17.92,
+              -40.96
+            ],
+            "rotation_deg": 0
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -1.28,
+              -37.12
+            ],
+            "rotation_deg": 9
+          }
+        }
+      },
+      "attack": {
+        "0": {
+          "head": {
+            "position": [
+              -14.08,
+              -42.24
+            ],
+            "rotation_deg": -13
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 7
+          }
+        }
+      },
+      "interrupt": {
+        "0": {
+          "head": {
+            "position": [
+              -11.52,
+              -40.96
+            ],
+            "rotation_deg": -11
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -10.24,
+              -39.68
+            ],
+            "rotation_deg": 5
+          }
+        }
+      },
+      "hurt": {
+        "0": {
+          "head": {
+            "position": [
+              -11.52,
+              -40.96
+            ],
+            "rotation_deg": -11
+          }
+        }
+      }
+    },
+    "shell_thrower/shell_thrower_harvest/battle": {
+      "idle": {
+        "0": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 8
+          }
+        }
+      },
+      "move": {
+        "0": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 8
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -11.52,
+              -39.68
+            ],
+            "rotation_deg": 2
+          }
+        }
+      },
+      "windup": {
+        "0": {
+          "head": {
+            "position": [
+              -17.92,
+              -40.96
+            ],
+            "rotation_deg": 0
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -1.28,
+              -37.12
+            ],
+            "rotation_deg": 9
+          }
+        }
+      },
+      "attack": {
+        "0": {
+          "head": {
+            "position": [
+              -14.08,
+              -42.24
+            ],
+            "rotation_deg": -13
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -8.96,
+              -39.68
+            ],
+            "rotation_deg": 7
+          }
+        }
+      },
+      "interrupt": {
+        "0": {
+          "head": {
+            "position": [
+              -11.52,
+              -40.96
+            ],
+            "rotation_deg": -11
+          }
+        },
+        "1": {
+          "head": {
+            "position": [
+              -10.24,
+              -39.68
+            ],
+            "rotation_deg": 5
+          }
+        }
+      },
+      "hurt": {
+        "0": {
+          "head": {
+            "position": [
+              -11.52,
+              -40.96
+            ],
+            "rotation_deg": -11
+          }
+        }
+      }
+    }
+  },
+  "visuals": {
+    "clover_medic_maple": {
+      "portrait_actor": "clover_medic"
+    },
+    "wind_hare_twilight": {
+      "portrait_actor": "wind_hare"
+    },
+    "brass_beetle_rose": {
+      "portrait_actor": "brass_beetle"
+    },
+    "frost_moth_pearl": {
+      "portrait_actor": "frost_moth"
+    },
+    "shell_thrower_acorn_hat": {
+      "texture": "res://assets/garden_guard_s5_battle_support/shell_thrower_acorn_hat.png",
+      "fit": {
+        "shell_thrower": {
+          "scale": 0.48,
+          "offset": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "shell_thrower_sun_hat": {
+      "texture": "res://assets/garden_guard_s5_battle_support/shell_thrower_sun_hat.png",
+      "fit": {
+        "shell_thrower": {
+          "scale": 0.5,
+          "offset": [
+            -2,
+            1
+          ]
+        }
+      }
+    },
+    "shell_thrower_court_cap": {
+      "texture": "res://assets/garden_guard_s5_battle_support/shell_thrower_court_cap.png",
+      "fit": {
+        "shell_thrower": {
+          "scale": 0.47,
+          "offset": [
+            -5,
+            0
+          ]
+        }
+      }
+    },
+    "shell_thrower_night_cap": {
+      "texture": "res://assets/garden_guard_s5_battle_support/shell_thrower_night_cap.png",
+      "fit": {
+        "shell_thrower": {
+          "scale": 0.48,
+          "offset": [
+            5,
+            -1
+          ]
+        }
+      }
+    }
+  }
+}

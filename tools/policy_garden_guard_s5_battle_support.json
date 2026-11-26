@@ -1,0 +1,1287 @@
+{
+  "provenance": "OpenAI ImageGen original masters; Agent Sprite Forge chroma key and cell registration; project-authored 60 Hz mesh motion.",
+  "license": "Project-generated original art.",
+  "sources": [
+    {
+      "path": "research/garden-guard/battle_support/monster_masters.png",
+      "sha256": "ef126b62ae83a378d81c78adff0b595fc6004e9bd340f30b3866be88ce16ed3c"
+    },
+    {
+      "path": "research/garden-guard/battle_support/thrower_hats_masters.png",
+      "sha256": "02c7c72947d3b080cb1e4527905e74169a444794a6e324a5c7563c5a62020be9"
+    }
+  ],
+  "runtime_data": "fc92a7fe5c8a1dd5478b06ac3c36bd4306e2cfadcd2663f8ace2e8acb490c265",
+  "images": [
+    {
+      "id": "clover_medic_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "7fd0958313e920cbb33f83ebd67e850cfe10ef9f9252f952f08f414deb754679"
+    },
+    {
+      "id": "clover_medic_move",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "ad2bb2ce3fb37ecd345bfd72432546f911340f43fec634e34e17c3946381f724"
+    },
+    {
+      "id": "clover_medic_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "b1e02660b6f492b25b345855e1669616a6f0cc04236be23d5f1e506230c4d45f"
+    },
+    {
+      "id": "clover_medic_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "f5f9283e50cd141ba2d253625c9f714cb946c8fb238acfba1fedeb25379f2325"
+    },
+    {
+      "id": "clover_medic_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_support_windup.png",
+      "canvas": [
+        1536,
+        1536
+      ],
+      "sha256": "d56607a030bea710849faad3032ca81112dba82ea2947b5f431496205b187385"
+    },
+    {
+      "id": "clover_medic_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "8ad973081921d8b9dd960131661221badf89dde65b10ac51c38ccd1051b165ec"
+    },
+    {
+      "id": "clover_medic_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "025ac06b57aaebf312f8287aa48ef0d37df4af821ca5d69a853682ba4583b3cb"
+    },
+    {
+      "id": "clover_medic_maple_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "99792be731342b2146fe911ae1ff11c119aa30f3fd07d64d0cbb45a7ace829b9"
+    },
+    {
+      "id": "clover_medic_maple_move",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "c9aab51bd38a1d951ef89e9cbabcac3e07f45b9143c82bfd07557c07ab2e3c67"
+    },
+    {
+      "id": "clover_medic_maple_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "dc3bb1ed53f3011e5cf3bdb06da0d63f305ba0768afeda373d4e86367b5c1f5e"
+    },
+    {
+      "id": "clover_medic_maple_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "fd02b4910f31b6ae83b9e7d6e939a34626d1eab2373c94ff6ff0d0a539aa7c7d"
+    },
+    {
+      "id": "clover_medic_maple_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_support_windup.png",
+      "canvas": [
+        1536,
+        1536
+      ],
+      "sha256": "ee92763d637d79001fb16d7e03a71de75538cf470998d2ca76fd18dfcfc588ae"
+    },
+    {
+      "id": "clover_medic_maple_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "264af62d6b32ea69b8e62b64bd5680eb0542e680a84ebad3a1fa027441506e6e"
+    },
+    {
+      "id": "clover_medic_maple_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/clover_medic_maple_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "c28ad0ff4cdeb6ed5d79c43214ed2146646fa9d3f90231a44bb2f4c897a2622d"
+    },
+    {
+      "id": "wind_hare_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "b92e6a7b5ec3ee109290509fe9f31e248f03e73c9904cce1e242ea8bdbc1e121"
+    },
+    {
+      "id": "wind_hare_move",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "0ea6e8e5851e71e7f1bcda6b4318afd4fab89eff4416246b26e51262156dee09"
+    },
+    {
+      "id": "wind_hare_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "b8af293e8d1365e11158749812cd15a489873d35f91f1e6c90955ea0a87da5a9"
+    },
+    {
+      "id": "wind_hare_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "46d8afeb158e7d3abab72db0c150df8ec8e44b711f92e5ea299f4a8537532776"
+    },
+    {
+      "id": "wind_hare_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_support_windup.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "3afce48c899a5fc2e907be378c9775b2d0eaff32ba9d2c0be4a8b3ccbac1c970"
+    },
+    {
+      "id": "wind_hare_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "fec2955f10154472d1d246b3432d4f69df16b44ec1b026a8e3befd4b5bc99d13"
+    },
+    {
+      "id": "wind_hare_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "a66c86fd0b67bc62850f83e82fccbc1dc5f4ec0773011fbc6b7b38aa8963f2ec"
+    },
+    {
+      "id": "wind_hare_twilight_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "b74277ef4bda626a9cc64991d55945cd04af479bb859c7e158f68de29562a0f0"
+    },
+    {
+      "id": "wind_hare_twilight_move",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "6a8b21a55ac0c5912b976b9df18d489373cab196d42fb000665f346651a80796"
+    },
+    {
+      "id": "wind_hare_twilight_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "840fdc02e8212bd010dce0ae52ab1f39fa46424a65f9d0b2754ad3ce2d18a65a"
+    },
+    {
+      "id": "wind_hare_twilight_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "e3acdaafb921433a6342727c8e2238363453d2918508671d7f4927193dc9d86b"
+    },
+    {
+      "id": "wind_hare_twilight_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_support_windup.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "99d3fce7159237703894b0326e39d6b4d8de60ed7f101ca3c49e95a54c84e99e"
+    },
+    {
+      "id": "wind_hare_twilight_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "a43625c42538819df5d48eeac2050281fb863b2ae72108d858106f5278b678e9"
+    },
+    {
+      "id": "wind_hare_twilight_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "8adb6fb3de74fdc7887ab82a8483f9db92f018ebfe4e5a73cc098e8943c285ed"
+    },
+    {
+      "id": "brass_beetle_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "4579db958e0b089dd7a8d56365e68f45fea540524512d2605b77e5e3170d4945"
+    },
+    {
+      "id": "brass_beetle_move",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "3180d2f8efd74d524043800b517c788bf0cb7ce2275fef82d723d72e30f90fe5"
+    },
+    {
+      "id": "brass_beetle_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "6d155406037cd35d051f73ef3ed184ff20600d3bfdc3167912aa4647fcaf9bef"
+    },
+    {
+      "id": "brass_beetle_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "3b60bd37603d69fa44b49fd9b81474c574176cd2389f3303f10c599c2797dfcb"
+    },
+    {
+      "id": "brass_beetle_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_support_windup.png",
+      "canvas": [
+        1536,
+        1344
+      ],
+      "sha256": "1429ed61e7687454584c7a2fb1accdbf48c39e75cde74fec21569352c1a393f7"
+    },
+    {
+      "id": "brass_beetle_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "b929ece393acde9c3d691dfb4d81aa6483a03326fb3de9291f5b99c89c197acf"
+    },
+    {
+      "id": "brass_beetle_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "b8da0c9491021fa76581f15f1278fa9d80d9b0aaa24facc5a87ffa9ef18607a9"
+    },
+    {
+      "id": "brass_beetle_rose_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "82a850c41c847ab0840278701d45a57e5a452573ab017509902c1a2296ec7c2a"
+    },
+    {
+      "id": "brass_beetle_rose_move",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "067194dd39ccfd292ab34214c6413c6b0203860ad461eaf1f75e2197ee4c8f7b"
+    },
+    {
+      "id": "brass_beetle_rose_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "56dae34fc5808986f1cc7ee7d56784ff86f0d2ae2f790cc22627274465026cd5"
+    },
+    {
+      "id": "brass_beetle_rose_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "3280d19a7baed471e1bb71f7661f04fd02e277b339d729163771c50722c69d93"
+    },
+    {
+      "id": "brass_beetle_rose_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_support_windup.png",
+      "canvas": [
+        1536,
+        1344
+      ],
+      "sha256": "3415e01e56ebcfc3449048be0a0682636d7ef0c75923c035f623d7cdff19e264"
+    },
+    {
+      "id": "brass_beetle_rose_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "a27613a0e609e6b8b30e93b89b6f13b637c4530f8d32558689e754302a08559e"
+    },
+    {
+      "id": "brass_beetle_rose_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "82b9bb056318bdf0b9921f3a92e71ab5d1482ea1e8304864f2734d9acc011aca"
+    },
+    {
+      "id": "frost_moth_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "26641f2d3f8a0be39d82573d40661f82ce0238a8d10f05970863d3abc4bbb6c4"
+    },
+    {
+      "id": "frost_moth_move",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "b5dc1633b4d370c0301c8dd873a68408ff46e6a8234256d8a41ec1a88abfdd1a"
+    },
+    {
+      "id": "frost_moth_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "4cf79b3d7d35d2e6eaab91253d5a776c86956e62362bc71041f57fbc594fc11b"
+    },
+    {
+      "id": "frost_moth_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "ffbb0c4910b51caf8b52577d6d9d2983109440fad025fe1d8cc1a5c5c0a42e26"
+    },
+    {
+      "id": "frost_moth_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_support_windup.png",
+      "canvas": [
+        1536,
+        1536
+      ],
+      "sha256": "d8c69fa6124f18afcb7a93249d0753ee696a3c3d1fcdb9924984cb47cbd48a21"
+    },
+    {
+      "id": "frost_moth_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "7e0de81bd08891b51275c2b5eadbe03eea5e89c7f25a28d4ad82f0cdb788245a"
+    },
+    {
+      "id": "frost_moth_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "69974843d8a1a6bb6f802ef961a580a41fe105670676b9da92d3c916e5076fd9"
+    },
+    {
+      "id": "frost_moth_pearl_idle",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_idle.png",
+      "canvas": [
+        1536,
+        1728
+      ],
+      "sha256": "9f52b7410365c605e81311d7ee660c9b1706f851ba03b36938e37b04f95c8c2d"
+    },
+    {
+      "id": "frost_moth_pearl_move",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_move.png",
+      "canvas": [
+        1536,
+        1152
+      ],
+      "sha256": "931be755b04f226a8182c49e51a7fb9d239788b7a1e2bb9d33ff4b5e67fd5df5"
+    },
+    {
+      "id": "frost_moth_pearl_attack",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_attack.png",
+      "canvas": [
+        1536,
+        960
+      ],
+      "sha256": "44b7c79aa443535959ed88e42a638e6360282438c3a170d005c793ea9f0a34a8"
+    },
+    {
+      "id": "frost_moth_pearl_hurt",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_hurt.png",
+      "canvas": [
+        1536,
+        384
+      ],
+      "sha256": "e1acd676caf75d75607e163d264b956ddbde406ae2d4c26d80fc39b90c503c3e"
+    },
+    {
+      "id": "frost_moth_pearl_support_windup",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_support_windup.png",
+      "canvas": [
+        1536,
+        1536
+      ],
+      "sha256": "d2fd7adf9e38cf3e8f225a4f8bf8139add55cb5d89c444eaaafc663f2ef44c0c"
+    },
+    {
+      "id": "frost_moth_pearl_support_cast",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_support_cast.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "8ae8e36deafc5e931b23af459265b3019dd17acd9b02c5119849ee1a442bfa0f"
+    },
+    {
+      "id": "frost_moth_pearl_support_interrupt",
+      "target": "res://assets/garden_guard_s5_battle_support/frost_moth_pearl_support_interrupt.png",
+      "canvas": [
+        1536,
+        768
+      ],
+      "sha256": "6cf5663fd861f99ae9e7c1e45649731f4cb2506a60618d246228e97012d147cd"
+    },
+    {
+      "id": "shell_thrower_acorn_hat",
+      "target": "res://assets/garden_guard_s5_battle_support/shell_thrower_acorn_hat.png",
+      "canvas": [
+        100,
+        80
+      ],
+      "sha256": "47d85260a781373643f4a206873f46a9101b6229490caf768a5919885d55e5ec"
+    },
+    {
+      "id": "shell_thrower_sun_hat",
+      "target": "res://assets/garden_guard_s5_battle_support/shell_thrower_sun_hat.png",
+      "canvas": [
+        100,
+        80
+      ],
+      "sha256": "8db3de3e33e52b97e2dcc8d6e793f81a7532337e0b02d93a138f6637bd610ed5"
+    },
+    {
+      "id": "shell_thrower_court_cap",
+      "target": "res://assets/garden_guard_s5_battle_support/shell_thrower_court_cap.png",
+      "canvas": [
+        100,
+        80
+      ],
+      "sha256": "7f4a82aeb5501fd4b28a759d757759fd3162c3149d6cd030307cdacc45e7a627"
+    },
+    {
+      "id": "shell_thrower_night_cap",
+      "target": "res://assets/garden_guard_s5_battle_support/shell_thrower_night_cap.png",
+      "canvas": [
+        100,
+        80
+      ],
+      "sha256": "f35e83ee7cab6d1c838e502ecc45aa0c7a0a43d5f9a3879e88b7bb5513acdded"
+    }
+  ],
+  "resources": [
+    {
+      "id": "clover_medic",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/clover_medic.tres",
+      "sha256": "ff5652d161370840708d279ae96f6c3801f3778e862eaf3260a3b6e564d6e633",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "clover_medic_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "clover_medic_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "clover_medic_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "clover_medic_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "clover_medic_support_windup",
+          "frames": 61,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "clover_medic_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "clover_medic_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "clover_medic_maple",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/clover_medic_maple.tres",
+      "sha256": "695d1c8c8c47417114ab3fcfb3ba1dffc66e40750d4b4325d05b93cdc4aea80b",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "clover_medic_maple_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "clover_medic_maple_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "clover_medic_maple_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "clover_medic_maple_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "clover_medic_maple_support_windup",
+          "frames": 61,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "clover_medic_maple_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "clover_medic_maple_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "wind_hare",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres",
+      "sha256": "be968729a0eb4cdf7920ff2c5a21d8833062d48223dc7e416526b8869490d492",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "wind_hare_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "wind_hare_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "wind_hare_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "wind_hare_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "wind_hare_support_windup",
+          "frames": 43,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "wind_hare_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "wind_hare_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "wind_hare_twilight",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/wind_hare_twilight.tres",
+      "sha256": "935e17fa5463d59d6bb465d6d8dfe5b6e25300c56646cf967dc5325f8c53e565",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "wind_hare_twilight_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "wind_hare_twilight_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "wind_hare_twilight_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "wind_hare_twilight_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "wind_hare_twilight_support_windup",
+          "frames": 43,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "wind_hare_twilight_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "wind_hare_twilight_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "brass_beetle",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres",
+      "sha256": "04312e795155dd37d48fe0348a859b0b1ece8221fc01f01d6a2b6a64cc19694e",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "brass_beetle_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "brass_beetle_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "brass_beetle_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "brass_beetle_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "brass_beetle_support_windup",
+          "frames": 49,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "brass_beetle_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "brass_beetle_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "brass_beetle_rose",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/brass_beetle_rose.tres",
+      "sha256": "15b1e5625cc42c7f0f91b3f2793baecbfd64f54486455d567a1d22d7670b77bd",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "brass_beetle_rose_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "brass_beetle_rose_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "brass_beetle_rose_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "brass_beetle_rose_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "brass_beetle_rose_support_windup",
+          "frames": 49,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "brass_beetle_rose_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "brass_beetle_rose_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "frost_moth",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/frost_moth.tres",
+      "sha256": "bec17f1c209825384ab532ca75337d6111be3da1d9b854c8592cce43bddb6536",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "frost_moth_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "frost_moth_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "frost_moth_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "frost_moth_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "frost_moth_support_windup",
+          "frames": 61,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "frost_moth_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "frost_moth_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    },
+    {
+      "id": "frost_moth_pearl",
+      "resource": "res://assets/animations/garden_guard/s5/battle_support/frost_moth_pearl.tres",
+      "sha256": "f12ec55567f20acfb752031edbd470668963351bb2da721f663b4726c08ad498",
+      "clips": [
+        {
+          "name": "idle",
+          "source_alias": "frost_moth_pearl_idle",
+          "frames": 72,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "move",
+          "source_alias": "frost_moth_pearl_move",
+          "frames": 42,
+          "fps": 60,
+          "loop": true,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "attack",
+          "source_alias": "frost_moth_pearl_attack",
+          "frames": 35,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "hurt",
+          "source_alias": "frost_moth_pearl_hurt",
+          "frames": 15,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_windup",
+          "source_alias": "frost_moth_pearl_support_windup",
+          "frames": 61,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_cast",
+          "source_alias": "frost_moth_pearl_support_cast",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        },
+        {
+          "name": "support_interrupt",
+          "source_alias": "frost_moth_pearl_support_interrupt",
+          "frames": 30,
+          "fps": 60,
+          "loop": false,
+          "cell": [
+            192,
+            192
+          ],
+          "columns": 8
+        }
+      ]
+    }
+  ]
+}
