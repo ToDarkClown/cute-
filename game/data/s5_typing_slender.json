@@ -1,0 +1,91 @@
+{
+  "body_pivot": [
+    134,
+    238
+  ],
+  "head_pivot": [
+    135,
+    102
+  ],
+  "tail_pivot": [
+    110,
+    233
+  ],
+  "hands": [
+    {
+      "shoulder": [
+        119,
+        161
+      ],
+      "rest": [
+        122,
+        183
+      ],
+      "demo": [
+        120,
+        237
+      ]
+    },
+    {
+      "shoulder": [
+        148,
+        161
+      ],
+      "rest": [
+        148,
+        183
+      ],
+      "demo": [
+        146,
+        237
+      ]
+    }
+  ],
+  "layers": {
+    "head": {
+      "alias": "s5_typing_slender_head",
+      "rect": [
+        87,
+        17,
+        103,
+        94
+      ]
+    },
+    "blink": {
+      "alias": "s5_typing_slender_blink",
+      "rect": [
+        87,
+        17,
+        103,
+        94
+      ]
+    },
+    "body": {
+      "alias": "s5_typing_slender_body",
+      "rect": [
+        95,
+        89,
+        78,
+        149
+      ]
+    },
+    "tail": {
+      "alias": "s5_typing_slender_tail",
+      "rect": [
+        65,
+        118,
+        57,
+        120
+      ]
+    },
+    "sleep": {
+      "alias": "s5_typing_slender_sleep",
+      "rect": [
+        51,
+        134,
+        186,
+        108
+      ]
+    }
+  }
+}

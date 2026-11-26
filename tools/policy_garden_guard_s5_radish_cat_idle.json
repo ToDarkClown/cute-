@@ -1,0 +1,75 @@
+{
+  "id": "radish_cat_battle_idle",
+  "license": "Project-original guardian artwork. The approved idle is a local edit of the guardian refresh frames.",
+  "provenance": "Approved 10-cell preview, existing painted forepaw reposed for three approach and three retraction frames. Packaged and checked with Agent Sprite Forge. Dye mask adapted from the approved default-look mask.",
+  "sources": {
+    "assets/garden_guard_s5/battle/claude/idle.png": "0d2f851e156283a44cd5f5294183af6c057e9cd6a9fc3af533182c5380dfcb91",
+    "assets/garden_guard_s5_shop/masks/claude/default/battle/idle.png": "7c69efb33af1d9512fdf90a698b0537ae57fe7817b72608b412dd4de4638aee7"
+  },
+  "images": [
+    {
+      "id": "s5_radish_cat_battle_idle",
+      "target": "res://assets/garden_guard_s5/battle/claude/idle_inbetweens.png",
+      "canvas": [
+        1280,
+        128
+      ],
+      "sha256": "56c9e4cec245333fd9c65416be4ab2b4b9536f69f740f9c00282bc673d1d53aa"
+    },
+    {
+      "id": "s5_radish_cat_battle_idle_mask",
+      "target": "res://assets/garden_guard_s5/battle/claude/idle_inbetweens_mask.png",
+      "canvas": [
+        1280,
+        128
+      ],
+      "sha256": "1d9ef79cb6e08317884a9d3693eb9a26db6f42e2eda67de31029778625f0af63"
+    }
+  ],
+  "resource": "res://assets/animations/garden_guard/s5/battle/claude.tres",
+  "clip": {
+    "name": "idle",
+    "frames": 13,
+    "cell": [
+      128,
+      128
+    ],
+    "fps": 4,
+    "loop": true,
+    "source_alias": "s5_radish_cat_battle_idle",
+    "playback_cells": [
+      0,
+      1,
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      0,
+      9,
+      0
+    ],
+    "frame_durations": [
+      1.2,
+      0.2,
+      0.4,
+      0.12,
+      0.12,
+      0.12,
+      0.48,
+      0.12,
+      0.12,
+      0.12,
+      0.4,
+      0.8,
+      1.8
+    ]
+  },
+  "cosmetics": {
+    "path": "data/s5_radish_cat_idle.json",
+    "sha256": "017e99036365fc4c0d102f6b4efa2aab15f3cd3b0dd16fa14bdad9788392df10"
+  }
+}

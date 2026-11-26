@@ -1,116 +1,101 @@
 extends RefCounted
 
-# WinForms supplies a private message window in the existing Windows PowerShell
-# runtime. Only physical key identities and release flags cross the local pipe.
-const HELPER := """
-$ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.Windows.Forms
-Add-Type -ReferencedAssemblies System.Windows.Forms -TypeDefinition @'
-using System;
-using System.Diagnostics;
-using System.IO;
-using System.Runtime.InteropServices;
-using System.Windows.Forms;
+# The Windows DLL hosts a separate Raw Input message loop. It sends physical
+# key/button transitions only when this mode asks to subscribe.
+const WORKER_CLASS := &"GardenGuardTypingWorker"
+const READ_PACKET := -1
+const START_WORKER := 2
+const NO_PACKET := -1
+const WORKER_EXITED := -2
+const CAPTURE_STARTED := 1024
+const CAPTURE_STOPPED := 1025
+const CAPTURE_FAILED := 1026
+const MOUSE_PACKET := 2048
 
-public sealed class TypingInput : NativeWindow {
-    [StructLayout(LayoutKind.Sequential)]
-    struct Device {
-        public ushort Page, Usage;
-        public uint Flags;
-        public IntPtr Target;
-    }
-    [DllImport("user32.dll", SetLastError=true)]
-    static extern bool RegisterRawInputDevices(Device[] devices, uint count, uint size);
-    [DllImport("user32.dll")]
-    static extern uint GetRawInputData(IntPtr handle, uint command, byte[] data, ref uint size, uint headerSize);
-
-    readonly int headerSize = 8 + 2 * IntPtr.Size;
-    readonly byte[] data = new byte[64];
-    readonly Stream output = Console.OpenStandardOutput();
-    readonly byte[] packet = new byte[2];
-
-    public static void Run(int parentId) {
-        using (var parent = Process.GetProcessById(parentId))
-        using (var timer = new Timer()) {
-            var window = new TypingInput();
-            window.CreateHandle(new CreateParams());
-            var device = new Device { Page = 1, Usage = 6, Flags = 0x100, Target = window.Handle };
-            if (!RegisterRawInputDevices(new[] {device}, 1, (uint)Marshal.SizeOf(typeof(Device)))) {
-                window.DestroyHandle();
-                return;
-            }
-            window.Send(0);
-            timer.Interval = 250;
-            timer.Tick += delegate { if (parent.HasExited) Application.ExitThread(); };
-            timer.Start();
-            try { Application.Run(); } finally { window.DestroyHandle(); }
-        }
-    }
-
-    void Send(int value) {
-        packet[0] = (byte)value;
-        packet[1] = (byte)(value >> 8);
-        output.Write(packet, 0, packet.Length);
-        output.Flush();
-    }
-
-    protected override void WndProc(ref Message message) {
-        if (message.Msg == 0xFF) {
-            uint size = (uint)data.Length;
-            uint read = GetRawInputData(message.LParam, 0x10000003, data, ref size, (uint)headerSize);
-            if (read != UInt32.MaxValue && read >= headerSize + 16 && BitConverter.ToInt32(data, 0) == 1) {
-                int scan = BitConverter.ToUInt16(data, headerSize);
-                int flags = BitConverter.ToUInt16(data, headerSize + 2);
-                int key = BitConverter.ToUInt16(data, headerSize + 6);
-                if (scan > 0 && scan < 128 && key != 255) {
-                    int id = (flags & 4) != 0 ? 0x145 : scan | ((flags & 2) << 6);
-                    Send(id | ((flags & 1) << 9));
-                    if (id == 0x145 && (flags & 1) == 0) Send(id | 512);
-                }
-            }
-        }
-        base.WndProc(ref message);
-    }
-}
-'@
-[TypingInput]::Run(%d)
-"""
-
-var runner: Dictionary = {}
+var worker: Object
+var launcher: Thread
+var process_id := 0
+var prepared := false
 var ready := false
-var pending_byte := -1
+var failed := false
+var requested := false
+var sent_active := false
+var commands_pending := 0
 
-func start() -> void:
-	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless":
+func supported() -> bool:
+	return DisplayServer.get_name() != "headless" and ClassDB.class_exists(WORKER_CLASS)
+
+func prepare() -> void:
+	if not supported() or launcher != null or worker != null:
 		return
-	var executable := OS.get_environment("SystemRoot").path_join("System32/WindowsPowerShell/v1.0/powershell.exe")
-	var encoded := Marshalls.raw_to_base64((HELPER % OS.get_process_id()).to_utf16_buffer())
-	runner = OS.execute_with_pipe(executable, ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded], false)
+	worker = ClassDB.instantiate(WORKER_CLASS)
+	# Even the native process launch stays off the frame thread.
+	launcher = Thread.new()
+	failed = launcher.start(worker.exchange.bind(START_WORKER)) != OK
+	if failed:
+		launcher = null
+		stop()
+
+func set_active(active: bool) -> void:
+	if active and worker == null:
+		prepare()
+	if active == requested or worker == null:
+		return
+	requested = active
+	ready = false
+	send_subscription()
+
+func send_subscription() -> void:
+	if not prepared or requested == sent_active:
+		return
+	if worker.exchange(int(requested)) == 0:
+		sent_active = requested
+		commands_pending += 1
+	else:
+		stop()
+		failed = true
 
 func poll() -> PackedInt32Array:
 	var events := PackedInt32Array()
-	if runner.is_empty():
+	if launcher != null:
+		if launcher.is_alive():
+			return events
+		process_id = launcher.wait_to_finish()
+		launcher = null
+		if process_id == 0:
+			stop()
+			failed = true
+	if worker == null:
 		return events
-	var pipe: FileAccess = runner.stdio
-	for byte in pipe.get_buffer(4096):
-		if pending_byte < 0:
-			pending_byte = byte
-			continue
-		var packet := pending_byte | (byte << 8)
-		pending_byte = -1
+	for i in range(2048):
+		var packet: int = worker.exchange(READ_PACKET)
+		if packet == NO_PACKET:
+			break
+		if packet == WORKER_EXITED or packet == CAPTURE_FAILED:
+			stop()
+			failed = true
+			break
 		if packet == 0:
-			ready = true
-		else:
+			prepared = true
+		elif packet == CAPTURE_STARTED or packet == CAPTURE_STOPPED:
+			commands_pending = maxi(0, commands_pending - 1)
+			ready = commands_pending == 0 and requested and packet == CAPTURE_STARTED
+		elif ready:
 			events.append(packet)
-	if not OS.is_process_running(runner.pid):
-		runner = {}
-		ready = false
-		pending_byte = -1
+	if prepared:
+		send_subscription()
 	return events
 
 func stop() -> void:
-	if not runner.is_empty():
-		OS.kill(runner.pid)
-	runner = {}
+	if launcher != null:
+		launcher.wait_to_finish()
+		launcher = null
+	if worker != null:
+		worker.free()
+		worker = null
+	process_id = 0
+	prepared = false
 	ready = false
-	pending_byte = -1
+	requested = false
+	sent_active = false
+	commands_pending = 0

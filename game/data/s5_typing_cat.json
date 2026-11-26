@@ -1,0 +1,130 @@
+{
+  "canvas": [
+    512,
+    512
+  ],
+  "logical_canvas": [
+    268,
+    268
+  ],
+  "body_center": [
+    134,
+    157
+  ],
+  "head_pivot": [
+    134,
+    139
+  ],
+  "hands": [
+    {
+      "shoulder": [
+        90,
+        142
+      ],
+      "elbow": [
+        96,
+        161
+      ],
+      "tip": [
+        107,
+        182
+      ],
+      "rest": [
+        105,
+        174
+      ],
+      "demo": [
+        111,
+        187
+      ],
+      "upper_end": [
+        96,
+        167
+      ]
+    },
+    {
+      "shoulder": [
+        178,
+        142
+      ],
+      "elbow": [
+        172,
+        161
+      ],
+      "tip": [
+        161,
+        182
+      ],
+      "rest": [
+        163,
+        174
+      ],
+      "demo": [
+        157,
+        187
+      ],
+      "upper_end": [
+        172,
+        167
+      ]
+    }
+  ],
+  "layers": {
+    "body": {
+      "alias": "s5_typing_cat_body",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "head": {
+      "alias": "s5_typing_cat_head",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "eyes_open": {
+      "alias": "s5_typing_cat_eyes_open",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "eyes_closed": {
+      "alias": "s5_typing_cat_eyes_closed",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "left_upper": {
+      "alias": "s5_typing_cat_left_upper",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "right_upper": {
+      "alias": "s5_typing_cat_right_upper",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "left_fore": {
+      "alias": "s5_typing_cat_left_fore",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "right_fore": {
+      "alias": "s5_typing_cat_right_fore",
+      "offset": [
+        0,
+        0
+      ]
+    }
+  }
+}

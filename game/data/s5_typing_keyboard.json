@@ -1,0 +1,691 @@
+{
+  "source": "KuroCat keyboardLayout.ts, 3279a8af377c33149f9cd0318da0025a8d1427be, MIT",
+  "units": 15,
+  "rows": 5,
+  "keys": [
+    {
+      "id": "esc",
+      "label": "ESC",
+      "row": 0,
+      "x": 0.0,
+      "width": 1.0,
+      "scans": [
+        1
+      ],
+      "accent": "orange"
+    },
+    {
+      "id": "1",
+      "label": "1",
+      "row": 0,
+      "x": 1.0,
+      "width": 1.0,
+      "scans": [
+        2
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "2",
+      "label": "2",
+      "row": 0,
+      "x": 2.0,
+      "width": 1.0,
+      "scans": [
+        3
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "3",
+      "label": "3",
+      "row": 0,
+      "x": 3.0,
+      "width": 1.0,
+      "scans": [
+        4
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "4",
+      "label": "4",
+      "row": 0,
+      "x": 4.0,
+      "width": 1.0,
+      "scans": [
+        5
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "5",
+      "label": "5",
+      "row": 0,
+      "x": 5.0,
+      "width": 1.0,
+      "scans": [
+        6
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "6",
+      "label": "6",
+      "row": 0,
+      "x": 6.0,
+      "width": 1.0,
+      "scans": [
+        7
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "7",
+      "label": "7",
+      "row": 0,
+      "x": 7.0,
+      "width": 1.0,
+      "scans": [
+        8
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "8",
+      "label": "8",
+      "row": 0,
+      "x": 8.0,
+      "width": 1.0,
+      "scans": [
+        9
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "9",
+      "label": "9",
+      "row": 0,
+      "x": 9.0,
+      "width": 1.0,
+      "scans": [
+        10
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "0",
+      "label": "0",
+      "row": 0,
+      "x": 10.0,
+      "width": 1.0,
+      "scans": [
+        11
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "minus",
+      "label": "-",
+      "row": 0,
+      "x": 11.0,
+      "width": 1.0,
+      "scans": [
+        12
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "equal",
+      "label": "=",
+      "row": 0,
+      "x": 12.0,
+      "width": 1.0,
+      "scans": [
+        13
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "bs",
+      "label": "⌫",
+      "row": 0,
+      "x": 13.0,
+      "width": 2.0,
+      "scans": [
+        14
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "tab",
+      "label": "↹",
+      "row": 1,
+      "x": 0.0,
+      "width": 1.5,
+      "scans": [
+        15
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "q",
+      "label": "Q",
+      "row": 1,
+      "x": 1.5,
+      "width": 1.0,
+      "scans": [
+        16
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "w",
+      "label": "W",
+      "row": 1,
+      "x": 2.5,
+      "width": 1.0,
+      "scans": [
+        17
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "e",
+      "label": "E",
+      "row": 1,
+      "x": 3.5,
+      "width": 1.0,
+      "scans": [
+        18
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "r",
+      "label": "R",
+      "row": 1,
+      "x": 4.5,
+      "width": 1.0,
+      "scans": [
+        19
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "t",
+      "label": "T",
+      "row": 1,
+      "x": 5.5,
+      "width": 1.0,
+      "scans": [
+        20
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "y",
+      "label": "Y",
+      "row": 1,
+      "x": 6.5,
+      "width": 1.0,
+      "scans": [
+        21
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "u",
+      "label": "U",
+      "row": 1,
+      "x": 7.5,
+      "width": 1.0,
+      "scans": [
+        22
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "i",
+      "label": "I",
+      "row": 1,
+      "x": 8.5,
+      "width": 1.0,
+      "scans": [
+        23
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "o",
+      "label": "O",
+      "row": 1,
+      "x": 9.5,
+      "width": 1.0,
+      "scans": [
+        24
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "p",
+      "label": "P",
+      "row": 1,
+      "x": 10.5,
+      "width": 1.0,
+      "scans": [
+        25
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "lb",
+      "label": "[",
+      "row": 1,
+      "x": 11.5,
+      "width": 1.0,
+      "scans": [
+        26
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "rb",
+      "label": "]",
+      "row": 1,
+      "x": 12.5,
+      "width": 1.0,
+      "scans": [
+        27
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "bslash",
+      "label": "\\",
+      "row": 1,
+      "x": 13.5,
+      "width": 1.5,
+      "scans": [
+        43
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "caps",
+      "label": "⇪",
+      "row": 2,
+      "x": 0.0,
+      "width": 1.75,
+      "scans": [
+        58
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "a",
+      "label": "A",
+      "row": 2,
+      "x": 1.75,
+      "width": 1.0,
+      "scans": [
+        30
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "s",
+      "label": "S",
+      "row": 2,
+      "x": 2.75,
+      "width": 1.0,
+      "scans": [
+        31
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "d",
+      "label": "D",
+      "row": 2,
+      "x": 3.75,
+      "width": 1.0,
+      "scans": [
+        32
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "f",
+      "label": "F",
+      "row": 2,
+      "x": 4.75,
+      "width": 1.0,
+      "scans": [
+        33
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "g",
+      "label": "G",
+      "row": 2,
+      "x": 5.75,
+      "width": 1.0,
+      "scans": [
+        34
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "h",
+      "label": "H",
+      "row": 2,
+      "x": 6.75,
+      "width": 1.0,
+      "scans": [
+        35
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "j",
+      "label": "J",
+      "row": 2,
+      "x": 7.75,
+      "width": 1.0,
+      "scans": [
+        36
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "k",
+      "label": "K",
+      "row": 2,
+      "x": 8.75,
+      "width": 1.0,
+      "scans": [
+        37
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "l",
+      "label": "L",
+      "row": 2,
+      "x": 9.75,
+      "width": 1.0,
+      "scans": [
+        38
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "semi",
+      "label": ";",
+      "row": 2,
+      "x": 10.75,
+      "width": 1.0,
+      "scans": [
+        39
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "quote",
+      "label": "'",
+      "row": 2,
+      "x": 11.75,
+      "width": 1.0,
+      "scans": [
+        40
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "enter",
+      "label": "↵",
+      "row": 2,
+      "x": 12.75,
+      "width": 2.25,
+      "scans": [
+        28
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "lshift",
+      "label": "⇧",
+      "row": 3,
+      "x": 0.0,
+      "width": 2.25,
+      "scans": [
+        42
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "z",
+      "label": "Z",
+      "row": 3,
+      "x": 2.25,
+      "width": 1.0,
+      "scans": [
+        44
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "row": 3,
+      "x": 3.25,
+      "width": 1.0,
+      "scans": [
+        45
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "row": 3,
+      "x": 4.25,
+      "width": 1.0,
+      "scans": [
+        46
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "v",
+      "label": "V",
+      "row": 3,
+      "x": 5.25,
+      "width": 1.0,
+      "scans": [
+        47
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "b",
+      "label": "B",
+      "row": 3,
+      "x": 6.25,
+      "width": 1.0,
+      "scans": [
+        48
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "n",
+      "label": "N",
+      "row": 3,
+      "x": 7.25,
+      "width": 1.0,
+      "scans": [
+        49
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "m",
+      "label": "M",
+      "row": 3,
+      "x": 8.25,
+      "width": 1.0,
+      "scans": [
+        50
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "comma",
+      "label": ",",
+      "row": 3,
+      "x": 9.25,
+      "width": 1.0,
+      "scans": [
+        51
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "dot",
+      "label": ".",
+      "row": 3,
+      "x": 10.25,
+      "width": 1.0,
+      "scans": [
+        52
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "slash",
+      "label": "/",
+      "row": 3,
+      "x": 11.25,
+      "width": 1.0,
+      "scans": [
+        53
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "rshift",
+      "label": "⇧",
+      "row": 3,
+      "x": 12.25,
+      "width": 2.75,
+      "scans": [
+        54
+      ],
+      "accent": "orange"
+    },
+    {
+      "id": "lctrl",
+      "label": "Ctrl",
+      "row": 4,
+      "x": 0.0,
+      "width": 1.25,
+      "scans": [
+        29,
+        157
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "lwin",
+      "label": "Win",
+      "row": 4,
+      "x": 1.25,
+      "width": 1.25,
+      "scans": [
+        219,
+        220
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "lalt",
+      "label": "Alt",
+      "row": 4,
+      "x": 2.5,
+      "width": 1.25,
+      "scans": [
+        56
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "space",
+      "label": "␣",
+      "row": 4,
+      "x": 3.75,
+      "width": 6.25,
+      "scans": [
+        57
+      ],
+      "accent": "normal"
+    },
+    {
+      "id": "ralt",
+      "label": "Alt",
+      "row": 4,
+      "x": 10.0,
+      "width": 1.0,
+      "scans": [
+        184
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "left",
+      "label": "←",
+      "row": 4,
+      "x": 11.0,
+      "width": 1.0,
+      "scans": [
+        203
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "down",
+      "label": "↓",
+      "row": 4,
+      "x": 12.0,
+      "width": 1.0,
+      "scans": [
+        208
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "up",
+      "label": "↑",
+      "row": 4,
+      "x": 13.0,
+      "width": 1.0,
+      "scans": [
+        200
+      ],
+      "accent": "mod"
+    },
+    {
+      "id": "right",
+      "label": "→",
+      "row": 4,
+      "x": 14.0,
+      "width": 1.0,
+      "scans": [
+        205
+      ],
+      "accent": "mod"
+    }
+  ]
+}

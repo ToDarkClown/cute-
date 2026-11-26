@@ -8,5 +8,185 @@
   "sha256": "bb242c9945764209b486d0617fdc9f00ab8145fe9f24236c4d0ccc0e478deaaf",
   "license": "Project-original generated artwork, derived from the approved S5 character designs.",
   "provenance": "Built-in imagegen, reference: both existing S5 HD idle first frames. No third-party model, code or artwork incorporated.",
-  "prompt": "Create a single transparent PNG sprite sheet, LANDSCAPE. Two original chibi video game characters in exactly the supplied art style, blue girl on the left and orange girl on the right, using supplied images as character identity reference. Draw each figure afresh as a coherent chest-up desktop pet placed behind an imaginary keyboard. Both looking straight ahead, each has exactly TWO hands and both hands are visible. Shoulders, puffy sleeves, forearms, cuffs, and small rounded hands are continuous, seamlessly drawn into the character artwork. Both forearms reach forward and downward naturally, symmetrically resting over the invisible desk, wrists clearly visible at bottom, soft curved elbows; pose looks like calmly typing. The orange girl MUST be empty-handed, both hands touching invisible tabletop, no held book. Blue girl retains her small blue bow, cream scalloped headband, blue hair, whale tail sticking out to her left if useful; orange girl retains orange flower, ribbon, apricot hair, black white orange outfit. Two heads same apparent size, centered at x 25% and x 75%, hand bottoms at identical y heights. Leave plenty of transparent separation down center, no overlap. Show upper body smoothly ending just below wrist height, no legs. Original game soft dark warm brown contour, cream highlights, simple warm pastel cel shaded art. Preserve exact expressive eyes with colored iris. Keep eye positions symmetrical within each face. NO keyboard (added in engine), furniture, props, captions, bounding marks, shadow, backdrop, text, checkerboard or framed panels. True clean alpha. This is a single professional pair of full integrated body art sprites for a 2D animation rig."
+  "prompt": "Create a single transparent PNG sprite sheet, LANDSCAPE. Two original chibi video game characters in exactly the supplied art style, blue girl on the left and orange girl on the right, using supplied images as character identity reference. Draw each figure afresh as a coherent chest-up desktop pet placed behind an imaginary keyboard. Both looking straight ahead, each has exactly TWO hands and both hands are visible. Shoulders, puffy sleeves, forearms, cuffs, and small rounded hands are continuous, seamlessly drawn into the character artwork. Both forearms reach forward and downward naturally, symmetrically resting over the invisible desk, wrists clearly visible at bottom, soft curved elbows; pose looks like calmly typing. The orange girl MUST be empty-handed, both hands touching invisible tabletop, no held book. Blue girl retains her small blue bow, cream scalloped headband, blue hair, whale tail sticking out to her left if useful; orange girl retains orange flower, ribbon, apricot hair, black white orange outfit. Two heads same apparent size, centered at x 25% and x 75%, hand bottoms at identical y heights. Leave plenty of transparent separation down center, no overlap. Show upper body smoothly ending just below wrist height, no legs. Original game soft dark warm brown contour, cream highlights, simple warm pastel cel shaded art. Preserve exact expressive eyes with colored iris. Keep eye positions symmetrical within each face. NO keyboard (added in engine), furniture, props, captions, bounding marks, shadow, backdrop, text, checkerboard or framed panels. True clean alpha. This is a single professional pair of full integrated body art sprites for a 2D animation rig.",
+  "cat": {
+    "actor": "claude",
+    "master": "research/garden-guard/radish_cat_typing/master.svg",
+    "master_sha256": "a8e545bff5f7e6b5419e34989f0b7a1168f89c7dca7bf6b93d0e3d6d2243419d",
+    "reference": "research/garden-guard/guardian_refresh/radish_cat/concept.png",
+    "reference_sha256": "e196798e4159ca5980fd9c6a3b8c8b7da24ed36713f07b3b5dcfef814c2104ac",
+    "license": "Project-original artwork based on the approved Radish Cat design.",
+    "provenance": "Original layered vector drawing for the S5 typing desk pet, rasterized in Godot from the 512 px master.",
+    "anchors": "game/data/s5_typing_cat.json",
+    "anchors_sha256": "b1e5b30402a190b2ac7749eb6ca7f68cd742f2fcd6f567786a72cbbd0ad03a68",
+    "images": [
+      {
+        "id": "s5_typing_cat_body",
+        "target": "res://assets/garden_guard_s5_typing/body.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "a89216dc8e9e7bbc959d8c445ef1c8f581873228cf99d9d3c8738f9cecc13029"
+      },
+      {
+        "id": "s5_typing_cat_head",
+        "target": "res://assets/garden_guard_s5_typing/head.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "fb0392bf1393a10b5128528361c7596e3a6945890208789ba8b5c4617e7a4840"
+      },
+      {
+        "id": "s5_typing_cat_eyes_open",
+        "target": "res://assets/garden_guard_s5_typing/eyes_open.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "2d936f544fad61b014541f895146b167828ce7a0a6e6c39c6d3d7e757f03c4ee"
+      },
+      {
+        "id": "s5_typing_cat_eyes_closed",
+        "target": "res://assets/garden_guard_s5_typing/eyes_closed.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "bfba17cde7b58a1119dcc6ca9b49a7a89e35536ac13dcc3cd9c51fa73d87ca69"
+      },
+      {
+        "id": "s5_typing_cat_left_upper",
+        "target": "res://assets/garden_guard_s5_typing/left_upper.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "75505a6ba162378b8f93119090168abd462f3b35cd71d27cc95f5d7497249135"
+      },
+      {
+        "id": "s5_typing_cat_right_upper",
+        "target": "res://assets/garden_guard_s5_typing/right_upper.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "0d05352ca1389ac5830540726c491a04ecc2271d045b7f2c13d65ecc3f4f79a7"
+      },
+      {
+        "id": "s5_typing_cat_left_fore",
+        "target": "res://assets/garden_guard_s5_typing/left_fore.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "a7764c9ca52d6d1980e3f85f423b6a256b036979cb2d45864156419e6d805152"
+      },
+      {
+        "id": "s5_typing_cat_right_fore",
+        "target": "res://assets/garden_guard_s5_typing/right_fore.png",
+        "canvas": [
+          512,
+          512
+        ],
+        "sha256": "f783a8cc92bd234158db35850983ca89573c3fae58e73ae9bd20a4a4812b06a5"
+      }
+    ]
+  },
+  "slender": {
+    "actor": "claude",
+    "anchors": "game/data/s5_typing_slender.json",
+    "license": "Project-original character artwork, based on the approved slender Radish Cat design.",
+    "provenance": "Built-in ImageGen sprites based on the user-approved four-pose design, sliced from the retained 2x2 sources. Underlying contours and alpha preserved.",
+    "sources": {
+      "research/garden-guard/radish_cat_typing/slender/approved_pose.png": "e8a3a1390baadb83f80b5bc5414bf574b64ab67699fa4569fdec63178b85669f",
+      "research/garden-guard/radish_cat_typing/slender/layers_source.png": "3b63562fabdaac18fea7bc5871fb1cd9d35ccc35feb0f55c43ce1f2aca082d02",
+      "research/garden-guard/radish_cat_typing/slender/blink_source.png": "f1ccd078b455fe139220b06bb621fe8f99b666f4846b778ef2e29f6dca8d99ea",
+      "game/data/s5_typing_slender.json": "2049cd1e63f3f37dc27cf8458d29984b301407ed21e7fae3d043206194b75315",
+      "research/garden-guard/guardian_refresh/radish_cat/concept.png": "e196798e4159ca5980fd9c6a3b8c8b7da24ed36713f07b3b5dcfef814c2104ac"
+    },
+    "images": [
+      {
+        "id": "s5_typing_slender_head",
+        "target": "res://assets/garden_guard_s5_typing/slender_head.png",
+        "source": "research/garden-guard/radish_cat_typing/slender/layers_source.png",
+        "source_box": [
+          163,
+          154,
+          494,
+          457
+        ],
+        "canvas": [
+          331,
+          303
+        ],
+        "sha256": "fd589f7ad38eef9c6f98fff8697642ebb2bcaee3a9de4133b091a54e8f30a10f"
+      },
+      {
+        "id": "s5_typing_slender_blink",
+        "target": "res://assets/garden_guard_s5_typing/slender_blink.png",
+        "source": "research/garden-guard/radish_cat_typing/slender/blink_source.png",
+        "source_box": [
+          163,
+          154,
+          494,
+          457
+        ],
+        "canvas": [
+          331,
+          303
+        ],
+        "sha256": "117cadc51d614bc296df58fb87048f047e184b0cf4371633e660fda83d21adb0"
+      },
+      {
+        "id": "s5_typing_slender_body",
+        "target": "res://assets/garden_guard_s5_typing/slender_body.png",
+        "source": "research/garden-guard/radish_cat_typing/slender/layers_source.png",
+        "source_box": [
+          806,
+          85,
+          1076,
+          597
+        ],
+        "canvas": [
+          270,
+          512
+        ],
+        "sha256": "d289a108658e56481e8923cbfd3ef8b617233fde968ae20cedd85440d39181e6"
+      },
+      {
+        "id": "s5_typing_slender_tail",
+        "target": "res://assets/garden_guard_s5_typing/slender_tail.png",
+        "source": "research/garden-guard/radish_cat_typing/slender/layers_source.png",
+        "source_box": [
+          218,
+          717,
+          431,
+          1160
+        ],
+        "canvas": [
+          213,
+          443
+        ],
+        "sha256": "7c08fbd12f03cbf229933d6c8de1c72180ad7730e91464133b79d2a4c6f2ea87"
+      },
+      {
+        "id": "s5_typing_slender_sleep",
+        "target": "res://assets/garden_guard_s5_typing/slender_sleep.png",
+        "source": "research/garden-guard/radish_cat_typing/slender/layers_source.png",
+        "source_box": [
+          638,
+          810,
+          1191,
+          1131
+        ],
+        "canvas": [
+          553,
+          321
+        ],
+        "sha256": "4452169f6a4f475c9db1a720f175760b96a73b8074992eb30efb8253e6c096e6"
+      }
+    ]
+  }
 }
