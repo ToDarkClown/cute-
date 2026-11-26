@@ -196,13 +196,18 @@ func check_rules() -> void:
 	check(bank.clip("fruit_jackpot").get_length() > 2.8 and bank.clip("fruit_jackpot").get_length() > bank.clip("fruit_win").get_length(),
 		"fruit jackpot has its own extended two-part fanfare")
 	var beats := View.fruit_lamp_beats(View.MIN_LAMP_STEPS)
-	check(is_equal_approx(beats[-1], 4.75), "spin still finishes in 4.75 seconds")
-	check(beats.size() == Slots.TRACK.size() * 2 and View.BRAKE_STEPS == Slots.TRACK.size(), "fruit runner takes two full laps with a full braking lap")
+	check(is_equal_approx(beats[-1], View.SPIN_TIME), "spin still finishes inside the spin time")
+	check(beats.size() == Slots.TRACK.size() * 5 and View.BRAKE_STEPS > Slots.TRACK.size(), "fruit runner takes five full laps with a braking lap plus a crawl")
 	var braking := beats.size() - View.BRAKE_STEPS
-	for i in range(2, braking):
+	for i in range(2, View.START_STEPS):
 		check(beats[i] - beats[i - 1] < beats[i - 1] - beats[i - 2], "lamp intervals shrink during acceleration")
+	var cruise := beats[View.START_STEPS] - beats[View.START_STEPS - 1]
+	for i in range(View.START_STEPS + 1, braking):
+		check(is_equal_approx(beats[i] - beats[i - 1], cruise), "the runner holds a steady mechanical cadence")
+	check(cruise > .020 and cruise < .035, "the cruise stays inside a readable lamp rate")
 	for i in range(braking, beats.size()):
 		check(beats[i] - beats[i - 1] > beats[i - 1] - beats[i - 2], "the last full lap slows at each light")
+	check(beats[-1] - beats[-2] > .30, "the closing lamp waits out its own beat")
 	for feature in Slots.SPECIAL_NAMES:
 		var game := Slots.new_game(Slots.FRUIT, seed_for_feature(feature))
 		game.bets.fill(1)
@@ -367,8 +372,8 @@ func check_view() -> void:
 	check(fruit.gifts.size() == 1 and fruit_view.motion == "spin", "keyboard starts the fruit machine")
 	var track_size: int = Slots.TRACK.size()
 	var steps: int = fruit_view.lamp_beats.size()
-	check(steps == track_size * 2 + posmod(int(fruit.stop) - maxi(0, fruit_view.prior_lamp), track_size),
-		"two laps add only the steps needed to reach the result lamp")
+	check(steps == track_size * 5 + posmod(int(fruit.stop) - maxi(0, fruit_view.prior_lamp), track_size),
+		"five laps add only the steps needed to reach the result lamp")
 	var fruit_time: float = fruit_view.elapsed
 	app.companion_window.focus_exited.emit()
 	await press(KEY_SPACE)

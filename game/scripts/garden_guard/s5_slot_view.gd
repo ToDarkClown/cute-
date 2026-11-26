@@ -31,13 +31,18 @@ const LAMP_FRAMES = {
 	100: [Color("ffb953"), Color("f188db"), Color("a99cfb"), Color("82ebd5"), Color("fff3a0")],
 }
 const REEL_SPIN_TIME = 1.65
-const SPIN_TIME = 4.75
+const SPIN_TIME = 6.2
 const STOP_BEAT = .20
 const GIFT_TIME = .72
 const AWARD_FLIGHT = .23
 const SINGLE_COUNT_TIME = CoinCount.DURATION
-const BRAKE_STEPS = 24
-const MIN_LAMP_STEPS = BRAKE_STEPS * 2
+const BRAKE_STEPS = 30
+const MIN_LAMP_STEPS = 120
+const START_STEPS = 10
+const START_INTERVAL = .17
+const CRUISE_ESTIMATE = .026
+const BRAKE_FLOOR = .030
+const BRAKE_INTERVAL = .34
 const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
 const REEL_WIN_BEAT = .07
@@ -393,21 +398,42 @@ func _process(dt: float) -> void:
 	refresh()
 
 static func fruit_lamp_beats(steps: int) -> PackedFloat32Array:
+	# Five laps: a short run-up, a steady mechanical cruise, then a braking tail
+	# that hands the closing lamps their own beat.
+	var start := mini(START_STEPS, maxi(1, steps - 2))
+	var brake := mini(BRAKE_STEPS, steps - start)
+	var cruise_steps := maxi(1, steps - start - brake)
+	var cruise := CRUISE_ESTIMATE
+	for attempt in range(3):
+		cruise = maxf(.012, cruise + (SPIN_TIME - beat_total(steps, start, brake, cruise)) / cruise_steps)
 	var times := PackedFloat32Array()
-	var accelerate := steps - BRAKE_STEPS
 	var time := 0.0
-	for i in range(accelerate):
-		var progress := float(i) / (accelerate - 1)
-		time += lerpf(.154, .031, ease(progress, .54))
+	for i in range(start):
+		time += start_beat(i, start, cruise)
 		times.append(time)
-	for i in range(BRAKE_STEPS):
-		var progress := float(i + 1) / BRAKE_STEPS
-		time += lerpf(.031, .29, ease(progress, 2.05))
+	for i in range(cruise_steps):
+		time += cruise
 		times.append(time)
-	for i in range(steps):
-		times[i] *= SPIN_TIME / time
+	for i in range(brake):
+		time += brake_beat(i, brake)
+		times.append(time)
 	times[-1] = SPIN_TIME
 	return times
+
+static func start_beat(index: int, count: int, cruise: float) -> float:
+	return cruise + (START_INTERVAL - cruise) * pow(1.0 - float(index) / count, 1.8)
+
+static func brake_beat(index: int, count: int) -> float:
+	return BRAKE_FLOOR + (BRAKE_INTERVAL - BRAKE_FLOOR) * pow(float(index + 1) / count, 3.2)
+
+static func beat_total(steps: int, start: int, brake: int, cruise: float) -> float:
+	var total := 0.0
+	for i in range(start):
+		total += start_beat(i, start, cruise)
+	total += cruise * maxi(1, steps - start - brake)
+	for i in range(brake):
+		total += brake_beat(i, brake)
+	return total
 
 func play_lamp_cues(previous: float) -> void:
 	var previous_step := lamp_step
