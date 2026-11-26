@@ -19,6 +19,7 @@
 - design/garden-guard/：当前唯一玩法设计与实施依据。
 - research/brown-bunny/：原ZIP、原图、来源、全量图库与历史素材审核事实。
 - research/shared-assets/：复用的字体、许可与原创声音。
+- [第三方声明](THIRD-PARTY-NOTICES.txt)记录 Brown Bunny 署名和 KuroCat 源码许可。
 - research/garden-guard/s3/、s4/：各阶段新角色母版、动作源、候选、实际提示词、处理记录与成品。
 - tools/：素材检查、故障回归与音频生成，详见tools/README.md。
 - AGENTS.md与.cursor/rules/art-assets.mdc：新方案的项目约定。
