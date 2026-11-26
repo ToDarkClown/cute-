@@ -1,0 +1,24 @@
+守住萝卜田与桌边团子兔 · 第三方声明
+
+Brown Bunny Sprites
+Brown Bunny art assets by Haiyoooo — https://haiyoooo.itch.io/
+原素材发布页：https://haiyoooo.itch.io/art-brown-bunny-sprites
+作者允许署名复用。授权原文、素材范围及原包记录见 licenses/Brown-Bunny-source.md。
+
+KuroCat
+Copyright (c) 2026 KuroCat Contributors
+上游项目：https://github.com/qianyiai/kurocat
+S5 引用 KuroCat 的范围为键盘布局和弹簧算法相关源码，采用 MIT 许可证。
+游戏中的相关角色图由项目依据参考图生成。KuroCat 的猫咪和大肥鱼图像、动画帧均未纳入游戏。
+MIT 全文：game/assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt
+代码对应关系和上游版本见 licenses/KuroCat-source.md。
+
+Sweet Shade in Summer Noon
+作曲及音源权利人　松浦洋介（Yosuke Matsuura）
+来源　OpenTracks（原 DOVA-SYNDROME），曲目编号 22409
+曲目页　https://opentracks.com/en/bgm/detail/22409
+音源许可　https://opentracks.com/en/help/articles/license/
+网站条款　https://opentracks.com/en/help/articles/terms/
+游戏嵌入说明　https://opentracks.com/help/articles/game_trpg/
+本曲用于主线游戏背景音乐。音源仅作为游戏数据嵌入发行，不随公开源码或发行包提供可独立取用的 MP3。
+本地开发时，从官方曲目页下载后放入 game/assets/audio/music/sweet_shade_in_summer_noon.mp3，并由 Godot 导入。

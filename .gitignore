@@ -8,3 +8,7 @@ backup/
 
 # 本地协作记录与 memory，不入库
 .workbuddy/
+
+# OpenTracks 原始音源仅用于本地开发和嵌入式发行。
+/game/assets/audio/music/sweet_shade_in_summer_noon.mp3
+/game/assets/audio/music/sweet_shade_in_summer_noon.mp3.import
