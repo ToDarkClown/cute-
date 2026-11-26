@@ -7,6 +7,7 @@ var head: Sprite2D
 var aura: Sprite2D
 var head_offset = Vector2.ZERO
 var head_factor = 1.0
+var hat_anchors: Dictionary = {}
 var aura_origin = Vector2.ZERO
 var clock = 0.0
 var reduced_motion = false
@@ -35,13 +36,15 @@ func bind(sprite: AnimatedSprite2D, pose_data: Dictionary) -> void:
 	last_key = ""
 	sync_pose()
 
-func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0) -> void:
+func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0, brim: Vector2 = Vector2.ZERO, crowns: Dictionary = {}) -> void:
 	head.texture = head_texture
 	aura.texture = aura_texture
 	head.visible = head_texture != null
 	aura.visible = aura_texture != null
 	head_offset = offset
 	head_factor = factor
+	head.offset = -brim
+	hat_anchors = crowns
 	sync_pose()
 
 func sync_pose() -> void:
@@ -67,7 +70,8 @@ func sync_pose() -> void:
 				push_error("Missing cosmetic head pose: " + key)
 		else:
 			var anchor = pose.head
-			var point = anchor.position
+			var crowns: Array = hat_anchors.get(str(body.animation), [])
+			var point = crowns[body.frame] if body.frame < crowns.size() else anchor.position
 			var size = anchor.get("scale", [1.0, 1.0])
 			head.position = (Vector2(point[0], point[1]) * units + head_offset * units + origin) * flip
 			head.rotation = deg_to_rad(anchor.get("rotation_deg", 0.0)) * flip.x * flip.y

@@ -1,4 +1,6 @@
 extends SceneTree
+const CardCollection = preload("res://scripts/garden_guard/s5_card_collection.gd")
+
 var app: Node
 var assertions = 0
 var failures: Array = []
@@ -14,6 +16,9 @@ func click(control: Control, mouse_button: MouseButton = MOUSE_BUTTON_LEFT) -> v
 	if control.name.begins_with("Product_"):
 		app.shop_view.scroll.ensure_control_visible(control)
 		await settle()
+	elif is_instance_valid(app.companion_menu_scroll) and app.companion_menu_scroll.is_ancestor_of(control):
+		app.companion_menu_scroll.ensure_control_visible(control)
+		await settle()
 	var event = InputEventMouseButton.new()
 	event.position = control.get_global_rect().get_center()
 	event.button_index = mouse_button
@@ -22,6 +27,12 @@ func click(control: Control, mouse_button: MouseButton = MOUSE_BUTTON_LEFT) -> v
 	event.pressed = false
 	control.get_window().push_input(event, true)
 	await settle()
+func storefront_ready() -> bool:
+	var deadline := Time.get_ticks_msec() + 3000
+	while not app.shop_open() and Time.get_ticks_msec()<deadline:await process_frame
+	if not app.shop_open():return false
+	await settle()
+	return true
 func button_with_text(parent: Node, title: String) -> Button:
 	for button in parent.find_children("*", "Button", true, false):
 		if button.text == title: return button
@@ -47,7 +58,7 @@ func run() -> void:
 	app.set_process(false)
 	app.close_modal()
 	app.model.add_coins(1000)
-	var guardian_names := {"deepseek":"大肥鱼", "claude":"克劳德"}
+	var guardian_names := {"deepseek":"篮球鸡", "claude":"萝卜猫"}
 	for actor in guardian_names:
 		var expected: String = guardian_names[actor]
 		check(app.model.lookup(app.model.data.guardians,actor).name == expected, "recruit and companion use " + expected)
@@ -59,7 +70,7 @@ func run() -> void:
 		and main_shop_button.get_rect().end.x < talents_button.position.x,
 		"main shop and talents share the top navigation row")
 	await click(main_shop_button)
-	check(app.shop_open(), "main navigation opens the storefront")
+	check(await storefront_ready(), "main navigation opens the storefront")
 	fit(app.shop_view, "main")
 	await capture("main_storefront", root)
 	var shop = app.shop_view
@@ -68,9 +79,25 @@ func run() -> void:
 		listed_guardians.append(shop.targets.get_item_metadata(index))
 	check(listed_guardians == app.main_view.guard_buttons.map(func(button): return button.actor_id),
 		"shop guardian dropdown follows the main field roster order")
+	var expected_order := ["bigmouth", "healer", "fog", "bell", "longneck", "deepseek", "claude", "mushroom"]
+	check(listed_guardians == expected_order, "guardians sort by ascending recruitment food with stable ties")
+	var first_page: Array = CardCollection.dex_pages()[0]
+	var sorted_cards := CardCollection.sort_page(first_page, {"mushroom": {"stars": [1]}})
+	var card_guardians := sorted_cards.filter(func(cell): return cell.entry.kind == "guard")
+	check(card_guardians.map(func(cell): return cell.id) == expected_order,
+		"card dex guard order stays consistent when only the highest-cost guardian is collected")
 	check(not shop.buy_button.visible and shop.apply_button.disabled, "empty selection hides purchase and disables apply")
 	check(shop.preview_panel.is_ancestor_of(shop.slots) and shop.preview_panel.is_ancestor_of(shop.apply_button)
 		and shop.preview_panel.is_ancestor_of(shop.clip_picker), "fitting tools sit with the main character preview")
+	var detail_bounds: Rect2 = shop.detail.get_rect()
+	var shelf_bounds: Rect2 = shop.scroll.get_rect()
+	var product_detail: String = shop.detail.text
+	shop.show_transaction_notice("操作反馈在独立图层\n即使有多行也会保留商品说明")
+	await settle()
+	check(app.toast.visible and shop.detail.visible and shop.detail.text == product_detail
+		and shop.detail.get_rect() == detail_bounds and shop.scroll.get_rect() == shelf_bounds,
+		"multiline transaction feedback leaves product details and shelf layout unchanged")
+	shop.clear_transaction_notice()
 	var original_coins = app.model.state.profile.coins
 	var original_camp = app.model.state.camp.duplicate(true)
 	await click(product("straw_hat"))
@@ -116,15 +143,15 @@ func run() -> void:
 	shop.change_scope("guardian")
 	await settle()
 	check(shop.targets.get_selected_metadata() == "claude", "guardian selection is preserved after rebuilding the ordered dropdown")
-	check(shop.target_name("claude") == "克劳德", "shop uses the guardian display name")
-	check(shop.target_name("deepseek") == "大肥鱼", "shop uses the expanded guardian display name")
+	check(shop.target_name("claude") == "萝卜猫", "shop uses the guardian display name")
+	check(shop.target_name("deepseek") == "篮球鸡", "shop uses the expanded guardian display name")
 	await click(product("claude_garden"))
 	check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("claude", "life", {"skin":"claude_garden"}), "complete skin uses its actual animation resource")
 	check(shop.buy_button.disabled, "locked guardian skin purchase gated")
 	check(shop.apply_button.disabled, "unowned combination cannot be applied")
 	shop.show_action("eat")
 	await settle()
-	check(shop.clip_picker.get_item_metadata(shop.clip_picker.selected)=="eat" and shop.notice.text.is_empty(),"action label matches preview and old transaction notices do not carry to another product")
+	check(shop.clip_picker.get_item_metadata(shop.clip_picker.selected)=="eat" and shop.transaction_notice.is_empty(),"action label matches preview and old transaction notices do not carry to another product")
 	check(app.model.state.camp == original_camp, "preview eating and actions do not alter real camp state")
 	await capture("main_claude_skin", root)
 	shop.preview_sprite.pause()
@@ -138,7 +165,7 @@ func run() -> void:
 	app.close_modal()
 	await settle()
 	check(not app.shop_open(), "closing shop ends preview")
-	app.open_shop()
+	await app.open_shop()
 	await settle()
 	shop = app.shop_view
 	shop.change_scope("monster")
@@ -193,12 +220,15 @@ func run() -> void:
 			await click(pet_entry)
 			check(app.model.state.mode == "pet", "garden button switches directly to desktop pet mode")
 			await click(app.desktop_view.character, MOUSE_BUTTON_RIGHT)
-			shop_entry = button_with_text(app.modal,"萝卜小铺 · 装扮商城")
-			check(is_instance_valid(shop_entry) and shop_entry.icon != null, "desktop pet context menu shows the shop icon")
+			shop_entry = app.modal.find_child("PetShopButton",true,false) as Button
+			if is_instance_valid(shop_entry):
+				var card := shop_entry.get_parent()
+				var shop_icon := card.get_child(0).get_child(0) as TextureRect
+				check(card.get_parent().get_meta("menu_card",false) and shop_icon != null and shop_icon.texture != null, "desktop pet context menu shows the shop icon on its own card")
 		check(is_instance_valid(shop_entry), mode + " exposes its shop entry")
 		if not is_instance_valid(shop_entry): break
 		await click(shop_entry)
-		check(app.shop_open(), mode + " shop entry opens the storefront")
+		check(await storefront_ready(), mode + " shop entry opens the storefront")
 		if not app.shop_open(): break
 		if mode == "garden":
 			var drag_regions: Array = app.desktop_view.find_children("*", "Control", false, false)
@@ -234,7 +264,7 @@ func run() -> void:
 	app.refresh_text_size()
 	await settle()
 	await click(app.main_view.get_node("CosmeticShopButton"))
-	check(app.shop_open(), "main navigation opens the storefront with large text")
+	check(await storefront_ready(), "main navigation opens the storefront with large text")
 	fit(app.shop_view, "large text")
 	await capture("main_large_text", root)
 	var escape=InputEventKey.new()
@@ -245,7 +275,7 @@ func run() -> void:
 	app.model.state.settings.large_text = false
 	app.model.state.settings.reduced_motion = true
 	app.refresh_text_size()
-	app.open_shop()
+	await app.open_shop()
 	await settle()
 	shop = app.shop_view
 	await click(product("night_cap"))
@@ -288,7 +318,7 @@ func verify_disguise_equipment() -> void:
 	for actor in ["deepseek", "claude"]:
 		if not actor in app.model.state.profile.unlocked:
 			app.model.state.profile.unlocked.append(actor)
-	app.open_shop()
+	await app.open_shop()
 	await settle()
 	var shop = app.shop_view
 	shop.target = "deepseek"
@@ -344,7 +374,7 @@ func verify_scene_equipment() -> void:
 	app.switch_mode("main")
 	await settle()
 	plot = app.main_view.plot_buttons[0]
-	app.open_shop()
+	await app.open_shop()
 	await settle()
 	var shop = app.shop_view
 	await click(shop.scope_buttons.scene)
@@ -362,7 +392,7 @@ func verify_scene_equipment() -> void:
 		check(id in app.model.state.profile.cosmetics.owned, "scene purchase succeeds from the storefront: "+id)
 		await click(shop.apply_button)
 		var stored = app.store.load_state().profile.cosmetics.equipped
-		check(stored.get(row[0], {}).get("skin", "") == id, "scene appearance persists after disk reload: "+id+" · "+shop.notice.text)
+		check(stored.get(row[0], {}).get("skin", "") == id, "scene appearance persists after disk reload: "+id+" · "+app.toast.text)
 	check(app.model.state.battle == battle_before, "equipping static visuals does not change battle state")
 	await select_scene("scene_home")
 	await capture("scene_models_shop",root)
@@ -397,7 +427,7 @@ func verify_scene_equipment() -> void:
 	app.switch_mode("garden")
 	await settle()
 	check(app.desktop_view.planter_picture.texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"),"garden renders the saved field design")
-	app.open_shop()
+	await app.open_shop()
 	await settle()
 	shop = app.shop_view
 	await click(shop.scope_buttons.scene)

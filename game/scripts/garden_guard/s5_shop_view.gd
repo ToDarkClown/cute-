@@ -11,8 +11,9 @@ var grid: GridContainer
 var scroll: ScrollContainer
 var wallet: Label
 var detail: Label
-var notice: Label
+var transaction_notice := ""
 var buy_button: Button
+var observed_exchange_stock := -1
 var apply_button: Button
 var targets: OptionButton
 var preview_panel: PanelContainer
@@ -132,7 +133,7 @@ func setup(controller: Node) -> void:
 		selected = {}
 		scene_variant = "default"
 		comparing = false
-		notice.text = ""
+		clear_transaction_notice()
 		refresh())
 	var categories = OptionButton.new()
 	category_picker = categories
@@ -173,9 +174,6 @@ func setup(controller: Node) -> void:
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail = label(message, "选择一件装扮试穿", 17)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	notice = label(message, "", 17)
-	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	notice.hide()
 	buy_button = button(transaction_row, "购买", buy_selected, true)
 	buy_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	populate_targets()
@@ -272,6 +270,8 @@ func drag_preview(event: InputEvent) -> void:
 		preview_panel.global_position = point
 
 func target_name(id: String) -> String:
+	if id==app.model.Balance.SHELL_THROWER:return app.model.Balance.shell_thrower().enemy.name
+	if id in app.model.Balance.SUPPORT_ENEMIES:return app.model.Balance.support().enemies[id].name
 	var scenes: Dictionary = app.model.cosmetic_shop.scene_targets
 	if scenes.has(id): return scenes[id].name
 	var guardian: bool = id in app.model.cosmetic_shop.guardians
@@ -285,7 +285,7 @@ func change_scope(value: String) -> void:
 	category = "all"
 	category_picker.select(0)
 	comparing = false
-	notice.text = ""
+	clear_transaction_notice()
 	if scope == "guardian" and not target in app.model.cosmetic_shop.guardians: target = "bigmouth"
 	if scope == "monster" and (target in app.model.cosmetic_shop.guardians or is_scene_target()): target = "slime"
 	if scope == "scene" and not is_scene_target(): target = "scene_plot"
@@ -308,9 +308,7 @@ func change_scope(value: String) -> void:
 func populate_targets() -> void:
 	targets.clear()
 	var shop = app.model.cosmetic_shop
-	var ids: Array = []
-	for guardian in app.model.data.guardians:
-		if guardian.id in shop.guardians: ids.append(guardian.id)
+	var ids: Array = app.model.guardian_ids_by_food().filter(func(id): return id in shop.guardians)
 	ids.append_array(shop.targets.filter(func(id): return id not in shop.guardians))
 	ids.append_array(shop.scene_targets.keys())
 	for id in ids:
@@ -337,7 +335,11 @@ func refresh() -> void:
 		refresh_toys(profile)
 		return
 	var visible_items = app.model.cosmetic_shop.items.filter(func(item): return target in item.targets and (category == "all" or item.kind == category) and (scope != "owned" or item.id in owned))
-	if get_meta("sort", 0) == 1: visible_items.sort_custom(func(a,b): return a.price < b.price)
+	if get_meta("sort", 0) == 1:
+		visible_items.sort_custom(func(a, b):
+			if a.has("exchange") != b.has("exchange"):
+				return not a.has("exchange")
+			return a.exchange.amount < b.exchange.amount if a.has("exchange") else a.price < b.price)
 	if get_meta("sort", 0) == 2: visible_items.sort_custom(func(a,b): return (a.id in owned) and not (b.id in owned))
 	var formal = app.model.cosmetic_shop.outfit(profile, target)
 	for item in visible_items: build_tile(item, owned, formal)
@@ -379,7 +381,7 @@ func refresh_toys(profile: Dictionary) -> void:
 		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		label(content, "已拥有 · 永久" if id in owned else "%d 金币 · 永久" % item.price, 15).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.pressed.connect(select_toy.bind(id))
-	detail.text = "适用大嘴、叶帽和铃铛。永久拥有，在桌宠或小院的「陪玩」中使用。"
+	detail.text = "所有守卫都能玩。永久拥有，在桌宠或小院的「陪玩」中使用。"
 	buy_button.visible = not selected.is_empty() and selected.id not in owned
 	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
 	if buy_button.visible:
@@ -390,7 +392,7 @@ func refresh_toys(profile: Dictionary) -> void:
 
 func select_toy(id: String) -> void:
 	selected = app.model.camp_goals.TOYS[id].merged({"id": id})
-	notice.text = ""
+	clear_transaction_notice()
 	refresh()
 
 func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
@@ -426,6 +428,7 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 	apply_button.tooltip_text = "尚未购买：" + "、".join(unowned.map(func(id): return app.model.cosmetic_shop.by_id[id].name)) if not unowned.is_empty() else "将当前搭配保存为正式外观"
 
 func refresh_purchase(profile: Dictionary, owned: Array) -> void:
+	observed_exchange_stock = -1
 	buy_button.visible = not selected.is_empty() and not selected.id in owned
 	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
 	detail.text = "选择一件装扮试穿"
@@ -434,13 +437,21 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 	if selected.id in owned:
 		detail.text += " · 已拥有"
 		return
-	buy_button.text = "购买 · %d 金币" % selected.price
-	if selected.targets.all(func(id): return id in app.model.cosmetic_shop.guardians and not id in profile.unlocked):
+	var shop = app.model.cosmetic_shop
+	var materials: Dictionary = app.model.state.camp.materials
+	buy_button.text = ("兑换 · " if selected.has("exchange") else "购买 · ") + shop.price_text(selected)
+	if selected.has("exchange"):
+		var material: String = shop.Garden.material(selected.exchange.crop)
+		observed_exchange_stock = materials.get(material, 0)
+		detail.text += " · 库存 %d 份" % observed_exchange_stock
+	if selected.targets.all(func(id): return id in shop.guardians and not id in profile.unlocked):
 		buy_button.disabled = true
 		detail.text += " · 需先解锁适用守卫"
-	elif profile.coins < selected.price:
-		buy_button.disabled = true
-		detail.text += " · 还差 %d 金币" % (selected.price - profile.coins)
+	else:
+		var shortage: String = shop.cost_problem(profile, selected, materials)
+		if not shortage.is_empty():
+			buy_button.disabled = true
+			detail.text += " · " + shortage
 
 func populate_clips() -> void:
 	if clip_picker == null: return
@@ -467,7 +478,10 @@ func populate_clips() -> void:
 	var frames = sprite.sprite_frames
 	var names = {"idle":"待机", "walk":"小步", "move":"移动", "celebrate":"庆祝", "play":"陪玩", "wake":"醒来", "pet_start":"摸摸开始", "pet_loop":"摸摸", "pet_end":"摸摸结束", "eat":"吃东西", "held":"被提起", "land":"落地", "drowsy":"犯困", "sleep_start":"入睡", "sleep_loop":"熟睡", "attack":"攻击", "hurt":"受击", "skill":"技能", "retreat":"后退", "curl":"卷球", "curled":"蜷缩"}
 	for clip in frames.get_animation_names():
-		clip_picker.add_item("动作 · " + names.get(str(clip), str(clip)))
+		var name: String={"windup":"蓄力","interrupt":"被打断","support_windup":"技能蓄力",
+			"support_cast":"施放技能","support_interrupt":"施法被打断"}.get(str(clip),names.get(str(clip),str(clip)))
+		if target==app.model.Balance.SHELL_THROWER and clip=="attack":name="投掷"
+		clip_picker.add_item("动作 · " + name)
 		clip_picker.set_item_metadata(clip_picker.item_count - 1, str(clip))
 	sync_clip_label(sprite)
 
@@ -496,7 +510,7 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	var name_label = label(content, item.name, 17)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var price_text = "已拥有" if item.id in owned else "%d 金币" % item.price
+	var price_text = "已拥有" if item.id in owned else app.model.cosmetic_shop.price_text(item)
 	var shown_outfit = formal if comparing else draft()
 	if shown_outfit.get(item.slot) == item.id:
 		price_text += " · " + ("已搭配" if formal.get(item.slot) == item.id else "试穿中")
@@ -505,7 +519,7 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	tile.pressed.connect(func():
 		selected = item
 		comparing = false
-		notice.text = ""
+		clear_transaction_notice()
 		draft()[item.slot] = item.id
 		refresh())
 
@@ -566,6 +580,8 @@ func refresh_preview() -> void:
 		factor = 0.9 if app.model.state.mode == "garden" else 1.0
 	else:
 		sprite.position = preview_area.size * 0.5
+	sprite.flip_h = false
+	if target in app.model.Balance.SUPPORT_ENEMIES:factor*=128.0/192.0
 	sprite.scale = Vector2.ONE * factor * (app.art.life_render_scale(target) if context == "life" else 1.0)
 	app.cosmetic_visuals.apply(sprite, target, context, outfit, app.model.state.settings.reduced_motion)
 	static_if_reduced(sprite)
@@ -580,6 +596,7 @@ func random_action() -> void:
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
 	var pool = ["walk", "celebrate", "play", "wake", "pet_start"] if preview_context() == "life" else ["move", "attack", "curl"]
+	if target in app.model.Balance.SUPPORT_ENEMIES:pool.append("support_windup")
 	pool = pool.filter(func(clip): return sprite.sprite_frames.has_animation(clip) and clip != last_action)
 	last_action = "idle" if pool.is_empty() else pool.pick_random()
 	show_action(last_action)
@@ -590,6 +607,7 @@ func show_action(clip: String) -> void:
 	action_queue.clear()
 	if clip == "pet_start": action_queue = ["pet_loop", "pet_end"]
 	elif clip == "curl": action_queue = ["curled"]
+	elif clip == "support_windup": action_queue = ["support_cast"]
 	play_preview_clip(sprite, clip)
 
 func play_preview_clip(sprite: AnimatedSprite2D, clip: String) -> void:
@@ -611,12 +629,15 @@ var live_preview_sprite_id = 0
 
 func _process(delta: float) -> void:
 	if not active: return
+	if observed_exchange_stock >= 0 and selected.has("exchange"):
+		var material: String = app.model.Garden.material(selected.exchange.crop)
+		var profile: Dictionary = app.model.state.profile
+		if app.model.state.camp.materials.get(material, 0) != observed_exchange_stock:
+			refresh_purchase(profile, profile.cosmetics.owned)
 	if small:
 		var live_sprite = preview_actor_sprite()
 		if is_instance_valid(live_sprite) and live_sprite.get_instance_id() != live_preview_sprite_id:
 			refresh_preview()
-	notice.visible = not notice.text.is_empty()
-	detail.visible = not notice.visible
 	if action_left > 0:
 		action_left -= minf(delta, 0.1)
 		if action_left <= 0:
@@ -628,36 +649,45 @@ func _process(delta: float) -> void:
 					static_if_reduced(sprite)
 					sync_clip_label(sprite)
 
+func show_transaction_notice(message: String) -> void:
+	transaction_notice = message
+	app.notify(message)
+
+func clear_transaction_notice() -> void:
+	if not transaction_notice.is_empty() and app.toast.text == transaction_notice:
+		app.clear_notice()
+	transaction_notice = ""
+
 func persist(message: String) -> bool:
-	if app.preview: notice.text = message; return true
+	if app.preview: show_transaction_notice(message); return true
 	var snapshot = app.model.state.duplicate(true)
 	if not app.store.save(snapshot):
 		app.save_failure = true
 		app.paused = true
-		notice.text = "保存失败，请在保存错误界面重试；本次操作尚未确认。"
+		show_transaction_notice("保存失败，请在保存错误界面重试；本次操作尚未确认。")
 		app.if_storage_error()
 		return false
 	app.model.state.save_sequence = maxi(app.model.state.save_sequence, snapshot.save_sequence)
-	notice.text = message
+	show_transaction_notice(message)
 	return true
 
 func buy_selected() -> void:
 	if selected.is_empty() or app.save_failure or app.store.blocked: return
-	if not app.flush_save(): notice.text = "保存尚未完成，请先处理保存问题。"; return
+	if not app.flush_save(): show_transaction_notice("保存尚未完成，请先处理保存问题。"); return
 	var problem: String
 	if scope == "toys":
 		problem = app.model.camp_goals.buy_toy(selected.id)
 	else:
-		problem = app.model.cosmetic_shop.purchase(app.model.state.profile, selected.id)
-	if not problem.is_empty(): notice.text = problem; return
-	if not persist("已购买 " + selected.name): return
+		problem = app.model.cosmetic_shop.purchase(app.model.state.profile, selected.id, app.model.state.camp.materials)
+	if not problem.is_empty(): show_transaction_notice(problem); return
+	if not persist(("已兑换 " if selected.has("exchange") else "已购买 ") + selected.name): return
 	refresh()
 
 func apply_outfit() -> void:
 	if app.save_failure or app.store.blocked: return
-	if not app.flush_save(): notice.text = "请先处理保存问题。"; return
+	if not app.flush_save(): show_transaction_notice("请先处理保存问题。"); return
 	var problem = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, draft())
-	if not problem.is_empty(): notice.text = problem; return
+	if not problem.is_empty(): show_transaction_notice(problem); return
 	if not persist("搭配已保存"): return
 	app.main_view.refresh()
 	refresh()
@@ -666,7 +696,7 @@ func reset_preview() -> void:
 	drafts[target] = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
 	selected = {}
 	comparing = false
-	notice.text = ""
+	clear_transaction_notice()
 	refresh()
 
 func _input(event: InputEvent) -> void:
@@ -676,6 +706,7 @@ func _input(event: InputEvent) -> void:
 
 func restore_live_view() -> void:
 	active = false
+	clear_transaction_notice()
 	if app.shop_view == self: app.shop_view = null
 	if small and is_instance_valid(app.desktop_view):
 		app.desktop_view.layout_key = ""

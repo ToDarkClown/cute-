@@ -36,7 +36,7 @@ func fits_companion(decoration: Sprite2D, sprite: AnimatedSprite2D) -> bool:
 	var id = decoration.texture.get_instance_id()
 	if not used_rects.has(id): used_rects[id] = decoration.texture.get_image().get_used_rect()
 	var used: Rect2 = Rect2(used_rects[id])
-	used.position -= decoration.texture.get_size()*.5
+	used.position += decoration.offset - decoration.texture.get_size()*.5
 	var bounds = Rect2(sprite.global_position+Vector2(-72,-84),Vector2(144,154)).grow(.6)
 	for point in [used.position,Vector2(used.end.x,used.position.y),used.end,Vector2(used.position.x,used.end.y)]:
 		if not bounds.has_point(decoration.get_global_transform()*point):return false
@@ -70,10 +70,13 @@ func run() -> void:
 		var frames = visuals.frames(id, context, outfit)
 		var base = visuals.frames(id, context, {})
 		var clips = visuals.config.poses[key].keys()
-		var view = viewport(Vector2i(900, clips.size()*148))
+		var view = viewport(Vector2i(1800 if key == "claude/default/battle" else 900, clips.size()*148))
 		for n in range(clips.size()):
 			var clip: String = clips[n]
-			check(frames.get_frame_count(clip) == base.get_frame_count(clip) and frames.get_animation_speed(clip) == base.get_animation_speed(clip) and frames.get_animation_loop(clip) == base.get_animation_loop(clip), key + "/" + clip + " preserves animation contract")
+			var frame_count: int = base.get_frame_count(clip)
+			if id == "claude" and context == "battle" and clip == "idle":
+				frame_count = 13 if parts[1] == "default" else 4
+			check(frames.get_frame_count(clip) == frame_count and frames.get_animation_speed(clip) == base.get_animation_speed(clip) and frames.get_animation_loop(clip) == base.get_animation_loop(clip), key + "/" + clip + " preserves animation contract")
 			var title = Label.new()
 			title.text = clip
 			title.position = Vector2(3,n*148+12)
@@ -97,7 +100,7 @@ func run() -> void:
 		save_image(key.replace("/","_"),image)
 		view.queue_free()
 		await process_frame
-	check(poses == 650 and head_poses == 612, "all 650 body poses and 612 supported head poses reviewed")
+	check(poses == 679 and head_poses == 621, "all 679 body poses and 621 legacy head poses reviewed")
 	var matrix = Node2D.new()
 	root.add_child(matrix)
 	var combinations = 0
@@ -126,6 +129,7 @@ func run() -> void:
 	var new_profiles = visuals.config.poses.duplicate()
 	new_profiles.merge(visuals.expansion_poses)
 	new_profiles.merge(visuals.extra_poses, true)
+	verify_hat_widths(matrix, new_profiles)
 	var checked_new = 0
 	for item in Shop.new().items:
 		if not visuals.config.items[item.id].get("crown_hat",false): continue
@@ -231,12 +235,68 @@ func run() -> void:
 	visuals.apply(untouched,"shell_slime","battle",{"skin":"slime_garden","color":"slime_palette"})
 	check(untouched.sprite_frames == original_frames and untouched.material == null, "shared enemy renderer does not change unsupported logical enemy types")
 	await verify_expansion()
+	await verify_hat_landmarks()
 	holder.queue_free()
 	var file = FileAccess.open(report,FileAccess.WRITE)
 	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"poses":poses,"head_poses":head_poses,"captures":captures},"  "))
 	print("Cosmetic visual checks: ",assertions," assertions; ",failures)
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func verify_hat_widths(parent: Node2D, profiles: Dictionary) -> void:
+	for item in Shop.new().items:
+		if item.kind != "hat": continue
+		var hat: Dictionary = visuals.hat_fit.hats.get(item.id, {})
+		check(hat.has("art_width"), item.id + " has visible width data")
+		if not hat.has("art_width"): continue
+		var art_width: int = visuals.equipment_texture(item.id).get_image().get_used_rect().size.x
+		check(art_width == hat.art_width, item.id + " width matches the painted pixels")
+		for key in profiles:
+			var parts: PackedStringArray = key.split("/")
+			if parts[0] not in item.targets: continue
+			var look: Dictionary = visuals.hat_fit.looks.get(key.get_base_dir(), {})
+			check(look.has("hat_width"), key + " has a calibrated hat width")
+			if not look.has("hat_width"): continue
+			var outfit := {"skin": parts[1], "head": item.id}
+			var sprite := actor(parent, parts[0], parts[2], outfit, "idle", 0, Vector2.ZERO)
+			var rig: Node2D = sprite.get_meta("cosmetic_rig")
+			var units := sprite.sprite_frames.get_frame_texture("idle", 0).get_width() / 128.0
+			var width := art_width * absf(rig.head.scale.x) / units
+			var expected: float = look.hat_width * hat.get("width_factor", 1.0)
+			check(is_equal_approx(width, expected), item.id + " matches the calibrated idle width in " + key)
+			sprite.queue_free()
+
+func verify_hat_landmarks() -> void:
+	var view := viewport(Vector2i(1050, 575))
+	var looks := [
+		["deepseek", "default"], ["deepseek", "deepseek_gamini"], ["deepseek", "deepseek_gqt"],
+		["claude", "default"], ["claude", "claude_garden"], ["claude", "claude_coco"], ["claude", "claude_doubao"],
+	]
+	for column in looks.size():
+		var look: Array = looks[column]
+		var id: String = look[0]
+		var skin: String = look[1]
+		var hat := "deepseek_fieldwear" if id == "deepseek" else "straw_hat"
+		var label := Label.new()
+		label.text = id + " / " + skin.trim_prefix(id + "_")
+		label.position = Vector2(column*150+7, 8)
+		label.add_theme_color_override("font_color", Color("493326"))
+		view.add_child(label)
+		var poses := [["life", "idle", 0], ["life", "sleep_loop", 0], ["battle", "attack", 2], ["life", "held", 1]]
+		for row in poses.size():
+			var pose: Array = poses[row]
+			var sprite := actor(view, id, pose[0], {"skin":skin, "head":hat}, pose[1], pose[2], Vector2(column*150+75, row*135+102))
+			var rig: Node2D = sprite.get_meta("cosmetic_rig")
+			var brim: Array = visuals.hat_fit.hats[hat].brim
+			check(rig.head.offset == -Vector2(brim[0],brim[1]), skin+" rotates about the visible brim")
+			var texture: Texture2D = sprite.sprite_frames.get_frame_texture(pose[1], pose[2])
+			var image := texture.get_image()
+			var contact := Vector2i(rig.head.position + texture.get_size()*.5)
+			check(image.get_pixelv(contact).a > 0.7, skin+" brim contacts opaque head pixels in "+pose[1])
+			if skin == "default" and id == "deepseek" and row == 0:
+				check(absf(rig.head.position.x/4.0)<25.0 and rig.head.position.y/4.0 < -12, "basketball chicken's cap rests above its face")
+	save_image("reviewed_hat_landmarks", await draw_image(view))
+	view.queue_free()
 
 func verify_expansion() -> void:
 	var count = 0
@@ -261,8 +321,11 @@ func verify_expansion() -> void:
 				sprite.flip_h = false
 				rig.sync_pose()
 				var anchor = visuals.expansion_poses[key][str(clip)][str(i)].head
+				var crowns: Dictionary = visuals.hat_fit.crowns.get(key, {})
+				var contact: Array = crowns[str(clip)][i] if crowns.has(str(clip)) else anchor.position
+				var offset: Array = visuals.hat_fit.looks.get(id+"/default", {}).get("offset", [0,2])
 				var unit = sprite.sprite_frames.get_frame_texture(clip, i).get_width()/128.0
-				var expected = Vector2(anchor.position[0], anchor.position[1])*unit
+				var expected = (Vector2(contact[0], contact[1])+Vector2(offset[0],offset[1]))*unit
 				check(rig.head.visible and rig.head.position.is_equal_approx(expected), key+" hat follows "+str(clip)+str(i))
 				sprite.flip_h = true
 				rig.sync_pose()

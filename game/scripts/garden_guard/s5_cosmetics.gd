@@ -8,6 +8,8 @@ const EXPANSION_PATH = "res://data/s5_shop_expansion.json"
 const DISGUISES_PATH = "res://data/s5_shop_disguises.json"
 const SCENES_PATH = "res://data/s5_shop_scenes.json"
 const SCENE_MODELS_PATH = "res://data/s5_shop_scene_models.json"
+const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
+const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 var items: Array = []
 var by_id: Dictionary = {}
 var targets: Array
@@ -38,6 +40,10 @@ func _init() -> void:
 	var second_collection = expansion()
 	items.append_array(second_collection.items)
 	items.append_array(disguises().items)
+	items.append(Balance.shell_thrower().item.duplicate(true))
+	targets.append(Balance.SHELL_THROWER)
+	items.append_array(Balance.support().items.duplicate(true))
+	targets.append_array(Balance.SUPPORT_ENEMIES)
 	var scene_catalog = scenes()
 	scene_targets = scene_catalog.targets
 	items.append_array(scene_catalog.items)
@@ -48,6 +54,8 @@ func _init() -> void:
 		targets.append(id)
 		if second_collection.targets[id].guardian: guardians.append(id)
 	for item in items:
+		if Garden.EXCHANGES.has(item.id):
+			item.exchange = Garden.EXCHANGES[item.id]
 		by_id[item.id] = item
 
 static func install(profile: Dictionary) -> void:
@@ -89,7 +97,22 @@ func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allo
 			return "搭配中有尚未购买的商品"
 	return ""
 
-func purchase(profile: Dictionary, id: String) -> String:
+func price_text(item: Dictionary) -> String:
+	if item.has("exchange"):
+		return "%s × %d" % [Garden.crop_name(item.exchange.crop), item.exchange.amount]
+	return "%d 金币" % item.price
+
+func cost_problem(profile: Dictionary, item: Dictionary, materials: Dictionary) -> String:
+	if item.has("exchange"):
+		var stock: int = materials.get(Garden.material(item.exchange.crop), 0)
+		var shortfall: int = item.exchange.amount - stock
+		if shortfall > 0:
+			return "%s不足，还差 %d 份" % [Garden.crop_name(item.exchange.crop), shortfall]
+	elif profile.get("coins", 0) < item.price:
+		return "还差 %d 金币" % (item.price - profile.get("coins", 0))
+	return ""
+
+func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> String:
 	if not by_id.has(id):
 		return "商品不存在"
 	var problem = validate(profile)
@@ -101,10 +124,15 @@ func purchase(profile: Dictionary, id: String) -> String:
 	var owned = profile.get("cosmetics", {}).get("owned", [])
 	if id in owned:
 		return "商品已拥有"
-	if profile.get("coins", 0) < item.price:
-		return "金币不足，还差 %d" % (item.price - profile.get("coins", 0))
+	problem = cost_problem(profile, item, materials)
+	if not problem.is_empty():
+		return problem
 	install(profile)
-	profile.coins -= item.price
+	if item.has("exchange"):
+		var material := Garden.material(item.exchange.crop)
+		materials[material] -= item.exchange.amount
+	else:
+		profile.coins -= item.price
 	profile.cosmetics.owned.append(id)
 	return ""
 

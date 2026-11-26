@@ -11,10 +11,14 @@ var expansion_targets: Dictionary
 var expansion_poses: Dictionary
 var scene_targets: Dictionary
 var extra_poses: Dictionary = {}
+var hat_fit: Dictionary
+var hat_reference_scales: Dictionary = {}
 
 func _init(library: RefCounted = null) -> void:
 	art = library
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_cosmetic_art.json"))
+	hat_fit = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_hat_fit.json"))
+	apply_radish_cat_idle_cosmetics()
 	var scenes = Shop.scenes()
 	scene_targets = scenes.targets
 	config.items.merge(scenes.visuals)
@@ -33,6 +37,19 @@ func _init(library: RefCounted = null) -> void:
 	config.items.merge(disguises.visuals)
 	for section in ["frames", "poses", "masks"]:
 		config[section].merge(disguises[section])
+	var thrower: Dictionary=Shop.Balance.shell_thrower()
+	config.frames.merge(thrower.frames)
+	config.items[thrower.item.id]={"portrait_actor":thrower.enemy.id}
+	var battle_support: Dictionary=Shop.Balance.support()
+	config.frames.merge(battle_support.get("frames", {}))
+	config.items.merge(battle_support.get("visuals", {}))
+	config.poses.merge(battle_support.get("poses", {}))
+	var hat_poses: Dictionary = config.poses.duplicate()
+	hat_poses.merge(expansion_poses)
+	hat_poses.merge(extra_poses, true)
+	for key in hat_poses:
+		var idle: Dictionary = hat_poses[key].get("idle", {}).get("0", {}).get("head", {})
+		hat_reference_scales[key] = idle.get("scale", [1.0])[0]
 	palette_shader = Shader.new()
 	palette_shader.code = """shader_type canvas_item;
 uniform sampler2D region_mask : filter_linear;
@@ -57,16 +74,42 @@ void fragment() {
 func ready() -> bool:
 	return config.get("ready", false)
 
+func apply_radish_cat_idle_cosmetics() -> void:
+	const LOOK = "claude/default/battle"
+	var revision: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_radish_cat_idle.json"))
+	var idle_poses: Dictionary = config.poses[LOOK].idle
+	var updated_poses := {}
+	for frame: int in range(revision.anchor_frames.size()):
+		updated_poses[str(frame)] = idle_poses[str(int(revision.anchor_frames[frame]))]
+	config.poses[LOOK].idle = updated_poses
+	config.masks[LOOK].idle = revision.mask
+
 func texture(path: String) -> Texture2D:
 	if path.is_empty(): return null
 	if not cache.has(path): cache[path] = load(path)
 	return cache[path]
 
+func shop_preview_paths(items: Array, target: String) -> Array[String]:
+	var paths: Array[String] = []
+	for item in items:
+		if not target in item.targets:continue
+		var spec: Dictionary = config.items.get(item.id, {})
+		if spec.has("portrait_actor"):
+			var actor: String = spec.portrait_actor
+			var context := portrait_context(spec)
+			paths.append(config.frames.get(actor + "/" + item.id + "/" + context, ""))
+		else:
+			paths.append(spec.get("texture", ""))
+	return paths
+
+func portrait_context(spec: Dictionary) -> String:
+	return spec.get("portrait_context", "life" if spec.portrait_actor in ["bigmouth", "claude"] else "battle")
+
 func item_texture(id: String) -> Texture2D:
 	var spec = config.items.get(id, {})
 	if spec.has("portrait_actor"):
 		var actor = spec.portrait_actor
-		var context = spec.get("portrait_context", "life" if actor in ["bigmouth", "claude"] else "battle")
+		var context := portrait_context(spec)
 		return frames(actor, context, {"skin":id}).get_frame_texture("idle", 0)
 	return texture(spec.get("texture", ""))
 
@@ -76,6 +119,8 @@ func equipment_texture(id: String) -> Texture2D:
 
 func scene_texture(target: String, id: String, variant: String = "default") -> Texture2D:
 	var versions: Dictionary = config.items.get(id, {}).get("variants", {})
+	if target == "scene_seed" and Shop.Garden.NEW_CROPS.has(variant):
+		return art.texture("crop_" + variant) if id.is_empty() else item_texture(id)
 	if not versions.is_empty():
 		return texture(versions.get(variant, versions.get("default", "")))
 	var fallback: Dictionary = scene_targets[target].fallback
@@ -104,7 +149,13 @@ func frames(actor: String, context: String, outfit: Dictionary) -> SpriteFrames:
 func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dictionary, reduced: bool = false) -> void:
 	var default_key = actor + "/default/" + context
 	var default_poses = config.poses.get(default_key, expansion_poses.get(default_key, {}))
-	if not ready() or default_poses.is_empty(): return
+	if not ready():return
+	if default_poses.is_empty():
+		if config.frames.has(default_key):set_body_frames(sprite,frames(actor,context,outfit))
+		return
+	if actor==Shop.Balance.SHELL_THROWER and not outfit.has("head") and not outfit.has("aura") and not sprite.has_meta("cosmetic_rig"):
+		set_body_frames(sprite,frames(actor,context,outfit))
+		return
 	if outfit.is_empty() and expansion_targets.has(actor) and not sprite.has_meta("cosmetic_rig"): return
 	var key = actor + "/" + outfit.get("skin", "default") + "/" + context
 	var equipment_key = key + ":" + str(outfit)
@@ -115,28 +166,47 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 		sprite.set_meta("cosmetic_rig", rig)
 	if sprite.get_meta("cosmetic_equipment_key", "") != equipment_key:
 		rig.suspended = true
-		var animation = sprite.animation
-		var frame = sprite.frame
-		var progress = sprite.frame_progress
-		var playing = sprite.is_playing()
-		var resource = frames(actor, context, outfit)
-		if sprite.sprite_frames != resource:
-			sprite.sprite_frames = resource
-			if not resource.has_animation(animation): animation = "idle"
-			sprite.play(animation)
-			sprite.set_frame_and_progress(mini(frame, resource.get_frame_count(animation) - 1), progress)
-			if not playing: sprite.pause()
+		set_body_frames(sprite,frames(actor,context,outfit))
 		rig.bind(sprite, extra_poses.get(key, config.poses.get(key, default_poses)))
-		var head_id = outfit.get("head", "")
-		var spec = config.items.get(head_id, {})
-		var fit = spec.get("fit", {}).get(actor, {})
-		var offset = fit.get("offset", [0, 0])
-		rig.equip(equipment_texture(head_id), equipment_texture(outfit.get("aura", "")), Vector2(offset[0], offset[1]), fit.get("scale", 1.0))
+		equip_accessories(rig, actor, key, outfit)
 		rig.suspended = false
 		sprite.set_meta("cosmetic_equipment_key", equipment_key)
 	rig.reduced_motion = reduced
 	rig.sync_pose()
 	apply_palette(sprite, key, outfit.get("color", ""))
+
+func set_body_frames(sprite: AnimatedSprite2D, resource: SpriteFrames) -> void:
+	if sprite.sprite_frames==resource:return
+	var animation:=sprite.animation
+	var frame:=sprite.frame
+	var progress:=sprite.frame_progress
+	var playing:=sprite.is_playing()
+	sprite.sprite_frames=resource
+	if not resource.has_animation(animation):animation="idle"
+	sprite.play(animation)
+	sprite.set_frame_and_progress(mini(frame,resource.get_frame_count(animation)-1),progress)
+	if not playing:sprite.pause()
+
+func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictionary) -> void:
+	var id: String = outfit.get("head", "")
+	var fit: Dictionary = config.items.get(id, {}).get("fit", {}).get(actor, {})
+	var head := equipment_texture(id)
+	var aura := equipment_texture(outfit.get("aura", ""))
+	var scale_factor: float = fit.get("scale", 1.0)
+	var hat: Dictionary = hat_fit.hats.get(id, {})
+	if hat.is_empty():
+		var offset: Array = fit.get("offset", [0, 0])
+		rig.equip(head, aura, Vector2(offset[0], offset[1]), scale_factor)
+		return
+	var look: Dictionary = hat_fit.looks.get(key.get_base_dir(), {})
+	if look.has("hat_width"):
+		# Match visible width on a 128 px idle frame and retain each pose's relative scale.
+		var target_width: float = look.hat_width * hat.get("width_factor", 1.0)
+		scale_factor = target_width / (hat.art_width * hat_reference_scales.get(key, 1.0))
+	var offset: Array = look.get("offset", [0, 2])
+	var brim: Array = hat.brim
+	rig.equip(head, aura, Vector2(offset[0], offset[1]), scale_factor,
+		Vector2(brim[0], brim[1]), hat_fit.crowns.get(key, {}))
 
 func apply_palette(sprite: AnimatedSprite2D, key: String, id: String) -> void:
 	var masks = config.get("masks", {}).get(key, {})

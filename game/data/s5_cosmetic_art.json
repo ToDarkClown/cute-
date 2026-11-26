@@ -2453,533 +2453,507 @@
     "claude/default/battle": {
       "idle": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -2.3699999999999974,
-              -41
+              -3.0,
+              -13.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -6.310000000000002,
-              -42
+              10.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -1.6099999999999994,
-              -39
+              10.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -2.5900000000000034,
-              -38
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "move": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -2.469999999999999,
-              -40
+              8.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -4.079999999999998,
-              -40
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -6.32,
-              -40
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -5.909999999999997,
-              -40
+              16.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -5.289999999999999,
-              -40
+              12.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -5.640000000000001,
-              -41
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "attack": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              0.5499999999999972,
-              -40
+              1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              6.890000000000001,
-              -42
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              7.170000000000002,
-              -42
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -0.9200000000000017,
-              -41
+              -1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "hurt": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -5.840000000000003,
-              -40
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -1.8100000000000023,
-              -41
+              -5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "skill": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -5.009999999999998,
-              -33
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -1.0499999999999972,
-              -33
+              1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -1.3800000000000026,
-              -32
+              5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              0.9500000000000028,
-              -32
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -2.5799999999999983,
-              -31
+              -1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.5,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -1.1000000000000014,
-              -32
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "retreat": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -4.060000000000002,
-              -40
+              -5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -1.9500000000000028,
-              -41
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -9.719999999999999,
-              -39
+              16.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -2.0
-            ]
-          },
           "head": {
             "position": [
-              -6.799999999999997,
-              -32
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       }
@@ -2987,533 +2961,507 @@
     "claude/claude_garden/battle": {
       "idle": {
         "0": {
-          "aura": {
-            "position": [
-              -1.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              0.20999999999999375,
-              -39
+              -3.0,
+              -13.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -5.210000000000001,
-              -41
+              10.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -3.5
-            ]
-          },
           "head": {
             "position": [
-              1.6899999999999977,
-              -36
+              10.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -1.8999999999999986,
-              -37
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "move": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              0.20000000000000284,
-              -37
+              8.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -3.5
-            ]
-          },
           "head": {
             "position": [
-              -4.409999999999997,
-              -36
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -2.0
-            ]
-          },
           "head": {
             "position": [
-              -6.439999999999998,
-              -33
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -4.850000000000001,
-              -38
+              16.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -4.93,
-              -37
+              12.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -4.549999999999997,
-              -38
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "attack": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -0.46000000000000085,
-              -39
+              1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              5.900000000000006,
-              -39
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -1.5
-            ]
-          },
           "head": {
             "position": [
-              2.739999999999995,
-              -32
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -0.509999999999998,
-              -39
+              -1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "hurt": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -6.700000000000003,
-              -40
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -1.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -1.3100000000000023,
-              -39
+              -5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "skill": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -0.5
-            ]
-          },
           "head": {
             "position": [
-              -2.950000000000003,
-              -32
+              4.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              1.5
-            ]
-          },
           "head": {
             "position": [
-              0.6899999999999977,
-              -27
+              1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              1.25,
-              -31
+              5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              0.5
-            ]
-          },
           "head": {
             "position": [
-              3.3599999999999994,
-              -29
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -0.3200000000000003,
-              -33
+              -1.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.5,
-              0.0
-            ]
-          },
           "head": {
             "position": [
-              -0.7000000000000028,
-              -30
+              7.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "retreat": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -4.859999999999999,
-              -38
+              -5.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -2.8500000000000014,
-              -38
+              6.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -10.310000000000002,
-              -37
+              16.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -6.640000000000001,
-              -30
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       }
@@ -3521,1069 +3469,1017 @@
     "claude/default/life": {
       "idle": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              0.8499999999999943,
-              -40
+              -2.75,
+              -12.25
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              0.8400000000000034,
-              -40
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.12,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              0.060000000000002274,
-              -38
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -2.299999999999997,
-              -38
+              -1.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "walk": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -5.130000000000003,
-              -42
+              9.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -6.380000000000003,
-              -40
+              6.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.12,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -3.770000000000003,
-              -41
+              8.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.5
-            ]
-          },
           "head": {
             "position": [
-              -4.509999999999998,
-              -41
+              16.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              0.12,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -4.340000000000003,
-              -39
+              13.25,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.62,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -5.149999999999999,
-              -41
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_start": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -2.0
-            ]
-          },
           "head": {
             "position": [
-              -6.270000000000003,
-              -35
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              4.0
-            ]
-          },
           "head": {
             "position": [
-              -4.939999999999998,
-              -23
+              4.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_loop": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              0.5
-            ]
-          },
           "head": {
             "position": [
-              0.39000000000000057,
-              -28
+              4.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              1.0
-            ]
-          },
           "head": {
             "position": [
-              -4.859999999999999,
-              -30
+              5.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              0.0
-            ]
-          },
           "head": {
             "position": [
-              -1.1199999999999974,
-              -30
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
-          }
-        },
-        "3": {
-          "aura": {
-            "position": [
-              0.0,
+              1.0,
               1.0
             ]
           },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
+          }
+        },
+        "3": {
           "head": {
             "position": [
-              2.1500000000000057,
-              -29
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_end": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -6.340000000000003,
-              -43
+              5.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -2.3299999999999983,
-              -42
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "eat": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              0.8299999999999983,
-              -40
+              -5.25,
+              -12.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -1.1199999999999974,
-              -40
+              2.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -0.9399999999999977,
-              -40
+              3.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.62,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -1.0200000000000031,
-              -40
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.62,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -0.8699999999999974,
-              -40
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.12
-            ]
-          },
           "head": {
             "position": [
-              -7.270000000000003,
-              -42
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "play": {
         "0": {
-          "aura": {
-            "position": [
-              -0.62,
-              -1.0
-            ]
-          },
           "head": {
             "position": [
-              -3.240000000000002,
-              -30
+              2.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.5
-            ]
-          },
           "head": {
             "position": [
-              -10.100000000000001,
-              -31
+              3.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -2.12
-            ]
-          },
           "head": {
             "position": [
-              -1.7299999999999969,
-              -33
+              -0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -3.38
-            ]
-          },
           "head": {
             "position": [
-              -1.990000000000002,
-              -35
+              -2.75,
+              -12.25
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.62,
-              -5.88
-            ]
-          },
           "head": {
             "position": [
-              -4.229999999999997,
-              -41
+              -1.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.38,
-              -2.38
-            ]
-          },
           "head": {
             "position": [
-              -2.549999999999997,
-              -33
+              -1.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "held": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -3.12
-            ]
-          },
           "head": {
             "position": [
-              10.739999999999995,
-              -36
+              -0.5,
+              -22.75
             ],
-            "rotation_deg": -12,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -2.5
-            ]
-          },
           "head": {
             "position": [
-              -0.740000000000002,
-              -37
+              -6.25,
+              -22.5
             ],
-            "rotation_deg": 9,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "land": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              7.5
-            ]
-          },
           "head": {
             "position": [
-              -0.8200000000000003,
-              -15
+              16.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              3.5
-            ]
-          },
           "head": {
             "position": [
               0.0,
-              -24
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "drowsy": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -0.9699999999999989,
-              -41
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -5.259999999999998,
-              -40
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -2.6300000000000026,
-              -39
+              10.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -2.0
-            ]
-          },
           "head": {
             "position": [
-              -6.369999999999997,
-              -36
+              20.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "sleep_start": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              3.5
-            ]
-          },
           "head": {
             "position": [
-              -2.9200000000000017,
-              -23
+              20.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              13.0
-            ]
-          },
           "head": {
             "position": [
-              -12.520000000000003,
-              -5
+              9.75,
+              -4.25
             ],
-            "rotation_deg": -18,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "sleep_loop": {
         "0": {
-          "aura": {
-            "position": [
-              -0.38,
-              17.0
-            ]
-          },
           "head": {
             "position": [
-              -11.990000000000002,
-              4
+              12.75,
+              5.75
             ],
-            "rotation_deg": -18,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              16.5
-            ]
-          },
           "head": {
             "position": [
-              -12.229999999999997,
-              3
+              11.5,
+              5.75
             ],
-            "rotation_deg": -16,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              16.0
-            ]
-          },
           "head": {
             "position": [
-              -12.5,
-              1
+              13.75,
+              5.75
             ],
-            "rotation_deg": -14,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.38,
-              17.0
-            ]
-          },
           "head": {
             "position": [
-              -12.310000000000002,
-              4
+              14.75,
+              6.0
             ],
-            "rotation_deg": -17,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "wake": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              8.5
-            ]
-          },
           "head": {
             "position": [
-              -12.549999999999997,
-              -10
+              11.5,
+              5.75
             ],
-            "rotation_deg": -15,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.38,
-              2.12
-            ]
-          },
           "head": {
             "position": [
-              -3.799999999999997,
-              -22
+              15.25,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.62,
-              -2.5
-            ]
-          },
           "head": {
             "position": [
-              -0.7999999999999972,
-              -31
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -7.82,
-              -39
+              7.75,
+              -15.0
             ],
-            "rotation_deg": -5,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "celebrate": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              0.5
-            ]
-          },
           "head": {
             "position": [
-              -0.8200000000000003,
-              -27
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.12
-            ]
-          },
           "head": {
             "position": [
-              -2.780000000000001,
-              -39
+              2.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              1.7099999999999937,
-              -43
+              7.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.12,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -4.619999999999997,
-              -38
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       }
@@ -4591,1069 +4487,1017 @@
     "claude/claude_garden/life": {
       "idle": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              1.4000000000000057,
-              -39
+              -2.75,
+              -12.25
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.12,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              1.3100000000000023,
-              -39
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.12,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -0.2700000000000031,
-              -38
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.5
-            ]
-          },
           "head": {
             "position": [
-              -2.6199999999999974,
-              -38
+              -1.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "walk": {
         "0": {
-          "aura": {
-            "position": [
-              -0.12,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              -4.659999999999997,
-              -40
+              9.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.12
-            ]
-          },
           "head": {
             "position": [
-              -5.560000000000002,
-              -39
+              6.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.12,
-              -5.12
-            ]
-          },
           "head": {
             "position": [
-              -4.119999999999997,
-              -39
+              8.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.75
-            ]
-          },
           "head": {
             "position": [
-              -4.68,
-              -39
+              16.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.0
-            ]
-          },
           "head": {
             "position": [
-              -5.770000000000003,
-              -39
+              13.25,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.12
-            ]
-          },
           "head": {
             "position": [
-              -4.740000000000002,
-              -37
+              15.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_start": {
         "0": {
-          "aura": {
-            "position": [
-              -0.38,
-              -2.0
-            ]
-          },
           "head": {
             "position": [
-              -5.140000000000001,
-              -33
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              4.0
-            ]
-          },
           "head": {
             "position": [
-              -4.43,
-              -22
+              4.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_loop": {
         "0": {
-          "aura": {
-            "position": [
-              0.12,
-              0.5
-            ]
-          },
           "head": {
             "position": [
-              0.060000000000002274,
-              -28
+              4.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              1.75
-            ]
-          },
           "head": {
             "position": [
-              -5.780000000000001,
-              -29
+              5.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              0.12
-            ]
-          },
           "head": {
             "position": [
-              -1.4699999999999989,
-              -29
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              2.25
-            ]
-          },
           "head": {
             "position": [
-              4.159999999999997,
-              -27
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "pet_end": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.75
-            ]
-          },
           "head": {
             "position": [
-              -4.950000000000003,
-              -41
+              5.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.75
-            ]
-          },
           "head": {
             "position": [
-              -1.7000000000000028,
-              -38
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "eat": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -5.62
-            ]
-          },
           "head": {
             "position": [
-              0.9300000000000068,
-              -39
+              -5.25,
+              -12.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -3.5
-            ]
-          },
           "head": {
             "position": [
-              -1.490000000000002,
-              -36
+              2.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.0
-            ]
-          },
           "head": {
             "position": [
-              -1.0799999999999983,
-              -36
+              3.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.0
-            ]
-          },
           "head": {
             "position": [
-              -0.75,
-              -36
+              11.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.25
-            ]
-          },
           "head": {
             "position": [
-              -1.6400000000000006,
-              -37
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.5,
-              -3.75
-            ]
-          },
           "head": {
             "position": [
-              -6.32,
-              -37
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "play": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -0.88
-            ]
-          },
           "head": {
             "position": [
-              -2.5700000000000003,
-              -30
+              2.75,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.5
-            ]
-          },
           "head": {
             "position": [
-              -8.100000000000001,
-              -31
+              3.0,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.12
-            ]
-          },
           "head": {
             "position": [
-              0.060000000000002274,
-              -31
+              -0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -2.62
-            ]
-          },
           "head": {
             "position": [
-              -1.6000000000000014,
-              -33
+              -2.75,
+              -12.25
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "4": {
-          "aura": {
-            "position": [
-              -0.62,
-              -5.88
-            ]
-          },
           "head": {
             "position": [
-              -4.590000000000003,
-              -41
+              -1.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "5": {
-          "aura": {
-            "position": [
-              -0.38,
-              -1.88
-            ]
-          },
           "head": {
             "position": [
-              -2.3100000000000023,
-              -32
+              -1.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "held": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              -3.0
-            ]
-          },
           "head": {
             "position": [
-              10.579999999999998,
-              -36
+              -0.5,
+              -22.75
             ],
-            "rotation_deg": -12,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.38,
-              -2.5
-            ]
-          },
           "head": {
             "position": [
-              -0.4200000000000017,
-              -36
+              -6.25,
+              -22.5
             ],
-            "rotation_deg": 9,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "land": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              8.38
-            ]
-          },
           "head": {
             "position": [
-              -1.240000000000002,
-              -14
+              16.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              4.38
-            ]
-          },
           "head": {
             "position": [
-              -0.9600000000000009,
-              -22
+              0.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "drowsy": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.38
-            ]
-          },
           "head": {
             "position": [
-              -1.8999999999999986,
-              -37
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.38
-            ]
-          },
           "head": {
             "position": [
-              -6.770000000000003,
-              -40
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.12
-            ]
-          },
           "head": {
             "position": [
-              -3.789999999999999,
-              -38
+              10.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -1.38
-            ]
-          },
           "head": {
             "position": [
-              -6.420000000000002,
-              -35
+              20.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "sleep_start": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              3.5
-            ]
-          },
           "head": {
             "position": [
-              -2.1000000000000014,
-              -22
+              20.5,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              13.12
-            ]
-          },
           "head": {
             "position": [
-              -12.880000000000003,
-              -4
+              9.75,
+              -4.25
             ],
-            "rotation_deg": -18,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "sleep_loop": {
         "0": {
-          "aura": {
-            "position": [
-              -0.5,
-              17.12
-            ]
-          },
           "head": {
             "position": [
-              -12.200000000000003,
-              4
+              12.75,
+              5.75
             ],
-            "rotation_deg": -18,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              16.75
-            ]
-          },
           "head": {
             "position": [
-              -13.030000000000001,
-              3
+              11.5,
+              5.75
             ],
-            "rotation_deg": -16,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.5,
-              16.12
-            ]
-          },
           "head": {
             "position": [
-              -12.990000000000002,
-              2
+              13.75,
+              5.75
             ],
-            "rotation_deg": -14,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              17.12
-            ]
-          },
           "head": {
             "position": [
-              -12.810000000000002,
-              4
+              14.75,
+              6.0
             ],
-            "rotation_deg": -17,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "wake": {
         "0": {
-          "aura": {
-            "position": [
-              0.0,
-              8.5
-            ]
-          },
           "head": {
             "position": [
-              -11.64,
-              -9
+              11.5,
+              5.75
             ],
-            "rotation_deg": -15,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.62,
-              2.0
-            ]
-          },
           "head": {
             "position": [
-              -2.4399999999999977,
-              -22
+              15.25,
+              -4.25
             ],
-            "rotation_deg": 0,
+            "rotation_deg": -12,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              0.85,
+              0.85
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.62,
-              -1.38
-            ]
-          },
           "head": {
             "position": [
-              -0.8800000000000026,
-              -29
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              -0.5,
-              -5.75
-            ]
-          },
           "head": {
             "position": [
-              -8.79,
-              -39
+              7.75,
+              -15.0
             ],
-            "rotation_deg": -5,
+            "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       },
       "celebrate": {
         "0": {
-          "aura": {
-            "position": [
-              -0.38,
-              0.5
-            ]
-          },
           "head": {
             "position": [
-              1.3499999999999943,
-              -27
+              7.25,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "1": {
-          "aura": {
-            "position": [
-              -0.5,
-              -4.0
-            ]
-          },
           "head": {
             "position": [
-              -2.030000000000001,
-              -38
+              2.0,
+              -14.75
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "2": {
-          "aura": {
-            "position": [
-              -0.12,
-              -6.0
-            ]
-          },
           "head": {
             "position": [
-              1.5300000000000011,
-              -42
+              7.75,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         },
         "3": {
-          "aura": {
-            "position": [
-              0.0,
-              -4.0
-            ]
-          },
           "head": {
             "position": [
-              -3.469999999999999,
-              -36
+              0.5,
+              -15.0
             ],
             "rotation_deg": 0,
             "scale": [
-              1,
-              1
-            ],
-            "layer": "front"
+              1.0,
+              1.0
+            ]
+          },
+          "aura": {
+            "position": [
+              0,
+              0
+            ]
           }
         }
       }
