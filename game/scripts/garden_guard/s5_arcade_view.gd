@@ -11,6 +11,10 @@ const PinballView = preload("res://scripts/garden_guard/s5_pinball_view.gd")
 const PinballAudio = preload("res://scripts/garden_guard/s5_pinball_audio.gd")
 const BreakoutView = preload("res://scripts/garden_guard/breakout_view.gd")
 const BreakoutAudio = preload("res://scripts/garden_guard/breakout_audio.gd")
+const MarbleView = preload("res://scripts/garden_guard/s5_marble_view.gd")
+const MarbleAudio = preload("res://scripts/garden_guard/s5_marble_audio.gd")
+const SeedView = preload("res://scripts/garden_guard/s5_seed_view.gd")
+const SeedAudio = preload("res://scripts/garden_guard/s5_seed_audio.gd")
 const INK = Color("563a2c")
 const SEED_COLORS = [Color("db594e"), Color("438747")]
 const COLORS = [Color("ed9384"), Color("9ac47d"), Color("92bcd5"), Color("caa1d5")]
@@ -20,8 +24,8 @@ const FIELDS = {
 	"play_pinball": Color("dcebe2")
 }
 const TIPS = {
-	"play_marble": "同色三连可消除\n珠链收拢可再连锁",
-	"play_pea": "鼠标移动 · 左键换色\n连对 5 颗，狂暴 ×2",
+	"play_marble": "左键发射 · X 换珠\n同色三连消 · 收拢连锁",
+	"play_pea": "鼠标移动 · 左键换色 · 同色才接得住",
 	"play_ball": "鼠标 / A D 移动 · 左键 / Enter 发球",
 	"play_pinball": "长按蓄力\n松手发球\n点击台面\n也可击球"
 }
@@ -34,7 +38,6 @@ var bound_activity: Dictionary
 var status: Label
 var score_label: Label
 var detail: Label
-var streak_label: Label
 var guide: Label
 var bubble_feedback: BubbleFeedback
 var action: Button
@@ -53,8 +56,17 @@ var pinball_audio: PinballAudio
 var garden_bubble_view: GardenBubbleView
 var garden_bubble_audio: GardenBubbleAudio
 var bubble_swap: Button
+var settings_button: Button
+var settings_panel: Control
+var settings_open := false
+var symbol_toggle: Button
+var light_toggle: Button
 var breakout_view: BreakoutView
 var breakout_audio: BreakoutAudio
+var marble_view: MarbleView
+var marble_audio: MarbleAudio
+var seed_view: SeedView
+var seed_audio: SeedAudio
 var breakout_keys := {}
 var shown_score := 0.0
 var charge_input := ""
@@ -66,8 +78,14 @@ func setup(controller: Node, parent_view: Control) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	bound_activity = app.model.state.camp.activity
 	var a := bound_activity
+	if a.kind == "play_pea":
+		setup_seed(a)
+		return
 	if a.has("bubble"):
 		setup_garden_bubble(a)
+		return
+	if a.kind == "play_marble" and a.has("marble"):
+		setup_marble(a)
 		return
 	if a.kind == "play_ball" and a.has("breakout"):
 		breakout_view = BreakoutView.new()
@@ -109,8 +127,6 @@ func setup(controller: Node, parent_view: Control) -> void:
 	detail = app.label(self, "", Vector2(251, 34), 12)
 	detail.size.x = 211
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	if a.kind == "play_pea":
-		streak_label = app.label(self, "", Vector2(332, 13), 11)
 	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
 		row = Vector2(348, 26)
@@ -154,6 +170,51 @@ func setup(controller: Node, parent_view: Control) -> void:
 		setup_guide(Rect2(148, 5, 173, 47))
 	refresh_hud(a)
 
+func setup_marble(a: Dictionary) -> void:
+	marble_view = MarbleView.new()
+	marble_view.configure(a, app.ui_theme.default_font, marble_quote(a))
+	add_child(marble_view)
+	marble_view.exit_cb = func(): owner_view.exit_activity()
+	marble_audio = MarbleAudio.new()
+	marble_audio.service = app.audio
+	add_child(marble_audio)
+	app.label(self, Arcade.NAMES[a.kind], Vector2(17, 5), 19)
+	status = app.label(self, "", Vector2(17, 30), 12)
+	score_label = app.label(self, "", Vector2(251, 6), 19)
+	score_label.size.x = 211
+	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	detail = app.label(self, "", Vector2(251, 31), 12)
+	detail.size.x = 211
+	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var row := CONTROL_ROW
+	button("换珠 X", 12, 92, swap_color, row)
+	action = button("发射 Enter", 111, 113, activate, row)
+	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
+	setup_guide(Rect2(150, 5, 180, 36))
+	refresh_hud(a)
+
+func setup_seed(a: Dictionary) -> void:
+	seed_view = SeedView.new()
+	seed_view.position = Vector2.ZERO
+	seed_view.size = Vector2(480, 400)
+	# 角色动作直接复用桌宠的 life 序列帧，表现层只做位移/弹簧，不新增素材。
+	var life: SpriteFrames = null
+	if app.art.config.get("life", {}).has(a.actor):
+		life = app.art.life_frames(a.actor)
+	seed_view.configure(a, app.ui_theme.default_font, seed_quote(a), app.art.portrait(a.actor),
+		1.0, life, app.art.life_render_scale(a.actor))
+	seed_view.set_best(int(app.model.state.camp.get("arcade_best", {}).get("play_pea", 0)))
+	add_child(seed_view)
+	seed_audio = SeedAudio.new()
+	seed_audio.service = app.audio
+	add_child(seed_audio)
+	# 底部面板右侧给退出按钮留了凹槽，按钮落在这里，不再盖住操作区。
+	owner_view.add_arcade_toolbar(self, 468, 350, 32)
+	refresh_hud(a)
+
+func seed_quote(a: Dictionary) -> int:
+	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+
 func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_view = GardenBubbleView.new()
 	garden_bubble_view.configure(a, app.ui_theme.default_font, bubble_quote(a))
@@ -163,30 +224,105 @@ func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_audio = GardenBubbleAudio.new()
 	garden_bubble_audio.service = app.audio
 	add_child(garden_bubble_audio)
-	var row := Vector2(356, 31)
-	action = button("发射 · 空格", 27, 116, activate, row)
+	var row := Vector2(358, 30)
+	action = button("发射 · 空格", 44, 118, activate, row)
 	dress_button(action, true, 14)
-	var symbol_button := button("色弱符号", 152, 97, func(): pass, row)
-	dress_button(symbol_button, false, 12)
-	symbol_button.toggle_mode = true
-	symbol_button.set_pressed_no_signal(garden_bubble_view.symbols)
-	symbol_button.toggled.connect(func(enabled: bool):
-		garden_bubble_view.symbols = enabled
-		owner_view.bubble_symbols = enabled)
-	var light_button := button("轻量特效", 257, 97, func(): pass, row)
-	dress_button(light_button, false, 12)
-	light_button.toggle_mode = true
-	light_button.set_pressed_no_signal(garden_bubble_view.light_fx)
-	light_button.toggled.connect(func(enabled: bool):
-		garden_bubble_view.light_fx = enabled
-		owner_view.bubble_light_fx = enabled)
+	var swap_entry := button("换色 · X", 168, 92, swap_color, row)
+	dress_button(swap_entry, false, 12)
+	swap_entry.tooltip_text = "交换当前与下一颗泡泡（X 键 / 右键）"
+	settings_button = button("⚙ 设置", 266, 76, toggle_settings, row)
+	dress_button(settings_button, false, 12)
+	settings_button.tooltip_text = "色弱符号 · 轻量特效"
 	var hit: Rect2 = GardenBubbleView.NEXT_HIT
 	bubble_swap = button("", hit.position.x, hit.size.x, swap_color, Vector2(hit.position.y, hit.size.y))
 	bubble_swap.flat = true
 	bubble_swap.tooltip_text = "交换当前和下一颗泡泡（X）"
 	bubble_swap.accessibility_name = "交换泡泡"
+	bubble_swap.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	bubble_swap.mouse_entered.connect(func(): garden_bubble_view.hover_next = true)
+	bubble_swap.mouse_exited.connect(func(): garden_bubble_view.hover_next = false)
 	action.tooltip_text = "空格 / Enter / Z 发射，方向键移动瞄准"
+	build_settings_panel()
 	owner_view.add_arcade_toolbar(self, 452, row.x, row.y)
+	get_window().focus_exited.connect(close_settings)
+
+## Accessibility and comfort live behind one small gear, never removed.
+func build_settings_panel() -> void:
+	settings_panel = Control.new()
+	settings_panel.name = "BubbleSettings"
+	settings_panel.position = Vector2(40, 186)
+	settings_panel.size = Vector2(206, 96)
+	settings_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	settings_panel.visible = false
+	add_child(settings_panel)
+	var backdrop := Panel.new()
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color("fdf3dd")
+	paper.border_color = Color("b18650")
+	paper.set_border_width_all(2)
+	paper.set_corner_radius_all(10)
+	paper.shadow_color = Color("3a342b30")
+	paper.shadow_size = 6
+	paper.shadow_offset = Vector2(0, 3)
+	backdrop.add_theme_stylebox_override("panel", paper)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	settings_panel.add_child(backdrop)
+	var title: Label = app.label(settings_panel, "小游戏设置", Vector2(12, 5), 12)
+	title.add_theme_color_override("font_color", Color("7d6a56"))
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	symbol_toggle = settings_toggle("色弱符号", 24, garden_bubble_view.symbols, func(enabled: bool):
+		garden_bubble_view.symbols = enabled
+		owner_view.bubble_symbols = enabled)
+	light_toggle = settings_toggle("轻量特效", 50, garden_bubble_view.light_fx, func(enabled: bool):
+		garden_bubble_view.light_fx = enabled
+		owner_view.bubble_light_fx = enabled)
+	var hint: Label = app.label(settings_panel, "点击场地关闭面板", Vector2(12, 77), 10)
+	hint.add_theme_color_override("font_color", Color("93826c"))
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func settings_toggle(title: String, top: float, pressed: bool, handler: Callable) -> Button:
+	var control: Button = app.button(settings_panel, "", Rect2(11, top, 184, 24), func(): pass)
+	control.focus_mode = Control.FOCUS_NONE
+	control.toggle_mode = true
+	control.set_meta("label", title)
+	control.set_pressed_no_signal(pressed)
+	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	dress_button(control, false, 13)
+	paint_toggle(control, pressed)
+	control.toggled.connect(func(enabled: bool):
+		paint_toggle(control, enabled)
+		handler.call(enabled))
+	return control
+
+func paint_toggle(control: Button, on: bool) -> void:
+	control.text = ("✓ " if on else "○ ") + str(control.get_meta("label"))
+	var fill := Color("e6f0d2") if on else Color("f7ecd6")
+	var edge := Color("8fa86a") if on else Color("d3bd97")
+	var ink := Color("47602c") if on else Color("7d6a56")
+	for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var style: StyleBoxFlat = control.get_theme_stylebox(kind).duplicate()
+		style.bg_color = fill.darkened(.06) if kind == "pressed" else fill
+		style.border_color = edge
+		style.set_border_width_all(2 if on else 1)
+		control.add_theme_stylebox_override(kind, style)
+	for kind in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
+			"font_hover_pressed_color"]:
+		control.add_theme_color_override(kind, ink)
+
+func toggle_settings() -> void:
+	settings_open = not settings_open
+	if settings_panel != null:
+		settings_panel.visible = settings_open
+	if garden_bubble_view != null and not settings_open:
+		garden_bubble_view.hover_next = false
+
+func close_settings() -> void:
+	if not settings_open:
+		return
+	settings_open = false
+	if settings_panel != null:
+		settings_panel.visible = false
 
 func dress_button(control: Button, primary: bool, font_size: int) -> void:
 	# Primary action gets the warm accent; the optional toggles stay quiet.
@@ -234,6 +370,10 @@ func activity() -> Dictionary:
 func activate() -> void:
 	var a := activity()
 	if a.is_empty():
+		return
+	if settings_open:
+		# The first press only puts the gear away; it never costs a bubble.
+		close_settings()
 		return
 	if a.kind in ["play_ball", "play_pinball"]:
 		Rules.launch(a)
@@ -299,6 +439,11 @@ func _gui_input(event: InputEvent) -> void:
 	if garden_bubble_view != null:
 		if not app.small_mode() or not is_visible_in_tree():
 			return
+		if settings_open:
+			# A click on the field dismisses the panel and never fires a bubble.
+			if event is InputEventMouseButton and event.pressed:
+				close_settings()
+			return
 		if event is InputEventMouseMotion and GardenBubbleView.FIELD.has_point(event.position):
 			GardenBubble.input(a, event.position, false, false)
 		elif event is InputEventMouseButton and event.pressed and GardenBubbleView.FIELD.has_point(event.position):
@@ -349,6 +494,12 @@ func _input(event: InputEvent) -> void:
 	if a.is_empty():
 		return
 	if garden_bubble_view != null and (not app.small_mode() or not is_visible_in_tree()):
+		return
+	if garden_bubble_view != null and settings_open:
+		if event.pressed and event.keycode == KEY_ESCAPE:
+			close_settings()
+		if event.keycode in [KEY_SPACE, KEY_ENTER, KEY_Z, KEY_X]:
+			get_viewport().set_input_as_handled()
 		return
 	if garden_bubble_view != null and event.keycode == KEY_SPACE and event.pressed:
 		if not event.echo:
@@ -413,6 +564,9 @@ func _get_tooltip(at_position: Vector2) -> String:
 func bubble_quote(a: Dictionary) -> int:
 	return app.model.Progress.ARCADE_COINS[GardenBubble.rank(a.bubble.credit)]
 
+func marble_quote(a: Dictionary) -> int:
+	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+
 func breakout_quote(a: Dictionary) -> int:
 	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
 
@@ -421,6 +575,18 @@ func _process(dt: float) -> void:
 	if a.is_empty() or a.get("version") != 4:
 		return
 	var reduced: bool = app.model.state.settings.reduced_motion
+	if seed_view != null:
+		seed_audio.set_muted(a.paused or app.modal_open or not app.small_mode()
+			or app.minimized_to_tray or not is_visible_in_tree())
+		seed_view.frame(a, dt, reduced, seed_quote(a), seed_audio)
+		refresh_hud(a)
+		return
+	if marble_view != null:
+		marble_audio.set_muted(a.paused or app.modal_open or not app.small_mode()
+			or app.minimized_to_tray or not is_visible_in_tree())
+		marble_view.frame(a, dt, reduced, marble_quote(a), marble_audio)
+		refresh_hud(a)
+		return
 	if garden_bubble_view != null:
 		garden_bubble_audio.set_muted(a.paused or app.modal_open or not app.small_mode() or app.minimized_to_tray or not is_visible_in_tree())
 		garden_bubble_view.frame(a, dt, reduced, bubble_quote(a), garden_bubble_audio)
@@ -491,6 +657,43 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 func refresh_hud(a: Dictionary) -> void:
+	if seed_view != null:
+		# 接种子自己画完整 HUD：不再常驻一条操作提示压在场地上。
+		if guide != null:
+			guide.visible = false
+		return
+	if marble_view != null:
+		var m: Dictionary = a.marble
+		var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
+		var left: int = m.beads.size() + int(m.pending)
+		var total_waves: int = 1
+		var cfg: Variant = a.get("marble_cfg")
+		if cfg is Dictionary and cfg.get("waves") is Array:
+			total_waves = maxi(1, (cfg.waves as Array).size())
+		# A four-digit cap keeps the longest possible line inside the header, no
+		# matter how far the endless ladder runs.
+		var level_text := "第 %d 关" % int(a.get("level", 1))
+		if int(a.get("level", 1)) > 9999:
+			level_text = "第 9999+ 关"
+		status.text = "%s · %d/%d 波 · 余 %d" % [level_text, int(a.stage), total_waves, left]
+		score_label.text = "%d 分" % a.score
+		detail.text = "最高 %d 关" % best
+		var message: String = TIPS[a.kind]
+		var loud: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
+		if a.get("level_done", false):
+			message = "第 %d 关完成" % int(a.get("level", 1))
+		elif a.ended:
+			message = "本关失守 · 可重试"
+		elif a.stage_wait > 0.0:
+			message = "清空！准备下一波"
+		elif loud:
+			message = a.feedback
+		elif m.danger > 0.86:
+			message = "危险！珠链已贴近树洞"
+		NoticeStyle.arcade_guide(guide, a.kind, message, loud or (m.danger > 0.86 and not a.ended))
+		action.disabled = a.paused or a.ended or bool(a.get("level_done", false)) \
+			or not a.shot.is_empty() or a.cooldown > 0.0
+		return
 	if breakout_view != null:
 		var magnetic_hold: bool = a.breakout.balls.any(func(ball): return ball.hold > 0.0)
 		var has_feedback: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
@@ -519,10 +722,7 @@ func refresh_hud(a: Dictionary) -> void:
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 		return
 	status.text = "第%d关   %d秒" % [a.stage, maxi(0, ceili(a.duration - a.elapsed))]
-	if a.kind == "play_pea":
-		var frenzy: float = a.get("frenzy_for", 0.0)
-		streak_label.text = ("狂暴 %.1f秒" % frenzy) if frenzy > 0 else ("连击 %d/%d" % [a.streak, Rules.SEED_STREAK_TARGET])
-	elif a.kind in ["play_ball", "play_pinball"]:
+	if a.kind in ["play_ball", "play_pinball"]:
 		status.text += "   ♥ %d" % a.lives
 	score_label.text = "%d 分" % a.score
 	detail.text = "最高 %d   目标 %d / %d" % [best, tier[0], tier[1]]
@@ -588,7 +788,7 @@ func orb(p: Vector2, color: int, radius: float = 15, alpha: float = 1.0, stretch
 	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
-	if app == null or breakout_view != null or garden_bubble_view != null:
+	if app == null or breakout_view != null or garden_bubble_view != null or marble_view != null or seed_view != null:
 		return
 	var a := activity()
 	if a.is_empty() or a.get("version") != 4:
@@ -605,7 +805,6 @@ func _draw() -> void:
 	match a.kind:
 		"play_bubble": draw_bubble_board(a)
 		"play_marble": draw_marble_board(a)
-		"play_pea": draw_seed_board(a)
 		"play_ball": draw_brick_board(a)
 	if a.kind in ["play_bubble", "play_marble"]:
 		draw_shooter(a)
@@ -700,37 +899,6 @@ func draw_shooter(a: Dictionary) -> void:
 	copy("下一颗", Vector2(309, 332), 11)
 	if not a.shot.is_empty():
 		orb(Vector2(a.shot.x, a.shot.y), a.shot.color, 14)
-
-func draw_seed_board(a: Dictionary) -> void:
-	draw_rect(Rect2(18, 298, 444, 34), Color("c4d099"))
-	draw_dashed_line(Vector2(20, 300), Vector2(460, 300), Color("889368"), 1.5, 7)
-	for seed in a.seeds:
-		var p := Vector2(seed.x, seed.y)
-		if seed.kind == 2 and a.get("frenzy_for", 0.0) > 0.0:
-			draw_rainbow_seed(p)
-		else:
-			var color_id := int(seed.kind == 1)
-			draw_circle(p, 10, INK, true, -1, true)
-			draw_circle(p, 8, SEED_COLORS[color_id], true, -1, true)
-			centered("绿" if color_id == 1 else "红", p + Vector2(0, 4), 11, Color.WHITE)
-	var p := Vector2(a.pet_x, 300)
-	var portrait: Texture2D = app.art.portrait(a.actor)
-	if portrait:
-		var jump := 0.0
-		for effect in effects:
-			if effect.kind == "catch":
-				jump = 10.0 * sin(PI * clampf(effect.age / effect.lifetime, 0, 1))
-		draw_texture_rect(portrait, Rect2(p + Vector2(-36, -60 - jump), Vector2(72, 72)), false)
-	var frenzy: bool = a.get("frenzy_for", 0.0) > 0.0
-	var color_id := int(a.color == 1)
-	box("paddle", Rect2(p - Vector2(33, 1), Vector2(66, 21)), Color("814b92") if frenzy else SEED_COLORS[color_id])
-	centered("×2" if frenzy else ("绿" if color_id == 1 else "红"), p + Vector2(0, 14), 13, Color.WHITE)
-
-func draw_rainbow_seed(p: Vector2) -> void:
-	draw_circle(p, 10, INK, true, -1, true)
-	for i in range(COLORS.size()):
-		draw_arc(p, 5.5, TAU * i / COLORS.size(), TAU * (i+1) / COLORS.size(), 8, COLORS[i], 6, true)
-	draw_circle(p, 2, Color.WHITE, true, -1, true)
 
 func draw_brick_board(a: Dictionary) -> void:
 	for b in a.bricks:

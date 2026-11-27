@@ -101,8 +101,10 @@ func aiming(kind: String) -> Dictionary:
 			for b in a.grid:
 				points.append(Rules.bubble_position(b))
 		else:
-			for i in range(a.chain.size()):
-				points.append(Rules.path_point(a.progress - i * 30))
+			# 连珠小径 owns its own spline track; aim at the real bead centres.
+			var data: Dictionary = Rules.Marble.track_data(a)
+			for bead in a.marble.beads:
+				points.append(Rules.Marble.Track.point_at(data, float(bead.s)))
 		var best := {}
 		for swap in [false, true]:
 			for point in points:
@@ -129,12 +131,24 @@ func simulate(a: Dictionary) -> void:
 		var p := Vector2(240, 300)
 		match a.kind:
 			"play_pea":
-				var candidates: Array = a.seeds.filter(func(seed): return seed.y < 317)
-				candidates.sort_custom(func(left,right): return left.y > right.y)
-				if not candidates.is_empty():
-					var seed: Dictionary = candidates[0]
-					p.x = seed.x
-					Rules.input(a,p,seed.kind < 2 and seed.kind != a.color)
+				var target := Vector2(float(a.pet_x), 300)
+				var lowest: Dictionary = {}
+				var thorn_risk := false
+				for seed in a.seeds:
+					if int(seed.kind) == Rules.SeedCatalog.Kind.THORN:
+						if absf(float(seed.x) - float(a.pet_x)) < 74.0 and float(seed.y) > 200.0 and float(seed.y) < 330.0:
+							thorn_risk = true
+					elif float(seed.y) < 322.0 and (lowest.is_empty() or float(seed.y) > float(lowest.y)):
+						lowest = seed
+				if thorn_risk:
+					target.x = clampf(float(a.pet_x) + (86.0 if a.pet_x < 240.0 else -86.0), 54.0, 426.0)
+				elif not lowest.is_empty():
+					target.x = float(lowest.x)
+					var need: int = Rules.SeedCatalog.required_color(int(lowest.kind))
+					if need >= 0 and need != int(a.color) and not Rules.Seed.harvest_active(a):
+						Rules.input(a, target, true)
+				p = target
+				Rules.input(a, p)
 			"play_ball":
 				Rules.input(a, Vector2(a.ball[0] + 10 * sin(i * .11), 300))
 				if a.await_launch:
@@ -176,35 +190,51 @@ func guards() -> void:
 	await click(root, origin + m.pad_position(2))
 	check(b.guardians.size() == 2 and b.guardians[1].pad == 2 and b.food == start_food, "explicit recruiting places new guard on chosen pad")
 
-func inject_seed(a: Dictionary, color: int, x: float = 240, y: float = 292) -> void:
-	a.seeds.append({"id":Rules.id(a),"kind":color,"x":x,"y":y,"vx":0.0})
+func inject_seed(a: Dictionary, color: int, x: float = 240, y: float = 297) -> void:
+	a.seeds.append({"id":Rules.id(a),"kind":color,"x":x,"y":y,"fall":120.0,"vx":0.0,
+		"wave":0.0,"phase":0.0,"spin":0.0,"t":1.0})
 	Rules.tick(a, 1.0 / 120)
 
 func check_seed_rules() -> void:
 	var a := Rules.new_game("play_pea", 79, false)
-	a.ready_for=0.0
+	a.ready_for = 0.0
+	a.spawn_in = 1.9
+	a.color = 1
 	inject_seed(a, 0)
 	check(a.score == -1 and Rules.valid(a), "wrong color deducts one from zero and can be saved")
 	Rules.input(a, Vector2(240, 300), true)
 	inject_seed(a, 0)
-	check(a.score == 0 and a.streak == 1, "swapping to the matching color scores one")
-	inject_seed(a, 0, 50, 334.99)
-	check(a.score == 0 and a.streak == 0, "misses only break the streak")
-	for i in range(5):
+	check(a.score == 0 and a.combo == 1, "swapping to the matching color scores one")
+	# 落在篮口下方、还没越界的位置：一次 tick 后越过 MISS_Y 就算漏接。
+	inject_seed(a, 0, 50, 345.6)
+	check(a.score == 0 and a.combo == 0, "misses only break the combo")
+	# 能量门槛按阶段递增，这里按当前门槛把能量填满，再注入一颗同色种子触发丰收。
+	var guard := 0
+	while int(a.harvest.phase) == 0 and guard < 40:
+		guard += 1
 		inject_seed(a, 0)
-	check(a.score == 5 and is_equal_approx(a.frenzy_for, 5.0), "five matches start five full frenzy seconds")
+	check(int(a.harvest.phase) == 1 and int(a.harvests) == 1, "a full energy bar opens the harvest phase")
+	check(guard >= 8 and guard <= 16, "first harvest needs 8~16 matching catches: " + str(guard))
+	check(a.combo >= 8, "harvest keeps the combo alive")
 	inject_seed(a, 1)
-	check(a.score == 7, "frenzy accepts the opposite color for two points")
-	Rules.tick(a, 1.0)
-	check(a.seeds.size() >= 7 and a.seeds.all(func(seed): return seed.kind == 2) and Rules.valid(a), "frenzy spawns a rush of rainbow seeds in a valid round")
-	Rules.tick(a, 3.995)
-	check(a.frenzy_for == 0.0 and a.seeds.all(func(seed): return seed.kind != 2), "rainbow seeds clear as frenzy expires")
+	check(a.score >= 8, "harvest accepts the opposite color at double score")
+	Rules.tick(a, 0.6)
+	check(a.seeds.all(func(seed): return int(seed.kind) != Rules.SeedCatalog.Kind.THORN) and Rules.valid(a),
+		"harvest round stays valid")
+	# 清场后单独推进，验证丰收一定会收尾且不会自我重入
+	a.seeds.clear()
+	a.queue.clear()
+	a.spawn_in = 1.9
+	var harvests_before := int(a.harvests)
+	Rules.tick(a, 9.0)
+	check(int(a.harvest.phase) == 0, "harvest closes after the exit window")
+	check(int(a.harvests) == harvests_before, "no harvest re-enters itself")
 	var late := Rules.new_game("play_pea", 79, false)
 	late.ready_for=0.0
-	late.elapsed=119.8
-	for i in range(5):
-		inject_seed(late, 1)
-	check(is_equal_approx(late.duration-late.elapsed, 5.0) and Rules.valid(late), "last-second streak receives the full frenzy")
+	late.spawn_in=1.9
+	late.elapsed=119.9
+	inject_seed(late, 1)
+	check(Rules.valid(late) and late.elapsed <= late.duration, "last-second catch stays inside the clock")
 
 func run() -> void:
 	check_seed_rules()
@@ -216,6 +246,7 @@ func run() -> void:
 	m.camp_goals.start_activity("play_pea")
 	var negative: Dictionary = m.state.camp.activity
 	negative.ready_for=0.0
+	negative.color=1
 	inject_seed(negative, 0)
 	check(store.save(m.state) and store.load_state().camp.activity.score == -1, "negative round scores survive saving")
 	Rules.end(negative, true)
@@ -253,11 +284,19 @@ func run() -> void:
 	check(bubble.score == 50 and bubble.grid.size() == 1, "bubble pop and detached ball scored correctly")
 	check(events(bubble,"pop")[0].balls.size() == 3 and events(bubble,"fall")[0].balls.size() == 1, "separate pop and fall event payloads")
 	var chain := Rules.new_game("play_marble", 2, false)
-	chain.chain = [0,0,1,1,0,0]
-	Rules.insert_marble(chain,3,1)
-	check(chain.score == 70 and chain.stage_wait > 0 and events(chain,"chain").size() == 2, "chain reaction scores and advances")
-	chain.ready_for=0
-	Rules.tick(chain, 2)
+	chain.ready_for = 0.0
+	var board: Dictionary = chain.marble
+	board.beads = []
+	board.pending = 0
+	for i in range(6):
+		board.beads.append({"id": Rules.Marble.next_id(chain), "color": [0, 0, 1, 1, 0, 0][i],
+			"s": 620.0 - float(i) * 30.0, "special": 0, "touching": false})
+	Rules.Marble.mirror(chain)
+	Rules.insert_marble(chain, 2, 1)
+	Rules.tick(chain, 1.0)
+	check(chain.score == 70 and chain.stage_wait > 0.0 and events(chain, "chain").size() == 1,
+		"chain reaction scores and advances")
+	Rules.tick(chain, 2.0)
 	check(chain.stage == 2 and not chain.chain.is_empty(), "clear opens playable next board")
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
 	root.add_child(app)
@@ -294,7 +333,12 @@ func run() -> void:
 		check_header_edges(kind)
 		var view: Node = app.desktop_view.get_child(0)
 		var exit: Control = view.get_node("ArcadeToolbar/Exit")
-		if kind != "play_bubble":
+		if kind == "play_pea":
+			# V2.1 起接种子自己画完整 HUD，不再常驻一条操作提示压在场地上。
+			check(view.get_node_or_null("ArcadeGuide") == null, "接种子不再常驻操作提示条")
+			check(view.seed_view != null and view.seed_view.get("banner_kind") != null,
+				"接种子表现层接管了提示与 HUD")
+		if kind != "play_bubble" and kind != "play_pea":
 			var guide := view.get_node("ArcadeGuide") as Label
 			var idle_style := guide.get_theme_stylebox("normal")
 			var guide_area := Rect2(388, 190, 81, 106) if kind == "play_pinball" else Rect2(80, 0, 320, 69)
@@ -353,10 +397,10 @@ func run() -> void:
 			var balance_before: int = app.model.state.profile.coins
 			app._process(.01)
 			app.desktop_view.refresh()
-			var coin_result: Label = app.desktop_view.get_node("ArcadeCoinResult")
-			check(coin_result.text.ends_with("余额 %d" % balance_before), "结算余额从派彩前开始滚动")
+			var wallet: Label = app.desktop_view.get_node("ArcadeCoinBalance")
+			check(wallet.text == "余额 %d" % balance_before, "结算余额从派彩前开始滚动")
 			await create_timer(.16).timeout
-			check(coin_result.text.ends_with("余额 %d" % app.model.state.profile.coins), "小额分数挑战派彩快速显示实收余额")
+			check(wallet.text == "余额 %d" % app.model.state.profile.coins, "小额分数挑战派彩快速显示实收余额")
 			await frames()
 			check(app.companion_window.content_scale_size == Vector2i(480,400), "modern result stays in same size window")
 			check(app.model.state.camp.activity_result.score == 50, "result shows committed score")
@@ -435,6 +479,26 @@ func run() -> void:
 			check(active.pet_x == 100 and active.color != original_color, "left click moves the catcher and switches color")
 			Rules.tick(active, .8)
 		await shot(kind)
+		if kind == "play_marble":
+			var marble_view: Control = app.desktop_view.get_child(0).marble_view
+			var balance_before: int = app.model.state.profile.coins
+			active.level_done = true
+			active.score = 120
+			await create_timer(.6).timeout
+			check(marble_view.next_button.visible and app.model.state.profile.coins == balance_before,
+				"连珠小径关间页预览金币，保留下一关入口")
+			await shot("marble_level_result")
+		if kind == "play_ball" or kind == "play_marble":
+			active.score = 120
+			Rules.end(active, true)
+			active.end_for = 0.0
+			app._process(.01)
+			app.desktop_view.refresh()
+			await create_timer(.5).timeout
+			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
+			var result: Dictionary = app.model.state.camp.activity_result
+			check(coin != null and coin.text == "+%d" % result.coins, kind + " 结算突出实收金币")
+			await shot(kind + "_result")
 		if kind == "play_pinball":
 			active.score = 151
 			active.pinball.completed = 4
@@ -445,7 +509,7 @@ func run() -> void:
 			await frames()
 			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
 			await create_timer(.3).timeout
-			check(coin.position.y < 120 and coin.text == "本局获得 7 金币" and app.model.state.camp.activity_result.missions == 4,
+			check(coin.position.y < 120 and coin.text == "+7" and app.model.state.camp.activity_result.missions == 4,
 				"pinball settlement foregrounds coins and retains the mission count")
 			await shot("pinball_result")
 		var toolbar: HBoxContainer = app.desktop_view.find_child("ArcadeToolbar", true, false)

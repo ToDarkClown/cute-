@@ -1,32 +1,34 @@
 extends RefCounted
 ## Version 4 arcade transactions. Presentation consumes numbered events only.
 const KINDS=["play_pea","play_ball","play_bubble","play_marble","play_pinball"]
-const SEED_STREAK_TARGET := 5
-const SEED_FRENZY_DURATION := 5.0
 const PATH=[Vector2(35,85),Vector2(435,85),Vector2(435,155),Vector2(55,155),Vector2(55,225),Vector2(390,225)]
 const Pinball = preload("res://scripts/garden_guard/s5_pinball.gd")
 const Breakout = preload("res://scripts/garden_guard/breakout_rules.gd")
 const Bubble = preload("res://scripts/garden_guard/s5_bubble_rules.gd")
+const Marble = preload("res://scripts/garden_guard/s5_marble.gd")
+const Seed = preload("res://scripts/garden_guard/s5_seed_rules.gd")
+const SeedCatalog = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const OLD_SERVE_DURATION := .73
 static func emit(a: Dictionary,kind: String,p: Vector2=Vector2.ZERO,color: int=0,value: int=0,balls: Array=[]) -> void:
 	a.event_seq+=1;a.events.append({"seq":a.event_seq,"kind":kind,"x":p.x,"y":p.y,"color":color,"value":value,"balls":balls});a.events=a.events.slice(-24)
 static func random(a: Dictionary,n: int) -> int:
 	var x=int(a.rng);x=((x^(x<<13))^(x>>17))&0xffffffff;a.rng=(x^(x<<5))&0xffffffff;return a.rng%maxi(1,n)
-static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1, modern_bubble: bool = true) -> Dictionary:
+static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1, modern_bubble: bool = true, world_seed: int = 0) -> Dictionary:
 	var a={"version":4,"kind":kind,"elapsed":0.0,"duration":120.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0,"stage":1,"ready_for":1.5,"stage_wait":0.0,"end_for":0.0,"event_seq":0,"events":[],"next_id":1,"combo":0,"best_combo":0,"lives":3,"await_launch":false}
 	if kind=="play_bubble":
 		if modern_bubble: Bubble.start(a)
 		else: bubble_board(a)
-	elif kind=="play_marble":a.chain=[];a.chain_ids=[];a.progress=540.0;marble_board(a)
+	elif kind=="play_marble":
+		a.chain=[];a.chain_ids=[];a.progress=0.0;a.world_seed=world_seed;a.level=1
+		Marble.start(a,starting_stage)
 	elif kind=="play_pinball":
 		Pinball.prepare(a)
 	elif kind=="play_ball":
 		a.stage = clampi(starting_stage, 1, Breakout.Data.LEVELS.size())
 		Breakout.prepare(a)
 	else:
-		a.pet_x=240.0;a.seeds=[];a.spawn_in=.35;a.spawn=0;a.streak=0;a.catches=0;a.lives=5
-		a.color=1
-		a.frenzy_for=0.0
+		a.lives=5
+		Seed.start(a)
 	emit(a,"stage",Vector2(240,180),0,a.stage);return a
 static func id(a: Dictionary) -> int:var n=a.next_id;a.next_id+=1;return n
 static func bubble_position(b: Dictionary) -> Vector2:return Vector2(39+b.col*36+(18 if b.row%2 else 0),84+b.row*31)
@@ -41,8 +43,7 @@ static func bubble_board(a: Dictionary) -> void:
 			a.grid.append({"id":id(a),"row":row,"col":col,"color":color})
 	a.color=0;a.next=1
 static func marble_board(a: Dictionary) -> void:
-	a.chain=[];a.chain_ids=[];a.progress=540.0
-	for i in range(mini(36,16+a.stage*2)):a.chain.append(int(i/2+a.stage-1)%4);a.chain_ids.append(id(a))
+	Marble.board(a)
 static func brick_board(a: Dictionary) -> void:
 	a.bricks=[]
 	a.powerups=[]
@@ -52,6 +53,8 @@ static func brick_board(a: Dictionary) -> void:
 			var hp=mini(3,1+int(a.stage/2)) if row<2 else 1
 			a.bricks.append({"id":id(a),"x":37+col*68,"y":79+row*25,"hp":hp,"max_hp":hp,"color":(row+a.stage-1)%4})
 static func active_colors(a: Dictionary) -> Array:
+	if a.kind=="play_marble" and a.has("marble"):
+		return Marble.active_colors(a)
 	var result=[]
 	for color in a.chain if a.kind=="play_marble" else a.grid.map(func(b):return b.color):
 		if not color in result:result.append(color)
@@ -73,7 +76,9 @@ static func launch(a: Dictionary) -> bool:
 	a.ball=[a.pet_x,296.0];a.velocity=[125.0,-225.0]
 	emit(a,"launch",Vector2(a.ball[0],a.ball[1]));return true
 static func input(a: Dictionary,p: Vector2,fire: bool=false,swap: bool=false) -> bool:
+	if a.kind == "play_pea": return Seed.input(a, p, fire, swap)
 	if a.has("bubble"): return Bubble.input(a, p, fire, swap)
+	if a.has("marble"): return Marble.input(a, p, fire, swap)
 	if a.paused or a.ended:return false
 	if a.kind == "play_ball" and a.has("breakout"):
 		Breakout.move(a, p.x)
@@ -170,38 +175,17 @@ static func path_point(distance: float) -> Vector2:
 		remaining-=length
 	return PATH[-1]
 static func insert_marble(a: Dictionary,index: int,color: int) -> void:
-	if a.chain_ids.size()!=a.chain.size():a.chain_ids=[];for_unused_ids(a)
-	index=clampi(index,0,a.chain.size());a.chain.insert(index,color);a.chain_ids.insert(index,id(a))
-	var center=index;var total=0;var chain_count=0
-	emit(a,"attach",path_point(a.progress-index*30),color)
-	while center>=0 and center<a.chain.size():
-		var lo=center;var hi=center
-		while lo>0 and a.chain[lo-1]==a.chain[center]:lo-=1
-		while hi+1<a.chain.size() and a.chain[hi+1]==a.chain[center]:hi+=1
-		if hi-lo+1<3:break
-		var images=[]
-		for i in range(lo,hi+1):
-			var p=path_point(a.progress-i*30);images.append({"x":p.x,"y":p.y,"color":a.chain[i]})
-		var count=hi-lo+1;chain_count+=1;emit(a,"chain",path_point(a.progress-center*30),color,chain_count,images)
-		for i in range(count):a.chain.remove_at(lo);a.chain_ids.remove_at(lo)
-		total+=count;a.progress=maxf(0,a.progress-count*30)
-		if lo>0 and lo<a.chain.size() and a.chain[lo-1]==a.chain[lo]:center=lo
-		else:break
-	if total>0:
-		a.combo=chain_count;a.best_combo=maxi(a.best_combo,chain_count);add_score(a,total*10,path_point(a.progress));feedback(a,"消除%d颗 · %d重连锁" % [total,chain_count])
-	else:a.combo=0;feedback(a,"插入完成 · 同色3连消除")
-	if a.chain.is_empty():clear_stage(a)
-	elif a.chain.size()>=75:
-		feedback(a,"珠链过长，试试瞄准连续同色珠")
-		end(a)
-	var options=active_colors(a)
-	if not a.color in options:a.color=options[random(a,options.size())]
-	if not a.next in options:a.next=options[random(a,options.size())]
-static func for_unused_ids(a: Dictionary) -> void:
-	for _i in a.chain:a.chain_ids.append(id(a))
+	if not a.has("marble"):return
+	Marble.insert(a, index, color)
 static func tick(a: Dictionary,dt: float) -> void:
+	if a.kind == "play_pea":
+		Seed.tick(a, dt)
+		return
 	if a.has("bubble"):
 		Bubble.tick(a, dt)
+		return
+	if a.has("marble"):
+		Marble.tick(a, dt)
 		return
 	if a.kind == "play_ball" and a.has("breakout"):
 		Breakout.tick(a, dt)
@@ -251,53 +235,7 @@ static func shoot_step(a: Dictionary,step: float) -> void:
 				insert_marble(a,i if (Vector2(s.x,s.y)-p).dot(path_point(a.progress-i*30+2)-p)>0 else i+1,s.color);a.shot={};break
 		if not a.shot.is_empty() and s.y<46:a.shot={};emit(a,"miss",Vector2(s.x,60),s.color)
 static func seed_step(a: Dictionary,step: float) -> void:
-	var frenzy: bool = a.get("frenzy_for", 0.0) > 0.0
-	a.spawn_in=maxf(0.0,a.spawn_in-step)
-	if a.spawn_in<=0 and a.seeds.size()<(32 if frenzy else 8):
-		a.spawn+=1
-		a.seeds.append({"id":id(a),"x":float(40+random(a,400)),"y":64.0,
-			"vx":float(random(a,61)-30),"kind":2 if frenzy else random(a,2)})
-		a.spawn_in=.13 if frenzy else maxf(.33,.85-a.stage*.07)
-	var frenzy_started := false
-	var fall_speed: float = (235.0 if frenzy else 100.0+a.stage*10)*(.8 if a.easy else 1.0)
-	for i in range(a.seeds.size()-1,-1,-1):
-		var seed: Dictionary = a.seeds[i]
-		seed.y+=fall_speed*step
-		seed.x=clampf(seed.x+seed.vx*step,28,452)
-		if seed.y>=290 and seed.y<=317 and absf(seed.x-a.pet_x)<(48 if a.easy else 37):
-			var p := Vector2(seed.x,302)
-			if frenzy or int(seed.kind==1)==a.color:
-				a.catches+=1
-				add_score(a,2 if frenzy else 1,p)
-				if not frenzy:
-					a.streak+=1
-					a.best_combo=maxi(a.best_combo,a.streak)
-					if a.streak>=SEED_STREAK_TARGET:
-						a.streak=0
-						a.frenzy_for=SEED_FRENZY_DURATION
-						a.duration=maxf(a.duration,a.elapsed+SEED_FRENZY_DURATION)
-						a.spawn_in=0.0
-						frenzy=true
-						frenzy_started=true
-						emit(a,"jackpot",Vector2(240,179))
-				emit(a,"catch",p,int(a.color),a.streak)
-			else:
-				add_score(a,-1,p)
-				emit(a,"hurt",p)
-				a.streak=0
-			a.seeds.remove_at(i)
-		elif seed.y>335:
-			a.streak=0
-			a.seeds.remove_at(i)
-	if frenzy_started:
-		for seed in a.seeds:seed.kind=2
-	elif frenzy:
-		a.frenzy_for=maxf(0.0,a.frenzy_for-step)
-		if a.frenzy_for<=0.00001:
-			a.frenzy_for=0.0
-			a.seeds=a.seeds.filter(func(seed):return seed.kind!=2)
-	var stage=1+int(a.catches/12)
-	if stage!=a.stage:a.stage=stage;emit(a,"stage",Vector2(240,180),0,stage)
+	Seed.advance(a, step)
 static func brick_step(a: Dictionary,step: float) -> void:
 	a.wide_for=maxf(0,a.wide_for-step);a.slow_for=maxf(0,a.slow_for-step)
 	var p=Vector2(a.ball[0],a.ball[1]);var v=Vector2(a.velocity[0],a.velocity[1]);var old=p;p+=v*step*(.75 if a.easy or a.slow_for>0 else 1.0)
@@ -339,30 +277,41 @@ static func integer(value: Variant,lo: int,hi: int) -> bool:return finite(value,
 static func valid(a: Dictionary) -> bool:
 	if a.get("version")!=4 or not a.get("kind") in KINDS:return false
 	var garden_bubble: bool = a.kind == "play_bubble" and a.has("bubble")
+	var marble: bool = a.kind == "play_marble" and a.has("marble")
 	if a.has("bubble") and not garden_bubble:return false
-	var allowed_colors := [0,1,2,3,4,5,Bubble.BOMB,Bubble.RAINBOW] if garden_bubble else [0,1,2,3]
+	if a.has("marble") and not marble:return false
+	var allowed_colors: Array = [0,1,2,3]
+	if garden_bubble:
+		allowed_colors = [0,1,2,3,4,5,Bubble.BOMB,Bubble.RAINBOW]
+	elif marble:
+		allowed_colors = [0,1,2,3,4,5]
+	elif a.kind == "play_pea":
+		allowed_colors = [0,1,2,3,4]
 	if a.has("serve_time") and (a.kind!="play_pinball" or not finite(a.serve_time,0.0,OLD_SERVE_DURATION)):return false
 	for key in ["paused","easy","ended","won","await_launch"]:
 		if not a.get(key) is bool:return false
-	var elapsed_limit: float = INF if a.kind == "play_pinball" else (125.0 if a.kind == "play_pea" else 120.0)
-	for spec in [["elapsed",0,elapsed_limit],["duration",120,125 if a.kind=="play_pea" else 120],["score",-1000 if a.kind=="play_pea" else 0,10000],["rng",0,4294967295],["shots",0,10000],["misses",0,Bubble.MISSES_TO_PRESS if garden_bubble else 4],["stage",1,100],["ready_for",0,1.5],["stage_wait",0,1.15],["end_for",0,1.1],["event_seq",0,1000000],["next_id",1,1000000],["combo",0,1000],["best_combo",0,1000],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
+	var clock_limit: float = 330.0 if marble else (125.0 if a.kind == "play_pea" else 120.0)
+	var elapsed_limit: float = INF if a.kind == "play_pinball" else clock_limit
+	for spec in [["elapsed",0,elapsed_limit],["duration",120,clock_limit],["score",-1000 if a.kind=="play_pea" else 0,999999],["rng",0,4294967295],["shots",0,10000],["misses",0,Bubble.MISSES_TO_PRESS if garden_bubble else 4],["stage",1,4 if marble else 100],["ready_for",0,3.0 if a.kind=="play_pea" else 1.5],["stage_wait",0,1.15],["end_for",0,1.1],["event_seq",0,1000000],["next_id",1,1000000],["combo",0,1000],["best_combo",0,1000],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
 		if not finite(a.get(spec[0]),spec[1],spec[2]):return false
 	if not a.get("feedback") is String or a.feedback.length()>160 or not a.get("aim") is Array or a.aim.size()!=2:return false
 	for key in ["score","shots","misses","stage","event_seq","next_id","combo","best_combo","lives","rng"]:
 		if not integer(a[key],-1000 if key=="score" and a.kind=="play_pea" else 0,4294967295):return false
+	if marble and (not integer(a.get("level",1),1,999999) or not integer(a.get("wave",a.stage),1,4)):
+		return false
 	for v in a.aim:
 		if not finite(v,0,480):return false
 	if not a.get("color") in allowed_colors or not a.get("next") in allowed_colors or not a.get("shot") is Dictionary:return false
 	if not garden_bubble and not a.shot.is_empty():
 		for key in ["x","y","vx","vy"]:
 			if not finite(a.shot.get(key),-1000,1000):return false
-		if not a.shot.get("color") in [0,1,2,3]:return false
+		if not a.shot.get("color") in allowed_colors:return false
 	if not a.get("events") is Array or a.events.size()>24:return false
 	var previous=0
 	for e in a.events:
-		if not e is Dictionary or not finite(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"] + (Pinball.HIT_EVENTS if a.kind == "play_pinball" else Bubble.EVENTS if garden_bubble else []):return false
+		if not e is Dictionary or not finite(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"] + (Pinball.HIT_EVENTS if a.kind == "play_pinball" else Bubble.EVENTS if garden_bubble else Marble.EVENTS if marble else Seed.EVENTS if a.kind == "play_pea" else []):return false
 		previous=e.seq
-		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-1 if a.kind=="play_pea" and e.kind=="score" else 0,10000) or not e.get("color") in allowed_colors + ([Bubble.GOLD] if garden_bubble else []) or not e.get("balls") is Array or e.balls.size()>100:return false
+		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-10 if a.kind=="play_pea" else 0,10000) or not e.get("color") in allowed_colors + ([Bubble.GOLD] if garden_bubble else []) or not e.get("balls") is Array or e.balls.size()>100:return false
 		for b in e.balls:
 			if not b is Dictionary or not finite(b.get("x"),-500,1000) or not finite(b.get("y"),-500,1000) or not b.get("color") in allowed_colors:return false
 	if garden_bubble:
@@ -376,18 +325,9 @@ static func valid(a: Dictionary) -> bool:
 			cells.append([b.row,b.col])
 			ids.append(b.id)
 	elif a.kind=="play_marble":
-		if not a.get("chain") is Array or a.chain.size()>80 or not a.get("chain_ids") is Array or a.chain_ids.size()!=a.chain.size() or not finite(a.get("progress"),0,path_length()):return false
-		for c in a.chain:
-			if not c in [0,1,2,3]:return false
-		var ids=[]
-		for n in a.chain_ids:
-			if not finite(n,1,a.next_id-1) or n in ids:return false
-			ids.append(n)
+		return Marble.valid(a)
 	elif a.kind=="play_pea":
-		if not finite(a.get("frenzy_for",0.0),0,SEED_FRENZY_DURATION) or a.elapsed>a.duration or not a.color in [0,1]:return false
-		if not finite(a.get("pet_x"),54,426) or not a.get("seeds") is Array or a.seeds.size()>(32 if a.get("frenzy_for",0.0)>0 else 8) or not finite(a.get("spawn_in"),-1,1) or not finite(a.get("streak"),0,1000) or not finite(a.get("catches"),0,1000) or not finite(a.get("spawn"),0,1000):return false
-		for s in a.seeds:
-			if not s is Dictionary or not finite(s.get("id"),1,a.next_id-1) or not finite(s.get("x"),0,480) or not finite(s.get("y"),0,340) or not finite(s.get("vx"),-100,100) or not s.get("kind") in [0,1,2]:return false
+		return Seed.valid(a)
 	elif a.kind == "play_ball" and a.has("breakout"):
 		return Breakout.valid(a)
 	else:

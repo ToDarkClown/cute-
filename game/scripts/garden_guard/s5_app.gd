@@ -75,6 +75,7 @@ var native_root_hidden := false
 var tray: StatusIndicator
 var tray_menu=RID()
 var minimized_to_tray=false
+var hidden_audio_previous_mute: Variant = null
 var notice_layer: CanvasLayer
 var toast_back: Panel
 var field_notice_icon: TextureRect
@@ -243,6 +244,7 @@ func _ready() -> void:
 		if event is InputEventKey and handle_boss_key(event):
 			companion_window.set_input_as_handled())
 	companion_window.size_changed.connect(remember_arcade_size)
+	companion_window.focus_exited.connect(desktop_view.cancel_furniture_drag)
 	modal=Control.new();modal.z_index=50;modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.visible=false;root.add_child(modal)
 	notice_layer=CanvasLayer.new()
 	notice_layer.name="Notifications"
@@ -553,6 +555,7 @@ func _exit_tree() -> void:
 		mode_warm_path = ""
 	typing_input.stop()
 	boss_key.stop()
+	set_hidden_audio(false)
 	if save_thread!=null:save_thread.wait_to_finish();save_thread=null
 	if tray_menu.is_valid():NativeMenu.free_menu(tray_menu);tray_menu=RID()
 func setup_tray() -> void:
@@ -624,13 +627,28 @@ func park_main_window() -> void:
 	if boss_key.ready and (needs_minimize or not native_root_hidden):
 		boss_key.command("hide")
 		native_root_hidden=true
+
+func set_hidden_audio(hidden: bool) -> void:
+	if hidden == (hidden_audio_previous_mute != null):
+		return
+	# Master also covers the players owned by individual minigames and pets.
+	var master := AudioServer.get_bus_index("Master")
+	if hidden:
+		hidden_audio_previous_mute = AudioServer.is_bus_mute(master)
+		AudioServer.set_bus_mute(master, true)
+	else:
+		AudioServer.set_bus_mute(master, hidden_audio_previous_mute)
+		hidden_audio_previous_mute = null
+
 func minimize_to_tray() -> void:
 	if minimized_to_tray:return
 	sync_typing_input(false)
 	if model.state.mode=="main":main_size=get_window().size;main_position=get_window().position
 	desktop_view.cancel_character_gesture()
+	desktop_view.cancel_furniture_drag()
 	remember_window();cancel_aim();main_view.cancel_drag();model.camp_goals.end_pet()
 	close_modal()
+	set_hidden_audio(true)
 	if tray==null:
 		current_window().unfocusable=false;current_window().mode=Window.MODE_MINIMIZED;return
 	minimized_to_tray = true
@@ -801,7 +819,7 @@ func clear_notice() -> void:
 	update_passthrough()
 
 func arcade_achievement_slot() -> bool:
-	return small_mode() and model.state.camp.get("activity_result",{}).get("version")==4
+	return small_mode() and not model.state.camp.get("activity_result", {}).is_empty()
 
 func layout_notice() -> void:
 	var host := current_window()
@@ -938,6 +956,7 @@ func switch_mode(mode: String, opening_position: Variant = null) -> void:
 	if not mode in ["main","garden","pet","typing"] or mode==model.state.mode:return
 	sync_typing_input(false)
 	desktop_view.cancel_character_gesture()
+	desktop_view.cancel_furniture_drag()
 	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet()
 	if mode=="typing" and model.state.battle.phase=="battle":paused=true
 	if not small_mode() and not card_stage and not minimized_to_tray and get_window().mode!=Window.MODE_MINIMIZED:
@@ -995,7 +1014,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else desktop_view.PetLife.CANVAS
 		if typing_mode():logical=desktop_view.TypingView.CANVAS
 		if arcade_open:logical=Vector2i(320,240)
-		if arcade_open and (model.camp_goals.Arcade.is_modern(model.state.camp.activity) or model.state.camp.get("activity_result",{}).get("version")==4):logical=Vector2i(480,400)
+		if arcade_open and (model.camp_goals.Arcade.is_modern(model.state.camp.activity) or arcade_achievement_slot()):logical=Vector2i(480,400)
 		if arcade_open and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
 		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		# Let the transparent canvas extend into resize margins instead of adding opaque bars.
@@ -1049,12 +1068,15 @@ func apply_mode(opening_position: Variant = null) -> void:
 	clamp_window();desktop_view.refresh();main_view.refresh()
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
+	set_hidden_audio(false)
 func resize_companion(opening_position: Variant = null) -> void:
 	if desktop_view.activity_open():
 		apply_mode(opening_position)
 		return
 	var factor=desktop_view.window_factor();var foot=Vector2(companion_window.position)+desktop_view.foot_position()*factor
-	desktop_view.layout_key=""
+	desktop_view.cancel_furniture_drag()
+	if not is_instance_valid(desktop_view.pet_life):
+		desktop_view.layout_key=""
 	apply_mode()
 	companion_window.position=Vector2i(foot-desktop_view.foot_position()*desktop_view.window_factor());clamp_window();update_passthrough()
 func clamp_window() -> void:
@@ -1133,7 +1155,9 @@ func flush_passthrough() -> void:
 	# Leave the native region intact while the pet moves underneath the pointer.
 	if desktop_view.dragging:return
 	# Transparent arcade shells use the full client area, including the resize grip.
-	if desktop_view.activity_open() or model.state.settings.compatibility:
+	# Windows uses this polygon for drawing as well as mouse hit testing.
+	# Use the full client during capture so nothing follows the moving prop.
+	if desktop_view.furniture_captured() or desktop_view.activity_open() or model.state.settings.compatibility:
 		if not companion_window.mouse_passthrough_polygon.is_empty():
 			companion_window.mouse_passthrough_polygon=PackedVector2Array()
 		return
@@ -1198,6 +1222,8 @@ func _process(dt: float) -> void:
 		if not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
 	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
+	if tray == null and visible:
+		set_hidden_audio(false)
 	sync_typing_input(typing_mode() and not modal_open and (visible or typing_window_wait_until > 0))
 	if typing_listening and visible and typing_input.ready:
 		dispatch_typing_events(typing_events)

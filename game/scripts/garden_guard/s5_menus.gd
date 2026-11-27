@@ -1309,10 +1309,10 @@ func arcade_action(card: VBoxContainer, kind: String) -> void:
 
 func game_card(grid: GridContainer, kind: String) -> void:
 	var description: String={
-		"play_pea":"左键切换红绿。同色接对 +1，接错 −1，漏接 0 分。连对 5 颗后狂暴 5 秒，彩色球每颗 +2。",
+		"play_pea":"鼠标移动接住种子，左键切换红绿。同色 +1，金色 +10，错色 −1，荆棘 −3。连击蓄满丰收能量后 8 秒内任意颜色 ×2。",
 		"play_ball":"14 座田园砖阵。用挡板控制反弹，接住强化道具应对石墙、金砖与连锁爆裂。",
 		"play_bubble":"120 秒田园挑战。同色三连，悬空掉落；累计五次未消除时下压。空格发射，X 换色。",
-		"play_marble":"三关移动珠链。插入同色珠消除，珠链收拢后可继续连锁。",
+		"play_marble":"三层苔藓回廊。瞄准珠链左键发射，同色三连即消；缺口收拢会触发连锁。X 换珠，清空三波过关，别让珠链爬进树洞。",
 		"play_pinball":"Enter 发球，A / D 控制挡板。点亮四盏花灯可加分并提升倍率。"
 	}[kind]
 	var goals: Array=Arcade.GOALS[kind]

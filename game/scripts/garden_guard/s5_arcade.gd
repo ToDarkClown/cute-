@@ -1,10 +1,11 @@
 extends RefCounted
 const Deluxe=preload("res://scripts/garden_guard/s5_arcade_deluxe.gd")
+const SeedCatalog=preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const Slots=preload("res://scripts/garden_guard/s5_slot_rules.gd")
 ## Independent rules for the three aiming/physics games. No rewards in rendering.
 const KINDS=["play_bubble","play_marble","play_pinball"]
 const NAMES={"play_pea":"接种子","play_ball":"弹球消砖","play_bubble":"泡泡龙","play_marble":"连珠小径","play_pinball":"花园弹珠台"}
-const GOALS={"play_pea":[6,12],"play_ball":[30,60],"play_bubble":[90,180],"play_marble":[90,180],"play_pinball":[50,150]}
+const GOALS={"play_pea":SeedCatalog.COIN_GOALS,"play_ball":[30,60],"play_bubble":[90,180],"play_marble":[90,180],"play_pinball":[50,150]}
 const PATH=[Vector2(35,85),Vector2(435,85),Vector2(435,155),Vector2(55,155),Vector2(55,225),Vector2(390,225)]
 static func reward_rank(kind: String, score: int) -> int:
 	var rank := 0
@@ -12,8 +13,8 @@ static func reward_rank(kind: String, score: int) -> int:
 		rank += int(score >= threshold)
 	return rank
 
-static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1) -> Dictionary:
-	return Deluxe.new_game(kind,seed_value,easy,starting_stage)
+static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1, world_seed: int = 0) -> Dictionary:
+	return Deluxe.new_game(kind,seed_value,easy,starting_stage,true,world_seed)
 static func is_modern(a: Dictionary) -> bool:return a.get("version")==4 or a.get("kind") in KINDS
 static func legacy_new_game(kind: String,seed_value: int,easy: bool) -> Dictionary:
 	var a={"version":3,"kind":kind,"elapsed":0.0,"duration":60.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0}
