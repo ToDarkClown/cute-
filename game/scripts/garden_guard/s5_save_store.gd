@@ -245,6 +245,9 @@ func valid_serial(value: Variant) -> bool:
 		elif not result.get("coins",0) in [0]+progress_rules.ARCADE_COINS:return reject("小游戏金币无效")
 		if not result.get("id") in c.activity_done or not result.get("kind") in Arcade.NAMES or not result.get("actor") in p.unlocked or not number(result.get("score"),-1000 if result.kind=="play_pea" else 0,10000,true) or not number(result.get("reward"),0,2,true) or not result.get("full") is bool or not c.activity.is_empty():return reject("陪玩结算错误")
 		if result.get("version")==4 and (not result.get("won") is bool or not number(result.get("stage"),1,100,true) or not number(result.get("best_combo"),0,1000,true)):return reject("小游戏结算数据错误")
+		if result.has("catches") or result.has("goldens") or result.has("harvests"):
+			if result.kind != "play_pea" or result.get("version") != 4:return reject("接种子统计不属于接种子")
+			if not number(result.catches,0,5000,true) or not number(result.goldens,0,2000,true) or not number(result.harvests,0,500,true):return reject("接种子统计越界")
 		if result.has("bubble"):
 			var bubble: Variant = result.bubble
 			if result.kind != "play_bubble" or result.get("version") != 4 or not bubble is Dictionary:return reject("泡泡龙结算类型错误")

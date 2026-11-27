@@ -1,0 +1,195 @@
+extends RefCounted
+## 接种子「丰收果园」配置表。玩法数值、种子属性、四阶段节奏、阵型表都在这里，
+## 规则层与表现层只读这份数据，调平衡不需要改逻辑。
+##
+## 数值改动请同步 design/garden-guard/S5-接种子V2.1品质重构.md 的参数表。
+
+enum Kind { RED, GREEN, GOLD, RAINBOW, THORN }
+
+## 金币档位：与 Arcade.GOALS 共用，改这里就能同步 UI 与结算。
+const COIN_GOALS := [100, 220]
+
+const DURATION := 120.0
+
+## 四阶段节奏。stage 字段仍是数字 1..4；旧存档里 5..8 的关卡号由 stage_of() 兼容映射。
+const STAGE_COUNT := 4
+## 兼容上界：v4 存档可能存着旧 8 关的编号，校验时放宽到 8，读取时映射回 1..4。
+const LEGACY_STAGE_MAX := 8
+
+const STAGES := [
+	{
+		"name": "播种准备", "hint": "同色才能接住，左键换色",
+		"from": 0.0, "to": 20.0,
+		"fall": 100.0, "gap": 2.05, "gold": 0.0, "thorn": 0.0, "wind": 0.0,
+		"plans": [["single", 62], ["stream", 38]],
+	},
+	{
+		"name": "快速成长", "hint": "同色连珠与交替换色来了",
+		"from": 20.0, "to": 50.0,
+		"fall": 112.0, "gap": 1.60, "gold": 0.05, "thorn": 0.0, "wind": 0.0,
+		"plans": [["single", 22], ["stream", 30], ["alternate", 28], ["goldline", 20]],
+	},
+	{
+		"name": "丰收挑战", "hint": "风会推种子，荆棘要绕开",
+		"from": 50.0, "to": 90.0,
+		"fall": 124.0, "gap": 1.34, "gold": 0.055, "thorn": 0.09, "wind": 18.0,
+		"plans": [["single", 14], ["stream", 22], ["wave", 24], ["fork", 20], ["thorn", 20]],
+	},
+	{
+		"name": "最后冲刺", "hint": "阵型加密，最后 10 秒有终局丰收",
+		"from": 90.0, "to": 120.0,
+		"fall": 138.0, "gap": 1.16, "gold": 0.07, "thorn": 0.12, "wind": 26.0,
+		"plans": [["stream", 20], ["alternate", 18], ["wave", 20], ["fork", 18], ["thorn", 14], ["goldfan", 10]],
+	},
+]
+
+## 得分。丰收中再乘 HARVEST_MULTIPLIER（不叠加、不递归）。
+const SCORE := [1, 1, 8, 1, 0]
+const THORN_PENALTY := -3
+const WRONG_COLOR_PENALTY := -1
+
+const NAME := ["红种子", "绿种子", "黄金种子", "彩虹种子", "荆棘种子"]
+
+## 接取判定：竹篮口的一条横带，判定与视觉篮口对齐（半宽 40 ≈ 篮口半宽 38）。
+const FIELD := Rect2(12, 55, 456, 284)
+const CATCH_TOP := 296.0
+const CATCH_BOTTOM := 328.0
+const CATCH_HALF := 40.0
+const EASY_HALF := 7.0
+const BASKET_Y := 306.0
+const SPAWN_Y := 76.0
+const MISS_Y := 346.0
+const PET_MIN := 54.0
+const PET_MAX := 426.0
+
+## 丰收时刻。
+const ENERGY_MAX := 100.0
+const ENERGY_GAIN := 9.0
+const ENERGY_GOLD := 11.0
+## 每次丰收后门槛抬高一档，避免连续触发。100 → 112 → 124 → 136（封顶 148）。
+const ENERGY_STEP := 12.0
+const ENERGY_NEED_CAP := 148.0
+
+const HARVEST_ENTER := 0.42
+const HARVEST_DURATION := 7.0
+const HARVEST_EXIT := 0.5
+const HARVEST_WARN := 2.0
+const HARVEST_MULTIPLIER := 2
+const HARVEST_CATCH_SCALE := 1.65
+const HARVEST_MAGNET := 104.0
+const HARVEST_PULL := 330.0
+const HARVEST_SPAWN_SCALE := 0.46
+const HARVEST_SPEED_SCALE := 1.06
+
+## 最后冲刺：最后 10 秒固定进入终局丰收，与普通丰收合并但不叠加倍率。
+const FINALE_AT := 110.0
+const FINALE_SECONDS := 10.0
+const FINALE_SPAWN_SCALE := 0.30
+const FINALE_CATCH_SCALE := 1.8
+const SPRINT_AT := 108.0
+
+## 连击里程碑：数字放大、音高、描边分级。
+const COMBO_STEPS := [5, 10, 20, 30, 50]
+
+## 阵型表。builder 决定落点排布，其余字段是纯数值。
+## count 颗、间隔 gap 秒、每一颗相对上一颗的横向位移 step、摆动 sway、初速 vx。
+const PLANS := {
+	"single": {"builder": "single", "count": 1, "gap": 0.0, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "favored"},
+	"stream": {"builder": "lane", "count": 3, "gap": 0.30, "step": 20.0, "sway": 0.0, "vx": 0.0, "color": "same"},
+	"alternate": {"builder": "lane", "count": 4, "gap": 0.44, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "alternate"},
+	"wave": {"builder": "lane", "count": 5, "gap": 0.26, "step": -12.0, "sway": 42.0, "vx": 0.0, "color": "same"},
+	"fork": {"builder": "fork", "count": 3, "gap": 0.30, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "same"},
+	"thorn": {"builder": "thorn", "count": 2, "gap": 0.34, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "same"},
+	"goldline": {"builder": "fan", "count": 2, "gap": 0.55, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
+	"goldfan": {"builder": "fan", "count": 3, "gap": 0.20, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
+	"rain": {"builder": "rain", "count": 3, "gap": 0.13, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "rainbow"},
+}
+
+static func stage_count() -> int:
+	return STAGE_COUNT
+
+## 旧存档兼容：1..8 的旧关卡号折算到 1..4 的新阶段。
+static func stage_of(stage: int) -> int:
+	var s := clampi(stage, 1, LEGACY_STAGE_MAX)
+	if s <= STAGE_COUNT:
+		return s
+	return clampi(1 + int(floor(float(s - 1) * STAGE_COUNT / LEGACY_STAGE_MAX)), 1, STAGE_COUNT)
+
+static func stage(stage_index: int) -> Dictionary:
+	return STAGES[clampi(stage_index, 1, STAGE_COUNT) - 1]
+
+static func level_name(stage_index: int) -> String:
+	return stage(stage_index).name
+
+static func stage_at(elapsed: float) -> int:
+	var t := maxf(0.0, elapsed)
+	for i in range(STAGES.size()):
+		if t < float(STAGES[i].to):
+			return i + 1
+	return STAGE_COUNT
+
+static func stage_left(stage_index: int, elapsed: float) -> float:
+	var info := stage(stage_index)
+	return maxf(0.0, float(info.to) - maxf(0.0, elapsed))
+
+static func fall_speed(stage_index: int, easy: bool, harvest: bool) -> float:
+	var speed: float = float(stage(stage_index).fall)
+	if easy:
+		speed *= 0.82
+	if harvest:
+		speed *= HARVEST_SPEED_SCALE
+	return speed
+
+static func spawn_gap(stage_index: int, harvest: bool) -> float:
+	var gap: float = float(stage(stage_index).gap)
+	if harvest:
+		gap *= HARVEST_SPAWN_SCALE
+	return maxf(0.10, gap)
+
+static func gold_chance(stage_index: int) -> float:
+	return float(stage(stage_index).gold)
+
+static func thorn_chance(stage_index: int) -> float:
+	return float(stage(stage_index).thorn)
+
+static func wind_strength(stage_index: int) -> float:
+	return float(stage(stage_index).wind)
+
+## 阵型抽签：返回 plan id。权重取自当前阶段数据表。
+static func pick_plan(stage_index: int, roll: float) -> String:
+	var pool: Array = stage(stage_index).plans
+	var total := 0
+	for row in pool:
+		total += int(row[1])
+	if total <= 0:
+		return "single"
+	var target := roll * float(total)
+	var acc := 0
+	for row in pool:
+		acc += int(row[1])
+		if target < float(acc):
+			return str(row[0])
+	return str(pool[pool.size() - 1][0])
+
+static func plan(plan_id: String) -> Dictionary:
+	return PLANS.get(plan_id, PLANS["single"])
+
+static func base_score(kind: int) -> int:
+	return SCORE[clampi(kind, 0, SCORE.size() - 1)]
+
+## 该种子需要的篮子颜色；-1 表示任意颜色都能接。
+static func required_color(kind: int) -> int:
+	if kind == Kind.RED:
+		return 0
+	if kind == Kind.GREEN:
+		return 1
+	return -1
+
+## 本次丰收的能量门槛：达标所需能量，随丰收次数抬高。
+static func energy_need(harvests: int) -> float:
+	return minf(ENERGY_NEED_CAP, ENERGY_MAX + ENERGY_STEP * float(maxi(0, harvests)))
+
+## 下一次丰收还需接住几颗（UI 用近似值）。
+static func catches_left(energy: float, harvests: int) -> int:
+	var gap := ENERGY_GAIN
+	return maxi(0, int(ceil(maxf(0.0, energy_need(harvests) - energy) / gap)))
