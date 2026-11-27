@@ -72,10 +72,30 @@ class S5Checker(S4Checker):
   thrower=self.check_shell_thrower(approved)
   self.check_radish_cat_idle(approved)
   support=self.check_battle_support(approved)
+  furniture=self.check_pet_furniture(approved)
   png=sum(path.endswith('.png') for path in approved)
   clips=[clip for row in support['resources'] for clip in row['clips']]
   support_images=len(support['images'])
-  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images,'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture),'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+
+ def check_pet_furniture(self,approved):
+  policy=self.load('tools/policy_garden_guard_s5_pet_v21.json')
+  rows=policy['images']
+  self.require({row['id'] for row in rows}=={'cushion','cushion_back','cushion_front','plant','music_box'}
+               and len(rows)==5 and bool(policy['provenance']) and bool(policy['license']),
+               'pet_furniture_approval','Three furniture designs and two cushion layers')
+  for path,digest in policy['sources'].items():
+   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'pet_furniture_source',path)
+  for row in rows:
+   relative=row['target'].removeprefix('res://')
+   self.require(relative==f"assets/garden_guard_s5_pet_v21/{row['id']}.png" and relative not in approved
+                and row['source'] in policy['sources'],'pet_furniture_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   width,height,frames=image_metadata(raw)
+   self.require([width,height]==row['canvas'] and frames==1 and sha(raw)==row['sha256'],
+                'pet_furniture_image',relative)
+   approved[relative]=row['sha256']
+  return rows
 
  def check_battle_support(self,approved):
   policy=self.load('tools/policy_garden_guard_s5_battle_support.json')
@@ -539,6 +559,7 @@ class S5Checker(S4Checker):
   aliases={x['alias']:x['target'] for x in self.policy['files']}
   aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
   aliases.update({row['id']:row['target'] for row in self.garden_art()['images']})
+  aliases.update({'s5_pet_'+row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_pet_v21.json')['images']})
   typing=self.typing_art()
   aliases.update({row['id']:row['target'] for row in typing['slender']['images']})
   retired_typing=[typing['target'],*(row['target'] for row in typing['cat']['images'])]
@@ -594,8 +615,19 @@ class S5Checker(S4Checker):
   self.require(self.load('game/data/s5_rules.json')==expected,'rule_drift','Runtime S5 gameplay plan exact with reviewed presentation changes')
   for l in content['levels']:
    spec=next(x for x in plan['levels'] if x['id']==l['id']);self.require(l['waves']==spec['waves'] and l['goal']==spec['goal'],'objective_mapping',l['id'])
-  for audio in self.load('research/garden-guard/audio_manifest_s5.json'):self.require(sha(exact_file(game,audio['path'][6:]).read_bytes())==audio['sha256'],'audio_hash',audio['path'])
-  self.require(len(list((game/'assets/audio').rglob('*.wav')))==34,'audio_count','34 WAV')
+  self.check_audio(game)
   self.require(exact_file(game,'assets/fonts/noto_sans_cjk_sc_regular.otf').read_bytes()==exact_file(self.root,'research/shared-assets/fonts/noto_sans_cjk_sc_regular.otf').read_bytes(),'font_hash','Font unchanged')
   self.stages['game']={'status':'checked','images':len(approved),'literal_references':len(refs)}
   if not self.errors:self.inspect_s3(godot or os.environ.get('GODOT_BIN') or shutil.which('godot'),game)
+
+ def check_audio(self, game):
+  baseline = self.load('research/garden-guard/audio_manifest_s5.json')
+  fruit = self.load('research/garden-guard/audio_manifest_s5_fruit_machine_v3.json')['sounds']
+  approved = {entry['path'][6:]: entry['sha256'] for entry in baseline + fruit}
+  self.require(len(baseline) == 34 and len(fruit) == 9 and len(approved) == 43,
+               'audio_count', '34 baseline WAVs plus 9 registered fruit machine WAVs')
+  actual = {path.relative_to(game).as_posix() for path in (game / 'assets/audio').rglob('*.wav')}
+  self.require(actual == approved.keys(), 'audio_inventory',
+               f'Missing: {sorted(approved.keys() - actual)}; unregistered: {sorted(actual - approved.keys())}')
+  for path in actual & approved.keys():
+   self.require(sha(exact_file(game, path).read_bytes()) == approved[path], 'audio_hash', path)

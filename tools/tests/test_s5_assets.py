@@ -7,7 +7,7 @@ ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
   fixtures.S4ProfileTests.setUp(self)
-  for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
+  for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
@@ -15,7 +15,7 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
-  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support']:
+  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21']:
    rel=f'tools/policy_garden_guard_s5_{name}.json'
    shutil.copyfile(ROOT/rel,self.root/rel)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
@@ -37,7 +37,18 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),923)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),928)
+ def test_fruit_machine_audio_inventory_and_hash(self):
+  game = self.root / 'game'
+  checker = S5Checker(self.root)
+  checker.check_audio(game)
+  self.assertFalse(checker.errors, checker.errors)
+  audio = game / 'assets/audio/s5/fruit_machine_v3'
+  hit = audio / '03c_bonus_1_hit.wav'
+  hit.write_bytes(hit.read_bytes() + b'fault')
+  (audio / 'preview.wav').write_bytes(b'preview')
+  checker.check_audio(game)
+  self.assertEqual({error['code'] for error in checker.errors}, {'audio_hash', 'audio_inventory'})
  def test_battle_support_art_tampering(self):
   path=self.root/'game/assets/garden_guard_s5_battle_support/wind_hare_support_cast.png'
   path.write_bytes(path.read_bytes()+b'changed')
