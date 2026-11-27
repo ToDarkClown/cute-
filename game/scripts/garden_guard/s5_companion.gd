@@ -2,6 +2,8 @@ extends "res://scripts/garden_guard/s4_frozen/camp_goals.gd"
 const PetProfiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const Levels=preload("res://scripts/garden_guard/s5_procedural_levels.gd")
+const MarbleLevels=preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const AFFECTION_GREETING = 2
 const AFFECTION_MAX = 5
@@ -286,7 +288,12 @@ func feed_meal(id: String) -> bool:
 func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -> bool:
 	var c=m.state.camp
 	if (kind not in Arcade.NAMES and kind not in Arcade.Slots.NAMES) or not c.activity.is_empty():return false
-	if starting_stage < 1 or (starting_stage > 1 and (kind != "play_ball" or starting_stage > breakout_checkpoint())):return false
+	if starting_stage < 1:return false
+	if starting_stage > 1 and kind not in ["play_ball", "play_marble"]:return false
+	if kind == "play_ball" and starting_stage > breakout_checkpoint():return false
+	# 连珠小径 is an endless ladder: the save decides which level is next.
+	if kind == "play_marble" and starting_stage <= 1:
+		starting_stage = maxi(1, int(Levels.progress(c, kind).get("level", 1)))
 	c.sleep=false
 	c.activity_counter+=1;c.activity_result={}
 	if kind in Arcade.Slots.NAMES:
@@ -294,7 +301,8 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -
 		if kind==Arcade.Slots.FRUIT and c.has("fruit_last_bets"):
 			c.activity.repeat_bets=c.fruit_last_bets.duplicate()
 	else:
-		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage)
+		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage,
+			Levels.world(c))
 	c.activity.id=c.activity_counter;c.activity.actor=c.selected_companion_id;animate("idle");return true
 func breakout_checkpoint() -> int:
 	return m.state.camp.get("breakout_checkpoint", 1)
@@ -343,8 +351,8 @@ func finish_activity() -> void:
 	var coins: int=m.Progress.ARCADE_COINS[reached]
 	var previous_coins: int = m.state.profile.coins
 	m.add_coins(coins)
+	coins = m.state.profile.coins - previous_coins
 	if a.kind == "play_ball":
-		coins = m.state.profile.coins - previous_coins
 		if a.has("breakout"):
 			var next: int = mini(Arcade.Deluxe.Breakout.Data.LEVELS.size(), a.stage + int(a.breakout.left == 0))
 			if next > breakout_checkpoint():
@@ -358,6 +366,17 @@ func finish_activity() -> void:
 		record.stage=a.stage
 		record.best_combo=a.best_combo
 		record.won=a.won
+		if a.kind == "play_marble":
+			# The ladder remembers the level it was on, and the best one cleared.
+			record.level = int(a.get("level", 1))
+			record.wave = int(a.get("stage", 1))
+			record.waves = MarbleLevels.waves_of(a.get("marble_cfg", {})).size()
+			record.level_done = bool(a.get("level_done", false))
+			Levels.note(m.state.camp, "play_marble", int(a.get("level", 1)), bool(a.get("level_done", false)))
+		if a.kind == "play_pea":
+			record.catches = int(a.get("catches", 0))
+			record.goldens = int(a.get("goldens", 0))
+			record.harvests = int(a.get("harvests", 0))
 		if a.kind == "play_pinball":
 			record.missions = a.get("pinball", {}).get("completed", 0)
 	if bubble_run:
@@ -366,7 +385,6 @@ func finish_activity() -> void:
 		record.bubble = {"max_pop": a.bubble.max_pop, "max_fall": a.bubble.max_fall,
 			"credit": a.bubble.credit, "record": a.score > previous_best, "best": c.bubble_best,
 			"reason": a.feedback}
-		record.coins = m.state.profile.coins - previous_coins
 	var best=c.get("arcade_best",{});best[a.kind]=maxi(best.get(a.kind,0),reward_score);c.arcade_best=best
 	c.activity_records.push_front(record.duplicate(true));c.activity_records=c.activity_records.slice(0,16)
 	c.activity_result=record;c.activity={};m.update_achievements();animate("celebrate","idle")
@@ -375,7 +393,8 @@ func activity_tick(dt: float) -> void:
 	if a.is_empty() or a.paused or Arcade.Slots.is_slot(a):return
 	if Arcade.is_modern(a):
 		Arcade.tick(a,dt)
-		if a.ended and a.get("end_for",0)<=0:finish_activity()
+		# A failed marble level holds the round open so the player can retry it.
+		if a.ended and a.get("end_for",0)<=0 and not a.get("hold_result",false):finish_activity()
 		return
 	# A saved activity from 1.3.0-1.3.2 is upgraded without replaying rewards.
 	if a.get("version",1)!=2:

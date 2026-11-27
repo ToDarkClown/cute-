@@ -2,7 +2,7 @@ extends RefCounted
 
 const ARCADE_COLORS := {
 	"play_bubble": [Color("3f2439"), Color("eaa4c7")],
-	"play_marble": [Color("263725"), Color("b9d68f")],
+	"play_marble": [Color("5b4526"), Color("efdfbb")],
 	"play_pea": [Color("344022"), Color("e2d276")],
 	"play_ball": [Color("462f27"), Color("efb78c")],
 	"play_pinball": [Color("203b3a"), Color("95d8c8")],
