@@ -1,0 +1,61 @@
+{
+  "provenance": "Built-in OpenAI ImageGen. Original furniture for this project.",
+  "license": "Project original generated artwork",
+  "sources": {
+    "research/garden-guard/s5/pet_v21/cushion_source.png": "f605ab907f6cbafd0f89aa10846f527723a15fad8d82c84dac99f5a082b0747e",
+    "research/garden-guard/s5/pet_v21/plant_source.png": "072eb219ae8f19e3519ca7a3bc16afe75bd1f8f0f9691c6120514552125fec58",
+    "research/garden-guard/s5/pet_v21/music_box_source.png": "a528494b8ded21717b8ea30dc36179d6e2c8c0c0ac593d5f04d3de11fe70a427"
+  },
+  "images": [
+    {
+      "id": "cushion",
+      "target": "res://assets/garden_guard_s5_pet_v21/cushion.png",
+      "canvas": [
+        512,
+        240
+      ],
+      "sha256": "7f9bc6683565b0dea94b7c4872d09d3d0675b6d0c2f46c07fd6988f463c7f9dc",
+      "source": "research/garden-guard/s5/pet_v21/cushion_source.png"
+    },
+    {
+      "id": "cushion_back",
+      "target": "res://assets/garden_guard_s5_pet_v21/cushion_back.png",
+      "canvas": [
+        512,
+        240
+      ],
+      "sha256": "774434605b9e8d4a065726bcbab5516e80f83bfae1b69bbca57b30125a1f5993",
+      "source": "research/garden-guard/s5/pet_v21/cushion_source.png"
+    },
+    {
+      "id": "cushion_front",
+      "target": "res://assets/garden_guard_s5_pet_v21/cushion_front.png",
+      "canvas": [
+        512,
+        240
+      ],
+      "sha256": "7d41005666ce78007c74011ed066de403615673c2683b36b5996208f9ebf69d2",
+      "source": "research/garden-guard/s5/pet_v21/cushion_source.png"
+    },
+    {
+      "id": "plant",
+      "target": "res://assets/garden_guard_s5_pet_v21/plant.png",
+      "canvas": [
+        320,
+        400
+      ],
+      "sha256": "a84eaf03aaa63e85031e2e448516607ad14a3c207a6fde4d522efd6517066dcd",
+      "source": "research/garden-guard/s5/pet_v21/plant_source.png"
+    },
+    {
+      "id": "music_box",
+      "target": "res://assets/garden_guard_s5_pet_v21/music_box.png",
+      "canvas": [
+        360,
+        416
+      ],
+      "sha256": "546bcbba8b22ba22e48130708570fabedde18fbbd4973c70e3900b22074b48e4",
+      "source": "research/garden-guard/s5/pet_v21/music_box_source.png"
+    }
+  ]
+}

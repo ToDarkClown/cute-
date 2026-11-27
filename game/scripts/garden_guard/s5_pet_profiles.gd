@@ -1,0 +1,93 @@
+extends RefCounted
+
+const MODES := {"free": "自由活动", "quiet": "安静陪伴", "focus": "专注陪伴", "rest": "休息模式"}
+const ACTIVITY := {"quiet": "安静陪伴", "natural": "自然活动", "lively": "活泼互动"}
+const TEMPO := {"quiet": 2.0, "natural": 1.0, "lively": .66}
+const INTERVALS := {
+	"blink": Vector2(4, 9), "walk": Vector2(45, 120), "toy": Vector2(55, 130),
+	"furniture": Vector2(60, 180), "special": Vector2(90, 240), "rest": Vector2(65, 135)
+}
+const TIME_BUDGET := {"quiet": .70, "subtle": .15, "explore": .10, "active": .05}
+# Entries refer to original frame indices so outfit masks and accessories stay registered.
+const DESK_ART := {
+	"claude": {"idle": 1, "blink": 2, "walk_fps": 10.0, "eat_baked": true, "breath": .008, "period": 4.7,
+		"paw": Vector2(27, -9), "clearance": 48.0, "toy_scale": .81, "pad_width": 105.0, "tempo": .95},
+	"bigmouth": {"idle": 0, "blink": 2, "walk_fps": 8.0, "breath": .008, "period": 4.6,
+		"paw": Vector2(36, -9), "clearance": 56.0, "toy_scale": .88, "pad_width": 131.0, "tempo": 1.04},
+	"healer": {"idle": 0, "blink": 2, "walk_fps": 8.5, "breath": .007, "period": 5.0,
+		"paw": Vector2(21, -12), "clearance": 50.0, "toy_scale": .78, "pad_width": 116.0, "tempo": 1.16},
+	"fog": {"idle": 0, "blink": -1, "walk_fps": 0.0, "breath": .005, "period": 5.5,
+		"paw": Vector2(28, -20), "clearance": 55.0, "toy_scale": .76, "pad_width": 126.0, "tempo": 1.2},
+	"bell": {"idle": 0, "blink": 2, "walk_fps": 9.5, "breath": .009, "period": 4.1,
+		"paw": Vector2(23, -17), "clearance": 45.0, "toy_scale": .78, "pad_width": 94.0, "tempo": .92, "auto_special": true},
+	"longneck": {"idle": 0, "blink": 2, "walk_fps": 8.0, "breath": .005, "period": 5.4,
+		"paw": Vector2(16, -9), "clearance": 50.0, "toy_scale": .75, "pad_width": 90.0, "tempo": 1.08},
+	"deepseek": {"idle": 1, "blink": -1, "walk_fps": 0.0, "breath": .009, "period": 4.2,
+		"paw": Vector2(24, -13), "clearance": 46.0, "toy_scale": .82, "pad_width": 100.0, "tempo": .9},
+	"mushroom": {"idle": 0, "blink": 2, "walk_fps": 7.5, "breath": .007, "period": 5.0,
+		"paw": Vector2(24, -10), "clearance": 55.0, "toy_scale": .82, "pad_width": 123.0, "tempo": 1.23, "auto_special": true},
+}
+const ACTORS := {
+	"bigmouth": {"move": "hop", "speed": 24.0, "head": -65.0, "mouth": Vector2(-22, -48), "effect": "crumb", "toy": "bell_ball", "furniture": "cushion", "food": "daikon"},
+	"healer": {"move": "walk", "speed": 18.0, "head": -82.0, "mouth": Vector2(6, -46), "effect": "leaf", "toy": "pinwheel", "furniture": "plant", "food": "leafy"},
+	"fog": {"move": "float", "speed": 17.0, "head": -55.0, "mouth": Vector2(0, -36), "effect": "mist", "toy": "bubbles", "furniture": "cushion", "food": "edamame"},
+	"bell": {"move": "hop", "speed": 30.0, "head": -79.0, "mouth": Vector2(-12, -45), "effect": "chime", "toy": "music_box", "furniture": "music_box", "food": "edamame"},
+	"longneck": {"move": "walk", "speed": 21.0, "head": -87.0, "mouth": Vector2(6, -69), "effect": "curious", "toy": "bubbles", "furniture": "plant", "food": "leafy"},
+	"deepseek": {"move": "walk", "speed": 39.0, "head": -74.0, "mouth": Vector2(9, -49), "effect": "ball", "toy": "bell_ball", "furniture": "music_box", "food": "daikon"},
+	"claude": {"move": "dash", "speed": 44.0, "head": -64.0, "mouth": Vector2(11, -47), "effect": "pounce", "toy": "yarn", "furniture": "cushion", "food": "daikon"},
+	"mushroom": {"move": "walk", "speed": 15.0, "head": -82.0, "mouth": Vector2(-3, -40), "effect": "spore", "toy": "pinwheel", "furniture": "plant", "food": "edamame"},
+}
+const FURNITURE_ART := {
+	"cushion": {"texture": "s5_pet_cushion", "back": "s5_pet_cushion_back", "front": "s5_pet_cushion_front",
+		"size": Vector2(105, 49), "ground": Vector2(.5, .90), "contact": Vector2(.50, .58), "zone": Rect2(.2, .34, .6, .27), "shadow": "baked"},
+	"plant": {"texture": "s5_pet_plant", "size": Vector2(39, 49),
+		"ground": Vector2(.5, .91), "contact": Vector2(-.80, .91), "zone": Rect2(-1.05, .82, .5, .14), "shadow": "baked"},
+	"music_box": {"texture": "s5_pet_music_box", "size": Vector2(44, 51),
+		"ground": Vector2(.5, .90), "contact": Vector2(-.67, .90), "zone": Rect2(-.92, .82, .5, .15), "shadow": "baked"},
+}
+const FURNITURE := {
+	"cushion": {"name": "软垫", "icon": "s5_pet_cushion", "price": 35, "action": "rest", "time": 22.0, "hint": "在软垫上安静歇一会儿"},
+	"bed": {"name": "小床", "icon": "rest_mat", "price": 35, "action": "sleep", "time": 10.0, "offset": -42.0, "hint": "依在软垫旁打盹"},
+	"plant": {"name": "盆栽", "icon": "s5_pet_plant", "price": 30, "action": "tend", "time": 5.6, "hint": "走到盆栽旁观察花叶"},
+	"basket": {"name": "玩具篮", "icon": "s5_basket_ok", "price": 45, "action": "fetch", "time": 2.3, "offset": -42.0, "hint": "伙伴会从这里找出喜欢的玩具"},
+	"music_box": {"name": "音乐盒", "icon": "s5_pet_music_box", "price": 55, "action": "listen", "time": 5.8, "hint": "点击播放或关闭一小段旋律"},
+	"tea": {"name": "茶桌", "icon": "s5_meal_garden_plate", "price": 45, "action": "watch", "time": 6.0, "offset": -48.0, "hint": "在茶点旁安静坐一会儿"},
+	"chair": {"name": "摇椅", "icon": "rest_mat", "price": 50, "action": "rock", "time": 7.0, "offset": -46.0, "hint": "靠近后慢慢摇晃休息"},
+}
+const EVENTS := {
+	"stroke": "第一次摸头", "hungry": "主动讨食", "meal": "吃过小院食物", "favorite": "发现喜欢的食物",
+	"toy": "一起玩桌面玩具", "bubbles": "追逐浮起来的泡泡", "bed": "在小床边睡着", "nap": "玩累了打盹",
+	"furniture": "发现桌面家具", "special": "看见专属动作", "bond": "成为亲密伙伴", "memento": "收到伙伴纪念徽记",
+	"toy:bell_ball": "偏爱小铃球", "toy:bubbles": "偏爱泡泡", "toy:feather": "偏爱羽毛棒",
+	"toy:pinwheel": "偏爱纸风车", "toy:yarn": "偏爱毛线球", "toy:music_box": "偏爱音乐盒",
+	"furniture:cushion": "喜欢在软垫上休息", "furniture:bed": "偏爱小床", "furniture:plant": "偏爱盆栽", "furniture:basket": "偏爱玩具篮",
+	"furniture:music_box": "偏爱音乐盒家具", "furniture:tea": "偏爱茶桌", "furniture:chair": "偏爱摇椅",
+}
+const REWARDS := {"stroke": 2, "meal": 2, "favorite": 2, "toy": 2, "furniture": 1, "company": 1}
+const BOND_SPECIAL := 6
+const BOND_MEMENTO := 20
+
+static func install(camp: Dictionary) -> void:
+	if not camp.has("pet_life"):
+		camp.pet_life = {"mode": "free", "actors": {}, "furniture": [], "placed": "", "furniture_x": .86, "toy": "", "toy_x": .2, "activity": "natural"}
+	elif not camp.pet_life.has("activity"):
+		camp.pet_life.activity = "natural"
+
+static func actor_record(life: Dictionary, actor: String) -> Dictionary:
+	if not life.actors.has(actor):
+		life.actors[actor] = {"bond": 0, "mood": 72.0, "fullness": 76.0, "energy": 82.0, "seen": []}
+	return life.actors[actor]
+
+static func discover(record: Dictionary, event: String) -> bool:
+	if event in record.seen:
+		return false
+	record.seen.append(event)
+	return true
+
+static func reward(record: Dictionary, event: String) -> void:
+	if event != "company":
+		discover(record, event)
+	record.bond = mini(100, record.bond + int(REWARDS.get(event, 0)))
+	if record.bond >= BOND_MEMENTO:
+		discover(record, "bond")
+

@@ -1,0 +1,52 @@
+{
+	"activity": {
+		"counts": {
+			"blink": 50,
+			"furniture": 2,
+			"walk": 4
+		},
+		"seconds": {
+			"active": 0.0,
+			"explore": 17.9238111010099,
+			"quiet": 274.184996772666,
+			"subtle": 6.91572832756136
+		}
+	},
+	"average_fps": 142.970485837824,
+	"failures": [],
+	"max_horizontal_step_px": 0.404335021972656,
+	"measured_seconds": 299.024536201237,
+	"minimum_one_second_fps": 121.0,
+	"p95_frame_ms": 8.26,
+	"p99_frame_ms": 9.379,
+	"poses": [
+		"idle/1",
+		"idle/2",
+		"walk/0",
+		"walk/1",
+		"walk/2",
+		"walk/3",
+		"walk/4",
+		"walk/5"
+	],
+	"ratios": {
+		"active": 0.0,
+		"explore": 0.0599409377193971,
+		"quiet": 0.916931433974854,
+		"subtle": 0.0231276283057496
+	},
+	"slow_frames": [
+		{
+			"at_seconds": 69.1811,
+			"ms": 74.13,
+			"state": "idle"
+		},
+		{
+			"at_seconds": 107.68672,
+			"ms": 48.427,
+			"state": "idle"
+		}
+	],
+	"wall_seconds": 300.005975,
+	"worst_frame_ms": 74.13
+}

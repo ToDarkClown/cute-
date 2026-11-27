@@ -1,4 +1,5 @@
 extends "res://scripts/garden_guard/s4_frozen/camp_goals.gd"
+const PetProfiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
@@ -6,7 +7,11 @@ const AFFECTION_GREETING = 2
 const AFFECTION_MAX = 5
 const TOYS = {
 	"bell_ball": {"name": "小铃球", "price": 30, "description": "拖开再松手，铃球滚回来，伙伴会追着它看。"},
-	"pinwheel": {"name": "纸风车", "price": 45, "description": "拖得越快转得越快，松手后风车慢慢停下。"},
+	"pinwheel": {"name": "纸风车", "price": 45, "description": "点一下或拖动，让风车转起来。"},
+	"bubbles": {"name": "泡泡水", "price": 35, "description": "吹起泡泡，小伙伴会追过去戳破。"},
+	"feather": {"name": "羽毛棒", "price": 40, "description": "拖动羽毛棒，小伙伴会跟着跑。"},
+	"yarn": {"name": "毛线球", "price": 45, "description": "向前滚动，等伙伴扑上来。"},
+	"music_box": {"name": "音乐盒", "price": 60, "description": "打开盒盖，陪伙伴听一段旋律。"},
 }
 const REACTIONS = {
 	"bigmouth": {"close": "celebrate", "reply": "大嘴高兴地蹦了一下", "neighbor": "healer",
@@ -33,6 +38,7 @@ var pending_affection := ""
 var pending_affection_actor := ""
 
 static func install_affection(camp: Dictionary) -> void:
+	PetProfiles.install(camp)
 	if not camp.has("companion_affection"):
 		camp.companion_affection = {"experiences": {}, "photos": [], "toys": []}
 
@@ -149,6 +155,33 @@ func buy_toy(id: String) -> String:
 	collection.append(id)
 	return ""
 
+func buy_furniture(id: String) -> String:
+	if not PetProfiles.FURNITURE_ART.has(id):
+		return "找不到这件家具"
+	var owned: Array = m.state.camp.pet_life.furniture
+	if id in owned:
+		return "已经拥有这件家具"
+	var cost: int = PetProfiles.FURNITURE[id].price
+	if m.state.profile.coins < cost:
+		return "还差 %d 金币" % (cost - m.state.profile.coins)
+	m.state.profile.coins -= cost
+	owned.append(id)
+	return ""
+
+func feed_crop(id: String) -> bool:
+	var camp: Dictionary = m.state.camp
+	var material := Garden.material(id)
+	if m.crop(id).is_empty() or camp.materials.get(material, 0) < 1:
+		return false
+	if not camp.activity.is_empty() or camp.life_clip == "held":
+		return false
+	camp.materials[material] -= 1
+	camp.sleep = false
+	action("feed")
+	animate("eat", "idle")
+	reaction_food = id
+	return true
+
 func play_together(with_leaf: bool = false) -> bool:
 	var c: Dictionary = m.state.camp
 	if not c.activity.is_empty() or c.life_clip == "held":
@@ -250,9 +283,10 @@ func feed_meal(id: String) -> bool:
 	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle")
 	reaction_food = id
 	return true
-func start_activity(kind: String, easy: bool = false) -> bool:
+func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -> bool:
 	var c=m.state.camp
 	if (kind not in Arcade.NAMES and kind not in Arcade.Slots.NAMES) or not c.activity.is_empty():return false
+	if starting_stage < 1 or (starting_stage > 1 and (kind != "play_ball" or starting_stage > breakout_checkpoint())):return false
 	c.sleep=false
 	c.activity_counter+=1;c.activity_result={}
 	if kind in Arcade.Slots.NAMES:
@@ -260,8 +294,10 @@ func start_activity(kind: String, easy: bool = false) -> bool:
 		if kind==Arcade.Slots.FRUIT and c.has("fruit_last_bets"):
 			c.activity.repeat_bets=c.fruit_last_bets.duplicate()
 	else:
-		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy)
+		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage)
 	c.activity.id=c.activity_counter;c.activity.actor=c.selected_companion_id;animate("idle");return true
+func breakout_checkpoint() -> int:
+	return m.state.camp.get("breakout_checkpoint", 1)
 func start_activity_legacy(kind: String, easy: bool = false) -> bool:
 	var c=m.state.camp
 	if not kind in ["play_pea","play_ball"]+Arcade.KINDS or busy() or c.sleep:return false
@@ -295,25 +331,43 @@ func finish_activity() -> void:
 	if a.actor==c.selected_companion_id:action(a.kind)
 	record_experience(a.actor, a.kind)
 	var rewards=c.get("play_rewards",[]);var awarded=0;var full=false
+	var bubble_run: bool = a.kind == "play_bubble" and a.has("bubble")
+	var reward_score: int = Arcade.Deluxe.Bubble.legacy_equivalent(a.bubble.credit) if bubble_run else a.score
 	for threshold in Arcade.GOALS[a.kind]:
 		var key=a.kind+"_"+str(threshold)
-		if a.score>=threshold and not key in rewards:
+		if reward_score>=threshold and not key in rewards:
 			if m.state.profile.supply<3:m.state.profile.supply+=1;rewards.append(key);awarded+=1
 			else:full=true
 	c.play_rewards=rewards
-	var reached := 0
-	for threshold in Arcade.GOALS[a.kind]:
-		if a.score>=threshold:reached+=1
+	var reached := Arcade.reward_rank(a.kind, reward_score)
 	var coins: int=m.Progress.ARCADE_COINS[reached]
+	var previous_coins: int = m.state.profile.coins
 	m.add_coins(coins)
+	if a.kind == "play_ball":
+		coins = m.state.profile.coins - previous_coins
+		if a.has("breakout"):
+			var next: int = mini(Arcade.Deluxe.Breakout.Data.LEVELS.size(), a.stage + int(a.breakout.left == 0))
+			if next > breakout_checkpoint():
+				c.breakout_checkpoint = next
 	m.state.profile.arcade_completed+=1
 	var record={"id":a.id,"kind":a.kind,"actor":a.actor,"score":a.score,"reward":awarded,"full":full,"coins":coins}
+	if a.get("version") == 4 and m.Cosmetics.grant_arcade_token(m.state.profile, a.kind, a.score):
+		record.token_earned = true
 	if a.get("version")==4:
 		record.version=4
 		record.stage=a.stage
 		record.best_combo=a.best_combo
 		record.won=a.won
-	var best=c.get("arcade_best",{});best[a.kind]=maxi(best.get(a.kind,0),a.score);c.arcade_best=best
+		if a.kind == "play_pinball":
+			record.missions = a.get("pinball", {}).get("completed", 0)
+	if bubble_run:
+		var previous_best: int = c.get("bubble_best", 0)
+		c.bubble_best = maxi(previous_best, a.score)
+		record.bubble = {"max_pop": a.bubble.max_pop, "max_fall": a.bubble.max_fall,
+			"credit": a.bubble.credit, "record": a.score > previous_best, "best": c.bubble_best,
+			"reason": a.feedback}
+		record.coins = m.state.profile.coins - previous_coins
+	var best=c.get("arcade_best",{});best[a.kind]=maxi(best.get(a.kind,0),reward_score);c.arcade_best=best
 	c.activity_records.push_front(record.duplicate(true));c.activity_records=c.activity_records.slice(0,16)
 	c.activity_result=record;c.activity={};m.update_achievements();animate("celebrate","idle")
 func activity_tick(dt: float) -> void:
@@ -363,16 +417,14 @@ func auto_seed() -> String:
 	var camp: Dictionary = m.state.camp
 	var unlocked: Array = m.state.profile.crops
 	if camp.auto_mode == "fixed":
-		return camp.auto_seed if camp.auto_seed in unlocked else ""
+		return camp.auto_seed if camp.auto_seed in unlocked else camp.crop_id
 	var current_wish := wish()
 	if current_wish.is_empty():
-		return ""
+		return camp.crop_id
 	for id in Garden.CROP_MATERIALS:
 		if id in unlocked and need(Garden.material(id)) > 0:
 			return id
-	if current_wish.action == "water" and not progress(current_wish.id).action:
-		return camp.crop_id
-	return ""
+	return camp.crop_id
 
 func advance_garden(dt: float) -> void:
 	var camp: Dictionary = m.state.camp
@@ -401,13 +453,7 @@ func auto_plant() -> String:
 				return "已自动浇水"
 			return m.crop_name(camp.crop_id) + "正在生长"
 		return farm(camp.crop_id)
-	var seed := auto_seed()
-	if seed.is_empty():
-		if camp.auto_mode == "fixed":return "等待种子解锁"
-		if wish().is_empty():return "等待选择伙伴心愿"
-		if ready():return "心愿已完成，等待领取奖励"
-		return "等待所需种子或伙伴互动"
-	return farm(seed)
+	return farm(auto_seed())
 
 func tick(dt: float, visible: bool = true) -> void:
 	if dt>2 or dt<0:return
