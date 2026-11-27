@@ -9,6 +9,7 @@ uniform vec2 tilt_deg = vec2(0.0);   // x 俯仰，y 侧倾（度）
 uniform float focal = 900.0;         // 越小透视越强
 uniform float card_scale = 1.0;
 varying vec4 card_tint;
+varying vec3 projected_uv;
 
 mat3 rot_x(float a) {
 	float c = cos(a), s = sin(a);
@@ -29,12 +30,13 @@ void vertex() {
 	float depth = max(focal - p.z, focal * 0.35);
 	float persp = focal / depth;
 	VERTEX = p.xy * persp * card_scale + rect_size * 0.5;
+	projected_uv = vec3(UV * persp, persp);
 }
 
 void fragment() {
 	float y = mod(flip_deg, 360.0);
 	bool rear = (y > 90.0 && y < 270.0);
-	vec2 uv = UV;
+	vec2 uv = projected_uv.xy / projected_uv.z;
 	if (rear) {
 		uv.x = 1.0 - uv.x;
 	}

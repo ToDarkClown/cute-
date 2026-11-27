@@ -1,6 +1,6 @@
 extends Control
 ## 单张卡牌。外层 SubViewportContainer 负责透视（翻面 + 倾斜），
-## 内层 foil 材质只负责卡面镭射：两层各自独立 ShaderMaterial，不叠在同一个 CanvasItem 上。
+## 卡面材质、纹章、插画和文字依次绘制，鼠标视差只移动插画和纹章。
 ## SubViewport 不在主场景的主题继承链上，所以卡面文字必须显式给字体。
 signal clicked(view)
 signal flip_completed(data)
@@ -8,25 +8,32 @@ signal charge_started(data)
 
 const PerspectiveShader = preload("res://scripts/card_pack/shaders/perspective.gdshader")
 const FoilShader = preload("res://scripts/card_pack/shaders/holographic_foil.gdshader")
+const CardArt = preload("res://scripts/card_pack/card_art.gd")
 const Crest = preload("res://scripts/card_pack/card_crest.gd")
 const CoinIcon = preload("res://scripts/card_pack/coin_icon.gd")
 const CARD_SIZE := Vector2(280, 392)
+const FOCUS_SCALE := 1.15
 const SUPERSAMPLE := 2.0
 const MAX_TILT_DEG := 10.0
 static var shared_back: ImageTexture
 static var _back_pattern_cache: ImageTexture
 static var _back_overlay_cache: ImageTexture
-static var _front_rays_cache: ImageTexture
 static var _back_art: Texture2D
 static var _back_art_loaded := false
 var motion_enabled := true
 const FONT_PATH := "res://assets/fonts/noto_sans_cjk_sc_regular.otf"
-const FOIL_PRESETS := [
-	{"foil": 0.0, "rainbow": 0.0, "sweep": 0.0, "glitter": 0.0},
-	{"foil": 0.18, "rainbow": 0.22, "sweep": 0.26, "glitter": 0.0},
-	{"foil": 0.42, "rainbow": 0.42, "sweep": 0.42, "glitter": 0.16},
-	{"foil": 0.44, "rainbow": 0.5, "sweep": 0.42, "glitter": 0.24},
+const ART_AREA := CardArt.FACE_AREA
+const PAPERS := [
+	Color("fff7e8"), Color("edf7e5"), Color("e5f1fc"), Color("f4ecf9"), Color("fff2ce"),
 ]
+const RIMS := [
+	Color("aa957c"), Color("66ad7b"), Color("548fc5"), Color("986ac2"), Color("ce953a"),
+]
+const STAR_INKS := [
+	Color("756656"), Color("357452"), Color("2d6399"), Color("7442a3"), Color("9b6117"),
+]
+
+const HALO_STRENGTHS := [0.0, 0.08, 0.13, 0.17, 0.24]
 
 var data: Resource
 var is_flipping := false
@@ -36,31 +43,28 @@ var is_dimmed := false
 var live := true
 
 var _built := false
+var _surface: Control
 var _persp: SubViewportContainer
 var _sv: SubViewport
 var _canvas: Control
 var _back: Control
 var _front: Control
-var _base: Panel
-var _frame: Panel
-var _gold_inner: Panel
+var _medallion: Control
+var _art_home := Vector2.ZERO
 var _art: TextureRect
-var _rays: TextureRect
 var _foil: ColorRect
 var _glow: Panel
 var _price: Label
-var _price_target := 0
-var _price_tween: Tween
 var _aura: Array = []
 var _art_shadow: TextureRect
-var _grain: TextureRect
-static var _grain_tex: Texture2D
 var _price_row: HBoxContainer
 var _price_coin: TextureRect
+var defer_price_reveal := false
 var _title: Label
 var _stars: Label
 var _role: Label
 var _kind: Label
+var _rarity: Label
 var _persp_mat: ShaderMaterial
 var _foil_mat: ShaderMaterial
 var _flip_deg := 180.0
@@ -69,6 +73,16 @@ var _tilt := Vector2.ZERO
 var _tilt_target := Vector2.ZERO
 var _ui_font: Font
 var _last_tilt := Vector2(99, 99)
+var _last_attention := -1.0
+var _fan_hover_enabled := false
+var _hovered := false
+var _hover_pointer := Vector2.ZERO
+var _hover_tween: Tween
+var _fan_z := 0
+var _hover_progress := 0.0
+var _light_time := 0.0
+var _glow_override := -1.0
+var _glow_color := Color.WHITE
 ## 放大检视时按住拖动会一直在看倾斜，不能一按就收回；只有"快速按下又松开且没移动"才算单击
 var _pressing := false
 var _drag_hold := false
@@ -84,13 +98,24 @@ func _ready() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_ui_font = load(FONT_PATH) if ResourceLoader.exists(FONT_PATH) else null
 	_build()
+	set_notify_transform(true)
 	_built = true
 	_apply_data()
 	show_back_immediately()
+	mouse_entered.connect(_start_hover)
+	mouse_exited.connect(_end_hover)
+	visibility_changed.connect(_refresh_render_mode)
+	set_process(false)
 
 func _build() -> void:
 	var w := CARD_SIZE.x * SUPERSAMPLE
 	var h := CARD_SIZE.y * SUPERSAMPLE
+
+	_surface = Control.new()
+	_surface.size = CARD_SIZE
+	_surface.pivot_offset = CARD_SIZE * 0.5
+	_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_surface)
 
 	_glow = Panel.new()
 	_glow.size = CARD_SIZE
@@ -101,7 +126,7 @@ func _build() -> void:
 	glow_style.shadow_color = Color(1.0, 0.85, 0.45, 0.0)
 	glow_style.shadow_size = 18
 	_glow.add_theme_stylebox_override("panel", glow_style)
-	add_child(_glow)
+	_surface.add_child(_glow)
 
 	_persp = SubViewportContainer.new()
 	# stretch 会把 SubViewport 的 size 强制同步成容器尺寸，所以容器本身按超采样尺寸建，
@@ -110,7 +135,7 @@ func _build() -> void:
 	_persp.scale = Vector2.ONE / SUPERSAMPLE
 	_persp.stretch = true
 	_persp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_persp)
+	_surface.add_child(_persp)
 
 	_persp_mat = ShaderMaterial.new()
 	_persp_mat.shader = PerspectiveShader
@@ -122,7 +147,7 @@ func _build() -> void:
 	_sv = SubViewport.new()
 	_sv.size = Vector2i(int(w), int(h))
 	_sv.transparent_bg = true
-	_sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_sv.disable_3d = true
 	_persp.add_child(_sv)
 
@@ -287,31 +312,6 @@ func _make_back_overlay(w: int, h: int) -> ImageTexture:
 	_back_overlay_cache = ImageTexture.create_from_image(img)
 	return _back_overlay_cache
 
-## 卡面星芒：从插画中心向外的细放射线，白底上给一点"有背景"的感觉
-func _make_front_rays(w: int, h: int) -> ImageTexture:
-	if _front_rays_cache != null:
-		return _front_rays_cache
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0, 0, 0, 0))
-	var c := Vector2(w * 0.5, h * 0.40)
-	var r0 := w * 0.19
-	var r1 := w * 0.55
-	for i in 16:
-		var a := TAU * float(i) / 16.0
-		var d := Vector2(cos(a), sin(a))
-		for s in 110:
-			var t := float(s) / 109.0
-			var p := c + d * lerpf(r0, r1, t)
-			var alpha := 0.17 * (1.0 - t)
-			for ox in 2:
-				var x := int(p.x) + ox
-				var y := int(p.y)
-				if x < 1 or y < 1 or x > w - 2 or y > h - 2:
-					continue
-				img.set_pixel(x, y, Color(1, 1, 1, alpha))
-	_front_rays_cache = ImageTexture.create_from_image(img)
-	return _front_rays_cache
-
 ## 卡背底纹：竖向渐变 + 斜线织纹 + 细网格，全部程序化，不引外部素材
 func _make_back_texture(w: int, h: int) -> ImageTexture:
 	if shared_back != null:return shared_back
@@ -343,20 +343,6 @@ func _frame_ring(size: Vector2, inset: float, width: float, color: Color, radius
 	p.add_theme_stylebox_override("panel", st)
 	return p
 
-func _circle(center: Vector2, radius: float, color: Color, width: float) -> Panel:
-	var p := Panel.new()
-	var d := radius * 2.0
-	p.size = Vector2(d, d)
-	p.position = center - Vector2(radius, radius)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0, 0, 0, 0)
-	st.set_corner_radius_all(int(radius))
-	st.set_border_width_all(int(maxf(1.0, width)))
-	st.border_color = color
-	p.add_theme_stylebox_override("panel", st)
-	return p
-
 func _hline(a: Vector2, b: Vector2, color: Color) -> Line2D:
 	var l := Line2D.new()
 	l.points = PackedVector2Array([a, b])
@@ -371,98 +357,59 @@ func _build_front(w: float, h: float) -> void:
 	_front.visible = false
 	_canvas.add_child(_front)
 
-	_base = Panel.new()
-	_base.size = Vector2(w, h)
-	_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_base)
-
-	_rays = TextureRect.new()
-	_rays.texture = _make_front_rays(int(w), int(h))
-	_rays.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_rays.stretch_mode = TextureRect.STRETCH_SCALE
-	_rays.size = Vector2(w, h)
-	_rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_rays)
-
-	_front.add_child(_circle(Vector2(w*.5,350),205,Color(.36,.27,.15,.24),2.0))
-	_front.add_child(_circle(Vector2(w*.5,350),191,Color(.36,.27,.15,.13),1.0))
-	_front.add_child(_hline(Vector2(48,h-193),Vector2(w-48,h-193),Color(.36,.27,.15,.24)))
-	_grain = TextureRect.new()
-	_grain.texture = _grain_texture()
-	_grain.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_grain.stretch_mode = TextureRect.STRETCH_TILE
-	_grain.size = Vector2(w, h)
-	_grain.modulate = Color(0.5, 0.48, 0.44, 0.10)
-	_grain.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_grain)
-
-	_art_shadow = TextureRect.new()
-	_art_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_art_shadow.stretch_mode = TextureRect.STRETCH_SCALE
-	_art_shadow.modulate = Color(0.18, 0.12, 0.06, 0.2)
-	_art_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_art_shadow)
-
-	_art = TextureRect.new()
-	_art.position = Vector2(34, 66)
-	_art.size = Vector2(w - 68, h - 232)
-	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_art.stretch_mode = TextureRect.STRETCH_SCALE
-	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_art)
-
 	_foil = ColorRect.new()
 	_foil.size = Vector2(w, h)
 	_foil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_foil_mat = ShaderMaterial.new()
 	_foil_mat.shader = FoilShader
-	_foil_mat.set_shader_parameter("card_size", Vector2(w, h))
-	_foil_mat.set_shader_parameter("time_scale",1.0 if motion_enabled else 0.0)
+	_foil_mat.set_shader_parameter("time_scale", 1.0 if motion_enabled else 0.0)
 	_foil.material = _foil_mat
 	_front.add_child(_foil)
 
-	_frame = Panel.new()
-	_frame.size = Vector2(w, h)
-	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_front.add_child(_frame)
+	_medallion = Crest.new()
+	_medallion.size = Vector2(438, 438)
+	_medallion.position = ART_AREA.get_center() * SUPERSAMPLE - _medallion.size * 0.5
+	_front.add_child(_medallion)
+	_art_shadow = TextureRect.new()
+	_art_shadow.modulate = Color(0.16, 0.10, 0.055, 0.17)
+	_art = TextureRect.new()
+	for layer: TextureRect in [_art_shadow, _art]:
+		layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		layer.stretch_mode = TextureRect.STRETCH_SCALE
+		layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_front.add_child(layer)
 
-	# 镀金内线：只在出金时显示，和加粗外框一起做出"双金框"
-	_gold_inner = Panel.new()
-	_gold_inner.position = Vector2(26, 26)
-	_gold_inner.size = Vector2(w, h) - Vector2(52, 52)
-	_gold_inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var gold_inner_style := StyleBoxFlat.new()
-	gold_inner_style.bg_color = Color(0, 0, 0, 0)
-	gold_inner_style.set_corner_radius_all(16)
-	gold_inner_style.set_border_width_all(3)
-	gold_inner_style.border_color = Color("ffeeae")
-	_gold_inner.add_theme_stylebox_override("panel", gold_inner_style)
-	_gold_inner.visible = false
-	_front.add_child(_gold_inner)
+	_front.add_child(_hline(Vector2(43, 103), Vector2(w - 43, 103), Color("4d352c33")))
+	_front.add_child(_hline(Vector2(43, 570), Vector2(w - 43, 570), Color("4d352c44")))
 
-	_kind = _make_label("", int(25), Color("241c12"), 7)
-	_kind.position = Vector2(38, 36)
-	_kind.size = Vector2(w - 76, 36)
+	_kind = _make_label("", 26, Color("624f43"))
+	_kind.position = Vector2(42, 35)
+	_kind.size = Vector2(140, 54)
 	_kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_front.add_child(_kind)
 
-	_title = _make_label("", int(43), Color("1c1206"), 7)
-	_title.position = Vector2(20, h - 192)
-	_title.size = Vector2(w - 40, 58)
+	_rarity = _make_label("", 26, Color("624f43"))
+	_rarity.position = Vector2(w - 182, 35)
+	_rarity.size = Vector2(140, 54)
+	_rarity.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_front.add_child(_rarity)
+
+	_title = _make_label("", 44, Color("34251d"))
+	_title.position = Vector2(37, 579)
+	_title.size = Vector2(w - 74, 65)
 	_front.add_child(_title)
 
-	_stars = _make_label("", int(40), Color("a8791a"), 7)
-	_stars.position = Vector2(20, h - 132)
-	_stars.size = Vector2(w - 40, 44)
+	_stars = _make_label("", 50, STAR_INKS[0])
+	_stars.position = Vector2(37, 640)
+	_stars.size = Vector2(w - 74, 58)
 	_front.add_child(_stars)
 
-	_role = _make_label("", int(27), Color("372716"), 6)
-	_role.position = Vector2(20, h - 84)
-	_role.size = Vector2(w - 40, 34)
+	_role = _make_label("", 29, Color("514034"))
+	_role.position = Vector2(37, 702)
+	_role.size = Vector2(w - 74, 49)
+	_role.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_front.add_child(_role)
-
-	# 镭射层要压在金边框上（边框彩虹是最好认的"全息"信号），但文字仍然在它之上
-	_front.move_child(_foil, _frame.get_index() + 1)
 
 	# 品质光雾：三层大尺寸柔光，翻牌时从卡四周渗出来
 	for i in 3:
@@ -484,8 +431,9 @@ func _build_front(w: float, h: float) -> void:
 	# 价格挂在卡下方（卡外），跟着卡的 scale 一起放大。
 	# 金额后面跟一枚金币徽标，读起来才是"这张卡值多少钱"。
 	_price_row = HBoxContainer.new()
-	_price_row.position = Vector2(-50, CARD_SIZE.y + 2)
-	_price_row.size = Vector2(CARD_SIZE.x + 100, 36)
+	_price_row.name = "CardCoinValue"
+	_price_row.size = Vector2(CARD_SIZE.x, 58)
+	_price_row.pivot_offset = _price_row.size * 0.5
 	_price_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_price_row.add_theme_constant_override("separation", 6)
 	_price_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -496,35 +444,25 @@ func _build_front(w: float, h: float) -> void:
 	_price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_price.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_price.add_theme_font_size_override("font_size", 26)
+	_price.add_theme_font_size_override("font_size", 40)
 	_price.add_theme_color_override("font_color", Color("ffd35f"))
-	_price.add_theme_constant_override("outline_size", 8)
+	_price.add_theme_constant_override("outline_size", 6)
 	_price.add_theme_color_override("font_outline_color", Color(0.22, 0.12, 0.03, 0.95))
+	_price.add_theme_color_override("font_shadow_color", Color("1c130ab3"))
+	_price.add_theme_constant_override("shadow_offset_y", 2)
 	if _ui_font != null:
-		_price.add_theme_font_override("font", _ui_font)
+		var bold := FontVariation.new()
+		bold.base_font = _ui_font
+		bold.variation_embolden = 0.65
+		_price.add_theme_font_override("font", bold)
 	_price_row.add_child(_price)
 
-	_price_coin = CoinIcon.make(26)
-	_price_coin.custom_minimum_size = Vector2(26, 26)
+	_price_coin = CoinIcon.make(29)
 	_price_coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_price_row.add_child(_price_coin)
+	_place_price()
 
-## 细纸纹，铺在底色上让卡面有纤维感
-static func _grain_texture() -> Texture2D:
-	if _grain_tex != null:
-		return _grain_tex
-	var size := 48
-	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 20261123
-	for y in size:
-		for x in size:
-			var v := rng.randf_range(0.0, 1.0)
-			img.set_pixel(x, y, Color(v, v, v, 1.0))
-	_grain_tex = ImageTexture.create_from_image(img)
-	return _grain_tex
-
-func _make_label(text: String, font_size: int, color: Color, outline: int = 0) -> Label:
+func _make_label(text: String, font_size: int, color: Color) -> Label:
 	var node := Label.new()
 	node.text = text
 	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -532,40 +470,18 @@ func _make_label(text: String, font_size: int, color: Color, outline: int = 0) -
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	node.add_theme_font_size_override("font_size", font_size)
 	node.add_theme_color_override("font_color", color)
-	if outline > 0:
-		node.add_theme_constant_override("outline_size", outline)
-		node.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.95))
-		# 白色描边 + 深色投影，字才有浮在卡面上的厚度
-		node.add_theme_color_override("font_shadow_color", Color(0.12, 0.09, 0.05, 0.45))
-		node.add_theme_constant_override("shadow_offset_x", 0)
-		node.add_theme_constant_override("shadow_offset_y", 3)
 	if _ui_font != null:
 		node.add_theme_font_override("font", _ui_font)
 	return node
 
-## 传说卡的"镀金"：边框换成亮金、加粗、外发光拉到最大。
-## 出金瞬间整张卡从白框变金框，才叫"出金"。
+## 保留揭晓状态，五星卡在静止和翻开时共用金属浮雕卡框。
 var _gold_frame := false
 
 func set_gold_frame(enabled: bool) -> void:
 	_gold_frame = enabled
-	if _frame == null:
-		return
-	var style: StyleBoxFlat = _frame.get_theme_stylebox("panel")
-	if style == null:
-		return
-	if enabled:
-		style.border_color = Color("f3b32c")
-		style.set_border_width_all(12)
-		style.shadow_color = Color(1.0, 0.70, 0.16, 0.5)
-		style.shadow_size = 16
-	else:
-		style.border_color = data.star_color().darkened(0.12) if data != null else Color.WHITE
-		style.set_border_width_all(8)
-		style.shadow_color = Color(0, 0, 0, 0)
-		style.shadow_size = 0
-	if _gold_inner != null:
-		_gold_inner.visible = enabled
+	if _foil_mat != null:
+		_foil_mat.set_shader_parameter("gold_revealed", enabled)
+		_refresh_render_mode()
 
 func is_gold_frame() -> bool:
 	return _gold_frame
@@ -578,108 +494,49 @@ func configure(card: Resource) -> void:
 func _apply_data() -> void:
 	if data == null:
 		return
-	var tint: Color = data.star_color()
-	var tier: int = data.tier()
-	var base_style := StyleBoxFlat.new()
-	# 高星的金色只留在边框和星级上，卡底再淡一档，否则立绘会被染成土黄
-	var bg_tint: Color = tint if data.tier() < 3 else tint.lerp(Color.WHITE, 0.5)
-	base_style.bg_color = Color("ffffff").lerp(bg_tint, data.bg_mix())
-	base_style.set_corner_radius_all(24)
-	base_style.set_border_width_all(4)
-	base_style.border_color = tint.darkened(0.12)
-	_base.add_theme_stylebox_override("panel", base_style)
-
-	var frame_style := StyleBoxFlat.new()
-	frame_style.bg_color = Color(0, 0, 0, 0)
-	frame_style.set_corner_radius_all(24)
-	frame_style.set_border_width_all(8)
-	frame_style.border_color = tint
-	_frame.add_theme_stylebox_override("panel", frame_style)
+	var index: int = data.star_index()
+	_foil_mat.set_shader_parameter("star", index + 1)
+	_foil_mat.set_shader_parameter("paper", PAPERS[index])
+	var rim: Color = RIMS[index]
+	if data.accent_color != Color.WHITE and data.accent_color != data.star_color():
+		rim = rim.lerp(data.accent_color, 0.15)
+	_foil_mat.set_shader_parameter("rim", rim)
+	_foil_mat.set_shader_parameter("foil_mask", data.foil_mask)
+	_medallion.front_star = index + 1
+	_medallion.ink = STAR_INKS[index]
+	_medallion.queue_redraw()
 
 	_art.texture = data.front_texture
-	_fit_art()
-	if _rays != null:
-		# 纹理本身是白芒，用品质色染一下：紫卡出紫芒、金卡出金芒
-		_rays.modulate = Color(tint.r, tint.g, tint.b, 1.0)
+	_art_shadow.texture = data.front_texture
+	CardArt.place(_art, Rect2(ART_AREA.position * SUPERSAMPLE, ART_AREA.size * SUPERSAMPLE),
+		index + 1, data.card_art_scale, data.card_art_offset * SUPERSAMPLE, deg_to_rad(data.card_art_rotation))
+	_art_home = _art.position
+	_art_shadow.size = _art.size
+	_art_shadow.pivot_offset = _art.pivot_offset
+	_art_shadow.rotation = _art.rotation
+	_pose_art(Vector2.ZERO)
+
 	_title.text = data.display_name
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_title.add_theme_font_size_override("font_size",30 if data.display_name.length()>10 else 38)
-	_title.add_theme_color_override("font_color", Color("3d2b1d"))
-	_stars.text = data.star_marks()
-	_stars.add_theme_color_override("font_color", tint.darkened(0.52))
+	_title.add_theme_font_size_override("font_size", 36 if data.display_name.length() > 9 else 44)
+	_stars.text = " ".join(data.star_marks().split("", false))
+	_stars.add_theme_color_override("font_color", STAR_INKS[index])
 	_role.text = data.role_text
-	_kind.text = "%s   /   %s" % ["守卫" if data.kind=="guard" else "来客",data.star_title()]
+	_kind.text = "守卫" if data.kind == "guard" else "来客"
+	_rarity.text = data.star_title()
+	_rarity.add_theme_color_override("font_color", STAR_INKS[index])
 
-	var preset: Dictionary = FOIL_PRESETS[clampi(tier, 0, 3)]
-	_foil_mat.set_shader_parameter("foil_strength", preset.foil)
-	_foil_mat.set_shader_parameter("glitter", preset.glitter)
-	_foil_mat.set_shader_parameter("use_mask", data.foil_mask != null)
-	if data.foil_mask != null:
-		_foil_mat.set_shader_parameter("foil_mask", data.foil_mask)
-	_foil_mat.set_shader_parameter("highlight_color", data.accent_color if data.accent_color != Color.WHITE else tint)
-	_foil_mat.set_shader_parameter("glow_color", Color(tint.r, tint.g, tint.b, 0.4 if tier >= 3 else 0.0))
-	_foil.visible = tier > 0
-	if _price != null:
-		_price.text = "+%d" % data.coin_value if data.coin_value > 0 else ""
-	if _price_row != null:
-		_price_row.visible = false
-	if _gold_frame:
-		set_gold_frame(true)
-
-## KEEP_ASPECT_CENTERED 不会放大小图，角色 idle 帧只有 128 像素，会缩成一小块，
-## 所以按原始比例手工撑满插画区（用 SCALE 拉伸，比例不变）。
-static var _trim_cache := {}
-
-## 精灵帧常带大片透明边，按实际内容裁一刀，插画才会落在正中间
-func _trimmed(tex: Texture2D) -> Texture2D:
-	if tex == null or tex is AtlasTexture:
-		return tex
-	var key := tex.get_instance_id()
-	if _trim_cache.has(key):
-		return _trim_cache[key]
-	var result := tex
-	var img := tex.get_image()
-	if img != null:
-		var used := img.get_used_rect()
-		if used.size.x > 4 and used.size.y > 4 and used.size != img.get_size():
-			var atlas := AtlasTexture.new()
-			atlas.atlas = tex
-			atlas.region = Rect2(used)
-			result = atlas
-	_trim_cache[key] = result
-	return result
-
-func _fit_art() -> void:
-	if _art == null or _art.texture == null:
-		return
-	_art.texture = _trimmed(_art.texture)
-	var w := CARD_SIZE.x * SUPERSAMPLE
-	var h := CARD_SIZE.y * SUPERSAMPLE
-	var area := Vector2(w - 68.0, h - 232.0)
-	var tex := _art.texture.get_size()
-	if tex.x <= 0.0 or tex.y <= 0.0:
-		return
-	var fit := minf(area.x / tex.x, area.y / tex.y)
-	var draw := tex * fit
-	_art.size = draw
-	_art.position = Vector2(34.0 + (area.x - draw.x) * 0.5, 66.0 + (area.y - draw.y) * 0.5)
-	if _art_shadow != null:
-		_art_shadow.texture = _art.texture
-		_art_shadow.size = draw * 1.02
-		_art_shadow.position = _art.position + Vector2(0.0, 7.0)
+	set_price_amount(data.coin_value)
+	set_price_visible(is_revealed)
+	_update_card_shadow()
+	_refresh_render_mode()
 
 func show_back_immediately() -> void:
 	_kill_flip()
 	is_flipping = false
 	is_revealed = false
-	_flip_deg = 180.0
-	if _persp_mat != null:
-		_persp_mat.set_shader_parameter("flip_deg", 180.0)
-	if _back != null:
-		_back.visible = true
-		_front.visible = false
-	if _price_row != null:
-		_price_row.visible = false
+	_set_flip(180.0)
+	set_price_visible(false)
 
 func reveal(animated: bool = true, speed: float = 1.0) -> void:
 	if is_revealed or is_flipping:
@@ -687,24 +544,13 @@ func reveal(animated: bool = true, speed: float = 1.0) -> void:
 	if not animated:
 		_kill_flip()
 		_set_flip(0.0)
-		# 一次性翻开时再显式切一次：只靠 _set_flip 的 visible 判断在批量切换里偶发不生效
-		_flip_deg = 0.0
-		if _persp_mat != null:
-			_persp_mat.set_shader_parameter("flip_deg", 0.0)
-		if _back != null:
-			_back.visible = false
-		if _front != null:
-			_front.visible = true
-		is_flipping = false
-		is_revealed = true
-		if _price_row != null and not _price.text.is_empty():
-			_price_row.visible = true
-		flip_completed.emit(data)
+		_on_flip_done()
 		return
 	is_flipping = true
 	_kill_flip()
 	var tier: int = data.tier() if data != null else 0
 	var tw := create_tween()
+	tw.set_speed_scale(speed)
 	if tier >= 3:
 		tw.tween_method(_set_flip, 180.0, 92.0, 0.19).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		tw.tween_callback(func() -> void: charge_started.emit(data))
@@ -716,6 +562,7 @@ func reveal(animated: bool = true, speed: float = 1.0) -> void:
 	_flip_tween = tw
 
 func _set_flip(deg: float) -> void:
+	var was_rear := _flip_deg > 90.0
 	_flip_deg = deg
 	if _persp_mat != null:
 		_persp_mat.set_shader_parameter("flip_deg", deg)
@@ -725,63 +572,72 @@ func _set_flip(deg: float) -> void:
 		_front.visible = not rear
 	# 翻到侧边时卡面宽度归零，外发光仍是整块矩形，会变成一块金色方块，所以只在正对时显示
 	if _glow != null:
-		_glow.visible = deg < 8.0
+		_glow.visible = deg < 8.0 or deg > 172.0
+	if was_rear != rear or not is_flipping:
+		_update_card_shadow()
+		_refresh_render_mode()
 
 func _on_flip_done() -> void:
 	is_flipping = false
 	is_revealed = true
-	if _price_row != null and not _price.text.is_empty():
-		_price_row.visible = true
+	set_price_visible(not defer_price_reveal)
+	_refresh_render_mode()
 	flip_completed.emit(data)
 
 func begin_inspection() -> void:
 	is_inspecting = true
+	_refresh_processing()
+
+func animate_inspection(animation: Tween, target: Vector2, zoom: float, reduced_motion: bool) -> void:
+	begin_inspection()
+	var duration := 0.08 if reduced_motion else 0.19
+	animation.tween_property(self, "position", target, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	animation.parallel().tween_property(self, "scale", Vector2.ONE * zoom, duration)
+	animation.parallel().tween_property(self, "rotation", 0.0, duration)
 
 func end_inspection() -> void:
 	is_inspecting = false
 	_tilt_target = Vector2.ZERO
+	_refresh_processing()
 
 func set_tilt_normalized(input_xy: Vector2) -> void:
-	_tilt_target = Vector2(clampf(input_xy.x, -1.0, 1.0), clampf(input_xy.y, -1.0, 1.0))
+	_tilt_target = input_xy.clamp(-Vector2.ONE, Vector2.ONE)
+	_refresh_processing()
 
 func reset_view() -> void:
 	_tilt = Vector2.ZERO
 	_tilt_target = Vector2.ZERO
 	_last_tilt = Vector2(99, 99)
-	if _persp_mat != null:
-		_persp_mat.set_shader_parameter("tilt_deg", Vector2.ZERO)
-	if _foil_mat != null:
-		_foil_mat.set_shader_parameter("tilt_xy", Vector2.ZERO)
+	_update_tilt(0.0)
+	_refresh_processing()
 
-## 价格：数字从 0 滚到目标值，同时从下方淡入升起
-func _show_price(instant: bool) -> void:
-	if _price == null or _price_target <= 0:
-		return
-	if _price_tween != null and _price_tween.is_valid():
-		_price_tween.kill()
-	_price.visible = true
-	_price.modulate = Color.WHITE
-	var base_y: float = CARD_SIZE.y + 4.0
-	_price.position.y = base_y
-	if instant:
-		_price.text = "+%d" % _price_target
-		return
-	_price.text = "+0"
-	_price.modulate = Color(1, 1, 1, 0)
-	_price.position.y = base_y + 20.0
-	_price_tween = create_tween()
-	_price_tween.tween_property(_price, "modulate", Color.WHITE, 0.2)
-	_price_tween.parallel().tween_property(_price, "position:y", base_y, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_price_tween.parallel().tween_method(_set_price_text, 0.0, float(_price_target), 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
-func _set_price_text(value: float) -> void:
-	if _price != null:
-		_price.text = "+%d" % int(round(value))
-
-## 空间不够时收起价格（放大后卡底可能贴到屏幕边）
 func set_price_visible(shown: bool) -> void:
 	if _price_row != null:
 		_price_row.visible = shown and not _price.text.is_empty()
+
+func set_price_amount(amount: int) -> void:
+	_price.text = str(amount) if data.coin_value > 0 or defer_price_reveal else ""
+
+func style_price(font_size: int, highlighted: bool = false) -> void:
+	_price.add_theme_font_size_override("font_size", font_size)
+	_price.add_theme_color_override("font_color", Color("fff1bb") if highlighted else Color("ffd35f"))
+
+func set_price_emphasis(value: float) -> void:
+	_price_row.scale = Vector2.ONE * value
+
+func price_center() -> Vector2:
+	return _price_row.get_global_transform() * (_price_row.size * 0.5)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and is_instance_valid(_price_row):
+		_place_price()
+
+func _place_price() -> void:
+	var angle := get_global_transform().get_rotation()
+	var half_height := (absf(sin(angle)) * CARD_SIZE.x + absf(cos(angle)) * CARD_SIZE.y) * 0.5
+	var center := CARD_SIZE * 0.5 + Vector2(0, half_height + 27.0).rotated(-angle)
+	_price_row.rotation = -angle
+	_price_row.position = center - _price_row.pivot_offset
 
 ## 卡周光雾。翻牌时拉满，翻开后只留一点点，让焦点回到卡面。
 func set_aura(color: Color, amount: float) -> void:
@@ -801,23 +657,98 @@ func aura_tween(color: Color, peak: float, hold: float) -> void:
 func set_dimmed(dimmed: bool) -> void:
 	is_dimmed = dimmed
 	modulate = Color(1, 1, 1, 0.55) if dimmed else Color.WHITE
+	_refresh_render_mode()
 
 func set_glow(color: Color, strength: float) -> void:
+	_glow_override = clampf(strength, 0.0, 1.0)
+	_glow_color = color
+	_update_card_shadow()
+
+func _update_card_shadow() -> void:
 	if _glow == null:
 		return
-	var style: StyleBoxFlat = _glow.get_theme_stylebox("panel")
-	if style == null:
-		return
-	style.shadow_color = Color(color.r, color.g, color.b, clampf(strength, 0.0, 1.0))
-	style.shadow_size = int(20.0 + 48.0 * clampf(strength, 0.0, 1.0))
-	style.set_corner_radius_all(26)
+	var index: int = data.star_index() if data != null and _flip_deg <= 90.0 else 0
+	var strength: float = HALO_STRENGTHS[index]
+	if index == 1 and motion_enabled and live and not is_dimmed:
+		strength += sin(_light_time * 1.9) * 0.03
+	var tint: Color = data.star_color() if index > 0 else Color.BLACK
+	if _glow_override >= 0.0 and index > 0:
+		strength = _glow_override
+		tint = _glow_color
+	var style := _glow.get_theme_stylebox("panel") as StyleBoxFlat
+	style.shadow_color = Color(tint, strength) if strength > 0.0 else Color(0.04, 0.025, 0.02, 0.46)
+	style.shadow_size = 8 + index * 3
+	style.shadow_offset = Vector2(0, 5 if strength == 0.0 else 1)
 
 func set_live(enabled: bool) -> void:
-	if live == enabled:
-		return
 	live = enabled
-	if _sv != null:
-		_sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_ONCE
+	_refresh_render_mode()
+
+func _refresh_render_mode() -> void:
+	if _sv == null:
+		return
+	if not is_visible_in_tree():
+		_sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	elif live and motion_enabled and not is_dimmed and _front.visible and data != null and data.star > 1:
+		_sv.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	else:
+		_sv.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_refresh_processing()
+
+func set_fan_hover_enabled(enabled: bool) -> void:
+	if enabled == _fan_hover_enabled:
+		return
+	_fan_hover_enabled = enabled
+	if enabled:
+		_fan_z = z_index
+		if get_viewport().gui_get_hovered_control() == self:
+			_start_hover()
+	else:
+		_end_hover(true)
+
+func _start_hover() -> void:
+	if _fan_hover_enabled and is_revealed and is_visible_in_tree():
+		_hovered = true
+		_hover_pointer = get_local_mouse_position()
+		z_index = 35
+		_animate_hover(1.0, 0.19)
+
+func _end_hover(immediate := false) -> void:
+	if not _hovered and (_hover_progress == 0.0 or not immediate):
+		return
+	_hovered = false
+	_animate_hover(0.0, 0.0 if immediate else 0.24)
+
+func _animate_hover(goal: float, duration: float) -> void:
+	if _hover_tween != null and _hover_tween.is_valid():
+		_hover_tween.kill()
+	if duration == 0.0 or not motion_enabled:
+		_set_hover_progress(goal if motion_enabled else 0.0)
+		if goal == 0.0:
+			z_index = _fan_z
+	else:
+		_hover_tween = create_tween()
+		_hover_tween.tween_method(_set_hover_progress, _hover_progress, goal, duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		if goal == 0.0:
+			_hover_tween.tween_callback(func() -> void: z_index = _fan_z)
+	_refresh_processing()
+
+func _set_hover_progress(value: float) -> void:
+	_hover_progress = value
+	# Hit testing and the coin award stay at the original fan position.
+	_surface.position.y = -CARD_SIZE.y * 0.065 * value
+	_surface.scale = Vector2.ONE * (1.0 + 0.065 * value)
+	_surface.rotation = -rotation * value * 0.76
+
+func _pose_art(tilt: Vector2) -> void:
+	var index: int = data.star_index()
+	_art.position = _art_home + tilt * (2.5 + index * 2.1)
+	_art_shadow.position = _art.position + Vector2(2.0, 5.0 + index * 0.6)
+
+func _refresh_processing() -> void:
+	var green_halo: bool = is_revealed and live and not is_dimmed and data != null and data.star == 2
+	set_process(is_visible_in_tree() and motion_enabled and
+		(green_halo or _hovered or is_inspecting or _tilt != Vector2.ZERO or _tilt_target != Vector2.ZERO))
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -841,31 +772,41 @@ func _gui_input(event: InputEvent) -> void:
 			var moved := (mb.position - _press_pos).length()
 			if not _drag_hold and held <= CLICK_MAX_MS and moved <= CLICK_MAX_MOVE:
 				clicked.emit(self)
-	elif event is InputEventMouseMotion and _pressing:
-		if (event.position - _press_pos).length() > CLICK_MAX_MOVE:
+	elif event is InputEventMouseMotion:
+		_hover_pointer = event.position
+		if _pressing and (event.position - _press_pos).length() > CLICK_MAX_MOVE:
 			_drag_hold = true
 
 func _process(delta: float) -> void:
-	if not _built:
-		return
-	if is_inspecting and motion_enabled and not is_dimmed:
-		var local := get_local_mouse_position()
-		if Rect2(Vector2.ZERO, size).has_point(local):
-			var n := (local / size - Vector2(0.5, 0.5)) * 2.0
-			_tilt_target = Vector2(clampf(n.x, -1.0, 1.0), clampf(n.y, -1.0, 1.0))
-		else:
-			_tilt_target = Vector2.ZERO
-	else:
-		_tilt_target = Vector2.ZERO
-	var k := 1.0 - exp(-14.0 * delta)
-	_tilt = _tilt.lerp(_tilt_target, k)
-	if _tilt.distance_squared_to(_last_tilt) < 0.000002:
+	var following := (_hovered or is_inspecting) and not is_dimmed
+	var local := get_local_mouse_position() if is_inspecting else _hover_pointer
+	var pointer_inside := following and Rect2(Vector2.ZERO, size).has_point(local)
+	var target := _tilt_target
+	if pointer_inside:
+		target = ((local / size - Vector2(0.5, 0.5)) * 2.0).clamp(-Vector2.ONE, Vector2.ONE)
+	_tilt = _tilt.lerp(target, 1.0 - exp(-14.0 * delta))
+	if _tilt.length_squared() < 0.00001 and target == Vector2.ZERO:
+		_tilt = Vector2.ZERO
+	_update_tilt(1.0 if pointer_inside else 0.0)
+	if is_revealed and live and not is_dimmed and data != null and data.star == 2:
+		_light_time += delta
+		_update_card_shadow()
+	_refresh_processing()
+
+func _update_tilt(attention: float) -> void:
+	if _persp_mat == null or (_tilt.distance_squared_to(_last_tilt) < 0.000002
+			and attention == _last_attention):
 		return
 	_last_tilt = _tilt
-	if _persp_mat != null:
-		_persp_mat.set_shader_parameter("tilt_deg", Vector2(-_tilt.y * MAX_TILT_DEG, _tilt.x * MAX_TILT_DEG))
-	if _foil_mat != null:
-		_foil_mat.set_shader_parameter("tilt_xy", _tilt)
+	_last_attention = attention
+	_persp_mat.set_shader_parameter("tilt_deg", Vector2(-_tilt.y * MAX_TILT_DEG, _tilt.x * MAX_TILT_DEG))
+	_foil_mat.set_shader_parameter("tilt_xy", _tilt)
+	_foil_mat.set_shader_parameter("attention", maxf(attention, minf(_tilt.length(), 1.0)))
+	if data != null and data.star >= 3:
+		_pose_art(_tilt)
+		_medallion.position = ART_AREA.get_center() * SUPERSAMPLE - _medallion.size * 0.5 - _tilt * (3.0 + data.star)
+	if is_visible_in_tree() and _sv.render_target_update_mode == SubViewport.UPDATE_DISABLED:
+		_sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _kill_flip() -> void:
 	if _flip_tween != null and _flip_tween.is_valid():

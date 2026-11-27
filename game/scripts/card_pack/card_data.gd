@@ -7,8 +7,8 @@ const STAR_TITLES := ["普通", "精良", "稀有", "史诗", "传说"]
 const STAR_COLORS := [
 	Color("f2f4f6"), Color("74cf94"), Color("6fb2ec"), Color("b184f0"), Color("f5c542"),
 ]
-## 卡面底色 = 白 混 品质色，比例随星级升高，低星保持干净的白
-const STAR_BG_MIX := [0.03, 0.1, 0.14, 0.17, 0.16]
+## 可为角色配置 scale、offset（卡面像素）和 rotation（角度）。
+const ART_ADJUSTMENTS := {"longneck": {"scale": 0.92}, "bigmouth": {"scale": 1.05}}
 ## 下标 = 星级-1；值 = 演出档（0 普通 / 1 稀有 / 2 SR / 3 SSR）
 const REVEAL_TIERS := [0, 0, 1, 2, 3]
 
@@ -18,6 +18,9 @@ const REVEAL_TIERS := [0, 0, 1, 2, 3]
 @export_enum("guard", "monster") var kind := "guard"
 @export var role_text := ""
 @export var front_texture: Texture2D
+@export_range(0.5, 1.5, 0.01) var card_art_scale := 1.0
+@export var card_art_offset := Vector2.ZERO
+@export var card_art_rotation := 0.0
 @export var back_texture: Texture2D
 @export var foil_mask: Texture2D
 @export var accent_color := Color.WHITE
@@ -32,9 +35,6 @@ func tier() -> int:
 
 func star_color() -> Color:
 	return STAR_COLORS[star_index()]
-
-func bg_mix() -> float:
-	return STAR_BG_MIX[star_index()]
 
 func star_title() -> String:
 	return STAR_TITLES[star_index()]

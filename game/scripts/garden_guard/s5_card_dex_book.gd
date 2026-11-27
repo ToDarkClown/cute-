@@ -5,6 +5,8 @@ signal completed_pages_viewed(indices: Array[int])
 
 const Collection = preload("res://scripts/garden_guard/s5_card_collection.gd")
 const CardData = preload("res://scripts/card_pack/card_data.gd")
+const CardView = preload("res://scripts/card_pack/card_view.gd")
+const CardArt = preload("res://scripts/card_pack/card_art.gd")
 const RarityReveal = preload("res://scripts/card_pack/rarity_reveal.gd")
 const FontUI = preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
 const PALETTES := {
@@ -38,6 +40,7 @@ const TURN_HALF_TIME := 0.19
 
 var spread := 0
 var reduced_motion := false
+var inspection_enabled := false
 var large_text := false
 var skin := "main"
 var profile: Dictionary = {}
@@ -53,6 +56,7 @@ var _previous: Button
 var _next: Button
 var _summary: Label
 var _turn: Tween
+var _inspection: CanvasLayer
 var _celebrated_here: Array[int] = []
 
 func _ready() -> void:
@@ -292,19 +296,39 @@ func _tile(cell: Dictionary, dex: Dictionary) -> Control:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 1)
 	tile.add_child(content)
+	content.mouse_filter = MOUSE_FILTER_IGNORE
 	_fill(content, 3.0)
-	var image := TextureRect.new()
-	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	image.size_flags_vertical = SIZE_EXPAND_FILL
-	image.mouse_filter = MOUSE_FILTER_IGNORE
+	var artwork := Control.new()
+	artwork.clip_contents = true
+	artwork.size_flags_vertical = SIZE_EXPAND_FILL
+	artwork.mouse_filter = MOUSE_FILTER_IGNORE
+	content.add_child(artwork)
 	if owned and portrait.is_valid():
+		var image := TextureRect.new()
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_SCALE
+		image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		image.mouse_filter = MOUSE_FILTER_IGNORE
 		image.texture = portrait.call(str(cell.entry.actor))
-	content.add_child(image)
+		artwork.add_child(image)
+		if inspection_enabled:
+			tile.mouse_filter = MOUSE_FILTER_STOP
+			tile.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+			tile.gui_input.connect(func(event: InputEvent) -> void:
+				if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+					tile.accept_event()
+					_inspect_card(cell, tile, image.texture))
+		var adjustment: Dictionary = CardData.ART_ADJUSTMENTS.get(str(cell.id), {})
+		artwork.resized.connect(func() -> void:
+			var area := Rect2(Vector2.ZERO, artwork.size).grow(-2.0)
+			var scale_to_tile := minf(area.size.x / CardArt.FACE_AREA.size.x, area.size.y / CardArt.FACE_AREA.size.y)
+			var offset: Vector2 = adjustment.get("offset", Vector2.ZERO)
+			CardArt.place(image, area, int(cell.star), adjustment.get("scale", 1.0),
+				offset * scale_to_tile, deg_to_rad(adjustment.get("rotation", 0.0))))
 	if not owned:
 		var mark := _label("?", 24, _colors.muted)
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		image.add_child(mark)
+		artwork.add_child(mark)
 		mark.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var compact := skin == "companion"
 	var title := _label(str(cell.entry.name) if owned else "未收集", 12 if compact else 14, _colors.ink if owned else _colors.muted)
@@ -314,6 +338,44 @@ func _tile(cell: Dictionary, dex: Dictionary) -> Control:
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	content.add_child(title)
 	return tile
+
+func _inspect_card(cell: Dictionary, tile: Control, texture: Texture2D) -> void:
+	if is_instance_valid(_inspection) or (_turn != null and _turn.is_running()):
+		return
+	_inspection = CanvasLayer.new()
+	_inspection.name = "DexInspection"
+	_inspection.layer = 20
+	add_child(_inspection)
+	var overlay := ColorRect.new()
+	overlay.color = Color(0.04, 0.055, 0.045, 0.78)
+	_inspection.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	overlay.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+			overlay.accept_event()
+			dismiss_inspection())
+	var card := CardView.new()
+	card.motion_enabled = not reduced_motion
+	card.configure(Collection.make_card_with_portrait(cell.entry, int(cell.star), texture))
+	overlay.add_child(card)
+	card.reveal(false)
+	card.set_live(not reduced_motion)
+	card.mouse_filter = MOUSE_FILTER_IGNORE
+	var tile_bounds := tile.get_global_rect()
+	card.position = tile_bounds.get_center() - CardView.CARD_SIZE * .5
+	card.scale = Vector2.ONE * minf(tile_bounds.size.x / CardView.CARD_SIZE.x, tile_bounds.size.y / CardView.CARD_SIZE.y)
+	var available := get_viewport_rect().size - Vector2(40, 40)
+	var zoom := minf(CardView.FOCUS_SCALE, minf(available.x / CardView.CARD_SIZE.x, available.y / CardView.CARD_SIZE.y))
+	var target := (get_viewport_rect().size - CardView.CARD_SIZE) * .5 - Vector2(0, 5)
+	card.animate_inspection(card.create_tween(), target, zoom, reduced_motion)
+
+func dismiss_inspection() -> bool:
+	if not is_instance_valid(_inspection):
+		return false
+	remove_child(_inspection)
+	_inspection.queue_free()
+	_inspection = null
+	return true
 
 func _owned_on_page(page: Array, dex: Dictionary) -> int:
 	var count := 0

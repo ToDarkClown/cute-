@@ -20,9 +20,10 @@ const CardData = preload("res://scripts/card_pack/card_data.gd")
 const CoinIcon = preload("res://scripts/card_pack/coin_icon.gd")
 const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
 const CabinetSounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
-const ResultLight = preload("res://scripts/garden_guard/s5_result_light.gd")
 const ResourceFloat = preload("res://scripts/garden_guard/s5_resource_float.gd")
 const NoticeStyle = preload("res://scripts/garden_guard/s5_notice_style.gd")
+const RewardStyle = preload("res://scripts/card_pack/reward_style.gd")
+const RewardParticles = preload("res://scripts/card_pack/reward_particles.gd")
 const FontUI = preload("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
 
 const CARD_SIZE := Vector2(280, 392)
@@ -31,12 +32,11 @@ const STAND_PACK_SCALE := 0.82
 const STAND_PACK_RISE := 22.0
 const STAND_TEXT_GAP := 14.0
 const FAN_SCALE := 0.72
-const FOCUS_SCALE := 1.15
 const FLY_STAGGER := 0.05
 const FLY_TIME := 0.39
 const TEAR_PROMPT := "按住鼠标左键，在任意位置向右拖动"
 const TEAR_ACTION := "撕开卡包"
-const RESULT_CUES := ["", "fruit_win", "fruit_jackpot_25", "fruit_jackpot"]
+const RESULT_CUES := ["", "", "win", "jackpot", "fruit_win"]
 static var _cabinet_sounds := CabinetSounds.new()
 
 var state := State.IDLE
@@ -71,7 +71,23 @@ var _name_label: Label
 var _balance_label: Label
 var _coin_balance := -1
 var _coins_left_to_show := 0
-var _last_coin_tick := -1.0
+var _pack_coins_left := 0
+var _reward_header: VBoxContainer
+var _reward_title: Label
+var _reward_number: Label
+var _reward_line: HBoxContainer
+var _reward_details: Label
+var _reward_fx: Control
+var _value_queue: Array = []
+var _price_tweens: Array[Tween] = []
+var _value_tween: Tween
+var _wallet_tween: Tween
+var _running_total := 0
+var _pending_wallet := -1
+var _best_value_index := -1
+var _instant_rewards := false
+var _last_value_sound_ms := -1000
+var _flip_queue: Array = []
 var _action: Button
 var _exit_button: Button
 ## 选包台：三档 tab + 卡包下方的价格行
@@ -122,7 +138,7 @@ func open_pack(payload: Resource, entry_from: Vector2 = Vector2.INF) -> bool:
 	return true
 
 ## 选包台：同一个界面里选档位、撕包、翻卡，不再有单独的货架页。
-## items 由购买方提供价格、概率、返币和保底展示数据。
+## items 由购买方提供价格、概率、卡片价值和保底展示数据。
 func open_stand(items: Array, entry_from: Vector2 = Vector2.INF) -> bool:
 	if state != State.IDLE or items.is_empty():
 		return false
@@ -142,14 +158,29 @@ func _reset_round() -> void:
 	_selected = -1
 	_reveal_card = null
 	_focused = false
+	_instant_rewards = false
+	_running_total = 0
+	_best_value_index = -1
+	_last_value_sound_ms = -1000
 
 func is_busy() -> bool:
 	return state != State.IDLE
 
 func skip_to_results() -> void:
-	if _payload == null or state == State.RESULTS:
+	if _payload == null:
 		return
+	if _revealed == _cards.size() and _finished_ids.has(_payload.pack_id):
+		_stop_reward_motion()
+		_cancel_reveal_effects()
+		_snap_prices()
+		_show_reward_summary(_pack_value() - _pack_cost(), true)
+		_action.hide()
+		return
+	if state == State.RESULTS:
+		return
+	_instant_rewards = true
 	_kill_tweens()
+	_stop_reward_motion()
 	_kill_float()
 	_cancel_reveal_effects()
 	_world.scale = Vector2.ONE
@@ -169,6 +200,7 @@ func _build_stage() -> void:
 	_world.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_world)
+	_build_reward_header()
 
 	if _stand:
 		_build_stand_packs()
@@ -178,7 +210,6 @@ func _build_stage() -> void:
 	_reveal = RarityRevealScript.new()
 	_reveal.z_index = 60
 	_world.add_child(_reveal)
-	_reveal.finished.connect(_on_reveal_finished)
 
 	if _stand:
 		_build_stand_bar()
@@ -269,7 +300,7 @@ func _pick_stand(index: int) -> void:
 	_pack = chosen
 	_pack.set_glow_color(_best_color())
 	_make_cards()
-	_show_coin_change(-int(_payload.meta.get("price", 0)), "CardPackCoinCost", Control.PRESET_TOP_LEFT)
+	_show_pack_cost()
 	for i in _stand_packs.size():
 		var other = _stand_packs[i]
 		if other == chosen:
@@ -322,8 +353,10 @@ func _make_cards() -> void:
 		view.visible = false
 		view.z_index = 10 + i
 		view.motion_enabled = not reduced_motion
+		view.defer_price_reveal = true
 		_world.add_child(view)
 		view.configure(_payload.cards[i])
+		view.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(view.data.coin_value, _pack_cost())])
 		view.clicked.connect(_on_card_clicked)
 		view.flip_completed.connect(_on_flip_completed)
 		view.charge_started.connect(_on_card_charge)
@@ -349,7 +382,7 @@ func set_coin_balance(coins: int) -> void:
 	_coin_balance = coins
 	if is_instance_valid(_balance_label):
 		_balance_label.visible = coins >= 0 and not is_instance_valid(_dex_layer)
-		var text := "金币 %d" % (coins - _coins_left_to_show)
+		var text := "金币 %d" % (coins - _coins_left_to_show - _pack_coins_left)
 		if _balance_label.text != text:
 			_balance_label.text = text
 
@@ -413,7 +446,7 @@ func _build_backdrop() -> void:
 	_exit_button.offset_bottom = 62.0
 	add_child(_exit_button)
 
-## 卡包下方的文字可点击查看概率与返币详情。
+## 卡包下方的文字可点击查看概率与卡片价值。
 func _build_stand_bar() -> void:
 	_stand_bar = Control.new()
 	_stand_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -430,7 +463,7 @@ func _build_stand_bar() -> void:
 		var cx: float = size.x * 0.5 + (float(i) - (float(n) - 1.0) * 0.5) * gap
 		var details_button := _button("", _show_pack_odds.bind(item))
 		details_button.name = "PackOdds_" + str(item.style)
-		details_button.tooltip_text = "查看%s的概率与返币" % item.name
+		details_button.tooltip_text = "查看%s的概率与卡片价值" % item.name
 		for mode in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 			details_button.add_theme_stylebox_override(mode, StyleBoxEmpty.new())
 		details_button.z_index = 0
@@ -517,7 +550,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 	grid.add_theme_constant_override("v_separation", 4)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(grid)
-	for heading in ["星级", "单张概率", "基础返币"]:
+	for heading in ["星级", "单张概率", "基础价值"]:
 		var label := _label(16, Color("ffe9ad"))
 		label.text = heading
 		grid.add_child(label)
@@ -530,10 +563,10 @@ func _show_pack_odds(item: Dictionary) -> void:
 	var notes := _label(16, Color("f0e2bb"))
 	notes.name = "PackOddsNotes"
 	notes.text = ("每组五张。自然出五星 %.1f%%，兑付保底后每包 %.1f%%。\n"
-		+ "五星返币 %d，是售价的 %.1f 倍。\n"
+		+ "五星卡基础价值 %d，是包价的 %.1f 倍。\n"
 		+ "同档已连续 %d 包无五星，最多再开 %d 包必出；各档独立，出五星清零。\n"
-		+ "五张全是一星时升一张为二星；首获该卡位返币 ×1.5 向上取整。\n"
-		+ "长期单包返还率 %.1f%%，含升星与保底，首获和图鉴奖励另计。") % [
+		+ "五张全是一星时升一张为二星；首获该卡位价值 ×1.5 向上取整。\n"
+		+ "长期卡片总价值约为包价的 %.1f%%，含升星与保底，首获和图鉴奖励另计。") % [
 			100.0 * item.pack_five, 100.0 * item.five_star, item.pay[4],
 			float(item.pay[4]) / float(item.price), item.missed, item.pity - item.missed, 100.0 * item.rtp]
 	box.add_child(notes)
@@ -651,12 +684,18 @@ func _advance() -> void:
 			_pack.auto_tear()
 		State.WAIT_SELECTION:
 			_reveal_all()
+		State.CARD_FLIPPING, State.RARITY_REVEAL:
+			if _action.visible:
+				skip_to_results()
 		State.CARD_INSPECTION:
 			if _focused and _revealed < _cards.size():
 				_return_to_fan(_cards[_selected], true)
 				_reveal_all()
 		State.RESULTS:
-			_finish_opening()
+			if _finished_ids.has(_payload.pack_id):
+				skip_to_results()
+			else:
+				_finish_opening()
 
 func _set_prompt(message: String, action := "", warning := false) -> void:
 	if _hint_timer != null:
@@ -676,95 +715,55 @@ func _set_prompt(message: String, action := "", warning := false) -> void:
 
 var _bulk := false
 var _bulk_queue: Array = []
-var _bulk_effects: Array[Control] = []
-
-## 一键翻开：同时翻面，最高星卡播放完整演出，其余播放局部特效
 func _reveal_all() -> void:
-	state = State.CARD_INSPECTION
-	_set_prompt("正在翻开全部卡牌", "")
 	_bulk = true
-	var pending: Array = []
-	for card in _cards:
-		if not is_instance_valid(card) or card.is_revealed:
-			continue
-		# 扇形里的卡背为了省性能是 UPDATE_ONCE，不打开实时刷新就永远停在背面那一帧
-		card.set_live(true)
-		card.show_back_immediately()
-		card.reveal(not reduced_motion)
-		pending.append(card)
-	pending.sort_custom(func(a, b) -> bool: return a.data.tier() > b.data.tier())
-	_bulk_queue = pending
-	if reduced_motion:
+	_bulk_queue = _cards.filter(func(card): return not card.is_revealed)
+	_bulk_step()
+
+func _bulk_step() -> void:
+	if _bulk_queue.is_empty():
 		_bulk = false
 		_show_results()
 		return
-	var tw := _tw()
-	tw.tween_interval(0.62)
-	tw.tween_callback(_bulk_step)
-
-func _bulk_step() -> void:
-	# 一次性给所有卡同时播特效：最高星那张用全屏版，其余只播局部，避免五层闪白叠在一起
-	var first := true
-	for card in _bulk_queue:
-		var center: Vector2 = card.position + CARD_SIZE * 0.5
-		if first:
-			match card.data.tier():
-				0: _sfx("reveal_normal")
-				1: _sfx("reveal_rare")
-				2: _sfx("reveal_sr")
-				_: _sfx("reveal_ssr")
-		if card.data.tier() >= 3:
-			card.set_gold_frame(true)
-		var rev = RarityRevealScript.new()
-		rev.z_index = 60
-		_world.add_child(rev)
-		_bulk_effects.append(rev)
-		rev.finished.connect(_on_bulk_effect_finished.bind(rev))
-		rev.play(center, card.data.tier(), card.data.star_color(), card, _world if first else null, not first)
-		first = false
-	_bulk_queue.clear()
-	if _bulk_effects.is_empty():
-		_bulk = false
-		_show_results()
-
-func _on_bulk_effect_finished(effect: Control) -> void:
-	_bulk_effects.erase(effect)
-	effect.queue_free()
-	if _bulk_effects.is_empty():
-		_bulk = false
-		_show_results()
+	_flip_in_place(_bulk_queue.pop_front())
 
 func _cancel_reveal_effects() -> void:
 	_bulk = false
 	_bulk_queue.clear()
 	if is_instance_valid(_reveal):
 		_reveal.cancel()
-	for effect in _bulk_effects:
-		effect.cancel()
-		effect.queue_free()
-	_bulk_effects.clear()
 
 func _on_reveal_finished() -> void:
 	var view = _reveal_card
 	_reveal_card = null
-	if is_instance_valid(view):
-		_revealed += 1
-		_enable_card_inspection(view)
-		view.z_index = 10 + _selected
+	_revealed += 1
+	_finish_card_face(view)
+	view.z_index = 10 + _selected
 	_selected = -1
-	_on_fly_done()
+	_reveal_card_value(view)
+	if _bulk:
+		if reduced_motion:
+			_bulk_step()
+		else:
+			_tw().tween_callback(_bulk_step).set_delay(RewardStyle.BULK_STEP_GAP)
+	else:
+		_on_fly_done()
 
-func _enable_card_inspection(view) -> void:
-	view.begin_inspection()
+func _finish_card_face(view) -> void:
 	view.set_live(not reduced_motion)
-	view.set_glow(view.data.star_color(), 0.42 if view.data.tier() >= 2 else 0.18)
 	if view.data.tier() >= 3:
 		view.set_gold_frame(true)
+
+func _update_fan_hover() -> void:
+	var enabled := state in [State.WAIT_SELECTION, State.RESULTS] and not is_instance_valid(_dex_layer)
+	for card in _cards:
+		card.set_fan_hover_enabled(enabled and card.is_revealed)
 
 func _return_to_fan(view, instant: bool = false) -> void:
 	if _focus_tween != null and _focus_tween.is_valid():
 		_focus_tween.kill()
 	view.set_price_visible(true)
+	view.end_inspection()
 	for i in _cards.size():
 		var card = _cards[i]
 		card.set_dimmed(false)
@@ -792,6 +791,9 @@ func _restore_fan_controls() -> void:
 		state = State.RESULTS
 		if _finish_bar != null:
 			_finish_bar.show()
+		if _pending_wallet >= 0 or _wallet_tween != null:
+			_set_prompt("", "跳过动画")
+		_update_fan_hover()
 	else:
 		_on_fly_done()
 
@@ -804,82 +806,359 @@ func _show_results() -> void:
 	_selected = -1
 	for i in _cards.size():
 		var card = _cards[i]
+		card.set_fan_hover_enabled(false)
 		if not card.is_revealed:
 			card.set_live(true)
 			card.show_back_immediately()
 			card.reveal(false)
 		card.show()
 		card.set_dimmed(false)
-		_enable_card_inspection(card)
-		card.set_price_visible(true)
+		card.end_inspection()
+		_finish_card_face(card)
+		if _instant_rewards:
+			card.set_price_amount(card.data.coin_value)
+			card.set_price_emphasis(1.0)
+			card.set_price_visible(true)
 		var target := _fan_target(i, _cards.size())
 		card.position = target.pos
 		card.scale = Vector2.ONE * FAN_SCALE
 		card.rotation = target.rot
 		card.z_index = 10 + i
 		_world.move_child(card, _world.get_child_count() - 1)
+	_highlight_best_value()
+	_reward_header.show()
 	_pack.input_enabled = false
 	_pack.hide()
 	_action.hide()
 	_hint.hide()
+	_update_fan_hover()
 	_finish_opening()
 
 func _finish_opening() -> void:
 	if _finished_ids.has(_payload.pack_id):
+		_stop_reward_motion()
+		_snap_prices()
+		_show_reward_summary(_pack_value() - _pack_cost(), true)
 		_show_finish_bar()
 		return
-	var amount := int(_payload.meta.get("coins_awarded", _payload.meta.get("coin_total", 0)))
+	var amount := int(_payload.meta.get("coins_awarded", _pack_value()))
 	if settle_hook.is_valid():
+		# The hook may refresh the real wallet synchronously while saving.
+		_pack_coins_left = _pack_value() if not _instant_rewards and not reduced_motion else 0
 		amount = settle_hook.call(_payload)
 		if amount < 0:
+			_pack_coins_left = 0
+			set_coin_balance(_coin_balance)
 			_set_prompt("金币尚未入账，请重试保存", "重试结算", true)
+			if _value_queue.is_empty() and _value_tween == null:
+				_show_reward_summary(_pack_value() - _pack_cost(), true)
 			return
 		_payload.meta.coins_awarded = amount
 	_finished_ids[_payload.pack_id] = true
+	_pending_wallet = amount
+	if _instant_rewards or reduced_motion:
+		_pack_coins_left = 0
+	else:
+		_pack_coins_left = amount if _coin_balance >= 0 else 0
+	set_coin_balance(_coin_balance)
 	_hint.hide()
 	_action.hide()
 	_show_finish_bar()
-	_play_result_feedback(int(_payload.meta.get("coin_total", amount)))
-	var payout := _show_coin_change(amount, "CardPackCoinReward", Control.PRESET_CENTER_TOP)
-	if payout != null and not reduced_motion:
-		_start_coin_count(amount, payout)
+	if _value_queue.is_empty() and _value_tween == null:
+		_present_final_rewards()
+	if not _instant_rewards and not reduced_motion:
+		_set_prompt("", "跳过动画")
 	opening_finished.emit(_payload.pack_id, _payload.cards)
 
-func _play_result_feedback(card_value: int) -> void:
-	var tier := 0
-	if card_value > 200:
-		tier = ResultLight.RAINBOW
-	elif card_value >= 100:
-		tier = 2
-	elif card_value > 0:
-		tier = 1
-	var light := ResultLight.new()
-	light.name = "CardPackResultLight"
-	light.z_index = 7
-	add_child(light)
-	light.play(tier, reduced_motion)
-	if tier == 0 or not cabinet_sound_hook.is_valid():
-		_sfx("results")
-	else:
-		_cabinet_sfx(RESULT_CUES[tier])
+func _pack_cost() -> int:
+	return int(_payload.meta.get("price", 0))
 
-func _start_coin_count(amount: int, payout: Label) -> void:
-	_coins_left_to_show = amount
-	_last_coin_tick = -1.0
-	payout.text = "+0金币"
-	set_coin_balance(_coin_balance)
-	_tw().tween_method(_update_coin_count.bind(amount, payout), 0.0, CoinCount.DURATION, CoinCount.DURATION)
+func _pack_value() -> int:
+	var total := 0
+	for card in _payload.cards:
+		total += int(card.coin_value)
+	return total
 
-func _update_coin_count(elapsed: float, amount: int, payout: Label) -> void:
-	var shown := CoinCount.amount_at(amount, elapsed)
-	if amount - shown == _coins_left_to_show:
+func _build_reward_header() -> void:
+	_reward_header = VBoxContainer.new()
+	_reward_header.name = "CardPackValue"
+	_reward_header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_reward_header.z_index = 64
+	_reward_header.add_theme_constant_override("separation", -1)
+	add_child(_reward_header)
+	_reward_header.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_reward_header.offset_left = -220.0
+	_reward_header.offset_right = 220.0
+	_reward_header.offset_top = 10.0
+	_reward_header.hide()
+
+	_reward_title = _label(19 if _dex_large_text else 17, Color("f2dfb5"))
+	_reward_title.name = "ValueTitle"
+	_reward_header.add_child(_reward_title)
+	_reward_line = HBoxContainer.new()
+	_reward_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_reward_line.alignment = BoxContainer.ALIGNMENT_CENTER
+	_reward_line.add_theme_constant_override("separation", 8)
+	_reward_header.add_child(_reward_line)
+	_reward_number = _label(35, RewardStyle.GOLD)
+	_reward_number.name = "ValueAmount"
+	var bold := FontVariation.new()
+	bold.base_font = FontUI
+	bold.variation_embolden = 0.75
+	_reward_number.add_theme_font_override("font", bold)
+	_reward_number.add_theme_constant_override("outline_size", 6)
+	_reward_number.add_theme_color_override("font_outline_color", Color("352410"))
+	_reward_line.add_child(_reward_number)
+	var coin := CoinIcon.make(24)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_reward_line.add_child(coin)
+	_reward_details = _label(16 if _dex_large_text else 14, RewardStyle.NEUTRAL)
+	_reward_details.name = "ValueDetails"
+	_reward_header.add_child(_reward_details)
+	_reward_fx = RewardParticles.new()
+	_reward_fx.name = "CardPackCoins"
+	_reward_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_reward_fx.z_index = 63
+	add_child(_reward_fx)
+
+func _show_reward_summary(amount: int, final: bool) -> void:
+	var net := amount if final else amount - _pack_cost()
+	var title := "本包卡片总价值"
+	var details := "卡包成本 %d   ·   当前净收益 %s" % [_pack_cost(), _signed(net)]
+	if final:
+		title = "本包净赚" if net > 0 else "本包净收益"
+		if RewardStyle.profit_tier(net, _pack_cost()) == RewardStyle.Profit.EXCEPTIONAL:
+			title += "  ·  超值卡包"
+		details = "卡片总价值 %d   ·   卡包成本 %d" % [_pack_value(), _pack_cost()]
+	_reward_number.text = _signed(amount) if final else str(amount)
+	if _reward_title.text != title:
+		_reward_title.text = title
+		_reward_number.add_theme_font_size_override("font_size", 45 if final else 35)
+		_reward_number.add_theme_color_override("font_color", RewardStyle.NEUTRAL if final and net <= 0 else RewardStyle.GOLD)
+	_reward_details.text = details
+
+func _signed(amount: int) -> String:
+	return "+%d" % amount if amount > 0 else str(amount)
+
+func _reveal_card_value(card) -> void:
+	var value: int = card.data.coin_value
+	var tier := RewardStyle.card_tier(value, _pack_cost())
+	var roll: float = RewardStyle.CARD_ROLL[tier]
+	card.set_price_amount(0 if roll > 0.0 and not reduced_motion else value)
+	card.set_price_visible(true)
+	if reduced_motion:
+		_running_total += value
+		_show_reward_summary(_running_total, false)
 		return
-	_coins_left_to_show = amount - shown
-	payout.text = "+%d金币" % shown
-	set_coin_balance(_coin_balance)
-	if elapsed - _last_coin_tick >= CoinCount.TICK_INTERVAL:
-		_last_coin_tick = elapsed
-		_cabinet_sfx("coin_count", CoinCount.tick_pitch(shown, amount))
+	card.set_price_emphasis(0.8)
+	var item := {"card": card, "value": value, "tier": tier, "ready": false, "fast": _bulk and tier < 2}
+	_value_queue.append(item)
+	var pop := create_tween()
+	_price_tweens.append(pop)
+	if roll > 0.0:
+		pop.tween_method(func(shown: float) -> void: card.set_price_amount(roundi(shown)), 0.0, float(value), roll).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		pop.parallel().tween_method(card.set_price_emphasis, 0.8, 1.0, roll)
+	pop.tween_method(card.set_price_emphasis, 1.0 if roll > 0.0 else 0.8, RewardStyle.CARD_PEAK[tier], RewardStyle.CARD_POP_UP)
+	pop.tween_callback(func() -> void:
+		_value_sound(tier)
+		item.ready = true
+		if _value_tween == null:
+			_transfer_next_value())
+	pop.tween_method(card.set_price_emphasis, RewardStyle.CARD_PEAK[tier], 1.0, RewardStyle.CARD_POP_DOWN).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func _value_sound(tier: int) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_value_sound_ms >= 145 or tier == 2:
+		_cabinet_sfx("coin_count", 1.08 + tier * 0.12)
+		_last_value_sound_ms = now
+
+func _transfer_next_value() -> void:
+	_value_tween = null
+	if _value_queue.is_empty():
+		if _pending_wallet >= 0:
+			_present_final_rewards()
+		elif state == State.RESULTS:
+			_show_reward_summary(_pack_value() - _pack_cost(), true)
+		return
+	if not _value_queue.front().ready:
+		return
+	var item: Dictionary = _value_queue.pop_front()
+	var tier: int = item.tier
+	var from := func() -> Vector2: return _to_reward_space(item.card.price_center())
+	var to := _reward_target.bind(_reward_number)
+	var speed := 0.78 if item.fast else 1.0
+	var duration: float = RewardStyle.TRANSFER_TIME[tier] * speed
+	var count_time: float = RewardStyle.COUNT_TIME[tier] * speed
+	var tw := create_tween()
+	_value_tween = tw
+	tw.tween_callback(func() -> void: _reward_fx.fly(from, to, RewardStyle.CARD_SPARKS[tier], false))
+	tw.tween_method(_reward_fx.flight_progress, 0.0, 1.0, duration)
+	if tier > 0:
+		tw.parallel().tween_callback(_reward_fx.halo.bind(from, 0.38 + tier * 0.15))
+		tw.parallel().tween_method(_reward_fx.halo_progress, 0.0, 1.0, duration)
+	var total := _running_total + int(item.value)
+	tw.tween_method(func(n: float) -> void: _show_reward_summary(roundi(n), false), float(_running_total), float(total), count_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if tier == 2:
+		tw.parallel().tween_callback(_reward_fx.halo.bind(to, 0.36))
+		tw.parallel().tween_method(_reward_fx.halo_progress, 0.0, 1.0, count_time)
+	var peak := 1.04 + tier * 0.035
+	tw.parallel().tween_method(_pulse_reward_number, 1.0, peak, count_time)
+	tw.tween_method(_pulse_reward_number, peak, 1.0, 0.09)
+	tw.tween_callback(func() -> void:
+		_running_total = total
+		_transfer_next_value())
+
+func _pulse_reward_number(factor: float) -> void:
+	_reward_number.pivot_offset = _reward_number.size * 0.5
+	_reward_number.scale = Vector2.ONE * factor
+	var color := _reward_number.get_theme_color("font_color")
+	_reward_number.modulate = Color.WHITE if factor <= 1.0 else Color.WHITE.lerp(color.lightened(0.75), 0.35)
+
+func _present_final_rewards() -> void:
+	var amount := _pending_wallet
+	_pending_wallet = -1
+	var net := _pack_value() - _pack_cost()
+	var tier := RewardStyle.profit_tier(net, _pack_cost())
+	_show_reward_summary(net, true)
+	if _instant_rewards or reduced_motion:
+		if tier >= RewardStyle.Profit.SMALL:
+			_sfx("results")
+		return
+
+	_reward_header.modulate.a = 0.65
+	var tw := create_tween()
+	_wallet_tween = tw
+	tw.tween_property(_reward_header, "modulate:a", 1.0, 0.15)
+	var net_roll: float = RewardStyle.NET_ROLL[tier]
+	if net_roll > 0.0:
+		_reward_number.text = "0"
+		tw.parallel().tween_method(func(shown: float) -> void: _reward_number.text = _signed(roundi(shown)), 0.0, float(net), net_roll).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if tier >= RewardStyle.Profit.EVEN:
+		var peak := 1.04 + (tier - RewardStyle.Profit.EVEN) * 0.045
+		tw.parallel().tween_method(_pulse_reward_number, peak, 1.0, 0.19).set_delay(net_roll)
+	if tier >= RewardStyle.Profit.SMALL:
+		tw.tween_callback(_play_profit_sound.bind(tier))
+	if tier >= RewardStyle.Profit.HIGH:
+		tw.parallel().tween_callback(_reward_fx.halo.bind(_reward_target.bind(_reward_number), 0.75 if tier == RewardStyle.Profit.EXCEPTIONAL else 0.35))
+		tw.parallel().tween_method(_reward_fx.halo_progress, 0.0, 1.0, 0.30)
+	if amount <= 0 or _coin_balance < 0:
+		tw.tween_callback(_finish_reward_motion)
+		return
+	var source := _reward_target.bind(_reward_number)
+	var target := _reward_target.bind(_balance_label)
+	tw.tween_callback(_reward_fx.fly.bind(source, target, RewardStyle.WALLET_COINS[tier], true))
+	var count_time: float = RewardStyle.WALLET_TIME[tier]
+	var previous := {"shown": 0, "time": -1.0}
+	tw.tween_method(func(progress: float) -> void:
+		_reward_fx.flight_progress(progress)
+		var arriving: float = _reward_fx.arriving_fraction(progress)
+		var shown := roundi(amount * arriving)
+		var elapsed := progress * count_time
+		if CoinCount.should_tick(previous.shown, shown, amount, elapsed - previous.time):
+			_cabinet_sfx("coin_count", CoinCount.tick_pitch(shown, amount))
+			previous.time = elapsed
+		previous.shown = shown
+		_pack_coins_left = amount - shown
+		set_coin_balance(_coin_balance)
+	, 0.0, 1.0, count_time)
+	tw.tween_callback(func() -> void:
+		_pack_coins_left = 0
+		set_coin_balance(_coin_balance)
+		_reward_fx.halo(target, 0.28 if tier == RewardStyle.Profit.LOSS else 0.52)
+		_balance_label.pivot_offset = _balance_label.size * 0.5)
+	tw.tween_method(_reward_fx.halo_progress, 0.0, 1.0, 0.23)
+	tw.parallel().tween_property(_balance_label, "scale", Vector2.ONE, 0.23).from(Vector2.ONE * 1.08)
+	tw.parallel().tween_property(_balance_label, "modulate", Color.WHITE, 0.23).from(Color("ffe7a5"))
+	tw.tween_callback(_finish_reward_motion)
+
+func _finish_reward_motion() -> void:
+	_wallet_tween = null
+	if state == State.RESULTS:
+		_action.hide()
+
+func _play_profit_sound(tier: int) -> void:
+	if cabinet_sound_hook.is_valid():
+		_cabinet_sfx(RESULT_CUES[tier])
+	else:
+		_sfx("results")
+
+func _to_reward_space(point: Vector2) -> Vector2:
+	return _reward_fx.get_global_transform().affine_inverse() * point
+
+func _reward_target(control: Control) -> Vector2:
+	return _to_reward_space(control.get_global_transform() * (control.size * 0.5))
+
+func _highlight_best_value() -> void:
+	var best := 0
+	for i in _cards.size():
+		var value: int = _cards[i].data.coin_value
+		if value > best:
+			best = value
+			_best_value_index = i
+	if RewardStyle.card_tier(best, _pack_cost()) == 0:
+		_best_value_index = -1
+	if _best_value_index >= 0:
+		var card = _cards[_best_value_index]
+		card.position = _fan_target(_best_value_index, _cards.size()).pos
+		card.style_price(RewardStyle.CARD_FONT[RewardStyle.card_tier(best, _pack_cost())], true)
+		card.set_aura(RewardStyle.GOLD, 0.32)
+
+func _stop_reward_motion() -> void:
+	for tw in _price_tweens:
+		if tw.is_valid():
+			tw.kill()
+	_price_tweens.clear()
+	for tw in [_value_tween, _wallet_tween]:
+		if tw != null and tw.is_valid():
+			tw.kill()
+	_value_tween = null
+	_wallet_tween = null
+	_pending_wallet = -1
+	_value_queue.clear()
+	_pack_coins_left = 0
+	if is_instance_valid(_reward_fx):
+		_reward_fx.clear()
+		_reward_header.modulate = Color.WHITE
+		_pulse_reward_number(1.0)
+	if is_instance_valid(_balance_label):
+		_balance_label.scale = Vector2.ONE
+		_balance_label.modulate = Color.WHITE
+		set_coin_balance(_coin_balance)
+
+func _snap_prices() -> void:
+	for card in _cards:
+		card.set_price_amount(card.data.coin_value)
+		card.set_price_emphasis(1.0)
+		card.set_price_visible(true)
+
+func _show_pack_cost() -> void:
+	var cost := _pack_cost()
+	if cost <= 0:
+		return
+	var label := _label(15, Color("d9a096"))
+	label.name = "CardPackCoinCost"
+	label.position = _balance_label.position + Vector2(2.0, 32.0)
+	label.text = "−%d" % cost
+	add_child(label)
+	var tw := label.create_tween()
+	if reduced_motion:
+		tw.tween_interval(0.26)
+	else:
+		tw.tween_property(label, "modulate:a", 0.0, 0.16).set_delay(0.14)
+	tw.tween_callback(label.queue_free)
+
+func show_coin_reward(amount: int) -> void:
+	if amount <= 0:
+		return
+	var payout := _show_coin_change(amount, "CardPackCoinReward", Control.PRESET_CENTER_TOP)
+	_coins_left_to_show += amount
+	var tween := CoinCount.animate(payout, amount, reduced_motion, func(shown: int, previous: int) -> void:
+		_coins_left_to_show -= shown - previous
+		payout.text = "+%d金币" % shown
+		set_coin_balance(_coin_balance)
+	, func(pitch: float) -> void: _cabinet_sfx("coin_count", pitch))
+	if tween != null:
+		_tweens.append(tween)
 
 func _show_coin_change(amount: int, anchor_name: String, preset: int) -> Label:
 	if amount == 0:
@@ -887,14 +1166,12 @@ func _show_coin_change(amount: int, anchor_name: String, preset: int) -> Label:
 	var anchor := Control.new()
 	anchor.name = anchor_name
 	anchor.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	anchor.z_index = 76
+	anchor.z_index = _dex_layer.z_index + 1 if is_instance_valid(_dex_layer) else 76
 	add_child(anchor)
 	anchor.set_anchors_and_offsets_preset(preset)
-	if preset == Control.PRESET_TOP_LEFT:
-		anchor.offset_left = 150.0
-		anchor.offset_right = 150.0
-	anchor.offset_top = 182.0
-	anchor.offset_bottom = 182.0
+	if preset == Control.PRESET_CENTER_TOP:
+		anchor.offset_top = 132.0
+		anchor.offset_bottom = 132.0
 	var reward := ResourceFloat.new()
 	anchor.add_child(reward)
 	reward.setup(FontUI, "金币", amount, false, _dex_large_text, reduced_motion, true)
@@ -958,6 +1235,9 @@ func _open_dex() -> void:
 	_dex_layer.z_index = 140
 	add_child(_dex_layer)
 	_dex_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_update_fan_hover()
+	for card in _cards:
+		card.set_live(false)
 
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 10)
@@ -973,6 +1253,7 @@ func _open_dex() -> void:
 
 	var book := DexBook.new()
 	book.skin = "arcade"
+	book.inspection_enabled = true
 	book.reduced_motion = reduced_motion
 	book.large_text = _dex_large_text
 	book.profile = _profile_fn.call() if _profile_fn.is_valid() else {}
@@ -996,6 +1277,8 @@ func _open_dex() -> void:
 func close_dex() -> bool:
 	if not is_instance_valid(_dex_layer):
 		return false
+	if is_instance_valid(_dex_book) and _dex_book.dismiss_inspection():
+		return true
 	remove_child(_dex_layer)
 	_dex_layer.queue_free()
 	_dex_layer = null
@@ -1003,6 +1286,9 @@ func close_dex() -> bool:
 	_exit_button.show()
 	set_coin_balance(_coin_balance)
 	_finish_bar.show()
+	for card in _cards:
+		card.set_live(not reduced_motion)
+	_update_fan_hover()
 	return true
 
 func _dex_next() -> void:
@@ -1030,13 +1316,20 @@ func _on_fly_done() -> void:
 	if _revealed >= _cards.size():
 		_show_results()
 		return
+	if not _flip_queue.is_empty():
+		_flip_in_place(_flip_queue.pop_front())
+		return
 	state = State.WAIT_SELECTION
+	_update_fan_hover()
 	_set_prompt(_selection_prompt(), "一键翻开")
 
 func _on_card_clicked(view) -> void:
 	match state:
 		State.WAIT_SELECTION:
 			_handle_card_press(view)
+		State.CARD_FLIPPING, State.RARITY_REVEAL:
+			if not _bulk and not _focused and _selected >= 0 and view != _cards[_selected] and not view.is_revealed and view not in _flip_queue:
+				_flip_queue.append(view)
 		State.RESULTS:
 			if is_instance_valid(_finish_bar):
 				_handle_card_press(view)
@@ -1064,19 +1357,19 @@ func _flip_in_place(view) -> void:
 		return
 	_selected = idx
 	_focused = false
+	state = State.CARD_FLIPPING
+	_update_fan_hover()
 	view.set_live(true)
 	for i in _cards.size():
 		var other = _cards[i]
 		other.set_dimmed(false)
 		other.z_index = 10 + i
 	view.z_index = 40
-	state = State.CARD_FLIPPING
-	_set_prompt("")
-	_sfx("flip")
-	var slow: bool = view.data != null and view.data.tier() >= 2
-	if not reduced_motion and view.data != null and view.data.tier() >= 2:
-		view.aura_tween(view.data.star_color(), 0.55, 0.18)
-	view.reveal(not reduced_motion, 1.45 if slow else 1.0)
+	var skippable: bool = _bulk or view.data.tier() >= 2
+	_set_prompt("", "跳过动画" if skippable else "")
+	if not _bulk or view.data.tier() >= 2 or _bulk_queue.size() % 2 == 0:
+		_sfx("flip")
+	view.reveal(not reduced_motion, RewardStyle.BULK_FLIP_SPEED if _bulk and view.data.tier() < 2 else 1.0)
 
 ## 放大到中央检视（只有点已翻开的正面才会走到这）
 func _focus_card(view) -> void:
@@ -1087,6 +1380,8 @@ func _focus_card(view) -> void:
 		return
 	_selected = idx
 	_focused = true
+	state = State.CARD_INSPECTION
+	_update_fan_hover()
 	if _focus_tween != null and _focus_tween.is_valid():
 		_focus_tween.kill()
 	view.z_index = 40
@@ -1097,18 +1392,12 @@ func _focus_card(view) -> void:
 			continue
 		other.set_dimmed(true)
 		other.z_index = 10 + i
-	state = State.CARD_INSPECTION
 	_set_prompt("")
 	if _finish_bar != null:
 		_finish_bar.hide()
-	var duration := 0.08 if reduced_motion else 0.19
 	_focus_tween = _tw()
-	_focus_tween.tween_property(view, "position", _focus_pos(), duration).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_focus_tween.parallel().tween_property(view, "scale", Vector2.ONE * FOCUS_SCALE, duration)
-	_focus_tween.parallel().tween_property(view, "rotation", 0.0, duration)
+	view.animate_inspection(_focus_tween, _focus_pos(), CardViewScript.FOCUS_SCALE, reduced_motion)
 	_focus_tween.tween_callback(func() -> void:
-		var bottom: float = _focus_pos().y + CARD_SIZE.y * FOCUS_SCALE
-		view.set_price_visible(bottom + 52.0 < size.y)
 		var remaining := _cards.size() - _revealed
 		if remaining > 0:
 			_set_prompt("还剩 %d 张未翻开" % remaining, "一键翻开"))
@@ -1124,22 +1413,15 @@ func _on_flip_completed(data) -> void:
 	state = State.RARITY_REVEAL
 	_reveal_card = view
 	var center: Vector2 = view.position + CARD_SIZE * 0.5
-	match view.data.tier():
-		0: _sfx("reveal_normal")
-		1: _sfx("reveal_rare")
-		2: _sfx("reveal_sr")
-		_: _sfx("reveal_ssr")
-	if view.data.tier() == 3:
-		view.set_gold_frame(true)
+	var rarity: int = view.data.tier()
+	if not _bulk or rarity >= 2:
+		_sfx(["reveal_normal", "reveal_rare", "reveal_sr", "reveal_ssr"][rarity])
 	if reduced_motion:
 		_on_reveal_finished()
 		return
-	_reveal.play(center, view.data.tier(), view.data.star_color(), view, _world)
-	if view.data.tier() >= 2:
-		_world.pivot_offset = center
-		var zoom := _tw()
-		zoom.tween_property(_world, "scale", Vector2.ONE * (1.055 if view.data.tier() == 3 else 1.025), 0.14)
-		zoom.tween_property(_world, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_reveal.play(center, rarity, view.data.star_color(), view if rarity >= 2 else null, null)
+	var delay: float = [RewardStyle.CARD_DELAY, RewardStyle.CARD_DELAY, RewardStyle.EPIC_VALUE_DELAY, RewardStyle.LEGENDARY_VALUE_DELAY][rarity]
+	_tw().tween_callback(_on_reveal_finished).set_delay(delay)
 
 func _on_card_charge(data: Resource) -> void:
 	if state != State.CARD_FLIPPING or _selected < 0 or _selected >= _cards.size():
@@ -1184,6 +1466,8 @@ func _tear_flare() -> void:
 	rev.finished.connect(rev.queue_free)
 
 func _fly_cards() -> void:
+	_show_reward_summary(0, false)
+	_reward_header.show()
 	var from: Vector2 = _pack.position + PACK_SIZE * 0.5 if _pack != null else size * 0.5
 	if _pack != null:
 		_pack.hide()
@@ -1229,8 +1513,10 @@ func _card_puff(at: Vector2, tint: Color) -> void:
 		tw.chain().tween_callback(dot.queue_free)
 
 func _clear_children() -> void:
+	_stop_reward_motion()
 	_kill_tweens()
 	_coins_left_to_show = 0
+	_flip_queue.clear()
 	_kill_float()
 	if _hint_timer != null and _hint_timer.is_valid():
 		_hint_timer.kill()
@@ -1253,6 +1539,8 @@ func _clear_children() -> void:
 	_exit_button = null
 	_name_label = null
 	_balance_label = null
+	_reward_header = null
+	_reward_fx = null
 
 func _clear_stage() -> void:
 	_clear_children()
@@ -1272,7 +1560,7 @@ func _pack_home() -> Vector2:
 	return size * 0.5 - PACK_SIZE * 0.5 + Vector2(0, -12)
 
 func _focus_pos() -> Vector2:
-	return size * 0.5 - CARD_SIZE * 0.5 - Vector2(0, 23)
+	return size * 0.5 - CARD_SIZE * 0.5 - Vector2(0, 5)
 
 func _fan_target(i: int, n: int) -> Dictionary:
 	var center := size * 0.5 + Vector2(0, 6)
@@ -1282,7 +1570,7 @@ func _fan_target(i: int, n: int) -> Dictionary:
 		span = maxf(span, 104.0)
 	var ci := float(n - 1) * 0.5
 	var dx := (float(i) - ci) * span
-	var dy := absf(float(i) - ci) * 15.0
+	var dy := absf(float(i) - ci) * 15.0 - (8.0 if i == _best_value_index else 0.0)
 	var rot := deg_to_rad((float(i) - ci) * 4.0)
 	return {
 		"pos": center + Vector2(dx, dy) - CARD_SIZE * 0.5,
@@ -1335,5 +1623,6 @@ func _relayout() -> void:
 				_cards[i].position = target.pos
 
 func _exit_tree() -> void:
+	_stop_reward_motion()
 	_kill_tweens()
 	_kill_float()

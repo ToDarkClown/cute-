@@ -5,6 +5,8 @@ uniform int tier = 0;
 uniform bool reduced_motion = false;
 uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform float ray_opacity : hint_range(0.0, 1.0) = 1.0;
+uniform float corner_radius = 0.0;
+uniform float panel_aspect = 0.0;
 
 vec3 rainbow(float phase) {
 	return 0.66 + 0.34 * cos(TAU * (phase + vec3(0.0, 0.67, 0.33)));
@@ -19,9 +21,11 @@ float perimeter(vec2 p) {
 }
 
 void fragment() {
-	float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+	float aspect = panel_aspect > 0.0 ? panel_aspect : SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
 	vec2 square = UV * 2.0 - 1.0;
 	vec2 point = square * vec2(aspect, 1.0);
+	vec2 corner = abs(point) - vec2(aspect, 1.0) + corner_radius;
+	float edge = corner_radius - length(max(corner, vec2(0.0))) - min(max(corner.x, corner.y), 0.0);
 	float radius = length(point);
 	float angle = atan(point.y, point.x);
 	float pose = reduced_motion ? 0.24 : progress;
@@ -36,7 +40,6 @@ void fragment() {
 		float rays = (0.12 + 0.38 * spokes + 0.17 * streaks) * smoothstep(0.10, 1.15, radius) * ray_opacity;
 		vec3 ray_color = rainbow(turn / TAU * 2.0 + 0.12);
 
-		float edge = min((1.0 - abs(square.x)) * aspect, 1.0 - abs(square.y));
 		float flow = perimeter(square) - pose * 1.8;
 		float glints = pow(0.5 + 0.5 * cos(TAU * flow * 3.0), 5.0);
 		// Keep a solid rainbow band all the way around, with a bright moving crest and a soft inner glow.
@@ -66,5 +69,6 @@ void fragment() {
 			alpha = halo * 0.29 + ring * 0.32 + outer_ring * 0.21 + beams * exp(-radius * 0.9) * 0.36;
 		}
 	}
-	COLOR = vec4(tint, alpha * envelope);
+	float mask = corner_radius > 0.0 ? smoothstep(0.0, fwidth(edge), edge) : 1.0;
+	COLOR = vec4(tint, alpha * envelope * mask);
 }

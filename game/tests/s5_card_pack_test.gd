@@ -3,7 +3,10 @@ extends SceneTree
 const AppScene = preload("res://scenes/garden_guard/app.tscn")
 const Opening = preload("res://scripts/card_pack/card_pack_opening.gd")
 const CardData = preload("res://scripts/card_pack/card_data.gd")
+const CardArt = preload("res://scripts/card_pack/card_art.gd")
+const CardView = preload("res://scripts/card_pack/card_view.gd")
 const Payload = preload("res://scripts/card_pack/pack_payload.gd")
+const RewardStyle = preload("res://scripts/card_pack/reward_style.gd")
 const Collection = preload("res://scripts/garden_guard/s5_card_collection.gd")
 const Model = preload("res://scripts/garden_guard/model.gd")
 
@@ -11,6 +14,7 @@ var failures: Array[String] = []
 var environment_notes: Array[String] = []
 var assertions := 0
 var economy := {}
+var portraits := {}
 var app: Node
 
 func _initialize() -> void:
@@ -39,13 +43,20 @@ func drag_input(at: Vector2) -> void:
 	event.button_mask=MOUSE_BUTTON_MASK_LEFT
 	root.push_input(event,true)
 
+func hover_input(at: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = at
+	root.push_input(event, true)
+
 func click_card(card: Control) -> void:
 	var at := card.get_global_transform_with_canvas() * (card.size * 0.5)
 	button_input(at, true)
 	button_input(at, false)
 
-func click_book_button(window: Window, button: Button) -> void:
-	var at := button.get_global_transform_with_canvas() * (button.size * 0.5)
+func click_book_button(window: Window, button: Control) -> void:
+	click_book_point(window, button.get_global_transform_with_canvas() * (button.size * 0.5))
+
+func click_book_point(window: Window, at: Vector2) -> void:
 	for pressed in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = at
@@ -104,6 +115,7 @@ func run() -> void:
 	root.add_child(app)
 	await process_frame
 	await process_frame
+	check_portraits()
 	for entry in Collection.catalog():
 		if entry.kind=="monster":
 			var card:=Collection.make_card(entry,1,app.art)
@@ -169,7 +181,9 @@ func run() -> void:
 		check(popup != null and popup.visible, "点击价牌弹出概率表且不购买")
 		if popup != null and popup.visible:
 			var notes := popup.find_child("PackOddsNotes", true, false) as Label
-			check(notes.text.contains("长期单包返还率") and notes.text.contains("最多再开 3 包"), "弹层公示返还率和当前离保底的包数")
+			var info := Collection.stand_item("deluxe", 11)
+			var expected_rate := "长期卡片总价值约为包价的 %.1f%%" % (100.0 * info.rtp)
+			check(notes.text.contains(expected_rate) and notes.text.contains("最多再开 3 包"), "弹层公示长期价值比例和当前离保底的包数")
 			await shot(root, "pack_odds")
 			var close := popup.find_child("PackOddsClose", true, false) as Button
 			click_card(close)
@@ -200,7 +214,7 @@ func run() -> void:
 	check(not opening._hint.visible, "成功选包时立即收起旧提示")
 	check(app.model.state.profile.coins == 161 and opening._balance_label.text == "金币 161", "点选高级包立即扣除 39 金币并更新余额")
 	var cost: Node = opening.find_child("CardPackCoinCost", true, false)
-	check(cost != null and cost.get_node("ResourceFloat/Value").text == "-39金币", "扣费同时播放减金币飘字")
+	check(cost != null and (cost as Label).text == "−39", "扣费同时播放减金币飘字")
 	var disk: Dictionary = app.store.load_state()
 	check(disk.profile.coins == 161 and disk.profile.card_dex.size() == 5 and disk.profile.has("card_pack_pending"), "选包时保存已扣费的待翻卡包")
 	check(disk.profile.card_pack_pending.price == 39, "存档记录实际扣除的包价")
@@ -232,22 +246,27 @@ func run() -> void:
 	await shot(root,"fan")
 	var first: Control = opening._cards[0]
 	click_card(first)
-	check(await wait_for_state(opening, opening.State.WAIT_SELECTION) and first.is_revealed and first.is_inspecting,"部分翻开时卡片可悬停检视")
+	check(await wait_for_state(opening, opening.State.WAIT_SELECTION) and first.is_revealed and first._fan_hover_enabled,"部分翻开时卡片可悬停检视")
 	if not await activate(app.modal,"PackAction"):finish();return
 	check(await wait_for_state(opening, opening.State.RESULTS),"一键翻开后进入结果态")
 	for card in opening._cards:
-		check(card.is_revealed and card.is_inspecting and card.live,"所有卡翻开后保留实时渲染和检视")
-		check(card._glow.get_theme_stylebox("panel").shadow_color.a > 0.0,"所有卡翻开后保留稀有度光效")
+		check(card.is_revealed and card._fan_hover_enabled and card.live,"所有卡翻开后可悬停检视")
+		var glow: Color = card._glow.get_theme_stylebox("panel").shadow_color
+		check((glow.r < 0.1 and glow.g < 0.1 and glow.b < 0.1) if card.data.star == 1
+			else glow == Color(card.data.star_color(), glow.a) and glow.a > 0.0, "普通卡使用阴影，高星卡使用对应颜色的光晕")
 		var base: int = Collection.PACKS.premium.pay[card.data.star - 1]
 		check(card.data.coin_value == ceili(1.5 * base) and card._price_row.visible, "首次获得的卡显示加成后的金币")
+		check(is_zero_approx(card._price_row.get_global_transform().get_rotation()), "单卡金额保持水平")
 	var hover_at := first.get_global_transform_with_canvas() * Vector2(70, 96)
-	root.warp_mouse(hover_at)
-	await create_timer(0.2).timeout
-	var local_mouse := first.get_local_mouse_position()
-	if not local_mouse.is_finite() or local_mouse.abs().length() > 100000.0:
-		environment_notes.append("Windows 返回了无效的系统光标坐标，未验证原生鼠标悬停倾斜。")
-	else:
-		check(first._tilt.length() > 0.15, "结算态鼠标移到卡面会倾斜")
+	var price_pos: Vector2 = first._price_row.global_position
+	hover_input(hover_at)
+	await create_timer(0.23).timeout
+	check(first._surface.position.y < 0.0 and first._surface.scale.x > 1.05 and first.z_index == 35
+		and first._tilt.length() > 0.15 and first._price_row.global_position.is_equal_approx(price_pos),
+		"悬停抬升、缩放、提层及鼠标倾斜，金币保持在原位")
+	hover_input(Vector2(20, 120))
+	await create_timer(0.30).timeout
+	check(is_zero_approx(first._surface.position.y) and first.z_index == 10, "离开卡面后回到原扇形位置和层级")
 	click_card(first)
 	await create_timer(0.25).timeout
 	check(first.scale.x > 1.0 and opening._focused,"全部翻开后仍能点卡放大")
@@ -256,14 +275,14 @@ func run() -> void:
 	opening.skip_to_results()
 	opening.skip_to_results()
 	check(app.model.state.profile.coins == first_balance, "跳过不重复结算")
-	check(opening.find_child("CardPackCoinReward", true, false) != null, "首包结算也显示金币飘字")
+	check(opening._reward_number.text == opening._signed(first_payout - 39) and opening._reward_details.text.contains(str(first_payout)), "首包持续显示净收益、总价值和原包价")
 	await shot(root,"results")
 	if not await activate(app.modal,"CardPackDex"):finish();return
 	await check_book(root, "arcade")
 	check(app.flush_save() and app.store.load_state().profile.card_dex_new.is_empty(), "打开小游戏图鉴后新卡标记清除并保存")
 	press_escape()
 	await process_frame
-	check(opening._finish_bar.visible and first.is_inspecting and app.card_stage, "图鉴 Esc 返回到可检视的翻卡结果")
+	check(opening._finish_bar.visible and first._fan_hover_enabled and app.card_stage, "图鉴 Esc 返回到可检视的翻卡结果")
 	app.model.state.profile.card_pity.normal = 24
 	opening._on_replay()
 	await process_frame
@@ -314,20 +333,17 @@ func run() -> void:
 	await shot(root,"pack_settle_warning")
 	check(again.get_node_or_null("CardPackResultLight") == null, "保存失败时不播放结算特效")
 	if not await activate(app.modal,"PackAction"):finish();return
-	check(again._cards.all(func(card):return card.is_inspecting and card.live),"逐张翻完也保留实时检视")
+	check(again._cards.all(func(card):return card._fan_hover_enabled and card.live),"逐张翻完也保留实时检视")
 	var replay_payload: Resource = again._payload
 	var awarded: int = replay_payload.meta.coins_awarded
-	var reward: Node = again.find_child("CardPackCoinReward", true, false)
 	check(awarded == replay_payload.meta.coin_total, "本包到账金币等于五张卡的金额之和")
-	var shown: int = awarded - again._coins_left_to_show
-	check(reward != null and shown < awarded and reward.get_node("ResourceFloat/Value").text == "+%d金币" % shown, "逐张翻完后飘字从零滚动到实收金币")
-	check(again._balance_label.text == "金币 %d" % (second_balance + shown), "卡包余额与飘字同步增长")
+	var shown: int = awarded - again._pack_coins_left
+	check(shown < awarded and again._balance_label.text == "金币 %d" % (second_balance + shown), "保存完成后钱包等待金币到达再滚动")
 	again.skip_to_results()
 	var settled: Dictionary = app.store.load_state()
 	check(settled.profile.coins == second_balance + awarded and app.model.state.profile.coins == settled.profile.coins and not settled.profile.has("card_pack_pending"), "翻完后奖励只入账一次且已保存")
 	check(settled.profile.card_pity == second_disk.profile.card_pity, "翻完结算也不重复累计保底")
-	await create_timer(0.85).timeout
-	check(again._balance_label.text == "金币 %d" % settled.profile.coins and reward.get_node("ResourceFloat/Value").text == "+%d金币" % awarded, "滚动结束后余额和飘字均显示实收结果")
+	check(again._balance_label.text == "金币 %d" % settled.profile.coins and again._reward_number.text == again._signed(awarded - 19), "跳过演出立即显示实收余额和净收益")
 	press_escape()
 	await process_frame
 	await process_frame
@@ -339,6 +355,7 @@ func run() -> void:
 	await check_legendary_reveal()
 	app.close_modal()
 	await check_result_feedback()
+	await check_interrupted_wallet()
 	var shortcuts: Node = app.main_view.find_child("BattleShortcuts", true, false)
 	var main_dex := shortcuts.get_child(3) as Button
 	check(main_dex.text == "图鉴", "主战场保留图鉴快捷入口")
@@ -369,8 +386,88 @@ func run() -> void:
 	static_book.turn(1)
 	check(static_book.spread == 1 and static_book._turn == null, "减少动态效果时直接换页")
 	await check_page_completion_fx()
+	await check_card_faces()
 	check_economy()
 	finish()
+
+func check_portraits() -> void:
+	var image := TextureRect.new()
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_SCALE
+	var field := Rect2(CardView.ART_AREA.position * 2.0, CardView.ART_AREA.size * 2.0)
+	for entry in Collection.catalog():
+		var card := Collection.make_card(entry, 1, app.art)
+		image.texture = card.front_texture
+		var metrics := CardArt.profile(image.texture)
+		var bounds: Rect2 = metrics.bounds
+		var source_path: String = image.texture.atlas.resource_path if image.texture is AtlasTexture else image.texture.resource_path
+		portraits[entry.id] = {"name": entry.name, "source": source_path, "effective_px": str(bounds.size),
+			"canvas_px": str(image.texture.get_size())}
+		var previous_width := 0.0
+		for star in range(1, 6):
+			CardArt.place(image, field, star, card.card_art_scale)
+			var fit := image.size / image.texture.get_size()
+			var effective := Rect2(image.position + bounds.position * fit, bounds.size * fit)
+			check(is_equal_approx(fit.x, fit.y) and field.encloses(effective)
+				and (image.position + image.pivot_offset).is_equal_approx(field.get_center())
+				and effective.size.x >= previous_width - 0.001,
+				"等比适配并将视觉重心放在安全区内 %s %d 星" % [entry.name, star])
+			previous_width = effective.size.x
+	var offset := Vector2(14.0, -9.0)
+	var angle := deg_to_rad(8.0)
+	CardArt.place(image, field, 5, 1.1, offset, angle)
+	var effective: Rect2 = CardArt.profile(image.texture).bounds
+	var fit := image.size / image.texture.get_size()
+	var rotated := Transform2D(image.rotation, image.position + image.pivot_offset) * Rect2(
+		effective.position * fit - image.pivot_offset, effective.size * fit)
+	check(field.encloses(rotated) and is_equal_approx(image.rotation, angle)
+		and (image.position + image.pivot_offset).is_equal_approx(field.get_center() + offset),
+		"独立缩放、偏移和旋转修正仍将立绘限制在安全区内")
+	image.free()
+
+func check_card_faces() -> void:
+	app.close_modal()
+	app.switch_mode("main")
+	await process_frame
+	await process_frame
+	var opening := Opening.new()
+	opening.set_coin_balance(500)
+	root.add_child(opening)
+	var entries := Collection.catalog()
+	var selection := ["longneck", "sprout_slime", "roller", "bigmouth", "healer"]
+	for stars in [[1, 1, 1, 1, 1], [1, 2, 3, 4, 5], [5, 5, 5, 5, 5]]:
+		var payload := Payload.new()
+		payload.pack_id = StringName("faces_" + str(stars))
+		for i in selection.size():
+			var entry: Dictionary = entries.filter(func(item): return item.id == selection[i])[0]
+			var card := Collection.make_card(entry, stars[i], app.art)
+			card.coin_value = 12
+			payload.cards.append(card)
+		check(opening.open_pack(payload), "使用正式开包组件显示固定的五张卡")
+		opening.skip_to_results()
+		await create_timer(0.25).timeout
+		await shot(root, "faces_" + str(stars[0]) + "_" + str(stars[4]))
+		if stars[0] == 5:
+			var center: Control = opening._cards[2]
+			var elapsed := float(Time.get_ticks_usec())
+			for frame in 24:
+				await process_frame
+			var frame_ms := (float(Time.get_ticks_usec()) - elapsed) / 24000.0
+			environment_notes.append("五张五星卡同时显示时，24 帧平均 %.1f ms" % frame_ms)
+			var left := center.get_global_transform_with_canvas() * Vector2(65, 170)
+			hover_input(left)
+			await create_timer(0.28).timeout
+			var tilt: Vector2 = center._foil_mat.get_shader_parameter("tilt_xy")
+			var art_x: float = center._art.position.x
+			await shot(root, "foil_left")
+			hover_input(center.get_global_transform_with_canvas() * Vector2(215, 170))
+			await create_timer(0.28).timeout
+			check(tilt.x < -0.3 and center._tilt.x > 0.3 and center._art.position.x > art_x,
+				"全息光与立绘视差跟随鼠标方向")
+			await shot(root, "foil_right")
+		opening.close_opening()
+	root.remove_child(opening)
+	opening.queue_free()
 
 func check_book(window: Window, skin: String) -> void:
 	await process_frame
@@ -392,6 +489,33 @@ func check_book(window: Window, skin: String) -> void:
 		check(content.get_child(0).text.begins_with("★ "), "同一星级卡片放在同一跨页")
 		check(content.get_child(1).get_child_count() == Collection.PAGE_SIZE, "每页保留原收藏分组及卡位")
 		check(content.get_node_or_null("Claim") == null, "图鉴各入口只显示收藏")
+	check(book.inspection_enabled == (skin == "arcade"), "card inspection is exclusive to the arcade pack")
+	if skin == "arcade":
+		var inspected := false
+		for leaf in book._leaves:
+			var grid: Control = leaf.get_node("Content").get_child(1)
+			for cell in grid.get_children():
+				if cell.mouse_filter != Control.MOUSE_FILTER_STOP:
+					continue
+				click_book_button(window, cell)
+				var overlay: CanvasLayer = book.get_node_or_null("DexInspection")
+				check(overlay != null, "clicking a collected card opens its full-face preview")
+				if overlay != null:
+					await create_timer(.22).timeout
+					var card: Control = overlay.get_child(0).get_child(0)
+					check(card.is_revealed and card.is_inspecting and is_equal_approx(card.scale.x, card.FOCUS_SCALE),
+						"the dex preview uses the same focused CardView")
+					await shot(window, "dex_card_inspection")
+					click_book_point(window, card.get_global_rect().get_center())
+					check(book.get_node_or_null("DexInspection") == null, "clicking the enlarged card dismisses it")
+					click_book_button(window, cell)
+					click_book_point(window, Vector2(10, 10))
+					check(book.get_node_or_null("DexInspection") == null, "clicking outside also dismisses the preview")
+				inspected = true
+				break
+			if inspected:
+				break
+		check(inspected, "the pack test includes a collected card on this spread")
 	await shot(window, "dex_" + skin)
 	click_book_button(window, book._next)
 	check(book._turn != null and book._next.disabled, "点击下一页启动动画 " + skin)
@@ -415,75 +539,168 @@ func check_book(window: Window, skin: String) -> void:
 func check_reduced_skip(payload: Resource) -> void:
 	var replay := Opening.new()
 	replay.reduced_motion = true
+	replay.set_coin_balance(542)
 	root.add_child(replay)
 	check(replay.open_pack(payload), "直接打开已结算的卡包")
 	await process_frame
-	check(replay.state == replay.State.WAIT_TEAR, "独立开包入口进入等待撕包")
-	payload.meta.coins_awarded = 42
-	check(replay.find_child("CardPackCoinReward", true, false) == null, "翻完之前没有领奖飘字")
+	check(replay.state == replay.State.WAIT_TEAR and not replay._reward_header.visible, "独立开包等待撕包时不显示累计结果")
 	replay.skip_to_results()
 	replay.skip_to_results()
-	var reward := replay.find_child("CardPackCoinReward", true, false)
-	check(reward != null and reward.get_node("ResourceFloat/Value").text == "+42金币", "全部翻完后用金币增加样式显示金额")
-	check(replay.find_children("CardPackCoinReward", "Control", false, false).size() == 1, "重复打开结果只显示一次飘字")
-	check(replay.state == replay.State.RESULTS, "直接跳到结果仍显示全部正面")
-	check(replay._cards.all(func(card):return card.is_revealed and card.visible), "立即跳过也能翻开所有卡")
+	check(replay._reward_number.text == replay._signed(int(payload.meta.coin_total) - int(payload.meta.price)), "减少动态效果时立即显示正确净收益")
+	check(replay._balance_label.text == "金币 542" and replay._wallet_tween == null, "减少动态效果时钱包立即落定")
+	check(replay.state == replay.State.RESULTS and replay._cards.all(func(card):return card.is_revealed and card.visible), "立即跳过能翻开所有卡")
 	root.remove_child(replay)
 	replay.queue_free()
 
 func check_result_feedback() -> void:
-	for result in [[0, 0], [99, 1], [100, 2], [200, 2], [201, 3]]:
-		var card_value: int = result[0]
-		var tier: int = result[1]
+	# 包价 39。固定结果让星级和金额可独立变化。
+	for fixture in [
+		[[3, 5, 6, 5, 3], [1, 1, 1, 1, 1], RewardStyle.Profit.LOSS],
+		[[6, 6, 9, 9, 9], [1, 1, 1, 1, 1], RewardStyle.Profit.EVEN],
+		[[4, 8, 8, 8, 14], [1, 1, 1, 1, 5], RewardStyle.Profit.SMALL],
+		[[14, 14, 14, 14, 14], [1, 1, 1, 1, 1], RewardStyle.Profit.HIGH],
+		[[3, 5, 6, 5, 246], [1, 1, 1, 1, 5], RewardStyle.Profit.EXCEPTIONAL],
+	]:
 		var opening := Opening.new()
 		var payload := Payload.new()
-		payload.pack_id = StringName("feedback_%d" % card_value)
-		payload.meta.coin_total = card_value
-		# 集齐奖励也滚入余额，彩光门槛仍以卡片总价为准。
-		payload.meta.coins_awarded = card_value + (30 if card_value == 200 else 0)
-		var card := CardData.new()
-		card.front_texture = app.art.portrait("bigmouth")
-		payload.cards.append(card)
+		var tier: int = fixture[2]
+		payload.pack_id = StringName("feedback_%d" % tier)
+		payload.meta.price = 39
+		var total := 0
+		for i in fixture[0].size():
+			var card := CardData.new()
+			card.star = fixture[1][i]
+			card.coin_value = fixture[0][i]
+			card.front_texture = app.art.portrait("bigmouth")
+			payload.cards.append(card)
+			total += card.coin_value
+		payload.meta.coin_total = total
+		var net := total - 39
+		var ledger := {"coins": 961, "settlements": 0}
+		opening.set_coin_balance(ledger.coins)
+		opening.settle_hook = func(_payload: Resource) -> int:
+			ledger.coins += total
+			ledger.settlements += 1
+			opening.set_coin_balance(ledger.coins)
+			return total
 		var cues: Array[AudioStream] = []
-		var pitches: Array[float] = []
-		opening.cabinet_sound_hook = func(stream: AudioStream, pitch: float) -> void:
-			cues.append(stream)
-			pitches.append(pitch)
-		var aliases: Array[String] = []
-		opening.sound_hook = func(alias: String) -> void: aliases.append(alias)
-		opening.set_coin_balance(500 + payload.meta.coins_awarded)
+		opening.cabinet_sound_hook = func(stream: AudioStream, _pitch: float) -> void: cues.append(stream)
 		root.add_child(opening)
 		opening.open_pack(payload)
-		await process_frame
-		check(opening.get_node_or_null("CardPackResultLight") == null and cues.is_empty(), "翻完之前不播放结算特效 %d" % card_value)
-		opening.skip_to_results()
-		opening.skip_to_results()
-		var light := opening.get_node("CardPackResultLight") as ColorRect
-		var material := light.material as ShaderMaterial
-		check(material.get_shader_parameter("tier") == tier and light.size == opening.size, "结算特效覆盖演出台并按卡片总价分档 %d" % card_value)
-		check(light.mouse_filter == Control.MOUSE_FILTER_IGNORE and opening.is_ancestor_of(light), "结算特效不影响卡片点击")
-		if tier == 0:
-			check(aliases.count("results") == 1 and cues.is_empty(), "零返还保留原结算音效并只播放一次")
+		await wait_for_state(opening, opening.State.WAIT_TEAR)
+		opening._advance()
+		await wait_for_state(opening, opening.State.WAIT_SELECTION)
+		check(opening._reward_number.text == "0" and opening._reward_details.text.contains("-39"), "展开时从零开始，净收益显示已支付包价")
+		if tier == RewardStyle.Profit.EXCEPTIONAL:
+			var running := 0
+			for i in range(4):
+				opening._on_card_clicked(opening._cards[i])
+				await wait_for_state(opening, opening.State.WAIT_SELECTION)
+				running += int(fixture[0][i])
+				for frame in range(50):
+					if opening._running_total == running:
+						break
+					await create_timer(0.02).timeout
+				check(opening._reward_number.text == str(running) and ledger.coins == 961, "单张转入累计 %d，钱包未变" % running)
+			var rare: Control = opening._cards[4]
+			opening._on_card_clicked(rare)
+			await wait_for_state(opening, opening.State.RARITY_REVEAL)
+			check(rare.is_revealed and not rare._price_row.visible and opening._reveal._badge.visible, "五星先登场，再显示金币")
+			await shot(root, "reward_legendary")
+		elif tier == RewardStyle.Profit.LOSS:
+			for card in opening._cards:
+				opening._on_card_clicked(card)
+				opening._on_card_clicked(card)
 		else:
-			check(cues == [Opening._cabinet_sounds.clip(Opening.RESULT_CUES[tier])], "结算档位播放对应机台音效一次 %d" % card_value)
-		if card_value == 201:
-			await create_timer(0.28).timeout
-			await shot(root, "jackpot_rainbow")
-			var tick := Opening._cabinet_sounds.clip("coin_count")
-			check(cues.count(tick) > 1 and pitches.back() > pitches[1], "数字增长时播放水果机金币声并逐渐提高音高")
-			await create_timer(0.32).timeout
-			await shot(root, "jackpot_rainbow_later")
+			opening._advance()
+		check(await wait_for_state(opening, opening.State.RESULTS), "每档都能到达结算 %d" % tier)
+		check(ledger.settlements == 1 and ledger.coins == 961 + total and opening._balance_label.text == "金币 961", "业务先入账一次，显示余额等待粒子 %d" % tier)
+		check(RewardStyle.profit_tier(net, 39) == tier, "收益档位由金额和包价决定 %d" % tier)
+		var saw_wallet_roll := false
+		var saw_total := false
+		var captured_flight := false
+		for frame in range(180):
+			saw_total = saw_total or opening._reward_number.text == str(total)
+			saw_wallet_roll = saw_wallet_roll or (opening._pack_coins_left > 0 and opening._pack_coins_left < total)
+			if tier == RewardStyle.Profit.EXCEPTIONAL and not captured_flight and opening._reward_fx._wallet and opening._reward_fx._progress > 0.35:
+				captured_flight = true
+				await shot(root, "reward_wallet_flight")
+			if opening._value_queue.is_empty() and opening._value_tween == null and opening._wallet_tween == null:
+				break
+			await create_timer(0.02).timeout
+		check(saw_total and saw_wallet_roll, "先累计到总价值，再滚动钱包 %d" % tier)
+		check(opening._reward_number.text == opening._signed(net) and opening._reward_details.text.contains(str(total))
+			and opening._balance_label.text == "金币 %d" % ledger.coins, "净收益、总价值、到账余额准确且持续展示 %d" % tier)
+		if tier >= RewardStyle.Profit.SMALL:
+			check(cues.count(Opening._cabinet_sounds.clip(Opening.RESULT_CUES[tier])) == 1, "收益档音效只播放一次 %d" % tier)
+		else:
+			check(not cues.has(Opening._cabinet_sounds.clip("win")), "亏损和持平没有盈利音效 %d" % tier)
+		await shot(root, "reward_tier_%d" % tier)
+		opening._on_card_clicked(opening._cards.back())
+		await create_timer(0.25).timeout
+		var price_row: Control = opening._cards.back()._price_row
+		check(opening._reward_header.visible and price_row.visible and price_row.get_global_transform().get_scale().x > 1.0
+			and price_row.get_global_rect().end.y < opening.size.y and ledger.settlements == 1, "放大检视保留价值和结算，金额仍在窗内")
+		if tier == RewardStyle.Profit.EXCEPTIONAL:
+			await shot(root, "reward_inspection")
+		opening.skip_to_results()
 		opening.close_opening()
-		check(opening.get_node_or_null("CardPackResultLight") == null, "离开结算立即收起彩光")
+		check(opening._reward_header == null and ledger.settlements == 1, "退出清理演出且不重复入账")
 		root.remove_child(opening)
 		opening.queue_free()
 
+func check_interrupted_wallet() -> void:
+	var opening := Opening.new()
+	var payload := Payload.new()
+	payload.pack_id = &"interrupt_wallet"
+	payload.meta.price = 19
+	payload.meta.coin_total = 68
+	var card := CardData.new()
+	card.star = 5
+	card.coin_value = 68
+	card.front_texture = app.art.portrait("bigmouth")
+	payload.cards.append(card)
+	var ledger := {"coins": 999999997, "calls": 0}
+	opening.set_coin_balance(ledger.coins)
+	opening.settle_hook = func(_payload: Resource) -> int:
+		ledger.calls += 1
+		ledger.coins = 1000000000
+		opening.set_coin_balance(ledger.coins)
+		return 3
+	root.add_child(opening)
+	opening.open_pack(payload)
+	await wait_for_state(opening, opening.State.WAIT_TEAR)
+	opening._advance()
+	await wait_for_state(opening, opening.State.WAIT_SELECTION)
+	opening._advance()
+	await wait_for_state(opening, opening.State.RESULTS)
+	check(opening._balance_label.text == "金币 999999997" and opening._pack_coins_left == 3, "钱包动画只滚动实际收取的金额，兼容金币上限")
+	for frame in range(100):
+		if opening._wallet_tween != null and opening._reward_fx._wallet:
+			break
+		await create_timer(0.02).timeout
+	check(opening._reward_fx._wallet and opening._pack_coins_left > 0, "退出测试在金币飞行期间执行")
+	opening.close_opening()
+	await create_timer(0.25).timeout
+	check(ledger.calls == 1 and ledger.coins == 1000000000 and opening._wallet_tween == null, "入账动画中途退出保留已提交的实际余额")
+	opening.open_pack(payload)
+	opening.skip_to_results()
+	check(ledger.calls == 1 and opening._reward_number.text == "+49" and opening._cards.front().is_revealed, "同一结果跳过重播只恢复展示")
+	root.remove_child(opening)
+	opening.queue_free()
+
 func check_companion_exit(mode: String) -> void:
+	var area := DisplayServer.screen_get_usable_rect()
+	var origin := area.position + Vector2i(65, 65)
+	if mode == "pet":
+		origin = area.end - app.companion_window.size - Vector2i(24, 40)
+	app.companion_window.position = origin
 	app.s4_menu.play_menu()
 	if not await activate(app.modal, "Arcade_play_pack"):
 		return
 	var opening: Control = app.card_opening
 	check(is_instance_valid(opening) and app.current_window() == root and app.model.state.mode == mode, "小窗开包仍保留模式 " + mode)
+	check(root.position == origin, "开包台沿用打开它的小窗位置 " + mode)
 	check(await wait_for_state(opening, opening.State.WAIT_TEAR) and opening._payload == null, "退出前停留在选包台 " + mode)
 	var balance: int = app.model.state.profile.coins
 	var back := opening.find_child("CardPackExit", true, false) as Button
@@ -507,6 +724,7 @@ func check_legendary_reveal() -> void:
 		data.front_texture = app.art.portrait("bigmouth")
 		payload.cards.append(data)
 	for bulk in [false, true]:
+		payload.pack_id = StringName("legendary_%s" % bulk)
 		check(opening.open_pack(payload), "打开传说卡测试卡包")
 		check(await wait_for_state(opening, opening.State.WAIT_TEAR), "可撕开传说卡测试卡包")
 		opening._advance()
@@ -521,16 +739,10 @@ func check_legendary_reveal() -> void:
 			check(opening.state == opening.State.RESULTS and not opening._reveal.visible, "跳过蓄力立即收起特效")
 		else:
 			opening._advance()
-			for attempt in 60:
-				if not opening._bulk_effects.is_empty():
-					break
-				await create_timer(0.025).timeout
-			check(not opening._bulk_effects.is_empty(), "一键翻开播出传说演出")
-			if not opening._bulk_effects.is_empty():
-				var effect: Control = opening._bulk_effects[0]
-				effect._tween.custom_step(1.03)
-				check(effect.visible and not is_instance_valid(opening._finish_bar), "传说演出仍在播放时不显示结算按钮")
-			check(await wait_for_state(opening, opening.State.RESULTS) and opening._bulk_effects.is_empty(), "演出结束后再进入结算")
+			check(await wait_for_state(opening, opening.State.RARITY_REVEAL) and opening._reveal._badge.visible, "一键翻开保留传说演出")
+			check(opening._action.visible and opening._action.text == "跳过动画", "一键翻开时保留跳过入口")
+			check(not is_instance_valid(opening._finish_bar), "五星稀有度演出先于结算按钮")
+			check(await wait_for_state(opening, opening.State.RESULTS), "一键翻开顺序完成后进入结算")
 		opening.close_opening()
 	root.remove_child(opening)
 	opening.queue_free()
@@ -783,7 +995,7 @@ func simulate_economy(style: String, low: float, high: float) -> void:
 
 func finish() -> void:
 	var report := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
-	report.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"environment_notes":environment_notes,"economy":economy}, "\t"))
+	report.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"environment_notes":environment_notes,"economy":economy,"portraits":portraits}, "\t"))
 	report.close()
 	print("S5_CARD_PACK ",assertions," assertions ",failures)
 	quit(0 if failures.is_empty() else 1)

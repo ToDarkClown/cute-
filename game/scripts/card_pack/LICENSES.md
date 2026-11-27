@@ -1,30 +1,26 @@
 # 第三方参考与许可
 
-本模块的代码为自行实现，没有直接复制下列项目的源码；以下仅记录设计与算法参考来源，以备核查。
+当前「萝卜卡包」通过 `s5_app.gd` 加载 `card_pack_opening.gd`。开包界面用 `card_view.gd` 创建卡片，用 `rarity_reveal.gd` 播放稀有度效果。以下记录这些实现使用的代码与设计参考，核对日期为 2026-11-26。
 
 ## 透视翻卡
 
 - **faux-3d-perspective-shader-godot** — https://github.com/codevogel/faux-3d-perspective-shader-godot
 - 许可：MIT
 - 参考内容：`SubViewportContainer` 上对整张 2D 卡片做透视变换、翻转经过 90° 时切换正反面并翻转 UV 的思路。
-- 本工程实现：`shaders/perspective.gdshader` 自行编写，拆出 `flip_deg` 与 `tilt_deg` 两个独立参数，避免翻牌与检视倾斜争用同一值。
+- 本工程实现：`shaders/perspective.gdshader` 独立实现顶点投影、透视插值和翻面，使用 `flip_deg` 与 `tilt_deg`。与 CodeVogel 和其上游 [Hei 的 2D-perspective](https://godotshaders.com/shader/2d-perspective/) 对照，未发现移植的着色器代码段。
 
 ## 全息卡面
 
-- **2D Holographic Card Shader** — https://godotshaders.com/shader/2d-holographic-card-shader/
-- 许可：CC0
-- 参考内容：`foil_mask` 灰度遮罩、角度驱动的彩虹渐变、扫光带、细闪点的组合方式。
-- 本工程实现：`shaders/holographic_foil.gdshader` 自行编写，作为卡片**内层**材质独立于外层透视，不与其合并。
+- **2D Holographic Card Shader**（AquaBaby）— https://godotshaders.com/shader/2d-holographic-card-shader/
+- 页面将代码标注为 CC0，并注明示例图片和视频的授权另计。页面引用了 Hei 的透视和 [thebasdagger 的 foil 效果](https://godotshaders.com/shader/simple-dynamic-holographic-card-effect-foil/)。
+- 本工程参考全息遮罩和随角度变化的反光。当前实现使用独立的内层着色器。与帖子代码对照，未发现从该帖或其引用示例移植的代码段。当前内层着色器保留的 Shapita 代码见下节。
 
 ## 全息与光束材质（v2 起）
 
-- **Card Shop Simulator Kit — Card Shop Lite v1.0** — MIT License, Copyright (c) 2026 Shapita
-  - 参考文件：`addons/card_shop_kit/cards/csk_foil.gdshader`、`csk_rays.gdshader`
-  - 使用方式：**算法移植**（spatial → canvas_item），没有直接复制文件。
-    - `shaders/holographic_foil.gdshader`：thin-film 彩虹、8 次幂锐利扫光带、按朝向闪烁的细闪、边缘辉光；
-      把 `VIEW·TANGENT / BINORMAL` 换成 2D 的 `tilt_xy`，把 `ALBEDO` 混合换成 `blend_mix` 覆盖。
-    - `shaders/rays.gdshader`：放射光束。
-  - 许可全文见素材包内 `LICENSE.txt` 与 `LICENSE_FOIL_MIT.txt`。
+- **Card Shop Simulator Kit — Card Shop Lite v1.0**（Shapita）— [官方发布页](https://shapita.itch.io/card-shop-simulator-kit)
+  - `shaders/holographic_foil.gdshader` 保留 `csk_foil.gdshader` 的 `hash(vec2)` 函数，用于纸纹、闪点和镭射刻面，由 `card_view.gd` 加载。
+  - `shaders/rays.gdshader` 从 `csk_rays.gdshader` 移植到 `canvas_item`，保留放射光束公式，由 `rarity_reveal.gd` 用于稀有度揭晓。
+  - Copyright (c) 2026 Shapita。随工程保存的 [MIT 全文](Shapita-Foil-MIT.txt)直接取自免费版 ZIP 中针对这两份着色器的 `LICENSE_FOIL_MIT.txt`。
 
 - **Ben's Booster Pack 3D Model** — 个人/商用免费，禁止转售、重传或声称原创（见包内 `Read Me.txt`）
   - 使用方式：**仅作造型参考**（立式卡包比例、锯齿状撕口、四角铆钉、封口带、底部铭牌位）。
@@ -35,7 +31,7 @@
 
 - **react-cards-opening** — https://github.com/BetterTyped/react-cards-opening
 - **card-pack-animations** — https://github.com/samoyedscript/card-pack-animations
-- 两者为 Web/React 项目，仅参考开包、飞卡、稀有度揭示的节奏与层次划分，未移植任何代码或素材。
+- 两者是交互参考，上游均为 MIT。游戏的开包、飞卡与稀有度揭晓由 Godot 原生脚本实现。当前工程未发现来自两项目的代码或素材。
 
 ## 引擎与字体
 
@@ -58,7 +54,7 @@
 - 来源：WorkBuddy 内置 **ImageGen** 文生图，提示词与 `sha256` 见 `tools/policy_garden_guard_s5_card_pack.json`。
 - 后处理：生成图右下角带工具水印带，由 `--headless --script` 离线脚本裁掉，再按目标比例居中裁切、LANCZOS 缩放，
   存为 RGB8。仓库里的文件是**后处理之后**的版本，hash 以上述 policy 为准。
-- 未引入任何第三方模型、代码或美术素材；风格参照本工程已有的萝卜/菜园美术方向，属于项目原创生成内容。
+- 这四张图片沿用项目的萝卜和菜园美术方向。卡包造型参考见上文 Ben 条目。
 - 缺失时自动退回程序化贴图（`tearable_pack._make_pack_texture()`、`card_view._build_back()`），
   所以删图不会崩，只会变回纯色版本。
 

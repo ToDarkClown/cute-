@@ -40,6 +40,9 @@ func portrait(actor: String) -> Texture2D:
 	return actor_frames(actor).get_frame_texture("idle",0)
 
 func card_portrait(actor: String) -> Texture2D:
+	# 守卫卡优先采用轮廓更清晰的陪伴待机帧，篮球鸡和萝卜猫已有 512 像素画布。
+	if actor in ["bigmouth", "healer", "longneck", "fog", "deepseek", "claude"]:
+		return life_frames(actor).get_frame_texture("idle", 0)
 	if not actor.contains("/"):return portrait(actor)
 	if not frames.has(actor):frames[actor]=load(Balance.support().frames[actor+"/battle"])
 	return frames[actor].get_frame_texture("idle",0)

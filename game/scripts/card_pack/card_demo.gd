@@ -70,6 +70,8 @@ func _ready() -> void:
 	add_child(opening)
 	opening.sound_hook = _play_sfx
 	opening.cabinet_sound_hook = _play_cabinet_sound
+	opening.set_coin_balance(coins)
+	opening.settle_hook = _settle_payload
 	if _stand:
 		opening.buy_hook = func(style): return _stand_buy(style)
 		call_deferred("_open_stand")
@@ -269,6 +271,7 @@ func _buy(style: String, entry_from := Vector2.INF) -> void:
 		_flash("开包忙，金币已退回")
 		return
 	_record_payload(payload)
+	opening.set_coin_balance(coins)
 	_set_shelf_visible(false)
 	_update_ui()
 
@@ -319,8 +322,13 @@ func _record_payload(payload: Resource) -> void:
 			collected[card.card_id].append(card.star)
 	var style: String = payload.pack_style
 	pity[style] = Collection.pity_after(pity.get(style, 0), stars)
-	coins += int(payload.meta.coin_total)
-	payload.meta.balance = coins
+
+func _settle_payload(payload: Resource) -> int:
+	var amount := int(payload.meta.coin_total)
+	coins += amount
+	opening.set_coin_balance(coins)
+	_update_ui()
+	return amount
 
 func _pick_entry(used: Array) -> Dictionary:
 	if pool.is_empty():
@@ -350,6 +358,7 @@ func _reset() -> void:
 	opening.close_opening()
 	_set_shelf_visible(true)
 	coins = 200
+	opening.set_coin_balance(coins)
 	collected.clear()
 	pity.clear()
 	toast.text = ""
@@ -734,6 +743,7 @@ func _stand_buy(style: String) -> Dictionary:
 	coins -= price
 	var payload := _make_payload(style)
 	_record_payload(payload)
+	opening.set_coin_balance(coins)
 	return {"payload": payload}
 
 var _stand_step := 0

@@ -210,12 +210,19 @@ static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 	return payload
 
 static func make_card(entry: Dictionary, star: int, art: RefCounted) -> Resource:
+	return make_card_with_portrait(entry, star, art.card_portrait(entry.actor))
+
+static func make_card_with_portrait(entry: Dictionary, star: int, portrait: Texture2D) -> Resource:
 	var card := Card.new()
 	card.card_id = StringName(entry.id)
 	card.display_name = entry.name
 	card.kind = entry.kind
 	card.role_text = entry.role
-	card.front_texture = art.card_portrait(entry.actor)
+	card.front_texture = portrait
+	var adjustment: Dictionary = Card.ART_ADJUSTMENTS.get(entry.id, {})
+	card.card_art_scale = adjustment.get("scale", 1.0)
+	card.card_art_offset = adjustment.get("offset", Vector2.ZERO)
+	card.card_art_rotation = adjustment.get("rotation", 0.0)
 	card.star = star
 	return card
 
