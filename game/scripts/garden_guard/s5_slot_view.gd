@@ -2,9 +2,14 @@ extends Control
 ## Cabinet presentation. Outcomes are already committed when a reel or lamp starts moving.
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Sounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
+const ReelWinEffect = preload("res://scripts/garden_guard/s5_slot_win_effect.gd")
+const SymbolDim = preload("res://scripts/garden_guard/shaders/slot_symbol_dim.gdshader")
 const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
-const ResultLight = preload("res://scripts/garden_guard/s5_result_light.gd")
+const FruitWinEffect = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
+const RoundedPanelClip = preload("res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader")
 const CANVAS = Vector2i(680, 552)
+const CABINET_INSET = 2.0
+const CABINET_RADIUS = 22
 const INK = Color("382c25")
 const CREAM = Color("fff0cf")
 const GOLD = Color("f7c46b")
@@ -31,52 +36,54 @@ const LAMP_FRAMES = {
 	100: [Color("ffb953"), Color("f188db"), Color("a99cfb"), Color("82ebd5"), Color("fff3a0")],
 }
 const REEL_SPIN_TIME = 1.65
-const SPIN_TIME = 6.2
+const SPIN_TIME = 4.20
+# The V3 spin has two pickup tones, a short run-up, then a slower closing phrase.
+const SPIN_PICKUP_BEATS = [.30, .55, .69, .82, .93, 1.03]
+const CRUISE_START = 1.33
+const CRUISE_END = 2.55
+const SPIN_CLOSING_BEATS = [2.99, 3.15, 3.35, 3.60, 3.85, SPIN_TIME]
+# Measured note starts in the V3 draw and spawn WAVs, in source seconds.
+const DRAW_FLASH_ONSETS = [0.0, .388, .643, .898]
+const AWARD_SPAWN_NOTE_INTERVAL = .068
+const AWARD_SPAWN_NOTE_COUNT = 19
 const STOP_BEAT = .20
-const GIFT_TIME = .72
-const AWARD_FLIGHT = .23
-const SINGLE_COUNT_TIME = CoinCount.DURATION
-const BRAKE_STEPS = 30
+const EXTRA_AWARD_TRAVEL = .55
+const TRAIN_AWARD_TRAVEL = .34
 const MIN_LAMP_STEPS = 120
-const START_STEPS = 10
-const START_INTERVAL = .17
-const CRUISE_ESTIMATE = .026
-const BRAKE_FLOOR = .030
-const BRAKE_INTERVAL = .34
+const AWARD_CHASE_RATE = 1.25
 const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
-const REEL_WIN_BEAT = .07
-const REEL_WIN_STAGGER = .045
-const REEL_WIN_RISE = .14
-const REEL_WIN_HOLD = .12
-const REEL_WIN_SETTLE = .30
 const REPEAT_DELAY = .35
 const REPEAT_INTERVAL = .075
-const CELEBRATION_TIME = 1.05
-const JACKPOT_TIMES = {25: 1.8, 50: 2.15, 100: 3.15}
-const FEATURE_TIMES = {"super": 4.0, "train": 2.5, "large_triple": 2.7, "small_triple": 2.1}
-const FEATURE_GAPS = {"super": .62, "train": .52, "large_triple": .78, "small_triple": .73}
-const FEATURE_COLORS = {
-	"super": [Color("ffba52"), Color("f78cdc"), Color("9ba5ff"), Color("74f5d3"), Color("fff4af")],
-	"train": [Color("fbb449"), Color("ff6a45"), Color("ffe5a0")],
-	"large_triple": [Color("f78dde"), Color("c695ff"), Color("ffe985")],
-	"small_triple": [Color("70f5cb"), Color("5ebcff"), Color("ecffac")],
-}
-
 var app: Node
 var owner_view: Control
 var fruit: bool
 var font_size_bonus: int
 var counter: Label
 var start_button: Button
-var mutations: Array[Button] = []
+
 var details_button: Button
-var fruit_lights: Control
+var fruit_win: FruitWinEffect
+var fruit_awards := PackedInt32Array()
+var fruit_grade := 0
+var fruit_preview: Dictionary
+var last_fruit_round: Dictionary
+var fruit_phase: AudioStreamPlayer
 var fruit_fanfare: AudioStreamPlayer
+var draw_flash_style: StyleBoxFlat
 var portraits: Array[Texture2D] = []
 var replay_portrait: Texture2D
 var strips_tiles: Array = []
 var reel_lines: Array = []
+var reel_win: Control
+var effects_key: Button
+var shake_key: Button
+var light_effects := false
+var local_shake := true
+var preview_grid: Array = []
+var preview_lines: Array = []
+var preview_paid := 0
+var preview_enabled := false
 var styles: Dictionary = {}
 var motion := ""
 var elapsed := 0.0
@@ -87,17 +94,16 @@ var lamp_beats := PackedFloat32Array()
 var lamp_step := 0
 var stops_played := 0
 var gifts_shown := 0
-var flying_to := -1
+var award_times: Array[Vector3] = []
+var fruit_events: Array = []
+var next_fruit_event := 0
 var displayed_payout := 0
 var last_coin_sound := -1.0
-var celebrate := CELEBRATION_TIME
-var celebration_time := CELEBRATION_TIME
-var special_tier := 0
-var result_light: ColorRect
+var refund_left := 0
+var refund_tween: Tween
 var held_index := -1
 var held_button := MOUSE_BUTTON_NONE
 var repeat_timer := 0.0
-var border_time := 0.0
 var lever_hit: Button
 var last_signature: Array
 var sounds := Sounds.new()
@@ -121,6 +127,16 @@ func setup(controller: Node, parent_view: Control) -> void:
 	get_window().focus_exited.connect(stop_repeat)
 	counter = app.label(self, "", Vector2(25, 61), 17)
 	counter.add_theme_color_override("font_color", CREAM)
+	preview_enabled = OS.is_debug_build() and "--slot-effects-debug" in OS.get_cmdline_user_args()
+	if fruit:
+		fruit_win.setup(self)
+		fruit_grade = FruitWinEffect.grade(activity())
+		visibility_changed.connect(finish_hidden_fruit)
+		get_window().visibility_changed.connect(finish_hidden_fruit)
+	else:
+		reel_win = ReelWinEffect.new()
+		add_child(reel_win)
+		reel_win.setup(self)
 	refresh()
 
 func key(title: String, rect: Rect2, action: Callable) -> Button:
@@ -130,13 +146,16 @@ func key(title: String, rect: Rect2, action: Callable) -> Button:
 	return button
 
 func setup_fruit() -> void:
+	draw_flash_style = StyleBoxFlat.new()
+	draw_flash_style.set_corner_radius_all(7)
+	fruit_phase = AudioStreamPlayer.new()
+	add_child(fruit_phase)
 	fruit_fanfare = AudioStreamPlayer.new()
 	add_child(fruit_fanfare)
-	fruit_lights = Control.new()
-	fruit_lights.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fruit_lights.z_index = 2
-	fruit_lights.draw.connect(draw_fruit_lights)
-	add_child(fruit_lights)
+	fruit_win = FruitWinEffect.new()
+	fruit_win.mouse_filter = MOUSE_FILTER_IGNORE
+	fruit_win.z_index = 2
+	add_child(fruit_win)
 	start_button = key("开始", Rect2(25, 494, 193, 40), start)
 	start_button.tooltip_text = "开始跑灯 · Enter"
 	details_button = key("中奖详情", Rect2(228, 494, 117, 40), show_details)
@@ -173,6 +192,9 @@ func setup_reels() -> void:
 			icon.position = (REEL_TILE_SIZE - REEL_ICON_SIZE) * .5
 			icon.size = REEL_ICON_SIZE
 			icon.pivot_offset = icon.size * .5
+			var dim := ShaderMaterial.new()
+			dim.shader = SymbolDim
+			icon.material = dim
 			tile.add_child(icon)
 			var rim := Panel.new()
 			rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -186,8 +208,37 @@ func setup_reels() -> void:
 	lever_hit.button_down.connect(queue_redraw)
 	lever_hit.button_up.connect(queue_redraw)
 	start_button = key("拉摇杆  ↵", Rect2(473, 411, 178, 42), start)
-	mutations.append(key("−", Rect2(24, 407, 51, 47), adjust_stake.bind(-1)))
-	mutations.append(key("+", Rect2(260, 407, 51, 47), adjust_stake.bind(1)))
+	var wager := Control.new()
+	wager.name = "ReelWager"
+	wager.position = Vector2(24, 407)
+	wager.size = Vector2(287, 47)
+	wager.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	wager.tooltip_text = "左键加押 · 右键减押 · 支持长按"
+	wager.gui_input.connect(bet_input.bind(0))
+	wager.mouse_exited.connect(stop_repeat)
+	add_child(wager)
+	effects_key = key(tr("完整特效"), Rect2(321, 412, 74, 38), toggle_effects)
+	shake_key = key(tr("震动开"), Rect2(399, 412, 64, 38), toggle_shake)
+	for option in [effects_key, shake_key]:
+		option.add_theme_font_size_override("font_size", 12 + font_size_bonus)
+	effects_key.tooltip_text = tr("切换完整或轻量中奖特效")
+	shake_key.tooltip_text = tr("切换机身局部震动")
+
+func toggle_effects() -> void:
+	light_effects = not light_effects
+	reel_win.reduced_fx = light_effects
+	effects_key.text = tr("轻量特效") if light_effects else tr("完整特效")
+
+func toggle_shake() -> void:
+	local_shake = not local_shake
+	reel_win.shake_enabled = local_shake
+	shake_key.text = tr("震动开") if local_shake else tr("震动关")
+
+func skip_reel_win() -> void:
+	reel_win.clear()
+	displayed_payout = preview_paid if not preview_grid.is_empty() else int(activity().paid)
+	last_signature.clear()
+	refresh()
 
 func activity() -> Dictionary:
 	return app.model.state.camp.activity
@@ -197,7 +248,7 @@ func balance() -> int:
 
 func ready_to_act() -> bool:
 	var a := activity()
-	return not a.is_empty() and not a.paused and motion.is_empty() and not app.modal_open and not app.save_failure and not app.store.blocked
+	return not a.is_empty() and not a.paused and motion.is_empty() and (not fruit or not fruit_win.active) and not app.modal_open and not app.save_failure and not app.store.blocked
 
 func bet_position(index: int) -> Vector2:
 	return Vector2(24 + index * 80, 409)
@@ -218,20 +269,27 @@ func bet_input(event: InputEvent, index: int) -> void:
 		return
 	if held_index >= 0:
 		return
-	if adjust_bet(index, 1 if event.button_index == MOUSE_BUTTON_LEFT else -1):
+	if change_wager(index, 1 if event.button_index == MOUSE_BUTTON_LEFT else -1):
 		held_index = index
 		held_button = event.button_index
 		repeat_timer = REPEAT_DELAY
 		queue_redraw()
 
-func adjust_stake(amount: int) -> void:
+func change_wager(index: int, amount: int) -> bool:
+	return adjust_bet(index, amount) if fruit else adjust_stake(amount)
+
+func adjust_stake(amount: int) -> bool:
 	if not ready_to_act():
-		return
+		return false
 	var a := activity()
-	a.stake = clampi(int(a.stake) + amount, 1, Rules.MAX_BET)
+	var next := clampi(int(a.stake) + amount, 1, Rules.MAX_BET)
+	if next == a.stake:
+		return false
+	a.stake = next
 	if app.commit("", ""):
 		cue("coin", .92 if amount < 0 else 1.0)
 	refresh()
+	return true
 
 func adjust_bet(index: int, amount: int) -> bool:
 	var previous_balance := balance()
@@ -241,14 +299,23 @@ func adjust_bet(index: int, amount: int) -> bool:
 		if amount > 0:
 			cue("coin")
 		elif balance() > previous_balance:
-			cue("refund")
+			start_refund_count(balance() - previous_balance)
 		else:
 			cue("tick", .86)
 	refresh()
 	return true
 
+func start_refund_count(amount: int) -> void:
+	if refund_tween != null:
+		refund_tween.kill()
+	var total := refund_left + amount
+	refund_tween = CoinCount.animate(self, total, app.model.state.settings.reduced_motion, func(shown: int, _previous: int) -> void:
+		refund_left = total - shown
+		refresh()
+	, func(pitch: float) -> void: cue("coin_count", pitch))
+
 func show_details() -> void:
-	if app.modal_open or not motion.is_empty():
+	if app.modal_open or not motion.is_empty() or fruit_win.active:
 		return
 	stop_repeat()
 	app.s4_menu.fruit_prizes(activity())
@@ -258,115 +325,186 @@ func cue(name: String, pitch: float = 1.0) -> void:
 		app.audio.cabinet_sound(sounds.clip(name), pitch)
 
 func start() -> void:
-	if not ready_to_act():
+	if fruit and can_skip_fruit() and not app.modal_open:
+		skip_fruit_win()
 		return
+	if not fruit and reel_win.active and not app.modal_open:
+		skip_reel_win()
+		return
+	if not ready_to_act() or refund_left > 0:
+		return
+	fruit_preview.clear()
 	var a := activity()
 	stop_repeat()
 	prior_grid = a.grid.duplicate()
 	prior_lamp = int(a.stop)
 	var profile: Dictionary = app.model.state.profile
+	var due := Rules.bet_total(a.repeat_bets) if fruit else 0
 	var accepted: bool = Rules.spin_fruit(a, profile) if fruit else Rules.spin_reels(a, profile)
 	if accepted and app.commit("", ""):
-		if is_instance_valid(result_light):
-			remove_child(result_light)
-			result_light.queue_free()
-			result_light = null
+		if due > 0:
+			app.resource_badge("金币", -due, false, Rect2(20, 85, 190, 86))
+		if not fruit:
+			reel_win.clear()
+			preview_grid.clear()
+			preview_lines.clear()
+		if refund_tween != null:
+			refund_tween.kill()
+		refund_left = 0
 		elapsed = 0.0
 		lamp_step = 0
 		stops_played = 0
 		gifts_shown = 0
-		flying_to = -1
 		displayed_payout = 0
 		last_coin_sound = -1.0
-		special_tier = 0
-		celebration_time = CELEBRATION_TIME
-		celebrate = CELEBRATION_TIME
 		motion = "spin"
 		if fruit:
-			fruit_fanfare.stop()
-			var count: int = Rules.TRACK.size()
-			var offset := int(a.stop) - maxi(0, prior_lamp) - MIN_LAMP_STEPS
-			lamp_beats = fruit_lamp_beats(MIN_LAMP_STEPS + posmod(offset, count))
-			duration = SPIN_TIME + STOP_BEAT
-			if not a.gifts.is_empty():
-				duration += gift_interval() * a.gifts.size()
-			elif a.paid > 0:
-				duration += SINGLE_COUNT_TIME
+			begin_fruit_round(a)
 		else:
 			duration = REEL_SPIN_TIME
 		if app.model.state.settings.reduced_motion:
 			finish_motion()
-		else:
-			cue("fruit_start" if fruit else "start")
-			if fruit and DisplayServer.get_name() != "headless":
-				sounds.clip.call_deferred(fruit_result_cue(a, highest_special(a)))
+		elif not fruit:
+			cue("start")
 		refresh()
 
-static func highest_special(a: Dictionary) -> int:
-	var tier := 0
-	if a.get("stop", -1) < 0:
-		return tier
-	for lamp in [a.stop] + a.gifts:
-		if Rules.TRACK[lamp][0] == 0:
-			tier = maxi(tier, Rules.TRACK[lamp][1])
-	return tier
+func fruit_round() -> Dictionary:
+	return activity() if fruit_preview.is_empty() else fruit_preview
 
-static func fruit_result_cue(a: Dictionary, tier: int) -> String:
-	var feature: String = a.get("special", "")
-	if not feature.is_empty():
-		return "fruit_" + feature if a.paid > 0 else "fruit_special"
-	if a.paid > 0 and tier > 0 and a.staked[0] > 0:
-		return "fruit_jackpot" if tier == 100 else "fruit_jackpot_%d" % tier
-	if a.paid >= 40:
-		return "fruit_jackpot_25"
-	if a.paid > 0:
-		return "fruit_win"
-	return "fruit_special" if tier > 0 else "miss"
+func begin_fruit_round(a: Dictionary) -> void:
+	fruit_phase.stop()
+	fruit_fanfare.stop()
+	fruit_win.clear()
+	fruit_grade = FruitWinEffect.grade(a)
+	fruit_awards = FruitWinEffect.awards(a)
+	if preview_enabled:
+		last_fruit_round = a.duplicate(true)
+	var count: int = Rules.TRACK.size()
+	var offset := int(a.stop) - maxi(0, prior_lamp) - MIN_LAMP_STEPS
+	lamp_beats = fruit_lamp_beats(MIN_LAMP_STEPS + posmod(offset, count))
+	prepare_fruit_round(a)
+	if not app.model.state.settings.reduced_motion and fruit_audio_enabled():
+		play_fruit_events()
 
 func finish_motion() -> void:
-	var a := activity()
+	var a := fruit_round() if fruit else activity()
 	motion = ""
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
-	var featured: bool = fruit and not a.get("special", "").is_empty()
-	var rainbow := false
 	if fruit:
-		displayed_payout = int(a.paid)
-		special_tier = highest_special(a)
-		rainbow = featured or special_tier > 0
-		if featured:
-			celebration_time = FEATURE_TIMES[a.special] if a.paid > 0 else 1.2
-		elif special_tier > 0:
-			celebration_time = JACKPOT_TIMES[special_tier] if a.staked[0] > 0 and a.paid > 0 else 1.2
-		if DisplayServer.get_name() != "headless" and app.audio.volume > 0:
-			fruit_fanfare.stream = sounds.clip(fruit_result_cue(a, special_tier))
-			fruit_fanfare.volume_db = linear_to_db(maxf(.0001, float(app.audio.volume)))
+		fruit_phase.stop()
+		var paid := int(a.paid)
+		if reduced_motion:
+			skip_fruit_win()
+		else:
+			fruit_win.begin(a)
+			displayed_payout = 0
+			if not fruit_win.active and not fruit_preview.is_empty():
+				fruit_preview.clear()
+				fruit_grade = FruitWinEffect.grade(activity())
+		if fruit_audio_enabled():
+			fruit_fanfare.stream = Sounds.FRUIT_WIN if paid > 0 else sounds.clip("miss")
+			fruit_fanfare.volume_db = linear_to_db(float(app.audio.volume))
 			fruit_fanfare.play()
 	else:
-		var line_count := Rules.winning_lines(a.grid).size()
-		rainbow = line_count >= 3
-		cue(("jackpot" if line_count >= 2 else "win") if a.paid > 0 else "miss")
-	celebrate = 0.0 if (a.paid > 0 or special_tier > 0 or featured) and not reduced_motion else celebration_time
-	if rainbow:
-		var light := ResultLight.new()
-		light.name = "SlotResultLight"
-		light.z_index = 3
-		add_child(light)
-		# The cabinet art is rendered below the overlay, so keep the rays translucent over the controls.
-		light.play(ResultLight.RAINBOW, reduced_motion, 0.64)
-		result_light = light
+		var lines := Rules.winning_lines(a.grid)
+		displayed_payout = int(a.paid)
+		if not reduced_motion:
+			if lines.is_empty():
+				cue("miss")
+			else:
+				reel_win.play(lines, int(a.paid), int(a.round_stake), light_effects, local_shake)
+	last_signature.clear()
+
+func can_skip_fruit() -> bool:
+	return fruit_win.active or (motion == "spin" and elapsed >= SPIN_TIME)
+
+func skip_fruit_win() -> void:
+	motion = ""
+	fruit_win.clear()
+	fruit_phase.stop()
+	fruit_fanfare.stop()
+	displayed_payout = int(fruit_round().paid)
+	fruit_preview.clear()
+	fruit_grade = FruitWinEffect.grade(activity())
+	last_signature.clear()
+	refresh()
+
+func finish_hidden_fruit() -> void:
+	if is_inside_tree() and (not is_visible_in_tree() or not get_window().visible) and activity().get("kind") == Rules.FRUIT:
+		skip_fruit_win()
+
+func preview_fruit_win(sample: int) -> void:
+	if not preview_enabled or not motion.is_empty() or fruit_win.active or sample < 0 or sample > 6:
+		return
+	if sample == 6:
+		if last_fruit_round.is_empty():
+			return
+		fruit_preview = last_fruit_round.duplicate(true)
+	else:
+		fruit_preview = Rules.new_game(Rules.FRUIT, 1)
+		fruit_preview.stop = [5, 8, 7, 4, 3, 9][sample]
+		fruit_preview.staked.fill(1)
+		fruit_preview.spun = true
+		if sample == 0:
+			fruit_preview.staked[7] = 0
+		if sample == 5:
+			fruit_preview.special = "train"
+			fruit_preview.gifts = [10, 11]
+			fruit_preview.staked[7] = 5
+		for lamp in fruit_preview.gifts if sample == 5 else [fruit_preview.stop]:
+			fruit_preview.paid += Rules.prize_for_lamp(fruit_preview, lamp)
+	prior_lamp = int(activity().stop)
+	elapsed = 0.0
+	lamp_step = 0
+	displayed_payout = 0
+	last_coin_sound = -1.0
+	motion = "spin"
+	begin_fruit_round(fruit_preview)
+	refresh()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if not fruit and preview_enabled and motion.is_empty() and not app.modal_open and event.keycode >= KEY_F1 and event.keycode <= KEY_F9:
+		preview_reel_win(event.keycode - KEY_F1, event.shift_pressed)
+	elif fruit and preview_enabled and event.keycode in [KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5, KEY_F6, KEY_F7] and not app.modal_open:
+		preview_fruit_win(event.keycode - KEY_F1)
+	elif fruit and event.keycode == KEY_SPACE and can_skip_fruit() and not app.modal_open:
+		skip_fruit_win()
+	elif not fruit and event.keycode == KEY_SPACE and reel_win.active and not app.modal_open:
+		skip_reel_win()
+	elif event.keycode in [KEY_ENTER, KEY_KP_ENTER]:
 		start()
-		get_viewport().set_input_as_handled()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+func preview_reel_win(count: int, alternate := false) -> void:
+	if not preview_enabled or not motion.is_empty() or count < 0 or count > 8:
+		return
+	var samples := ["001001112", "000001112", "000001101", "001000100", "000001010",
+		"000000001", "000000010", "000000000", "000000000"]
+	var sample: String = "000000112" if count == 2 and alternate else samples[count]
+	preview_grid = []
+	for symbol in sample:
+		preview_grid.append(int(symbol))
+	preview_lines = Rules.winning_lines(preview_grid)
+	if count == 7:
+		# Seven lines cannot occur on this board. Preview the exact layer count only.
+		preview_lines.pop_back()
+	preview_paid = Rules.REEL_MULTIPLIERS[count]
+	reel_win.clear()
+	if not preview_lines.is_empty() and not app.model.state.settings.reduced_motion:
+		reel_win.play(preview_lines, preview_paid, 1, light_effects, local_shake)
+	elif count == 0:
+		cue("miss")
+	last_signature.clear()
+	refresh()
 
 func _process(dt: float) -> void:
 	var a := activity()
 	if a.is_empty():
 		return
-	if fruit and not app.model.state.settings.reduced_motion:
-		border_time = fposmod(border_time + dt, 5.0)
-		queue_redraw()
 	if held_index >= 0:
 		if not ready_to_act():
 			stop_repeat()
@@ -374,146 +512,153 @@ func _process(dt: float) -> void:
 			repeat_timer -= dt
 			if repeat_timer <= 0.0:
 				repeat_timer = REPEAT_INTERVAL
-				if not adjust_bet(held_index, 1 if held_button == MOUSE_BUTTON_LEFT else -1):
+				if not change_wager(held_index, 1 if held_button == MOUSE_BUTTON_LEFT else -1):
 					stop_repeat()
+	if fruit and a.paused and not motion.is_empty():
+		skip_fruit_win()
+		return
 	if not motion.is_empty() and not a.paused:
-		var previous := elapsed
 		elapsed += dt
 		if not app.model.state.settings.reduced_motion:
 			if fruit:
-				if not a.gifts.is_empty() and elapsed > SPIN_TIME:
-					elapsed = minf(elapsed, maxf(SPIN_TIME, previous) + minf(gift_interval() * .32, AWARD_FLIGHT * .7))
-				play_lamp_cues(previous)
-				count_coins(fruit_payout_at(a), elapsed)
+				while lamp_step < lamp_beats.size() and elapsed >= lamp_beats[lamp_step]:
+					lamp_step += 1
+				gifts_shown = revealed_gifts()
+				if fruit_audio_enabled():
+					play_fruit_events()
 			else:
 				while stops_played < REEL_STOPS.size() and elapsed >= REEL_STOPS[stops_played]:
 					cue("reel_stop", 1.0 + stops_played * .12)
 					stops_played += 1
 		if elapsed >= duration or app.model.state.settings.reduced_motion:
 			finish_motion()
-	elif celebrate < celebration_time:
-		celebrate = celebration_time if app.model.state.settings.reduced_motion else minf(celebrate + dt, celebration_time)
-		if not fruit:
-			count_coins(roundi(a.paid * ease(minf(celebrate / .82, 1.0), .5)), REEL_SPIN_TIME + celebrate)
+	elif not fruit and reel_win.active:
+		if app.model.state.settings.reduced_motion or a.paused:
+			skip_reel_win()
+		else:
+			reel_win.advance(dt)
+			displayed_payout = reel_win.shown_amount() if reel_win.active else (
+				preview_paid if not preview_grid.is_empty() else int(a.paid))
+	elif fruit and fruit_win.active:
+		if app.model.state.settings.reduced_motion or a.paused:
+			skip_fruit_win()
+			return
+		fruit_win.advance(dt)
+		count_coins(fruit_win.arrived, fruit_win.time)
+		if not fruit_win.active and not fruit_preview.is_empty():
+			fruit_preview.clear()
+			fruit_grade = FruitWinEffect.grade(a)
+			last_signature.clear()
 	refresh()
 
 static func fruit_lamp_beats(steps: int) -> PackedFloat32Array:
-	# Five laps: a short run-up, a steady mechanical cruise, then a braking tail
-	# that hands the closing lamps their own beat.
-	var start := mini(START_STEPS, maxi(1, steps - 2))
-	var brake := mini(BRAKE_STEPS, steps - start)
-	var cruise_steps := maxi(1, steps - start - brake)
-	var cruise := CRUISE_ESTIMATE
-	for attempt in range(3):
-		cruise = maxf(.012, cruise + (SPIN_TIME - beat_total(steps, start, brake, cruise)) / cruise_steps)
-	var times := PackedFloat32Array()
-	var time := 0.0
-	for i in range(start):
-		time += start_beat(i, start, cruise)
-		times.append(time)
-	for i in range(cruise_steps):
-		time += cruise
-		times.append(time)
-	for i in range(brake):
-		time += brake_beat(i, brake)
-		times.append(time)
-	times[-1] = SPIN_TIME
+	const RUN_UP_STEPS = 6
+	const BRAKE_STEPS = 8
+	var times := PackedFloat32Array(SPIN_PICKUP_BEATS)
+	var cruise_steps := steps - times.size() - RUN_UP_STEPS - BRAKE_STEPS - SPIN_CLOSING_BEATS.size()
+	for i in range(1, RUN_UP_STEPS + 1):
+		var progress := ease(float(i) / RUN_UP_STEPS, .62)
+		times.append(lerpf(SPIN_PICKUP_BEATS[-1], CRUISE_START, progress))
+	for i in range(1, cruise_steps + 1):
+		times.append(lerpf(CRUISE_START, CRUISE_END, float(i) / cruise_steps))
+	for i in range(1, BRAKE_STEPS + 1):
+		var progress := float(i) / BRAKE_STEPS
+		times.append(lerpf(CRUISE_END, 2.84, lerpf(progress, progress * progress, .65)))
+	times.append_array(PackedFloat32Array(SPIN_CLOSING_BEATS))
 	return times
 
-static func start_beat(index: int, count: int, cruise: float) -> float:
-	return cruise + (START_INTERVAL - cruise) * pow(1.0 - float(index) / count, 1.8)
+func fruit_audio_enabled() -> bool:
+	return DisplayServer.get_name() != "headless" and app.audio.volume > 0.0
 
-static func brake_beat(index: int, count: int) -> float:
-	return BRAKE_FLOOR + (BRAKE_INTERVAL - BRAKE_FLOOR) * pow(float(index + 1) / count, 3.2)
+func prepare_fruit_round(a: Dictionary) -> void:
+	award_times.clear()
+	fruit_events = [[0.0, Sounds.FRUIT_SPIN, 1.0]]
+	next_fruit_event = 0
+	var flash := draw_flash_time()
+	var stop_cue := Sounds.FRUIT_DRAW if flash > 0.0 else sounds.clip("lamp_stop")
+	fruit_events.append([SPIN_TIME, stop_cue, 1.0])
+	duration = SPIN_TIME + maxf(STOP_BEAT, flash)
+	if a.gifts.is_empty():
+		return
+	for index in range(a.gifts.size()):
+		var clips: Array = Sounds.FRUIT_AWARDS[mini(index, 1)]
+		var travel := duration
+		var landing := travel + (TRAIN_AWARD_TRAVEL if a.special == "train" else EXTRA_AWARD_TRAVEL) / AWARD_CHASE_RATE
+		if index < Sounds.FRUIT_AWARDS.size():
+			fruit_events.append([duration, clips[0], AWARD_CHASE_RATE])
+			travel += clips[0].get_length() / AWARD_CHASE_RATE
+			fruit_events.append([travel, clips[1], AWARD_CHASE_RATE])
+			landing = travel + clips[1].get_length() / AWARD_CHASE_RATE
+		award_times.append(Vector3(duration, travel, landing))
+		fruit_events.append([landing, clips[2], 1.0])
+		duration = landing + clips[2].get_length()
 
-static func beat_total(steps: int, start: int, brake: int, cruise: float) -> float:
-	var total := 0.0
-	for i in range(start):
-		total += start_beat(i, start, cruise)
-	total += cruise * maxi(1, steps - start - brake)
-	for i in range(brake):
-		total += brake_beat(i, brake)
-	return total
-
-func play_lamp_cues(previous: float) -> void:
-	var previous_step := lamp_step
-	while lamp_step < lamp_beats.size() and elapsed >= lamp_beats[lamp_step]:
-		lamp_step += 1
-	if previous < SPIN_TIME and elapsed >= SPIN_TIME:
-		cue("lamp_stop")
-	elif elapsed < SPIN_TIME and lamp_step > previous_step:
-		cue("tick", 1.0 if lamp_step % 2 == 0 else .95)
-	var flight := flight_index()
-	if flight >= 0 and flight != flying_to:
-		cue("award_fly" if activity().get("special", "") != "train" else "train_move")
-		flying_to = flight
-	var shown := revealed_gifts()
-	if shown > gifts_shown:
-		var train: bool = activity().get("special", "") == "train"
-		var pitch := 1.0 + ((shown - 1) % 4) * .07
-		cue("train_step" if train else "gift", pitch)
-		gifts_shown = shown
+func play_fruit_events() -> void:
+	var event: Array = []
+	while next_fruit_event < fruit_events.size() and elapsed >= fruit_events[next_fruit_event][0]:
+		event = fruit_events[next_fruit_event]
+		next_fruit_event += 1
+	if event.is_empty():
+		return
+	var stream: AudioStreamWAV = event[1]
+	var rate: float = event[2]
+	var offset: float = (elapsed - event[0]) * rate
+	if offset < stream.get_length():
+		fruit_phase.stream = stream
+		fruit_phase.pitch_scale = rate
+		fruit_phase.volume_db = linear_to_db(float(app.audio.volume))
+		fruit_phase.play(offset)
 
 func count_coins(amount: int, clock: float) -> void:
 	# The model has already credited the result. This counter controls presentation only.
-	if amount > displayed_payout and clock - last_coin_sound >= CoinCount.TICK_INTERVAL:
-		cue("coin_count", CoinCount.tick_pitch(amount, int(activity().paid)))
+	if CoinCount.should_tick(displayed_payout, amount, int(fruit_round().paid), clock - last_coin_sound):
+		cue("coin_count", CoinCount.tick_pitch(amount, int(fruit_round().paid)))
 		last_coin_sound = clock
 	displayed_payout = amount
-
-func fruit_payout_at(a: Dictionary) -> int:
-	var age := elapsed - SPIN_TIME - STOP_BEAT
-	if age <= 0.0:
-		return 0
-	if a.gifts.is_empty():
-		return CoinCount.amount_at(int(a.paid), age)
-	var revealed := revealed_gifts()
-	var paid := 0
-	for i in range(revealed):
-		var part := mini(int(a.paid) - paid, Rules.prize_for_lamp(a, a.gifts[i]))
-		if i == revealed - 1:
-			var progress := (age - i * gift_interval() - AWARD_FLIGHT) / (gift_interval() - AWARD_FLIGHT - .035)
-			part = floori(part * ease(clampf(progress, 0.0, 1.0), .7))
-		paid += part
-	return paid
 
 func refresh() -> void:
 	var a := activity()
 	var allowed := ready_to_act()
-	var signature := [balance(), a.stake, a.stop, a.paid, a.spun, a.bets.hash(), a.repeat_bets.hash(), allowed, motion, celebrate]
-	if signature == last_signature and motion.is_empty():
+	var signature := [balance(), a.stake, a.stop, a.paid, a.spun, a.bets.hash(), a.repeat_bets.hash(), allowed, motion, refund_left,
+		[fruit_win.active, displayed_payout, fruit_preview.hash()] if fruit else [],
+		reel_win.active if not fruit else false, app.model.state.settings.reduced_motion]
+	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
 		return
 	last_signature = signature
 	var shown_payout := int(a.paid)
-	if fruit and motion == "spin":
-		shown_payout = displayed_payout
-	elif motion == "spin":
-		shown_payout = 0
-	elif not fruit and celebrate < celebration_time:
-		shown_payout = displayed_payout
-	counter.text = "账户金币  %d" % (balance() - int(a.paid) + shown_payout)
+	if motion == "spin" or (fruit and fruit_win.active):
+		shown_payout = displayed_payout if fruit else 0
+	if fruit and not fruit_preview.is_empty():
+		shown_payout = int(a.paid)
+	counter.text = "账户金币  %d" % (balance() - int(a.paid) + shown_payout - refund_left)
 	var counting := motion == "spin" and last_coin_sound >= 0.0 and elapsed - last_coin_sound < .14
-	counter.add_theme_color_override("font_color", GOLD if counting or celebrate < celebration_time else CREAM)
+	var wallet_pop: float = fruit_win.wallet_pulse() if fruit else reel_win.wallet_pulse()
+	counter.pivot_offset = counter.size * .5
+	counter.scale = Vector2.ONE * (1.0 + .09 * wallet_pop)
+	counter.add_theme_color_override("font_color", GOLD if counting or wallet_pop > .03 else CREAM)
 	if fruit:
 		var due := Rules.bet_total(a.repeat_bets)
 		var total := Rules.bet_total(a.bets) + due
-		start_button.disabled = not allowed or total == 0 or due > balance()
-		details_button.disabled = not motion.is_empty()
-		fruit_lights.queue_redraw()
+		var skippable := can_skip_fruit()
+		start_button.text = "跳过庆祝" if skippable else "开始"
+		start_button.tooltip_text = "同步余额 · Enter / 空格" if skippable else "开始跑灯 · Enter"
+		start_button.disabled = app.modal_open or (not skippable and (not allowed or refund_left > 0 or total == 0 or due > balance()))
+		details_button.disabled = not allowed
 	else:
-		reel_lines = Rules.winning_lines(a.grid) if motion.is_empty() and a.spun and a.paid > 0 else []
-		start_button.disabled = not allowed or balance() < a.stake
+		reel_lines = preview_lines if not preview_grid.is_empty() else (
+			Rules.winning_lines(a.grid) if motion.is_empty() and a.spun else [])
+		start_button.text = tr("跳过庆祝  ↵") if reel_win.active else tr("拉摇杆  ↵")
+		lever_hit.tooltip_text = tr("跳过庆祝 · Enter / 空格") if reel_win.active else tr("拉摇杆或按 Enter")
+		start_button.disabled = not allowed or (not reel_win.active and balance() < a.stake)
 		lever_hit.disabled = start_button.disabled
-		mutations[0].disabled = not allowed or a.stake == 1
-		mutations[1].disabled = not allowed or a.stake == Rules.MAX_BET
-		update_reels(a.grid)
+		update_reels(a.grid if preview_grid.is_empty() else preview_grid)
 	queue_redraw()
 
 func update_reels(grid: Array) -> void:
-	var winners := []
-	for line in reel_lines:
-		winners.append_array(line)
+	var shake: Vector2 = reel_win.shake_offset()
 	for col in range(3):
+		var strip: Control = strips_tiles[col][0].get_parent()
+		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0) + shake
 		var steps := 9 + 3 * col
 		var travel := float(steps)
 		if motion == "spin":
@@ -535,35 +680,25 @@ func update_reels(grid: Array) -> void:
 			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y
 			var icon: TextureRect = tile.get_child(0)
 			var rim: Panel = tile.get_child(1)
-			var lit := row * 3 + col in winners
-			var time := celebrate - REEL_WIN_BEAT - (col + row) * REEL_WIN_STAGGER
-			var raised := 0.0
-			var glow := 0.0
-			if lit:
-				if time < REEL_WIN_RISE:
-					raised = ease(clampf(time / REEL_WIN_RISE, 0, 1), .42)
-				else:
-					var settle := smoothstep(REEL_WIN_HOLD, REEL_WIN_HOLD + REEL_WIN_SETTLE, time - REEL_WIN_RISE)
-					raised = 1.0 - settle
-				glow = smoothstep(.04, REEL_WIN_RISE + .04, time)
-				glow *= 1.0 - smoothstep(REEL_WIN_RISE + REEL_WIN_HOLD, REEL_WIN_RISE + REEL_WIN_HOLD + REEL_WIN_SETTLE, time)
-			icon.texture = portraits[symbol]
-			icon.scale = Vector2.ONE * (1.0 + .16 * raised)
-			rim.visible = lit
-			rim.modulate.a = .56 * smoothstep(0.0, REEL_WIN_RISE, time) + .44 * glow
-			tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol], Color("a7895c"), 10))
-
-func draw_reel_lines() -> void:
-	for line in reel_lines:
-		for i in range(line.size() - 1):
-			var first: int = line[i]
-			var next: int = line[i + 1]
-			var start := Vector2(first % 3, floori(first / 3.0))
-			var end := Vector2(next % 3, floori(next / 3.0))
-			var origin := REEL_ORIGIN + REEL_TILE_SIZE * .5
-			var start_time := REEL_WIN_BEAT + (start.x + start.y) * REEL_WIN_STAGGER
-			var light := smoothstep(start_time + .03, start_time + .16, celebrate)
-			draw_line(origin + start * REEL_STEP, origin + end * REEL_STEP, Color(GOLD, .72 * light), 2.5, true)
+			var cell := row * 3 + col
+			var highlight := 0.0
+			var dim := 0.0
+			var bounce := 1.0
+			if row >= 0 and motion.is_empty():
+				if reel_win.active:
+					highlight = reel_win.rim_for(cell)
+					dim = reel_win.dim_for(cell)
+					bounce = reel_win.symbol_scale(cell)
+				elif app.model.state.settings.reduced_motion and reel_lines.any(func(line): return cell in line):
+					highlight = .55
+			if icon.texture != portraits[symbol]:
+				icon.texture = portraits[symbol]
+				tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol], Color("a7895c"), 10))
+			icon.scale = Vector2.ONE * bounce
+			icon.material.set_shader_parameter("dim", dim)
+			rim.visible = highlight > 0.0
+			rim.modulate.a = highlight
+			tile.self_modulate = Color.WHITE.lerp(Color("8b886c"), dim)
 
 func lamp_position(index: int) -> Vector2:
 	if index < 7:
@@ -575,7 +710,7 @@ func lamp_position(index: int) -> Vector2:
 	return Vector2(0, 24 - index)
 
 func highlight() -> int:
-	var a := activity()
+	var a := fruit_round()
 	if motion != "spin":
 		return int(a.stop)
 	if elapsed >= SPIN_TIME:
@@ -585,22 +720,67 @@ func highlight() -> int:
 	return posmod(maxi(0, prior_lamp) + lamp_step, count)
 
 func revealed_gifts() -> int:
-	var count: int = activity().gifts.size()
 	if motion.is_empty():
-		return count
-	return clampi(1 + floori((elapsed - SPIN_TIME - STOP_BEAT - AWARD_FLIGHT) / gift_interval()), 0, count)
+		return fruit_round().gifts.size()
+	var count := 0
+	for timing in award_times:
+		if elapsed < timing.z:
+			break
+		count += 1
+	return count
 
-func gift_interval() -> float:
-	return FEATURE_GAPS.get(activity().get("special", ""), GIFT_TIME)
+func revealed_gift_lamps() -> Array:
+	return fruit_round().gifts.slice(0, revealed_gifts())
+
+func draw_flash_time() -> float:
+	return Sounds.FRUIT_DRAW.get_length() if int(fruit_round().stop) in Rules.DRAW_CELLS else 0.0
+
+func draw_flash_strength() -> float:
+	var age := elapsed - SPIN_TIME
+	if motion.is_empty() or age < 0.0 or draw_flash_time() <= 0.0:
+		return -1.0
+	if age < draw_flash_time():
+		if age < DRAW_FLASH_ONSETS[1]:
+			return 1.0 - smoothstep(.27, .344, age)
+		return flash_on_beats(age, DRAW_FLASH_ONSETS, .145, .211)
+	var flight := flight_index()
+	if flight >= 0:
+		var timing := award_times[flight]
+		if elapsed < timing.y:
+			var clip_time := (elapsed - timing.x) * AWARD_CHASE_RATE
+			if clip_time >= AWARD_SPAWN_NOTE_COUNT * AWARD_SPAWN_NOTE_INTERVAL:
+				return 0.0
+			var note_age := fposmod(clip_time, AWARD_SPAWN_NOTE_INTERVAL)
+			# Keep the rapid pulses softer than the four draw flashes.
+			return .42 * (1.0 - smoothstep(.018, .053, note_age))
+	return -1.0
+
+static func flash_on_beats(age: float, onsets: Array, hold: float, fade_end: float) -> float:
+	var strength := 0.0
+	for onset in onsets:
+		if age >= onset:
+			strength = 1.0 - smoothstep(hold, fade_end, age - onset)
+	return strength
 
 func flight_index() -> int:
 	if motion.is_empty():
 		return -1
-	var age := elapsed - SPIN_TIME - STOP_BEAT
-	if age < 0.0:
-		return -1
-	var index := floori(age / gift_interval())
-	return index if index < activity().gifts.size() and fposmod(age, gift_interval()) < AWARD_FLIGHT else -1
+	var index := revealed_gifts()
+	return index if index < award_times.size() and elapsed >= award_times[index].x else -1
+
+func award_route(a: Dictionary, flight: int) -> Vector2i:
+	var train: bool = a.get("special", "") == "train" and a.gifts.size() > 2
+	var first: int = a.gifts[flight - 1] if train and flight > 0 else a.stop
+	var count := Rules.TRACK.size()
+	var steps := posmod(int(a.gifts[flight]) - first, count)
+	if not train and a.gifts.size() <= 3 and steps < count / 2.0:
+		steps += count
+	return Vector2i(first, steps)
+
+func award_step(route: Vector2i, timing: Vector3, time: float) -> int:
+	var progress := clampf(inverse_lerp(timing.y, timing.z, time), 0.0, 1.0)
+	var travel: float = Tween.interpolate_value(0.0, float(route.y), progress, 1.0, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+	return floori(travel)
 
 func lamp_trail(index: int, head: int) -> float:
 	if motion != "spin" or elapsed >= SPIN_TIME:
@@ -632,7 +812,7 @@ func ink(message: String, at: Vector2, points: int, shade: Color = CREAM, width:
 func _draw() -> void:
 	if app == null or activity().is_empty():
 		return
-	box(Rect2(2, 2, 676, 548), BARK, Color("3f3028"), 22)
+	box(Rect2(Vector2.ZERO, Vector2(CANVAS)).grow(-CABINET_INSET), BARK, Color("3f3028"), CABINET_RADIUS)
 	box(Rect2(9, 9, 662, 533), GREEN, Color("b68b5c"), 17)
 	box(Rect2(17, 52, 646, 41), BED, Color("52735b"))
 	ink(Rules.NAMES[activity().kind], Vector2(25, 37), 23)
@@ -640,14 +820,14 @@ func _draw() -> void:
 		draw_fruit()
 	else:
 		draw_reels()
-	if celebrate < celebration_time and activity().paid > 0:
-		draw_coin_burst()
 
 func draw_reels() -> void:
 	var a := activity()
+	draw_set_transform(reel_win.shake_offset())
 	box(Rect2(17, 106, 430, 289), BED, Color("9c8050"), 14)
-	draw_reel_lines()
-	ink("横、竖、斜共 8 条线路", Vector2(27, 127), 13, MINT)
+	var preview := not preview_grid.is_empty()
+	var heading := ("特效预览 · %d 线" % reel_lines.size()) if preview else tr("横、竖、斜共 8 条线路")
+	ink(heading, Vector2(27, 127), 13, MINT)
 	var lever_base := Vector2(561, 340)
 	var pressed := lever_hit.is_pressed() or motion == "spin" and elapsed < .2
 	var knob := Vector2(561, 171).lerp(Vector2(610, 292), 1.0 if pressed else 0.0)
@@ -659,36 +839,35 @@ func draw_reels() -> void:
 	draw_circle(knob, 26, Color("864737"), true, -1, true)
 	draw_circle(knob - Vector2(2, 4), 21, Color("d98262"), true, -1, true)
 	draw_circle(knob - Vector2(9, 12), 6, Color("ffd59a"), true, -1, true)
-	box(Rect2(83, 407, 169, 47), Color("745025"), GOLD, 12)
-	ink("押注  %d 金币" % a.stake, Vector2(85, 439), 21, CREAM, 165, true)
-	var result := "拉下摇杆开始"
+	draw_set_transform(Vector2.ZERO)
+	box(Rect2(24, 407, 287, 47), Color("745025"), GOLD, 12)
+	ink("押注  %d 金币" % a.stake, Vector2(25, 427), 17, CREAM, 285, true)
+	ink("左键加押 · 右键减押", Vector2(25, 445), 12, MINT, 285, true)
+	var result := ""
 	var hint := "1 线 ×2   ·   2 线 ×8   ·   3 线 ×16   ·   最高 ×512"
 	var won := false
 	if motion == "spin":
 		result = "转轮转动中…"
-	elif a.spun:
-		won = a.paid > 0
-		result = "+%d 金币" % a.paid if won else "本局未连线"
-		if won:
-			var lines := Rules.winning_lines(a.grid).size()
-			hint = "%d 条连线   ×%d   ·   本局净赚 %d 金币" % [lines, Rules.REEL_MULTIPLIERS[lines], maxi(0, a.paid - a.round_stake)]
-	box(Rect2(24, 461, 630, 75), Color("594322") if won else BED, GOLD if won else Color("52735b"))
-	ink(result, Vector2(28, 498), 29 if won else 20, GOLD, 622, true)
-	var short_of_coins: bool = motion.is_empty() and balance() < a.stake
+	elif a.spun or preview:
+		var paid := preview_paid if preview else int(a.paid)
+		var round_stake := 1 if preview else int(a.round_stake)
+		var net := paid - round_stake
+		won = not reel_lines.is_empty()
+		result = tr("返还 %d 金币") % paid if won else tr("本局未连线")
+		var net_label := tr("净收益 %+d 金币") % net if net != 0 else tr("本局回本")
+		hint = tr("%d 条连线   ·   %s") % [reel_lines.size(), net_label]
+		if preview:
+			hint = tr("调试样本   ·   %s") % hint
+	var short_of_coins: bool = motion.is_empty() and not a.spun and not preview and balance() < a.stake
 	if short_of_coins:
 		hint = "金币不足，下局需 %d 金币" % a.stake
-		box(Rect2(171, 502, 338, 29), WARNING_FILL, WARNING_RIM, 6)
-	ink(hint, Vector2(28, 523), 14, CREAM if short_of_coins or won else MINT, 622, true)
-
-func draw_coin_burst() -> void:
-	var t := celebrate / celebration_time
-	for i in range(16):
-		var direction := Vector2.from_angle(-PI + .18 + (PI - .36) * i / 15.0)
-		var center := Vector2(339, 489) if not fruit else Vector2(235, 287)
-		var point := center + direction * (28 + t * (115 + 14 * (i % 4))) + Vector2(0, 76 * t * t)
-		var shade := Color(GOLD, (1.0 - t) * .95)
-		draw_circle(point, 3 + i % 3, shade, true, -1, true)
-		draw_arc(point, 3 + i % 3, -PI, 0, 8, Color(CREAM, shade.a), 1, true)
+	box(Rect2(223, 58, 428, 29), WARNING_FILL if short_of_coins else Color("594322") if won else BED,
+		WARNING_RIM if short_of_coins else GOLD if won else Color("52735b"), 6)
+	ink(hint, Vector2(231, 78), 14, CREAM if short_of_coins or won else MINT, 412, true)
+	if not result.is_empty():
+		box(Rect2(24, 461, 630, 75), Color("594322") if won else BED, GOLD if won else Color("52735b"))
+		if not reel_win.active:
+			ink(result, Vector2(28, 506), 29 if won else 20, GOLD, 622, true)
 
 static func trim_portrait(portrait: Texture2D) -> Texture2D:
 	var sheet := portrait
@@ -715,28 +894,53 @@ static func fitted_portrait(portrait: Texture2D, center: Vector2, extent: float)
 	return Rect2(center - fitted * .5, fitted)
 
 func draw_fruit() -> void:
-	var a := activity()
+	var a := fruit_round()
 	var feature: String = a.get("special", "")
 	var highlighted := highlight()
-	var revealed := revealed_gifts()
-	var shown_lamps: Array = a.gifts.slice(0, revealed)
-	var sweep_all: bool = feature == "super" and motion.is_empty()
+	var shown_lamps := revealed_gift_lamps()
+	var revealed := shown_lamps.size()
+	var flash := draw_flash_strength()
+	var chase := award_chase(a)
 	var bets := a.staked as Array if motion == "spin" else Rules.next_bets(a)
-	ink("左键加押 · 右键减少 · 支持长按", Vector2(25, 108), 12, MINT)
-	ink("每个角色最多押 50 金币", Vector2(463, 108), 12, MINT)
+	ink("左键加押 · 右键减少 · 支持长按 · 每个角色最多押 50 金币", Vector2(222, 67), 12, MINT)
 	box(Rect2(18, 112, 645, 294), BED, Color("9c8050"), 14)
+	var shake := Vector2.ZERO
+	var strike := elapsed + (fruit_win.time if fruit_win.active else 0.0) - SPIN_TIME
+	if a.gifts.is_empty() and fruit_grade >= 3 and (motion == "spin" or fruit_win.active):
+		shake.x = sin(strike * 95.0) * 2.6 * FruitWinEffect.envelope(strike, .115)
+	draw_set_transform(shake)
 	for i in range(Rules.TRACK.size()):
 		var tile: Array = Rules.TRACK[i]
 		var spot := LAMP_ORIGIN + lamp_position(i) * LAMP_STEP
-		var head := i == highlighted
-		var selected: bool = head or (motion.is_empty() or elapsed >= SPIN_TIME) and i == a.stop or i in shown_lamps
+		var flashing: bool = i == a.stop and flash >= 0.0
+		var head := i == highlighted and not flashing
+		var prize := i in shown_lamps
+		var parked: bool = elapsed >= SPIN_TIME and i == a.stop and not flashing
+		var selected := head or parked or prize
 		var bet: int = 0 if tile[0] == Rules.REPLAY else bets[tile[0]]
-		var rim := Color("fffbb0") if head else Color("80edba") if selected else Color("b58746") if bet > 0 else Color("a99868")
+		var rim := Color("fffbb0") if head else GOLD if selected else Color("b58746") if bet > 0 else Color("a99868")
 		var frame: Array = LAMP_FRAMES[tile[1]] if tile[0] in [Rules.REPLAY, 0] else []
 		var tile_rect := Rect2(spot, LAMP_SIZE)
-		var surface := Color("ffd058") if head else Color("9de8ad") if selected else Color("f7e5bf") if bet > 0 else Color("d8cba7")
+		var surface := Color("ffd058") if head else Color("eec68a") if selected else Color("f7e5bf") if bet > 0 else Color("d8cba7")
 		if not frame.is_empty() and not selected:
 			surface = surface.lerp(frame[0], .29)
+		var lamp_age := fruit_lamp_hit_age(a, i)
+		var impact_grade := maxi(fruit_grade, 2) if not a.gifts.is_empty() else fruit_grade
+		var zoom := FruitWinEffect.hit_scale(lamp_age, impact_grade)
+		tile_rect = Rect2(tile_rect.get_center() - LAMP_SIZE * zoom * .5, LAMP_SIZE * zoom)
+		var hit_flash := FruitWinEffect.envelope(lamp_age, FruitWinEffect.HIT_TIME) if impact_grade > 0 else 0.0
+		var power: float = fruit_win.lamp_power(i)
+		var behind := posmod(chase.x - i, Rules.TRACK.size())
+		var chase_light := 1.0 - .18 * behind if chase.x >= 0 and behind <= chase.y else 0.0
+		var dim := .26 * (1.0 - power) if not selected and not flashing and (
+			(motion == "spin" and elapsed >= SPIN_TIME and not a.gifts.is_empty()) or fruit_win.active and fruit_grade >= 2) else 0.0
+		if fruit_win.active:
+			dim *= fruit_win.finish_fade()
+		if chase_light > 0.0:
+			dim = 0.0
+			surface = surface.lerp(Color("ffdb83"), chase_light)
+		surface = surface.darkened(dim).lerp(FruitWinEffect.WarmWhite, maxf(hit_flash * .65, power * .73))
+		rim = rim.darkened(dim).lerp(FruitWinEffect.Gold, maxf(power, chase_light))
 		box(tile_rect, surface, rim, 7)
 		var trail := lamp_trail(i, highlighted)
 		if trail > 0.0:
@@ -744,17 +948,34 @@ func draw_fruit() -> void:
 			draw_rect(tile_rect.grow(-3), Color("77ffe7", trail * .95), false, 3.0, true)
 		var portrait := replay_portrait if tile[0] == Rules.REPLAY else portraits[tile[0]]
 		var extent := SMALL_ICON_SIZE if tile[1] == Rules.SMALL_MULTIPLIER else LARGE_ICON_SIZE
-		draw_texture_rect(portrait, fitted_portrait(portrait, tile_rect.get_center(), extent), false)
-		var light := Color("fffde6") if selected or sweep_all else Color("81624a").lerp(Color("7bffed"), trail)
-		draw_circle(spot + Vector2(LAMP_SIZE.x - 11, 10), 6.0 if head else 3.5 + trail * 2.0, light, true, -1, true)
+		var shade := Color.WHITE.darkened(dim)
+		draw_texture_rect(portrait, fitted_portrait(portrait, tile_rect.get_center(), extent * zoom), false, shade)
+		var light := Color("fffde6") if selected else Color("81624a").lerp(Color("7bffed"), trail)
+		light = light.lerp(FruitWinEffect.WarmWhite, maxf(power, hit_flash))
+		var bulb := tile_rect.position + Vector2(tile_rect.size.x - 11, 10)
+		draw_circle(bulb, 6.0 if head or prize else 3.5 + maxf(trail, power) * 2.0, light, true, -1, true)
 		if not frame.is_empty():
 			draw_lamp_frame(tile_rect, frame, selected)
 			if tile[0] == Rules.REPLAY:
 				var p := spot + Vector2(12, 17)
 				draw_colored_polygon(PackedVector2Array([p + Vector2(0, -6), p + Vector2(4, 0), p + Vector2(0, 6), p + Vector2(-4, 0)]), frame[2])
-		if head:
+		if flashing:
+			draw_flash_style.bg_color = Color("1b332d", .34).lerp(Color("fff0a0", .65), flash)
+			draw_style_box(draw_flash_style, tile_rect)
+		if head or prize:
 			draw_rect(tile_rect.grow(-3), Color("fff0a4"), false, 3.0, true)
 			draw_rect(tile_rect.grow(-6), Color("fffde8"), false, 1.0, true)
+		elif selected:
+			var lock_alpha := fruit_win.finish_fade() if fruit_win.active else 1.0
+			draw_rect(tile_rect.grow(-3), Color(FruitWinEffect.WarmWhite, lock_alpha), false, 1.6, true)
+		if hit_flash > 0.0 and impact_grade >= 2:
+			var ring := tile_rect.grow(lerpf(2.0, 8.0, 1.0 - hit_flash))
+			draw_rect(ring, Color(FruitWinEffect.Gold, hit_flash * .75), false, 1.8, true)
+		if chase_light > 0.0:
+			var lead := behind == 0
+			draw_rect(tile_rect.grow(-3), Color(FruitWinEffect.WarmWhite, chase_light), false, 3.5 if lead else 2.0, true)
+			if lead:
+				draw_circle(bulb, 6.0, FruitWinEffect.WarmWhite, true, -1, true)
 	if feature == "train":
 		for i in range(1, shown_lamps.size()):
 			var first := LAMP_ORIGIN + lamp_position(shown_lamps[i - 1]) * LAMP_STEP + LAMP_SIZE * .5
@@ -764,7 +985,7 @@ func draw_fruit() -> void:
 			draw_line(first + direction * trim, second - direction * trim, Color("ff9950"), 5.0, true)
 			draw_line(first + direction * trim, second - direction * trim, GOLD, 2.0, true)
 	draw_fruit_result(a, revealed)
-	draw_award_motion(a, revealed)
+	draw_set_transform(Vector2.ZERO)
 	var due := Rules.bet_total(a.repeat_bets)
 	var total := Rules.bet_total(bets)
 	var summary := "已押  %d 金币" % total
@@ -773,8 +994,8 @@ func draw_fruit() -> void:
 		summary = "押分 %d · 开局扣 %d 金币" % [total, due]
 	if short_of_coins:
 		summary = "差 %d 金币 · 右键减少押分" % (due - balance())
-		box(Rect2(349, 502, 300, 29), WARNING_FILL, WARNING_RIM, 6)
-	ink(summary, Vector2(361, 522), 14, CREAM if short_of_coins else GOLD)
+		box(Rect2(215, 70, 436, 20), WARNING_FILL, WARNING_RIM, 6)
+	ink(summary, Vector2(222, 86), 13, CREAM if short_of_coins else GOLD)
 	for i in range(Rules.FRUIT_ACTORS.size()):
 		var spot := bet_position(i)
 		var on: bool = bets[i] > 0
@@ -797,147 +1018,164 @@ func draw_lamp_frame(rect: Rect2, palette: Array, lit: bool) -> void:
 			var angle := -PI + corner * PI * .5 + i * PI / 8
 			points.append(corners[corner] + Vector2.from_angle(angle) * radius)
 	points.append(points[0])
-	var phase := 0.0 if app.model.state.settings.reduced_motion else border_time * .6
 	for i in range(points.size() - 1):
-		var shift := fposmod(float(i) / (points.size() - 1) + phase, 1.0) * palette.size()
+		var shift := fposmod(float(i) / (points.size() - 1), 1.0) * palette.size()
 		var color: Color = palette[int(shift)].lerp(palette[(int(shift) + 1) % palette.size()], fposmod(shift, 1.0))
 		draw_line(points[i], points[i + 1], color, 3.5 if lit else 2.7, true)
-
-func draw_fruit_lights() -> void:
-	if celebrate >= celebration_time or app.model.state.settings.reduced_motion:
-		return
-	var feature: String = activity().get("special", "")
-	if special_tier == 0 and feature.is_empty():
-		return
-	var t := celebrate / celebration_time
-	var decay := 1.0 - pow(t, 1.65)
-	var pulse := .5 + .5 * cos(celebrate * TAU * 1.8)
-	var energy := decay * (.25 + .75 * pulse * pulse)
-	var palette: Array = FEATURE_COLORS[feature] if not feature.is_empty() else LAMP_FRAMES[special_tier]
-	var large := special_tier == 100 or feature == "super"
-	var color_step := floori(celebrate * 4.0)
-	var tint: Color = palette[color_step % palette.size()].lerp(Color("ffe8b2"), .26)
-	var whole := Rect2(5, 5, CANVAS.x - 10, CANVAS.y - 10)
-	fruit_lights.draw_rect(whole, Color(tint, energy * (.43 if feature == "super" else .36 if large else .29)))
-	fruit_lights.draw_rect(whole.grow(-4), Color(tint, .42 + .55 * energy), false, 6.0 + 3.0 * energy, true)
-	fruit_lights.draw_rect(whole.grow(-12), Color(tint, energy * .62), false, 2.0, true)
-	for i in range(Rules.TRACK.size()):
-		var tile := Rect2(LAMP_ORIGIN + lamp_position(i) * LAMP_STEP, LAMP_SIZE)
-		var wave := .5 + .5 * cos(i * TAU / 12.0 - celebrate * TAU * 2.0)
-		fruit_lights.draw_rect(tile.grow(-3), Color(palette[(i + color_step) % palette.size()], decay * (.32 + .63 * wave)), false, 2.0 + 2.0 * wave, true)
-	var center := Vector2(340, 273)
-	var ray_count := 20 if feature == "super" else 14 if large else 8
-	for i in range(ray_count):
-		var angle := i * TAU / ray_count + celebrate * .43
-		var beam := PackedVector2Array([center + Vector2.from_angle(angle) * 106.0,
-			center + Vector2.from_angle(angle - .062) * 378.0, center + Vector2.from_angle(angle + .062) * 378.0])
-		fruit_lights.draw_colored_polygon(beam, Color(palette[i % palette.size()], energy * .22))
-	var count := 56 if feature == "super" else 38 if large else 24
-	for i in range(count):
-		var age := clampf((celebrate - .018 * (i % 9)) / celebration_time, 0.0, 1.0)
-		var direction := Vector2.from_angle(i * 2.39996)
-		var point := center + direction * (78 + (170 + i % 5 * 26) * ease(age, .66)) + Vector2(0, age * age * 70.0)
-		var color := Color(palette[i % palette.size()].lerp(CREAM, .48), (1.0 - age) * .92)
-		var radius := 2.0 + i % 4
-		fruit_lights.draw_line(point - Vector2(radius * 1.5, 0), point + Vector2(radius * 1.5, 0), color, 2.0, true)
-		fruit_lights.draw_line(point - Vector2(0, radius * 1.8), point + Vector2(0, radius * 1.8), color, 2.0, true)
-
-func draw_fruit_result(a: Dictionary, revealed: int) -> void:
-	var feature: String = a.get("special", "") if motion.is_empty() or elapsed >= SPIN_TIME else ""
-	var tier := highest_special(a) if a.spun and motion.is_empty() else 0
-	var rim: Color = FEATURE_COLORS[feature][0] if not feature.is_empty() else LAMP_FRAMES[tier][0] if tier > 0 else Color("52735b")
-	var featured := not feature.is_empty() or tier > 0
-	box(Rect2(109, 159, 461, 199), BED.lerp(rim, .15) if featured else GREEN, rim, 14)
-	var title := "押选底部角色"
-	var primary := "每项 1–50 金币"
-	var detail := "同一局可以押多个角色"
-	var shown_payout := 0
-	if motion == "spin" and elapsed < SPIN_TIME:
-		title = "正在跑灯"
-		primary = "•  •  •"
-		detail = "等待停灯"
-	elif a.spun:
-		title = "抽奖格 · 送灯" if not a.gifts.is_empty() else "本局开奖结果"
-		shown_payout = displayed_payout if motion == "spin" else int(a.paid)
-		primary = "+%d 金币" % shown_payout if shown_payout > 0 else "停灯" if motion == "spin" else "未中奖"
-		detail = "金币已到账" if a.paid > 0 else "停在已押角色时得分"
-		if motion == "spin":
-			var flight := flight_index()
-			if a.gifts.is_empty():
-				detail = "正在派彩金币" if a.paid > 0 else "本格未得分"
-			elif flight >= 0:
-				detail = "飞向第 %d / %d 格" % [flight + 1, a.gifts.size()]
-			elif revealed == 0:
-				detail = "抽奖格已锁定"
-			else:
-				var prior := 0
-				for i in range(revealed - 1):
-					prior += Rules.prize_for_lamp(a, a.gifts[i])
-				var prize := mini(maxi(0, int(a.paid) - prior), Rules.prize_for_lamp(a, a.gifts[revealed - 1]))
-				detail = "第 %d / %d 格" % [revealed, a.gifts.size()]
-				detail += "   ·   本格 +%d 金币" % prize if prize > 0 else "   ·   本格未得分"
-	if not feature.is_empty():
-		title = Rules.SPECIAL_NAMES[feature]
-		if feature == "super":
-			draw_super_prize_lamps(a, revealed)
-		if motion == "spin":
-			if shown_payout == 0:
-				primary = "点亮 %d / %d" % [revealed, a.gifts.size()]
-	elif tier > 0:
-		title = "头奖  ×100" if tier == 100 else "大奖  ×%d" % tier
-		if a.staked[0] == 0:
-			detail = "大奖格未押分"
-	ink(title, Vector2(119, 207), 26 if featured else 17, rim.lerp(CREAM, .44) if featured else MINT, 441, true)
-	ink(primary, Vector2(119, 270), 41 if featured else 29, GOLD, 441, true)
-	ink(detail, Vector2(119, 318), 14, CREAM, 441, true)
 
 func lamp_center(lamp: int) -> Vector2:
 	return LAMP_ORIGIN + lamp_position(lamp) * LAMP_STEP + LAMP_SIZE * .5
 
-func draw_award_motion(a: Dictionary, revealed: int) -> void:
-	if motion.is_empty() or app.model.state.settings.reduced_motion:
-		return
-	var age := elapsed - SPIN_TIME - STOP_BEAT
-	if age < 0.0 or a.gifts.is_empty():
-		return
-	var t := fposmod(age, gift_interval())
-	var flight := flight_index()
-	if flight >= 0:
-		var train: bool = a.get("special", "") == "train"
-		var first := lamp_center(a.gifts[flight - 1] if train and flight > 0 else a.stop)
-		var target := lamp_center(a.gifts[flight])
-		var middle := (first + target) * .5
-		if not train:
-			middle = middle.lerp(Vector2(340, 263), .62)
-		var progress := clampf(t / AWARD_FLIGHT, 0.0, 1.0)
-		var previous := first
-		var tint := Color("ffa952") if train else Color("71ffe3")
-		for i in range(1, 13):
-			var p := progress * i / 12.0
-			var point := first.lerp(middle, p).lerp(middle.lerp(target, p), p)
-			draw_line(previous, point, Color(tint, lerpf(.15, .95, i / 12.0)), 5.0, true)
-			previous = point
-		draw_circle(previous, 11.0, Color(tint, .32), true, -1, true)
-		draw_circle(previous, 5.3, Color("fffce8"), true, -1, true)
-	elif revealed > 0:
-		var hit_age := t - AWARD_FLIGHT
-		var flash := clampf(1.0 - hit_age / .26, 0.0, 1.0)
-		var center := lamp_center(a.gifts[revealed - 1])
-		draw_arc(center, 14.0 + (1.0 - flash) * 20.0, 0.0, TAU, 28, Color("fff6b1", flash), 4.0, true)
-		for i in range(7):
-			var ray := Vector2.from_angle(i * TAU / 7.0)
-			var point := center + ray * (16.0 + (1.0 - flash) * 22.0)
-			draw_line(point, point + ray * 5.0, Color("fff4a1", flash), 2.0, true)
+func fruit_lamp_hit_age(a: Dictionary, lamp: int) -> float:
+	if app.model.state.settings.reduced_motion or (motion.is_empty() and not fruit_win.active):
+		return -1.0
+	var clock := elapsed + (fruit_win.time if fruit_win.active else 0.0)
+	var gift: int = a.gifts.find(lamp)
+	if gift >= 0 and gift < award_times.size() and clock >= award_times[gift].z:
+		return clock - award_times[gift].z
+	return clock - SPIN_TIME if lamp == a.stop else -1.0
 
-func draw_super_prize_lamps(a: Dictionary, revealed: int) -> void:
-	for i in range(a.gifts.size()):
-		var lamp: int = a.gifts[i]
-		var symbol: int = Rules.TRACK[lamp][0]
-		var center := Vector2(142 if i < 4 else 537, 185 + (i % 4) * 46)
-		var on := i < revealed
-		var colors: Array = FEATURE_COLORS["super"]
-		var color: Color = colors[i % colors.size()]
-		draw_circle(center, 19.0, Color(color, .45) if on else BED, true, -1, true)
-		draw_arc(center, 18.0, 0.0, TAU, 24, color if on else Color("526d5f"), 2.0, true)
-		var image_modulate := Color.WHITE if on else Color(.63, .68, .65, .62)
-		draw_texture_rect(portraits[symbol], fitted_portrait(portraits[symbol], center, 28.0), false, image_modulate)
+func award_chase(a: Dictionary) -> Vector2i:
+	var flight := flight_index()
+	if flight < 0 or app.model.state.settings.reduced_motion:
+		return Vector2i(-1, 0)
+	var timing := award_times[flight]
+	if elapsed < timing.y:
+		return Vector2i(-1, 0)
+	var route := award_route(a, flight)
+	var step := award_step(route, timing, elapsed)
+	return Vector2i(posmod(route.x + step, Rules.TRACK.size()), mini(4, step))
+
+func draw_fruit_result(a: Dictionary, revealed: int) -> void:
+	var rolling := motion == "spin" and elapsed < SPIN_TIME
+	var awarded: bool = a.spun and not rolling
+	var full := awarded and fruit_grade >= 3
+	var rim := GOLD if full else Color("52735b")
+	box(FruitWinEffect.PANEL, BED.lerp(rim, .10) if full else GREEN, rim, 14)
+	if not awarded:
+		fruit_win.hide_result()
+		ink("正在跑灯" if rolling else "押选底部角色", Vector2(119, 230), 24, MINT, 441, true)
+		ink("等待停灯" if rolling else "每项 1–50 金币", Vector2(119, 281), 17, CREAM, 441, true)
+		return
+	var paid := int(a.paid)
+	var settled := motion.is_empty() and not fruit_win.active
+	var special: bool = not str(a.special).is_empty() or a.gifts.size() > 1
+	if not a.gifts.is_empty() and (revealed == 0 or (special and motion == "spin")):
+		fruit_win.hide_result()
+		var title: String = Rules.SPECIAL_NAMES.get(a.special, "抽奖格 · 送灯")
+		ink(title, Vector2(119, 193), 22, GOLD if fruit_grade >= 2 else MINT, 441, true)
+		if revealed == 0:
+			ink("抽奖格已锁定", Vector2(119, 262), 18, MINT, 441, true)
+			return
+		draw_fruit_awards(a, revealed)
+		ink("已揭晓 %d / %d" % [revealed, a.gifts.size()], Vector2(119, 338), 16, CREAM, 441, true)
+		return
+	fruit_win.multiplier.hide()
+	if not full:
+		ink("本轮获得金币", Vector2(119, 191), 21, GOLD if paid > 0 else MINT, 441, true)
+		var counting := not settled and fruit_grade == 2
+		fruit_win.show_net(paid, fruit_win.time if counting else 1.0, .45 if counting else 0.0, .10, FruitWinEffect.PANEL.get_center().y)
+		return
+	if special:
+		var title: String = "特殊派奖 · " + str(Rules.SPECIAL_NAMES.get(a.special, "送灯"))
+		ink(title, Vector2(119, 191), 21, GOLD, 441, true)
+		draw_fruit_summary_portraits(a)
+		fruit_win.show_net(paid, 1.0 if settled else fruit_win.time - .12,
+			0.0 if settled else FruitWinEffect.NET_COUNT, FruitWinEffect.NET_BOUNCE, 295)
+	else:
+		var lamp: int = a.stop if a.gifts.is_empty() else a.gifts[0]
+		var age := 3.0 if settled else fruit_lamp_hit_age(a, lamp)
+		var title := "头奖" if fruit_grade == 4 else "大奖"
+		draw_fruit_odds(title, int(Rules.TRACK[lamp][1]), age)
+		draw_fruit_reveal(lamp, age, settled)
+		fruit_win.show_net(paid, age - FruitWinEffect.NET_START,
+			0.0 if settled else FruitWinEffect.NET_COUNT, FruitWinEffect.NET_BOUNCE, 297)
+	if fruit_win.net_label.visible:
+		ink("本轮获得金币", Vector2(119, 348), 15, CREAM, 441, true)
+
+func draw_fruit_odds(title: String, odds: int, age: float) -> void:
+	var slide_start := FruitWinEffect.MULTIPLIER_START + FruitWinEffect.MULTIPLIER_HOLD
+	if age >= FruitWinEffect.NET_START:
+		fruit_win.multiplier.hide()
+		ink("%s · ×%d" % [title, odds], Vector2(119, 191), 21, GOLD, 441, true)
+		return
+	var slide := smoothstep(slide_start, FruitWinEffect.NET_START, age)
+	var font: Font = app.ui_theme.default_font
+	var points := 21 + font_size_bonus
+	var heading := title + " · "
+	var heading_width := font.get_string_size(heading, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	var odds_width := font.get_string_size("×%d" % odds, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	var target := Vector2(340 + heading_width * .5, 191 - (font.get_ascent(points) - font.get_descent(points)) * .5)
+	ink(heading if slide > .05 else title, Vector2(119 - odds_width * .5 * slide, 191), 21, GOLD, 441, true)
+	fruit_win.show_multiplier(odds, age - FruitWinEffect.MULTIPLIER_START, slide, target, points)
+
+func draw_fruit_reveal(lamp: int, age: float, settled: bool) -> void:
+	var tile: Array = Rules.TRACK[lamp]
+	var portrait := portraits[int(tile[0])]
+	var destination := Vector2(340, 228)
+	if fruit_grade <= 1:
+		draw_texture_rect(portrait, fitted_portrait(portrait, destination, 43.0), false)
+		return
+	var progress := 1.0 if settled else smoothstep(FruitWinEffect.REVEAL_START,
+		FruitWinEffect.REVEAL_START + FruitWinEffect.REVEAL_TIME, age)
+	var center := lamp_center(lamp).lerp(destination, progress)
+	center.y -= sin(PI * progress) * 26.0
+	var size_start := SMALL_ICON_SIZE if tile[1] == Rules.SMALL_MULTIPLIER else LARGE_ICON_SIZE
+	var size_end: float = FruitWinEffect.LEVELS[fruit_grade].portrait
+	var extent := lerpf(size_start, size_end, progress) + 5.0 * FruitWinEffect.envelope(age - .46, .16)
+	if age >= FruitWinEffect.REVEAL_START:
+		draw_fruit_halo(destination, age - .45)
+		draw_texture_rect(portrait, fitted_portrait(portrait, center, extent), false)
+
+func draw_fruit_summary_portraits(a: Dictionary) -> void:
+	var gifts: Array = a.gifts
+	var count := mini(gifts.size(), 8)
+	var spacing := minf(78.0, 388.0 / count)
+	for i in range(count):
+		var tile: Array = Rules.TRACK[gifts[gifts.size() - count + i]]
+		var portrait := replay_portrait if tile[0] == Rules.REPLAY else portraits[int(tile[0])]
+		var center := Vector2(340 + (i - (count - 1) * .5) * spacing, 219)
+		draw_texture_rect(portrait, fitted_portrait(portrait, center, minf(45.0, spacing - 5.0)), false)
+		if tile[0] != Rules.REPLAY:
+			var odds := int(tile[1]) * (2 if a.special == "super" else 1)
+			ink("×%d" % odds, Vector2(center.x - spacing * .5, 255), 12, GOLD, spacing, true)
+
+func draw_fruit_halo(center: Vector2, age: float) -> void:
+	var flash := FruitWinEffect.envelope(age, .36)
+	if flash <= 0.0:
+		return
+	draw_circle(center, 43.0, Color(GOLD, flash * .13), true, -1, true)
+	for i in range(8):
+		var direction := Vector2.from_angle(float(i) * TAU / 8.0)
+		draw_line(center + direction * 39, center + direction * (48 + i % 3 * 3),
+			Color(GOLD, flash * .67), 1.7, true)
+
+func draw_fruit_awards(a: Dictionary, revealed: int) -> void:
+	var amounts := fruit_awards if motion == "spin" or fruit_win.active else FruitWinEffect.awards(a)
+	if a.gifts.size() in range(4, 9):
+		for i in range(revealed):
+			var center := Vector2(176 + (i % 4) * 109, 229 + int(i / 4.0) * 60)
+			var rect := Rect2(center - Vector2(51, 25), Vector2(102, 51))
+			draw_fruit_award(a.gifts[i], amounts[i], rect, true, fruit_lamp_hit_age(a, a.gifts[i]))
+		return
+	# Long trains retain the latest three cards and keep the total lamp count visible.
+	var count := mini(a.gifts.size(), 3)
+	var first := maxi(0, revealed - count)
+	for i in range(first, revealed):
+		var center := Vector2(340 + (float(i - first) - (count - 1) * .5) * 135, 244)
+		var rect := Rect2(center + Vector2(-59, -36), Vector2(118, 109))
+		draw_fruit_award(a.gifts[i], amounts[i], rect, false, fruit_lamp_hit_age(a, a.gifts[i]))
+
+func draw_fruit_award(lamp: int, paid: int, card: Rect2, compact: bool, age: float) -> void:
+	var symbol: Array = Rules.TRACK[lamp]
+	var hit := FruitWinEffect.envelope(age, .24)
+	box(card, BED, GOLD.darkened(.30 - .20 * hit), 9)
+	var portrait := replay_portrait if symbol[0] == Rules.REPLAY else portraits[int(symbol[0])]
+	var center := card.position + (Vector2(23, 25) if compact else Vector2(59, 36))
+	draw_texture_rect(portrait, fitted_portrait(portrait, center, (33.0 if compact else 47.0) + hit * 5.0), false)
+	var odds := "抽奖格" if symbol[0] == Rules.REPLAY else "×%d" % symbol[1]
+	var coins := "+%d" % paid if compact else "+%d 金币" % paid
+	var number := card.position + (Vector2(43, 20) if compact else Vector2(4, 76))
+	var width := 57 if compact else 110
+	ink(odds, number, 14 if compact else 16, GOLD, width, true)
+	ink(coins, number + Vector2(0, 19 if compact else 22), 14, CREAM, width, true)

@@ -8,8 +8,8 @@ const NAMES = {REELS: "摇杆老虎机", FRUIT: "跑灯水果机"}
 const MAX_COINS = 1000000000
 const MAX_BET = 50
 const REEL_ACTORS = ["bigmouth", "shell_thrower", "mushroom"]
-const FRUIT_ACTORS = ["claude", "deepseek", "bell", "wind_hare", "healer", "clover_medic", "longneck", "shell_thrower"]
-const FRUIT_LABELS = ["萝卜猫", "篮球鸡", "铃铛", "顺风哨兔", "叶帽", "三叶药果", "哨兵", "果壳投筐怪"]
+const FRUIT_ACTORS = ["deepseek", "claude", "bell", "wind_hare", "healer", "clover_medic", "longneck", "shell_thrower"]
+const FRUIT_LABELS = ["篮球鸡", "萝卜猫", "铃铛", "顺风哨兔", "叶帽", "三叶药果", "哨兵", "果壳投筐怪"]
 const REPLAY_ACTOR = "frost_moth"
 const REPLAY_LABEL = "霜扇蛾"
 const REPLAY = -1
@@ -32,7 +32,7 @@ const SPECIAL_LAMPS = {"super": [3, 15, 19, 7, 1, 6, 0, 5], "large_triple": [7, 
 const SPECIAL_RULES = {
 	"super": "全盘亮灯。八位角色各取最高倍率，合计派彩再翻倍。",
 	"train": "从抽奖格向前连续占 1–24 格，每格按倍率派奖。经过抽奖格时继续前进。",
-	"large_triple": "依次点亮顺风哨兔 20 倍、铃铛 30 倍、篮球鸡 40 倍。",
+	"large_triple": "依次点亮顺风哨兔 20 倍、铃铛 30 倍、萝卜猫 40 倍。",
 	"small_triple": "依次点亮哨兵 10 倍、叶帽 20 倍、三叶药果 15 倍。",
 }
 # Percent chances after the main lamp stops at an eligible draw cell.
@@ -162,13 +162,16 @@ static func adjust_bet(a: Dictionary, profile: Dictionary, index: int, amount: i
 	if a.kind != FRUIT or a.paused or index < 0 or index >= FRUIT_ACTORS.size():
 		return false
 	var next: int = int(a.bets[index]) + int(a.repeat_bets[index]) + amount
-	if amount not in [-1, 1] or next < 0 or next > MAX_BET or (amount > 0 and profile.coins < amount):
+	if amount not in [-1, 1] or next < 0 or next > MAX_BET:
 		return false
-	if amount < 0 and a.bets[index] == 0:
-		a.repeat_bets[index] -= 1
+	if amount > 0 and bet_total(a.repeat_bets) + amount > profile.coins:
+		return false
+	# Older saves can still carry prepaid bets.
+	if amount < 0 and a.bets[index] > 0:
+		a.bets[index] -= 1
+		profile.coins = mini(MAX_COINS, int(profile.coins) + 1)
 	else:
-		a.bets[index] += amount
-		profile.coins = mini(MAX_COINS, int(profile.coins) - amount)
+		a.repeat_bets[index] += amount
 	return true
 
 static func refund_bets(a: Dictionary, profile: Dictionary) -> int:

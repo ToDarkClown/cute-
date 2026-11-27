@@ -1,0 +1,78 @@
+{
+  "source": "User-supplied fruit_machine_sfx_v3_final (2026-11-26)",
+  "format": "WAV mono PCM16 48000 Hz",
+  "sounds": [
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/01_spin_accelerate_decelerate.wav",
+      "duration": 4.2,
+      "sha256": "a1a7847e96ffbb2c7a8037935f1902314203cd119e79edf7df7e63fea2b10be2",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/01_spin_accelerate_decelerate.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/02_bonus_hit_flash.wav",
+      "duration": 1.24,
+      "sha256": "b55637e1879821ee1bb48141ff7c2fef20ac670dce00988d3c2921621499bb65",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/02_bonus_hit_flash.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/03a_bonus_1_spawn.wav",
+      "duration": 1.34,
+      "sha256": "31ad9edb412b56de45fa58d3f04051c7a0f616b61b586a3795d3983ed2349e08",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/03a_bonus_1_spawn.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/03b_bonus_1_travel.wav",
+      "duration": 1.99,
+      "sha256": "6c9bec808a03dcf7c1c47094c95a524551d99a53cbc124554bc9009486b6ac82",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/03b_bonus_1_travel.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/03c_bonus_1_hit.wav",
+      "duration": 0.31,
+      "sha256": "1c6056fa0401a60f299e467f3858fb4cc7e6fa013036ed899d35cc2289ebe307",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/03c_bonus_1_hit.wav",
+      "rights": "Contains user-supplied Aigei recording sample; commercial authorization unverified"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav",
+      "duration": 1.31,
+      "sha256": "2527273a61eaa24af4a69bab96dde3c6ab2171636077d78c37dabe8840c1806a",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/04a_bonus_2_spawn.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/04b_bonus_2_travel.wav",
+      "duration": 1.59,
+      "sha256": "9fd4de7ef14363547dbd9c1b924b327ac97cae667ef654330e7f76ab20febb69",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/04b_bonus_2_travel.wav",
+      "rights": "User-supplied synthesis or original composition"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/04c_bonus_2_hit.wav",
+      "duration": 0.31,
+      "sha256": "12eac6a371079193e53ffa6e03a6a29c364391170e06829c365cf017b0997f30",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/04c_bonus_2_hit.wav",
+      "rights": "Contains user-supplied Aigei recording sample; commercial authorization unverified"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav",
+      "duration": 1.65,
+      "sha256": "a9cd5ff5cabd7c8165fd8fd76c13602172f65a1721786fac1eb9f9d1434196e8",
+      "author": "User-supplied V3",
+      "source": "fruit_machine_sfx_v3_final/01_events/05_win_jingle.wav",
+      "rights": "User-supplied synthesis or original composition"
+    }
+  ]
+}

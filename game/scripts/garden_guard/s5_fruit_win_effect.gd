@@ -1,0 +1,317 @@
+extends Control
+## Reads snapshots of committed rounds. This controller has no wallet write path.
+
+const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
+const TypeShader = preload("res://scripts/garden_guard/shaders/slot_win_type.gdshader")
+const Gold := Color("ffc464")
+const WarmWhite := Color("fff2c3")
+const Amber := Color("af702c")
+const JINGLE_ACCENT := 0.79
+const HIT_TIME := 0.18
+const REVEAL_START := 0.12
+const REVEAL_TIME := 0.35
+const MULTIPLIER_START := .46
+const MULTIPLIER_HOLD := .33
+const MULTIPLIER_SLIDE := .18
+const NET_START := MULTIPLIER_START + MULTIPLIER_HOLD + MULTIPLIER_SLIDE
+const NET_COUNT := .53
+const NET_BOUNCE := .16
+const LAMP_INTERVAL := 0.033
+const CENTER := Vector2(340, 251)
+const PANEL := Rect2(109, 159, 461, 199)
+# Level 0 has no celebration. Coin counts are visual density alone.
+const LEVELS := [
+	{"duration": 0.0, "burst": 0.0, "arrivals": [], "coins": 0, "radius": 0.0, "portrait": 0.0},
+	{"duration": .25, "burst": 0.0, "arrivals": [.17], "coins": 3, "radius": 4.5, "portrait": 0.0},
+	{"duration": .78, "burst": .23, "arrivals": [.54, .70], "coins": 8, "radius": 6.0, "portrait": 48.0},
+	{"duration": 1.65, "burst": JINGLE_ACCENT, "arrivals": [1.18, 1.36, 1.53], "coins": 18, "radius": 8.0, "portrait": 70.0},
+	{"duration": 1.65, "burst": JINGLE_ACCENT, "arrivals": [1.18, 1.36, 1.53], "coins": 24, "radius": 9.0, "portrait": 76.0},
+]
+
+var cabinet: Control
+var time := 0.0
+var level := 0
+var active := false
+var committed_payout := 0
+var arrived := 0
+var arrived_batches := 0
+var pulse_at := 0.0
+var spread_time := 0.0
+var distances := PackedInt32Array()
+var multiplier: Label
+var net_label: Label
+var net_ink: ShaderMaterial
+var frame_style := StyleBoxFlat.new()
+
+func setup(view: Control) -> void:
+	cabinet = view
+	frame_style.draw_center = false
+	frame_style.set_corner_radius_all(18)
+	frame_style.set_border_width_all(3)
+	multiplier = result_label(Rect2(155, 257, 370, 56), cabinet.app.ui_theme.default_font)
+	var bold := FontVariation.new()
+	bold.base_font = cabinet.app.ui_theme.default_font
+	bold.variation_embolden = 1.15
+	net_label = result_label(Rect2(137, 260, 406, 65), bold)
+	net_ink = gold_ink(net_label.size.y)
+	multiplier.material = gold_ink(multiplier.size.y)
+
+func result_label(rect: Rect2, font: Font) -> Label:
+	var label := Label.new()
+	label.position = rect.position
+	label.size = rect.size
+	label.pivot_offset = rect.size * .5
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", font)
+	label.add_theme_color_override("font_color", WarmWhite)
+	label.add_theme_color_override("font_outline_color", Color("523329"))
+	label.add_theme_constant_override("outline_size", 6)
+	label.add_theme_color_override("font_shadow_color", Color("231813"))
+	label.add_theme_constant_override("shadow_offset_y", 3)
+	add_child(label)
+	label.hide()
+	return label
+
+static func gold_ink(height: float) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = TypeShader
+	ink.set_shader_parameter("baseline_height", height)
+	ink.set_shader_parameter("gleam", -100.0)
+	return ink
+
+static func coin_text(amount: int, show_plus := false) -> String:
+	var digits := str(absi(amount))
+	for index in range(digits.length() - 3, 0, -3):
+		digits = digits.insert(index, ",")
+	return ("−" if amount < 0 else "+" if show_plus and amount > 0 else "") + digits
+
+static func round_net(round: Dictionary) -> int:
+	return int(round.paid) - Rules.bet_total(round.staked)
+
+static func grade(round: Dictionary) -> int:
+	var paid := int(round.paid)
+	var stake := Rules.bet_total(round.staked)
+	var net := paid - stake
+	if paid <= 0:
+		return 0
+	if net < 10:
+		return 1
+	var jackpot := cabinet_multiplier(round)
+	if not round.special.is_empty() or (jackpot == 100 and net >= 50):
+		return 4
+	if (jackpot in [25, 50, 100] and net >= 15) or (net >= 30 and paid >= 2 * stake):
+		return 3
+	return 2 if paid >= 20 else 1
+
+static func cabinet_multiplier(round: Dictionary) -> int:
+	var best := 0
+	for lamp in [round.stop] + round.gifts:
+		if lamp >= 0 and Rules.TRACK[lamp][0] == 0 and Rules.prize_for_lamp(round, lamp) > 0:
+			best = maxi(best, Rules.TRACK[lamp][1])
+	return best
+
+static func awards(round: Dictionary) -> PackedInt32Array:
+	var amounts := PackedInt32Array()
+	var remaining := int(round.paid)
+	for lamp in round.gifts:
+		var part := mini(remaining, Rules.prize_for_lamp(round, lamp))
+		amounts.append(part)
+		remaining -= part
+	return amounts
+
+func begin(round: Dictionary) -> void:
+	clear()
+	level = grade(round)
+	committed_payout = int(round.paid)
+	arrived = 0
+	if level == 0:
+		return
+	active = true
+	time = 0.0
+	arrived_batches = 0
+	var starts: Array = round.gifts if not round.gifts.is_empty() else [round.stop]
+	var count := Rules.TRACK.size()
+	distances.resize(count)
+	var farthest := 0
+	for lamp in range(count):
+		var nearest := count
+		for origin in starts:
+			var clockwise := posmod(lamp - int(origin), count)
+			nearest = mini(nearest, mini(clockwise, count - clockwise))
+		distances[lamp] = nearest
+		farthest = maxi(farthest, nearest)
+	pulse_at = float(LEVELS[level].burst)
+	# The opposing lamp fronts meet on the same beat as the gold pulse.
+	spread_time = farthest * LAMP_INTERVAL
+	queue_redraw()
+
+func clear() -> void:
+	active = false
+	arrived = committed_payout
+	hide_result()
+	queue_redraw()
+
+func advance(delta: float) -> void:
+	time += delta
+	var profile: Dictionary = LEVELS[level]
+	var arrivals: Array = profile.arrivals
+	while arrived_batches < arrivals.size() and time >= arrivals[arrived_batches]:
+		arrived_batches += 1
+		arrived = roundi(float(committed_payout) * arrived_batches / arrivals.size())
+	if time >= float(profile.duration):
+		clear()
+	queue_redraw()
+
+func wallet_pulse() -> float:
+	if not active or arrived_batches == 0:
+		return 0.0
+	var arrival := float(LEVELS[level].arrivals[arrived_batches - 1])
+	var span := minf(.11, float(LEVELS[level].duration) - arrival)
+	return sin(PI * clampf((time - arrival) / span, 0.0, 1.0))
+
+func finish_fade() -> float:
+	var end := float(LEVELS[level].duration)
+	return 1.0 - smoothstep(end - .18, end, time)
+
+func lamp_power(lamp: int) -> float:
+	if not active or level < 2:
+		return 0.0
+	var distance := distances[lamp]
+	if level == 2:
+		return .6 * envelope(time - pulse_at - distance * .035, .29) if distance <= 2 else 0.0
+	var approach := envelope(time - (pulse_at - spread_time + distance * LAMP_INTERVAL), .17)
+	var pulse := envelope(time - pulse_at, .22)
+	var chase_time := time - pulse_at - .14
+	var chase := 0.0
+	if chase_time >= 0.0 and chase_time < .56:
+		var count := Rules.TRACK.size()
+		var head := float(count) * chase_time / .46
+		var origin: int = cabinet.highlight()
+		var behind := fposmod(head - float(posmod(lamp - origin, count)), float(count))
+		chase = (1.0 - smoothstep(0.0, 4.0, behind)) * (1.0 - smoothstep(.39, .56, chase_time))
+	return maxf(approach * .78, maxf(pulse, chase * .72))
+
+static func envelope(age: float, length: float) -> float:
+	return 1.0 - smoothstep(0.0, length, age) if age >= 0.0 else 0.0
+
+static func hit_scale(age: float, grade_value: int) -> float:
+	if age < 0.0 or age >= HIT_TIME or grade_value <= 0:
+		return 1.0
+	var strength := .08 if grade_value == 1 else .16
+	if age < .026:
+		return 1.0 + strength * (age / .026)
+	return 1.0 + strength * cos((age - .026) * 20.0) * envelope(age - .026, HIT_TIME - .026)
+
+func hide_result() -> void:
+	multiplier.hide()
+	net_label.hide()
+
+func show_multiplier(value: int, age: float, slide: float, target: Vector2, title_size: int) -> void:
+	multiplier.visible = age >= 0.0
+	if not multiplier.visible:
+		return
+	multiplier.text = "×%d" % value
+	var points: int = 44 + cabinet.font_size_bonus
+	multiplier.add_theme_font_size_override("font_size", points)
+	var scale_value := 1.0
+	if age < .085:
+		scale_value = lerpf(.65, 1.20, smoothstep(0.0, .085, age))
+	elif age < .18:
+		scale_value = lerpf(1.20, .96, smoothstep(.085, .18, age))
+	elif age < .25:
+		scale_value = lerpf(.96, 1.0, smoothstep(.18, .25, age))
+	multiplier.position = Vector2(340, 289).lerp(target, slide) - multiplier.pivot_offset
+	multiplier.scale = Vector2.ONE * lerpf(scale_value, float(title_size) / points, slide)
+
+func show_net(amount: int, age: float, count_time: float, bounce_time: float, center_y: float) -> void:
+	net_label.visible = age >= 0.0
+	if not net_label.visible:
+		return
+	var shown := amount
+	var scale_value := 1.0
+	if amount > 0 and count_time > 0.0:
+		shown = roundi(amount * smoothstep(0.0, count_time, age))
+		var bounce := clampf((age - count_time) / bounce_time, 0.0, 1.0)
+		scale_value += .09 * sin(TAU * bounce) * (1.0 - bounce)
+	net_label.text = "+0" if amount > 0 and shown == 0 else coin_text(shown, true)
+	net_label.material = net_ink if amount > 0 else null
+	net_label.add_theme_color_override("font_color", WarmWhite if amount > 0 else Color("d5dfcf"))
+	var font := net_label.get_theme_font("font")
+	var points: int = (58 if amount > 0 else 48) + cabinet.font_size_bonus
+	# Fit against the final string so digit-count changes do not resize the rolling counter.
+	var width := font.get_string_size(coin_text(amount, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	if width > net_label.size.x - 26.0:
+		points = floori(points * (net_label.size.x - 26.0) / width)
+	net_label.add_theme_font_size_override("font_size", points)
+	net_label.size.y = maxf(65.0, net_label.get_minimum_size().y)
+	net_label.pivot_offset = net_label.size * .5
+	net_label.position.y = center_y - net_label.pivot_offset.y
+	net_label.scale = Vector2.ONE * scale_value
+
+func _draw() -> void:
+	if not active:
+		return
+	if level >= 3:
+		var pulse := envelope(time - pulse_at, .34)
+		if pulse > 0.0:
+			frame_style.border_color = Color(Gold, pulse * .86)
+			draw_style_box(frame_style, Rect2(13, 13, 654, 526))
+			draw_arc(CENTER, lerpf(49.0, 145.0, 1.0 - pulse), 0, TAU, 48, Color(Gold, pulse * .72), 2.5, true)
+	if level >= 2:
+		var flash := envelope(time - pulse_at, .23)
+		if flash > 0.0:
+			for i in range(8):
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var direction := Vector2.from_angle(i * .56)
+				var spark := CENTER + Vector2(side * 116.0, 30.0) + direction * lerpf(31.0, 4.0, flash)
+				draw_line(spark, spark + direction * (3.0 + i % 3), Color(WarmWhite, flash * .8), 1.6, true)
+	var pulse := wallet_pulse()
+	if pulse > 0.0:
+		var target := wallet_target()
+		draw_arc(target, lerpf(22.0, 34.0, 1.0 - pulse), 0, TAU, 28, Color(Gold, pulse * .55), 1.8, true)
+	draw_coins()
+
+func wallet_target() -> Vector2:
+	var counter: Label = cabinet.counter
+	return get_global_transform_with_canvas().affine_inverse() * (
+		counter.get_global_transform_with_canvas() * (counter.size * .5))
+
+func draw_coins() -> void:
+	var profile: Dictionary = LEVELS[level]
+	var target := wallet_target()
+	var arrivals: Array = profile.arrivals
+	var coins := int(profile.coins)
+	for i in range(coins):
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var batch := int(i / 2.0) % arrivals.size()
+		var age := time - pulse_at - .012 * float(i % 4)
+		var life := float(arrivals[batch]) - pulse_at - .012 * float(i % 4)
+		if age < 0.0 or age >= life:
+			continue
+		var phase := age / life
+		var lift := float(11 + (i * 17) % 40)
+		var start := CENTER + Vector2(side * (105.0 if level >= 2 else 58.0), 49)
+		var arc := start + Vector2(side * float(31 + (i * 13) % 68), -lift)
+		var point := start.lerp(arc, ease(minf(phase / .42, 1.0), .45))
+		point.y -= sin(PI * minf(phase / .42, 1.0)) * lift * .50
+		if phase > .42:
+			var pull := pow((phase - .42) / .58, 1.65)
+			# Travel up the sides of the reveal before curving back toward the wallet.
+			var bend := Vector2(arc.x, 87)
+			point = arc.lerp(bend, pull).lerp(bend.lerp(target, pull), pull)
+		if not Rect2(17, 23, 646, 371).has_point(point):
+			continue
+		var depth := .72 + (i * 7 % 5) * .10
+		var radius := float(profile.radius) * depth * lerpf(1.0, .33, smoothstep(.50, 1.0, phase))
+		var turn := cos(age * (17.0 + i % 5) + i)
+		var opacity := lerpf(.68, 1.0, (depth - .72) / .4)
+		if level >= 2 and phase < .54:
+			draw_line(start.lerp(point, .80), point, Color(Gold, opacity * .25), 2.0, true)
+		draw_set_transform(point, side * .17, Vector2(maxf(.18, absf(turn)), 1.0))
+		draw_circle(Vector2(1, 1.5), radius, Color(Amber, opacity), true, -1, true)
+		draw_circle(Vector2.ZERO, radius, Color(Gold, opacity), true, -1, true)
+		draw_arc(Vector2.ZERO, radius * .76, 0, TAU, 14, Color(WarmWhite, opacity), 1.2, true)
+		draw_line(Vector2(0, -radius * .36), Vector2(0, radius * .36), Color(Amber, opacity), 1.4, true)
+		draw_set_transform(Vector2.ZERO)
