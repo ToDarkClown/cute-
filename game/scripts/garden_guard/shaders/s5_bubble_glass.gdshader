@@ -46,13 +46,14 @@ void fragment() {
 	float glint_a = 1.0 - smoothstep(0.034, 0.082, length(p - vec2(0.42, 0.12)));
 	float glint_b = 1.0 - smoothstep(0.020, 0.050, length(p - vec2(-0.50, 0.24)));
 
-	// Short bounce arc hugging the lower rim.
-	float arc = smoothstep(0.62, 0.70, radius) * (1.0 - smoothstep(0.80, 0.86, radius));
-	arc *= (1.0 - smoothstep(0.26, 0.66, abs(p.x))) * smoothstep(0.14, 0.40, p.y);
+	// Short bounce arc hugging the lower rim. Kept narrow and quiet on purpose:
+	// a wide bright band under every bubble reads as a row of smiling mouths.
+	float arc = smoothstep(0.648, 0.706, radius) * (1.0 - smoothstep(0.792, 0.846, radius));
+	arc *= (1.0 - smoothstep(0.18, 0.52, abs(p.x))) * smoothstep(0.16, 0.42, p.y);
 
 	body = mix(body, vec3(1.0, 0.985, 0.95), hl * (0.80 + 0.16 * core) * gloss);
 	body = mix(body, vec3(1.0), (glint_a * 0.62 + glint_b * 0.44) * gloss);
-	body = mix(body, mix(base, vec3(1.0), 0.55), arc * 0.92);
+	body = mix(body, mix(base, vec3(1.0), 0.46), arc * 0.74);
 
 	// Outline: a darkened copy of the hue, about one pixel wide.
 	float outline = smoothstep(1.0 - px * 2.35, 1.0 - px * 1.05, radius);

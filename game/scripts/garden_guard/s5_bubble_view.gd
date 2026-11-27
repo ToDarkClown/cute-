@@ -7,11 +7,13 @@ const Grid = Rules.Grid
 const Glass = preload("res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader")
 const Special = preload("res://scripts/garden_guard/shaders/s5_bubble_special.gdshader")
 const FIELD := Rect2(38, 53, 404, 250)
-const NEXT := Vector2(365, 328)
-const NEXT_HIT := Rect2(338, 308, 94, 39)
+const NEXT := Vector2(366, 320)
+const NEXT_HIT := Rect2(336, 302, 64, 46)
+const GAUGE := Rect2(44, 308, 156, 40)
 const INK := Color("33443a")
 const MUTED := Color("5f7059")
 const GOLD := Color("f7c359")
+const ALERT := Color("d0684a")
 const COLORS := [Color("f56c76"), Color("83d16a"), Color("55bcf2"),
 	Color("b28af2"), Color("f7ce5b"), Color("f0863f")]
 const BOMB_BODY := Color("4a525e")
@@ -20,6 +22,8 @@ const LOW_PARTICLES := 36
 const FULL_PARTICLES := 112
 const FX_LIMIT := 96
 const COIN_LIMIT := 8
+const END_SECONDS := 1.12
+const SWAP_TIME := 0.17
 
 var font: Font
 var activity: Dictionary
@@ -46,6 +50,20 @@ var shake := 0.0
 var banner := ""
 var banner_time := 0.0
 var notice_kind := ""
+var clock := 0.0
+var preview := {}
+var preview_key := ""
+var hover_next := false
+var last_misses := 0
+var last_energy := 0
+var press_alert := 0.0
+var energy_glow := 0.0
+var energy_from := 0.0
+var ready_pulse := 0.0
+var end_age := -1.0
+var end_cause := ""
+var end_point := Vector2(240, 240)
+var end_launched := false
 var impact := Vector2.INF
 var impact_time := 0.0
 var impact_start := Vector2.INF
@@ -77,6 +95,10 @@ func configure(a: Dictionary, face: Font, reward: int) -> void:
 	reward_target = reward
 	reward_start = reward
 	shown_reward = reward
+	# Adopt the resumed run instead of replaying its gauges from zero.
+	last_energy = int(a.bubble.energy)
+	energy_from = float(last_energy)
+	last_misses = int(a.misses)
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
@@ -224,14 +246,60 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 	var step := 0.0 if a.paused else dt
 	var second := ceili(a.duration - a.elapsed)
 	var modes := int(symbols) + 2 * int(light_fx) + 4 * int(reduced) + 8 * int(a.paused)
-	var has_preview := Rules.can_play(a)
+	var has_preview: bool = Rules.can_play(a) and (int(a.color) == Rules.BOMB or int(a.color) == Rules.RAINBOW)
 	var needs_redraw: bool = second != last_second or modes != last_modes or has_preview != last_preview \
 		or not a.shot.is_empty() or a.bubble.press > 0.0 or reward_anim < 1.0 or banner_time > 0.0 \
 		or recoil > 0.0 or swap_time > 0.0 or reload_time > 0.0 or shake > 0.0 or impact_time > 0.0 \
-		or coin_pulse > 0.0 or coin_flight > 0.0
+		or coin_pulse > 0.0 or coin_flight > 0.0 or press_alert > 0.0 or energy_glow > 0.0 \
+		or ready_pulse > 0.0 or hover_next or end_age >= 0.0
 	last_second = second
 	last_modes = modes
 	last_preview = has_preview
+	clock += step
+	if end_age >= 0.0 and not a.ended:
+		end_age = -1.0
+		end_cause = ""
+		end_launched = false
+	if a.ended:
+		if end_age < 0.0:
+			end_age = 0.0
+			end_cause = a.get("end_cause", "line")
+			end_point = lowest_bubble()
+			end_launched = true
+			if audio_ref != null:
+				audio_ref.cue("time_up" if end_cause == "time" else "fail", 0)
+		for effect in effects:
+			if effect.life <= 0.0:
+				continue
+			needs_redraw = true
+			var previous: float = effect.age
+			effect.age += step
+			if effect.kind == "pop" and not effect.fired and effect.age - effect.delay >= .10:
+				effect.fired = true
+				burst(effect)
+			if effect.kind == "drop" and previous < effect.life and effect.age >= effect.life:
+				drop_lands(effect, audio)
+			if effect.age >= effect.life:
+				effect.life = 0.0
+		for particle in particles:
+			if particle.life > 0.0:
+				needs_redraw = true
+				particle.age += step
+				if particle.age >= particle.life:
+					particle.life = 0.0
+		end_age += step
+		recoil = maxf(0.0, recoil - step)
+		impact_time = maxf(0.0, impact_time - step)
+		shake = maxf(0.0, shake - step)
+		preview = {}
+		preview_key = ""
+		glass_layer.queue_redraw()
+		bomb_layer.queue_redraw()
+		rainbow_layer.queue_redraw()
+		gold_layer.queue_redraw()
+		foreground.queue_redraw()
+		moving_layer.queue_redraw()
+		return
 	for effect in effects:
 		if effect.life <= 0.0:
 			continue
@@ -282,13 +350,46 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 	impact_time = maxf(0.0, impact_time - step)
 	coin_pulse = maxf(0.0, coin_pulse - step)
 	coin_flight = maxf(0.0, coin_flight - step)
+	press_alert = maxf(0.0, press_alert - step)
+	energy_glow = maxf(0.0, energy_glow - step)
+	ready_pulse = maxf(0.0, ready_pulse - step)
 	var aim := Vector2(a.aim[0], a.aim[1])
 	if aim != last_aim or a.bubble.revision != revision:
 		needs_redraw = true
-		if has_preview:
+		if Rules.can_play(a):
 			route = Rules.preview(a)
 			last_aim = aim
 			revision = a.bubble.revision
+		if has_preview:
+			var key := "%d|%.2f|%.2f|%d" % [a.bubble.revision, aim.x, aim.y, a.color]
+			if key != preview_key:
+				preview_key = key
+				preview = Rules.preview_outcome(a)
+		elif not preview.is_empty():
+			preview = {}
+			preview_key = ""
+	elif not has_preview and not preview.is_empty():
+		preview = {}
+		preview_key = ""
+		needs_redraw = true
+	if a.misses != last_misses:
+		if a.misses > last_misses and a.misses >= Rules.MISSES_TO_PRESS - 1:
+			press_alert = .55
+			needs_redraw = true
+		last_misses = a.misses
+	var energy: int = a.bubble.energy
+	if energy != last_energy:
+		if energy > last_energy:
+			energy_from = float(last_energy)
+			energy_glow = .45
+			if audio_ref != null:
+				audio_ref.cue("energy", energy)
+		else:
+			energy_from = float(energy)
+		if energy >= Rules.ENERGY_TARGET:
+			ready_pulse = .8
+		last_energy = energy
+		needs_redraw = true
 	if needs_redraw:
 		glass_layer.queue_redraw()
 		bomb_layer.queue_redraw()
@@ -296,6 +397,14 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 		gold_layer.queue_redraw()
 		foreground.queue_redraw()
 		moving_layer.queue_redraw()
+
+func lowest_bubble() -> Vector2:
+	var lowest := Grid.position(Vector2i(0, 0), activity.bubble.parity)
+	for item in activity.grid:
+		var p := Grid.position(Vector2i(item.col, item.row), activity.bubble.parity)
+		if p.y > lowest.y:
+			lowest = p
+	return lowest
 
 func award_coins(amount: int) -> void:
 	coin_delta = amount
@@ -390,27 +499,65 @@ func family_of(color: int) -> int:
 
 func draw_ball_to(layer: Node2D, at: Vector2, color: int, radius: float, opacity: float = 1.0,
 		stretch: float = 1.0, rotation: float = 0.0) -> void:
+	shade_ball_to(layer, at, tint(color), radius, opacity, stretch, rotation)
+
+func shade_ball_to(layer: Node2D, at: Vector2, shade: Color, radius: float, opacity: float = 1.0,
+		stretch: float = 1.0, rotation: float = 0.0) -> void:
 	layer.draw_set_transform(at, rotation, Vector2(1.0 / sqrt(maxf(.45, stretch)), stretch))
 	layer.draw_texture_rect(white, Rect2(Vector2(-radius, -radius), Vector2.ONE * radius * 2.0),
-		false, Color(tint(color), opacity))
+		false, Color(shade, opacity))
 	layer.draw_set_transform(Vector2.ZERO)
 
 func board_shift() -> Vector2:
-	return Vector2.ZERO if reduced else Vector2(sin(shake * 143.0) * minf(2.2, shake * 11), 0)
+	if reduced:
+		return Vector2.ZERO
+	var amplitude := minf(2.2, shake * 11.0)
+	if end_age >= .14 and end_age <= .48 and end_cause != "time":
+		amplitude += 1.5 * (1.0 - smoothstep(.14, .48, end_age))
+	return Vector2(sin(shake * 143.0 + end_age * 96.0) * amplitude, 0)
 
 func piece_position(item: Dictionary) -> Vector2:
 	var center := Grid.position(Vector2i(item.col, item.row), activity.bubble.parity)
 	if not reduced and center.is_equal_approx(impact):
 		center = center.lerp(impact_start, smoothstep(.06, .12, impact_time))
 	var travel := press_offset()
-	return center + board_shift() + Vector2(0, maxf(travel, -12.0) if item.row == 0 else travel)
+	return center + board_shift() + end_offset(item) + Vector2(0, maxf(travel, -12.0) if item.row == 0 else travel)
+
+## Failure exit: the field empties from the top down without touching the rules.
+func end_offset(item: Dictionary) -> Vector2:
+	if end_age < 0.0 or reduced or end_cause == "time":
+		return Vector2.ZERO
+	var t := clampf((end_age - .28 - item.row * .055) / .30, 0.0, 1.0)
+	if t <= 0.0:
+		return Vector2.ZERO
+	return Vector2(0, 620.0 * t * t)
+
+func end_fade() -> float:
+	if end_age < 0.0 or reduced or end_cause == "time":
+		return 1.0
+	var t := clampf((end_age - .44) / .46, 0.0, 1.0)
+	return 1.0 - smoothstep(0.35, 1.0, t)
+
+func end_desaturate() -> float:
+	if end_age < 0.0 or reduced:
+		return 0.0
+	var k := smoothstep(.22, .72, end_age) * .55
+	return k * (.45 if end_cause == "time" else 1.0)
+
+func swap_curve(p: float) -> float:
+	# Ease-out-back: the bubble arrives, nudges past the seat, then settles.
+	var k := 1.18
+	var x := clampf(p, 0.0, 1.0) - 1.0
+	return 1.0 + (k + 1.0) * x * x * x + k * x * x
 
 func ammo_positions() -> Array[Vector2]:
 	if swap_time > 0.0 and not reduced:
-		var blend := smoothstep(0.0, .21, swap_time)
+		var p := 1.0 - swap_time / SWAP_TIME
+		var blend := swap_curve(p)
+		var lift := sin(PI * clampf(p, 0.0, 1.0))
 		# Both bubbles hop over the shelf; never dip into the wooden rail.
-		return [Grid.ORIGIN.lerp(NEXT, blend) - Vector2(0, sin(PI * blend) * 13.0),
-			NEXT.lerp(Grid.ORIGIN, blend) - Vector2(0, sin(PI * blend) * 6.0)]
+		return [Grid.ORIGIN.lerp(NEXT, blend) - Vector2(0, lift * 13.0),
+			NEXT.lerp(Grid.ORIGIN, blend) - Vector2(0, lift * 6.0)]
 	var roll := smoothstep(0.0, .24, reload_time) if not reduced else 0.0
 	return [Grid.ORIGIN.lerp(NEXT, roll) - Vector2(0, sin(PI * roll) * 15), NEXT]
 
@@ -418,13 +565,19 @@ func draw_bubbles(layer: Node2D, family: int) -> void:
 	if activity.is_empty():
 		return
 	# One shared material per family; every bubble is a single tinted quad.
+	var fade := end_fade()
+	var dim := end_desaturate()
 	for item in activity.grid:
 		if family_of(item.color) != family:
 			continue
 		var center := Grid.position(Vector2i(item.col, item.row), activity.bubble.parity)
 		var stretch := 1.0 - .10 * impact_time / .12 if not reduced and center.is_equal_approx(impact) else 1.0
 		var opacity := 1.0 + press_offset() / Grid.ROW_HEIGHT if item.row == 0 else 1.0
-		draw_ball_to(layer, piece_position(item), item.color, Grid.RADIUS, opacity, stretch)
+		var shade := tint(item.color)
+		if dim > 0.0:
+			var luma := shade.get_luminance()
+			shade = shade.lerp(Color(luma, luma, luma * .97), dim)
+		shade_ball_to(layer, piece_position(item), shade, Grid.RADIUS, opacity * fade, stretch)
 	var ammo := ammo_positions()
 	if family_of(activity.next) == family:
 		draw_ball_to(layer, ammo[1], activity.next, 12.5)
@@ -443,8 +596,14 @@ func draw_bubbles(layer: Node2D, family: int) -> void:
 		match effect.kind:
 			"pop": draw_pop_body(layer, effect)
 			"drop":
+				var waiting: bool = effect.age < effect.delay
 				var pos := drop_position(effect)
 				var spin: float = effect.age * effect.variant * .06 if not reduced else 0.0
+				# Phase one: a short unstable sink before gravity takes over.
+				var squash := .94
+				if waiting and not reduced:
+					pos.y += 2.4 * smoothstep(0.0, maxf(.01, effect.delay), effect.age)
+					squash = 1.03
 				# Fade into the field sill instead of spilling over the HUD.
 				var sill := 1.0 - smoothstep(280.0, 300.0, pos.y)
 				if sill <= 0.02:
@@ -454,7 +613,7 @@ func draw_bubbles(layer: Node2D, family: int) -> void:
 					for i in range(1, 3):
 						draw_ball_to(layer, pos - Vector2(effect.variant * .02, i * 8.0), effect.color,
 							Grid.RADIUS * (.94 - i * .10), .18 * sill / i)
-				draw_ball_to(layer, pos, effect.color, Grid.RADIUS * .92, .95 * sill, .94, spin)
+				draw_ball_to(layer, pos, effect.color, Grid.RADIUS * .92, .95 * sill, squash, spin)
 
 func draw_pop_body(layer: Node2D, effect: Dictionary) -> void:
 	var t: float = effect.age - effect.delay
@@ -498,9 +657,10 @@ func take_effect(kind: String, at: Vector2, color: int, lifetime: float, value: 
 
 func tier(size_of_clear: int) -> int:
 	if size_of_clear >= 20: return 4
-	if size_of_clear >= 13: return 3
-	if size_of_clear >= 8: return 2
-	return int(size_of_clear >= 5)
+	if size_of_clear >= 11: return 3
+	if size_of_clear >= 7: return 2
+	if size_of_clear >= 4: return 1
+	return 0
 
 func receive(e: Dictionary, audio: Node) -> void:
 	var at := Vector2(e.x, e.y)
@@ -508,7 +668,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 		"shoot":
 			recoil = .24
 		"swap":
-			swap_time = .21
+			swap_time = SWAP_TIME
 		"attach":
 			impact = at
 			var contact: Dictionary = e.balls[0]
@@ -517,44 +677,74 @@ func receive(e: Dictionary, audio: Node) -> void:
 			reload_time = .24
 		"pop":
 			var strength := tier(e.value)
-			var cadence := .024 if strength < 3 else .016
+			var cadence: float = [.030, .026, .020, .015, .012][strength]
 			# Keep the particle budget sane when a whole wall goes at once.
-			var per_ball := clampi(int(120.0 / maxf(1.0, float(e.balls.size()))), 3, 9)
+			var per_ball := clampi(int((92.0 + strength * 12.0) / maxf(1.0, float(e.balls.size()))), 3, 9)
 			# Stagger by distance so the wave reads as one burst.
 			for ball in e.balls:
 				var p := Vector2(ball.x, ball.y)
 				var pop := take_effect("pop", p, ball.color, .34, strength)
-				pop.delay = minf(.10, cadence * roundf(at.distance_to(p) / Grid.PITCH)) if not reduced else 0.0
+				pop.delay = minf(.11, cadence * roundf(at.distance_to(p) / Grid.PITCH)) if not reduced else 0.0
 				pop.gold = ball.get("gold", false)
 				pop.variant = float(per_ball)
-			shake = .16 + strength * .022 if strength >= 2 else 0.0
-			var ring := take_effect("ring", at, Rules.GOLD if strength >= 3 else e.color, .30, strength)
+			shake = [0.0, .055, .10, .135, .17][strength] if not reduced else 0.0
+			# The halo grows by tier: a small local puff, then a full ring.
+			var ring := take_effect("ring", at, Rules.GOLD if strength >= 3 else e.color, .26 + .035 * strength, strength)
 			ring.tier = strength
+			ring.variant = 1.0 if strength <= 1 else 0.0
 			if strength >= 3:
-				var blast := take_effect("wave", at, Rules.GOLD, .26, strength)
+				var blast := take_effect("wave", at, Rules.GOLD if strength >= 4 else e.color,
+					.28 if strength == 3 else .36, strength)
 				blast.tier = strength
-				small_text(at - Vector2(0, 34), "丰收爆裂" if strength == 3 else "泡泡大丰收！", 3 if strength == 3 else 4)
-			elif strength >= 2:
+			if strength >= 4:
+				var second := take_effect("wave", at, Rules.RAINBOW, .34, 4)
+				second.delay = .09
+				spawn_sparks(at, Rules.GOLD, 26, true)
+				spawn_sparks(at + Vector2(0, 26), Rules.RAINBOW, 12, true)
+				small_text(at - Vector2(0, 38), "泡泡大丰收！", 4)
+				audio.cue("harvest", strength)
+			elif strength == 3:
+				spawn_sparks(at, Rules.GOLD, 16, true)
+				small_text(at - Vector2(0, 34), "满屏连锁", 3)
+				audio.cue("harvest", strength)
+			elif strength == 2:
+				var shock := take_effect("wave", at, e.color, .24, 2)
+				shock.tier = 2
+				spawn_sparks(at, Rules.GOLD, 8, true)
 				small_text(at - Vector2(0, 30), "好手感 ×%d" % (strength + 1), 1)
 		"fall":
 			drop_pitch = 0
 			for i in range(e.balls.size()):
 				var ball: Dictionary = e.balls[i]
 				var p := Vector2(ball.x, ball.y)
-				var delay := .03 + (i % 6) * .018
+				var delay := .04 + (i % 6) * .020
 				var flight := sqrt(maxf(30.0, 305.0 - p.y) / 640.0)
 				var drop := take_effect("drop", p, ball.color, delay + flight if not reduced else .25)
 				drop.delay = delay
 				drop.gold = ball.get("gold", false)
 				drop.variant = (i % 7 - 3) * 11.0
-			var tally := take_effect("text", Vector2(240, 278), Rules.GOLD, 1.10, e.value)
-			tally.delay = .62 if not reduced else .18
-			tally.tier = 3
-			tally.text = "悬空奖励 +%d" % e.value
+			# One main tally plus a quieter score line, never four cards.
+			var main := take_effect("text", Vector2(240, 250), Rules.GOLD, 1.16, e.value)
+			main.delay = .58 if not reduced else .18
+			main.tier = 3
+			main.text = "悬空掉落 ×%d" % e.balls.size()
+			var points := take_effect("text", Vector2(240, 276), 0, .98, e.value)
+			points.delay = .68 if not reduced else .22
+			points.tier = 1
+			points.text = "+%d 分" % e.value
+			var gold_balls := 0
+			for ball in e.balls:
+				gold_balls += int(ball.get("gold", false))
+			if gold_balls > 0:
+				var extra := take_effect("text", Vector2(240, 296), Rules.GOLD, .98, gold_balls * Rules.GOLD_CREDIT)
+				extra.delay = .76 if not reduced else .26
+				extra.tier = 1
+				extra.text = "+%d 金币" % (gold_balls * Rules.GOLD_CREDIT)
 		"score":
 			if e.value > 0:
+				var score_tier: int = 3 if e.value >= 180 else 2 if e.value >= 90 else int(e.value >= 40)
 				var score := take_effect("text", free_text_at(at + Vector2(24, -20)), e.color, .60, e.value)
-				score.tier = 0
+				score.tier = score_tier
 				score.text = "+%d" % e.value
 		"combo":
 			var combo := take_effect("text", free_text_at(at + Vector2(-12, 24)), Rules.GOLD, .86, e.value)
@@ -596,8 +786,12 @@ func receive(e: Dictionary, audio: Node) -> void:
 			banner_time = Rules.CLEAR_TIME
 			var ring := take_effect("ring", at, Rules.GOLD, .60, 4)
 			ring.tier = 4
+			var wave := take_effect("wave", at, Rules.GOLD, .44, 4)
+			wave.tier = 4
+			shake = 0.0 if reduced else .12
 			spawn_sparks(at - Vector2(65, 15), Rules.GOLD, 24, true)
 			spawn_sparks(at + Vector2(65, 15), Rules.RAINBOW, 24, true)
+			audio.cue("harvest", 4)
 		"stage":
 			banner = "第 %d 关" % e.value
 			notice_kind = "stage"
@@ -735,11 +929,15 @@ func draw_foreground() -> void:
 	if a.is_empty():
 		return
 	var ammo := ammo_positions()
+	draw_preview()
 	for item in a.grid:
 		if item.gold or item.color >= Rules.BOMB or symbols:
 			mark(foreground, piece_position(item), item.color, Grid.RADIUS)
 	if Rules.can_play(a) and not route.is_empty() and route.cell != Grid.INVALID:
 		draw_ghost(Grid.position(route.cell, a.bubble.parity), a.color)
+	if hover_next and Rules.can_play(a) and not reduced:
+		foreground.draw_circle(ammo[1], 19.0, Color("fff3d6", .55), true, -1, true)
+		foreground.draw_arc(ammo[1], 17.0, 0, TAU, 28, Color("c99a52", .85), 1.6, true)
 	mark(foreground, ammo[1], a.next, 12.5)
 	if a.shot.is_empty():
 		mark(foreground, ammo[0], a.color, 14)
@@ -749,8 +947,89 @@ func draw_foreground() -> void:
 	for effect in effects:
 		if effect.life > 0.0:
 			draw_effect(effect)
+	draw_end_fx()
 	draw_coins()
 	draw_hud()
+
+## Predicted blast / match. Reads the same plan the resolution uses, and only
+## draws: nothing here mutates the grid, score, energy or the random stream.
+func draw_preview() -> void:
+	if preview.is_empty() or not Rules.can_play(activity):
+		return
+	var parity: int = activity.bubble.parity
+	var pulse := 1.0 if reduced else .74 + .26 * sin(clock * 5.4)
+	if preview.kind == "rainbow":
+		var direct: Array = preview.direct
+		if direct.is_empty():
+			# No honest match: mark only the seat, never a fake clear.
+			var seat := Grid.position(preview.cell, parity)
+			foreground.draw_arc(seat, Grid.RADIUS + 1.6, 0, TAU, 28, Color(RAINBOW_BODY, .5), 1.4, true)
+			return
+		var shade: Color = COLORS[preview.color] if preview.color >= 0 and preview.color < COLORS.size() else GOLD
+		for cell in direct:
+			var p := Grid.position(cell, parity) + board_shift()
+			foreground.draw_circle(p, Grid.RADIUS - 2.2, Color(shade, .10), true, -1, true)
+			foreground.draw_arc(p, Grid.RADIUS - 1.4, 0, TAU, 26, Color(shade.darkened(.42), .42), 3.4, true)
+			foreground.draw_arc(p, Grid.RADIUS - 1.4, 0, TAU, 26, Color(shade.lightened(.10), .95 * pulse), 2.0, true)
+		var land := Grid.position(preview.cell, parity) + board_shift()
+		foreground.draw_arc(land, Grid.RADIUS + 2.2, 0, TAU, 30, Color(shade, .58), 1.6, true)
+		return
+	var center := Grid.position(preview.cell, parity) + board_shift()
+	bomb_hex(center, Grid.RADIUS * 1.32, Color("f2a44c", .24 + .10 * pulse))
+	for cell in preview.direct:
+		var p := Grid.position(cell, parity) + board_shift()
+		foreground.draw_circle(p, Grid.RADIUS - 2.0, Color(GOLD, .12), true, -1, true)
+		foreground.draw_arc(p, Grid.RADIUS - 1.2, 0, TAU, 26, Color("c98a2e", .55), 3.4, true)
+		foreground.draw_arc(p, Grid.RADIUS - 1.2, 0, TAU, 26, Color("f3b04a", .95 * pulse), 2.0, true)
+	for cell in preview.loose:
+		var p := Grid.position(cell, parity) + board_shift()
+		foreground.draw_arc(p, Grid.RADIUS - 1.2, 0, TAU, 24, Color("dda052", .46), 1.5, true)
+
+func bomb_hex(center: Vector2, radius: float, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(6):
+		points.append(center + Vector2.from_angle(TAU * i / 6.0 + PI / 6.0) * radius)
+	foreground.draw_colored_polygon(points, Color(color, color.a * .22))
+	points.append(points[0])
+	foreground.draw_polyline(points, color, 1.8, true)
+
+func end_message() -> String:
+	match end_cause:
+		"time":
+			return "时间到"
+		"blocked":
+			return "没有可用落点"
+	return "泡泡触及警戒线"
+
+func draw_end_fx() -> void:
+	if end_age < 0.0:
+		return
+	var line_y: float = Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT
+	if end_cause != "time":
+		var flash := 1.0 - smoothstep(.05, .44, end_age)
+		if flash > .01:
+			foreground.draw_dashed_line(Vector2(43, line_y), Vector2(437, line_y),
+				Color(ALERT, .9 * flash), 2.0, 6.0, true, true)
+			for item in activity.grid:
+				if item.row >= Grid.DANGER_ROW - 1:
+					var p := piece_position(item)
+					foreground.draw_circle(p, Grid.RADIUS + 2.0 + 7.0 * (1.0 - flash),
+						Color(1, .96, .88, .30 * flash), true, -1, true)
+		if end_age > .14 and end_age < .52:
+			var k := clampf((end_age - .14) / .38, 0.0, 1.0)
+			field_ring(end_point, 8.0 + 90.0 * ease(k, .3),
+				Color(ALERT.lightened(.20), (1.0 - k) * .5), 2.6 - 1.4 * k)
+	if end_age > .44:
+		foreground.draw_rect(Rect2(42, 56, 396, 249),
+			Color("f6ecd8", smoothstep(.44, .95, end_age) * .18))
+	if end_age > .56:
+		var alpha := smoothstep(.56, .80, end_age)
+		var message := end_message()
+		var width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 22
+		var at := Vector2(240 - width * .5, 248)
+		panel(foreground, Rect2(at.x, at.y, width, 21), Color("fbeec8", alpha),
+			Color(ALERT.darkened(.12), alpha) if end_cause != "time" else Color("be9a5f", alpha), 8)
+		copy(foreground, message, at + Vector2(11, 15), 13, Color(INK, alpha))
 
 func draw_ghost(at: Vector2, color: int) -> void:
 	var shade := aim_shade(color)
@@ -840,9 +1119,21 @@ func draw_effect(e: Dictionary) -> void:
 			var k: float = clampf(t / maxf(.01, life), 0.0, 1.0)
 			var alpha: float = 1.0 - smoothstep(.55, 1.0, k)
 			var rise: float = 0.0 if reduced else t * (18.0 if e.tier <= 1 else 24.0)
-			var pos := Vector2(clampf(at.x, 96, 384), clampf(at.y, 86, 300) - rise)
+			# Reserve the label's own width so tier text never leaves the field.
+			var px := tier_px(e.tier)
+			var width := font.get_string_size(e.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			var margin: float = width * .5 + 8.0
+			var pos := Vector2(clampf(at.x, margin, 476.0 - margin), clampf(at.y, 86, 300) - rise)
 			var pop: float = 1.0 if reduced else 1.0 + .16 * (1.0 - smoothstep(0.0, .16, t))
 			draw_reward_text(e.text, pos, e.tier, alpha, pop)
+
+func tier_px(text_tier: int) -> int:
+	match text_tier:
+		1: return 15
+		2: return 19
+		3: return 24
+		4: return 29
+	return 13
 
 func field_ring(center: Vector2, radius: float, color: Color, thickness: float) -> void:
 	var bounds := FIELD.grow(-2)
@@ -859,31 +1150,27 @@ func field_ring(center: Vector2, radius: float, color: Color, thickness: float) 
 func draw_reward_text(message: String, at: Vector2, text_tier: int, alpha: float, pop: float) -> void:
 	if message.is_empty() or alpha <= 0.01:
 		return
-	var px := 13
+	var px := tier_px(text_tier)
 	var fill := Color("3f5844")
 	var line := 2
 	var line_color := Color("fff6df")
 	var shadow := 0
 	match text_tier:
 		1:
-			px = 15
 			fill = Color("a8621d")
 			line = 3
 			line_color = Color("fff3d4")
 		2:
-			px = 19
 			fill = Color("f6b23c")
 			line = 4
 			line_color = Color("5c3510")
 			shadow = 2
 		3:
-			px = 24
 			fill = Color("fbc44a")
 			line = 5
 			line_color = Color("54300c")
 			shadow = 3
 		4:
-			px = 29
 			fill = Color("ffd76a")
 			line = 6
 			line_color = Color("4a2a08")
@@ -961,38 +1248,65 @@ func draw_hud() -> void:
 	copy(foreground, score_text, Vector2(314 - score_width, 27), 19, INK)
 	var warning: bool = a.misses >= Rules.MISSES_TO_PRESS - 1
 	var line_tint := Color("b3705a") if warning else Color("a9915f")
+	if end_age >= 0.0 and end_cause != "time" and end_age < .6:
+		line_tint = ALERT.lerp(Color("a9915f"), smoothstep(.1, .6, end_age))
 	foreground.draw_dashed_line(Vector2(43, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT),
 		Vector2(437, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT), line_tint, 1.2, 6.0, true, true)
-	# Press and energy gauges, seated on a wooden rail.
-	panel(foreground, Rect2(44, 313, 146, 26), Color("e7c795"), Color("bd955f"), 8)
-	copy(foreground, "下压", Vector2(50, 324), 11, MUTED)
-	for i in range(Rules.MISSES_TO_PRESS):
-		var pips := Rect2(50 + i * 11.0, 328, 8, 5)
-		foreground.draw_rect(pips, Color("c9ab77"))
-		if i < a.misses:
-			foreground.draw_rect(pips, Color("c1684c") if warning else Color("7c9455"))
-	copy(foreground, "能量", Vector2(112, 324), 11, MUTED)
-	foreground.draw_rect(Rect2(112, 328, 44, 5), Color("c9ab77"))
-	var filled: float = 44.0 * a.bubble.energy / float(Rules.ENERGY_TARGET)
-	foreground.draw_rect(Rect2(112, 328, filled, 5), Color("9a79ab"))
-	for i in range(1, Rules.ENERGY_TARGET):
-		var x := 112 + 44.0 * i / Rules.ENERGY_TARGET
-		foreground.draw_line(Vector2(x, 328), Vector2(x, 333), Color("e7c795"), 1)
-	if a.bubble.energy >= Rules.ENERGY_TARGET:
-		copy(foreground, "就绪", Vector2(160, 324), 11, Color("8a5aa0"))
-	copy(foreground, "下颗", Vector2(383, 333), 12, INK)
+	draw_gauges(a, warning)
+	copy(foreground, "点击交换", Vector2(346, 346), 10, Color("8a6a33") if hover_next else MUTED)
+	if hover_next:
+		foreground.draw_line(Vector2(346, 349), Vector2(390, 349), Color("c99a52", .7), 1.0)
 	if quoted_notice() != "":
 		draw_notice()
 
+## Press count and special energy sit together on one rail, left of the launcher.
+func draw_gauges(a: Dictionary, warning: bool) -> void:
+	panel(foreground, GAUGE, Color("e7c795"), Color("bd955f"), 8)
+	copy(foreground, "下压", Vector2(50, 322), 10, MUTED)
+	for i in range(Rules.MISSES_TO_PRESS):
+		var pip := Rect2(78 + i * 11.0, 316, 9, 6)
+		foreground.draw_rect(pip, Color("c9ab77"))
+		if i < a.misses:
+			foreground.draw_rect(pip, Color("c1684c") if warning else Color("7c9455"))
+	if press_alert > 0.0:
+		# One short highlight as the next miss would press, never a long flash.
+		var k: float = press_alert / .55
+		foreground.draw_rect(Rect2(76, 314, 60, 10), Color(1, .93, .74, .5 * k))
+	copy(foreground, "剩 %d 次" % maxi(0, Rules.MISSES_TO_PRESS - int(a.misses)), Vector2(136, 322), 10,
+		Color("a9643c") if warning else MUTED)
+	copy(foreground, "能量", Vector2(50, 340), 10, MUTED)
+	var track := Rect2(78, 333, 86, 6)
+	foreground.draw_rect(track, Color("c9ab77"))
+	# A short eased growth rather than a jump, plus one highlight on the new part.
+	var grow: float = 1.0 if reduced or energy_glow <= 0.0 else ease(1.0 - energy_glow / .45, .45)
+	var to_ratio := clampf(a.bubble.energy / float(Rules.ENERGY_TARGET), 0.0, 1.0)
+	var from_ratio := clampf(energy_from / float(Rules.ENERGY_TARGET), 0.0, to_ratio)
+	var filled: float = 86.0 * lerpf(from_ratio, to_ratio, grow)
+	foreground.draw_rect(Rect2(78, 333, filled, 6), Color("9a79ab"))
+	if energy_glow > 0.0 and filled > 86.0 * from_ratio:
+		foreground.draw_rect(Rect2(78 + 86.0 * from_ratio, 333, minf(filled - 86.0 * from_ratio, 24.0), 6),
+			Color(1, .96, .86, .62 * energy_glow / .45))
+	for i in range(1, Rules.ENERGY_TARGET):
+		var x := 78 + 86.0 * i / Rules.ENERGY_TARGET
+		foreground.draw_line(Vector2(x, 333), Vector2(x, 339), Color("e7c795"), 1)
+	if a.bubble.energy >= Rules.ENERGY_TARGET:
+		var beat: float = 1.0 if reduced else 1.0 + .18 * sin(minf(1.0, ready_pulse / .8) * PI)
+		var ready_at := Vector2(170, 340)
+		foreground.draw_circle(ready_at + Vector2(-4, -3), 3.4 * beat, Color("8a5aa0"), true, -1, true)
+		copy(foreground, "就绪", Vector2(178, 340), 10, Color("7d4d95"))
+		if ready_pulse > 0.0:
+			foreground.draw_arc(ready_at + Vector2(-4, -3), 7.0 + 5.0 * (1.0 - ready_pulse / .8),
+			0, TAU, 18, Color(1, 1, 1, .55 * ready_pulse / .8), 1.4, true)
+
 func quoted_notice() -> String:
+	if activity.ended:
+		return ""
 	if activity.stage_wait > 0.0:
 		return "清场！下一关"
 	if activity.bubble.press > Rules.PRESS_TIME:
 		return banner if notice_kind == "warn" else "花藤即将下压"
 	if activity.ready_for > 0.0:
 		return "准备发射"
-	if activity.ended:
-		return activity.feedback
 	if banner_time > 0.0:
 		return banner
 	return ""

@@ -131,6 +131,24 @@ static func can_play(a: Dictionary) -> bool:
 static func preview(a: Dictionary) -> Dictionary:
 	return Grid.trace(Grid.indexed(a.grid), a.bubble.parity, Vector2(a.aim[0], a.aim[1]))
 
+## Side-effect-free prediction for the armed special. Returns the exact cells a
+## real shot would remove, so the guide and the blast share one calculation.
+static func preview_outcome(a: Dictionary) -> Dictionary:
+	var color: int = a.color
+	if color != BOMB and color != RAINBOW:
+		return {}
+	if not can_play(a):
+		return {}
+	var route := preview(a)
+	if route.cell == Grid.INVALID:
+		return {}
+	var outcome := plan(Grid.indexed(a.grid), a.bubble.parity, route.cell, route.contact, color)
+	var direct: Array = outcome.direct.keys()
+	var loose: Array = outcome.loose.keys()
+	return {"kind": "bomb" if color == BOMB else "rainbow", "cell": route.cell,
+		"contact": route.contact, "color": outcome.placed, "direct": direct, "loose": loose,
+		"total": direct.size() + loose.size()}
+
 static func input(a: Dictionary, aim: Vector2, fire: bool, swap: bool) -> bool:
 	if a.paused or a.ended:
 		return false
@@ -196,18 +214,13 @@ static func snapshot(board: Dictionary, cells: Dictionary, parity: int) -> Array
 		images.append({"x": p.x, "y": p.y, "color": board[cell].color, "gold": board[cell].get("gold", false)})
 	return images
 
-static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int, impact: Vector2) -> void:
-	if cell == Grid.INVALID:
-		finish(a, "没有可吸附的空位")
-		return
-	var parity: int = a.bubble.parity
-	var board := Grid.indexed(a.grid)
-	if not Grid.legal(cell, parity) or board.has(cell):
-		finish(a, "没有可吸附的空位")
-		return
-	var origin := Grid.position(cell, parity)
+## Pure outcome of one placement. `roll` is the colour the shot would take when
+## the rules normally draw one at random; preview passes -1 so that predicting a
+## shot never touches the activity's random stream.
+static func plan(board: Dictionary, parity: int, cell: Vector2i, contact: Vector2i, color: int,
+		roll: int = -1) -> Dictionary:
 	var direct := {}
-	var placed := color
+	var placed := color if color < BOMB else maxi(0, roll)
 	if color == RAINBOW:
 		var roots := {}
 		for adjacent in Grid.neighbors(cell, parity):
@@ -218,29 +231,64 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 				roots[tint].append(adjacent)
 		var hit_tint: int = board[contact].color if board.has(contact) else -1
 		var best_size := 0
-		placed = choose(a)
 		for tint: int in roots:
 			var size_of_group := Grid.connected(board, roots[tint], parity, tint).size()
 			if size_of_group > best_size or (size_of_group == best_size and tint == hit_tint):
 				best_size = size_of_group
 				placed = tint
-	if color == BOMB:
+	elif color == BOMB:
 		for adjacent in Grid.neighbors(cell, parity):
 			if board.has(adjacent):
 				direct[adjacent] = true
+	var trial := board.duplicate()
+	trial[cell] = {"id": -1, "row": cell.y, "col": cell.x, "color": placed, "gold": false}
+	if color == BOMB:
 		# The bomb itself exists in the outcome for its independent burst.
-		placed = choose(a)
+		direct[cell] = true
+	else:
+		var group := Grid.connected(trial, [cell], parity, placed)
+		if group.size() >= 3:
+			direct = group
+	return {"placed": placed, "direct": direct, "loose": loose_of(trial, direct, parity)}
+
+static func loose_of(board: Dictionary, direct: Dictionary, parity: int) -> Dictionary:
+	var loose := {}
+	if direct.is_empty():
+		return loose
+	var remain := {}
+	for cell: Vector2i in board:
+		if not direct.has(cell):
+			remain[cell] = board[cell]
+	var roots := []
+	for cell: Vector2i in remain:
+		if cell.y == 0:
+			roots.append(cell)
+	var support := Grid.connected(remain, roots, parity)
+	for cell in remain:
+		if not support.has(cell):
+			loose[cell] = true
+	return loose
+
+static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int, impact: Vector2) -> void:
+	if cell == Grid.INVALID:
+		finish(a, "没有可吸附的空位", "blocked")
+		return
+	var parity: int = a.bubble.parity
+	var board := Grid.indexed(a.grid)
+	if not Grid.legal(cell, parity) or board.has(cell):
+		finish(a, "没有可吸附的空位", "blocked")
+		return
+	var origin := Grid.position(cell, parity)
+	var roll := -1
+	if color == BOMB or color == RAINBOW:
+		roll = choose(a)
+	var outcome := plan(board, parity, cell, contact, color, roll)
+	var placed: int = outcome.placed
 	board[cell] = add(a, cell, placed)
 	event(a, "attach", origin, placed, 0, [{"x": impact.x, "y": impact.y, "color": placed}])
 	a.bubble.revision += 1
-	if color == BOMB:
-		direct[cell] = true
-	else:
-		direct = Grid.connected(board, [cell], parity, placed)
-		if direct.size() < 3:
-			direct.clear()
-	if not direct.is_empty():
-		collect(a, board, direct, color, origin)
+	if not outcome.direct.is_empty():
+		collect(a, board, outcome.direct, outcome.loose, color, origin)
 	else:
 		a.combo = 0
 		a.misses += 1
@@ -254,20 +302,11 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 		check_line(a)
 	sync_ammo(a)
 
-static func collect(a: Dictionary, board: Dictionary, direct: Dictionary, color: int, at: Vector2) -> void:
+static func collect(a: Dictionary, board: Dictionary, direct: Dictionary, loose: Dictionary, color: int, at: Vector2) -> void:
 	var parity: int = a.bubble.parity
 	var popped := snapshot(board, direct, parity)
 	for cell in direct:
 		board.erase(cell)
-	var roots := []
-	for cell: Vector2i in board:
-		if cell.y == 0:
-			roots.append(cell)
-	var support := Grid.connected(board, roots, parity)
-	var loose := {}
-	for cell in board:
-		if not support.has(cell):
-			loose[cell] = true
 	var falling := snapshot(board, loose, parity)
 	for cell in loose:
 		board.erase(cell)
@@ -341,15 +380,17 @@ static func descend(a: Dictionary) -> void:
 
 static func check_line(a: Dictionary) -> void:
 	if a.grid.any(func(item): return item.row >= Grid.DANGER_ROW):
-		finish(a, "泡泡触及警戒线")
+		finish(a, "泡泡触及警戒线", "line")
 
-static func finish(a: Dictionary, reason: String) -> void:
+static func finish(a: Dictionary, reason: String, cause: String = "") -> void:
 	if a.ended:
 		return
 	a.shot = {}
 	a.ended = true
 	a.won = a.stage > 1
 	a.feedback = reason
+	a.end_cause = cause if not cause.is_empty() else ("line" if reason.contains("警戒线") \
+		else "time" if reason == "时间到" else "blocked")
 	a.end_for = 1.1
 	event(a, "finish", Vector2(240, 170), 0, a.score)
 
@@ -381,7 +422,7 @@ static func tick(a: Dictionary, dt: float) -> void:
 	elif not a.shot.is_empty():
 		flight(a, active_dt)
 	if a.elapsed >= a.duration:
-		finish(a, "时间到")
+		finish(a, "时间到", "time")
 static func number(value: Variant, low: float, high: float, whole: bool = false) -> bool:
 	return (value is float or value is int) and is_finite(value) and value >= low and value <= high and (not whole or int(value) == value)
 
@@ -434,6 +475,8 @@ static func valid(a: Dictionary) -> bool:
 		if not number(b.get(spec[0]), spec[1], spec[2], true):
 			return false
 	if not number(b.get("press"), 0, WARNING_TIME + PRESS_TIME):
+		return false
+	if a.has("end_cause") and not a.end_cause in ["line", "time", "blocked", ""]:
 		return false
 	if a.misses == MISSES_TO_PRESS and b.press <= PRESS_TIME:
 		return false

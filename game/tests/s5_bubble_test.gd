@@ -151,10 +151,75 @@ func pressure() -> void:
 			expect(p.is_equal_approx(Vector2(old[item.id]) + Vector2(0, Grid.ROW_HEIGHT)), "descent preserves horizontal position")
 	Deluxe.tick(a, Bubble.PRESS_TIME)
 	expect(a.ended and a.feedback.contains("警戒线"), "danger line ends round only after descent")
+	expect(a.get("end_cause", "") == "line", "line failure is tagged for its own exit animation")
 	a = fresh()
 	a.elapsed = 119.98
 	Deluxe.tick(a, .1)
 	expect(a.ended and a.elapsed == 120.0 and a.feedback == "时间到", "120-second limit settles")
+	expect(a.get("end_cause", "") == "time", "time-out keeps a calm exit instead of the line alert")
+
+func previews() -> void:
+	# The guide must be an exact, side-effect-free forecast of the real blast.
+	var compared := 0
+	for seed_value in range(1, 26):
+		for color in [Bubble.BOMB, Bubble.RAINBOW]:
+			var a := fresh(seed_value * 7717)
+			a.color = color
+			a.next = 0
+			for aim in [Vector2(120, 180), Vector2(200, 120), Vector2(300, 150), Vector2(390, 210)]:
+				var trial: Dictionary = a.duplicate(true)
+				trial.aim = [aim.x, aim.y]
+				trial.shot = {}
+				trial.bubble.press = 0.0
+				var stamp := JSON.stringify([trial.grid, trial.score, trial.bubble, trial.rng,
+					trial.events.size(), trial.misses, trial.combo])
+				var prediction := Bubble.preview_outcome(trial)
+				expect(JSON.stringify([trial.grid, trial.score, trial.bubble, trial.rng,
+					trial.events.size(), trial.misses, trial.combo]) == stamp,
+					"preview never mutates score, grid, energy or random state")
+				expect(trial.grid.size() == a.grid.size(), "preview leaves the board intact")
+				if color == Bubble.RAINBOW and prediction.is_empty():
+					continue
+				if prediction.is_empty():
+					continue
+				var route := Bubble.preview(trial)
+				expect(prediction.cell == route.cell, "preview uses the committed landing slot")
+				var expected := {}
+				for cell in prediction.direct:
+					if cell != prediction.cell:
+						expected[cell] = true
+				for cell in prediction.loose:
+					expected[cell] = true
+				var before := Grid.indexed(trial.grid)
+				var real: Dictionary = trial.duplicate(true)
+				Bubble.resolve(real, route.cell, route.contact, color, Vector2.ZERO)
+				var after := Grid.indexed(real.grid)
+				var removed := {}
+				for cell: Vector2i in before:
+					if not after.has(cell):
+						removed[cell] = true
+				expect(removed.size() == expected.size() and removed.keys().all(func(cell): return expected.has(cell)),
+					"preview matches the resolved blast at seed %d" % seed_value)
+				compared += 1
+	expect(compared >= 60, "specials were forecast across many boards")
+	# Ordinary ammo never draws a clear preview.
+	var plain := fresh(31)
+	plain.color = 1
+	expect(Bubble.preview_outcome(plain).is_empty(), "normal bubbles keep the plain aim guide")
+	# A rainbow over an empty area must not promise a clear.
+	var lonely := fresh(32)
+	lonely.color = Bubble.RAINBOW
+	lonely.grid.clear()
+	Bubble.add(lonely, Vector2i(0, 0), 0)
+	lonely.aim = [240.0, 120.0]
+	var guess := Bubble.preview_outcome(lonely)
+	expect(guess.is_empty() or guess.direct.is_empty(), "rainbow without neighbours shows no fake clear")
+	# While a shot is airborne the guide is gone.
+	var flying := fresh(33)
+	flying.color = Bubble.BOMB
+	flying.aim = [240.0, 120.0]
+	expect(Deluxe.input(flying, Vector2(240, 120), true), "bomb shot accepted")
+	expect(Bubble.preview_outcome(flying).is_empty(), "no preview while the bubble is in flight")
 
 func saves() -> void:
 	var model := Model.new()
@@ -266,6 +331,7 @@ func run() -> void:
 	trajectory()
 	outcomes()
 	pressure()
+	previews()
 	saves()
 	if "--economy" in OS.get_cmdline_user_args():
 		economy_check()
@@ -304,8 +370,10 @@ func capture(window: Window, name: String) -> void:
 	var path := OS.get_cmdline_user_args()[0].get_base_dir() + "/bubble_" + name + ".png"
 	expect(image.save_png(path) == OK, "capture " + name)
 
-func timings(view: Control, audio: Node, a: Dictionary, light: bool) -> Dictionary:
+func timings(view: Control, audio: Node, a: Dictionary, light: bool, ammo: int = -1) -> Dictionary:
 	view.light_fx = light
+	if ammo >= 0:
+		a.color = ammo
 	var frame_ms: Array[float] = []
 	var work_ms: Array[float] = []
 	var previous := Time.get_ticks_usec()
@@ -369,11 +437,18 @@ func visual() -> void:
 	expect([a.color, a.next] == [pressed[1], pressed[0]] and a.shots == 0, "clicking next swaps only")
 	key(window, KEY_X)
 	expect([a.color, a.next] == pressed and a.shots == 0, "X swaps only")
-	click(window, Vector2(200, 370))
+	# Comfort settings moved behind one gear; the toggles must never fire.
+	click(window, Vector2(304, 373))
+	await frames()
+	expect(arena.settings_open, "gear opens the settings panel")
+	click(window, Vector2(143, 222))
 	expect(cabinet.symbols and a.shots == 0, "symbol control cannot fire")
-	click(window, Vector2(300, 370))
+	click(window, Vector2(143, 248))
 	expect(cabinet.light_fx and a.shots == 0, "light effect control cannot fire")
 	await capture(window, "symbols")
+	click(window, Vector2(241, 150))
+	await frames()
+	expect(not arena.settings_open and a.shots == 0, "field click closes settings without firing")
 	click(window, Vector2(25, 38))
 	expect(a.shots == 0, "header click cannot fire")
 	key(window, KEY_SPACE)
@@ -405,6 +480,7 @@ func visual() -> void:
 	arena.set_process(false)
 	performance["full"] = await timings(cabinet, arena.garden_bubble_audio, a, false)
 	performance["light"] = await timings(cabinet, arena.garden_bubble_audio, a, true)
+	performance["special"] = await timings(cabinet, arena.garden_bubble_audio, a, false, Bubble.BOMB)
 	performance["renderer"] = RenderingServer.get_video_adapter_name()
 	performance["window"] = [window.size.x, window.size.y]
 	arena.set_process(true)
@@ -417,8 +493,8 @@ func visual() -> void:
 	expect(result.get("coins", 0) == 4 and app.model.state.profile.coins == coins + 4, "visible round settles once")
 	expect(app.desktop_view.get_node_or_null("ArcadeCoinResult") != null, "settlement foregrounds coin count")
 	await capture(window, "result")
-	click(window, Vector2(71, 357))
-	click(window, Vector2(71, 357))
+	click(window, Vector2(98, 356))
+	click(window, Vector2(98, 356))
 	await frames()
 	expect(app.model.state.camp.activity_counter == result.id + 1 and app.model.state.profile.coins == coins + 4, "repeated replay clicks do not duplicate settlement")
 	var first_arena: Control = app.desktop_view.get_child(0)

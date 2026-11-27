@@ -18,6 +18,10 @@ const CUES := {
 	"reward": [preload("res://assets/audio/s3/bell_chime.wav"), 1.42, .53],
 	"coin": [preload("res://assets/audio/s3/bell_chime.wav"), 1.52, .58],
 	"gold": [preload("res://assets/audio/s4/heal_blossom.wav"), 1.31, .48],
+	"energy": [preload("res://assets/audio/s4/aid_pop.wav"), 1.36, .17],
+	"harvest": [preload("res://assets/audio/s4/wish_complete.wav"), 1.06, .5],
+	"fail": [preload("res://assets/audio/s4/dig_soft.wav"), .70, .5],
+	"time_up": [preload("res://assets/audio/s3/bell_chime.wav"), .88, .42],
 }
 var service: Node
 var voices: Array[AudioStreamPlayer] = []

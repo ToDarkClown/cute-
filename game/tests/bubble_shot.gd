@@ -35,6 +35,9 @@ func _run() -> void:
 	await board_shots()
 	await notice_shots()
 	await effect_shots()
+	await preview_shots()
+	await end_shots()
+	await state_shots()
 	quit(0)
 
 func build(tinted: bool, quote: int = 7) -> void:
@@ -87,9 +90,9 @@ func game_theme() -> Theme:
 	return theme
 
 func add_buttons(parent: Control) -> void:
-	var specs := [["发射 · 空格", Rect2(27, 356, 116, 31), true],
-		["色弱符号", Rect2(152, 356, 97, 31), false],
-		["轻量特效", Rect2(257, 356, 97, 31), false]]
+	var specs := [["发射 · 空格", Rect2(44, 358, 118, 30), true],
+		["换色 · X", Rect2(168, 358, 92, 30), false],
+		["⚙ 设置", Rect2(266, 358, 76, 30), false]]
 	for spec in specs:
 		var node := Button.new()
 		node.text = spec[0]
@@ -198,3 +201,61 @@ func effect_shots() -> void:
 	view.award_coins(2)
 	await settle(9, 4)
 	shoot("fx_coin")
+
+func preview_shots() -> void:
+	await build(true)
+	activity.color = Rules.BOMB
+	activity.next = Rules.RAINBOW
+	activity.aim = [250.0, 140.0]
+	await settle(6)
+	shoot("preview_bomb")
+	zoom("preview_bomb_zoom", Rect2i(126, 130, 300, 210))
+	await build(true)
+	activity.color = Rules.RAINBOW
+	activity.aim = [196.0, 128.0]
+	await settle(6)
+	shoot("preview_rainbow")
+	zoom("preview_rainbow_zoom", Rect2i(126, 130, 300, 210))
+
+func state_shots() -> void:
+	await build(false)
+	activity.misses = Rules.MISSES_TO_PRESS - 1
+	view.last_misses = activity.misses - 1
+	await settle(4)
+	shoot("gauge_warn")
+	await build(false)
+	activity.misses = Rules.MISSES_TO_PRESS
+	await settle(3)
+	shoot("gauge_press")
+	await build(false)
+	var balls: Array = []
+	for i in range(22):
+		balls.append({"x": 110.0 + (i % 6) * 46.0, "y": 96.0 + (i / 6) * 32.0, "color": i % 6})
+	view.receive({"kind": "pop", "x": 240.0, "y": 168.0, "color": 3, "value": 22, "balls": balls}, audio)
+	await settle(10)
+	shoot("fx_mega")
+	await settle(16)
+	shoot("fx_mega_late")
+	await build(false)
+	var falling: Array = []
+	for i in range(24):
+		falling.append({"x": 92.0 + (i % 8) * 44.0, "y": 100.0 + (i / 8) * 34.0, "color": i % 6})
+	view.receive({"kind": "fall", "x": 240.0, "y": 200.0, "color": 1, "value": 480, "balls": falling}, audio)
+	await settle(18)
+	shoot("fx_fall_big")
+	await settle(34)
+	shoot("fx_fall_big_tally")
+
+func end_shots() -> void:
+	await build(false)
+	activity.aim = [240.0, 60.0]
+	await settle(2)
+	Rules.finish(activity, "泡泡触及警戒线", "line")
+	await settle(6)
+	shoot("end_alert")
+	await settle(9)
+	shoot("end_fall")
+	await settle(12)
+	shoot("end_late")
+	await settle(18)
+	shoot("end_chip")
