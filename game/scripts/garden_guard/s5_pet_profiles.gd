@@ -11,21 +11,21 @@ const TIME_BUDGET := {"quiet": .70, "subtle": .15, "explore": .10, "active": .05
 # Entries refer to original frame indices so outfit masks and accessories stay registered.
 const DESK_ART := {
 	"claude": {"idle": 1, "blink": 2, "walk_fps": 10.0, "eat_baked": true, "breath": .008, "period": 4.7,
-		"paw": Vector2(27, -9), "clearance": 48.0, "toy_scale": .81, "pad_width": 105.0, "tempo": .95},
+		"paw": Vector2(27, -9), "clearance": 48.0, "toy_scale": .81, "tempo": .95},
 	"bigmouth": {"idle": 0, "blink": 2, "walk_fps": 8.0, "breath": .008, "period": 4.6,
-		"paw": Vector2(36, -9), "clearance": 56.0, "toy_scale": .88, "pad_width": 131.0, "tempo": 1.04},
+		"paw": Vector2(36, -9), "clearance": 56.0, "toy_scale": .88, "tempo": 1.04},
 	"healer": {"idle": 0, "blink": 2, "walk_fps": 8.5, "breath": .007, "period": 5.0,
-		"paw": Vector2(21, -12), "clearance": 50.0, "toy_scale": .78, "pad_width": 116.0, "tempo": 1.16},
+		"paw": Vector2(21, -12), "clearance": 50.0, "toy_scale": .78, "tempo": 1.16},
 	"fog": {"idle": 0, "blink": -1, "walk_fps": 0.0, "breath": .005, "period": 5.5,
-		"paw": Vector2(28, -20), "clearance": 55.0, "toy_scale": .76, "pad_width": 126.0, "tempo": 1.2},
+		"paw": Vector2(28, -20), "clearance": 55.0, "toy_scale": .76, "tempo": 1.2},
 	"bell": {"idle": 0, "blink": 2, "walk_fps": 9.5, "breath": .009, "period": 4.1,
-		"paw": Vector2(23, -17), "clearance": 45.0, "toy_scale": .78, "pad_width": 94.0, "tempo": .92, "auto_special": true},
+		"paw": Vector2(23, -17), "clearance": 45.0, "toy_scale": .78, "tempo": .92, "auto_special": true},
 	"longneck": {"idle": 0, "blink": 2, "walk_fps": 8.0, "breath": .005, "period": 5.4,
-		"paw": Vector2(16, -9), "clearance": 50.0, "toy_scale": .75, "pad_width": 90.0, "tempo": 1.08},
+		"paw": Vector2(16, -9), "clearance": 50.0, "toy_scale": .75, "tempo": 1.08},
 	"deepseek": {"idle": 1, "blink": -1, "walk_fps": 0.0, "breath": .009, "period": 4.2,
-		"paw": Vector2(24, -13), "clearance": 46.0, "toy_scale": .82, "pad_width": 100.0, "tempo": .9},
+		"paw": Vector2(24, -13), "clearance": 46.0, "toy_scale": .82, "tempo": .9},
 	"mushroom": {"idle": 0, "blink": 2, "walk_fps": 7.5, "breath": .007, "period": 5.0,
-		"paw": Vector2(24, -10), "clearance": 55.0, "toy_scale": .82, "pad_width": 123.0, "tempo": 1.23, "auto_special": true},
+		"paw": Vector2(24, -10), "clearance": 55.0, "toy_scale": .82, "tempo": 1.23, "auto_special": true},
 }
 const ACTORS := {
 	"bigmouth": {"move": "hop", "speed": 24.0, "head": -65.0, "mouth": Vector2(-22, -48), "effect": "crumb", "toy": "bell_ball", "furniture": "cushion", "food": "daikon"},
@@ -37,13 +37,28 @@ const ACTORS := {
 	"claude": {"move": "dash", "speed": 44.0, "head": -64.0, "mouth": Vector2(11, -47), "effect": "pounce", "toy": "yarn", "furniture": "cushion", "food": "daikon"},
 	"mushroom": {"move": "walk", "speed": 15.0, "head": -82.0, "mouth": Vector2(-3, -40), "effect": "spore", "toy": "pinwheel", "furniture": "plant", "food": "edamame"},
 }
+# Desktop logical pixels measured against each clean default pose. Footprint is
+# the support area, while body width/height reserve space for the silhouette.
+const FURNITURE_FIT := {
+	"claude": {"footprint": 48.0, "body": Vector2(84, 84), "seat": Vector2(0, 0), "rest": Vector2(-2, 0), "pad_margin": 52.0, "arc": Vector2(.36, 17), "exit": Vector2(.32, 10), "shadow": 22.0, "lip": 0.5},
+	"bigmouth": {"footprint": 78.0, "body": Vector2(112, 84), "seat": Vector2(0, -1), "rest": Vector2(1, 0), "pad_margin": 49.0, "arc": Vector2(.40, 19), "exit": Vector2(.34, 11), "shadow": 34.0, "lip": 1.0},
+	"healer": {"footprint": 65.0, "body": Vector2(102, 104), "seat": Vector2(-2, 0), "rest": Vector2(0, 0), "pad_margin": 49.0, "arc": Vector2(.34, 13), "exit": Vector2(.30, 9), "shadow": 28.0, "lip": 0.5},
+	"fog": {"footprint": 60.0, "body": Vector2(108, 78), "seat": Vector2(0, -2), "rest": Vector2(1, 0), "pad_margin": 60.0, "arc": Vector2(.45, 13), "exit": Vector2(.44, 8), "shadow": 34.0, "lip": -0.5},
+	"bell": {"footprint": 46.0, "body": Vector2(78, 104), "seat": Vector2(0, 0), "rest": Vector2(-2, 0), "pad_margin": 45.0, "arc": Vector2(.31, 14), "exit": Vector2(.28, 10), "shadow": 21.0, "lip": 0.5},
+	"longneck": {"footprint": 49.0, "body": Vector2(94, 105), "seat": Vector2(0, 0), "rest": Vector2(2, 0), "pad_margin": 39.0, "arc": Vector2(.36, 11), "exit": Vector2(.34, 7), "shadow": 22.0, "lip": 0.0},
+	"deepseek": {"footprint": 39.0, "body": Vector2(72, 93), "seat": Vector2(0, 0), "rest": Vector2(0, 0), "pad_margin": 52.0, "arc": Vector2(.34, 14), "exit": Vector2(.31, 8), "shadow": 20.0, "lip": 0.5},
+	"mushroom": {"footprint": 55.0, "body": Vector2(109, 104), "seat": Vector2(-1, 0), "rest": Vector2(-2, 0), "pad_margin": 63.0, "arc": Vector2(.38, 13), "exit": Vector2(.35, 8), "shadow": 26.0, "lip": 0.0},
+}
 const FURNITURE_ART := {
 	"cushion": {"texture": "s5_pet_cushion", "back": "s5_pet_cushion_back", "front": "s5_pet_cushion_front",
-		"size": Vector2(105, 49), "ground": Vector2(.5, .90), "contact": Vector2(.50, .58), "zone": Rect2(.2, .34, .6, .27), "shadow": "baked"},
+		"size": Vector2(105, 49), "ground": Vector2(.5, .90), "seat": Vector2(.50, .56),
+		"occupancy": Rect2(.25, .80, .50, .19), "hit": Rect2(.04, .07, .92, .90)},
 	"plant": {"texture": "s5_pet_plant", "size": Vector2(39, 49),
-		"ground": Vector2(.5, .91), "contact": Vector2(-.80, .91), "zone": Rect2(-1.05, .82, .5, .14), "shadow": "baked"},
+		"ground": Vector2(.5, .91), "seat": Vector2(.5, .91),
+		"occupancy": Rect2(.23, .82, .54, .16), "hit": Rect2(.04, .05, .92, .91)},
 	"music_box": {"texture": "s5_pet_music_box", "size": Vector2(44, 51),
-		"ground": Vector2(.5, .90), "contact": Vector2(-.67, .90), "zone": Rect2(-.92, .82, .5, .15), "shadow": "baked"},
+		"ground": Vector2(.5, .90), "seat": Vector2(.5, .90),
+		"occupancy": Rect2(.17, .79, .66, .19), "hit": Rect2(.04, .05, .92, .91)},
 }
 const FURNITURE := {
 	"cushion": {"name": "软垫", "icon": "s5_pet_cushion", "price": 35, "action": "rest", "time": 22.0, "hint": "在软垫上安静歇一会儿"},

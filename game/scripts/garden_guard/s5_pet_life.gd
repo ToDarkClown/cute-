@@ -47,10 +47,18 @@ var furniture_player: AudioStreamPlayer
 var furniture_music := false
 var furniture_note := 0
 var furniture_note_wait := 0.0
-var furniture_home := 0.0
-var seat_height := 0.0
 var seat_lift := 0.0
-var seat_x := 0.0
+var ground_depth := 0.0
+var furniture_ready_at := 0.0
+var entry_left := true
+var furniture_entry := Vector2.ZERO
+var transition_from := Vector2.ZERO
+var transition_to := Vector2.ZERO
+var transition_time := 0.0
+var seat_layers := false
+var rest_started_at := 0.0
+var walk_around_furniture := false
+var fit: Dictionary
 const MELODY := [.83, 1.04, 1.24, 1.04, .93, .83]
 var drag_tilt := 0.0
 var facing := 0.0
@@ -94,6 +102,13 @@ func sync_body() -> void:
 	elif clip_name == &"wake" and not app.model.camp_goals.affection_pose.is_empty():
 		# A greeting uses a light overlay. The exit-from-sleep pose belongs to actual waking.
 		still(&"idle", visual.idle)
+	elif seat_layers and state == "rest" and has_clip(&"sleep_loop"):
+		if clock - rest_started_at < .18 and not reduced and has_clip(&"sleep_start"):
+			still(&"sleep_start", 0)
+		else:
+			still(&"sleep_loop", 0)
+	elif seat_layers and state == "leave_furniture" and remaining > float(fit.exit.x) - .10 and has_clip(&"sleep_start"):
+		still(&"sleep_start", 0)
 	elif not reduced and absf(speed) > 1.0 and visual.walk_fps > 0 and has_clip(&"walk", 1):
 		if body.animation != &"walk" or not body.is_playing():
 			body.play(&"walk")
@@ -129,6 +144,7 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 	reward_cooldowns = rewards[actor]
 	config = Profiles.ACTORS[actor].duplicate()
 	visual = Profiles.DESK_ART[actor]
+	fit = Profiles.FURNITURE_FIT[actor]
 	config.breath = visual.breath
 	config.period = visual.period
 	Profiles.install(camp)
@@ -153,7 +169,7 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 		show_furniture(life.placed, life.furniture_x, false)
 	
 func foot() -> Vector2:
-	return anchor + Vector2(offset, seat_lift)
+	return anchor + Vector2(offset, ground_depth + seat_lift)
 
 
 func reset_schedule() -> void:
@@ -213,6 +229,9 @@ func idle(delay: float = -1.0) -> void:
 		delay = rng.randf_range(20, 45) if autonomous_kind == "special" or state in ["play", "listen"] else rng.randf_range(8, 20)
 	autonomous_kind = ""
 	interaction_id = ""
+	walk_around_furniture = false
+	if is_instance_valid(furniture) and furniture.furniture_state == Prop.FurnitureState.OCCUPIED:
+		furniture.furniture_state = Prop.FurnitureState.PLACED
 	speed = 0.0
 	enter("idle", delay)
 
@@ -224,7 +243,13 @@ func interrupt(discard_food: bool = true) -> void:
 	blink_left = 0.0
 	target = offset
 	last_input = 0.0
+	var was_on_pad := seat_layers or seat_lift < -.1
 	idle()
+	if was_on_pad and not state_is_disembarking():
+		start_disembark()
+
+func state_is_disembarking() -> bool:
+	return transition_time > 0.0 and not seat_layers
 
 func active() -> bool:
 	var camp: Dictionary = app.model.state.camp
@@ -261,7 +286,9 @@ func advance(dt: float, motion_locked: bool, hidden: bool) -> void:
 	if not motion_locked:
 		update_props(dt)
 		update_needs(dt)
-		if active() and not props_block_autonomy():
+		if state_is_disembarking():
+			advance_disembark(dt)
+		elif active() and not props_block_autonomy():
 			if state == "stroke":
 				idle(remaining)
 			if (state == "idle" and last_input > .5) or not autonomous_kind.is_empty():
@@ -277,14 +304,16 @@ func advance(dt: float, motion_locked: bool, hidden: bool) -> void:
 			blink_left = .14
 			schedule("blink")
 			activity_counts.blink = int(activity_counts.get("blink", 0)) + 1
-	var seated := interaction_id == "cushion" and state in ["approach_furniture", "rest", "leave_furniture"]
-	var seat_target := seat_height * (1.0 - smoothstep(1.0, 19.0, absf(offset - seat_x))) if seated else 0.0
-	seat_lift = move_toward(seat_lift, seat_target, dt * 38.0)
-	motion.draw_shadow = absf(seat_lift) < 1.0
+	if not seat_layers and not state_is_disembarking() and not motion_locked:
+		var depth := 0.0
+		if is_instance_valid(furniture) and not furniture_captured() and (walk_around_furniture or furniture_lane().has_point(anchor + Vector2(offset, 0))):
+			depth = front_ground_depth()
+		ground_depth = move_toward(ground_depth, depth, dt * 52.0)
+	update_furniture_render()
 	sync_body()
 	var calm: bool = motion.body.animation in [&"idle", &"sleep_loop"] and camp.life_clip not in ["held", "land", "eat"]
 	motion.tilt = drag_tilt if camp.life_clip == "held" else 0.0
-	motion.advance(dt, config, foot(), calm and absf(speed) < 1.0, reduced, camp.life_clip == "held")
+	motion.advance(dt, config, foot(), calm and absf(speed) < 1.0, reduced, camp.life_clip == "held", seat_layers)
 	var drawing := effect_time > 0.0 or focus_done > 0.0 or memento_left > 0.0 or not food.is_empty()
 	if drawing or was_drawing:
 		queue_redraw()
@@ -305,7 +334,10 @@ func update_needs(dt: float) -> void:
 func update_behavior(dt: float) -> void:
 	remaining -= dt
 	match state:
-		"walk", "approach_food", "approach_toy", "approach_furniture", "leave_furniture":
+		"enter_furniture", "leave_furniture":
+			advance_cushion_transition()
+			return
+		"walk", "approach_food", "approach_toy", "approach_furniture":
 			if remaining < 0:
 				food.clear()
 				idle()
@@ -319,9 +351,8 @@ func update_behavior(dt: float) -> void:
 		_:
 			if remaining > 0:
 				return
-	if state == "rest" and interaction_id == "cushion" and absf(furniture_home - offset) > 8.0:
-		target = furniture_home
-		enter("leave_furniture", 6.0)
+	if state == "rest" and seat_layers:
+		start_cushion_transition(false)
 		return
 	if state != "idle":
 		idle()
@@ -355,10 +386,6 @@ func choose() -> void:
 		"walk":
 			var direction := -1.0 if offset > 15.0 else (1.0 if offset < -15.0 or rng.randf() < .5 else -1.0)
 			target = clampf(offset + direction * rng.randf_range(22.0, 40.0), -36, 45)
-			if is_instance_valid(furniture) and furniture.id != "cushion":
-				var from_left: bool = foot().x <= furniture.center().x
-				var safe_x: Vector2 = furniture.contact_point(from_left)
-				target = minf(target, safe_x.x - anchor.x) if from_left else maxf(target, safe_x.x - anchor.x)
 			enter("walk", 5.0)
 		"toy": begin_toy()
 		"furniture": begin_furniture()
@@ -378,11 +405,31 @@ func travel(dt: float) -> bool:
 		if not is_instance_valid(item):
 			idle()
 			return false
-		target = clampf(item.center().x - anchor.x - signf(target_side) * float(visual.clearance), -43.0, 56.0)
-	var distance := target - offset
+		var gap := float(visual.clearance)
+		if item.id in ["leaf", "feather"]:
+			gap = maxf(float(fit.footprint) * .5 + 8.0, absf(visual.paw.x) + item.size.x * .35)
+			var separation: float = item.center().x - foot().x
+			if absf(separation) > gap:
+				target_side = signf(separation)
+		target = clampf(item.center().x - anchor.x - target_side * gap, -43.0, 56.0)
+	if is_instance_valid(furniture) and ground_depth < front_ground_depth() - .1 and (walk_around_furniture or furniture_lane().has_point(anchor + Vector2(offset, 0))):
+		speed = 0.0
+		return false
+	var destination := ground_destination()
+	if state in ["approach_food", "approach_toy"] and not is_equal_approx(destination, target):
+		walk_around_furniture = true
+		speed = 0.0
+		return false
+	var distance := destination - offset
 	if absf(distance) < .25:
-		offset = target
+		offset = destination
 		speed = 0
+		if state == "approach_furniture" and furniture_entry.y == anchor.y and ground_depth > .1:
+			walk_around_furniture = false
+			return false
+		if not is_equal_approx(target, destination) and state != "walk":
+			idle()
+			return false
 		return true
 	if signf(distance) != facing:
 		facing = signf(distance)
@@ -392,8 +439,29 @@ func travel(dt: float) -> bool:
 		return false
 	var pace: float = minf(config.speed * (1.25 if state == "approach_toy" else 1.0), maxf(5, absf(distance) * 4.5))
 	speed = move_toward(speed, signf(distance) * pace, dt * 90.0)
-	offset = move_toward(offset, target, absf(speed) * dt)
+	offset = move_toward(offset, destination, absf(speed) * dt)
 	return false
+
+func furniture_lane() -> Rect2:
+	var radius := float(fit.footprint) * .5
+	var area: Rect2 = furniture.occupancy_area()
+	return area.grow_individual(radius, 0.0, radius, 0.0)
+
+func front_ground_depth() -> float:
+	return maxf(12.0, furniture.occupancy_area().end.y - anchor.y + 7.0)
+
+func ground_destination() -> float:
+	if not is_instance_valid(furniture) or ground_depth >= front_ground_depth() - .1:
+		return target
+	var lane := furniture_lane()
+	var x := anchor.x + offset
+	if lane.has_point(Vector2(x, anchor.y)):
+		return offset
+	if x <= lane.position.x:
+		return minf(target, lane.position.x - anchor.x - .1)
+	if x >= lane.end.x:
+		return maxf(target, lane.end.x - anchor.x + .1)
+	return target
 
 func prop_target(x: float, gap: float = -1.0) -> float:
 	var clearance := float(visual.clearance) if gap < 0.0 else gap
@@ -404,7 +472,11 @@ func arrive() -> void:
 	match state:
 		"approach_food": finish_food()
 		"approach_toy": finish_toy()
-		"approach_furniture": use_furniture()
+		"approach_furniture":
+			if interaction_id == "cushion":
+				start_cushion_transition(true)
+			else:
+				use_furniture()
 		_: idle()
 
 func discover(event: String) -> void:
@@ -550,6 +622,8 @@ func show_toy(id: String, normalized: float = .16, save_placement: bool = true) 
 func show_furniture(id: String, normalized: float = .88, save_placement: bool = true) -> void:
 	if id not in life.furniture or not Profiles.FURNITURE_ART.has(id):
 		return
+	if furniture_captured():
+		return
 	if save_placement:
 		interrupt()
 	stop_furniture_music()
@@ -577,9 +651,13 @@ func remember_prop(fixed: bool) -> void:
 	app.update_passthrough()
 
 func remove_prop(fixed: bool) -> void:
+	if fixed and furniture_captured():
+		return
 	interrupt()
 	if fixed:
 		stop_furniture_music()
+		if is_instance_valid(furniture):
+			furniture.furniture_state = Prop.FurnitureState.STORED
 		detach_prop(furniture)
 		furniture = null
 		life.placed = ""
@@ -664,42 +742,74 @@ func engage_toy(_dt: float) -> void:
 		app.request_save()
 
 func props_block_autonomy() -> bool:
-	return (is_instance_valid(furniture) and furniture.grabbed) or (is_instance_valid(item) and item.grabbed and item.id not in ["leaf", "feather"])
+	return furniture_captured() or (is_instance_valid(item) and item.grabbed and item.id not in ["leaf", "feather"])
+
+func furniture_captured() -> bool:
+	return is_instance_valid(furniture) and furniture.grabbed
+
+func hide_prop_hints() -> void:
+	for prop in [item, furniture]:
+		if is_instance_valid(prop):
+			prop.hide_hint()
+
+func cancel_furniture_drag() -> void:
+	if furniture_captured():
+		furniture.finish_furniture_gesture(true)
+
+func interrupt_furniture_for_drag() -> void:
+	interrupt()
+	stop_furniture_music()
+
+func settle_furniture() -> void:
+	furniture_ready_at = clock + rng.randf_range(8.0, 15.0)
+	remember_prop(true)
 
 func can_use_furniture(manual: bool = false) -> bool:
-	if not is_instance_valid(furniture) or furniture.grabbed:
+	if not is_instance_valid(furniture) or furniture_captured() or furniture.furniture_state != Prop.FurnitureState.PLACED:
 		return false
-	return manual or life.mode == "free" or (life.mode == "rest" and furniture.id == "cushion")
+	return manual or (clock >= furniture_ready_at and (life.mode == "free" or (life.mode == "rest" and furniture.id == "cushion")))
 
 func begin_furniture(manual: bool = false) -> void:
 	if not can_use_furniture(manual):
 		return
+	var radius := float(fit.footprint) * .5 + 2.0
+	if furniture.id != "cushion":
+		radius = maxf(radius, float(visual.clearance) - 5.0)
+	var left_entry: Vector2 = furniture.entry_anchor(true, radius)
+	var right_entry: Vector2 = furniture.entry_anchor(false, radius)
+	var body_margin := float(fit.body.x) * .5 + 4.0
+	var can_go_left := left_entry.x >= body_margin
+	var can_go_right := right_entry.x <= CANVAS.x - body_margin
+	var x := foot().x
+	if can_go_left != can_go_right:
+		entry_left = can_go_left
+	else:
+		entry_left = x <= furniture.ground_anchor().x
 	interrupt()
 	app.model.state.camp.sleep = false
 	app.model.camp_goals.animate("idle")
 	interaction_id = furniture.id
-	var from_left: bool = foot().x <= furniture.center().x
-	var contact: Vector2 = furniture.contact_point(from_left)
-	target = clampf(contact.x - anchor.x, -43.0, 56.0)
-	if interaction_id != "cushion":
-		var other: Vector2 = furniture.contact_point(not from_left)
-		var other_target := clampf(other.x - anchor.x, -43.0, 56.0)
-		if absf(contact.x - target - anchor.x) > absf(other.x - other_target - anchor.x):
-			target = other_target
-	furniture_home = offset
-	if interaction_id == "cushion":
-		seat_height = contact.y - anchor.y
-		seat_x = target
-		if absf(furniture_home - target) < 8.0:
-			furniture_home = -38.0 if target > 2.0 else 40.0
-	enter("approach_furniture", 8.0)
+	furniture_entry = left_entry if entry_left else right_entry
+	if not can_go_left and not can_go_right:
+		furniture_entry.x = clampf(furniture_entry.x, body_margin, CANVAS.x - body_margin)
+		furniture_entry.y += front_ground_depth()
+	target = furniture_entry.x - anchor.x
+	# When the furniture was set down over the pet, approach in front of the
+	# footprint. The front lane also connects two sides when one is offscreen.
+	var lane := furniture_lane()
+	var side_blocked := (x < lane.position.x and not entry_left) or (x >= lane.end.x and entry_left)
+	walk_around_furniture = side_blocked or furniture_entry.y > anchor.y
+	enter("approach_furniture", 12.0)
 
 func use_furniture() -> void:
-	if not can_use_furniture(true) or interaction_id != furniture.id:
+	if not is_instance_valid(furniture) or furniture_captured() or interaction_id != furniture.id:
 		idle()
 		return
 	var spec: Dictionary = Profiles.FURNITURE[interaction_id]
-	enter(spec.action, rng.randf_range(17.0, 28.0) if interaction_id == "cushion" else spec.time)
+	furniture.furniture_state = Prop.FurnitureState.OCCUPIED
+	rest_started_at = clock
+	var rest_seconds := lerpf(60.0, 180.0, clampf((100.0 - float(record.energy)) / 115.0 + .12 * float(visual.tempo), 0.0, 1.0))
+	enter(spec.action, rest_seconds if interaction_id == "cushion" else spec.time)
 	discover("furniture")
 	if can_reward("furniture", 45):
 		Profiles.reward(record, "furniture")
@@ -711,6 +821,89 @@ func use_furniture() -> void:
 		awaiting_nap = false
 	if interaction_id == "plant" and rng.randf() < .20:
 		feedback("curious")
+
+func start_cushion_transition(boarding: bool) -> void:
+	var arc: Vector2 = fit.arc if boarding else fit.exit
+	transition_from = foot()
+	transition_to = furniture.seat_anchor() if boarding else furniture_entry
+	seat_layers = true
+	ground_depth = 0.0
+	seat_lift = transition_from.y - anchor.y
+	speed = 0.0
+	transition_time = arc.x + (.22 if boarding else 0.0)
+	enter("enter_furniture" if boarding else "leave_furniture", transition_time)
+
+func advance_cushion_transition() -> void:
+	var boarding := state == "enter_furniture"
+	var arc: Vector2 = fit.arc if boarding else fit.exit
+	var t := clampf(1.0 - remaining / arc.x, 0.0, 1.0)
+	var phase := smoothstep(0.0 if not boarding else .14, .93, t)
+	var point := transition_from.lerp(transition_to, phase)
+	var height := arc.y * (0.65 if app.model.state.settings.reduced_motion else 1.0)
+	point.y -= sin(PI * smoothstep(0.0, 1.0, t)) * height
+	point.y = maxf(point.y, float(fit.body.y) + 7.0)
+	if boarding and remaining >= arc.x and actor != "fog" and not app.model.state.settings.reduced_motion:
+		var preparation := clampf(1.0 - (remaining - arc.x) / .12, 0.0, 1.0)
+		point.y += sin(PI * preparation) * 1.8
+	offset = point.x - anchor.x
+	seat_lift = point.y - anchor.y
+	if remaining > 0.0:
+		return
+	transition_time = 0.0
+	if boarding:
+		furniture.land_on_cushion()
+		use_furniture()
+	else:
+		seat_layers = false
+		seat_lift = 0.0
+		ground_depth = transition_to.y - anchor.y
+		idle()
+
+func start_disembark() -> void:
+	transition_from = foot()
+	var side := -1.0 if entry_left else 1.0
+	transition_to = Vector2(clampf(transition_from.x + side * 12.0, fit.body.x * .5 + 4.0, CANVAS.x - fit.body.x * .5 - 4.0), anchor.y + 13.0)
+	transition_time = .24
+	seat_layers = false
+	ground_depth = 0.0
+	seat_lift = transition_from.y - anchor.y
+
+func advance_disembark(dt: float) -> void:
+	transition_time = maxf(0.0, transition_time - dt)
+	var t := smoothstep(0.0, 1.0, 1.0 - transition_time / .24)
+	var point := transition_from.lerp(transition_to, t)
+	offset = point.x - anchor.x
+	ground_depth = (transition_to.y - anchor.y) * t
+	seat_lift = point.y - anchor.y - ground_depth
+
+func update_furniture_render() -> void:
+	var contact := 0.0
+	motion.z_index = 0
+	if is_instance_valid(furniture):
+		# Furniture layers share a local stack. Grounded pets sort by depth.
+		motion.z_index = 3 if foot().y >= furniture.ground_anchor().y or state_is_disembarking() else -1
+		if seat_layers:
+			# Cross the front lip only after lifting clear of it. Keep one
+			# depth switch on each path, including the wide front approach.
+			var above_lip := true
+			if state == "enter_furniture":
+				var clear_at := .58 if furniture_entry.y > anchor.y else .48
+				above_lip = remaining <= float(fit.arc.x) * (1.0 - clear_at)
+			elif state == "leave_furniture":
+				above_lip = remaining > float(fit.exit.x) * .55
+			motion.z_index = 1 if above_lip else 3
+			var surface: Vector2 = furniture.seat_anchor()
+			var shadow_point := surface + Vector2(0, 1)
+			if state == "rest":
+				seat_lift = surface.y - anchor.y + (1.0 - furniture.back.scale.y) * (anchor.y - surface.y)
+			contact = (1.0 - smoothstep(1.0, 14.0, absf(foot().y - surface.y))) * (1.0 - smoothstep(16.0, 42.0, absf(foot().x - surface.x)))
+			motion.contact_offset = Vector2(0.0, shadow_point.y - foot().y)
+			motion.contact_width = fit.shadow
+	motion.contact_alpha = contact
+	var entry_depth := furniture_entry.y - anchor.y if seat_layers else 0.0
+	motion.ground_shadow_offset = Vector2(0.0, entry_depth - seat_lift)
+	motion.ground_shadow_alpha = 1.0 - contact
+	motion.draw_shadow = contact < .98
 
 func stop_furniture_music() -> void:
 	furniture_music = false
@@ -779,7 +972,7 @@ func set_mode(id: String) -> void:
 	focus_done = 0
 	interrupt()
 	if id == "rest":
-		if can_use_furniture():
+		if can_use_furniture(true):
 			begin_furniture(true)
 		else:
 			enter("sleep", 14.0)
@@ -791,7 +984,7 @@ func start_focus(minutes: int) -> void:
 	focus_deadline = Time.get_ticks_msec() + roundi(focus_left * 1000)
 
 func prop_at(at: Vector2) -> bool:
-	return (is_instance_valid(item) and item.get_rect().has_point(at)) or (is_instance_valid(furniture) and furniture.get_rect().has_point(at))
+	return (is_instance_valid(item) and item.interaction_area().has_point(at)) or (is_instance_valid(furniture) and furniture.interaction_area().has_point(at))
 
 func prop_bounds() -> Array[Rect2]:
 	var result: Array[Rect2] = []
@@ -801,7 +994,7 @@ func prop_bounds() -> Array[Rect2]:
 			rect = rect.grow_individual(8, 30, 8, 0)
 		result.append(rect)
 	if is_instance_valid(furniture):
-		result.append(furniture.get_rect().grow_individual(0, 13, 0, 0))
+		result.append(furniture.get_rect().grow_individual(0, 13, 0, 0).expand(furniture.shadow_anchor()))
 	for prop in [item, furniture]:
 		if is_instance_valid(prop):
 			var hint_rect: Rect2 = prop.hint_bounds()
