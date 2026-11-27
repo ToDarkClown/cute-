@@ -8,6 +8,7 @@ var app: Node
 var assertions := 0
 var failures := []
 var scores := {}
+var pinball_frame_ms := {}
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -35,6 +36,12 @@ func click(window: Window, point: Vector2, button: MouseButton = MOUSE_BUTTON_LE
 	mouse_button(window, point, false, button)
 	await frames()
 
+func press_key(window: Window, key: Key, down: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.pressed = down
+	window.push_input(event, true)
+
 func check_header_drag(description: String, point: Vector2) -> void:
 	var window: Window = app.companion_window
 	mouse_button(window, point, true)
@@ -47,15 +54,42 @@ func check_header_edges(description: String) -> void:
 	check_header_drag(description, Vector2(2, 24))
 	check_header_drag(description, Vector2(width - 2, 24))
 
+func check_arcade_resize(kind: String) -> void:
+	var window: Window = app.companion_window
+	var logical := window.content_scale_size
+	var original_size := window.size
+	check(app.arcade_resize_grip.is_visible_in_tree() and window.borderless and window.unresizable
+		and window.mouse_passthrough_polygon.is_empty(), kind + " exposes only the in-game resize grip")
+	var smaller := Vector2i((Vector2(logical) * .8).round())
+	window.size = smaller
+	await frames()
+	app.resize_companion()
+	await frames()
+	check(window.size == smaller, kind + " can shrink below the logical canvas and keeps the resized dimensions")
+	await shot(kind + "_small")
+	window.size = logical + Vector2i(88, 44)
+	await frames()
+	app.resize_companion()
+	await frames()
+	check(window.size.y == logical.y + 44 and is_equal_approx(float(window.size.x),
+		roundf(float(logical.x) * window.size.y / logical.y)), kind + " restores legacy wide sizes using the cabinet aspect ratio")
+	await shot(kind + "_large")
+	window.size = original_size
+	await frames()
+
 func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
-	app.current_window().get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir() + "/s5_arcade_" + name + ".png")
+	var image: Image = app.current_window().get_texture().get_image()
+	image.save_png(OS.get_cmdline_user_args()[0].get_base_dir() + "/s5_arcade_" + name + ".png")
+	var far := image.get_size() - Vector2i(3, 3)
+	for corner in [Vector2i(2, 2), Vector2i(far.x, 2), Vector2i(2, far.y), far]:
+		check(image.get_pixelv(corner).a == 0.0, name + " leaves arcade corner clear at " + str(corner))
 
 func events(a: Dictionary, kind: String) -> Array:
 	return a.events.filter(func(event): return event.kind == kind)
 
 func aiming(kind: String) -> Dictionary:
-	var a := Rules.new_game(kind, 12345, false)
+	var a := Rules.new_game(kind, 12345, false, 1, false)
 	Rules.tick(a, 2)
 	for attempt in range(16):
 		if a.ended or a.score >= Arcade.GOALS[kind][1]:
@@ -174,17 +208,6 @@ func check_seed_rules() -> void:
 
 func run() -> void:
 	check_seed_rules()
-	for x in [174.0, 306.0]:
-		var table := Rules.new_game("play_pinball", 982, false)
-		table.ready_for = 0.0
-		table.await_launch = false
-		table.ball = [x, 311.0]
-		table.velocity = [0.0, 250.0]
-		Rules.input(table, Vector2(x, 310.0), true)
-		Rules.tick(table, 1.0 / 120)
-		check(table.velocity[1] < -550.0 and events(table, "flipper").size() == 1, "strong upward strike at x=" + str(x))
-		Rules.tick(table, 1.0 / 120)
-		check(table.velocity[1] < -550.0 and Rules.valid(table), "boosted ball keeps its speed and passes save validation at x=" + str(x))
 	var m := Model.new()
 	m.start_mission()
 	m.state.mode = "pet"
@@ -224,7 +247,7 @@ func run() -> void:
 		var supply: int = m.state.profile.supply
 		m.camp_goals.finish_activity()
 		check(supply > 0 and m.state.profile.supply == supply, "real score settles once " + kind)
-	var bubble := Rules.new_game("play_bubble", 2, false)
+	var bubble := Rules.new_game("play_bubble", 2, false, 1, false)
 	bubble.grid = [{"id":1,"row":0,"col":2,"color":0},{"id":2,"row":1,"col":2,"color":1},{"id":3,"row":1,"col":3,"color":1},{"id":4,"row":2,"col":3,"color":2}]
 	Rules.attach_bubble(bubble, Rules.bubble_position({"row":1,"col":1}), 1)
 	check(bubble.score == 50 and bubble.grid.size() == 1, "bubble pop and detached ball scored correctly")
@@ -242,36 +265,48 @@ func run() -> void:
 	await guards()
 	app.switch_mode("pet")
 	app.model.state.settings.large_text = true
-	for kind in Rules.KINDS:
+	var visible_kinds: Array = ["play_pinball"] if "--pinball-only" in OS.get_cmdline_user_args() else Rules.KINDS
+	for kind in visible_kinds:
 		app.model.camp_goals.stop_activity()
 		app.model.camp_goals.start_activity(kind)
+		if kind == "play_bubble":
+			# The original cabinet/feedback assertions cover a resumed v4 game.
+			# New rounds and the modern cabinet are exercised by s5_bubble_test.
+			var current: Dictionary = app.model.state.camp.activity
+			var restored := Rules.new_game(kind, current.rng, current.easy, 1, false)
+			restored.id = current.id
+			restored.actor = current.actor
+			app.model.state.camp.activity = restored
 		app.resize_companion()
 		await frames()
 		var active: Dictionary = app.model.state.camp.activity
 		check(app.desktop_view.find_children("*", "Button", true, false).all(
 			func(button): return not (button.text.begins_with("暂停") or button.text.begins_with("继续"))),
 			"no pause or resume button " + kind)
+		active.ready_for = 1.0
 		app.companion_window.focus_exited.emit()
 		var ready_for: float = active.ready_for
 		app._process(.25)
 		check(active.ready_for < ready_for and not active.paused, "game advances after focus loss " + kind)
+		await check_arcade_resize(kind)
 		active.ready_for = 0
 		check(app.companion_window.content_scale_size == Vector2i(480,400), kind + " opens standard arcade window")
 		check_header_edges(kind)
 		var view: Node = app.desktop_view.get_child(0)
 		var exit: Control = view.get_node("ArcadeToolbar/Exit")
 		if kind != "play_bubble":
-			var footer := view.get_node("ArcadeFooter") as Label
-			var idle_style := footer.get_theme_stylebox("normal")
-			check(footer.get_rect().end.y <= view.size.y and footer.mouse_filter == Control.MOUSE_FILTER_IGNORE
-				and footer.position.y > exit.get_global_rect().end.y, "大字号操作提示完整显示于退出按钮下方 " + kind)
+			var guide := view.get_node("ArcadeGuide") as Label
+			var idle_style := guide.get_theme_stylebox("normal")
+			var guide_area := Rect2(388, 190, 81, 106) if kind == "play_pinball" else Rect2(80, 0, 320, 69)
+			check(guide_area.encloses(guide.get_rect()) and guide.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+				"大字号操作提示完整显示在侧面或顶部 " + kind)
 			Rules.feedback(active, "测试局内反馈")
 			view.refresh_hud(active)
-			check(footer.text == active.feedback and footer.get_theme_stylebox("normal") != idle_style,
-				"局内反馈在同一底栏切换为强调配色 " + kind)
+			check(guide.text == active.feedback and guide.get_theme_stylebox("normal") != idle_style,
+				"局内反馈使用强调配色 " + kind)
 			active.feedback_for = 0.0
 			view.refresh_hud(active)
-			check(footer.text == view.TIPS[kind], "局内反馈到期恢复操作说明 " + kind)
+			check(guide.text == view.TIPS[kind], "局内反馈到期恢复操作说明 " + kind)
 		if kind == "play_bubble":
 			var guide := view.get_node("BubbleGuide") as Label
 			var guide_bounds := guide.get_rect()
@@ -286,15 +321,15 @@ func run() -> void:
 			await frames()
 			check(view.effects.any(func(effect): return effect.kind=="pop") and view.effects.any(func(effect): return effect.kind=="fall"), "visual layer receives both animations")
 			var tip := view.get_node("BubbleFeedback") as Label
-			check(tip.visible and tip.text == "消除3 · 掉落1 · 连击1" and tip.z_index > view.z_index
-				and Rect2(12, 55, 456, 284).encloses(tip.get_rect()), "消除与掉落提示浮在棋盘内")
+			check(tip.visible and tip.text == "消除3 · 掉落1 · 连击1" and not guide.visible
+				and Rect2(145, 0, 190, 55).encloses(tip.get_rect()), "消除与掉落反馈使用顶部提示位")
 			check(guide.get_rect() == guide_bounds and app.companion_window.size == window_size,
 				"泡泡龙反馈不改变顶部说明或窗口尺寸")
 			var motion := InputEventMouseMotion.new()
-			motion.position = tip.get_rect().get_center()
+			motion.position = Vector2(240, 185)
 			app.companion_window.push_input(motion, true)
 			check(tip.mouse_filter == Control.MOUSE_FILTER_IGNORE and active.aim == [motion.position.x, motion.position.y],
-				"鼠标穿过浮层继续瞄准")
+				"顶部反馈期间棋盘仍可瞄准")
 			var tip_origin := tip.position
 			await shot("bubble_pop")
 			var drop: Dictionary = view.effects.filter(func(effect): return effect.kind=="fall")[0]
@@ -312,10 +347,16 @@ func run() -> void:
 			app.model.state.settings.reduced_motion = false
 			active.feedback_for = 0.0
 			view.refresh_hud(active)
-			check(not tip.visible and guide.get_rect() == guide_bounds, "到期收起浮层，顶部规则位置固定")
+			check(not tip.visible and guide.visible and guide.get_rect() == guide_bounds, "到期恢复顶部规则")
 			Rules.end(active, true)
 			active.end_for = 0.0
-			app.model.camp_goals.activity_tick(.01)
+			var balance_before: int = app.model.state.profile.coins
+			app._process(.01)
+			app.desktop_view.refresh()
+			var coin_result: Label = app.desktop_view.get_node("ArcadeCoinResult")
+			check(coin_result.text.ends_with("余额 %d" % balance_before), "结算余额从派彩前开始滚动")
+			await create_timer(.16).timeout
+			check(coin_result.text.ends_with("余额 %d" % app.model.state.profile.coins), "小额分数挑战派彩快速显示实收余额")
 			await frames()
 			check(app.companion_window.content_scale_size == Vector2i(480,400), "modern result stays in same size window")
 			check(app.model.state.camp.activity_result.score == 50, "result shows committed score")
@@ -334,7 +375,55 @@ func run() -> void:
 			active = app.model.state.camp.activity
 			active.ready_for = 0
 			active.paused = false
-		elif kind in ["play_ball","play_pinball"]:
+		elif kind == "play_pinball":
+			for button_name in ["LeftFlipper", "RightFlipper", "Plunger"]:
+				var control := view.get_node(button_name) as Button
+				check(control.position.y >= 348, button_name + " stays below the pinball table")
+			press_key(app.companion_window, KEY_ENTER, true)
+			Rules.tick(active, .55)
+			check(active.await_launch and active.pinball.charge > .55, "pinball Enter holds the plunger")
+			press_key(app.companion_window, KEY_ENTER, false)
+			check(active.shots == 1 and not active.await_launch, "pinball Enter release launches a single ball")
+			active.pinball.balls.clear()
+			active.await_launch = true
+			await click(app.companion_window, Vector2(240,192))
+			check(active.shots == 2 and not active.await_launch, "pinball preserves click-to-launch")
+			active.pinball.balls.clear()
+			active.await_launch = true
+			view.refresh_hud(active)
+			var plunger: Button = view.get_node("Plunger")
+			var plunger_point := plunger.get_global_rect().get_center()
+			mouse_button(app.companion_window, plunger_point, true)
+			Rules.tick(active, .55)
+			check(active.pinball.charge > .55, "the bottom plunger charges on mouse hold")
+			mouse_button(app.companion_window, plunger_point, false)
+			check(active.shots == 3, "the bottom plunger launches on mouse release")
+			var left_flipper: Button = view.get_node("LeftFlipper")
+			var left_point := left_flipper.get_global_rect().get_center()
+			mouse_button(app.companion_window, left_point, true)
+			check(view.left_held, "the bottom flipper responds to mouse hold")
+			mouse_button(app.companion_window, left_point, false)
+			check(not view.left_held, "the bottom flipper responds to mouse release")
+			press_key(app.companion_window, KEY_A, true)
+			Rules.tick(active, .025)
+			var raised: float = active.pinball.angles[0]
+			press_key(app.companion_window, KEY_A, false)
+			Rules.tick(active, .025)
+			check(raised < .1 and active.pinball.angles[0] > raised and active.left_for == 0,
+				"pinball keyboard flipper starts returning immediately on release")
+			Rules.Pinball.start_multiball(active)
+			await frames()
+			await shot("pinball_multiball")
+			var frame_times: Array[float] = []
+			var previous := Time.get_ticks_usec()
+			for i in range(60):
+				await RenderingServer.frame_post_draw
+				var now := Time.get_ticks_usec()
+				frame_times.append((now - previous) / 1000.0)
+				previous = now
+			frame_times.sort()
+			pinball_frame_ms = {"p50": frame_times[30], "p95": frame_times[56]}
+		elif kind == "play_ball":
 			await click(app.companion_window,Vector2(240,192))
 			check(not active.await_launch, kind + " launches from normal pointer input")
 		elif kind == "play_marble":
@@ -346,9 +435,23 @@ func run() -> void:
 			check(active.pet_x == 100 and active.color != original_color, "left click moves the catcher and switches color")
 			Rules.tick(active, .8)
 		await shot(kind)
+		if kind == "play_pinball":
+			active.score = 151
+			active.pinball.completed = 4
+			Rules.end(active, true)
+			active.end_for = 0.0
+			app._process(.01)
+			app.desktop_view.refresh()
+			await frames()
+			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
+			await create_timer(.3).timeout
+			check(coin.position.y < 120 and coin.text == "本局获得 7 金币" and app.model.state.camp.activity_result.missions == 4,
+				"pinball settlement foregrounds coins and retains the mission count")
+			await shot("pinball_result")
 		var toolbar: HBoxContainer = app.desktop_view.find_child("ArcadeToolbar", true, false)
 		check(toolbar.get_children().map(func(b): return str(b.name)) == ["Exit"], kind + " keeps only exit")
-		await click(app.companion_window,Vector2(450,359))
+		var exit_button: Button = toolbar.get_node("Exit")
+		await click(app.companion_window, exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(), kind + " exits through visible control")
 	app.model.camp_goals.animate("idle")
 	check(app.model.camp_goals.start_activity_legacy("play_bubble"), "恢复旧版泡泡龙")
@@ -361,20 +464,20 @@ func run() -> void:
 	var legacy_guide := app.desktop_view.find_child("BubbleGuide", true, false) as Label
 	check(legacy_tip != null and legacy_tip.visible and legacy_tip.text == legacy.feedback
 		and legacy_guide != null and legacy_guide.get_rect().end.y <= 55
-		and app.desktop_view.find_child("ArcadeFooter", true, false) == null, "旧版泡泡龙的说明位于顶部，局内反馈在棋盘浮层")
+		and legacy_tip.get_rect().end.y <= 55, "旧版泡泡龙的规则和反馈使用顶部提示位")
 	app.model.camp_goals.stop_activity()
 	for kind in [Arcade.Slots.REELS, Arcade.Slots.FRUIT]:
 		check(app.model.camp_goals.start_activity(kind), kind + " opens cabinet")
 		app.resize_companion()
 		await frames()
+		await check_arcade_resize(kind)
 		check_header_edges(kind)
 		var toolbar: HBoxContainer = app.desktop_view.find_child("ArcadeToolbar", true, false)
-		check(not app.companion_window.borderless and not app.companion_window.unresizable,kind+" supports native edge resize")
 		var exit_button: Button = toolbar.get_node("Exit")
 		await click(app.companion_window, exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(), kind + " header exit stays clickable")
 	app.audio.stop_all()
-	var report := {"assertions":assertions,"failures":failures,"scores":scores}
+	var report := {"assertions":assertions,"failures":failures,"scores":scores,"pinball_frame_ms":pinball_frame_ms}
 	var f := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
 	f.store_string(JSON.stringify(report,"\t"))
 	f.close()

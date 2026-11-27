@@ -54,14 +54,16 @@ func _initialize() -> void:
 	var old_camp = full.camp.duplicate(true)
 	var coin_spend := 0
 	for item in shop.items:
-		if item.has("exchange"):
+		if item.has("token"):
+			full.profile.arcade_tokens[item.token] = Cosmetics.ARCADE_TOKENS[item.token].cost
+		elif item.has("exchange"):
 			var material := Cosmetics.Garden.material(item.exchange.crop)
 			full.camp.materials[material] = item.exchange.amount
 		else:
 			coin_spend += item.price
 		check(shop.purchase(full.profile,item.id,full.camp.materials).is_empty(), "purchase " + item.id)
 	var remaining_coins := 4000 - coin_spend
-	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==120,"exact total coin cost with vegetable exchanges")
+	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==120,"exact total coin cost with vegetable and arcade item exchanges")
 	for target in shop.TARGETS:
 		var outfit = {"skin":target+"_garden","color":target+"_palette","aura":"paper_ring"}
 		if target in shop.GUARDIANS: outfit.head = "straw_hat"

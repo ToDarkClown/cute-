@@ -438,13 +438,19 @@ func interrupt_support(enemy: Dictionary) -> void:
 	m.pose(enemy,"support_interrupt",10)
 	m.events.append({"kind":"s5_support_interrupt","from":enemy.id})
 
+func bell_targets(bell: Dictionary, guards: Array, calm: bool) -> Array:
+	var radius: float = values(bell).radius
+	var center := pad(bell)
+	return guards.filter(func(other):
+		return other.hp>0 and other.actor!="bell" and (calm or m.stats(other.actor).damage>0 or other.actor=="healer") and pad(other).distance_to(center)<=radius)
+
 func bells() -> void:
 	if not m.is_balance_v2():super.bells();return
 	var b=m.state.battle
 	for g in b.guardians:
 		if g.hp<=0 or g.actor!="bell" or g.cooldown>0 or Balance.frozen(g,b.tick):continue
 		var d=values(g);var calm=b.form=="bell_calm"
-		var nearby=b.guardians.filter(func(other):return other.hp>0 and other.actor!="bell" and (calm or m.stats(other.actor).get("damage",0)>0 or other.actor=="healer") and pad(other).distance_to(pad(g))<=d.radius)
+		var nearby = bell_targets(g, b.guardians, calm)
 		if nearby.size()<(1 if calm else 2):continue
 		nearby.sort_custom(func(a,c):
 			if calm:return a.shield<c.shield if a.shield!=c.shield else a.id<c.id

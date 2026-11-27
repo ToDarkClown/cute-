@@ -112,6 +112,35 @@ func check_model() -> void:
 	corrupt.camp.materials.pumpkin = Garden.CAPACITY + 1
 	check(not store.valid(corrupt), "save rejects inventory above capacity")
 
+	for kind in model.Cosmetics.ARCADE_TOKENS:
+		var reward: Dictionary = model.Cosmetics.ARCADE_TOKENS[kind]
+		check(not shop.purchase(profile, reward.item).is_empty(), "exchange rejects insufficient arcade items")
+		check(model.camp_goals.start_activity(kind), "start qualifying arcade game")
+		camp.activity.score = reward.score - 1
+		model.camp_goals.finish_activity()
+		check(not camp.activity_result.has("token_earned"), "a score below the threshold earns no token")
+		for round_index in reward.cost:
+			check(model.camp_goals.start_activity(kind), "start arcade round for token %d" % round_index)
+			camp.activity.score = reward.score
+			model.camp_goals.finish_activity()
+			model.camp_goals.finish_activity()
+			check(camp.activity_result.get("token_earned") == true and profile.arcade_tokens[kind] == round_index + 1,
+				"a qualifying arcade round grants exactly one item")
+		check(store.save(model.state), store.error)
+		var saved: Dictionary = store.load_state()
+		check(saved.profile.arcade_tokens[kind] == reward.cost and saved.camp.activity_result.token_earned,
+			"arcade items and result survive reload")
+		var balance: int = profile.coins
+		check(shop.purchase(profile, reward.item).is_empty() and profile.arcade_tokens[kind] == 0
+			and profile.coins == balance and reward.item in profile.cosmetics.owned, "exchange spends only the arcade items")
+		check(not shop.purchase(profile, reward.item).is_empty(), "exchange cannot be repeated for owned stock")
+	var old_profile := model.state.duplicate(true)
+	old_profile.profile.erase("arcade_tokens")
+	check(store.valid(old_profile) and model.migrate(old_profile).profile.arcade_tokens.is_empty(), "older saves start with empty token inventory")
+	var bad_profile := model.state.duplicate(true)
+	bad_profile.profile.arcade_tokens.play_ball = -1
+	check(not store.valid(bad_profile), "negative token inventory is rejected")
+
 	camp.auto_mode = "wish"
 	camp.materials.root = 0
 	model.camp_goals.select_wish("wish_bigmouth_1")
@@ -120,12 +149,22 @@ func check_model() -> void:
 	model.camp_farm()
 	check(camp.materials.root == 1 and model.camp_goals.need("root") == 1, "harvest goes directly to the warehouse with a wish active")
 	model.camp_tick(0)
-	check(camp.materials.root == 0 and model.camp_goals.need("root") == 0 and not camp.crop,
-		"following a wish uses stock first and waits for the interaction")
+	check(camp.materials.root == 0 and model.camp_goals.need("root") == 0 and camp.crop and camp.crop_id == "daikon",
+		"following a wish uses stock first, then continues planting while waiting for the interaction")
 	model.camp_goals.action("pet")
 	check(model.camp_goals.ready() and model.camp_goals.claim(), "a wish remains claimable after stock delivery")
 	check(camp.decor_slots.values().all(func(id): return id.is_empty()) and not "s4_photo_bigmouth" in profile.decor,
 		"a claimed photo stays in the album")
+	camp.active_wish = ""
+	camp.crop = false
+	var cycle: int = camp.cycle
+	model.camp_tick(0)
+	model.camp_tick(0)
+	check(camp.crop and camp.watered and camp.cycle == cycle + 1, "an empty plot sows and waters without an active wish")
+	camp.remaining = 0
+	model.camp_tick(0)
+	model.camp_tick(0)
+	check(camp.crop and camp.cycle == cycle + 2, "automation harvests and reseeds without input")
 
 func frames() -> void:
 	for i in 4:

@@ -243,8 +243,11 @@ func run() -> void:
 	await frames()
 	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + model.Progress.CLEAR_COINS,
 		"skipping victory feedback clears the effect and preserves the single payout")
-	check(app.modal_open and app.modal_actions.get_child_count() == 2 and app.modal_actions.get_child(0).text == "下一关"
-		and app.modal_actions.get_child(1).text == "原路重试", "victory offers next level first and same-route retry")
+	check(app.modal_open and app.modal_actions.get_child_count() == 2 and app.modal_actions.get_child(0).text == "原路重试"
+		and app.modal_actions.get_child(1).text == "下一关", "next level is the rightmost action")
+	var result_center: Vector2 = app.active_box.get_global_rect().get_center()
+	var board_center: Vector2 = view.board.get_global_rect().get_center()
+	check(result_center.distance_to(board_center) < 1, "battle result is centered on the board")
 	app.toast_time = 0
 	await frames()
 	check(app.active_box.size.y < 320, "battle result hugs content after the notice")
@@ -274,6 +277,15 @@ func run() -> void:
 
 	model.farm(0)
 	var food: int = battle.food
+	var recruit: Button = view.guard_buttons.filter(func(button): return button.actor_id == "bigmouth")[0]
+	battle.form = "route_recruit"
+	view.refresh()
+	check(recruit.get_node("RecruitCost").text == "1粮" and recruit.tooltip_text.contains("1粮"), "route talent updates the existing recruit card")
+	check(model.place("bigmouth", 0) and battle.food == food - 1, "placement deducts the displayed discounted price")
+	check(model.recall(battle.guardians[0].id), "discounted test recruit can be removed")
+	battle.form = ""
+	view.refresh()
+	check(recruit.get_node("RecruitCost").text == "2粮", "removing the route talent restores the display price")
 	check(model.place("bigmouth", 0), "bigmouth can recruit")
 	check(battle.food == food - 2 and model.stats("bigmouth").damage == 8 and model.stats("bigmouth").interval_ticks == 21, "rebalanced price and attack profile")
 	var old_guard: Dictionary = battle.guardians[0]

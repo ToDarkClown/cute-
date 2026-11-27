@@ -7,7 +7,8 @@ var app: Node
 var owner_view: Control
 var heading: Label
 var status: Label
-var footer: Label
+var shot_count: Label
+var guide: Label
 var bubble_feedback: BubbleFeedback
 var controls_tip: String
 var last_score=0
@@ -20,20 +21,25 @@ func setup(controller: Node,parent_view: Control) -> void:
 		app.button(self,"D / 右挡板",Rect2(130,342,108,29),func():fire(Vector2(340,310)))
 	else:
 		app.button(self,"换色 X",Rect2(12,row.x,100,row.y),func():var a=app.model.state.camp.activity;Arcade.input(a,Vector2(a.aim[0],a.aim[1]),false,true))
-	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
+	owner_view.add_arcade_toolbar(self, 440 if kind == "play_bubble" else 468, row.x, row.y)
 	if kind == "play_bubble":
-		var guide: Label = app.label(self, "鼠标 / ← → 瞄准\n左键 / Enter 发射", Vector2(284, 7), 12)
+		shot_count = app.label(self, "", Vector2(335, 17), 12)
+		guide = app.label(self, "鼠标 / ← → 瞄准\n左键 / Enter 发射", Vector2(155, 7), 12)
 		guide.name = "BubbleGuide"
+		guide.size.x = 170
+		guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		guide.add_theme_color_override("font_color", Color("6d5647"))
 		bubble_feedback = BubbleFeedback.new()
-		bubble_feedback.add_theme_font_size_override("font_size", 17 if app.model.state.settings.large_text else 15)
+		bubble_feedback.add_theme_font_size_override("font_size", 14 if app.model.state.settings.large_text else 12)
 		add_child(bubble_feedback)
 	else:
-		controls_tip = "A / D 或点击挡板击球 · 碰撞弹台得分" if kind=="play_pinball" else "鼠标 / ← → 瞄准 · 左键 / Enter 发射 · X 换色"
-		footer = app.label(self, "", Vector2(12, 375), 12)
-		footer.name = "ArcadeFooter"
-		footer.size = Vector2(456, 21)
-		NoticeStyle.arcade_footer(footer, kind, controls_tip, false)
+		controls_tip = "A / D 或点击挡板击球\n碰撞弹台得分" if kind=="play_pinball" else "鼠标 / ← → 瞄准\n左键 / Enter 发射 · X 换色"
+		guide = app.label(self, "", Vector2(268, 7), 11)
+		guide.name = "ArcadeGuide"
+		guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		guide.size = Vector2(195, 44)
+		NoticeStyle.arcade_guide(guide, kind, controls_tip, false)
 func fire(p: Vector2) -> void:
 	var a=app.model.state.camp.activity
 	if not a.is_empty():Arcade.input(a,p,true)
@@ -55,12 +61,19 @@ func _process(_dt: float) -> void:
 	if a.is_empty():return
 	if a.score>last_score:app.audio.sound("s5_pet_play")
 	last_score=a.score
-	status.text="%d分　剩余%d秒" % [a.score,maxi(0,ceili(a.duration-a.elapsed))]+("　♥ %d" % a.lives if a.kind=="play_pinball" else "　射出%d球" % a.shots)
+	if a.kind == "play_pinball":
+		status.text = "%d分　♥ %d" % [a.score, a.lives]
+	else:
+		status.text = "%d分 · %d秒" % [a.score, maxi(0, ceili(a.duration - a.elapsed))]
+		if a.kind != "play_bubble":
+			status.text += "　射出%d球" % a.shots
 	if bubble_feedback != null:
+		shot_count.text = "射出 %d 球" % a.shots
 		bubble_feedback.show_feedback(a.feedback, a.feedback_for, app.model.state.settings.reduced_motion)
+		guide.visible = not bubble_feedback.visible
 	else:
 		var has_feedback: bool = a.feedback_for > 0 and not a.feedback.is_empty()
-		NoticeStyle.arcade_footer(footer, a.kind, a.feedback if has_feedback else controls_tip, has_feedback)
+		NoticeStyle.arcade_guide(guide, a.kind, a.feedback if has_feedback else controls_tip, has_feedback)
 	if app.small_mode() and a.kind=="play_pinball":
 		var left=Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT);var right=Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)
 		if left or right:fire(Vector2(240 if left and right else 140 if left else 340,310))

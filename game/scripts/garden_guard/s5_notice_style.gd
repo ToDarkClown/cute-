@@ -39,10 +39,11 @@ static func label_plate(label: Label, fill: Color, rim: Color, ink: Color, paddi
 static func arcade_colors(kind: String) -> Array:
 	return ARCADE_COLORS.get(kind, ARCADE_COLORS["play_marble"])
 
-static func arcade_footer(label: Label, kind: String, message: String, feedback: bool) -> void:
-	if label.text == message:
+static func arcade_guide(label: Label, kind: String, message: String, feedback: bool) -> void:
+	if label.text == message and label.get_meta("feedback", not feedback) == feedback:
 		return
 	var colors := arcade_colors(kind)
-	label_plate(label, colors[1] if feedback else colors[0], colors[0] if feedback else colors[1],
-		colors[0] if feedback else Color("fff4dc"), Vector2(10, 1))
+	label_plate(label, colors[0] if feedback else colors[1].lightened(.5), colors[1] if feedback else colors[0].lerp(colors[1], .65),
+		Color("fff4dc") if feedback else colors[0], Vector2(4, 1))
+	label.set_meta("feedback", feedback)
 	label.text = message

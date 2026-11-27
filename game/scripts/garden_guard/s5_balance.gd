@@ -1,4 +1,5 @@
 extends RefCounted
+const RouteUpgrades = preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 ## Versioned combat values. Old S5 battles never enter these methods.
 const REVISION="S5-2"
 const SCHEDULE="authored_v2"
@@ -227,7 +228,7 @@ static func definition(m: RefCounted, actor: String, guardian: bool = true) -> D
 	return entry
 
 static func stats(m: RefCounted, actor: String) -> Dictionary:
-	var d=definition(m,actor).duplicate(true)
+	var d: Dictionary = m.definition(actor).duplicate(true)
 	if d.is_empty():return d
 	var b=m.state.battle;var tree=b.get("tree",[]);var upgrades=b.get("upgrades",[]);var form=b.get("form","")
 	var base_damage=d.damage;var damage_pct=0
@@ -252,7 +253,6 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 			"radius","splash_radius","max_targets":d[upgrade.stat]+=upgrade.amount
 			"block":d.block+=1
 	d.damage=roundi(base_damage*(1.0+damage_pct/100.0))
-	d.interval_ticks=maxi(1,roundi(d.interval_ticks*maxf(.7,multiplier)))
 	d.interval_multiplier_applied=maxf(.7,multiplier)
 	d.push=0 if form=="deepseek_pool" else mini(80,(32 if form=="deepseek_fan" else 48)+(16 if "tidal_push" in upgrades else 0))
 	if actor=="bigmouth":
@@ -264,6 +264,14 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 		if form=="mushroom_mycelium":d.damage=maxi(1,d.damage-2)
 	if actor=="bell" and form=="bell_resonance":d.interval_multiplier=.7;d.buff_ticks=40;d.max_targets=2+(1 if "s3_bell_group" in upgrades else 0)
 	d.seal_shield=mini(10,(7 if form=="claude_fold" else 5)+(1 if "paper_shield" in upgrades else 0)+(1 if "paper_guard" in tree else 0))
+	if d.damage > 0:
+		d.damage += RouteUpgrades.attack_bonus(form, actor)
+	if actor == "healer" and form == "route_heal":
+		d.heal += 4
+	if form == "route_health":
+		d.hp += 8
+	d.attack_rate = RouteUpgrades.attack_rate(form, d.damage)
+	d.interval_ticks = maxi(1, roundi(d.interval_ticks * d.interval_multiplier_applied / d.attack_rate))
 	return d
 
 static func interval(m: RefCounted,g: Dictionary) -> int:
@@ -272,7 +280,7 @@ static func interval(m: RefCounted,g: Dictionary) -> int:
 	if g.get("buff_until",0)>m.state.battle.tick:multiplier*=g.buff_multiplier
 	var base=definition(m,g.actor).interval_ticks
 	if "highground" in m.level().enabled_terrain and g.pad==m.state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:multiplier*=1.1
-	return maxi(1,roundi(base*maxf(.7,multiplier)*attack_slow(m,g,m.state.battle.tick)))
+	return maxi(1,roundi(base*maxf(.7,multiplier)*attack_slow(m,g,m.state.battle.tick)/d.attack_rate))
 
 static func attack_slow_multiplier(m: RefCounted) -> float:
 	return spec(m).get("attack_slow_multiplier",1.4)

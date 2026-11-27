@@ -85,6 +85,13 @@ func cabinet_sound(stream: AudioStream, pitch: float = 1.0) -> void:
 	var player := free_effect()
 	if player!=null:play_effect(player,stream,pitch,.82)
 
+func companion_note(stream: AudioStream, pitch: float) -> void:
+	if DisplayServer.get_name() == "headless" or volume <= 0 or desktop_mute:
+		return
+	var player := free_effect()
+	if player != null:
+		play_effect(player, stream, pitch, .32)
+
 func stop_all() -> void:
 	for player in [garden,battle,main_story_music]+effects:
 		if is_instance_valid(player): player.stop(); player.stream = null

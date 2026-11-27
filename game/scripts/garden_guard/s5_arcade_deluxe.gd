@@ -4,38 +4,30 @@ const KINDS=["play_pea","play_ball","play_bubble","play_marble","play_pinball"]
 const SEED_STREAK_TARGET := 5
 const SEED_FRENZY_DURATION := 5.0
 const PATH=[Vector2(35,85),Vector2(435,85),Vector2(435,155),Vector2(55,155),Vector2(55,225),Vector2(390,225)]
-const BUMPERS=[Vector2(151,139),Vector2(280,130),Vector2(231,191)]
-const LANTERNS=[Vector2(113,85),Vector2(185,77),Vector2(262,77),Vector2(336,85)]
-const PIVOTS=[Vector2(114,304),Vector2(366,304)]
-const FLIPPER_LENGTH=96.0
-const FLIPPER_UPSTROKE_BOOST := 1.35
-const PINBALL_MAX_SPEED := 650.0
-const SHOOTER=Vector2(423,307)
-const SERVE_DURATION := .73
-const SHOOTER_GATE=[Vector2(396,124),Vector2(446,103)]
-const PINBALL_RAILS=[
-	[Vector2(31,240),Vector2(31,111),Vector2(51,83),Vector2(101,64),Vector2(347,64),Vector2(401,81),Vector2(448,118),Vector2(448,331)],
-	[Vector2(31,240),PIVOTS[0]],
-	[Vector2(398,124),Vector2(398,238),PIVOTS[1]],
-	[Vector2(398,238),Vector2(398,331)],
-]
+const Pinball = preload("res://scripts/garden_guard/s5_pinball.gd")
+const Breakout = preload("res://scripts/garden_guard/breakout_rules.gd")
+const Bubble = preload("res://scripts/garden_guard/s5_bubble_rules.gd")
+const OLD_SERVE_DURATION := .73
 static func emit(a: Dictionary,kind: String,p: Vector2=Vector2.ZERO,color: int=0,value: int=0,balls: Array=[]) -> void:
 	a.event_seq+=1;a.events.append({"seq":a.event_seq,"kind":kind,"x":p.x,"y":p.y,"color":color,"value":value,"balls":balls});a.events=a.events.slice(-24)
 static func random(a: Dictionary,n: int) -> int:
 	var x=int(a.rng);x=((x^(x<<13))^(x>>17))&0xffffffff;a.rng=(x^(x<<5))&0xffffffff;return a.rng%maxi(1,n)
-static func new_game(kind: String,seed_value: int,easy: bool) -> Dictionary:
+static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1, modern_bubble: bool = true) -> Dictionary:
 	var a={"version":4,"kind":kind,"elapsed":0.0,"duration":120.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0,"stage":1,"ready_for":1.5,"stage_wait":0.0,"end_for":0.0,"event_seq":0,"events":[],"next_id":1,"combo":0,"best_combo":0,"lives":3,"await_launch":false}
-	if kind=="play_bubble":a.grid=[];bubble_board(a)
+	if kind=="play_bubble":
+		if modern_bubble: Bubble.start(a)
+		else: bubble_board(a)
 	elif kind=="play_marble":a.chain=[];a.chain_ids=[];a.progress=540.0;marble_board(a)
 	elif kind=="play_pinball":
-		a.ball=[SHOOTER.x,SHOOTER.y];a.velocity=[0.0,0.0];a.flipper=0.0;a.left_for=0.0;a.right_for=0.0;a.bumper_cd=[0.0,0.0,0.0];a.targets=[false,false,false,false];a.multiplier=1;a.save_for=0.0;a.await_launch=true;a.flipper_angles=[.32,.32];a.flipper_speeds=[0.0,0.0]
+		Pinball.prepare(a)
 	elif kind=="play_ball":
-		a.pet_x=240.0;a.ball=[240.0,302.0];a.velocity=[140.0,-210.0];a.bricks=[];a.powerups=[];a.wide_for=0.0;a.slow_for=0.0;a.shield=0;a.await_launch=true;brick_board(a)
+		a.stage = clampi(starting_stage, 1, Breakout.Data.LEVELS.size())
+		Breakout.prepare(a)
 	else:
 		a.pet_x=240.0;a.seeds=[];a.spawn_in=.35;a.spawn=0;a.streak=0;a.catches=0;a.lives=5
 		a.color=1
 		a.frenzy_for=0.0
-	emit(a,"stage",Vector2(240,180),0,1);return a
+	emit(a,"stage",Vector2(240,180),0,a.stage);return a
 static func id(a: Dictionary) -> int:var n=a.next_id;a.next_id+=1;return n
 static func bubble_position(b: Dictionary) -> Vector2:return Vector2(39+b.col*36+(18 if b.row%2 else 0),84+b.row*31)
 static func bubble_board(a: Dictionary) -> void:
@@ -68,13 +60,24 @@ static func feedback(a: Dictionary,text: String) -> void:a.feedback=text;a.feedb
 static func add_score(a: Dictionary,points: int,p: Vector2) -> void:
 	a.score=mini(10000,a.score+points);emit(a,"score",p,0,points)
 static func launch(a: Dictionary) -> bool:
-	if a.paused or a.ended or a.ready_for>0 or not a.await_launch:return false
+	if a.paused or a.ended or a.ready_for>0 or a.kind not in ["play_ball", "play_pinball"]:return false
+	if a.kind == "play_ball" and a.has("breakout"):
+		return Breakout.launch(a)
+	if a.kind == "play_pinball":
+		Pinball.prepare(a)
+		if not a.await_launch:return false
+		Pinball.launch(a)
+		return true
+	if not a.await_launch:return false
 	a.await_launch=false
-	if a.kind=="play_pinball":a.shots+=1;serve_pinball(a);a.save_for=3.0
-	else:a.ball=[a.pet_x,296.0];a.velocity=[125.0,-225.0]
+	a.ball=[a.pet_x,296.0];a.velocity=[125.0,-225.0]
 	emit(a,"launch",Vector2(a.ball[0],a.ball[1]));return true
 static func input(a: Dictionary,p: Vector2,fire: bool=false,swap: bool=false) -> bool:
+	if a.has("bubble"): return Bubble.input(a, p, fire, swap)
 	if a.paused or a.ended:return false
+	if a.kind == "play_ball" and a.has("breakout"):
+		Breakout.move(a, p.x)
+		return Breakout.launch(a) if fire else true
 	if a.kind in ["play_pea","play_ball"]:
 		a.pet_x=clampf(p.x,54,426)
 		if a.kind=="play_ball" and fire:return launch(a)
@@ -82,6 +85,7 @@ static func input(a: Dictionary,p: Vector2,fire: bool=false,swap: bool=false) ->
 		return true
 	a.aim=[clampf(p.x,20,460),clampf(p.y,60,314)]
 	if a.kind=="play_pinball":
+		Pinball.prepare(a)
 		if fire:
 			if a.await_launch:return launch(a)
 			if p.x<=240:a.left_for=.12
@@ -196,6 +200,12 @@ static func insert_marble(a: Dictionary,index: int,color: int) -> void:
 static func for_unused_ids(a: Dictionary) -> void:
 	for _i in a.chain:a.chain_ids.append(id(a))
 static func tick(a: Dictionary,dt: float) -> void:
+	if a.has("bubble"):
+		Bubble.tick(a, dt)
+		return
+	if a.kind == "play_ball" and a.has("breakout"):
+		Breakout.tick(a, dt)
+		return
 	if a.paused:return
 	if a.ended:a.end_for=maxf(0,a.end_for-dt);return
 	if a.ready_for>0:a.ready_for=maxf(0,a.ready_for-dt);return
@@ -208,6 +218,12 @@ static func tick(a: Dictionary,dt: float) -> void:
 			elif a.kind=="play_ball":brick_board(a);a.await_launch=true
 			emit(a,"stage",Vector2(240,180),0,a.stage)
 		return
+	if a.kind == "play_pinball":
+		Pinball.prepare(a)
+		Pinball.tick(a, maxf(0.0, dt))
+		if a.lives <= 0:
+			end(a)
+		return
 	if a.await_launch:return
 	var remaining=minf(maxf(0,dt),a.duration-a.elapsed)
 	while remaining>0 and not a.ended and a.stage_wait<=0 and not a.await_launch:
@@ -215,11 +231,10 @@ static func tick(a: Dictionary,dt: float) -> void:
 		match a.kind:
 			"play_pea":seed_step(a,step)
 			"play_ball":brick_step(a,step)
-			"play_pinball":pinball_step(a,step)
 			_:shoot_step(a,step)
 	if a.elapsed>=a.duration-.00001:
 		a.elapsed=a.duration
-		end(a,a.kind in ["play_pea","play_pinball"])
+		end(a,a.kind=="play_pea")
 static func shoot_step(a: Dictionary,step: float) -> void:
 	if a.kind=="play_marble":
 		a.progress+=(7+mini(10,a.stage*2))*(.75 if a.easy else 1.0)*step
@@ -319,163 +334,39 @@ static func brick_step(a: Dictionary,step: float) -> void:
 	a.ball=[p.x,p.y];a.velocity=[v.x,v.y]
 	if a.lives<=0:end(a)
 	elif a.bricks.all(func(b):return b.hp<=0):clear_stage(a)
-static func pinball_flipper_tip(side: int, angle: float) -> Vector2:
-	var direction=Vector2(cos(angle)*(-1.0 if side==1 else 1.0),sin(angle))
-	return PIVOTS[side]+direction*FLIPPER_LENGTH
-
-static func pinball_contact(p: Vector2, v: Vector2, from: Vector2, to: Vector2, radius: float, restitution: float, angular_speed: float = 0.0) -> Array:
-	var contact=Geometry2D.get_closest_point_to_segment(p,from,to)
-	var offset=p-contact
-	if offset.length_squared()>=radius*radius:return [p,v,false]
-	var normal=offset.normalized() if offset.length_squared()>.0001 else (to-from).orthogonal().normalized()
-	var surface_velocity=(from-contact).orthogonal()*angular_speed
-	var relative=v-surface_velocity
-	var closing=relative.dot(normal)
-	var bounced=closing<0.0
-	if bounced:v-=normal*closing*(1.0+restitution)
-	return [contact+normal*radius,v,bounced]
-
-static func advance_pinball_flippers(a: Dictionary, step: float) -> void:
-	# The rotational spring/solenoid calculation is adapted from Pinhead's
-	# SolenoidSpring.gd (MIT). Integrate torque in the saved 2D table state.
-	var angles: Array=a.get("flipper_angles",[.32,.32])
-	var speeds: Array=a.get("flipper_speeds",[0.0,0.0])
-	a.left_for=maxf(0,a.left_for-step)
-	a.right_for=maxf(0,a.right_for-step)
-	a.flipper=maxf(a.left_for,a.right_for)
-	for side in range(2):
-		var powered=a.left_for>0 if side==0 else a.right_for>0
-		if a.easy and a.ball[1]>246 and a.ball[1]<310 and a.velocity[1]>0:
-			var on_side=a.ball[0]<240 if side==0 else a.ball[0]>=240
-			powered=powered or on_side
-		var spring_displacement=angles[side]-.32
-		var spring_torque=-340.0*spring_displacement
-		var solenoid_torque=-400.0 if powered else 0.0
-		speeds[side]=clampf(speeds[side]+(spring_torque+solenoid_torque-22.0*speeds[side])*step,-15.0,15.0)
-		var angle=angles[side]+speeds[side]*step
-		angles[side]=clampf(angle,-.40,.32)
-		if angle!=angles[side]:speeds[side]=0.0
-	a.flipper_angles=angles
-	a.flipper_speeds=speeds
-
-static func pinball_step(a: Dictionary, step: float) -> void:
-	advance_pinball_flippers(a,step)
-	a.save_for=maxf(0,a.save_for-step)
-	var p=Vector2(a.ball[0],a.ball[1])
-	var v=Vector2(a.velocity[0],a.velocity[1])
-	# Migrate a ball caught behind the old shooter rail on its next tick.
-	if not a.has("serve_time") and p.x>410 and p.y>115 and a.shots>0:serve_pinball(a)
-	if a.get("serve_time",0.0)>0:
-		a.serve_time=maxf(0.0,a.serve_time-step)
-		var time := 1.0-float(a.serve_time)/SERVE_DURATION
-		var exit_y := 104.0+4.0*posmod(a.shots,3)
-		p=SHOOTER.lerp(Vector2(SHOOTER.x,exit_y),minf(time/.70,1.0))
-		p.x-=105.0*pow(clampf((time-.70)/.30,0.0,1.0),2)
-		a.ball=[p.x,p.y]
-		if a.serve_time==0.0:a.velocity=[-285.0, -52.0+24.0*posmod(a.shots,3)]
-		return
-	v.y+=335.0*step
-	p+=v*step
-	for rail_index in range(PINBALL_RAILS.size()):
-		var rail=PINBALL_RAILS[rail_index]
-		for segment in range(1,rail.size()):
-			var result=pinball_contact(p,v,rail[segment-1],rail[segment],10.5,.82)
-			p=result[0];v=result[1]
-			var sling=rail_index==1 or (rail_index==2 and segment==2)
-			if result[2] and sling and p.y<290.0 and v.length()>135.0:
-				v+=Vector2(170.0 if rail_index==1 else -170.0,-155.0)
-			if result[2] and v.length()>150.0:emit(a,"bounce",p)
-	# A one-way wire gate lets the plunger send a ball up the lane and
-	# deflects a returning ball back toward the playfield.
-	if v.y>20.0 and p.x>403.0 and p.y<127.0:
-		var gate=pinball_contact(p,v,SHOOTER_GATE[0],SHOOTER_GATE[1],8.0,.88)
-		if gate[2]:
-			p=gate[0];v=gate[1]
-			emit(a,"bounce",p)
-	for i in range(LANTERNS.size()):
-		if p.distance_squared_to(LANTERNS[i])>18.0*18.0 or a.targets[i]:continue
-		a.targets[i]=true
-		add_score(a,15*a.multiplier,p)
-		emit(a,"target",p,i)
-		if a.targets.all(func(on):return on):
-			add_score(a,75*a.multiplier,Vector2(240,112))
-			a.targets=[false,false,false,false]
-			a.multiplier=mini(3,a.multiplier+1)
-			emit(a,"jackpot",Vector2(240,165),0,a.multiplier)
-			feedback(a,"花灯全亮！得分倍率 ×%d" % a.multiplier)
-	for i in range(BUMPERS.size()):
-		a.bumper_cd[i]=maxf(0,a.bumper_cd[i]-step)
-		var offset=p-BUMPERS[i]
-		if offset.length_squared()>=32.0*32.0:continue
-		var normal=offset.normalized() if offset.length_squared()>.001 else Vector2.UP
-		p=BUMPERS[i]+normal*32.0
-		if v.dot(normal)>=0:continue
-		v=v.bounce(normal)+normal*185.0
-		if a.bumper_cd[i]<=0:
-			add_score(a,10*a.multiplier,p)
-			a.bumper_cd[i]=.16
-			emit(a,"bumper",BUMPERS[i],i)
-	for side in range(2):
-		var powered=a.left_for>0 if side==0 else a.right_for>0
-		var angle: float=a.flipper_angles[side]
-		var stroke_speed: float = a.flipper_speeds[side]
-		var angular_speed := stroke_speed * (-1.0 if side == 1 else 1.0)
-		var impact_speed := angular_speed * FLIPPER_UPSTROKE_BOOST if stroke_speed < 0.0 else angular_speed
-		var result=pinball_contact(p,v,PIVOTS[side],pinball_flipper_tip(side,angle),13.0,.65,impact_speed)
-		p=result[0];v=result[1]
-		if result[2] and (powered or a.easy) and absf(angular_speed)>1.5:
-			emit(a,"flipper",p)
-	if p.y>351.0 or p.x<12.0 or p.x>468.0:
-		if a.save_for>0.0:
-			serve_pinball(a)
-			a.save_for=0.0
-			emit(a,"shield",SHOOTER)
-			feedback(a,"发球保护")
-			return
-		a.lives-=1
-		a.await_launch=true
-		p=SHOOTER
-		v=Vector2.ZERO
-		a.multiplier=1
-		emit(a,"hurt",p)
-		feedback(a,"落球 · Enter 再发球")
-	v=v.limit_length(PINBALL_MAX_SPEED)
-	a.ball=[p.x,p.y]
-	a.velocity=[v.x,v.y]
-	if a.lives<=0:end(a)
-
-static func serve_pinball(a: Dictionary) -> void:
-	a.ball=[SHOOTER.x,SHOOTER.y]
-	a.velocity=[0.0,-420.0]
-	a.serve_time=SERVE_DURATION
-
 static func finite(value: Variant,lo: float,hi: float) -> bool:return (value is int or value is float) and is_finite(value) and value>=lo and value<=hi
 static func integer(value: Variant,lo: int,hi: int) -> bool:return finite(value,lo,hi) and value==int(value)
 static func valid(a: Dictionary) -> bool:
 	if a.get("version")!=4 or not a.get("kind") in KINDS:return false
-	if a.has("serve_time") and (a.kind!="play_pinball" or not finite(a.serve_time,0.0,SERVE_DURATION)):return false
+	var garden_bubble: bool = a.kind == "play_bubble" and a.has("bubble")
+	if a.has("bubble") and not garden_bubble:return false
+	var allowed_colors := [0,1,2,3,4,5,Bubble.BOMB,Bubble.RAINBOW] if garden_bubble else [0,1,2,3]
+	if a.has("serve_time") and (a.kind!="play_pinball" or not finite(a.serve_time,0.0,OLD_SERVE_DURATION)):return false
 	for key in ["paused","easy","ended","won","await_launch"]:
 		if not a.get(key) is bool:return false
-	for spec in [["elapsed",0,125 if a.kind=="play_pea" else 120],["duration",120,125 if a.kind=="play_pea" else 120],["score",-1000 if a.kind=="play_pea" else 0,10000],["rng",0,4294967295],["shots",0,10000],["misses",0,4],["stage",1,100],["ready_for",0,1.5],["stage_wait",0,1.15],["end_for",0,1.1],["event_seq",0,1000000],["next_id",1,1000000],["combo",0,1000],["best_combo",0,1000],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
+	var elapsed_limit: float = INF if a.kind == "play_pinball" else (125.0 if a.kind == "play_pea" else 120.0)
+	for spec in [["elapsed",0,elapsed_limit],["duration",120,125 if a.kind=="play_pea" else 120],["score",-1000 if a.kind=="play_pea" else 0,10000],["rng",0,4294967295],["shots",0,10000],["misses",0,Bubble.MISSES_TO_PRESS if garden_bubble else 4],["stage",1,100],["ready_for",0,1.5],["stage_wait",0,1.15],["end_for",0,1.1],["event_seq",0,1000000],["next_id",1,1000000],["combo",0,1000],["best_combo",0,1000],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
 		if not finite(a.get(spec[0]),spec[1],spec[2]):return false
 	if not a.get("feedback") is String or a.feedback.length()>160 or not a.get("aim") is Array or a.aim.size()!=2:return false
 	for key in ["score","shots","misses","stage","event_seq","next_id","combo","best_combo","lives","rng"]:
 		if not integer(a[key],-1000 if key=="score" and a.kind=="play_pea" else 0,4294967295):return false
 	for v in a.aim:
 		if not finite(v,0,480):return false
-	if not a.get("color") in [0,1,2,3] or not a.get("next") in [0,1,2,3] or not a.get("shot") is Dictionary:return false
-	if not a.shot.is_empty():
+	if not a.get("color") in allowed_colors or not a.get("next") in allowed_colors or not a.get("shot") is Dictionary:return false
+	if not garden_bubble and not a.shot.is_empty():
 		for key in ["x","y","vx","vy"]:
 			if not finite(a.shot.get(key),-1000,1000):return false
 		if not a.shot.get("color") in [0,1,2,3]:return false
 	if not a.get("events") is Array or a.events.size()>24:return false
 	var previous=0
 	for e in a.events:
-		if not e is Dictionary or not finite(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"]:return false
+		if not e is Dictionary or not finite(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"] + (Pinball.HIT_EVENTS if a.kind == "play_pinball" else Bubble.EVENTS if garden_bubble else []):return false
 		previous=e.seq
-		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-1 if a.kind=="play_pea" and e.kind=="score" else 0,10000) or not e.get("color") in [0,1,2,3] or not e.get("balls") is Array or e.balls.size()>100:return false
+		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-1 if a.kind=="play_pea" and e.kind=="score" else 0,10000) or not e.get("color") in allowed_colors + ([Bubble.GOLD] if garden_bubble else []) or not e.get("balls") is Array or e.balls.size()>100:return false
 		for b in e.balls:
-			if not b is Dictionary or not finite(b.get("x"),-500,1000) or not finite(b.get("y"),-500,1000) or not b.get("color") in [0,1,2,3]:return false
+			if not b is Dictionary or not finite(b.get("x"),-500,1000) or not finite(b.get("y"),-500,1000) or not b.get("color") in allowed_colors:return false
+	if garden_bubble:
+		return Bubble.valid(a)
 	if a.kind=="play_bubble":
 		if not a.get("grid") is Array or a.grid.size()>100:return false
 		var cells=[]
@@ -497,10 +388,12 @@ static func valid(a: Dictionary) -> bool:
 		if not finite(a.get("pet_x"),54,426) or not a.get("seeds") is Array or a.seeds.size()>(32 if a.get("frenzy_for",0.0)>0 else 8) or not finite(a.get("spawn_in"),-1,1) or not finite(a.get("streak"),0,1000) or not finite(a.get("catches"),0,1000) or not finite(a.get("spawn"),0,1000):return false
 		for s in a.seeds:
 			if not s is Dictionary or not finite(s.get("id"),1,a.next_id-1) or not finite(s.get("x"),0,480) or not finite(s.get("y"),0,340) or not finite(s.get("vx"),-100,100) or not s.get("kind") in [0,1,2]:return false
+	elif a.kind == "play_ball" and a.has("breakout"):
+		return Breakout.valid(a)
 	else:
 		for key in ["ball","velocity"]:
 			if not a.get(key) is Array or a[key].size()!=2:return false
-			var limit := PINBALL_MAX_SPEED + 1.0 if key == "velocity" and a.kind == "play_pinball" else 500.0
+			var limit := Pinball.MAX_SPEED + 1.0 if key == "velocity" and a.kind == "play_pinball" else 500.0
 			for v in a[key]:
 				if not finite(v,-limit,limit):return false
 		if a.kind=="play_ball":
@@ -509,6 +402,8 @@ static func valid(a: Dictionary) -> bool:
 				if not b is Dictionary or not finite(b.get("id"),1,a.next_id-1) or not finite(b.get("x"),30,450) or not finite(b.get("y"),70,180) or not finite(b.get("hp"),0,3) or not finite(b.get("max_hp"),1,3) or b.hp>b.max_hp or not b.get("color") in [0,1,2,3]:return false
 			for p in a.powerups:
 				if not p is Dictionary or not finite(p.get("id"),1,a.next_id-1) or not finite(p.get("x"),20,460) or not finite(p.get("y"),0,340) or not p.get("kind") in [0,1,2]:return false
+		elif a.has("pinball"):
+			return Pinball.valid(a)
 		else:
 			if not a.get("targets") is Array or a.targets.size()!=4 or not a.get("multiplier") in [1,2,3] or not finite(a.get("save_for"),0,3) or not finite(a.get("flipper"),0,.2) or not finite(a.get("left_for"),0,.2) or not finite(a.get("right_for"),0,.2) or not a.get("bumper_cd") is Array or a.bumper_cd.size()!=3:return false
 			for spec in [["flipper_angles",-.4,.32],["flipper_speeds",-15.0,15.0]]:

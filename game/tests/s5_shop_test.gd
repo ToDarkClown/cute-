@@ -115,10 +115,20 @@ func run() -> void:
 	app.model.state.profile.coins = 0
 	await click(product("straw_hat"))
 	check(shop.buy_button.disabled and "还差 18 金币" in shop.detail.text, "unaffordable product shows the amount missing")
+	check(shop.shortage_help.visible and shop.shortage_help.tooltip_text == "通关或在小院收菜可获得金币。",
+		"coin shortage explains how to earn coins")
 	await capture("main_try_on", root)
+	await click(shop.scope_buttons.toys)
+	check(not shop.shortage_help.visible, "switching tabs clears the previous shortage hint")
+	await click(product("bell_ball"))
+	check(shop.buy_button.disabled and shop.shortage_help.visible and shop.shortage_help.tooltip_text == shop.COIN_SOURCE_HINT,
+		"toy purchases show the same coin shortage help")
+	await click(shop.scope_buttons.guardian)
+	await click(product("straw_hat"))
 	app.model.state.profile.coins = original_coins
 	shop.refresh()
 	await settle()
+	check(not shop.shortage_help.visible, "restored coins hide the help before purchase")
 	await click(shop.buy_button)
 	check(app.model.state.profile.coins == original_coins - 18, "actual purchase charges exactly once")
 	check("straw_hat" in app.model.state.profile.cosmetics.owned, "actual purchase grants ownership")
@@ -379,6 +389,34 @@ func verify_scene_equipment() -> void:
 	var shop = app.shop_view
 	await click(shop.scope_buttons.scene)
 	check(shop.target=="scene_plot" and shop.targets.item_count==5, "scene tab filters to five scene types")
+	var materials: Dictionary = app.model.state.camp.materials
+	var material: String = app.model.Garden.material("daikon")
+	var previous_stock: int = materials.get(material, 0)
+	materials[material] = 0
+	await click(product("scene_plot_keyhole"))
+	check(shop.buy_button.disabled and "白萝卜不足" in shop.detail.text and shop.shortage_help.visible
+		and shop.shortage_help.tooltip_text == "去小院种植白萝卜，成熟后收获。",
+		"crop exchange shortage points to the specific crop in the garden")
+	var help_position: Vector2 = shop.shortage_help.get_global_rect().get_center()
+	root.warp_mouse(help_position)
+	await create_timer(1.2).timeout
+	check(root.gui_get_hovered_control() == shop.shortage_help, "shortage help receives the mouse hover")
+	await capture("scene_exchange_help", root)
+	materials[material] = 3
+	await settle()
+	check(not shop.shortage_help.visible and not shop.buy_button.disabled, "newly available crops hide the hint and enable exchange")
+	materials[material] = previous_stock
+	var profile: Dictionary = app.model.state.profile
+	await click(product("scene_plot_sundial"))
+	check(shop.buy_button.disabled and shop.buy_button.text.contains("砖阵徽章")
+		and shop.shortage_help.tooltip_text.contains("60 分"), "arcade exchange lists its price and source")
+	profile.arcade_tokens.play_ball = 2
+	await settle()
+	check(not shop.buy_button.disabled and shop.detail.text.contains("库存 2 枚"), "arcade exchange refreshes stock")
+	var balance: int = profile.coins
+	await click(shop.buy_button)
+	check("scene_plot_sundial" in profile.cosmetics.owned and profile.arcade_tokens.play_ball == 0
+		and profile.coins == balance, "storefront exchanges the arcade items and keeps the coin balance")
 	var battle_before: Dictionary = app.model.state.battle.duplicate(true)
 	for row in [["scene_plot","terraces"],["scene_seed","jar"],["scene_home","toadstool"],["scene_cart","barrow"],["scene_basket","hamper"]]:
 		var id: String = row[0]+"_"+row[1]

@@ -1,5 +1,6 @@
 extends Control
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
+const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 ## Browse products and preview a draft before saving an outfit.
 var app: Node
 var target = "bigmouth"
@@ -11,6 +12,7 @@ var grid: GridContainer
 var scroll: ScrollContainer
 var wallet: Label
 var detail: Label
+var shortage_help: PanelContainer
 var transaction_notice := ""
 var buy_button: Button
 var observed_exchange_stock := -1
@@ -170,6 +172,20 @@ func setup(controller: Node) -> void:
 	shop.add_child(HSeparator.new())
 	var transaction_row = row(shop)
 	transaction_row.custom_minimum_size.y = 40
+	shortage_help = PanelContainer.new()
+	shortage_help.custom_minimum_size = Vector2(24, 24)
+	shortage_help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	shortage_help.mouse_default_cursor_shape = Control.CURSOR_HELP
+	var help_style = box(Color("f4ebd8"), Color("795247"))
+	help_style.set_content_margin_all(0)
+	help_style.set_corner_radius_all(12)
+	shortage_help.add_theme_stylebox_override("panel", help_style)
+	transaction_row.add_child(shortage_help)
+	var question = label(shortage_help, "?", 16)
+	question.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	question.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_shortage_help("")
 	var message = column(transaction_row)
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail = label(message, "选择一件装扮试穿", 17)
@@ -337,6 +353,10 @@ func refresh() -> void:
 	var visible_items = app.model.cosmetic_shop.items.filter(func(item): return target in item.targets and (category == "all" or item.kind == category) and (scope != "owned" or item.id in owned))
 	if get_meta("sort", 0) == 1:
 		visible_items.sort_custom(func(a, b):
+			if a.has("token") != b.has("token"):
+				return not a.has("token")
+			if a.has("token"):
+				return app.model.Cosmetics.ARCADE_TOKENS[a.token].cost < app.model.Cosmetics.ARCADE_TOKENS[b.token].cost
 			if a.has("exchange") != b.has("exchange"):
 				return not a.has("exchange")
 			return a.exchange.amount < b.exchange.amount if a.has("exchange") else a.price < b.price)
@@ -382,6 +402,7 @@ func refresh_toys(profile: Dictionary) -> void:
 		label(content, "已拥有 · 永久" if id in owned else "%d 金币 · 永久" % item.price, 15).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.pressed.connect(select_toy.bind(id))
 	detail.text = "所有守卫都能玩。永久拥有，在桌宠或小院的「陪玩」中使用。"
+	set_shortage_help("")
 	buy_button.visible = not selected.is_empty() and selected.id not in owned
 	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
 	if buy_button.visible:
@@ -389,6 +410,7 @@ func refresh_toys(profile: Dictionary) -> void:
 		if profile.coins < selected.price:
 			buy_button.disabled = true
 			detail.text = "还差 %d 金币" % (selected.price - profile.coins)
+			set_shortage_help(COIN_SOURCE_HINT)
 
 func select_toy(id: String) -> void:
 	selected = app.model.camp_goals.TOYS[id].merged({"id": id})
@@ -429,6 +451,7 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 
 func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 	observed_exchange_stock = -1
+	set_shortage_help("")
 	buy_button.visible = not selected.is_empty() and not selected.id in owned
 	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
 	detail.text = "选择一件装扮试穿"
@@ -439,8 +462,12 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 		return
 	var shop = app.model.cosmetic_shop
 	var materials: Dictionary = app.model.state.camp.materials
-	buy_button.text = ("兑换 · " if selected.has("exchange") else "购买 · ") + shop.price_text(selected)
-	if selected.has("exchange"):
+	buy_button.text = ("兑换 · " if selected.has("exchange") or selected.has("token") else "购买 · ") + shop.price_text(selected)
+	if selected.has("token"):
+		observed_exchange_stock = profile.get("arcade_tokens", {}).get(selected.token, 0)
+		detail.text += " · 库存 %d 枚" % observed_exchange_stock
+		set_shortage_help(shop.token_source(selected.token))
+	elif selected.has("exchange"):
 		var material: String = shop.Garden.material(selected.exchange.crop)
 		observed_exchange_stock = materials.get(material, 0)
 		detail.text += " · 库存 %d 份" % observed_exchange_stock
@@ -452,6 +479,15 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 		if not shortage.is_empty():
 			buy_button.disabled = true
 			detail.text += " · " + shortage
+			if selected.has("exchange"):
+				set_shortage_help("去小院种植%s，成熟后收获。" % shop.Garden.crop_name(selected.exchange.crop))
+			elif not selected.has("token"):
+				set_shortage_help(COIN_SOURCE_HINT)
+
+func set_shortage_help(hint: String) -> void:
+	shortage_help.tooltip_text = hint
+	shortage_help.accessibility_name = hint
+	shortage_help.visible = not hint.is_empty()
 
 func populate_clips() -> void:
 	if clip_picker == null: return
@@ -629,10 +665,14 @@ var live_preview_sprite_id = 0
 
 func _process(delta: float) -> void:
 	if not active: return
-	if observed_exchange_stock >= 0 and selected.has("exchange"):
-		var material: String = app.model.Garden.material(selected.exchange.crop)
+	if observed_exchange_stock >= 0:
 		var profile: Dictionary = app.model.state.profile
-		if app.model.state.camp.materials.get(material, 0) != observed_exchange_stock:
+		var stock: int
+		if selected.has("token"):
+			stock = profile.arcade_tokens.get(selected.token, 0)
+		else:
+			stock = app.model.state.camp.materials.get(app.model.Garden.material(selected.exchange.crop), 0)
+		if stock != observed_exchange_stock:
 			refresh_purchase(profile, profile.cosmetics.owned)
 	if small:
 		var live_sprite = preview_actor_sprite()
@@ -680,7 +720,7 @@ func buy_selected() -> void:
 	else:
 		problem = app.model.cosmetic_shop.purchase(app.model.state.profile, selected.id, app.model.state.camp.materials)
 	if not problem.is_empty(): show_transaction_notice(problem); return
-	if not persist(("已兑换 " if selected.has("exchange") else "已购买 ") + selected.name): return
+	if not persist(("已兑换 " if selected.has("exchange") or selected.has("token") else "已购买 ") + selected.name): return
 	refresh()
 
 func apply_outfit() -> void:

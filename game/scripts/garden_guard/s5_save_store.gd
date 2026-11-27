@@ -7,6 +7,7 @@ const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
+const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 var validation_model: RefCounted
 var validation_defaults: Dictionary
 var inherited_wishes: Array=[]
@@ -20,6 +21,29 @@ func unique(items: Variant, allowed: Array) -> bool:
 		if not id in allowed or id in seen:return false
 		seen.append(id)
 	return true
+func valid_pet_life(life: Variant, unlocked: Array, toys: Array) -> bool:
+	if not life is Dictionary or not life.get("actors") is Dictionary:
+		return false
+	var profiles = Model5.Companion.PetProfiles
+	if not profiles.ACTIVITY.has(life.get("activity", "natural")):
+		return false
+	if not profiles.MODES.has(life.get("mode")) or not unique(life.get("furniture"), profiles.FURNITURE.keys()):
+		return false
+	if not life.get("placed") in [""] + life.furniture or not life.get("toy") in [""] + toys:
+		return false
+	if not number(life.get("toy_x"), 0, 1) or not number(life.get("furniture_x"), 0, 1):
+		return false
+	for actor in life.actors:
+		var entry: Variant = life.actors[actor]
+		if not actor in unlocked or not profiles.ACTORS.has(actor) or not entry is Dictionary:
+			return false
+		if not number(entry.get("bond"), 0, 100, true) or not unique(entry.get("seen"), profiles.EVENTS.keys()):
+			return false
+		for need in ["mood", "fullness", "energy"]:
+			if not number(entry.get(need), 0, 100):
+				return false
+	return true
+
 func project4(s: Dictionary) -> Dictionary:
 	var p=s.duplicate(true);p.schema_version=4;p.content_version="GG1.2.0-s4";p.mode="desktop" if s.mode!="main" else "main"
 	p.profile.erase("card_dex")
@@ -150,6 +174,8 @@ func valid_serial(value: Variant) -> bool:
 		return reject("伙伴好感度记录无效")
 	if not unique(affection.get("photos"), companions) or not unique(affection.get("toys"), Model5.Companion.TOYS.keys()):
 		return reject("合照或玩具记录无效")
+	if not valid_pet_life(c.pet_life, p.unlocked, affection.toys):
+		return reject("桌宠生活记录无效")
 	var experiences: Array = ["pet", "snack", "leaf", "play_pea", "play_ball"] + Arcade.KINDS
 	for actor in affection.experiences:
 		if actor not in companions or actor not in p.unlocked or not unique(affection.experiences[actor], experiences):
@@ -175,6 +201,7 @@ func valid_serial(value: Variant) -> bool:
 	for key in ["activity_counter","cooking_counter"]:
 		if not number(c.get(key),0,1e12,true):return reject("活动计数无效")
 	if not c.activity is Dictionary:return reject("陪玩状态无效")
+	if not number(c.get("breakout_checkpoint", 1), 1, Arcade.Deluxe.Breakout.Data.LEVELS.size(), true):return reject("弹球关卡进度无效")
 	if c.has("fruit_last_bets") and not Arcade.Slots.valid_bets(c.fruit_last_bets):return reject("水果机上局押分无效")
 	if not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
 		var a=c.activity
@@ -209,12 +236,23 @@ func valid_serial(value: Variant) -> bool:
 	if not best is Dictionary:return reject("最高分记录错误")
 	for kind in best:
 		if not kind in Arcade.NAMES or not number(best[kind],0,10000,true):return reject("最高分范围错误")
+	if not number(c.get("bubble_best", 0), 0, 10000, true):return reject("泡泡龙最高分错误")
 	var result=c.get("activity_result",{})
 	if not result is Dictionary:return reject("陪玩结算类型错误")
 	if not result.is_empty():
-		if not result.get("coins",0) in [0]+progress_rules.ARCADE_COINS:return reject("小游戏金币无效")
+		if result.get("kind") == "play_ball" or (result.get("kind") == "play_bubble" and result.has("bubble")):
+			if not number(result.get("coins", 0), 0, progress_rules.ARCADE_COINS[-1], true):return reject("弹球金币无效")
+		elif not result.get("coins",0) in [0]+progress_rules.ARCADE_COINS:return reject("小游戏金币无效")
 		if not result.get("id") in c.activity_done or not result.get("kind") in Arcade.NAMES or not result.get("actor") in p.unlocked or not number(result.get("score"),-1000 if result.kind=="play_pea" else 0,10000,true) or not number(result.get("reward"),0,2,true) or not result.get("full") is bool or not c.activity.is_empty():return reject("陪玩结算错误")
 		if result.get("version")==4 and (not result.get("won") is bool or not number(result.get("stage"),1,100,true) or not number(result.get("best_combo"),0,1000,true)):return reject("小游戏结算数据错误")
+		if result.has("bubble"):
+			var bubble: Variant = result.bubble
+			if result.kind != "play_bubble" or result.get("version") != 4 or not bubble is Dictionary:return reject("泡泡龙结算类型错误")
+			for spec in [["max_pop", 100], ["max_fall", 100], ["credit", 10000], ["best", 10000]]:
+				if not number(bubble.get(spec[0]), 0, spec[1], true):return reject("泡泡龙结算范围错误")
+			if not bubble.get("record") is bool or not bubble.get("reason") is String or bubble.reason.length() > 160:return reject("泡泡龙结算数据错误")
+		if result.has("token_earned") and (not result.token_earned is bool or not result.token_earned or result.get("version") != 4 or not Cosmetics.ARCADE_TOKENS.has(result.kind) or result.score < Cosmetics.ARCADE_TOKENS[result.kind].score):return reject("小游戏兑换物结算无效")
+		if result.has("missions") and (result.kind != "play_pinball" or not number(result.missions,0,1000,true)):return reject("弹珠台任务结算数据错误")
 	if c.activity_done.size()>128 or c.cooked.size()>128 or c.activity_records.size()>16:return reject("活动历史未限长")
 	if not number(c.cooking.get("id"),0,c.cooking_counter,true) or (not c.cooking.recipe.is_empty() and c.cooking.id in c.cooked):return reject("料理事件错误")
 	if not c.life_clip in model.s5.life_clips.map(func(clip):return clip.name) or not number(c.life_elapsed,0,1e12):return reject("生活动作无效")
@@ -260,7 +298,9 @@ func valid_serial(value: Variant) -> bool:
 	if b.route!=expected or not Routes.validate(b.route).is_empty():return reject("路线几何被改写")
 	if b.hp>10 or b.shield>1 or b.food>1000 or not b.get("tool_capacity") in [2,3] or b.commands_left>b.tool_capacity or b.wave>model.level().waves.size():return reject("战斗数值越界")
 	if not unique(b.get("tools"),p.tools) or b.tools.size()!=2 or not unique(b.get("upgrades"),ids(model.data.upgrades)):return reject("战斗工具或改良无效")
-	if not b.get("form") in ["","field_rations"]+ids(model.rules.forms):return reject("未知改造")
+	var route_ids := ["field_rations"] + ids(model.rules.forms)
+	if balance_v2:route_ids.append_array(RouteUpgrades.CARDS.keys())
+	if b.get("form") != "" and not b.get("form") in route_ids:return reject("未知改造")
 	for key in ["guardians","enemies","plots","plot_crops","facilities","pending","followups","zones","seals","reward_queue","candidates"]:
 		if not b.get(key) is Array:return reject("缺少战斗数组"+key)
 	if b.plots.size() not in [2,3] or b.plot_crops.size() != b.plots.size():
@@ -279,8 +319,9 @@ func valid_serial(value: Variant) -> bool:
 		if not g is Dictionary or not g.get("actor") in p.unlocked or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,10 if balance_v2 else 6,true):return reject("守卫状态无效")
 		pads.append(g.pad)
 		if g.has("paid"):
-			var cost=model.definition(g.actor).cost
-			if not number(g.paid,cost,3 if g.actor=="bigmouth" else cost,true):return reject("守卫招募费用无效")
+			var base_cost: int = model.Balance.definition(model,g.actor).cost if balance_v2 else model.definition(g.actor).cost
+			var minimum: int = model.definition(g.actor).cost
+			if not number(g.paid,minimum,3 if g.actor=="bigmouth" else base_cost,true):return reject("守卫招募费用无效")
 		if not number(g.get("skill_in"),0,160 if balance_v2 else 120,true) or not g.get("seal_point") is Array or not g.seal_point.size() in [0,2]:return reject("技能状态无效")
 	for e in b.enemies:
 		if not e is Dictionary or model.definition(e.get("actor",""),false).is_empty() or not number(e.get("lane"),0,b.route.paths.size()-1,true):return reject("来客ID或道路无效")
@@ -299,10 +340,11 @@ func valid_serial(value: Variant) -> bool:
 			if not number(hp,0,6,true):return reject("粮筐生命越界")
 	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(1)):return reject("运菜车无效")
 	for reward in b.reward_queue:
-		if not reward is Dictionary or not reward.get("source") is String or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
+		if not reward is Dictionary or not reward.get("source") is String or not reward.get("kind") in ["form","ordinary"] or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
+		var allowed: Array = route_ids if reward.kind == "form" else ["field_rations"] + ids(model.data.upgrades)
 		for id in reward.candidates:
-			if not id in ["field_rations"]+ids(model.rules.forms)+ids(model.data.upgrades):return reject("未知候选ID")
-	if b.phase=="reward" and (b.reward_queue.is_empty() or b.candidates!=b.reward_queue[0].candidates):return reject("领奖队列不同步")
+			if not id in allowed:return reject("未知候选ID")
+	if b.phase=="reward" and (b.reward_queue.is_empty() or b.candidates!=b.reward_queue[0].candidates or b.get("reward_kind")!=b.reward_queue[0].kind):return reject("领奖队列不同步")
 	return true
 func load_state() -> Variant:
 	io_mutex.lock()

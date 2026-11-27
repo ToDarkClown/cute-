@@ -1,6 +1,11 @@
 extends RefCounted
 ## Cosmetic transactions are synchronous model operations. The app persists the
 ## resulting complete snapshot before acknowledging a purchase to the player.
+const ARCADE_TOKENS := {
+	"play_ball": {"name": "砖阵徽章", "game": "田园弹球", "score": 60, "item": "scene_plot_sundial", "cost": 2},
+	"play_pinball": {"name": "花灯徽章", "game": "花园弹珠台", "score": 150, "item": "scene_cart_bicycle", "cost": 2},
+}
+const TOKEN_LIMIT := 9999
 const SLOTS = ["skin", "head", "color", "aura"]
 const TARGETS = ["bigmouth", "claude", "slime", "armadillo"]
 const GUARDIANS = ["bigmouth", "claude"]
@@ -57,12 +62,41 @@ func _init() -> void:
 		if Garden.EXCHANGES.has(item.id):
 			item.exchange = Garden.EXCHANGES[item.id]
 		by_id[item.id] = item
+	for kind in ARCADE_TOKENS:
+		by_id[ARCADE_TOKENS[kind].item].token = kind
 
 static func install(profile: Dictionary) -> void:
 	if not profile.has("cosmetics"):
 		profile.cosmetics = {"version": 1, "owned": [], "equipped": {}}
+	if not profile.has("arcade_tokens"):
+		profile.arcade_tokens = {}
+
+static func valid_tokens(profile: Dictionary) -> bool:
+	var tokens: Variant = profile.get("arcade_tokens", {})
+	if not tokens is Dictionary:
+		return false
+	for kind in tokens:
+		if not ARCADE_TOKENS.has(kind) or not tokens[kind] is int or tokens[kind] < 0 or tokens[kind] > TOKEN_LIMIT:
+			return false
+	return true
+
+static func grant_arcade_token(profile: Dictionary, kind: String, score: int) -> bool:
+	if not ARCADE_TOKENS.has(kind) or score < ARCADE_TOKENS[kind].score:
+		return false
+	install(profile)
+	var stock: int = profile.arcade_tokens.get(kind, 0)
+	if stock >= TOKEN_LIMIT:
+		return false
+	profile.arcade_tokens[kind] = stock + 1
+	return true
+
+static func token_source(kind: String) -> String:
+	var reward: Dictionary = ARCADE_TOKENS[kind]
+	return "%s单局达到 %d 分获得 1 枚%s" % [reward.game, reward.score, reward.name]
 
 func validate(profile: Dictionary) -> String:
+	if not valid_tokens(profile):
+		return "小游戏兑换物库存无效"
 	if not profile.has("cosmetics"):
 		return ""
 	var data = profile.cosmetics
@@ -98,12 +132,20 @@ func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allo
 	return ""
 
 func price_text(item: Dictionary) -> String:
+	if item.has("token"):
+		var token: Dictionary = ARCADE_TOKENS[item.token]
+		return "%s × %d" % [token.name, token.cost]
 	if item.has("exchange"):
 		return "%s × %d" % [Garden.crop_name(item.exchange.crop), item.exchange.amount]
 	return "%d 金币" % item.price
 
 func cost_problem(profile: Dictionary, item: Dictionary, materials: Dictionary) -> String:
-	if item.has("exchange"):
+	if item.has("token"):
+		var token: Dictionary = ARCADE_TOKENS[item.token]
+		var stock: int = profile.get("arcade_tokens", {}).get(item.token, 0)
+		if stock < token.cost:
+			return "还差 %d 枚%s" % [token.cost - stock, token.name]
+	elif item.has("exchange"):
 		var stock: int = materials.get(Garden.material(item.exchange.crop), 0)
 		var shortfall: int = item.exchange.amount - stock
 		if shortfall > 0:
@@ -128,7 +170,9 @@ func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> St
 	if not problem.is_empty():
 		return problem
 	install(profile)
-	if item.has("exchange"):
+	if item.has("token"):
+		profile.arcade_tokens[item.token] -= ARCADE_TOKENS[item.token].cost
+	elif item.has("exchange"):
 		var material := Garden.material(item.exchange.crop)
 		materials[material] -= item.exchange.amount
 	else:

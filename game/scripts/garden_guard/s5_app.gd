@@ -17,6 +17,7 @@ const Menus5=preload("res://scripts/garden_guard/s5_menus.gd")
 const MAP_EDITOR = "res://scripts/garden_guard/s5_map_editor.gd"
 const CampaignView=preload("res://scripts/garden_guard/s5_campaign_view.gd")
 const ResourceFloat=preload("res://scripts/garden_guard/s5_resource_float.gd")
+const CoinCount=preload("res://scripts/garden_guard/s5_coin_count.gd")
 const BattleResultEffect=preload("res://scripts/garden_guard/s5_battle_result_effect.gd")
 const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
 const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
@@ -77,14 +78,21 @@ var minimized_to_tray=false
 var notice_layer: CanvasLayer
 var toast_back: Panel
 var field_notice_icon: TextureRect
+var center_modal_on_board := false
 var startup_restoring=true
 var resource_badges: Control
+var slot_stake_badge: Control
 var battle_result_effect: BattleResultEffect
 var observed_battle: Dictionary={}
 var observed_profile: Dictionary={}
 var observed_food := 0
 var observed_coins := 0
+var arcade_gain_pending := false
 var arcade_return_to_main := false
+var arcade_opening_position: Variant
+var arcade_resize_grip: Control
+var arcade_resize_origin := Vector2i.ZERO
+var arcade_resize_initial_size := Vector2i.ZERO
 var card_stage := false
 var card_opening: Control
 var card_pack_serial := 0
@@ -157,7 +165,8 @@ func _ready() -> void:
 	if model.state.mode=="desktop":model.state.mode="garden"
 	if preview and "--camp" in args:model.state.mode="garden"
 	if preview and "--pet" in args:model.state.mode="pet"
-	if model.state.camp.activity.is_empty() and not model.state.camp.sleep and model.state.camp.life_clip in ["walk","play","drowsy"]:model.camp_goals.animate("idle")
+	if model.state.camp.activity.is_empty() and not model.state.camp.sleep and model.state.camp.life_clip in ["walk", "play", "drowsy", "held"]:
+		model.camp_goals.animate("idle")
 	if model.state.battle.is_empty():model.start_mission(false,"G001")
 	model.update_achievements()
 	paused=model.state.battle.phase=="battle"
@@ -229,6 +238,7 @@ func _ready() -> void:
 	campaign_view=CampaignView.new(self)
 	main_view=Main5.new();root.add_child(main_view);main_view.setup(self)
 	desktop_view=Companion5.new();companion_root.add_child(desktop_view);desktop_view.setup(self)
+	setup_arcade_resize_grip()
 	companion_window.window_input.connect(func(event):
 		if event is InputEventKey and handle_boss_key(event):
 			companion_window.set_input_as_handled())
@@ -241,6 +251,9 @@ func _ready() -> void:
 	root.item_rect_changed.connect(func():
 		if notice_layer.get_parent()==self:
 			notice_layer.offset=root.position)
+	companion_root.item_rect_changed.connect(func():
+		if notice_layer.get_parent()==companion_window:
+			notice_layer.offset=companion_root.position)
 	toast_back=Panel.new();toast_back.name="NotificationBackground";toast_back.theme=ui_theme
 	toast_back.mouse_filter=Control.MOUSE_FILTER_IGNORE;toast_back.hide();notice_layer.add_child(toast_back)
 	toast=label(toast_back,"",Vector2.ZERO,17)
@@ -461,13 +474,18 @@ func show_resource_changes() -> void:
 	observed_profile=p
 	observed_food=food
 	observed_coins=coins
+	var animate_arcade_gain := arcade_gain_pending and coin_delta > 0
+	arcade_gain_pending = false
 	if is_instance_valid(card_opening):card_opening.set_coin_balance(coins)
-	resource_badges.visible=not card_stage and not is_instance_valid(battle_result_effect) and not (small_mode() and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity))
-	if not resource_badges.visible:return
+	var slot_open: bool = small_mode() and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity)
+	var quiet_pet: bool = model.state.mode == "pet" and not desktop_view.activity_open() and model.state.camp.pet_life.mode != "free"
+	resource_badges.visible=not quiet_pet and not card_stage and not is_instance_valid(battle_result_effect) and (not slot_open or is_instance_valid(slot_stake_badge))
+	if not resource_badges.visible or slot_open:return
 	if not small_mode() and food_delta!=0:resource_badge("粮",food_delta)
-	if coin_delta!=0:resource_badge("金币",coin_delta)
+	if coin_delta!=0 and not (small_mode() and not model.state.camp.get("activity_result", {}).is_empty()):
+		resource_badge("金币",coin_delta,animate_arcade_gain)
 
-func resource_badge(currency: String, amount: int) -> void:
+func resource_badge(currency: String, amount: int, animate_gain: bool = false, slot_area: Rect2 = Rect2()) -> void:
 	var in_companion := small_mode()
 	var host: Control=companion_root if in_companion else root
 	if resource_badges.get_parent()!=host:
@@ -481,16 +499,26 @@ func resource_badge(currency: String, amount: int) -> void:
 		resource_badges.remove_child(oldest)
 		oldest.queue_free()
 	resource_badges.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var bounds := slot_area
 	if not in_companion:
-		var battle_rect: Rect2=root.get_global_transform().affine_inverse()*main_view.board.get_global_rect()
+		bounds = root.get_global_transform().affine_inverse() * main_view.board.get_global_rect()
+	if bounds.has_area():
 		resource_badges.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-		resource_badges.position=battle_rect.position
-		resource_badges.size=battle_rect.size
+		resource_badges.position = bounds.position
+		resource_badges.size = bounds.size
 	var reduced_motion: bool=model.state.settings.reduced_motion
 	for child in resource_badges.get_children():child.lift_for_next(reduced_motion)
 	var value := ResourceFloat.new()
+	resource_badges.show()
 	resource_badges.add_child(value)
+	if slot_area.has_area():
+		slot_stake_badge = value
 	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion)
+	if animate_gain:
+		var label := value.get_node("Value") as Label
+		CoinCount.animate(label, amount, reduced_motion, func(shown: int, _previous: int) -> void:
+			label.text = "%s+%d" % [currency, shown]
+		, desktop_view.play_arcade_coin_tick)
 func request_save() -> void:
 	if preview or not editor_test_backup.is_empty():return
 	pending_save=model.state.duplicate(true)
@@ -650,17 +678,85 @@ func arcade_scale() -> float:
 	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,2.5)
 func adjust_arcade_scale(amount: float) -> void:
 	if not small_mode() or not desktop_view.activity_open():return
-	var next:=snappedf(clampf(arcade_scale()+amount,.6,2.5),.05)
-	if is_equal_approx(next,arcade_scale()):return
+	var current := arcade_scale_for(companion_window.size, companion_window.content_scale_size)
+	var next := snappedf(clampf(current + amount, .6, 2.5), .05)
+	if is_equal_approx(next, current):return
 	model.state.settings.arcade_scale=next
 	model.state.settings.arcade_window_sizes={}
 	apply_mode()
 	commit()
+
+func arcade_scale_for(extent: Vector2i, logical: Vector2i) -> float:
+	return minf(extent.x / float(logical.x), extent.y / float(logical.y))
+
+func arcade_extent(logical: Vector2i, factor: float, screen_size: Vector2i) -> Vector2i:
+	var limit := minf(2.5, arcade_scale_for(screen_size, logical)) if screen_size.x > 0 and screen_size.y > 0 else 2.5
+	return Vector2i((Vector2(logical) * clampf(factor, minf(.6, limit), limit)).round())
+
 func remember_arcade_size() -> void:
 	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
 	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
 	sizes[str(companion_window.content_scale_size)]=[companion_window.size.x,companion_window.size.y]
 	model.state.settings.arcade_window_sizes=sizes
+
+func setup_arcade_resize_grip() -> void:
+	var grip := Control.new()
+	grip.name = "ArcadeResizeGrip"
+	grip.z_index = 21
+	grip.tooltip_text = "拖动缩放窗口"
+	grip.accessibility_name = grip.tooltip_text
+	companion_root.add_child(grip)
+	grip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	grip.offset_left = -34
+	grip.offset_top = -30
+	grip.offset_right = -10
+	grip.offset_bottom = -8
+	if DisplayServer.get_name() != "headless":
+		grip.mouse_default_cursor_shape = Control.CURSOR_FDIAGSIZE
+	grip.draw.connect(func():
+		for length in [6, 11, 16]:
+			var start := Vector2(21 - length, 18)
+			var end := Vector2(21, 18 - length)
+			grip.draw_line(start, end, Color("4b382b"), 3, true)
+			grip.draw_line(start, end, Color("f2ce96"), 1, true))
+	grip.gui_input.connect(arcade_resize_input)
+	companion_window.focus_exited.connect(finish_arcade_resize)
+	grip.hide()
+	arcade_resize_grip = grip
+
+func arcade_resize_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		arcade_resize_grip.accept_event()
+		if event.pressed:
+			arcade_resize_origin = DisplayServer.mouse_get_position()
+			arcade_resize_initial_size = companion_window.size
+		else:
+			finish_arcade_resize()
+	elif event is InputEventMouseMotion and arcade_resize_initial_size != Vector2i.ZERO:
+		if not event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			finish_arcade_resize()
+			return
+		arcade_resize_grip.accept_event()
+		var window := companion_window
+		var logical := Vector2(window.content_scale_size)
+		# Project the pointer movement onto the cabinet diagonal to preserve its aspect ratio.
+		var delta := Vector2(DisplayServer.mouse_get_position() - arcade_resize_origin)
+		var factor := (Vector2(arcade_resize_initial_size) + delta).dot(logical) / logical.length_squared()
+		var area := DisplayServer.screen_get_usable_rect(window.current_screen)
+		var extent := arcade_extent(window.content_scale_size, factor, area.size)
+		if extent != window.size:
+			window.size = extent
+
+func finish_arcade_resize() -> void:
+	if arcade_resize_initial_size == Vector2i.ZERO:
+		return
+	var changed := companion_window.size != arcade_resize_initial_size
+	arcade_resize_initial_size = Vector2i.ZERO
+	if changed:
+		clamp_window()
+		remember_arcade_size()
+		request_save()
+
 func remember_window() -> void:
 	if companion_window==null or card_stage or minimized_to_tray:return
 	var win=current_window()
@@ -724,8 +820,11 @@ func layout_notice() -> void:
 		dock = main_view.command_note.get_rect()
 	var docked := dock.has_area()
 	var max_width := minf(canvas.x-16, 206.0 if bubble_result else 242.0 if arcade_result else 406.0 if small else 640.0)
+	if docked:
+		font_size = 14 + (2 if model.state.settings.large_text else 0)
+		padding.y = 4
 	var extent := measure_notice(dock.size.x if docked else max_width,
-		208.0 if docked else canvas.y-16, font_size, padding, leading_space, docked)
+		dock.size.y if docked else canvas.y-16, font_size, padding, leading_space, docked)
 	var center_x := canvas.x * .5
 	var bottom := canvas.y - 16
 	if field and not modal_open and not docked and main_view.visible:
@@ -733,27 +832,25 @@ func layout_notice() -> void:
 		center_x = main_view.board.get_rect().get_center().x if is_instance_valid(main_view.board) else center_x
 	var position_value := Vector2(center_x-extent.x*.5, bottom-extent.y)
 	if docked:
-		extent.y = maxf(extent.y, dock.size.y)
-		position_value = Vector2(dock.position.x, dock.end.y-extent.y)
+		extent = dock.size
+		position_value = dock.position
 	elif card_stage:
 		position_value.y = 22
 	elif small:
 		if bubble_result:
 			position_value = Vector2(canvas.x-24-extent.x, 38-extent.y*.5)
 		elif arcade_result:
-			position_value = Vector2(290 - extent.x * .5, 376 - extent.y)
+			position_value = Vector2(canvas.x-16-extent.x, 12)
 		elif arcade_open:
-			var toolbar: Control = desktop_view.find_child("ArcadeToolbar", true, false)
-			if is_instance_valid(toolbar):
-				position_value.y = toolbar.get_global_rect().position.y - extent.y - 8
+			position_value.y = 12
 		elif typing_mode():
 			position_value.y = 184
 		else:
 			position_value.y = 51 if model.state.mode=="garden" else 8
 		if companion_menu.visible:
 			# Keep feedback beside the floating menu when the companion remains visible.
-			var scale := float(host.size.x)/canvas.x
-			var on_screen := Rect2(Vector2(host.position)+position_value*scale,extent*scale)
+			var on_screen := host.get_stretch_transform() * Rect2(companion_root.position + position_value, extent)
+			on_screen.position += Vector2(host.position)
 			if on_screen.intersects(Rect2(companion_menu.position,companion_menu.size)):
 				host=companion_menu
 				canvas=Vector2(host.content_scale_size)
@@ -787,7 +884,7 @@ func layout_notice() -> void:
 	var layer_parent: Node = self if host==get_window() else host
 	if notice_layer.get_parent()!=layer_parent:
 		notice_layer.reparent(layer_parent,false)
-	notice_layer.offset=root.position if host==get_window() else Vector2.ZERO
+	notice_layer.offset=root.position if host==get_window() else companion_root.position if host==companion_window else Vector2.ZERO
 	toast_back.position=position_value.clamp(Vector2(8, 8), canvas-extent-Vector2(8, 8)).round()
 	toast_back.size=extent
 	toast_back.visible=toast.visible
@@ -835,7 +932,7 @@ func notice_around_modal(footer: Rect2, canvas: Vector2, font_size: int, padding
 	measure_notice(footer.size.x,canvas.y-32,font_size,padding,leading_space)
 	# On a dialog that fills the window, keep the bottom actions clear.
 	return Rect2(Vector2(footer.position.x,8),footer.size)
-func switch_mode(mode: String) -> void:
+func switch_mode(mode: String, opening_position: Variant = null) -> void:
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
 	if mode=="desktop":mode="garden"
 	if not mode in ["main","garden","pet","typing"] or mode==model.state.mode:return
@@ -847,15 +944,19 @@ func switch_mode(mode: String) -> void:
 		main_size=get_window().size;main_position=get_window().position
 	remember_window()
 	close_modal()
-	minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode();commit()
+	minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode(opening_position);commit()
 	if mode=="main" and model.state.battle.phase=="reward":show_reward()
 	elif mode=="main" and model.state.battle.phase in ["victory","defeat"]:show_result()
-func apply_mode() -> void:
+func apply_mode(opening_position: Variant = null) -> void:
 	if applying_window:return
 	applying_window=true
 	if tray != null:
 		tray.visible = minimized_to_tray
 	var small=small_mode();var win=companion_window
+	if opening_position != null:
+		arcade_opening_position = opening_position
+	elif not card_stage and not (small and desktop_view.activity_open()):
+		arcade_opening_position = null
 	if minimized_to_tray:
 		typing_window_wait_until=0
 		sync_typing_input(false)
@@ -883,31 +984,49 @@ func apply_mode() -> void:
 		if win.always_on_top!=model.state.settings.topmost:win.always_on_top=model.state.settings.topmost
 		set_companion_unfocusable(not desktop_view.activity_open())
 		var arcade_open: bool=desktop_view.activity_open()
-		if win.borderless==arcade_open:win.borderless=not arcade_open
-		if win.unresizable==arcade_open:win.unresizable=not arcade_open
-		if win.transparent==arcade_open:win.transparent=not arcade_open
-		var transparent_background: bool = not arcade_open and not model.state.settings.compatibility
+		arcade_resize_grip.visible = arcade_open
+		if not arcade_open:arcade_resize_initial_size=Vector2i.ZERO
+		if not win.borderless:win.borderless=true
+		if not win.unresizable:win.unresizable=true
+		if not win.transparent:win.transparent=true
+		# Each arcade panel draws its own rounded shell over the clear viewport.
+		var transparent_background: bool = arcade_open or not model.state.settings.compatibility
 		if win.transparent_bg!=transparent_background:win.transparent_bg=transparent_background
-		var logical=Vector2i(480,300) if model.state.mode=="garden" else Vector2i(160,192)
+		var logical=Vector2i(480,300) if model.state.mode=="garden" else desktop_view.PetLife.CANVAS
 		if typing_mode():logical=desktop_view.TypingView.CANVAS
 		if arcade_open:logical=Vector2i(320,240)
 		if arcade_open and (model.camp_goals.Arcade.is_modern(model.state.camp.activity) or model.state.camp.get("activity_result",{}).get("version")==4):logical=Vector2i(480,400)
 		if arcade_open and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
-		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS;win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP
+		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		# Let the transparent canvas extend into resize margins instead of adding opaque bars.
+		win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND if arcade_open else Window.CONTENT_SCALE_ASPECT_KEEP
 		win.content_scale_size=logical;companion_root.size=Vector2(logical);desktop_view.size=Vector2(logical)
-		win.min_size=logical if arcade_open else Vector2i.ZERO
+		var panel_anchor := Control.PRESET_CENTER if arcade_open else Control.PRESET_TOP_LEFT
+		companion_root.set_anchors_and_offsets_preset(panel_anchor, Control.PRESET_MODE_KEEP_SIZE)
+		if opening_position != null:
+			win.position = opening_position
 		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
-		var preferred:=arcade_scale() if arcade_open else companion_scale(model.state.mode)
-		var factor=minf(preferred,minf(area.size.x/float(logical.x),area.size.y/float(logical.y)))
-		win.size=Vector2i(Vector2(logical)*factor)
+		win.min_size = arcade_extent(logical, .6, area.size) if arcade_open else Vector2i.ZERO
 		if arcade_open:
+			var extent := arcade_extent(logical, arcade_scale(), area.size)
 			var saved_extent: Array=model.state.settings.get("arcade_window_sizes",{}).get(str(logical),[])
-			if saved_extent.size()==2:win.size=Vector2i(saved_extent[0],saved_extent[1]).min(area.size-Vector2i(0,40)).max(logical)
+			if saved_extent.size()==2:
+				var saved_size := Vector2i(saved_extent[0], saved_extent[1])
+				extent = arcade_extent(logical, arcade_scale_for(saved_size, logical), area.size)
+				# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
+				if (extent - saved_size).abs().length_squared() <= 1:
+					extent = saved_size.clamp(win.min_size, arcade_extent(logical, 2.5, area.size))
+			win.size = extent
+		else:
+			var factor := minf(companion_scale(model.state.mode), arcade_scale_for(area.size, logical))
+			win.size = Vector2i(Vector2(logical) * factor)
 		var saved=model.state.settings.companion_window
-		if not win.visible:
+		if opening_position == null and not win.visible:
 			win.position=Vector2i(saved.position[0],saved.position[1]) if saved.has("position") else DisplayServer.screen_get_usable_rect().end-win.size-Vector2i(24,32)
 		if win.mode!=Window.MODE_WINDOWED:win.mode=Window.MODE_WINDOWED
 		win.show();restore_companion_visibility()
+		if opening_position != null:
+			win.position = opening_position
 	else:
 		var main := get_window()
 		var restoring := startup_restoring or not root.visible or main.mode == Window.MODE_MINIMIZED
@@ -919,13 +1038,21 @@ func apply_mode() -> void:
 		if restoring:
 			main.mode = Window.MODE_WINDOWED
 			main.content_scale_size = MAIN_CANVAS
+			if opening_position != null:
+				main.position = opening_position
 			main.size = main_size.clamp(MAIN_MIN_SIZE,main_window_limit())
+		if opening_position != null:
+			main.position = opening_position
+		elif restoring:
 			main.position = main_position
 		focused=true
 	clamp_window();desktop_view.refresh();main_view.refresh()
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
-func resize_companion() -> void:
+func resize_companion(opening_position: Variant = null) -> void:
+	if desktop_view.activity_open():
+		apply_mode(opening_position)
+		return
 	var factor=desktop_view.window_factor();var foot=Vector2(companion_window.position)+desktop_view.foot_position()*factor
 	desktop_view.layout_key=""
 	apply_mode()
@@ -937,8 +1064,12 @@ func clamp_window() -> void:
 	if is_instance_valid(window_drag_handle) and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):return
 	var win=current_window();var screen=clampi(win.current_screen,0,DisplayServer.get_screen_count()-1);var area=DisplayServer.screen_get_usable_rect(screen)
 	if win.mode==Window.MODE_MINIMIZED:return
-	var target=Vector2i(clampi(win.position.x,area.position.x,maxi(area.position.x,area.end.x-win.size.x)),clampi(win.position.y,area.position.y,maxi(area.position.y,area.end.y-win.size.y)))
-	if win.position!=target:win.position=target
+	# Keep the arcade resize grip on screen even when opening from a pet near the edge.
+	var fits := area.encloses(Rect2i(win.position, win.size)) if small_mode() and desktop_view.activity_open() else area.has_point(win.position)
+	if arcade_opening_position != win.position or not fits:
+		arcade_opening_position = null
+		var target=Vector2i(clampi(win.position.x,area.position.x,maxi(area.position.x,area.end.x-win.size.x)),clampi(win.position.y,area.position.y,maxi(area.position.y,area.end.y-win.size.y)))
+		if win.position!=target:win.position=target
 	if companion_menu.visible:place_companion_menu()
 
 func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
@@ -1001,7 +1132,11 @@ func flush_passthrough() -> void:
 	if not small_mode() or typing_window_wait_until>0:return
 	# Leave the native region intact while the pet moves underneath the pointer.
 	if desktop_view.dragging:return
-	if model.state.settings.compatibility:companion_window.mouse_passthrough_polygon=PackedVector2Array();return
+	# Transparent arcade shells use the full client area, including the resize grip.
+	if desktop_view.activity_open() or model.state.settings.compatibility:
+		if not companion_window.mouse_passthrough_polygon.is_empty():
+			companion_window.mouse_passthrough_polygon=PackedVector2Array()
+		return
 	var polygon=desktop_view.input_polygon()
 	if companion_window.mouse_passthrough_polygon!=polygon:companion_window.mouse_passthrough_polygon=polygon
 func on_focus_exited() -> void:
@@ -1066,7 +1201,7 @@ func _process(dt: float) -> void:
 	sync_typing_input(typing_mode() and not modal_open and (visible or typing_window_wait_until > 0))
 	if typing_listening and visible and typing_input.ready:
 		dispatch_typing_events(typing_events)
-	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute or typing_mode();audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
+	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute or typing_mode() or (model.state.mode == "pet" and not desktop_view.activity_open() and model.state.camp.pet_life.mode != "free");audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
 	audio.main_story_active = model.state.mode == "main"
 	if is_instance_valid(battle_result_effect):audio.current="result"
 	if dt>2:accumulator=0;battle_clock.reset()
@@ -1074,9 +1209,16 @@ func _process(dt: float) -> void:
 		if editor_test_backup.is_empty() and not typing_mode():
 			var activity_running: bool = not model.state.camp.activity.is_empty()
 			var harvests: int = model.state.profile.garden_harvests
+			var camp: Dictionary = model.state.camp
+			var crop_cycle: int = camp.cycle
+			var watered: bool = camp.watered
+			var previous_coins: int = model.state.profile.coins
 			model.camp_tick(dt,visible)
-			if (activity_running and not model.state.camp.activity_result.is_empty()) or harvests != model.state.profile.garden_harvests:
+			var activity_finished: bool = activity_running and not model.state.camp.activity_result.is_empty()
+			if activity_finished or harvests != model.state.profile.garden_harvests or crop_cycle != camp.cycle or watered != camp.watered:
 				request_save()
+			if activity_finished:
+				desktop_view.pending_arcade_coins = model.state.profile.coins - previous_coins
 		if not paused and not modal_open and (editor_layer==null or not editor_layer.visible) and model.state.battle.phase=="battle":battle_clock.accumulator=accumulator;battle_clock.advance(dt,speed,combat_step);accumulator=battle_clock.accumulator
 	show_resource_changes()
 	refresh_timer+=dt;save_timer+=dt;toast_time-=dt;toast.visible=toast_time>0;toast_back.visible=toast.visible
@@ -1174,7 +1316,11 @@ func fit_content_modal() -> void:
 	content_scroll.custom_minimum_size.y=body_height
 	content_layout.size.y=height-30.0
 	active_box.size.y=height
-	active_box.position=((modal.size-active_box.size)*.5).round()
+	var center := modal.size * .5
+	if center_modal_on_board and is_instance_valid(main_view.board):
+		var board_center: Vector2 = main_view.board.get_global_rect().get_center()
+		center = modal.get_global_transform().affine_inverse() * board_center
+	active_box.position=(center-active_box.size*.5).round()
 	if toast.visible and active_box.get_rect()!=previous_bounds:
 		layout_notice()
 
@@ -1324,6 +1470,7 @@ func clear_modal_contents() -> void:
 		modal.remove_child(child)
 		child.queue_free()
 	active_box=null
+	center_modal_on_board = false
 	content_layout=null;content_scroll=null;content_body=null;modal_actions=null
 	companion_menu_layout=null;companion_menu_body=null;companion_menu_scroll=null
 
@@ -1345,6 +1492,7 @@ func open_card_cabinet() -> void:
 	show_card_pack_shop()
 
 func show_card_pack_shop() -> void:
+	var opening_position: Vector2i = current_window().position
 	var script: Script = await request_interface(CARD_OPENING)
 	if script == null or not await wait_for_feature_art(script.opening_texture_paths()):
 		return
@@ -1362,7 +1510,7 @@ func show_card_pack_shop() -> void:
 	opening.buy_hook=func(style):return purchase_card_pack(style)
 	opening.settle_hook=settle_card_pack
 	opening.set_coin_balance(model.state.profile.coins)
-	opening.set_dex_context(func(): return model.state.profile, art.portrait, model.state.settings.large_text)
+	opening.set_dex_context(func(): return model.state.profile, art.card_portrait, model.state.settings.large_text)
 	opening.guardian_order = model.guardian_ids_by_food()
 	opening.dex_pages_viewed.connect(mark_card_dex_pages_viewed)
 	modal.add_child(opening)
@@ -1378,7 +1526,7 @@ func show_card_pack_shop() -> void:
 	card_opening=opening
 	if not card_stage:
 		card_stage=true
-		apply_mode()
+		apply_mode(opening_position)
 		get_window().grab_focus()
 	active_box=null
 	content_layout=null
@@ -1432,6 +1580,8 @@ func mark_card_dex_pages_viewed(indices: Array[int]) -> void:
 		model.state.save_sequence = maxi(model.state.save_sequence, snapshot.save_sequence)
 	main_view.refresh()
 	show_resource_changes()
+	if is_instance_valid(card_opening):
+		card_opening.show_coin_reward(int(profile.coins) - previous_coins)
 
 ## 开包台唯一的购买入口：扣费 → 抽卡 → 先存档 → 失败回滚。
 ## 返回 {"payload": Resource} 或 {"error": String}，演出层只认这两个字段。
@@ -1585,6 +1735,8 @@ func result_coins(battle: Dictionary) -> int:
 
 func show_result() -> void:
 	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("守护胜利" if won else "守护失败 · "+defeat_reason(b),false,false,650)
+	center_modal_on_board = true
+	modal_actions.alignment = BoxContainer.ALIGNMENT_END
 	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
 	if model.is_s5():s4_menu.text(summary,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
 	var feedback: String=b.get("feedback","")
@@ -1594,10 +1746,10 @@ func show_result() -> void:
 	if not feedback.is_empty():s4_menu.text(summary,feedback)
 	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""
+	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
 	if not next.is_empty():
 		s4_menu.menu_button(modal_actions,"下一关",mission_prompt.bind(next))
-	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
-	if next.is_empty():
+	else:
 		s4_menu.menu_button(modal_actions,"返回战场",close_modal)
 func retry_current_mission() -> void:
 	var battle: Dictionary = model.state.battle

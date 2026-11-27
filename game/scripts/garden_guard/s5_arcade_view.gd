@@ -1,9 +1,16 @@
 extends Control
 ## The activity owns all gameplay. This view plays back its numbered effects.
 const Arcade = preload("res://scripts/garden_guard/s5_arcade.gd")
+const GardenBubbleView = preload("res://scripts/garden_guard/s5_bubble_view.gd")
+const GardenBubbleAudio = preload("res://scripts/garden_guard/s5_bubble_audio.gd")
+const GardenBubble = Arcade.Deluxe.Bubble
 const NoticeStyle = preload("res://scripts/garden_guard/s5_notice_style.gd")
 const BubbleFeedback = preload("res://scripts/garden_guard/s5_bubble_feedback.gd")
 const Rules = Arcade.Deluxe
+const PinballView = preload("res://scripts/garden_guard/s5_pinball_view.gd")
+const PinballAudio = preload("res://scripts/garden_guard/s5_pinball_audio.gd")
+const BreakoutView = preload("res://scripts/garden_guard/breakout_view.gd")
+const BreakoutAudio = preload("res://scripts/garden_guard/breakout_audio.gd")
 const INK = Color("563a2c")
 const SEED_COLORS = [Color("db594e"), Color("438747")]
 const COLORS = [Color("ed9384"), Color("9ac47d"), Color("92bcd5"), Color("caa1d5")]
@@ -13,20 +20,22 @@ const FIELDS = {
 	"play_pinball": Color("dcebe2")
 }
 const TIPS = {
-	"play_marble": "同色三连，珠链收拢后可继续连锁",
-	"play_pea": "鼠标移动 · 左键切换红绿 · 连对 5 颗触发狂暴",
-	"play_ball": "用挡板边缘改变反弹角度，接住道具",
-	"play_pinball": "Enter 发球 · A / D 翻板 · 点亮四盏花灯提升倍率"
+	"play_marble": "同色三连可消除\n珠链收拢可再连锁",
+	"play_pea": "鼠标移动 · 左键换色\n连对 5 颗，狂暴 ×2",
+	"play_ball": "鼠标 / A D 移动 · 左键 / Enter 发球",
+	"play_pinball": "长按蓄力\n松手发球\n点击台面\n也可击球"
 }
 const ORIGIN = Vector2(240, 330)
 const CONTROL_ROW := Vector2(342, 29)
 const BUBBLE_CONTROL_ROW := Vector2(352, 34)
 var app: Node
 var owner_view: Control
+var bound_activity: Dictionary
 var status: Label
 var score_label: Label
 var detail: Label
-var footer: Label
+var streak_label: Label
+var guide: Label
 var bubble_feedback: BubbleFeedback
 var action: Button
 var seen_event := 0
@@ -39,13 +48,52 @@ var clock := 0.0
 var left_held := false
 var right_held := false
 var sound_after: Dictionary = {}
+var pinball_view: PinballView
+var pinball_audio: PinballAudio
+var garden_bubble_view: GardenBubbleView
+var garden_bubble_audio: GardenBubbleAudio
+var bubble_swap: Button
+var breakout_view: BreakoutView
+var breakout_audio: BreakoutAudio
+var breakout_keys := {}
+var shown_score := 0.0
+var charge_input := ""
 
 func setup(controller: Node, parent_view: Control) -> void:
 	app = controller
 	owner_view = parent_view
 	size = Vector2(480, 400)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var a: Dictionary = activity()
+	bound_activity = app.model.state.camp.activity
+	var a := bound_activity
+	if a.has("bubble"):
+		setup_garden_bubble(a)
+		return
+	if a.kind == "play_ball" and a.has("breakout"):
+		breakout_view = BreakoutView.new()
+		breakout_view.configure(a, app.ui_theme.default_font, breakout_quote(a))
+		add_child(breakout_view)
+		breakout_audio = BreakoutAudio.new()
+		breakout_audio.audio = app.audio
+		add_child(breakout_audio)
+		action = button("发球 Enter", 15, 94, activate, Vector2(349, 24))
+		owner_view.add_arcade_toolbar(self, 461, 348, 24)
+		setup_guide(Rect2(88, 47, 304, 19))
+		get_window().focus_exited.connect(clear_breakout_keys)
+		refresh_hud(a)
+		return
+	if a.kind == "play_pinball":
+		Rules.Pinball.prepare(a)
+		a.pinball.charging = false
+		a.pinball.charge = 0.0
+		shown_score = a.score
+		pinball_view = PinballView.new()
+		pinball_view.font = app.ui_theme.default_font
+		add_child(pinball_view)
+		pinball_view.refresh(a, 0.0, app.model.state.settings.reduced_motion)
+		pinball_audio = PinballAudio.new()
+		pinball_audio.audio = app.audio
+		add_child(pinball_audio)
 	seen_event = a.event_seq
 	for key in ["outer", "field", "banner", "brick", "paddle"]:
 		var style := StyleBoxFlat.new()
@@ -61,38 +109,117 @@ func setup(controller: Node, parent_view: Control) -> void:
 	detail = app.label(self, "", Vector2(251, 34), 12)
 	detail.size.x = 211
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if a.kind == "play_pea":
+		streak_label = app.label(self, "", Vector2(332, 13), 11)
 	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
-		var left := button("左挡 A", 12, 84, func(): pass)
-		var right := button("右挡 D", 101, 84, func(): pass)
+		row = Vector2(348, 26)
+		var left := button("左挡 A", 12, 84, func(): pass, row)
+		var right := button("右挡 D", 101, 84, func(): pass, row)
+		left.name = "LeftFlipper"
+		right.name = "RightFlipper"
 		left.button_down.connect(func(): left_held = true; tap_flipper(true))
-		left.button_up.connect(func(): left_held = false)
+		left.button_up.connect(func(): left_held = false; release_flipper(true))
 		right.button_down.connect(func(): right_held = true; tap_flipper(false))
-		right.button_up.connect(func(): right_held = false)
-		action = button("发球 ⏎", 190, 83, activate)
+		right.button_up.connect(func(): right_held = false; release_flipper(false))
+		action = button("按住蓄力", 190, 98, func(): pass, row)
+		action.name = "Plunger"
+		action.tooltip_text = "按住按钮或 Enter，松手发球"
+		action.button_down.connect(charge_start.bind("button"))
+		action.button_up.connect(charge_release.bind("button"))
 	elif a.kind == "play_ball":
 		action = button("发球 Enter", 12, 113, activate)
 	elif a.kind in ["play_bubble", "play_marble"]:
 		button("换色 X", 12, 92, swap_color, row)
 		button("发射 Enter", 111, 113, activate, row)
-	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
+	owner_view.add_arcade_toolbar(self, 440 if a.kind == "play_bubble" else 468, row.x, row.y)
 	get_window().focus_exited.connect(func():
 		left_held = false
-		right_held = false)
+		right_held = false
+		release_flipper(true)
+		release_flipper(false)
+		cancel_charge())
 	if a.kind == "play_bubble":
-		var guide: Label = app.label(self, "同色三连可消除\n掉落泡泡得双倍分", Vector2(148, 6), 12)
+		guide = app.label(self, "同色三连可消除\n掉落泡泡得双倍分", Vector2(148, 6), 12)
 		guide.name = "BubbleGuide"
 		guide.size.x = 150
 		guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		guide.add_theme_color_override("font_color", Color("6d5647"))
 		bubble_feedback = BubbleFeedback.new()
-		bubble_feedback.add_theme_font_size_override("font_size", 17 if app.model.state.settings.large_text else 15)
+		bubble_feedback.add_theme_font_size_override("font_size", 14 if app.model.state.settings.large_text else 12)
 		add_child(bubble_feedback)
+	elif a.kind == "play_pinball":
+		setup_guide(Rect2(389, 192, 77, 96))
 	else:
-		footer = app.label(self, "", Vector2(12, 375), 12)
-		footer.name = "ArcadeFooter"
-		footer.size = Vector2(456, 21)
+		setup_guide(Rect2(148, 5, 173, 47))
 	refresh_hud(a)
+
+func setup_garden_bubble(a: Dictionary) -> void:
+	garden_bubble_view = GardenBubbleView.new()
+	garden_bubble_view.configure(a, app.ui_theme.default_font, bubble_quote(a))
+	garden_bubble_view.symbols = owner_view.get("bubble_symbols") == true
+	garden_bubble_view.light_fx = owner_view.get("bubble_light_fx") == true
+	add_child(garden_bubble_view)
+	garden_bubble_audio = GardenBubbleAudio.new()
+	garden_bubble_audio.service = app.audio
+	add_child(garden_bubble_audio)
+	var row := Vector2(356, 31)
+	action = button("发射 · 空格", 27, 116, activate, row)
+	dress_button(action, true, 14)
+	var symbol_button := button("色弱符号", 152, 97, func(): pass, row)
+	dress_button(symbol_button, false, 12)
+	symbol_button.toggle_mode = true
+	symbol_button.set_pressed_no_signal(garden_bubble_view.symbols)
+	symbol_button.toggled.connect(func(enabled: bool):
+		garden_bubble_view.symbols = enabled
+		owner_view.bubble_symbols = enabled)
+	var light_button := button("轻量特效", 257, 97, func(): pass, row)
+	dress_button(light_button, false, 12)
+	light_button.toggle_mode = true
+	light_button.set_pressed_no_signal(garden_bubble_view.light_fx)
+	light_button.toggled.connect(func(enabled: bool):
+		garden_bubble_view.light_fx = enabled
+		owner_view.bubble_light_fx = enabled)
+	var hit: Rect2 = GardenBubbleView.NEXT_HIT
+	bubble_swap = button("", hit.position.x, hit.size.x, swap_color, Vector2(hit.position.y, hit.size.y))
+	bubble_swap.flat = true
+	bubble_swap.tooltip_text = "交换当前和下一颗泡泡（X）"
+	bubble_swap.accessibility_name = "交换泡泡"
+	action.tooltip_text = "空格 / Enter / Z 发射，方向键移动瞄准"
+	owner_view.add_arcade_toolbar(self, 452, row.x, row.y)
+
+func dress_button(control: Button, primary: bool, font_size: int) -> void:
+	# Primary action gets the warm accent; the optional toggles stay quiet.
+	control.add_theme_font_size_override("font_size", font_size)
+	var fill := Color("f6cb72") if primary else Color("f5e8cf")
+	var edge := Color("9d7128") if primary else Color("d3bd97")
+	var ink := Color("4e3310") if primary else Color("7d6a56")
+	for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var style := StyleBoxFlat.new()
+		var shade := fill.lightened(.35)
+		if kind == "normal":
+			shade = fill
+		elif kind == "pressed":
+			shade = fill.darkened(.14)
+		elif kind == "hover":
+			shade = fill.darkened(.05)
+		style.bg_color = shade
+		style.border_color = edge
+		style.set_border_width_all(2 if primary else 1)
+		style.set_corner_radius_all(9)
+		style.content_margin_left = 6
+		style.content_margin_right = 6
+		control.add_theme_stylebox_override(kind, style)
+	for kind in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
+			"font_hover_pressed_color"]:
+		control.add_theme_color_override(kind, ink)
+
+func setup_guide(bounds: Rect2) -> void:
+	guide = app.label(self, "", bounds.position, 11)
+	guide.name = "ArcadeGuide"
+	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	guide.size = bounds.size
 
 func button(title: String, x: float, width: float, handler: Callable, row: Vector2 = CONTROL_ROW) -> Button:
 	var control: Button = app.button(self, title, Rect2(x, row.x, width, row.y), handler)
@@ -101,7 +228,8 @@ func button(title: String, x: float, width: float, handler: Callable, row: Vecto
 	return control
 
 func activity() -> Dictionary:
-	return app.model.state.camp.activity
+	var current: Dictionary = app.model.state.camp.activity
+	return bound_activity if is_same(current, bound_activity) else {}
 
 func activate() -> void:
 	var a := activity()
@@ -126,14 +254,75 @@ func tap_flipper(left: bool) -> void:
 	else:
 		a.right_for = .12
 
+func release_flipper(left: bool) -> void:
+	var a := activity()
+	if not a.has("pinball"):
+		return
+	a["left_for" if left else "right_for"] = 0.0
+
 func swap_color() -> void:
 	var a := activity()
 	if not a.is_empty():
 		Rules.input(a, Vector2(a.aim[0], a.aim[1]), false, true)
 
+func charge_start(source: String) -> void:
+	var a := activity()
+	if a.is_empty() or not a.await_launch or a.ready_for > 0 or a.paused or a.ended or not charge_input.is_empty():
+		return
+	charge_input = source
+	a.pinball.charging = true
+	a.pinball.charge = 0.0
+
+func charge_release(source: String) -> void:
+	if source != charge_input:
+		return
+	charge_input = ""
+	var a := activity()
+	if not a.is_empty() and a.has("pinball"):
+		a.pinball.charging = false
+		if not Rules.launch(a):
+			a.pinball.charge = 0.0
+
+func cancel_charge() -> void:
+	if charge_input.is_empty():
+		return
+	charge_input = ""
+	var a := activity()
+	if not a.is_empty() and a.has("pinball"):
+		a.pinball.charging = false
+		a.pinball.charge = 0.0
+
 func _gui_input(event: InputEvent) -> void:
 	var a := activity()
 	if a.is_empty() or app.modal_open:
+		return
+	if garden_bubble_view != null:
+		if not app.small_mode() or not is_visible_in_tree():
+			return
+		if event is InputEventMouseMotion and GardenBubbleView.FIELD.has_point(event.position):
+			GardenBubble.input(a, event.position, false, false)
+		elif event is InputEventMouseButton and event.pressed and GardenBubbleView.FIELD.has_point(event.position):
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				fire(event.position)
+			elif event.button_index == MOUSE_BUTTON_RIGHT:
+				swap_color()
+		return
+	if breakout_view != null:
+		if event is InputEventMouseMotion:
+			Rules.input(a, event.position)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+				and Rules.Breakout.FIELD.has_point(event.position):
+			fire(event.position)
+		return
+	if pinball_view != null:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed and Rect2(90, 54, 300, 294).has_point(event.position):
+				if a.await_launch:
+					charge_start("field")
+				else:
+					fire(event.position)
+			elif not event.pressed:
+				charge_release("field")
 		return
 	if event is InputEventMouseMotion:
 		Rules.input(a, event.position)
@@ -144,29 +333,123 @@ func _gui_input(event: InputEvent) -> void:
 			fire(event.position)
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or app.modal_open:
+	if not event is InputEventKey:
+		return
+	if breakout_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
+		if event.pressed and not app.modal_open:
+			breakout_keys[event.keycode] = true
+		else:
+			breakout_keys.erase(event.keycode)
+		if not app.modal_open:
+			get_viewport().set_input_as_handled()
+		return
+	if app.modal_open:
 		return
 	var a := activity()
 	if a.is_empty():
 		return
-	if a.kind != "play_pea" and event.keycode in [KEY_ENTER, KEY_Z] and not event.echo:
-		activate()
-	elif a.kind == "play_pinball" and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
+	if garden_bubble_view != null and (not app.small_mode() or not is_visible_in_tree()):
+		return
+	if garden_bubble_view != null and event.keycode == KEY_SPACE and event.pressed:
 		if not event.echo:
-			tap_flipper(event.keycode in [KEY_A, KEY_LEFT])
+			activate()
+		get_viewport().set_input_as_handled()
+		return
+	if pinball_view != null and event.keycode in [KEY_ENTER, KEY_Z, KEY_SPACE]:
+		if not event.echo:
+			var key := str(event.keycode)
+			if event.pressed:
+				charge_start(key)
+			else:
+				charge_release(key)
+		get_viewport().set_input_as_handled()
+		return
+	if pinball_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
+		if not event.echo:
+			var left: bool = event.keycode in [KEY_A, KEY_LEFT]
+			if event.pressed:
+				tap_flipper(left)
+			elif not (left_held if left else right_held):
+				release_flipper(left)
+		get_viewport().set_input_as_handled()
+		return
+	if not event.pressed:
+		return
+	if breakout_view != null and event.keycode == KEY_SPACE and not event.echo:
+		activate()
+	elif a.kind != "play_pea" and event.keycode in [KEY_ENTER, KEY_Z] and not event.echo:
+		activate()
 	elif event.keycode == KEY_X and a.kind in ["play_bubble", "play_marble"] and not event.echo:
 		swap_color()
+	elif event.keycode in [KEY_LEFT, KEY_RIGHT] and garden_bubble_view != null:
+		var grid = GardenBubble.Grid
+		var from := Vector2(a.aim[0], a.aim[1])
+		var angle: float = Vector2.UP.angle_to(grid.direction(from))
+		angle = clampf(angle + deg_to_rad(-3.0 if event.keycode == KEY_LEFT else 3.0), -grid.MAX_AIM, grid.MAX_AIM)
+		Rules.input(a, grid.ORIGIN + Vector2.UP.rotated(angle) * 205)
 	elif event.keycode in [KEY_LEFT, KEY_RIGHT] and a.kind in ["play_bubble", "play_marble"]:
 		Rules.input(a, Vector2(a.aim[0] + (-17 if event.keycode == KEY_LEFT else 17), a.aim[1]))
 	else:
 		return
 	get_viewport().set_input_as_handled()
 
+func clear_breakout_keys() -> void:
+	breakout_keys.clear()
+
+func _physics_process(dt: float) -> void:
+	if breakout_keys.is_empty() or app.modal_open or not app.small_mode():
+		return
+	var a := activity()
+	if a.is_empty():
+		return
+	var axis := int(breakout_keys.has(KEY_RIGHT) or breakout_keys.has(KEY_D)) \
+		- int(breakout_keys.has(KEY_LEFT) or breakout_keys.has(KEY_A))
+	if axis != 0:
+		Rules.input(a, Vector2(a.pet_x + axis * dt * 380.0, Rules.Breakout.PADDLE_Y))
+
+func _get_tooltip(at_position: Vector2) -> String:
+	return breakout_view.describe_tooltip(at_position) if breakout_view != null else ""
+
+func bubble_quote(a: Dictionary) -> int:
+	return app.model.Progress.ARCADE_COINS[GardenBubble.rank(a.bubble.credit)]
+
+func breakout_quote(a: Dictionary) -> int:
+	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+
 func _process(dt: float) -> void:
 	var a := activity()
 	if a.is_empty() or a.get("version") != 4:
 		return
 	var reduced: bool = app.model.state.settings.reduced_motion
+	if garden_bubble_view != null:
+		garden_bubble_audio.set_muted(a.paused or app.modal_open or not app.small_mode() or app.minimized_to_tray or not is_visible_in_tree())
+		garden_bubble_view.frame(a, dt, reduced, bubble_quote(a), garden_bubble_audio)
+		action.disabled = not GardenBubble.can_play(a)
+		bubble_swap.disabled = action.disabled
+		return
+	if breakout_view != null:
+		breakout_view.refresh(dt, a, reduced, breakout_quote(a), breakout_audio)
+		refresh_hud(a)
+		return
+	if pinball_view != null:
+		if a.paused or app.modal_open:
+			cancel_charge()
+		elif app.small_mode() and not a.ended:
+			if left_held or Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
+				tap_flipper(true)
+			if right_held or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
+				tap_flipper(false)
+		pinball_audio.update(dt, a.pinball.multiball and not a.ended, a.paused or app.modal_open)
+		if not a.paused:
+			for event in a.events:
+				if event.seq > seen_event:
+					seen_event = event.seq
+					pinball_view.event(event)
+					pinball_audio.event(event)
+		shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(45.0, (a.score - shown_score) * 9))
+		pinball_view.refresh(a, dt, reduced)
+		refresh_hud(a)
+		return
 	if not a.paused:
 		clock += dt
 		for effect in effects:
@@ -191,11 +474,6 @@ func _process(dt: float) -> void:
 			moving = 1
 		if app.small_mode() and a.kind in ["play_pea", "play_ball"] and moving != 0:
 			Rules.input(a, Vector2(a.pet_x + moving * dt * 370, 300))
-		if app.small_mode() and a.kind == "play_pinball":
-			if left_held or Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_A):
-				tap_flipper(true)
-			if right_held or Input.is_physical_key_pressed(KEY_RIGHT) or Input.is_physical_key_pressed(KEY_D):
-				tap_flipper(false)
 		var point := Vector2.INF
 		if a.has("ball") and not a.await_launch:
 			point = Vector2(a.ball[0], a.ball[1])
@@ -213,21 +491,48 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 func refresh_hud(a: Dictionary) -> void:
+	if breakout_view != null:
+		var magnetic_hold: bool = a.breakout.balls.any(func(ball): return ball.hold > 0.0)
+		var has_feedback: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
+		var pickup: bool = breakout_view.pickup_until > breakout_view.clock and a.stage_wait <= 0.0
+		var message: String = a.feedback if has_feedback else breakout_view.pickup_notice if pickup else TIPS["play_ball"]
+		NoticeStyle.arcade_guide(guide, a.kind, message, has_feedback or pickup)
+		action.disabled = (not a.await_launch and not magnetic_hold) or a.ready_for > 0 or a.stage_wait > 0 \
+			or a.breakout.serve_in > 0 or a.ended or a.paused
+		return
 	var tier: Array = Arcade.GOALS[a.kind]
 	var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
+	if pinball_view != null:
+		status.text = "余 %d 球     ×%d" % [a.lives, a.multiplier]
+		score_label.text = "%d 分" % roundi(shown_score)
+		detail.text = "最高 %d" % best
+		var message: String = TIPS[a.kind]
+		if a.ended:
+			message = "本局结束"
+		elif a.pinball.charging:
+			message = "对准绿刻度\n松手可获\n精准奖励"
+		elif a.feedback_for > 0:
+			message = a.feedback
+		elif a.ready_for > 0:
+			message = "准备发球"
+		NoticeStyle.arcade_guide(guide, a.kind, message, a.feedback_for > 0 and not a.ended)
+		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
+		return
 	status.text = "第%d关   %d秒" % [a.stage, maxi(0, ceili(a.duration - a.elapsed))]
 	if a.kind == "play_pea":
 		var frenzy: float = a.get("frenzy_for", 0.0)
-		status.text += ("   狂暴 %.1f秒 ×2" % frenzy) if frenzy > 0 else ("   连击 %d/%d" % [a.streak, Rules.SEED_STREAK_TARGET])
+		streak_label.text = ("狂暴 %.1f秒" % frenzy) if frenzy > 0 else ("连击 %d/%d" % [a.streak, Rules.SEED_STREAK_TARGET])
 	elif a.kind in ["play_ball", "play_pinball"]:
 		status.text += "   ♥ %d" % a.lives
 	score_label.text = "%d 分" % a.score
 	detail.text = "最高 %d   目标 %d / %d" % [best, tier[0], tier[1]]
 	if bubble_feedback != null:
 		bubble_feedback.show_feedback(a.feedback, a.feedback_for, app.model.state.settings.reduced_motion)
+		guide.visible = not bubble_feedback.visible
 	else:
 		var has_feedback: bool = a.feedback_for > 0 and not a.feedback.is_empty()
-		NoticeStyle.arcade_footer(footer, a.kind, a.feedback if has_feedback else TIPS[a.kind], has_feedback)
+		var tip: String = "鼠标 / A D 移动\n左键 / Enter 发球" if a.kind == "play_ball" else TIPS[a.kind]
+		NoticeStyle.arcade_guide(guide, a.kind, a.feedback if has_feedback else tip, has_feedback)
 	if action != null:
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 
@@ -283,12 +588,14 @@ func orb(p: Vector2, color: int, radius: float = 15, alpha: float = 1.0, stretch
 	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
-	if app == null:
+	if app == null or breakout_view != null or garden_bubble_view != null:
 		return
 	var a := activity()
 	if a.is_empty() or a.get("version") != 4:
 		return
 	box("outer", Rect2(2, 2, 476, 396), Color("fff3db"))
+	if pinball_view != null:
+		return
 	box("field", Rect2(12, 55, 456, 284), FIELDS[a.kind])
 	draw_field_trim(a.kind)
 	draw_foliage()
@@ -300,7 +607,6 @@ func _draw() -> void:
 		"play_marble": draw_marble_board(a)
 		"play_pea": draw_seed_board(a)
 		"play_ball": draw_brick_board(a)
-		"play_pinball": draw_pinball(a)
 	if a.kind in ["play_bubble", "play_marble"]:
 		draw_shooter(a)
 	for effect in effects:
@@ -453,52 +759,6 @@ func steel(p: Vector2) -> void:
 	draw_circle(p, 8, Color("ddebe6"), true, -1, true)
 	draw_arc(p, 8, 0, TAU, 24, Color("66544b"), 1.5, true)
 	draw_circle(p - Vector2(2, 2), 2.4, Color("fff8e1"), true, -1, true)
-
-func draw_pinball(a: Dictionary) -> void:
-	var center := Vector2(240, 208)
-	draw_circle(center, 91, Color("d0e1c5"), true, -1, true)
-	for radius in [74.0, 91.0]:
-		draw_arc(center, radius, 0, TAU, 72, Color("edecd4"), 2.5, true)
-	for i in range(8):
-		var leaf := Vector2.from_angle(TAU * i / 8.0) * 85
-		draw_circle(center + leaf, 3.5, Color("9cb18c"), true, -1, true)
-
-	draw_line(Vector2(423, 314), Vector2(423, 127), Color("b4c9a7"), 42, true)
-	draw_line(Vector2(423, 314), Vector2(423, 127), Color("dbe5c8"), 32, true)
-	for rail in Rules.PINBALL_RAILS:
-		var path := PackedVector2Array(rail)
-		draw_polyline(path, Color("84634e"), 7, true)
-		draw_polyline(path, Color("d3ab7a"), 3, true)
-	draw_line(Rules.SHOOTER_GATE[0], Rules.SHOOTER_GATE[1], Color("b49b78"), 2, true)
-	for y in range(314, 330, 4):
-		draw_line(Vector2(414, y), Vector2(432, y + 2), Color("8aa279"), 2, true)
-	for i in range(Rules.LANTERNS.size()):
-		var p: Vector2 = Rules.LANTERNS[i]
-		if a.targets[i]:
-			draw_circle(p, 16, Color("f5d789"), true, -1, true)
-		draw_circle(p, 10, Color("e9a85c") if a.targets[i] else Color("b9c1a0"), true, -1, true)
-		draw_arc(p, 10, 0, TAU, 24, Color("92725d"), 2, true)
-		draw_circle(p - Vector2(2,2), 3, Color("fff5d6"), true, -1, true)
-	for i in range(Rules.BUMPERS.size()):
-		var p: Vector2 = Rules.BUMPERS[i]
-		var tint: Color = COLORS[i]
-		for petal in range(8):
-			var delta := Vector2.from_angle(TAU * petal / 8.0) * 15
-			draw_circle(p + delta, 9 + a.bumper_cd[i] * 15, tint, true, -1, true)
-		draw_circle(p, 17, Color("fff0be"), true, -1, true)
-		draw_arc(p, 17, 0, TAU, 32, Color("a38258"), 1.4, true)
-		centered("+%d" % (10 * a.multiplier), p + Vector2(0, 4), 12)
-	var angles: Array = a.get("flipper_angles", [.32,.32])
-	for side in range(2):
-		var pivot: Vector2 = Rules.PIVOTS[side]
-		var tip := Rules.pinball_flipper_tip(side, angles[side])
-		draw_line(pivot, tip, Color("547853"), 12, true)
-		draw_line(pivot, tip, Color("98bb7c"), 6, true)
-		draw_circle(pivot, 9, Color("547853"), true, -1, true)
-		draw_circle(pivot, 4, Color("ead9a8"), true, -1, true)
-	draw_arc(Vector2(240, 330), 17, PI, TAU, 24, Color("82bcab") if a.save_for > 0 else Color("a47963"), 3, true)
-	steel(Vector2(a.ball[0], a.ball[1]))
-	centered("×%d" % a.multiplier, Vector2(240, 260), 16)
 
 func banner(title: String, sub: String) -> void:
 	box("banner", Rect2(118, 154, 244, 70), Color("fff7df"))

@@ -119,7 +119,7 @@ func run() -> void:
 	app.switch_mode("main");elapsed=a.elapsed;app._process(.25)
 	check(a.elapsed>elapsed and not a.paused,"activity advances after switching to main")
 	app.switch_mode("pet");await frames()
-	await click_exit();check(app.model.state.camp.activity.is_empty() and app.companion_window.content_scale_size==Vector2i(160,192),"actual GUI exit restores pet size")
+	await click_exit();check(app.model.state.camp.activity.is_empty() and app.companion_window.content_scale_size==app.desktop_view.PetLife.CANVAS,"actual GUI exit restores pet size")
 	await fresh_game("play_ball");await shot("ball_game")
 	await click_exit();check(app.model.state.camp.activity.is_empty(),"ball exit button works")
 	await fresh_game("play_pea");a=app.model.state.camp.activity;a.score=12;a.elapsed=29.99;app.model.camp_goals.activity_tick(.05);await frames();app.desktop_view.refresh();await shot("result")

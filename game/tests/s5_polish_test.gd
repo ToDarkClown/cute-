@@ -165,25 +165,28 @@ func companion_pilot() -> void:
 				app.close_modal()
 				continue
 			await click(app.companion_menu, leaf_button.get_global_rect().get_center())
-			check(is_instance_valid(view.play_leaf), "toy appears inside the companion window in " + mode)
-			if not is_instance_valid(view.play_leaf):
+			var toy: Control = view.pet_life.item if mode == "pet" else view.play_leaf
+			check(is_instance_valid(toy), "toy appears inside the companion window in " + mode)
+			if not is_instance_valid(toy):
 				continue
-			var start: Vector2 = view.play_leaf.get_global_rect().get_center()
+			var start: Vector2 = toy.get_global_rect().get_center()
 			var target: Vector2 = view.foot_position() + Vector2(40, -70)
 			var purse: int = m.state.profile.coins
 			var window_position: Vector2i = app.companion_window.position
 			await leaf_drag(app.companion_window, start, target)
-			check(c.life_clip == "play" and view.leaf_side > 0, "drag triggers the actor's play response in " + mode)
+			var responding: bool = view.pet_life.state in ["approach_toy", "play"] if mode == "pet" else c.life_clip == "play" and view.leaf_side > 0
+			check(responding, "drag triggers %s's play response in %s (%s)" % [actor, mode, view.pet_life.state + "/" + c.life_clip if mode == "pet" else c.life_clip])
 			check(c.activity.is_empty() and m.state.profile.coins == purse and app.companion_window.position == window_position, "playing with the leaf leaves the window and wallet alone")
 			if actor == "bell":
 				await shot("pilot_leaf_" + mode)
 			var put_away := InputEventMouseButton.new()
 			put_away.button_index = MOUSE_BUTTON_RIGHT
-			put_away.position = view.play_leaf.get_global_rect().get_center()
+			put_away.position = toy.get_global_rect().get_center()
 			put_away.pressed = true
 			app.companion_window.push_input(put_away, true)
 			await frames()
-			check(view.play_leaf == null and not app.modal_open, "right-click puts the leaf away without opening the menu in " + mode)
+			var recovered: bool = view.pet_life.item == null if mode == "pet" else view.play_leaf == null
+			check(recovered and not app.modal_open, "right-click puts the leaf away without opening the menu in " + mode)
 
 	app.switch_mode("pet")
 	goals.select_actor("bell")
@@ -283,7 +286,7 @@ func companion_affection() -> void:
 	await click(app.companion_menu, ball.get_global_rect().get_center())
 	check(shop.selected.get("id") == "bell_ball" and shop.buy_button.disabled and m.state.profile.coins == 1,
 		"insufficient coins leave the selected toy and wallet unchanged (%s)" % str(shop.selected))
-	m.state.profile.coins = 100
+	m.state.profile.coins = 500
 	shop.refresh()
 	await frames()
 	for id in goals.TOYS:
@@ -309,7 +312,7 @@ func companion_affection() -> void:
 	for mode in ["pet", "garden"]:
 		app.switch_mode(mode)
 		await frames()
-		for id in goals.TOYS:
+		for id in goals.TOYS if mode == "pet" else ["bell_ball", "pinwheel"]:
 			app.s4_menu.play_menu()
 			await frames()
 			await select_arcade_tab(app.companion_menu, "陪伴互动")
@@ -321,20 +324,28 @@ func companion_affection() -> void:
 			app.companion_menu_scroll.ensure_control_visible(get_toy)
 			await frames()
 			await click(app.companion_menu, get_toy.get_global_rect().get_center())
-			check(view.toy_kind == id and is_instance_valid(view.toy_art), "the purchased toy can be taken out in " + mode)
-			var target: Vector2 = view.foot_position() + Vector2(40, -70)
 			var balance: int = m.state.profile.coins
-			await leaf_drag(app.companion_window, view.play_leaf.get_global_rect().get_center(), target)
-			view._process(.18)
-			check(absf(view.toy_art.angle) > .01 and camp.life_clip == "play", id + " has its own motion and a companion response in " + mode)
-			check(m.state.profile.coins == balance and camp.companion_affection.toys.size() == 2, "using a toy is free and does not consume it")
-			if mode == "garden":
-				await shot("affection_" + id)
-			view.stop_leaf_play()
+			if mode == "pet":
+				var pet: Node2D = view.pet_life
+				check(is_instance_valid(pet.item) and pet.item.id == id, "the purchased toy can be taken out in pet mode")
+				if is_instance_valid(pet.item):
+					pet.item.release()
+					check(pet.state == "approach_toy", id + " attracts the desktop pet")
+					pet.remove_prop(false)
+			else:
+				check(view.toy_kind == id and is_instance_valid(view.toy_art), "the existing toy can be taken out in the garden")
+				if is_instance_valid(view.play_leaf):
+					var target: Vector2 = view.foot_position() + Vector2(40, -70)
+					await leaf_drag(app.companion_window, view.play_leaf.get_global_rect().get_center(), target)
+					view._process(.18)
+					check(absf(view.toy_art.angle) > .01 and camp.life_clip == "play", id + " keeps its garden response")
+					await shot("affection_" + id)
+					view.stop_leaf_play()
+			check(m.state.profile.coins == balance and camp.companion_affection.toys.size() == goals.TOYS.size(), "using a toy is free and does not consume it")
 	for actor in m.s5.companions:
 		goals.select_actor(actor)
 		view.refresh()
-		for id in goals.TOYS:
+		for id in ["bell_ball", "pinwheel"]:
 			view.start_leaf_play(id)
 			var active_toy: TextureRect = view.play_leaf
 			check(is_instance_valid(active_toy) and view.toy_kind == id, "%s can use %s" % [actor, id])
@@ -371,6 +382,14 @@ func aiming_trajectory(kind: String) -> void:
 		a=best;shots+=1
 	check(a.score>=90,"real aiming trajectory reaches first reward "+kind+str([a.score,shots]))
 	gameplay.append({"kind":kind,"score":a.score,"shots":shots,"elapsed":a.elapsed})
+func near_legacy_end(activity: Dictionary) -> void:
+	if activity.kind == "play_pinball":
+		activity.lives = 1
+		activity.ball = [240.0, 354.0]
+		activity.velocity = [0.0, 250.0]
+	else:
+		activity.elapsed = 59.99
+
 func rules() -> void:
 	var b=Arcade.legacy_new_game("play_bubble",1,false)
 	b.grid=[{"row":0,"col":2,"color":0},{"row":1,"col":2,"color":1},{"row":1,"col":3,"color":1},{"row":2,"col":3,"color":2}]
@@ -396,10 +415,10 @@ func rules() -> void:
 		var m=Model.new();m.start_mission();m.state.mode="pet";var c=m.state.camp;m.camp_goals.start_activity_legacy(kind);var store=Store.new();store.folder="user://polish_"+kind
 		check(store.save(m.state),"active state persists "+kind+store.error)
 		var loaded=store.load_state();check(loaded!=null and loaded.camp.activity==Model.normalize(c.activity),"active state reload exact "+kind)
-		c.activity.score=Arcade.GOALS[kind][1];c.activity.elapsed=59.99;m.state.profile.supply=0;m.camp_goals.activity_tick(.05)
+		c.activity.score=Arcade.GOALS[kind][1];near_legacy_end(c.activity);m.state.profile.supply=0;m.camp_goals.activity_tick(.05)
 		check(c.activity.is_empty() and c.activity_result.reward==2 and m.state.profile.supply==2,"new game milestone rewards committed "+kind)
 		check(store.save(m.state),"result and reward persist "+kind+store.error)
-		m.camp_goals.animate("idle");m.camp_goals.start_activity_legacy(kind);c.activity.score=Arcade.GOALS[kind][1];c.activity.elapsed=59.99;m.camp_goals.activity_tick(.05)
+		m.camp_goals.animate("idle");m.camp_goals.start_activity_legacy(kind);c.activity.score=Arcade.GOALS[kind][1];near_legacy_end(c.activity);m.camp_goals.activity_tick(.05)
 		check(c.activity_result.reward==0 and m.state.profile.supply==2,"new game replay cannot duplicate rewards "+kind)
 		check(c.arcade_best[kind]==Arcade.GOALS[kind][1],"highest score persists separately "+kind)
 		var bad=m.state.duplicate(true);bad.camp.arcade_best[kind]=-1;check(not store.valid(bad),"invalid highest score rejected "+kind)
@@ -519,17 +538,23 @@ func run() -> void:
 	await click(app.companion_window, main.get_global_rect().get_center())
 	check(app.model.state.mode == "main" and app.model.state.battle == battle, "tower defense action restores the existing battle")
 	app.switch_mode("pet");await frames()
-	app.notify("伙伴已放下");await frames();check(app.toast_back.visible and app.toast.get_theme_color("font_color").r<.4 and app.toast_back.get_theme_stylebox("panel").bg_color.r>.9,"pet notification uses cream panel and dark brown text")
-	check(app.toast_back.position.x>=0 and app.toast_back.get_rect().end.x<=160 and app.toast_back.get_rect().end.y<=192,"notification stays inside pet window")
-	await shot("pet_readable_notice");app.toast_time=0;app.model.camp_goals.animate("idle");app.desktop_view.autonomous_time=0
-	var static_frames=0;var moving_frames=0
+	app.notify("伙伴已放下")
+	await frames()
+	var foreground: Color = app.toast.get_theme_color("font_color")
+	var background: Color = app.toast_back.get_theme_stylebox("panel").bg_color
+	check(app.toast_back.visible and absf(foreground.get_luminance() - background.get_luminance()) > .45, "pet notification is visible and readable")
+	var canvas := Vector2(app.desktop_view.PetLife.CANVAS)
+	check(Rect2(Vector2.ZERO, canvas).encloses(app.toast_back.get_rect()), "notification stays inside pet window")
+	await shot("pet_readable_notice")
+	app.toast_time = 0
+	app.model.camp_goals.animate("idle")
+	var pet: Node2D = app.desktop_view.pet_life
+	pet.set_mode("quiet")
+	var quiet_position: Vector2 = pet.foot()
 	for i in range(140):
-		app.model.camp_tick(.05);app.desktop_view.refresh()
-		if app.desktop_view.sprite.frame==0:static_frames+=1
-		else:moving_frames+=1
-	check(static_frames>130 and app.model.state.camp.life_clip=="idle","quiet pet remains still for more than 95 percent of idle time")
-	app.model.state.camp.life_elapsed=8.8;app.desktop_view.refresh();check(app.desktop_view.sprite.frame==2,"quiet idle briefly blinks")
-	app.model.state.camp.life_elapsed=9.1;app.desktop_view.refresh();check(app.desktop_view.sprite.frame==0,"blink returns to neutral pose")
+		app.model.camp_tick(.05)
+		app.desktop_view._process(.05)
+	check(pet.foot() == quiet_position and pet.state not in ["walk", "special", "approach_toy"], "quiet mode stays still while its poses animate")
 	app.model.camp_goals.animate("idle");app.model.state.camp.care_in=0;app.desktop_view.interact("pet");check(app.model.state.camp.life_clip=="pet_start","tap does not cut off pet-start animation")
 	for i in range(10):app.model.camp_tick(.05)
 	app.desktop_view.refresh();check(app.model.state.camp.life_clip=="pet_loop","tap reaches full pet reaction")

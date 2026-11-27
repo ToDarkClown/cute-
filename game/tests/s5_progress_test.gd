@@ -57,6 +57,8 @@ func model_checks() -> void:
 		m.camp_goals.stop_activity()
 		check(m.camp_goals.start_activity(kind),"start "+kind)
 		camp.activity.score=m.Companion.Arcade.GOALS[kind][1]
+		if kind == "play_bubble":
+			camp.activity.bubble.credit = m.Companion.Arcade.Deluxe.Bubble.COIN_GOALS[-1]
 		m.camp_goals.finish_activity()
 		m.camp_goals.finish_activity()
 		check(camp.activity_result.coins==7,"arcade high tier "+kind)

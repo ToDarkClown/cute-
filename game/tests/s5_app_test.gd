@@ -151,7 +151,7 @@ func run() -> void:
 		mouse_at(point,false)
 		check(app.window_drag_handle==null,"garden background drag releases")
 	await capture("garden",app.companion_window)
-	app.switch_mode("pet");await frames();check(app.companion_window.size==Vector2i(320,384),"native pet size")
+	app.switch_mode("pet");await frames();check(app.companion_window.size==app.desktop_view.PetLife.CANVAS * 2,"native pet size")
 	check(app.companion_window.unresizable and app.companion_window.borderless,"pet has no native resize border")
 	if OS.get_name()=="Windows":
 		var style:=native_style(app.companion_window)

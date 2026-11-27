@@ -24,7 +24,7 @@ func run() -> void:
 	app.store.folder="user://feedback_isolated";root.add_child(app);await frames()
 	if app.model.state.mode=="pet":
 		check(app.desktop_view.buttons.is_empty(),"saved pet mode starts without garden layout")
-		check(Rect2(Vector2.ZERO,Vector2(160,192)).has_point(app.desktop_view.sprite.position),"saved selected NPC remains inside pet viewport")
+		check(Rect2(Vector2.ZERO,Vector2(app.desktop_view.PetLife.CANVAS)).has_point(app.desktop_view.sprite.global_position),"saved selected NPC remains inside pet viewport")
 		await shot("startup")
 	app.switch_mode("garden");await frames()
 	for clip in ["pet_start","pet_end","eat","land","sleep_start","wake","celebrate"]:
@@ -48,8 +48,14 @@ func run() -> void:
 		app.model.camp_goals.animate("idle");app.model.camp_goals.select_actor(actor);app.desktop_view.layout_key="";app.desktop_view.refresh()
 		check(app.desktop_view.sprite.sprite_frames==app.art.life_frames(actor),"right actor resource "+actor)
 	app.close_modal()
-	for index in range(3):
-		app.model.camp_goals.animate("idle");app.desktop_view.autonomous_time=75;await frames();check(app.model.state.camp.life_clip in ["wake","drowsy"],"infrequent autonomous gesture")
+	var pet: Node2D = app.desktop_view.pet_life
+	var chosen := {}
+	for index in range(12):
+		pet.idle(0)
+		pet.cooldowns.clear()
+		pet.choose()
+		chosen[pet.state] = true
+	check(chosen.size() > 1, "weighted autonomy yields more than one activity")
 	for mode in ["garden","pet","main","garden","main"]:
 		app.switch_mode(mode);await frames();check(app.current_window().size.x>0,"mode remains responsive "+mode)
 	app.switch_mode("garden");app.s4_menu.camp_menu();await frames();check(app.modal_open,"management opens with actual saves")

@@ -56,6 +56,7 @@ var entry_cues: Node2D
 var stage: Control
 var hud: Label
 var hint: Label
+var recruit_form := ""
 var command_note: Control
 var start: Button
 var speed_button: Button
@@ -238,7 +239,7 @@ func update_recruit_preview() -> void:
 func paper_seal_description(shield: int, form_effect: String = "") -> String:
 	var effect := form_effect
 	if effect.is_empty():
-		effect="结界使落点周围64像素内最多3名敌人减速30%%，持续2秒。附近112像素内最近2名伙伴各得%d盾，护盾6秒到期、总上限10。" % shield
+		effect="结界使落点周围64内最多3名敌人减速30%%，持续2秒。附近112内最近2名伙伴各得%d盾，护盾6秒到期、总上限10。" % shield
 	return "范围内有地上敌人时自动施放结界，优先拦截预计最早抵达出口的敌人。施放后冷却6秒。"+effect
 
 func guard_combat_description(actor: String, stats: Dictionary) -> String:
@@ -250,9 +251,9 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于35%生命时额外回复3，急救冷却5秒。无伤员不耗冷却，不复活。"
 			"longneck":effect="优先点杀预计最早抵达出口的敌人；每第4次有效攻击额外4伤害，本次%d→%d，跨波保留计数。" % [stats.damage,stats.damage+4]
 			"fog":effect="范围内最多6名地上敌人常驻减速%d%%；至少3名时触发浓雾，使最多4名减速40%%、持续2秒，冷却8秒。减速取最强值。" % roundi(stats.slow*100)
-			"mushroom":effect="主目标%d物理伤害；爆心%d像素内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7)]
+			"mushroom":effect="主目标%d物理伤害；爆心%d内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7)]
 			"bell":effect="每3秒给最多%d名其他伙伴普通攻击／治疗间隔缩短%d%%，持续%.1f秒；至少2名可受益伙伴才触发，不加速技能。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
-			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d像素，精英减半；优先救急出口前的目标。" % stats.push
+			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d，精英减半；优先救急出口前的目标。" % stats.push
 		var form_spec=m.lookup(m.rules.forms,form)
 		if form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
 		if actor=="claude":effect=paper_seal_description(stats.seal_shield,effect)
@@ -264,7 +265,7 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 		"healer":description="不攻击；每次为范围内生命比例最低的守卫回复%d点生命。" % stats.heal
 		"longneck":description="远程点射一名敌人，优先攻击接近终点的目标。"
 		"fog":description="单体攻击，同时使范围内地上敌人减速%d%%。" % int(round(stats.slow*100))
-		"mushroom":description="投掷蘑菇，对目标周围%d像素内最多%d名敌人各造成一次伤害。" % [stats.splash_radius,stats.max_targets]
+		"mushroom":description="投掷蘑菇，对目标周围%d内最多%d名敌人各造成一次伤害。" % [stats.splash_radius,stats.max_targets]
 		"bell":description="不攻击；周期性为范围内伙伴补充护盾。" if form=="bell_calm" else "不攻击；周期性为范围内最多%d名攻击伙伴缩短攻击间隔。" % stats.max_targets
 		"deepseek":description="远程单体攻击；自动在目标附近留下减速球印。" if form=="deepseek_pool" else "远程单体攻击；拍球震退目标同一路上的附近敌人。"
 		"claude":description="远程单体攻击。自动在道路上布置结界，敌人进入时触发减速"+("。" if form=="claude_trap" else "，并为附近守卫提供护盾。")
@@ -418,13 +419,14 @@ func build_sidebar() -> void:
 	forecast.add_theme_font_size_override("font_size", 15 + (2 if m.state.settings.large_text else 0))
 	build_farm(sidebar, m.state.battle.plots.size())
 
+	recruit_form = m.state.battle.get("form", "")
 	var recruits := sidebar_grid(sidebar, "RecruitRoster")
 	for actor in m.guardian_ids_by_food():
 		var g = m.lookup(m.data.guardians, actor)
 		var current_definition = m.definition(g.id)
 		var display_stats = m.stats(g.id) if not current_definition.is_empty() else g
 		var locked=not g.id in m.state.profile.unlocked;var unavailable=current_definition.is_empty()
-		var cost_text := "%d粮" % display_stats.cost
+		var cost_text := "%d粮" % current_definition.get("cost", g.cost)
 		var output_type: String = GUARD_OUTPUT_TYPES[g.id]
 		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self;btn.custom_minimum_size.y=54;btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL;btn.disabled=locked or unavailable
 		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else cost_text+" · "+output_type+"\n"+guard_combat_description(g.id,display_stats));btn.pressed.connect(func():
@@ -606,6 +608,16 @@ func refresh() -> void:
 	if app==null or hud==null:return
 	var m=app.model;var b=m.state.battle
 	sync_goal_health()
+	if recruit_form != b.get("form", ""):
+		recruit_form = b.get("form", "")
+		for recruit in guard_buttons:
+			var cost := recruit.get_node_or_null("RecruitCost") as Label
+			if cost == null:
+				continue
+			var actor: String = recruit.actor_id
+			var stats: Dictionary = m.stats(actor)
+			cost.text = "%d粮" % m.definition(actor).cost
+			recruit.tooltip_text = "%s\n%s · %s\n%s" % [stats.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, stats)]
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		cancel_drag()
 	hud.text="%s　伙伴 %d/%d" % [m.level().name,b.guardians.size(),m.team_cap()]
@@ -952,8 +964,8 @@ func draw_throw_cues() -> void:
 		if not enemy.has("throw_damage") or enemy.hp<=0:continue
 		var origin: Vector2=m.enemy_position(enemy)
 		var marker:=origin+Vector2(-15,-88 if enemy.actor==m.Balance.SHELL_THROWER else -34)
-		entry_cues.draw_string_outline(font,marker,"远投",HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
-		entry_cues.draw_string(font,marker,"远投",HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
+		entry_cues.draw_string_outline(font,marker,"远程",HORIZONTAL_ALIGNMENT_LEFT,-1,15,4,Color("fff3db"))
+		entry_cues.draw_string(font,marker,"远程",HORIZONTAL_ALIGNMENT_LEFT,-1,15,tint)
 		if enemy.throw_at<0:continue
 		for guard in b.guardians:
 			if guard.id!=enemy.throw_target or guard.hp<=0:continue

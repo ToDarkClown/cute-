@@ -26,7 +26,7 @@ const NODES := {
 	"tide_damage": {"name":"跳投", "parent":"tide_reach", "cost":24, "at":Vector2(65,339), "icon":"leaf_projectile", "effect":"篮球鸡的基础普通伤害 +15%。"},
 	"paper_guard": {"name":"叠叶", "parent":"paper_reach", "cost":24, "at":Vector2(230,361), "icon":"shield_icon", "effect":"结界每次为受益守卫多提供 1 点护盾，总盾上限10，同名盾取较高值、6秒失效。"},
 	"pantry": {"name":"备仓", "parent":"nurture", "cost":24, "at":Vector2(362,347), "icon":"supply_satchel", "effect":"每次出征的初始粮食再 +1。"},
-	"bomb_reach": {"name":"广撒", "parent":"bomb_force", "cost":24, "at":Vector2(455,359), "icon":"s5_tool_bomb", "effect":"豆弹爆炸半径 +12 像素。"},
+	"bomb_reach": {"name":"广撒", "parent":"bomb_force", "cost":24, "at":Vector2(455,359), "icon":"s5_tool_bomb", "effect":"豆弹爆炸半径 +12。"},
 	"whistle_force": {"name":"响哨", "parent":"signal", "cost":24, "at":Vector2(619,332), "icon":"shield_icon", "effect":"哨声突击的直接伤害再 +2。"},
 	"tide_health": {"name":"稳脚", "parent":"tide_damage", "cost":28, "at":Vector2(111,244), "icon":"heart_icon", "effect":"篮球鸡的生命上限 +8。"},
 	"paper_damage": {"name":"纸刃", "parent":"paper_guard", "cost":28, "at":Vector2(183,260), "icon":"leaf_projectile", "effect":"萝卜猫的基础普通伤害 +15%。"},

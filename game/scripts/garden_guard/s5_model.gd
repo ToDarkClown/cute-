@@ -12,6 +12,7 @@ const ACTIVE_SKILLS={
 	"grass_hedge":{"duration_ticks":80,"radius":104,"max_targets":6},
 }
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
@@ -28,6 +29,7 @@ var geometry_map: Dictionary = {}
 var lane_lengths=[]
 var balance_stats_cache={}
 var balance_stats_key=""
+var wave_end_survivors: Variant = null
 
 func _init() -> void:
 	super()
@@ -78,7 +80,12 @@ func is_s3() -> bool:return state.battle.get("ruleset","S5") in ["S3","S4","S5"]
 func active_data() -> Dictionary:return data if is_s5() or state.battle.is_empty() else s4_data if is_s4() else s3_data if is_s3() else old_data
 func is_balance_v2() -> bool:return Balance.active(self)
 func definition(actor: String, guardian: bool = true) -> Dictionary:
-	if state.battle.is_empty() or is_balance_v2():return Balance.definition(self,actor,guardian)
+	if state.battle.is_empty() or is_balance_v2():
+		var entry := Balance.definition(self,actor,guardian)
+		if guardian and state.battle.get("form","") == "route_recruit" and not entry.is_empty():
+			entry = entry.duplicate()
+			entry.cost = maxi(1, entry.cost - 1)
+		return entry
 	return lookup(active_data().guardians if guardian else active_data().enemies,actor)
 func guardian_ids_by_food() -> Array:
 	var costs := {}
@@ -331,9 +338,12 @@ func equip_facility(slot: int,id: String) -> bool:
 		proposed.append({"slot_id":slot,"facility_id":id,"wave_id":b.wave,"state":"armed","trigger_event":"","paid":0})
 	proposed.sort_custom(func(a,c):return a.slot_id<c.slot_id)
 	var discount=talent("discount") and not b.talent_used.has("discount")
-	for f in proposed:f.paid=maxi(1,lookup(data.facilities,f.facility_id).cost-(1 if discount else 0));discount=false;total-=f.paid
+	for f in proposed:f.paid=maxi(1,facility_cost(f.facility_id)-(1 if discount else 0));discount=false;total-=f.paid
 	if total<0:last_error="粮不足，设施未改变";return false
 	b.food=total;b.facilities=proposed;last_error="";return true
+func facility_cost(id: String) -> int:
+	var cost: int = lookup(data.facilities,id).cost
+	return maxi(1,cost - int(state.battle.get("form","") == "route_facility"))
 func stats(actor: String) -> Dictionary:
 	if state.battle.is_empty() or is_balance_v2():
 		var b=state.battle
@@ -532,14 +542,17 @@ func quick_tool_target(id: String, cursor: Vector2) -> Dictionary:
 
 func whistle_damage() -> int:
 	var tree: Array=state.battle.get("tree",[])
-	return ACTIVE_SKILLS.whistle_focus.damage+(4 if "signal" in tree else 0)+(2 if "whistle_force" in tree else 0)
+	return ACTIVE_SKILLS.whistle_focus.damage+(4 if "signal" in tree else 0)+(2 if "whistle_force" in tree else 0)+(8 if state.battle.get("form","") == "route_whistle" else 0)
 
 func whistle_seconds() -> int:
 	return ACTIVE_SKILLS.whistle_focus.seconds+(1 if "whistle_duration" in state.battle.get("tree",[]) else 0)
 
 func bomb_damage() -> int:
 	var tree: Array=state.battle.get("tree",[])
-	return ACTIVE_SKILLS.bean_bomb.damage+(3 if "bomb_force" in tree else 0)+(3 if "bomb_finish" in tree else 0)
+	return ACTIVE_SKILLS.bean_bomb.damage+(3 if "bomb_force" in tree else 0)+(3 if "bomb_finish" in tree else 0)+(10 if state.battle.get("form","") == "route_bomb" else 0)
+
+func aid_heal() -> int:
+	return ACTIVE_SKILLS.radish_aid.heal + (10 if state.battle.get("form","") == "route_aid" else 0)
 
 func tool_radius(id: String) -> float:
 	var radius: float=ACTIVE_SKILLS.get(id,{}).get("radius",32)
@@ -551,7 +564,7 @@ func tool_effect(id: String) -> String:
 		"whistle_focus":
 			var armor="，穿透%d个百分点物抗" % spec.penetration if is_balance_v2() else "（受护甲影响）"
 			return "单体%d物理伤害%s；集火%d秒，仍受射程限制。" % [whistle_damage(),armor,whistle_seconds()]
-		"radish_aid":return "为一名受伤守卫回复%d生命。" % spec.heal
+		"radish_aid":return "为一名受伤守卫回复%d生命。" % aid_heal()
 		"bean_bomb":return "半径%d内最近%d名地上敌人各受%d物理伤害。" % [tool_radius(id),spec.max_targets,bomb_damage()]
 		"radish_decoy","grass_hedge":
 			return "半径%d内最多%d名未被阻挡的地上敌人停留%d秒。精英持续时间减半。" % [tool_radius(id),spec.max_targets,roundi(spec.duration_ticks*STEP)]
@@ -568,7 +581,7 @@ func record_tool_cast(id: String, targets: Array) -> void:
 	events=[]
 
 func apply_tool_aid(target: Dictionary) -> void:
-	var amount=mini(ACTIVE_SKILLS.radish_aid.heal,stats(target.actor).hp-target.hp)
+	var amount=mini(aid_heal(),stats(target.actor).hp-target.hp)
 	target.hp+=amount
 	metric("heal",amount)
 	events.append({"kind":"aid","to":target.id,"amount":amount})
@@ -632,14 +645,19 @@ func reward_candidates() -> Array:
 func offer(source: String, kind: String = "ordinary") -> void:
 	if not is_s5():super.offer(source,kind);return
 	var b=state.battle;var options=[]
-	if kind=="form":
+	if kind=="form" and is_balance_v2():
+		var rng = [b.reward_rng]
+		var survivors: Array = wave_end_survivors if wave_end_survivors != null else b.guardians.filter(func(g): return g.hp > 0)
+		options = RouteUpgrades.candidates(self, survivors, rng)
+		b.reward_rng = rng[0]
+	elif kind=="form":
 		var rng=[b.reward_rng];var actors=["bigmouth","mushroom","bell","deepseek","claude"].filter(func(id):return id in state.profile.unlocked)
 		while not actors.is_empty() and options.size()<3:
 			var i=Routes.uniform(rng,actors.size());var actor=actors.pop_at(i);var forms=rules.forms.filter(func(f):return f.actor==actor);options.append(forms[Routes.uniform(rng,forms.size())].id)
 		b.reward_rng=rng[0]
 	else:options=reward_candidates()
 	while options.size()<3:options.append("field_rations")
-	b.reward_queue.append({"source":source,"kind":kind,"candidates":options,"rarities":options.map(func(id):return "form" if kind=="form" else s5.rarity_by_upgrade.get(id,"common"))})
+	b.reward_queue.append({"source":source,"kind":kind,"candidates":options,"rarities":options.map(func(id):return RouteUpgrades.rarity(id) if kind=="form" else s5.rarity_by_upgrade.get(id,"common"))})
 func choose_upgrade(id: String, source: String = "") -> bool:
 	if is_balance_v2():return choose_balance_upgrade(id,source)
 	var b=state.battle;var repair_dual=is_s5() and id=="repair" and b.goal.kind=="dual"
@@ -662,6 +680,7 @@ func finish_wave() -> void:
 	var wounds={}
 	if is_balance_v2():
 		for g in b.guardians:wounds[g.id]=g.hp
+		wave_end_survivors = b.guardians.filter(func(g): return g.hp > 0)
 	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
 	if b.wave+1==level().waves.size():
 		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(1)
@@ -671,6 +690,7 @@ func finish_wave() -> void:
 			b.goal_deferred=true
 		else:b.goal.result="success"
 	super.finish_wave()
+	wave_end_survivors = null
 	if is_balance_v2():
 		for g in b.guardians:g.hp=wounds[g.id];g.shield_pools={};g.shield=0
 	if b.get("goal_deferred",false):
@@ -717,7 +737,7 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 	if not source.is_empty() and source!=b.reward_queue[0].source:return false
 	var is_form=b.reward_kind=="form"
 	if is_form:
-		if not b.form.is_empty() or (id!="field_rations" and lookup(rules.forms,id).is_empty()):return false
+		if not b.form.is_empty() or (id!="field_rations" and not RouteUpgrades.CARDS.has(id) and lookup(rules.forms,id).is_empty()):return false
 	elif id!="field_rations":
 		if id in b.upgrades or lookup(data.upgrades,id).is_empty():return false
 		if id=="double_block" and stats("bigmouth").block>=3:return false
@@ -746,7 +766,7 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 
 func recall_refund(g: Dictionary) -> int:
 	# S5 saves written before the rebalance recruited bigmouth for 3粮.
-	var fallback_cost: int = 3 if is_s5() and g.actor == "bigmouth" else definition(g.actor).cost
+	var fallback_cost: int = 3 if is_s5() and g.actor == "bigmouth" else (Balance.definition(self,g.actor).cost if is_balance_v2() else definition(g.actor).cost)
 	var fee := 1 if is_balance_v2() and state.battle.started else 0
 	return maxi(0, int(g.get("paid", fallback_cost)) - fee)
 

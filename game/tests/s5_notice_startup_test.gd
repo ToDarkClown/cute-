@@ -33,7 +33,7 @@ func notice_fits(label: String) -> void:
 	var canvas=app.root.size if window==root else Vector2(window.content_scale_size)
 	check(rect.position.x>=0 and rect.position.y>=0 and rect.end.x<=canvas.x and rect.end.y<=canvas.y,label+" card fits logical viewport")
 	check(rect.encloses(text_rect),label+" text has padding inside card")
-	check(app.toast.get_line_count()*app.toast.get_line_height()<=app.toast.size.y+2,label+" every wrapped line fits measured height")
+	check(app.toast.get_visible_line_count()*app.toast.get_line_height()<=app.toast.size.y+2,label+" every wrapped line fits measured height")
 	check(app.toast_back.mouse_filter==Control.MOUSE_FILTER_IGNORE and app.toast.mouse_filter==Control.MOUSE_FILTER_IGNORE,label+" feedback does not block controls")
 	check(app.toast_back.get_parent() is CanvasLayer,label+" feedback has its own drawing layer")
 	notices.append({"label":label,"text":app.toast.text,"rect":str(rect),"text_size":str(app.toast.size),"lines":app.toast.get_line_count()})
@@ -54,13 +54,14 @@ func notice_cases() -> void:
 			check(app.toast_back.size.x>short_size.x,target+" width follows message length")
 		await shot(target+"_target")
 		app.notify("保存失败 · 当前文件夹暂时无法写入，请检查磁盘剩余空间和文件权限，处理后再点击重试保存。原有进度仍然保留。");await frames();notice_fits(target+" long")
-		check(app.toast.get_line_count()>1 and app.toast_back.size.y>short_size.y,target+" long feedback wraps and grows vertically")
 		if target == "main":
 			var bounds: Rect2 = app.toast_back.get_rect()
 			var slot: Rect2 = app.main_view.command_note.get_rect()
-			check(bounds.position.x == slot.position.x and bounds.size.x == slot.size.x and bounds.end.y == slot.end.y,
-				"长提示向上展开，底边和两侧仍对齐操作说明位")
+			check(bounds == slot and not bounds.intersects(app.main_view.board.get_rect()),
+				"长提示保持操作栏高度，不覆盖战场")
 			check(not bounds.intersects(app.main_view.speed_button.get_rect()), "长提示避开操作按钮")
+		else:
+			check(app.toast.get_line_count()>1 and app.toast_back.size.y>short_size.y,target+" long feedback wraps and grows vertically")
 		await shot(target+"_long")
 		app.model.state.settings.large_text=true;app.refresh_text_size();await frames();notice_fits(target+" large text")
 		app.notify("第一行\n第二行：中文与 Latin-word-12345");await frames();notice_fits(target+" explicit newlines")

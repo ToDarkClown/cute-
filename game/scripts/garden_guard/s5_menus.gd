@@ -4,6 +4,7 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const DexBook=preload("res://scripts/garden_guard/s5_card_dex_book.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
+const FruitResult=preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
 const WISH_REWARDS := {"photo": "照片", "hanging": "挂饰", "theme": "小院配色"}
 const FEATURE_TINT := Color("edf1dd")
@@ -253,6 +254,8 @@ func pet_menu() -> void:
 	var more := card_grid(companion, 2, true)
 	menu_button(more,"陪伴玩具",companion_toys_menu,"s5_camp_pea")
 	menu_button(more,"更换伙伴",companions,"s5_mode_pet")
+	menu_button(more,"桌面家具",pet_furniture,"rest_mat")
+	menu_button(more,"快捷栏",func():app.close_modal();view.toggle_quick_bar(),"hand_icon")
 	for row in [care, more]:
 		for action in row.get_children():
 			action.custom_minimum_size.y = 46
@@ -267,10 +270,12 @@ func pet_menu() -> void:
 	feature_action(shop_entry, Color("795143"))
 
 	var collection := card_grid(card_section(body, "收藏"), 2, true)
+	menu_button(collection,"生活图鉴",pet_journal.bind(camp.selected_companion_id),"s4_report")
 	menu_button(collection,"卡牌图鉴",card_dex.bind(pet_menu),"coin")
 	if not camp.companion_affection.photos.is_empty():
 		menu_button(collection, "伙伴相册", collections, "s4_report")
 	var system := card_grid(card_section(body, "模式与窗口"), 2, true)
+	menu_button(system,"陪伴模式",pet_modes,"rest_mat")
 	menu_button(system,"打字模式",func():app.switch_mode("typing"),"s5_mode_pet")
 	menu_button(system,"设置",app.open_settings,"settings_button")
 	menu_button(system,"隐藏到托盘",app.hide_desktop)
@@ -343,7 +348,10 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	if scroll_offset>0:scroll.set_deferred("scroll_vertical",scroll_offset)
 func preview(id: String, kind: String) -> Dictionary:
 	var m=app.model;var b=m.state.battle;var spec=m.lookup(m.rules.forms,id) if kind=="form" else m.lookup(m.data.upgrades,id)
-	if id=="field_rations":return {"title":"田间口粮","change":"筹备粮 %d → %d" % [b.food,b.food+2],"limit":"占用本场唯一改造槽" if kind=="form" else "立即入库，本场有效","tip":"缺粮时补招募或修仓","actor":"","icon":"supply_satchel"}
+	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
+		var route_card: Dictionary = m.RouteUpgrades.CARDS[id]
+		return {"title":route_card.title,"change":route_card.change,"limit":"","tip":"","actor":"","icon":route_card.icon}
+	if id=="field_rations":return {"title":"田间口粮","change":"立即获得 2 粮（%d → %d）。" % [b.food,b.food+2],"limit":"","tip":"","actor":"","icon":"supply_satchel"}
 	var actor=spec.get("actor",spec.get("target",""));var changes=[];var before=m.stats(actor) if actor in m.s5.companions else {};var old=m.state
 	m.state=old.duplicate(true)
 	if kind=="form":m.state.battle.form=id
@@ -378,30 +386,65 @@ func preview(id: String, kind: String) -> Dictionary:
 	if id=="paper_range":limit="萝卜猫的攻击和结界施放范围 +30"
 	var icon=spec.get("icon_alias","")
 	if icon.is_empty():icon=("s5_form_" if kind=="form" else "s5_upgrade_")+id
-	return {"title":spec.name,"change":"\n".join(changes) if not changes.is_empty() else limit,"limit":limit,"tip":"当前未上场 · 可在准备期招募" if actor in m.s5.companions and b.guardians.filter(func(g):return g.actor==actor).is_empty() else "本次出征有效 · 可配合当前路线","actor":actor if actor in m.s5.companions else "","icon":icon}
+	var actor_tip := ""
+	if kind == "form" and actor in m.s5.companions:
+		actor_tip = m.definition(actor).name
+		actor_tip += " · 在场" if b.guardians.any(func(g):return g.actor==actor and g.hp>0) else " · 当前无存活守卫"
+	var change: String = "\n".join(changes) if not changes.is_empty() else limit
+	return {"title":spec.name,"change":change,"limit":"" if change==limit else limit,"tip":actor_tip,"actor":actor if actor in m.s5.companions else "","icon":icon}
+
+func add_route_rainbow_border(card: Button) -> void:
+	var border := ColorRect.new()
+	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var effect := ShaderMaterial.new()
+	effect.shader = preload("res://scripts/garden_guard/shaders/route_rainbow_border.gdshader")
+	border.material = effect
+	card.add_child(border)
+	border.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	card.resized.connect(func(): effect.set_shader_parameter("card_size", card.size))
+	effect.set_shader_parameter("card_size", card.size)
+
 func reward() -> void:
 	var m=app.model;var b=m.state.battle
 	if b.phase!="reward":return
 	var source=b.reward_queue[0].source if not b.get("reward_queue",[]).is_empty() else b.id+"_legacy_"+str(b.wave)
-	var body=page("伙伴路线改造 · 本场互斥一项" if b.get("reward_kind","")=="form" else "守护奖励 · 选择一张",false,false,1020)
+	var is_route: bool = b.get("reward_kind","") == "form"
+	var body=page("路线改造 · 本场选一项" if is_route else "守护奖励 · 选择一张",false,false,1020)
 	app.audio.sound("s5_card_flip")
 	app.reward_ready_at=Time.get_ticks_msec()+150;app.reward_buttons=[];app.reward_focus=0
 	var row=HBoxContainer.new();row.add_theme_constant_override("separation",12);body.add_child(row)
 	for i in range(mini(3,b.candidates.size())):
-		var id=b.candidates[i];var info=preview(id,b.get("reward_kind","ordinary"));var rarity="form" if b.get("reward_kind","")=="form" else m.s5.rarity_by_upgrade.get(id,"common");var color={"common":"f4ebdb","uncommon":"cbdfea","rare":"ddd1ed","epic":"ecd494","form":"d8e2bd"}[rarity]
+		var id=b.candidates[i]
+		var info=preview(id,b.get("reward_kind","ordinary"))
+		var rarity: String = m.RouteUpgrades.rarity(id) if is_route else m.s5.rarity_by_upgrade.get(id,"common")
+		var palette: Array = {
+			"white":["fffdf4","9b8877","普通 · 白"], "green":["e5efd4","64804c","精良 · 绿"],
+			"blue":["deedf7","487797","稀有 · 蓝"], "purple":["eee2f8","8060a1","史诗 · 紫"],
+			"rainbow":["f5d889","ae7638","传说 · 彩"],
+			"common":["f4ebdb","795247","普通 ◇"], "uncommon":["cbdfea","795247","精良 ◆"],
+			"rare":["ddd1ed","795247","稀有 ✦"], "epic":["ecd494","795247","史诗 ✧"],
+		}[rarity]
 		var card=Button.new();card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.custom_minimum_size=Vector2(0,292);card.clip_contents=true;card.focus_mode=Control.FOCUS_ALL;row.add_child(card);app.reward_buttons.append(card)
-		var style=StyleBoxFlat.new();style.bg_color=Color(color);style.border_color=Color("795247");style.set_border_width_all(3);style.set_corner_radius_all(16);card.add_theme_stylebox_override("normal",style)
+		var style=StyleBoxFlat.new();style.bg_color=Color(palette[0]);style.border_color=Color(palette[1]);style.set_border_width_all(3);style.set_corner_radius_all(16)
+		card.add_theme_stylebox_override("normal",style)
+		var hover: StyleBoxFlat = style.duplicate()
+		hover.bg_color = style.bg_color.lightened(0.12)
+		hover.set_border_width_all(4)
+		card.add_theme_stylebox_override("hover",hover)
+		card.add_theme_stylebox_override("pressed",hover)
 		var margin=MarginContainer.new();margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);margin.add_theme_constant_override("margin_left",18);margin.add_theme_constant_override("margin_right",18);margin.add_theme_constant_override("margin_top",14);margin.add_theme_constant_override("margin_bottom",16);margin.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(margin)
 		var col=VBoxContainer.new();col.mouse_filter=Control.MOUSE_FILTER_IGNORE;col.add_theme_constant_override("separation",8);margin.add_child(col)
-		var rank={"common":"普通 ◇","uncommon":"精良 ◆","rare":"稀有 ✦","epic":"史诗 ✧","form":"互斥改造 ◈"}[rarity];text(col,str(i+1)+"　"+rank,19).mouse_filter=Control.MOUSE_FILTER_IGNORE
+		text(col,str(i+1)+"　"+palette[2],19).mouse_filter=Control.MOUSE_FILTER_IGNORE
 		var image=TextureRect.new();image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;image.texture=app.art.portrait(info.actor) if not info.actor.is_empty() else app.art.texture(info.icon);image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;image.custom_minimum_size=Vector2(72,72);image.mouse_filter=Control.MOUSE_FILTER_IGNORE;col.add_child(image)
 		for line in [[info.title,23],[info.change,19],[info.limit,16],[info.tip,15]]:
+			if line[0].is_empty():continue
 			var label=text(col,line[0],line[1])
 			label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 			if line[0]==info.tip:label.add_theme_color_override("font_color",Color("695a48"))
 		margin.minimum_size_changed.connect(func():
 			card.custom_minimum_size.y=maxf(292,margin.get_combined_minimum_size().y))
 		card.custom_minimum_size.y=maxf(292,margin.get_combined_minimum_size().y)
+		if rarity == "rainbow":add_route_rainbow_border(card)
 		card.pressed.connect(func():select_reward(id,source))
 	text(body,"1 / 2 / 3 选卡 · 方向键与 Enter 也可操作")
 	menu_button(app.modal_actions,"稍后选择 · Esc",app.close_modal)
@@ -487,7 +530,8 @@ func facilities(selected_slot: int=-1) -> void:
 		var card=card_section(body,"路线 %d · %s" % [slot+1,current_name])
 		var options=card_grid(card,2)
 		for f in m.data.facilities:
-			var detail="%d粮 · 最多4敌减速35%%，持续3秒" % f.cost if f.id=="root_trap" else "%d粮 · 对范围内最多8敌造成%d物理伤害" % [f.cost,18 if m.is_balance_v2() else 8]
+			var cost: int = m.facility_cost(f.id)
+			var detail="%d粮 · 最多4敌减速35%%，持续3秒" % cost if f.id=="root_trap" else "%d粮 · 对范围内最多8敌造成%d物理伤害" % [cost,18 if m.is_balance_v2() else 8]
 			var facility=info_card(options,f.name,detail,app.art.texture("s3_root_ready" if f.id=="root_trap" else "s3_pod_ready"))
 			choice(facility,"已布设" if current_id==f.id else "布设",func():
 				if m.equip_facility(slot,f.id):
@@ -735,7 +779,7 @@ func garden_auto_planting(body: VBoxContainer, reopen: Callable) -> void:
 	var care := info_card(body, "自动种植 · " + ("已开启" if c.auto_care else "已关闭"), "自动播种、浇水和收获。", null, Color("fff9eb"), 10)
 	choice(care, "关闭自动种植" if c.auto_care else "开启自动种植", func():
 		c.auto_care = not c.auto_care
-		c.auto_status = "准备自动种植" if c.auto_care else "自动种植已关闭"
+		c.auto_status = m.camp_goals.auto_plant() if c.auto_care else "自动种植已关闭"
 		if app.commit():
 			reopen.call())
 	if c.auto_care:
@@ -745,7 +789,7 @@ func garden_auto_planting(body: VBoxContainer, reopen: Callable) -> void:
 		timer.autostart = true
 		timer.timeout.connect(func(): status.text = c.auto_status)
 		care.add_child(timer)
-	text(care, "种植方案")
+	text(care, "种植方案 · 心愿无需种植时继续种当前作物")
 	var plans := card_grid(care, 2, true)
 	for id in [""] + m.state.profile.crops:
 		var follows_wish: bool = id.is_empty()
@@ -967,6 +1011,112 @@ func food() -> void:
 		var stock: int=m.state.camp.meals[r.id]
 		var card:=info_card(body,r.name + (" · 最喜欢" if r.id == known_favorite else ""),"消耗成品 1 份 · 库存 %d 份" % stock,app.art.texture("s5_meal_"+r.id))
 		choice(card,"喂食",func():app.close_modal();app.desktop_view.feed_selected(r.id),"",stock<=0)
+	if app.model.state.mode == "pet":
+		for id in m.state.profile.crops:
+			var stock: int = app.desktop_view.crop_stock(id)
+			var crop := info_card(body, m.crop_name(id), "小院库存 %d 份" % stock, app.art.texture("crop_" + id))
+			choice(crop, "喂食", func():app.close_modal();app.desktop_view.feed_selected(id), "", stock <= 0)
+
+func pet_furniture() -> void:
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return
+	var body := page("桌面家具")
+	var collection: Array = pet.life.furniture
+	for id in pet.Profiles.FURNITURE_ART:
+		var spec: Dictionary = pet.Profiles.FURNITURE[id]
+		var card := info_card(body, spec.name, spec.hint, app.art.texture(spec.icon))
+		if id == pet.life.placed:
+			choice(card, "已摆放 · 收起", func():
+				pet.remove_prop(true)
+				pet_furniture())
+		elif id in collection:
+			choice(card, "摆到桌面", func():
+				app.close_modal()
+				pet.show_furniture(id))
+		else:
+			choice(card, "购买 · %d 金币" % spec.price, func():
+				if app.save_failure or app.store.blocked:
+					return
+				var result: String = app.model.camp_goals.buy_furniture(id)
+				if result.is_empty():
+					app.commit("已永久收入家具", "")
+					pet_furniture()
+				else:
+					app.notify(result)
+			, "", app.model.state.profile.coins < spec.price or app.save_failure or app.store.blocked)
+	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
+
+func pet_modes() -> void:
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return
+	var body := page("陪伴模式")
+	var activity_card := info_card(body, "桌宠活跃度", "影响自主走动与探索。")
+	var level := OptionButton.new()
+	var levels: Array = pet.Profiles.ACTIVITY.keys()
+	for id in levels:
+		level.add_item(pet.Profiles.ACTIVITY[id])
+	level.select(levels.find(pet.life.activity))
+	level.item_selected.connect(func(index: int): pet.set_activity(levels[index]))
+	activity_card.add_child(level)
+	var descriptions := {
+		"free": "散步、探索，主动使用玩具和家具。",
+		"quiet": "减少走动，以观察、呼吸和小憩为主。",
+		"focus": "安静陪伴，可启动专注计时。",
+		"rest": "优先打盹，恢复精力。"
+	}
+	for id in pet.Profiles.MODES:
+		var card := info_card(body, pet.Profiles.MODES[id], descriptions[id], app.art.texture("rest_mat"))
+		choice(card, "当前模式" if pet.life.mode == id else "切换", func():
+			app.close_modal()
+			pet.set_mode(id)
+		, "", pet.life.mode == id)
+		if id == "focus":
+			var text := "开始 25 分钟"
+			if pet.focus_left > 0:
+				text = "重新开始 · 还剩 %d 分钟" % ceili(pet.focus_left / 60.0)
+			choice(card, text, func():app.close_modal();pet.start_focus(25))
+			if pet.focus_left > 0:
+				choice(card, "结束计时", func():app.close_modal();pet.set_mode("focus"))
+	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
+
+func pet_journal(actor: String) -> void:
+	var profiles = app.model.camp_goals.PetProfiles
+	var life: Dictionary = app.model.state.camp.pet_life
+	var record: Dictionary = life.actors.get(actor, {"bond": 0, "mood": 72, "fullness": 76, "energy": 82, "seen": []})
+	var body := page("生活图鉴")
+	var picker := OptionButton.new()
+	var available: Array = app.model.state.profile.unlocked.filter(func(id): return profiles.ACTORS.has(id))
+	for id in available:
+		picker.add_item(app.model.lookup(app.model.data.guardians, id).name)
+	picker.select(available.find(actor))
+	picker.item_selected.connect(func(index: int):pet_journal.call_deferred(available[index]))
+	body.add_child(picker)
+	var status := "亲密度 %d　心情 %d　饱腹 %d　精力 %d" % [record.bond, record.mood, record.fullness, record.energy]
+	var notes := info_card(body, "陪伴记录", status, app.art.portrait(actor))
+	var pet = app.desktop_view.pet_life
+	if is_instance_valid(pet) and pet.actor == actor:
+		var has_special: bool = record.bond >= profiles.BOND_SPECIAL
+		choice(notes, "专属互动" if has_special else "亲密度 %d 解锁专属互动" % profiles.BOND_SPECIAL, func():
+			app.close_modal()
+			pet.special()
+		, "", not has_special)
+		if record.bond >= profiles.BOND_MEMENTO:
+			choice(notes, "展示伙伴纪念徽记", func():
+				app.close_modal()
+				pet.show_memento())
+	for id in profiles.EVENTS:
+		if id.begins_with("toy:") and id != "toy:" + profiles.ACTORS[actor].toy:
+			continue
+		var seen: bool = id in record.seen
+		if id.begins_with("furniture:") and id != "furniture:" + profiles.ACTORS[actor].furniture and not seen:
+			continue
+		if id in ["hungry", "bed"] and not seen:
+			continue
+		info_card(body, profiles.EVENTS[id], "已记录" if seen else "待发现", app.art.texture("heart_icon" if seen else "rest_mat"))
+	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
+
 func play_menu() -> void:
 	var body := page("小游戏", false, true, 960)
 	var compact: bool = app.small_mode()
@@ -1058,6 +1208,8 @@ func _play_toys(body: VBoxContainer) -> void:
 	var leaf := info_card(body, "逗叶片", "拖动叶片让伙伴追着看，松手看看它的反应。右键叶片可随时收起。", app.art.texture("crop_leafy"), tint)
 	_fit_arcade_action(menu_button(leaf, "拿出叶片", start_companion_toy.bind("leaf")))
 	for id in app.model.state.camp.companion_affection.toys:
+		if app.model.state.mode != "pet" and id not in ["bell_ball", "pinwheel"]:
+			continue
 		var toy: Dictionary = app.model.camp_goals.TOYS[id]
 		var card := info_card(body, toy.name, toy.description, null, tint)
 		var icon := CompanionToy.new()
@@ -1094,11 +1246,15 @@ func fruit_prizes(round: Dictionary) -> void:
 	var body=page("水果机 · 中奖详情")
 	if round.spun:
 		var special: String=round.get("special","")
-		var summary="已到账 %d 金币" % round.paid if round.paid>0 else "本局未中奖"
+		var summary="已到账 %s 金币" % FruitResult.coin_text(int(round.paid)) if round.paid>0 else "本局无返还"
 		if not special.is_empty():summary=rules.SPECIAL_NAMES[special]+" · "+summary
-		info_card(body,summary,"本局押分 %d 金币" % rules.bet_total(round.staked))
+		var invested := FruitResult.coin_text(rules.bet_total(round.staked))
+		var result := FruitResult.coin_text(FruitResult.round_net(round), true)
+		info_card(body,summary,"本轮投入 %s 金币 · 实际净收益 %s 金币" % [invested,result])
 		var lamps: Array=round.gifts if not round.gifts.is_empty() else [round.stop]
-		for lamp in lamps:
+		var awards := FruitResult.awards(round)
+		for i in range(lamps.size()):
+			var lamp: int=lamps[i]
 			var tile: Array=rules.TRACK[lamp]
 			var index: int=tile[0]
 			if index==rules.REPLAY:
@@ -1107,7 +1263,8 @@ func fruit_prizes(round: Dictionary) -> void:
 			var stake: int=round.staked[index]
 			var prefix="送灯 · " if special.is_empty() and not round.gifts.is_empty() else ""
 			var multiplier: int=tile[1]*(2 if special=="super" else 1)
-			info_card(body,prefix+rules.FRUIT_LABELS[index],"押 %d × %d 倍，得 %d 金币" % [stake,multiplier,rules.prize_for_lamp(round,lamp)],
+			var credited := int(round.paid) if awards.is_empty() else awards[i]
+			info_card(body,prefix+rules.FRUIT_LABELS[index],"投入 %d · ×%d · 实际返还 %s 金币" % [stake,multiplier,FruitResult.coin_text(credited)],
 				app.art.portrait(rules.FRUIT_ACTORS[index]))
 	text(body,"抽奖格 · 停在这两格时的测试概率",18)
 	info_card(body,"随机大图 · %d%%" % rules.SINGLE_DRAW_ODDS,"随机点亮一个大图格，按该格倍率派彩。")
@@ -1122,22 +1279,23 @@ func fruit_prizes(round: Dictionary) -> void:
 		info_card(grid,rules.FRUIT_LABELS[i],odds,app.art.portrait(rules.FRUIT_ACTORS[i]))
 	info_card(body,rules.REPLAY_LABEL+" · 抽奖格","青绿框通常送出一个大图，小概率开启特殊开奖。",app.art.portrait(rules.REPLAY_ACTOR))
 
-func start_game(kind: String) -> void:
+func start_game(kind: String, starting_stage: int = 1) -> void:
 	if not app.editor_test_backup.is_empty():
 		app.notify("请先结束关卡验证")
 		return
+	var opening_position: Vector2i=app.current_window().position
 	var active: Dictionary=app.model.state.camp.activity
 	if active.is_empty():
-		if not app.model.camp_goals.start_activity(kind,app.model.state.settings.easy_play):return
+		if not app.model.camp_goals.start_activity(kind,app.model.state.settings.easy_play,starting_stage):return
 	elif active.kind!=kind:
 		app.notify("请先结束正在进行的小游戏")
 		return
 	if not app.small_mode():
 		app.arcade_return_to_main=true
-		app.switch_mode("garden")
+		app.switch_mode("garden",opening_position)
 	else:
 		app.close_modal()
-		app.resize_companion()
+		app.resize_companion(opening_position)
 		app.commit()
 	app.companion_window.grab_focus()
 
@@ -1152,8 +1310,8 @@ func arcade_action(card: VBoxContainer, kind: String) -> void:
 func game_card(grid: GridContainer, kind: String) -> void:
 	var description: String={
 		"play_pea":"左键切换红绿。同色接对 +1，接错 −1，漏接 0 分。连对 5 颗后狂暴 5 秒，彩色球每颗 +2。",
-		"play_ball":"三关砖阵。移动挡板改变反弹角，接道具可加宽、减速或护底。",
-		"play_bubble":"三关泡泡阵。同色三连消除，悬空掉落双倍分，连续四次未消除会下压。",
+		"play_ball":"14 座田园砖阵。用挡板控制反弹，接住强化道具应对石墙、金砖与连锁爆裂。",
+		"play_bubble":"120 秒田园挑战。同色三连，悬空掉落；累计五次未消除时下压。空格发射，X 换色。",
 		"play_marble":"三关移动珠链。插入同色珠消除，珠链收拢后可继续连锁。",
 		"play_pinball":"Enter 发球，A / D 控制挡板。点亮四盏花灯可加分并提升倍率。"
 	}[kind]
@@ -1161,10 +1319,23 @@ func game_card(grid: GridContainer, kind: String) -> void:
 	var best: int=app.model.state.camp.get("arcade_best",{}).get(kind,0)
 	var icon: Texture2D=app.art.texture("s5_camp_pea" if kind=="play_pea" else "s5_camp_ball")
 	var card:=info_card(grid,Arcade.NAMES[kind],description,icon,Color("f4f6e7"))
-	var score := text(card,"达标 %d / %d 分 · %s" % [goals[0],goals[1],"最高 %d 分" % best if best>0 else "暂无纪录"],14)
+	var summary := "达标 %d / %d 分 · %s" % [goals[0],goals[1],"最高 %d 分" % best if best>0 else "暂无纪录"]
+	if kind == "play_bubble":
+		var bubble_best: int = app.model.state.camp.get("bubble_best", 0)
+		summary = "最高 %d 分" % bubble_best if bubble_best > 0 else "暂无纪录"
+	var score := text(card,summary,14)
 	card.move_child(score, 1)
 	score.add_theme_color_override("font_color", Color("57653c"))
+	if app.model.Cosmetics.ARCADE_TOKENS.has(kind):
+		var shop = app.model.cosmetic_shop
+		var reward: Dictionary = shop.ARCADE_TOKENS[kind]
+		text(card, "单局 %d 分获得 1 枚%s，可兑换%s。" % [reward.score, reward.name, shop.by_id[reward.item].name], 14)
 	arcade_action(card,kind)
+	if kind == "play_ball" and app.model.state.camp.activity.is_empty():
+		var checkpoint: int = app.model.camp_goals.breakout_checkpoint()
+		if checkpoint > 1:
+			var resume := menu_button(card, "续玩第 %d 关" % checkpoint, start_game.bind(kind, checkpoint))
+			_fit_arcade_action(resume)
 func collections(section: String = "photo") -> void:
 	var m = app.model
 	var c: Dictionary = m.state.camp
@@ -1294,7 +1465,7 @@ func report_detail(report: Dictionary, live: bool) -> void:
 	text(guard_stats,"有效伤害　%d\n实际治疗　%d\n护盾吸收伤害　%d" % [report.get("damage",0),report.get("heal",0),report.get("shield_absorbed",0)])
 	var support=info_card(grid,"战场支援","",null,Color("f4f1da"))
 	if report.has("tool_hits"):
-		text(support,"工具有效命中　%d\n后推距离　%d 像素\n结界吸收伤害　%d\n收获作物　%d 株" % [report.tool_hits,int(report.get("push_distance",0)),report.get("seal_absorbed",0),report.get("harvest",0)])
+		text(support,"工具有效命中　%d\n后推距离　%d\n结界吸收伤害　%d\n收获作物　%d 株" % [report.tool_hits,int(report.get("push_distance",0)),report.get("seal_absorbed",0),report.get("harvest",0)])
 	else:
 		text(support,"使用指令　%d 次" % report.get("commands",[]).size())
 	report_leaks(body,report)
