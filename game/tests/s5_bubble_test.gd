@@ -1,0 +1,441 @@
+extends SceneTree
+
+const Arcade = preload("res://scripts/garden_guard/s5_arcade.gd")
+const Deluxe = Arcade.Deluxe
+const Bubble = Deluxe.Bubble
+const Grid = Bubble.Grid
+const Model = preload("res://scripts/garden_guard/model.gd")
+const Store = preload("res://scripts/garden_guard/save_store.gd")
+var failures: Array[String] = []
+var assertions := 0
+var economy := {}
+var performance := {}
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func expect(ok: bool, message: String) -> void:
+	assertions += 1
+	if not ok:
+		failures.append(message)
+		push_error(message)
+
+func fresh(seed_value: int = 71) -> Dictionary:
+	var a := Deluxe.new_game("play_bubble", seed_value, false)
+	a.ready_for = 0.0
+	return a
+
+func fixture(a: Dictionary, cells: Array) -> void:
+	a.grid.clear()
+	a.bubble.parity = 0
+	a.bubble.revision += 1
+	for cell: Array in cells:
+		Bubble.add(a, Vector2i(cell[0], cell[1]), cell[2], cell.size() == 4)
+
+func last(a: Dictionary, kind: String) -> Dictionary:
+	for i in range(a.events.size() - 1, -1, -1):
+		if a.events[i].kind == kind:
+			return a.events[i]
+	return {}
+
+func generated_boards() -> void:
+	var layouts := {}
+	var valid_openings := 0
+	for seed_value in range(1, 45):
+		var a := fresh(seed_value * 13219)
+		layouts[a.bubble.template] = true
+		expect(Bubble.colors(a).size() == 4 and Deluxe.valid(a), "initial palette and grid seed %d" % seed_value)
+		var board := Grid.indexed(a.grid)
+		var roots := []
+		for cell: Vector2i in board:
+			if cell.y == 0:
+				roots.append(cell)
+		expect(Grid.connected(board, roots, 0).size() == board.size(), "generated pieces anchored at seed %d" % seed_value)
+		var has_opening := false
+		for x in [240.0, 165.0, 315.0, 80.0, 400.0]:
+			var trial := a.duplicate(true)
+			if Deluxe.input(trial, Vector2(x, 154), true):
+				Deluxe.tick(trial, 1.2)
+				if trial.score > 0:
+					has_opening = true
+					break
+		valid_openings += int(has_opening)
+	expect(layouts.size() == Bubble.TEMPLATES.size(), "all seven opening layouts can spawn")
+	expect(valid_openings >= 40, "opening layouts expose a reachable match in at least 40 of 44 seeds")
+
+func trajectory() -> void:
+	var a := fresh()
+	fixture(a, [[5, 0, 3]])
+	for x in [20.0, 460.0]:
+		var start := a.duplicate(true)
+		var aim := Vector2(x, 318)
+		Deluxe.input(a, aim)
+		var route := Bubble.preview(a)
+		expect(route.points.size() >= 4, "shallow angle predicts multiple bounces")
+		expect(is_equal_approx(route.points[1].x, Grid.LEFT if x < 100 else Grid.RIGHT), "correct first wall")
+		expect(route.cell != Grid.INVALID, "reflected path has a legal destination")
+		a.color = 1
+		expect(Deluxe.input(a, aim, true), "shot accepted")
+		expect(not Deluxe.input(a, aim, true) and not Deluxe.input(a, aim, false, true), "rapid fire and mid-flight swap rejected")
+		expect(Deluxe.valid(Model.normalize(JSON.parse_string(JSON.stringify(a)))), "mid-flight path survives JSON")
+		var corrupt := a.duplicate(true)
+		corrupt.shot.points[1][0] = 240.0
+		expect(not Deluxe.valid(corrupt), "modified bounce path fails validation")
+		Deluxe.input(a, Vector2(240, 74))
+		Deluxe.tick(a, 2.0)
+		expect(a.shot.is_empty() and Grid.indexed(a.grid).has(route.cell), "committed flight reaches prediction despite a later aim change")
+		expect(not last(a, "bounce").is_empty() and a.shots == 1, "bounce emitted exactly once per crossed wall")
+		a = start
+	a.color = 0
+	a.next = 3
+	expect(Deluxe.input(a, Grid.ORIGIN, false, true) and a.color == 3 and a.next == 0, "swap current and next")
+	expect(Grid.direction(Vector2(460, 329)).angle_to(Vector2.UP) <= Grid.MAX_AIM + .0001, "aim angle limited to 75 degrees")
+	var board := Grid.indexed(a.grid)
+	var contact := Vector2i(5, 0)
+	for adjacent in Grid.neighbors(contact, 0):
+		if Grid.legal(adjacent, 0):
+			board[adjacent] = {}
+	expect(Grid.landing(board, 0, Grid.position(contact, 0) + Vector2(0, 36), contact) == Grid.INVALID, "surrounded hit cannot jump to another slot")
+
+func outcomes() -> void:
+	var a := fresh()
+	fixture(a, [[2, 0, 0], [2, 1, 1], [3, 1, 1], [3, 2, 2]])
+	a.color = 1
+	a.next = 2
+	Bubble.resolve(a, Vector2i(1, 1), Vector2i(2, 1), 1, Vector2.ZERO)
+	expect(a.score == 50 and a.grid.size() == 1 and a.bubble.max_pop == 3 and a.bubble.max_fall == 1, "triple and disconnected piece settle immediately")
+	expect(a.color == 0 and a.next == 0 and Bubble.colors(a) == [0], "extinct colors removed from both ammo slots")
+	fixture(a, [[0, 0, 2], [1, 0, 2], [2, 0, 2], [3, 0, 2], [4, 0, 2], [5, 0, 2]])
+	a.bubble.energy = 6
+	Bubble.resolve(a, Vector2i(4, 1), Vector2i(4, 0), Bubble.RAINBOW, Vector2.ZERO)
+	expect(a.bubble.max_pop == 7 and a.best_combo == 2 and a.score == 206, "rainbow seven-match and combo multiplier")
+	expect(a.bubble.energy == Bubble.ENERGY_TARGET and not last(a, "rainbow").is_empty(), "rainbow gives a distinct event and charges energy")
+	expect(a.stage_wait > 0.0 and not a.ended, "clear enters transition")
+	Deluxe.tick(a, 1.0)
+	expect(a.stage == 2 and not a.grid.is_empty() and a.next == Bubble.RAINBOW, "new board and stage reward after clear")
+	a = fresh()
+	var cells := [[2, 0, 0], [2, 1, 1], [3, 1, 1, true]]
+	for item in [[3,2],[4,2],[5,2],[6,2],[3,3],[4,3],[5,3],[6,3],[4,4],[5,4],[6,4]]:
+		cells.append([item[0], item[1], 2])
+	fixture(a, cells)
+	Bubble.resolve(a, Vector2i(1, 1), Vector2i(2, 1), 1, Vector2.ZERO)
+	expect(a.bubble.max_fall == 11 and last(a, "fall").balls.size() == 11 and a.grid.size() == 1, "eleven suspended bubbles detached")
+	expect(a.bubble.credit == 290 and last(a, "gold").value == 1 and last(a, "reward").value == 1, "gold bubble contributes once to existing reward tiers")
+	a = fresh()
+	fixture(a, [[2, 0, 0], [3, 0, 0], [2, 1, 1], [3, 1, 2], [2, 2, 3]])
+	a.bubble.energy = 7
+	Bubble.resolve(a, Vector2i(3, 2), Vector2i(2, 1), Bubble.BOMB, Vector2.ZERO)
+	expect(not last(a, "bomb").is_empty() and a.bubble.max_pop == 4, "bomb hits its immediate hex neighbors")
+	expect(a.next == Bubble.BOMB and a.bubble.energy == 0, "energy creates guaranteed special ammo")
+	a = fresh()
+	fixture(a, [[4, 0, 0], [5, 0, 0]])
+	a.misses = 4
+	Bubble.resolve(a, Vector2i(4, 1), Vector2i(4, 0), 0, Vector2.ZERO)
+	expect(a.stage_wait > 0.0 and a.bubble.press == 0.0 and not a.ended, "clear resolves before potential descent or failure")
+
+func pressure() -> void:
+	var a := fresh()
+	fixture(a, [[0, 0, 0], [0, 1, 1], [0, 2, 2], [0, 3, 3], [0, 4, 0], [0, 5, 1]])
+	a.misses = 4
+	Bubble.resolve(a, Vector2i(0, 6), Vector2i(0, 5), 2, Vector2.ZERO)
+	expect(not last(a, "warn").is_empty() and not Bubble.can_play(a), "fifth miss starts warning with input locked")
+	expect(Deluxe.valid(a), "warning can be saved")
+	var old := {}
+	for item in a.grid:
+		old[item.id] = Grid.position(Vector2i(item.col, item.row), 0)
+	Deluxe.tick(a, Bubble.WARNING_TIME + .01)
+	expect(a.bubble.parity == 1 and not a.ended, "parity changes before final failure check")
+	for item in a.grid:
+		if old.has(item.id):
+			var p := Grid.position(Vector2i(item.col, item.row), 1)
+			expect(p.is_equal_approx(Vector2(old[item.id]) + Vector2(0, Grid.ROW_HEIGHT)), "descent preserves horizontal position")
+	Deluxe.tick(a, Bubble.PRESS_TIME)
+	expect(a.ended and a.feedback.contains("警戒线"), "danger line ends round only after descent")
+	a = fresh()
+	a.elapsed = 119.98
+	Deluxe.tick(a, .1)
+	expect(a.ended and a.elapsed == 120.0 and a.feedback == "时间到", "120-second limit settles")
+
+func saves() -> void:
+	var model := Model.new()
+	var store := Store.new()
+	var c: Dictionary = model.state.camp
+	expect(model.camp_goals.start_activity("play_bubble"), "normal camp entry creates bubble cabinet")
+	var a: Dictionary = c.activity
+	a.ready_for = 0
+	Deluxe.input(a, Vector2(240, 110), true)
+	Deluxe.tick(a, .14)
+	expect(store.save(model.state), "in-flight save accepted: " + store.error)
+	var loaded: Variant = store.load_state()
+	expect(loaded is Dictionary and loaded.camp.activity.shot == Model.normalize(a.shot), "in-flight save reloads exact launch")
+	var wallet: int = model.state.profile.coins
+	model.camp_goals.stop_activity()
+	expect(model.state.profile.coins == wallet and c.activity_result.is_empty(), "mid-round exit pays nothing")
+	model.camp_goals.start_activity("play_bubble")
+	a = c.activity
+	a.score = 750
+	a.bubble.credit = Bubble.COIN_GOALS[-1]
+	Bubble.finish(a, "时间到")
+	model.camp_goals.finish_activity()
+	model.camp_goals.finish_activity()
+	expect(model.state.profile.coins == wallet + 7 and c.activity_result.coins == 7, "existing wallet interface settles once")
+	expect(c.activity_result.bubble.record and c.bubble_best == 750, "record flagged and persisted separately from legacy score")
+	expect(store.save(model.state), "new result accepted: " + store.error)
+	loaded = store.load_state()
+	expect(loaded is Dictionary and loaded.camp.activity_result == Model.normalize(c.activity_result), "new result restores")
+	model.camp_goals.stop_activity()
+	var old := Deluxe.new_game("play_bubble", 7, false, 1, false)
+	expect(Deluxe.valid(old) and Arcade.valid(Arcade.legacy_new_game("play_bubble", 1, false)), "old version 3 and version 4 activities remain readable")
+	model.camp_goals.start_activity("play_bubble")
+	model.state.profile.coins = 999999999
+	model.camp_goals.finish_activity()
+	expect(c.activity_result.coins == 1 and store.valid(model.state), "wallet cap reports the actual deposit")
+
+func simulate(seed_value: int, modern: bool, careful: bool) -> Dictionary:
+	var a := Deluxe.new_game("play_bubble", seed_value, false, 1, modern)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var wall_time := 1.5
+	Deluxe.tick(a, 1.5)
+	while not a.ended:
+		if a.stage_wait > 0.0:
+			wall_time += a.stage_wait
+			Deluxe.tick(a, a.stage_wait)
+			continue
+		var wait := minf(3.1, a.duration - a.elapsed)
+		if wait < .0001:
+			Deluxe.tick(a, .01)
+			break
+		var directions: Array[Vector2] = [Vector2(rng.randf_range(40, 440), rng.randf_range(140, 318))]
+		if careful:
+			for x in range(65, 421, 35):
+				directions.append(Vector2(x, 185))
+		var best: Dictionary = {}
+		var merit := -INF
+		var best_delay := 0.0
+		for swapped in ([false, true] if careful else [false]):
+			for at in directions:
+				var next := a.duplicate(true)
+				if swapped:
+					Deluxe.input(next, at, false, true)
+				if not Deluxe.input(next, at, true):
+					continue
+				var delay := 0.0
+				while delay < wait and not next.ended and (not next.shot.is_empty() or (modern and next.bubble.press > 0)):
+					var step := minf(.05, wait - delay)
+					Deluxe.tick(next, step)
+					delay += step
+				var gain := float(next.score - a.score) - (350.0 if next.ended else 0.0)
+				if gain > merit:
+					best = next
+					best_delay = delay
+					merit = gain
+		if best.is_empty():
+			Deluxe.tick(a, wait)
+			wall_time += wait
+			continue
+		if not best.ended and best.stage_wait <= 0:
+			Deluxe.tick(best, wait - best_delay)
+			best_delay = wait
+		wall_time += best_delay
+		a = best
+	var rank_value := Bubble.rank(a.bubble.credit) if modern else Arcade.reward_rank("play_bubble", a.score)
+	return {"seconds": wall_time + 1.1, "coins": [2, 4, 7][rank_value], "stage": a.stage, "score": a.score}
+
+func economy_check() -> void:
+	for careful in [false, true]:
+		var summary := {}
+		for modern in [false, true]:
+			var seconds := 0.0
+			var coins := 0
+			var stages := 0
+			var runs := 12 if careful else 40
+			var rounds := []
+			for i in range(1, runs + 1):
+				var round_result := simulate(i * 11887, modern, careful)
+				seconds += round_result.seconds
+				coins += round_result.coins
+				stages += round_result.stage
+				rounds.append(round_result)
+			summary["new" if modern else "old"] = {"runs": runs, "seconds": seconds, "coins": coins,
+				"coins_per_minute": coins * 60.0 / seconds, "avg_stage": stages / float(runs), "rounds": rounds}
+		economy["aimed" if careful else "random"] = summary
+
+func run() -> void:
+	generated_boards()
+	trajectory()
+	outcomes()
+	pressure()
+	saves()
+	if "--economy" in OS.get_cmdline_user_args():
+		economy_check()
+	if DisplayServer.get_name() != "headless":
+		await visual()
+	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
+	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures, "economy": economy, "performance": performance}, "\t"))
+	report.close()
+	print("S5 bubble: ", assertions, " checks, ", failures.size(), " failures")
+	quit(0 if failures.is_empty() else 1)
+
+func frames(count: int = 4) -> void:
+	for i in range(count):
+		await process_frame
+
+func key(window: Window, keycode: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = keycode
+	event.pressed = true
+	window.push_input(event, true)
+	event = InputEventKey.new()
+	event.keycode = keycode
+	window.push_input(event, true)
+
+func click(window: Window, at: Vector2) -> void:
+	for pressed in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = pressed
+		event.position = at
+		window.push_input(event, true)
+
+func capture(window: Window, name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image := window.get_texture().get_image()
+	var path := OS.get_cmdline_user_args()[0].get_base_dir() + "/bubble_" + name + ".png"
+	expect(image.save_png(path) == OK, "capture " + name)
+
+func timings(view: Control, audio: Node, a: Dictionary, light: bool) -> Dictionary:
+	view.light_fx = light
+	var frame_ms: Array[float] = []
+	var work_ms: Array[float] = []
+	var previous := Time.get_ticks_usec()
+	for i in range(120):
+		var before := Time.get_ticks_usec()
+		# Sustain bursts and changing aim so the shader, pool and guide are exercised.
+		if i % 12 == 0:
+			view.receive({"kind": "pop", "x": 240.0, "y": 173.0, "color": 1, "value": 22,
+				"balls": Bubble.snapshot(Grid.indexed(a.grid), Grid.indexed(a.grid), 0).slice(0, 22)}, audio)
+		a.aim = [140.0 + i * 1.75, 165.0]
+		view.frame(a, 1.0 / 60.0, false, 4, audio)
+		work_ms.append((Time.get_ticks_usec() - before) / 1000.0)
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		frame_ms.append((now - previous) / 1000.0)
+		previous = now
+	frame_ms.sort()
+	work_ms.sort()
+	return {"p50_ms": frame_ms[60], "p95_ms": frame_ms[113], "logic_p95_ms": work_ms[113]}
+
+func visual() -> void:
+	var app: Node = load("res://scenes/garden_guard/app.tscn").instantiate()
+	root.add_child(app)
+	await frames(8)
+	app.switch_mode("pet")
+	app.model.state.settings.large_text = true
+	app.model.state.settings.volume = 0.0
+	app.model.camp_goals.stop_activity()
+	app.model.camp_goals.start_activity("play_bubble")
+	app.resize_companion()
+	await frames()
+	var window: Window = app.companion_window
+	var a: Dictionary = app.model.state.camp.activity
+	a.ready_for = 0.0
+	var arena: Control = app.desktop_view.get_child(0)
+	var cabinet: Control = arena.garden_bubble_view
+	expect(window.content_scale_size == Vector2i(480, 400), "uses existing logical cabinet size")
+	expect(is_instance_valid(cabinet), "modern cabinet is active")
+	await capture(window, "board")
+	var old: Vector2i = window.size
+	window.size = Vector2i(384, 320)
+	await frames()
+	app.resize_companion()
+	await frames()
+	expect(window.size == Vector2i(384, 320), "small size keeps original aspect ratio")
+	await capture(window, "small")
+	window.size = Vector2i(552, 460)
+	await frames()
+	app.resize_companion()
+	await frames()
+	expect(window.size == Vector2i(552, 460), "large size keeps original aspect ratio")
+	await capture(window, "large")
+	window.size = old
+	await frames()
+	var pressed: Array = [a.color, a.next]
+	if pressed[0] == pressed[1]:
+		a.next = (a.next + 1) % 4
+		pressed[1] = a.next
+	await frames()
+	click(window, arena.bubble_swap.get_rect().get_center())
+	expect([a.color, a.next] == [pressed[1], pressed[0]] and a.shots == 0, "clicking next swaps only")
+	key(window, KEY_X)
+	expect([a.color, a.next] == pressed and a.shots == 0, "X swaps only")
+	click(window, Vector2(200, 370))
+	expect(cabinet.symbols and a.shots == 0, "symbol control cannot fire")
+	click(window, Vector2(300, 370))
+	expect(cabinet.light_fx and a.shots == 0, "light effect control cannot fire")
+	await capture(window, "symbols")
+	click(window, Vector2(25, 38))
+	expect(a.shots == 0, "header click cannot fire")
+	key(window, KEY_SPACE)
+	key(window, KEY_SPACE)
+	expect(a.shots == 1, "Space fires once while a shot is in progress")
+	Deluxe.tick(a, 2.0)
+	if a.stage_wait > 0:
+		Deluxe.tick(a, 2.0)
+	click(window, Vector2(241, 150))
+	expect(a.shots == 2, "playfield click shoots")
+	Deluxe.tick(a, 2.0)
+	# Build deterministic pop/drop and coin flight for visual inspection.
+	a.shot = {}
+	a.ended = false
+	a.stage_wait = 0
+	a.bubble.press = 0
+	a.bubble.credit = Bubble.COIN_GOALS[0] - 5
+	a.score = 0
+	a.combo = 1
+	fixture(a, [[2, 0, 0], [2, 1, 1], [3, 1, 1], [3, 2, 2, true], [4, 2, 3], [4, 3, 3]])
+	Bubble.resolve(a, Vector2i(1, 1), Vector2i(2, 1), 1, Vector2.ZERO)
+	await frames(12)
+	await capture(window, "burst")
+	expect(a.score == 108 and cabinet.reward_target == 4, "visual effects never settle score or coins")
+	await frames(24)
+	await capture(window, "drops")
+	# Keep the full app rendering while measuring both FX budgets.
+	Bubble.prepare(a)
+	arena.set_process(false)
+	performance["full"] = await timings(cabinet, arena.garden_bubble_audio, a, false)
+	performance["light"] = await timings(cabinet, arena.garden_bubble_audio, a, true)
+	performance["renderer"] = RenderingServer.get_video_adapter_name()
+	performance["window"] = [window.size.x, window.size.y]
+	arena.set_process(true)
+	var coins: int = app.model.state.profile.coins
+	Bubble.finish(a, "时间到")
+	a.end_for = 0.0
+	app._process(.01)
+	await frames(16)
+	var result: Dictionary = app.model.state.camp.activity_result
+	expect(result.get("coins", 0) == 4 and app.model.state.profile.coins == coins + 4, "visible round settles once")
+	expect(app.desktop_view.get_node_or_null("ArcadeCoinResult") != null, "settlement foregrounds coin count")
+	await capture(window, "result")
+	click(window, Vector2(71, 357))
+	click(window, Vector2(71, 357))
+	await frames()
+	expect(app.model.state.camp.activity_counter == result.id + 1 and app.model.state.profile.coins == coins + 4, "repeated replay clicks do not duplicate settlement")
+	var first_arena: Control = app.desktop_view.get_child(0)
+	# Compare cabinet counts, then verify the first tree was released.
+	var node_baseline := get_node_count()
+	for i in range(4):
+		app.desktop_view.exit_activity()
+		await frames()
+		app.model.camp_goals.start_activity("play_bubble")
+		app.resize_companion()
+		await frames()
+	expect(not is_instance_valid(first_arena), "closing the cabinet frees its effect and audio children")
+	expect(get_node_count() <= node_baseline + 2, "repeated opens do not grow the scene tree")
+	expect(app.model.state.profile.coins == coins + 4, "repeated mid-round exits leave the wallet unchanged")
+	app.desktop_view.exit_activity()
+	app.flush_save()
+	app.queue_free()
+	await frames()
+
+
