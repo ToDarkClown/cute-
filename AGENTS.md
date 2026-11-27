@@ -23,3 +23,10 @@
 - 默认 Godot Standard、GDScript、Compatibility，工程放 `game/`。本方案已授权布阵守护与桌边陪伴；不扩展到探索、繁殖、联网或未列出的内容。
 - 修改文档、方案数据或素材路径后运行 `python design/garden-guard/validate_plan.py`；重新生成 PDF 时逐页检查。
 
+
+## AI Game Studio 任务路由
+
+- 游戏体验类任务默认由主 Agent 担任游戏总监，按需读取 `.agents/skills/garden-guard-studio/SKILL.md`。简单且明确的局部问题走快速模式。玩法体验、UI、动效和音效走标准模式。核心循环、跨模式经济、整体美术和复杂系统走深度模式。
+- 收到“不好玩、太简陋、动作机械、帮我完善”等反馈时，先定位目标体验，核对 S5 和相关专项，按当前任务授权复现并找根因。低风险、可逆的局部表现可自主迭代。重大方向、正式经济／概率、存档、架构或玩法范围变更先请用户确认。当前任务禁止试玩时遵守该限制。
+- 调用专业 Agent 依宿主能力和任务授权，单 Agent 可按 Skill 承担对应职责。共享系统单一负责人，实际 Windows 前台交互串行。体验工作同时提交工程与体验证据，缺失的证据明确标注。入口见 `design/garden-guard/ai-studio/README.md`。
+
