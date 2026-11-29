@@ -1,6 +1,9 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
+const EconomyScore = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 
 const Data = preload("res://scripts/garden_guard/breakout_catalog.gd")
+const Levels = preload("res://scripts/garden_guard/breakout_levels.gd")
 const STEP := 1.0 / 120.0
 const FIELD := Rect2(22, 69, 436, 268)
 const PADDLE_Y := 310.0
@@ -13,13 +16,28 @@ const ORIGIN := Vector2(58, 91)
 const EVENT_LIMIT := 64
 const EVENTS := ["stage", "launch", "rail", "paddle", "hit", "break", "burst", "power", "split",
 	"net", "lost", "clear", "finish", "shot", "magnet", "combo", "assist"]
+const EVENT_VALUE_LIMITS := {"stage":Data.MAX_STAGE, "clear":Data.MAX_STAGE, "finish":Data.SCORE_CAP, "combo":Limits.COUNTER}
 const EPS := .0001
+## With a handful of crates left, this long without a hit summons the gentle aim.
+const STALL_WAIT := 6.0
+## Rail bounces without touching a crate also count as a stalled ball.
+const RAIL_LIMIT := 18
 
 static func prepare(a: Dictionary) -> void:
 	a.breakout = {"v": 1, "tick": 0.0, "balls": [], "drops": [], "bolts": [], "bricks": [],
 		"powers": {}, "net": 0, "shoot_in": 0.0, "last_break": 0.0, "last_x": 240.0,
 		"paddle_v": 0.0, "serve_in": 0.0, "serve_angle": .32, "events": [], "seq": 0,
-		"left": 0, "entry": 0.0, "assist": false, "next_drop": 0.0}
+		"left": 0, "entry": 0.0, "assist": false, "next_drop": 0.0, "stall": 0.0,
+		"rails": 0, "drop_kind": "triple"}
+	# Endless survival: the run ends with the last life, never with a clock.
+	a.duration = 0.0
+	a.elapsed = 0.0
+	a.ended = false
+	a.won = false
+	a.stage_wait = 0.0
+	a.end_for = 0.0
+	if not a.has("level_seed") or int(a.level_seed) <= 0:
+		a.level_seed = 0x51ed270
 	a.pet_x = 240.0
 	a.ready_for = .44
 	board(a)
@@ -32,6 +50,12 @@ static func uid(a: Dictionary) -> int:
 static func center(b: Dictionary) -> Vector2:
 	return ORIGIN + Vector2(b.col, b.row) * CELL
 
+static func level(a: Dictionary) -> Dictionary:
+	return Levels.config_for(int(a.stage), int(a.get("level_seed", 0)))
+
+static func level_name(a: Dictionary) -> String:
+	return str(level(a).get("name", "果畦"))
+
 static func board(a: Dictionary) -> void:
 	var s: Dictionary = a.breakout
 	s.bricks.clear()
@@ -41,8 +65,12 @@ static func board(a: Dictionary) -> void:
 	s.entry = 0.0
 	s.last_break = a.elapsed
 	s.assist = false
+	s.stall = 0.0
+	s.rails = 0
 	s.next_drop = a.elapsed
-	var rows: Array = Data.LEVELS[int(a.stage) - 1][1]
+	var spec := level(a)
+	s.drop_kind = str(spec.get("drop", "triple"))
+	var rows: Array = spec.get("rows", [])
 	for row in range(rows.size()):
 		for col in range(rows[row].length()):
 			var type: String = rows[row][col]
@@ -150,16 +178,16 @@ static func step(a: Dictionary, dt: float) -> void:
 	a.ready_for = maxf(0.0, a.ready_for - dt)
 	s.paddle_v = lerpf(s.paddle_v, clampf((a.pet_x - s.last_x) / dt, -750.0, 750.0), .24)
 	s.last_x = a.pet_x
+	# A run clock paces drops and the anti-stall help. It never ends the run.
 	if a.shots > 0:
-		a.elapsed = minf(a.duration, a.elapsed + dt)
-		if a.elapsed >= a.duration - EPS:
-			a.elapsed = a.duration
-			finish(a, false)
-			return
+		Limits.advance(a, dt)
 	if a.stage_wait > 0.0:
 		a.stage_wait = maxf(0.0, a.stage_wait - dt)
 		if a.stage_wait <= EPS:
 			a.stage_wait = 0.0
+			if int(a.stage) >= Data.MAX_STAGE:
+				finish(a, true)
+				return
 			a.stage += 1
 			board(a)
 		return
@@ -177,9 +205,14 @@ static func step(a: Dictionary, dt: float) -> void:
 	if a.await_launch:
 		return
 	update_bolts(a, dt)
-	if s.left > 0 and s.left <= 3 and not s.assist and a.elapsed - s.last_break >= 10.0:
-		s.assist = true
-		emit(a, "assist", Vector2(240, 265))
+	if s.left > 0 and not s.assist:
+		# Two stalls: no crate touched for a while, or a ball that only sees rails.
+		if s.left <= 4 and float(s.get("stall", 0.0)) >= STALL_WAIT:
+			aid(a)
+		elif int(s.get("rails", 0)) >= RAIL_LIMIT:
+			aid(a)
+	if s.left > 0:
+		s.stall = minf(60.0, float(s.get("stall", 0.0)) + dt)
 	for i in range(s.balls.size() - 1, -1, -1):
 		var ball: Dictionary = s.balls[i]
 		if s.left == 0:
@@ -196,14 +229,16 @@ static func step(a: Dictionary, dt: float) -> void:
 			emit(a, "lost", Vector2(ball.x, FIELD.end.y), "", s.balls.size())
 			s.balls.remove_at(i)
 	if s.left == 0:
+		if a.has("cleared_count"):
+			a.cleared_count += 1
 		emit(a, "clear", Vector2(240, 175), "", a.stage)
-		if a.stage == Data.LEVELS.size():
-			finish(a, true)
-		else:
-			a.stage_wait = .59
-			a.await_launch = true
-			s.balls.clear()
-			s.bolts.clear()
+		# Endless ladder: every cleared board opens the next one.
+		a.stage_wait = .66
+		a.await_launch = true
+		s.balls.clear()
+		s.bolts.clear()
+		s.stall = 0.0
+		s.rails = 0
 		return
 	if s.balls.is_empty():
 		record_combo(a)
@@ -213,8 +248,17 @@ static func step(a: Dictionary, dt: float) -> void:
 		s.serve_in = .24
 		s.serve_angle = -s.serve_angle
 		a.await_launch = true
-		if a.lives == 0:
+		if a.lives <= 0:
 			finish(a, false)
+
+## Gentle help for the last crates: the paddle steers returns towards what is
+## left. The ball is never teleported and the physics are never rewritten.
+static func aid(a: Dictionary) -> void:
+	var s: Dictionary = a.breakout
+	s.assist = true
+	s.stall = 0.0
+	s.rails = 0
+	emit(a, "assist", Vector2(240, 265))
 
 static func mirror(a: Dictionary) -> void:
 	# Existing companion consumers read the primary ball in this format.
@@ -227,6 +271,8 @@ static func mirror(a: Dictionary) -> void:
 		a.velocity = [balls[0].vx, balls[0].vy]
 
 static func finish(a: Dictionary, won: bool) -> void:
+	if a.ended:
+		return
 	a.ended = true
 	a.won = won
 	a.end_for = .78
@@ -382,6 +428,7 @@ static func move_ball(a: Dictionary, ball: Dictionary, time: float) -> void:
 				a.breakout.powers.erase("net")
 			emit(a, "net", p, "", 0, normal, ball.id)
 		else:
+			a.breakout["rails"] = int(a.breakout.get("rails", 0)) + 1
 			emit(a, "rail", p, "", 0, normal, ball.id)
 		p += normal * .035
 		var reflected := motion_direction(v.bounce(normal))
@@ -427,12 +474,15 @@ static func damage(a: Dictionary, b: Dictionary, force: int, direction: Vector2,
 		return
 	if b.hp == 0:
 		return
+	var s: Dictionary = a.breakout
+	s.stall = 0.0
+	s.rails = 0
 	b.hp = maxi(0, b.hp - force)
 	if b.hp > 0:
-		a.score = mini(10000, a.score + 2)
+		EconomyScore.note_credit(a, 2)
+		a.score = mini(Data.SCORE_CAP, a.score + 2)
 		emit(a, "hit", p, b.type, 2, direction, b.id)
 		return
-	var s: Dictionary = a.breakout
 	s.left -= 1
 	s.last_break = a.elapsed
 	s.assist = false
@@ -441,7 +491,8 @@ static func damage(a: Dictionary, b: Dictionary, force: int, direction: Vector2,
 	var points: int = Data.BRICKS[b.type][1]
 	if ball_id > 0 and active(a, "gold"):
 		points *= int(Data.POWERS.gold[2])
-	a.score = mini(10000, a.score + points)
+	EconomyScore.note_credit(a, points)
+	a.score = mini(Data.SCORE_CAP, a.score + points)
 	emit(a, "break", p, b.type, points, direction, b.id)
 	if b.type == "X":
 		chain.append(Vector3(b.col, b.row, Data.CHAIN_RADIUS))
@@ -459,7 +510,9 @@ static func rng(a: Dictionary, upper: int) -> int:
 
 static func drop(a: Dictionary, p: Vector2, lucky: bool) -> void:
 	var s: Dictionary = a.breakout
-	var kind: String = Data.LEVELS[int(a.stage) - 1][2]
+	var kind: String = str(s.get("drop_kind", "triple"))
+	if not kind in Data.POWERS:
+		kind = "triple"
 	if not lucky:
 		var roll := rng(a, 100)
 		for key in Data.POWERS:
@@ -543,19 +596,25 @@ static func number(value: Variant, minimum: float, maximum: float, integral := f
 		and (not integral or value == int(value))
 
 static func valid(a: Dictionary) -> bool:
-	if not a.get("breakout") is Dictionary or not number(a.stage, 1, Data.LEVELS.size(), true) \
+	if not a.get("breakout") is Dictionary or not number(a.stage, 1, Data.MAX_STAGE, true) \
 			or not number(a.get("pet_x"), FIELD.position.x + 38, FIELD.end.x - 38) or a.lives > 3:
 		return false
 	var s: Dictionary = a.breakout
 	if s.get("v") != 1 or not s.get("assist") is bool or not s.get("powers") is Dictionary:
 		return false
+	# Seeds come from the shared 32-bit stream and may exceed the signed range.
+	if a.has("level_seed") and not number(a.level_seed, 1, 4294967295, true):
+		return false
 	for bounds in [["tick", 0, STEP + EPS], ["net", 0, Data.POWERS.net[2]],
 		["shoot_in", -.01, Data.POWERS.rapid[2]], ["last_break", 0, a.elapsed],
 		["last_x", 60, 420], ["paddle_v", -750, 750], ["serve_in", 0, .24],
-		["serve_angle", -.55, .55], ["seq", 0, 1000000], ["left", 0, 48],
-		["entry", 0, 1], ["next_drop", 0, 121]]:
-		if not number(s.get(bounds[0]), bounds[1], bounds[2], bounds[0] in ["seq", "left", "net"]):
+		["serve_angle", -.55, .55], ["seq", 0, Limits.COUNTER], ["left", 0, 48],
+		["entry", 0, 1], ["next_drop", 0, Limits.ELAPSED + Data.DROP_INTERVAL], ["stall", 0, 60],
+		["rails", 0, 400]]:
+		if not number(s.get(bounds[0], 0), bounds[1], bounds[2], bounds[0] in ["seq", "left", "net"]):
 			return false
+	if s.has("drop_kind") and not s.drop_kind in Data.POWERS:
+		return false
 	for kind in s.powers:
 		if not kind in Data.POWERS or not number(s.powers[kind], EPS, Data.POWERS[kind][1]):
 			return false
@@ -572,20 +631,31 @@ static func valid(a: Dictionary) -> bool:
 			ids[item.id] = true
 			if key != "bricks" and (not number(item.get("x"), 20, 460) or not number(item.get("y"), 60, 350)):
 				return false
-	var rows: Array = Data.LEVELS[int(a.stage) - 1][1]
+	# The board is rebuilt from the run seed, never stored in the save. Older
+	# saves predate the seed, so they keep their bricks without a layout check.
+	var rows: Array = []
+	var seeded: bool = a.has("level_seed") and int(a.level_seed) > 0
+	if seeded:
+		rows = Levels.config_for(int(a.stage), int(a.level_seed)).get("rows", [])
+	for row in rows:
+		if not row is String:
+			return false
 	var cells := {}
 	var left := 0
 	var layout_size := 0
 	for row in rows:
 		layout_size += row.length() - row.count(".")
-	if s.bricks.size() != layout_size:
+	if seeded and s.bricks.size() != layout_size:
 		return false
 	for b in s.bricks:
-		if not number(b.get("row"), 0, rows.size() - 1, true) or not number(b.get("col"), 0, 7, true):
+		if not number(b.get("row"), 0, Levels.MAX_ROWS - 1, true) or not number(b.get("col"), 0, 7, true):
 			return false
 		var cell := int(b.row) * 8 + int(b.col)
-		if cell in cells or not b.get("type") in Data.BRICKS or rows[int(b.row)][int(b.col)] != b.type \
-				or not number(b.get("hp"), 0, Data.BRICKS[b.type][0], true):
+		if cell in cells or not b.get("type") in Data.BRICKS:
+			return false
+		if seeded and rows[int(b.row)][int(b.col)] != b.type:
+			return false
+		if not number(b.get("hp"), 0, Data.BRICKS[b.type][0], true):
 			return false
 		cells[cell] = true
 		left += int(b.hp > 0)
@@ -609,7 +679,7 @@ static func valid(a: Dictionary) -> bool:
 	for e in s.events:
 		if not e is Dictionary or not e.get("kind") in EVENTS or not number(e.get("seq"), previous + 1, s.seq, true) \
 				or not number(e.get("x"), 0, 480) or not number(e.get("y"), 0, 400) \
-				or not number(e.get("value"), 0, 10000, true) or not number(e.get("combo"), 0, 1000, true) \
+				or not number(e.get("value"), 0, EVENT_VALUE_LIMITS.get(e.kind, 10000), true) or not number(e.get("combo"), 0, Limits.COUNTER, true) \
 				or not number(e.get("id"), 0, a.next_id - 1, true) \
 				or not number(e.get("dx"), -1.001, 1.001) or not number(e.get("dy"), -1.001, 1.001) \
 				or not (e.get("type") in Data.BRICKS or e.get("type") in Data.POWERS or e.get("type") == ""):

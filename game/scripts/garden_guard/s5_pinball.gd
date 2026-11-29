@@ -1,4 +1,6 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
+const EconomyScore = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 ## Serializable table simulation. Only this script changes pinball gameplay state.
 const Layout = preload("res://scripts/garden_guard/s5_pinball_layout.gd")
 const STEP := 1.0 / 120.0
@@ -111,7 +113,7 @@ static func tick(a: Dictionary, dt: float) -> void:
 	table.clock += minf(dt, .1)
 	while table.clock + .00000001 >= STEP and a.lives > 0 and not a.await_launch:
 		table.clock = maxf(0.0, table.clock - STEP)
-		a.elapsed += STEP
+		Limits.advance(a, STEP)
 		a.feedback_for = maxf(0.0, a.feedback_for - STEP)
 		step_table(a)
 	if a.await_launch:
@@ -469,7 +471,8 @@ static func scoring(a: Dictionary, kind: String, index: int, p: Vector2, points:
 	publish(a, kind, p, index, a.combo)
 
 static func score(a: Dictionary, points: int, p: Vector2) -> void:
-	a.score = mini(10000, a.score + points)
+	EconomyScore.note_credit(a, points)
+	a.score = mini(Limits.SCORE, a.score + points)
 	publish(a, "score", p, 0, points)
 
 static func notice(a: Dictionary, message: String) -> void:
@@ -502,7 +505,7 @@ static func valid(a: Dictionary) -> bool:
 		if not in_range(table.get(fields[0]), 0, fields[1]):
 			return false
 	for fields in [["seeds", 15], ["crops", 7], ["mission", 5], ["progress", 3],
-			["completed", 1000], ["flower_goal", 2], ["water_pulses", 3]]:
+			["completed", Limits.COUNTER], ["flower_goal", 2], ["water_pulses", 3]]:
 		if not in_range(table.get(fields[0]), 0, fields[1], true):
 			return false
 	if table.progress >= MISSION_TARGETS[int(table.mission)]:

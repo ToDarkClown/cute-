@@ -65,6 +65,7 @@ var start_button: Button
 var details_button: Button
 var fruit_win: FruitWinEffect
 var fruit_awards := PackedInt32Array()
+var fruit_display_awards := PackedInt32Array()
 var fruit_grade := 0
 var fruit_preview: Dictionary
 var last_fruit_round: Dictionary
@@ -127,7 +128,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 	get_window().focus_exited.connect(stop_repeat)
 	counter = app.label(self, "", Vector2(25, 61), 17)
 	counter.add_theme_color_override("font_color", CREAM)
-	preview_enabled = OS.is_debug_build() and "--slot-effects-debug" in OS.get_cmdline_user_args()
+	preview_enabled = practice() and OS.is_debug_build() and "--slot-effects-debug" in OS.get_cmdline_user_args()
 	if fruit:
 		fruit_win.setup(self)
 		fruit_grade = FruitWinEffect.grade(activity())
@@ -243,8 +244,20 @@ func skip_reel_win() -> void:
 func activity() -> Dictionary:
 	return app.model.state.camp.activity
 
+func practice() -> bool:
+	return activity().get("practice", false)
+
+func currency() -> String:
+	return "筹码" if practice() else "金币"
+
 func balance() -> int:
-	return app.model.state.profile.coins
+	if practice():
+		return int(app.model.camp_goals.session_chips.get("chips", 0))
+	@warning_ignore("integer_division")
+	return int(app.model.state.profile.coins) / Rules.CHIP_UNIT
+
+func available_amount() -> int:
+	return balance() * Rules.CHIP_UNIT if practice() else int(app.model.state.profile.coins)
 
 func ready_to_act() -> bool:
 	var a := activity()
@@ -282,7 +295,7 @@ func adjust_stake(amount: int) -> bool:
 	if not ready_to_act():
 		return false
 	var a := activity()
-	var next := clampi(int(a.stake) + amount, 1, Rules.MAX_BET)
+	var next := Rules.next_stake(int(a.stake), amount, false)
 	if next == a.stake:
 		return false
 	a.stake = next
@@ -293,7 +306,7 @@ func adjust_stake(amount: int) -> bool:
 
 func adjust_bet(index: int, amount: int) -> bool:
 	var previous_balance := balance()
-	if not ready_to_act() or not Rules.adjust_bet(activity(), app.model.state.profile, index, amount):
+	if not ready_to_act() or not Rules.adjust_bet(activity(), {"chips": balance()}, index, amount):
 		return false
 	if app.commit("", ""):
 		if amount > 0:
@@ -325,6 +338,12 @@ func cue(name: String, pitch: float = 1.0) -> void:
 		app.audio.cabinet_sound(sounds.clip(name), pitch)
 
 func start() -> void:
+	if ready_to_act() and practice() and balance() == 0:
+		app.model.camp_goals.reset_slot_session()
+		displayed_payout = 0
+		last_signature = []
+		refresh()
+		return
 	if fruit and can_skip_fruit() and not app.modal_open:
 		skip_fruit_win()
 		return
@@ -338,12 +357,11 @@ func start() -> void:
 	stop_repeat()
 	prior_grid = a.grid.duplicate()
 	prior_lamp = int(a.stop)
-	var profile: Dictionary = app.model.state.profile
 	var due := Rules.bet_total(a.repeat_bets) if fruit else 0
-	var accepted: bool = Rules.spin_fruit(a, profile) if fruit else Rules.spin_reels(a, profile)
+	var accepted: bool = app.model.camp_goals.play_cabinet_round(a.id, a.round_revision)
 	if accepted and app.commit("", ""):
 		if due > 0:
-			app.resource_badge("金币", -due, false, Rect2(20, 85, 190, 86))
+			app.resource_badge(currency(), -due * Rules.CHIP_UNIT, false, Rect2(20, 85, 190, 86))
 		if not fruit:
 			reel_win.clear()
 			preview_grid.clear()
@@ -377,6 +395,7 @@ func begin_fruit_round(a: Dictionary) -> void:
 	fruit_win.clear()
 	fruit_grade = FruitWinEffect.grade(a)
 	fruit_awards = FruitWinEffect.awards(a)
+	fruit_display_awards = FruitWinEffect.awards(a, true)
 	if preview_enabled:
 		last_fruit_round = a.duplicate(true)
 	var count: int = Rules.TRACK.size()
@@ -619,7 +638,7 @@ func count_coins(amount: int, clock: float) -> void:
 func refresh() -> void:
 	var a := activity()
 	var allowed := ready_to_act()
-	var signature := [balance(), a.stake, a.stop, a.paid, a.spun, a.bets.hash(), a.repeat_bets.hash(), allowed, motion, refund_left,
+	var signature := [available_amount(), a.stake, a.stop, a.paid, a.spun, a.bets.hash(), a.repeat_bets.hash(), allowed, motion, refund_left,
 		[fruit_win.active, displayed_payout, fruit_preview.hash()] if fruit else [],
 		reel_win.active if not fruit else false, app.model.state.settings.reduced_motion]
 	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
@@ -630,7 +649,8 @@ func refresh() -> void:
 		shown_payout = displayed_payout if fruit else 0
 	if fruit and not fruit_preview.is_empty():
 		shown_payout = int(a.paid)
-	counter.text = "账户金币  %d" % (balance() - int(a.paid) + shown_payout - refund_left)
+	var shown_balance := (balance() - int(a.paid) + shown_payout - refund_left) * Rules.CHIP_UNIT if practice() else available_amount()
+	counter.text = "%s  %s" % ["试玩筹码" if practice() else "永久金币", app.model.Economy.format(shown_balance)]
 	var counting := motion == "spin" and last_coin_sound >= 0.0 and elapsed - last_coin_sound < .14
 	var wallet_pop: float = fruit_win.wallet_pulse() if fruit else reel_win.wallet_pulse()
 	counter.pivot_offset = counter.size * .5
@@ -652,6 +672,9 @@ func refresh() -> void:
 		start_button.disabled = not allowed or (not reel_win.active and balance() < a.stake)
 		lever_hit.disabled = start_button.disabled
 		update_reels(a.grid if preview_grid.is_empty() else preview_grid)
+	if allowed and practice() and balance() == 0:
+		start_button.text = "重开试玩"
+		start_button.disabled = false
 	queue_redraw()
 
 func update_reels(grid: Array) -> void:
@@ -841,7 +864,7 @@ func draw_reels() -> void:
 	draw_circle(knob - Vector2(9, 12), 6, Color("ffd59a"), true, -1, true)
 	draw_set_transform(Vector2.ZERO)
 	box(Rect2(24, 407, 287, 47), Color("745025"), GOLD, 12)
-	ink("押注  %d 金币" % a.stake, Vector2(25, 427), 17, CREAM, 285, true)
+	ink("投入  %d %s" % [a.stake * Rules.CHIP_UNIT, currency()], Vector2(25, 427), 17, CREAM, 285, true)
 	ink("左键加押 · 右键减押", Vector2(25, 445), 12, MINT, 285, true)
 	var result := ""
 	var hint := "1 线 ×2   ·   2 线 ×8   ·   3 线 ×16   ·   最高 ×512"
@@ -849,18 +872,17 @@ func draw_reels() -> void:
 	if motion == "spin":
 		result = "转轮转动中…"
 	elif a.spun or preview:
-		var paid := preview_paid if preview else int(a.paid)
-		var round_stake := 1 if preview else int(a.round_stake)
+		var paid := preview_paid * Rules.CHIP_UNIT if preview else int(a.get("gold_paid", a.paid * Rules.CHIP_UNIT))
+		var round_stake := (1 if preview else int(a.round_stake)) * Rules.CHIP_UNIT
 		var net := paid - round_stake
 		won = not reel_lines.is_empty()
-		result = tr("返还 %d 金币") % paid if won else tr("本局未连线")
-		var net_label := tr("净收益 %+d 金币") % net if net != 0 else tr("本局回本")
-		hint = tr("%d 条连线   ·   %s") % [reel_lines.size(), net_label]
+		result = "返还 %d %s" % [paid, currency()]
+		hint = "%d 线 · 投入 %d · 净变化 %+d" % [reel_lines.size(), round_stake, net]
 		if preview:
 			hint = tr("调试样本   ·   %s") % hint
-	var short_of_coins: bool = motion.is_empty() and not a.spun and not preview and balance() < a.stake
+	var short_of_coins: bool = motion.is_empty() and not preview and balance() < a.stake
 	if short_of_coins:
-		hint = "金币不足，下局需 %d 金币" % a.stake
+		hint = "%s不足" % currency() if not a.spun else hint
 	box(Rect2(223, 58, 428, 29), WARNING_FILL if short_of_coins else Color("594322") if won else BED,
 		WARNING_RIM if short_of_coins else GOLD if won else Color("52735b"), 6)
 	ink(hint, Vector2(231, 78), 14, CREAM if short_of_coins or won else MINT, 412, true)
@@ -902,7 +924,7 @@ func draw_fruit() -> void:
 	var flash := draw_flash_strength()
 	var chase := award_chase(a)
 	var bets := a.staked as Array if motion == "spin" else Rules.next_bets(a)
-	ink("左键加押 · 右键减少 · 支持长按 · 每个角色最多押 50 金币", Vector2(222, 67), 12, MINT)
+	ink("左键加押 · 右键减少 · 100 / 500 / 1000 %s" % currency(), Vector2(222, 67), 12, MINT)
 	box(Rect2(18, 112, 645, 294), BED, Color("9c8050"), 14)
 	var shake := Vector2.ZERO
 	var strike := elapsed + (fruit_win.time if fruit_win.active else 0.0) - SPIN_TIME
@@ -988,12 +1010,12 @@ func draw_fruit() -> void:
 	draw_set_transform(Vector2.ZERO)
 	var due := Rules.bet_total(a.repeat_bets)
 	var total := Rules.bet_total(bets)
-	var summary := "已押  %d 金币" % total
+	var summary := "待投入 %d %s" % [total * Rules.CHIP_UNIT, currency()]
 	var short_of_coins := motion.is_empty() and due > balance()
 	if motion.is_empty() and due > 0:
-		summary = "押分 %d · 开局扣 %d 金币" % [total, due]
+		summary = "下轮投入 %d %s" % [due * Rules.CHIP_UNIT, currency()]
 	if short_of_coins:
-		summary = "差 %d 金币 · 右键减少押分" % (due - balance())
+		summary = "差 %d %s · 右键减少投入" % [due * Rules.CHIP_UNIT - available_amount(), currency()]
 		box(Rect2(215, 70, 436, 20), WARNING_FILL, WARNING_RIM, 6)
 	ink(summary, Vector2(222, 86), 13, CREAM if short_of_coins else GOLD)
 	for i in range(Rules.FRUIT_ACTORS.size()):
@@ -1055,9 +1077,11 @@ func draw_fruit_result(a: Dictionary, revealed: int) -> void:
 	if not awarded:
 		fruit_win.hide_result()
 		ink("正在跑灯" if rolling else "押选底部角色", Vector2(119, 230), 24, MINT, 441, true)
-		ink("等待停灯" if rolling else "每项 1–50 金币", Vector2(119, 281), 17, CREAM, 441, true)
+		ink("等待停灯" if rolling else "每项 100 / 500 / 1000 %s" % currency(), Vector2(119, 281), 17, CREAM, 441, true)
 		return
-	var paid := int(a.paid)
+	var paid := int(a.get("gold_paid", a.paid * Rules.CHIP_UNIT))
+	var invested := Rules.bet_total(a.staked) * Rules.CHIP_UNIT
+	var net_text := "投入 %d · 净变化 %+d %s" % [invested, paid - invested, currency()]
 	var settled := motion.is_empty() and not fruit_win.active
 	var special: bool = not str(a.special).is_empty() or a.gifts.size() > 1
 	if not a.gifts.is_empty() and (revealed == 0 or (special and motion == "spin")):
@@ -1072,9 +1096,10 @@ func draw_fruit_result(a: Dictionary, revealed: int) -> void:
 		return
 	fruit_win.multiplier.hide()
 	if not full:
-		ink("本轮获得金币", Vector2(119, 191), 21, GOLD if paid > 0 else MINT, 441, true)
+		ink("本轮返还 · " + currency(), Vector2(119, 191), 21, GOLD if paid > 0 else MINT, 441, true)
 		var counting := not settled and fruit_grade == 2
 		fruit_win.show_net(paid, fruit_win.time if counting else 1.0, .45 if counting else 0.0, .10, FruitWinEffect.PANEL.get_center().y)
+		ink(net_text, Vector2(119, 348), 15, CREAM, 441, true)
 		return
 	if special:
 		var title: String = "特殊派奖 · " + str(Rules.SPECIAL_NAMES.get(a.special, "送灯"))
@@ -1091,7 +1116,7 @@ func draw_fruit_result(a: Dictionary, revealed: int) -> void:
 		fruit_win.show_net(paid, age - FruitWinEffect.NET_START,
 			0.0 if settled else FruitWinEffect.NET_COUNT, FruitWinEffect.NET_BOUNCE, 297)
 	if fruit_win.net_label.visible:
-		ink("本轮获得金币", Vector2(119, 348), 15, CREAM, 441, true)
+		ink(net_text, Vector2(119, 348), 15, CREAM, 441, true)
 
 func draw_fruit_odds(title: String, odds: int, age: float) -> void:
 	var slide_start := FruitWinEffect.MULTIPLIER_START + FruitWinEffect.MULTIPLIER_HOLD
@@ -1151,7 +1176,7 @@ func draw_fruit_halo(center: Vector2, age: float) -> void:
 			Color(GOLD, flash * .67), 1.7, true)
 
 func draw_fruit_awards(a: Dictionary, revealed: int) -> void:
-	var amounts := fruit_awards if motion == "spin" or fruit_win.active else FruitWinEffect.awards(a)
+	var amounts := fruit_display_awards if motion == "spin" or fruit_win.active else FruitWinEffect.awards(a, true)
 	if a.gifts.size() in range(4, 9):
 		for i in range(revealed):
 			var center := Vector2(176 + (i % 4) * 109, 229 + int(i / 4.0) * 60)
@@ -1174,7 +1199,7 @@ func draw_fruit_award(lamp: int, paid: int, card: Rect2, compact: bool, age: flo
 	var center := card.position + (Vector2(23, 25) if compact else Vector2(59, 36))
 	draw_texture_rect(portrait, fitted_portrait(portrait, center, (33.0 if compact else 47.0) + hit * 5.0), false)
 	var odds := "抽奖格" if symbol[0] == Rules.REPLAY else "×%d" % symbol[1]
-	var coins := "+%d" % paid if compact else "+%d 金币" % paid
+	var coins := "+%d" % paid if compact else "+%d %s" % [paid, currency()]
 	var number := card.position + (Vector2(43, 20) if compact else Vector2(4, 76))
 	var width := 57 if compact else 110
 	ink(odds, number, 14 if compact else 16, GOLD, width, true)

@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 ## 连珠小径 (Zuma) rules.
 ##
 ## A level is one map and one to four waves. The chain is a queue of beads
@@ -47,6 +48,7 @@ const SPECIAL_BOMB := 1
 const SPECIAL_FREEZE := 2
 const SPECIAL_RETRO := 3
 const SPECIAL_NAMES := ["", "爆裂", "冰封", "回溯"]
+const Registry = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 const EVENTS := ["merge", "bomb", "freeze", "retro", "warn", "level", "level_clear", "timeout"]
 ## Only used when a corrupt save has no track at all; still a real map.
 const LEVEL_FALLBACK := [44.0, 268.0, 40.0, 210.0, 54.0, 148.0, 94.0, 100.0, 152.0, 72.0,
@@ -156,8 +158,6 @@ static func build_level(a: Dictionary, opening: bool = false) -> void:
 	a.level_score_start = int(a.get("score", 0))
 	a.ended = false
 	a.won = false
-	a.elapsed = 0.0
-	a.duration = 90.0 + 30.0 * float(waves(a).size())
 	a.stage_wait = 0.0
 	a.end_for = 0.0
 	a.ready_for = 1.25
@@ -169,7 +169,7 @@ static func build_level(a: Dictionary, opening: bool = false) -> void:
 ## A cleared level waits for the player instead of ending the round, so the
 ## result panel can offer "next level" without paying out twice.
 static func next_level(a: Dictionary) -> bool:
-	if not a.get("level_done", false) or a.ended:
+	if not a.get("level_done", false) or a.ended or int(a.level) >= Limits.STAGE:
 		return false
 	a.level = int(a.level) + 1
 	build_level(a)
@@ -179,6 +179,8 @@ static func retry_level(a: Dictionary) -> bool:
 	if a.get("level_done", false):
 		return false
 	a.score = int(a.get("level_score_start", 0))
+	a.economy_attempt = int(a.get("economy_attempt", 1)) + 1
+	Registry.retry(a)
 	build_level(a)
 	return true
 
@@ -391,6 +393,8 @@ static func clear_stage(a: Dictionary) -> void:
 	var count := maxi(1, waves(a).size())
 	if int(a.stage) >= count:
 		a.level_done = true
+		if a.has("cleared_count"):
+			a.cleared_count += 1
 		a.level_done_for = 0.85
 		a.combo = 0
 		emit(a, "level_clear", Vector2(240, 178), 0, int(a.level))
@@ -415,7 +419,7 @@ static func tick(a: Dictionary, dt: float) -> void:
 		# The wave rolls out of the grotto during the ready countdown, so the
 		# chain is already moving when the player is allowed to shoot.
 		a.ready_for = maxf(0.0, a.ready_for - dt)
-		var leaving := minf(maxf(0.0, dt), a.duration - a.elapsed)
+		var leaving := maxf(0.0, dt)
 		while leaving > 0.0 and not a.ended:
 			var step := minf(leaving, 1.0 / 120.0)
 			leaving -= step
@@ -430,19 +434,15 @@ static func tick(a: Dictionary, dt: float) -> void:
 				board(a)
 				emit(a, "stage", Vector2(240, 178), 0, int(a.stage))
 		return
-	var remaining := minf(maxf(0.0, dt), a.duration - a.elapsed)
+	var remaining := maxf(0.0, dt)
 	while remaining > 0.0 and not a.ended and a.stage_wait <= 0.0:
 		var step := minf(remaining, 1.0 / 120.0)
 		remaining -= step
 		step_once(a, step)
-	if not a.ended and a.elapsed >= a.duration - 0.00001:
-		a.elapsed = a.duration
-		emit(a, "timeout", Vector2(240, 190))
-		fail(a)
 
 static func step_once(a: Dictionary, step: float) -> void:
 	var m: Dictionary = a.marble
-	a.elapsed += step
+	Limits.advance(a, step)
 	a.cooldown = maxf(0.0, a.cooldown - step)
 	a.feedback_for = maxf(0.0, a.feedback_for - step)
 	m.clock += step
@@ -747,7 +747,8 @@ static func clear_run(a: Dictionary, lo: int, hi: int) -> void:
 		emit(a, "bomb", center, color, count)
 	for i in range(count):
 		beads.remove_at(lo)
-	a.score = mini(999999, a.score + count * 10)
+	Registry.note_credit(a, count * 10)
+	a.score = mini(Limits.SCORE, a.score + count * 10)
 	emit(a, "score", center, color, count * 10)
 	mirror(a)
 	match special:
@@ -877,11 +878,11 @@ static func valid(a: Dictionary) -> bool:
 		return true
 	if not Levels.valid(a.marble_cfg):
 		return false
-	if not integer(a.get("level"), 1, 999999) or not integer(a.get("stage"), 1, 4):
+	if not integer(a.get("level"), 1, Limits.STAGE) or not integer(a.get("stage"), 1, 4):
 		return false
 	if not integer(a.get("world_seed", 0), 0, 2147483647):
 		return false
-	if not finite(a.get("level_score_start", 0), 0, 999999) or not a.get("level_done") is bool:
+	if not finite(a.get("level_score_start", 0), 0, Limits.SCORE) or not a.get("level_done") is bool:
 		return false
 	if not finite(a.get("combo_score", 0), 0, 999999):
 		return false

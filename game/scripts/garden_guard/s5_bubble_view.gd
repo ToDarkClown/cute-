@@ -1,4 +1,5 @@
 extends Control
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation for the garden bubble shooter. The activity owns every rule;
 ## this view only plays back numbered events with a shared bubble material.
 
@@ -244,7 +245,7 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 	reduced = quiet_motion
 	audio_ref = audio
 	var step := 0.0 if a.paused else dt
-	var second := ceili(a.duration - a.elapsed)
+	var second := floori(a.elapsed)
 	var modes := int(symbols) + 2 * int(light_fx) + 4 * int(reduced) + 8 * int(a.paused)
 	var has_preview: bool = Rules.can_play(a) and (int(a.color) == Rules.BOMB or int(a.color) == Rules.RAINBOW)
 	var needs_redraw: bool = second != last_second or modes != last_modes or has_preview != last_preview \
@@ -264,10 +265,12 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node
 		if end_age < 0.0:
 			end_age = 0.0
 			end_cause = a.get("end_cause", "line")
+			banner = ""
+			banner_time = 0.0
 			end_point = lowest_bubble()
 			end_launched = true
 			if audio_ref != null:
-				audio_ref.cue("time_up" if end_cause == "time" else "fail", 0)
+				audio_ref.cue("fail", 0)
 		for effect in effects:
 			if effect.life <= 0.0:
 				continue
@@ -512,7 +515,7 @@ func board_shift() -> Vector2:
 	if reduced:
 		return Vector2.ZERO
 	var amplitude := minf(2.2, shake * 11.0)
-	if end_age >= .14 and end_age <= .48 and end_cause != "time":
+	if end_age >= .14 and end_age <= .48:
 		amplitude += 1.5 * (1.0 - smoothstep(.14, .48, end_age))
 	return Vector2(sin(shake * 143.0 + end_age * 96.0) * amplitude, 0)
 
@@ -525,7 +528,7 @@ func piece_position(item: Dictionary) -> Vector2:
 
 ## Failure exit: the field empties from the top down without touching the rules.
 func end_offset(item: Dictionary) -> Vector2:
-	if end_age < 0.0 or reduced or end_cause == "time":
+	if end_age < 0.0 or reduced:
 		return Vector2.ZERO
 	var t := clampf((end_age - .28 - item.row * .055) / .30, 0.0, 1.0)
 	if t <= 0.0:
@@ -533,7 +536,7 @@ func end_offset(item: Dictionary) -> Vector2:
 	return Vector2(0, 620.0 * t * t)
 
 func end_fade() -> float:
-	if end_age < 0.0 or reduced or end_cause == "time":
+	if end_age < 0.0 or reduced:
 		return 1.0
 	var t := clampf((end_age - .44) / .46, 0.0, 1.0)
 	return 1.0 - smoothstep(0.35, 1.0, t)
@@ -541,8 +544,7 @@ func end_fade() -> float:
 func end_desaturate() -> float:
 	if end_age < 0.0 or reduced:
 		return 0.0
-	var k := smoothstep(.22, .72, end_age) * .55
-	return k * (.45 if end_cause == "time" else 1.0)
+	return smoothstep(.22, .72, end_age) * .55
 
 func swap_curve(p: float) -> float:
 	# Ease-out-back: the bubble arrives, nudges past the seat, then settles.
@@ -739,7 +741,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 				var extra := take_effect("text", Vector2(240, 296), Rules.GOLD, .98, gold_balls * Rules.GOLD_CREDIT)
 				extra.delay = .76 if not reduced else .26
 				extra.tier = 1
-				extra.text = "+%d 金币" % (gold_balls * Rules.GOLD_CREDIT)
+				extra.text = "+%d 奖励分" % (gold_balls * Rules.GOLD_CREDIT)
 		"score":
 			if e.value > 0:
 				var score_tier: int = 3 if e.value >= 180 else 2 if e.value >= 90 else int(e.value >= 40)
@@ -765,8 +767,7 @@ func receive(e: Dictionary, audio: Node) -> void:
 		"gold":
 			var prize := take_effect("text", free_text_at(at + Vector2(0, -26)), Rules.GOLD, .90, e.value)
 			prize.tier = 1 if not maxed() else 0
-			prize.text = "金币已满 +%d" % (e.value * Rules.GOLD_CREDIT) if maxed() \
-				else "金币泡泡 +%d" % (e.value * Rules.GOLD_CREDIT)
+			prize.text = "奖励分 +%d" % (e.value * Rules.GOLD_CREDIT)
 			spawn_sparks(at, Rules.GOLD, 8, true)
 		"reward":
 			coin_origin = at
@@ -793,9 +794,21 @@ func receive(e: Dictionary, audio: Node) -> void:
 			spawn_sparks(at + Vector2(65, 15), Rules.RAINBOW, 24, true)
 			audio.cue("harvest", 4)
 		"stage":
-			banner = "第 %d 关" % e.value
+			# A new board owns the field: nothing from the previous level may
+			# linger over it, so pending labels, drops and coin flights stop.
+			for effect in effects:
+				if effect.life > 0.0 and effect.kind in ["text", "drop"]:
+					effect.life = 0.0
+			for coin in coins:
+				coin.life = 0.0
+			preview = {}
+			preview_key = ""
+			var record: bool = int(activity.bubble.get("new_best", 0)) == int(e.value)
+			banner = ("第 %d 关 · 新高" % e.value) if record else ("第 %d 关" % e.value)
 			notice_kind = "stage"
 			banner_time = .63
+			if record:
+				spawn_sparks(Vector2(240, 170), Rules.GOLD, 10, true)
 	audio.cue(e.kind, e.value)
 
 func maxed() -> bool:
@@ -995,8 +1008,6 @@ func bomb_hex(center: Vector2, radius: float, color: Color) -> void:
 
 func end_message() -> String:
 	match end_cause:
-		"time":
-			return "时间到"
 		"blocked":
 			return "没有可用落点"
 	return "泡泡触及警戒线"
@@ -1005,20 +1016,19 @@ func draw_end_fx() -> void:
 	if end_age < 0.0:
 		return
 	var line_y: float = Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT
-	if end_cause != "time":
-		var flash := 1.0 - smoothstep(.05, .44, end_age)
-		if flash > .01:
-			foreground.draw_dashed_line(Vector2(43, line_y), Vector2(437, line_y),
-				Color(ALERT, .9 * flash), 2.0, 6.0, true, true)
-			for item in activity.grid:
-				if item.row >= Grid.DANGER_ROW - 1:
-					var p := piece_position(item)
-					foreground.draw_circle(p, Grid.RADIUS + 2.0 + 7.0 * (1.0 - flash),
-						Color(1, .96, .88, .30 * flash), true, -1, true)
-		if end_age > .14 and end_age < .52:
-			var k := clampf((end_age - .14) / .38, 0.0, 1.0)
-			field_ring(end_point, 8.0 + 90.0 * ease(k, .3),
-				Color(ALERT.lightened(.20), (1.0 - k) * .5), 2.6 - 1.4 * k)
+	var flash := 1.0 - smoothstep(.05, .44, end_age)
+	if flash > .01:
+		foreground.draw_dashed_line(Vector2(43, line_y), Vector2(437, line_y),
+			Color(ALERT, .9 * flash), 2.0, 6.0, true, true)
+		for item in activity.grid:
+			if item.row >= Grid.DANGER_ROW - 1:
+				var p := piece_position(item)
+				foreground.draw_circle(p, Grid.RADIUS + 2.0 + 7.0 * (1.0 - flash),
+					Color(1, .96, .88, .30 * flash), true, -1, true)
+	if end_age > .14 and end_age < .52:
+		var k := clampf((end_age - .14) / .38, 0.0, 1.0)
+		field_ring(end_point, 8.0 + 90.0 * ease(k, .3),
+			Color(ALERT.lightened(.20), (1.0 - k) * .5), 2.6 - 1.4 * k)
 	if end_age > .44:
 		foreground.draw_rect(Rect2(42, 56, 396, 249),
 			Color("f6ecd8", smoothstep(.44, .95, end_age) * .18))
@@ -1028,7 +1038,7 @@ func draw_end_fx() -> void:
 		var width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 22
 		var at := Vector2(240 - width * .5, 248)
 		panel(foreground, Rect2(at.x, at.y, width, 21), Color("fbeec8", alpha),
-			Color(ALERT.darkened(.12), alpha) if end_cause != "time" else Color("be9a5f", alpha), 8)
+			Color(ALERT.darkened(.12), alpha), 8)
 		copy(foreground, message, at + Vector2(11, 15), 13, Color(INK, alpha))
 
 func draw_ghost(at: Vector2, color: int) -> void:
@@ -1119,11 +1129,21 @@ func draw_effect(e: Dictionary) -> void:
 			var k: float = clampf(t / maxf(.01, life), 0.0, 1.0)
 			var alpha: float = 1.0 - smoothstep(.55, 1.0, k)
 			var rise: float = 0.0 if reduced else t * (18.0 if e.tier <= 1 else 24.0)
-			# Reserve the label's own width so tier text never leaves the field.
+			# Reserve the label's own size so tier text never leaves the field,
+			# then spend the remaining headroom on the rise. A label that starts
+			# near the ceiling simply rises less instead of being clipped.
 			var px := tier_px(e.tier)
 			var width := font.get_string_size(e.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-			var margin: float = width * .5 + 8.0
-			var pos := Vector2(clampf(at.x, margin, 476.0 - margin), clampf(at.y, 86, 300) - rise)
+			var margin: float = width * .5 + 6.0
+			var left := FIELD.position.x + 6.0 + margin
+			var right := FIELD.end.x - 6.0 - margin
+			if left > right:
+				left = FIELD.get_center().x
+				right = FIELD.get_center().x
+			var roof: float = FIELD.position.y + 8.0 + px * 0.72
+			var y := clampf(at.y, roof, 296.0)
+			y -= rise * clampf((y - roof) / 30.0, 0.0, 1.0)
+			var pos := Vector2(clampf(at.x, left, right), y)
 			var pop: float = 1.0 if reduced else 1.0 + .16 * (1.0 - smoothstep(0.0, .16, t))
 			draw_reward_text(e.text, pos, e.tier, alpha, pop)
 
@@ -1222,33 +1242,37 @@ func draw_hud() -> void:
 	panel(foreground, purse, Color("f8e9c2"), Color("cba85f"), 12)
 	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
 	draw_coin(foreground, Vector2(343, 24.5), 9.5 * bump, 1.0)
-	var purse_text := "预计 %d 金币" % roundi(shown_reward)
+	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
 	var purse_color := Color("745020")
-	if maxed():
-		purse_text = "%d 金币 · 已满" % roundi(shown_reward)
-		purse_color = Color("a4701f")
+
 	# While coins fly in, the purse itself reports the gain.
 	if coin_flight > 0.0 and coin_delta > 0:
-		purse_text = "+%d 金币" % coin_delta
+		purse_text = "+%s 金币" % CoinFormat.format(coin_delta)
 		purse_color = Color("b8801d")
-	copy(foreground, purse_text, Vector2(359, 24), 14, purse_color)
+	var purse_px := 14
+	if purse_text.length() > 12:
+		while purse_px > 8 and font.get_string_size(purse_text, HORIZONTAL_ALIGNMENT_LEFT, -1, purse_px).x > 98.0:
+			purse_px -= 1
+	copy(foreground, purse_text, Vector2(359, 24), purse_px, purse_color)
 	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
 		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
 	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)
 	foreground.draw_rect(Rect2(359, 31, 96, 3), Color("e2cda0"))
 	foreground.draw_rect(Rect2(359, 31, 96 * progress, 3), Color("d09b3d") if maxed() else Color("b3873d"))
 	copy(foreground, "田园泡泡龙", Vector2(20, 25), 22, INK)
-	copy(foreground, "第 %02d 关  ·  %d 秒" % [a.stage, ceili(a.duration - a.elapsed)], Vector2(21, 43), 12, MUTED)
+	var stage_text := "第 %d 关" % int(a.stage)
+	copy(foreground, stage_text, Vector2(21, 43), 12, MUTED)
 	var in_flight := 0
 	for effect in effects:
 		if effect.kind == "text" and effect.life > 0.0 and effect.age < effect.delay and effect.tier == 3:
 			in_flight += int(effect.value)
 	var score_text := "%d 分" % maxi(0, int(a.score) - in_flight)
-	var score_width := font.get_string_size(score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
-	copy(foreground, score_text, Vector2(314 - score_width, 27), 19, INK)
+	var point_size := 16 if score_text.length() > 8 else 19
+	var score_width := font.get_string_size(score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, point_size).x
+	copy(foreground, score_text, Vector2(314 - score_width, 27), point_size, INK)
 	var warning: bool = a.misses >= Rules.MISSES_TO_PRESS - 1
 	var line_tint := Color("b3705a") if warning else Color("a9915f")
-	if end_age >= 0.0 and end_cause != "time" and end_age < .6:
+	if end_age >= 0.0 and end_age < .6:
 		line_tint = ALERT.lerp(Color("a9915f"), smoothstep(.1, .6, end_age))
 	foreground.draw_dashed_line(Vector2(43, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT),
 		Vector2(437, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT), line_tint, 1.2, 6.0, true, true)
@@ -1327,6 +1351,14 @@ func draw_notice() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, Color("33261a", alpha * .75))
 		foreground.draw_string(font, Vector2(240 - width * .5, 182), message,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("fff6dd", alpha))
+		if notice_kind == "stage" and int(activity.bubble.get("new_best", 0)) == int(activity.stage):
+			# A short static spark line: no loop, no extra card, no payout.
+			var sparkle := Color(1.0, .94, .70, alpha * .9)
+			for i in range(2):
+				var side := -1.0 if i == 0 else 1.0
+				var at := Vector2(240 + side * (width * .5 + 16), 182 - px * .6)
+				foreground.draw_line(at - Vector2(5, 0), at + Vector2(5, 0), sparkle, 1.2, true)
+				foreground.draw_line(at - Vector2(0, 5), at + Vector2(0, 5), sparkle, 1.2, true)
 		return
 	# Status chips live next to the gauges, never over the bubbles.
 	var chip_width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16

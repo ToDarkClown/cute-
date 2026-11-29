@@ -128,6 +128,7 @@ func test_missions() -> void:
 
 func test_regression() -> Dictionary:
 	var legacy := Arcade.legacy_new_game("play_pinball", 982, false)
+	legacy.duration = 60.0
 	legacy.elapsed = 59.9
 	Arcade.tick(legacy, .2)
 	check(legacy.elapsed > 60.0 and not legacy.ended and Arcade.valid(legacy),
@@ -196,13 +197,15 @@ func test_settlement() -> void:
 		"load preserves the actual ball and task state")
 	a.score = 151
 	a.pinball.completed = 4
+	a.economy_ms = 60000.0
+	var expected: int = model.camp_goals.Registry.quote(a.kind, model.camp_goals.Registry.credit(a), 60000)
 	Rules.end(a, true)
 	a.end_for = 0.0
 	var coins: int = model.state.profile.coins
 	model.camp_goals.activity_tick(Pinball.STEP)
 	model.camp_goals.finish_activity()
-	check(model.state.profile.coins == coins + 7 and model.state.camp.activity_result.missions == 4,
-		"settlement pays the existing top tier once and records completed missions")
+	check(model.state.profile.coins == coins + expected and model.state.camp.activity_result.missions == 4,
+		"settlement pays the V3 quote once and records completed missions")
 	check(store.save(model.state) and store.load_state().camp.activity_result.missions == 4, "mission summary survives disk reload")
 
 func run() -> void:

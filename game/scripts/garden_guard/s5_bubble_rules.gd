@@ -1,6 +1,9 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 
 const Grid = preload("res://scripts/garden_guard/s5_bubble_grid.gd")
+const Levels = preload("res://scripts/garden_guard/s5_bubble_levels.gd")
+const Match = preload("res://scripts/garden_guard/s5_bubble_match.gd")
 const SHOT_SPEED := 700.0
 const WINDUP := 0.065
 const MISSES_TO_PRESS := 5
@@ -12,26 +15,21 @@ const DROP_POINTS := 20
 const EXTRA_POINTS := 15
 const COMBO_STEP := 20
 const ENERGY_TARGET := 8
+const MAX_STAGE := Limits.STAGE
 const GOLD_CREDIT := 40
 const COIN_GOALS := [240, 480]
 const BOMB := 6
 const RAINBOW := 7
 const GOLD := 8
 const EVENTS := ["warn", "combo", "bomb", "rainbow", "gold", "power_ready", "reward"]
-# Rows address eleven columns from left to right. Dots leave a gap.
-const TEMPLATES := [
-	["###########", "##########", "###########", ".########."],
-	["###########", ".########.", "..#######..", "...####..."],
-	["####...####", "####..####", "###.....###", ".##....##."],
-	["...#####...", "..######..", "..#######..", "...####..."],
-	["###########", "###....###", "###.....###", ".##....##."],
-	["###########", ".####.####", "..##...##..", "..##...##."],
-	[".#########.", ".########.", ".#####.....", ".#####...."],
-]
-
-static func start(a: Dictionary) -> void:
+## `world_seed` makes every generated level reproducible; `best_stage` is the
+## record already on the save, so the first new record of a run can be told
+## apart from the hundredth time the player re-enters level 3.
+static func start(a: Dictionary, world_seed: int = 0, best_stage: int = 0) -> void:
 	a.bubble = {"parity": 0, "revision": 0, "press": 0.0, "energy": 0, "power": 0,
-		"credit": 0, "max_pop": 0, "max_fall": 0, "template": -1}
+		"credit": 0, "max_pop": 0, "max_fall": 0, "template": 0, "level": 1,
+		"reached": 1, "cleared": 0, "best_stage": maxi(0, best_stage), "new_best": 0}
+	a.world_seed = maxi(0, world_seed)
 	prepare(a)
 
 static func random(a: Dictionary, count: int) -> int:
@@ -54,50 +52,44 @@ static func event(a: Dictionary, kind: String, at: Vector2, color: int = 0, valu
 	if a.events.size() > 24:
 		a.events.pop_front()
 
+## Builds the board for `a.stage`. Handcrafted for 1-5, generated from 6 on;
+## the catalogue owns shape, colours and the opening shot, this function only
+## copies cells into the activity and arms the launcher.
 static func prepare(a: Dictionary) -> void:
+	var armed := int(a.color)
+	var queued := int(a.next)
 	a.grid = []
 	a.misses = 0
 	a.bubble.parity = 0
 	a.bubble.revision += 1
-	var choices := TEMPLATES.size()
-	var template := random(a, choices)
-	if template == a.bubble.template:
-		template = (template + 1) % choices
-	a.bubble.template = template
-	var palette := mini(6, 4 + (int(a.stage) - 1) / 2)
-	var used := {}
-	for row in range(mini(6, 4 + int(a.stage) / 2)):
-		var mask: String = TEMPLATES[template][mini(row, 3)]
-		var color := 0
-		for col in range(Grid.columns(row, 0)):
-			if col % 2 == 0:
-				color = random(a, palette)
-			if col >= mask.length() or mask[col] == ".":
-				continue
-			var cell := Vector2i(col, row)
-			if row == 0 or Grid.neighbors(cell, 0).any(func(adj): return adj.y < row and used.has(adj)):
-				used[cell] = add(a, cell, color)
-	var prize_index := int(a.grid.size() * .65) + random(a, maxi(1, int(a.grid.size() * .22)))
-	a.grid[prize_index].gold = true
-	# Start with a reachable pair, including for narrow layouts.
-	var board := Grid.indexed(a.grid)
-	for x in [240.0, 165.0, 315.0, 80.0, 400.0]:
-		var path := Grid.trace(board, 0, Vector2(x, 154))
-		if path.cell == Grid.INVALID or path.contact == Grid.INVALID:
-			continue
-		for neighbor in Grid.neighbors(path.cell, 0):
-			if neighbor != path.contact and Grid.neighbors(path.contact, 0).has(neighbor) and board.has(neighbor):
-				var opening_color: int = board[path.contact].color
-				board[neighbor].color = opening_color
-				complete_palette(a, palette, [board[path.contact].id, board[neighbor].id])
-				a.color = opening_color
-				a.next = choose(a)
-				if a.stage > 1:
-					a.next = RAINBOW
-				return
-	complete_palette(a, palette, [])
-	a.color = choose(a)
-	a.next = RAINBOW if a.stage > 1 else choose(a)
+	var cfg := Levels.config_for(int(a.stage), int(a.world_seed))
+	a.bubble.template = int(cfg.get("template", 0))
+	a.bubble.level = int(cfg.get("level", a.stage))
+	for item in cfg.cells:
+		add(a, Vector2i(int(item.col), int(item.row)), int(item.color))
+	# One gold bubble sits low in the field so the credit route stays reachable
+	# without making the top of the board look special.
+	if not a.grid.is_empty():
+		var span := maxi(1, int(a.grid.size() * .2))
+		var index := mini(a.grid.size() - 1, int(a.grid.size() * .62) + random(a, span))
+		a.grid[index].gold = true
+	var available := colors(a)
+	var first := Levels.opening(cfg)
+	if not first.is_empty() and available.has(int(first.color)):
+		a.color = int(first.color)
+	else:
+		a.color = choose(a)
+	a.next = choose(a)
+	# Normal colours are seeded for the new board. Keep any unfired special
+	# in its original slot so a player can still decide when to use it.
+	if armed >= BOMB:
+		a.color = armed
+	if queued >= BOMB:
+		a.next = queued
+	sync_ammo(a)
+	a.bubble.reached = maxi(int(a.bubble.reached), int(a.stage))
+	a.bubble.new_best = int(a.stage) \
+		if int(a.stage) > 1 and int(a.stage) > int(a.bubble.best_stage) else 0
 
 static func complete_palette(a: Dictionary, size_of_palette: int, fixed: Array) -> void:
 	var counts := [0, 0, 0, 0, 0, 0]
@@ -214,60 +206,14 @@ static func snapshot(board: Dictionary, cells: Dictionary, parity: int) -> Array
 		images.append({"x": p.x, "y": p.y, "color": board[cell].color, "gold": board[cell].get("gold", false)})
 	return images
 
-## Pure outcome of one placement. `roll` is the colour the shot would take when
-## the rules normally draw one at random; preview passes -1 so that predicting a
-## shot never touches the activity's random stream.
+## Kept as a thin forwarder so every caller (preview, resolution, the level
+## checker) goes through exactly one implementation in `s5_bubble_match.gd`.
 static func plan(board: Dictionary, parity: int, cell: Vector2i, contact: Vector2i, color: int,
 		roll: int = -1) -> Dictionary:
-	var direct := {}
-	var placed := color if color < BOMB else maxi(0, roll)
-	if color == RAINBOW:
-		var roots := {}
-		for adjacent in Grid.neighbors(cell, parity):
-			if board.has(adjacent):
-				var tint: int = board[adjacent].color
-				if not roots.has(tint):
-					roots[tint] = []
-				roots[tint].append(adjacent)
-		var hit_tint: int = board[contact].color if board.has(contact) else -1
-		var best_size := 0
-		for tint: int in roots:
-			var size_of_group := Grid.connected(board, roots[tint], parity, tint).size()
-			if size_of_group > best_size or (size_of_group == best_size and tint == hit_tint):
-				best_size = size_of_group
-				placed = tint
-	elif color == BOMB:
-		for adjacent in Grid.neighbors(cell, parity):
-			if board.has(adjacent):
-				direct[adjacent] = true
-	var trial := board.duplicate()
-	trial[cell] = {"id": -1, "row": cell.y, "col": cell.x, "color": placed, "gold": false}
-	if color == BOMB:
-		# The bomb itself exists in the outcome for its independent burst.
-		direct[cell] = true
-	else:
-		var group := Grid.connected(trial, [cell], parity, placed)
-		if group.size() >= 3:
-			direct = group
-	return {"placed": placed, "direct": direct, "loose": loose_of(trial, direct, parity)}
+	return Match.plan(board, parity, cell, contact, color, roll)
 
 static func loose_of(board: Dictionary, direct: Dictionary, parity: int) -> Dictionary:
-	var loose := {}
-	if direct.is_empty():
-		return loose
-	var remain := {}
-	for cell: Vector2i in board:
-		if not direct.has(cell):
-			remain[cell] = board[cell]
-	var roots := []
-	for cell: Vector2i in remain:
-		if cell.y == 0:
-			roots.append(cell)
-	var support := Grid.connected(remain, roots, parity)
-	for cell in remain:
-		if not support.has(cell):
-			loose[cell] = true
-	return loose
+	return Match.loose_of(board, direct, parity)
 
 static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int, impact: Vector2) -> void:
 	if cell == Grid.INVALID:
@@ -282,7 +228,7 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 	var roll := -1
 	if color == BOMB or color == RAINBOW:
 		roll = choose(a)
-	var outcome := plan(board, parity, cell, contact, color, roll)
+	var outcome := Match.plan(board, parity, cell, contact, color, roll)
 	var placed: int = outcome.placed
 	board[cell] = add(a, cell, placed)
 	event(a, "attach", origin, placed, 0, [{"x": impact.x, "y": impact.y, "color": placed}])
@@ -297,6 +243,7 @@ static func resolve(a: Dictionary, cell: Vector2i, contact: Vector2i, color: int
 			event(a, "warn", impact)
 	if a.grid.is_empty():
 		a.stage_wait = CLEAR_TIME
+		mark_cleared(a)
 		event(a, "clear", Vector2(240, 172), 0, a.stage)
 	elif a.bubble.press <= 0.0:
 		check_line(a)
@@ -320,13 +267,13 @@ static func collect(a: Dictionary, board: Dictionary, direct: Dictionary, loose:
 	var base := matched + dropped
 	var bonus := maxi(0, popped.size() - 3) * EXTRA_POINTS
 	var points := roundi((base + bonus) * (100 + mini(100, (a.combo - 1) * COMBO_STEP)) / 100.0)
-	a.score = mini(10000, a.score + points)
+	a.score = mini(Limits.SCORE, a.score + points)
 	var before := rank(a.bubble.credit)
 	var prizes := 0
 	for images in [popped, falling]:
 		for image in images:
 			prizes += int(image.gold)
-	a.bubble.credit = mini(10000, a.bubble.credit + base + prizes * GOLD_CREDIT)
+	a.bubble.credit = mini(999999999, a.bubble.credit + base + prizes * GOLD_CREDIT)
 	var energy_before: int = a.bubble.energy
 	a.bubble.energy = mini(ENERGY_TARGET, energy_before + 1 + mini(3, int(a.combo) - 1) + int(popped.size() + falling.size() >= 8))
 	event(a, "pop", at, color, popped.size() + falling.size(), popped)
@@ -341,6 +288,13 @@ static func collect(a: Dictionary, board: Dictionary, direct: Dictionary, loose:
 		event(a, "combo", at, color, a.combo)
 	if rank(a.bubble.credit) > before:
 		event(a, "reward", at, GOLD, rank(a.bubble.credit))
+
+## The clear ledger, kept separate so the transition and the tests use one rule.
+static func mark_cleared(a: Dictionary) -> void:
+	if int(a.bubble.cleared) < int(a.stage):
+		a.bubble.cleared = int(a.stage)
+		if a.has("cleared_count"):
+			a.cleared_count += 1
 
 static func rank(credit: int) -> int:
 	return int(credit >= COIN_GOALS[0]) + int(credit >= COIN_GOALS[1])
@@ -390,7 +344,7 @@ static func finish(a: Dictionary, reason: String, cause: String = "") -> void:
 	a.won = a.stage > 1
 	a.feedback = reason
 	a.end_cause = cause if not cause.is_empty() else ("line" if reason.contains("警戒线") \
-		else "time" if reason == "时间到" else "blocked")
+		else "blocked")
 	a.end_for = 1.1
 	event(a, "finish", Vector2(240, 170), 0, a.score)
 
@@ -406,23 +360,24 @@ static func tick(a: Dictionary, dt: float) -> void:
 	if a.stage_wait > 0.0:
 		a.stage_wait = maxf(0.0, a.stage_wait - dt)
 		if a.stage_wait <= 0.0:
+			if int(a.stage) >= MAX_STAGE:
+				finish(a, "已达到关卡上限", "blocked")
+				return
 			a.stage += 1
 			prepare(a)
 			event(a, "stage", Vector2(240, 170), 0, a.stage)
 		return
-	var active_dt := minf(dt, a.duration - a.elapsed)
-	a.elapsed += active_dt
+	Limits.advance(a, dt)
 	if a.bubble.press > 0.0:
 		var previous: float = a.bubble.press
-		a.bubble.press = maxf(0.0, previous - active_dt)
+		a.bubble.press = maxf(0.0, previous - dt)
 		if previous > PRESS_TIME and a.bubble.press <= PRESS_TIME:
 			descend(a)
 		if a.bubble.press <= 0.0:
 			check_line(a)
 	elif not a.shot.is_empty():
-		flight(a, active_dt)
-	if a.elapsed >= a.duration:
-		finish(a, "时间到", "time")
+		flight(a, dt)
+
 static func number(value: Variant, low: float, high: float, whole: bool = false) -> bool:
 	return (value is float or value is int) and is_finite(value) and value >= low and value <= high and (not whole or int(value) == value)
 
@@ -470,8 +425,11 @@ static func valid(a: Dictionary) -> bool:
 	if not a.bubble is Dictionary or not a.get("grid") is Array or a.grid.size() > 100:
 		return false
 	var b: Dictionary = a.bubble
-	for spec in [["parity", 0, 1], ["revision", 1, 1000000], ["energy", 0, ENERGY_TARGET], ["power", 0, 1000],
-			["credit", 0, 10000], ["max_pop", 0, 100], ["max_fall", 0, 100], ["template", 0, TEMPLATES.size() - 1]]:
+	for spec in [["parity", 0, 1], ["revision", 1, Limits.COUNTER], ["energy", 0, ENERGY_TARGET], ["power", 0, Limits.COUNTER],
+			["credit", 0, 999999999], ["max_pop", 0, 100], ["max_fall", 0, 100],
+			["template", 0, Levels.SHAPES.size() - 1], ["level", 1, MAX_STAGE],
+			["reached", 1, MAX_STAGE], ["cleared", 0, MAX_STAGE],
+			["best_stage", 0, MAX_STAGE], ["new_best", 0, MAX_STAGE]]:
 		if not number(b.get(spec[0]), spec[1], spec[2], true):
 			return false
 	if not number(b.get("press"), 0, WARNING_TIME + PRESS_TIME):

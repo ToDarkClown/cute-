@@ -63,8 +63,8 @@ func snapshot(name: String, window: Window) -> void:
 func seed_for_draw() -> int:
 	for candidate in range(1, 3000):
 		var game := Slots.new_game(Slots.FRUIT, candidate)
-		game.bets.fill(1)
-		Slots.spin_fruit(game, {"coins": 100})
+		game.repeat_bets.fill(1)
+		Slots.spin_fruit(game, {"chips": 100})
 		if game.stop in Slots.DRAW_CELLS and game.special.is_empty() and game.paid < 40 and game.gifts.all(
 				func(lamp): return Slots.TRACK[lamp][0] != 0):
 			return candidate
@@ -73,8 +73,8 @@ func seed_for_draw() -> int:
 func seed_for_lamp(index: int) -> int:
 	for candidate in range(1, 4096):
 		var game := Slots.new_game(Slots.FRUIT, candidate)
-		game.bets.fill(1)
-		Slots.spin_fruit(game, {"coins": 100})
+		game.repeat_bets.fill(1)
+		Slots.spin_fruit(game, {"chips": 100})
 		if game.special.is_empty() and game.stop == index:
 			return candidate
 	return 1
@@ -82,8 +82,8 @@ func seed_for_lamp(index: int) -> int:
 func seed_for_feature(feature: String, gift_count: int = -1) -> int:
 	for candidate in range(1, 16384):
 		var game := Slots.new_game(Slots.FRUIT, candidate)
-		game.bets.fill(1)
-		Slots.spin_fruit(game, {"coins": 100})
+		game.repeat_bets.fill(1)
+		Slots.spin_fruit(game, {"chips": 100})
 		if game.special == feature and (gift_count < 0 or game.gifts.size() == gift_count):
 			return candidate
 	return 1
@@ -91,7 +91,7 @@ func seed_for_feature(feature: String, gift_count: int = -1) -> int:
 func seed_for_lines(count: int) -> int:
 	for candidate in range(1, 100000):
 		var game := Slots.new_game(Slots.REELS, candidate)
-		Slots.spin_reels(game, {"coins": 100})
+		Slots.spin_reels(game, {"chips": 100})
 		if Slots.winning_lines(game.grid).size() == count:
 			return candidate
 	return 1
@@ -108,13 +108,13 @@ func check_rules() -> void:
 	for seed_value in range(1, 31):
 		var reels := Slots.new_game(Slots.REELS, seed_value)
 		reels.stake = 5
-		var profile := {"coins": 10}
+		var profile := {"chips": 10}
 		var spun := Slots.spin_reels(reels, profile)
 		var lines := Slots.winning_lines(reels.grid).size()
-		check(spun and profile.coins == 5 + 5 * Slots.REEL_MULTIPLIERS[lines], "reel payout follows number of lines")
+		check(spun and profile.chips == 5 + 5 * Slots.REEL_MULTIPLIERS[lines], "reel payout follows number of lines")
 		for i in range(2):
 			Slots.spin_reels(reels, profile)
-		profile.coins = 4
+		profile.chips = 4
 		var before := reels.duplicate(true)
 		check(not Slots.spin_reels(reels, profile) and reels == before, "insufficient reel funds preserve result")
 	var all_bets := [2, 3, 4, 5, 6, 7, 8, 9]
@@ -132,46 +132,46 @@ func check_rules() -> void:
 	m.start_mission()
 	m.state.mode = "pet"
 	m.state.profile.coins = 100
-	check(m.camp_goals.start_activity(Slots.FRUIT), "fruit starts through the companion model")
+	check(m.camp_goals.start_activity(Slots.FRUIT, false, 1, true), "fruit starts through the companion model")
 	var fruit: Dictionary = m.state.camp.activity
-	for i in range(all_bets.size()):
-		for unit in range(all_bets[i]):
-			Slots.adjust_bet(fruit, m.state.profile, i, 1)
-	check(m.state.profile.coins == 100, "fruit keeps the wallet unchanged until the round starts")
+	var session: Dictionary = m.camp_goals.session_chips
+	var stakes := [5, 5, 5, 5, 5, 5, 5, 5]
+	for index in stakes.size():
+		Slots.adjust_bet(fruit, session, index, 1)
+		Slots.adjust_bet(fruit, session, index, 1)
+	check(fruit.repeat_bets == stakes and m.state.profile.coins == 100, "draft sets simulated wagers only")
 	fruit.rng = seed_for_draw()
-	check(Slots.spin_fruit(fruit, m.state.profile) and fruit.gifts.size() == 1 and fruit.stop in Slots.DRAW_CELLS and
+	check(Slots.spin_fruit(fruit, session) and fruit.gifts.size() == 1 and fruit.stop in Slots.DRAW_CELLS and
 		Slots.TRACK[fruit.gifts[0]][1] > Slots.SMALL_MULTIPLIER, "ordinary draw awards exactly one large lamp")
 	var winnings := 0
 	for lamp in fruit.gifts:
-		winnings += Slots.lamp_payout(all_bets, lamp)
-	check(fruit.paid == winnings and m.state.profile.coins == 56 + winnings, "gifts pay directly after the opening stake is deducted")
-	check(Slots.bet_total(fruit.bets) == 0 and fruit.repeat_bets == all_bets, "the next round retains the settled selection as an unfunded repeat")
+		winnings += Slots.lamp_payout(stakes, lamp)
+	check(fruit.paid == winnings and session.chips == 60 + winnings and m.state.profile.coins == 100,
+		"payout follows stake and leaves the permanent wallet untouched")
+	check(Slots.bet_total(fruit.bets) == 0 and fruit.repeat_bets == stakes, "session retains the completed selection")
 	var followup := fruit.duplicate(true)
-	var followup_wallet := {"coins": 43}
-	check(not Slots.spin_fruit(followup, followup_wallet) and followup_wallet.coins == 43, "repeat cannot overdraw the wallet")
-	check(Slots.adjust_bet(followup, followup_wallet, 0, -1) and followup_wallet.coins == 43,
-		"reducing an unfunded repeat never issues a refund")
-	check(Slots.spin_fruit(followup, followup_wallet) and followup.staked[0] == 1 and followup_wallet.coins == followup.paid,
-		"replay charges the selected unpaid stake exactly once")
-	Slots.adjust_bet(fruit, m.state.profile, 0, 1)
-	Slots.adjust_bet(fruit, m.state.profile, 0, 1)
-	Slots.adjust_bet(fruit, m.state.profile, 0, -1)
-	check(fruit.repeat_bets[0] == 3 and m.state.profile.coins == 56 + winnings, "editing an unfunded stake leaves the wallet unchanged")
+	var followup_chips := {"chips": 36}
+	check(not Slots.spin_fruit(followup, followup_chips) and followup_chips.chips == 36, "repeat cannot overdraw the session")
+	check(Slots.adjust_bet(followup, followup_chips, 0, -1) and followup_chips.chips == 36, "draft editing never pays")
+	check(Slots.spin_fruit(followup, followup_chips) and followup.staked[0] == 1 and followup_chips.chips == followup.paid,
+		"replay charges the selected stake once")
 	var store := Store.new()
 	store.folder = "user://slot_test"
-	check(store.save(m.state), "save paid result " + store.error)
+	check(store.save(m.state), "save permanent profile " + store.error)
 	var loaded: Variant = store.load_state()
-	check(loaded != null and loaded.camp.activity == fruit and loaded.profile.coins == 56 + winnings, "reload preserves paid result and the unfunded draft")
+	check(loaded != null and loaded.camp.activity.is_empty() and loaded.profile.coins == 100, "session does not persist")
 	var prior_version: Dictionary = m.state.duplicate(true)
-	prior_version.profile.coins -= 1
+	prior_version.profile.erase("economy")
+	prior_version.profile.erase("economy_version")
+	prior_version.profile.coins = 99
 	prior_version.camp.activity.bets[0] = 1
 	prior_version.camp.activity.version = 6
 	prior_version.camp.activity.erase("repeat_bets")
+	store.folder = "user://slot_v6_test"
 	check(store.save(prior_version), "the pre-repeat fruit version remains valid")
 	var migrated_v6: Variant = store.load_state()
-	check(migrated_v6 != null and migrated_v6.camp.activity.bets[0] == 1 and
-		Slots.bet_total(migrated_v6.camp.activity.repeat_bets) == 0 and migrated_v6.profile.coins == 55 + winnings,
-		"migration preserves an already-funded draft")
+	check(migrated_v6 != null and migrated_v6.camp.activity.is_empty() and migrated_v6.profile.coins == 10000,
+		"migration restores the prepaid chip's original gold value")
 	var corrupt: Dictionary = m.state.duplicate(true)
 	corrupt.camp.activity.gifts.append(corrupt.camp.activity.gifts[0])
 	check(not store.valid(corrupt), "save rejects duplicate gift lights")
@@ -179,10 +179,9 @@ func check_rules() -> void:
 	legacy_gifts.camp.activity.gifts = [0, 8, 11]
 	legacy_gifts.camp.activity.paid = 0
 	check(store.valid(legacy_gifts), "old three-lamp draw remains loadable")
-	if loaded != null:
-		m.state = loaded
-		fruit = m.state.camp.activity
 	var old: Dictionary = m.state.duplicate(true)
+	old.profile.erase("economy")
+	old.profile.erase("economy_version")
 	old.profile.coins = 56
 	var old_fruit: Dictionary = old.camp.activity
 	old_fruit.version = 5
@@ -190,26 +189,27 @@ func check_rules() -> void:
 	old_fruit.number = 0
 	old_fruit.guess_high = false
 	old_fruit.erase("round_stake")
+	store.folder = "user://slot_v5_test"
 	check(store.save(old), "legacy slot save is accepted")
 	var migrated: Variant = store.load_state()
-	check(migrated != null and migrated.profile.coins == 56 + winnings and Slots.bet_total(migrated.camp.activity.bets) == 0,
-		"legacy payout is collected once and unpaid draft clears")
-	check(migrated != null and m.migrate(migrated).profile.coins == 56 + winnings, "migration is idempotent")
-	var repeat := Slots.new_game(Slots.FRUIT, 42)
-	var repeat_wallet := {"coins": Slots.MAX_BET}
-	for unit in range(Slots.MAX_BET):
-		Slots.adjust_bet(repeat, repeat_wallet, 7, 1)
-	check(not Slots.adjust_bet(repeat, repeat_wallet, 0, 1) and repeat_wallet.coins == Slots.MAX_BET, "fruit cannot select more than the wallet can fund")
-	repeat_wallet.coins = Slots.MAX_BET + 1
-	check(not Slots.adjust_bet(repeat, repeat_wallet, 7, 1), "per-character bet cap")
+	check(migrated != null and migrated.profile.coins == (56 + winnings) * 100 and migrated.camp.activity.is_empty(),
+		"legacy payout is restored once before conversion")
+	check(migrated != null and m.migrate(migrated).profile.coins == (56 + winnings) * 100, "migration is idempotent")
+	var reserve := Slots.new_game(Slots.FRUIT, 42)
+	var reserve_chips := {"chips": 10}
+	for _trial in range(3):
+		Slots.adjust_bet(reserve, reserve_chips, 7, 1)
+	check(not Slots.adjust_bet(reserve, reserve_chips, 0, 1) and reserve_chips.chips == 10, "fruit cannot select more than the session can fund")
+	reserve_chips.chips = 11
+	check(not Slots.adjust_bet(reserve, reserve_chips, 7, 1), "per-character bet cap")
 	var played: int = m.state.profile.arcade_completed
 	m.camp_goals.activity_tick(10)
 	m.camp_goals.finish_activity()
 	m.camp_goals.stop_activity()
 	m.camp_goals.stop_activity()
-	check(m.state.profile.coins == 56 + winnings and m.state.profile.arcade_completed == played, "exit leaves the wallet unchanged with an unfunded selection")
-	check(m.camp_goals.start_activity(Slots.FRUIT) and m.state.camp.activity.repeat_bets == all_bets,
-		"reopening retains the last completed round's selection")
+	check(m.state.profile.coins == 100 and m.state.profile.arcade_completed == played, "session exit keeps the permanent profile")
+	check(m.camp_goals.start_activity(Slots.FRUIT, false, 1, true) and Slots.bet_total(m.state.camp.activity.repeat_bets) == 0,
+		"reopening resets the simulated session")
 	var bank := Sounds.new()
 	for cue in Sounds.CUES:
 		var stream := bank.clip(cue)
@@ -236,14 +236,14 @@ func check_rules() -> void:
 		check(ordered and schedule.size() == View.MIN_LAMP_STEPS + offset, "every landing offset has distinct ordered lamp beats")
 	for feature in Slots.SPECIAL_NAMES:
 		var game := Slots.new_game(Slots.FRUIT, seed_for_feature(feature))
-		game.bets.fill(1)
-		var wallet := {"coins": 100}
+		game.repeat_bets.fill(1)
+		var wallet := {"chips": 100}
 		check(Slots.spin_fruit(game, wallet) and game.special == feature and game.stop in Slots.DRAW_CELLS and Slots.valid(game), "feature stops on a draw lamp and validates " + feature)
 		var total := 0
 		for lamp in game.gifts:
 			total += Slots.lamp_payout(game.staked, lamp)
 		var multiplier := 2 if feature == "super" else 1
-		check(game.paid == total * multiplier and wallet.coins == 100 + game.paid, "feature pays each lamp once " + feature)
+		check(game.paid == total * multiplier and wallet.chips == 92 + game.paid, "feature pays each lamp once " + feature)
 		var damaged := game.duplicate(true)
 		damaged.gifts.append(damaged.gifts[0])
 		check(not Slots.valid(damaged), "feature save rejects duplicate lamps " + feature)
@@ -253,8 +253,8 @@ func check_rules() -> void:
 	var specials_at_draws := true
 	for i in range(1, 5001):
 		var game := Slots.new_game(Slots.FRUIT, (i * 2654435761) & 0xffffffff)
-		game.bets.fill(1)
-		Slots.spin_fruit(game, {"coins": 100})
+		game.repeat_bets.fill(1)
+		Slots.spin_fruit(game, {"chips": 100})
 		if game.stop in Slots.DRAW_CELLS:
 			draws += 1
 			if game.special.is_empty():
@@ -305,7 +305,7 @@ func check_view() -> void:
 		"reel cabinet omits pause and resume controls")
 	reel.rng = seed_for_lines(3)
 	await click(Vector2(168, 430))
-	check(reel.stake == 2, "left click increases the reel wager")
+	check(reel.stake == 5, "left click increases the reel wager")
 	await click(Vector2(168, 430), MOUSE_BUTTON_RIGHT)
 	check(reel.stake == 1, "right click reduces the reel wager")
 	await click(Vector2(168, 430))
@@ -329,7 +329,7 @@ func check_view() -> void:
 	check(reel_view.get_node_or_null("SlotResultLight") == null, "reel jackpot light waits for the last stop")
 	reel_view.elapsed = reel_view.duration
 	await frames()
-	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 32, "three lines pay sixteen times the wager once")
+	check(reel_view.motion.is_empty() and app.model.state.profile.coins == after_spin and reel.paid == 80, "three lines pay sixteen times the wager once")
 	var effect: Control = reel_view.reel_win
 	reel_view.set_process(false)
 	check(effect.active and reel_view.get_node_or_null("SlotResultLight") == null,
@@ -366,8 +366,8 @@ func check_view() -> void:
 	app.model.state.settings.reduced_motion = false
 	reel.rng = seed_for_lines(8)
 	await press(KEY_ENTER)
-	var full_board_wallet: int = after_spin - int(reel.round_stake) + int(reel.paid)
-	check(reel_view.motion == "spin" and Slots.winning_lines(reel.grid).size() == 8 and reel.paid == 1024
+	var full_board_wallet: int = after_spin
+	check(reel_view.motion == "spin" and Slots.winning_lines(reel.grid).size() == 8 and reel.paid == 2560
 		and app.model.state.profile.coins == full_board_wallet, "a real eight-line spin commits the 512× paytable result once")
 	reel_view.elapsed = reel_view.duration
 	await frames()
@@ -445,7 +445,7 @@ func check_view() -> void:
 			"resized cabinet stays centered")
 	check(app.desktop_view.get_child(0) == fruit_view and fruit_view.motion == "spin", "resizing retains the spinning view")
 	var awarded: int = fruit.paid
-	check(app.model.state.profile.coins == after_spin - 8 + awarded and Slots.bet_total(fruit.bets) == 0, "fruit winnings go directly to the wallet")
+	check(app.model.state.profile.coins == after_spin and Slots.bet_total(fruit.bets) == 0, "fruit winnings go directly to the wallet")
 	fruit_view.elapsed = .55
 	await frames()
 	check(fruit_view.lamp_step > 0, "the first lamps have advanced")
@@ -461,7 +461,7 @@ func check_view() -> void:
 	check(fruit_view.gifts_shown == 1 and fruit_view.lamp_step == fruit_view.lamp_beats.size(), "fruit cue progression follows running, stopping and gift lights")
 	app.model.state.settings.reduced_motion = true
 	await frames()
-	check(fruit_view.motion.is_empty() and app.model.state.profile.coins == after_spin - 8 + awarded, "reduced motion does not pay again")
+	check(fruit_view.motion.is_empty() and app.model.state.profile.coins == after_spin, "reduced motion does not pay again")
 	check(fruit_view.get_node_or_null("SlotResultLight") == null, "ordinary fruit win keeps its regular result")
 	if DisplayServer.get_name() != "headless":
 		check(fruit_view.fruit_fanfare.stream == Sounds.FRUIT_WIN, "fruit uses the imported win jingle")
@@ -471,8 +471,8 @@ func check_view() -> void:
 	if app.modal_open:
 		var labels: Array[Node] = app.companion_menu.find_children("*", "Label", true, false)
 		check(labels.any(func(label): return label.text.contains("全部中奖倍率")) and
-			labels.any(func(label): return label.text.contains("已到账")) and
-			labels.any(func(label): return label.text.contains("本轮投入") and label.text.contains("实际净收益")),
+			labels.any(func(label): return label.text.contains("已返还")) and
+			labels.any(func(label): return label.text.contains("本轮投入") and label.text.contains("实际净变化")),
 			"details lists the previous stake, actual payout, net income and paytable")
 		await snapshot("s5_slots_fruit_details", app.companion_menu)
 		app.companion_menu_scroll.scroll_vertical = 450
@@ -490,13 +490,13 @@ func check_view() -> void:
 			small.get_center().is_zero_approx(), "both icon tiers fit around the center of the visible art")
 	fruit.rng = seed_for_draw()
 	await click(Vector2(119, 514))
-	check(app.model.state.profile.coins == after_spin - 16 + awarded * 2 and fruit.staked == fruit.repeat_bets,
+	check(app.model.state.profile.coins == after_spin and fruit.staked == fruit.repeat_bets,
 		"one press plays the previous bets and settles the second spin")
 	await click(first)
 	var toolbar: HBoxContainer = fruit_view.find_child("ArcadeToolbar", true, false)
 	check(toolbar.get_children().map(func(button): return str(button.name)) == ["Exit"], "slot toolbar keeps only exit")
 	await click(Vector2(641,31))
-	check(app.model.state.camp.activity.is_empty() and app.model.state.profile.coins == after_spin - 16 + awarded * 2, "exit has no wallet impact for an unfunded bet")
+	check(app.model.state.camp.activity.is_empty() and app.model.state.profile.coins == after_spin, "exit has no wallet impact for an unfunded bet")
 	await check_jackpots()
 	if native:
 		app.desktop_view.exit_activity()
@@ -614,6 +614,9 @@ func check_coin_count() -> void:
 	check(CoinCount.should_tick(49, 50, 50, .01) and not CoinCount.should_tick(50, 50, 50, 1.0),
 		"the final increment always plays a tick and unchanged counts stay quiet")
 
+func chips_label(amount: int) -> String:
+	return "  " + Model.Economy.format(amount * Slots.CHIP_UNIT)
+
 func check_jackpots() -> void:
 	app.model.state.settings.reduced_motion = false
 	await open_from_menu(Slots.FRUIT)
@@ -621,11 +624,13 @@ func check_jackpots() -> void:
 	if fruit.is_empty():
 		return
 	var view: Control = app.desktop_view.get_child(0)
+	fruit.repeat_bets.fill(1)
 	for index in [4, 2, 3]:
 		var tier: int = Slots.TRACK[index][1]
 		fruit.paused = false
 		fruit.rng = seed_for_lamp(index)
 		var old_coins: int = app.model.state.profile.coins
+		var old_chips: int = view.balance()
 		await press(KEY_ENTER)
 		check(view.motion == "spin" and fruit.stop == index and fruit.paid == tier, "special outcome is committed before showing %d×" % tier)
 		check(view.get_node_or_null("SlotResultLight") == null, "Claude light waits for the result %d×" % tier)
@@ -633,7 +638,7 @@ func check_jackpots() -> void:
 		view._process(.01)
 		var effect = view.fruit_win
 		check(effect.active and effect.level == (4 if tier == 100 else 3), "funded special lamp celebrates at its economic tier")
-		check(effect.arrived == 0 and view.counter.text.ends_with("  %d" % (old_coins - 8)),
+		check(effect.arrived == 0 and view.counter.text.ends_with(chips_label(old_chips - 8)),
 			"clock starts with the debited wallet and defers the committed return")
 		effect.time = effect.pulse_at - effect.spread_time
 		check(effect.lamp_power(index) > .7 and effect.lamp_power(index + 1) == 0.0,
@@ -645,7 +650,7 @@ func check_jackpots() -> void:
 		view._process(.002)
 		check(effect.lamp_power((index + 12) % 24) > .95 and effect.arrived == 0,
 			"opposite fronts join on the music accent before the first coin batch")
-		check(app.model.state.profile.coins == old_coins - 8 + tier, "celebration does not settle special prize again")
+		check(app.model.state.profile.coins == old_coins, "celebration does not settle special prize again")
 		if DisplayServer.get_name() != "headless":
 			check(view.fruit_fanfare.stream == Sounds.FRUIT_WIN and view.fruit_fanfare.playing, "special prize plays the V3 fanfare %d×" % tier)
 			if tier == 100:
@@ -657,13 +662,13 @@ func check_jackpots() -> void:
 				await snapshot("s5_slots_fruit_jackpot", app.companion_window)
 		view._process(1.19 - effect.time)
 		check(effect.arrived_batches == 1 and effect.arrived > 0 and effect.arrived < tier and
-			view.counter.text.ends_with("  %d" % (old_coins - 8 + effect.arrived)), "first batch updates the displayed wallet")
+			view.counter.text.ends_with(chips_label(old_chips - 8 + effect.arrived)), "first batch updates the displayed wallet")
 		if tier == 25:
 			await press(KEY_SPACE)
 		else:
 			view._process(1.70 - effect.time)
 		check(not effect.active and not effect.multiplier.visible and
-			view.counter.text.ends_with("  %d" % (old_coins - 8 + tier)), "skip and natural completion show the same final wallet")
+			view.counter.text.ends_with(chips_label(old_chips - 8 + tier)), "skip and natural completion show the same final wallet")
 	fruit.repeat_bets[0] = 0
 	fruit.rng = seed_for_lamp(3)
 	fruit.paused = false
@@ -673,7 +678,7 @@ func check_jackpots() -> void:
 	view._process(.01)
 	check(not view.fruit_win.active and view.fruit_grade == 0 and fruit.paid == 0 and fruit.staked[0] == 0,
 		"unbacked special lamp has no celebration")
-	check(app.model.state.profile.coins == before_unbacked - 7, "unbacked special never pays fantasy coins")
+	check(app.model.state.profile.coins == before_unbacked, "unbacked special never pays fantasy coins")
 	fruit.rng = seed_for_lamp(4)
 	app.model.state.settings.reduced_motion = true
 	await press(KEY_ENTER)
@@ -684,12 +689,13 @@ func check_jackpots() -> void:
 	await check_fruit_preview(view)
 
 func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
-	fruit.repeat_bets = [49, 50, 50, 12, 0, 0, 0, 0]
+	fruit.repeat_bets = [10, 10, 10, 5, 0, 0, 0, 0]
 	fruit.rng = seed_for_lamp(4)
 	var before: int = app.model.state.profile.coins
+	var old_chips: int = view.balance()
 	await press(KEY_ENTER)
-	check(Slots.bet_total(fruit.staked) == 161 and fruit.paid == 1225 and
-		app.model.state.profile.coins == before - 161 + 1225, "the amount example is a real, committed 25× spin")
+	check(Slots.bet_total(fruit.staked) == 35 and fruit.paid == 250 and
+		app.model.state.profile.coins == before, "the amount example is a real, committed 25× spin")
 	view.elapsed = view.duration
 	view._process(.01)
 	var effect = view.fruit_win
@@ -701,21 +707,21 @@ func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
 	if DisplayServer.get_name() != "headless":
 		await snapshot("s5_slots_fruit_net_count", app.companion_window)
 		check(not effect.multiplier.visible and effect.net_label.visible and
-			effect.net_label.text != "+1,225", "the payout counter appears while the odds fold into the heading")
-	check(view.displayed_payout == 0 and view.counter.text.ends_with("  %d" % (before - 161)),
+			effect.net_label.text != "+25,000", "the payout counter appears while the odds fold into the heading")
+	check(view.displayed_payout == 0 and view.counter.text.ends_with(chips_label(old_chips - 35)),
 		"counting the result in the center does not release the pending wallet payout")
 	view._process(2.0)
 	if DisplayServer.get_name() != "headless":
 		await snapshot("s5_slots_fruit_net_result", app.companion_window)
-		check(effect.net_label.visible and effect.net_label.text == "+1,225" and
+		check(effect.net_label.visible and effect.net_label.text == "+25,000" and
 			effect.net_label.get_theme_font_size("font_size") >= 53, "the settled result emphasizes the formatted payout")
-	check(view.counter.text.ends_with("  %d" % (before - 161 + 1225)), "the wallet lands on the full payout")
+	check(view.counter.text.ends_with(chips_label(old_chips - 35 + 250)), "the wallet lands on the full payout")
 	view.show_details()
 	await frames()
 	if app.modal_open:
 		var labels: Array[Node] = app.companion_menu.find_children("*", "Label", true, false)
-		check(labels.any(func(label): return label.text.contains("1,225")) and
-			labels.any(func(label): return label.text.contains("161") and label.text.contains("+1,064")) and
+		check(labels.any(func(label): return label.text.contains("25,000")) and
+			labels.any(func(label): return label.text.contains("3,500") and label.text.contains("+21,500")) and
 			labels.any(func(label): return label.text.contains("×25")), "details separate the base bet, odds, credited payout and net")
 		app.close_modal()
 		await frames()
@@ -727,7 +733,7 @@ func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
 		if DisplayServer.get_name() != "headless":
 			await snapshot("s5_slots_fruit_net_%d" % net, app.companion_window)
 			var paid: int = fruit.paid
-			check(effect.net_label.text == View.FruitWinEffect.coin_text(paid, true) and
+			check(effect.net_label.text == View.FruitWinEffect.coin_text(paid * Slots.CHIP_UNIT, true) and
 				(effect.net_label.material != null) == (paid > 0),
 				"ordinary results show credited coins only")
 			check(absf(effect.net_label.get_rect().get_center().y - View.FruitWinEffect.PANEL.get_center().y) < 10,
@@ -776,7 +782,7 @@ func check_fruit_preview(view: Control) -> void:
 		not view.fruit_phase.playing and not view.fruit_fanfare.playing, "hiding the cabinet during a chase clears effect and audio")
 	view.show()
 	check(view.activity() == saved and app.model.state.profile.coins == wallet and
-		view.counter.text.ends_with("  %d" % wallet), "hidden/reopened preview returns to the real wallet")
+		view.counter.text.ends_with(chips_label(view.balance())), "hidden/reopened preview returns to the real wallet")
 	# Exit through the real toolbar while a committed jackpot is in progress.
 	var fruit: Dictionary = view.activity()
 	fruit.repeat_bets.fill(1)
@@ -819,7 +825,7 @@ func check_features(view: Control, fruit: Dictionary) -> void:
 			check(view.displayed_payout <= fruit.paid, "running payout never exceeds actual credited total")
 		view.elapsed = view.duration
 		view._process(.01)
-		check(view.fruit_win.active and app.model.state.profile.coins == before - 8 + fruit.paid,
+		check(view.fruit_win.active and app.model.state.profile.coins == before,
 			"feature celebration plays without a duplicate debit or payout " + feature)
 		if DisplayServer.get_name() != "headless":
 			check(view.fruit_fanfare.stream == Sounds.FRUIT_WIN, "feature uses the supplied win jingle " + feature)
@@ -890,17 +896,17 @@ func check_two_awards(view: Control, fruit: Dictionary) -> void:
 				"both awards remain revealed and use the capped committed payout")
 	view.elapsed = view.duration - .01
 	view._process(.025)
-	check(view.motion.is_empty() and app.model.state.profile.coins == before - 8 + fruit.paid,
+	check(view.motion.is_empty() and app.model.state.profile.coins == before,
 		"the two-award presentation ends with a single settled payout")
 	if audible:
 		check(not view.fruit_phase.playing and view.fruit_fanfare.playing, "winning music plays only after both award landings")
 	view._process(2.0)
-	check(view.counter.text.ends_with("  %d" % app.model.state.profile.coins), "final batch matches the committed wallet")
+	check(view.counter.text.ends_with(chips_label(view.balance())), "final batch matches the committed wallet")
 	check(not view.fruit_win.active and view.revealed_gift_lamps() == fruit.gifts,
 		"both prize lamps stay highlighted after the celebration ends")
 	if DisplayServer.get_name() != "headless":
 		await snapshot("s5_slots_fruit_award_net_result", app.companion_window)
-		check(view.fruit_win.net_label.text == View.FruitWinEffect.coin_text(fruit.paid, true),
+		check(view.fruit_win.net_label.text == View.FruitWinEffect.coin_text(fruit.paid * Slots.CHIP_UNIT, true),
 			"the special award summary shows the actual payout")
 
 func run() -> void:

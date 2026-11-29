@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 ## Lightweight procedural-level framework shared by the cabinets.
 ##
 ## This file owns the parts that are not specific to one game: stable seeds,
@@ -110,10 +111,12 @@ static func progress(camp: Dictionary, kind: String) -> Dictionary:
 static func note(camp: Dictionary, kind: String, level: int, cleared: bool) -> Dictionary:
 	var levels := table(camp)
 	var entry: Dictionary = levels.get(kind, {"level": 1, "best": 0, "cleared": 0})
-	var current := clampi(level, 1, 999999)
-	entry.level = mini(999999, current + (1 if cleared else 0))
-	entry.best = maxi(int(entry.get("best", 0)), current if cleared else current - 1)
-	entry.cleared = maxi(int(entry.get("cleared", 0)), int(entry.get("best", 0)))
+	var current := clampi(level, 1, Limits.STAGE)
+	entry.level = maxi(int(entry.level), mini(Limits.STAGE, current + int(cleared)))
+	entry.reached = maxi(int(entry.get("reached", entry.best)), current)
+	if cleared:
+		entry.best = maxi(int(entry.get("best", 0)), current)
+		entry.cleared = maxi(int(entry.get("cleared", 0)), current)
 	levels[kind] = entry
 	return entry
 

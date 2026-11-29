@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 
 const BRICKS := {
 	"F": [1, 5, "e67e55"],
@@ -30,21 +31,27 @@ const DROP_SPEED := 96.0
 const DROP_INTERVAL := .42
 const CHAIN_RADIUS := 59.0
 const BOLT_SPEED := 510.0
-
-# Independent original board data. Rows are eight cells wide.
-const LEVELS := [
-	["初收果畦", ["..FFFF..", ".FFWWFF.", "..LFF..."], "triple"],
-	["红果熟了", ["....W...", "..F.FW..", ".FFXFFF.", ".FFFFFF.", "..FFLF..", "...FF..."], "fire"],
-	["篱边小屋", ["...GG...", "..WFFW..", ".WFFFFW.", ".SF..FS.", ".FFLLFF."], "wide"],
-	["向阳花", ["...FF...", ".F.GG.F.", "..FXLF..", ".F.FF.F.", "...WW...", "..FWWF.."], "blast"],
-	["坡地果梯", ["F.......", "LF......", ".FWF....", "..FXWF..", "...FFSFF"], "slow"],
-	["草木花环", ["..FWGF..", ".F....F.", "F..LL..F", ".S....S.", "..FXWF.."], "magnet"],
-	["金穗宝库", ["..WGGW..", ".WGGGGW.", ".SL..LS.", "..F..F.."], "gold"],
-	["爆栗谷", [".FX..XF.", "..XXXX..", ".F.XX.F.", "..L..L.."], "storm"],
-	["石径背面", ["..FGGF..", ".S.XX.S.", ".#F..F#.", "..L..L.."], "net"],
-	["风车果园", [".F.WW.F.", ".FXWW...", "..LFGL..", "...WWXF.", ".F.WW.F."], "rapid"],
-	["双桥花圃", ["LFF..FFL", ".W####W.", "..FXXF..", ".G....G.", "F.F..F.F"], "fire"],
-	["山莓溪谷", ["SFF..FFS", "LFW..WFL", ".FX..XF.", "..GFFG..", "...FF..."], "blast"],
-	["丰收列车", ["GG..GG..", "FXXFXFFL", "WWSSSSWW", ".L....L."], "rapid"],
-	["月下满仓", ["..GLLG..", "FSWXXWSF", "F.#FF#.F", ".XFFGFX.", "..LWWL.."], "storm"],
-]
+## Endless runs need headroom: the score keeps climbing past the coin tiers.
+const SCORE_CAP := Limits.SCORE
+const MAX_STAGE := Limits.STAGE
+## Timed effects, in the order the bottom bar shows them.
+const POWER_ORDER := ["triple", "storm", "fire", "blast", "wide", "slow", "magnet", "net",
+	"gold", "rapid"]
+## One line per effect, used by the pickup hover tips.
+const POWER_HELP := {
+	"triple": "立刻多两颗弹球",
+	"storm": "一次铺开六颗弹球",
+	"fire": "弹球穿透砖块，伤害翻倍",
+	"blast": "撞到的砖会炸开周围",
+	"wide": "挡板左右变长",
+	"slow": "弹球变慢，更容易接",
+	"magnet": "接住弹球，稍后弹出",
+	"net": "底部织网，接住两次落球",
+	"gold": "击碎砖块得分翻倍",
+	"rapid": "挡板两侧自动连射",
+}
+## Coin tiers of the score, mirrored from the arcade economy. The view test
+## asserts these stay equal to `Arcade.GOALS.play_ball` and `ARCADE_COINS`.
+const TIERS := [30, 60]
+const TIER_COINS := [2, 4, 7]
+## Boards live in `breakout_levels.gd`: five handcrafted, then endless.

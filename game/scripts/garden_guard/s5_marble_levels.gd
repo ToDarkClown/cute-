@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 ## 连珠小径 (Zuma) level catalogue: five handcrafted maps, then endless
 ## procedural ones built from verified track templates.
 ##
@@ -736,6 +737,6 @@ static func blocked(pts: PackedVector2Array, from: Vector2, to: Vector2, skip: i
 static func valid(cfg: Dictionary) -> bool:
 	if not cfg.get("track") is Array or not cfg.get("waves") is Array:
 		return false
-	if not _number(cfg.get("level"), 1, 999999) or not _number(cfg.get("gen"), 1, 999):
+	if not _number(cfg.get("level"), 1, Limits.STAGE) or not _number(cfg.get("gen"), 1, 999):
 		return false
 	return waves_ok(cfg)

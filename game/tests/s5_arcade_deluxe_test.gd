@@ -4,6 +4,7 @@ const Arcade = preload("res://scripts/garden_guard/s5_arcade.gd")
 const Rules = Arcade.Deluxe
 const Model = preload("res://scripts/garden_guard/model.gd")
 const Store = preload("res://scripts/garden_guard/save_store.gd")
+const EconomyArcade = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 var app: Node
 var assertions := 0
 var failures := []
@@ -338,7 +339,13 @@ func run() -> void:
 			check(view.get_node_or_null("ArcadeGuide") == null, "接种子不再常驻操作提示条")
 			check(view.seed_view != null and view.seed_view.get("banner_kind") != null,
 				"接种子表现层接管了提示与 HUD")
-		if kind != "play_bubble" and kind != "play_pea":
+		if kind == "play_ball":
+			# 弹球消砖同样自带 HUD：操作说明移到底部木质操作栏。
+			check(view.get_node_or_null("ArcadeGuide") == null, "弹球消砖不再常驻顶部提示条")
+			check(view.breakout_view != null and view.breakout_view.activity.has("breakout"),
+				"弹球消砖由自己的台面接管 HUD")
+			check(view.get_node_or_null("ArcadeToolbar/Pause") != null, "弹球消砖提供随时暂停")
+		if kind != "play_bubble" and kind != "play_pea" and kind != "play_ball":
 			var guide := view.get_node("ArcadeGuide") as Label
 			var idle_style := guide.get_theme_stylebox("normal")
 			var guide_area := Rect2(388, 190, 81, 106) if kind == "play_pinball" else Rect2(80, 0, 320, 69)
@@ -392,15 +399,23 @@ func run() -> void:
 			active.feedback_for = 0.0
 			view.refresh_hud(active)
 			check(not tip.visible and guide.visible and guide.get_rect() == guide_bounds, "到期恢复顶部规则")
+			if active.has("bubble"):
+				active.bubble.credit = 20
+			else:
+				active.economy_credit = 20
+			active.economy_ms = 10000.0
+			var payout := EconomyArcade.quote(kind, 20, 10000)
 			Rules.end(active, true)
 			active.end_for = 0.0
 			var balance_before: int = app.model.state.profile.coins
 			app._process(.01)
 			app.desktop_view.refresh()
 			var wallet: Label = app.desktop_view.get_node("ArcadeCoinBalance")
-			check(wallet.text == "余额 %d" % balance_before, "结算余额从派彩前开始滚动")
+			check(wallet.text == "余额 " + Model.Economy.format(balance_before), "结算余额从派彩前开始滚动")
 			await create_timer(.16).timeout
-			check(wallet.text == "余额 %d" % app.model.state.profile.coins, "小额分数挑战派彩快速显示实收余额")
+			check(app.model.state.profile.coins == balance_before + payout and payout > 0 and payout < 50
+				and wallet.text == "余额 " + Model.Economy.format(balance_before + payout),
+				"小额分数挑战派彩快速显示实收余额")
 			await frames()
 			check(app.companion_window.content_scale_size == Vector2i(480,400), "modern result stays in same size window")
 			check(app.model.state.camp.activity_result.score == 50, "result shows committed score")
@@ -484,9 +499,13 @@ func run() -> void:
 			var balance_before: int = app.model.state.profile.coins
 			active.level_done = true
 			active.score = 120
+			active.economy_credit = 120
+			active.economy_ms = 60000.0
+			var expected := EconomyArcade.quote(kind, 120, 60000, active.level)
 			await create_timer(.6).timeout
-			check(marble_view.next_button.visible and app.model.state.profile.coins == balance_before,
-				"连珠小径关间页预览金币，保留下一关入口")
+			check(marble_view.next_button.visible and app.model.state.profile.coins == balance_before + expected
+				and active.economy_checkpoint.paid == expected,
+				"连珠小径关间页提交金币检查点，保留下一关入口")
 			await shot("marble_level_result")
 		if kind == "play_ball" or kind == "play_marble":
 			active.score = 120
@@ -501,6 +520,13 @@ func run() -> void:
 			await shot(kind + "_result")
 		if kind == "play_pinball":
 			active.score = 151
+			active.economy_credit = 151
+			active.economy_ms = 60000.0
+			var checkpoint: Dictionary = active.get("economy_checkpoint", {})
+			var payout := EconomyArcade.quote(kind, 151 - int(checkpoint.get("credit", 0)),
+				60000 - int(checkpoint.get("elapsed_ms", 0)))
+			var already_paid := int(checkpoint.get("paid", 0))
+			var balance_before: int = app.model.state.profile.coins
 			active.pinball.completed = 4
 			Rules.end(active, true)
 			active.end_for = 0.0
@@ -508,8 +534,10 @@ func run() -> void:
 			app.desktop_view.refresh()
 			await frames()
 			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
-			await create_timer(.3).timeout
-			check(coin.position.y < 120 and coin.text == "+7" and app.model.state.camp.activity_result.missions == 4,
+			await create_timer(.95).timeout
+			check(coin.position.y < 120 and coin.text == "+" + Model.Economy.format(already_paid + payout)
+				and app.model.state.profile.coins == balance_before + payout
+				and app.model.state.camp.activity_result.missions == 4,
 				"pinball settlement foregrounds coins and retains the mission count")
 			await shot("pinball_result")
 		var toolbar: HBoxContainer = app.desktop_view.find_child("ArcadeToolbar", true, false)
@@ -531,7 +559,7 @@ func run() -> void:
 		and legacy_tip.get_rect().end.y <= 55, "旧版泡泡龙的规则和反馈使用顶部提示位")
 	app.model.camp_goals.stop_activity()
 	for kind in [Arcade.Slots.REELS, Arcade.Slots.FRUIT]:
-		check(app.model.camp_goals.start_activity(kind), kind + " opens cabinet")
+		check(app.model.camp_goals.start_activity(kind, false, 1, true), kind + " opens cabinet practice")
 		app.resize_companion()
 		await frames()
 		await check_arcade_resize(kind)

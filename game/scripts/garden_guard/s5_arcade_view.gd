@@ -89,14 +89,23 @@ func setup(controller: Node, parent_view: Control) -> void:
 		return
 	if a.kind == "play_ball" and a.has("breakout"):
 		breakout_view = BreakoutView.new()
-		breakout_view.configure(a, app.ui_theme.default_font, breakout_quote(a))
+		breakout_view.configure(a, app.ui_theme.default_font, breakout_quote(a),
+			{})
 		add_child(breakout_view)
 		breakout_audio = BreakoutAudio.new()
 		breakout_audio.audio = app.audio
 		add_child(breakout_audio)
-		action = button("发球 Enter", 15, 94, activate, Vector2(349, 24))
-		owner_view.add_arcade_toolbar(self, 461, 348, 24)
-		setup_guide(Rect2(88, 47, 304, 19))
+		# The cabinet draws its own HUD; only the two controls live in the bottom rail.
+		action = button("发球", 14, 94, activate, Vector2(344, 28))
+		dress_button(action, true, 13)
+		action.tooltip_text = "点击场地、左键或 Enter / 空格发球"
+		var help := button("?", 112, 28, func(): pass, Vector2(344, 28))
+		help.name = "BreakoutHelp"
+		dress_button(help, false, 14)
+		help.tooltip_text = "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
+		help.accessibility_name = "操作说明"
+		owner_view.add_arcade_toolbar(self, 461, 348, 24,
+			[["Pause", "暂停或继续（P）", toggle_breakout_pause]])
 		get_window().focus_exited.connect(clear_breakout_keys)
 		refresh_hud(a)
 		return
@@ -197,12 +206,8 @@ func setup_seed(a: Dictionary) -> void:
 	seed_view = SeedView.new()
 	seed_view.position = Vector2.ZERO
 	seed_view.size = Vector2(480, 400)
-	# 角色动作直接复用桌宠的 life 序列帧，表现层只做位移/弹簧，不新增素材。
-	var life: SpriteFrames = null
-	if app.art.config.get("life", {}).has(a.actor):
-		life = app.art.life_frames(a.actor)
-	seed_view.configure(a, app.ui_theme.default_font, seed_quote(a), app.art.portrait(a.actor),
-		1.0, life, app.art.life_render_scale(a.actor))
+	# 接种子只有竹篮一个操作主体，不再叠桌宠序列帧。
+	seed_view.configure(a, app.ui_theme.default_font, seed_quote(a))
 	seed_view.set_best(int(app.model.state.camp.get("arcade_best", {}).get("play_pea", 0)))
 	add_child(seed_view)
 	seed_audio = SeedAudio.new()
@@ -213,7 +218,7 @@ func setup_seed(a: Dictionary) -> void:
 	refresh_hud(a)
 
 func seed_quote(a: Dictionary) -> int:
-	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+	return app.model.camp_goals.Registry.preview(a)
 
 func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_view = GardenBubbleView.new()
@@ -375,10 +380,20 @@ func activate() -> void:
 		# The first press only puts the gear away; it never costs a bubble.
 		close_settings()
 		return
+	if breakout_view != null and a.paused:
+		toggle_breakout_pause()
+		return
 	if a.kind in ["play_ball", "play_pinball"]:
 		Rules.launch(a)
 	else:
 		fire(Vector2(a.aim[0], a.aim[1]))
+
+func toggle_breakout_pause() -> void:
+	var a := activity()
+	if a.is_empty() or breakout_view == null or a.ended:
+		return
+	a.paused = not a.paused
+	clear_breakout_keys()
 
 func fire(p: Vector2) -> void:
 	var a := activity()
@@ -493,6 +508,10 @@ func _input(event: InputEvent) -> void:
 	var a := activity()
 	if a.is_empty():
 		return
+	if breakout_view != null and event.keycode == KEY_P and event.pressed and not event.echo:
+		toggle_breakout_pause()
+		get_viewport().set_input_as_handled()
+		return
 	if garden_bubble_view != null and (not app.small_mode() or not is_visible_in_tree()):
 		return
 	if garden_bubble_view != null and settings_open:
@@ -562,13 +581,13 @@ func _get_tooltip(at_position: Vector2) -> String:
 	return breakout_view.describe_tooltip(at_position) if breakout_view != null else ""
 
 func bubble_quote(a: Dictionary) -> int:
-	return app.model.Progress.ARCADE_COINS[GardenBubble.rank(a.bubble.credit)]
+	return app.model.camp_goals.Registry.preview(a)
 
 func marble_quote(a: Dictionary) -> int:
-	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+	return app.model.camp_goals.Registry.preview(a)
 
 func breakout_quote(a: Dictionary) -> int:
-	return app.model.Progress.ARCADE_COINS[Arcade.reward_rank(a.kind, a.score)]
+	return app.model.camp_goals.Registry.preview(a)
 
 func _process(dt: float) -> void:
 	var a := activity()
@@ -664,17 +683,13 @@ func refresh_hud(a: Dictionary) -> void:
 		return
 	if marble_view != null:
 		var m: Dictionary = a.marble
-		var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
+		var best: int = app.model.camp_goals.Levels.progress(app.model.state.camp, a.kind).best
 		var left: int = m.beads.size() + int(m.pending)
 		var total_waves: int = 1
 		var cfg: Variant = a.get("marble_cfg")
 		if cfg is Dictionary and cfg.get("waves") is Array:
 			total_waves = maxi(1, (cfg.waves as Array).size())
-		# A four-digit cap keeps the longest possible line inside the header, no
-		# matter how far the endless ladder runs.
 		var level_text := "第 %d 关" % int(a.get("level", 1))
-		if int(a.get("level", 1)) > 9999:
-			level_text = "第 9999+ 关"
 		status.text = "%s · %d/%d 波 · 余 %d" % [level_text, int(a.stage), total_waves, left]
 		score_label.text = "%d 分" % a.score
 		detail.text = "最高 %d 关" % best
@@ -695,13 +710,15 @@ func refresh_hud(a: Dictionary) -> void:
 			or not a.shot.is_empty() or a.cooldown > 0.0
 		return
 	if breakout_view != null:
-		var magnetic_hold: bool = a.breakout.balls.any(func(ball): return ball.hold > 0.0)
-		var has_feedback: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
-		var pickup: bool = breakout_view.pickup_until > breakout_view.clock and a.stage_wait <= 0.0
-		var message: String = a.feedback if has_feedback else breakout_view.pickup_notice if pickup else TIPS["play_ball"]
-		NoticeStyle.arcade_guide(guide, a.kind, message, has_feedback or pickup)
-		action.disabled = (not a.await_launch and not magnetic_hold) or a.ready_for > 0 or a.stage_wait > 0 \
-			or a.breakout.serve_in > 0 or a.ended or a.paused
+		# The cabinet owns the whole HUD; no banner sits over the felt.
+		if guide != null:
+			guide.visible = false
+		if action != null:
+			var holding: bool = a.breakout.balls.any(func(ball): return ball.hold > 0.0)
+			var ready: bool = not a.ended and a.ready_for <= 0 and a.stage_wait <= 0 \
+				and a.breakout.serve_in <= 0 and (a.await_launch or holding)
+			action.disabled = not (ready or a.paused) or a.ended
+			action.text = "继续" if a.paused else ("发球" if ready else "发球中…")
 		return
 	var tier: Array = Arcade.GOALS[a.kind]
 	var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
@@ -721,7 +738,7 @@ func refresh_hud(a: Dictionary) -> void:
 		NoticeStyle.arcade_guide(guide, a.kind, message, a.feedback_for > 0 and not a.ended)
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 		return
-	status.text = "第%d关   %d秒" % [a.stage, maxi(0, ceili(a.duration - a.elapsed))]
+	status.text = "第%d关" % a.stage
 	if a.kind in ["play_ball", "play_pinball"]:
 		status.text += "   ♥ %d" % a.lives
 	score_label.text = "%d 分" % a.score

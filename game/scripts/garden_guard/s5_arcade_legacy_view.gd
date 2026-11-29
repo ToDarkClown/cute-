@@ -64,7 +64,7 @@ func _process(_dt: float) -> void:
 	if a.kind == "play_pinball":
 		status.text = "%d分　♥ %d" % [a.score, a.lives]
 	else:
-		status.text = "%d分 · %d秒" % [a.score, maxi(0, ceili(a.duration - a.elapsed))]
+		status.text = "%d分" % a.score
 		if a.kind != "play_bubble":
 			status.text += "　射出%d球" % a.shots
 	if bubble_feedback != null:

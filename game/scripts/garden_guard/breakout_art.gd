@@ -44,6 +44,10 @@ func text_at(text: String, p: Vector2, size_px: int, tint := CREAM, centered := 
 		p.x -= font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x * .5
 	draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, tint)
 
+func text_at_right(text: String, right: float, y: float, size_px: int, tint := CREAM) -> void:
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+	draw_string(font, Vector2(right - width, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, tint)
+
 func fruit(c: Vector2, tint: Color, radius: float, index: int) -> void:
 	draw_circle(c + Vector2(-2.1, 1.4), radius, tint.darkened(.28), true, -1, true)
 	draw_circle(c + Vector2(1.9, 1.3), radius, tint.darkened(.14), true, -1, true)
@@ -181,42 +185,58 @@ func glyph(kind: String, p: Vector2, tint: Color, radius := 6.0) -> void:
 	draw_set_transform(p, 0, Vector2.ONE * radius / 6.0)
 	match kind:
 		"triple":
-			for spot in [Vector2(0, -3), Vector2(-3.6, 3), Vector2(3.6, 3)]:
-				draw_circle(spot, 2.35, tint, true, -1, true)
+			# Three balls: the shape of the effect, not just its colour.
+			for spot in [Vector2(0, -3.2), Vector2(-3.7, 3.1), Vector2(3.7, 3.1)]:
+				draw_circle(spot, 2.4, tint, true, -1, true)
+				draw_circle(spot + Vector2(-.7, -.7), .8, Color(tint.lightened(.55), .9), true, -1, true)
 		"storm":
-			for i in range(5):
-				draw_circle(Vector2.from_angle(i * TAU / 5.0 - PI / 2) * 4, 1.65, tint, true, -1, true)
-			draw_circle(Vector2.ZERO, 1.3, tint, true, -1, true)
+			for i in range(6):
+				draw_circle(Vector2.from_angle(i * TAU / 6.0 - PI / 2) * 4.1, 1.5, tint, true, -1, true)
+			draw_circle(Vector2.ZERO, 1.4, tint, true, -1, true)
 		"fire":
-			shape([Vector2(-4, 4), Vector2(-4, 0), Vector2(1, -6), Vector2(1, -1),
-				Vector2(4, -3), Vector2(5, 3), Vector2(2, 6), Vector2(-2, 6)], tint)
+			shape([Vector2(-4, 4.6), Vector2(-4.4, .6), Vector2(-1.4, -2.4), Vector2(-.4, -5.4),
+				Vector2(1.6, -1.6), Vector2(4.2, -3.6), Vector2(4.6, 2.2), Vector2(2.2, 5.4)], tint)
+			shape([Vector2(-1.4, 4.2), Vector2(-1, 1.6), Vector2(1, 3.4), Vector2(1.8, 4.4)],
+				Color(tint.lightened(.5), .85))
 		"blast":
-			sparkle(Vector2.ZERO, 7, tint)
+			sparkle(Vector2.ZERO, 7.2, tint)
 			for angle in [.7, 2.25, 3.9, 5.4]:
-				draw_circle(Vector2.from_angle(angle) * 5, .85, tint, true, -1, true)
+				draw_circle(Vector2.from_angle(angle) * 5.2, .9, tint, true, -1, true)
 		"wide":
-			line(Vector2(-5, 0), Vector2(5, 0), tint, 1.6)
+			# Paddle bar with outward arrows.
+			slab(Rect2(-3.4, 2.6, 6.8, 3.4), tint, 1)
 			for side in [-1, 1]:
-				draw_polyline(PackedVector2Array([Vector2(side * 2, -3.7), Vector2(side * 6, 0),
-					Vector2(side * 2, 3.7)]), tint, 1.3, true)
+				line(Vector2(side * 4.6, 4.2), Vector2(side * 4.6, -2.6), tint, 1.5)
+				draw_polyline(PackedVector2Array([Vector2(side * 2.4, -4.6),
+					Vector2(side * 4.6, -2.4), Vector2(side * 2.4, -.2)]), tint, 1.4, true)
 		"slow":
-			draw_arc(Vector2.ZERO, 5.3, 0, TAU, 18, tint, 1.3, true)
-			line(Vector2(0, -3), Vector2.ZERO, tint, 1.2)
-			line(Vector2.ZERO, Vector2(-2.5, 1.6), tint, 1.2)
+			# Hourglass reads faster than a clock at this size.
+			draw_polyline(PackedVector2Array([Vector2(-4.4, -5), Vector2(4.4, -5)]), tint, 1.5, true)
+			draw_polyline(PackedVector2Array([Vector2(-4.4, 5), Vector2(4.4, 5)]), tint, 1.5, true)
+			shape([Vector2(-3.4, -4.4), Vector2(3.4, -4.4), Vector2(.5, 0), Vector2(3.4, 4.4),
+				Vector2(-3.4, 4.4), Vector2(-.5, 0)], Color(tint, .55))
 		"magnet":
-			draw_arc(Vector2(0, -.1), 4.2, 0, PI, 12, tint, 2.2, true)
+			draw_arc(Vector2(0, -.1), 4.2, 0, PI, 12, tint, 2.3, true)
 			for x in [-4.2, 4.2]:
-				line(Vector2(x, -4.6), Vector2(x, 1), tint, 2.1)
+				line(Vector2(x, -4.6), Vector2(x, 1), tint, 2.2)
+			for x in [-4.2, 4.2]:
+				line(Vector2(x - 1.4, 1), Vector2(x + 1.4, 1), Color("f7e6ea"), 1.2)
 		"net":
-			for y in [-3, .5, 4]:
-				line(Vector2(-4.5, y), Vector2(4.5, y), tint, 1.1)
-			for x in [-4.0, 0, 4.0]:
-				line(Vector2(x, -5), Vector2(x, 5), tint, 1.1)
+			# Shield outline so it never reads as a grid of crates.
+			draw_polyline(PackedVector2Array([Vector2(-4.8, -4.6), Vector2(4.8, -4.6),
+				Vector2(4.4, 1.4), Vector2(0, 5.4), Vector2(-4.4, 1.4), Vector2(-4.8, -4.6)]),
+				tint, 1.4, true)
+			for y in [-2.2, .6]:
+				line(Vector2(-3.4, y), Vector2(3.4, y), Color(tint, .8), 1)
+			line(Vector2(0, -4.4), Vector2(0, 3.4), Color(tint, .8), 1)
 		"gold":
-			draw_arc(Vector2.ZERO, 5.2, 0, TAU, 18, tint, 1.3, true)
-			sparkle(Vector2.ZERO, 3.2, tint)
+			draw_circle(Vector2.ZERO, 4.4, tint, true, -1, true)
+			draw_circle(Vector2(-1.2, -1.3), 2.2, Color(tint.lightened(.55), .9), true, -1, true)
+			sparkle(Vector2(3.6, -3.6), 2.6, Color("fffbe4"))
 		"rapid":
-			for x in [-2.7, 2.7]:
-				line(Vector2(x, -5), Vector2(x, 3), tint, 1.8)
-				draw_circle(Vector2(x, 5.6), .9, tint, true, -1, true)
+			for x in [-2.9, 2.9]:
+				line(Vector2(x, -4.6), Vector2(x, 2.4), tint, 1.9)
+				draw_polyline(PackedVector2Array([Vector2(x - 2.2, -.4), Vector2(x, -3.2),
+					Vector2(x + 2.2, -.4)]), tint, 1.4, true)
+				draw_circle(Vector2(x, 4.6), 1.0, tint, true, -1, true)
 	draw_set_transform(Vector2.ZERO)

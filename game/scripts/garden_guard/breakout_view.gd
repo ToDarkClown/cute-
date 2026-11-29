@@ -1,10 +1,15 @@
 extends "res://scripts/garden_guard/breakout_art.gd"
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 
 const Cabinet = preload("res://scripts/garden_guard/breakout_cabinet.gd")
 const BrickArt = preload("res://scripts/garden_guard/breakout_art.gd")
 const FX_CAP := 52
 const PARTICLE_CAP := 160
-const EFFECT_BAR := Rect2(115, 350, 308, 22)
+## The bottom timber rail: serve button, help chip, live effects, cabinet tools.
+const POWER_BAR := Rect2(146, 344, 232, 28)
+const HELP_BAR := Rect2(112, 344, 28, 28)
+const COIN_PLATE := Rect2(364, 11, 92, 38)
+const CHIP := 29.0
 const REWARD := Vector2(405, 31)
 var activity: Dictionary
 var brick_layer: Control
@@ -29,16 +34,32 @@ var paddle_direction := 0.0
 var shot_recoil := 0.0
 var board_shake := 0.0
 var particle_budget := PARTICLE_CAP
-var pickup_notice := ""
-var pickup_until := 0.0
+var score_pop := 0.0
+var stage_pop := 0.0
+var stage_name := ""
+var stage_special := ""
+var stage_card := -9.0
+var stage_until := -9.0
+var power_flash := {}
+var notes: Array[Dictionary] = []
+## Score gates and their payouts, handed over by the arcade view (economy lives
+## in `s5_progress.gd`); the catalogue copy is only a fallback.
+var tiers: Array = Data.TIERS
+var tier_coins: Array = Data.TIER_COINS
 
-func configure(a: Dictionary, typeface: Font, coins: int) -> void:
+func configure(a: Dictionary, typeface: Font, coins: int, economy: Dictionary = {}) -> void:
 	activity = a
 	font = typeface
 	last_seq = a.breakout.seq
 	previous_tier = coins
 	preview_drawn = coins
 	paddle_width = Rules.half_width(a)
+	if economy.get("tiers") is Array and (economy.tiers as Array).size() == 2:
+		tiers = economy.tiers
+	if economy.get("coins") is Array and (economy.coins as Array).size() == 3:
+		tier_coins = economy.coins
+	stage_name = Rules.level_name(a)
+	stage_special = str(Rules.level(a).get("special", ""))
 	mouse_filter = MOUSE_FILTER_IGNORE
 	var cabinet := Cabinet.new()
 	cabinet.show_behind_parent = true
@@ -80,10 +101,15 @@ func refresh(dt: float, a: Dictionary, quiet_motion: bool, coins: int, sound: No
 		paddle_hit = maxf(0.0, paddle_hit - dt * 5.5)
 		shot_recoil = maxf(0.0, shot_recoil - dt * 9.0)
 		board_shake = maxf(0.0, board_shake - dt * 4.9)
+		score_pop = maxf(0.0, score_pop - dt * 2.6)
+		stage_pop = maxf(0.0, stage_pop - dt * 1.7)
 		for source in [brick_impacts, ball_impacts]:
 			for id in source.keys():
 				if source[id] + .25 < clock:
 					source.erase(id)
+		for i in range(notes.size() - 1, -1, -1):
+			if notes[i].until <= clock:
+				notes.remove_at(i)
 		update_tracks(a)
 	var entry: float = a.breakout.entry
 	if bricks_dirty or motion_changed or animating or (not reduced and last_entry < .45):
@@ -129,6 +155,15 @@ func play_event(e: Dictionary) -> void:
 			tracks.clear()
 			brick_impacts.clear()
 			ball_impacts.clear()
+			notes.clear()
+			for effect in effects:
+				if effect.kind in ["clear", "finish"]:
+					effect.until = minf(effect.until, clock)
+			stage_pop = 1.0
+			stage_name = Rules.level_name(activity)
+			stage_special = str(Rules.level(activity).get("special", ""))
+			stage_card = clock
+			stage_until = clock + .96
 		"hit", "break":
 			bricks_dirty = true
 			if e.kind == "hit" and not reduced:
@@ -136,8 +171,14 @@ func play_event(e: Dictionary) -> void:
 				spawn("chip", p, tint, .22, 0, v, 0, 0, e.type)
 			elif e.kind == "break":
 				last_harvest = p
+				score_pop = 1.0
 				spawn("break", p, tint, .58, 1, v, e.value, e.combo, e.type)
-				if e.type == "G" or e.combo in [3, 6, 9, 12]:
+				if e.type == "G":
+					spawn("shard", p, GOLD, .62, 2, v, 0, 0, "G")
+					spawn("coin", p, GOLD, .55, 2, v, 0, 0)
+				elif e.type == "X":
+					spawn("ember", p, GOLD.lightened(.2), .42, 2, v, 0, 0, "X")
+				elif e.combo in [3, 6, 9, 12]:
 					spawn("coin", p, GOLD, .55, 2, v, 0, 0)
 		"rail", "launch", "paddle", "net", "magnet":
 			ball_impacts[e.id] = clock
@@ -158,17 +199,39 @@ func play_event(e: Dictionary) -> void:
 		"power", "split":
 			var ink := power_tint(e.type)
 			if e.kind == "power":
-				pickup_notice = Data.POWERS[e.type][0]
-				pickup_until = clock + .82
+				power_flash[e.type] = clock
+				note(str(Data.POWERS[e.type][0]), p, ink, e.type)
 			if not reduced:
 				spawn(e.kind, p, ink, .49, 3, v, e.value, 0)
 		"lost":
 			if e.value == 1:
 				spawn("lost", p, Color("f0a18b"), .57, 3, v, 0, 0)
 		"combo", "clear", "finish":
+			if e.kind == "clear":
+				# The completion line replaces the board card, never shares it.
+				stage_card = -9.0
+				stage_until = -9.0
 			spawn(e.kind, p, GOLD, .77, 4, v, e.value, 0)
 		"assist":
-			spawn("assist", p, Color("c9e3a6"), 1.0, 3, v, 0, 0)
+			spawn("assist", p, Color("c9e3a6"), 1.4, 3, v, 0, 0)
+
+## A short local label at the pickup, merged when the same effect repeats and
+## stacked at most three deep so a burst of pickups never becomes a wall of text.
+func note(text: String, p: Vector2, tint: Color, kind: String) -> void:
+	for other in notes:
+		if other.kind == kind and other.until > clock:
+			other.start = clock
+			other.until = clock + .95
+			return
+	notes.append({"text": text, "p": p, "start": clock, "until": clock + .95,
+		"tint": tint, "kind": kind, "lift": 0.0})
+	while notes.size() > 3:
+		notes.pop_front()
+	# Newest on the bottom, older labels lift out of the way.
+	var step := 0
+	for i in range(notes.size() - 1, -1, -1):
+		notes[i].lift = -17.0 * step
+		step += 1
 
 func spawn(kind: String, p: Vector2, tint: Color, lifetime: float, priority: int,
 		v: Vector2, value: int, combo: int, material: String = "") -> void:
@@ -245,7 +308,7 @@ func _draw() -> void:
 			if effect.until > clock and effect.priority == priority:
 				draw_effect(effect)
 	var active_hold: bool = s.balls.any(func(ball): return ball.hold > 0.0)
-	if not a.ended and a.stage_wait <= 0.0 and (a.await_launch or active_hold):
+	if not a.ended and not a.paused and a.stage_wait <= 0.0 and (a.await_launch or active_hold):
 		draw_aim(a)
 	var slant := clampf(s.paddle_v * .000024, -.02, .02) + .026 * paddle_hit * paddle_direction
 	paddle(Vector2(a.pet_x, Rules.PADDLE_Y), paddle_width, paddle_hit if not reduced else 0.0,
@@ -255,59 +318,106 @@ func _draw() -> void:
 	if a.await_launch and not a.ended and a.stage_wait <= 0.0:
 		var lift := 0.85 * sin(clock * 8.0) if not reduced else 0.0
 		sphere(Rules.serve_point(a) + Vector2(0, -1 + lift), Rules.RADIUS, ball_tint(a), 1.0, 0.0)
+	if not a.paused:
+		for item in notes:
+			draw_note(item)
+		draw_stage_card(a)
+	if a.paused and not a.ended:
+		draw_pause(a)
 
 func draw_header(a: Dictionary) -> void:
-	text_at("田园弹球", Vector2(24, 28), 22)
-	text_at("%02d / %02d  %s" % [a.stage, Data.LEVELS.size(), Data.LEVELS[int(a.stage) - 1][0]], Vector2(25, 45), 11, MUTED)
-	text_at("分数", Vector2(199, 24), 10, MUTED, true)
-	text_at(str(a.score), Vector2(199, 43), 19, CREAM, true)
+	text_at("田园弹球", Vector2(24, 29), 21)
+	var step: int = int(a.stage)
+	var headline := "第 %d 关 · %s" % [step, stage_name]
+	# The board number gives a small hop when a new one opens.
+	var score_text := str(a.score)
+	var headline_px := roundi(11.0 * (1.0 + .22 * stage_pop))
+	var score_px := roundi((16.0 if score_text.length() > 6 else 20.0) * (1.0 + .10 * score_pop))
+	if step > 9999 or score_text.length() > 6:
+		var score_left := 172.0 - font.get_string_size(score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, score_px).x * .5
+		if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > score_left - 29.0:
+			headline = "第 %d 关" % step
+	text_at(headline, Vector2(25, 47), headline_px, MUTED)
+	text_at(score_text, Vector2(172, 45), score_px, CREAM, true)
+	text_at("分数", Vector2(172, 23), 9, MUTED, true)
 	if a.combo >= 2:
-		text_at("×%d" % a.combo, Vector2(230, 42), 10, GOLD, true)
-	var seconds := maxi(0, ceili(a.duration - a.elapsed))
-	text_at("时间", Vector2(270, 24), 10, MUTED, true)
-	text_at("%d" % seconds, Vector2(270, 43), 18, GOLD if seconds <= 15 else CREAM, true)
-	text_at("生命", Vector2(326, 24), 10, MUTED, true)
+		text_at("×%d" % mini(999, a.combo), Vector2(192, 24), 10, GOLD)
+	text_at("生命", Vector2(262, 23), 9, MUTED, true)
 	for i in range(3):
-		var r := 4.0
-		var p := Vector2(315 + i * 11, 37)
-		draw_circle(p, r, Color("ef9980") if i < a.lives else Color("574235"), true, -1, true)
+		var p := Vector2(252 + i * 12, 37)
+		draw_circle(p, 4.4, Color("ef9980") if i < a.lives else Color("574235"), true, -1, true)
 		if i < a.lives:
 			draw_circle(p + Vector2(-1, -1), 1.3, Color("ffc3a2"), true, -1, true)
-	text_at("已到账 0", Vector2(410, 24), 10, MUTED, true)
-	glyph("gold", Vector2(377, 38), GOLD, 5)
-	text_at("预计 +%d" % roundi(preview_drawn), Vector2(418, 42), 13, GOLD, true)
+	# The brass plate carries the one number a run is paid on.
+	text_at("预计金币", Vector2(372, 22), 8, MUTED)
+	glyph("gold", Vector2(376, 35), GOLD, 4.6)
+	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, GOLD)
+	var tier := "满档"
+	if a.score < int(tiers[0]):
+		tier = "%d/%d" % [a.score, int(tiers[0])]
+	elif a.score < int(tiers[1]):
+		tier = "%d/%d" % [a.score, int(tiers[1])]
+	text_at_right(tier, 450, 41, 8, MUTED if a.score < int(tiers[1]) else GOLD.lightened(.2))
 	if payout_pulse > 0.0 and not reduced:
-		draw_arc(Vector2(377, 38), 8.0 + 6.0 * (1.0 - payout_pulse / .62), 0, TAU, 24,
+		draw_arc(Vector2(376, 35), 7.0 + 5.0 * (1.0 - payout_pulse / .62), 0, TAU, 20,
 			Color(GOLD, payout_pulse), 1, true)
 
 func draw_power_bar(s: Dictionary) -> void:
 	var index := 0
-	for kind in Data.POWERS:
+	for kind in Data.POWER_ORDER:
 		if not s.powers.has(kind):
 			continue
-		var p := Vector2(EFFECT_BAR.position.x + index * 38, EFFECT_BAR.position.y)
+		if index >= 8:
+			text_at("+%d" % (s.powers.size() - 8), POWER_BAR.position + Vector2(224, 18), 9, MUTED)
+			break
+		var left: float = s.powers[kind]
+		var full: float = Data.POWERS[kind][1]
+		var ratio := clampf(left / maxf(.001, full), 0.0, 1.0)
 		var tint := power_tint(kind)
-		slab(Rect2(p, Vector2(36, 21)), Color("473830"), 4)
-		glyph(kind, p + Vector2(8, 9), tint, 5.2)
-		text_at(str(ceili(s.powers[kind])), p + Vector2(25, 13), 11, tint, true)
-		line(p + Vector2(3, 18), p + Vector2(3 + 30.0 * s.powers[kind] / Data.POWERS[kind][1], 18), tint, 1)
+		var p := Vector2(POWER_BAR.position.x + index * CHIP, POWER_BAR.position.y)
+		var flash := clampf(1.0 - (clock - float(power_flash.get(kind, -9.0))) * 2.2, 0.0, 1.0)
+		var warning := left <= 3.0 and not reduced
+		var pulse := .72 + .28 * absf(sin(clock * 5.0)) if warning else 1.0
+		# The chip fades over its last third of a second instead of vanishing.
+		var fade := clampf(left / .34, 0.0, 1.0)
+		slab(Rect2(p, Vector2(27, 28)), Color(Color("3d2e26"), .35 + .65 * fade), 5)
+		draw_rect(Rect2(p, Vector2(27, 28)), Color(tint, .22 * fade), false, 1)
+		if flash > 0.0:
+			slab(Rect2(p, Vector2(27, 28)), Color(tint, .30 * flash), 5)
+		glyph(kind, p + Vector2(13.5, 10.5), Color(tint, pulse * (.4 + .6 * fade)), 7.0)
+		text_at(str(ceili(left)), p + Vector2(13.5, 24), 10, Color(tint, pulse * (.4 + .6 * fade)), true)
+		line(p + Vector2(4, 26), p + Vector2(23, 26), Color(tint, .18 * fade), 1)
+		line(p + Vector2(4, 26), p + Vector2(4 + 19.0 * ratio, 26), Color(tint, .86 * fade), 1)
+		if warning:
+			draw_arc(p + Vector2(13.5, 14), 11.4, 0, TAU, 20, Color(tint, .30 * pulse * fade), 1, true)
 		index += 1
 	if index == 0:
-		text_at("强化道具", Vector2(135, 365), 11, MUTED)
-		line(Vector2(193, 361), Vector2(403, 361), Color("745840"))
+		text_at("强化道具会显示在这里", Vector2(POWER_BAR.position.x + POWER_BAR.size.x * .5, POWER_BAR.position.y + 18),
+			10, Color(MUTED, .62), true)
 
 func describe_tooltip(p: Vector2) -> String:
-	if EFFECT_BAR.has_point(p):
-		var index := floori((p.x - EFFECT_BAR.position.x) / 38)
-		for kind in Data.POWERS:
-			if activity.breakout.powers.has(kind):
-				if index == 0:
-					return "%s  %.1f 秒%s" % [Data.POWERS[kind][0], activity.breakout.powers[kind],
-						(" · 余 %d 次" % activity.breakout.net) if kind == "net" else ""]
-				index -= 1
-	for drop in activity.breakout.drops:
-		if p.distance_squared_to(Vector2(drop.x, drop.y)) <= 14.0 * 14.0:
-			return Data.POWERS[drop.type][0]
+	var a := activity
+	if a.is_empty():
+		return ""
+	if HELP_BAR.has_point(p):
+		return "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
+	if COIN_PLATE.has_point(p):
+		return "当前预计 %s 金币。有效得分和清关计入奖励，徽章条件独立。" % CoinFormat.format(projected)
+	if POWER_BAR.has_point(p):
+		var index := floori((p.x - POWER_BAR.position.x) / CHIP)
+		for kind in Data.POWER_ORDER:
+			if not a.breakout.powers.has(kind):
+				continue
+			if index == 0:
+				var extra := (" · 余 %d 次" % a.breakout.net) if kind == "net" else ""
+				return "%s · 剩 %.0f 秒%s\n%s" % [Data.POWERS[kind][0], ceil(a.breakout.powers[kind]),
+					extra, Data.POWER_HELP.get(kind, "")]
+			index -= 1
+	for drop in a.breakout.drops:
+		if p.distance_squared_to(Vector2(drop.x, drop.y)) <= 15.0 * 15.0:
+			return "%s\n%s" % [Data.POWERS[drop.type][0], Data.POWER_HELP.get(drop.type, "")]
+	if Rules.FIELD.has_point(p) and a.await_launch:
+		return "点击场地发球，弹球会沿虚线弹出"
 	return ""
 
 func draw_net(charges: int) -> void:
@@ -328,22 +438,50 @@ func draw_drop(item: Dictionary) -> void:
 	var tint := power_tint(kind)
 	var bob := sin(clock * 7.0 + item.id) if not reduced else 0.0
 	p.x += bob
-	draw_circle(p + Vector2(0, 2), 11.3, SHADOW, true, -1, true)
-	draw_circle(p, 10.4 + bob * .4, Color(tint, .30), true, -1, true)
-	draw_circle(p, 8.2, Color("344236"), true, -1, true)
-	draw_arc(p, 8.9, 0, TAU, 24, tint, 1.3, true)
-	glyph(kind, p, tint, 6)
+	draw_circle(p + Vector2(0, 2), 12.0, SHADOW, true, -1, true)
+	draw_circle(p, 11.0 + bob * .4, Color(tint, .30), true, -1, true)
+	draw_circle(p, 8.8, Color("33402f"), true, -1, true)
+	draw_arc(p, 9.6, 0, TAU, 24, tint, 1.4, true)
+	glyph(kind, p, tint, 6.6)
 	if not reduced:
 		sparkle(p + Vector2(-9, -8), 2.5 + bob, Color(tint, .82))
 
 func draw_aim(a: Dictionary) -> void:
 	var p := Rules.serve_point(a)
 	var v := Rules.serve_direction(a)
+	var alpha := 1.0 if a.shots < 2 else .74
+	if not reduced:
+		alpha *= .92 + .08 * sin(clock * 2.4)
 	for i in range(5):
 		var dot := p + v * (13 + i * 7.5)
-		draw_circle(dot, 2.0 - .23 * i, Color(CREAM, .86 - .13 * i), true, -1, true)
+		draw_circle(dot, 2.0 - .23 * i, Color(CREAM, (.86 - .13 * i) * alpha), true, -1, true)
 	if not reduced:
-		draw_arc(p, 9 + sin(clock * 7) * 1.4, PI + .2, TAU - .2, 17, Color(GOLD, .55), 1, true)
+		draw_arc(p, 9 + sin(clock * 7) * 1.4, PI + .2, TAU - .2, 17, Color(GOLD, .55 * alpha), 1, true)
+	draw_serve_prompt(a, alpha)
+
+## A small annotation beside the paddle: never over the ball, never over the aim.
+func draw_serve_prompt(a: Dictionary, alpha: float) -> void:
+	var first: bool = a.shots == 0 and a.stage <= 1
+	var head := "移动挡板接住弹球" if first else ""
+	var tail := "点击发球 · Enter"
+	var head_width: float = font.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x if first else 0.0
+	var tail_width: float = font.get_string_size(tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	var width: float = maxf(head_width, tail_width) + 18.0
+	var height: float = 34.0 if first else 22.0
+	var top: float = 266.0 if first else 276.0
+	var half: float = paddle_width + 12.0
+	var x: float = a.pet_x + half
+	if x + width > 452.0:
+		x = a.pet_x - half - width
+	x = clampf(x, 26.0, 452.0 - width)
+	slab(Rect2(x, top, width, height), Color(Color("14231b"), .58 * alpha), 8)
+	draw_arc(Vector2(x, top + height * .5), 3.0 + sin(clock * 3.0) * .6, -PI * .5, PI * .5, 10,
+		Color(GOLD, .5 * alpha), 1, true)
+	if first:
+		text_at(head, Vector2(x + 9, top + 13), 9, Color(MUTED, alpha))
+		text_at(tail, Vector2(x + 9, top + 28), 11, Color(CREAM, alpha))
+	else:
+		text_at(tail, Vector2(x + 9, top + 15), 11, Color(CREAM, alpha))
 
 func draw_ball(a: Dictionary, ball: Dictionary) -> void:
 	var p := Vector2(ball.x, ball.y)
@@ -376,6 +514,48 @@ func draw_ball(a: Dictionary, ball: Dictionary) -> void:
 		var rim := power_tint("magnet") if ball.hold > 0 else power_tint("blast")
 		draw_arc(p, Rules.RADIUS + 2.6, .3, TAU - .3, 21, Color(rim, .66), 1, true)
 
+func draw_note(item: Dictionary) -> void:
+	var t := clampf((clock - float(item.start)) / maxf(.001, float(item.until) - float(item.start)), 0.0, 1.0)
+	var alpha := 1.0 - smoothstep(.55, 1.0, t)
+	var p: Vector2 = item.p + Vector2(0, -34.0 - 14.0 * t + float(item.get("lift", 0.0)))
+	p.x = clampf(p.x, 62, 418)
+	p.y = clampf(p.y, 84, 288)
+	var tint: Color = item.tint
+	var text: String = item.text
+	var size_px := 11
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+	var rect := Rect2(p + Vector2(-width * .5 - 8, -12), Vector2(width + 16, 18))
+	slab(rect, Color(Color("1b2a22"), .82 * alpha), 9)
+	glyph(str(item.kind), p + Vector2(-width * .5 + 1, -3), Color(tint, alpha), 4.6)
+	text_at(text, p + Vector2(4, 1), size_px, Color(tint, alpha), true)
+
+func draw_stage_card(a: Dictionary) -> void:
+	var t := (clock - stage_card) / .96
+	if t < 0.0 or t > 1.0:
+		return
+	var alpha := smoothstep(0.0, .16, t) * (1.0 - smoothstep(.68, 1.0, t))
+	var special := not stage_special.is_empty()
+	var centre := Vector2(240, 142)
+	var width := 108.0 if not special else 152.0
+	var card := Rect2(centre - Vector2(width * .5, 0), Vector2(width, 58))
+	if special:
+		for i in range(12):
+			var q := centre + Vector2(0, 29) + Vector2.from_angle(i * TAU / 12.0 + t * 2.0) * (58 + 30 * t)
+			sparkle(q, 3.2 * (1.0 - t) + 1.0, Color(GOLD, alpha * .85))
+	slab(card, Color(Color("15231a"), .80 * alpha), 12)
+	draw_rect(card, Color(GOLD, (.62 if special else .28) * alpha), false, 1 if not special else 2)
+	text_at("第 %d 关" % a.stage, centre + Vector2(0, 32), 20, Color(CREAM, alpha), true)
+	text_at(stage_name, centre + Vector2(0, 50), 12, Color(GOLD, alpha), true)
+
+func draw_pause(a: Dictionary) -> void:
+	var field := Rules.FIELD
+	draw_rect(field, Color(Color("0c1511"), .52))
+	draw_rect(Rect2(120, 178, 240, 84), Color(Color("15231a"), .92), true)
+	draw_rect(Rect2(120, 178, 240, 84), Color(GOLD, .32), false, 1)
+	text_at("暂停", Vector2(240, 208), 24, Color(CREAM, .98), true)
+	text_at("按 P 或点击暂停键继续", Vector2(240, 230), 11, Color(MUTED, .92), true)
+	text_at("第 %d 关 · %s" % [a.stage, stage_name], Vector2(240, 250), 11, Color(GOLD, .92), true)
+
 func draw_effect(fx: Dictionary) -> void:
 	var p: Vector2 = fx.p
 	var t := clampf((clock - fx.start) / (fx.until - fx.start), 0, 1)
@@ -383,10 +563,12 @@ func draw_effect(fx: Dictionary) -> void:
 	var opacity := 1.0 - smoothstep(.47, 1.0, t)
 	var drift := 0.0 if reduced else t
 	match fx.kind:
-		"chip", "break", "burst":
+		"chip", "break", "burst", "shard", "ember":
 			if not reduced:
 				var size_px := 44.0 if fx.kind == "burst" else 19.0 if fx.kind == "break" else 11.0
 				var count := 12 if fx.kind == "burst" else 4 + mini(4, int(fx.combo)) if fx.kind == "break" else 3
+				if fx.kind == "shard":
+					count = 7
 				var radius := minf(size_px * (.23 + t * .77), minf(absf(p.x - 22.0), absf(458.0 - p.x)))
 				if radius > 3 and p.y > 73:
 					draw_arc(p, radius, .18, TAU + .18, 21, Color(tint, (1 - t) * .62), 2 if fx.kind == "burst" else 1, true)
@@ -396,6 +578,10 @@ func draw_effect(fx: Dictionary) -> void:
 				if fx.kind == "break":
 					var glint := p + Vector2(8 + 7 * t, -6 - 15 * t)
 					draw_circle(glint, (1.0 - t) * 2.8, Color(GOLD, opacity * .78), true, -1, true)
+				if fx.kind == "ember":
+					for i in range(5):
+						var q := p + Vector2.from_angle(i * 1.7 + t * 4.0) * (6 + 18 * t)
+						line(q, q + Vector2(0, -5 * (1.0 - t)), Color(GOLD, (1 - t) * .7), 1.5)
 			if fx.kind == "break" and (fx.combo <= 4 or fx.combo % 4 == 0):
 				floating("+%d" % fx.value, p + Vector2(0, -6 - 16 * drift), 12, tint, opacity)
 		"coin":
@@ -406,10 +592,14 @@ func draw_effect(fx: Dictionary) -> void:
 				line(q + Vector2(0, -2), q + Vector2(0, 2), Color("bb793d"))
 		"power", "split":
 			crumbs(p, tint, Vector2.UP, 10 if fx.kind == "split" else 6, t, 28)
-		"clear", "finish":
-			if fx.kind == "clear" or not activity.won:
-				floating("清场  ·  第 %d 关" % fx.value if fx.kind == "clear" else "收成结算",
-					Vector2(240, 211 - 7 * drift), 20, GOLD, opacity)
+		"clear":
+			floating("第 %d 关 完成" % fx.value, Vector2(240, 214 - 7 * drift), 18, GOLD, opacity)
+			if not reduced:
+				for i in range(6):
+					var q := Vector2(240, 200) + Vector2.from_angle(i * TAU / 6) * 42
+					crumbs(q, GOLD, Vector2.UP, 4, t, 36)
+		"finish":
+			floating("收成结算", Vector2(240, 211 - 7 * drift), 20, GOLD, opacity)
 			if not reduced:
 				for i in range(6):
 					var q := Vector2(240, 200) + Vector2.from_angle(i * TAU / 6) * 42
@@ -419,7 +609,7 @@ func draw_effect(fx: Dictionary) -> void:
 		"lost":
 			floating("落球  ·  余 %d 条生命" % activity.lives, Vector2(240, 275), 14, tint, opacity)
 		"assist":
-			floating("接球时轻微引导至剩余目标", p, 12, tint, opacity)
+			floating("接球时轻微引导至剩余目标", p, 11, tint, opacity)
 
 func floating(note: String, p: Vector2, px: int, tint: Color, opacity: float) -> void:
 	p.x = clampf(p.x, 71, 409)
@@ -447,6 +637,15 @@ func crumbs(p: Vector2, tint: Color, direction: Vector2, count: int, t: float, s
 				var size_px := (1.0 - t) * (3.6 if material == "W" else 2.3)
 				shape([q + ray * size_px, q + tangent * size_px * .55, q - ray * size_px * .6,
 					q - tangent * size_px * .35], Color(tint, alpha))
+			elif material == "G" and t < .82:
+				var tangent := ray.rotated(PI * .5)
+				var size_px := (1.0 - t) * 3.4
+				shape([q + Vector2(0, -size_px), q + Vector2(size_px, 0),
+					q + Vector2(0, size_px), q + Vector2(-size_px, 0)],
+					Color(tint.lightened(.35), alpha))
+				line(q + tangent * size_px * .2, q - tangent * size_px * .2, Color("fff8dd", alpha), 1)
+			elif material == "X":
+				line(q, q + ray * (3.4 + spread * .05) * (1.0 - t), Color(GOLD, alpha), 2.0)
 			elif i % 3 == 0:
 				sparkle(q, (1.0 - t) * 3.7, Color(tint.lightened(.28), alpha))
 			else:

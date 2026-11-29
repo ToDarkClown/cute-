@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 const Deluxe=preload("res://scripts/garden_guard/s5_arcade_deluxe.gd")
 const SeedCatalog=preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const Slots=preload("res://scripts/garden_guard/s5_slot_rules.gd")
@@ -17,7 +18,7 @@ static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int
 	return Deluxe.new_game(kind,seed_value,easy,starting_stage,true,world_seed)
 static func is_modern(a: Dictionary) -> bool:return a.get("version")==4 or a.get("kind") in KINDS
 static func legacy_new_game(kind: String,seed_value: int,easy: bool) -> Dictionary:
-	var a={"version":3,"kind":kind,"elapsed":0.0,"duration":60.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0}
+	var a={"version":3,"kind":kind,"elapsed":0.0,"duration":0.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0}
 	if kind=="play_bubble":
 		a.grid=[]
 		for row in range(4):
@@ -86,7 +87,7 @@ static func attach_bubble(a: Dictionary,p: Vector2,color: int) -> void:
 		var connected=component(a,roots,false);var dropped=0
 		for i in range(a.grid.size()-1,-1,-1):
 			if not i in connected:a.grid.remove_at(i);dropped+=1
-		var points=matched.size()*10+dropped*20;a.score+=points;a.misses=0;feedback(a,"+%d · 消除%d  掉落%d" % [points,matched.size(),dropped])
+		var points=matched.size()*10+dropped*20;a.score=mini(Limits.SCORE,a.score+points);a.misses=0;feedback(a,"+%d · 消除%d  掉落%d" % [points,matched.size(),dropped])
 	else:
 		a.misses+=1;feedback(a,"连上3个同色即可消除")
 		if a.misses>=4:
@@ -123,7 +124,7 @@ static func insert_marble(a: Dictionary,index: int,color: int) -> void:
 		total+=removed;a.progress=maxf(0,a.progress-removed*30)
 		if lo>0 and lo<a.chain.size() and a.chain[lo-1]==a.chain[lo]:center=lo
 		else:break
-	if total>0:a.score+=total*10;feedback(a,"+%d · 连珠消除" % (total*10))
+	if total>0:a.score=mini(Limits.SCORE,a.score+total*10);feedback(a,"+%d · 连珠消除" % (total*10))
 	else:feedback(a,"插入完成 · 凑齐3个同色")
 	if a.chain.is_empty():a.ended=true;a.won=true;feedback(a,"小径清空啦！")
 	var active=colors(a)
@@ -132,10 +133,9 @@ static func insert_marble(a: Dictionary,index: int,color: int) -> void:
 static func tick(a: Dictionary,dt: float) -> void:
 	if a.get("version")==4:Deluxe.tick(a,dt);return
 	if a.paused or a.ended:return
-	var timed: bool = a.kind != "play_pinball"
-	var remaining := minf(dt, a.duration - a.elapsed) if timed else dt
+	var remaining := maxf(0.0, dt)
 	while remaining>0:
-		var step=minf(remaining,1.0/120);remaining-=step;a.elapsed+=step;a.feedback_for=maxf(0,a.feedback_for-step);a.cooldown=maxf(0,a.cooldown-step)
+		var step=minf(remaining,1.0/120);remaining-=step;Limits.advance(a,step);a.feedback_for=maxf(0,a.feedback_for-step);a.cooldown=maxf(0,a.cooldown-step)
 		if a.kind=="play_pinball":pinball_step(a,step)
 		else:
 			if a.kind=="play_marble":
@@ -154,7 +154,6 @@ static func tick(a: Dictionary,dt: float) -> void:
 							insert_marble(a,i if offset.dot(forward)>0 else i+1,s.color);a.shot={};break
 					if not a.shot.is_empty() and s.y<45:a.shot={}
 		if a.ended:break
-	if timed and a.elapsed>=a.duration-.000001:a.elapsed=a.duration;a.ended=true
 static func pinball_step(a: Dictionary,step: float) -> void:
 	a.flipper=maxf(0,a.flipper-step);a.left_for=maxf(0,a.left_for-step);a.right_for=maxf(0,a.right_for-step)
 	var p=Vector2(a.ball[0],a.ball[1]);var v=Vector2(a.velocity[0],a.velocity[1]);var old=p;v.y+=(220 if a.easy else 260)*step;p+=v*step
@@ -169,7 +168,7 @@ static func pinball_step(a: Dictionary,step: float) -> void:
 		var delta=p-centers[i]
 		if delta.length()<30:
 			var normal=delta.normalized() if delta.length()>.01 else Vector2.UP;p=centers[i]+normal*30;v=v.bounce(normal).normalized()*300
-			if a.bumper_cd[i]<=0:a.score+=10;a.bumper_cd[i]=.15;feedback(a,"+10 · 弹跳！")
+			if a.bumper_cd[i]<=0:a.score=mini(Limits.SCORE,a.score+10);a.bumper_cd[i]=.15;feedback(a,"+10 · 弹跳！")
 	# Slingshots guide the ball towards the flippers. The center gap drains it.
 	if p.y>270 and p.x<140 and v.x<0:v.x=absf(v.x)+20
 	if p.y>270 and p.x>340 and v.x>0:v.x=-absf(v.x)-20
@@ -188,7 +187,7 @@ static func valid(a: Dictionary) -> bool:
 		if not a.has(key):return false
 	for key in ["elapsed","score","rng","cooldown","feedback_for","shots","misses"]:
 		if not (a.get(key) is float or a.get(key) is int) or not is_finite(a[key]) or a[key]<0:return false
-	if (a.kind!="play_pinball" and a.elapsed>60) or a.duration!=60 or a.score>10000 or a.shots>1000 or a.misses>4 or not a.get("feedback") is String:return false
+	if a.elapsed>Limits.ELAPSED or (a.duration!=0 and a.duration!=60) or a.score>Limits.SCORE or a.shots>Limits.COUNTER or a.misses>4 or not a.get("feedback") is String:return false
 	for key in ["paused","easy","ended","won"]:
 		if not a.get(key) is bool:return false
 	if not a.get("aim") is Array or a.aim.size()!=2 or not a.get("shot") is Dictionary:return false

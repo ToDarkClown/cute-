@@ -398,12 +398,14 @@ func test_save() -> void:
 	var b: Dictionary = m.state.camp.activity
 	b.ready_for = 0.0
 	b.score = 200
+	b.economy_ms = 60000.0
+	var expected: int = m.camp_goals.Registry.quote(b.kind, b.score, 60000)
 	Marble.finish(b, true)
 	b.end_for = 0.0
 	m.camp_goals.activity_tick(0.01)
 	check(m.state.camp.activity.is_empty(), "ending settles exactly once")
 	var first: Dictionary = m.state.camp.activity_result
-	check(first.coins == 7, "score 200 pays the top coin tier")
+	check(first.coins == expected, "score 200 pays the V3 quote")
 	var wallet: int = m.state.profile.coins
 	m.camp_goals.finish_activity()
 	check(m.state.profile.coins == wallet, "a repeated settle cannot pay twice")

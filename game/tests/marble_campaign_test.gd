@@ -71,13 +71,19 @@ func test_round_trip() -> void:
 	pump(b, 0.4)
 	check(b.ended and b.hold_result, "hitting the hollow holds the result")
 	b.end_for = 0.0
+	b.economy_credit = 120
+	b.economy_ms = 60000.0
+	var checkpoint_wallet: int = m.state.profile.coins
 	m.camp_goals.activity_tick(0.02)
+	var earned: int = m.camp_goals.Registry.quote(b.kind, 120, 60000)
+	check(m.state.profile.coins == checkpoint_wallet + earned and b.economy_checkpoint.marker == "retry/1",
+		"the failed attempt pays through its V3 checkpoint")
 	check(not m.state.camp.activity.is_empty(), "a held result does not settle behind the player")
 	check(int(Levels.progress(camp, "play_marble").level) == 4, "a failed level is still the next level")
 	var wallet: int = m.state.profile.coins
 	m.camp_goals.finish_activity()
 	var paid: int = int(m.state.profile.coins) - wallet
-	check(paid >= 2 and paid <= 7, "an exit pays one bounded coin tier, paid " + str(paid))
+	check(paid == 0, "exit preserves the paid checkpoint, paid " + str(paid))
 	m.camp_goals.finish_activity()
 	check(m.state.profile.coins == wallet + paid, "a second settle cannot pay again")
 

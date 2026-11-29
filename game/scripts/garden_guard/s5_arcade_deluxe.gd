@@ -1,4 +1,5 @@
 extends RefCounted
+const Limits := preload("res://scripts/garden_guard/s5_arcade_limits.gd")
 ## Version 4 arcade transactions. Presentation consumes numbered events only.
 const KINDS=["play_pea","play_ball","play_bubble","play_marble","play_pinball"]
 const PATH=[Vector2(35,85),Vector2(435,85),Vector2(435,155),Vector2(55,155),Vector2(55,225),Vector2(390,225)]
@@ -14,9 +15,14 @@ static func emit(a: Dictionary,kind: String,p: Vector2=Vector2.ZERO,color: int=0
 static func random(a: Dictionary,n: int) -> int:
 	var x=int(a.rng);x=((x^(x<<13))^(x>>17))&0xffffffff;a.rng=(x^(x<<5))&0xffffffff;return a.rng%maxi(1,n)
 static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int = 1, modern_bubble: bool = true, world_seed: int = 0) -> Dictionary:
-	var a={"version":4,"kind":kind,"elapsed":0.0,"duration":120.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0,"stage":1,"ready_for":1.5,"stage_wait":0.0,"end_for":0.0,"event_seq":0,"events":[],"next_id":1,"combo":0,"best_combo":0,"lives":3,"await_launch":false}
+	var a={"version":4,"kind":kind,"elapsed":0.0,"duration":SeedCatalog.DURATION if kind == "play_pea" else 0.0,"score":0,"paused":false,"easy":easy,"rng":seed_value,"aim":[240.0,90.0],"shot":{},"color":0,"next":1,"cooldown":0.0,"feedback":"","feedback_for":0.0,"ended":false,"won":false,"shots":0,"misses":0,"stage":1,"ready_for":1.5,"stage_wait":0.0,"end_for":0.0,"event_seq":0,"events":[],"next_id":1,"combo":0,"best_combo":0,"lives":3,"await_launch":false}
+	if kind in ["play_bubble", "play_marble", "play_ball"]:
+		a.cleared_count = 0
 	if kind=="play_bubble":
-		if modern_bubble: Bubble.start(a)
+		# 泡泡龙 is an endless ladder too: five handcrafted boards, then generated
+		# ones forever. `starting_stage` is the development entry point.
+		a.stage = clampi(starting_stage, 1, Bubble.MAX_STAGE)
+		if modern_bubble: Bubble.start(a, world_seed)
 		else: bubble_board(a)
 	elif kind=="play_marble":
 		a.chain=[];a.chain_ids=[];a.progress=0.0;a.world_seed=world_seed;a.level=1
@@ -24,7 +30,9 @@ static func new_game(kind: String,seed_value: int,easy: bool,starting_stage: int
 	elif kind=="play_pinball":
 		Pinball.prepare(a)
 	elif kind=="play_ball":
-		a.stage = clampi(starting_stage, 1, Breakout.Data.LEVELS.size())
+		# Endless ladder: five handcrafted boards, then generated ones forever.
+		a.stage = clampi(starting_stage, 1, Breakout.Data.MAX_STAGE)
+		a.level_seed = int(seed_value)
 		Breakout.prepare(a)
 	else:
 		a.lives=5
@@ -61,7 +69,7 @@ static func active_colors(a: Dictionary) -> Array:
 	return result if not result.is_empty() else [0,1,2,3]
 static func feedback(a: Dictionary,text: String) -> void:a.feedback=text;a.feedback_for=1.25
 static func add_score(a: Dictionary,points: int,p: Vector2) -> void:
-	a.score=mini(10000,a.score+points);emit(a,"score",p,0,points)
+	a.score=mini(Limits.SCORE,a.score+points);emit(a,"score",p,0,points)
 static func launch(a: Dictionary) -> bool:
 	if a.paused or a.ended or a.ready_for>0 or a.kind not in ["play_ball", "play_pinball"]:return false
 	if a.kind == "play_ball" and a.has("breakout"):
@@ -209,16 +217,13 @@ static func tick(a: Dictionary,dt: float) -> void:
 			end(a)
 		return
 	if a.await_launch:return
-	var remaining=minf(maxf(0,dt),a.duration-a.elapsed)
+	var remaining=maxf(0,dt)
 	while remaining>0 and not a.ended and a.stage_wait<=0 and not a.await_launch:
-		var step=minf(remaining,1.0/120);remaining-=step;a.elapsed+=step;a.cooldown=maxf(0,a.cooldown-step);a.feedback_for=maxf(0,a.feedback_for-step)
+		var step=minf(remaining,1.0/120);remaining-=step;Limits.advance(a,step);a.cooldown=maxf(0,a.cooldown-step);a.feedback_for=maxf(0,a.feedback_for-step)
 		match a.kind:
 			"play_pea":seed_step(a,step)
 			"play_ball":brick_step(a,step)
 			_:shoot_step(a,step)
-	if a.elapsed>=a.duration-.00001:
-		a.elapsed=a.duration
-		end(a,a.kind=="play_pea")
 static func shoot_step(a: Dictionary,step: float) -> void:
 	if a.kind=="play_marble":
 		a.progress+=(7+mini(10,a.stage*2))*(.75 if a.easy else 1.0)*step
@@ -290,14 +295,21 @@ static func valid(a: Dictionary) -> bool:
 	if a.has("serve_time") and (a.kind!="play_pinball" or not finite(a.serve_time,0.0,OLD_SERVE_DURATION)):return false
 	for key in ["paused","easy","ended","won","await_launch"]:
 		if not a.get(key) is bool:return false
-	var clock_limit: float = 330.0 if marble else (125.0 if a.kind == "play_pea" else 120.0)
-	var elapsed_limit: float = INF if a.kind == "play_pinball" else clock_limit
-	for spec in [["elapsed",0,elapsed_limit],["duration",120,clock_limit],["score",-1000 if a.kind=="play_pea" else 0,999999],["rng",0,4294967295],["shots",0,10000],["misses",0,Bubble.MISSES_TO_PRESS if garden_bubble else 4],["stage",1,4 if marble else 100],["ready_for",0,3.0 if a.kind=="play_pea" else 1.5],["stage_wait",0,1.15],["end_for",0,1.1],["event_seq",0,1000000],["next_id",1,1000000],["combo",0,1000],["best_combo",0,1000],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
+	var endless: bool = a.kind == "play_ball" and a.has("breakout")
+	var timed: bool = a.kind == "play_pea"
+	# Historical saves may still carry a duration. Only seed rules use it.
+	if timed:
+		if a.get("duration") != SeedCatalog.DURATION:return false
+	elif not finite(a.get("duration"), 0, 330):return false
+	var elapsed_limit: float = SeedCatalog.DURATION if timed else Limits.ELAPSED
+	var stage_limit: int = Breakout.Data.MAX_STAGE if endless else (4 if marble else (Bubble.MAX_STAGE if garden_bubble else 100))
+	for spec in [["elapsed",0,elapsed_limit],["score",-1000 if timed else 0,10000 if timed else Limits.SCORE],["rng",0,4294967295],["shots",0,Limits.COUNTER],["misses",0,Bubble.MISSES_TO_PRESS if garden_bubble else 4],["stage",1,stage_limit],["ready_for",0,3.0 if a.kind=="play_pea" else 1.5],["stage_wait",0,1.15],["end_for",0,1.15 if marble else 1.1],["event_seq",0,Limits.COUNTER],["next_id",1,Limits.COUNTER],["combo",0,Limits.COUNTER],["best_combo",0,Limits.COUNTER],["lives",0,5],["cooldown",0,.3],["feedback_for",0,1.25]]:
 		if not finite(a.get(spec[0]),spec[1],spec[2]):return false
 	if not a.get("feedback") is String or a.feedback.length()>160 or not a.get("aim") is Array or a.aim.size()!=2:return false
 	for key in ["score","shots","misses","stage","event_seq","next_id","combo","best_combo","lives","rng"]:
-		if not integer(a[key],-1000 if key=="score" and a.kind=="play_pea" else 0,4294967295):return false
-	if marble and (not integer(a.get("level",1),1,999999) or not integer(a.get("wave",a.stage),1,4)):
+		if not integer(a[key],-1000 if key=="score" and timed else 0,Limits.COUNTER):return false
+	if not integer(a.get("cleared_count", 0), 0, Limits.STAGE):return false
+	if marble and (not integer(a.get("level",1),1,Limits.STAGE) or not integer(a.get("wave",a.stage),1,4)):
 		return false
 	for v in a.aim:
 		if not finite(v,0,480):return false
@@ -309,9 +321,9 @@ static func valid(a: Dictionary) -> bool:
 	if not a.get("events") is Array or a.events.size()>24:return false
 	var previous=0
 	for e in a.events:
-		if not e is Dictionary or not finite(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"] + (Pinball.HIT_EVENTS if a.kind == "play_pinball" else Bubble.EVENTS if garden_bubble else Marble.EVENTS if marble else Seed.EVENTS if a.kind == "play_pea" else []):return false
+		if not e is Dictionary or not integer(e.get("seq"),previous+1,a.event_seq) or not e.get("kind") in ["stage","clear","finish","score","pop","fall","chain","attach","shoot","swap","bounce","descend","miss","launch","catch","hurt","brick","paddle","shield","power","target","jackpot","bumper","flipper"] + (Pinball.HIT_EVENTS if a.kind == "play_pinball" else Bubble.EVENTS if garden_bubble else Marble.EVENTS if marble else Seed.EVENTS if a.kind == "play_pea" else []):return false
 		previous=e.seq
-		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-10 if a.kind=="play_pea" else 0,10000) or not e.get("color") in allowed_colors + ([Bubble.GOLD] if garden_bubble else []) or not e.get("balls") is Array or e.balls.size()>100:return false
+		if not finite(e.get("x"),-500,1000) or not finite(e.get("y"),-500,1000) or not finite(e.get("value"),-10 if a.kind=="play_pea" else 0,Limits.COUNTER if e.kind in ["combo", "chain_bonus", "stage", "level", "level_clear", "clear"] or a.kind == "play_pinball" else Limits.SCORE) or not e.get("color") in allowed_colors + ([Bubble.GOLD] if garden_bubble else []) or not e.get("balls") is Array or e.balls.size()>100:return false
 		for b in e.balls:
 			if not b is Dictionary or not finite(b.get("x"),-500,1000) or not finite(b.get("y"),-500,1000) or not b.get("color") in allowed_colors:return false
 	if garden_bubble:
