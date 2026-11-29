@@ -11,6 +11,7 @@ from export_s3 import ROOT, sha, sources
 from export_s5 import runtime_binaries
 from package_s5 import dump, execute, independent
 from run_s5_runtime import GODOT
+from license_registry import stage_licenses
 
 
 def main(campaign100=False, arcade=False, project=None):
@@ -72,6 +73,7 @@ def main(campaign100=False, arcade=False, project=None):
     revision = 'S5-arcade-20261118' if arcade else 'S5-campaign100-20261117' if campaign100 else 'S5-multilane-20261117'
     receipt = {'revision': revision, 'sources': snapshot, 'binaries': binaries}
     output.mkdir(parents=True)
+    stage_licenses(output)
     for name in binaries:
         shutil.copy2(native / name, output / name)
     dump(output / 'export_receipt.json', receipt)
@@ -113,12 +115,12 @@ def main(campaign100=False, arcade=False, project=None):
     if arcade:
         shutil.copy2(ROOT / 'design/garden-guard/S5-小游戏与守卫操作修订.md', output / '小游戏与守卫操作修订.md')
     licenses = output / 'licenses'
-    licenses.mkdir()
+    licenses.mkdir(exist_ok=True)
     if arcade:
         shutil.copytree(ROOT / 'research/garden-guard/s5/arcade_sources', licenses / 'arcade_sources')
     for source, target in [
         ('research/shared-assets/fonts/OFL.txt', 'Noto-CJK-OFL.txt'),
-        ('research/brown-bunny/SOURCE.md', 'Brown-Bunny-source.md'),
+        ('research/brown-bunny/SOURCE.md', 'Brown-Bunny-original-registration.md'),
         ('research/garden-guard/s5/art_direction.md', 'S5-character-direction.md'),
         ('tools/policy_garden_guard_s5.json', 'policy_garden_guard_s5.json'),
     ]:

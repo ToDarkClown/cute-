@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "updated": "2026-11-28",
+  "project": "守住萝卜田与桌边团子兔",
+  "release_target": "Steam Windows 商业发行，闭源",
+  "policy": {
+    "commercial_closed_source": true,
+    "require_full_license_text": true,
+    "fail_on_blocked": true,
+    "fail_on_missing_license_file": true,
+    "fail_on_unregistered_code_marker": true,
+    "require_export_filter_match": true,
+    "require_pck_license_when_declared": true
+  },
+  "components": [
+    {
+      "id": "godot-engine",
+      "name": "Godot Engine 4.7.2",
+      "category": "A",
+      "author": "Godot Engine contributors；Juan Linietsky、Ariel Manzur",
+      "copyright": "Copyright (c) 2014-present Godot Engine contributors; Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur",
+      "source": "https://github.com/godotengine/godot/tree/4.7.2-stable",
+      "version": "4.7.2.stable.official.ed1daf0bf",
+      "license": "MIT（引擎）；内置组件另有各自许可",
+      "license_file": "licenses/Godot-and-third-party.txt",
+      "pck_path": null,
+      "scope": "Windows 导出模板、运行时二进制、内置第三方库。完整引擎与内置组件许可见许可证文件；该文件由 game/tests/engine_licenses.gd 从实际引擎生成。",
+      "local_files": [
+        "game/project.godot",
+        "game/export_presets.cfg",
+        "game/tests/engine_licenses.gd"
+      ],
+      "code_markers": [],
+      "obligations": [
+        "随发行保留 Godot MIT 全文及内置组件许可清单",
+        "不得删除版权与免责声明",
+        "内置组件（FreeType、HarfBuzz、libpng、zlib 等）按各自许可保留声明"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "noto-sans-cjk",
+      "name": "Noto Sans CJK SC Regular",
+      "category": "C",
+      "author": "Adobe / Google Noto 项目",
+      "copyright": "Copyright 2014-2021 Adobe (http://www.adobe.com/). Noto is a trademark of Google Inc.",
+      "source": "https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/SimplifiedChinese",
+      "version": "2.004（NotoSansCJKsc-Regular）",
+      "license": "SIL Open Font License 1.1",
+      "license_file": "licenses/Noto-CJK-OFL.txt",
+      "pck_path": "assets/fonts/OFL.txt",
+      "scope": "全局中文字体，嵌入 Godot 主题与界面。",
+      "local_files": [
+        "game/assets/fonts/noto_sans_cjk_sc_regular.otf",
+        "game/assets/fonts/OFL.txt"
+      ],
+      "code_markers": [],
+      "obligations": [
+        "随发行保留 OFL 1.1 全文与版权声明",
+        "字体不得单独售卖",
+        "修改字体时遵守 OFL 与保留字体名称规则"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "brown-bunny",
+      "name": "Brown Bunny Sprites",
+      "category": "C",
+      "author": "Haiyoooo",
+      "copyright": "Brown Bunny art assets by Haiyoooo — https://haiyoooo.itch.io/",
+      "source": "https://haiyoooo.itch.io/art-brown-bunny-sprites",
+      "version": "上传 ID 15633150；原包 SHA-256 8915db74ff0132653b3f2bdd38645fdee6e13e9ef8714ff5135f824992b7f0bc",
+      "license": "作者自定义许可：允许复用，要求署名并链接作者页",
+      "license_file": "licenses/Brown-Bunny-source.md",
+      "pck_path": null,
+      "scope": "原包 54 张 PNG（兔子、伙伴、作物、场景）及项目在原包角色上绘制的 S5 动作、换装与场景变体。",
+      "local_files": [
+        "game/assets/brown_bunny/",
+        "game/assets/garden_guard_s5_shop/skins/",
+        "game/assets/garden_guard_s5_shop/masks/"
+      ],
+      "code_markers": [
+        "Haiyoooo"
+      ],
+      "obligations": [
+        "在制作名单或说明中显示 Brown Bunny art assets by Haiyoooo 并链接作者页",
+        "不得删除署名或声称原包为项目原创",
+        "不得把原包文件单独再分发或作为素材包出售",
+        "原包转售、改绘商品和周边授权未逐项写明；商业发行不依赖这些用途"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "kurocat",
+      "name": "KuroCat",
+      "category": "B",
+      "author": "KuroCat Contributors",
+      "copyright": "Copyright (c) 2026 KuroCat Contributors",
+      "source": "https://github.com/qianyiai/kurocat",
+      "version": "3279a8af377c33149f9cd0318da0025a8d1427be",
+      "license": "MIT",
+      "license_file": "licenses/KuroCat-MIT.txt",
+      "pck_path": "assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt",
+      "scope": "打字模式的键盘布局数据、二阶弹簧视线跟随、蜷爪姿态和瞳孔绘制约束。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_typing_view.gd",
+        "game/scripts/garden_guard/s5_typing_gaze.gdshader",
+        "game/data/s5_typing_keyboard.json",
+        "game/assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt"
+      ],
+      "code_markers": [
+        "KuroCat"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写",
+        "MIT 只覆盖代码；不覆盖 KuroCat 仓库中的角色图像或动画帧"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "skill-tree-kit",
+      "name": "Godot Skill Tree Kit",
+      "category": "B",
+      "author": "Benny (BennyTheHeal)",
+      "copyright": "Copyright (c) 2026 Benny (BennyTheHeal)",
+      "source": "https://github.com/BennyTheHeal/godot-skill-tree-kit",
+      "version": "ad47763d73f6c4f0e71caa2c6bd40c5e33a8c3a2",
+      "license": "MIT",
+      "license_file": "licenses/Skill-Tree-Kit-MIT.txt",
+      "pck_path": "scripts/garden_guard/SKILL-TREE-KIT-LICENSE.txt",
+      "scope": "天赋树的 Bézier 连线、选择与详情交互。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_talent_tree.gd",
+        "game/scripts/garden_guard/SKILL-TREE-KIT-LICENSE.txt"
+      ],
+      "code_markers": [
+        "Skill Tree Kit",
+        "BennyTheHeal"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "godot-slot-machine",
+      "name": "Godot-Slot-Machine",
+      "category": "B",
+      "author": "Fabian Bolte",
+      "copyright": "Copyright (c) 2019 Fabian Bolte",
+      "source": "https://github.com/CadanoX/Godot-Slot-Machine",
+      "version": "ce6596fba75221039df0d3fd752cc23607c2371f",
+      "license": "MIT",
+      "license_file": "licenses/Godot-Slot-Machine-MIT.txt",
+      "pck_path": "scripts/garden_guard/GODOT-SLOT-MACHINE-LICENSE.txt",
+      "scope": "摇杆老虎机与跑灯水果机的离屏转轴回收、错峰停轴表现。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_slot_view.gd",
+        "game/scripts/garden_guard/GODOT-SLOT-MACHINE-LICENSE.txt"
+      ],
+      "code_markers": [
+        "Godot-Slot-Machine",
+        "CadanoX"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "pinhead",
+      "name": "Pinhead",
+      "category": "B",
+      "author": "MarcPhi",
+      "copyright": "Copyright (c) 2022 MarcPhi",
+      "source": "https://github.com/GandalfDG/pinhead",
+      "version": "1640378bd03504e809887990ed94fc3bd4a99fde",
+      "license": "MIT",
+      "license_file": "licenses/Pinhead-MIT.txt",
+      "pck_path": "scripts/garden_guard/PINHEAD-LICENSE.txt",
+      "scope": "花园弹珠台的挡板快速加力、回位弹簧与螺线管式速度计算。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_pinball.gd",
+        "game/scripts/garden_guard/s5_arcade_deluxe.gd",
+        "game/scripts/garden_guard/PINHEAD-LICENSE.txt"
+      ],
+      "code_markers": [
+        "Pinhead"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写",
+        "不得使用 Pinhead 的商业台面图片、HDR 或商标素材"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "godot-bubbleshooter",
+      "name": "godot_bubbleshooter（Civax）",
+      "category": "B",
+      "author": "Civax / LeanEntropy",
+      "copyright": "Copyright (c) 2026 Civax",
+      "source": "https://github.com/LeanEntropy/godot_bubbleshooter",
+      "version": "3d38de85c9f9a915b30abc71a5a6625041318e4d",
+      "license": "MIT",
+      "license_file": "licenses/Arcade-Bubbles-MIT.txt",
+      "pck_path": null,
+      "scope": "泡泡龙消除时的放大淡出、浮动计分和悬空球分开下落的时序。按本项目事件与画布接口改写。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_arcade_view.gd",
+        "game/scripts/garden_guard/s5_bubble_view.gd"
+      ],
+      "code_markers": [
+        "Civax"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写",
+        "不得使用上游美术、音乐或关卡"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "godot-breakout",
+      "name": "godot-breakout",
+      "category": "B",
+      "author": "Mads",
+      "copyright": "Copyright (c) 2024 Mads",
+      "source": "https://github.com/mads-fs/godot-breakout",
+      "version": "c9b7e84c6e6e52b55d6c9c578ca057313f68a834",
+      "license": "MIT",
+      "license_file": "licenses/Arcade-Breakout-MIT.txt",
+      "pck_path": null,
+      "scope": "弹球消砖的挡板反弹加速（旧 play_ball 机台）。V2.3 打砖块已改为本项目扫掠物理，不再新增上游代码。",
+      "local_files": [
+        "game/scripts/garden_guard/s5_arcade_deluxe.gd",
+        "game/scripts/garden_guard/breakout_rules.gd"
+      ],
+      "code_markers": [
+        "mads-fs"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游代码的改写",
+        "MIT 不授予 Atari Breakout 或其他第三方商标与美术权利"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "shapita-card-shop-lite",
+      "name": "Card Shop Simulator Kit — Card Shop Lite v1.0",
+      "category": "B",
+      "author": "Shapita",
+      "copyright": "Copyright (c) 2026 Shapita",
+      "source": "https://shapita.itch.io/card-shop-simulator-kit",
+      "version": "CardShopSimLite_v1.0.zip，官方上传 ID 20504796",
+      "license": "MIT（仅覆盖 csk_foil.gdshader 与 csk_rays.gdshader）",
+      "license_file": "licenses/Shapita-Foil-MIT.txt",
+      "pck_path": "scripts/card_pack/Shapita-Foil-MIT.txt",
+      "scope": "萝卜卡包的全息卡面纸纹/闪点哈希函数，以及稀有度放射光束公式的 canvas_item 移植。",
+      "local_files": [
+        "game/scripts/card_pack/shaders/holographic_foil.gdshader",
+        "game/scripts/card_pack/shaders/rays.gdshader",
+        "game/scripts/card_pack/Shapita-Foil-MIT.txt",
+        "game/scripts/card_pack/LICENSES.md"
+      ],
+      "code_markers": [
+        "Shapita"
+      ],
+      "obligations": [
+        "保留 MIT 版权行与许可全文",
+        "标注本项目对上游 Shader 的改写",
+        "不得使用付费包中未列明的其他文件"
+      ],
+      "status": "cleared"
+    },
+    {
+      "id": "opentracks-sweet-shade",
+      "name": "Sweet Shade in Summer Noon",
+      "category": "C",
+      "author": "松浦洋介（Yosuke Matsuura）",
+      "copyright": "作曲及音源权利人：松浦洋介（Yosuke Matsuura）",
+      "source": "https://opentracks.com/en/bgm/detail/22409",
+      "version": "曲目编号 22409，发布日 2025-07-09",
+      "license": "OpenTracks Audio Source Usage License（自定义）",
+      "license_file": "licenses/OpenTracks-Sweet-Shade.md",
+      "pck_path": null,
+      "scope": "主线游戏背景音乐，以 Godot AudioStreamMP3 嵌入 PCK。",
+      "local_files": [
+        "game/assets/audio/music/sweet_shade_in_summer_noon.mp3.import",
+        "game/scripts/garden_guard/audio_service.gd"
+      ],
+      "code_markers": [
+        "sweet_shade"
+      ],
+      "obligations": [
+        "仅作为游戏背景音乐使用，不得让产品的主要功能变成播放本曲",
+        "不得单独分发、转售或以素材包形式提供本曲",
+        "不得让最终用户以音频文件形式轻易取得并复制原始音源",
+        "不得用于违法、政治、宗教或其他意识形态内容"
+      ],
+      "status": "cleared",
+      "local_files_optional": [
+        "game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
+      ]
+    }
+  ],
+  "blockers": [],
+  "review_items": [
+    {
+      "id": "garden-guard-title",
+      "name": "英文名 Garden Guard 与中文名",
+      "risk": "P2",
+      "status": "review",
+      "reason": "公开检索已有同名或近名游戏，尚未做目标地区商标与实际市场排查。",
+      "required_action": "在预定发行地区按相关类别做商标检索，保留检索记录。"
+    },
+    {
+      "id": "unclear-license-references",
+      "name": "授权不明确的设计参考（nipunbatra/pinball、davda54/tower-defense-unity、orimizu/MiniShooter-Godot、BetterTyped/react-cards-opening、M4rdine/space-shooter）",
+      "risk": "P2",
+      "status": "review",
+      "reason": "这些仓库未找到根许可证，或只有 README/仓库页的 MIT 声明。当前记录为只阅读玩法、碰撞、波次或交互思路，本地独立实现；一旦有任何代码表达被移植，就不能以“设计参考”继续使用。",
+      "required_action": "保留独立实现对照记录；发行前人工复核无代码片段复用；无法确认时替换为自写实现。"
+    },
+    {
+      "id": "gpl-design-references",
+      "name": "Mindustry、Una1n/Arkanoid、SuperTuxKart、skinsdb 等 GPL 参考",
+      "risk": "P2",
+      "status": "review",
+      "reason": "这些项目具有互惠许可义务，但当前证据为阅读玩法、数据结构或界面组织，本地实现使用不同的架构与标识符。GPL 义务只在复制或移植受保护代码时触发。",
+      "required_action": "保留设计参考记录；若未来复用任何代码、常量表或资源，先取得兼容授权或改为独立实现。"
+    },
+    {
+      "id": "ai-generated-art-terms",
+      "name": "ImageGen 生成图的 service terms 与 Steam AI 问卷",
+      "risk": "P2",
+      "status": "review",
+      "reason": "S3–S5 及空战模块多批图像由 ImageGen 生成。项目保存了提示词、原输出和哈希，但生成服务条款、账号方案与 Steam 预生成内容申报仍需逐批固化。",
+      "required_action": "按批次绑定模型、日期、条款版本与输入；在 Steam Content Survey 中如实申报预生成图像。"
+    }
+  ],
+  "supporting_files": [
+    "licenses/KuroCat-source.md",
+    "licenses/Radish-Sky-sources.md"
+  ],
+  "resolved_items": [
+    {
+      "id": "character-art-replaced",
+      "resolved": "2026-11-28",
+      "summary": "旧大肥鱼/Claude 角色与伪装已被篮球鸡/萝卜猫替换。当前 portraits、battle、life、life_hd、album、shop skins/masks、shop_disguises 均为鸡/猫造型；唯一的运行时旧图 garden_guard_s5_typing/duet.png 已删除并移除登记。内部 deepseek/claude 仅保留为存档 ID，玩家可见名称为篮球鸡/萝卜猫。",
+      "evidence": [
+        "game/scripts/garden_guard/s5_balance.gd 的 GUARDIAN_DISPLAY_NAMES",
+        "game/data/s5_shop_disguises.json 的青藤主场装/莓红客场装/暮灰虎斑装/雪绒虎斑装",
+        "docs/third-party-license-audit.md 第 3.1 节"
+      ]
+    },
+    {
+      "id": "fruit-machine-aigei-cleared",
+      "resolved": "2026-11-28",
+      "summary": "项目方确认水果机 V3 九个音效为参考后重新制作，与爱给网无关；此前清单的 Aigei rights 字段是错误标注。两个命中音与四段参考视频的归一化互相关最高 0.191，未发现直接截取；工作区没有爱给网源文件。移除阻断与待核实项。",
+      "evidence": [
+        "research/garden-guard/audio_manifest_s5_fruit_machine_v3.json",
+        "docs/third-party-license-audit.md 第 3.2 节"
+      ]
+    }
+  ]
+}

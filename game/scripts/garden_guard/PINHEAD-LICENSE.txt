@@ -1,5 +1,12 @@
-The rotating flipper spring and solenoid calculation in s5_arcade_deluxe.gd is adapted from Pinhead by GandalfDG.
+The rotating flipper spring and solenoid calculation used by the garden pinball
+cabinet is adapted from Pinhead by GandalfDG.
 Source: https://github.com/GandalfDG/pinhead/blob/1640378bd03504e809887990ed94fc3bd4a99fde/utilities/physics_components/SolenoidSpring.gd
+
+Project location as of 2026-11-28: game/scripts/garden_guard/s5_pinball.gd
+(move_flippers and the flipper contact response). The earlier
+s5_arcade_deluxe.gd location named in the original notice was the pre-split
+cabinet implementation; that file still carries the legacy play_ball cabinet.
+The upstream copyright and MIT text below are unchanged.
 
 MIT License
 

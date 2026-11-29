@@ -1,24 +1,79 @@
 守住萝卜田与桌边团子兔 · 第三方声明
 
+本文件登记实际随游戏分发的第三方代码、素材、字体和音乐。完整许可全文保存在安装目录的 licenses/ 下；仅作设计参考、没有复制代码或素材的项目另见 THIRD-PARTY-REFERENCES.md。本文件只列已确认可分发的内容；未解决的权利事项不会进入商业发行包，审计记录见 docs/third-party-license-audit.md。
+
+Godot Engine 4.7.2
+Copyright (c) 2014-present Godot Engine contributors.
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+MIT License. 引擎及内置第三方组件的完整许可、版权与免责声明见 licenses/Godot-and-third-party.txt。
+上游 https://github.com/godotengine/godot/tree/4.7.2-stable
+本地文件：game/project.godot、game/export_presets.cfg、Windows 导出模板。
+
+Noto Sans CJK SC Regular
+Copyright 2014-2021 Adobe (http://www.adobe.com/). Noto is a trademark of Google Inc.
+SIL Open Font License 1.1. 全文见 licenses/Noto-CJK-OFL.txt。
+本字体嵌入游戏界面，不单独售卖。
+本地文件：game/assets/fonts/noto_sans_cjk_sc_regular.otf。
+
 Brown Bunny Sprites
 Brown Bunny art assets by Haiyoooo — https://haiyoooo.itch.io/
 原素材发布页：https://haiyoooo.itch.io/art-brown-bunny-sprites
-作者允许署名复用。授权原文、素材范围及原包记录见 licenses/Brown-Bunny-source.md。
+作者允许复用并要求署名。授权原文、素材范围及原包记录见 licenses/Brown-Bunny-source.md。
+本地文件：game/assets/brown_bunny/ 及 game/assets/garden_guard_s5_shop/ 中的派生角色与皮肤。
 
 KuroCat
 Copyright (c) 2026 KuroCat Contributors
 上游项目：https://github.com/qianyiai/kurocat
-S5 引用 KuroCat 的范围为键盘布局和弹簧算法相关源码，采用 MIT 许可证。
-游戏中的相关角色图由项目依据参考图生成。KuroCat 的猫咪和大肥鱼图像、动画帧均未纳入游戏。
-MIT 全文：game/assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt
-代码对应关系和上游版本见 licenses/KuroCat-source.md。
+S5 引用 KuroCat 的范围为键盘布局数据、弹簧视线跟随、视线夹取、蜷爪姿态和瞳孔绘制约束相关源码，采用 MIT 许可证。
+MIT 全文：game/assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt，归档副本 licenses/KuroCat-MIT.txt。
+代码对应关系、上游提交与角色边界见 licenses/KuroCat-source.md。
+本地文件：game/scripts/garden_guard/s5_typing_view.gd、s5_typing_gaze.gdshader、game/data/s5_typing_keyboard.json。
+KuroCat 仓库中的角色图像文件和动画帧未直接导入游戏；本条目只覆盖代码。
+
+Godot Skill Tree Kit
+Copyright (c) 2026 Benny (BennyTheHeal) — https://banc-essai.site-testeurs.workers.dev/skill-tree-kit/
+上游项目：https://github.com/BennyTheHeal/godot-skill-tree-kit
+天赋树的 Bézier 连线、选择与详情交互改编自该项目的 tree_view.gd，采用 MIT 许可证。
+MIT 全文：game/scripts/garden_guard/SKILL-TREE-KIT-LICENSE.txt，归档副本 licenses/Skill-Tree-Kit-MIT.txt。
+本地文件：game/scripts/garden_guard/s5_talent_tree.gd。
+
+Godot-Slot-Machine
+Copyright (c) 2019 Fabian Bolte
+上游项目：https://github.com/CadanoX/Godot-Slot-Machine
+摇杆老虎机与跑灯水果机的离屏转轴回收和错峰停轴表现改编自该项目的 SlotMachine.gd，采用 MIT 许可证。
+MIT 全文：game/scripts/garden_guard/GODOT-SLOT-MACHINE-LICENSE.txt，归档副本 licenses/Godot-Slot-Machine-MIT.txt。
+本地文件：game/scripts/garden_guard/s5_slot_view.gd。
+
+Pinhead
+Copyright (c) 2022 MarcPhi
+上游项目：https://github.com/GandalfDG/pinhead
+花园弹珠台的挡板快速加力、回位弹簧与螺线管式速度计算改编自该项目的 SolenoidSpring.gd，采用 MIT 许可证。
+MIT 全文：game/scripts/garden_guard/PINHEAD-LICENSE.txt，归档副本 licenses/Pinhead-MIT.txt。
+Pinhead 仓库中的商业台面图片、HDR 和商标素材未纳入游戏。
+本地文件：game/scripts/garden_guard/s5_pinball.gd。
+
+godot_bubbleshooter
+Copyright (c) 2026 Civax
+上游项目：https://github.com/LeanEntropy/godot_bubbleshooter
+泡泡龙的消除放大淡出、浮动计分和悬空球分开下落时序按本项目事件与画布接口改写，采用 MIT 许可证。
+MIT 全文：licenses/Arcade-Bubbles-MIT.txt。
+本地文件：game/scripts/garden_guard/s5_arcade_view.gd、s5_bubble_view.gd。
+
+godot-breakout
+Copyright (c) 2024 Mads
+上游项目：https://github.com/mads-fs/godot-breakout
+弹球消砖的挡板反弹加速参考该项目，采用 MIT 许可证。
+MIT 全文：licenses/Arcade-Breakout-MIT.txt。
+本地文件：game/scripts/garden_guard/s5_arcade_deluxe.gd。
+MIT 不授予 Atari Breakout 或其他第三方商标、美术或关卡权利。
 
 Card Shop Simulator Kit — Card Shop Lite v1.0
 Copyright (c) 2026 Shapita
 来源　https://shapita.itch.io/card-shop-simulator-kit
 萝卜卡包的全息卡面和稀有度放射光束使用了 Shapita 着色器的移植代码，采用 MIT 许可证。
-MIT 全文　game/scripts/card_pack/Shapita-Foil-MIT.txt
+MIT 全文　game/scripts/card_pack/Shapita-Foil-MIT.txt，归档副本 licenses/Shapita-Foil-MIT.txt。
 卡牌模块的设计参考与实际使用范围　game/scripts/card_pack/LICENSES.md
+本地文件：game/scripts/card_pack/shaders/holographic_foil.gdshader、rays.gdshader。
 
 Sweet Shade in Summer Noon
 作曲及音源权利人　松浦洋介（Yosuke Matsuura）
@@ -27,5 +82,17 @@ Sweet Shade in Summer Noon
 音源许可　https://opentracks.com/en/help/articles/license/
 网站条款　https://opentracks.com/en/help/articles/terms/
 游戏嵌入说明　https://opentracks.com/help/articles/game_trpg/
-本曲用于主线游戏背景音乐。音源仅作为游戏数据嵌入发行，不随公开源码或发行包提供可独立取用的 MP3。
-本地开发时，从官方曲目页下载后放入 game/assets/audio/music/sweet_shade_in_summer_noon.mp3，并由 Godot 导入。
+本曲用于主线游戏背景音乐，以游戏数据嵌入发行，不作为独立音频商品提供。许可不要求署名，此处保留作者与来源信息。
+本地文件：game/assets/audio/music/sweet_shade_in_summer_noon.mp3（开发音源，已在 .gitignore 中排除）。
+本地开发时，从官方曲目页下载后放入该路径，并由 Godot 导入。
+
+萝卜空战
+游戏共用既有 Noto CJK 字体与其 SIL OFL 1.1 许可。
+五个外部设计参考项目的版本、许可评估与引入范围见 licenses/Radish-Sky-sources.md。
+本模块未新增外部项目代码、插件、字体、图像或音频的分发条目。
+
+S5 主线地图环境美术（AI 辅助生成）
+范围：game/assets/garden_guard_s5_scene/ 下 41 张地面、道路、植被、道具、萝卜仓与落点贴图。
+来源：本项目使用图像生成工具制作，按 research/garden-guard/scene/PROMPTS.md 记录的提示词与 tools/build_s5_scene_art.py 离线处理（抠图、切分、缩放、无缝化、调色）。
+权利状态：项目原创、AI 辅助生成的素材，不引用任何第三方游戏截图、贴图、角色或商标；不声明为 MIT、CC0 或其他第三方许可证。
+登记：tools/policy_garden_guard_s5_scene_art.json 记录来源图哈希、提示词摘要、成品画布与 SHA-256，批准后不自动刷新。
