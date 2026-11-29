@@ -1,0 +1,251 @@
+{
+  "source": {
+    "research/garden-guard/sky/artillery_craft.png": "2db131f421815693d588215f4c43f4cd349979a3260e3e1735f7e1efeb260b82",
+    "research/garden-guard/sky/craft_atlas.png": "61f0707bfd42a1b234ae4ce1c5e0612dfba1ec3b95be649ca9318878dd79324a",
+    "research/garden-guard/sky/storm_craft.png": "121d476b97c8c1a42062c566342febe45dc1ca253c58898b90f1317776bdb4d3",
+    "research/garden-guard/sky/storm_terrain.png": "df6948fd329b384325e0263e7d623f072fb7927b0396c21474a21e5d9e36754a",
+    "research/garden-guard/sky/terrain_atlas.png": "4d009c232aeb2a0fd01572c89a940868274b98b0efad7d414a0375b7706c5abe"
+  },
+  "images": [
+    {
+      "id": "boss_0",
+      "path": "res://assets/garden_guard_s5_sky/boss_0.png",
+      "size": [
+        260,
+        278
+      ],
+      "sha256": "05e28ce9caf86de2c4c096f08209b9f035b44135ed8d708e6a0c6f737bf000d1",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "boss_1",
+      "path": "res://assets/garden_guard_s5_sky/boss_1.png",
+      "size": [
+        263,
+        278
+      ],
+      "sha256": "88f4e8dcd2a321a3e47c66de1556bb9a93ec12a368c7cf6eab74adb97f884eac",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "boss_2",
+      "path": "res://assets/garden_guard_s5_sky/boss_2.png",
+      "size": [
+        220,
+        278
+      ],
+      "sha256": "7119b0a57a7934dc5d03f0589a35115e0ccd6f3a5654ed65139d2058de293bba",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "boss_3",
+      "path": "res://assets/garden_guard_s5_sky/boss_3.png",
+      "size": [
+        278,
+        256
+      ],
+      "sha256": "cf4c6cdb90fe9a7c28bf4c1d51bc09d281298383387af248ac888199aa6f3405",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "boss_4",
+      "path": "res://assets/garden_guard_s5_sky/boss_4.png",
+      "size": [
+        250,
+        278
+      ],
+      "sha256": "8a0f4df6935e2d258064e6481eb2d8fba7c05c650091b4dbf685adcfd05e7bb9",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "mist",
+      "path": "res://assets/garden_guard_s5_sky/mist.png",
+      "size": [
+        320,
+        180
+      ],
+      "sha256": "eb9f40ec5020c83223fb62b6dfa38124362a6c8152084e4ad21f92bc200f1a75",
+      "provenance": "Project-original computed alpha texture"
+    },
+    {
+      "id": "ship_00",
+      "path": "res://assets/garden_guard_s5_sky/ship_00.png",
+      "size": [
+        127,
+        136
+      ],
+      "sha256": "22fc147b5ed8e548e6e80006db96e9b413b5875b892633b60fd6eb64cb47af47",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_01",
+      "path": "res://assets/garden_guard_s5_sky/ship_01.png",
+      "size": [
+        123,
+        136
+      ],
+      "sha256": "57438cb17b6896d753ee54213597b821b453828b469f5ff58ff120faecd4b13c",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_02",
+      "path": "res://assets/garden_guard_s5_sky/ship_02.png",
+      "size": [
+        136,
+        127
+      ],
+      "sha256": "934424c3cbf0df824270299cb0e460a39a1ab431936308440f6b989c9de9ff7d",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_03",
+      "path": "res://assets/garden_guard_s5_sky/ship_03.png",
+      "size": [
+        136,
+        134
+      ],
+      "sha256": "95829092bafa90e3463aa4db660edaff1cb625ebd5afb6749e63b5488a94626a",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_04",
+      "path": "res://assets/garden_guard_s5_sky/ship_04.png",
+      "size": [
+        117,
+        136
+      ],
+      "sha256": "4d5dc1557111c4a03b54cfec4d345164201ed0526e7059ae84788b0571da483c",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_05",
+      "path": "res://assets/garden_guard_s5_sky/ship_05.png",
+      "size": [
+        136,
+        125
+      ],
+      "sha256": "2838635b658a78e4917bb69709493dcd8a113c2a20af4a5852d4e9749df46559",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_06",
+      "path": "res://assets/garden_guard_s5_sky/ship_06.png",
+      "size": [
+        136,
+        116
+      ],
+      "sha256": "b75061d5fe3d712b88b29e4e489a2129702b3b8b1f82ba6e46a6fc0919ca8b2e",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_07",
+      "path": "res://assets/garden_guard_s5_sky/ship_07.png",
+      "size": [
+        108,
+        136
+      ],
+      "sha256": "b213ec1a191ed9e198c451f9a7f9de6f60d2a4bd5d09b5c6687b5b7378510555",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_08",
+      "path": "res://assets/garden_guard_s5_sky/ship_08.png",
+      "size": [
+        136,
+        109
+      ],
+      "sha256": "63b9820e584e2e3141b70b8bad9cec421fca9d191e248d4d7ff7e3a80a3fcc1e",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_09",
+      "path": "res://assets/garden_guard_s5_sky/ship_09.png",
+      "size": [
+        126,
+        136
+      ],
+      "sha256": "d2a6b09b63e7e0c82e8631d7644b52a4e4665495ee1f603c903eb31e26df5503",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_10",
+      "path": "res://assets/garden_guard_s5_sky/ship_10.png",
+      "size": [
+        120,
+        136
+      ],
+      "sha256": "e3bc3bcc71eae292276e91cd1007c5c5370f8342d1de5643bd958b50854180d5",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_11",
+      "path": "res://assets/garden_guard_s5_sky/ship_11.png",
+      "size": [
+        136,
+        115
+      ],
+      "sha256": "897a6d7e4d51f5d28560d37e6bd64c3cdc6d1862a07c040ddc7eb66d1773fca4",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "ship_12",
+      "path": "res://assets/garden_guard_s5_sky/ship_12.png",
+      "size": [
+        131,
+        136
+      ],
+      "sha256": "b681d22865f98ccd4f50f46e309bcc40e2cae3b651dfc34b30fc18c00ccb1d3f",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "terrain_0",
+      "path": "res://assets/garden_guard_s5_sky/terrain_0.png",
+      "size": [
+        576,
+        576
+      ],
+      "sha256": "f9034eec2653dd635320ad34312daa0caa8b9c98553c90f11593a2219abb1de1",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "terrain_1",
+      "path": "res://assets/garden_guard_s5_sky/terrain_1.png",
+      "size": [
+        576,
+        576
+      ],
+      "sha256": "356fa12d416c7877232ae1db1d44c337ffa5ac636f1b3961a11ce90bf9eed4cc",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "terrain_2",
+      "path": "res://assets/garden_guard_s5_sky/terrain_2.png",
+      "size": [
+        576,
+        576
+      ],
+      "sha256": "b35b90d0542a182dbfee82b98e5fd096a339dbaffbc7cbcfe49bd5cc9fc49b42",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "terrain_3",
+      "path": "res://assets/garden_guard_s5_sky/terrain_3.png",
+      "size": [
+        576,
+        576
+      ],
+      "sha256": "42e1bbb48dbd781e7508f376fa3ba38bac526742f5e55f44eb8b75abddc1c851",
+      "provenance": "Project-original ImageGen derivative"
+    },
+    {
+      "id": "terrain_4",
+      "path": "res://assets/garden_guard_s5_sky/terrain_4.png",
+      "size": [
+        576,
+        576
+      ],
+      "sha256": "13c246d64f5dbeaa32932532f3ac3d5e87bcd3ef148e8ebc9258d1cf700ddfcc",
+      "provenance": "Project-original ImageGen derivative"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+extends RefCounted
+
+const Registry := preload("res://scripts/garden_guard/economy/arcade_registry.gd")
+const KIND := "play_sky"
+const TITLE := "萝卜空战"
+const VERSION := 1
+const CANVAS := Vector2i(400, 610)
+const WEAPONS := ["missile", "laser", "chain", "wing"]
+const FIRST_CLEAR_RANK := 0
+const SAVE_LIMIT := 999999999999
+
+static func record(camp: Dictionary) -> Dictionary:
+	return camp.get("sky_progress", {"cleared": 0, "best_score": 0})
+
+static func open(camp: Dictionary) -> Dictionary:
+	return {"sky_version": VERSION, "kind": KIND, "id": camp.activity_counter,
+		"actor": camp.selected_companion_id, "phase": "select", "stage": next_stage(camp),
+		"paused": false, "loadout": {}, "next_loadout": {}, "score": 0, "coins": 0}
+
+static func next_stage(camp: Dictionary) -> int:
+	return mini(SAVE_LIMIT, int(record(camp).cleared) + 1)
+
+static func reward(won: bool, stage: int, cleared: int, ranks: Array) -> int:
+	return int(ranks[FIRST_CLEAR_RANK]) if won and stage == cleared + 1 else 0
+
+static func settle(model: Variant, won: bool, score: int, gear: Dictionary, credit: int = 0, active_ms: int = 0) -> bool:
+	var camp: Dictionary = model.state.camp
+	var active: Dictionary = camp.activity
+	if active.get("kind") != KIND or active.phase != "flight":
+		if active.get("kind") == KIND and active.get("phase") in ["clear", "lost"] and model.economy_dev != null:
+			model.economy_dev.reject("duplicate")
+		return false
+	var before: Dictionary = model.state.duplicate(true)
+	var old := record(camp)
+	var stage := int(active.stage)
+	var coins := reward(won, stage, int(old.cleared), model.Progress.ARCADE_COINS)
+	var earned := Registry.settle(model.state, active, credit, mini(active_ms, Registry.MAX_ACTIVE_MS), stage if won else 0,
+		"flight", coins)
+	if not earned.ok:
+		return false
+	camp.sky_progress = {"cleared": maxi(int(old.cleared), stage) if won else int(old.cleared),
+		"best_score": maxi(int(old.best_score), score)}
+	active.phase = "clear" if won else "lost"
+	active.next_loadout = gear.duplicate(true) if won else {}
+	active.score = score
+	active.coins = earned.applied
+	active.economy_version = Registry.Wallet.Rules.VERSION
+	active.erase("economy_legacy")
+	model.state.profile.arcade_completed += 1
+	model.update_achievements()
+	return model.commit_economy(before)
+
+static func select_stage(active: Dictionary, stage: int, checkpoint: int, carried: Dictionary = {}) -> bool:
+	if stage < 1 or stage > checkpoint or active.get("kind") != KIND:
+		return false
+	if active.phase != "flight":
+		active.erase("economy_legacy")
+	active.stage = stage
+	active.phase = "flight"
+	active.paused = false
+	active.loadout = carried.duplicate(true)
+	active.next_loadout = {}
+	active.score = 0
+	active.coins = 0
+	active.erase("economy_checkpoint")
+	active.economy_attempt = int(active.get("economy_attempt", 0)) + 1
+	return true
+
+static func whole(value: Variant, low: int, high: int) -> bool:
+	return (value is int or value is float) and is_finite(value) and value >= low and value <= high and value == int(value)
+
+static func valid_record(value: Variant) -> bool:
+	return value is Dictionary and whole(value.get("cleared"), 0, SAVE_LIMIT) \
+		and whole(value.get("best_score"), 0, SAVE_LIMIT)
+
+static func valid_gear(gear: Variant) -> bool:
+	if not gear is Dictionary:
+		return false
+	if gear.is_empty():
+		return true
+	if not whole(gear.get("power"), 1, 6) or not whole(gear.get("energy"), 0, 100) \
+			or not gear.get("weapons") is Array or gear.weapons.size() > WEAPONS.size():
+		return false
+	var seen := []
+	for item in gear.weapons:
+		if item not in WEAPONS or item in seen:
+			return false
+		seen.append(item)
+	return true
+
+static func valid(active: Dictionary, camp: Dictionary, actors: Array, ranks: Array) -> bool:
+	if active.get("sky_version") != VERSION or active.get("actor") not in actors \
+			or not whole(active.get("id"),1,int(camp.activity_counter)) or active.id in camp.activity_done \
+			or active.get("phase") not in ["select","flight","clear","lost"] or not active.get("paused") is bool:
+		return false
+	var cleared: int = int(record(camp).cleared)
+	if not whole(active.get("stage"), 1, next_stage(camp)) or not whole(active.get("score"), 0, SAVE_LIMIT) \
+			or not whole(active.get("coins"), 0, Registry.Wallet.MAX_BALANCE if active.get("economy_version") == Registry.Wallet.Rules.VERSION else int(ranks[FIRST_CLEAR_RANK])) \
+			or not valid_gear(active.get("loadout")) or not valid_gear(active.get("next_loadout")):
+		return false
+	if active.phase == "clear":
+		return active.stage <= cleared and not active.next_loadout.is_empty()
+	return (active.phase == "lost" or active.coins == 0) and active.next_loadout.is_empty()
