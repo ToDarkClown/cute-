@@ -1,0 +1,150 @@
+"""Measure every S5 map prop and write the ground-anchor table.
+
+The map sprites are cut from painted sheets, so each PNG keeps its own
+transparent margin. Placing a sprite by its texture rectangle therefore lifts
+the visible object off the ground by a different amount per asset, which is the
+root cause of the floating trees, crates and bushes. This script measures the
+real opaque bounding box of each prop and records the foot point plus the
+shadow profile that belongs to its category.
+
+Deterministic: reads the shipped PNGs, writes one JSON table.
+
+Run: python -X utf8 tools/build_s5_anchors.py
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "game/assets/garden_guard_s5_scene"
+OUT = ROOT / "game/data/s5_scene_anchors.json"
+
+# Categories are derived from the asset name. Each one describes how the prop
+# meets the ground, how wide its contact shade is and how far its cast shadow
+# reaches. Values are fractions of the visible bounding box.
+CATEGORIES = {
+    "tree": {
+        # Trunks are narrow: the contact shade is much tighter than the crown.
+        "contact": {"rx": 0.15, "ry": 0.058, "dx": 0.0, "dy": -0.012, "alpha": 0.55},
+        "cast": {"rx": 0.52, "ry": 0.34, "dx": 0.10, "dy": 0.06, "alpha": 0.22},
+        "sort_bias": 0.0,
+    },
+    "bush": {
+        "contact": {"rx": 0.40, "ry": 0.16, "dx": 0.0, "dy": -0.010, "alpha": 0.44},
+        "cast": {"rx": 0.46, "ry": 0.26, "dx": 0.06, "dy": 0.03, "alpha": 0.17},
+        "sort_bias": 0.0,
+    },
+    "prop": {
+        "contact": {"rx": 0.44, "ry": 0.17, "dx": 0.0, "dy": -0.012, "alpha": 0.50},
+        "cast": {"rx": 0.48, "ry": 0.27, "dx": 0.07, "dy": 0.035, "alpha": 0.20},
+        "sort_bias": 0.0,
+    },
+    "ground": {
+        "contact": {"rx": 0.32, "ry": 0.13, "dx": 0.0, "dy": 0.0, "alpha": 0.18},
+        "cast": {"rx": 0.32, "ry": 0.14, "dx": 0.03, "dy": 0.01, "alpha": 0.0},
+        "sort_bias": 0.0,
+    },
+    "building": {
+        "contact": {"rx": 0.46, "ry": 0.21, "dx": 0.0, "dy": 0.006, "alpha": 0.42},
+        "cast": {"rx": 0.64, "ry": 0.30, "dx": 0.10, "dy": 0.05, "alpha": 0.15},
+        "sort_bias": 0.0,
+    },
+}
+
+FAMILIES = [
+    ("s5_scene_tree", "tree"),
+    ("s5_scene_bush", "bush"),
+    ("s5_scene_fern", "bush"),
+    ("s5_scene_flower_patch", "ground"),
+    ("s5_scene_grass", "ground"),
+    ("s5_scene_patch", "ground"),
+    ("s5_scene_moss", "ground"),
+    ("s5_scene_soil", "ground"),
+    ("s5_scene_pad", "ground"),
+    ("s5_scene_wet_lily", "ground"),
+    ("s5_scene_wet_reeds", "ground"),
+    ("s5_scene_wet_marsh", "ground"),
+    ("s5_scene_wet_stone", "ground"),
+    ("s5_scene_wet_log", "prop"),
+    ("s5_scene_wet_mushroom", "prop"),
+    ("s5_scene_bld", "building"),
+    ("s5_scene_prop", "prop"),
+]
+
+# Ground plates and tiles are painted edge to edge; they are never placed as
+# free-standing props, so they only need a foot point for completeness.
+FLAT = {
+    "s5_scene_base_meadow", "s5_scene_base_wheat", "s5_scene_base_wetland",
+    "s5_scene_dirt", "s5_scene_grass_01", "s5_scene_grass_02",
+    "s5_scene_grass_03", "s5_scene_moss", "s5_scene_soil", "s5_scene_wheat",
+    "s5_scene_patch_grass", "s5_scene_patch_moss", "s5_scene_patch_soil",
+}
+
+
+def alias_of(path: Path) -> str:
+    return "s5_scene_" + path.stem
+
+
+def category_of(alias: str) -> str:
+    if alias in FLAT:
+        return "ground"
+    for prefix, category in FAMILIES:
+        if alias.startswith(prefix):
+            return category
+    return "prop"
+
+
+def measure(path: Path) -> dict:
+    image = Image.open(path).convert("RGBA")
+    alpha = np.asarray(image)[..., 3]
+    mask = alpha > 24
+    if not mask.any():
+        return {}
+    rows = np.where(mask.any(axis=1))[0]
+    cols = np.where(mask.any(axis=0))[0]
+    width, height = image.size
+    top, bottom = int(rows[0]), int(rows[-1])
+    left, right = int(cols[0]), int(cols[-1])
+    # The foot sits at the horizontal centre of the *bottom* rows, not of the
+    # whole silhouette: a leaning tree or a signpost is planted where its
+    # lowest geometry touches the soil.
+    band = mask[max(0, bottom - max(1, int((bottom - top) * 0.06))): bottom + 1]
+    band_cols = np.where(band.any(axis=0))[0]
+    foot_x = float((band_cols[0] + band_cols[-1]) * 0.5) if band_cols.size else (left + right) * 0.5
+    return {
+        "bbox": [left / width, top / height, (right + 1) / width, (bottom + 1) / height],
+        "foot": [round(foot_x / width, 5), round((bottom + 1) / height, 5)],
+        "visible": [right + 1 - left, bottom + 1 - top],
+    }
+
+
+def main() -> None:
+    items: dict[str, dict] = {}
+    for path in sorted(ART.glob("*.png")):
+        alias = alias_of(path)
+        data = measure(path)
+        if not data:
+            continue
+        category = category_of(alias)
+        data["category"] = category
+        items[alias] = data
+    table = {
+        "version": 1,
+        "note": "Generated by tools/build_s5_anchors.py. Foot points are fractions of the texture; shadows use the category profiles below.",
+        "light": [-0.62, -0.78],
+        "categories": CATEGORIES,
+        "items": items,
+    }
+    OUT.write_text(json.dumps(table, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf8")
+    print(f"wrote {OUT.relative_to(ROOT)} with {len(items)} anchors")
+    for alias, row in items.items():
+        print(f"  {alias:34s} {row['category']:8s} foot={row['foot']}")
+
+
+if __name__ == "__main__":
+    main()

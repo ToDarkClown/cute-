@@ -1,0 +1,300 @@
+{
+ "version": 1,
+ "themes": {
+  "M01": {
+   "id": "meadow_spring",
+   "name": "初春草甸",
+   "ground": {
+    "base": "s5_scene_base_meadow",
+    "tile": "s5_scene_grass_02",
+    "tile_alpha": 0.16,
+    "wash": [
+     "#e9eecb",
+     "#cfdcae",
+     "#f2ebc9"
+    ],
+    "wash_alpha": 0.46,
+    "tint": "#ffffff",
+    "soil_patch": "s5_scene_patch_soil",
+    "moss_patch": "s5_scene_patch_moss",
+    "grass_patch": "s5_scene_patch_grass",
+    "patch_alpha": 0.55,
+    "vignette": "#4d5c38",
+    "vignette_alpha": 0.16
+   },
+   "road": {
+    "texture": "s5_scene_dirt",
+    "tint": "#efe3cd",
+    "shoulder": "#7a6b47",
+    "rut": "#6d5638",
+    "gravel": "s5_scene_prop_stones",
+    "fringe": [
+     "s5_scene_grass_tuft",
+     "s5_scene_bush_round"
+    ],
+    "fringe_density": 1.6
+   },
+   "decor": {
+    "trees": {
+     "items": [
+      "s5_scene_tree_round",
+      "s5_scene_tree_tall",
+      "s5_scene_tree_old",
+      "s5_scene_tree_fruit"
+     ],
+     "count": 5,
+     "scale": [
+      0.38,
+      0.5
+     ]
+    },
+    "bushes": {
+     "items": [
+      "s5_scene_bush_round",
+      "s5_scene_bush_dark",
+      "s5_scene_bush_flower"
+     ],
+     "count": 9,
+     "scale": [
+      0.44,
+      0.6
+     ]
+    },
+    "props": {
+     "items": [
+      "s5_scene_prop_boulder",
+      "s5_scene_prop_stump",
+      "s5_scene_prop_branch",
+      "s5_scene_prop_barrel"
+     ],
+     "count": 4,
+     "scale": [
+      0.44,
+      0.6
+     ]
+    },
+    "farm": {
+     "items": [
+      "s5_scene_prop_signpost",
+      "s5_scene_prop_haystack",
+      "s5_scene_prop_crate"
+     ],
+     "count": 2,
+     "scale": [
+      0.5,
+      0.62
+     ]
+    },
+    "ground": {
+     "items": [
+      "s5_scene_grass_tuft",
+      "s5_scene_flower_patch",
+      "s5_scene_fern"
+     ],
+     "count": 18,
+     "scale": [
+      0.24,
+      0.36
+     ]
+    }
+   },
+   "granary": "s5_scene_bld_granary",
+   "entry": "forest"
+  },
+  "M02": {
+   "id": "golden_wheat",
+   "name": "金色麦田",
+   "ground": {
+    "base": "s5_scene_base_wheat",
+    "tile": "s5_scene_wheat",
+    "tile_alpha": 0.12,
+    "wash": [
+     "#f6e7b4",
+     "#e9cf8b",
+     "#f7efd0"
+    ],
+    "wash_alpha": 0.3,
+    "tint": "#fffaf0",
+    "soil_patch": "s5_scene_patch_soil",
+    "moss_patch": "s5_scene_patch_moss",
+    "grass_patch": "s5_scene_patch_grass",
+    "patch_alpha": 0.4,
+    "vignette": "#7a5c2f",
+    "vignette_alpha": 0.18
+   },
+   "road": {
+    "texture": "s5_scene_dirt",
+    "tint": "#efe3cd",
+    "shoulder": "#57442a",
+    "rut": "#7d5c33",
+    "gravel": "s5_scene_prop_stones",
+    "fringe": [
+     "s5_scene_grass_tuft",
+     "s5_scene_bush_dark"
+    ],
+    "fringe_density": 1.6
+   },
+   "decor": {
+    "trees": {
+     "items": [
+      "s5_scene_tree_round",
+      "s5_scene_tree_fruit",
+      "s5_scene_tree_tall"
+     ],
+     "count": 4,
+     "scale": [
+      0.4,
+      0.52
+     ]
+    },
+    "bushes": {
+     "items": [
+      "s5_scene_bush_round",
+      "s5_scene_bush_flower"
+     ],
+     "count": 7,
+     "scale": [
+      0.46,
+      0.66
+     ]
+    },
+    "props": {
+     "items": [
+      "s5_scene_prop_haystack",
+      "s5_scene_prop_signpost",
+      "s5_scene_prop_crate"
+     ],
+     "count": 4,
+     "scale": [
+      0.5,
+      0.64
+     ]
+    },
+    "farm": {
+     "items": [
+      "s5_scene_prop_haystack",
+      "s5_scene_prop_fence"
+     ],
+     "count": 3,
+     "scale": [
+      0.7,
+      0.9
+     ]
+    },
+    "ground": {
+     "items": [
+      "s5_scene_grass_tuft",
+      "s5_scene_flower_patch"
+     ],
+     "count": 24,
+     "scale": [
+      0.26,
+      0.42
+     ]
+    }
+   },
+   "granary": "s5_scene_bld_granary",
+   "entry": "field"
+  },
+  "M03": {
+   "id": "forest_wetland",
+   "name": "林间湿地",
+   "ground": {
+    "base": "s5_scene_base_wetland",
+    "tile": "s5_scene_moss",
+    "tile_alpha": 0.22,
+    "wash": [
+     "#c3d2b2",
+     "#a9bfa4",
+     "#d7e2c8"
+    ],
+    "wash_alpha": 0.46,
+    "tint": "#f2fff4",
+    "soil_patch": "s5_scene_patch_soil",
+    "moss_patch": "s5_scene_patch_moss",
+    "grass_patch": "s5_scene_patch_grass",
+    "patch_alpha": 0.6,
+    "vignette": "#2f4438",
+    "vignette_alpha": 0.2
+   },
+   "road": {
+    "texture": "s5_scene_dirt",
+    "tint": "#efe3cd",
+    "shoulder": "#5f6448",
+    "rut": "#54452f",
+    "gravel": "s5_scene_prop_stones",
+    "fringe": [
+     "s5_scene_fern",
+     "s5_scene_wet_marsh",
+     "s5_scene_bush_dark"
+    ],
+    "fringe_density": 1.6
+   },
+   "decor": {
+    "trees": {
+     "items": [
+      "s5_scene_tree_old",
+      "s5_scene_tree_tall",
+      "s5_scene_tree_round"
+     ],
+     "count": 5,
+     "scale": [
+      0.4,
+      0.52
+     ]
+    },
+    "bushes": {
+     "items": [
+      "s5_scene_bush_dark",
+      "s5_scene_fern",
+      "s5_scene_bush_round"
+     ],
+     "count": 9,
+     "scale": [
+      0.42,
+      0.6
+     ]
+    },
+    "props": {
+     "items": [
+      "s5_scene_wet_mushroom",
+      "s5_scene_wet_log",
+      "s5_scene_wet_stone",
+      "s5_scene_prop_boulder",
+      "s5_scene_wet_lily"
+     ],
+     "count": 5,
+     "scale": [
+      0.44,
+      0.6
+     ]
+    },
+    "farm": {
+     "items": [
+      "s5_scene_wet_reeds",
+      "s5_scene_prop_signpost"
+     ],
+     "count": 2,
+     "scale": [
+      0.5,
+      0.62
+     ]
+    },
+    "ground": {
+     "items": [
+      "s5_scene_wet_marsh",
+      "s5_scene_fern",
+      "s5_scene_grass_tuft"
+     ],
+     "count": 16,
+     "scale": [
+      0.24,
+      0.38
+     ]
+    }
+   },
+   "granary": "s5_scene_bld_granary",
+   "entry": "forest"
+  }
+ }
+}

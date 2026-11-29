@@ -1,0 +1,460 @@
+{
+ "id": "s5_scene_art",
+ "license": "Original artwork generated for Garden Guard with the project's image generation tool and processed by tools/build_s5_scene_art.py. No third-party source imagery, characters or textures were used; the generated sources are recorded under research/garden-guard/scene.",
+ "provenance": "2026-11-28 S5 main-map art pass: 22 generated sheets and textures were cut, keyed, trimmed, made seamless and graded offline. Pixel output is deterministic from the recorded sources and prompts; approvals are frozen and never refreshed automatically.",
+ "prompts": [
+  {
+   "id": "ground_meadow",
+   "prompt": "Seamless hand-painted spring meadow grass ground texture, directly top-down, fresh sunlit meadow green with muted olive shadows and warm cream highlights, soft short grass blades in loose clusters, low contrast, no flowers, no stones, no baked shadows, perfectly tileable on all four edges."
+  },
+  {
+   "id": "ground_soil_moss",
+   "prompt": "Seamless hand-painted bare soil and moss ground textures, directly top-down, warm natural ochre earth with tiny pebbles, and soft muted moss green with tiny clumps, low contrast, evenly lit, perfectly tileable."
+  },
+  {
+   "id": "road_dirt",
+   "prompt": "Seamless hand-painted dirt road surface texture, directly top-down, warm light-brown packed earth with slightly darker wheel ruts, scattered tiny pebbles and faint hoof prints, low contrast, no road outline, perfectly tileable."
+  },
+  {
+   "id": "vegetation",
+   "prompt": "Sprite sheets of four storybook countryside trees and six woodland plants, elevated top-down three-quarter orthographic view, clean simplified shapes, soft warm painted shading, thin warm dark-brown outline, transparent background, no ground or cast shadow."
+  },
+  {
+   "id": "props",
+   "prompt": "Sprite sheets of six rural props (field stones, mossy boulder, stump, fallen branch, barrel, crate) and four farm props (fence, haystack, signpost, bucket), cozy storybook cartoon illustration, warm upper-left sunlight, transparent background."
+  },
+  {
+   "id": "granary",
+   "prompt": "A charming fairy-tale countryside radish granary, warm timber walls, handcrafted clay tile roof, radish crate beside the door, elevated top-down three-quarter orthographic view, soft upper-left sunlight, transparent background, no text."
+  },
+  {
+   "id": "wheat_wetland",
+   "prompt": "Seamless golden wheat field ground texture, and a sprite sheet of wetland plants (mushrooms, cattail reeds, lily pad, mossy stone, marsh grass, mossy log), storybook cartoon style matching the other assets."
+  }
+ ],
+ "sources": [
+  {
+   "path": "research/garden-guard/scene/selected/bushes.png",
+   "sha256": "c5107e1f72548e0e76066ca78a890bbd93f86c0fc79a903a00057d0d188c76cf"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/dirt.png",
+   "sha256": "d7985b531346b8d7dc04374faf933fce88016229082cd4b274a133bdd21593f1"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/farm.png",
+   "sha256": "8e430cd0d2410ce0ff2bf59b8c5fa217d726af023183935981a919cef814e9c0"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/granary.png",
+   "sha256": "764bf27643a7befa78174557ff3e1c18d81271c2c7fdaeffda54e34c232a0261"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/grass_01.png",
+   "sha256": "2ba4e2210e437d9bf29f4d69f0203efb47fecbed768967d5fba61b42dab9d0a0"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/grass_02.png",
+   "sha256": "b81cb87101a6ff68beaa688dc553ca26c3fb28889ab2acc2e1748612ea8678a5"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/grass_03.png",
+   "sha256": "7994969753926eda6919c07839f286c9a263c97f771039c06b00207057f73cb3"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/moss.png",
+   "sha256": "7d4d41f6695963614ebb5ae61091a8360dae9b20a27e91119a25941feb892427"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/props.png",
+   "sha256": "ecd05e0f838b4186b825a0f3613d0f14c07bb826e77a0e8dce116918646da0e7"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/soil.png",
+   "sha256": "31d5b644d086552ab765fc1e7ca3d2ab2a2bc7627fd5c268d9a230bb3cbd446d"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/trees.png",
+   "sha256": "ce9289c0f2420792d45f0466ab3f80d4d065609b5e700665e8ee5b0b9e3ceef0"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/wetland.png",
+   "sha256": "22a619a3b0238d3b1e1d1a1c91b7a10432cf92e5eeca2dbe9a417ee18cda6ffb"
+  },
+  {
+   "path": "research/garden-guard/scene/selected/wheat.png",
+   "sha256": "cd71744ac522bed63e123db30abed7a05d6908af350c2b11559f374264acb454"
+  }
+ ],
+ "images": [
+  {
+   "id": "s5_scene_base_meadow",
+   "target": "res://assets/garden_guard_s5_scene/base_meadow.png",
+   "canvas": [
+    960,
+    560
+   ],
+   "sha256": "67ca02200d7778a61e937b1bbc680080044e9d70ebe2d6a9f5fb4c8eea1ae6f1"
+  },
+  {
+   "id": "s5_scene_base_wetland",
+   "target": "res://assets/garden_guard_s5_scene/base_wetland.png",
+   "canvas": [
+    960,
+    560
+   ],
+   "sha256": "7bd1296bc24a4546a2e617bd8d1385ee777a95a70c26bf017d223ee6373e24c2"
+  },
+  {
+   "id": "s5_scene_base_wheat",
+   "target": "res://assets/garden_guard_s5_scene/base_wheat.png",
+   "canvas": [
+    960,
+    560
+   ],
+   "sha256": "2bc216f1c3ea8e796d3995da61c14b2769489399f097d022f93ba3843c6bd820"
+  },
+  {
+   "id": "s5_scene_bld_granary",
+   "target": "res://assets/garden_guard_s5_scene/bld_granary.png",
+   "canvas": [
+    384,
+    384
+   ],
+   "sha256": "584462288200c5c47c1b606eec533b1e5bffbfb7ef4292169f2bcaaa42052cdb"
+  },
+  {
+   "id": "s5_scene_bush_dark",
+   "target": "res://assets/garden_guard_s5_scene/bush_dark.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "f068f2256440487674115f23992e7b889fc71d6ea4ad9dc6f0b720d69635037c"
+  },
+  {
+   "id": "s5_scene_bush_flower",
+   "target": "res://assets/garden_guard_s5_scene/bush_flower.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "d40919b2d29a566861bf197882118f4480b9b0e6aede877f511d23640adc0dd5"
+  },
+  {
+   "id": "s5_scene_bush_round",
+   "target": "res://assets/garden_guard_s5_scene/bush_round.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "8ea8ac8ffaf5e5f5e1a509540036793d83dbd3ce7dece7ab2556b42671eb84fb"
+  },
+  {
+   "id": "s5_scene_dirt",
+   "target": "res://assets/garden_guard_s5_scene/dirt.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "09cbbca98ba27dafb8e8033af9c4e16d773e968f34f2036907dbce26b28a1091"
+  },
+  {
+   "id": "s5_scene_fern",
+   "target": "res://assets/garden_guard_s5_scene/fern.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "25c92039b7a5dbfa8945b9a0164617c3ac9bfd7bb6c7551e6ad1842e324d5e69"
+  },
+  {
+   "id": "s5_scene_flower_patch",
+   "target": "res://assets/garden_guard_s5_scene/flower_patch.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "a5ef63d3811ab86f7b5a9e2df7aa14502f8d58411d14163b83ba2d797e7257c6"
+  },
+  {
+   "id": "s5_scene_grass_01",
+   "target": "res://assets/garden_guard_s5_scene/grass_01.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "8b7c884552d8101f5783471b19f07d245449a6aabfd082209e97d150401a4543"
+  },
+  {
+   "id": "s5_scene_grass_02",
+   "target": "res://assets/garden_guard_s5_scene/grass_02.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "ed2c875c32e762839835db19839d68f1f3baa85ac419eb75d7e631604e251ced"
+  },
+  {
+   "id": "s5_scene_grass_03",
+   "target": "res://assets/garden_guard_s5_scene/grass_03.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "740f39b9b22fc8c1c97579fc5b50e090808bff56a9796f25d80b1b95e9c76de2"
+  },
+  {
+   "id": "s5_scene_grass_tuft",
+   "target": "res://assets/garden_guard_s5_scene/grass_tuft.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "211cacb746318d2323af2635fb5e5211ec83d8f0959834fdf6f53c2f1771bc42"
+  },
+  {
+   "id": "s5_scene_moss",
+   "target": "res://assets/garden_guard_s5_scene/moss.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "4155436586ee4decc733eb9ca425dfa717b597c9f651894a14ba046667bf1c79"
+  },
+  {
+   "id": "s5_scene_pad_grass",
+   "target": "res://assets/garden_guard_s5_scene/pad_grass.png",
+   "canvas": [
+    200,
+    200
+   ],
+   "sha256": "7c8d0d23dad7f855c7925bcc57600948908b68a248a41b173da4660de382f7de"
+  },
+  {
+   "id": "s5_scene_patch_grass",
+   "target": "res://assets/garden_guard_s5_scene/patch_grass.png",
+   "canvas": [
+    420,
+    300
+   ],
+   "sha256": "558646145239e33b127fea236681dff7d4d799edcd58c97de904e46e5faa74ba"
+  },
+  {
+   "id": "s5_scene_patch_moss",
+   "target": "res://assets/garden_guard_s5_scene/patch_moss.png",
+   "canvas": [
+    420,
+    300
+   ],
+   "sha256": "386442cafca72137119e89ea850d4c0a774fa7248f7a340f7e289fc6ed17b964"
+  },
+  {
+   "id": "s5_scene_patch_soil",
+   "target": "res://assets/garden_guard_s5_scene/patch_soil.png",
+   "canvas": [
+    420,
+    300
+   ],
+   "sha256": "2cb098560f544ee3899a58aaa024cb138b4a95fd3b4ddd7665084eb93ed45e31"
+  },
+  {
+   "id": "s5_scene_prop_barrel",
+   "target": "res://assets/garden_guard_s5_scene/prop_barrel.png",
+   "canvas": [
+    144,
+    144
+   ],
+   "sha256": "0938db1fcb25fed8ba55ef6ed4871f1c9d7e8fc1e1048daf197b9cae41d28802"
+  },
+  {
+   "id": "s5_scene_prop_boulder",
+   "target": "res://assets/garden_guard_s5_scene/prop_boulder.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "40a3bc0ac301e50d1301724cd43d6aeb123fa2ab9c5f8a7278e8dc39fbe86df9"
+  },
+  {
+   "id": "s5_scene_prop_branch",
+   "target": "res://assets/garden_guard_s5_scene/prop_branch.png",
+   "canvas": [
+    144,
+    144
+   ],
+   "sha256": "9f4d71f732f389e6ec0aa3a3d32d46a335e5147fa40ac83d94612b00903c2add"
+  },
+  {
+   "id": "s5_scene_prop_bucket",
+   "target": "res://assets/garden_guard_s5_scene/prop_bucket.png",
+   "canvas": [
+    128,
+    128
+   ],
+   "sha256": "0cb9577a713943e31c76f52f321b20570050a6c29a05174f30b0d0da9946efe7"
+  },
+  {
+   "id": "s5_scene_prop_crate",
+   "target": "res://assets/garden_guard_s5_scene/prop_crate.png",
+   "canvas": [
+    144,
+    144
+   ],
+   "sha256": "77c0386276a85eb4750f58c5211b447f321b1fcb853253131257017b31816377"
+  },
+  {
+   "id": "s5_scene_prop_fence",
+   "target": "res://assets/garden_guard_s5_scene/prop_fence.png",
+   "canvas": [
+    208,
+    168
+   ],
+   "sha256": "19adf0c16ef58c7d132310edc2516fd8129954a61b0e4b32792095b9da4352cf"
+  },
+  {
+   "id": "s5_scene_prop_haystack",
+   "target": "res://assets/garden_guard_s5_scene/prop_haystack.png",
+   "canvas": [
+    176,
+    176
+   ],
+   "sha256": "2a88fae4e0039acfc44dc5f5efe93f96582358f67b67662e43949a391f4e50d3"
+  },
+  {
+   "id": "s5_scene_prop_signpost",
+   "target": "res://assets/garden_guard_s5_scene/prop_signpost.png",
+   "canvas": [
+    128,
+    168
+   ],
+   "sha256": "4d82a1d860c5c69a4be9999d079351e8592200996a56705efffe87afbaf4ccbf"
+  },
+  {
+   "id": "s5_scene_prop_stones",
+   "target": "res://assets/garden_guard_s5_scene/prop_stones.png",
+   "canvas": [
+    128,
+    128
+   ],
+   "sha256": "06816ab2c2aca56dbb27cb0b3b09b28632a8dd8ce8be80e5c2ad3808c18dad49"
+  },
+  {
+   "id": "s5_scene_prop_stump",
+   "target": "res://assets/garden_guard_s5_scene/prop_stump.png",
+   "canvas": [
+    144,
+    144
+   ],
+   "sha256": "83b8295449e8301c00482065087c8c4424ffbf78a1335db30a5ab65539344550"
+  },
+  {
+   "id": "s5_scene_soil",
+   "target": "res://assets/garden_guard_s5_scene/soil.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "4f9cdd95f8c0dc7074725655335a480b9e6aad809b5fb18f9c62ccf44922379d"
+  },
+  {
+   "id": "s5_scene_tree_fruit",
+   "target": "res://assets/garden_guard_s5_scene/tree_fruit.png",
+   "canvas": [
+    288,
+    288
+   ],
+   "sha256": "609814c0c4c3ad87164e4d28fa0d4a9e5e0268eca4e58d95b46d0078f1bc3dd1"
+  },
+  {
+   "id": "s5_scene_tree_old",
+   "target": "res://assets/garden_guard_s5_scene/tree_old.png",
+   "canvas": [
+    320,
+    320
+   ],
+   "sha256": "5aaa6a3662127faf5bd1b36e57252883d48d0505b6fa010bb4d7f1035ee59240"
+  },
+  {
+   "id": "s5_scene_tree_round",
+   "target": "res://assets/garden_guard_s5_scene/tree_round.png",
+   "canvas": [
+    320,
+    320
+   ],
+   "sha256": "5c5987da4b8d4c35817ab3514848a922210328c02a317893508d0d3398802813"
+  },
+  {
+   "id": "s5_scene_tree_tall",
+   "target": "res://assets/garden_guard_s5_scene/tree_tall.png",
+   "canvas": [
+    352,
+    352
+   ],
+   "sha256": "9953cec5ffbaab150ec711bd6ab8334840e1faeab3105b23f898e97761ad3a7c"
+  },
+  {
+   "id": "s5_scene_wet_lily",
+   "target": "res://assets/garden_guard_s5_scene/wet_lily.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "065725c8688c3ce45acc2a2bbe211fb4439845561296b9deeff26273c20a240f"
+  },
+  {
+   "id": "s5_scene_wet_log",
+   "target": "res://assets/garden_guard_s5_scene/wet_log.png",
+   "canvas": [
+    176,
+    176
+   ],
+   "sha256": "b48da47a30d950d6d7360bcbf9deedcb62b57508fca8ed3af4f016cee79d1cba"
+  },
+  {
+   "id": "s5_scene_wet_marsh",
+   "target": "res://assets/garden_guard_s5_scene/wet_marsh.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "8584bc0373000ebe3283bd03f3f68552ab9ebc679f79196fcc03793475ade000"
+  },
+  {
+   "id": "s5_scene_wet_mushroom",
+   "target": "res://assets/garden_guard_s5_scene/wet_mushroom.png",
+   "canvas": [
+    144,
+    144
+   ],
+   "sha256": "d4b9475b9bdfd4083e5118d278c27924b4ff163d193cfa5d43626847e3cc91f1"
+  },
+  {
+   "id": "s5_scene_wet_reeds",
+   "target": "res://assets/garden_guard_s5_scene/wet_reeds.png",
+   "canvas": [
+    176,
+    176
+   ],
+   "sha256": "7d826bd5ae9ab04669d01264a7a8185ba335a2fb545b24d701abe71b5ee9efa8"
+  },
+  {
+   "id": "s5_scene_wet_stone",
+   "target": "res://assets/garden_guard_s5_scene/wet_stone.png",
+   "canvas": [
+    160,
+    160
+   ],
+   "sha256": "91ff115344d80fc26160854302ab3877d2a6e84115c36f3e7449ac02cdb56b01"
+  },
+  {
+   "id": "s5_scene_wheat",
+   "target": "res://assets/garden_guard_s5_scene/wheat.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "sha256": "15ed6c69e09e4a31af2806d01dd63f2955add1017d5afa1d34ed3abea1e3d0f5"
+  }
+ ]
+}
