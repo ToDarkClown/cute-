@@ -1,5 +1,4 @@
 extends Control
-const CHIP_UNIT = preload("res://scripts/garden_guard/s5_slot_rules.gd").CHIP_UNIT
 ## Reads snapshots of committed rounds. This controller has no wallet write path.
 
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
@@ -113,11 +112,12 @@ static func cabinet_multiplier(round: Dictionary) -> int:
 			best = maxi(best, Rules.TRACK[lamp][1])
 	return best
 
-static func awards(round: Dictionary) -> PackedInt32Array:
+static func awards(round: Dictionary, display_units := false) -> PackedInt32Array:
 	var amounts := PackedInt32Array()
-	var remaining := int(round.paid)
+	var scale := Rules.CHIP_UNIT if display_units else 1
+	var remaining := int(round.get("gold_paid", round.paid * scale)) if display_units else int(round.paid)
 	for lamp in round.gifts:
-		var part := mini(remaining, Rules.prize_for_lamp(round, lamp))
+		var part := mini(remaining, Rules.prize_for_lamp(round, lamp) * scale)
 		amounts.append(part)
 		remaining -= part
 	return amounts
@@ -236,13 +236,13 @@ func show_net(amount: int, age: float, count_time: float, bounce_time: float, ce
 		shown = roundi(amount * smoothstep(0.0, count_time, age))
 		var bounce := clampf((age - count_time) / bounce_time, 0.0, 1.0)
 		scale_value += .09 * sin(TAU * bounce) * (1.0 - bounce)
-	net_label.text = "+0" if amount > 0 and shown == 0 else coin_text(shown * CHIP_UNIT, true)
+	net_label.text = "+0" if amount > 0 and shown == 0 else coin_text(shown, true)
 	net_label.material = net_ink if amount > 0 else null
 	net_label.add_theme_color_override("font_color", WarmWhite if amount > 0 else Color("d5dfcf"))
 	var font := net_label.get_theme_font("font")
 	var points: int = (58 if amount > 0 else 48) + cabinet.font_size_bonus
 	# Fit against the final string so digit-count changes do not resize the rolling counter.
-	var width := font.get_string_size(coin_text(amount * CHIP_UNIT, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
+	var width := font.get_string_size(coin_text(amount, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
 	if width > net_label.size.x - 26.0:
 		points = floori(points * (net_label.size.x - 26.0) / width)
 	net_label.add_theme_font_size_override("font_size", points)

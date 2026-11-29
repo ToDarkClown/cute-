@@ -81,12 +81,19 @@ func observe_committed(state: Dictionary, before: Dictionary) -> void:
 	var prior: Array = before.profile.economy.recent
 	if not prior.is_empty() and prior.back().tx_id == entry.tx_id and prior.back().source == entry.source:
 		return
+	if entry.source == "cabinet_return" and recent.size() >= 2:
+		var stake: Dictionary = recent[-2]
+		if stake.source == "cabinet_stake" and stake.tx_id == entry.tx_id:
+			observe_entry(stake, state, before)
+	observe_entry(entry, state, before)
+
+func observe_entry(entry: Dictionary, state: Dictionary, before: Dictionary) -> void:
 	var channel: String = entry.source
 	if channel == "campaign":
 		channel += "/first" if state.battle.first_clear else "/replay"
 	elif channel == "garden":
 		channel += "/" + entry.tx_id.get_slice("/", 1)
-	elif channel == "arcade":
+	elif channel in ["arcade", "cabinet_stake", "cabinet_return"]:
 		channel = entry.tx_id.get_slice("/", 0)
 	var row := bucket(channel)
 	var amount: int = entry.applied
@@ -97,7 +104,8 @@ func observe_committed(state: Dictionary, before: Dictionary) -> void:
 		row.income += amount
 		income += amount
 		row.wallet_cap_withheld += maxi(0, int(entry.requested) - amount)
-	row.settlements += 1
+	if entry.source != "cabinet_stake":
+		row.settlements += 1
 	if channel.begins_with("campaign/"):
 		row.clears += 1
 	if entry.source == "arcade" and pending_arcade.get("tx_id") == entry.tx_id:

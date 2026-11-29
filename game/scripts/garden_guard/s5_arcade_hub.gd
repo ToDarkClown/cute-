@@ -508,7 +508,7 @@ func _type_tags(entry: Dictionary) -> Array[String]:
 	if bool(entry.get("high_score", false)):
 		tags.append("最高分")
 	if entry.economy == "session_entertainment":
-		tags.append("会话筹码")
+		tags.append("免费试玩")
 	if entry.economy == "purchase":
 		tags.append("金币开包")
 	if entry.get("resume", "") in ["checkpoint", "saved_route", "saved_round", "pending_purchase"]:
