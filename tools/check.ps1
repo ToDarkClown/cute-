@@ -25,6 +25,9 @@ if ($Godot) { $checkerArgs += @('--godot', $Godot) }
 & $Python @checkerArgs
 $assetCheckExitCode = $LASTEXITCODE
 if ($assetCheckExitCode -ne 0) { exit $assetCheckExitCode }
+$licenseReportPath = Join-Path (Split-Path -Parent $Report) 'license_check.json'
+& $Python '-X' 'utf8' (Join-Path $PSScriptRoot 'check_licenses.py') '--allow-blocked' '--report' $licenseReportPath
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($Profile -eq 'garden_guard' -and $Stage -eq 'S5') {
     $balanceReportPath = Join-Path (Split-Path -Parent $Report) 's5_balance_data.json'
     & $Python '-X' 'utf8' (Join-Path $PSScriptRoot 'check_s5_balance.py') '--report' $balanceReportPath

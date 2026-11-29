@@ -305,7 +305,8 @@ func preview() -> void:
 	if options.get("activity", "") != "" and options.has("seed"):
 		seed(int(options.seed))
 		app.model.state.camp.activity_counter = int(options.seed) & 0x7ffffffe
-	if options.get("activity", "") != "" and not app.model.camp_goals.start_activity(options.activity):
+	if options.get("activity", "") != "" and not app.model.camp_goals.start_activity(options.activity,
+			false, 1, options.activity in app.model.camp_goals.Arcade.Slots.NAMES):
 		finish({"error":"无法打开小游戏 " + options.activity}, 1)
 		return
 	var mode: String = options.get("mode", "main")

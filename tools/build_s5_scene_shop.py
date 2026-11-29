@@ -23,9 +23,25 @@ CROPS = {
 }
 
 
-def svg(width, height, shapes):
+def svg(width, height, shapes, defs=''):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-            f'<g stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{shapes}</g></svg>\n')
+            f'<defs>{defs}</defs>'
+            f'<g stroke="{INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{shapes}</g></svg>\n')
+
+
+def shade(hex_color, amount):
+    """amount > 0 lightens toward cream, < 0 darkens toward ink."""
+    value = hex_color.lstrip('#')
+    r, g, b = (int(value[i:i + 2], 16) for i in (0, 2, 4))
+    if amount >= 0:
+        r = int(r + (252 - r) * amount)
+        g = int(g + (246 - g) * amount)
+        b = int(b + (228 - b) * amount)
+    else:
+        r = int(r * (1 + amount))
+        g = int(g * (1 + amount))
+        b = int(b * (1 + amount))
+    return f'#{r:02x}{g:02x}{b:02x}'
 
 
 def badge(index, color, x, y):
@@ -67,6 +83,13 @@ def seed(index, main, light, deep, crop):
 
 
 def warehouse(index, main, light, deep):
+    """The barn that every route ends on.
+
+    Bought barns used to be flat blocks with a single fill, which read as
+    stickers next to the painted map. This one keeps the same silhouette but
+    carries a lit wall gradient, plank seams, stone footing, an eaves shadow and
+    a door with its own grain, so it sits in the meadow instead of on it.
+    """
     roof = [
         'M10 51L32 34L62 12L109 31L145 60L101 62L63 31L22 62Z',
         'M8 55Q21 50 36 26Q59 25 69 13Q86 25 114 30Q131 55 150 59L108 67L65 37L20 67Z',
@@ -75,20 +98,46 @@ def warehouse(index, main, light, deep):
         'M11 58L33 29L68 13L109 29L148 60L106 66L65 39L22 67Z',
         'M9 58Q24 29 58 20L70 15Q110 25 146 60L104 66L66 39L24 67Z',
     ][index]
+    wall_top = shade(light, .20)
+    wall_mid = light
+    wall_low = shade(main, .06)
+    roof_hi = shade(main, .24)
+    roof_lo = shade(deep, -.12)
+    door = '#ae7c55'
+    glass = shade('#fff0cb', -.04)
+    defs = f'''
+    <linearGradient id="wall" x1="0" y1="0" x2="0.18" y2="1">
+      <stop offset="0" stop-color="{wall_top}"/><stop offset=".62" stop-color="{wall_mid}"/><stop offset="1" stop-color="{wall_low}"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{roof_hi}"/><stop offset="1" stop-color="{roof_lo}"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="{shade(door, .18)}"/><stop offset="1" stop-color="{shade(door, -.16)}"/>
+    </linearGradient>
+    '''
     return svg(160, 120, f'''
-    <ellipse cx="83" cy="105" rx="70" ry="12" fill="{SHADOW}" opacity=".22" stroke="none"/>
-    <path d="M14 97L109 98L144 87L144 101L111 113L14 109Z" fill="#af947a"/>
-    <path d="M103 49L137 51L137 95L103 105Z" fill="{main}"/>
-    <path d="M19 55L63 33L104 55V104L19 101Z" fill="{light}"/>
-    <path d="{roof}" fill="{main}"/>
-    <path d="M21 61L64 30L105 60L143 58M40 45l32-23m23 26 28-1" fill="none" stroke="{deep}"/>
-    <path d="M24 66V97M99 67V101M73 67H99M105 78l31-7M104 88l33-9" fill="none" stroke="{deep}"/>
-    <path d="M49 101V79Q49 66 62 66Q76 66 76 80V103Z" fill="#ae7c55"/>
-    <path d="M62 69v32m-9-22 19 19m0-19-19 18" fill="none" stroke-width="1.5"/>
-    <rect x="29" y="75" width="13" height="13" rx="2" fill="{deep}"/>
-    <path d="M35 76v11m-5-5h11" stroke="{light}" stroke-width="1.5"/>
-    <circle cx="63" cy="55" r="11" fill="#fff0cb"/>{badge(index,main,63,55)}
-    ''')
+    <ellipse cx="83" cy="106" rx="70" ry="11" fill="{SHADOW}" opacity=".24" stroke="none"/>
+    <path d="M14 97L109 98L144 87L144 101L111 113L14 109Z" fill="{shade('#af947a', -.05)}"/>
+    <path d="M24 100l9 1m13-1 11 1m11 0 11 1m10-2 12 1" stroke="{shade('#af947a', -.28)}" stroke-width="1.3" opacity=".75" fill="none"/>
+    <path d="M103 49L137 51L137 95L103 105Z" fill="{shade(main, -.16)}"/>
+    <path d="M19 55L63 33L104 55V104L19 101Z" fill="url(#wall)"/>
+    <path d="M19 69h85M19 83h85M19 96h85" stroke="{shade(main, -.18)}" stroke-width="1.1" opacity=".45" fill="none"/>
+    <path d="{roof}" fill="url(#roof)"/>
+    <path d="M23 55L63 31L104 57M18 61l45-29 45 26" stroke="{shade(deep, -.14)}" stroke-width="1.2" opacity=".55" fill="none"/>
+    <path d="M36 49l29-19m11 9 26-2m-77 20 31-21" stroke="{shade(main, .12)}" stroke-width="1.1" opacity=".4" fill="none"/>
+    <path d="M20 60L64 34L105 60L104 66L64 40L20 66Z" fill="{shade(deep, -.20)}" stroke="none" opacity=".32"/>
+    <path d="M49 101V79Q49 66 62 66Q76 66 76 80V103Z" fill="url(#door)"/>
+    <path d="M62 70v31m-8-20 16 16m0-16-16 15" fill="none" stroke="{shade(door, -.32)}" stroke-width="1.2"/>
+    <path d="M49 78Q49 66 62 66Q76 66 76 78" fill="none" stroke="{shade(door, .26)}" stroke-width="1.3" opacity=".65"/>
+    <circle cx="70" cy="89" r="1.5" fill="{shade(deep, -.22)}" stroke="none"/>
+    <rect x="28" y="74" width="15" height="15" rx="2" fill="{glass}"/>
+    <path d="M35.5 74v15M28 81.5h15" stroke="{shade(deep, -.06)}" stroke-width="1.2"/>
+    <path d="M29 75l5 5" stroke="#ffffff" stroke-width="1.1" opacity=".5" fill="none"/>
+    <path d="M96 56c1 5 3 7 3 11" fill="none" stroke="{shade(deep, -.2)}" stroke-width="1.1"/>
+    <path d="M99 67q-4 6 0 9q4-3 0-9Z" fill="#c9603f" stroke-width="1.1"/>
+    <circle cx="63" cy="52" r="10" fill="{shade(light, .34)}"/>{badge(index, main, 63, 52)}
+    ''', defs)
 
 
 def cart(index, main, light, deep):

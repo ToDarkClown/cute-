@@ -73,10 +73,113 @@ class S5Checker(S4Checker):
   self.check_radish_cat_idle(approved)
   support=self.check_battle_support(approved)
   furniture=self.check_pet_furniture(approved)
+  sky_images=self.check_sky_art(approved)
+  scene_images=self.check_scene_art(approved)
+  arcade_covers=self.check_arcade_covers(approved)
+  battle_polish=self.check_battle_polish(approved)
   png=sum(path.endswith('.png') for path in approved)
   clips=[clip for row in support['resources'] for clip in row['clips']]
   support_images=len(support['images'])
-  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture),'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+  self.stages['scene_art']={'status':'checked','images':scene_images}
+  self.stages['arcade_covers']={'status':'checked','images':arcade_covers}
+  self.stages['battle_polish']={'status':'checked','images':battle_polish}
+  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture)-sky_images,'sky_images':sky_images,'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+
+ def check_arcade_covers(self, approved):
+  """Independent approval for the nine stall covers cut from one contact sheet."""
+  policy=self.load('tools/policy_garden_guard_s5_arcade_covers.json')
+  self.require(policy.get('id')=='s5_arcade_covers' and bool(policy.get('license')) and bool(policy.get('provenance')),
+               'arcade_covers_provenance','Original stall artwork and its generation record')
+  self.require(len(policy.get('prompts',[]))==1 and bool(policy['prompts'][0].get('prompt')),
+               'arcade_covers_prompt','The contact-sheet prompt is recorded')
+  for row in policy['sources']:
+   self.require(sha(exact_file(self.root,row['path']).read_bytes())==row['sha256'],
+                'arcade_covers_source',row['path'])
+  rows=policy['images']
+  self.require(len(rows)==9 and len({row['id'] for row in rows})==9,
+               'arcade_covers_count','One cover for each of the nine arcade games')
+  for row in rows:
+   path=row['target'][6:]
+   digest=sha(exact_file(self.root/'game',path).read_bytes())
+   self.require(digest==row['sha256'],'arcade_covers_hash',path)
+   self.require(row['canvas']==[506,209],'arcade_covers_canvas',path)
+   approved[path]=digest
+  return len(rows)
+
+ def check_scene_art(self, approved):
+  """Independent approval for the S5 main-map ground and environment art."""
+  policy=self.load('tools/policy_garden_guard_s5_scene_art.json')
+  self.require(policy.get('id')=='s5_scene_art' and bool(policy.get('license')) and bool(policy.get('provenance')),
+               'scene_art_provenance','Original main-map artwork and generation record')
+  self.require(len(policy.get('prompts',[]))>=1 and all(bool(p.get('prompt')) for p in policy['prompts']),
+               'scene_art_prompts','Generation prompts must be recorded')
+  for row in policy['sources']:
+   self.require(sha(exact_file(self.root,row['path']).read_bytes())==row['sha256'],'scene_art_source',row['path'])
+  rows=policy['images']
+  ids={row['id'] for row in rows}
+  self.require(len(ids)==len(rows) and all(row['id'].startswith('s5_scene_') for row in rows),'scene_art_ids','Unique s5_scene_* aliases')
+  folder='assets/garden_guard_s5_scene/'
+  for row in rows:
+   relative=row['target'][6:]
+   self.require(relative.startswith(folder) and relative not in approved,'scene_art_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'scene_art_hash',relative)
+   self.require(list(image_metadata(raw)[:2])==row['canvas'],'scene_art_canvas',relative)
+   approved[relative]=row['sha256']
+  return len(rows)
+
+ def check_battle_polish(self, approved):
+  """Independent approval for the fifth-phase battle-polish art batch."""
+  policy=self.load('tools/policy_garden_guard_s5_battle_polish.json')
+  self.require(policy.get('id')=='s5_battle_polish' and bool(policy.get('license'))
+               and bool(policy.get('provenance')) and bool(policy.get('processing')),
+               'battle_polish_provenance','Derived battle frames and synthetic mist must record their source and processing')
+  self.require(len(policy.get('prompts',[]))==3 and all(bool(row.get('prompt')) for row in policy['prompts']),
+               'battle_polish_prompts','Three recorded generation briefs')
+  for row in policy['sources']:
+   self.require(sha(exact_file(self.root,row['path']).read_bytes())==row['sha256'],'battle_polish_source',row['path'])
+  rows=policy['images']
+  expected={'s5_battle_attack_bigmouth':[[896,128],7],'s5_battle_attack_longneck':[[640,128],5],
+            's5_battle_mist_1':[[512,512],1],'s5_battle_mist_2':[[512,512],1],'s5_battle_mist_3':[[512,512],1]}
+  self.require(len(rows)==5 and {row['id'] for row in rows}==set(expected),'battle_polish_inventory',
+               'Two attack sheets and three mist clouds')
+  for row in rows:
+   relative=row['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s5_battle/') and relative not in approved,
+                'battle_polish_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'battle_polish_hash',relative)
+   canvas,frames=expected[row['id']]
+   self.require(row['canvas']==canvas and row['frames']==frames
+                and image_metadata(raw)==(canvas[0],canvas[1],1),'battle_polish_canvas',relative)
+   approved[relative]=row['sha256']
+  library=self.load('game/data/art_library.json')
+  self.require(library.get('textures',{}).get('s5_battle_attack_bigmouth')
+               =='res://assets/garden_guard_s5_battle/bigmouth_attack.png'
+               and library.get('battle_sheets',{}).get('bigmouth',{}).get('columns')==7
+               and library.get('battle_sheets',{}).get('longneck',{}).get('columns')==5
+               and len(library.get('mist',[]))==3,'battle_polish_binding','Battle sheets and mist are bound by data')
+  return len(rows)
+
+ def check_sky_art(self, approved):
+  policy = self.load('tools/policy_garden_guard_s5_sky.json')
+  inventory = {'mist', *(f'ship_{index:02d}' for index in range(13)),
+               *(f'boss_{index}' for index in range(5)), *(f'terrain_{index}' for index in range(5))}
+  self.require(len(policy['images']) == len(inventory) and {row['id'] for row in policy['images']} == inventory,
+               'sky_inventory', 'Original aircraft, terrain and mist')
+  self.require(len(policy['source']) == 5, 'sky_sources', 'Five immutable visual masters')
+  for name, digest in policy['source'].items():
+   self.require(sha(exact_file(self.root, name).read_bytes()) == digest, 'sky_source_hash', name)
+  for row in policy['images']:
+   path = f'assets/garden_guard_s5_sky/{row["id"]}.png'
+   self.require(row['path'] == 'res://' + path and path not in approved and bool(row['provenance']),
+                'sky_path', path)
+   raw = exact_file(self.root/'game', path).read_bytes()
+   width, height, frames = image_metadata(raw)
+   self.require([width,height] == row['size'] and frames == 1 and sha(raw) == row['sha256'],
+                'sky_image', path)
+   approved[path] = row['sha256']
+  return len(policy['images'])
 
  def check_pet_furniture(self,approved):
   policy=self.load('tools/policy_garden_guard_s5_pet_v21.json')
@@ -244,15 +347,6 @@ class S5Checker(S4Checker):
   return self.load('tools/policy_garden_guard_s5_typing.json')
  def check_typing_art(self, approved):
   item=self.typing_art()
-  relative='assets/garden_guard_s5_typing/duet.png'
-  self.require(item['id']=='s5_typing_duet' and item['target']=='res://'+relative,
-               'typing_art_binding',item['target'])
-  self.require(bool(item['license']) and bool(item['provenance']) and bool(item['prompt']),
-               'typing_art_provenance',relative)
-  raw=exact_file(self.root/'game',relative).read_bytes()
-  self.require(sha(raw)==item['sha256'],'typing_art_hash',relative)
-  self.require(image_metadata(raw)==(*item['canvas'],1),'typing_art_canvas',relative)
-  approved[relative]=item['sha256']
   cat=item['cat']
   self.require(cat['actor']=='claude' and bool(cat['license']) and bool(cat['provenance']),
                'typing_art_provenance',cat['master'])
@@ -294,7 +388,7 @@ class S5Checker(S4Checker):
    self.require(sha(raw)==row['sha256'],'typing_art_hash',relative)
    self.require(image_metadata(raw)==(*row['canvas'],1),'typing_art_canvas',relative)
    approved[relative]=row['sha256']
-  return 1+len(cat['images'])+len(slender['images'])
+  return len(cat['images'])+len(slender['images'])
  def check_scene_shop(self, approved, collection, catalog_name, counts, defaults=None):
   catalog_path=f'game/data/{catalog_name}.json'
   folder=f'assets/garden_guard_s5_{collection}/'
@@ -560,9 +654,12 @@ class S5Checker(S4Checker):
   aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
   aliases.update({row['id']:row['target'] for row in self.garden_art()['images']})
   aliases.update({'s5_pet_'+row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_pet_v21.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_scene_art.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_arcade_covers.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_battle_polish.json')['images']})
   typing=self.typing_art()
   aliases.update({row['id']:row['target'] for row in typing['slender']['images']})
-  retired_typing=[typing['target'],*(row['target'] for row in typing['cat']['images'])]
+  retired_typing=[*(row['target'] for row in typing['cat']['images'])]
   retired_planter=aliases['planter']
   aliases['planter']=self.load('game/data/s5_shop_scene_models.json')['default_images']['scene_plot']
   root_bun=self.root_bun_art()

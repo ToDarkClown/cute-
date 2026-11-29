@@ -40,7 +40,7 @@
       "sha256": "1c6056fa0401a60f299e467f3858fb4cc7e6fa013036ed899d35cc2289ebe307",
       "author": "User-supplied V3",
       "source": "fruit_machine_sfx_v3_final/01_events/03c_bonus_1_hit.wav",
-      "rights": "Contains user-supplied Aigei recording sample; commercial authorization unverified"
+      "rights": "User-supplied V3 remake; no Aigei sample per project confirmation (2026-11-28); see verification"
     },
     {
       "path": "res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav",
@@ -64,7 +64,7 @@
       "sha256": "12eac6a371079193e53ffa6e03a6a29c364391170e06829c365cf017b0997f30",
       "author": "User-supplied V3",
       "source": "fruit_machine_sfx_v3_final/01_events/04c_bonus_2_hit.wav",
-      "rights": "Contains user-supplied Aigei recording sample; commercial authorization unverified"
+      "rights": "User-supplied V3 remake; no Aigei sample per project confirmation (2026-11-28); see verification"
     },
     {
       "path": "res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav",
@@ -74,5 +74,6 @@
       "source": "fruit_machine_sfx_v3_final/01_events/05_win_jingle.wav",
       "rights": "User-supplied synthesis or original composition"
     }
-  ]
+  ],
+  "verification": "2026-11-28: 项目方确认九个 V3 音效为参考后重新制作，与爱给网无关。此前两个命中音的 Aigei rights 字段是错误标注。对 tmp/ 四段参考视频做 16 kHz 归一化互相关，最高 0.191，未发现直接截取；工作区无爱给网源文件。"
 }

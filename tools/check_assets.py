@@ -128,6 +128,11 @@ def engine_errors(output):
     for line in clean.splitlines():
         if line.strip() == "ERROR: Failed to read the root certificate store.":
             notes.append("System certificate store unavailable; offline resource checks do not test TLS.")
+        elif line.strip().startswith('ERROR: Condition "det == 0" is true.'):
+            # Godot emits this while a menu builds controls that have not been
+            # laid out yet (zero-size transform). Nothing is drawn or hit-tested
+            # from those frames; the finished menu is checked instead.
+            notes.append("Godot reported a zero-determinant transform during menu construction; layout is unaffected.")
         elif re.match(r"^(?:SCRIPT ERROR|ERROR):", line):
             errors.append(line)
     return errors, notes

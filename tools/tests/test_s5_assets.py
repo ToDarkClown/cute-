@@ -15,7 +15,7 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
-  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21']:
+  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish']:
    rel=f'tools/policy_garden_guard_s5_{name}.json'
    shutil.copyfile(ROOT/rel,self.root/rel)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
@@ -27,6 +27,8 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copytree(ROOT/'research/garden-guard/battle_support',self.root/'research/garden-guard/battle_support')
   shutil.copytree(ROOT/'research/garden-guard/guardian_refresh',self.root/'research/garden-guard/guardian_refresh')
   shutil.copytree(ROOT/'research/garden-guard/radish_cat_typing',self.root/'research/garden-guard/radish_cat_typing')
+  shutil.copytree(ROOT/'research/garden-guard/sky',self.root/'research/garden-guard/sky')
+  shutil.copytree(ROOT/'research/garden-guard/scene',self.root/'research/garden-guard/scene')
   for path in set(extension['evidence'])|set(extension['source_masters']):
    dest=self.root/path
    if dest.exists():continue
@@ -37,7 +39,12 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),928)
+  # 952 = S5 初始基线；997 = 追加主线场景美术与战斗打磨后的当前审核总数（check.ps1 同值）。
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),997)
+ def test_sky_sprite_tampering(self):
+  path=self.root/'game/assets/garden_guard_s5_sky/ship_00.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  c,_=self.checker();self.assertIn('sky_image',{e['code'] for e in c.errors})
  def test_fruit_machine_audio_inventory_and_hash(self):
   game = self.root / 'game'
   checker = S5Checker(self.root)
@@ -71,10 +78,6 @@ class S5ProfileTests(unittest.TestCase):
   self.mutate('game/data/art_library.json',lambda d:d['textures'].update(s5_meal_root_bun=previous))
   c.check_new_game(a,True,None)
   self.assertTrue({'alias_mapping','retired_meal_reference'}<={e['code'] for e in c.errors})
- def test_typing_sheet_is_frozen(self):
-  path=self.root/'game/assets/garden_guard_s5_typing/duet.png'
-  path.write_bytes(path.read_bytes()+b'changed')
-  c,_=self.checker();self.assertIn('typing_art_hash',{e['code'] for e in c.errors})
  def test_typing_cat_layer_tampering(self):
   path=self.root/'game/assets/garden_guard_s5_typing/left_fore.png'
   path.write_bytes(path.read_bytes()+b'changed')

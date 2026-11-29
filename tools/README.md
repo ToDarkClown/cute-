@@ -127,6 +127,28 @@ python tools/test_godot_checker.py --godot '<godot_console.exe>'
 
 S2整体验证入口为tools/run_full_tests.ps1 -Godot <引擎路径>；tools/run_full_runtime_tests.py拒绝引擎脚本错误和旧报告假通过。full_model_test.gd直接运行正式模型的九关零补给轨迹、代表关卡不同阵容、4096升级组合、迁移和保存故障；app_test.gd验证真实Window与完整视图。tools/build_full_assets.py只导入已批准的S2增量，不刷新已有policy。tools/package_full.py导出Windows Full、完整许可、独立EXE/PCK启动和保存检查、ZIP CRC与哈希。官方4.7.2 Standard模板路径在game/export_presets.cfg中配置。S1构建脚本保留作历史生成源，勿在S2工程运行build_s1_assets.py；package_s1.py会拒绝覆盖冻结S1包，run_s1_tests.ps1转到隔离S1回归。
 
+## 第三方许可检查
+
+`licenses/manifest.json` 是第三方组件、完整许可路径、PCK 包含路径、发行阻断项和人工复核项的唯一登记源。`licenses/` 保存实际使用的完整许可文本；根目录 `THIRD-PARTY-NOTICES.txt` 是发行用总声明，`THIRD-PARTY-REFERENCES.md` 只登记没有复制代码或素材的设计参考。
+
+```powershell
+# 结构、文件、导出过滤、代码标记、总声明
+python -X utf8 tools/check_licenses.py
+
+# 日常检查：报告已知阻断项但不因此失败
+python -X utf8 tools/check_licenses.py --allow-blocked --report tmp/checks/license_check.json
+
+# 打包后检查发行目录
+python -X utf8 tools/check_licenses.py --staged builds/<release-folder>
+
+# 单元测试
+python -X utf8 -m unittest tools.tests.test_license_registry -v
+```
+
+`tools/license_registry.py` 的 `stage_licenses()` 被 `package_s5.py` 和 `package_s5_multilane.py` 调用。严格模式下存在 P0 阻断项会拒绝生成商业发行目录；`allow_blocked=True` 只用于内部测试构建，并会写入 `licenses/UNRESOLVED-RIGHTS.md`，商业暂存检查会拒绝该文件。`manifest.json` 属于内部审计登记，不随发行复制；发行目录生成 `licenses/COMPONENTS.txt` 作为组件索引。
+
+新增第三方代码、插件、字体、音频或图像时，先更新 `licenses/manifest.json` 和完整许可文本，再改 `game/export_presets.cfg` 的 `include_filter`，最后跑上面的检查。只加 GitHub 链接或文件名不算登记。
+
 ## 其他保留工具
 
 篮球鸡与萝卜猫的确认稿、动作母图和生成记录保存在 `research/garden-guard/guardian_refresh/`。`python tools/prepare_s5_guardian_refresh.py <空暂存目录>` 使用 Pillow、NumPy 和 SciPy 生成帧条、换装颜色及配件锚点。`tools/policy_garden_guard_s5_guardian_refresh.json` 单独记录替换，S5 历史登记继续冻结。
