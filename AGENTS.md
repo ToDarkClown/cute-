@@ -2,6 +2,14 @@
 
 - 只有用户在当前任务中明确要求构建、导出或打包发布版时，才运行发布构建。日常修改和任务收尾使用 `game/` 源码工程运行及既有检查，对话结束本身不触发构建。默认不执行 Godot `--export-*`、`tools/export_*.py` 或 `tools/package_*.py`，不生成 EXE、PCK、发布 ZIP 或独立运行副本。Godot 资源导入、无界面检查和源码测试照常执行。此约定优先于下方历史阶段的打包交付描述。
 
+- 2026-11-29 第六阶段主线美术与商城体验精修（第一轮）。新增地图落地锚点表 `game/data/s5_scene_anchors.json`（`tools/build_s5_anchors.py` 实测逐图脚点）与 `s5_scene_anchor.gd`；装饰改为成簇布置与轮廓投影阴影，阴影并入主画布绘制以脱离地面层遮挡；防御位重绘为「柔边踩踏地 + 断续青环 + 冷光粒子」，战斗中隐藏提示。游乐园整页重写为乡村集市：木梁布棚、木牌招牌、3×3 摊位墙，删除主推大区；九张封面由一张九宫格插画切分（`tools/build_s5_arcade_covers.py` + `policy_garden_guard_s5_arcade_covers.json`）。商城改为右下单一主按钮「购买并应用 / 应用装扮 / 使用中 / 金币不足 / 恢复默认」，新增 `s5_model.buy_and_equip_cosmetic()` 单事务；场景皮肤修正落点、补接触阴影、统一色调，仓库六色重绘。检查 `check_assets.py --stage S5 --require-game` PASS；`s5_arcade_hub_test` / `s5_ui_redesign_test` / `s5_shop_test` / `s5_phase6_capture` 全通过（`s5_shop_test` 需 `--visible`）。报告与 34 张验收图见 `design/garden-guard/S5-第六阶段主线美术与商城体验精修交付报告.md` 与 `design/garden-guard/s5-phase6/`。未改动价格、商品 ID、存档结构、小游戏规则与战斗数值。
+
+- 2026-11-28 接种子「丰收果园」V2.2 可玩性修复。`play_pea` 删除桌宠守卫角色，竹篮成为唯一操作主体；颜色状态改为「布料内衬 + 口沿发光 + 吊牌图标 + 前侧布带」四重同源提示；彩虹种子改为被轮廓裁切的水滴形镀膜籽粒（几何静态缓存）。规则层修复伪交替、新增分流可选种子（漏接不断连击）、荆棘占中路；丰收改为 9 颗触发 + 0.36 生成间隔 + 7 秒。报告与实测见 `design/garden-guard/S5-接种子V2.2可玩性修复.md`。金币档位、存档结构、其它小游戏未改。
+
+- 2026-11-28 萝卜空战 V2 重构。战斗数值集中在 `game/scripts/garden_guard/sky_tuning.gd`，编队与关卡计划在 `sky_routes.gd`，模拟在 `sky_battle.gd`，表现与音频在 `sky_art.gd` / `sky_audio.gd` / `sky_view.gd`。玩家耐久 3 点；敌机进入可见战斗区前不参与任何伤害与奖励；Boss 入场后才开放伤害。经济、存档、结算接口未改，`sky_progress.gd` 与 `VERSION=1` 保持原样。实测数据与未完成项见 `design/garden-guard/S5-萝卜空战V2-重构报告.md`。
+
+- 2026-11-28 主线地图环境美术重构。新增 41 张原创环境图（地面/道路/植被/道具/萝卜仓/落点），独立审批在 `tools/policy_garden_guard_s5_scene_art.json`，不自动刷新；地面与道路改为 `s5_route_surface.gd` 程序化渲染，装饰系统在 `s5_main_view.gd`，主题配置 `game/data/s5_scene_themes.json`。实际交付、截图、性能与未完成项见 `design/garden-guard/S5-主线地图美术重构报告.md`。路线、数值、存档结构与编辑器逻辑未改。M01 为视觉标杆，M02/M03 待人工验收后再决定是否全量推广。
+
 - 2026-11-16用户明确授权完整实现S5，并要求不试玩、不逐阶段询问。随后提供Claude、DeepSeek动漫参考，要求保留特征并按游戏风格重做；该美术修订覆盖原规划鲸帽/短发设定，见`research/garden-guard/s5/art_direction.md`。当前活动工程为S5，实际交付见`design/garden-guard/S5-交付报告.md`。交付后等反馈，不自行扩展S6。
 - 默认审核S5：400图、35资源、191动画689帧、34 WAV。独立基线`tools/policy_garden_guard_s5.json`与对应S5实际登记冻结，不自动刷新。真实S4全工作区归档`backup/s4-before-s5-20261116`，旧现场使用`s4_frozen`闭包，隔离回归`tools/tests/s4_runtime_fixture.zip`；原S1–S4基线和发布包不改。以下旧阶段当前状态描述为历史上下文。
 
@@ -23,6 +31,20 @@
 - 默认 Godot Standard、GDScript、Compatibility，工程放 `game/`。本方案已授权布阵守护与桌边陪伴；不扩展到探索、繁殖、联网或未列出的内容。
 - 修改文档、方案数据或素材路径后运行 `python design/garden-guard/validate_plan.py`；重新生成 PDF 时逐页检查。
 
+## 第三方版权与开源许可证（永久规则）
+
+- 任何 Agent 在引入第三方代码、插件、Shader、字体、音频、图像、模型、动画或数据表之前，必须先核查授权。公开 GitHub 仓库、公开 itch.io 页面或“网上能下载”都不等于允许商业使用。
+- 优先选择适合商业闭源发行的许可证（MIT、BSD、Apache-2.0、SIL OFL、CC0 等）。GPL、AGPL、LGPL、MPL、CC BY-NC、CC BY-NC-SA、自定义非商业许可或授权不明确的内容，未经用户单独批准不得引入。
+- 代码和素材的许可必须分别检查。MIT 代码许可不自动授予其仓库内美术、音频、字体、商标或角色形象的权利；素材许可也不自动覆盖代码。
+- 实际复制、改写、翻译、移植或作为插件引入第三方内容时，必须遵守原始许可证：保留版权行、许可全文和免责声明，标注本项目做了哪些修改，不删除原作者信息。
+- 每次新增或变更第三方内容，必须同步更新根目录 `THIRD-PARTY-NOTICES.txt`、`licenses/manifest.json` 和 `licenses/` 下的完整许可文本。只写文件名或 GitHub 链接不算完成。
+- 仅参考玩法、算法原理或交互设计、没有复制受保护表达的项目，登记到 `THIRD-PARTY-REFERENCES.md`，不得冒充实际依赖，也不得把其许可证写成随包义务。
+- 禁止用 AI 改写、换语言、改变量名或调整参数来规避版权和许可证义务。改写后的代码仍可能构成衍生作品。
+- 新增第三方内容时同步检查 `game/export_presets.cfg` 的 `include_filter` 和 `tools/package_*.py` 的许可收集逻辑，确保正式发行目录包含声明、完整许可和引擎/字体/音乐所需文本。
+- 修改第三方内容或许可登记后运行 `python -X utf8 tools/check_licenses.py`。日常检查用 `--allow-blocked` 只报告已知阻断项；商业打包必须使用严格模式，存在未决权利项时 `tools/license_registry.py` 会拒绝暂存。
+- 授权无法确定时，必须报告证据、影响范围和建议处理方案，不得擅自宣称合法，不得擅自删除、替换或重构游戏功能来“消除”风险。
+- 不得修改或覆盖历史发行包、历史备份和历史许可记录；旧版本的义务单独记录，不混入当前依赖清单。
+- 商业发行前必须逐项确认：实际引用有许可记录、声明的许可文件真实存在、完整许可证随包、导出/打包清单无遗漏、没有未解决的高风险依赖。审计报告见 `docs/third-party-license-audit.md`。
 
 ## AI Game Studio 任务路由
 
