@@ -1,0 +1,775 @@
+{
+	"arcade": {
+		"play_ball": {
+			"clear": 400.0,
+			"coefficient": [
+				3.0,
+				1.0
+			]
+		},
+		"play_bubble": {
+			"clear": 350.0,
+			"coefficient": [
+				3.0,
+				2.0
+			]
+		},
+		"play_marble": {
+			"clear": 350.0,
+			"coefficient": [
+				1.0,
+				2.0
+			]
+		},
+		"play_pea": {
+			"clear": 0.0,
+			"coefficient": [
+				5.0,
+				1.0
+			]
+		},
+		"play_pinball": {
+			"clear": 0.0,
+			"coefficient": [
+				8.0,
+				1.0
+			]
+		},
+		"play_sky": {
+			"boss": 200.0,
+			"clear": 500.0,
+			"coefficient": [
+				1.0,
+				2.0
+			]
+		}
+	},
+	"arcade_milestone": 200.0,
+	"arcade_rate": 900.0,
+	"battle_step_seconds": 0.05,
+	"campaign": {
+		"G001": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 500,
+			"schedule_ticks": 556
+		},
+		"G002": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 500,
+			"schedule_ticks": 676
+		},
+		"G003": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 760
+		},
+		"G004": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 796
+		},
+		"G005": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 792
+		},
+		"G006": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 600,
+			"schedule_ticks": 964
+		},
+		"G007": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 896
+		},
+		"G008": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 832
+		},
+		"G009": {
+			"chapter_end": 0,
+			"first": 1600,
+			"replay": 600,
+			"schedule_ticks": 964
+		},
+		"G010": {
+			"chapter_end": 2000,
+			"first": 1600,
+			"replay": 550,
+			"schedule_ticks": 896
+		},
+		"G011": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 748
+		},
+		"G012": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 956
+		},
+		"G013": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 880
+		},
+		"G014": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 896
+		},
+		"G015": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 876
+		},
+		"G016": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 880
+		},
+		"G017": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 600,
+			"schedule_ticks": 972
+		},
+		"G018": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 600,
+			"schedule_ticks": 1088
+		},
+		"G019": {
+			"chapter_end": 0,
+			"first": 1900,
+			"replay": 550,
+			"schedule_ticks": 936
+		},
+		"G020": {
+			"chapter_end": 2500,
+			"first": 1900,
+			"replay": 600,
+			"schedule_ticks": 1028
+		},
+		"G021": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1210
+		},
+		"G022": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1224
+		},
+		"G023": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1250
+		},
+		"G024": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1328
+		},
+		"G025": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1382
+		},
+		"G026": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1250
+		},
+		"G027": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1376
+		},
+		"G028": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 700,
+			"schedule_ticks": 1484
+		},
+		"G029": {
+			"chapter_end": 0,
+			"first": 2200,
+			"replay": 650,
+			"schedule_ticks": 1376
+		},
+		"G030": {
+			"chapter_end": 3000,
+			"first": 2200,
+			"replay": 700,
+			"schedule_ticks": 1590
+		},
+		"G031": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 600,
+			"schedule_ticks": 966
+		},
+		"G032": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1260
+		},
+		"G033": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1269
+		},
+		"G034": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1426
+		},
+		"G035": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1328
+		},
+		"G036": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1408
+		},
+		"G037": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1358
+		},
+		"G038": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 700,
+			"schedule_ticks": 1513
+		},
+		"G039": {
+			"chapter_end": 0,
+			"first": 2500,
+			"replay": 650,
+			"schedule_ticks": 1404
+		},
+		"G040": {
+			"chapter_end": 3500,
+			"first": 2500,
+			"replay": 700,
+			"schedule_ticks": 1585
+		},
+		"G041": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 700,
+			"schedule_ticks": 1541
+		},
+		"G042": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 750,
+			"schedule_ticks": 1876
+		},
+		"G043": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 750,
+			"schedule_ticks": 1829
+		},
+		"G044": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 750,
+			"schedule_ticks": 1894
+		},
+		"G045": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 800,
+			"schedule_ticks": 2002
+		},
+		"G046": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 700,
+			"schedule_ticks": 1657
+		},
+		"G047": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 800,
+			"schedule_ticks": 1960
+		},
+		"G048": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 750,
+			"schedule_ticks": 1913
+		},
+		"G049": {
+			"chapter_end": 0,
+			"first": 2800,
+			"replay": 800,
+			"schedule_ticks": 2068
+		},
+		"G050": {
+			"chapter_end": 4000,
+			"first": 2800,
+			"replay": 800,
+			"schedule_ticks": 2086
+		},
+		"G051": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 750,
+			"schedule_ticks": 1903
+		},
+		"G052": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 800,
+			"schedule_ticks": 1930
+		},
+		"G053": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 800,
+			"schedule_ticks": 1931
+		},
+		"G054": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 800,
+			"schedule_ticks": 2000
+		},
+		"G055": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 800,
+			"schedule_ticks": 2142
+		},
+		"G056": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 800,
+			"schedule_ticks": 2133
+		},
+		"G057": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 850,
+			"schedule_ticks": 2224
+		},
+		"G058": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 850,
+			"schedule_ticks": 2254
+		},
+		"G059": {
+			"chapter_end": 0,
+			"first": 3100,
+			"replay": 850,
+			"schedule_ticks": 2332
+		},
+		"G060": {
+			"chapter_end": 4500,
+			"first": 3100,
+			"replay": 900,
+			"schedule_ticks": 2630
+		},
+		"G061": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 800,
+			"schedule_ticks": 1959
+		},
+		"G062": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 800,
+			"schedule_ticks": 2044
+		},
+		"G063": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 800,
+			"schedule_ticks": 2044
+		},
+		"G064": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 800,
+			"schedule_ticks": 2142
+		},
+		"G065": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2180
+		},
+		"G066": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2198
+		},
+		"G067": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2264
+		},
+		"G068": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2240
+		},
+		"G069": {
+			"chapter_end": 0,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2312
+		},
+		"G070": {
+			"chapter_end": 5000,
+			"first": 3400,
+			"replay": 850,
+			"schedule_ticks": 2349
+		},
+		"G071": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 950,
+			"schedule_ticks": 2650
+		},
+		"G072": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 950,
+			"schedule_ticks": 2706
+		},
+		"G073": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 950,
+			"schedule_ticks": 2757
+		},
+		"G074": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 1000,
+			"schedule_ticks": 2898
+		},
+		"G075": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 950,
+			"schedule_ticks": 2872
+		},
+		"G076": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 950,
+			"schedule_ticks": 2872
+		},
+		"G077": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 1000,
+			"schedule_ticks": 2931
+		},
+		"G078": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 1000,
+			"schedule_ticks": 2951
+		},
+		"G079": {
+			"chapter_end": 0,
+			"first": 3700,
+			"replay": 1050,
+			"schedule_ticks": 3178
+		},
+		"G080": {
+			"chapter_end": 5500,
+			"first": 3700,
+			"replay": 1050,
+			"schedule_ticks": 3245
+		},
+		"G081": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 900,
+			"schedule_ticks": 2568
+		},
+		"G082": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2679
+		},
+		"G083": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2720
+		},
+		"G084": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2841
+		},
+		"G085": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2811
+		},
+		"G086": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2862
+		},
+		"G087": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 950,
+			"schedule_ticks": 2864
+		},
+		"G088": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 1000,
+			"schedule_ticks": 2952
+		},
+		"G089": {
+			"chapter_end": 0,
+			"first": 4000,
+			"replay": 1000,
+			"schedule_ticks": 3026
+		},
+		"G090": {
+			"chapter_end": 6000,
+			"first": 4000,
+			"replay": 1000,
+			"schedule_ticks": 3081
+		},
+		"G091": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 950,
+			"schedule_ticks": 2679
+		},
+		"G092": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 950,
+			"schedule_ticks": 2753
+		},
+		"G093": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 950,
+			"schedule_ticks": 2819
+		},
+		"G094": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1000,
+			"schedule_ticks": 2919
+		},
+		"G095": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1000,
+			"schedule_ticks": 2901
+		},
+		"G096": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1000,
+			"schedule_ticks": 3081
+		},
+		"G097": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1050,
+			"schedule_ticks": 3163
+		},
+		"G098": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1050,
+			"schedule_ticks": 3171
+		},
+		"G099": {
+			"chapter_end": 0,
+			"first": 4300,
+			"replay": 1050,
+			"schedule_ticks": 3343
+		},
+		"G100": {
+			"chapter_end": 6500,
+			"first": 4300,
+			"replay": 1050,
+			"schedule_ticks": 3300
+		}
+	},
+	"card_multiplier": 100.0,
+	"card_page_per_star": 2000.0,
+	"harvest": {
+		"120": 100.0,
+		"180": 160.0,
+		"240": 210.0
+	},
+	"legacy_multiplier": 100.0,
+	"opening": 6000.0,
+	"packs": {
+		"deluxe": {
+			"name": "豪华卡包",
+			"pay": [
+				600,
+				800,
+				1200,
+				3400,
+				34000
+			],
+			"pity": 14,
+			"price": 7900,
+			"weights": [
+				630,
+				252,
+				88,
+				20,
+				10
+			]
+		},
+		"normal": {
+			"name": "普通卡包",
+			"pay": [
+				200,
+				400,
+				500,
+				1400,
+				6800
+			],
+			"pity": 25,
+			"price": 1900,
+			"weights": [
+				665,
+				265,
+				50,
+				16,
+				4
+			]
+		},
+		"premium": {
+			"name": "高级卡包",
+			"pay": [
+				300,
+				600,
+				1100,
+				3000,
+				16400
+			],
+			"pity": 20,
+			"price": 3900,
+			"weights": [
+				648,
+				252,
+				72,
+				22,
+				6
+			]
+		}
+	},
+	"plots": [
+		16000.0,
+		40000.0,
+		80000.0
+	],
+	"session": {
+		"opening": 10000.0,
+		"stakes": [
+			100.0,
+			500.0,
+			1000.0
+		]
+	},
+	"shop": {
+		"skin": 500.0,
+		"standard": 300.0
+	},
+	"talent_gates": {
+		"3": "G010",
+		"4": "G025",
+		"5": "G040",
+		"6": "G060",
+		"7": "G075"
+	},
+	"talents": {
+		"bomb": 9000,
+		"bomb_finish": 12600,
+		"bomb_force": 8100,
+		"bomb_reach": 10800,
+		"commands": 5400,
+		"front_guard": 15300,
+		"harvest_shield": 18900,
+		"harvest_yield": 12600,
+		"hedge": 9000,
+		"nurture": 13500,
+		"orbit": 4500,
+		"pantry": 10800,
+		"paper": 4500,
+		"paper_damage": 12600,
+		"paper_guard": 10800,
+		"paper_health": 15300,
+		"paper_reach": 8100,
+		"reach": 5400,
+		"roots": 1500,
+		"signal": 13500,
+		"strike": 9000,
+		"tide_damage": 10800,
+		"tide_health": 12600,
+		"tide_reach": 8100,
+		"tide_speed": 15300,
+		"watch": 3000,
+		"whistle_duration": 12600,
+		"whistle_force": 10800
+	},
+	"version": 3.0
+}
