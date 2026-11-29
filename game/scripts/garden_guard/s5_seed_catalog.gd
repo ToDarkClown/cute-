@@ -18,28 +18,28 @@ const LEGACY_STAGE_MAX := 8
 
 const STAGES := [
 	{
-		"name": "播种准备", "hint": "同色才能接住，左键换色",
+		"name": "播种准备", "hint": "接住同色种子 · 左键换色",
 		"from": 0.0, "to": 20.0,
-		"fall": 100.0, "gap": 2.05, "gold": 0.0, "thorn": 0.0, "wind": 0.0,
-		"plans": [["single", 62], ["stream", 38]],
+		"fall": 104.0, "gap": 1.95, "gold": 0.0, "thorn": 0.0, "wind": 0.0,
+		"plans": [["single", 40], ["stream", 60]],
 	},
 	{
-		"name": "快速成长", "hint": "同色连珠与交替换色来了",
+		"name": "快速成长", "hint": "同色连珠 · 交替换色 · 黄金雨",
 		"from": 20.0, "to": 50.0,
-		"fall": 112.0, "gap": 1.60, "gold": 0.05, "thorn": 0.0, "wind": 0.0,
-		"plans": [["single", 22], ["stream", 30], ["alternate", 28], ["goldline", 20]],
+		"fall": 116.0, "gap": 1.52, "gold": 0.06, "thorn": 0.0, "wind": 0.0,
+		"plans": [["stream", 24], ["alternate", 26], ["goldline", 14], ["single", 14], ["fork", 14], ["goldfan", 8]],
 	},
 	{
-		"name": "丰收挑战", "hint": "风会推种子，荆棘要绕开",
+		"name": "丰收挑战", "hint": "风会推种子 · 荆棘占中路",
 		"from": 50.0, "to": 90.0,
-		"fall": 124.0, "gap": 1.34, "gold": 0.055, "thorn": 0.09, "wind": 18.0,
-		"plans": [["single", 14], ["stream", 22], ["wave", 24], ["fork", 20], ["thorn", 20]],
+		"fall": 126.0, "gap": 1.28, "gold": 0.06, "thorn": 0.10, "wind": 16.0,
+		"plans": [["wave", 20], ["alternate", 20], ["fork", 20], ["thorn", 18], ["stream", 12], ["goldline", 10]],
 	},
 	{
-		"name": "最后冲刺", "hint": "阵型加密，最后 10 秒有终局丰收",
+		"name": "最后冲刺", "hint": "阵型加密 · 最后 10 秒终局丰收",
 		"from": 90.0, "to": 120.0,
-		"fall": 138.0, "gap": 1.16, "gold": 0.07, "thorn": 0.12, "wind": 26.0,
-		"plans": [["stream", 20], ["alternate", 18], ["wave", 20], ["fork", 18], ["thorn", 14], ["goldfan", 10]],
+		"fall": 138.0, "gap": 1.10, "gold": 0.07, "thorn": 0.12, "wind": 24.0,
+		"plans": [["stream", 18], ["alternate", 18], ["wave", 16], ["fork", 18], ["thorn", 16], ["goldfan", 10], ["goldline", 6]],
 	},
 ]
 
@@ -62,23 +62,25 @@ const MISS_Y := 346.0
 const PET_MIN := 54.0
 const PET_MAX := 426.0
 
-## 丰收时刻。
-const ENERGY_MAX := 100.0
-const ENERGY_GAIN := 9.0
-const ENERGY_GOLD := 11.0
-## 每次丰收后门槛抬高一档，避免连续触发。100 → 112 → 124 → 136（封顶 148）。
-const ENERGY_STEP := 12.0
-const ENERGY_NEED_CAP := 148.0
+## 丰收时刻。能量按「颗」计：满格 108 = 恰好 9 次正确接取（黄金更快），
+## 之后每一轮门槛再抬一档，避免连续触发把特殊时刻贬值。
+const ENERGY_MAX := 108.0
+const ENERGY_GAIN := 12.0
+const ENERGY_GOLD := 14.0
+const ENERGY_STEP := 36.0
+const ENERGY_NEED_CAP := 240.0
+## 能量条格数：一格 ≈ 一颗，玩家能直接数出"还差几颗"。
+const ENERGY_CELLS := 9
 
 const HARVEST_ENTER := 0.42
 const HARVEST_DURATION := 7.0
 const HARVEST_EXIT := 0.5
 const HARVEST_WARN := 2.0
 const HARVEST_MULTIPLIER := 2
-const HARVEST_CATCH_SCALE := 1.65
-const HARVEST_MAGNET := 104.0
+const HARVEST_CATCH_SCALE := 1.70
+const HARVEST_MAGNET := 108.0
 const HARVEST_PULL := 330.0
-const HARVEST_SPAWN_SCALE := 0.46
+const HARVEST_SPAWN_SCALE := 0.40
 const HARVEST_SPEED_SCALE := 1.06
 
 ## 最后冲刺：最后 10 秒固定进入终局丰收，与普通丰收合并但不叠加倍率。
@@ -93,17 +95,21 @@ const COMBO_STEPS := [5, 10, 20, 30, 50]
 
 ## 阵型表。builder 决定落点排布，其余字段是纯数值。
 ## count 颗、间隔 gap 秒、每一颗相对上一颗的横向位移 step、摆动 sway、初速 vx。
+## color：current = 篮子当前颜色（连珠顺滑）、alternate = 红绿交替、gold = 黄金、rainbow = 丰收。
 const PLANS := {
 	"single": {"builder": "single", "count": 1, "gap": 0.0, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "favored"},
-	"stream": {"builder": "lane", "count": 3, "gap": 0.30, "step": 20.0, "sway": 0.0, "vx": 0.0, "color": "same"},
-	"alternate": {"builder": "lane", "count": 4, "gap": 0.44, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "alternate"},
-	"wave": {"builder": "lane", "count": 5, "gap": 0.26, "step": -12.0, "sway": 42.0, "vx": 0.0, "color": "same"},
-	"fork": {"builder": "fork", "count": 3, "gap": 0.30, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "same"},
-	"thorn": {"builder": "thorn", "count": 2, "gap": 0.34, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "same"},
-	"goldline": {"builder": "fan", "count": 2, "gap": 0.55, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
-	"goldfan": {"builder": "fan", "count": 3, "gap": 0.20, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
-	"rain": {"builder": "rain", "count": 3, "gap": 0.13, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "rainbow"},
+	"stream": {"builder": "lane", "count": 4, "gap": 0.24, "step": 26.0, "sway": 0.0, "vx": 0.0, "color": "current"},
+	"alternate": {"builder": "lane", "count": 4, "gap": 0.46, "step": 6.0, "sway": 0.0, "vx": 0.0, "color": "alternate"},
+	"wave": {"builder": "lane", "count": 5, "gap": 0.26, "step": -14.0, "sway": 46.0, "vx": 0.0, "color": "current"},
+	"fork": {"builder": "fork", "count": 3, "gap": 0.26, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "current"},
+	"thorn": {"builder": "thorn", "count": 2, "gap": 0.32, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "current"},
+	"goldline": {"builder": "goldline", "count": 2, "gap": 0.50, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
+	"goldfan": {"builder": "fan", "count": 3, "gap": 0.24, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "gold"},
+	"rain": {"builder": "rain", "count": 5, "gap": 0.16, "step": 0.0, "sway": 0.0, "vx": 0.0, "color": "rainbow"},
 }
+
+## 每种种子的下落速度系数：黄金更慢（值得追），荆棘略快（逼你提前让开）。
+const KIND_SPEED := [1.0, 1.0, 0.88, 0.92, 1.06]
 
 static func stage_count() -> int:
 	return STAGE_COUNT
@@ -139,6 +145,10 @@ static func fall_speed(stage_index: int, easy: bool, harvest: bool) -> float:
 	if harvest:
 		speed *= HARVEST_SPEED_SCALE
 	return speed
+
+## 同一下落速度下，按种子类型做微调（黄金慢、荆棘快）。
+static func kind_speed(kind: int) -> float:
+	return float(KIND_SPEED[clampi(kind, 0, KIND_SPEED.size() - 1)])
 
 static func spawn_gap(stage_index: int, harvest: bool) -> float:
 	var gap: float = float(stage(stage_index).gap)

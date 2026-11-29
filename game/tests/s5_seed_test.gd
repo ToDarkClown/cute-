@@ -45,6 +45,7 @@ func run() -> void:
 	energy_and_harvest()
 	thorn_and_gold()
 	stages()
+	wave_rules()
 	patterns()
 	finale()
 	tamper_and_save()
@@ -170,6 +171,37 @@ func stages() -> void:
 		"丰收密度 >= 普通模式 2.2 倍（%.1f/s vs %.1f/s）" % [harvest_rate, normal_rate])
 
 ## 关键可达性：同一片接取区、同一时刻，不出现两种必须不同颜色的种子。
+func wave_rules() -> void:
+	# 分流阵型里没走的那一路标记为可选：漏掉只做视觉，不判惩罚、不断连击。
+	var a := fresh()
+	a.combo = 7
+	a.best_combo = 7
+	a.seeds.append({"id": Seed.next_id(a), "x": 240.0, "y": C.MISS_Y + 0.1, "fall": 120.0,
+		"vx": 0.0, "dvx": 0.0, "wave": 0.0, "phase": 0.0, "kind": C.Kind.GOLD, "spin": 0.0,
+		"t": 1.0, "opt": true})
+	Rules.tick(a, 1.0 / 120.0)
+	check(int(a.combo) == 7, "分流里没选的那一路不会断连击（连击 %d）" % int(a.combo))
+	check(a.seeds.is_empty(), "可选种子漏接后正常回收")
+	# 没有 opt 标记的普通种子漏接仍然断连击。
+	var b := fresh()
+	b.combo = 5
+	b.best_combo = 5
+	b.seeds.append({"id": Seed.next_id(b), "x": 240.0, "y": C.MISS_Y + 0.1, "fall": 120.0,
+		"vx": 0.0, "dvx": 0.0, "wave": 0.0, "phase": 0.0, "kind": C.Kind.GREEN, "spin": 0.0,
+		"t": 1.0, "opt": false})
+	Rules.tick(b, 1.0 / 120.0)
+	check(int(b.combo) == 0, "普通种子漏接仍然断连击")
+	check(Rules.valid(a) and Rules.valid(b), "可选种子漏接后状态合法")
+	# 黄金落得比普通种子慢，玩家有足够时间追过去。
+	check(C.kind_speed(C.Kind.GOLD) < C.kind_speed(C.Kind.RED), "黄金种子下落更慢")
+	check(C.kind_speed(C.Kind.THORN) > C.kind_speed(C.Kind.RED), "荆棘下落更快")
+	# 连珠/波浪/分流固定跟随当前颜色，交替阵型才是真的红绿交替。
+	var lane: Dictionary = C.plan("stream")
+	check(str(lane.color) == "current", "同色连珠跟随篮子当前颜色")
+	check(str(C.plan("alternate").color) == "alternate", "交替换色是真的交替")
+	check(int(C.plan("stream").count) >= 4 and float(C.plan("stream").gap) <= 0.26,
+		"同色连珠是紧凑的一串")
+
 func patterns() -> void:
 	var a := fresh(7)
 	var worst := 0
@@ -423,9 +455,11 @@ func _batch(skill: float, easy: bool, count: int, teleport: bool) -> Dictionary:
 func report_checks(report: Dictionary) -> void:
 	var good: Dictionary = report.good
 	check(int(good.max) - int(good.min) > 20, "不同种子会打出不同结果，不是保底脚本")
-	# 上一版（8 关）同一套机器玩家的基线是 346 分，这里守住 ±20% 的经济区间。
-	check(int(good.median) >= 280 and int(good.median) <= 430,
-		"熟练玩家中位数落在 280~430（%d 分，上一版基线 346）" % int(good.median))
+	# 上一版（8 关）同一套机器玩家的基线是 346 分，这里守住 ±25% 的经济区间。
+	# V2.2 起丰收改为「首次 9 颗、之后门槛逐轮抬高、持续 7 秒」，丰收时长占整局约 1/3，
+	# 中位数比 V2.1 的 369 高约 20%，上限相应放宽到 460。
+	check(int(good.median) >= 280 and int(good.median) <= 460,
+		"熟练玩家中位数落在 280~460（%d 分，V2.1 基线 369）" % int(good.median))
 	var tiers: Array = good.tiers
 	var scores: Array = good.scores
 	check(int(tiers[2]) <= 12, "满档不是每局白送（%d/%d）" % [int(tiers[2]), scores.size()])

@@ -7,7 +7,6 @@ const Seed = preload("res://scripts/garden_guard/s5_seed_rules.gd")
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const SeedView = preload("res://scripts/garden_guard/s5_seed_view.gd")
 const SeedAudio = preload("res://scripts/garden_guard/s5_seed_audio.gd")
-const Art = preload("res://scripts/garden_guard/art_library.gd")
 
 var view: SeedView
 var activity: Dictionary
@@ -24,7 +23,6 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	font = load("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
-	var art := Art.new()
 	audio = SeedAudio.new()
 	audio.set("muted", true)
 	root.add_child(audio)
@@ -36,7 +34,7 @@ func _run() -> void:
 	view = SeedView.new()
 	view.size = Vector2(480, 400)
 	host.add_child(view)
-	view.configure(activity, font, 4, art.portrait("bigmouth"), 1.0, art.life_frames("bigmouth"), art.life_render_scale("bigmouth"))
+	view.configure(activity, font, 4)
 	# 高密度：8 关 + 丰收
 	activity.stage = 4
 	activity.elapsed = 106.0

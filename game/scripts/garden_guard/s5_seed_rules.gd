@@ -18,6 +18,12 @@ const ARRIVE_TOL := 0.26
 const LANE_TOL := 78.0
 const THORN_TOL := 64.0
 
+## 落点候选偏移。分流/荆棘用更窄的偏移，保证阵型不会被「避让」挪散。
+const PLACE_OFFSETS := [0.0, 130.0, -150.0, 86.0, -94.0, 200.0, -206.0, 280.0, -286.0]
+const FORK_OFFSETS := [0.0, -26.0, 26.0, -58.0, 58.0, -96.0, 96.0]
+const FORK_OFFSETS_R := [0.0, 26.0, -26.0, 58.0, -58.0, 96.0, -96.0]
+const THORN_OFFSETS := [0.0, -30.0, 30.0, -64.0, 64.0, -104.0, 104.0, -150.0, 150.0]
+
 # ---------------------------------------------------------------- lifecycle
 
 static func start(a: Dictionary) -> void:
@@ -234,116 +240,126 @@ static func _build_plan(a: Dictionary) -> float:
 	var span := 0.0
 	match str(data.builder):
 		"lane":
+			# 连珠 / 交替 / 波浪共用一条 builder：颜色在进循环前定死，
+			# 交替才是真的「红绿红绿」，而不是每颗重抽一次的伪交替。
 			var count := int(data.count)
-			var color := _plan_color(a, data, 0)
+			var lead := _plan_color(a, data)
 			for i in range(count):
 				var delay := float(i) * float(data.gap)
 				var want := base + float(i) * float(data.step)
-				var kind := color if str(data.color) != "alternate" else _alternate(a, i)
-				var x := _place(a, pending, want, delay, _need(kind), fall)
+				var kind := lead if str(data.color) != "alternate" or i % 2 == 0 else 1 - lead
+				var x := _place(a, pending, want, delay, kind, fall)
 				_queue(a, pending, delay, kind, x, 0.0, float(data.sway), float(i) * 0.95, fall)
 				span = maxf(span, delay)
 		"fork":
-			# 左右两条路线，颜色不同但各自成组，玩家选一条走。
-			var color := _pick_color(a)
-			var other := 1 - color
+			# 分流选择：左道同色连珠（保连击），右道两颗黄金（追分）。
+			# 两条都标记为可选，没走的那一路静静落下，不判漏接、不断连击——这是选择，不是惩罚。
+			var color := _plan_color(a, data)
 			for i in range(int(data.count)):
 				var delay := float(i) * float(data.gap)
-				var x := _place(a, pending, 132.0, delay, color, fall)
+				var x := _place(a, pending, 128.0, delay, color, fall, FORK_OFFSETS)
+				_queue(a, pending, delay, color, x, 0.0, 0.0, 0.0, fall, true)
+				span = maxf(span, delay)
+			for i in range(2):
+				var delay := 0.12 + float(i) * float(data.gap)
+				var gx := _place(a, pending, 352.0, delay, C.Kind.GOLD, fall, FORK_OFFSETS_R)
+				_queue(a, pending, delay, C.Kind.GOLD, gx, 0.0, 0.0, 0.0, fall, true)
+				span = maxf(span, delay)
+		"thorn":
+			# 荆棘走中路，同色种子分列两侧：必须让开中间，但左右都能接。
+			var color := _plan_color(a, data)
+			# 先定荆棘的实际落点，再以它为基准往两侧排同色种子：
+			# 这样无论荆棘被避让到哪，两侧永远留出 116px 的安全距离。
+			var tx := _place(a, pending, 240.0, 0.0, C.Kind.THORN, fall, THORN_OFFSETS)
+			_queue(a, pending, 0.0, C.Kind.THORN, tx, 0.0, 0.0, 0.0, fall)
+			for i in range(int(data.count)):
+				var delay := 0.32 + float(i) * float(data.gap)
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var want := clampf(tx + side * 116.0, 62.0, 418.0)
+				var x := _place(a, pending, want, delay, color, fall, [0.0, side * 16.0, -side * 16.0])
 				_queue(a, pending, delay, color, x, 0.0, 0.0, 0.0, fall)
 				span = maxf(span, delay)
-			var gold_delay := 0.12
-			var gx := _place(a, pending, 344.0, gold_delay, -1, fall)
-			_queue(a, pending, gold_delay, C.Kind.GOLD, gx, 0.0, 0.0, 0.0, fall)
-			var tail := gold_delay + 0.52
-			var ox := _place(a, pending, 344.0, tail, other, fall)
-			_queue(a, pending, tail, other, ox, 0.0, 0.0, 0.0, fall)
-			span = maxf(span, tail)
-		"thorn":
-			# 荆棘单独一条车道，正常种子在另一侧，留出 100px 以上的安全距离。
-			var side := -1.0 if _roll(a) < 0.5 else 1.0
-			var tx := _place(a, pending, 240.0 + side * 96.0, 0.0, -2, fall)
-			_queue(a, pending, 0.0, C.Kind.THORN, tx, 0.0, 0.0, 0.0, fall)
-			var color := _pick_color(a)
+		"goldline":
+			# 黄金奖励波：一条竖线连落两颗，落得比普通种子慢，值得主动追过去。
+			var lane := 80.0 + _roll_f(a) * 320.0
 			for i in range(int(data.count)):
-				var delay := 0.36 + float(i) * float(data.gap)
-				var want := clampf(240.0 - side * 108.0, 60.0, 420.0)
-				var x := _place(a, pending, want, delay, color, fall)
-				_queue(a, pending, delay, color, x, 0.0, 0.0, 0.0, fall)
+				var delay := float(i) * float(data.gap)
+				var x := _place(a, pending, lane, delay, C.Kind.GOLD, fall)
+				_queue(a, pending, delay, C.Kind.GOLD, x, 0.0, 0.0, 0.0, fall)
 				span = maxf(span, delay)
 		"fan":
 			var lanes := [150.0, 240.0, 330.0]
 			for i in range(int(data.count)):
 				var delay := float(i) * float(data.gap)
 				var kind := C.Kind.GOLD
-				var x := _place(a, pending, float(lanes[i % lanes.size()]), delay, -1, fall)
+				var x := _place(a, pending, float(lanes[i % lanes.size()]), delay, kind, fall)
 				_queue(a, pending, delay, kind, x, 0.0, 0.0, 0.0, fall)
 				span = maxf(span, delay)
 		"rain":
 			span = _build_rain(a)
 		_:
 			var kind := _pick_color(a)
-			var x := _place(a, pending, base, 0.0, _need(kind), fall)
+			var x := _place(a, pending, base, 0.0, kind, fall)
 			_queue(a, pending, 0.0, kind, x, 0.0, 0.0, 0.0, fall)
 	return maxf(0.32, span)
 
-## 丰收种子雨：大量彩虹种子分批从不同高度落下，允许吸附与任意颜色。
+## 丰收种子雨：大量彩虹种子成片落下，允许吸附与任意颜色。
 static func _build_rain(a: Dictionary) -> float:
 	var final := harvest_final(a)
-	var count := 2 + int(_roll(a) * 2.0)
+	var count := 4 + int(_roll(a) * 3.0)
 	if final:
-		count += 1
+		count += 2
 	var span := 0.0
 	var pattern := _rng(a, 3)
 	var fall := C.fall_speed(int(a.stage), a.easy, true)
 	for i in range(count):
-		var delay := float(i) * 0.11
+		var delay := float(i) * 0.15
 		var x := 60.0 + _roll_f(a) * 360.0
 		if pattern == 0:
-			# 扇形：一次性铺开
-			x = 90.0 + float(i) * (300.0 / float(maxi(1, count - 1)))
-			delay = 0.0
+			# 扇形：一次性铺开，像一网兜头浇下来
+			x = 76.0 + float(i) * (328.0 / float(maxi(1, count - 1)))
+			delay = float(i % 2) * 0.06
 		elif pattern == 1:
 			# 连续种子雨：同一条线上排队
-			x = 120.0 + _roll_f(a) * 240.0 + float(i) * 8.0
+			x = 110.0 + _roll_f(a) * 260.0 + float(i) * 6.0
 			delay = float(i) * 0.17
 		_queue(a, [], delay, C.Kind.RAINBOW, clampf(x, 46.0, 434.0), 0.0, 26.0, float(i) * 1.3, fall)
 		span = maxf(span, delay)
 	return maxf(0.3, span)
 
 static func _queue(a: Dictionary, pending: Array, delay: float, kind: int, x: float,
-		vx: float, sway: float, phase: float, fall: float) -> void:
+		vx: float, sway: float, phase: float, fall: float, opt: bool = false) -> void:
 	# 风力作用在 vx 上，风向会缓慢改变，形成阶段三的横向压力。
 	var wind := C.wind_strength(int(a.stage))
 	var drift := vx
 	if wind > 0.0 and kind != C.Kind.THORN and _roll(a) < 0.45:
 		drift = clampf(float(a.wind_dir) * wind * (0.6 + _roll_f(a) * 0.7), -88.0, 88.0)
 	var entry := {"t": maxf(0.0, delay), "kind": kind, "x": x, "vx": drift,
-		"wave": sway, "phase": clampf(phase, 0.0, TAU)}
+		"wave": sway, "phase": clampf(phase, 0.0, TAU), "opt": opt}
 	a.queue.append(entry)
-	pending.append([x, kind, delay + (C.CATCH_TOP - C.SPAWN_Y) / maxf(60.0, fall)])
+	pending.append([x, kind, delay + (C.CATCH_TOP - C.SPAWN_Y) / maxf(60.0, fall * C.kind_speed(kind))])
 
 static func _push_seed(a: Dictionary, entry: Dictionary) -> void:
 	var kind := int(entry.kind)
 	var seed := {"id": next_id(a), "x": float(entry.x), "y": C.SPAWN_Y,
-		"fall": C.fall_speed(int(a.stage), a.easy, harvest_active(a)),
+		"fall": C.fall_speed(int(a.stage), a.easy, harvest_active(a)) * C.kind_speed(kind),
 		"vx": float(entry.vx), "dvx": float(entry.vx),
 		"wave": float(entry.wave), "phase": float(entry.phase),
-		"kind": kind, "spin": (_roll_f(a) - 0.5) * 1.8, "t": 0.0}
+		"kind": kind, "spin": (_roll_f(a) - 0.5) * 1.8, "t": 0.0,
+		"opt": bool(entry.get("opt", false))}
 	a.seeds.append(seed)
 
-static func _plan_color(a: Dictionary, data: Dictionary, index: int) -> int:
-	if str(data.color) == "gold":
-		return C.Kind.GOLD
-	if str(data.color) == "rainbow":
-		return C.Kind.RAINBOW
-	if str(data.color) == "favored":
-		return _pick_color(a)
-	return _pick_color(a)
-
-static func _alternate(a: Dictionary, index: int) -> int:
-	var base := _pick_color(a)
-	return base if index % 2 == 0 else 1 - base
+## 阵型配色：current 跟随篮子当前颜色（连珠顺滑），favored 才掷骰。
+static func _plan_color(a: Dictionary, data: Dictionary) -> int:
+	match str(data.color):
+		"gold":
+			return C.Kind.GOLD
+		"rainbow":
+			return C.Kind.RAINBOW
+		"current":
+			return int(a.color)
+		_:
+			return _pick_color(a)
 
 static func _need(kind: int) -> int:
 	if kind == C.Kind.THORN:
@@ -352,9 +368,10 @@ static func _need(kind: int) -> int:
 
 ## 在目标位置附近找一个不会和已有种子「同帧要求两种颜色」的落点。
 static func _place(a: Dictionary, pending: Array, wanted: float, delay: float,
-		need: int, fall: float) -> float:
-	var arrival := delay + (C.CATCH_TOP - C.SPAWN_Y) / maxf(60.0, fall)
-	var offsets := [0.0, 130.0, -150.0, 86.0, -94.0, 200.0, -206.0, 280.0, -286.0]
+		kind: int, fall: float, offsets: Array = PLACE_OFFSETS) -> float:
+	var speed := fall * C.kind_speed(kind)
+	var arrival := delay + (C.CATCH_TOP - C.SPAWN_Y) / maxf(60.0, speed)
+	var need := _need(kind)
 	for offset in offsets:
 		var x := clampf(wanted + float(offset), 44.0, 436.0)
 		if _slot_ok(a, pending, x, arrival, need):
@@ -424,8 +441,11 @@ static func _move_seeds(a: Dictionary, h: float) -> void:
 		elif float(seed.y) > C.MISS_Y:
 			a.seeds.remove_at(i)
 			if kind != C.Kind.THORN:
-				_break_combo(a)
-				_emit(a, "miss", Vector2(seed.x, C.MISS_Y), kind, 0)
+				# 可选种子（分流阵型里没走的那一路）漏掉只做视觉，不判惩罚、不断连击。
+				var optional := bool(seed.get("opt", false))
+				if not optional:
+					_break_combo(a)
+				_emit(a, "miss", Vector2(seed.x, C.MISS_Y), kind, 0, {"opt": optional})
 
 static func _collect(a: Dictionary, seed: Dictionary, p: Vector2) -> void:
 	var kind := int(seed.kind)
@@ -540,6 +560,8 @@ static func valid(a: Dictionary) -> bool:
 			return false
 		if not _finite(seed.get("spin"), -2.0, 2.0) or not _finite(seed.get("t"), 0.0, 40.0):
 			return false
+		if not seed.get("opt", false) is bool:
+			return false
 		if not int(seed.get("kind")) in [0, 1, 2, 3, 4]:
 			return false
 	for entry in a.queue:
@@ -550,6 +572,8 @@ static func valid(a: Dictionary) -> bool:
 		if not _finite(entry.get("vx"), -460.0, 460.0) or not _finite(entry.get("wave"), 0.0, 60.0):
 			return false
 		if not _finite(entry.get("phase"), -1.0, TAU + 1.0):
+			return false
+		if not entry.get("opt", false) is bool:
 			return false
 		if not int(entry.get("kind")) in [0, 1, 2, 3, 4]:
 			return false
@@ -591,8 +615,9 @@ static func _roll(a: Dictionary) -> float:
 static func _roll_f(a: Dictionary) -> float:
 	return float(_rng(a, 10000)) / 10000.0
 
-## 新种子偏向当前篮子颜色，但不至于永远同色：7 成同色、3 成另一色。
+## 单颗种子偏向当前篮子颜色，但不至于永远同色：约 6 成同色、4 成另一色。
+## 连珠/波浪/分流这类阵型则固定用"当前颜色"，保证那一段是顺滑的节奏而不是突然换色。
 static func _pick_color(a: Dictionary) -> int:
-	if _roll(a) < 0.7:
+	if _roll(a) < 0.62:
 		return int(a.color)
 	return 1 - int(a.color)

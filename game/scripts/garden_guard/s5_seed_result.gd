@@ -84,7 +84,7 @@ func _grade_note() -> String:
 			return "果子还挂在树上 · %d 分" % score
 
 func _build_coins() -> void:
-	count_total = int(record.get("coins", 0))
+	count_total = app.model.Economy.presented_amount(record, "coins")
 	balance_total = int(app.model.state.profile.coins)
 	var desktop: Node = app.get("desktop_view")
 	var pending := int(desktop.get("pending_arcade_coins")) if desktop != null else 0
@@ -187,11 +187,11 @@ func _coin_card() -> void:
 		draw_circle(coin_at, 8.0, GOLD, true, -1.0, true)
 		draw_circle(coin_at, 5.4, Color("ffe9a8"), true, -1.0, true)
 		draw_arc(coin_at, 5.4, 3.4, 5.6, 8, Color(GOLD_DEEP, 0.5), 1.0, true)
-		var balance_text := "余额 %d" % (balance_total - count_total + count_shown)
+		var balance_text := "余额 %s" % app.model.Economy.format(balance_total - count_total + count_shown)
 		var bw: float = font.get_string_size(balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		draw_string(font, Vector2(298 - bw, 196), balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("8a7448"))
 	else:
-		draw_string(font, Vector2(42, 150), "未达金币档位", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, INK)
+		draw_string(font, Vector2(42, 150), "本局金币 +0", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, INK)
 		draw_string(font, Vector2(42, 172), "第一档需要 %d 分，再来一局" % int(C.COIN_GOALS[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, MUTED)
 	# 种子 → 金币：飞行的小种子，落地前变成一枚小金币

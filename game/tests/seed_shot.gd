@@ -8,7 +8,6 @@ const Seed = preload("res://scripts/garden_guard/s5_seed_rules.gd")
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const SeedView = preload("res://scripts/garden_guard/s5_seed_view.gd")
 const SeedAudio = preload("res://scripts/garden_guard/s5_seed_audio.gd")
-const Art = preload("res://scripts/garden_guard/art_library.gd")
 
 var out_dir := "user://shots"
 var font: Font
@@ -16,8 +15,6 @@ var chrome: Control
 var view: SeedView
 var audio: Node
 var activity: Dictionary
-var portrait: Texture2D
-var life: SpriteFrames
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -36,9 +33,6 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	font = load("res://assets/fonts/noto_sans_cjk_sc_regular.otf")
-	var art := Art.new()
-	portrait = art.portrait("bigmouth")
-	life = art.life_frames("bigmouth")
 	audio = SeedAudio.new()
 	audio.set("muted", true)
 	root.add_child(audio)
@@ -66,7 +60,7 @@ func build(seed_value: int = 11, stage: int = 1) -> void:
 	view.position = Vector2.ZERO
 	view.size = Vector2(480, 400)
 	chrome.add_child(view)
-	view.configure(activity, font, 4, portrait, 1.0, life, 1.0)
+	view.configure(activity, font, 4)
 	view.set_best(268)
 
 func theme() -> Theme:
@@ -111,6 +105,11 @@ func idle_shots() -> void:
 	await zoom("seed_basket_zoom", Rect2i(150, 235, 180, 110))
 	await zoom("seed_hud_zoom", Rect2i(0, 0, 480, 66))
 	await zoom("seed_tray_zoom", Rect2i(0, 330, 480, 70))
+	# 绿色状态：和红色用同一套三重提示，确认两种颜色都一眼可辨。
+	activity.color = 1
+	await settle(10)
+	await shot("seed_idle_green")
+	await zoom("seed_basket_green_zoom", Rect2i(150, 235, 180, 110))
 	await zoom("seed_scene_zoom", Rect2i(10, 50, 460, 160))
 	await zoom("seed_sun_zoom", Rect2i(330, 50, 130, 100))
 	await build(11)
@@ -172,14 +171,14 @@ func pattern_shots() -> void:
 	await shot("seed_pattern_wave")
 	await build(11, 3)
 	for i in range(3):
-		inject(0, 132.0, 120.0 + float(i) * 40.0, 124.0)
-	inject(2, 344.0, 118.0, 124.0)
-	inject(1, 344.0, 190.0, 124.0)
+		inject(0, 128.0, 120.0 + float(i) * 34.0, 124.0)
+	inject(2, 352.0, 118.0, 124.0)
+	inject(2, 352.0, 176.0, 124.0)
 	await shot("seed_pattern_fork")
 	await build(11, 3)
-	inject(4, 336.0, 150.0, 124.0)
-	inject(1, 132.0, 140.0, 124.0)
-	inject(1, 132.0, 196.0, 124.0)
+	inject(4, 240.0, 120.0, 124.0)
+	inject(1, 124.0, 150.0, 124.0)
+	inject(1, 356.0, 190.0, 124.0)
 	await shot("seed_pattern_thorn")
 	await build(11, 4)
 	inject(2, 150.0, 120.0, 138.0)
