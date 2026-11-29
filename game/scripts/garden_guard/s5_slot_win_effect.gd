@@ -143,7 +143,7 @@ func play(lines: Array, paid: int, stake: int, light_mode: bool, allow_shake: bo
 	total = profile.total
 	title_label.text = tr(profile.title) if paid - stake >= int(profile.get("title_min_net", 1)) else ""
 	title_label.hide()
-	reward_label.text = tr("返还 %d 金币") % 0
+	reward_label.text = tr("返还 %d 筹码") % 0
 	reward_label.scale = Vector2.ONE
 	count_time = minf(.16, profile.interval)
 	var random := RandomNumberGenerator.new()
@@ -308,7 +308,7 @@ func update_type() -> void:
 	var confirmation := sin(PI * clampf((time - resonance) / .21, 0, 1))
 	var opening := sin(PI * clampf((time - FIRST_LINE) / .18, 0, 1))
 	var motion_scale := .55 if reduced_fx else 1.0
-	reward_label.text = tr("返还 %d 金币") % shown_amount()
+	reward_label.text = tr("返还 %d 筹码") % (shown_amount() * 100)
 	reward_label.scale = Vector2.ONE * (1.0 + (opening * .07 + confirmation * .12) * motion_scale)
 	var scan := (time - burst) / .32
 	reward_label.material.set_shader_parameter("gleam", lerpf(200.0, 420.0, scan)

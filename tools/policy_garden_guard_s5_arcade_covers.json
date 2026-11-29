@@ -1,0 +1,109 @@
+{
+ "id": "s5_arcade_covers",
+ "license": "Original artwork generated for Garden Guard with the project's image generation tool and processed by tools/build_s5_arcade_covers.py. No third-party source imagery, characters or textures were used. The nine covers are cut from one generated contact sheet, so their palette, light direction and brush texture are shared by construction.",
+ "provenance": "2026-11-29 S5 sixth-phase arcade pass. One 1536x1024 contact sheet of nine stall scenes was generated, then each panel was cropped from the top 209 px of its cell, de-saturated in the shadows and warmed onto the paper UI key. Output is deterministic from the recorded source and prompt.",
+ "prompts": [
+  {
+   "id": "arcade_stalls",
+   "prompt": "A 3x3 grid of nine separate illustration panels, cozy hand-painted farming game cover art, warm muted cottagecore palette of sage green, wheat gold, clay terracotta and cream, soft rim light from the upper left, gentle visible brush texture, no text, no letters, no UI elements, no watermark, thin cream gutters between panels. Each panel shows one small rustic fairground stall scene at a slight top-down angle with hand-painted wooden beams and a scalloped cloth canopy edge."
+  }
+ ],
+ "sources": [
+  {
+   "path": "research/garden-guard/arcade/A_3x3_grid_of_nine_separate_il_2026-11-29T06-30-29.png",
+   "sha256": "1861542c802e163114e3df647ae1ed0e1ea947cf386d194d1cdf4d2f0a88ff48"
+  }
+ ],
+ "images": [
+  {
+   "id": "s5_arcade_cover_play_slots",
+   "target": "res://assets/garden_guard_s5_arcade/play_slots.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "7af3252c35468761f57da1b2a331edfacbf44b55c8e153b245875d84e82f4cb0",
+   "subject": "A vintage wooden slot machine with three reels and a side lever"
+  },
+  {
+   "id": "s5_arcade_cover_play_fruit",
+   "target": "res://assets/garden_guard_s5_arcade/play_fruit.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "3d4801d37f7560e293b447a191dd6b47bdb9b2a75c4c0f8240742a46965b73bd",
+   "subject": "A retro fruit roulette lamp board with round colored bulbs and a cherry motif"
+  },
+  {
+   "id": "s5_arcade_cover_play_pack",
+   "target": "res://assets/garden_guard_s5_arcade/play_pack.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "ceb0e2c086b2b49a099c438e87a13538b4a735afbba126a5c4b1b3c866435913",
+   "subject": "A fan of illustrated collectible cards with a faint golden magic glow"
+  },
+  {
+   "id": "s5_arcade_cover_play_pea",
+   "target": "res://assets/garden_guard_s5_arcade/play_pea.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "471ef8f979882ef1c93df15d7126c4efa8cd2d2e7699f67a71cdf3e1dd556c21",
+   "subject": "A woven wicker basket overflowing with seeds and one radish"
+  },
+  {
+   "id": "s5_arcade_cover_play_bubble",
+   "target": "res://assets/garden_guard_s5_arcade/play_bubble.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "aad6d87b6fc9f25751c1799365f9e842518b39b602249273f29862832bf296a1",
+   "subject": "Colorful translucent crystal bubbles floating above meadow grass"
+  },
+  {
+   "id": "s5_arcade_cover_play_marble",
+   "target": "res://assets/garden_guard_s5_arcade/play_marble.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "0cf601123489c175e560142ceb6f2c6fff1b241edc7119403c3ecaf4750f818e",
+   "subject": "A winding forest trail lined with glossy colored glass marbles"
+  },
+  {
+   "id": "s5_arcade_cover_play_ball",
+   "target": "res://assets/garden_guard_s5_arcade/play_ball.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "7486c8cbd1db8245d68e6107c03152f9ef6451eeeeb38a7faee9ae59559b2fb6",
+   "subject": "A wooden brick-break board with a small paddle and a bouncing ball"
+  },
+  {
+   "id": "s5_arcade_cover_play_pinball",
+   "target": "res://assets/garden_guard_s5_arcade/play_pinball.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "2558edc9fedc7173f7640c5c7244766429e7a944796903f1c18b773d905e969b",
+   "subject": "A miniature pinball table decorated with tiny flowers and leaves"
+  },
+  {
+   "id": "s5_arcade_cover_play_sky",
+   "target": "res://assets/garden_guard_s5_arcade/play_sky.png",
+   "canvas": [
+    506,
+    209
+   ],
+   "sha256": "cf9c7115897c1d226febbd7279f559f3d2e15fa4bcd3dc4ba9f873d2a9336e04",
+   "subject": "A retro propeller airplane flying low over patchwork farmland"
+  }
+ ]
+}

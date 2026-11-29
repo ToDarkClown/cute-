@@ -8,13 +8,26 @@ const COLORS := {
 	"tidal": Color("80eee8"), "heal": Color("b7ed8b"),
 	"brace": Color("f6b872"), "mist": Color("b9c9f9"),
 	"power_shot": Color("ffdd7e"), "chain": Color("efb6e1"), "counter": Color("ffb072"),
+	"dust": Color("d8c49a"), "leaf_hit": Color("b7d98a"), "spore": Color("d9b57a"),
+	"splash": Color("8fd8d2"), "seal_hit": Color("f4d79a"), "chime": Color("ffe08a"),
+	"mend": Color("c6eaa0"), "strike": Color("f2dcc0"),
 }
 const NAMES := {
 	"attack_up": "攻速提升", "attack_down": "攻速降低",
 	"move_up": "移速提升", "move_down": "移速降低",
 	"frozen": "冻结", "held": "定身", "shield": "护盾", "brace": "固守",
 }
+const MAX_BURSTS := 32
+const MAX_SHOTS := 14
+const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike"]
+const STYLE_BUDGET := {"dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
+	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4}
+const SHOT_STYLES := {
+	"longneck": "leaf", "deepseek": "water", "claude": "paper",
+	"mushroom": "spore", "healer": "mend", "fog": "mist",
+}
 var bursts: Array[Dictionary] = []
+var shots: Array[Dictionary] = []
 var reduced_motion := false
 
 static func statuses(entity: Dictionary, tick: int) -> Array[String]:
@@ -30,6 +43,20 @@ static func statuses(entity: Dictionary, tick: int) -> Array[String]:
 	return result
 
 func cast(style: String, at: Vector2, radius: float, targets: Array = [], seconds: float = .68, warning: bool = false, source: int = -1, elapsed: float = 0.0) -> void:
+	# A high-frequency style keeps its own small budget so one busy lane can
+	# never starve a skill cue somewhere else on the field.
+	var cap: int = STYLE_BUDGET.get(style, MAX_BURSTS)
+	if cap < MAX_BURSTS:
+		var live := 0
+		for burst in bursts:
+			if burst.style == style and not burst.warning:
+				live += 1
+				if live >= cap: return
+	if bursts.size() >= MAX_BURSTS:
+		var index := bursts.find_custom(func(burst): return not burst.warning)
+		if index < 0:
+			return
+		bursts.remove_at(index)
 	bursts.append({"style": style, "point": at, "radius": radius, "targets": targets,
 		"time": elapsed, "seconds": seconds, "warning": warning, "source": source})
 	queue_redraw()
@@ -41,10 +68,42 @@ func end_warning(source: int) -> void:
 	bursts = bursts.filter(func(burst): return not burst.warning or burst.source != source)
 	queue_redraw()
 
+func launch(style: String, from: Vector2, to: Vector2, seconds: float = .2, arc: float = 16.0) -> void:
+	if style not in ["leaf", "water", "paper", "spore", "mend", "mist"]:
+		return
+	if shots.size() >= MAX_SHOTS:
+		shots.pop_front()
+	var lift := arc
+	if style == "spore": lift = maxf(arc, 26.0)
+	elif style == "paper": lift = maxf(arc, 20.0)
+	shots.append({"style": style, "from": from, "to": to, "time": 0.0,
+		"seconds": maxf(.09, seconds), "arc": lift * (.45 if reduced_motion else 1.0)})
+	queue_redraw()
+
+func shot_point(shot: Dictionary, progress: float) -> Vector2:
+	var from: Vector2 = shot.from
+	var to: Vector2 = shot.to
+	var control := (from + to) * .5 - Vector2(0, shot.arc)
+	var t := clampf(progress, 0.0, 1.0)
+	return from.lerp(control, t).lerp(control.lerp(to, t), t)
+
 func advance(delta: float) -> void:
-	if bursts.is_empty(): return
-	for burst in bursts: burst.time += delta
-	bursts = bursts.filter(func(burst): return burst.time < burst.seconds)
+	# In-place expiry: this runs every frame during a wave, so no temporary
+	# arrays are built and nothing is allocated per frame.
+	var index := shots.size() - 1
+	while index >= 0:
+		shots[index].time += delta
+		if shots[index].time >= shots[index].seconds:
+			shots.remove_at(index)
+		index -= 1
+	if bursts.is_empty():
+		return
+	index = bursts.size() - 1
+	while index >= 0:
+		bursts[index].time += delta
+		if bursts[index].time >= bursts[index].seconds:
+			bursts.remove_at(index)
+		index -= 1
 	queue_redraw()
 
 func _draw() -> void:
@@ -59,6 +118,9 @@ func _draw() -> void:
 			draw_circle(burst.point, ring, Color(color, .13), true, -1.0, true)
 			draw_arc(burst.point, ring, -PI / 2, -PI / 2 + TAU * maxf(.035, progress), 48, Color(color, .95), 3, true)
 			draw_symbol(self, burst.point - Vector2(0, 16), burst.style, color)
+			continue
+		if burst.style in IMPACT_STYLES:
+			impact(burst.point, ring, burst.style, motion, opacity)
 			continue
 		field(burst.point, ring, burst.style, motion, opacity)
 		for target in burst.targets:
@@ -76,6 +138,119 @@ func _draw() -> void:
 				var spark := path[mini(18, roundi(motion * 32))]
 				draw_circle(spark, 3.5, Color("fff8df", opacity), true, -1, true)
 			field(destination, 25.0, burst.style, motion, opacity)
+	for shot in shots:
+		if shot.time >= shot.seconds:
+			continue
+		draw_shot(shot)
+
+func impact(point: Vector2, radius: float, style: String, time: float, opacity: float) -> void:
+	var tint: Color = COLORS[style]
+	var reach := radius * (.55 + .85 * ease(time, .45))
+	match style:
+		"dust":
+			draw_circle(point, reach * .72, Color(tint, .22 * opacity), true, -1, true)
+			for index in range(6):
+				var angle := TAU * index / 6.0 + .4
+				var tip := point + Vector2.from_angle(angle) * reach * (1.0 + .25 * (index % 2))
+				draw_line(point + Vector2.from_angle(angle) * reach * .35,
+					tip, Color(tint, .55 * opacity), 2.2, true)
+		"strike":
+			draw_circle(point, reach * .62, Color(tint, .26 * opacity), true, -1, true)
+			draw_arc(point, reach, -2.5, -.55, 18, Color("fff6e2", .9 * opacity), 3.0, true)
+			for index in range(4):
+				var angle2 := -2.9 + index * .55
+				var tip2 := point + Vector2.from_angle(angle2) * reach * 1.25
+				draw_line(point + Vector2.from_angle(angle2) * reach * .5, tip2,
+					Color(tint, .62 * opacity), 2.0, true)
+		"leaf_hit":
+			draw_arc(point, reach * .8, 0, TAU, 24, Color(tint, .55 * opacity), 2.0, true)
+			for index in range(4):
+				var angle3 := TAU * index / 4.0 + time * 1.4
+				var at := point + Vector2.from_angle(angle3) * reach * (.5 + .5 * time)
+				draw_set_transform(at, angle3 + time * 2.2, Vector2(.62, 1.0))
+				draw_colored_polygon(PackedVector2Array([Vector2(-4.5, 0), Vector2(0, -3.4),
+					Vector2(4.5, 0), Vector2(0, 3.4)]), Color(tint, .8 * opacity))
+				draw_set_transform(Vector2.ZERO)
+		"spore":
+			for index in range(7):
+				var angle4 := TAU * index / 7.0 + .7
+				var at2 := point + Vector2.from_angle(angle4) * reach * (.4 + .62 * time)
+				at2.y -= time * 6
+				draw_circle(at2, 2.6 * (1.0 - time * .5), Color(tint, .72 * opacity), true, -1, true)
+			draw_circle(point, reach * .5, Color(tint, .16 * opacity), true, -1, true)
+		"splash":
+			draw_arc(point, reach * .72, 0, TAU, 26, Color(tint, .7 * opacity), 2.4, true)
+			for index in range(6):
+				var angle5 := -PI * .5 + (index - 2.5) * .46
+				var at3 := point + Vector2.from_angle(angle5) * reach * (.3 + .8 * time)
+				at3.y += 26.0 * time * time
+				draw_circle(at3, 2.2, Color("e8fbf7", .8 * opacity), true, -1, true)
+		"seal_hit":
+			for index in range(6):
+				var angle6 := TAU * index / 6.0 - .3
+				var ray := Vector2.from_angle(angle6)
+				draw_line(point + ray * reach * .2, point + ray * reach * .9,
+					Color(tint, .78 * opacity), 1.8, true)
+			draw_arc(point, reach * .55, 0, TAU, 20, Color("fff4d6", .8 * opacity), 1.6, true)
+		"chime":
+			for index in range(2):
+				draw_arc(point, reach * (.5 + index * .42), -.9, .9,
+					18, Color(tint, (.66 - index * .2) * opacity), 3.0 - index, true)
+			for index in range(3):
+				var at4 := point + Vector2((index - 1) * reach * .42, -reach * .5 - time * 10)
+				draw_circle(at4, 2.0, Color("fff2c9", .85 * opacity), true, -1, true)
+		"mend":
+			for index in range(3):
+				var at5 := point + Vector2((index - 1) * reach * .3, -reach * .35 - time * 12 - index * 3)
+				draw_line(at5 - Vector2(3.2, 0), at5 + Vector2(3.2, 0), Color(tint, .9 * opacity), 2.0, true)
+				draw_line(at5 - Vector2(0, 3.2), at5 + Vector2(0, 3.2), Color(tint, .9 * opacity), 2.0, true)
+			draw_circle(point, reach * .5, Color(tint, .14 * opacity), true, -1, true)
+
+func draw_shot(shot: Dictionary) -> void:
+	var progress: float = clampf(shot.time / shot.seconds, 0.0, 1.0)
+	var head := shot_point(shot, progress)
+	var ahead := shot_point(shot, minf(1.0, progress + .04))
+	var heading := head.angle_to_point(ahead) if head.distance_squared_to(ahead) > .01 else 0.0
+	var tint: Color = {"leaf": Color("c8e39a"), "water": Color("8fe2dc"),
+		"paper": Color("f7e3ae"), "spore": Color("dcbe8d"),
+		"mend": Color("cdeeae"), "mist": Color("dbe6e4")}[shot.style]
+	var fade := 1.0 - smoothstep(.86, 1.0, progress)
+	for index in range(1, 4):
+		var back := clampf(progress - index * .045, 0.0, 1.0)
+		var point := shot_point(shot, back)
+		draw_circle(point, 2.9 - index * .55, Color(tint, (.42 - index * .1) * fade), true, -1, true)
+	match shot.style:
+		"leaf":
+			draw_set_transform(head, heading, Vector2(1.0, .8))
+			var leaf := PackedVector2Array([Vector2(-6.5, 0), Vector2(-1, -3.4),
+				Vector2(6.5, 0), Vector2(-1, 3.4)])
+			draw_colored_polygon(leaf, Color(tint, .95 * fade))
+			draw_line(Vector2(-5.2, 0), Vector2(5.2, 0), Color("7d9c53", .9 * fade), 1.2, true)
+			draw_set_transform(Vector2.ZERO)
+		"water":
+			draw_circle(head, 4.4, Color(tint, .92 * fade), true, -1, true)
+			draw_circle(head + Vector2(-1.2, -1.4), 1.7, Color("f2fffd", .9 * fade), true, -1, true)
+			draw_arc(head, 6.4, heading + PI * .4, heading + PI * 1.5, 12, Color(tint, .5 * fade), 1.6, true)
+		"paper":
+			draw_set_transform(head, progress * 6.4, Vector2.ONE)
+			draw_rect(Rect2(-4.2, -5.2, 8.4, 10.4), Color(tint, .95 * fade))
+			draw_line(Vector2(-2.4, -2.6), Vector2(2.4, -2.6), Color("c08a4e", .9 * fade), 1.0, true)
+			draw_line(Vector2(0, -1.2), Vector2(0, 3.0), Color("c08a4e", .9 * fade), 1.0, true)
+			draw_set_transform(Vector2.ZERO)
+		"spore":
+			draw_circle(head, 4.0, Color(tint, .9 * fade), true, -1, true)
+			for index in range(3):
+				var wobble := Vector2.from_angle(progress * 9.0 + index * 2.1) * 2.6
+				draw_circle(head + wobble, 1.5, Color("f0e2c4", .8 * fade), true, -1, true)
+		"mend":
+			draw_set_transform(head, progress * 3.0, Vector2.ONE)
+			draw_line(Vector2(-3.4, 0), Vector2(3.4, 0), Color(tint, .95 * fade), 2.2, true)
+			draw_line(Vector2(0, -3.4), Vector2(0, 3.4), Color(tint, .95 * fade), 2.2, true)
+			draw_circle(Vector2.ZERO, 5.6, Color(tint, .2 * fade), true, -1, true)
+			draw_set_transform(Vector2.ZERO)
+		"mist":
+			draw_circle(head, 7.0, Color(tint, .22 * fade), true, -1, true)
+			draw_circle(head + Vector2(-4, 2), 4.6, Color(tint, .16 * fade), true, -1, true)
 
 func field(point: Vector2, radius: float, style: String, time: float, opacity: float) -> void:
 	var tint: Color = COLORS[style]
@@ -116,8 +291,8 @@ func field(point: Vector2, radius: float, style: String, time: float, opacity: f
 			for index in range(4):
 				var ray := Vector2.from_angle(PI / 4 + index * PI / 2) * spread
 				draw_line(point + ray * .55,point + ray * 1.38,Color("fff3ce",opacity),2.6,true)
-	for i in range(8):
-		var heading := Vector2.from_angle(i * TAU / 8.0 + time * .5)
+	for i in range(5):
+		var heading := Vector2.from_angle(i * TAU / 5.0 + time * .5)
 		var mote := point + heading * spread * Vector2(1, .72)
 		mote.y -= time * 13
 		var width := (2.5 + (i % 3)) * opacity

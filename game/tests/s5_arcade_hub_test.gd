@@ -1,0 +1,244 @@
+extends SceneTree
+
+const Registry = preload("res://scripts/garden_guard/s5_arcade_registry.gd")
+const AppScene = preload("res://scenes/garden_guard/app.tscn")
+const Cards = preload("res://scripts/garden_guard/s5_card_collection.gd")
+
+var app: Node
+var assertions := 0
+var failures: Array[String] = []
+var window_samples: Array[Dictionary] = []
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, message: String) -> void:
+	assertions += 1
+	if not ok:
+		failures.append(message)
+		push_error(message)
+
+func frames() -> void:
+	for i in range(4):
+		await process_frame
+
+func send_key(window: Window, key: Key) -> void:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.pressed = true
+	window.push_input(event)
+
+func wait_for_card() -> void:
+	var deadline := Time.get_ticks_msec() + 10000
+	while app.card_cabinet_loading and Time.get_ticks_msec() < deadline:
+		await process_frame
+
+func launch_from_hub(id: String) -> void:
+	var button: Button = app.arcade_hub.find_child("Arcade_" + id, true, false)
+	check(button != null and not button.disabled, "registered game is actionable: " + id)
+	if button != null and not button.disabled:
+		button.pressed.emit()
+
+func check_hub() -> void:
+	check(app.arcade_hub_open and app.arcade_hub.is_visible_in_tree() and not app.small_mode(), "hub owns the main canvas")
+	check(not app.main_view.is_visible_in_tree() and not app.modal_open, "battlefield and menu are both inactive in the hub")
+
+func run() -> void:
+	app = AppScene.instantiate()
+	root.add_child(app)
+	await frames()
+	app.close_modal()
+	var entry: Button = app.main_view.get_node("ArcadeMenuButton")
+	var prep: Dictionary = app.model.state.battle.duplicate(true)
+	entry.pressed.emit()
+	check_hub()
+	check(app.model.state.mode == "main" and app.arcade_hub.size == Vector2(1280, 720), "hub preserves saved mode and logical dimensions")
+	for extent in [Vector2i(960, 540), Vector2i(1440, 720), Vector2i(960, 720)]:
+		root.size = extent
+		await frames()
+		check(root.size == extent and app.arcade_hub.size == Vector2(1280, 720), "hub tracks native main resize: " + str(extent))
+	send_key(root, KEY_ESCAPE)
+	check(not app.arcade_hub_open and app.main_view.visible and app.model.state.battle == prep, "Escape returns to intact preparation")
+	check(app.main_view.board.size == Vector2(960, 540), "battlefield coordinates are preserved")
+
+	check(app.model.place("bigmouth", 0) and app.model.start_wave(), "battle fixture starts")
+	app.paused = false
+	app.model.tick()
+	var snapshot: Dictionary = app.model.state.battle.duplicate(true)
+	entry.pressed.emit()
+	send_key(root, KEY_Q)
+	send_key(root, KEY_W)
+	app.start_or_resume()
+	app._process(0.5)
+	check(app.paused and snapshot == app.model.state.battle, "hub blocks battle clock and combat controls")
+	check(Registry.entries().size() == 9, "all current arcade games are registered")
+
+	for game in Registry.entries():
+		var id: String = game.id
+		var wallet: int = app.model.state.profile.coins
+		var attempts: int = app.model.state.camp.activity_counter
+		launch_from_hub(id)
+		app.start_arcade_game(id)
+		app.start_arcade_game("play_pea" if id != "play_pea" else "play_ball")
+		if game.handler == "open_card_cabinet":
+			await wait_for_card()
+			await frames()
+			check(app.card_stage and app.modal_open and not app.arcade_hub.visible, "card cabinet owns the main window")
+			check(app.model.state.camp.activity_counter == attempts, "opening a card cabinet does not create a score round")
+			if is_instance_valid(app.card_opening):
+				app.card_opening.close_opening()
+		else:
+			await frames()
+			check(app.current_window() == app.companion_window and app.companion_window.visible, "reuses native activity window: " + id)
+			check(app.companion_window.content_scale_size == game.window, "window specification: " + id)
+			check(app.model.state.camp.activity.get("kind") == id and app.model.state.camp.activity_counter == attempts + 1, "one activity created: " + id)
+			check(app.model.state.mode == "main" and not app.companion_window.unfocusable, "main source and keyboard focus eligibility: " + id)
+			if id in ["play_pea", "play_slots", "play_sky"]:
+				app.adjust_arcade_scale(.2)
+				await frames()
+				check(app.companion_window.has_focus(), "native focus reaches the game: " + id)
+				window_samples.append({"id": id, "logical": str(game.window), "extent": str(app.companion_window.size),
+					"dpi": DisplayServer.screen_get_dpi(app.companion_window.current_screen), "focused": app.companion_window.has_focus()})
+			app.companion_window.close_requested.emit()
+			app.desktop_view.exit_activity()
+		await frames()
+		check_hub()
+		check(not app.companion_window.visible and app.model.state.camp.activity.is_empty(), "exit leaves no activity window: " + id)
+		check(app.model.state.profile.coins == wallet, "opening and exiting without play does not charge: " + id)
+		check(app.model.state.battle == snapshot, "battle snapshot survives: " + id)
+
+	# Async loading can outlive the page. Leaving during the request cancels it.
+	launch_from_hub("play_pack")
+	if app.card_cabinet_loading:
+		app.close_arcade_hub()
+		await wait_for_card()
+		check(not app.card_stage and not app.arcade_hub_open, "leaving the hub cancels a pending card load")
+		app.open_arcade_hub()
+	elif app.card_stage:
+		app.close_modal()
+
+	launch_from_hub("play_pack")
+	await wait_for_card()
+	var pack_wallet: int = app.model.state.profile.coins
+	var purchase: Dictionary = app.purchase_card_pack("normal")
+	check(purchase.has("payload"), "card cabinet uses its real purchase interface")
+	if purchase.has("payload"):
+		var price: int = Cards.pack_price("normal")
+		check(app.purchase_card_pack("normal").has("error") and app.model.state.profile.coins == pack_wallet - price,
+			"pending purchase rejects a duplicate charge")
+		app.close_modal()
+		launch_from_hub("play_pack")
+		await wait_for_card()
+		var payout: int = app.settle_card_pack(purchase.payload)
+		check(payout >= 0 and app.settle_card_pack(purchase.payload) == -1
+			and app.model.state.profile.coins == pack_wallet - price + payout, "reopened card cabinet settles the same purchased pack once")
+	app.close_modal()
+	check_hub()
+
+	launch_from_hub("play_pea")
+	var before: int = app.model.state.profile.coins
+	var rounds: int = app.model.state.profile.arcade_completed
+	var active: Dictionary = app.model.state.camp.activity
+	active.score = 30
+	active.elapsed = 10.0
+	active.economy_ms = 10000.0
+	active.ended = true
+	var persist: Callable = app.model.economy_persist
+	app.model.economy_persist = func(): return false
+	app.desktop_view.exit_activity()
+	check(app.small_mode() and app.arcade_source == "hub" and app.model.state.profile.coins == before,
+		"failed settlement leaves the same window and wallet available for retry")
+	app.model.economy_persist = persist
+	app.desktop_view.exit_activity()
+	var paid: int = app.model.state.profile.coins
+	app.desktop_view.exit_activity()
+	check(paid > before and app.model.state.profile.coins == paid and app.model.state.profile.arcade_completed == rounds + 1,
+		"repeated close settles an ended score round once")
+	app.close_arcade_hub()
+	app._process(0.5)
+	check(app.paused and app.model.state.battle == snapshot, "battle remains paused after returning")
+	app.start_or_resume()
+	check(not app.paused, "existing resume button starts the clock again")
+	app.paused = true
+
+	var campaign: Dictionary = app.model.state.battle
+	for phase in ["reward", "victory", "defeat"]:
+		campaign.phase = phase
+		if phase == "reward":
+			campaign.candidates = app.model.reward_candidates()
+		var state: Dictionary = campaign.duplicate(true)
+		if phase == "reward":
+			app.show_reward()
+			app.open_arcade_hub()
+			check(not app.arcade_hub_open and app.modal_open, "an open improvement choice blocks navigation")
+			app.close_modal()
+		app.open_arcade_hub()
+		app.close_arcade_hub()
+		check(app.modal_open and app.model.state.battle == state, "return restores phase and dialog: " + phase)
+		app.close_modal()
+	app.model.state.battle = snapshot.duplicate(true)
+
+	for mode in ["garden", "pet"]:
+		app.switch_mode(mode)
+		app.s4_menu.play_menu()
+		var button: Button = app.modal.find_child("Arcade_play_slots", true, false)
+		check(button != null and not button.disabled, "compact arcade menu still launches: " + mode)
+		if button != null:
+			button.pressed.emit()
+			await frames()
+			check(app.arcade_source == mode and app.model.state.camp.activity.get("kind") == "play_slots", "explicit compact source: " + mode)
+			app.desktop_view.exit_activity()
+			check(app.model.state.mode == mode and app.small_mode() and not app.arcade_hub_open, "returns to original compact mode: " + mode)
+	app.switch_mode("main")
+
+	# Persist a real suspended round and reload the application from the isolated profile.
+	app.open_arcade_hub()
+	launch_from_hub("play_pea")
+	var session: int = app.model.state.camp.activity.id
+	var saved_coins: int = app.model.state.profile.coins
+	var saved_rounds: int = app.model.state.profile.arcade_completed
+	app.model.state.camp.activity.paused = true
+	app.flush_save()
+	check(app.store.save(app.model.state), "activity and battle are accepted by the real save store: " + app.store.error)
+	app.audio.stop_all()
+	app.free()
+	await frames()
+	app = AppScene.instantiate()
+	root.add_child(app)
+	await frames()
+	var elapsed: float = app.model.state.camp.activity.get("elapsed", -1)
+	app._process(0.5)
+	check(not app.arcade_hub_open and app.model.state.mode == "main" and app.paused, "restart restores safe main mode")
+	check(app.model.state.profile.coins == saved_coins and app.model.state.profile.arcade_completed == saved_rounds,
+		"restart preserves wallet and settlement counter")
+	check(app.model.state.camp.activity.get("id") == session and app.model.state.camp.activity.get("elapsed") == elapsed, "persisted activity waits for player resume")
+	app.open_arcade_hub()
+	launch_from_hub("play_pea")
+	check(app.model.state.camp.activity.get("id") == session, "resume reuses saved activity identity")
+	app.desktop_view.exit_activity()
+	app.close_arcade_hub()
+
+	# Exercise the editor's actual isolated mission entry and rollback.
+	app.flush_save()
+	var player: Dictionary = app.model.state.duplicate(true)
+	await app.open_editor("G001")
+	if is_instance_valid(app.editor_layer):
+		app.start_editor_test(app.editor_layer.draft)
+		check(not app.editor_test_backup.is_empty(), "editor starts isolated validation")
+		app.open_arcade_hub()
+		app.start_arcade_game("play_pea")
+		app.request_save()
+		check(not app.arcade_hub_open and app.model.state.camp.activity.is_empty() and app.pending_save.is_empty(),
+			"editor blocks arcade entry and persistence")
+		await app.open_editor("G001")
+		check(app.model.state == player, "editor rollback restores the player state")
+	else:
+		check(false, "editor could not open")
+
+	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
+	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures, "windows": window_samples}, "\t"))
+	print("S5 arcade hub: %d assertions, %d failures" % [assertions, failures.size()])
+	app.audio.stop_all()
+	app.queue_free()
+	await frames()
+	quit(0 if failures.is_empty() else 1)

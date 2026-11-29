@@ -1,0 +1,92 @@
+{
+ "id": "s5_battle_polish",
+ "license": "Original artwork produced for Garden Guard: derived battle frames are grounded deformations of the project's already approved creature frames, and the mist textures are synthesised from value noise by tools/build_s5_battle_polish.py. No third-party imagery, texture, brush or character was used. Not declared as MIT or CC0.",
+ "provenance": "2026-11-28 fifth-phase battle polish: additional Bigmouth and Longneck attack poses and three alpha-only mist clouds. Deterministic output from the recorded sources and prompts; hashes are frozen and never refreshed automatically.",
+ "generator": "tools/build_s5_battle_polish.py",
+ "prompts": [
+  {
+   "id": "bigmouth_attack",
+   "prompt": "A cute but sturdy melee guardian preparing and delivering a powerful short-range strike, clear body compression before the attack, dynamic forward lean, readable impact pose, natural recoil and recovery, grounded weight, compact motion, consistent original character design."
+  },
+  {
+   "id": "longneck_attack",
+   "prompt": "An existing cute long-necked ranged guardian aiming and firing a leaf projectile, subtle controlled anticipation, readable aiming pose, decisive release, light recoil, smooth recovery, stable feet and consistent original anatomy, charming but precise motion."
+  },
+  {
+   "id": "mist",
+   "prompt": "Soft translucent fantasy mist cloud effect for a cozy countryside tower defense game, organic irregular cloud silhouettes, feathered transparent edges, delicate layered vapor, muted pale green and blue-gray tones, low visual contrast, smooth fading alpha, no rectangular background, no opaque square boundary, no character embedded in the fog."
+  }
+ ],
+ "sources": [
+  {
+   "path": "game/assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png",
+   "sha256": "368afd597e94d0a212b03b702c45efa92753d322dc68972927891c9f1bc9ee86"
+  },
+  {
+   "path": "game/assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png",
+   "sha256": "f759b8445d79616064e74830853eed4047e7ccea0f11215dfaa58afc6a4d275f"
+  },
+  {
+   "path": "game/assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png",
+   "sha256": "796e561845df0149eb0cdb8a77dfaba18c41529e4b23736385f4a97d9b98a1ba"
+  },
+  {
+   "path": "game/assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png",
+   "sha256": "591bc28d134f24e4e8f3bb21010c417d88df122220d3d61d1c335cb2af892039"
+  }
+ ],
+ "images": [
+  {
+   "id": "s5_battle_attack_bigmouth",
+   "target": "res://assets/garden_guard_s5_battle/bigmouth_attack.png",
+   "canvas": [
+    896,
+    128
+   ],
+   "frames": 7,
+   "sha256": "2a88580f9097fea0f14f2f36d3cce385b1fe5e5e86224d6fb2d3123701cbdb66"
+  },
+  {
+   "id": "s5_battle_attack_longneck",
+   "target": "res://assets/garden_guard_s5_battle/longneck_attack.png",
+   "canvas": [
+    640,
+    128
+   ],
+   "frames": 5,
+   "sha256": "7d2646bca12c0dcedc5724bbef33f0f4c38a55f812393d85a0573431b52c9c0d"
+  },
+  {
+   "id": "s5_battle_mist_1",
+   "target": "res://assets/garden_guard_s5_battle/mist_1.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "frames": 1,
+   "sha256": "b1a91304df525ed9b34bed58c444edc9552f4d4eb4dd50c002d58f289c9ee4fa"
+  },
+  {
+   "id": "s5_battle_mist_2",
+   "target": "res://assets/garden_guard_s5_battle/mist_2.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "frames": 1,
+   "sha256": "e83c5cdab17d6aa3243fcf6d4b64932ed91591a65a553fe3b02bd20ca734af96"
+  },
+  {
+   "id": "s5_battle_mist_3",
+   "target": "res://assets/garden_guard_s5_battle/mist_3.png",
+   "canvas": [
+    512,
+    512
+   ],
+   "frames": 1,
+   "sha256": "5036a599d8f74f312fe84b07fea6fb2eebc4f89fbe483915da8211f5a526a64b"
+  }
+ ],
+ "processing": "tools/build_s5_battle_polish.py: premultiplied bilinear warp about the planted foot line (y=125 of 128), volume-preserving widening, height-weighted lean, alpha re-sharpening and unpremultiplication; mist built from lobed gaussian unions times layered value noise with a forced empty border.",
+ "notes": "Attack frames keep the source silhouette family and the calibrated 62/61 px foot pivot; release indices live in s5_guard_animation.gd PROFILES."
+}
