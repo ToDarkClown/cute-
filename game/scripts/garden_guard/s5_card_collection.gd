@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Economy = preload("res://scripts/garden_guard/economy/rules.gd")
 const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 const Card = preload("res://scripts/card_pack/card_data.gd")
 const Payload = preload("res://scripts/card_pack/pack_payload.gd")
@@ -14,14 +15,18 @@ const PACKS = {
 	"deluxe": {"name":"豪华卡包","price":79,"weights":[630,252,88,20,10],"pay":[6,8,12,34,340],"pity":14},
 }
 const CARDS_PER_PACK := 5
-const PENDING_PAY_VERSION := 1
+const PENDING_PAY_VERSION := 2
 const LEGACY_PACK_PRICES = {"normal": 20, "premium": 30, "deluxe": 59}
 const PAYOUTS = [2, 5, 8, 28, 66]
 const PREVIOUS_PAYOUTS = [1, 2, 4, 18, 70]
 const LEGACY_DUPLICATE_PAYOUTS = [3, 9, 22, 90, 350]
 const COUNT_LIMIT = 1000000000
 const PAGE_SIZE := 9
-const PAGE_REWARD_PER_STAR := 60
+static func page_reward() -> int:
+	return int(Economy.config().card_page_per_star)
+
+static func pack_price(style: String) -> int:
+	return int(Economy.config().packs[style].price)
 ## The keys are permanent collection slots, including already purchased packs.
 const MONSTER_ART = {
 	"slime": ["shell_thrower", "果壳投筐怪", "远投后排"],
@@ -151,7 +156,8 @@ static func valid_pending(value: Variant, dex: Dictionary, number: Callable) -> 
 	var current: bool = value.has("pay_version")
 	var legacy: bool = value.has("bonus")
 	var pack: Dictionary = PACKS[value.style]
-	if current and (value.pay_version != PENDING_PAY_VERSION or value.get("price") != pack.price or legacy):
+	var schedule: Dictionary = Economy.config().packs[value.style] if value.get("pay_version") == PENDING_PAY_VERSION else pack
+	if current and (value.pay_version not in [1, PENDING_PAY_VERSION] or value.get("price") != schedule.price or legacy):
 		return false
 	if (legacy and not value.bonus in [0, 30]) or not value.get("cards") is Array or value.cards.size() != CARDS_PER_PACK:
 		return false
@@ -163,7 +169,7 @@ static func valid_pending(value: Variant, dex: Dictionary, number: Callable) -> 
 			return false
 		var tier := int(card.star) - 1
 		if current:
-			if not card.get("first_copy") is bool or card.get("coins") != card_payout(pack.pay[tier], card.first_copy):
+			if not card.get("first_copy") is bool or card.get("coins") != card_payout(schedule.pay[tier], card.first_copy):
 				return false
 		else:
 			var allowed := [0, LEGACY_DUPLICATE_PAYOUTS[tier]] if legacy else [PAYOUTS[tier], PREVIOUS_PAYOUTS[tier]]
@@ -184,6 +190,16 @@ static func pending_record(payload: Resource) -> Dictionary:
 		cards.append(saved)
 	return record
 
+static func frozen_amount(record: Dictionary, saved: Dictionary) -> int:
+	var original := int(saved.coins) if saved.coins > 0 else int(PAYOUTS[int(saved.star) - 1])
+	return original if record.get("pay_version") == PENDING_PAY_VERSION else original * int(Economy.config().legacy_multiplier)
+
+static func pending_total(record: Dictionary) -> int:
+	var total := 0
+	for saved in record.cards:
+		total += frozen_amount(record, saved)
+	return total
+
 static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 	var payload := Payload.new()
 	payload.pack_id = StringName(record.id)
@@ -196,13 +212,15 @@ static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 	for saved in record.cards:
 		var card := make_card(entries[saved.id], int(saved.star), art)
 		# 历史零金额沿用改版前的恢复规则。其余金额直接使用购买记录。
-		card.coin_value = int(saved.coins) if saved.coins > 0 else PAYOUTS[card.star - 1]
+		card.coin_value = frozen_amount(record, saved)
 		refund += card.coin_value
 		payload.cards.append(card)
 		if saved.get("first_copy", false):
 			new_ids.append(saved.id)
 	var pack: Dictionary = PACKS[record.style]
 	var price := int(record.get("price", LEGACY_PACK_PRICES[record.style]))
+	if record.get("pay_version") != PENDING_PAY_VERSION:
+		price *= int(Economy.config().legacy_multiplier)
 	payload.meta = {"title": pack.name, "price": price, "coin_total": refund}
 	if record.has("pay_version"):
 		payload.meta.pay_version = record.pay_version
@@ -254,10 +272,11 @@ static func pity_after(missed: int, stars: Array[int]) -> int:
 	return 0 if 5 in stars else missed + 1
 
 static func card_payout(base: int, first_copy: bool) -> int:
-	return ceili(base * 1.5) if first_copy else base
+	@warning_ignore("integer_division")
+	return (3 * base + 1) / 2 if first_copy else base
 
 static func stand_item(style: String, missed: int) -> Dictionary:
-	var pack: Dictionary = PACKS[style]
+	var pack: Dictionary = Economy.config().packs[style]
 	var probabilities: Array[float] = []
 	var total := float(weight_total(pack.weights))
 	var mean := 0.0
@@ -276,7 +295,7 @@ static func stand_item(style: String, missed: int) -> Dictionary:
 	var replaced_mean := (mean - five * float(pack.pay[4])) / (1.0 - five)
 	replaced_mean += floor_gain / (no_five * CARDS_PER_PACK)
 	var pack_mean := CARDS_PER_PACK * mean + floor_gain + forced * (float(pack.pay[4]) - replaced_mean)
-	return {"style":style,"name":pack.name,"price":pack.price,"pay":pack.pay,
+	return {"style":style,"name":pack.name,"price":pack_price(style),"pay":Economy.config().packs[style].pay,
 		"probabilities":probabilities,"card_five":five,"pack_five":next_five,
 		"five_star":long_run_five,"next_five":1.0 if missed + 1 >= limit else next_five,
 		"missed":missed,"pity":limit,"rtp":pack_mean / float(pack.price)}
@@ -285,7 +304,7 @@ static func stand_item(style: String, missed: int) -> Dictionary:
 static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: StringName) -> Resource:
 	var profile: Dictionary = model.state.profile
 	var dex: Dictionary = profile.card_dex
-	var pack: Dictionary = PACKS[style]
+	var pack: Dictionary = Economy.config().packs[style]
 	var payload := Payload.new()
 	payload.pack_id=pack_id
 	payload.pack_style=style
@@ -316,6 +335,6 @@ static func collect(model: RefCounted, art: RefCounted, style: String, pack_id: 
 		else:
 			dex[id]={"count":1,"best_star":card.star,"stars":[card.star]}
 			profile.card_dex_new.append(id)
-	payload.meta={"title":pack.name,"price":pack.price,"coin_total":refund,
+	payload.meta={"title":pack.name,"price":pack_price(style),"coin_total":refund,
 		"balance":profile.coins,"new_ids":new_ids,"close_label":"返回机台","pay_version":PENDING_PAY_VERSION}
 	return payload

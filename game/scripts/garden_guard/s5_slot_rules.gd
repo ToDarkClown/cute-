@@ -1,6 +1,8 @@
 extends RefCounted
-## Slot transactions update the wallet and the saved result together.
+## Outcome generation is independent of both permanent coins and practice chips.
 
+const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
+const CHIP_UNIT := 100
 const ArcadeRandom = preload("res://scripts/garden_guard/s5_arcade_deluxe.gd")
 const REELS = "play_slots"
 const FRUIT = "play_fruit"
@@ -37,7 +39,7 @@ const SPECIAL_RULES = {
 }
 # Percent chances after the main lamp stops at an eligible draw cell.
 const TEST_SPECIAL_ODDS = {"super": 2, "train": 8, "large_triple": 4, "small_triple": 4}
-const SINGLE_DRAW_ODDS = 82
+const SINGLE_DRAW_ODDS = 100 - TEST_SPECIAL_ODDS.super - TEST_SPECIAL_ODDS.train - TEST_SPECIAL_ODDS.large_triple - TEST_SPECIAL_ODDS.small_triple
 const TEST_TOP_LAMP_WEIGHT = 3
 const TEST_DRAW_LAMP_WEIGHT = 3
 
@@ -53,12 +55,23 @@ static func new_game(kind: String, seed_value: int) -> Dictionary:
 		"stop": -1, "gifts": [], "special": "", "paid": 0, "round_stake": 0, "spun": false,
 	}
 
+static func random_index(a: Dictionary, count: int) -> int:
+	# A nonzero xorshift32 state visits 1 through 2^32−1. Reject the
+	# incomplete bucket so that the configured weights do not acquire modulo bias.
+	var limit := 0xffffffff - 0xffffffff % count
+	while true:
+		ArcadeRandom.random(a, 1)
+		var roll := int(a.rng)
+		if roll <= limit:
+			return roll % count
+	return 0
+
 static func migrate(a: Dictionary, profile: Dictionary) -> void:
 	if a.get("version") not in [5, 6] or a.get("kind") not in NAMES:
 		return
 	if a.version == 5:
 		if a.kind == FRUIT:
-			profile.coins = mini(MAX_COINS, int(profile.coins) + int(a.win))
+			Wallet.legacy_balance(profile, int(profile.coins) + int(a.win))
 		else:
 			# The old round was settled under a different set of lines.
 			a.spun = false
@@ -93,18 +106,21 @@ static func valid_bets(values: Variant) -> bool:
 		return false
 	return values.all(func(value): return ArcadeRandom.integer(value, 0, MAX_BET))
 
-static func spin_reels(a: Dictionary, profile: Dictionary) -> bool:
-	if a.kind != REELS or a.paused or profile.coins < a.stake:
+static func spin_reels(a: Dictionary, session: Dictionary) -> bool:
+	if a.kind != REELS or a.paused or not session.has("chips") or session.chips < a.stake:
 		return false
-	var previous_balance: int = profile.coins
-	for cell in range(a.grid.size()):
-		a.grid[cell] = ArcadeRandom.random(a, REEL_ACTORS.size())
-	a.round_stake = a.stake
-	var payout: int = int(a.round_stake) * REEL_MULTIPLIERS[winning_lines(a.grid).size()]
-	profile.coins = mini(MAX_COINS, previous_balance - int(a.stake) + payout)
-	a.paid = profile.coins - previous_balance + int(a.stake)
-	a.spun = true
+	var previous_balance: int = session.chips
+	var payout := reel_outcome(a)
+	session.chips = mini(MAX_COINS, previous_balance - int(a.stake) + payout)
+	a.paid = session.chips - previous_balance + int(a.stake)
 	return true
+
+static func reel_outcome(a: Dictionary) -> int:
+	for cell in range(a.grid.size()):
+		a.grid[cell] = random_index(a, REEL_ACTORS.size())
+	a.round_stake = a.stake
+	a.spun = true
+	return int(a.round_stake) * REEL_MULTIPLIERS[winning_lines(a.grid).size()]
 
 static func stop_weight(tile: Array, boosted: bool) -> int:
 	if boosted:
@@ -119,7 +135,7 @@ static func next_light(a: Dictionary, excluded: Array, boosted: bool = false) ->
 	for i in range(TRACK.size()):
 		if i not in excluded:
 			total += stop_weight(TRACK[i], boosted)
-	var roll := ArcadeRandom.random(a, total)
+	var roll := random_index(a, total)
 	for i in range(TRACK.size()):
 		var tile: Array = TRACK[i]
 		if i in excluded:
@@ -137,7 +153,7 @@ static func prize_for_lamp(a: Dictionary, index: int) -> int:
 	return lamp_payout(a.staked, index) * (2 if a.get("special", "") == "super" else 1)
 
 static func draw_special(a: Dictionary) -> String:
-	var roll := ArcadeRandom.random(a, 100)
+	var roll := random_index(a, 100)
 	for mode in TEST_SPECIAL_ODDS:
 		roll -= TEST_SPECIAL_ODDS[mode]
 		if roll < 0:
@@ -149,47 +165,57 @@ static func draw_large_lamp(a: Dictionary) -> int:
 	for i in range(TRACK.size()):
 		if TRACK[i][1] > SMALL_MULTIPLIER:
 			eligible.append(i)
-	return eligible[ArcadeRandom.random(a, eligible.size())]
+	return eligible[random_index(a, eligible.size())]
 
 static func train_lamps(a: Dictionary) -> Array:
-	var length := 1 + ArcadeRandom.random(a, TRACK.size())
+	var length := 1 + random_index(a, TRACK.size())
 	var path := []
 	for offset in range(1, length + 1):
 		path.append((int(a.stop) + offset) % TRACK.size())
 	return path
 
-static func adjust_bet(a: Dictionary, profile: Dictionary, index: int, amount: int) -> bool:
+static func next_stake(current: int, direction: int, allow_zero: bool) -> int:
+	var choices: Array = Wallet.Rules.config().session.stakes.map(func(chips):return int(chips) / CHIP_UNIT)
+	if allow_zero:
+		choices.push_front(0)
+	if current not in choices:
+		return int(choices[0])
+	return int(choices[clampi(choices.find(current) + direction, 0, choices.size() - 1)])
+
+static func adjust_bet(a: Dictionary, session: Dictionary, index: int, amount: int) -> bool:
 	if a.kind != FRUIT or a.paused or index < 0 or index >= FRUIT_ACTORS.size():
 		return false
-	var next: int = int(a.bets[index]) + int(a.repeat_bets[index]) + amount
-	if amount not in [-1, 1] or next < 0 or next > MAX_BET:
+	if not session.has("chips") or amount not in [-1, 1]:
 		return false
-	if amount > 0 and bet_total(a.repeat_bets) + amount > profile.coins:
+	var current := int(a.repeat_bets[index])
+	var next := next_stake(current, amount, true)
+	if next == current or bet_total(a.repeat_bets) - current + next > session.chips:
 		return false
-	# Older saves can still carry prepaid bets.
-	if amount < 0 and a.bets[index] > 0:
-		a.bets[index] -= 1
-		profile.coins = mini(MAX_COINS, int(profile.coins) + 1)
-	else:
-		a.repeat_bets[index] += amount
+	a.repeat_bets[index] = next
 	return true
 
 static func refund_bets(a: Dictionary, profile: Dictionary) -> int:
 	var total := bet_total(a.bets)
-	profile.coins = mini(MAX_COINS, int(profile.coins) + total)
+	Wallet.legacy_balance(profile, int(profile.coins) + total)
 	a.bets.fill(0)
 	return total
 
-static func spin_fruit(a: Dictionary, profile: Dictionary) -> bool:
+static func spin_fruit(a: Dictionary, session: Dictionary) -> bool:
 	if a.kind != FRUIT or a.paused:
 		return false
 	var due := bet_total(a.repeat_bets)
-	if due > profile.coins or bet_total(a.bets) + due == 0:
+	if not session.has("chips") or due > session.chips or due <= 0:
 		return false
-	profile.coins -= due
-	a.staked = next_bets(a)
+	session.chips -= due
+	var payout := fruit_outcome(a)
+	a.paid = mini(payout, MAX_COINS - int(session.chips))
+	session.chips += a.paid
+	return true
+
+static func fruit_outcome(a: Dictionary) -> int:
+	# Modern wagers are drafts. Only the draft charged for this round pays.
+	a.staked = a.repeat_bets.duplicate()
 	a.bets.fill(0)
-	a.repeat_bets = a.staked.duplicate()
 	a.stop = next_light(a, [], true)
 	a.special = ""
 	a.gifts = []
@@ -204,10 +230,8 @@ static func spin_fruit(a: Dictionary, profile: Dictionary) -> bool:
 	var payout := 0
 	for lamp in a.gifts if not a.gifts.is_empty() else [a.stop]:
 		payout += prize_for_lamp(a, lamp)
-	a.paid = mini(payout, MAX_COINS - int(profile.coins))
-	profile.coins += a.paid
 	a.spun = true
-	return true
+	return payout
 
 static func valid(a: Dictionary) -> bool:
 	if a.get("version") not in [5, 6, 7] or a.get("kind") not in NAMES:

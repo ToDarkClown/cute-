@@ -1,4 +1,5 @@
 extends "res://scripts/garden_guard/s3_frozen/save_store.gd"
+const Wallet=preload("res://scripts/garden_guard/economy/wallet.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const BalanceSave=preload("res://scripts/garden_guard/s5_balance_save.gd")
 const Model5=preload("res://scripts/garden_guard/model.gd")
@@ -6,12 +7,27 @@ const Store4=preload("res://scripts/garden_guard/s4_frozen/s4_save_store.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const SkyProgress=preload("res://scripts/garden_guard/sky_progress.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 var validation_model: RefCounted
 var validation_defaults: Dictionary
 var inherited_wishes: Array=[]
 var io_mutex=Mutex.new()
+static var profile_locks: Dictionary = {}
+
+func lock_profile() -> bool:
+	var path := ProjectSettings.globalize_path(folder).simplify_path().to_lower()
+	if profile_locks.has(path):
+		return true
+	# The OS releases the exclusive listener even after a process crash.
+	var listener := TCPServer.new()
+	var port := 49152 + posmod(path.hash(), 16384)
+	if listener.listen(port, "127.0.0.1") != OK:
+		blocked = true
+		return reject("此存档正在由另一实例使用。原文件已保留。")
+	profile_locks[path] = listener
+	return true
 func reject(message: String) -> bool:error=message;return false
 func ids(items: Array) -> Array:return items.map(func(x):return x.id)
 func unique(items: Variant, allowed: Array) -> bool:
@@ -111,6 +127,25 @@ func valid_serial(value: Variant) -> bool:
 		if not p.get(key) is Array:return reject("进度列表类型错误："+key)
 	if not c.get("harvested") is Array or not c.get("activity_done") is Array:return reject("生活记录无效")
 	var progress_rules=Model5.Progress
+	if p.has("economy_version"):
+		if p.economy_version != Wallet.Rules.VERSION or not p.get("economy") is Dictionary:
+			return reject("经济版本无效")
+		var book: Dictionary = p.economy
+		if not book.get("recent") is Array or book.recent.size() > Wallet.HISTORY or not book.get("totals") is Dictionary or not book.get("watermarks") is Dictionary:
+			return reject("经济流水无效")
+		for entry in book.recent:
+			if not entry is Dictionary or not entry.get("tx_id") is String or entry.tx_id.is_empty():
+				return reject("经济交易标识无效")
+		for key in book.watermarks:
+			if key not in ["campaign", "arcade", "card_buy", "garden/1", "garden/2", "garden/3", "garden/4",
+					"cabinet_stake", "cabinet_return"] or not number(book.watermarks[key], 1, Wallet.MAX_STAT, true):
+				return reject("经济去重水位无效")
+		for source in book.totals:
+			if source not in Wallet.SOURCES or not book.totals[source] is Dictionary:
+				return reject("经济来源无效")
+			for field in ["income", "spend", "refund", "net", "count", "active_ms"]:
+				if not number(book.totals[source].get(field), -Wallet.MAX_STAT if field == "net" else 0, Wallet.MAX_STAT, true):
+					return reject("经济统计无效")
 	if not p.has("coins") and progress_rules.PROFILE_KEYS.any(func(key):return p.has(key)):
 		return reject("金币进度缺失")
 	progress_rules.install(s)
@@ -119,8 +154,19 @@ func valid_serial(value: Variant) -> bool:
 	if not cosmetic_problem.is_empty():return reject(cosmetic_problem)
 	Cosmetics.install(p)
 	Model5.Companion.install_affection(c)
+	var plots: Variant = c.get("production_plots", [])
+	if not plots is Array or plots.size() > 3:
+		return reject("小院地块无效")
+	for plot in plots:
+		if not plot is Dictionary or plot.get("crop_id") not in [""] + p.crops:
+			return reject("小院地块作物无效")
+		if not number(plot.get("remaining"), 0, 240) or not number(plot.get("cycle"), 0, 1e12, true) or not number(plot.get("harvested"), 0, plot.cycle, true):
+			return reject("小院生产进度无效")
+		if not plot.get("auto") is bool or not plot.get("watered") is bool:
+			return reject("小院托管配置无效")
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
+			if key in ["economy_version", "economy", "production_plots"]:continue
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
 	if not p.last_coin_mission is String or (not p.last_coin_mission.is_empty() and not p.last_coin_mission in p.settled):return reject("金币结算记录无效")
 	if not unique(p.tree,progress_rules.NODES.keys()):return reject("天赋树节点无效")
@@ -201,9 +247,28 @@ func valid_serial(value: Variant) -> bool:
 	for key in ["activity_counter","cooking_counter"]:
 		if not number(c.get(key),0,1e12,true):return reject("活动计数无效")
 	if not c.activity is Dictionary:return reject("陪玩状态无效")
-	if not number(c.get("breakout_checkpoint", 1), 1, Arcade.Deluxe.Breakout.Data.LEVELS.size(), true):return reject("弹球关卡进度无效")
+	var checkpoint: Variant = c.activity.get("economy_checkpoint", {})
+	if not checkpoint is Dictionary or not number(c.activity.get("economy_ms", 0), 0, 1e12) \
+			or not number(c.activity.get("economy_credit", 0), 0, 999999999, true):
+		return reject("小游戏经济时钟无效")
+	if not checkpoint.is_empty():
+		if not checkpoint.get("marker") is String or checkpoint.marker.length() > 80:
+			return reject("小游戏检查点标记无效")
+		for spec in [["sequence",1e12],["credit",999999999],["elapsed_ms",1e12],["paid",Wallet.MAX_STAT]]:
+			if not number(checkpoint.get(spec[0]), 0, spec[1], true):
+				return reject("小游戏检查点数值无效")
+	if c.has("sky_progress") and not SkyProgress.valid_record(c.sky_progress):return reject("萝卜空战纪录无效")
+	if not number(c.get("breakout_checkpoint", 1), 1, Arcade.Deluxe.Breakout.Data.MAX_STAGE, true):return reject("弹球关卡进度无效")
+	# Optional: the endless ladder's best reached stage and best combo.
+	if c.has("breakout_best"):
+		var peak: Variant = c.breakout_best
+		if not peak is Dictionary or not number(peak.get("stage"), 0, Arcade.Deluxe.Breakout.Data.MAX_STAGE, true) \
+				or not number(peak.get("combo"), 0, Arcade.Limits.COUNTER, true) \
+				or not number(peak.get("cleared", 0), 0, Arcade.Limits.STAGE, true):return reject("弹球最高纪录无效")
 	if c.has("fruit_last_bets") and not Arcade.Slots.valid_bets(c.fruit_last_bets):return reject("水果机上局押分无效")
-	if not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
+	if c.activity.get("kind") == SkyProgress.KIND:
+		if not SkyProgress.valid(c.activity,c,p.unlocked,progress_rules.ARCADE_COINS):return reject("萝卜空战存档无效")
+	elif not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
 		var a=c.activity
 		if not Arcade.Slots.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("老虎机状态无效")
 	elif not c.activity.is_empty() and Arcade.is_modern(c.activity):
@@ -211,7 +276,7 @@ func valid_serial(value: Variant) -> bool:
 		if not Arcade.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("新小游戏状态无效")
 	elif not c.activity.is_empty():
 		var a=c.activity
-		if not a.get("kind") in ["play_pea","play_ball"] or not a.get("actor") in p.unlocked or not number(a.get("elapsed"),0,30 if a.get("version",1)==2 else 15) or not number(a.get("id"),1,c.activity_counter,true) or not a.get("paused") is bool or not a.get("easy") is bool:return reject("陪玩数据无效")
+		if not a.get("kind") in ["play_pea","play_ball"] or not a.get("actor") in p.unlocked or not number(a.get("elapsed"),0,Arcade.Limits.ELAPSED if a.get("kind")=="play_ball" and a.get("version",1)==2 else (30 if a.get("version",1)==2 else 15)) or not number(a.get("id"),1,c.activity_counter,true) or not a.get("paused") is bool or not a.get("easy") is bool:return reject("陪玩数据无效")
 		if a.id in c.activity_done:return reject("已完成活动仍活跃")
 		for key in ["score","spawn","rng"]:
 			if not number(a.get(key),0,4294967295,true):return reject("陪玩计数错误")
@@ -221,7 +286,7 @@ func valid_serial(value: Variant) -> bool:
 			if not number(coordinate,0,320):return reject("球位置错误")
 		if not a.pea.is_empty() and (not number(a.pea.get("x"),0,320) or not number(a.pea.get("y"),0,200)):return reject("豆豆位置错误")
 		if a.get("version",1)==2:
-			if a.get("duration")!=30 or not number(a.get("lives"),0,3,true) or not number(a.get("feedback_for"),0,1) or not a.get("feedback") is String or not number(a.get("spawn_in"),-30,1):return reject("小游戏时钟错误")
+			if (a.get("duration")!=30 and (a.kind!="play_ball" or a.get("duration")!=0)) or not number(a.get("lives"),0,3,true) or not number(a.get("feedback_for"),0,1) or not a.get("feedback") is String or not number(a.get("spawn_in"),-30,1):return reject("小游戏时钟错误")
 			if not a.get("velocity") is Array or a.velocity.size()!=2 or not a.get("bricks") is Array or a.bricks.size()!=(12 if a.kind=="play_ball" else 0):return reject("弹球场地错误")
 			for v in a.velocity:
 				if not number(v,-500,500):return reject("弹球速度错误")
@@ -235,27 +300,48 @@ func valid_serial(value: Variant) -> bool:
 	var best=c.get("arcade_best",{})
 	if not best is Dictionary:return reject("最高分记录错误")
 	for kind in best:
-		if not kind in Arcade.NAMES or not number(best[kind],0,10000,true):return reject("最高分范围错误")
-	if not number(c.get("bubble_best", 0), 0, 10000, true):return reject("泡泡龙最高分错误")
+		if not kind in Arcade.NAMES or not number(best[kind],0,10000 if kind=="play_pea" else Arcade.Limits.SCORE,true):return reject("最高分范围错误")
+	if not number(c.get("bubble_best", 0), 0, Arcade.Limits.SCORE, true):return reject("泡泡龙最高分错误")
+	# Optional: the endless ladder's best reached and best cleared level.
+	if c.has("bubble_stage"):
+		var run: Variant = c.bubble_stage
+		if not run is Dictionary or not number(run.get("reached"), 0, Arcade.Deluxe.Bubble.MAX_STAGE, true) \
+				or not number(run.get("cleared"), 0, Arcade.Deluxe.Bubble.MAX_STAGE, true):return reject("泡泡龙关卡纪录无效")
 	var result=c.get("activity_result",{})
 	if not result is Dictionary:return reject("陪玩结算类型错误")
 	if not result.is_empty():
 		if result.get("kind") == "play_ball" or (result.get("kind") == "play_bubble" and result.has("bubble")):
-			if not number(result.get("coins", 0), 0, progress_rules.ARCADE_COINS[-1], true):return reject("弹球金币无效")
-		elif not result.get("coins",0) in [0]+progress_rules.ARCADE_COINS:return reject("小游戏金币无效")
-		if not result.get("id") in c.activity_done or not result.get("kind") in Arcade.NAMES or not result.get("actor") in p.unlocked or not number(result.get("score"),-1000 if result.kind=="play_pea" else 0,10000,true) or not number(result.get("reward"),0,2,true) or not result.get("full") is bool or not c.activity.is_empty():return reject("陪玩结算错误")
-		if result.get("version")==4 and (not result.get("won") is bool or not number(result.get("stage"),1,100,true) or not number(result.get("best_combo"),0,1000,true)):return reject("小游戏结算数据错误")
+			if not number(result.get("coins", 0), 0, Wallet.MAX_STAT if result.get("economy_version") == Wallet.Rules.VERSION else progress_rules.ARCADE_COINS[-1], true):return reject("弹球金币无效")
+		elif not number(result.get("coins",0),0,Wallet.MAX_STAT if result.get("economy_version") == Wallet.Rules.VERSION else progress_rules.ARCADE_COINS[-1],true):return reject("小游戏金币无效")
+		if not result.get("id") in c.activity_done or not result.get("kind") in Arcade.NAMES or not result.get("actor") in p.unlocked or not number(result.get("score"),-1000 if result.kind=="play_pea" else 0,10000 if result.kind=="play_pea" else Arcade.Limits.SCORE,true) or not number(result.get("reward"),0,2,true) or not result.get("full") is bool or not c.activity.is_empty():return reject("陪玩结算错误")
+		if result.get("version")==4 and (not result.get("won") is bool or not number(result.get("stage"),1,Arcade.Deluxe.Breakout.Data.MAX_STAGE if result.kind=="play_ball" else (Arcade.Deluxe.Bubble.MAX_STAGE if result.kind=="play_bubble" else 100),true) or not number(result.get("best_combo"),0,Arcade.Limits.COUNTER,true)):return reject("小游戏结算数据错误")
+		if result.has("cleared_count") and not number(result.cleared_count, 0, Arcade.Limits.STAGE, true):
+			return reject("本局完成关卡数错误")
+		if result.has("level"):
+			if result.kind != "play_marble" or not number(result.level, 1, Arcade.Limits.STAGE, true) \
+					or not number(result.get("waves"), 0, 4, true) or not number(result.get("wave"), 1, result.waves if result.waves > 0 else 4, true) \
+					or not result.get("level_done") is bool:
+				return reject("连珠小径结算纪录无效")
+		if result.has("breakout"):
+			var peak: Variant = result.breakout
+			if result.kind != "play_ball" or not peak is Dictionary:return reject("弹球结算记录无效")
+			for spec in [["stage", Arcade.Deluxe.Breakout.Data.MAX_STAGE], ["best_stage", Arcade.Deluxe.Breakout.Data.MAX_STAGE], ["best_cleared", Arcade.Deluxe.Breakout.Data.MAX_STAGE], ["combo", Arcade.Limits.COUNTER], ["best_combo", Arcade.Limits.COUNTER]]:
+				if not number(peak.get(spec[0], 0 if spec[0] == "best_cleared" else null), 0, spec[1], true):return reject("弹球结算纪录越界")
+			if not peak.get("record") is bool:return reject("弹球结算纪录类型错误")
 		if result.has("catches") or result.has("goldens") or result.has("harvests"):
 			if result.kind != "play_pea" or result.get("version") != 4:return reject("接种子统计不属于接种子")
 			if not number(result.catches,0,5000,true) or not number(result.goldens,0,2000,true) or not number(result.harvests,0,500,true):return reject("接种子统计越界")
 		if result.has("bubble"):
 			var bubble: Variant = result.bubble
 			if result.kind != "play_bubble" or result.get("version") != 4 or not bubble is Dictionary:return reject("泡泡龙结算类型错误")
-			for spec in [["max_pop", 100], ["max_fall", 100], ["credit", 10000], ["best", 10000]]:
+			for spec in [["max_pop", 100], ["max_fall", 100], ["credit", 999999999], ["best", Arcade.Limits.SCORE],
+					["stage", Arcade.Deluxe.Bubble.MAX_STAGE], ["cleared", Arcade.Deluxe.Bubble.MAX_STAGE],
+					["best_stage", Arcade.Deluxe.Bubble.MAX_STAGE], ["best_cleared", Arcade.Deluxe.Bubble.MAX_STAGE]]:
 				if not number(bubble.get(spec[0]), 0, spec[1], true):return reject("泡泡龙结算范围错误")
+			if bubble.has("fresh") and not bubble.fresh is bool:return reject("泡泡龙纪录标记无效")
 			if not bubble.get("record") is bool or not bubble.get("reason") is String or bubble.reason.length() > 160:return reject("泡泡龙结算数据错误")
 		if result.has("token_earned") and (not result.token_earned is bool or not result.token_earned or result.get("version") != 4 or not Cosmetics.ARCADE_TOKENS.has(result.kind) or result.score < Cosmetics.ARCADE_TOKENS[result.kind].score):return reject("小游戏兑换物结算无效")
-		if result.has("missions") and (result.kind != "play_pinball" or not number(result.missions,0,1000,true)):return reject("弹珠台任务结算数据错误")
+		if result.has("missions") and (result.kind != "play_pinball" or not number(result.missions,0,Arcade.Limits.COUNTER,true)):return reject("弹珠台任务结算数据错误")
 	if c.activity_done.size()>128 or c.cooked.size()>128 or c.activity_records.size()>16:return reject("活动历史未限长")
 	if not number(c.cooking.get("id"),0,c.cooking_counter,true) or (not c.cooking.recipe.is_empty() and c.cooking.id in c.cooked):return reject("料理事件错误")
 	if not c.life_clip in model.s5.life_clips.map(func(clip):return clip.name) or not number(c.life_elapsed,0,1e12):return reject("生活动作无效")
@@ -272,7 +358,9 @@ func valid_serial(value: Variant) -> bool:
 	var b=s.battle
 	if b.is_empty() or b.get("ruleset")!="S5":return true
 	if b.has("tree") and not unique(b.tree,p.tree):return reject("出征天赋快照无效")
-	if b.has("coins_earned") and b.coins_earned!=progress_rules.CLEAR_COINS:return reject("出征金币无效")
+	if b.has("coins_earned"):
+		var maximum: int = Wallet.MAX_BALANCE if b.get("economy_version") == Wallet.Rules.VERSION else progress_rules.CLEAR_COINS
+		if not number(b.coins_earned, 0, maximum, true):return reject("出征金币无效")
 	if not b.get("level") is String:return reject("关卡编号类型错误")
 	for key in ["food","hp","shield","wave","tick","spawn_cursor","next_id","kills","leaks","commands_left","focus_until","harvest_count"]:
 		if not number(b.get(key),0,1e12,true):return reject("战斗计数无效"+key)
@@ -357,16 +445,43 @@ func load_state() -> Variant:
 func load_serial() -> Variant:
 	error="";var path=folder+"/save.json";var s=read_file(path)
 	if s is Dictionary and s.get("profile") is Dictionary:
+		if number(s.profile.get("economy_version"), Wallet.Rules.VERSION + 1, 1e12, true):
+			blocked=true;error="这是更新版本的经济存档，已保留原文件。";return null
 		var cosmetics = s.profile.get("cosmetics",{})
 		if cosmetics is Dictionary and typeof(cosmetics.get("version",1)) in [TYPE_INT,TYPE_FLOAT] and cosmetics.get("version",1)>1:
 			blocked=true;error="这是更新版本的外观存档，已保留原文件。";return null
 	if s is Dictionary and number(s.get("schema_version"),6,1e12,true):blocked=true;error="这是更新版本的存档，已保留原文件。";return null
-	if valid(s):error="";return Model5.new().migrate(s)
+	if valid(s):
+		error=""
+		var migrated := migrate_economy(s)
+		return migrated if not migrated.is_empty() else null
+
 	var backup=read_file(folder+"/save.bak.json")
-	if valid(backup):error="主存档损坏，已恢复备份。";return Model5.new().migrate(backup)
+	if valid(backup):
+		var recovered: Dictionary = migrate_economy(backup)
+		if not recovered.is_empty():error="主存档损坏，已恢复备份。"
+		return recovered if not recovered.is_empty() else null
 	if FileAccess.file_exists(path):blocked=true;error="存档与备份无法读取，已保留原文件。"
 	else:error=""
 	return null
+func persist_migration(state: Dictionary) -> bool:
+	var notice: String = error
+	var disk: Variant = read_file(folder+"/save.json")
+	if disk is Dictionary and valid(disk) and disk.profile.has("economy_version"):
+		error = notice
+		return true
+	if not save(state):
+		return false
+	error = notice
+	return true
+
+func migrate_economy(old: Dictionary) -> Dictionary:
+	var migrated: Dictionary = Model5.new().migrate(old)
+	if migrated.is_empty():
+		blocked = true
+		error = "旧档余额超过安全换算范围，原文件已保留。"
+	return migrated
+
 func save(s: Dictionary) -> bool:
 	io_mutex.lock()
 	var result=save_serial(s)
@@ -376,9 +491,27 @@ func save_serial(s: Dictionary) -> bool:
 	if blocked or not valid(s):return false
 	if DirAccess.make_dir_recursive_absolute(folder)!=OK:return reject("无法创建存档目录")
 	var dest=folder+"/save.json";var old=read_file(dest)
-	if old is Dictionary and number(old.get("schema_version"),1,4,true) and valid(old):
+	var original_valid := old is Dictionary and valid(old)
+	if original_valid and int(old.save_sequence) > int(s.save_sequence):
+		return reject("存档快照已过期，已保留较新的存档。")
+	if s.profile.has("economy_version"):
+		var original: String = folder+"/save.economy-original.json"
+		if not FileAccess.file_exists(original):
+			var candidate_path: String = dest if original_valid else folder+"/save.bak.json"
+			var candidate: Variant = old if original_valid else read_file(candidate_path)
+			if (original_valid or valid(candidate)) and not candidate.profile.has("economy_version"):
+				if DirAccess.copy_absolute(candidate_path, original) != OK:
+					return reject("保留经济迁移原档失败")
+	if original_valid and number(old.get("schema_version"),1,4,true):
 		for stage in [3,4]:
 			var backup=folder+"/save.s%d-original.json" % stage
 			if old.schema_version<=stage and not FileAccess.file_exists(backup):
 				if DirAccess.copy_absolute(dest,backup)!=OK:return reject("原阶段存档备份失败")
+	if Arcade.Slots.is_slot(s.camp.activity) and s.profile.has("economy_version"):
+		var snapshot := s.duplicate(true)
+		snapshot.camp.activity = {}
+		if not super.save(snapshot):
+			return false
+		s.save_sequence = snapshot.save_sequence
+		return true
 	return super.save(s)

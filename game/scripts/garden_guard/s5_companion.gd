@@ -5,6 +5,12 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Levels=preload("res://scripts/garden_guard/s5_procedural_levels.gd")
 const MarbleLevels=preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
+const SkyProgress = preload("res://scripts/garden_guard/sky_progress.gd")
+var sky_run: RefCounted
+var session_chips: Dictionary = {}
+const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
+const Registry := preload("res://scripts/garden_guard/economy/arcade_registry.gd")
+const Wallet := preload("res://scripts/garden_guard/economy/wallet.gd")
 const AFFECTION_GREETING = 2
 const AFFECTION_MAX = 5
 const TOYS = {
@@ -150,12 +156,15 @@ func buy_toy(id: String) -> String:
 	var collection: Array = m.state.camp.companion_affection.toys
 	if id in collection:
 		return "已经拥有这件玩具"
-	var cost: int = TOYS[id].price
+	var cost := Economy.shop_price(TOYS[id].price)
 	if m.state.profile.coins < cost:
-		return "还差 %d 金币" % (cost - m.state.profile.coins)
-	m.state.profile.coins -= cost
+		m.report_economy_rejection("funds")
+		return "还差 %s 金币" % Economy.format(cost - m.state.profile.coins)
+	var before: Dictionary = m.state.duplicate(true)
+	if not Wallet.spend(m.state.profile, cost, "toy", "toy/"+id).ok:
+		return "购买未完成"
 	collection.append(id)
-	return ""
+	return "" if m.commit_economy(before) else m.last_error
 
 func buy_furniture(id: String) -> String:
 	if not PetProfiles.FURNITURE_ART.has(id):
@@ -163,12 +172,15 @@ func buy_furniture(id: String) -> String:
 	var owned: Array = m.state.camp.pet_life.furniture
 	if id in owned:
 		return "已经拥有这件家具"
-	var cost: int = PetProfiles.FURNITURE[id].price
+	var cost := Economy.shop_price(PetProfiles.FURNITURE[id].price)
 	if m.state.profile.coins < cost:
-		return "还差 %d 金币" % (cost - m.state.profile.coins)
-	m.state.profile.coins -= cost
+		m.report_economy_rejection("funds")
+		return "还差 %s 金币" % Economy.format(cost - m.state.profile.coins)
+	var before: Dictionary = m.state.duplicate(true)
+	if not Wallet.spend(m.state.profile, cost, "furniture", "furniture/"+id).ok:
+		return "购买未完成"
 	owned.append(id)
-	return ""
+	return "" if m.commit_economy(before) else m.last_error
 
 func feed_crop(id: String) -> bool:
 	var camp: Dictionary = m.state.camp
@@ -230,6 +242,7 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 	if camp.cycle in camp.harvested:
 		return "已经收下这一株"
 
+	var before: Dictionary = m.state.duplicate(true)
 	camp.crop = false
 	camp.harvested.append(camp.cycle)
 	if camp.harvested.size() > 128:
@@ -243,10 +256,17 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 	if m.state.profile.supply < 3:
 		m.state.profile.supply += 1
 		message += " · 补给 +1"
-	m.add_coins(m.Progress.HARVEST_COINS)
+	var earned := Wallet.credit(m.state.profile,
+		Economy.harvest(int(m.crop(camp.crop_id).desktop_seconds)), "garden",
+		"garden/1/%d" % camp.cycle, "garden/1", int(camp.cycle))
+	if not earned.ok:
+		m.state.assign(before)
+		return "已经收下这一株"
 	m.state.profile.garden_harvests += 1
 	m.update_achievements()
-	return message + " · 金币 +%d" % m.Progress.HARVEST_COINS
+	if not m.commit_economy(before):
+		return m.last_error
+	return message + " · 金币 +" + Economy.format(earned.applied)
 
 func begin_cooking(id: String) -> bool:
 	if m.lookup(m.s5.recipes,id).is_empty():return false
@@ -285,12 +305,28 @@ func feed_meal(id: String) -> bool:
 	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle")
 	reaction_food = id
 	return true
-func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -> bool:
+func start_activity(kind: String, easy: bool = false, starting_stage: int = 1,
+		cabinet_practice: bool = false) -> bool:
 	var c=m.state.camp
+	if kind == SkyProgress.KIND:
+		if not c.activity.is_empty():
+			return false
+		c.activity_counter += 1
+		c.activity_result = {}
+		c.sleep = false
+		c.activity = SkyProgress.open(c)
+		Levels.world(c)
+		sky_run = null
+		animate("idle")
+		return true
 	if (kind not in Arcade.NAMES and kind not in Arcade.Slots.NAMES) or not c.activity.is_empty():return false
+	if kind in Arcade.Slots.NAMES and not cabinet_practice and not cabinet_gold_approved(kind):
+		return false
 	if starting_stage < 1:return false
-	if starting_stage > 1 and kind not in ["play_ball", "play_marble"]:return false
-	if kind == "play_ball" and starting_stage > breakout_checkpoint():return false
+	if starting_stage > 1 and kind not in ["play_ball", "play_marble", "play_bubble"]:return false
+	if kind == "play_ball":
+		starting_stage = clampi(starting_stage, 1, Arcade.Deluxe.Breakout.Data.MAX_STAGE)
+		if starting_stage > breakout_checkpoint():return false
 	# 连珠小径 is an endless ladder: the save decides which level is next.
 	if kind == "play_marble" and starting_stage <= 1:
 		starting_stage = maxi(1, int(Levels.progress(c, kind).get("level", 1)))
@@ -298,14 +334,81 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -
 	c.activity_counter+=1;c.activity_result={}
 	if kind in Arcade.Slots.NAMES:
 		c.activity=Arcade.Slots.new_game(kind,randi())
-		if kind==Arcade.Slots.FRUIT and c.has("fruit_last_bets"):
-			c.activity.repeat_bets=c.fruit_last_bets.duplicate()
+		c.activity.practice = cabinet_practice
+		c.activity.round_revision = 0
+		if cabinet_practice:
+			reset_slot_session()
 	else:
 		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage,
 			Levels.world(c))
+		# 泡泡龙 的关卡纪录和弹球消砖同一种可选条目；旧存档只是缺这个键。
+		if kind == "play_bubble" and c.activity.has("bubble"):
+			c.activity.bubble.best_stage = bubble_stage_record().reached
 	c.activity.id=c.activity_counter;c.activity.actor=c.selected_companion_id;animate("idle");return true
+func reset_slot_session() -> void:
+	var active: Dictionary = m.state.camp.activity
+	if not Arcade.Slots.is_slot(active) or not active.get("practice", false):
+		return
+	@warning_ignore("integer_division")
+	session_chips.chips = int(Economy.config().session.opening) / Arcade.Slots.CHIP_UNIT
+	active.merge(Arcade.Slots.new_game(active.kind, active.rng), true)
+
+func cabinet_gold_approved(_kind: String) -> bool:
+	# The audited practice tables are positive-expectation. A separate review
+	# must approve the permanent-gold rules before enabling either cabinet.
+	return false
+
+func play_cabinet_round(activity_id: int, revision: int) -> bool:
+	var active: Dictionary = m.state.camp.activity
+	var rules = Arcade.Slots
+	if not rules.is_slot(active) or active.id != activity_id or active.paused or active.round_revision != revision:
+		return false
+	if active.practice:
+		var spun: bool = rules.spin_fruit(active, session_chips) if active.kind == rules.FRUIT else rules.spin_reels(active, session_chips)
+		if spun:
+			active.round_revision += 1
+		return spun
+	if not cabinet_gold_approved(active.kind):
+		return false
+	var stake: int = (rules.bet_total(active.repeat_bets) if active.kind == rules.FRUIT else int(active.stake)) * rules.CHIP_UNIT
+	var profile: Dictionary = m.state.profile
+	if stake <= 0 or not active.bets.all(func(bet): return bet == 0):
+		return false
+	if stake > profile.coins:
+		m.report_economy_rejection("funds")
+		return false
+
+	var before: Dictionary = m.state.duplicate(true)
+	var watermarks: Dictionary = profile.economy.watermarks
+	var seq := maxi(int(watermarks.get("cabinet_stake", 0)), int(watermarks.get("cabinet_return", 0))) + 1
+	var tx_id := "%s/%d" % [active.kind, seq]
+	if not Wallet.spend(profile, stake, "cabinet_stake", tx_id, "cabinet_stake", seq).ok:
+		return false
+	var payout: int = rules.fruit_outcome(active) if active.kind == rules.FRUIT else rules.reel_outcome(active)
+	var earned := Wallet.credit(profile, payout * rules.CHIP_UNIT, "cabinet_return", tx_id, "cabinet_return", seq)
+	if not earned.ok:
+		m.rollback_economy(before)
+		return false
+	active.gold_paid = earned.applied
+	@warning_ignore("integer_division")
+	active.paid = int(earned.applied) / rules.CHIP_UNIT
+	active.round_revision += 1
+	# The debit, result and credit are one save. There is no persisted
+	# debit-only state for exit or process recovery to settle a second time.
+	return m.commit_economy(before)
+
+func bubble_stage_record() -> Dictionary:
+	var entry: Variant = m.state.camp.get("bubble_stage", {})
+	if not entry is Dictionary:
+		return {"reached": 0, "cleared": 0}
+	return {"reached": int(entry.get("reached", 0)), "cleared": int(entry.get("cleared", 0))}
 func breakout_checkpoint() -> int:
 	return m.state.camp.get("breakout_checkpoint", 1)
+func breakout_best() -> Dictionary:
+	var entry: Variant = m.state.camp.get("breakout_best", {})
+	if not entry is Dictionary:
+		return {"stage": 0, "combo": 0}
+	return {"stage": int(entry.get("stage", 0)), "combo": int(entry.get("combo", 0))}
 func start_activity_legacy(kind: String, easy: bool = false) -> bool:
 	var c=m.state.camp
 	if not kind in ["play_pea","play_ball"]+Arcade.KINDS or busy() or c.sleep:return false
@@ -313,7 +416,7 @@ func start_activity_legacy(kind: String, easy: bool = false) -> bool:
 	c.activity_result={}
 	if kind in Arcade.KINDS:
 		c.activity=Arcade.legacy_new_game(kind,Routes.stream(id,"camp",kind),easy);c.activity.id=id;c.activity.actor=c.selected_companion_id;animate("idle");return true
-	c.activity={"version":2,"id":id,"kind":kind,"actor":c.selected_companion_id,"elapsed":0.0,"duration":30.0,"score":0,"easy":easy,"paused":false,"spawn":0,"pea":{},"bowl_x":160.0,"ball":[160.0,145.0],"pet_x":160.0,"rng":Routes.stream(id,"camp",kind),"velocity":[85.0,-115.0],"spawn_in":.3,"lives":3,"feedback":"","feedback_for":0.0,"bricks":[]}
+	c.activity={"version":2,"id":id,"kind":kind,"actor":c.selected_companion_id,"elapsed":0.0,"duration":30.0 if kind == "play_pea" else 0.0,"score":0,"easy":easy,"paused":false,"spawn":0,"pea":{},"bowl_x":160.0,"ball":[160.0,145.0],"pet_x":160.0,"rng":Routes.stream(id,"camp",kind),"velocity":[85.0,-115.0],"spawn_in":.3,"lives":3,"feedback":"","feedback_for":0.0,"bricks":[]}
 	if kind=="play_ball":
 		for row in range(3):
 			for column in range(4):c.activity.bricks.append({"x":24+column*70,"y":59+row*19,"hp":1})
@@ -326,15 +429,36 @@ func activity_input(p: Vector2) -> bool:
 func stop_activity() -> void:
 	var c: Dictionary=m.state.camp
 	var a: Dictionary=c.activity
-	if a.get("kind")==Arcade.Slots.FRUIT:
-		Arcade.Slots.refund_bets(a,m.state.profile)
-		if a.spun:c.fruit_last_bets=a.staked.duplicate()
+	if a.get("kind") == SkyProgress.KIND:
+		if sky_run != null and a.phase == "flight":
+			if not SkyProgress.settle(m,sky_run.phase in ["death","won"],sky_run.score,sky_run.loadout(),
+					sky_run.economy_credit, int(sky_run.economy_seconds * 1000.0)):
+				return
+		sky_run = null
+	if not a.is_empty() and not Arcade.Slots.is_slot(a) and a.kind != SkyProgress.KIND:
+		if a.kind != "play_pea" or a.get("ended", false):
+			if not checkpoint_activity():return
+			finish_activity()
+			if not m.state.camp.activity.is_empty():
+				return
+	session_chips.clear()
 	c.activity={};c.activity_result={};animate("idle")
 func activity_feedback(message: String) -> void:
 	var a=m.state.camp.activity;a.feedback=message;a.feedback_for=.65
 func finish_activity() -> void:
 	var c=m.state.camp;var a=c.activity
-	if a.is_empty() or Arcade.Slots.is_slot(a) or a.id in c.activity_done:return
+	if a.is_empty():
+		if not c.activity_result.is_empty():m.report_economy_rejection("duplicate")
+		return
+	if Arcade.Slots.is_slot(a) or a.kind == SkyProgress.KIND:return
+	if a.id in c.activity_done:
+		if m.economy_dev != null:m.economy_dev.reject("duplicate")
+		return
+	var settlement_snapshot: Dictionary = m.state.duplicate(true)
+	var legacy_rank := Arcade.reward_rank(a.kind, Arcade.Deluxe.Bubble.legacy_equivalent(a.bubble.credit) if a.has("bubble") else a.score)
+	var earned := Registry.settle(m.state, a, Registry.credit(a), int(a.get("economy_ms", 0.0)), 0, "end",
+		m.Progress.ARCADE_COINS[legacy_rank])
+	if not earned.ok:return
 	c.activity_done.append(a.id);c.activity_done=c.activity_done.slice(-128)
 	if a.actor==c.selected_companion_id:action(a.kind)
 	record_experience(a.actor, a.kind)
@@ -347,30 +471,44 @@ func finish_activity() -> void:
 			if m.state.profile.supply<3:m.state.profile.supply+=1;rewards.append(key);awarded+=1
 			else:full=true
 	c.play_rewards=rewards
-	var reached := Arcade.reward_rank(a.kind, reward_score)
-	var coins: int=m.Progress.ARCADE_COINS[reached]
-	var previous_coins: int = m.state.profile.coins
-	m.add_coins(coins)
-	coins = m.state.profile.coins - previous_coins
-	if a.kind == "play_ball":
-		if a.has("breakout"):
-			var next: int = mini(Arcade.Deluxe.Breakout.Data.LEVELS.size(), a.stage + int(a.breakout.left == 0))
-			if next > breakout_checkpoint():
-				c.breakout_checkpoint = next
+	var coins: int = a.economy_checkpoint.paid
+	var breakout_note := {}
+	if a.kind == "play_ball" and a.has("breakout"):
+		var stage_reached: int = int(a.stage)
+		var next: int = clampi(stage_reached + int(a.breakout.left == 0), 1,
+			Arcade.Deluxe.Breakout.Data.MAX_STAGE)
+		if next > breakout_checkpoint():
+			c.breakout_checkpoint = next
+		# Records live in one optional camp entry so older saves simply lack it.
+		var before: Dictionary = c.get("breakout_best", {})
+		var best_stage := maxi(int(before.get("stage", 0)), stage_reached)
+		var best_combo := maxi(int(before.get("combo", 0)), int(a.best_combo))
+		var best_cleared := maxi(int(before.get("cleared", 0)), breakout_checkpoint() - 1)
+		if a.breakout.left == 0:
+			best_cleared = maxi(best_cleared, stage_reached)
+		breakout_note = {"stage": stage_reached, "combo": int(a.best_combo),
+			"best_stage": best_stage, "best_combo": best_combo, "best_cleared": best_cleared,
+			"record": stage_reached > int(before.get("stage", 0))
+				or int(a.best_combo) > int(before.get("combo", 0))}
+		c.breakout_best = {"stage": best_stage, "combo": best_combo, "cleared": best_cleared}
 	m.state.profile.arcade_completed+=1
-	var record={"id":a.id,"kind":a.kind,"actor":a.actor,"score":a.score,"reward":awarded,"full":full,"coins":coins}
+	var record={"id":a.id,"kind":a.kind,"actor":a.actor,"score":a.score,"reward":awarded,"full":full,"coins":coins,"economy_version":Economy.VERSION}
+	if not breakout_note.is_empty():
+		record.breakout = breakout_note
 	if a.get("version") == 4 and m.Cosmetics.grant_arcade_token(m.state.profile, a.kind, a.score):
 		record.token_earned = true
 	if a.get("version")==4:
 		record.version=4
 		record.stage=a.stage
 		record.best_combo=a.best_combo
+		if a.has("cleared_count"):
+			record.cleared_count = int(a.cleared_count)
 		record.won=a.won
 		if a.kind == "play_marble":
 			# The ladder remembers the level it was on, and the best one cleared.
 			record.level = int(a.get("level", 1))
 			record.wave = int(a.get("stage", 1))
-			record.waves = MarbleLevels.waves_of(a.get("marble_cfg", {})).size()
+			record.waves = maxi(record.wave, MarbleLevels.waves_of(a.get("marble_cfg", {})).size())
 			record.level_done = bool(a.get("level_done", false))
 			Levels.note(m.state.camp, "play_marble", int(a.get("level", 1)), bool(a.get("level_done", false)))
 		if a.kind == "play_pea":
@@ -382,28 +520,79 @@ func finish_activity() -> void:
 	if bubble_run:
 		var previous_best: int = c.get("bubble_best", 0)
 		c.bubble_best = maxi(previous_best, a.score)
+		# Reached and cleared are separate records: failing on 10 still means the
+		# player reached 10 while only having cleared 9.
+		var before := bubble_stage_record()
+		var reached := maxi(int(before.reached), int(a.bubble.reached))
+		var cleared := maxi(int(before.cleared), int(a.bubble.cleared))
+		c.bubble_stage = {"reached": reached, "cleared": cleared}
 		record.bubble = {"max_pop": a.bubble.max_pop, "max_fall": a.bubble.max_fall,
 			"credit": a.bubble.credit, "record": a.score > previous_best, "best": c.bubble_best,
+			"stage": int(a.bubble.reached), "cleared": int(a.bubble.cleared),
+			"best_stage": reached, "best_cleared": cleared,
+			"fresh": reached > int(before.reached) or cleared > int(before.cleared),
 			"reason": a.feedback}
 	var best=c.get("arcade_best",{});best[a.kind]=maxi(best.get(a.kind,0),reward_score);c.arcade_best=best
 	c.activity_records.push_front(record.duplicate(true));c.activity_records=c.activity_records.slice(0,16)
+	if m.economy_dev != null:record.economy_elapsed_ms = int(a.get("economy_ms", 0.0))
 	c.activity_result=record;c.activity={};m.update_achievements();animate("celebrate","idle")
+	m.commit_economy(settlement_snapshot)
+
+func checkpoint_activity() -> bool:
+	var c: Dictionary = m.state.camp
+	var a: Dictionary = c.activity
+	if a.is_empty() or a.get("economy_legacy", false):
+		return true
+	var stage := Registry.cleared_stage(a)
+	var marker := ""
+	if stage > 0:
+		marker = "clear/%d" % stage
+	elif a.has("marble") and a.get("hold_result", false):
+		marker = "retry/%d" % int(a.get("economy_attempt", 1))
+	elif a.kind == "play_pinball" and int(a.lives) < 3:
+		marker = "ball/%d" % int(a.lives)
+	if marker.is_empty() or marker == a.get("economy_checkpoint", {}).get("marker", ""):
+		return true
+	var before: Dictionary = m.state.duplicate(true)
+	var earned := Registry.settle(m.state, a, Registry.credit(a), int(a.get("economy_ms", 0.0)), stage, marker)
+	if not earned.ok:return false
+	if stage > 0:
+		match a.kind:
+			"play_ball":
+				c.breakout_checkpoint = maxi(breakout_checkpoint(), mini(stage + 1, Arcade.Deluxe.Breakout.Data.MAX_STAGE))
+			"play_bubble":
+				var previous := bubble_stage_record()
+				c.bubble_stage = {"reached":maxi(previous.reached, stage),"cleared":maxi(previous.cleared,stage)}
+			"play_marble":
+				Levels.note(c, "play_marble", stage, true)
+	return m.commit_economy(before)
 func activity_tick(dt: float) -> void:
+	if dt <= 0 or dt > 2.0:return
 	var c=m.state.camp;var a=c.activity
+	if a.get("kind") == SkyProgress.KIND:
+		return
 	if a.is_empty() or a.paused or Arcade.Slots.is_slot(a):return
 	if Arcade.is_modern(a):
+		if not checkpoint_activity():return
+		var elapsed: float = a.elapsed
 		Arcade.tick(a,dt)
+		var simulated := maxf(0.0, float(a.elapsed) - elapsed)
+		a.economy_ms = minf(Registry.MAX_ACTIVE_MS, float(a.get("economy_ms", 0.0)) + simulated * 1000.0)
+		if not checkpoint_activity():return
 		# A failed marble level holds the round open so the player can retry it.
 		if a.ended and a.get("end_for",0)<=0 and not a.get("hold_result",false):finish_activity()
 		return
 	# A saved activity from 1.3.0-1.3.2 is upgraded without replaying rewards.
 	if a.get("version",1)!=2:
 		var previous=a.duplicate(true);c.activity={};animate("idle");start_activity_legacy(previous.kind,previous.easy)
-		a=c.activity;a.id=previous.id;a.elapsed=previous.elapsed;a.score=previous.score;a.paused=previous.paused
+		a=c.activity;c.activity_counter-=1;a.id=previous.id;a.actor=previous.actor;a.elapsed=previous.elapsed;a.score=previous.score;a.paused=previous.paused
+		a.rng=previous.rng;a.ball=previous.ball;a.pet_x=previous.pet_x
+		a.economy_legacy = previous.get("economy_legacy", false)
 	# Fixed small collision steps prevent tunnelling after a slow render frame.
-	var remaining=minf(dt,30-a.elapsed)
+	var timed: bool = a.kind == "play_pea"
+	var remaining=minf(dt,30-a.elapsed) if timed else dt
 	while remaining>0:
-		var step=minf(remaining,1.0/120);remaining-=step;a.elapsed=minf(30,a.elapsed+step);a.feedback_for=maxf(0,a.feedback_for-step)
+		var step=minf(remaining,1.0/120);remaining-=step;Arcade.Limits.advance(a,step);a.feedback_for=maxf(0,a.feedback_for-step)
 		if a.kind=="play_pea":
 			a.spawn_in-=step
 			if a.spawn_in<=0 and a.pea.is_empty():
@@ -431,7 +620,7 @@ func activity_tick(dt: float) -> void:
 				a.lives-=1;p=Vector2(a.pet_x,155);v=Vector2(85,-115);activity_feedback("还剩 %d 次" % a.lives)
 			a.ball=[p.x,p.y];a.velocity=[v.x,v.y]
 			if a.lives<=0 or a.bricks.all(func(brick):return brick.hp==0):finish_activity();return
-	if a.elapsed>=30-.000001:a.elapsed=30;finish_activity()
+	if timed and a.elapsed>=30-.000001:a.elapsed=30;finish_activity()
 func auto_seed() -> String:
 	var camp: Dictionary = m.state.camp
 	var unlocked: Array = m.state.profile.crops
@@ -444,6 +633,64 @@ func auto_seed() -> String:
 		if id in unlocked and need(Garden.material(id)) > 0:
 			return id
 	return camp.crop_id
+
+func production_plots() -> Array:
+	return m.state.camp.production_plots
+
+func plot_price() -> int:
+	var index := production_plots().size()
+	var prices: Array = Economy.config().plots
+	return int(prices[index]) if index < prices.size() else 0
+
+func buy_plot() -> bool:
+	var price := plot_price()
+	if price == 0:
+		return false
+	var before: Dictionary = m.state.duplicate(true)
+	var number := production_plots().size() + 2
+	if not Wallet.spend(m.state.profile, price, "garden_plot", "garden_plot/%d" % number).ok:
+		return false
+	production_plots().append({"crop_id": "", "remaining": 0.0, "watered": false,
+		"cycle": 0, "harvested": 0, "auto": false})
+	return m.commit_economy(before)
+
+func tend_plot(index: int, crop_id: String = "") -> String:
+	var plot: Dictionary = production_plots()[index]
+	if plot.crop_id.is_empty():
+		if crop_id.is_empty():
+			crop_id = auto_seed()
+		if crop_id not in m.state.profile.crops:
+			return "这种种子还未解锁"
+		plot.crop_id = crop_id
+		plot.remaining = float(m.crop(crop_id).desktop_seconds)
+		plot.watered = false
+		plot.cycle += 1
+		return "播种了"+m.crop_name(crop_id)
+	if plot.remaining > 0.0:
+		if plot.watered:
+			return "本株已浇水"
+		plot.watered = true
+		plot.remaining = maxf(0.0, float(plot.remaining) - 15.0)
+		action("water")
+		return "已浇水"
+	if plot.harvested >= plot.cycle:
+		return "已经收下这一株"
+	var before: Dictionary = m.state.duplicate(true)
+	var material := Garden.material(plot.crop_id)
+	var amount := Economy.harvest(int(m.crop(plot.crop_id).desktop_seconds))
+	var channel := "garden/%d" % (index + 2)
+	var earned := Wallet.credit(m.state.profile, amount, "garden",
+		channel+"/%d" % plot.cycle, channel, int(plot.cycle))
+	if not earned.ok:
+		return "已经收下这一株"
+	plot.harvested = plot.cycle
+	plot.crop_id = ""
+	var camp: Dictionary = m.state.camp
+	camp.materials[material] = mini(Garden.CAPACITY, int(camp.materials.get(material, 0)) + 1)
+	m.state.profile.supply = mini(3, m.state.profile.supply + 1)
+	m.state.profile.garden_harvests += 1
+	m.update_achievements()
+	return "已收获 · 金币 +" + Economy.format(earned.applied) if m.commit_economy(before) else m.last_error
 
 func advance_garden(dt: float) -> void:
 	var camp: Dictionary = m.state.camp
@@ -461,6 +708,11 @@ func advance_garden(dt: float) -> void:
 			camp.raid_id += 1
 			camp.raid_elapsed = 0.0
 	camp.auto_status = auto_plant() if camp.auto_care else "自动种植已关闭"
+	for index in production_plots().size():
+		var plot: Dictionary = production_plots()[index]
+		plot.remaining = maxf(0.0, float(plot.remaining) - dt)
+		if plot.auto and (plot.crop_id.is_empty() or not plot.watered or plot.remaining == 0.0):
+			tend_plot(index)
 
 func auto_plant() -> String:
 	var camp: Dictionary = m.state.camp
@@ -475,7 +727,7 @@ func auto_plant() -> String:
 	return farm(auto_seed())
 
 func tick(dt: float, visible: bool = true) -> void:
-	if dt>2 or dt<0:return
+	if dt>2.0 or dt<=0:return
 	if m.state.mode in ["desktop","garden","pet"]:
 		advance_garden(dt)
 		var c=m.state.camp;c.life_elapsed+=dt
@@ -486,5 +738,5 @@ func tick(dt: float, visible: bool = true) -> void:
 		if c.life_clip=="pet_loop" and not c.get("pet_held",false) and c.life_elapsed>=(.8 if c.get("pet_release",false) else 1.1):animate("pet_end","idle")
 		if visible and c.get("activity_result", {}).is_empty() and c.life_clip == "idle" and not c.sleep and pending_affection_actor == c.selected_companion_id and not pending_affection.is_empty():
 			show_affection(pending_affection)
-	# The arcade clock also runs while the companion window is hidden.
-	activity_tick(dt)
+	if visible:
+		activity_tick(dt)
