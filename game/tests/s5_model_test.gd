@@ -14,7 +14,7 @@ func progress(m: RefCounted) -> void:
 	for l in m.data.levels:
 		if not l.id in m.state.profile.cleared:m.state.profile.cleared.append(l.id)
 		m.unlock_clear(l.id)
-	m.add_coins(66)
+	m.add_coins(13500)
 	for talent_id in ["roots","watch","orbit","paper"]:
 		check(m.buy_tree_talent(talent_id),"fixture unlocks "+talent_id)
 func fresh(id: String = "L09") -> RefCounted:

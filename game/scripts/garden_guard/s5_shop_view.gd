@@ -15,6 +15,8 @@ var detail: Label
 var shortage_help: PanelContainer
 var transaction_notice := ""
 var buy_button: Button
+var action_button: Button
+var default_button: Button
 var observed_exchange_stock := -1
 var apply_button: Button
 var targets: OptionButton
@@ -190,8 +192,19 @@ func setup(controller: Node) -> void:
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail = label(message, "选择一件装扮试穿", 17)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	buy_button = button(transaction_row, "购买", buy_selected, true)
-	buy_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	default_button = button(transaction_row, "恢复默认", restore_default)
+	default_button.custom_minimum_size = Vector2(96, 40)
+	default_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	default_button.flat = true
+	default_button.add_theme_font_size_override("font_size", 13)
+	default_button.tooltip_text = "卸下当前外观，恢复初始样子（免费）"
+	default_button.visible = false
+	action_button = button(transaction_row, "选择一件装扮", primary_action, true)
+	action_button.custom_minimum_size = Vector2(224, 40)
+	action_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	action_button.disabled = true
+	buy_button = action_button
+	apply_button = action_button
 	populate_targets()
 	tree_exiting.connect(restore_live_view)
 	refresh()
@@ -270,9 +283,6 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 		control.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	slots = row(body)
 	slots.add_theme_constant_override("separation", 5)
-	apply_button = button(status_row if small else body, "应用搭配", apply_outfit, true)
-	if small:
-		apply_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 
 func drag_preview(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -344,7 +354,7 @@ func refresh() -> void:
 	for id in scope_buttons: scope_buttons[id].set_pressed_no_signal(id == scope)
 	var profile = app.model.state.profile
 	var owned = profile.cosmetics.owned
-	wallet.text = "%d 金币" % profile.coins
+	wallet.text = "%s 金币" % app.model.Economy.format(profile.coins)
 	var old_scroll = scroll.scroll_vertical
 	for child in grid.get_children(): grid.remove_child(child); child.queue_free()
 	if scope == "toys":
@@ -375,7 +385,7 @@ func refresh_toys(profile: Dictionary) -> void:
 	var goals = app.model.camp_goals
 	var owned: Array = app.model.state.camp.companion_affection.toys
 	for id in goals.TOYS:
-		var item: Dictionary = goals.TOYS[id]
+		var item: Dictionary = goals.TOYS[id].merged({"price":app.model.Economy.shop_price(goals.TOYS[id].price)}, true)
 		var tile := Button.new()
 		tile.name = "Product_" + id
 		tile.custom_minimum_size = Vector2(150, 225 if small else 238)
@@ -399,21 +409,15 @@ func refresh_toys(profile: Dictionary) -> void:
 		var description := label(content, item.description, 15)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		label(content, "已拥有 · 永久" if id in owned else "%d 金币 · 永久" % item.price, 15).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label(content, "已拥有 · 永久" if id in owned else "%s 金币 · 永久" % app.model.Economy.format(item.price), 15).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.pressed.connect(select_toy.bind(id))
 	detail.text = "所有守卫都能玩。永久拥有，在桌宠或小院的「陪玩」中使用。"
 	set_shortage_help("")
-	buy_button.visible = not selected.is_empty() and selected.id not in owned
-	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
-	if buy_button.visible:
-		buy_button.text = "购买 · %d 金币" % selected.price
-		if profile.coins < selected.price:
-			buy_button.disabled = true
-			detail.text = "还差 %d 金币" % (selected.price - profile.coins)
-			set_shortage_help(COIN_SOURCE_HINT)
+	refresh_toy_action(profile, owned)
 
 func select_toy(id: String) -> void:
-	selected = app.model.camp_goals.TOYS[id].merged({"id": id})
+	var toy: Dictionary = app.model.camp_goals.TOYS[id]
+	selected = toy.merged({"id": id, "price":app.model.Economy.shop_price(toy.price)}, true)
 	clear_transaction_notice()
 	refresh()
 
@@ -446,23 +450,39 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 	fitting_status.text = "正式搭配" if comparing or not changed else "试穿中" if unowned.is_empty() else "试穿中 · 有未购装扮"
 	if small and not is_scene_target(): fitting_status.text = "桌边预览 · " + fitting_status.text
 	fitting_status.tooltip_text = fitting_status.text
-	apply_button.disabled = not changed or comparing or not unowned.is_empty() or app.save_failure or app.store.blocked
-	apply_button.tooltip_text = "尚未购买：" + "、".join(unowned.map(func(id): return app.model.cosmetic_shop.by_id[id].name)) if not unowned.is_empty() else "将当前搭配保存为正式外观"
 
 func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 	observed_exchange_stock = -1
 	set_shortage_help("")
-	buy_button.visible = not selected.is_empty() and not selected.id in owned
-	buy_button.disabled = not buy_button.visible or app.save_failure or app.store.blocked
+	if default_button != null:
+		var formal_look: Dictionary = app.model.cosmetic_shop.outfit(profile, target)
+		default_button.visible = scope != "toys" and not is_scene_target() and not formal_look.is_empty()
 	detail.text = "选择一件装扮试穿"
-	if selected.is_empty(): return
+	if selected.is_empty():
+		action_button.visible = false
+		action_button.disabled = true
+		return
+	action_button.visible = true
+	action_button.disabled = app.save_failure or app.store.blocked
 	detail.text = selected.name
-	if selected.id in owned:
-		detail.text += " · 已拥有"
+	if scope == "toys":
+		refresh_toy_action(profile, owned)
 		return
 	var shop = app.model.cosmetic_shop
+	var formal: Dictionary = shop.outfit(profile, target)
 	var materials: Dictionary = app.model.state.camp.materials
-	buy_button.text = ("兑换 · " if selected.has("exchange") or selected.has("token") else "购买 · ") + shop.price_text(selected)
+	var slot: String = str(selected.get("slot", "skin"))
+	if String(formal.get(slot, "")) == String(selected.id):
+		action_button.text = "使用中"
+		action_button.disabled = true
+		detail.text += " · 正在使用"
+		return
+	if selected.id in owned:
+		action_button.text = "应用装扮"
+		detail.text += " · 已拥有"
+		return
+	action_button.text = ("兑换并应用 · " if selected.has("exchange") or selected.has("token") else "购买并应用 · ") + shop.price_text(selected)
+	action_button.tooltip_text = action_button.text
 	if selected.has("token"):
 		observed_exchange_stock = profile.get("arcade_tokens", {}).get(selected.token, 0)
 		detail.text += " · 库存 %d 枚" % observed_exchange_stock
@@ -472,17 +492,40 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 		observed_exchange_stock = materials.get(material, 0)
 		detail.text += " · 库存 %d 份" % observed_exchange_stock
 	if selected.targets.all(func(id): return id in shop.guardians and not id in profile.unlocked):
-		buy_button.disabled = true
-		detail.text += " · 需先解锁适用守卫"
+		action_button.text = "需先解锁守卫"
+		action_button.disabled = true
+		return
+	var shortage: String = shop.cost_problem(profile, selected, materials)
+	if shortage.is_empty():
+		return
+	action_button.disabled = true
+	if selected.has("token"):
+		action_button.text = "徽章不足"
+	elif selected.has("exchange"):
+		action_button.text = "材料不足"
 	else:
-		var shortage: String = shop.cost_problem(profile, selected, materials)
-		if not shortage.is_empty():
-			buy_button.disabled = true
-			detail.text += " · " + shortage
-			if selected.has("exchange"):
-				set_shortage_help("去小院种植%s，成熟后收获。" % shop.Garden.crop_name(selected.exchange.crop))
-			elif not selected.has("token"):
-				set_shortage_help(COIN_SOURCE_HINT)
+		action_button.text = "金币不足"
+	action_button.tooltip_text = "需要 " + shop.price_text(selected)
+	detail.text += " · " + shortage
+	if selected.has("exchange"):
+		set_shortage_help("去小院种植%s，成熟后收获。" % shop.Garden.crop_name(selected.exchange.crop))
+	elif not selected.has("token"):
+		set_shortage_help(COIN_SOURCE_HINT)
+
+## Toys are not equipment: they keep the plain unlock flow.
+func refresh_toy_action(profile: Dictionary, owned: Array) -> void:
+	if selected.is_empty():
+		action_button.visible = false
+		return
+	if selected.id in owned:
+		action_button.text = "已拥有"
+		action_button.disabled = true
+		return
+	action_button.text = "购买 · %s 金币" % app.model.Economy.format(selected.price)
+	if profile.coins < selected.price:
+		action_button.disabled = true
+		detail.text = "还差 %s 金币" % app.model.Economy.format(selected.price - profile.coins)
+		set_shortage_help(COIN_SOURCE_HINT)
 
 func set_shortage_help(hint: String) -> void:
 	shortage_help.tooltip_text = hint
@@ -718,9 +761,85 @@ func buy_selected() -> void:
 	if scope == "toys":
 		problem = app.model.camp_goals.buy_toy(selected.id)
 	else:
-		problem = app.model.cosmetic_shop.purchase(app.model.state.profile, selected.id, app.model.state.camp.materials)
+		problem = app.model.buy_cosmetic(selected.id)
 	if not problem.is_empty(): show_transaction_notice(problem); return
-	if not persist(("已兑换 " if selected.has("exchange") or selected.has("token") else "已购买 ") + selected.name): return
+	show_transaction_notice(("已兑换 " if selected.has("exchange") or selected.has("token") else "已购买 ") + selected.name)
+	refresh()
+
+## One button for the whole flow: buy-and-wear, wear, or nothing when the item
+## is already on. The dressing room keeps its preview, but never saves on its own.
+func primary_action() -> void:
+	if selected.is_empty() or app.save_failure or app.store.blocked:
+		return
+	if scope == "toys":
+		buy_selected()
+		return
+	var owned: Array = app.model.state.profile.cosmetics.owned
+	if selected.id in owned:
+		apply_current()
+	else:
+		buy_and_apply()
+
+## Only owned pieces (plus the one being bought) ever reach the saved outfit;
+## anything else on the mannequin stays a preview.
+func _outfit_for_apply() -> Dictionary:
+	var owned: Array = app.model.state.profile.cosmetics.owned
+	var result: Dictionary = {}
+	for slot in app.model.cosmetic_shop.SLOTS:
+		var id := String(draft().get(slot, ""))
+		if id.is_empty():
+			continue
+		if id in owned or id == selected.id:
+			result[slot] = id
+	return result
+
+func buy_and_apply() -> void:
+	if app.save_failure or app.store.blocked:
+		return
+	if not app.flush_save():
+		show_transaction_notice("保存尚未完成，请先处理保存问题。")
+		return
+	var outfit := _outfit_for_apply()
+	var problem: String = app.model.buy_and_equip_cosmetic(selected.id, target, outfit)
+	if not problem.is_empty():
+		show_transaction_notice(problem)
+		refresh()
+		return
+	drafts.erase(target)
+	show_transaction_notice(("已兑换并换上 " if selected.has("exchange") or selected.has("token") else "已购买并换上 ") + selected.name)
+	app.main_view.refresh()
+	refresh()
+
+func apply_current() -> void:
+	if app.save_failure or app.store.blocked:
+		return
+	if not app.flush_save():
+		show_transaction_notice("保存尚未完成，请先处理保存问题。")
+		return
+	var problem: String = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, _outfit_for_apply())
+	if not problem.is_empty():
+		show_transaction_notice(problem)
+		return
+	if not persist("已换上 " + selected.name):
+		return
+	drafts.erase(target)
+	app.main_view.refresh()
+	refresh()
+
+func restore_default() -> void:
+	if app.save_failure or app.store.blocked:
+		return
+	if not app.flush_save():
+		show_transaction_notice("保存尚未完成，请先处理保存问题。")
+		return
+	var problem: String = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, {})
+	if not problem.is_empty():
+		show_transaction_notice(problem)
+		return
+	if not persist("已恢复默认外观"):
+		return
+	drafts.erase(target)
+	app.main_view.refresh()
 	refresh()
 
 func apply_outfit() -> void:
@@ -746,6 +865,9 @@ func _input(event: InputEvent) -> void:
 
 func restore_live_view() -> void:
 	active = false
+	# Closing the shop drops every unconfirmed try-on; only the saved outfit
+	# survives, so the battlefield can never inherit a preview.
+	drafts.clear()
 	clear_transaction_notice()
 	if app.shop_view == self: app.shop_view = null
 	if small and is_instance_valid(app.desktop_view):

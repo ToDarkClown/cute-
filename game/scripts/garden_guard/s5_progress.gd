@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
 const CLEAR_COINS := 12
 const HARVEST_COINS := 3
 const ARCADE_COINS := [2, 4, 7]
@@ -58,7 +59,7 @@ static func install(state: Dictionary) -> void:
 	Cards.install(profile)
 	if profile.has("coins"):return
 	var camp: Dictionary=state.camp
-	profile.coins=mini(1000000000,profile.settled.size()*CLEAR_COINS+profile.point_events.size()*4)
+	Wallet.legacy_balance(profile, profile.settled.size()*CLEAR_COINS+profile.point_events.size()*4)
 	profile.last_coin_mission=""
 	profile.tree=[]
 	profile.achievements=[]

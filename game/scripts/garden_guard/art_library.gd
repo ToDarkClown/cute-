@@ -15,6 +15,40 @@ func actor_frames(actor: String) -> SpriteFrames:
 		if path.is_empty() and actor in Balance.SUPPORT_ENEMIES:path=Balance.support().frames[actor+"/default/battle"]
 		frames[actor]=load(path)
 	return frames[actor]
+## S5 battle look: the reviewed base clips plus an extended attack clip built
+## from an approved extra-frame sheet. Legacy stages keep the base resource.
+func battle_frames(actor: String) -> SpriteFrames:
+	var key := "battle_"+actor
+	if frames.has(key): return frames[key]
+	var base: SpriteFrames = actor_frames(actor)
+	var spec: Dictionary = config.get("battle_sheets", {}).get(actor, {})
+	var sheet: Texture2D = texture(String(spec.get("sheet",""))) if not spec.is_empty() else null
+	if base == null or sheet == null:
+		frames[key] = base
+		return base
+	var clip := String(spec.get("clip", "attack"))
+	var cell := int(spec.get("cell", 128))
+	var built := SpriteFrames.new()
+	built.remove_animation("default")
+	for name in base.get_animation_names():
+		if name == clip: continue
+		built.add_animation(name)
+		built.set_animation_speed(name, base.get_animation_speed(name))
+		built.set_animation_loop(name, base.get_animation_loop(name))
+		for i in range(base.get_frame_count(name)):
+			built.add_frame(name, base.get_frame_texture(name, i), base.get_frame_duration(name, i))
+	built.add_animation(clip)
+	built.set_animation_speed(clip, float(spec.get("fps", 12.0)))
+	built.set_animation_loop(clip, false)
+	for i in range(int(spec.get("columns", 1))):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = sheet
+		atlas.region = Rect2(i * cell, 0, cell, cell)
+		atlas.filter_clip = true
+		built.add_frame(clip, atlas, 1.0)
+	frames[key] = built
+	return built
+
 func life_frames(actor: String) -> SpriteFrames:
 	var key="life_"+actor
 	if not frames.has(key):

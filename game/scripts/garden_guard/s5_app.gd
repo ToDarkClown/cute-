@@ -11,6 +11,8 @@ var mode_warm_paths: Array[String] = []
 var mode_warm_path := ""
 var warmed_mode_assets: Array[Resource] = []
 var cosmetic_visuals: RefCounted
+const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
+const ArcadeHub=preload("res://scripts/garden_guard/s5_arcade_hub.gd")
 const Main5=preload("res://scripts/garden_guard/s5_main_view.gd")
 const Companion5=preload("res://scripts/garden_guard/s5_companion_view.gd")
 const Menus5=preload("res://scripts/garden_guard/s5_menus.gd")
@@ -89,14 +91,16 @@ var observed_profile: Dictionary={}
 var observed_food := 0
 var observed_coins := 0
 var arcade_gain_pending := false
-var arcade_return_to_main := false
+var arcade_hub: Control
+var arcade_hub_open := false
+var arcade_source := ""
+var card_cabinet_loading := false
 var arcade_opening_position: Variant
 var arcade_resize_grip: Control
 var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
 var card_stage := false
 var card_opening: Control
-var card_pack_serial := 0
 func typing_mode() -> bool:
 	return model.state.mode == "typing"
 
@@ -151,16 +155,47 @@ func clear_typing_feedback() -> void:
 	if is_instance_valid(desktop_view.typing_view):
 		desktop_view.typing_view.reset()
 
-func small_mode() -> bool:return model.state.mode!="main" and not card_stage
+func small_mode() -> bool:
+	if card_stage:
+		return false
+	# An activity launched from the main window borrows the companion window for this session.
+	return model.state.mode != "main" or (arcade_source in ["hub", "main_menu"] and desktop_view.activity_open())
 func current_window() -> Window:return companion_window if small_mode() else get_window()
+const EconomyDev := preload("res://scripts/garden_guard/economy/dev_statistics.gd")
+var economy_dev: RefCounted
+var economy_production_frame := 0.0
+
 func _ready() -> void:
 	typing_input.prepare()
 	cosmetic_visuals=CosmeticVisuals.new(art)
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
-	var loaded=store.load_state() if not preview else null
-	if loaded!=null:model.state=loaded
+	if "--economy-dev" in args and OS.has_feature("editor"):
+		economy_dev = EconomyDev.from_args(args)
+		if economy_dev == null or preview:
+			push_error("Economy dev mode requires a valid profile and a persistent test run")
+			get_tree().quit(2)
+			return
+		store.folder = economy_dev.folder
+	var loaded=store.load_state() if not preview and store.lock_profile() else null
+	if economy_dev != null and loaded == null and not store.blocked:
+		economy_dev.seed(model)
+		if not store.save(model.state):
+			push_error(store.error)
+			get_tree().quit(2)
+			return
+	if economy_dev != null:
+		model.economy_dev = economy_dev
+		model.Wallet.dev_rejected = func(profile, reason):
+			if is_same(profile, model.state.profile):economy_dev.reject(reason)
+		model.camp_goals.Registry.dev_settled = func(profile, detail):
+			if is_same(profile, model.state.profile):economy_dev.pending_arcade = detail
+		print("Economy developer profile: ", ProjectSettings.globalize_path(store.folder))
+	model.economy_persist = persist_economy
+	if loaded!=null:
+		model.state=loaded
+		if not store.persist_migration(model.state):save_failure=true
 	if preview and "--qa-large-text" in args:model.state.settings.large_text=true
 	model.state.camp.pet_held=false
 	if model.state.mode=="desktop":model.state.mode="garden"
@@ -193,6 +228,7 @@ func _ready() -> void:
 	ui_theme.set_constant("h_separation","CompanionMenuButton",10)
 	ui_theme.set_constant("h_separation","CompanionMenuCheck",10)
 	ui_theme.set_type_variation("CompanionMenuSlider","HSlider")
+	prewarm_arcade_covers.call_deferred()
 	for key in ["slider","grabber_area","grabber_area_highlight"]:
 		var track := StyleBoxFlat.new()
 		track.bg_color=Color("e2d7c2") if key=="slider" else Color("91a77e")
@@ -238,10 +274,18 @@ func _ready() -> void:
 	audio.load_main_story_music()
 	campaign_view=CampaignView.new(self)
 	main_view=Main5.new();root.add_child(main_view);main_view.setup(self)
+	arcade_hub = ArcadeHub.new()
+	arcade_hub.name = "ArcadeHub"
+	arcade_hub.hide()
+	root.add_child(arcade_hub)
+	arcade_hub.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	arcade_hub.back_requested.connect(close_arcade_hub)
+	arcade_hub.game_requested.connect(start_arcade_game)
+	arcade_hub.easy_mode_requested.connect(toggle_hub_easy_mode)
 	desktop_view=Companion5.new();companion_root.add_child(desktop_view);desktop_view.setup(self)
 	setup_arcade_resize_grip()
 	companion_window.window_input.connect(func(event):
-		if event is InputEventKey and handle_boss_key(event):
+		if handle_economy_export(event) or (event is InputEventKey and handle_boss_key(event)):
 			companion_window.set_input_as_handled())
 	companion_window.size_changed.connect(remember_arcade_size)
 	companion_window.focus_exited.connect(desktop_view.cancel_furniture_drag)
@@ -280,7 +324,10 @@ func _ready() -> void:
 			if win==current_window():focused=true)
 		win.size_changed.connect(update_passthrough)
 		win.dpi_changed.connect(clamp_window)
-		win.close_requested.connect(quit_game)
+		if win == companion_window:
+			win.close_requested.connect(close_companion_window)
+		else:
+			win.close_requested.connect(quit_game)
 	if model.state.settings.has("main_window"):
 		var w=model.state.settings.main_window;main_size=Vector2i(w.size[0],w.size[1]);main_position=Vector2i(w.position[0],w.position[1])
 	# Upgrade the old tiny defaults once; later user sizes remain saved.
@@ -519,8 +566,18 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 	if animate_gain:
 		var label := value.get_node("Value") as Label
 		CoinCount.animate(label, amount, reduced_motion, func(shown: int, _previous: int) -> void:
-			label.text = "%s+%d" % [currency, shown]
+			label.text = currency + "+" + model.Economy.format(shown)
 		, desktop_view.play_arcade_coin_tick)
+func persist_economy() -> bool:
+	if preview or not editor_test_backup.is_empty():
+		return true
+	if store.blocked or not flush_save():
+		return false
+	if store.save(model.state):
+		return true
+	notify("交易保存失败 · "+store.error)
+	return false
+
 func request_save() -> void:
 	if preview or not editor_test_backup.is_empty():return
 	pending_save=model.state.duplicate(true)
@@ -546,6 +603,10 @@ func flush_save() -> bool:
 		model.state.save_sequence=maxi(model.state.save_sequence,saving_snapshot.save_sequence);saving_snapshot={}
 	pending_save={};return not save_failure
 func _exit_tree() -> void:
+	if economy_dev != null:
+		economy_dev.finish_export()
+		model.Wallet.dev_rejected = Callable()
+		model.camp_goals.Registry.dev_settled = Callable()
 	# Finish requests before Godot starts destroying their dependencies.
 	if interface_loader != null:
 		interface_loader.wait_to_finish()
@@ -643,7 +704,7 @@ func set_hidden_audio(hidden: bool) -> void:
 func minimize_to_tray() -> void:
 	if minimized_to_tray:return
 	sync_typing_input(false)
-	if model.state.mode=="main":main_size=get_window().size;main_position=get_window().position
+	if not small_mode() and not card_stage:main_size=get_window().size;main_position=get_window().position
 	desktop_view.cancel_character_gesture()
 	desktop_view.cancel_furniture_drag()
 	remember_window();cancel_aim();main_view.cancel_drag();model.camp_goals.end_pet()
@@ -776,13 +837,20 @@ func finish_arcade_resize() -> void:
 		request_save()
 
 func remember_window() -> void:
-	if companion_window==null or card_stage or minimized_to_tray:return
+	if companion_window==null or card_stage or minimized_to_tray or arcade_source in ["hub", "main_menu"] and small_mode():return
 	var win=current_window()
 	if not win.visible or win.mode==Window.MODE_MINIMIZED:return
 	var area=DisplayServer.screen_get_usable_rect(win.current_screen)
 	var record={"size":[win.size.x,win.size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen),"screen":[area.position.x,area.position.y,area.size.x,area.size.y],"margins":[area.end.x-win.position.x-win.size.x,area.end.y-win.position.y-win.size.y]}
 	model.state.settings["companion_window" if small_mode() else "main_window"]=record
 func quit_game() -> void:
+	var run: RefCounted = model.camp_goals.sky_run
+	if run != null and run.phase in ["death", "won", "lost"] and model.state.camp.activity.get("phase") == "flight":
+		if not model.camp_goals.SkyProgress.settle(model,run.phase != "lost",run.score,run.loadout(),
+				run.economy_credit,int(run.economy_seconds*1000.0)):
+			return
+	if not model.camp_goals.checkpoint_activity():
+		return
 	if not editor_test_backup.is_empty():model.state=editor_test_backup;editor_test_backup={}
 	remember_window()
 	if not flush_save():paused=true;show_storage_problem();return
@@ -799,7 +867,8 @@ func show_storage_problem() -> void:
 		else:show_storage_problem())
 	var recovery=s4_menu.info_card(body,"使用独立新档","保留原存档文件，另开一份全新进度。")
 	s4_menu.choice(recovery,"保留原档，使用独立新档",func():
-		store.folder="user://garden_guard_recovery_%d" % Time.get_unix_time_from_system();store.blocked=false;save_failure=false;autosave_error=false;pending_save={};model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
+		var recovery_path: String = "user://garden_guard_recovery" if economy_dev == null else economy_dev.folder + "/recovery"
+		store.folder="%s_%d" % [recovery_path, int(Time.get_unix_time_from_system())];store.blocked=false;store.lock_profile();save_failure=false;autosave_error=false;pending_save={};model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
 func notify(message: String) -> void:
@@ -950,7 +1019,107 @@ func notice_around_modal(footer: Rect2, canvas: Vector2, font_size: int, padding
 	measure_notice(footer.size.x,canvas.y-32,font_size,padding,leading_space)
 	# On a dialog that fills the window, keep the bottom actions clear.
 	return Rect2(Vector2(footer.position.x,8),footer.size)
+## Start loading the nine stall covers while the player is still on the field.
+## A cold synchronous load of nine painted PNGs is the slowest part of opening
+## the hub, and the one that used to show up as an empty beige frame.
+func prewarm_arcade_covers() -> void:
+	for id in ["play_slots", "play_fruit", "play_pack", "play_pea", "play_bubble",
+			"play_marble", "play_ball", "play_pinball", "play_sky"]:
+		var path := "res://assets/garden_guard_s5_arcade/%s.png" % id
+		if not ResourceLoader.has_cached(path):
+			ResourceLoader.load_threaded_request(path)
+
+func open_arcade_hub() -> void:
+	if arcade_hub_open or small_mode() or modal_open or card_stage or card_cabinet_loading:
+		return
+	if not editor_test_backup.is_empty() or (is_instance_valid(editor_layer) and editor_layer.visible) or is_instance_valid(battle_result_effect):
+		return
+	cancel_aim()
+	main_view.cancel_drag()
+	pause_for_arcade()
+	arcade_hub_open = true
+	main_view.hide()
+	arcade_hub.enter(model, art)
+
+func close_arcade_hub() -> void:
+	if not arcade_hub_open or small_mode() or card_stage or modal_open:
+		return
+	close_modal()
+	arcade_hub.leave()
+	arcade_hub_open = false
+	main_view.show()
+	main_view.refresh()
+	var launch: Control = main_view.get_node_or_null("ArcadeMenuButton")
+	if launch != null:
+		launch.grab_focus()
+	match model.state.battle.phase:
+		"reward": show_reward()
+		"victory", "defeat": show_result()
+
+func pause_for_arcade() -> void:
+	if model.state.battle.phase == "battle":
+		paused = true
+		accumulator = 0.0
+		battle_clock.reset()
+
+func toggle_hub_easy_mode() -> void:
+	if not arcade_hub_open or small_mode() or modal_open or card_cabinet_loading:
+		return
+	model.state.settings.easy_play = not model.state.settings.easy_play
+	arcade_hub.refresh_header(model.Economy.format(model.state.profile.coins), model.state.settings.easy_play)
+	commit("辅助选项已保存")
+
+func start_arcade_game(id: String, stage: int = 1) -> void:
+	if not editor_test_backup.is_empty() or typing_mode() or card_stage or card_cabinet_loading or not arcade_source.is_empty():
+		return
+	if is_instance_valid(editor_layer) and editor_layer.visible:
+		return
+	var entry := ArcadeRegistry.game(id)
+	if entry.is_empty() or not ArcadeRegistry.enabled(entry, model):
+		return
+	var source: String = "hub" if arcade_hub_open else ("main_menu" if model.state.mode == "main" else model.state.mode)
+	call(entry.handler, entry, stage, source)
+
+func launch_arcade_activity(entry: Dictionary, stage: int, source: String) -> void:
+	var active := ArcadeRegistry.session_kind(model.state.camp)
+	var opening_position: Vector2i = current_window().position
+	if not active.is_empty():
+		if active != entry.id or entry.resume.is_empty() or stage != 1 or small_mode():
+			return
+	elif not model.camp_goals.start_activity(entry.id, model.state.settings.easy_play, stage, entry.economy == "session_entertainment"):
+		return
+	pause_for_arcade()
+	remember_window()
+	if model.state.mode == "main":
+		main_size = get_window().size
+		main_position = get_window().position
+	close_modal()
+	arcade_source = source
+	if source == "hub":
+		arcade_hub.leave()
+	apply_mode(opening_position)
+	commit()
+	companion_window.grab_focus()
+
+func return_from_arcade(message: String) -> void:
+	var source := arcade_source
+	arcade_source = ""
+	apply_mode()
+	commit(message)
+	if source == "hub":
+		arcade_hub.enter(model, art, true)
+	if not small_mode():
+		get_window().grab_focus()
+
+func close_companion_window() -> void:
+	if desktop_view.activity_open() and small_mode():
+		desktop_view.exit_activity()
+	else:
+		quit_game()
+
 func switch_mode(mode: String, opening_position: Variant = null) -> void:
+	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
+		return
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
 	if mode=="desktop":mode="garden"
 	if not mode in ["main","garden","pet","typing"] or mode==model.state.mode:return
@@ -1013,9 +1182,8 @@ func apply_mode(opening_position: Variant = null) -> void:
 		if win.transparent_bg!=transparent_background:win.transparent_bg=transparent_background
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else desktop_view.PetLife.CANVAS
 		if typing_mode():logical=desktop_view.TypingView.CANVAS
-		if arcade_open:logical=Vector2i(320,240)
-		if arcade_open and (model.camp_goals.Arcade.is_modern(model.state.camp.activity) or arcade_achievement_slot()):logical=Vector2i(480,400)
-		if arcade_open and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):logical=desktop_view.SlotView.CANVAS
+		if arcade_open:
+			logical = ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
 		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		# Let the transparent canvas extend into resize margins instead of adding opaque bars.
 		win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND if arcade_open else Window.CONTENT_SCALE_ASPECT_KEEP
@@ -1166,7 +1334,7 @@ func flush_passthrough() -> void:
 func on_focus_exited() -> void:
 	focused=false
 func use_tool_slot(slot: int, quick: bool = false) -> void:
-	if small_mode() or not model.is_s5() or model.state.battle.phase!="battle" or modal_open:return
+	if small_mode() or arcade_hub_open or not model.is_s5() or model.state.battle.phase!="battle" or modal_open:return
 	if model.state.battle.commands_left<=0:
 		notify("主动技能次数用完了，守住本波后恢复 1 次")
 		return
@@ -1189,7 +1357,7 @@ func use_tool_slot(slot: int, quick: bool = false) -> void:
 	cancel_aim()
 
 func begin_aim(id: String) -> void:
-	if small_mode() or model.state.battle.phase!="battle" or modal_open or model.state.battle.get("commands_left",0)<=0:return
+	if small_mode() or arcade_hub_open or model.state.battle.phase!="battle" or modal_open or model.state.battle.get("commands_left",0)<=0:return
 	if aim_tool==id:cancel_aim();return
 	cancel_aim();aim_was_paused=paused;aim_tool=id
 	main_view.queue_redraw()
@@ -1201,8 +1369,20 @@ func confirm_aim(p: Vector2, target: int) -> void:
 		var id=aim_tool;cancel_aim();present_events();commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click"))
 	elif model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
 	else:notify("没有有效目标 · 粮和次数保留")
+func economy_activity_seconds() -> float:
+	return float(model.state.camp.activity.get("economy_ms", 0.0)) / 1000.0
+
+func export_economy_statistics() -> void:
+	var path: String = economy_dev.export_report(model.state.profile.coins)
+	if path.is_empty():
+		notify("经济统计目录无法写入")
+	else:
+		print("Economy report: ", path)
+		notify("经济统计已提交导出")
+
 func _process(dt: float) -> void:
 	if main_view==null:return
+	economy_production_frame = 0.0
 	if interface_loader != null or not interface_queue.is_empty():poll_interfaces()
 	poll_mode_art()
 	var input_was_ready := typing_input.ready
@@ -1219,7 +1399,7 @@ func _process(dt: float) -> void:
 			toggle_boss_key()
 	if not applying_window:
 		if small_mode() or minimized_to_tray:park_main_window()
-		if not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
+		if DisplayServer.get_name() != "headless" and not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
 	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
 	if tray == null and visible:
@@ -1232,20 +1412,52 @@ func _process(dt: float) -> void:
 	if is_instance_valid(battle_result_effect):audio.current="result"
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
+		if economy_dev != null and visible:
+			if card_stage and is_instance_valid(card_opening):
+				economy_dev.tick("card_pack", dt, 0.0)
+			elif typing_mode() and not modal_open:
+				economy_dev.tick("typing", dt, 0.0)
 		if editor_test_backup.is_empty() and not typing_mode():
 			var activity_running: bool = not model.state.camp.activity.is_empty()
+			var previous_online := 0.0
+			var previous_time := 0.0
+			var previous_kind := ""
+			if economy_dev != null:
+				previous_online = float(model.state.camp.online)
+				previous_kind = model.state.camp.activity.get("kind", "")
+				previous_time = economy_activity_seconds()
+				if model.state.battle.phase == "battle" and not paused and not modal_open and not small_mode() and not arcade_hub_open:
+					previous_kind = "campaign/first" if model.state.battle.level not in model.state.profile.cleared else "campaign/replay"
 			var harvests: int = model.state.profile.garden_harvests
 			var camp: Dictionary = model.state.camp
 			var crop_cycle: int = camp.cycle
 			var watered: bool = camp.watered
-			var previous_coins: int = model.state.profile.coins
-			model.camp_tick(dt,visible)
+			var paid_before: int = int(camp.activity.get("economy_checkpoint", {}).get("paid", 0)) if activity_running else 0
+			if small_mode() or not activity_running:
+				model.camp_tick(dt,visible and not modal_open)
 			var activity_finished: bool = activity_running and not model.state.camp.activity_result.is_empty()
+			if economy_dev != null:
+				var production := maxf(0.0, float(model.state.camp.online) - previous_online)
+				var seconds := maxf(0.0, economy_activity_seconds() - previous_time)
+				economy_production_frame = production
+				if previous_kind.begins_with("campaign/"):
+					seconds = dt if visible else 0.0
+				elif activity_finished:
+					seconds = maxf(0.0, float(model.state.camp.activity_result.get("economy_elapsed_ms", 0)) / 1000.0 - previous_time)
+				if not visible or modal_open:seconds = 0.0
+				elif activity_running and model.camp_goals.Arcade.Slots.is_slot(model.state.camp.activity):
+					seconds = dt
+				economy_dev.tick(previous_kind, seconds, production)
 			if activity_finished or harvests != model.state.profile.garden_harvests or crop_cycle != camp.cycle or watered != camp.watered:
 				request_save()
 			if activity_finished:
-				desktop_view.pending_arcade_coins = model.state.profile.coins - previous_coins
-		if not paused and not modal_open and (editor_layer==null or not editor_layer.visible) and model.state.battle.phase=="battle":battle_clock.accumulator=accumulator;battle_clock.advance(dt,speed,combat_step);accumulator=battle_clock.accumulator
+				desktop_view.pending_arcade_coins = maxi(0, int(camp.activity_result.get("coins", 0)) - paid_before)
+		var activity_window_open: bool = small_mode() and desktop_view.activity_open()
+		var editor_open: bool = is_instance_valid(editor_layer) and editor_layer.visible
+		if model.state.battle.phase == "battle" and not (paused or arcade_hub_open or modal_open or activity_window_open or editor_open):
+			battle_clock.accumulator = accumulator
+			battle_clock.advance(dt, speed, combat_step)
+			accumulator = battle_clock.accumulator
 	show_resource_changes()
 	refresh_timer+=dt;save_timer+=dt;toast_time-=dt;toast.visible=toast_time>0;toast_back.visible=toast.visible
 	fit_content_modal()
@@ -1258,13 +1470,23 @@ func _process(dt: float) -> void:
 	window_check_timer+=dt
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;main_view.refresh();desktop_view.refresh();update_passthrough()
-	if not small_mode():main_view.sync_actors()
+	if not small_mode() and not arcade_hub_open:main_view.sync_actors()
 	if save_timer>=5:save_timer=0;request_save()
 func combat_step() -> bool:
 	if model.state.battle.phase!="battle":return false
-	model.tick();present_events()
+	if not small_mode() and not minimized_to_tray:
+		main_view.capture_enemy_distances()
+	var previous_wave: int = model.state.battle.wave
+	var dispatched_tick: int = model.state.battle.tick
+	model.tick()
+	dispatch_battle_events(previous_wave, dispatched_tick)
 	if model.state.battle.phase!="battle":
 		var terminal: bool = model.state.battle.phase in ["victory", "defeat"]
+		if economy_dev != null and model.state.battle.phase == "defeat":
+			economy_dev.bucket("campaign").failed_rounds += 1
+		if model.state.battle.phase == "victory" and model.state.battle.id not in model.state.profile.settled:
+			paused=true
+			return false
 		if not commit("" if terminal else model.state.battle.get("feedback","守住了这一波"), "" if terminal else "order"):return false
 		if not small_mode():
 			if model.state.battle.phase=="reward":show_reward()
@@ -1272,14 +1494,25 @@ func combat_step() -> bool:
 	return true
 
 func present_events() -> void:
+	dispatch_battle_events()
+
+func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 	for event in model.events:
 		if event.kind=="s5_tide":audio.sound("s5_tide",false)
 		elif event.kind=="s5_seal":audio.sound("s5_paper_seal",false)
 		elif event.kind=="s5_support_cast" and event.effect!="heal":
 			audio.sound({"move_up":"root_rustle","attack_down":"bell_chime","frozen":"s5_paper_seal"}[event.effect],false)
+		if wave >= 0 and not event.has("wave"):
+			event["wave"] = wave
+		if tick >= 0 and not event.has("tick"):
+			event["tick"] = tick
 		main_view.present(event)
-	super.present_events()
+	if not (small_mode() or arcade_hub_open or minimized_to_tray):
+		super.present_events()
 	model.events=[]
+
+func battle_tween(node: CanvasItem) -> Tween:
+	return main_view.battle_tween(node)
 func open_modal(title: String, body: String = "") -> Panel:
 	reset_modal(root)
 	var dim=ColorRect.new();dim.color=Color(.2,.12,.07,.35);dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.add_child(dim)
@@ -1457,7 +1690,7 @@ func place_companion_menu() -> void:
 		update_passthrough()
 
 func on_menu_input(event: InputEvent) -> void:
-	if event is InputEventKey and handle_boss_key(event):
+	if handle_economy_export(event) or (event is InputEventKey and handle_boss_key(event)):
 		companion_menu.set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		call_deferred("dismiss_companion_menu")
@@ -1506,18 +1739,25 @@ func close_modal() -> void:
 	modal.hide()
 	companion_menu.hide()
 	if card_stage:
+		var source := arcade_source
 		card_stage=false
+		arcade_source = ""
 		apply_mode()
-		if small_mode():companion_window.grab_focus()
+		if source == "hub":
+			arcade_hub.enter(model, art, true)
+		elif small_mode():
+			companion_window.grab_focus()
 	if toast.visible:layout_notice()
 	update_passthrough()
 
-func open_card_cabinet() -> void:
-	if card_stage or desktop_view.activity_open() or not editor_test_backup.is_empty():
+func open_card_cabinet(_entry: Dictionary, _stage: int, source: String) -> void:
+	if desktop_view.activity_open():
 		return
-	show_card_pack_shop()
+	card_cabinet_loading = true
+	await show_card_pack_shop(source)
+	card_cabinet_loading = false
 
-func show_card_pack_shop() -> void:
+func show_card_pack_shop(source: String = "") -> void:
 	var opening_position: Vector2i = current_window().position
 	var script: Script = await request_interface(CARD_OPENING)
 	if script == null or not await wait_for_feature_art(script.opening_texture_paths()):
@@ -1545,13 +1785,18 @@ func show_card_pack_shop() -> void:
 	if not opened:
 		opening.free()
 		close_modal()
-		s4_menu.play_menu()
+		if not arcade_hub_open:
+			s4_menu.play_menu()
 		notify("开包暂不可用")
 		return
 	# 先登记再切窗：apply_mode() 会刷新伙伴窗，晚一步登记会被下一次进台顶掉。
 	card_opening=opening
 	if not card_stage:
+		pause_for_arcade()
+		arcade_source = source
 		card_stage=true
+		if arcade_hub_open:
+			arcade_hub.leave()
 		apply_mode(opening_position)
 		get_window().grab_focus()
 	active_box=null
@@ -1586,49 +1831,43 @@ func mark_card_dex_pages_viewed(indices: Array[int]) -> void:
 			continue
 		if CardCollection.page_complete(pages[index], profile.card_dex):
 			newly_seen.append(index)
-			reward += CardCollection.PAGE_REWARD_PER_STAR * int(pages[index][0].star)
+			reward += CardCollection.page_reward() * int(pages[index][0].star)
 	if newly_seen.is_empty():
 		return
 	if not preview and (store.blocked or not flush_save()):
 		notify("图鉴奖励尚未保存 · 重新打开图鉴后可重试")
 		return
-	var previous_coins: int = profile.coins
-	var previous_size := seen.size()
+	var before: Dictionary = model.state.duplicate(true)
+	var earned: Dictionary = model.Wallet.credit(profile, reward, "card_page", "card_page/"+str(newly_seen))
+	if not earned.ok:return
 	seen.append_array(newly_seen)
-	model.add_coins(reward)
-	if not preview:
-		var snapshot: Dictionary = model.state.duplicate(true)
-		if not store.save(snapshot):
-			seen.resize(previous_size)
-			profile.coins = previous_coins
-			notify("图鉴奖励尚未保存 · 重新打开图鉴后可重试")
-			return
-		model.state.save_sequence = maxi(model.state.save_sequence, snapshot.save_sequence)
+	if not model.commit_economy(before):
+		notify("图鉴奖励尚未保存 · 重新打开图鉴后可重试")
+		return
 	main_view.refresh()
 	show_resource_changes()
 	if is_instance_valid(card_opening):
-		card_opening.show_coin_reward(int(profile.coins) - previous_coins)
+		card_opening.show_coin_reward(earned.applied)
 
-## 开包台唯一的购买入口：扣费 → 抽卡 → 先存档 → 失败回滚。
-## 返回 {"payload": Resource} 或 {"error": String}，演出层只认这两个字段。
 func purchase_card_pack(style: String) -> Dictionary:
+	var profile: Dictionary = model.state.profile
 	if not card_stage or not CardCollection.PACKS.has(style):return {"error":"开包暂不可用"}
-	if not model.state.profile.get("card_pack_pending", {}).is_empty():return {"error":"请先翻完已购买的卡包"}
-	var price: int = CardCollection.PACKS[style].price
-	if model.state.profile.coins<price:return {"error":"还差 %d 金币" % (price-model.state.profile.coins)}
+	if not profile.get("card_pack_pending", {}).is_empty():return {"error":"请先翻完已购买的卡包"}
+	var price := CardCollection.pack_price(style)
+	if profile.coins<price:
+		model.report_economy_rejection("funds")
+		return {"error":"还差 %s 金币" % model.Economy.format(price-profile.coins)}
 	if not preview and (store.blocked or save_failure or not flush_save()):return {"error":"存档不可写，先修存档"}
-	var previous: Dictionary = model.state.profile.duplicate(true)
-	model.add_coins(-price)
-	card_pack_serial+=1
-	var id := StringName("garden_%d_%d" % [Time.get_ticks_usec(),card_pack_serial])
-	var payload := CardCollection.collect(model,art,style,id)
-	model.state.profile.card_pack_pending = CardCollection.pending_record(payload)
-	if not preview:
-		var snapshot: Dictionary = model.state.duplicate(true)
-		if not store.save(snapshot):
-			model.state.profile=previous
-			return {"error":"保存失败，购买已撤销"}
-		model.state.save_sequence=maxi(model.state.save_sequence,snapshot.save_sequence)
+	var before: Dictionary = model.state.duplicate(true)
+	var serial := int(profile.get("card_pack_counter", 0)) + 1
+	var id := "v3_pack_%d" % serial
+	if not model.Wallet.spend(profile, price, "card_buy", id, "card_buy", serial).ok:
+		return {"error":"购买未完成"}
+	profile.card_pack_counter = serial
+	var payload := CardCollection.collect(model,art,style,StringName(id))
+	profile.card_pack_pending = CardCollection.pending_record(payload)
+	if not model.commit_economy(before):
+		return {"error":"保存失败，购买已撤销"}
 	main_view.refresh()
 	show_resource_changes()
 	return {"payload":payload}
@@ -1637,22 +1876,18 @@ func settle_card_pack(payload: Resource) -> int:
 	var profile: Dictionary = model.state.profile
 	var pending: Dictionary = profile.get("card_pack_pending", {})
 	if pending.get("id") != String(payload.pack_id) or not card_stage:
+		if card_stage and pending.is_empty():model.report_economy_rejection("duplicate")
 		return -1
-	if not preview and (store.blocked or not flush_save()):
-		return -1
-	var previous_coins: int = profile.coins
-	model.add_coins(int(payload.meta.coin_total))
+	var before: Dictionary = model.state.duplicate(true)
+	var earned: Dictionary = model.Wallet.credit(profile, CardCollection.pending_total(pending),
+		"card_return", String(pending.id))
+	if not earned.ok:return -1
 	profile.erase("card_pack_pending")
-	if not preview:
-		var snapshot: Dictionary = model.state.duplicate(true)
-		if not store.save(snapshot):
-			profile.coins = previous_coins
-			profile.card_pack_pending = pending
-			return -1
-		model.state.save_sequence = maxi(model.state.save_sequence, snapshot.save_sequence)
+	if not model.commit_economy(before):
+		return -1
 	main_view.refresh()
 	show_resource_changes()
-	return int(profile.coins) - previous_coins
+	return earned.applied
 
 func finish_card_opening(opening: Control) -> void:
 	if card_opening!=opening:return
@@ -1661,7 +1896,8 @@ func finish_card_opening(opening: Control) -> void:
 		show_card_pack_shop()
 		return
 	close_modal()
-	s4_menu.play_menu()
+	if not arcade_hub_open:
+		s4_menu.play_menu()
 
 func card_pack_sound(alias: String) -> void:
 	var sound: String = {"tear_start":"root_rustle","tear_done":"pod_snap","flip":"s5_card_flip","reveal_normal":"spore_pop",
@@ -1669,7 +1905,7 @@ func card_pack_sound(alias: String) -> void:
 	if not sound.is_empty():audio.sound(sound)
 func show_reward() -> void:s4_menu.reward()
 func start_or_resume() -> void:
-	if modal_open:return
+	if modal_open or arcade_hub_open or (small_mode() and desktop_view.activity_open()):return
 	if not model.is_s5():super.start_or_resume();return
 	var b=model.state.battle
 	if b.phase=="goal":
@@ -1680,7 +1916,11 @@ func start_or_resume() -> void:
 			play_battle_result()
 		return
 	if b.phase=="reward":show_reward();return
-	if b.phase in ["victory","defeat"]:show_result();return
+	if b.phase in ["victory","defeat"]:
+		if b.phase == "victory" and b.id not in model.state.profile.settled and not model.settle():
+			return
+		show_result()
+		return
 	if b.phase=="prep":
 		if not model.start_wave():notify("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
 		var active_lanes := {}
@@ -1755,9 +1995,8 @@ func defeat_reason(battle: Dictionary) -> String:
 	return "萝卜仓失守"
 
 func result_coins(battle: Dictionary) -> int:
-	if battle.has("coins_earned") or model.state.profile.last_coin_mission == battle.id:
-		return model.Progress.CLEAR_COINS
-	return 0
+	var original: int = battle.get("coins_earned", model.Progress.CLEAR_COINS if model.state.profile.last_coin_mission == battle.id else 0)
+	return original if battle.get("economy_version") == model.Economy.VERSION else original * int(model.Economy.config().legacy_multiplier)
 
 func show_result() -> void:
 	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("守护胜利" if won else "守护失败 · "+defeat_reason(b),false,false,650)
@@ -1767,8 +2006,16 @@ func show_result() -> void:
 	if model.is_s5():s4_menu.text(summary,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
 	var feedback: String=b.get("feedback","")
 	var coins := result_coins(b) if won else 0
-	if coins > 0:
-		s4_menu.text(summary,"通关金币 +%d  ·  余额 %d" % [coins,model.state.profile.coins],21)
+	if won and b.id in model.state.profile.settled:
+		var quote: Dictionary = b.get("economy_quote", {"base":coins, "chapter":0, "replay":0})
+		var planned: int = quote.base + quote.chapter + quote.replay
+		var parts: Array[String] = []
+		if quote.base > 0:parts.append("首胜 "+model.Economy.format(quote.base))
+		if quote.chapter > 0:parts.append("章末 "+model.Economy.format(quote.chapter))
+		if quote.replay > 0:parts.append("重打 "+model.Economy.format(quote.replay))
+		if not parts.is_empty():s4_menu.text(summary, " · ".join(parts))
+		s4_menu.text(summary,"到账 +%s  ·  余额 %s%s" % [model.Economy.format(coins),
+			model.Economy.format(model.state.profile.coins), " · 余额封顶" if coins < planned else ""],21)
 	if not feedback.is_empty():s4_menu.text(summary,feedback)
 	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""
@@ -1937,7 +2184,16 @@ func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
 	ui_theme.set_font_size("font_size","CompanionMenuButton",21 if model.state.settings.large_text else 19)
 	if toast.visible:layout_notice();update_passthrough()
+func handle_economy_export(event: InputEvent) -> bool:
+	if economy_dev == null or not event is InputEventKey or not event.pressed or event.echo or event.keycode != KEY_F8:
+		return false
+	export_economy_statistics()
+	return true
+
 func _input(event: InputEvent) -> void:
+	if handle_economy_export(event):
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and handle_boss_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -1951,6 +2207,11 @@ func _input(event: InputEvent) -> void:
 		var focus=current_window().gui_get_focus_owner()
 		if focus is LineEdit or focus is TextEdit:return
 		if small_mode() and desktop_view.activity_open() and not modal_open:
+			return
+		if arcade_hub_open and not small_mode() and not modal_open:
+			if event.keycode == KEY_ESCAPE:
+				close_arcade_hub()
+				get_viewport().set_input_as_handled()
 			return
 		if event.keycode==KEY_ESCAPE:
 			if not aim_tool.is_empty():cancel_aim()
@@ -2006,6 +2267,8 @@ func mission_prompt(level_id: String="") -> void:
 	if not model.available_level(level_id):notify("先守住上一关");return
 	campaign_view.enter(level_id)
 func open_editor(id: String="G001") -> void:
+	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
+		return
 	var script: Script = await request_interface(MAP_EDITOR)
 	if script == null:
 		return

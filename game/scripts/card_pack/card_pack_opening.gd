@@ -1,4 +1,5 @@
 extends Control
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 开包演出控制器。只播放调用方传入的 PackPayload，不抽卡、不扣费、不结算奖励。
 ## 状态机集中在这一处，单卡动画由 CardView 自己防重入，避免多套异步动画互相抢。
 signal opening_finished(pack_id: StringName, cards: Array)
@@ -173,7 +174,7 @@ func skip_to_results() -> void:
 		_stop_reward_motion()
 		_cancel_reveal_effects()
 		_snap_prices()
-		_show_reward_summary(_pack_value() - _pack_cost(), true)
+		_show_reward_summary(_received_value() - _pack_cost(), true)
 		_action.hide()
 		return
 	if state == State.RESULTS:
@@ -382,7 +383,7 @@ func set_coin_balance(coins: int) -> void:
 	_coin_balance = coins
 	if is_instance_valid(_balance_label):
 		_balance_label.visible = coins >= 0 and not is_instance_valid(_dex_layer)
-		var text := "金币 %d" % (coins - _coins_left_to_show - _pack_coins_left)
+		var text := "金币 %s" % CoinFormat.format(coins - _coins_left_to_show - _pack_coins_left)
 		if _balance_label.text != text:
 			_balance_label.text = text
 
@@ -489,7 +490,7 @@ func _build_stand_bar() -> void:
 		box.add_child(line)
 
 		var value := _label(34, Color("ffd35f"))
-		value.text = str(int(item.get("price", 0)))
+		value.text = CoinFormat.format(int(item.get("price", 0)))
 		value.add_theme_constant_override("outline_size", 9)
 		value.add_theme_color_override("font_outline_color", Color("3a2205"))
 		line.add_child(value)
@@ -541,7 +542,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 	box.add_theme_constant_override("separation", 8)
 	card.add_child(box)
 	var title := _label(24, Color("ffe9ad"))
-	title.text = "%s · %d 金币" % [item.name, item.price]
+	title.text = "%s · %s 金币" % [item.name, CoinFormat.format(item.price)]
 	box.add_child(title)
 
 	var grid := GridContainer.new()
@@ -555,7 +556,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 		label.text = heading
 		grid.add_child(label)
 	for i in item.probabilities.size():
-		for cell in ["%d★" % (i + 1), "%.1f%%" % (100.0 * item.probabilities[i]), "%d 金币" % item.pay[i]]:
+		for cell in ["%d★" % (i + 1), "%.1f%%" % (100.0 * item.probabilities[i]), "%s 金币" % CoinFormat.format(item.pay[i])]:
 			var label := _label(16, Color("f6ecd8"))
 			label.text = cell
 			grid.add_child(label)
@@ -838,7 +839,7 @@ func _finish_opening() -> void:
 	if _finished_ids.has(_payload.pack_id):
 		_stop_reward_motion()
 		_snap_prices()
-		_show_reward_summary(_pack_value() - _pack_cost(), true)
+		_show_reward_summary(_received_value() - _pack_cost(), true)
 		_show_finish_bar()
 		return
 	var amount := int(_payload.meta.get("coins_awarded", _pack_value()))
@@ -851,7 +852,7 @@ func _finish_opening() -> void:
 			set_coin_balance(_coin_balance)
 			_set_prompt("金币尚未入账，请重试保存", "重试结算", true)
 			if _value_queue.is_empty() and _value_tween == null:
-				_show_reward_summary(_pack_value() - _pack_cost(), true)
+				_show_reward_summary(_pack_value(), false)
 			return
 		_payload.meta.coins_awarded = amount
 	_finished_ids[_payload.pack_id] = true
@@ -878,6 +879,9 @@ func _pack_value() -> int:
 	for card in _payload.cards:
 		total += int(card.coin_value)
 	return total
+
+func _received_value() -> int:
+	return int(_payload.meta.get("coins_awarded", _pack_value()))
 
 func _build_reward_header() -> void:
 	_reward_header = VBoxContainer.new()
@@ -924,13 +928,15 @@ func _build_reward_header() -> void:
 func _show_reward_summary(amount: int, final: bool) -> void:
 	var net := amount if final else amount - _pack_cost()
 	var title := "本包卡片总价值"
-	var details := "卡包成本 %d   ·   当前净收益 %s" % [_pack_cost(), _signed(net)]
+	var details := "卡包成本 %s   ·   预计净变化 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
 	if final:
 		title = "本包净赚" if net > 0 else "本包净收益"
 		if RewardStyle.profit_tier(net, _pack_cost()) == RewardStyle.Profit.EXCEPTIONAL:
 			title += "  ·  超值卡包"
-		details = "卡片总价值 %d   ·   卡包成本 %d" % [_pack_value(), _pack_cost()]
-	_reward_number.text = _signed(amount) if final else str(amount)
+		details = "卡片总价值 %s   ·   卡包成本 %s" % [CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost())]
+		if _received_value() != _pack_value():
+			details += "   ·   实际到账 %s" % CoinFormat.format(_received_value())
+	_reward_number.text = _signed(amount) if final else CoinFormat.format(amount)
 	if _reward_title.text != title:
 		_reward_title.text = title
 		_reward_number.add_theme_font_size_override("font_size", 45 if final else 35)
@@ -938,7 +944,7 @@ func _show_reward_summary(amount: int, final: bool) -> void:
 	_reward_details.text = details
 
 func _signed(amount: int) -> String:
-	return "+%d" % amount if amount > 0 else str(amount)
+	return ("+" if amount > 0 else "") + CoinFormat.format(amount)
 
 func _reveal_card_value(card) -> void:
 	var value: int = card.data.coin_value
@@ -978,7 +984,10 @@ func _transfer_next_value() -> void:
 		if _pending_wallet >= 0:
 			_present_final_rewards()
 		elif state == State.RESULTS:
-			_show_reward_summary(_pack_value() - _pack_cost(), true)
+			if _finished_ids.has(_payload.pack_id):
+				_show_reward_summary(_received_value() - _pack_cost(), true)
+			else:
+				_show_reward_summary(_pack_value(), false)
 		return
 	if not _value_queue.front().ready:
 		return
@@ -1017,7 +1026,7 @@ func _pulse_reward_number(factor: float) -> void:
 func _present_final_rewards() -> void:
 	var amount := _pending_wallet
 	_pending_wallet = -1
-	var net := _pack_value() - _pack_cost()
+	var net := amount - _pack_cost()
 	var tier := RewardStyle.profit_tier(net, _pack_cost())
 	_show_reward_summary(net, true)
 	if _instant_rewards or reduced_motion:
@@ -1138,7 +1147,7 @@ func _show_pack_cost() -> void:
 	var label := _label(15, Color("d9a096"))
 	label.name = "CardPackCoinCost"
 	label.position = _balance_label.position + Vector2(2.0, 32.0)
-	label.text = "−%d" % cost
+	label.text = "−"+CoinFormat.format(cost)
 	add_child(label)
 	var tw := label.create_tween()
 	if reduced_motion:
@@ -1154,7 +1163,7 @@ func show_coin_reward(amount: int) -> void:
 	_coins_left_to_show += amount
 	var tween := CoinCount.animate(payout, amount, reduced_motion, func(shown: int, previous: int) -> void:
 		_coins_left_to_show -= shown - previous
-		payout.text = "+%d金币" % shown
+		payout.text = "+" + CoinFormat.format(shown) + "金币"
 		set_coin_balance(_coin_balance)
 	, func(pitch: float) -> void: _cabinet_sfx("coin_count", pitch))
 	if tween != null:

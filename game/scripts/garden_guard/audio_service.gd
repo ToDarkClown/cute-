@@ -46,7 +46,7 @@ func _process(dt: float) -> void:
 	battle.volume_db = move_toward(battle.volume_db,target if not use_main_story and current == "battle" and not quiet else -80,dt*fade_speed)
 	if main_story_music != null:
 		main_story_music.volume_db = move_toward(main_story_music.volume_db, target if use_main_story and current != "result" and not quiet else -80, dt * fade_speed)
-func sound(name: String, active: bool = true) -> void:
+func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name() == "headless": return
 	if volume <= 0 or (desktop and desktop_mute and not active): return
 	if not name in ["spore_pop","bell_chime","root_rustle","pod_snap"] and not active and Time.get_ticks_msec()-last_effect < 120: return
@@ -54,7 +54,7 @@ func sound(name: String, active: bool = true) -> void:
 	var player := free_effect()
 	if player!=null:
 		var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
-		play_effect(player,load(clip),1.0,.55)
+		play_effect(player,load(clip),pitch,.55)
 
 func free_effect() -> AudioStreamPlayer:
 	for player in effects:

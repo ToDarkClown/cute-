@@ -666,7 +666,7 @@ func departures() -> void:
 			if e.actor=="sprout_slime":
 				for child in range(2):b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":maxf(0,e.distance-8),"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
 				m.events.append({"kind":"split","position":[point.x,point.y]})
-			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"position":[point.x,point.y]});b.enemies.remove_at(i)
+			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"elite":e.elite,"position":[point.x,point.y]});b.enemies.remove_at(i)
 		elif e.distance>=m.path_length(e.lane):
 			var amount=m.definition(e.actor,false).leak+(1 if e.elite else 0);var absorbed=mini(amount,b.shield);b.shield-=absorbed;var lost=amount-absorbed
 			if b.goal.kind=="dual":
@@ -677,7 +677,8 @@ func departures() -> void:
 				lost=mini(b.hp,lost);b.hp-=lost
 				if lost>0 and "last_basket" in b.upgrades and not b.last_basket_used:b.last_basket_used=true;b.followups.append({"kind":"rally","at_tick":b.tick+1})
 			b.leaks+=1;b.report.leaks.append({"actor":e.actor,"lane":e.lane,"wave":b.wave,"tick":b.tick,"amount":lost})
-			m.events.append({"kind":"leak","lane":e.lane,"amount":lost});b.enemies.remove_at(i)
+			m.events.append({"kind":"leak","lane":e.lane,"amount":lost,"absorbed":absorbed,
+				"position":[point.x,point.y]});b.enemies.remove_at(i)
 
 func can_control(e: Dictionary,push: bool = false) -> bool:
 	var b=m.state.battle

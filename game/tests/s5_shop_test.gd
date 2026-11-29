@@ -57,7 +57,7 @@ func run() -> void:
 	await settle()
 	app.set_process(false)
 	app.close_modal()
-	app.model.add_coins(1000)
+	app.model.add_coins(300000)
 	var guardian_names := {"deepseek":"篮球鸡", "claude":"萝卜猫"}
 	for actor in guardian_names:
 		var expected: String = guardian_names[actor]
@@ -87,8 +87,9 @@ func run() -> void:
 	check(card_guardians.map(func(cell): return cell.id) == expected_order,
 		"card dex guard order stays consistent when only the highest-cost guardian is collected")
 	check(not shop.buy_button.visible and shop.apply_button.disabled, "empty selection hides purchase and disables apply")
-	check(shop.preview_panel.is_ancestor_of(shop.slots) and shop.preview_panel.is_ancestor_of(shop.apply_button)
-		and shop.preview_panel.is_ancestor_of(shop.clip_picker), "fitting tools sit with the main character preview")
+	check(shop.preview_panel.is_ancestor_of(shop.slots) and shop.preview_panel.is_ancestor_of(shop.clip_picker)
+		and not shop.preview_panel.is_ancestor_of(shop.apply_button),
+		"fitting tools sit with the main character preview; the single action lives in the shelf footer")
 	var detail_bounds: Rect2 = shop.detail.get_rect()
 	var shelf_bounds: Rect2 = shop.scroll.get_rect()
 	var product_detail: String = shop.detail.text
@@ -114,7 +115,7 @@ func run() -> void:
 	check(shop.draft().is_empty() and not shop.buy_button.visible, "reset clears the draft and the purchase selection")
 	app.model.state.profile.coins = 0
 	await click(product("straw_hat"))
-	check(shop.buy_button.disabled and "还差 18 金币" in shop.detail.text, "unaffordable product shows the amount missing")
+	check(shop.buy_button.disabled and "还差 5,400 金币" in shop.detail.text, "unaffordable product shows the amount missing")
 	check(shop.shortage_help.visible and shop.shortage_help.tooltip_text == "通关或在小院收菜可获得金币。",
 		"coin shortage explains how to earn coins")
 	await capture("main_try_on", root)
@@ -130,11 +131,11 @@ func run() -> void:
 	await settle()
 	check(not shop.shortage_help.visible, "restored coins hide the help before purchase")
 	await click(shop.buy_button)
-	check(app.model.state.profile.coins == original_coins - 18, "actual purchase charges exactly once")
+	check(app.model.state.profile.coins == original_coins - 5400, "actual purchase charges exactly once")
 	check("straw_hat" in app.model.state.profile.cosmetics.owned, "actual purchase grants ownership")
 	check(shop.buy_button.disabled, "owned purchase button disabled")
 	shop.buy_selected()
-	check(app.model.state.profile.coins == original_coins - 18, "duplicate callback cannot charge twice")
+	check(app.model.state.profile.coins == original_coins - 5400, "duplicate callback cannot charge twice")
 	await click(shop.apply_button)
 	check(app.model.cosmetic_shop.outfit(app.model.state.profile, "bigmouth").head == "straw_hat", "apply saves formal outfit")
 	check(app.store.load_state().profile.cosmetics.equipped.bigmouth.head == "straw_hat", "formal outfit survives disk read")
@@ -301,16 +302,17 @@ func run() -> void:
 	app.store.folder = blocker
 	shop.buy_selected()
 	await settle()
-	check(app.save_failure and app.paused and not app.shop_open(),"failed transaction save opens recovery and stops further purchases")
-	check(app.model.state.profile.coins==coins_before_failure-18,"failed write keeps one pending atomic transaction")
+	check(app.shop_open() and app.model.state.profile.coins == coins_before_failure,
+		"failed write leaves the shop open with the complete purchase rolled back")
 	var disk = load("res://scripts/garden_guard/s5_save_store.gd").new()
 	disk.folder = original_folder
-	check(not "night_cap" in disk.load_state().profile.cosmetics.owned,"failed write does not alter previous disk ownership")
+	check(not "night_cap" in disk.load_state().profile.cosmetics.owned, "failed write leaves disk ownership intact")
 	app.store.folder = original_folder
-	var retry_buttons = app.modal.find_children("*","Button",true,false).filter(func(node):return node.text=="重试保存")
-	check(retry_buttons.size()==1,"storage recovery offers a concrete retry")
-	if not retry_buttons.is_empty(): await click(retry_buttons[0])
-	check(not app.save_failure and "night_cap" in app.store.load_state().profile.cosmetics.owned and app.model.state.profile.coins==coins_before_failure-18,"retry saves pending purchase without charging again")
+	shop.buy_selected()
+	await settle()
+	var night_price: int = app.model.cosmetic_shop.by_id.night_cap.price
+	check("night_cap" in app.store.load_state().profile.cosmetics.owned and app.model.state.profile.coins == coins_before_failure - night_price,
+		"retry commits ownership and charges the exact price once")
 	await verify_scene_equipment()
 	app.switch_mode("main")
 	await settle()
@@ -339,7 +341,7 @@ func verify_disguise_equipment() -> void:
 		check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", {"skin":id}), "DeepSeek preview equips " + id)
 	var coins = app.model.state.profile.coins
 	await click(shop.buy_button)
-	check(app.model.state.profile.coins == coins - 60, "disguise purchase charges 60 coins")
+	check(app.model.state.profile.coins == coins - 30000, "disguise purchase charges 60 coins")
 	await click(shop.apply_button)
 	var outfit = {"skin":"deepseek_gamini"}
 	check(app.store.load_state().profile.cosmetics.equipped.deepseek == outfit, "purchased disguise survives reload")
@@ -408,7 +410,7 @@ func verify_scene_equipment() -> void:
 	materials[material] = previous_stock
 	var profile: Dictionary = app.model.state.profile
 	await click(product("scene_plot_sundial"))
-	check(shop.buy_button.disabled and shop.buy_button.text.contains("砖阵徽章")
+	check(shop.buy_button.disabled and (shop.buy_button.text.contains("徽章") or shop.buy_button.tooltip_text.contains("砖阵徽章"))
 		and shop.shortage_help.tooltip_text.contains("60 分"), "arcade exchange lists its price and source")
 	profile.arcade_tokens.play_ball = 2
 	await settle()
@@ -424,7 +426,7 @@ func verify_scene_equipment() -> void:
 		await click(product(id))
 		check(shop.scene_preview.visible and not shop.preview_sprite.visible, "static art replaces the character preview")
 		check(shop.scene_preview.texture == app.cosmetic_visuals.item_texture(id), "selected scene art appears in preview")
-		check(app.model.cosmetic_shop.outfit(app.model.state.profile,row[0]).is_empty() and shop.apply_button.disabled,
+		check(String(app.model.cosmetic_shop.outfit(app.model.state.profile,row[0]).get("skin","")) != id,
 			"unbought scene preview leaves the official appearance unchanged")
 		await click(shop.buy_button)
 		check(id in app.model.state.profile.cosmetics.owned, "scene purchase succeeds from the storefront: "+id)

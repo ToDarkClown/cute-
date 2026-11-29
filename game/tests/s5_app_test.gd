@@ -41,7 +41,7 @@ func run() -> void:
 	for l in app.model.data.levels:
 		if not l.id in app.model.state.profile.cleared:app.model.state.profile.cleared.append(l.id)
 		app.model.unlock_clear(l.id)
-	app.model.add_coins(66)
+	app.model.add_coins(13500)
 	for talent_id in ["roots","watch","orbit","paper"]:
 		check(app.model.buy_tree_talent(talent_id),"fixture unlocks "+talent_id)
 	app.model.start_mission(false,"G098")

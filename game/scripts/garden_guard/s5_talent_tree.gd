@@ -157,11 +157,15 @@ func select(id: String) -> void:
 		button.add_theme_stylebox_override("hover",surface(Color("f5e4af"),GREEN,24))
 		button.modulate=Color.WHITE if ready or active or key==id else Color(.82,.83,.76)
 	var profile: Dictionary=app.model.state.profile
-	balance.text="金币 %d\n已解锁 %d / %d" % [profile.coins,profile.tree.size(),Progress.NODES.size()]
+	balance.text="金币 %s\n已解锁 %d / %d" % [app.model.Economy.format(profile.coins),profile.tree.size(),Progress.NODES.size()]
 	detail_title.text="%s · %s" % [BRANCHES[garden.family[id]].name,node.name] if garden.family.has(id) else node.name
-	detail_effect.text=node.effect
+	var gate: String = app.model.talent_gate(id)
+	var conditions: Array[String] = []
+	if not node.parent.is_empty():conditions.append("前置 "+Progress.NODES[node.parent].name)
+	if not gate.is_empty():conditions.append("通关 "+gate)
+	detail_effect.text = node.effect + ("\n"+" · ".join(conditions) if not conditions.is_empty() else "")
 	detail_status.text="已解锁" if owned else status if not status.is_empty() else "条件已满足"
-	buy.text="已解锁" if owned else "解锁 · %d 金币" % node.cost
+	buy.text="已解锁" if owned else "解锁 · %s 金币" % app.model.Economy.format(app.model.talent_price(id))
 	buy.disabled=not status.is_empty()
 	garden.queue_redraw()
 

@@ -42,6 +42,11 @@ func run() -> void:
 	check(c.meals[r.id]==1 and not app.model.camp_goals.cook_once(r.id),"failed second cook does not duplicate inventory")
 	app.s4_menu.cooking();await frames();check(find(app.modal,"搅拌一次")==null,"manual stirring gate removed")
 	app.close_modal();var previous_message=app.toast.text;app.s4_menu.reports();await press("关闭",true);check(app.toast.text==previous_message,"closing read-only menu never fakes a save")
+	var fresh_wallet: Dictionary = app.model.fresh().profile
+	check(fresh_wallet.coins==6000,"new Economy V3 profile starts with 6000 coins")
+	var root_price: int = app.model.talent_price("roots")
+	app.model.add_coins(root_price-1-int(app.model.state.profile.coins))
+	check(app.model.talent_tree_status("roots").begins_with("还差") and not app.model.buy_tree_talent("roots"),"root talent rejects an explicitly insufficient balance")
 	app.s4_menu.talents();await frames()
 	var purchase=app.modal.find_child("BuyTalent",true,false)
 	check(purchase is Button and purchase.disabled and app.model.state.profile.tree.is_empty(),"unaffordable talent cannot be purchased")
@@ -112,9 +117,10 @@ func run() -> void:
 	var route: Dictionary=app.model.state.battle.route
 	check(app.main_view.route_surface.centers.size()==route.masks.size(),"road surface covers each shared route cell once")
 	app.preview=false;app.request_save()
-	var save_start=Time.get_ticks_msec();check(app.store.save(app.model.state.duplicate(true)),"direct save serializes with background save: "+app.store.error)
+	var save_start=Time.get_ticks_msec()
+	check(app.flush_save(),"background writer completes before a synchronous write")
+	check(app.store.save(app.model.state),"direct save uses the sequence published by the background writer: "+app.store.error)
 	check(Time.get_ticks_msec()-save_start<2000,"concurrent save completes without a stalled UI")
-	check(app.flush_save(),"background writer completes after serialized save")
 	var restored=app.store.load_state();check(restored!=null and restored.battle.level=="G100","concurrent saves leave readable complete JSON")
 	app.preview=true
 	await RenderingServer.frame_post_draw;root.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_flow_main.png")
@@ -124,18 +130,21 @@ func run() -> void:
 	check(app.main_view.forecast.disabled,"no more waves leaves no empty details popup")
 	app.model.state.settings.large_text=false
 	check(app.model.start_mission(false,"L04"),"two-lane bamboo map available")
-	app.model.add_coins(42)
-	for id in ["roots","watch","orbit"]:app.model.buy_tree_talent(id)
+	for id in ["roots","watch","orbit"]:
+		var price: int = app.model.talent_price(id)
+		app.model.add_coins(maxi(0, price - app.model.state.profile.coins))
+		check(app.model.buy_tree_talent(id),"high ground fixture unlocks "+id+": "+app.model.last_error)
 	app.model.state.battle.food=30
 	var elevated: int=app.model.state.battle.route.highground_pad
 	check(app.model.place("deepseek",elevated),"guardian can stand on the high ground")
+	check(app.model.state.battle.guardians.any(func(guard):return guard.actor=="deepseek" and guard.pad==elevated),"high ground assertion measures DeepSeek on the authored pad")
 	app.model.place("bigmouth",1 if elevated==0 else 0)
 	app.main_view.rebuild()
 	await frames()
 	var first_guard: Dictionary=app.model.state.battle.guardians[0]
 	var view: Node2D=app.main_view.nodes[first_guard.id]
 	check(is_equal_approx(view.sprite.position.y+view.foot_offset*view.sprite.scale.y,view.ground_y),"sprite feet track the ground during idle")
-	check(not app.main_view.wetland_points.is_empty() and app.main_view.ground_details.size()<=15,"wetland and spaced scenery are derived from the route")
+	check(not app.main_view.route_surface.wetland_cells.is_empty() and app.main_view.decor_nodes.size()>10,"wetland and composed scenery is derived from the route")
 	check(app.main_view.route_surface.surface_id=="M02","bamboo roadway uses its own surface")
 	var shots: String=OS.get_cmdline_user_args()[0].get_base_dir()
 	await RenderingServer.frame_post_draw

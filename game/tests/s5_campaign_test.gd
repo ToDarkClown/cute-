@@ -66,8 +66,13 @@ func spend(m: RefCounted, strategy: int) -> void:
 		var basket=0 if b.goal.hp[0]<b.goal.hp[1] else 1
 		if b.goal.hp[basket]<6:m.repair(basket)
 	elif b.hp<10:m.repair()
+func deploy_skill(_model: RefCounted, _strategy: int) -> void:
+	pass
+
 func play(level_id: String, recipe_id: String, variant: String, strategy: int = 0, modifier: String = "", elite: bool = false) -> Dictionary:
+	var started := Time.get_ticks_usec()
 	var m=Model.new();profile_for(m,level_id)
+	var opening_wallet: int = m.state.profile.coins
 	if not modifier.is_empty() and not level_id in m.state.profile.cleared:m.state.profile.cleared.append(level_id);m.unlock_clear(level_id)
 	if elite and not "L03" in m.state.profile.cleared:m.state.profile.cleared.append("L03");m.unlock_clear("L03")
 	if not m.start_mission(false,level_id,modifier,elite):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":"mission entry rejected"}
@@ -78,10 +83,13 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 		visited.append(b.wave)
 		if not m.start_wave():break
 		var ticks=0
-		while b.phase=="battle" and ticks<10000:m.tick();ticks+=1
+		while b.phase=="battle" and ticks<10000:
+			deploy_skill(m, strategy)
+			m.tick()
+			ticks+=1
 		var v=Store.new()
 		if not v.valid(m.state):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":v.error}
-		samples.append({"wave":b.wave,"ticks":ticks,"hp":b.hp,"food":b.food,"leaks":b.leaks,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"pad":g.pad}),"goal":b.goal.duplicate(true),"damage":b.report.damage,"heal":b.report.heal,"snail_heal":b.report.snail_heal,"shield_absorbed":b.report.shield_absorbed,"skills":b.report.get("skills",{}).duplicate(true)})
+		samples.append({"wave":b.wave,"ticks":ticks,"hp":b.hp,"food":b.food,"leaks":b.leaks,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"pad":g.pad,"hp":g.hp,"max_hp":m.stats(g.actor).hp}),"goal":b.goal.duplicate(true),"damage":b.report.damage,"heal":b.report.heal,"snail_heal":b.report.snail_heal,"shield_absorbed":b.report.shield_absorbed,"skills":b.report.get("skills",{}).duplicate(true)})
 		var reward_count=0
 		while b.phase=="reward":
 			reward_count+=1
@@ -93,7 +101,7 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 			m.complete_goal()
 		if b.phase=="prep":spend(m,strategy)
 		if ticks>=10000:break
-	return {"level":level_id,"route":recipe_id,"variant":variant,"strategy":strategy,"modifier":modifier,"elite":elite,"outcome":b.phase,"hp":b.hp,"leaks":b.leaks,"goal":b.goal,"supply_used":b.assist_used,"talents":b.talents,"tree":b.get("tree",[]),"balance_revision":b.balance_revision,"report":b.report.duplicate(true),"samples":samples}
+	return {"simulation_seconds":samples.reduce(func(total, wave):return total + wave.ticks, 0) * m.STEP,"compute_seconds":(Time.get_ticks_usec() - started) / 1000000.0,"coins_paid":m.state.profile.coins - opening_wallet,"food":b.food,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"hp":g.hp,"max_hp":m.stats(g.actor).hp}),"skill_uses":b.get("tool_events", []).size(),"level":level_id,"route":recipe_id,"variant":variant,"strategy":strategy,"modifier":modifier,"elite":elite,"outcome":b.phase,"hp":b.hp,"leaks":b.leaks,"goal":b.goal,"supply_used":b.assist_used,"talents":b.talents,"tree":b.get("tree",[]),"balance_revision":b.balance_revision,"report":b.report.duplicate(true),"samples":samples}
 func checkpoint() -> void:
 	var args=OS.get_cmdline_user_args()
 	if args.is_empty():return

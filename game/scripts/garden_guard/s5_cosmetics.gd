@@ -13,6 +13,7 @@ const EXPANSION_PATH = "res://data/s5_shop_expansion.json"
 const DISGUISES_PATH = "res://data/s5_shop_disguises.json"
 const SCENES_PATH = "res://data/s5_shop_scenes.json"
 const SCENE_MODELS_PATH = "res://data/s5_shop_scene_models.json"
+const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
 const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
 const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 var items: Array = []
@@ -64,6 +65,9 @@ func _init() -> void:
 		by_id[item.id] = item
 	for kind in ARCADE_TOKENS:
 		by_id[ARCADE_TOKENS[kind].item].token = kind
+	for item in items:
+		if not item.has("exchange") and not item.has("token"):
+			item.price = Wallet.Rules.shop_price(int(item.price), item.kind)
 
 static func install(profile: Dictionary) -> void:
 	if not profile.has("cosmetics"):
@@ -137,7 +141,7 @@ func price_text(item: Dictionary) -> String:
 		return "%s × %d" % [token.name, token.cost]
 	if item.has("exchange"):
 		return "%s × %d" % [Garden.crop_name(item.exchange.crop), item.exchange.amount]
-	return "%d 金币" % item.price
+	return "%s 金币" % Wallet.Rules.format(item.price)
 
 func cost_problem(profile: Dictionary, item: Dictionary, materials: Dictionary) -> String:
 	if item.has("token"):
@@ -151,7 +155,7 @@ func cost_problem(profile: Dictionary, item: Dictionary, materials: Dictionary) 
 		if shortfall > 0:
 			return "%s不足，还差 %d 份" % [Garden.crop_name(item.exchange.crop), shortfall]
 	elif profile.get("coins", 0) < item.price:
-		return "还差 %d 金币" % (item.price - profile.get("coins", 0))
+		return "还差 %s 金币" % Wallet.Rules.format(item.price - profile.get("coins", 0))
 	return ""
 
 func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> String:
@@ -176,7 +180,8 @@ func purchase(profile: Dictionary, id: String, materials: Dictionary = {}) -> St
 		var material := Garden.material(item.exchange.crop)
 		materials[material] -= item.exchange.amount
 	else:
-		profile.coins -= item.price
+		if not Wallet.spend(profile, int(item.price), "shop", "shop/"+id).ok:
+			return "购买未完成"
 	profile.cosmetics.owned.append(id)
 	return ""
 

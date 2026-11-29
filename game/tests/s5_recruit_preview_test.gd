@@ -73,8 +73,12 @@ func check_skin_preview() -> void:
 	var view: Control=app.main_view
 	var profile: Dictionary=app.model.state.profile
 	var shop: RefCounted=app.model.cosmetic_shop
-	profile.coins=10000
-	for item in ["bigmouth_garden","bigmouth_palette","straw_hat","paper_ring","claude_coco"]:
+	var items := ["bigmouth_garden","bigmouth_palette","straw_hat","paper_ring","claude_coco"]
+	var budget := 0
+	for item in items:
+		budget += int(shop.by_id[item].price)
+	app.model.Wallet.credit(profile,maxi(0,budget-profile.coins),"legacy","recruit_preview/wardrobe_fixture")
+	for item in items:
 		check(shop.purchase(profile,item).is_empty(),"purchase test appearance: "+item)
 	var outfit := {"skin":"bigmouth_garden","color":"bigmouth_palette","head":"straw_hat","aura":"paper_ring"}
 	check(shop.apply_outfit(profile,"bigmouth",outfit).is_empty(),"equip guardian skin with palette and accessories")

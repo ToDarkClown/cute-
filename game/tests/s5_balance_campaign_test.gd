@@ -10,10 +10,23 @@ func profile_for(m: RefCounted, level_id: String) -> void:
 		var old_level: Dictionary=m.campaign.base_level(level_id)
 		if "--before-tuning" in args:m.Balance.install_support_enemies(old_level)
 		m.campaign.overrides[level_id]=old_level
-	if not "--campaign-tree" in OS.get_cmdline_user_args():return
-	# The fixture grants earlier stage clears without playing those stages.
-	m.add_coins(m.state.profile.cleared.filter(func(id):return id.begins_with("G")).size()*m.Progress.CLEAR_COINS)
-	for id in CAMPAIGN_TREE:check(m.buy_tree_talent(id),"buy campaign talent "+id)
+	if "--full-economy-tree" in args:
+		var cleared: Array = m.state.profile.cleared.duplicate()
+		for gate in m.Economy.config().talent_gates.values():
+			if gate not in m.state.profile.cleared:m.state.profile.cleared.append(gate)
+		m.add_coins(284400)
+		for id in m.Progress.NODES:
+			check(m.buy_tree_talent(id), "buy full-tree talent " + id)
+		m.state.profile.cleared = cleared
+	elif "--campaign-tree" in args:
+		var budget := 0
+		for id in m.state.profile.cleared:
+			var prior: Dictionary = m.Economy.battle_quote(id, true)
+			budget += int(prior.base + prior.chapter)
+		m.add_coins(budget)
+		for id in CAMPAIGN_TREE:
+			if m.talent_tree_status(id).is_empty():
+				check(m.buy_tree_talent(id), "buy stage-eligible talent " + id)
 
 func spend(m: RefCounted,strategy: int) -> void:
 	var b=m.state.battle
@@ -55,7 +68,6 @@ func spend(m: RefCounted,strategy: int) -> void:
 
 func run() -> void:
 	var source=Model.new();var quick="--quick" in OS.get_cmdline_user_args()
-	var expected_tree: Array=CAMPAIGN_TREE if "--campaign-tree" in OS.get_cmdline_user_args() else []
 	var ids=["G001","G005","G011","G020","G031","G041","G046","G060","G070","G071","G082","G090","G100"] if quick else source.campaign.levels.keys()
 	var strategies=[0,1]
 	for arg in OS.get_cmdline_user_args():
@@ -64,6 +76,9 @@ func run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--strategy="):strategies=[arg.get_slice("=",1).to_int()]
 	for id in ids:
+		var tree_fixture = Model.new()
+		profile_for(tree_fixture,id)
+		var expected_tree: Array = tree_fixture.state.profile.tree
 		for strategy in strategies:
 			var level=source.campaign.levels[id]
 			var result=play(id,level.recipe.id,"A",strategy)

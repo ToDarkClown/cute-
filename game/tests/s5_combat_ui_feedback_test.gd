@@ -226,22 +226,26 @@ func run() -> void:
 	battle.harvest_count = 1
 	battle.plots[0] = model.crop(battle.plot_crops[0]).main_waves
 	var coins_before: int = model.state.profile.coins
+	var quote: Dictionary = model.Economy.battle_quote(battle.level, battle.level not in model.state.profile.cleared)
+	var expected_coins: int = quote.base + quote.chapter + quote.replay
 	view.plot_action(0)
 	await frames()
 	check(battle.phase == "victory" and "G001" in model.state.profile.cleared, "final harvest settles and unlocks the next level")
 	check(app.battle_result_effect != null and not app.modal_open and app.battle_result_effect.won,
 		"victory feedback plays over the field before the result dialog")
-	check(model.state.profile.coins == coins_before + model.Progress.CLEAR_COINS,
+	check(model.state.profile.coins == coins_before + expected_coins,
 		"victory coins are already credited while the animation plays")
 	await create_timer(0.40).timeout
-	check(view.nodes[winning_guard.id].position.y < model.pad_position(winning_guard.pad).y,
-		"a surviving guardian jumps on the field")
-	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "金币 +%d" % model.Progress.CLEAR_COINS) != null,
+	var celebrant = view.nodes[winning_guard.id]
+	check(celebrant.position == model.pad_position(winning_guard.pad)
+		and celebrant.sprite.position.y + celebrant.foot_offset * celebrant.sprite.scale.y < celebrant.ground_y,
+		"a surviving guardian jumps without moving its sort anchor")
+	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "金币 +%d" % expected_coins) != null,
 		"the victory banner shows the coin reward without overlapping floating balances")
 	await screenshot("victory_feedback")
 	press(KEY_SPACE)
 	await frames()
-	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + model.Progress.CLEAR_COINS,
+	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + expected_coins,
 		"skipping victory feedback clears the effect and preserves the single payout")
 	check(app.modal_open and app.modal_actions.get_child_count() == 2 and app.modal_actions.get_child(0).text == "原路重试"
 		and app.modal_actions.get_child(1).text == "下一关", "next level is the rightmost action")
@@ -250,7 +254,22 @@ func run() -> void:
 	check(result_center.distance_to(board_center) < 1, "battle result is centered on the board")
 	app.toast_time = 0
 	await frames()
-	check(app.active_box.size.y < 320, "battle result hugs content after the notice")
+	# The result plate is a content modal now: it must hug its own content
+	# instead of reserving a fixed page height, and every row must stay whole.
+	var plate: Rect2 = app.active_box.get_global_rect()
+	var content_bounds: Rect2 = app.content_layout.get_global_rect()
+	check(plate.size.y <= content_bounds.size.y + 46.0,
+		"battle result plate hugs the content column")
+	var clipped := 0
+	for row in app.content_body.get_children():
+		if row is Control and row.visible and row.get_combined_minimum_size().y > row.size.y + 1.5:
+			clipped += 1
+	check(clipped == 0, "no result row is vertically clipped")
+	check(app.modal_actions.get_global_rect().end.y <= plate.end.y - 8.0,
+		"result actions stay inside the plate")
+	check(plate.position.y >= app.main_view.board.get_global_rect().position.y
+		and plate.end.y <= view.command_note.get_global_rect().position.y,
+		"result plate keeps the level sign and the battle bar uncovered")
 	await screenshot("result_compact")
 	app.close_modal()
 	battle.phase = "prep"

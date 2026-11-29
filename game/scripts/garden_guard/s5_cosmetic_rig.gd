@@ -11,6 +11,7 @@ var hat_anchors: Dictionary = {}
 var aura_origin = Vector2.ZERO
 var clock = 0.0
 var reduced_motion = false
+var presentation_paused := false
 var suspended = false
 var last_key = ""
 var missing: Dictionary = {}
@@ -62,7 +63,17 @@ func sync_pose() -> void:
 	var origin = body.offset
 	if not body.centered: origin += texture.get_size() * 0.5
 	var key = str(body.animation) + ":" + str(body.frame)
-	var pose = poses.get(str(body.animation), {}).get(str(body.frame), {})
+	var clip_poses: Dictionary = poses.get(str(body.animation), {})
+	var pose: Dictionary = clip_poses.get(str(body.frame), {})
+	if pose.is_empty() and not clip_poses.is_empty():
+		# An extended battle clip can carry more frames than the authored
+		# accessory anchors. Hold the nearest earlier anchor so a hat or halo
+		# stays attached instead of snapping to the canvas origin.
+		var nearest := -1
+		for authored in clip_poses.keys():
+			var index := int(authored)
+			if index <= body.frame and index > nearest: nearest = index
+		if nearest >= 0: pose = clip_poses.get(str(nearest), {})
 	if head.texture != null:
 		if not pose.has("head"):
 			if not missing.has(key):
@@ -90,7 +101,7 @@ func sync_pose() -> void:
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(body): return
-	if not reduced_motion: clock += minf(delta, 0.1)
+	if not reduced_motion and not presentation_paused: clock += minf(delta, 0.1)
 	# Breathing, per-node movement and flip_h have no frame-change signal.
 	# Reading their transform here also supports direct frame assignments.
 	sync_pose()

@@ -281,7 +281,7 @@ func present_events() -> void:
 					var spore=picture(main_view.stage,"s3_spore_projectile",Rect2(source.position-Vector2(16,50),Vector2(32,32)))
 					if model.state.settings.reduced_motion:spore.position=p-Vector2(16,50);fade_node(spore)
 					else:
-						var tween=create_tween();tween.tween_property(spore,"position",p-Vector2(16,50),.18);tween.tween_callback(spore.queue_free)
+						var tween=battle_tween(spore);tween.tween_property(spore,"position",p-Vector2(16,50),.18);tween.tween_callback(spore.queue_free)
 			elif event.kind=="bell_pulse":play_s3_fx("fx_bell_wave",p,"bell_chime",false)
 			else:
 				audio.sound("root_rustle" if event.facility=="root_trap" else "pod_snap",false)
@@ -308,14 +308,19 @@ func present_events() -> void:
 					var leaf=picture(main_view.stage,"leaf_projectile",Rect2(source.position-Vector2(16,35),Vector2(32,16)))
 					if model.state.settings.reduced_motion:leaf.position=p-Vector2(16,35);fade_node(leaf)
 					else:
-						var flight=create_tween();flight.tween_property(leaf,"position",p-Vector2(16,35),.18);flight.tween_callback(leaf.queue_free)
+						var flight=battle_tween(leaf);flight.tween_property(leaf,"position",p-Vector2(16,35),.18);flight.tween_callback(leaf.queue_free)
 			audio.sound("care" if event.kind == "heal" else "guard",false)
 		elif event.kind == "retreat":
+			if main_view.has_method("sync_guard_animation") and main_view.nodes.has(event.id) and main_view.nodes[event.id].guard_animation != null:
+				continue
 			var actor=event.actor if not model.definition(event.actor,false).has("actor") else model.definition(event.actor,false).actor
 			var node = preload("res://scripts/garden_guard/actor_view.gd").new(); node.setup(art,actor,.85); node.show_bar = false; node.position = Vector2(event.position[0],event.position[1]); node.set_pose("hurt"); main_view.stage.add_child(node); fade_node(node)
 
+func battle_tween(node: CanvasItem) -> Tween:
+	return node.create_tween()
+
 func fade_node(node: CanvasItem) -> void:
-	var tween = create_tween().set_parallel(true)
+	var tween = battle_tween(node).set_parallel(true)
 	tween.tween_property(node,"modulate:a",0,.65)
 	if not model.state.settings.reduced_motion: tween.tween_property(node,"position:y",node.position.y-20,.65)
 	tween.chain().tween_callback(node.queue_free)
@@ -473,7 +478,12 @@ func play_s3_fx(id: String, p: Vector2, sound: String, desktop: bool) -> void:
 	(main_view.stage if not desktop else desktop_view).add_child(fx)
 	if model.state.settings.reduced_motion:fx.frame=2;fx.speed_scale=0
 	else:fx.play("play")
-	get_tree().create_timer(.4).timeout.connect(fx.queue_free)
+	if desktop:
+		get_tree().create_timer(.4).timeout.connect(fx.queue_free)
+	else:
+		var lifetime := battle_tween(fx)
+		lifetime.tween_interval(.4)
+		lifetime.tween_callback(fx.queue_free)
 
 func open_settings() -> void:
 	if model.state.mode == "main" and model.state.battle.phase == "battle": paused = true; accumulator = 0

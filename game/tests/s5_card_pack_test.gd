@@ -128,7 +128,7 @@ func run() -> void:
 	app.model.state.profile.card_pity.deluxe = 11
 	app.model.state.settings.reduced_motion=false
 	app.model.state.settings.large_text=true
-	app.model.state.profile.coins=200
+	app.model.state.profile.coins=20000
 	# 真实入口在主窗：桌宠/打字模式下街机是另一套窗口，代表不了主流程
 	app.switch_mode("main")
 	await process_frame
@@ -151,8 +151,8 @@ func run() -> void:
 	if not is_instance_valid(opening):finish();return
 	check(opening.size==Vector2(1280,720),"演出使用 1280×720 逻辑尺寸")
 	check(opening._stand and opening._payload==null,"进台只是选包，还没购买")
-	check(app.model.state.profile.coins==200,"进台不扣费")
-	check(opening._balance_label.visible and opening._balance_label.text == "金币 200", "选包界面显示当前金币")
+	check(app.model.state.profile.coins==20000,"进台不扣费")
+	check(opening._balance_label.visible and opening._balance_label.text == "金币 20,000", "选包界面显示当前金币")
 	check(app.modal.find_child("PackCard_normal",true,false)!=null and app.modal.find_child("PackCard_deluxe",true,false)!=null,"三档卡包并排展示在同一个界面里")
 	for style in ["normal", "premium", "deluxe"]:
 		var pack := opening.find_child("PackCard_" + style, true, false) as Control
@@ -193,31 +193,31 @@ func run() -> void:
 			await process_frame
 			press_escape()
 			check(opening.find_child("PackOddsDetails", true, false) == null and app.card_stage, "Esc 关闭概率表并留在选包台")
-		check(opening._payload == null and app.model.state.profile.coins == 200, "查看概率不扣费")
+		check(opening._payload == null and app.model.state.profile.coins == 20000, "查看概率不扣费")
 	# 三包并排后要先点一个包才会聚焦到中间
 	var premium = app.modal.find_child("PackCard_premium",true,false)
 	check(premium != null,"高级卡包节点存在")
 	if premium == null:finish();return
 	app.model.state.profile.coins = 0
 	click_card(premium)
-	check(opening._hint.visible and opening._hint.text == "还差 39 金币"
+	check(opening._hint.visible and opening._hint.text == "还差 3,900 金币"
 		and opening._payload == null and opening._pack == null, "余额不足时在卡桌引导区显示缺少的金币")
-	check(opening._hint.mouse_filter == Control.MOUSE_FILTER_IGNORE and not app.toast.text.contains("还差 39 金币"),
+	check(opening._hint.mouse_filter == Control.MOUSE_FILTER_IGNORE and not app.toast.text.contains("还差 3,900 金币"),
 		"卡桌提示不拦截选择，也不会出现在主线通知层")
 	check(not opening._hint.has_theme_stylebox_override("normal"), "选包时的余额不足提示没有底框")
 	await shot(root,"pack_funds_warning")
 	if opening._hint_timer == null:finish();return
 	opening._hint_timer.custom_step(4.1)
 	check(opening._hint.text == "点一个卡包", "警示到期后恢复选包引导")
-	app.model.state.profile.coins = 200
+	app.model.state.profile.coins = 20000
 	click_card(premium)
 	check(not opening._hint.visible, "成功选包时立即收起旧提示")
-	check(app.model.state.profile.coins == 161 and opening._balance_label.text == "金币 161", "点选高级包立即扣除 39 金币并更新余额")
+	check(app.model.state.profile.coins == 16100 and opening._balance_label.text == "金币 16,100", "点选高级包立即扣除 39 金币并更新余额")
 	var cost: Node = opening.find_child("CardPackCoinCost", true, false)
-	check(cost != null and (cost as Label).text == "−39", "扣费同时播放减金币飘字")
+	check(cost != null and (cost as Label).text == "−3,900", "扣费同时播放减金币飘字")
 	var disk: Dictionary = app.store.load_state()
-	check(disk.profile.coins == 161 and disk.profile.card_dex.size() == 5 and disk.profile.has("card_pack_pending"), "选包时保存已扣费的待翻卡包")
-	check(disk.profile.card_pack_pending.price == 39, "存档记录实际扣除的包价")
+	check(disk.profile.coins == 16100 and disk.profile.card_dex.size() == 5 and disk.profile.has("card_pack_pending"), "选包时保存已扣费的待翻卡包")
+	check(disk.profile.card_pack_pending.price == 3900, "存档记录实际扣除的包价")
 	var first_has_five: bool = opening._payload.cards.any(func(card): return card.star == 5)
 	check(disk.profile.card_pity == {"normal":0, "premium":0 if first_has_five else 1, "deluxe":11}, "购买只保存所选档位的保底变化")
 	check(disk.profile.card_dex_new.size() == 5 and disk.mode == "main", "首包五张新卡和主线模式写入存档")
@@ -232,13 +232,13 @@ func run() -> void:
 		button_input(swipe_start, true)
 		drag_input(swipe_start + delta)
 		button_input(swipe_start + delta, false)
-		check(opening.state==opening.State.WAIT_TEAR and app.model.state.profile.coins==161,"短拖、反向和纵向拖动不撕开，也不再扣费")
+		check(opening.state==opening.State.WAIT_TEAR and app.model.state.profile.coins==16100,"短拖、反向和纵向拖动不撕开，也不再扣费")
 	# 有些快速拖动先收到按下和松开，松开位置仍应完成手势。
 	button_input(swipe_start, true)
 	button_input(swipe_start + Vector2(180, 12), false)
 	if opening._payload == null:finish();return
 	var first_payout: int = opening._payload.meta.coin_total
-	var first_balance := 161 + first_payout
+	var first_balance := 16100 + first_payout
 	check(first_payout > 0, "首包五张新卡也计算金币")
 	for card in opening._payload.cards:
 		check(Collection.has_cell(disk.profile.card_dex, String(card.card_id), card.star), "首包各星级卡位可从磁盘恢复")
@@ -254,7 +254,7 @@ func run() -> void:
 		var glow: Color = card._glow.get_theme_stylebox("panel").shadow_color
 		check((glow.r < 0.1 and glow.g < 0.1 and glow.b < 0.1) if card.data.star == 1
 			else glow == Color(card.data.star_color(), glow.a) and glow.a > 0.0, "普通卡使用阴影，高星卡使用对应颜色的光晕")
-		var base: int = Collection.PACKS.premium.pay[card.data.star - 1]
+		var base: int = int(Model.Economy.config().packs.premium.pay[card.data.star - 1])
 		check(card.data.coin_value == ceili(1.5 * base) and card._price_row.visible, "首次获得的卡显示加成后的金币")
 		check(is_zero_approx(card._price_row.get_global_transform().get_rotation()), "单卡金额保持水平")
 	var hover_at := first.get_global_transform_with_canvas() * Vector2(70, 96)
@@ -275,7 +275,7 @@ func run() -> void:
 	opening.skip_to_results()
 	opening.skip_to_results()
 	check(app.model.state.profile.coins == first_balance, "跳过不重复结算")
-	check(opening._reward_number.text == opening._signed(first_payout - 39) and opening._reward_details.text.contains(str(first_payout)), "首包持续显示净收益、总价值和原包价")
+	check(opening._reward_number.text == opening._signed(first_payout - 3900) and opening._reward_details.text.contains(Model.Economy.format(first_payout)), "首包持续显示净收益、总价值和原包价")
 	await shot(root,"results")
 	if not await activate(app.modal,"CardPackDex"):finish();return
 	await check_book(root, "arcade")
@@ -290,7 +290,7 @@ func run() -> void:
 	var again = app.card_opening
 	check(is_instance_valid(again) and again!=opening and again._payload==null,"再来一包回到新的选包台")
 	check(app.model.state.profile.coins == first_balance, "返回选包不会自动购买")
-	var second_balance := first_balance - int(Collection.PACKS.normal.price)
+	var second_balance := first_balance - Collection.pack_price("normal")
 	var second: Control = again.find_child("PackCard_normal", true, false)
 	var saved_profile: Dictionary = app.model.state.profile.duplicate(true)
 	var save_folder: String = app.store.folder
@@ -338,12 +338,12 @@ func run() -> void:
 	var awarded: int = replay_payload.meta.coins_awarded
 	check(awarded == replay_payload.meta.coin_total, "本包到账金币等于五张卡的金额之和")
 	var shown: int = awarded - again._pack_coins_left
-	check(shown < awarded and again._balance_label.text == "金币 %d" % (second_balance + shown), "保存完成后钱包等待金币到达再滚动")
+	check(shown < awarded and again._balance_label.text == "金币 %s" % Model.Economy.format(second_balance + shown), "保存完成后钱包等待金币到达再滚动")
 	again.skip_to_results()
 	var settled: Dictionary = app.store.load_state()
 	check(settled.profile.coins == second_balance + awarded and app.model.state.profile.coins == settled.profile.coins and not settled.profile.has("card_pack_pending"), "翻完后奖励只入账一次且已保存")
 	check(settled.profile.card_pity == second_disk.profile.card_pity, "翻完结算也不重复累计保底")
-	check(again._balance_label.text == "金币 %d" % settled.profile.coins and again._reward_number.text == again._signed(awarded - 19), "跳过演出立即显示实收余额和净收益")
+	check(again._balance_label.text == "金币 %s" % Model.Economy.format(settled.profile.coins) and again._reward_number.text == again._signed(awarded - 1900), "跳过演出立即显示实收余额和净收益")
 	press_escape()
 	await process_frame
 	await process_frame
@@ -630,7 +630,7 @@ func check_result_feedback() -> void:
 			await create_timer(0.02).timeout
 		check(saw_total and saw_wallet_roll, "先累计到总价值，再滚动钱包 %d" % tier)
 		check(opening._reward_number.text == opening._signed(net) and opening._reward_details.text.contains(str(total))
-			and opening._balance_label.text == "金币 %d" % ledger.coins, "净收益、总价值、到账余额准确且持续展示 %d" % tier)
+			and opening._balance_label.text == "金币 %s" % Model.Economy.format(ledger.coins), "净收益、总价值、到账余额准确且持续展示 %d" % tier)
 		if tier >= RewardStyle.Profit.SMALL:
 			check(cues.count(Opening._cabinet_sounds.clip(Opening.RESULT_CUES[tier])) == 1, "收益档音效只播放一次 %d" % tier)
 		else:
@@ -674,7 +674,7 @@ func check_interrupted_wallet() -> void:
 	await wait_for_state(opening, opening.State.WAIT_SELECTION)
 	opening._advance()
 	await wait_for_state(opening, opening.State.RESULTS)
-	check(opening._balance_label.text == "金币 999999997" and opening._pack_coins_left == 3, "钱包动画只滚动实际收取的金额，兼容金币上限")
+	check(opening._balance_label.text == "金币 999,999,997" and opening._pack_coins_left == 3, "钱包动画只滚动实际收取的金额，兼容金币上限")
 	for frame in range(100):
 		if opening._wallet_tween != null and opening._reward_fx._wallet:
 			break
@@ -685,7 +685,8 @@ func check_interrupted_wallet() -> void:
 	check(ledger.calls == 1 and ledger.coins == 1000000000 and opening._wallet_tween == null, "入账动画中途退出保留已提交的实际余额")
 	opening.open_pack(payload)
 	opening.skip_to_results()
-	check(ledger.calls == 1 and opening._reward_number.text == "+49" and opening._cards.front().is_revealed, "同一结果跳过重播只恢复展示")
+	check(ledger.calls == 1 and opening._reward_number.text == "-16" and opening._reward_details.text.contains("实际到账 3")
+		and opening._cards.front().is_revealed, "跳过重播继续显示实际到账减去包价，且不重复结算")
 	root.remove_child(opening)
 	opening.queue_free()
 
@@ -787,15 +788,15 @@ func check_page_completion_fx() -> void:
 		check(effect._rings[0].position.is_equal_approx(book._leaves[0].size * Vector2(0.5, 0.45)), "图鉴布局完成后特效从完成页内发出")
 	check(book._leaves[1].get_node_or_null("PageCompletionReveal") == null and profile.card_dex_completed_seen == [0],
 		"未完成的同跨页不触发，首次奖励保存状态 " + app.store.error)
-	check(app.store.load_state().profile.coins == balance + 60, "首次看到集齐的一星册立即保存 60 金币")
+	check(app.store.load_state().profile.coins == balance + 2000, "首次看到集齐的一星册立即保存 2,000 金币")
 	check(book._leaves[0].get_node_or_null("Content/Claim") == null, "集齐的图鉴页也没有领金币按钮")
 	await shot(root, "dex_complete_reveal")
 	click_book_button(root, book._next)
 	await create_timer(.48).timeout
 	check(profile.card_dex_completed_seen == [0, 2] and book._leaves[0].get_node_or_null("PageCompletionReveal") != null, "翻到另一完成页时独立触发")
-	check(profile.coins == balance + 180 and profile.card_dex_pages == claimed, "一星册与二星册各发一次，对应 60 和 120 金币")
+	check(profile.coins == balance + 6000 and profile.card_dex_pages == claimed, "一星册与二星册各发一次，对应 2,000 和 4,000 金币")
 	var saved: Dictionary = app.store.load_state()
-	check(saved.profile.card_dex_completed_seen == [0, 2] and saved.profile.coins == balance + 180, "完成页首看标记和奖励从同一次保存恢复")
+	check(saved.profile.card_dex_completed_seen == [0, 2] and saved.profile.coins == balance + 6000, "完成页首看标记和奖励从同一次保存恢复")
 	app.switch_mode("pet")
 	await process_frame
 	app.s4_menu.dex_spread = 0
@@ -806,7 +807,7 @@ func check_page_completion_fx() -> void:
 	check(book != null and book.find_child("PageCompletionReveal", true, false) == null and profile.card_dex_completed_seen == [0, 2], "换入口重开完成页不重播")
 	var repeat_pages: Array[int] = [0, 2, 0]
 	app.mark_card_dex_pages_viewed(repeat_pages)
-	check(profile.coins == balance + 180, "重复打开和重复首看事件均不重复发奖")
+	check(profile.coins == balance + 6000, "重复打开和重复首看事件均不重复发奖")
 	var old: Dictionary = app.model.state.duplicate(true)
 	old.profile.erase("card_dex_completed_seen")
 	check(app.store.valid(old) and app.model.migrate(old).profile.card_dex_completed_seen.is_empty(), "没有首看记录的旧存档可以迁移")
@@ -863,7 +864,7 @@ func check_economy() -> void:
 	for i in pack.cards.size():
 		var card: Resource = pack.cards[i]
 		var duplicate: Resource = repeat.cards[i]
-		var base: int = Collection.PACKS.normal.pay[card.star - 1]
+		var base: int = int(Model.Economy.config().packs.normal.pay[card.star - 1])
 		var first_amount := ceili(1.5 * base) if card.star != 5 else base
 		check(card.card_id == duplicate.card_id and card.star == duplicate.star and card.front_texture != null, "相同种子复现同一格")
 		check(card.coin_value == first_amount and duplicate.coin_value == base, "同一星级格首获只加一次")
@@ -889,7 +890,7 @@ func check_economy() -> void:
 		previous_total += int(card.coins)
 	profile.erase("card_pity")
 	var restored := Collection.restore_pending(legacy, app.art)
-	check(app.store.valid(model.state) and restored.meta.price == 29 and restored.meta.coin_total == previous_total, "调价前待翻包保留原价格与币额")
+	check(app.store.valid(model.state) and restored.meta.price == 2900 and restored.meta.coin_total == previous_total * 100, "调价前待翻包保留原价格与币额")
 	var migrated: Dictionary = model.migrate(model.state)
 	check(migrated.profile.card_pity == {"normal":0,"premium":0,"deluxe":0}
 		and migrated.profile.card_pack_pending == legacy, "无保底字段的旧档可迁移且不修改待翻包")
@@ -907,10 +908,10 @@ func check_economy() -> void:
 		legacy_total += Collection.PAYOUTS[int(card.star) - 1] if i == 0 else int(card.coins)
 	check(app.store.valid(model.state), "旧版未翻卡包含零金额和收藏奖励时仍可读档")
 	restored = Collection.restore_pending(legacy, app.art)
-	check(restored.meta.price == 30 and restored.meta.coin_total == legacy_total and not restored.meta.has("guard_bonus"),
+	check(restored.meta.price == 3000 and restored.meta.coin_total == legacy_total * 100 and not restored.meta.has("guard_bonus"),
 		"旧含 bonus 包沿用改版前的结算金额")
 	legacy.erase("price")
-	check(Collection.restore_pending(legacy, app.art).meta.price == 30, "更早的无价格待翻包使用历史兜底价格")
+	check(Collection.restore_pending(legacy, app.art).meta.price == 3000, "更早的无价格待翻包使用历史兜底价格")
 	var old: Dictionary=app.model.state.duplicate(true)
 	old.profile.erase("card_dex")
 	old.profile.erase("card_dex_new")

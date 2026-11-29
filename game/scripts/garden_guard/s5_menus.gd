@@ -1,6 +1,7 @@
 extends "res://scripts/garden_guard/s4_menus.gd"
 const TalentTree=preload("res://scripts/garden_guard/s5_talent_tree.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
+const Registry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const DexBook=preload("res://scripts/garden_guard/s5_card_dex_book.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
@@ -340,7 +341,7 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	choice(elite,"已开启 · 点击关闭" if pending_elite else "已关闭 · 点击开启" if not elite_locked else "未解锁",func():
 		pending_elite=not pending_elite
 		mission(level_id,scroll.scroll_vertical),"",elite_locked)
-	var tree=info_card(options,"萝卜天赋树","持有 %d 金币。战斗加成从下次出征生效。" % m.state.profile.coins,app.art.texture("sprout_icon"))
+	var tree=info_card(options,"萝卜天赋树","持有 %s 金币。战斗加成从下次出征生效。" % m.Economy.format(m.state.profile.coins),app.art.texture("sprout_icon"))
 	choice(tree,"查看天赋树",func():var position=scroll.scroll_vertical;talents(func():mission(level_id,position)))
 	menu_button(row,"不带补给 · 出征",func():app.new_mission(false,level_id),"play_button")
 	menu_button(row,"带1份补给 · 出征",func():app.new_mission(true,level_id),"shield_icon").disabled=m.state.profile.supply<1
@@ -454,6 +455,7 @@ func select_reward(id: String, source: String) -> void:
 	var b=app.model.state.battle
 	if b.phase!="reward" or (not b.get("reward_queue",[]).is_empty() and b.reward_queue[0].source!=source):return
 	if not app.model.choose_upgrade(id,source):return
+	app.main_view.emit_battle_feedback({"kind":"upgrade_selected", "upgrade":id, "source":source})
 	for card in app.reward_buttons:card.disabled=true
 	var terminal: bool = b.phase in ["victory", "defeat"]
 	if not app.commit("" if terminal else "改良已收下", "" if terminal else "order"):return
@@ -771,7 +773,53 @@ func garden_plot_menu() -> void:
 	timer.autostart = true
 	timer.timeout.connect(update_status)
 	plot.add_child(timer)
+	garden_production_plots(body)
 	garden_auto_planting(body, garden_plot_menu)
+
+func garden_production_plots(body: VBoxContainer) -> void:
+	var model = app.model
+	var goals = model.camp_goals
+	for index in goals.production_plots().size():
+		var plot: Dictionary = goals.production_plots()[index]
+		var card := info_card(body, "第 %d 块地" % (index + 2), "", app.art.texture("sprout_icon"))
+		var status := text(card, "")
+		var picker := OptionButton.new()
+		for seed in model.state.profile.crops:
+			picker.add_item(model.crop_name(seed))
+			picker.set_item_metadata(picker.item_count - 1, seed)
+		card.add_child(picker)
+		var tend := choice(card, "", func():
+			var message: String = goals.tend_plot(index, str(picker.get_selected_metadata()))
+			app.commit(message)
+		)
+		choice(card, "关闭本地块托管" if plot.auto else "开启本地块托管", func():
+			plot.auto = not plot.auto
+			app.commit()
+			garden_plot_menu()
+		)
+		var refresh_plot := func() -> void:
+			var current: Dictionary = goals.production_plots()[index]
+			picker.visible = current.crop_id.is_empty()
+			status.text = "空地" if picker.visible else "%s · %s" % [model.crop_name(current.crop_id),
+				"%d 秒" % ceili(current.remaining) if current.remaining > 0 else "可收获"]
+			tend.text = "播种" if picker.visible else "收获" if current.remaining <= 0 else "浇水"
+			tend.disabled = not picker.visible and current.remaining > 0 and current.watered
+		refresh_plot.call()
+		var update := Timer.new()
+		update.wait_time = .25
+		update.autostart = true
+		update.timeout.connect(refresh_plot)
+		card.add_child(update)
+	var price: int = goals.plot_price()
+	if price > 0:
+		var card := info_card(body, "小院扩建", "新地块可独立播种、浇水、收获和托管。")
+		choice(card, "扩建 · %s 金币" % model.Economy.format(price), func():
+			if goals.buy_plot():
+				app.commit("小院已扩建")
+				garden_plot_menu()
+			else:
+				app.notify("扩建未完成")
+		, "", model.state.profile.coins < price or app.store.blocked or app.save_failure)
 
 func garden_auto_planting(body: VBoxContainer, reopen: Callable) -> void:
 	var m = app.model
@@ -1035,7 +1083,7 @@ func pet_furniture() -> void:
 				app.close_modal()
 				pet.show_furniture(id))
 		else:
-			choice(card, "购买 · %d 金币" % spec.price, func():
+			choice(card, "购买 · %s 金币" % app.model.Economy.format(app.model.Economy.shop_price(spec.price)), func():
 				if app.save_failure or app.store.blocked:
 					return
 				var result: String = app.model.camp_goals.buy_furniture(id)
@@ -1044,7 +1092,7 @@ func pet_furniture() -> void:
 					pet_furniture()
 				else:
 					app.notify(result)
-			, "", app.model.state.profile.coins < spec.price or app.save_failure or app.store.blocked)
+			, "", app.model.state.profile.coins < app.model.Economy.shop_price(spec.price) or app.save_failure or app.store.blocked)
 	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
 
 func pet_modes() -> void:
@@ -1138,12 +1186,12 @@ func play_menu() -> void:
 		title.reparent(header, false)
 		header.add_child(tabs)
 
-	var sections := ["金币机台", "分数挑战"]
+	var sections := Registry.categories()
 	if app.model.state.mode in ["pet", "garden"] and not app.desktop_view.activity_open():
 		sections.append("陪伴互动")
 	var group := ButtonGroup.new()
-	var active_kind: String = app.model.state.camp.activity.get("kind", "")
-	var selected_section: String = sections[1] if active_kind in Arcade.NAMES else sections[0]
+	var active := Registry.game(Registry.session_kind(app.model.state.camp))
+	var selected_section: String = active.get("category", Registry.CABINET)
 	for section in sections:
 		var tab := menu_button(tabs, section, _show_play_section.bind(body, scroll, section))
 		tab.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1168,35 +1216,28 @@ func _show_play_section(body: VBoxContainer, scroll: ScrollContainer, section: S
 		child.queue_free()
 	scroll.scroll_vertical = 0
 	match section:
-		"金币机台":
-			_play_cabinets(body)
-		"分数挑战":
-			var games := card_grid(body, 3)
-			for kind in ["play_pea", "play_bubble", "play_marble", "play_ball", "play_pinball"]:
-				game_card(games, kind)
-			var rules := info_card(card_section(body, "挑战说明"), "奖励与操作", "结算得 2 金币，达到两档分数时分别得 4 或 7 金币，每档首次达标另有补给。\nEsc 退出，Ctrl＋滚轮调整小游戏窗口。", null, QUIET_TINT)
+		Registry.CABINET:
+			var wallet := info_card(body, "金币余额  %s" % app.model.Economy.format(app.model.state.profile.coins), "", null, Color("f4e4bf"), 8)
+			wallet.get_parent().name = "ArcadeWallet"
+			build_arcade_cards(body, section)
+		Registry.CHALLENGE:
+			build_arcade_cards(body, section)
+			var rules := info_card(card_section(body, "挑战说明"), "奖励与操作", "金币按各游戏的规则结算，达标补给见游戏内说明。\nEsc 退出，Ctrl＋滚轮调整小游戏窗口。", null, QUIET_TINT)
 			var easy := choice(rules, "", func(): _toggle_arcade_easy(rules))
 			_update_arcade_easy_label(easy)
 		"陪伴互动":
 			_play_toys(body)
+		_:
+			build_arcade_cards(body, section)
 	if app.small_mode():
 		app.fit_companion_menu.call_deferred(body)
 	else:
 		app.fit_content_modal.call_deferred()
 
-func _play_cabinets(body: VBoxContainer) -> void:
-	var wallet := info_card(body, "金币余额  %d" % app.model.state.profile.coins, "", null, Color("f4e4bf"), 8)
-	wallet.get_parent().name = "ArcadeWallet"
-	var cabinets := card_grid(body, 3)
-	var tint := Color("fff4db")
-	var reels := info_card(cabinets, Arcade.Slots.NAMES[Arcade.Slots.REELS], "押金币拉摇杆，相同图案连线即可派彩。", app.art.portrait("bigmouth"), tint, 8)
-	arcade_action(reels, Arcade.Slots.REELS)
-	var fruit := info_card(cabinets, Arcade.Slots.NAMES[Arcade.Slots.FRUIT], "押选角色，跑灯停在已押角色时按倍率派彩。", app.art.portrait("claude"), tint, 8)
-	arcade_action(fruit, Arcade.Slots.FRUIT)
-	var packs := info_card(cabinets, CardCollection.NAME, "每包五张闪卡，每张按星级返还金币。", app.art.portrait("bigmouth"), tint, 8)
-	var open := menu_button(packs, "进入开包台", app.open_card_cabinet, "", app.desktop_view.activity_open())
-	open.name = "Arcade_play_pack"
-	_fit_arcade_action(open)
+func build_arcade_cards(body: VBoxContainer, category: String) -> void:
+	var grid := card_grid(body, 3)
+	for entry in Registry.entries(category):
+		game_card(grid, entry)
 
 func companion_toys_menu() -> void:
 	var body := page("陪伴玩具")
@@ -1246,13 +1287,15 @@ func fruit_prizes(round: Dictionary) -> void:
 	var body=page("水果机 · 中奖详情")
 	if round.spun:
 		var special: String=round.get("special","")
-		var summary="已到账 %s 金币" % FruitResult.coin_text(int(round.paid)) if round.paid>0 else "本局无返还"
+		var currency := "筹码" if round.get("practice", false) else "金币"
+		var paid := int(round.get("gold_paid", int(round.paid) * rules.CHIP_UNIT))
+		var summary := "已返还 %s %s" % [FruitResult.coin_text(paid), currency]
 		if not special.is_empty():summary=rules.SPECIAL_NAMES[special]+" · "+summary
-		var invested := FruitResult.coin_text(rules.bet_total(round.staked))
-		var result := FruitResult.coin_text(FruitResult.round_net(round), true)
-		info_card(body,summary,"本轮投入 %s 金币 · 实际净收益 %s 金币" % [invested,result])
+		var invested: int = rules.bet_total(round.staked) * rules.CHIP_UNIT
+		var result := FruitResult.coin_text(paid - invested, true)
+		info_card(body,summary,"本轮投入 %s %s · 实际净变化 %s %s" % [FruitResult.coin_text(invested), currency, result, currency])
 		var lamps: Array=round.gifts if not round.gifts.is_empty() else [round.stop]
-		var awards := FruitResult.awards(round)
+		var awards := FruitResult.awards(round, true)
 		for i in range(lamps.size()):
 			var lamp: int=lamps[i]
 			var tile: Array=rules.TRACK[lamp]
@@ -1263,8 +1306,8 @@ func fruit_prizes(round: Dictionary) -> void:
 			var stake: int=round.staked[index]
 			var prefix="送灯 · " if special.is_empty() and not round.gifts.is_empty() else ""
 			var multiplier: int=tile[1]*(2 if special=="super" else 1)
-			var credited := int(round.paid) if awards.is_empty() else awards[i]
-			info_card(body,prefix+rules.FRUIT_LABELS[index],"投入 %d · ×%d · 实际返还 %s 金币" % [stake,multiplier,FruitResult.coin_text(credited)],
+			var credited := paid if awards.is_empty() else awards[i]
+			info_card(body,prefix+rules.FRUIT_LABELS[index],"投入 %d · ×%d · 实际返还 %s %s" % [stake*rules.CHIP_UNIT,multiplier,FruitResult.coin_text(credited),currency],
 				app.art.portrait(rules.FRUIT_ACTORS[index]))
 	text(body,"抽奖格 · 停在这两格时的测试概率",18)
 	info_card(body,"随机大图 · %d%%" % rules.SINGLE_DRAW_ODDS,"随机点亮一个大图格，按该格倍率派彩。")
@@ -1279,63 +1322,37 @@ func fruit_prizes(round: Dictionary) -> void:
 		info_card(grid,rules.FRUIT_LABELS[i],odds,app.art.portrait(rules.FRUIT_ACTORS[i]))
 	info_card(body,rules.REPLAY_LABEL+" · 抽奖格","青绿框通常送出一个大图，小概率开启特殊开奖。",app.art.portrait(rules.REPLAY_ACTOR))
 
-func start_game(kind: String, starting_stage: int = 1) -> void:
-	if not app.editor_test_backup.is_empty():
-		app.notify("请先结束关卡验证")
-		return
-	var opening_position: Vector2i=app.current_window().position
-	var active: Dictionary=app.model.state.camp.activity
-	if active.is_empty():
-		if not app.model.camp_goals.start_activity(kind,app.model.state.settings.easy_play,starting_stage):return
-	elif active.kind!=kind:
-		app.notify("请先结束正在进行的小游戏")
-		return
-	if not app.small_mode():
-		app.arcade_return_to_main=true
-		app.switch_mode("garden",opening_position)
-	else:
-		app.close_modal()
-		app.resize_companion(opening_position)
-		app.commit()
-	app.companion_window.grab_focus()
-
-func arcade_action(card: VBoxContainer, kind: String) -> void:
-	var active: Dictionary=app.model.state.camp.activity
-	var resume: bool=active.get("kind")==kind
-	var action := menu_button(card, "继续" if resume else "开始", start_game.bind(kind), "", not active.is_empty() and not resume)
-	_fit_arcade_action(action)
-	action.name="Arcade_"+kind
-	action.tooltip_text=(Arcade.NAMES if kind in Arcade.NAMES else Arcade.Slots.NAMES)[kind]
-
-func game_card(grid: GridContainer, kind: String) -> void:
-	var description: String={
-		"play_pea":"鼠标移动接住种子，左键切换红绿。同色 +1，金色 +10，错色 −1，荆棘 −3。连击蓄满丰收能量后 8 秒内任意颜色 ×2。",
-		"play_ball":"14 座田园砖阵。用挡板控制反弹，接住强化道具应对石墙、金砖与连锁爆裂。",
-		"play_bubble":"120 秒田园挑战。同色三连，悬空掉落；累计五次未消除时下压。空格发射，X 换色。",
-		"play_marble":"三层苔藓回廊。瞄准珠链左键发射，同色三连即消；缺口收拢会触发连锁。X 换珠，清空三波过关，别让珠链爬进树洞。",
-		"play_pinball":"Enter 发球，A / D 控制挡板。点亮四盏花灯可加分并提升倍率。"
-	}[kind]
-	var goals: Array=Arcade.GOALS[kind]
-	var best: int=app.model.state.camp.get("arcade_best",{}).get(kind,0)
-	var icon: Texture2D=app.art.texture("s5_camp_pea" if kind=="play_pea" else "s5_camp_ball")
-	var card:=info_card(grid,Arcade.NAMES[kind],description,icon,Color("f4f6e7"))
-	var summary := "达标 %d / %d 分 · %s" % [goals[0],goals[1],"最高 %d 分" % best if best>0 else "暂无纪录"]
-	if kind == "play_bubble":
-		var bubble_best: int = app.model.state.camp.get("bubble_best", 0)
-		summary = "最高 %d 分" % bubble_best if bubble_best > 0 else "暂无纪录"
-	var score := text(card,summary,14)
-	card.move_child(score, 1)
-	score.add_theme_color_override("font_color", Color("57653c"))
+func game_card(grid: GridContainer, entry: Dictionary) -> void:
+	var kind: String = entry.id
+	var tint := Color("fff4db") if entry.category == Registry.CABINET else Color("f4f6e7")
+	var card := info_card(grid, tr(entry.title), tr(entry.description), Registry.cover(entry, app.art), tint, 8)
+	var summary := Registry.statistics(entry, app.model)
+	if Arcade.GOALS.has(kind) and not entry.levels:
+		var goals: Array = Arcade.GOALS[kind]
+		summary = "达标 %d / %d 分 · %s" % [goals[0], goals[1], summary]
+	if not summary.is_empty():
+		var score := text(card, summary, 14)
+		card.move_child(score, 1)
+		score.add_theme_color_override("font_color", Color("57653c"))
 	if app.model.Cosmetics.ARCADE_TOKENS.has(kind):
 		var shop = app.model.cosmetic_shop
 		var reward: Dictionary = shop.ARCADE_TOKENS[kind]
 		text(card, "单局 %d 分获得 1 枚%s，可兑换%s。" % [reward.score, reward.name, shop.by_id[reward.item].name], 14)
-	arcade_action(card,kind)
-	if kind == "play_ball" and app.model.state.camp.activity.is_empty():
+	var active := Registry.session_kind(app.model.state.camp)
+	var resume: bool = active == kind and not entry.resume.is_empty()
+	var caption := Registry.action_label(entry, app.model, resume)
+	var enabled := Registry.enabled(entry, app.model) and (active.is_empty() or resume)
+	if entry.handler == "open_card_cabinet" and app.desktop_view.activity_open():
+		enabled = false
+	var action := menu_button(card, caption, app.start_arcade_game.bind(kind), "", not enabled)
+	action.name = "Arcade_" + kind
+	action.tooltip_text = tr(entry.title)
+	_fit_arcade_action(action)
+	if enabled and entry.resume == "checkpoint" and active.is_empty():
 		var checkpoint: int = app.model.camp_goals.breakout_checkpoint()
 		if checkpoint > 1:
-			var resume := menu_button(card, "续玩第 %d 关" % checkpoint, start_game.bind(kind, checkpoint))
-			_fit_arcade_action(resume)
+			_fit_arcade_action(menu_button(card, "续玩第 %d 关" % checkpoint, app.start_arcade_game.bind(kind, checkpoint)))
+
 func collections(section: String = "photo") -> void:
 	var m = app.model
 	var c: Dictionary = m.state.camp

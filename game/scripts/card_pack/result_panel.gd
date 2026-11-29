@@ -1,4 +1,5 @@
 extends Control
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 结果页：展示本次开出的卡与合计，不参与结算。
 signal replay_requested
 signal dex_requested
@@ -126,9 +127,9 @@ func show_result(cards: Array, meta: Dictionary) -> void:
 			_list.add_child(_thumb(card, meta))
 	var total: int = int(meta.get("coin_total", 0))
 	if meta.has("balance"):
-		_coins.text = "售价 %d   ·   返还 %d   ·   余额 %d 金币" % [meta.price,total,meta.balance]
+		_coins.text = "售价 %s   ·   返还 %s   ·   余额 %s 金币" % [CoinFormat.format(meta.price),CoinFormat.format(total),CoinFormat.format(meta.balance)]
 	else:
-		_coins.text = "本包返还 %d 金币" % total
+		_coins.text = "本包返还 %s 金币" % CoinFormat.format(total)
 	var new_ids: Array = meta.get("new_ids", [])
 	_new_tag.text = "新收集 %d 张" % new_ids.size()
 	_title.text = str(meta.get("title", "开包结果"))
@@ -176,7 +177,7 @@ func _thumb(card: Resource, meta: Dictionary) -> Control:
 	if is_new:
 		captions.append("新卡")
 	if card.coin_value > 0:
-		captions.append("+%d 金币" % card.coin_value)
+		captions.append("+%s 金币" % CoinFormat.format(card.coin_value))
 	if not captions.is_empty():
 		var tag := _label(" · ".join(captions), 14, Color("2f6b33") if is_new else Color("654c33"))
 		tag.position = Vector2(0,208)

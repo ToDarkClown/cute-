@@ -132,8 +132,13 @@ func scene_equipped(profile: Dictionary, target: String) -> String:
 func scene_image(profile: Dictionary, target: String, variant: String = "default") -> Texture2D:
 	return scene_texture(target, scene_equipped(profile, target), variant)
 
+## Shop scene art is flat vector work; a light warm grade drops it onto the
+## painted meadow key without changing its own colours. Built-in art is
+## already painted for the map and stays untouched.
 func scene_tint(id: String, damaged: bool) -> Color:
-	return Color("b69c91") if damaged and not id.is_empty() else Color.WHITE
+	if id.is_empty():
+		return Color.WHITE
+	return Color("b69c91") if damaged else Color(.955, .945, .905)
 
 func frames(actor: String, context: String, outfit: Dictionary) -> SpriteFrames:
 	var skin = outfit.get("skin", "default")
@@ -166,7 +171,13 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 		sprite.set_meta("cosmetic_rig", rig)
 	if sprite.get_meta("cosmetic_equipment_key", "") != equipment_key:
 		rig.suspended = true
-		set_body_frames(sprite,frames(actor,context,outfit))
+		# The default battle look already carries the extended attack sheet from
+		# Actor.setup. Keep it: a hat or aura must not drop the extra poses, and
+		# the rig clamps any missing anchor to the nearest authored frame.
+		var keep_battle_sheet: bool = context == "battle" and outfit.get("skin", "default") == "default" \
+			and sprite.has_meta("battle_sheet")
+		if not keep_battle_sheet:
+			set_body_frames(sprite,frames(actor,context,outfit))
 		rig.bind(sprite, extra_poses.get(key, config.poses.get(key, default_poses)))
 		equip_accessories(rig, actor, key, outfit)
 		rig.suspended = false
@@ -176,7 +187,7 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 	apply_palette(sprite, key, outfit.get("color", ""))
 
 func set_body_frames(sprite: AnimatedSprite2D, resource: SpriteFrames) -> void:
-	if sprite.sprite_frames==resource:return
+	if resource == null or sprite.sprite_frames == resource:return
 	var animation:=sprite.animation
 	var frame:=sprite.frame
 	var progress:=sprite.frame_progress

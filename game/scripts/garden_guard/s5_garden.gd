@@ -33,6 +33,8 @@ static func crop_name(crop_id: String) -> String:
 	return {"leafy": "叶菜", "daikon": "白萝卜", "edamame": "毛豆"}.get(crop_id, crop_id)
 
 static func install(state: Dictionary) -> void:
+	if not state.camp.has("production_plots"):
+		state.camp.production_plots = []
 	for id in NEW_CROPS:
 		if not id in state.profile.crops:
 			state.profile.crops.append(id)

@@ -286,7 +286,7 @@ func companion_affection() -> void:
 	await click(app.companion_menu, ball.get_global_rect().get_center())
 	check(shop.selected.get("id") == "bell_ball" and shop.buy_button.disabled and m.state.profile.coins == 1,
 		"insufficient coins leave the selected toy and wallet unchanged (%s)" % str(shop.selected))
-	m.state.profile.coins = 500
+	m.state.profile.coins = 100000
 	shop.refresh()
 	await frames()
 	for id in goals.TOYS:
@@ -301,10 +301,10 @@ func companion_affection() -> void:
 		if id == "bell_ball":
 			await shot("affection_shop_purchase")
 		await click(app.companion_menu, shop.buy_button.get_global_rect().get_center())
-		check(id in camp.companion_affection.toys and m.state.profile.coins == balance - goals.TOYS[id].price,
+		check(id in camp.companion_affection.toys and m.state.profile.coins == balance - m.Economy.shop_price(goals.TOYS[id].price),
 			"purchases save permanent ownership and exact price for %s (%s / %d)" % [id, app.toast.text, m.state.profile.coins])
 		if id in camp.companion_affection.toys:
-			check(not shop.buy_button.visible and not goals.buy_toy(id).is_empty() and m.state.profile.coins == balance - goals.TOYS[id].price, "owned toys cannot be charged again")
+			check(not shop.buy_button.visible and not goals.buy_toy(id).is_empty() and m.state.profile.coins == balance - m.Economy.shop_price(goals.TOYS[id].price), "owned toys cannot be charged again")
 	await shot("affection_toy_shop")
 	app.close_modal()
 	app.model.state.settings.large_text = false
@@ -387,8 +387,12 @@ func near_legacy_end(activity: Dictionary) -> void:
 		activity.lives = 1
 		activity.ball = [240.0, 354.0]
 		activity.velocity = [0.0, 250.0]
+	elif activity.kind == "play_marble":
+		activity.progress = Arcade.path_length() - .1
 	else:
-		activity.elapsed = 59.99
+		activity.grid = [{"row": 6, "col": 5, "color": 1}]
+		var lowest := Arcade.bubble_position({"row": 7, "col": 5})
+		Arcade.attach_bubble(activity, lowest, 0)
 
 func rules() -> void:
 	var b=Arcade.legacy_new_game("play_bubble",1,false)
@@ -445,22 +449,23 @@ func run() -> void:
 	var battle: Dictionary=app.model.state.battle.duplicate(true)
 	var arcade_entry:=app.main_view.get_node("ArcadeMenuButton") as Button
 	await click(root,arcade_entry.get_global_rect().get_center())
-	check(app.modal_open and not app.small_mode(),"main toolbar opens the arcade library in the main window")
+	check(app.arcade_hub.visible and not app.modal_open and not app.small_mode(),"main toolbar opens the dedicated arcade hub in the main window")
 	await shot("main_arcade_cabinets")
-	await select_arcade_tab(root, "分数挑战")
-	var start_game:=app.modal.find_child("Arcade_play_pea",true,false) as Button
+	var start_game:=app.arcade_hub.find_child("Arcade_play_pea",true,false) as Button
 	check(start_game!=null,"main arcade card has a start action")
 	await shot("main_game_library")
 	if start_game!=null:
-		app.content_scroll.ensure_control_visible(start_game)
+		app.arcade_hub.scroll.ensure_control_visible(start_game)
 		await frames()
 		await click(root,start_game.get_global_rect().get_center())
 		check(app.companion_window.visible and app.model.state.camp.activity.get("kind")=="play_pea","main arcade card opens the existing game window")
 		app.desktop_view.exit_activity();await frames()
 		check(not app.small_mode() and root.visible and not app.companion_window.visible,"exiting a game launched from the main window restores it")
-		check(app.model.state.battle==battle,"the arcade round preserves battle state")
+		check(app.model.state.battle==battle and app.arcade_hub.visible,"the arcade round preserves battle state and returns to the hub")
+	app.close_arcade_hub()
 	app.switch_mode("garden");await frames()
-	check(app.desktop_view.buttons.size()==7 and find_button(app.desktop_view, "浇水") == null,
+	# 小院在第一阶段新增了「田地」入口，按钮总数由 7 变为 8。
+	check(app.desktop_view.buttons.size()==8 and find_button(app.desktop_view, "浇水") == null,
 		"garden retains typing mode and removes the bottom watering button")
 	for btn in app.desktop_view.buttons:check(btn.get_rect().end.x<=480 and btn.get_rect().end.y<=300,"garden action within viewport "+btn.text)
 	var typing := find_button(app.desktop_view, "打字模式")
@@ -576,6 +581,12 @@ func run() -> void:
 	await shot("eat_reaction")
 	for i in range(65):app.model.camp_tick(.05)
 	check(app.model.state.camp.life_clip=="idle","eating and the first affection unlock finish naturally")
+	# Cabinet exit can settle arcade experience. Keep these input checks out of
+	# the following companion pilot's affection fixture.
+	var affection: Dictionary = app.model.state.camp.companion_affection.duplicate(true)
+	var goals = app.model.camp_goals
+	var pending_pose: String = goals.pending_affection
+	var pending_actor: String = goals.pending_affection_actor
 	for kind in ["play_ball","play_pea"]+Arcade.KINDS:
 		app.model.camp_goals.stop_activity();app.model.camp_goals.animate("idle");app.model.camp_goals.start_activity_legacy(kind);app.resize_companion();await frames()
 		check(app.desktop_view.sprite==null if kind!="play_pea" else not app.desktop_view.sprite.is_playing(),"game avatar rule "+kind)
@@ -586,6 +597,9 @@ func run() -> void:
 		var exit_button := app.desktop_view.find_child("Exit",true,false) as Button
 		await click(app.companion_window,exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(),"exit icon closes "+kind)
+	app.model.state.camp.companion_affection = affection
+	goals.pending_affection = pending_pose
+	goals.pending_affection_actor = pending_actor
 	await companion_pilot()
 	await companion_affection()
 	app.audio.stop_all();var report={"assertions":assertions,"failures":failures,"gameplay":gameplay};var file=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE);file.store_string(JSON.stringify(report,"\t"));file.close();print(JSON.stringify(report));quit(0 if failures.is_empty() else 1)

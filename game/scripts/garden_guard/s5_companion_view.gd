@@ -149,6 +149,7 @@ var quick_crop: Button
 var result_was_shown=false
 var garden_menu_button: Button
 var garden_plot_button: Button
+var production_button: Button
 var garden_decor := {}
 var pose_revision := -1
 var play_leaf: TextureRect
@@ -170,6 +171,7 @@ const TypingView = preload("res://scripts/garden_guard/s5_typing_view.gd")
 const LEFT_FACING_PETS := ["bigmouth", "bell"]
 var typing_view: Control
 var pending_arcade_coins := 0
+var record_announced := false
 var bubble_symbols := false
 var bubble_light_fx := false
 var cabinet_sounds := CabinetSounds.new()
@@ -215,18 +217,29 @@ func clear_view() -> void:
 	for child in get_children():remove_child(child);child.queue_free()
 	buttons=[];wish_label=null;farm_label=null;activity_label=null;activity_tip=null;crop_picture=null;planter_picture=null;sprite=null;character=null;garden_menu_button=null
 	garden_plot_button = null
+	production_button = null
 	garden_decor.clear()
 func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
 	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
-func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32) -> void:
+func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32,
+		extras: Array = []) -> void:
+	var items := extras.duplicate()
+	var kind: String = app.model.state.camp.activity.get("kind", "")
+	var exit_text := "结束并结算"
+	if kind == "play_pea":exit_text = "退出并放弃未完成局"
+	elif kind.is_empty() or kind in Arcade.Slots.NAMES:exit_text = "返回"
+	items.append(["Exit", exit_text, null])
 	var row := HBoxContainer.new()
 	row.name = "ArcadeToolbar"
-	row.position = Vector2(right - 36, top)
+	row.position = Vector2(right - (36.0 * items.size() + 6.0 * (items.size() - 1)), top)
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(row)
-	for item in [["Exit", "退出小游戏", 0.0]]:
-		var button: Button = app.button(row, "", Rect2(), func(): exit_activity.call_deferred())
+	for item in items:
+		var action: Callable = func(): exit_activity.call_deferred()
+		if item.size() > 2 and item[2] is Callable:
+			action = item[2]
+		var button: Button = app.button(row, "", Rect2(), action)
 		button.name = item[0]
 		button.tooltip_text = item[1]
 		button.accessibility_name = item[1]
@@ -241,6 +254,9 @@ func draw_arcade_icon(button: Button, icon: String) -> void:
 		button.draw_polyline(PackedVector2Array([center + Vector2(-1, -7), center + Vector2(-7, -7), center + Vector2(-7, 7), center + Vector2(-1, 7)]), ink, 2, true)
 		button.draw_line(center + Vector2(-3, 0), center + Vector2(8, 0), ink, 2, true)
 		button.draw_polyline(PackedVector2Array([center + Vector2(4, -4), center + Vector2(8, 0), center + Vector2(4, 4)]), ink, 2, true)
+	elif icon == "Pause":
+		button.draw_line(center + Vector2(-3, -6), center + Vector2(-3, 6), ink, 3.2, true)
+		button.draw_line(center + Vector2(3, -6), center + Vector2(3, 6), ink, 3.2, true)
 
 func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true) -> void:
 	var handle := Control.new()
@@ -252,7 +268,7 @@ func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true
 
 func refresh() -> void:
 	if app==null:return
-	if app.model.state.mode=="main":
+	if app.model.state.mode=="main" and not (app.small_mode() and activity_open()):
 		presence=""
 		if get_child_count()>0:
 			clear_view()
@@ -305,6 +321,13 @@ func refresh() -> void:
 		var w=app.model.camp_goals.wish();wish_label.text=w.get("title","选心愿 · 种菜与伙伴互动")+(" · 领取" if app.model.camp_goals.ready() else "")
 		for counter in wish_counters:counter.label.text="%d/%d" % [w.materials[counter.material]-app.model.camp_goals.need(counter.material),w.materials[counter.material]]
 		if wish_action!=null and not w.is_empty():wish_action.text={"pet":"摸摸","feed":"喂点心","water":"浇水","visitor":"招呼","meal":"喂料理","play_pea":"接种子","play_ball":"弹球消砖"}[w.action]+(" ✓" if app.model.camp_goals.progress(w.id).action else "")
+	if is_instance_valid(production_button):
+		var plots: Array = app.model.camp_goals.production_plots()
+		var ready := int(c.crop and c.remaining <= 0)
+		for plot in plots:
+			ready += int(not plot.crop_id.is_empty() and plot.remaining <= 0)
+		var count := 1 + plots.size()
+		production_button.text = "田地 %d 块" % count if ready == 0 else "田地 %d · 可收 %d" % [count, ready]
 	if farm_label!=null:
 		farm_label.text="播种" if not c.crop else "收获" if c.remaining<=0 else ("%s %d秒" % ["生长" if c.watered else "浇水 ·", ceili(c.remaining)])
 		garden_plot_button.tooltip_text = "左键播种%s，右键换种" % app.model.crop_name(c.crop_id) if not c.crop else "左键收获" if c.remaining <= 0 else "本株已浇水" if c.watered else "左键浇水 · 生长缩短 15 秒"
@@ -319,7 +342,7 @@ func refresh() -> void:
 		crop_picture.texture = app.cosmetic_visuals.scene_texture("scene_seed", seed_id, c.crop_id) if show_packet else app.art.texture(material_alias)
 		crop_picture.visible = c.crop or show_packet
 	if activity_label!=null and not c.activity.is_empty() and not Arcade.is_modern(c.activity):
-		activity_label.text=("接种子" if c.activity.kind=="play_pea" else "弹球消砖")+" · %d秒 · %d分" % [int(ceil(30-c.activity.elapsed)),c.activity.score]
+		activity_label.text = "弹球消砖 · %d分 · ♥ %d" % [c.activity.score, c.activity.get("lives", 3)]
 		if c.activity.kind=="play_ball":activity_label.text+=" · ♥%d" % c.activity.get("lives",3)
 		var tip := "鼠标 / ← → / A D · 接住种子" if c.activity.kind=="play_pea" else "鼠标 / ← → / A D · 反弹球消砖"
 		var has_feedback: bool = c.activity.get("feedback_for", 0) > 0 and not c.activity.feedback.is_empty()
@@ -342,6 +365,11 @@ func rebuild() -> void:
 		# Add the handle before the cabinet controls so the toolbar stays clickable.
 		add_window_drag_region(cabinet, Rect2(0, 0, SlotView.CANVAS.x, 50))
 		cabinet.setup(app,self)
+		return
+	if activity and c.activity.get("kind") == app.model.camp_goals.SkyProgress.KIND:
+		var flight := preload("res://scripts/garden_guard/sky_view.gd").new()
+		add_child(flight)
+		flight.setup(app,self)
 		return
 	if activity and Arcade.is_modern(c.activity):
 		var arena=ArcadeView.new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
@@ -383,6 +411,9 @@ func rebuild() -> void:
 		var pet_button := add_button("桌宠模式",Rect2(252,10,96,36),func():app.switch_mode("pet"),"s5_mode_pet")
 		pet_button.add_theme_constant_override("icon_max_width",20)
 		garden_menu_button=add_button("☰ 菜单",Rect2(356,10,108,36),func():app.s4_menu.garden_menu("伙伴" if not app.model.state.camp.visitor.is_empty() else ""))
+		production_button=add_button("田地",Rect2(48,65,144,30),app.s4_menu.garden_plot_menu)
+		production_button.name = "ProductionPlots"
+		production_button.tooltip_text = "查看全部地块、扩建与托管"
 		var plot=add_button("",Rect2(48,102,144,124),farm)
 		garden_plot_button=plot
 		planter_picture=app.picture(plot,"planter",Rect2(8,38,128,60));crop_picture=app.picture(plot,"crop_daikon",Rect2(38,6,68,68));farm_label=app.label(plot,"",Vector2(12,98),14);farm_label.size=Vector2(120,24);farm_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -698,17 +729,30 @@ func arcade_result(result: Dictionary) -> void:
 			if previous.kind == kind:
 				best = maxi(best, previous.score)
 	var status := "挑战完成" if result.get("won", false) else "本局结束"
+	var ladder: Dictionary = result.get("breakout", {})
+	if not ladder.is_empty():
+		status = "本局结束 · 到达第 %d 关" % int(ladder.get("stage", result.stage))
+		if bool(ladder.get("record", false)):
+			status = "新纪录！到达第 %d 关" % int(ladder.get("stage", result.stage))
 	if not bubble.is_empty():
 		var reason: String = bubble.get("reason", "")
 		status = "%s · 到达第 %d 关" % [status if reason.is_empty() else reason, result.stage]
 	if result.has("level_done"):
 		status = "第 %d 关已通关" % result.level if result.level_done else "第 %d 关结束" % result.level
+	if result.has("cleared_count"):
+		status += " · 本局通关 %d" % result.cleared_count
 	var title: String = {"play_ball": "田园弹球", "play_bubble": "田园泡泡龙"}.get(kind, Arcade.NAMES[kind])
 	result_panel(Rect2(2, 2, 476, 396), Color("fdf4dd"), Color("c9a97f"), 16)
 	result_text(title, Vector2(24, 15), 21)
 	result_text(status, Vector2(24, 46), 13, Color("76614c"))
 	add_result_coins(result)
-	add_result_record(score, best, bubble.get("record", false))
+	if ladder.is_empty():
+		add_result_record(score, best, bubble.get("record", false))
+	else:
+		add_ladder_record(ladder, best)
+		if bool(ladder.get("record", false)) and not record_announced:
+			record_announced = true
+			app.audio.sound("wish_complete")
 
 	var stats: Array = [["本局得分", "%d 分" % score]]
 	if result.has("best_combo"):
@@ -736,8 +780,8 @@ func arcade_result(result: Dictionary) -> void:
 		var goals: Array = Arcade.GOALS[kind]
 		var tiers := PackedStringArray()
 		for i in range(goals.size()):
-			tiers.append("%d 分得 %d 金币%s" % [goals[i], app.model.Progress.ARCADE_COINS[i+1], " ✓" if score >= goals[i] else ""])
-		result_text("金币档位  " + "  ·  ".join(tiers), Vector2(37, 292), 11, Color("687352"))
+			tiers.append("补给目标 %d 分%s" % [goals[i], " ✓" if score >= goals[i] else ""])
+		result_text("  ·  ".join(tiers), Vector2(37, 292), 11, Color("687352"))
 	show_play_reply(result.actor, Vector2(26, 316), 11)
 
 	var replay := add_button("再玩一局", Rect2(24, 338, 130, 38), replay_from_result.bind(kind))
@@ -759,7 +803,7 @@ func replay_from_result(kind: String, stage: int = 1) -> void:
 		app.commit("新一局开始", "")
 
 func add_result_coins(result: Dictionary) -> void:
-	var coins: int = result.get("coins", 0)
+	var coins: int = app.model.Economy.presented_amount(result, "coins")
 	var balance: int = app.model.state.profile.coins
 	var amount := clampi(pending_arcade_coins, 0, coins)
 	pending_arcade_coins = 0
@@ -772,18 +816,37 @@ func add_result_coins(result: Dictionary) -> void:
 		medal.modulate = Color("c1b5a1")
 	medal.draw.connect(draw_medal_coin.bind(medal))
 	add_child(medal)
-	var hero := result_text("+%d" % coins, Vector2(108, 102), 42, Color("724615"))
+	var hero := result_text("+" + app.model.Economy.format(coins), Vector2(108, 102), 42, Color("724615"))
 	hero.name = "ArcadeCoinResult"
+	fit_result_label(hero, 182.0)
 	result_text("金币", Vector2(166, 132), 15, Color("785526"))
-	var wallet := result_text("余额 %d" % balance, Vector2(108, 168), 12, Color("785526"))
+	var wallet := result_text("余额 %s" % app.model.Economy.format(balance), Vector2(108, 168), 12, Color("785526"))
 	wallet.name = "ArcadeCoinBalance"
 	if amount > 0:
 		animate_coin_hero(hero, medal, coins, wallet, amount, balance)
 
+## The endless ladder is measured in boards reached, not only in points.
+func add_ladder_record(ladder: Dictionary, best_score: int) -> void:
+	var stage_reached: int = int(ladder.get("stage", 0))
+	var best_stage: int = maxi(int(ladder.get("best_stage", stage_reached)), stage_reached)
+	var best_combo: int = int(ladder.get("best_combo", 0))
+	var fresh: bool = bool(ladder.get("record", false))
+	result_panel(Rect2(316, 76, 140, 117), Color("f8efd9"), Color("dcc59a"), 12)
+	result_text("最高关卡", Vector2(329, 85), 12, Color("76614c"))
+	fit_result_label(result_text("第 %d 关" % best_stage, Vector2(328, 103), 20, Color("624521")), 116.0)
+	result_text("最高 %d 分" % best_score, Vector2(329, 131), 10, Color("76614c"))
+	var ratio := clampf(float(stage_reached) / maxi(1, best_stage), 0.0, 1.0)
+	result_panel(Rect2(329, 147, 114, 6), Color("e4d8bd"), Color.TRANSPARENT, 3)
+	if ratio > 0.0:
+		result_panel(Rect2(329, 147, 114 * ratio, 6), Color("c49a41") if fresh else Color("8d9e62"), Color.TRANSPARENT, 3)
+	result_text("最高连击 ×%d" % best_combo, Vector2(329, 156), 10, Color("76614c"))
+	var note := "刷新关卡纪录" if fresh else "到达最高" if stage_reached >= best_stage else "距纪录 %d 关" % (best_stage - stage_reached)
+	result_text(note, Vector2(329, 170), 11, Color("76614c"))
+
 func add_result_record(score: int, best: int, new_record: bool) -> void:
 	result_panel(Rect2(316, 76, 140, 117), Color("f8efd9"), Color("dcc59a"), 12)
 	result_text("最高纪录", Vector2(329, 85), 12, Color("76614c"))
-	result_text(str(best), Vector2(328, 107), 27, Color("624521"))
+	fit_result_label(result_text(str(best), Vector2(328, 107), 27, Color("624521")), 116.0)
 	var ratio := clampf(float(score) / maxi(1, best), 0.0, 1.0)
 	result_panel(Rect2(329, 151, 114, 6), Color("e4d8bd"), Color.TRANSPARENT, 3)
 	if ratio > 0.0:
@@ -800,6 +863,7 @@ func add_result_stats(stats: Array) -> void:
 			result_panel(Rect2(x, 215, 1, 33), Color("dfcdb1"), Color.TRANSPARENT, 0)
 		var caption := result_text(stats[i][0], Vector2(x, 209), 11, Color("76614c"))
 		var value := result_text(stats[i][1], Vector2(x, 227), 16)
+		fit_result_label(value, column - 8.0)
 		for label in [caption, value]:
 			label.size.x = column
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -808,6 +872,13 @@ func result_text(text: String, at: Vector2, font_size: int, ink: Color = Color("
 	var label: Label = app.label(self, text, at, font_size)
 	label.add_theme_color_override("font_color", ink)
 	return label
+
+func fit_result_label(label: Label, width: float) -> void:
+	var typeface := label.get_theme_font("font")
+	var size_px := label.get_theme_font_size("font_size")
+	while size_px > 8 and typeface.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x > width:
+		size_px -= 1
+	label.add_theme_font_size_override("font_size", size_px)
 
 func seed_result(result: Dictionary) -> void:
 	pending_arcade_coins = 0
@@ -852,8 +923,8 @@ func draw_medal_coin(control: Control) -> void:
 func animate_coin_hero(hero: Label, medal: Control, coins: int, balance: Label, amount: int, total: int) -> void:
 	var reduced: bool = app.model.state.settings.reduced_motion
 	var tween := CoinCount.animate(hero, amount, reduced, func(shown: int, _previous: int) -> void:
-		hero.text = "+%d" % (coins - amount + shown)
-		balance.text = "余额 %d" % (total - amount + shown)
+		hero.text = "+" + app.model.Economy.format(coins - amount + shown)
+		balance.text = "余额 %s" % app.model.Economy.format(total - amount + shown)
 	, play_arcade_coin_tick)
 	if tween == null:
 		return
@@ -894,27 +965,32 @@ func show_play_reply(actor: String, at: Vector2, font_size: int = 14) -> void:
 		app.label(self, reply, at, font_size)
 
 func exit_activity() -> void:
+	if not app.small_mode() or not activity_open():
+		return
 	var active: Dictionary=app.model.state.camp.activity
 	var previous_coins: int = app.model.state.profile.coins
-	# A cleared marble level waits on its result card; leaving the cabinet there
-	# still has to settle the coins and the ladder once.
-	if active.get("ended",false) or active.get("level_done",false):app.model.camp_goals.finish_activity()
-	var completed: bool=not app.model.state.camp.get("activity_result",{}).is_empty()
-	var partner: String = app.model.state.camp.get("activity_result", {}).get("actor", "")
-	var message: String="金币余额已保存" if Arcade.Slots.is_slot(active) else ("已返回，得分与奖励已保存" if completed else "已退出本局，未发放奖励")
+	var previous_rounds: int = app.model.state.profile.arcade_completed
+	var result: Dictionary = app.model.state.camp.get("activity_result", {})
+	var show_reaction: bool = not result.is_empty() or active.get("ended", false) or active.get("level_done", false)
+	var partner: String = result.get("actor", active.get("actor", ""))
+	app.model.camp_goals.stop_activity()
+	if activity_open():
+		if not is_same(active, app.model.state.camp.activity):
+			layout_key = ""
+			refresh()
+		app.notify("小游戏结算失败，请重试退出")
+		return
+	var completed: bool = not result.is_empty() or active.get("phase") in ["clear", "lost"] or app.model.state.profile.arcade_completed > previous_rounds
+	var message: String="已返回，得分与奖励已保存" if completed else "已退出本局，未发放奖励"
+	if Arcade.Slots.is_slot(active):
+		message = "已结束机台试玩" if active.get("practice", false) else "已返回，金币交易已保存"
 	was_activity=false
 	pending_arcade_coins = 0
-	app.model.camp_goals.stop_activity()
 	app.arcade_gain_pending = app.model.state.profile.coins > previous_coins
 	layout_key=""
-	if app.arcade_return_to_main:
-		app.arcade_return_to_main=false
-		app.switch_mode("main")
-	else:
-		if completed and partner == app.model.state.camp.selected_companion_id:
-			app.model.camp_goals.play_together()
-		app.apply_mode()
-		app.commit(message)
+	if app.model.state.mode != "main" and completed and show_reaction and partner == app.model.state.camp.selected_companion_id:
+		app.model.camp_goals.play_together()
+	app.return_from_arcade(message)
 func claim_or_manage() -> void:
 	var goals=app.model.camp_goals
 	if goals.ready():
@@ -1285,7 +1361,7 @@ func input_polygon() -> PackedVector2Array:
 func _draw() -> void:
 	if app==null or app.typing_mode():return
 	var a=app.model.state.camp.activity
-	if a.is_empty() or Arcade.Slots.is_slot(a) or Arcade.is_modern(a):return
+	if a.is_empty() or a.get("kind") == app.model.camp_goals.SkyProgress.KIND or Arcade.Slots.is_slot(a) or Arcade.is_modern(a):return
 	if a.kind=="play_pea":
 		if not a.pea.is_empty():
 			var pea=app.art.texture("s5_camp_pea")

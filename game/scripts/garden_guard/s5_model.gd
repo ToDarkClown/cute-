@@ -17,6 +17,10 @@ const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 var cosmetic_shop = Cosmetics.new()
+const Economy = preload("res://scripts/garden_guard/economy/rules.gd")
+const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
+var economy_persist: Callable
+var economy_dev: RefCounted
 const Campaign=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
 var campaign: RefCounted
 var classic_levels: Dictionary={}
@@ -60,6 +64,9 @@ func apply_feedback_balance() -> void:
 
 func fresh() -> Dictionary:
 	var s = super.fresh()
+	# The write counter is monotonic for the profile on disk. Replacing the
+	# live state must never make the next save look older than the last one.
+	s.save_sequence = maxi(int(state.get("save_sequence", 0)), 0)
 	migrate_settings(s.settings)
 	s.schema_version = 5
 	s.content_version = "GG1.3.0-s5"
@@ -67,6 +74,7 @@ func fresh() -> Dictionary:
 	Garden.install(s)
 	Progress.install(s)
 	Cosmetics.install(s.profile)
+	Wallet.initialize(s.profile, true)
 	return s
 func crop(id: String) -> Dictionary:
 	if not state.battle.is_empty() and not is_s5() and not Garden.NEW_CROPS.has(id):
@@ -139,16 +147,62 @@ func migrate(old: Dictionary) -> Dictionary:
 		Progress.install(current)
 		Cosmetics.install(current.profile)
 		cosmetic_shop.migrate_fieldwear(current.profile)
-		Companion.Arcade.Slots.migrate(current.camp.activity,current.profile)
-		# Keep the field for old save validation while loading every round as playable.
-		if not current.camp.activity.is_empty():
-			current.camp.activity.paused = false
+		if current.profile.has("economy_version") and Companion.Arcade.Slots.is_slot(current.camp.activity):
+			current.camp.activity = {}
+		if not current.profile.has("economy_version"):
+			var active: Dictionary = current.camp.activity
+			if Companion.Arcade.Slots.is_slot(active):
+				Companion.Arcade.Slots.migrate(active,current.profile)
+				if active.get("kind") == Companion.Arcade.Slots.FRUIT:
+					Companion.Arcade.Slots.refund_bets(active,current.profile)
+				current.camp.activity = {}
+			elif not active.is_empty():
+				active.economy_legacy = true
+			var balance: int = current.profile.coins
+			if balance > Wallet.MAX_BALANCE / int(Economy.config().legacy_multiplier):
+				return {}
+			Wallet.initialize(current.profile, false)
+		var activity: Dictionary = current.camp.activity
+		if activity.get("kind") == "play_pea" and activity.get("version", 1) < 4:
+			# The old bowl and the orchard use different coordinates and seed types.
+			# Carry the session identity, score and used time into the orchard.
+			var orchard := Companion.Arcade.new_game("play_pea", int(activity.rng), activity.easy)
+			for key in ["id", "actor", "score", "elapsed", "economy_legacy", "economy_ms",
+					"economy_credit", "economy_checkpoint", "economy_attempt"]:
+				if activity.has(key):
+					orchard[key] = activity[key]
+			orchard.ready_for = 0.0
+			orchard.stage = Companion.Arcade.SeedCatalog.stage_at(orchard.elapsed)
+			current.camp.activity = orchard
+			activity = orchard
+		elif activity.get("kind") in Companion.Arcade.NAMES and activity.kind != "play_pea":
+			if activity.get("duration", 0.0) > 0.0 and activity.get("ended", false):
+				var expired_bubble: bool = activity.get("end_cause") == "time" and activity.has("bubble")
+				var expired_marble: bool = activity.has("marble") and activity.get("hold_result", false) \
+					and float(activity.elapsed) >= float(activity.duration) - .00001 \
+					and float(activity.progress) < float(activity.marble.length) \
+					and not str(activity.get("economy_checkpoint", {}).get("marker", "")).begins_with("retry/")
+				if expired_bubble or expired_marble:
+					activity.ended = false
+					activity.won = false
+					activity.end_for = 0.0
+					activity.feedback = ""
+					activity.feedback_for = 0.0
+					activity.erase("end_cause")
+					activity.erase("hold_result")
+					activity.events = activity.events.filter(func(event): return event.kind != "finish")
+			activity.duration = 0
+		# Modal pauses are transient across application restarts.
+		if not activity.is_empty():
+			activity.paused = false
 		return current
 	var s=super.migrate(old);Companion.install_s5(s,false);s.schema_version=5;s.content_version="GG1.3.0-s5"
 	migrate_settings(s.settings)
 	Garden.install(s)
 	if not s.battle.is_empty() and not s.battle.has("ruleset"):s.battle.ruleset="S4"
-	var previous=state;state=s;grant_s5();Progress.install(s);Cosmetics.install(s.profile);state=previous;return s
+	var previous=state;state=s;grant_s5();Progress.install(s);Cosmetics.install(s.profile);state=previous
+	Wallet.initialize(s.profile, false)
+	return s
 func migrate_settings(settings: Dictionary) -> void:
 	settings.erase("typing_actor")
 	if not settings.has("typing_key_feedback"):
@@ -163,8 +217,68 @@ func grant_s5() -> void:
 	for t in s5.tools:
 		if t.id in ["bean_bomb","grass_hedge"]:continue
 		if (t.unlock_after==null or t.unlock_after in state.profile.cleared) and not t.id in state.profile.tools:state.profile.tools.append(t.id)
+func report_economy_rejection(reason: String) -> void:
+	if economy_dev != null:
+		economy_dev.reject(reason)
+
+func commit_economy(before: Dictionary) -> bool:
+	if not economy_persist.is_valid() or economy_persist.call():
+		if economy_dev != null:
+			economy_dev.observe_committed(state, before)
+		return true
+	if economy_dev != null:
+		economy_dev.pending_arcade.clear()
+		economy_dev.reject("save_failed")
+	rollback_economy(before)
+	last_error = "保存失败，交易已撤销"
+	return false
+
+## Keep the top-level objects stable for controllers holding the model state,
+## then put every field back exactly as it was before the transaction started.
+func rollback_economy(before: Dictionary) -> void:
+	for key in ["profile", "camp", "battle"]:
+		var live: Dictionary = state[key]
+		live.assign(before[key])
+		before[key] = live
+	state.assign(before)
+
 func add_coins(amount: int) -> void:
-	state.profile.coins=mini(1000000000,state.profile.coins+amount)
+	var before := state.duplicate(true)
+	var count := int(state.profile.economy.totals.get("legacy", {}).get("count", 0))
+	var result := Wallet.balance_change(state.profile, amount, "legacy", "legacy/%d" % (count + 1))
+	if result.ok:
+		commit_economy(before)
+
+## Buy one cosmetic and put it on in a single transaction. The purchase and the
+## outfit change share one snapshot, so a failed apply or a failed save leaves
+## neither the wallet nor the worn look half-updated.
+func buy_and_equip_cosmetic(id: String, target: String, outfit: Dictionary) -> String:
+	var before := state.duplicate(true)
+	var problem: String = cosmetic_shop.purchase(state.profile, id, state.camp.materials)
+	if not problem.is_empty():
+		if economy_dev != null and problem != "购买未完成":
+			report_economy_rejection("purchase_blocked")
+		return problem
+	problem = cosmetic_shop.apply_outfit(state.profile, target, outfit)
+	if not problem.is_empty():
+		rollback_economy(before)
+		return problem
+	return "" if commit_economy(before) else last_error
+
+func buy_cosmetic(id: String) -> String:
+	var before := state.duplicate(true)
+	var problem: String = cosmetic_shop.purchase(state.profile, id, state.camp.materials)
+	if not problem.is_empty():
+		if economy_dev != null and problem != "购买未完成":
+			report_economy_rejection("purchase_blocked")
+		return problem
+	return "" if commit_economy(before) else last_error
+
+func talent_price(id: String) -> int:
+	return Economy.talent_price(id)
+
+func talent_gate(id: String) -> String:
+	return Economy.talent_gate(id, Progress.NODES)
 
 func guard_unlock_hint(actor: String) -> String:
 	if actor in ["deepseek","claude"]:return "天赋树解锁"
@@ -176,20 +290,26 @@ func talent_tree_status(id: String) -> String:
 	if node.is_empty():return "未知天赋"
 	if id in p.tree:return "已解锁"
 	if not node.parent.is_empty() and not node.parent in p.tree:return "需要先解锁「%s」" % Progress.NODES[node.parent].name
-	if p.coins<node.cost:return "还差 %d 金币" % (node.cost-p.coins)
+	var gate := talent_gate(id)
+	if not gate.is_empty() and gate not in p.cleared:return "需要先通关 "+gate
+	var price := talent_price(id)
+	if p.coins<price:return "还差 %s 金币" % Economy.format(price-p.coins)
 	return ""
 
 func buy_tree_talent(id: String) -> bool:
 	last_error=talent_tree_status(id)
-	if not last_error.is_empty():return false
+	if not last_error.is_empty():
+		report_economy_rejection("purchase_blocked")
+		return false
 	var node: Dictionary=Progress.NODES[id]
 	var p: Dictionary=state.profile
-	p.coins-=node.cost
+	var before := state.duplicate(true)
+	if not Wallet.spend(p, talent_price(id), "talent", "talent/"+id).ok:return false
 	p.tree.append(id)
 	if node.has("actor") and not node.actor in p.unlocked:p.unlocked.append(node.actor)
 	if node.has("tool") and not node.tool in p.tools:p.tools.append(node.tool)
 	update_achievements()
-	return true
+	return commit_economy(before)
 
 func talent(id: String) -> bool:
 	if state.battle.has("tree"):return false
@@ -232,7 +352,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	var previous=state.battle.duplicate(true)
 	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
 	if not super.start_mission(assist,level_id,modifier,elite,retry):starting_snapshot={};return false
-	var b=state.battle;b.ruleset="S5";b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
+	var b=state.battle;b.ruleset="S5";b.economy_version=Economy.VERSION;b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
 	b.armor_revision=1
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:b.seed=previous.seed
 	var custom=campaign.is_campaign(level_id)
@@ -701,12 +821,27 @@ func finish_wave() -> void:
 	elif b.phase=="victory":b.goal.result="success"
 func settle() -> bool:
 	if is_s5() and state.battle.get("goal_deferred",false):return false
+	var battle: Dictionary = state.battle
+	if battle.phase != "victory":return false
+	if battle.id in state.profile.settled:
+		if economy_dev != null:economy_dev.reject("duplicate")
+		return false
+	var before := state.duplicate(true)
 	if not super.settle():return false
-	state.profile.last_coin_mission=state.battle.id
-	if is_s5():state.battle.coins_earned=Progress.CLEAR_COINS
-	add_coins(Progress.CLEAR_COINS)
+	var quote := Economy.battle_quote(battle.level, battle.first_clear)
+	if battle.get("economy_version", 0) != Economy.VERSION:
+		quote = {"base": Progress.CLEAR_COINS * int(Economy.config().legacy_multiplier), "chapter": 0, "replay": 0}
+	var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay),
+		"campaign", battle.id, "campaign", int(state.mission_counter))
+	if not earned.ok:
+		state.assign(before)
+		return false
+	state.profile.last_coin_mission=battle.id
+	battle.economy_version = Economy.VERSION
+	battle.economy_quote = quote
+	battle.coins_earned = earned.applied
 	update_achievements()
-	return true
+	return commit_economy(before)
 func archive_report() -> void:
 	if is_s5() and state.battle.get("goal_deferred",false) and state.battle.phase!="defeat":return
 	if is_s5():state.battle.report.goal=state.battle.goal.duplicate(true)
@@ -726,6 +861,16 @@ func tick() -> void:
 		if state.battle.get("ruleset")=="S4":legacy_combat.tick()
 		else:super.tick()
 		data=current
+
+func pose(entity: Dictionary, name: String, ticks: int) -> void:
+	super.pose(entity, name, ticks)
+	# An attack declaration may have several hits, or no surviving target
+	# by settlement. Publish the actor action once at its original tick.
+	if not is_s5() or not entity.has("pad") or entity.hp <= 0 or name not in ["attack", "skill", "aura"]:
+		return
+	var origin := pad_position(entity.pad)
+	events.append({"kind":"s5_guard_action", "action":name, "wave":state.battle.wave, "tick":state.battle.tick,
+		"from":entity.id, "to":entity.target, "position":[origin.x, origin.y]})
 func add_shield(g: Dictionary, amount: int) -> void:
 	if not is_balance_v2():super.add_shield(g,amount);return
 	var granted=Balance.shield(g,amount,state.battle.tick,"harvest")

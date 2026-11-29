@@ -1,4 +1,5 @@
 extends Control
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation only: balances are already committed before this node is created.
 const LIFETIME := 2.0
 var rise := 0.0
@@ -32,7 +33,10 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	settings.shadow_offset=Vector2(1,4)
 	var value := Label.new()
 	value.name="Value"
-	value.text="%+d%s" % [amount,currency] if amount_first else "%s%+d" % [currency,amount]
+	var delta := ("+" if amount >= 0 else "") + CoinFormat.format(amount)
+	value.text=delta+currency if amount_first else currency+delta
+	if compact and value.text.length() > 10:
+		settings.font_size = 24 + int(large_text) * 2
 	value.label_settings=settings
 	value.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER

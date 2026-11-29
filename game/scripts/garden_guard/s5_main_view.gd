@@ -1,14 +1,30 @@
 extends Control
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
+const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
+const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Actor=preload("res://scripts/garden_guard/actor_view.gd")
 const BattleFX=preload("res://scripts/garden_guard/s5_battle_fx.gd")
+const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
-const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
+const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const MAP_ORIGIN=Vector2(12,90)
 const SIDEBAR_WIDTH := 266
 const SIDEBAR_GAP := 8
+const SIDEBAR_RECT := Rect2(990, 90, 266, 540)
 const COMMAND_NOTE_BOUNDS := Rect2(550, 641, 335, 50)
+const LEVEL_RECT := Rect2(12, 10, 294, 56)
+const FOOD_RECT := Rect2(318, 16, 118, 44)
+const COIN_RECT := Rect2(444, 16, 134, 44)
+const MODE_STRIP := Rect2(582, 14, 236, 48)
+const GROWTH_STRIP := Rect2(830, 14, 158, 48)
+const ARCADE_RECT := Rect2(1000, 10, 174, 56)
+const GEAR_RECT := Rect2(1186, 22, 32, 32)
+const HELP_RECT := Rect2(1224, 22, 32, 32)
+const SCENE_TAG_RECT := Rect2(766, 74, 206, 40)
+const GOAL_TEXT := {"survive": "守住仓库", "harvest": "收获成熟作物", "escort": "护送运菜车", "dual": "守住两只粮筐"}
 const GRANARY_SCALE := 1.5
 const ENTRY_CUE_PERIOD := 1.45
 const FACILITY_PULSE_PERIOD := 3.2
@@ -23,11 +39,7 @@ const GUARD_OUTPUT_TYPES := {
 	"deepseek": "远程控场",
 	"claude": "结界控场",
 }
-const GUARD_ANIMATION_PACE={
-	"bigmouth":.58,"healer":.62,"longneck":.60,"fog":.64,
-	"mushroom":.58,"bell":.60,"deepseek":.50,"claude":.50
-}
-const GUARD_FOOT={"bigmouth":62,"healer":61,"longneck":61,"fog":47,"mushroom":52,"bell":52,"deepseek":48,"claude":48}
+signal battle_presented(event: Dictionary)
 class RecruitButton extends Button:
 	var actor_id=""
 	var owner_view: Control
@@ -46,13 +58,72 @@ class Board extends Control:
 	func _can_drop_data(p: Vector2, data: Variant) -> bool:
 		return data is Dictionary and data.has("actor") and owner_view.selected==data.actor and owner_view.selected_guard_id<0 and owner_view.nearest_pad(p)>=0 and owner_view.app.model.placement_error(data.actor,owner_view.nearest_pad(p)).is_empty()
 	func _drop_data(p: Vector2, data: Variant) -> void:owner_view.drop_actor(data.actor,owner_view.nearest_pad(p))
+class LevelProgress extends Control:
+	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+	var ratio := 0.0
+	func _draw() -> void:
+		draw_style_box(Kit.borderless(Color("e1cfad"), 2), Rect2(Vector2.ZERO, size))
+		if ratio > 0.0:
+			draw_style_box(Kit.borderless(Kit.LEAF, 2), Rect2(Vector2.ZERO, Vector2(maxf(size.x * clampf(ratio, 0.0, 1.0), 3.0), size.y)))
+class StateGlyph extends Control:
+	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+	var kind := ""
+	var ink := Kit.INK_SOFT
+	var face := Kit.CREAM
+	func _draw() -> void:
+		var radius := minf(size.x, size.y) * .5
+		var center := size * .5
+		draw_circle(center, radius, face)
+		draw_arc(center, radius - .5, 0, TAU, 20, Color(ink, .35), 1.0, true)
+		match kind:
+			"lock":
+				var body := Rect2(center + Vector2(-3.4, -1.2), Vector2(6.8, 5.4))
+				draw_rect(body, ink, true)
+				draw_arc(center + Vector2(0, -2.4), 2.2, PI, TAU, 12, ink, 1.4, true)
+			"pause":
+				draw_rect(Rect2(center + Vector2(-2.4, -2.6), Vector2(1.7, 5.2)), ink, true)
+				draw_rect(Rect2(center + Vector2(1.0, -2.6), Vector2(1.7, 5.2)), ink, true)
+			"check":
+				draw_line(center + Vector2(-3.0, 0.2), center + Vector2(-.7, 2.6), ink, 1.7, true)
+				draw_line(center + Vector2(-.7, 2.6), center + Vector2(3.2, -2.8), ink, 1.7, true)
+			"short":
+				draw_line(center + Vector2(0, -3.2), center + Vector2(0, 1.0), ink, 1.8, true)
+				draw_circle(center + Vector2(0, 3.0), 1.1, ink)
+class Backdrop extends Control:
+	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+	const ORIGIN := Vector2(12, 90)
+	func _draw() -> void:
+		# Warm canopy above, quiet shelf below; the battlefield keeps its own frame.
+		draw_rect(Rect2(0, 0, 1280, 72), Color("f8efdc"))
+		draw_line(Vector2(0, 72), Vector2(1280, 72), Color("e2cfae"), 1.0)
+		draw_rect(Rect2(0, 632, 1280, 88), Color("f8efdc"))
+		draw_line(Vector2(0, 632), Vector2(1280, 632), Color("e2cfae"), 1.0)
+		draw_rect(Rect2(-3, 69, 1286, 5), Color(0.55, 0.42, 0.26, .04))
+		draw_rect(Rect2(ORIGIN - Vector2(3, 3), Vector2(966, 546)), Color("d5bf9c"), false, 1.0)
+		draw_rect(Rect2(ORIGIN - Vector2(2, 2), Vector2(964, 544)), Color(1, 1, 1, .28), false, 1.0)
+
 var app: Node
 var nodes={}
 var board: Control
 var actor_layer: Node2D
 var battle_fx: Node2D
+var mist_field
+var mist_signature := ""
+var mist_bursts: Array[Dictionary] = []
+var battle_tweens: Array[Dictionary] = []
+const MAX_TRANSIENTS := 128
 var fx_battle: Dictionary={}
+var feedback_battle: Dictionary = {}
+var feedback_serial := 0
+var feedback_phase := ""
+var hidden_battle: Dictionary = {}
+var hidden_tick := -1
+var hidden_wave := -1
 var entry_cues: Node2D
+var ambient: Node2D
+var detail_layer: Node2D
+var ambient_clock := 0.0
+var ambient_seeds: Array[Vector3] = []
 var stage: Control
 var hud: Label
 var hint: Label
@@ -87,6 +158,11 @@ var entry_spawn_windows: Dictionary={}
 var entry_lanes := PackedInt32Array()
 var entry_light_time := 0.0
 var effects=[]
+var last_strike := ""
+var impact_stride := 0
+var granary_shake := 0.0
+var granary_cheer := 0.0
+var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
 var throw_spawns: Array[Dictionary]=[]
 var goal_health: Dictionary={}
@@ -94,109 +170,92 @@ var health_battle: Dictionary={}
 var road_samples=[]
 var route_directions: Array[PackedVector3Array]=[]
 var ground_details: Array[Vector3]=[]
+var entry_details: Array[Vector3]=[]
 var wetland_points: Array[Vector2]=[]
+var decor_nodes: Array[Node2D]=[]
+var decor_shadows: Array[Dictionary]=[]
+var canopy_nodes: Array[Sprite2D] = []
+var occupied_pads := PackedInt32Array()
+
 var sample_map := ""
+var scene_key := ""
 var sample_route: Dictionary={}
 var guard_buttons=[]
 var recruit_preview: Control
 var recruit_sprite: AnimatedSprite2D
 var recruit_pointer := Vector2.ZERO
 var preview_actor := ""
+var level_chapter: Label
+var level_name: Label
+var level_progress: Label
+var level_bar: LevelProgress
+var phase_title: Label
+var phase_goal: Label
+var phase_dot: Control
+var roster_tag: Label
+var recruit_styles := {}
+var recruit_glyphs := {}
+var recruit_titles := {}
+var recruit_details := {}
+var start_note: Label
+var skill_icons := []
+var skill_names := []
+var skill_states := []
+var speed_note: Label
+var last_phase := ""
+var start_style_key := ""
+var chapter_key := ""
+var chapter_data := {"number": 1, "name": "主线", "cleared": 0, "total": 0, "wave": 0}
+var arcade_dot: Control
+var backdrop: Control
 func setup(controller: Node) -> void:
 	app=controller
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not app.small_mode():rebuild()
 func rebuild() -> void:
 	for child in get_children():remove_child(child);child.queue_free()
+	battle_tweens.clear()
+	effects.clear()
 	nodes={};plot_buttons=[];tool_buttons=[];guard_buttons=[]
 	preview_actor=""
 	recruit_pointer=get_local_mouse_position()
 	sample_route={}
 	sample_map=""
+	scene_key=""
+	decor_nodes.clear()
+	decor_shadows.clear()
+	canopy_nodes.clear()
+	occupied_pads.clear()
+	ambient_seeds.clear()
 	entry_wave=-1
+	mist_signature=""
+	mist_bursts.clear()
 	entry_lanes=PackedInt32Array()
 	hovered_facility=-1
 	facility_highlight_slot=-1
 	facility_hover_strength=0.0
+	recruit_styles={}
+	recruit_glyphs={}
+	recruit_titles={}
+	recruit_details={}
+	skill_icons=[];skill_names=[];skill_states=[]
+	start_style_key=""
+	chapter_key=""
+	Kit.install(app.ui_theme, app.model.state.settings.large_text)
+	backdrop=Backdrop.new()
+	backdrop.name="MainBackdrop"
+	backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	backdrop.z_index=-1
+	add_child(backdrop)
 	route_surface=RouteSurface.new()
 	route_surface.position=MAP_ORIGIN
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
-	hud=app.label(self,"",Vector2(18,14),23)
-	hud.size.x=528
-	hud.clip_text=true
-	var shop_button: Button=app.button(self,"装扮商城",Rect2(558,12,120,44),app.open_shop,"supply_satchel")
-	shop_button.name="CosmeticShopButton"
-	shop_button.add_theme_constant_override("icon_max_width",18)
-	app.button(self,"天赋树",Rect2(684,12,90,44),app.s4_menu.talents)
-	app.button(self,"小院",Rect2(780,12,82,44),func():app.switch_mode("garden"),"s5_mode_garden")
-	app.button(self,"桌宠",Rect2(868,12,82,44),func():app.switch_mode("pet"),"s5_mode_pet")
-	var typing_button: Button=app.button(self,"打字模式",Rect2(956,12,100,44),func():app.switch_mode("typing"))
-	typing_button.name="TypingModeButton"
-	var arcade_button: Button=app.button(self,"小游戏",Rect2(1062,12,94,44),app.s4_menu.play_menu,"s5_camp_ball")
-	arcade_button.name="ArcadeMenuButton"
-	arcade_button.add_theme_constant_override("icon_max_width",16)
-	arcade_button.add_theme_constant_override("h_separation",2)
-	var settings: Button=app.button(self,"",Rect2(1162,12,44,44),app.open_settings,"settings_button")
-	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	settings.tooltip_text="设置"
-	var help: Button=app.button(self,"?",Rect2(1212,12,44,44),app.s4_menu.guide)
-	help.name="MainHelpButton"
-	help.tooltip_text="帮助 · 操作说明与成就"
-	if not app.editor_test_backup.is_empty():
-		arcade_button.disabled=true
-		arcade_button.tooltip_text="结束关卡验证后可打开小游戏"
-	board=Board.new();board.owner_view=self;board.position=MAP_ORIGIN;board.size=Vector2(960,540);board.mouse_filter=Control.MOUSE_FILTER_STOP;add_child(board);board.gui_input.connect(board_input)
-	board.mouse_entered.connect(func():set_facility_hover(facility_target_at(board.get_local_mouse_position())))
-	board.mouse_exited.connect(set_facility_hover.bind(-1))
-	actor_layer=Node2D.new()
-	actor_layer.y_sort_enabled=true
-	board.add_child(actor_layer)
-	battle_fx=BattleFX.new()
-	battle_fx.z_index=2
-	board.add_child(battle_fx)
-	entry_cues=Node2D.new()
-	entry_cues.hide()
-	entry_cues.draw.connect(draw_entry_cues)
-	board.add_child(entry_cues)
-	throw_preview=app.button(board,"远投预告",Rect2(12,10,200,34),func():entry_cues.queue_redraw())
-	throw_preview.toggle_mode=true
-	throw_preview.tooltip_text="显示或隐藏远投怪能瞄准的守位"
-	throw_preview.hide()
-	stage=board
+	build_global_navigation()
+	build_battlefield()
 	controls=Control.new();controls.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(controls)
 	build_sidebar()
-	start=app.button(controls,"开始守护",Rect2(1010,641,246,50),app.start_or_resume,"play_button")
-	speed_button=app.button(controls,"",Rect2(900,641,100,50),app.cycle_speed)
-	for i in range(2):
-		var slot=i;tool_buttons.append(app.button(controls,"",Rect2(12+188*i,641,178,50),func():
-			if app.model.is_s5():app.use_tool_slot(slot)
-			else:app.s4_menu.command_targets(["whistle_focus","radish_aid"][slot])))
-	app.button(controls,"主动技能",Rect2(388,641,150,50),app.s4_menu.tools)
-	command_note = Control.new()
-	command_note.position = COMMAND_NOTE_BOUNDS.position
-	command_note.size = COMMAND_NOTE_BOUNDS.size
-	command_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(command_note)
-	hint = app.label(command_note, "", Vector2.ZERO, 14)
-	hint.size = COMMAND_NOTE_BOUNDS.size
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var paper := NoticeStyle.field_note(Color("f8ebd0"), Color("c9aa82"))
-	paper.set_content_margin_all(0)
-	paper.content_margin_left = 46
-	paper.content_margin_right = 10
-	hint.add_theme_stylebox_override("normal", paper)
-	var leaf: TextureRect = app.picture(hint, "leaf_projectile", Rect2())
-	leaf.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
-	leaf.offset_left = 13
-	leaf.offset_right = 37
-	leaf.offset_top = -10
-	leaf.offset_bottom = 10
-	guard_info = app.label(command_note, "", Vector2(0, 1), 14)
-	guard_info.size = COMMAND_NOTE_BOUNDS.size
-	guard_info.hide()
-	editor_return=app.button(controls,"结束验证 · 返回地图编辑器",COMMAND_NOTE_BOUNDS,func():app.open_editor(app.editor_current_id));editor_return.visible=not app.editor_test_backup.is_empty();hint.visible=not editor_return.visible
+	build_battle_controls()
 	recruit_preview=Control.new()
 	recruit_preview.name="RecruitPreview"
 	recruit_preview.size=Vector2(96,96)
@@ -209,6 +268,394 @@ func rebuild() -> void:
 	recruit_sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	recruit_preview.add_child(recruit_sprite)
 	refresh()
+func build_global_navigation() -> void:
+	build_level_sign()
+	var food := build_resource_chip(FOOD_RECT, app.art.texture("supply_satchel"), "筹备粮", Color("f2f6e6"), Color("c8d2af"),
+		"筹备粮 · 战斗中布阵与施放技能消耗，由主线菜地和关卡补给获得。")
+	food_label = food
+	food.add_theme_color_override("font_color", Color("4d6338"))
+	var coin := build_resource_chip(COIN_RECT, Kit.coin_icon(44), "金币", Color("fdf0cf"), Color("e2c58b"),
+		"金币 · 通关、小院收获与小游戏结算获得，用于成长和装扮。")
+	coin_label = coin
+	food_label.tooltip_text = "筹备粮"
+	coin_label.tooltip_text = "金币"
+	build_mode_strip()
+	build_growth_strip()
+	build_arcade_entry()
+	var settings := Button.new()
+	settings.name="SettingsButton"
+	settings.text=""
+	settings.position=GEAR_RECT.position
+	settings.size=GEAR_RECT.size
+	settings.theme_type_variation="QuietIcon"
+	settings.icon=app.art.texture("settings_button")
+	settings.expand_icon=false
+	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	settings.add_theme_constant_override("icon_max_width",22)
+	settings.focus_mode=Control.FOCUS_ALL
+	settings.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	settings.tooltip_text="设置 · 窗口、音量与辅助选项"
+	settings.pressed.connect(app.open_settings)
+	add_child(settings)
+	var help := Button.new()
+	help.name="MainHelpButton"
+	help.text="?"
+	help.position=HELP_RECT.position
+	help.size=HELP_RECT.size
+	help.theme_type_variation="QuietIcon"
+	help.focus_mode=Control.FOCUS_ALL
+	help.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	help.tooltip_text="帮助 · 操作说明与成就"
+	help.pressed.connect(app.s4_menu.guide)
+	add_child(help)
+
+func build_level_sign() -> void:
+	var sign := Button.new()
+	sign.name="LevelPlaque"
+	sign.text=""
+	sign.position=LEVEL_RECT.position
+	sign.size=LEVEL_RECT.size
+	sign.theme_type_variation="NavChip"
+	sign.focus_mode=Control.FOCUS_ALL
+	sign.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	sign.tooltip_text="查看章节、关卡与守护进度"
+	sign.accessibility_name="当前章节与进度"
+	sign.pressed.connect(app.show_levels)
+	add_child(sign)
+	var accent := Panel.new()
+	accent.position=Vector2(0, 13)
+	accent.size=Vector2(4, 30)
+	accent.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	accent.add_theme_stylebox_override("panel", Kit.borderless(Kit.LEAF, 2))
+	sign.add_child(accent)
+	level_chapter=app.label(sign,"",Vector2(14,3),9)
+	level_chapter.size=Vector2(212,13)
+	level_chapter.clip_text=true
+	level_chapter.add_theme_color_override("font_color",Kit.INK_MUTED)
+	level_chapter.name="LevelChapter"
+	level_name=app.label(sign,"",Vector2(14,16),16)
+	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
+	level_name.size=Vector2(212,23)
+	level_name.clip_text=true
+	level_name.name="LevelName"
+	level_bar=LevelProgress.new()
+	level_bar.position=Vector2(10,47)
+	level_bar.size=Vector2(272,4)
+	level_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	sign.add_child(level_bar)
+	level_progress=app.label(sign,"",Vector2(170,22),10)
+	level_progress.size=Vector2(108,15)
+	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	level_progress.add_theme_color_override("font_color",Kit.INK_SOFT)
+	level_progress.name="LevelProgress"
+	hud=app.label(sign,"",Vector2(170,4),9)
+	hud.size=Vector2(108,13)
+	hud.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	hud.clip_text=true
+	hud.add_theme_color_override("font_color",Kit.INK_MUTED)
+
+func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, edge: Color, tip: String) -> Label:
+	var panel := Panel.new()
+	panel.name="Resource_" + caption
+	panel.position=rect.position
+	panel.size=rect.size
+	panel.mouse_filter=Control.MOUSE_FILTER_STOP
+	panel.tooltip_text=tip
+	panel.add_theme_stylebox_override("panel", Kit.paper(fill, edge, 11, 1, 2))
+	add_child(panel)
+	var art := TextureRect.new()
+	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.texture=icon
+	art.position=Vector2(8, 9)
+	art.size=Vector2(26, 26)
+	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art)
+	var head: Label = app.label(panel,caption,Vector2(40,3),9)
+	head.size=Vector2(rect.size.x-46,13)
+	head.clip_text=true
+	head.add_theme_color_override("font_color",Kit.INK_MUTED)
+	var value: Label = app.label(panel,"",Vector2(40,16),15)
+	value.size=Vector2(rect.size.x-46,24)
+	value.clip_text=true
+	value.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	value.add_theme_color_override("font_color",Kit.INK)
+	return value
+
+func build_mode_strip() -> void:
+	var strip := Panel.new()
+	strip.name="ModeStrip"
+	strip.position=MODE_STRIP.position
+	strip.size=MODE_STRIP.size
+	strip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	strip.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 12, 1, 2))
+	add_child(strip)
+	var entries := [["小院", "GardenModeButton", func():app.switch_mode("garden"), "小院 · 种植、收获与布置"],
+		["桌宠", "PetModeButton", func():app.switch_mode("pet"), "桌宠 · 桌边陪伴与互动"],
+		["打字", "TypingModeButton", func():app.switch_mode("typing"), "打字模式 · 键盘敲击与陪伴"]]
+	for index in range(entries.size()):
+		var entry: Array = entries[index]
+		var button := Button.new()
+		button.name=entry[1]
+		button.text=entry[0]
+		button.position=MODE_STRIP.position + Vector2(4 + index * 78, 4)
+		button.size=Vector2(74, 40)
+		button.theme_type_variation="GroupSegment"
+		button.alignment=HORIZONTAL_ALIGNMENT_CENTER
+		button.focus_mode=Control.FOCUS_ALL
+		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		button.tooltip_text=entry[3]
+		button.pressed.connect(entry[2])
+		add_child(button)
+
+func build_growth_strip() -> void:
+	var strip := Panel.new()
+	strip.name="GrowthStrip"
+	strip.position=GROWTH_STRIP.position
+	strip.size=GROWTH_STRIP.size
+	strip.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	strip.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 12, 1, 2))
+	add_child(strip)
+	var shop := Button.new()
+	shop.name="CosmeticShopButton"
+	shop.text="装扮商城"
+	shop.position=GROWTH_STRIP.position + Vector2(4, 4)
+	shop.size=Vector2(90, 40)
+	shop.theme_type_variation="GroupSegment"
+	shop.icon=app.art.texture("supply_satchel")
+	shop.expand_icon=false
+	shop.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	shop.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	shop.add_theme_constant_override("icon_max_width",18)
+	shop.add_theme_constant_override("h_separation",4)
+	shop.focus_mode=Control.FOCUS_ALL
+	shop.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	shop.tooltip_text="装扮商城 · 为伙伴和场景换装"
+	shop.pressed.connect(app.open_shop)
+	add_child(shop)
+	var talents := Button.new()
+	talents.name="TalentButton"
+	talents.text="天赋树"
+	talents.position=GROWTH_STRIP.position + Vector2(96, 4)
+	talents.size=Vector2(58, 40)
+	talents.theme_type_variation="GroupSegment"
+	talents.alignment=HORIZONTAL_ALIGNMENT_CENTER
+	talents.focus_mode=Control.FOCUS_ALL
+	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	talents.tooltip_text="天赋树 · 用成长点强化守护"
+	talents.pressed.connect(app.s4_menu.talents)
+	add_child(talents)
+
+func build_arcade_entry() -> void:
+	var arcade_button := Button.new()
+	arcade_button.name="ArcadeMenuButton"
+	arcade_button.text="游乐园"
+	arcade_button.position=ARCADE_RECT.position
+	arcade_button.size=ARCADE_RECT.size
+	arcade_button.theme_type_variation="ArcadeCTA"
+	arcade_button.icon=Kit.gamepad_icon(44)
+	arcade_button.expand_icon=false
+	arcade_button.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	arcade_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	arcade_button.add_theme_constant_override("icon_max_width",44)
+	arcade_button.add_theme_constant_override("h_separation",8)
+	arcade_button.focus_mode=Control.FOCUS_ALL
+	arcade_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	arcade_button.tooltip_text="萝卜游乐园 · 九款小游戏与分数挑战"
+	arcade_button.pressed.connect(app.open_arcade_hub)
+	add_child(arcade_button)
+	var chevron: Label = app.label(arcade_button,"›",Vector2(146,13),20)
+	chevron.size=Vector2(18,30)
+	chevron.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	chevron.add_theme_color_override("font_color",Color(1, .96, .86, .72))
+	arcade_dot=Panel.new()
+	arcade_dot.name="ArcadePendingDot"
+	arcade_dot.position=Vector2(158, 5)
+	arcade_dot.size=Vector2(9, 9)
+	arcade_dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var dot_style := Kit.paper(Color("ffe1a0"), Color("fff3d6"), 5, 1)
+	arcade_dot.add_theme_stylebox_override("panel", dot_style)
+	arcade_dot.tooltip_text="有一局小游戏尚未结束，进入游乐园可继续"
+	arcade_dot.hide()
+	arcade_button.add_child(arcade_dot)
+	if not app.editor_test_backup.is_empty():
+		arcade_button.disabled=true
+		arcade_button.tooltip_text="结束关卡验证后可打开小游戏"
+
+func build_battlefield() -> void:
+	board=Board.new();board.owner_view=self;board.position=MAP_ORIGIN;board.size=Vector2(960,540);board.mouse_filter=Control.MOUSE_FILTER_STOP;board.clip_contents=true;add_child(board);board.gui_input.connect(board_input)
+	GroundArt.art=app.art
+	board.mouse_entered.connect(func():set_facility_hover(facility_target_at(board.get_local_mouse_position())))
+	board.mouse_exited.connect(set_facility_hover.bind(-1))
+	ambient=Node2D.new()
+	ambient.name="SceneAmbient"
+	ambient.draw.connect(draw_ambient)
+	board.add_child(ambient)
+	detail_layer=Node2D.new()
+	detail_layer.name="GroundDetail"
+	detail_layer.draw.connect(draw_ground_details)
+	board.add_child(detail_layer)
+	mist_field=MistField.new()
+	mist_field.name="GroundMist"
+	mist_field.setup(app.art)
+	board.add_child(mist_field)
+	actor_layer=Node2D.new()
+	actor_layer.y_sort_enabled=true
+	board.add_child(actor_layer)
+
+	battle_fx=BattleFX.new()
+	battle_fx.z_index=2
+	board.add_child(battle_fx)
+	entry_cues=Node2D.new()
+	entry_cues.hide()
+	entry_cues.draw.connect(draw_entry_cues)
+	board.add_child(entry_cues)
+	throw_preview=app.button(board,"远投预告",Rect2(12,10,200,34),func():entry_cues.queue_redraw())
+	throw_preview.toggle_mode=true
+	throw_preview.tooltip_text="显示或隐藏远投怪能瞄准的守位"
+	throw_preview.hide()
+	stage=board
+	build_scene_tag()
+func build_scene_tag() -> void:
+	var tag := Panel.new()
+	tag.name="SceneStatusTag"
+	tag.position=SCENE_TAG_RECT.position
+	tag.size=SCENE_TAG_RECT.size
+	tag.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var style := Kit.paper(Color(1, .97, .90, .94), Color("ddc8a6"), 10, 1, 2)
+	style.content_margin_left = 10
+	tag.add_theme_stylebox_override("panel", style)
+	add_child(tag)
+	phase_dot=StateGlyph.new()
+	phase_dot.position=Vector2(10, 12)
+	phase_dot.size=Vector2(16, 16)
+	phase_dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	tag.add_child(phase_dot)
+	phase_title=app.label(tag,"",Vector2(34,3),12)
+	phase_title.size=Vector2(162,17)
+	phase_title.clip_text=true
+	phase_title.add_theme_color_override("font_color",Kit.INK)
+	phase_title.name="PhaseTitle"
+	phase_goal=app.label(tag,"",Vector2(34,19),10)
+	phase_goal.size=Vector2(166,17)
+	phase_goal.clip_text=true
+	phase_goal.add_theme_color_override("font_color",Kit.INK_MUTED)
+	phase_goal.name="PhaseGoal"
+func build_battle_controls() -> void:
+	var large: bool = app.model.state.settings.large_text
+	for i in range(2):
+		var slot:=i
+		var button:=Button.new()
+		button.name="SkillSlot%d" % (i+1)
+		button.text=""
+		button.position=Vector2(12+188*i, 641)
+		button.size=Vector2(178, 50)
+		button.theme_type_variation="SkillButton"
+		button.focus_mode=Control.FOCUS_ALL
+		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		button.pressed.connect(func():
+			if app.model.is_s5():app.use_tool_slot(slot)
+			else:app.s4_menu.command_targets(["whistle_focus","radish_aid"][slot]))
+		controls.add_child(button)
+		tool_buttons.append(button)
+		var key := Label.new()
+		key.text="Q" if i==0 else "W"
+		key.position=Vector2(8,5)
+		key.size=Vector2(18,18)
+		key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		key.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		key.add_theme_font_size_override("font_size",10+(2 if large else 0))
+		key.add_theme_stylebox_override("normal",Kit.pill(Color("eadfc6"),Color("d2bf9d"),6))
+		key.add_theme_color_override("font_color",Kit.INK_SOFT)
+		key.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		button.add_child(key)
+		var skill_icon:=TextureRect.new()
+		skill_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		skill_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		skill_icon.position=Vector2(31,12)
+		skill_icon.size=Vector2(26,26)
+		skill_icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		button.add_child(skill_icon)
+		skill_icons.append(skill_icon)
+		var title: Label=app.label(button,"",Vector2(63,8),12)
+		title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.35))
+		title.size=Vector2(108,16)
+		title.clip_text=true
+		skill_names.append(title)
+		var state: Label=app.label(button,"",Vector2(63,25),10)
+		state.size=Vector2(108,16)
+		state.clip_text=true
+		state.add_theme_color_override("font_color",Kit.INK_MUTED)
+		skill_states.append(state)
+	var skills := Button.new()
+	skills.name="ActiveSkillsButton"
+	skills.text="主动技能"
+	skills.position=Vector2(380,641)
+	skills.size=Vector2(140,50)
+	skills.theme_type_variation="NavChip"
+	skills.icon=app.art.texture("s4_command_focus")
+	skills.expand_icon=false
+	skills.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	skills.add_theme_constant_override("icon_max_width",20)
+	skills.add_theme_constant_override("h_separation",5)
+	skills.focus_mode=Control.FOCUS_ALL
+	skills.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	skills.tooltip_text="主动技能 · 查看技能说明与剩余次数"
+	skills.pressed.connect(app.s4_menu.tools)
+	controls.add_child(skills)
+	command_note = Control.new()
+	command_note.position = COMMAND_NOTE_BOUNDS.position
+	command_note.size = COMMAND_NOTE_BOUNDS.size
+	command_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(command_note)
+	hint = app.label(command_note, "", Vector2.ZERO, 12)
+	hint.size = COMMAND_NOTE_BOUNDS.size
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var paper := Kit.paper(Color(1,.973,.902,.82), Color("e4d3b4"), 10, 1)
+	paper.set_content_margin_all(0)
+	paper.content_margin_left = 42
+	paper.content_margin_right = 10
+	hint.add_theme_stylebox_override("normal", paper)
+	var leaf: TextureRect = app.picture(hint, "leaf_projectile", Rect2())
+	leaf.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
+	leaf.offset_left = 12
+	leaf.offset_right = 34
+	leaf.offset_top = -9
+	leaf.offset_bottom = 9
+	guard_info = app.label(command_note, "", Vector2(0, 1), 13)
+	guard_info.size = COMMAND_NOTE_BOUNDS.size
+	guard_info.hide()
+	editor_return=app.button(controls,"结束验证 · 返回地图编辑器",COMMAND_NOTE_BOUNDS,func():app.open_editor(app.editor_current_id));editor_return.visible=not app.editor_test_backup.is_empty();hint.visible=not editor_return.visible
+	speed_button=Button.new()
+	speed_button.name="SpeedButton"
+	speed_button.text=""
+	speed_button.position=Vector2(902,641)
+	speed_button.size=Vector2(96,50)
+	speed_button.theme_type_variation="NavChip"
+	speed_button.focus_mode=Control.FOCUS_ALL
+	speed_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	speed_button.pressed.connect(app.cycle_speed)
+	controls.add_child(speed_button)
+	speed_note=app.label(speed_button,"1×",Vector2(0,5),19)
+	speed_note.size=Vector2(96,28)
+	speed_note.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	speed_note.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	speed_note.add_theme_color_override("font_color",Kit.INK)
+	var speed_caption: Label=app.label(speed_button,"倍速",Vector2(0,32),8)
+	speed_caption.size=Vector2(96,12)
+	speed_caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	speed_caption.add_theme_color_override("font_color",Kit.INK_MUTED)
+	start=Button.new()
+	start.name="StartGuardButton"
+	start.text="开始守护"
+	start.position=Vector2(1010,641)
+	start.size=Vector2(246,50)
+	start.theme_type_variation="PrimaryAction"
+	start.focus_mode=Control.FOCUS_ALL
+	start.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	start.pressed.connect(app.start_or_resume)
+	controls.add_child(start)
 func select_recruit(actor: String) -> bool:
 	if app.model.state.battle.phase!="prep":
 		app.notify("战斗中点击场上伙伴查看范围；过波后可布阵")
@@ -288,6 +735,7 @@ func guard_at(point: Vector2) -> Dictionary:
 	return {}
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():return
 	if event is InputEventMouse:
 		recruit_pointer=get_global_transform_with_canvas().affine_inverse()*event.position
 		update_recruit_preview()
@@ -344,9 +792,13 @@ func drop_actor(actor: String, pad: int) -> void:
 	else:app.notify(app.model.placement_error(actor,pad))
 
 func play_recruit_landing(guard_id: int) -> void:
-	if app.model.state.settings.reduced_motion:return
 	sync_actors()
-	var view: Node2D=nodes[guard_id]
+	var view = nodes.get(guard_id)
+	if view == null:
+		return
+	emit_battle_feedback({"kind":"guard_placed", "from":guard_id, "position":[view.position.x, view.position.y]})
+	if app.model.state.settings.reduced_motion:
+		return
 	var landing := AnimatedSprite2D.new()
 	landing.name="RecruitLanding"
 	landing.sprite_frames=app.art.life_frames(view.actor)
@@ -354,11 +806,14 @@ func play_recruit_landing(guard_id: int) -> void:
 	landing.position=Vector2(0,view.ground_y-48*.68)
 	landing.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	view.add_child(landing)
-	view.sprite.hide()
-	landing.animation_finished.connect(func():view.sprite.show();landing.queue_free())
-	landing.play("land")
 	if app.cosmetic_visuals!=null:
 		app.cosmetic_visuals.apply(landing,view.actor,"life",app.model.cosmetic_shop.outfit(app.model.state.profile,view.actor),app.model.state.settings.reduced_motion)
+	if view.guard_animation != null:
+		view.begin_landing(landing)
+	else:
+		view.sprite.hide()
+		landing.animation_finished.connect(func():view.sprite.show();landing.queue_free())
+		landing.play("land")
 func board_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		set_facility_hover(facility_target_at(event.position))
@@ -406,21 +861,64 @@ func board_input(event: InputEvent) -> void:
 func build_sidebar() -> void:
 	var sidebar := VBoxContainer.new()
 	sidebar.name = "BattleSidebar"
-	sidebar.position = Vector2(990, MAP_ORIGIN.y)
+	sidebar.position = SIDEBAR_RECT.position
+	sidebar.size = SIDEBAR_RECT.size
 	sidebar.custom_minimum_size.x = SIDEBAR_WIDTH
 	sidebar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sidebar.add_theme_constant_override("separation", SIDEBAR_GAP)
 	controls.add_child(sidebar)
 
 	var m = app.model
-	forecast = app.button(sidebar, "", Rect2(), app.s4_menu.wave_details)
-	forecast.name = "WaveForecast"
-	forecast.custom_minimum_size.y = 40
-	forecast.add_theme_font_size_override("font_size", 15 + (2 if m.state.settings.large_text else 0))
-	build_farm(sidebar, m.state.battle.plots.size())
+	forecast = Button.new()
+	forecast.name="WaveForecast"
+	forecast.text=""
+	forecast.custom_minimum_size.y=38
+	forecast.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	forecast.theme_type_variation="SidebarStrip"
+	forecast.icon=app.art.texture("s5_goal_flag")
+	forecast.expand_icon=false
+	forecast.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	forecast.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	forecast.add_theme_constant_override("icon_max_width",18)
+	forecast.add_theme_constant_override("h_separation",6)
+	forecast.focus_mode=Control.FOCUS_ALL
+	forecast.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	forecast.add_theme_font_size_override("font_size",13+(2 if m.state.settings.large_text else 0))
+	forecast.pressed.connect(app.s4_menu.wave_details)
+	sidebar.add_child(forecast)
 
 	recruit_form = m.state.battle.get("form", "")
-	var recruits := sidebar_grid(sidebar, "RecruitRoster")
+	var roster := PanelContainer.new()
+	roster.name="GuardRosterPanel"
+	roster.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	roster.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	roster.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var roster_style := Kit.paper(Kit.PAPER, Kit.BORDER, 12, 1, 2)
+	roster_style.set_content_margin_all(6)
+	roster.add_theme_stylebox_override("panel", roster_style)
+	sidebar.add_child(roster)
+	var roster_box := VBoxContainer.new()
+	roster_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	roster_box.add_theme_constant_override("separation",6)
+	roster.add_child(roster_box)
+	var head := HBoxContainer.new()
+	head.name="GuardRosterHeader"
+	head.custom_minimum_size.y=20
+	head.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	roster_box.add_child(head)
+	var head_title: Label = app.label(head,"守卫营帐",Vector2.ZERO,13)
+	head_title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
+	head_title.add_theme_color_override("font_color",Kit.INK)
+	var head_gap := Control.new()
+	head_gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	head_gap.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	head.add_child(head_gap)
+	roster_tag = app.label(head,"",Vector2.ZERO,10)
+	roster_tag.name="RosterPhaseTag"
+	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK)
+
+	var recruits := sidebar_grid(roster_box, "RecruitRoster")
+	recruits.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	for actor in m.guardian_ids_by_food():
 		var g = m.lookup(m.data.guardians, actor)
 		var current_definition = m.definition(g.id)
@@ -428,74 +926,120 @@ func build_sidebar() -> void:
 		var locked=not g.id in m.state.profile.unlocked;var unavailable=current_definition.is_empty()
 		var cost_text := "%d粮" % current_definition.get("cost", g.cost)
 		var output_type: String = GUARD_OUTPUT_TYPES[g.id]
-		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self;btn.custom_minimum_size.y=54;btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL;btn.disabled=locked or unavailable
-		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else cost_text+" · "+output_type+"\n"+guard_combat_description(g.id,display_stats));btn.pressed.connect(func():
-			select_recruit(g.id));recruits.add_child(btn);guard_buttons.append(btn)
-		# Fixed card contents prevent long locked descriptions from expanding
-		# Button's minimum size into the neighbouring column.
-		var portrait=app.picture(btn,"heart_icon",Rect2(5,8,31,37));portrait.texture=app.art.portrait(g.id);portrait.modulate.a=.45 if btn.disabled else 1.0
-		var title=app.label(btn,g.name.split("·")[-1],Vector2(39,5),12);title.size=Vector2(87,23)
-		var detail=app.label(btn,m.guard_unlock_hint(g.id) if locked else "新出征可用" if unavailable else output_type,Vector2(39,29),11);detail.size=Vector2(87,21)
+		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self
+		btn.custom_minimum_size.y=62
+		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		btn.size_flags_vertical=Control.SIZE_EXPAND_FILL
+		btn.clip_contents=true
+		btn.focus_mode=Control.FOCUS_ALL
+		btn.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		btn.disabled=locked or unavailable
+		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else cost_text+" · "+output_type+"\n"+guard_combat_description(g.id,display_stats))
+		btn.pressed.connect(func():select_recruit(g.id))
+		recruits.add_child(btn);guard_buttons.append(btn)
+		var frame:=Panel.new()
+		frame.position=Vector2(5,5)
+		frame.size=Vector2(40,40)
+		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		frame.clip_contents=true
+		frame.add_theme_stylebox_override("panel",Kit.paper(Color("f5e9d2"),Color("e0cbaa"),9,1))
+		btn.add_child(frame)
+		var portrait:=TextureRect.new()
+		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait.texture=app.art.portrait(g.id)
+		portrait.position=Vector2(2,2)
+		portrait.size=Vector2(36,36)
+		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		frame.add_child(portrait)
+		var glyph:=StateGlyph.new()
+		glyph.position=Vector2(31,2)
+		glyph.size=Vector2(15,15)
+		glyph.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		glyph.hide()
+		btn.add_child(glyph)
+		recruit_glyphs[g.id]=glyph
+		var title: Label=app.label(btn,g.name.split("·")[-1],Vector2(50,3),11)
+		title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
+		title.size=Vector2(66,16)
+		title.clip_text=true
+		recruit_titles[g.id]=title
+		var detail=app.label(btn,m.guard_unlock_hint(g.id) if locked else "新出征可用" if unavailable else output_type,Vector2(50,19),10)
+		detail.size=Vector2(66,14)
+		detail.clip_text=true
 		detail.name = "RecruitDetails"
+		recruit_details[g.id]=detail
+		var cost: Label = app.label(btn, cost_text, Vector2(50,34), 10)
+		cost.name = "RecruitCost"
+		cost.size=Vector2(46,18)
+		cost.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		cost.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		cost.clip_text=true
 		if btn.disabled:
-			title.modulate=Color("887b6d");detail.modulate=Color("887b6d")
+			detail.text=m.guard_unlock_hint(g.id)
+			detail.position=Vector2(5,46)
+			detail.size=Vector2(112,14)
+			detail.add_theme_font_size_override("font_size",9+(2 if m.state.settings.large_text else 0))
+			cost.hide()
 		else:
-			var cost: Label = app.label(btn, cost_text, Vector2.ZERO, 11)
-			cost.name = "RecruitCost"
-			cost.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-			cost.offset_left = -30
-			cost.offset_right = -7
-			cost.offset_top = 5
-			cost.offset_bottom = 28
-			cost.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			cost.add_theme_stylebox_override("normal",Kit.pill(Kit.LEAF_SOFT,Color("cfdcb8"),7))
+			cost.add_theme_color_override("font_color",Kit.LEAF_DARK)
 
+	build_farm(sidebar, m.state.battle.plots.size())
 	var actions := sidebar_grid(sidebar, "BattleShortcuts")
-	for entry in [["关卡", app.show_levels], ["战报", app.s4_menu.reports],
-			["设施", app.s4_menu.facilities], ["图鉴", app.s4_menu.card_dex]]:
-		var button: Button = app.button(actions, entry[0], Rect2(), entry[1])
-		button.custom_minimum_size.y = 36
+	actions.columns=4
+	actions.custom_minimum_size.y=28
+	for entry in [["关卡", app.show_levels, "战役关卡与章节进度"], ["战报", app.s4_menu.reports, "本局与历史战报"],
+			["设施", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
+		var button := Button.new()
+		button.text=entry[0]
+		button.theme_type_variation="GhostButton"
+		button.custom_minimum_size.y=28
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.focus_mode=Control.FOCUS_ALL
+		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+		button.tooltip_text=entry[2]
+		button.add_theme_stylebox_override("normal",Kit.paper(Color("f7eeda"),Color("e5d4b6"),7,1))
+		button.add_theme_stylebox_override("hover",Kit.paper(Color("fffdf6"),Kit.BORDER_STRONG,7,1))
+		button.add_theme_stylebox_override("pressed",Kit.paper(Color("ecdcbe"),Kit.BORDER_STRONG,7,1))
+		button.add_theme_stylebox_override("focus",Kit.outline(Kit.LEAF,7,1))
+		button.add_theme_font_size_override("font_size",11+(2 if m.state.settings.large_text else 0))
+		button.pressed.connect(entry[1])
+		actions.add_child(button)
 
 func sidebar_grid(parent: Container, node_name: String) -> GridContainer:
 	var grid := GridContainer.new()
 	grid.name = node_name
 	grid.columns = 2
 	grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grid.add_theme_constant_override("h_separation", SIDEBAR_GAP)
-	grid.add_theme_constant_override("v_separation", SIDEBAR_GAP)
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
 	parent.add_child(grid)
 	return grid
 
 func build_farm(parent: Container, plot_count: int) -> void:
 	var farm := Panel.new()
 	farm.name = "MainFarm"
-	farm.custom_minimum_size.y = 156
+	farm.custom_minimum_size.y = 140
+	farm.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	farm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var panel_style: StyleBoxFlat = app.ui_theme.get_stylebox("normal", "Button").duplicate()
-	panel_style.bg_color = Color("faf0d8")
-	panel_style.border_color = Color("9c754e")
-	farm.add_theme_stylebox_override("panel", panel_style)
+	farm.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 12, 1, 2))
 	parent.add_child(farm)
-	app.label(farm, "主线菜地", Vector2(9, 5), 20)
-	farm_progress = app.label(farm, "", Vector2(10, 31), 11)
-	app.picture(farm, "supply_satchel", Rect2(135, 8, 19, 19))
-	food_label = app.label(farm, "", Vector2(157, 5), 15)
-	coin_label = app.label(farm, "", Vector2(133, 28), 11)
-	for label in [food_label, coin_label]:
-		label.size.x = 257 - label.position.x
-		label.clip_text = true
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		label.mouse_filter = Control.MOUSE_FILTER_STOP
-	food_label.tooltip_text = "收获主线作物得筹备粮。"
-	coin_label.tooltip_text = "通关、小院收获、小游戏得金币。"
+	var title: Label = app.label(farm, "菜地", Vector2(10, 5), 12)
+	title.add_theme_color_override("font_color",Kit.INK_SOFT)
+	farm_progress = app.label(farm, "", Vector2(70, 6), 10)
+	farm_progress.size=Vector2(186,14)
+	farm_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	farm_progress.clip_text=true
+	farm_progress.add_theme_color_override("font_color",Kit.INK_MUTED)
 	plot_styles = {
-		"empty": farm_plot_styles(Color("f7eee0"), Color("bea084")),
-		"growing": farm_plot_styles(Color("eaf0d8"), Color("9ca87c")),
-		"ripe": farm_plot_styles(Color("f9e6ad"), Color("bc823b")),
+		"empty": farm_plot_styles(Color("f8f1e4"), Color("d9c4a8")),
+		"growing": farm_plot_styles(Color("eef3e0"), Color("b3c294")),
+		"ripe": farm_plot_styles(Color("fbeec4"), Color("d3a45f")),
 	}
-	var plot_width := floorf((248.0 - (plot_count - 1) * 6) / plot_count)
+	var plot_width := floorf((246.0 - (plot_count - 1) * 6) / plot_count)
 	for index in range(plot_count):
-		var plot: Button = app.button(farm, "", Rect2(9 + index * (plot_width + 6), 50, plot_width, 101), plot_action.bind(index))
+		var plot: Button = app.button(farm, "", Rect2(10 + index * (plot_width + 6), 30, plot_width, 100), plot_action.bind(index))
 		plot.name = "Plot%d" % (index + 1)
 		plot_buttons.append(plot)
 		plot.gui_input.connect(func(event):
@@ -503,30 +1047,36 @@ func build_farm(parent: Container, plot_count: int) -> void:
 				if app.model.state.battle.phase == "prep":
 					app.choose_seed(index)
 					plot.accept_event())
-		var title: Label = app.label(plot, "", Vector2(0, 2), 11)
-		title.name = "CropName"
-		title.size.x = plot_width
-		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var field: TextureRect = app.picture(plot, "planter", Rect2(4, 31, plot_width - 8, 34))
+		var title_label: Label = app.label(plot, "", Vector2(0, 2), 10)
+		title_label.name = "CropName"
+		title_label.size.x = plot_width
+		title_label.clip_text=true
+		title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var field: TextureRect = app.picture(plot, "planter", Rect2(4, 17, plot_width - 8, 34))
 		field.name = "ScenePlotSkin"
-		var crop: TextureRect = app.picture(plot, "sprout_icon", Rect2((plot_width - 38) / 2, 18, 38, 41))
+		var crop: TextureRect = app.picture(plot, "sprout_icon", Rect2((plot_width - 34) / 2, 18, 34, 34))
 		crop.name = "CropArt"
-		var action: Label = app.label(plot, "", Vector2(0, 60), 13)
+		var action: Label = app.label(plot, "", Vector2(0, 55), 11)
 		action.name = "PlotAction"
 		action.size.x = plot_width
+		action.clip_text=true
 		action.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var seed_hint: Label = app.label(plot, "右键换种", Vector2(0, 78), 11)
+		var seed_hint: Label = app.label(plot, "右键换种", Vector2(0, 75), 9)
 		seed_hint.name = "SeedHint"
 		seed_hint.size.x = plot_width
+		seed_hint.clip_text=true
 		seed_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		seed_hint.add_theme_color_override("font_color",Kit.INK_MUTED)
 
 func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
-	var styles := {}
-	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var style: StyleBoxFlat = app.ui_theme.get_stylebox(state, "Button").duplicate()
-		style.bg_color = fill.darkened(.08) if state in ["pressed", "hover_pressed"] else fill.lightened(.12) if state == "hover" else fill
-		style.border_color = border
-		styles[state] = style
+	var styles := {
+		"normal": Kit.paper(fill, border, 9, 1),
+		"hover": Kit.paper(fill.lightened(.06), border.darkened(.10), 9, 1, 1),
+		"pressed": Kit.paper(fill.darkened(.06), border.darkened(.16), 9, 1),
+		"hover_pressed": Kit.paper(fill.darkened(.06), border.darkened(.16), 9, 1),
+		"disabled": Kit.paper(fill.darkened(.02), border.lightened(.10), 9, 1),
+		"focus": Kit.outline(Kit.LEAF, 9, 2),
+	}
 	return styles
 
 func refresh_farm(battle: Dictionary) -> void:
@@ -585,7 +1135,11 @@ func plot_action(index: int) -> void:
 	if m.state.battle.plots[index]==-1:app.commit(m.farm(index,false,m.state.battle.plot_crops[index]),"sow")
 	else:
 		var sound := "harvest" if m.state.battle.plots[index]>=m.crop(m.state.battle.plot_crops[index]).main_waves else "click"
-		if app.commit(m.farm(index), sound) and was_goal and m.state.battle.phase in ["victory", "defeat"]:
+		var harvested: int = m.state.battle.get("harvest_count", 0)
+		var message: String = m.farm(index)
+		if m.state.battle.get("harvest_count", 0) > harvested:
+			emit_battle_feedback({"kind":"crop_harvested", "plot":index})
+		if app.commit(message, sound) and was_goal and m.state.battle.phase in ["victory", "defeat"]:
 			app.play_battle_result()
 
 func defeat_focus() -> Vector2:
@@ -620,9 +1174,17 @@ func refresh() -> void:
 			recruit.tooltip_text = "%s\n%s · %s\n%s" % [stats.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, stats)]
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		cancel_drag()
-	hud.text="%s　伙伴 %d/%d" % [m.level().name,b.guardians.size(),m.team_cap()]
-	food_label.text="筹备粮 %d" % b.food
-	coin_label.text="金币 %d" % m.state.profile.coins
+	hud.text="伙伴 %d/%d" % [b.guardians.size(),m.team_cap()]
+	food_label.text="%d" % b.food
+	var coin_text: String = m.Economy.format(m.state.profile.coins)
+	if coin_label.text != coin_text:
+		var font := coin_label.get_theme_font("font")
+		var font_size := 15 + (2 if m.state.settings.large_text else 0)
+		while font_size > 10 and font.get_string_size(coin_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > coin_label.size.x:
+			font_size -= 1
+		coin_label.add_theme_font_size_override("font_size", font_size)
+		coin_label.text = coin_text
+	refresh_level_sign()
 	var wave_count: int=m.level().waves.size()
 	var enemy_count: int=m.wave_queue().size()
 	forecast.text="第 %d/%d 波   ·   %d 只   ›" % [mini(b.wave+1,wave_count),wave_count,enemy_count]
@@ -633,22 +1195,13 @@ func refresh() -> void:
 		for spawn in m.wave_queue():
 			if spawn.at_tick>=lower and spawn.at_tick<=lower+160:upcoming.append("第%d路 %.2f秒 %s%s" % [spawn.lane+1,(spawn.at_tick-lower)*.05,m.definition(spawn.enemy,false).name," · 精英" if spawn.get("elite",false) else ""])
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
-	speed_button.text=str(app.speed)+"×"
-	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"重试 / 结算","goal":"收获成熟作物"}.get(b.phase,"继续")
+	if speed_note!=null:speed_note.text=str(app.speed)+"×"
+	refresh_start(b)
 	refresh_farm(b)
-	for i in range(tool_buttons.size()):
-		var key="Q" if i==0 else "W"
-		var id=b.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
-		var spec=m.lookup(m.s5.tools,id)
-		tool_buttons[i].text=key+" "+("哨声集火" if id=="whistle_focus" and not m.is_s5() else spec.name)+" · %d" % b.get("commands_left",0)
-		tool_buttons[i].icon=app.art.texture(spec.icon)
-		tool_buttons[i].expand_icon=true
-		tool_buttons[i].add_theme_constant_override("icon_max_width",28)
-		tool_buttons[i].disabled=b.phase!="battle" or b.get("commands_left",0)<=0
-		if m.is_s5():
-			tool_buttons[i].disabled=tool_buttons[i].disabled or b.food<m.ACTIVE_SKILL_FOOD_COST
-			tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,m.ACTIVE_SKILL_FOOD_COST]
-	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "右键守卫查看属性 / 移除\nQ/W 快速施放 · 空格暂停"
+	refresh_skills(b)
+	refresh_recruit_cards(b)
+	refresh_phase_tag(b)
+	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\nQ/W 快速施放 · 空格暂停"
 	if not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():hint.text="点草垫放置 "+m.definition(selected).name+"\n右键取消"
 	var inspected: Array=b.guardians.filter(func(g):return g.id==selected_guard_id and g.hp>0)
 	guard_info.visible=not inspected.is_empty() and not editor_return.visible
@@ -661,8 +1214,287 @@ func refresh() -> void:
 		var conditions:=BattleFX.statuses(guard,b.tick)
 		if not conditions.is_empty():
 			guard_info.text+="\n"+" · ".join(conditions.map(func(id):return BattleFX.NAMES[id]))
+	if arcade_dot!=null:
+		arcade_dot.visible=not app.small_mode() and not ArcadeRegistry.session_kind(m.state.camp).is_empty()
 	update_recruit_preview()
+	sync_scene()
+	sync_canopy_occlusion(b.guardians)
 	queue_redraw()
+
+func refresh_start(battle: Dictionary) -> void:
+	if start==null:return
+	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"重试 / 结算","goal":"收获成熟作物"}.get(battle.phase,"继续")
+	var key: String = "%s:%s" % [battle.phase, str(app.paused and battle.phase == "battle")]
+	start.tooltip_text={"prep":"开始本波守护 · 空格","battle":"恢复守护 · 空格" if app.paused else "暂停守护 · 空格","reward":"选择一张改良卡继续","victory":"继续下一关或结算","defeat":"重试本关或结算","goal":"收获成熟作物推进目标"}.get(battle.phase,"继续守护")
+	if key==start_style_key:return
+	start_style_key=key
+	var fill := Kit.LEAF
+	var edge := Kit.LEAF_DARK
+	var hover := Color("7c9d59")
+	var ink := Color("fff7e6")
+	match battle.phase:
+		"battle":
+			if not app.paused:
+				fill=Color("ecd9b6");edge=Color("c6a97c");hover=Color("f3e3c6");ink=Kit.INK
+		"reward":
+			fill=Kit.GOLD;edge=Color("a9842f");hover=Color("d6b05c")
+		"victory":
+			fill=Kit.CLAY;edge=Kit.CLAY_DARK;hover=Color("cd7d55")
+		"defeat":
+			fill=Color("a8695a");edge=Color("8a4f43");hover=Color("b57a6b")
+	for state in ["normal","hover","pressed","disabled","focus"]:
+		start.add_theme_stylebox_override(state,_start_style(state,fill,edge,hover))
+	start.add_theme_color_override("font_color",ink)
+	start.add_theme_color_override("font_hover_color",ink)
+	start.add_theme_color_override("font_pressed_color",ink)
+	start.add_theme_color_override("font_focus_color",ink)
+
+func _start_style(state: String, fill: Color, edge: Color, hover: Color) -> StyleBoxFlat:
+	var style: StyleBoxFlat
+	match state:
+		"hover": style=Kit.paper(hover, edge, 13, 1, 7)
+		"pressed": style=Kit.paper(fill.darkened(.10), edge.darkened(.08), 13, 1, 2)
+		"disabled": style=Kit.paper(Color("d3cdbd"), Color("bdb5a2"), 13, 1, 0)
+		"focus": style=Kit.outline(Color("f4e2ac"), 13, 2)
+		_: style=Kit.paper(fill, edge, 13, 1, 5)
+	style.content_margin_left=14
+	style.content_margin_right=14
+	return style
+
+func refresh_level_sign() -> void:
+	if level_name==null:return
+	var m=app.model
+	var level: Dictionary=m.level()
+	var id: String=level.get("id","")
+	var signature := "%s:%d" % [id, m.state.profile.cleared.size()]
+	if chapter_key!=signature:
+		chapter_key=signature
+		chapter_data={"number":1,"name":"主线","cleared":0,"total":0,"wave":0}
+		if level.has("chapter"):
+			chapter_data.number=int(level.get("chapter",1))
+			chapter_data.name=str(level.get("chapter_name","主线"))
+		if m.campaign.is_campaign(id):
+			var cleared: Array=m.state.profile.cleared
+			var total := 0
+			var done := 0
+			for other in m.campaign.ids():
+				if m.campaign.chapter_number(other)==chapter_data.number:
+					total+=1
+					if other in cleared:done+=1
+			chapter_data.total=total
+			chapter_data.cleared=done
+	level_chapter.text="第 %d 章 · %s" % [chapter_data.number, chapter_data.name]
+	var label_name: String = str(level.get("name",""))
+	level_name.text=label_name if not label_name.is_empty() else "主线战场"
+	var ratio := 0.0
+	if chapter_data.total>0:
+		ratio=float(chapter_data.cleared)/float(chapter_data.total)
+		level_progress.text="已守 %d / %d" % [chapter_data.cleared, chapter_data.total]
+	else:
+		var waves: int=maxi(m.level().waves.size(),1)
+		ratio=float(mini(m.state.battle.wave,waves))/float(waves)
+		level_progress.text="第 %d 波" % mini(m.state.battle.wave+1,waves)
+	level_bar.ratio=ratio
+	level_bar.queue_redraw()
+
+func refresh_phase_tag(battle: Dictionary) -> void:
+	if phase_title==null:return
+	var waves: int=app.model.level().waves.size()
+	var title := "准备阶段"
+	var goal := "目标 · " + str(GOAL_TEXT.get(battle.get("goal",{}).get("kind",""),"守住萝卜田"))
+	var tone := Kit.LEAF
+	var glyph := "check"
+	match str(battle.phase):
+		"prep":
+			title="准备阶段"
+			goal="从右侧招募，点草垫布阵"
+		"battle":
+			if app.paused:
+				title="已暂停"
+				goal="点「继续守护」恢复时钟"
+				tone=Kit.GOLD
+				glyph="pause"
+			else:
+				title="第 %d / %d 波 · 交战中" % [mini(battle.wave+1,waves),waves]
+				tone=Kit.CLAY
+				glyph="pause"
+		"goal":
+			title="收获阶段"
+			goal="收下成熟作物推进目标"
+			tone=Kit.WHEAT
+		"reward":
+			title="选择改良"
+			goal="挑一张卡，准备下一波"
+			tone=Kit.GOLD
+		"victory":
+			title="守护成功"
+			goal="查看战果与奖励"
+			tone=Kit.LEAF
+		"defeat":
+			title="守护失败"
+			goal="查看战报，再来一次"
+			tone=Kit.DANGER
+	phase_title.text=title
+	phase_goal.text=goal
+	phase_title.add_theme_color_override("font_color",tone.darkened(.25))
+	phase_dot.kind=glyph
+	phase_dot.ink=tone.darkened(.25)
+	phase_dot.face=tone.lightened(.72)
+	phase_dot.queue_redraw()
+
+func refresh_skills(battle: Dictionary) -> void:
+	var m=app.model
+	for i in range(tool_buttons.size()):
+		var key: String="Q" if i==0 else "W"
+		var id: String=battle.tools[i] if m.is_s5() else ["whistle_focus","radish_aid"][i]
+		var spec: Dictionary=m.lookup(m.s5.tools,id)
+		var display_name: String="哨声集火" if id=="whistle_focus" and not m.is_s5() else str(spec.get("name",id))
+		skill_icons[i].texture=app.art.texture(spec.icon)
+		skill_names[i].text=display_name
+		var left: int=battle.get("commands_left",0)
+		var cost: int=m.ACTIVE_SKILL_FOOD_COST if m.is_s5() else 0
+		var aiming: bool=app.aim_tool==id
+		var enough: bool=not m.is_s5() or battle.food>=cost
+		var usable: bool=battle.phase=="battle" and left>0 and enough
+		var state := "ready"
+		var caption := "剩 %d 次" % left
+		var color := Kit.LEAF_DARK
+		if aiming:
+			state="aim"
+			caption="选择目标 · 右键取消"
+			color=Kit.CLAY_DARK
+		elif battle.phase!="battle":
+			state="off"
+			caption="开战后可用"
+			color=Kit.INK_MUTED
+		elif left<=0:
+			state="off"
+			caption="本波次数已用完"
+			color=Kit.INK_MUTED
+		elif not enough:
+			state="short"
+			caption="粮食不足 · 需 %d" % cost
+			color=Kit.DANGER
+		elif m.is_s5():
+			caption="剩 %d 次 · %d 粮" % [left,cost]
+		skill_states[i].text=caption
+		skill_states[i].add_theme_color_override("font_color",color)
+		skill_names[i].add_theme_color_override("font_color",Kit.INK if state in ["ready","aim"] else Kit.INK_MUTED)
+		skill_icons[i].modulate=Color(1,1,1,1) if state in ["ready","aim"] else Color(.78,.75,.70,.8)
+		tool_buttons[i].disabled=battle.phase!="battle" or left<=0 or not enough
+		tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,cost]
+		tool_buttons[i].accessibility_name=display_name+"，"+caption
+		if tool_buttons[i].get_meta("visual_state","")==state:continue
+		tool_buttons[i].set_meta("visual_state",state)
+		var normal := Kit.paper(Kit.PAPER,Kit.BORDER,10,1)
+		var hover := Kit.paper(Color("fffdf6"),Kit.BORDER_STRONG,10,1,2)
+		var pressed := Kit.paper(Color("f2e3c6"),Kit.BORDER_STRONG,10,1)
+		match state:
+			"aim":
+				normal=Kit.paper(Color("fff5d8"),Kit.GOLD,10,2,3)
+				hover=Kit.paper(Color("fff8e4"),Kit.GOLD,10,2,3)
+				pressed=Kit.paper(Color("f8e8bf"),Kit.GOLD,10,2,1)
+			"short":
+				normal=Kit.paper(Color("f6ece0"),Color("d9b5a4"),10,1)
+				hover=normal
+				pressed=normal
+			"off":
+				normal=Kit.paper(Color("f0ebdf"),Color("d9cfbc"),10,1)
+				hover=normal
+				pressed=normal
+		tool_buttons[i].add_theme_stylebox_override("normal",normal)
+		tool_buttons[i].add_theme_stylebox_override("hover",hover)
+		tool_buttons[i].add_theme_stylebox_override("pressed",pressed)
+		tool_buttons[i].add_theme_stylebox_override("hover_pressed",pressed)
+
+func refresh_recruit_cards(battle: Dictionary) -> void:
+	if roster_tag==null:return
+	var m=app.model
+	var prep: bool=battle.phase=="prep"
+	roster_tag.text="备战期 · 可招募" if prep else "战斗中 · 暂不可招募"
+	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK if prep else Kit.CLAY_DARK)
+	roster_tag.tooltip_text="准备阶段可招募和调整守位。" if prep else "本波结束后进入准备阶段才能再次布阵；点击场上伙伴可查看范围。"
+	for btn in guard_buttons:
+		var actor: String=btn.actor_id
+		var locked: bool=not actor in m.state.profile.unlocked
+		var unavailable: bool=m.definition(actor).is_empty()
+		var cost: int=m.definition(actor).cost
+		var locked_now: bool=locked or unavailable
+		btn.disabled=locked_now
+		if bool(btn.get_meta("locked_state", false)) != locked_now:
+			btn.set_meta("locked_state", locked_now)
+			var detail_node: Label=recruit_details.get(actor)
+			var cost_node: Label=btn.get_node_or_null("RecruitCost") as Label
+			if detail_node!=null:
+				detail_node.text=m.guard_unlock_hint(actor) if locked_now else "新出征可用" if unavailable else GUARD_OUTPUT_TYPES[actor]
+				detail_node.position=Vector2(5,46) if locked_now else Vector2(50,19)
+				detail_node.size=Vector2(112,14) if locked_now else Vector2(66,14)
+				detail_node.add_theme_font_size_override("font_size",(9 if locked_now else 10)+(2 if m.state.settings.large_text else 0))
+			if cost_node!=null:
+				cost_node.visible=not locked_now
+				cost_node.text="%d粮" % cost
+		var state := "ready"
+		if locked_now:
+			state="locked"
+		elif selected==actor and selected_guard_id<0:
+			state="selected"
+		elif not prep:
+			state="battle"
+		elif battle.food<cost:
+			state="short"
+		var glyph: StateGlyph=recruit_glyphs.get(actor)
+		if glyph!=null:
+			glyph.kind={"locked":"lock","selected":"check","short":"short","battle":"pause"}.get(state,"")
+			glyph.visible=not str(glyph.kind).is_empty()
+			glyph.ink=Kit.INK_SOFT if state!="short" else Kit.DANGER
+			glyph.face=Kit.CREAM if state!="short" else Color("fbe3d8")
+			glyph.queue_redraw()
+		var title: Label=recruit_titles.get(actor)
+		var detail: Label=recruit_details.get(actor)
+		if title!=null:
+			title.add_theme_color_override("font_color",Kit.INK if state in ["ready","selected"] else Kit.INK_MUTED if state=="short" else Color("86765f"))
+		if detail!=null:
+			detail.add_theme_color_override("font_color",Kit.LEAF_DARK if state=="selected" else Kit.INK_MUTED)
+		if btn.get_meta("visual_state","")!=state:
+			btn.set_meta("visual_state",state)
+			var fill := Kit.PAPER
+			var edge := Kit.BORDER
+			var width := 1
+			var shadow := 1
+			var hover_fill := Color("fffdf6")
+			var hover_edge := Kit.BORDER_STRONG
+			match state:
+				"short":
+					fill=Color("f5eee3");edge=Color("dcc0b2");hover_fill=Color("faf4ea");hover_edge=Color("c99a86")
+				"locked":
+					fill=Color("eae3d5");edge=Color("d3c5ae");hover_fill=fill;hover_edge=edge
+				"selected":
+					fill=Color("f1f7e4");edge=Kit.LEAF;width=2;shadow=2;hover_fill=Color("f7fbea");hover_edge=Kit.LEAF_DARK
+				"battle":
+					fill=Color("f2eee4");edge=Color("d9cfba");hover_fill=Color("f7f3ea");hover_edge=Color("c9b795")
+			btn.add_theme_stylebox_override("normal",Kit.paper(fill,edge,10,width,shadow))
+			btn.add_theme_stylebox_override("hover",Kit.paper(hover_fill,hover_edge,10,maxi(width,1),shadow+1))
+			btn.add_theme_stylebox_override("pressed",Kit.paper(fill.darkened(.05),hover_edge,10,width,0))
+			btn.add_theme_stylebox_override("hover_pressed",Kit.paper(fill.darkened(.05),hover_edge,10,width,0))
+			btn.add_theme_stylebox_override("disabled",Kit.paper(fill,edge,10,width,0))
+			btn.add_theme_stylebox_override("focus",Kit.outline(Kit.LEAF,10,2))
+			var cost_label: Label=btn.get_node_or_null("RecruitCost") as Label
+			if cost_label!=null and cost_label.visible:
+				var pill_fill := Kit.LEAF_SOFT
+				var pill_edge := Color("cfdcb8")
+				var pill_ink := Kit.LEAF_DARK
+				match state:
+					"short":
+						pill_fill=Color("f8ded3");pill_edge=Color("dda992");pill_ink=Kit.DANGER
+					"battle":
+						pill_fill=Color("e7e0d1");pill_edge=Color("d2c6b1");pill_ink=Kit.INK_MUTED
+					"selected":
+						pill_fill=Color("e4efd2");pill_edge=Kit.LEAF;pill_ink=Kit.LEAF_DARK
+				cost_label.add_theme_stylebox_override("normal",Kit.pill(pill_fill,pill_edge,7))
+				cost_label.add_theme_color_override("font_color",pill_ink)
+		btn.modulate=Color(1,1,1,1) if state!="locked" else Color(.94,.92,.88,1)
+		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, "未解锁" if state=="locked" else "可招募" if state=="ready" else "粮食不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
+
 
 func enemy_faces_right(path: Array, distance: float) -> bool:
 	var horizontal := 0.0
@@ -702,28 +1534,56 @@ func status_tooltip(point: Vector2) -> String:
 
 func sync_actors() -> void:
 	if app==null:return
-	var m=app.model;var b=m.state.battle;var used=[]
+	var m=app.model;var b=m.state.battle;var used := {}
+	var awake := battle_presentation_awake()
+	if hidden_tick >= 0 and not presentation_hidden():
+		if is_same(hidden_battle, b) and (hidden_tick != b.tick or hidden_wave != b.wave):
+			clear_battle_transients()
+			for actor in nodes.values():
+				if actor.guard_animation != null and actor.guard_animation.state not in Actor.GuardAnimation.TERMINAL:
+					actor.guard_animation.enter(&"idle", &"idle", 0.0)
+					actor.guard_animation.hurt_left = 0.0
+					actor.deferred_action = &""
+					actor.end_landing()
+		hidden_battle = {}
+		hidden_tick = -1
 	if not is_same(fx_battle,b):
 		if not fx_battle.is_empty():
 			for node in nodes.values():node.queue_free()
 			nodes.clear()
-			effects.clear()
-			battle_fx.bursts.clear()
-			battle_fx.queue_redraw()
+			clear_battle_transients()
 		fx_battle=b
+	if not is_same(feedback_battle, b):
+		reset_feedback(b)
+	elif feedback_phase != b.phase:
+		feedback_phase = b.phase
+		emit_battle_feedback({"kind":"battle_phase", "phase":b.phase, "wave":b.wave})
 	var paths: Array = m.map_data().paths if not b.enemies.is_empty() else []
+	var guard_max_hp := {}
 	for e in b.guardians+b.enemies:
-		used.append(e.id)
+		used[e.id] = true
 		var guardian: bool = e.has("pad")
 		var first_frame: bool=not nodes.has(e.id)
 		if first_frame:
-			var view=Actor.new();actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),.68);nodes[e.id]=view
+			var view=Actor.new();actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),.68,guardian);nodes[e.id]=view
+			view.grounded=m.is_s5() and guardian
+			if view.grounded:
+				view.enable_guard_animation()
 		var view=nodes[e.id]
+		var route: RouteSurface.ActorRoute
+		var segment := 0
+		if not guardian and int(e.lane) < route_surface.actor_routes.size():
+			route = route_surface.actor_routes[int(e.lane)]
+			segment = route.segment(e.distance)
 		view.armor=0 if guardian else m.enemy_armor(e)
 		if view.armor>0 and view.armor_texture==null:view.armor_texture=app.art.texture("armor_icon")
 		if not guardian:
 			# The directional enemy artwork faces left at its original orientation.
-			if e.pose!="support_cast":view.sprite.flip_h = enemy_faces_right(paths[int(e.lane)], e.distance)
+			if e.pose!="support_cast":
+				if route != null:
+					view.sprite.flip_h = bool(route.facing[segment])
+				else:
+					view.sprite.flip_h = enemy_faces_right(paths[int(e.lane)], e.distance)
 			if e.pose=="support_windup" and not e.cast_targets.is_empty():
 				for target in b.guardians+b.enemies:
 					if target.id==e.cast_targets[0]:
@@ -735,38 +1595,226 @@ func sync_actors() -> void:
 					if friend.id==e.throw_target:
 						view.sprite.flip_h=m.pad_position(friend.pad).x>m.enemy_position(e).x
 						break
-		view.grounded=m.is_s5() and guardian
 		if view.grounded:
 			var raised: bool=is_raised_pad(e.pad)
 			view.ground_y=-2.0 if raised else 3.0
-			view.foot_offset=GUARD_FOOT.get(e.actor,62)
 			view.sprite.self_modulate=Color("ffecd7") if b.map=="M03" else Color("faf3e1")
 			view.shadow_color=Color("625840") if raised else Color("536047")
-		view.animation_pace=GUARD_ANIMATION_PACE.get(e.actor,1.0) if view.grounded else 1.0
-		if app.cosmetic_visuals!=null:app.cosmetic_visuals.apply(view.sprite,e.actor,"battle",app.model.cosmetic_shop.outfit(m.state.profile,e.actor),m.state.settings.reduced_motion)
-		view.visible=e.hp>0;view.position=m.pad_position(e.pad) if guardian else m.enemy_position(e);view.hp=float(e.hp)/(m.stats(e.actor).hp if guardian else e.get("max_hp",ceil(m.definition(e.actor,false).hp*b.get("hp_multiplier",1))));view.shield=e.get("shield",0);view.underground=e.get("burrow_state","")=="underground";view.reduced_motion=m.state.settings.reduced_motion
-		if view.support_art and not view.reduced_motion:
+		if app.cosmetic_visuals != null:
+			var outfit: Dictionary = m.cosmetic_shop.outfit(m.state.profile, e.actor)
+			var reduced: bool = m.state.settings.reduced_motion
+			if not view.checked_outfit or outfit != view.applied_outfit or reduced != view.applied_reduced:
+				app.cosmetic_visuals.apply(view.sprite, e.actor, "battle", outfit, reduced)
+				view.applied_outfit = outfit.duplicate()
+				view.applied_reduced = reduced
+				view.checked_outfit = true
+		var rig = view.sprite.get_meta("cosmetic_rig", null) if view.sprite.has_meta("cosmetic_rig") else null
+		if is_instance_valid(rig):
+			rig.presentation_paused = not awake
+		view.visible=e.hp>0
+		var max_hp: float
+		if guardian:
+			view.position = m.pad_position(e.pad)
+			if not guard_max_hp.has(e.actor):
+				guard_max_hp[e.actor] = m.stats(e.actor).hp
+			max_hp = guard_max_hp[e.actor]
+		else:
+			if awake or first_frame:
+				view.position = route.logical_point_at(e.distance, segment) if route != null else m.enemy_position(e)
+			max_hp = e.max_hp if e.has("max_hp") else ceil(m.definition(e.actor,false).hp * b.get("hp_multiplier", 1))
+		view.hp=float(e.hp)/max_hp;view.shield=e.get("shield",0);view.underground=e.get("burrow_state","")=="underground";view.reduced_motion=m.state.settings.reduced_motion
+		if route != null and (awake or first_frame):
 			var distance: float=view.rendered_distance(e.distance,b.tick,app.accumulator/m.STEP)
-			view.position=m.enemy_position({"distance":distance,"lane":e.lane})
+			var adjusted := route.point_at(distance)
+			view.position += (adjusted - view.position).limit_length(RouteSurface.MAX_ACTOR_OFFSET)
 		var conditions:=BattleFX.statuses(e,b.tick) if m.is_s5() else [] as Array[String]
 		if view.underground:conditions.clear()
 		view.set_statuses(conditions)
 		var frozen: bool="frozen" in conditions
-		view.combat_speed=(1.0 if view.grounded else app.speed) if not app.paused and not app.modal_open and not frozen else 0
+		view.presentation_awake = awake and not frozen
+		view.combat_speed=app.speed if view.presentation_awake else 0.0
 		if view.support_art and e.pose=="move":
 			view.animation_pace=(1.22 if "move_up" in conditions else 1.0)*(1.0-e.get("slow",0.0))
-		if not frozen or first_frame:view.set_pose(e.get("pose","idle"))
+		if view.guard_animation != null:
+			sync_guard_animation(view, e, b, first_frame)
+		elif not frozen or first_frame:
+			view.set_pose(e.get("pose","idle"))
 		if view.support_art and e.pose=="support_windup" and e.cast_at>=b.tick:
 			var cast: Dictionary=m.definition(e.actor,false).cast
 			var progressed: int=clampi(cast.windup-(e.cast_at-b.tick),0,cast.windup)
 			if not battle_fx.has_warning(e.id):
 				battle_fx.cast(cast.effect,view.position,28,[],cast.windup*m.STEP,true,e.id,progressed*m.STEP)
 			if first_frame:view.sprite.set_frame_and_progress(progressed*3,0)
-		if guardian and is_instance_valid(app.battle_result_effect):
-			view.position.y -= app.battle_result_effect.guardian_lift(e.id)
 	for id in nodes.keys():
-		if not id in used:nodes[id].queue_free();nodes.erase(id)
+		if used.has(id):
+			continue
+		var view = nodes[id]
+		if view.guard_animation != null and not view.has_meta("recall_announced"):
+			view.set_meta("recall_announced", true)
+			emit_battle_feedback({"kind":"guard_recalled", "from":id, "position":[view.position.x, view.position.y]})
+		if view.guard_animation != null and view.visible:
+			if view.guard_animation.state not in Actor.GuardAnimation.TERMINAL:
+				view.guard_animation.finish(&"retire")
+				view.end_landing()
+			view.presentation_awake = awake
+			view.combat_speed = app.speed
+			if not view.reduced_motion and view.guard_animation.progress() < 1.0:
+				continue
+		view.queue_free()
+		nodes.erase(id)
+
+func battle_presentation_awake() -> bool:
+	return not (app.paused or app.modal_open or presentation_hidden())
+
+func presentation_hidden() -> bool:
+	return app.arcade_hub_open or app.small_mode() or app.minimized_to_tray
+
+func freeze_hidden_actors() -> void:
+	if hidden_tick >= 0 or not presentation_hidden():
+		return
+	hidden_battle = app.model.state.battle
+	hidden_tick = hidden_battle.tick
+	hidden_wave = hidden_battle.wave
+	for actor in nodes.values():
+		actor.presentation_awake = false
+		actor.combat_speed = 0.0
+		if actor.sprite.has_meta("cosmetic_rig"):
+			actor.sprite.get_meta("cosmetic_rig").presentation_paused = true
+
+func capture_enemy_distances() -> void:
+	var battle: Dictionary = app.model.state.battle
+	if not is_same(fx_battle, battle):
+		return
+	for entity in battle.enemies:
+		var view = nodes.get(entity.id)
+		if view != null:
+			view.current_distance = entity.distance
+
+func sync_guard_animation(view: Actor, entity: Dictionary, battle: Dictionary, first_frame: bool) -> void:
+	var motion := view.guard_animation
+	if entity.hp <= 0:
+		motion.finish(&"death")
+		view.end_landing()
+		view.presentation_awake = battle_presentation_awake()
+		view.combat_speed = app.speed if view.presentation_awake else 0.0
+		if first_frame or view.reduced_motion:
+			motion.age = motion.duration
+		view.visible = motion.progress() < 1.0
+		return
+	if not view.presentation_awake:
+		return
+	# Legacy S5 encounters heal their fallen guardians at the wave boundary.
+	if motion.state == &"death":
+		motion.enter(&"idle", &"idle", 0.0)
+	var result_running := is_instance_valid(app.battle_result_effect)
+	view.result_lift = app.battle_result_effect.guardian_lift(entity.id) if result_running else 0.0
+	if result_running and battle.phase == "victory":
+		if motion.state == &"idle" and view.result_lift > 0.0:
+			motion.enter(&"celebrate", &"celebrate", .50)
+		return
+	var remaining := -1.0
+	if battle.phase == "battle" and entity.target >= 0 and entity.cooldown > 0:
+		remaining = maxf(0.0, float(entity.cooldown) * app.model.STEP - app.accumulator)
+	motion.windup(&"heal" if entity.actor == "healer" else &"attack", remaining)
+
+func present_guard_event(event: Dictionary) -> void:
+	var kind: String = event.kind
+	if kind not in ["s5_guard_action", "heal", "hit", "s5_throw_hit", "s5_skill"]:
+		return
+	var b: Dictionary = app.model.state.battle
+	var source = nodes.get(event.get("from", -1))
+	var target = nodes.get(event.get("to", -1))
+	var tick: int = event.get("tick", b.tick - 1)
+	var wave: int = event.get("wave", b.wave)
+	if kind in ["hit", "s5_throw_hit"] and target != null and target.guard_animation != null:
+		target.guard_animation.hurt_left = Actor.GuardAnimation.HURT_SECONDS
+	if source == null or source.guard_animation == null:
+		return
+	match kind:
+		"s5_guard_action":
+			if source.release_guard_action(StringName(event.action), wave, tick):
+				play_guard_voice(source.actor, StringName(event.action))
+		"heal":
+			if source.release_guard_action(&"heal", wave, tick):
+				play_guard_voice(source.actor, &"heal")
+		"s5_skill":
+			if event.skill == "brace":
+				if source.release_guard_action(&"brace", wave, tick):
+					play_guard_voice(source.actor, &"brace")
+
+## One short cue per guardian so an attack can be heard as well as seen. The
+## audio service already caps the voice count and drops repeats under 120 ms,
+## so a dense wave never turns into a machine gun of overlapping clips.
+const GUARD_VOICE := {
+	"bigmouth": ["guard", .92], "longneck": ["click", 1.30], "fog": ["root_rustle", .78],
+	"mushroom": ["spore_pop", .94], "bell": ["bell_chime", 1.02], "deepseek": ["water", 1.12],
+	"claude": ["s5_paper_seal", 1.05], "healer": ["care", 1.04],
+}
+
+func play_guard_voice(actor: String, action: StringName) -> void:
+	var row: Array = GUARD_VOICE.get(actor, [])
+	if row.is_empty():
+		return
+	var pitch: float = float(row[1])
+	if action not in [&"attack", &"heal"]:
+		pitch *= 1.10
+	app.audio.sound(String(row[0]), false, pitch)
+
+const GUARD_IMPACT := {"bigmouth": "strike", "longneck": "leaf_hit", "fog": "dust",
+	"mushroom": "spore", "bell": "chime", "deepseek": "splash", "claude": "seal_hit",
+	"healer": "mend"}
+
+func present_combat_polish(event: Dictionary) -> void:
+	if not is_instance_valid(battle_fx):
+		return
+	var source = nodes.get(event.get("from", -1))
+	if source == null or source.guard_animation == null:
+		return
+	var target = nodes.get(event.get("to", -1))
+	var reduced: bool = app.model.state.settings.reduced_motion
+	match event.kind:
+		"s5_guard_action":
+			var shot: String = BattleFX.SHOT_STYLES.get(source.actor, "")
+			if shot.is_empty() or target == null:
+				return
+			var travel: float = source.guard_animation.profile.windup + .04
+			battle_fx.launch(shot, source.position + Vector2(0, -27),
+				target.position + Vector2(0, -21), travel)
+		"hit":
+			if target == null:
+				return
+			var style: String = GUARD_IMPACT.get(source.actor, "")
+			if style.is_empty():
+				return
+			# One attack can settle on several targets in the same tick. The
+			# first hit carries the readable impact; the rest keep their damage
+			# number only, so a splash never paints the field five times.
+			var strike := "%d:%d" % [event.get("from", -1), event.get("tick", -1)]
+			if strike == last_strike:
+				return
+			last_strike = strike
+			# Dense waves keep the damage, the hit reaction and the shot trail,
+			# but only one in three attacks paints an extra impact burst.
+			if app.model.state.battle.enemies.size() > 14:
+				impact_stride = (impact_stride + 1) % 3
+				if impact_stride != 0:
+					return
+			var reach := 23.0 if source.actor in ["mushroom", "bell"] else 18.0
+			if reduced: reach *= .72
+			battle_fx.cast(style, target.position + Vector2(0, -18), reach, [], .42)
+		"heal":
+			if target == null:
+				return
+			battle_fx.cast("mend", target.position + Vector2(0, -26), 20.0 if not reduced else 15.0, [], .55)
+
 func present(event: Dictionary) -> void:
+	if presentation_hidden():
+		return
+	if not is_same(fx_battle, app.model.state.battle):
+		sync_actors()
+	present_guard_event(event)
+	present_combat_polish(event)
+	emit_battle_feedback(event)
 	present_battle_fx(event)
 	if event.has("position"):
 		var point=Vector2(event.position[0],event.position[1])
@@ -780,22 +1828,98 @@ func present(event: Dictionary) -> void:
 				if event.hp_lost>0:losses.append("生命 −%d" % event.hp_lost)
 				caption="　".join(losses)
 			var width:=156 if event.kind=="s5_throw_hit" else 80
-			var number=app.label(board,caption,point+Vector2(-width*.5,-57),16 if event.kind=="s5_throw_hit" else 22)
+			var label_origin := Vector2(clampf(point.x - width * .5, 0.0, board.size.x - width), maxf(22.0, point.y - 57.0))
+			var number=app.label(board,caption,label_origin,16 if event.kind=="s5_throw_hit" else 22)
 			number.size.x=width
 			number.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			number.z_index=6
 			number.add_theme_color_override("font_color",Color("2f623c") if change>0 else Color("8d302a"))
 			number.add_theme_color_override("font_outline_color",Color("fff3db"))
 			number.add_theme_constant_override("outline_size",5)
-			var tween=number.create_tween().set_parallel()
+			var tween=battle_tween(number).set_parallel()
 			tween.tween_property(number,"modulate:a",0.0,.25).set_delay(.30)
 			if not app.model.state.settings.reduced_motion:
 				tween.tween_property(number,"position:y",number.position.y-18,.55)
 			tween.finished.connect(number.queue_free)
+	if event.kind=="leak":
+		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
 	if event.kind=="s5_tool":id={"whistle_focus":"fx_bean_burst","bean_bomb":"fx_bean_burst","radish_decoy":"fx_decoy_leaf","grass_hedge":"fx_hedge_grow"}.get(event.tool,"")
 	if not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
-		var fx=AnimatedSprite2D.new();fx.sprite_frames=app.art.effect_frames(id);fx.position=Vector2(event.position[0],event.position[1]);fx.scale=Vector2.ONE*.85;fx.z_index=2;board.add_child(fx);fx.play("play");fx.animation_finished.connect(fx.queue_free)
+		var fx=AnimatedSprite2D.new();fx.sprite_frames=app.art.effect_frames(id);fx.position=Vector2(event.position[0],event.position[1]);fx.scale=Vector2.ONE*.85;fx.z_index=2;board.add_child(fx);fx.play("play")
+		var lifetime := battle_tween(fx)
+		lifetime.tween_interval(.65)
+		lifetime.tween_callback(fx.queue_free)
+
+func granary_hit(event: Dictionary) -> void:
+	# Shield absorption is not structural damage: only real lost life moves the
+	# building. A fully absorbed leak still gets a brief wooden knock.
+	var lost: int = event.get("amount", 0)
+	var absorbed: int = event.get("absorbed", 0)
+	granary_shake = .30 if lost > 0 else .14
+	var point:=Vector2(event.position[0],event.position[1]) if event.has("position") else Vector2.ZERO
+	if point == Vector2.ZERO:
+		return
+	var count := 0 if app.model.state.settings.reduced_motion else (7 if lost > 0 else 3)
+	for index in range(count):
+		granary_motes.append({"at":point+Vector2((index%4-1.5)*9.0,-24.0-(index%3)*7.0),
+			"vx":(index%5-2)*10.0,"vy":-32.0-(index%4)*11.0,"age":0.0})
+	while granary_motes.size() > 18:
+		granary_motes.pop_front()
+
+func battle_tween(node: CanvasItem) -> Tween:
+	if battle_tweens.size() >= MAX_TRANSIENTS:
+		var oldest: Dictionary = battle_tweens.pop_front()
+		if is_instance_valid(oldest.node):
+			oldest.node.queue_free()
+	var tween := node.create_tween()
+	battle_tweens.append({"node":node, "tween":tween})
+	return tween
+
+func clear_battle_transients() -> void:
+	effects.clear()
+	battle_fx.bursts.clear()
+	battle_fx.queue_redraw()
+	for transient in battle_tweens:
+		if is_instance_valid(transient.node):
+			transient.node.queue_free()
+	battle_tweens.clear()
+
+func advance_battle_tweens(awake: bool) -> void:
+	for i in range(battle_tweens.size() - 1, -1, -1):
+		var entry := battle_tweens[i]
+		if not is_instance_valid(entry.node) or not entry.tween.is_valid():
+			battle_tweens.remove_at(i)
+			continue
+		if awake:
+			if not entry.tween.is_running():
+				entry.tween.play()
+		else:
+			entry.tween.pause()
+		if entry.node is AnimatedSprite2D:
+			entry.node.speed_scale = minf(app.speed, 2.4) if awake and not app.model.state.settings.reduced_motion else 0.0
+		entry.tween.set_speed_scale(minf(app.speed, 2.4))
+
+func reset_feedback(battle: Dictionary) -> void:
+	feedback_battle = battle
+	feedback_serial = 0
+	feedback_phase = battle.phase
+
+func emit_battle_feedback(event: Dictionary) -> void:
+	var b: Dictionary = app.model.state.battle
+	if not is_same(feedback_battle, b):
+		reset_feedback(b)
+	feedback_serial += 1
+	var payload := event.duplicate(true)
+	payload["presentation_id"] = "%s:%d" % [b.id, feedback_serial]
+	payload["tick"] = payload.get("tick", b.tick)
+	battle_presented.emit(payload)
+
+func granary_feedback() -> Dictionary:
+	var b: Dictionary = app.model.state.battle
+	var dual: bool = b.goal.kind == "dual"
+	return {"hp":b.goal.hp.duplicate() if dual else [b.hp], "maximum":6 if dual else 10,
+		"shield":b.shield, "phase":b.phase, "wave":b.wave}
 
 func present_battle_fx(event: Dictionary) -> void:
 	if not is_instance_valid(battle_fx) or not app.model.is_s5() or app.small_mode() or app.minimized_to_tray:return
@@ -821,31 +1945,105 @@ func present_battle_fx(event: Dictionary) -> void:
 			battle_fx.cast(event.effect,point-Vector2(0,17),21,[],.45)
 		"s5_skill":
 			var style: String={"brace":"brace","triage":"heal","thick_mist":"mist","seal":"seal","tidal":"tidal"}.get(event.skill,"")
-			if not style.is_empty():battle_fx.cast(style,point,41 if style=="mist" else 27)
+			if event.skill=="thick_mist":
+				start_mist_burst(point)
+			elif not style.is_empty():battle_fx.cast(style,point,27)
 		"s5_support_warning":
 			battle_fx.cast(event.effect,point,28,[],event.duration*.05,true,event.from)
 		"s5_support_cast":
 			battle_fx.cast(event.effect,point,39,event.targets)
+func start_mist_burst(point: Vector2) -> void:
+	if mist_field==null:return
+	mist_bursts.append({"at":point+Vector2(0,-8),"reach":132.0,"alpha":.40,
+		"born":mist_field.clock,"seconds":1.5,"seed":int(absf(point.x))%5})
+	mist_signature=""
+
+func sync_mist(awake: bool) -> void:
+	if mist_field==null:return
+	var b: Dictionary=app.model.state.battle
+	var fog_count := 0
+	var stack := PackedInt32Array()
+	if app.model.is_s5() and not b.is_empty() and b.phase in ["prep","battle"]:
+		for g in b.guardians:
+			if g.actor=="fog" and g.hp>0:
+				fog_count += 1
+				stack.append(g.id)
+	var index := mist_bursts.size() - 1
+	while index >= 0:
+		if mist_field.clock - float(mist_bursts[index].born) >= float(mist_bursts[index].seconds) + .2:
+			mist_bursts.remove_at(index)
+		index -= 1
+	mist_field.reduced=app.model.state.settings.reduced_motion
+	mist_field.awake=awake
+	mist_field.visible=not (app.small_mode() or app.arcade_hub_open or app.minimized_to_tray)
+	var signature := "%s|%d|%d|%d" % [b.get("id",""),fog_count,mist_bursts.size(),int(app.model.state.settings.reduced_motion)]
+	if signature==mist_signature:
+		return
+	var fog: Array[Dictionary]=[]
+	for id in stack:
+		for g in b.guardians:
+			if g.id==id:
+				fog.append({"at":app.model.pad_position(g.pad)+Vector2(0,-10),"reach":96.0,
+					"alpha":.24,"seed":g.id})
+				break
+	if true:
+		mist_signature=signature
+		var sources:=fog.duplicate()
+		sources.append_array(mist_bursts)
+		mist_field.set_sources(sources)
+
 func _process(dt: float) -> void:
 	if hud==null:return
+	freeze_hidden_actors()
+	var awake := battle_presentation_awake()
+	advance_battle_tweens(awake)
+	if app.arcade_hub_open:return
 	update_recruit_preview()
 	sync_goal_health()
 	for bar in goal_health.values():bar.advance(dt,app.model.state.settings.reduced_motion)
 	battle_fx.reduced_motion=app.model.state.settings.reduced_motion
-	if not app.paused and not app.modal_open:
+	sync_mist(awake)
+	if awake:
 		battle_fx.advance(dt * app.speed)
 	if app.small_mode():return
 	update_entry_light(dt)
 	entry_cues.visible=app.model.is_s5() and (not entry_lanes.is_empty() or not throw_spawns.is_empty())
 	if entry_cues.visible:entry_cues.queue_redraw()
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
-	if not app.paused and not app.modal_open and not reduced_motion:
+	# Dense waves drop the purely decorative layers first. Guardians, enemies,
+	# shots, hit reactions, numbers and warnings are never touched.
+	var dense: bool = app.model.is_s5() and app.model.state.battle.get("enemies", []).size() > 16
+	if detail_layer != null:
+		detail_layer.visible = not dense
+	if ambient != null:
+		ambient.visible = not dense
+	if awake and not reduced_motion:
 		elapsed=fmod(elapsed+dt,TAU*8.0)
+		ambient_clock=fmod(ambient_clock+dt,3600.0)
+		if ambient!=null:ambient.queue_redraw()
 		facility_light_time=fmod(facility_light_time+dt,FACILITY_PULSE_PERIOD)
 	var hover_target := 1.0 if hovered_facility >= 0 else 0.0
 	facility_hover_strength = hover_target if reduced_motion else move_toward(facility_hover_strength, hover_target, dt / FACILITY_HOVER_SECONDS)
-	for effect in effects:effect.age+=dt
-	effects=effects.filter(func(e):return e.age<.5);queue_redraw()
+	if awake:
+		var effect_index := effects.size() - 1
+		while effect_index >= 0:
+			effects[effect_index].age += dt
+			if effects[effect_index].age >= .5:
+				effects.remove_at(effect_index)
+			effect_index -= 1
+		granary_shake = maxf(0.0, granary_shake - dt)
+		for mote in granary_motes:
+			mote.age = float(mote.age) + dt
+			mote.at = Vector2(mote.at) + Vector2(mote.vx, mote.vy) * dt
+			mote.vy = float(mote.vy) + 150.0 * dt
+		var mote_index := granary_motes.size() - 1
+		while mote_index >= 0:
+			if float(granary_motes[mote_index].age) >= .6:
+				granary_motes.remove_at(mote_index)
+			mote_index -= 1
+	var cheering: bool = app.model.is_s5() and app.model.state.battle.phase == "victory"
+	granary_cheer = minf(1.0, granary_cheer + dt * 2.0) if cheering and awake else (0.0 if not cheering else granary_cheer)
+	queue_redraw()
 
 func update_entry_light(delta: float) -> void:
 	var m=app.model
@@ -998,27 +2196,514 @@ func draw_throw_cues() -> void:
 			entry_cues.draw_set_transform(Vector2.ZERO)
 			break
 
-# Ground and decorative objects are layered separately, as in Quiver’s Outpost Assault map.
-func cache_ground_details() -> void:
-	ground_details.clear()
-	wetland_points.clear()
+## Scene composition: a deterministic, authored-feeling layout per route.
+## Trees frame the field, bushes cluster along edges, ground plants only fill
+## open space. Every prop keeps clear of roads, pads, sockets and the granary.
+func sync_scene() -> void:
 	var m=app.model
-	var route: Dictionary=m.state.battle.route
-	var rng=[m.Routes.stream(325,route.recipe_id,route.variant)]
-	var pads: Array=m.map_data().pads
-	if "wetland" in m.level().enabled_terrain:
-		for cell in route.wetland_cells:wetland_points.append(MAP_ORIGIN+Vector2(60+56*cell[0],88+56*cell[1]))
-	# A few separated clusters occupy the clearings, with room around paths and pads.
-	for row in range(5):
-		var placed := 0
-		for column in range(8):
-			var p := Vector2(47+column*113+m.Routes.uniform(rng,65),25+row*102+m.Routes.uniform(rng,68))
-			if road_samples.any(func(sample):return p.distance_squared_to(sample)<56*56):continue
-			if pads.any(func(pad):return p.distance_squared_to(Vector2(pad[0],pad[1]))<55*55):continue
-			if ground_details.any(func(detail):return p.distance_squared_to(Vector2(detail.x,detail.y))<106*106):continue
-			ground_details.append(Vector3(p.x,p.y,m.Routes.uniform(rng,3)))
-			placed+=1
-			if placed==3:break
+	var b: Dictionary=m.state.battle
+	if not m.is_s5() or b.is_empty():
+		return
+	var key := "%s|%s|%d|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),str(b.map)]
+	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route):
+		return
+	scene_key=key
+	sample_route=b.route
+	sample_map=b.map
+	road_samples.clear()
+	route_surface.setup(b.route,b.map,app.art)
+	for lane in range(b.route.paths.size()):
+		for distance in range(0,int(m.path_length(lane))+1,10):
+			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
+	cache_route_directions()
+	build_scene_decor()
+	build_ground_details()
+	ambient_seeds.clear()
+	if ambient != null:
+		for i in range(7):
+			var rng2 := [Routes.stream(411, scene_key + str(i), "ambient")]
+			ambient_seeds.append(Vector3(
+				40.0 + float(Routes.uniform(rng2, 880)),
+				30.0 + float(Routes.uniform(rng2, 470)),
+				float(Routes.uniform(rng2, 100)) / 100.0
+			))
+		ambient.queue_redraw()
+
+func clear_decor() -> void:
+	entry_details.clear()
+	for node in decor_nodes:
+		if is_instance_valid(node):node.queue_free()
+	decor_nodes.clear()
+	decor_shadows.clear()
+	canopy_nodes.clear()
+	occupied_pads.clear()
+
+func build_scene_decor() -> void:
+	clear_decor()
+	var m=app.model
+	var b: Dictionary=m.state.battle
+	var theme: Dictionary=SceneTheme.theme(b.map)
+	var rng := [m.Routes.stream(733,b.route.recipe_id+"|"+str(b.route.lanes.size()),"decor")]
+	var pool := _scene_candidates(rng)
+	var placed: Array[Dictionary] = []
+	var pads: Array = m.map_data().pads
+	var goal_points := _goal_points()
+	var entries: Array[Vector2] = []
+	for lane in range(b.route.lanes.size()):
+		entries.append(Vector2(float(b.route.lanes[lane][0][0]),float(b.route.lanes[lane][0][1])))
+	var decor: Dictionary=theme.get("decor",{})
+	var trees := _decor_pool(decor,"trees")
+	var bushes := _decor_pool(decor,"bushes")
+	var props := _decor_pool(decor,"props")
+	var plants := _decor_pool(decor,"ground")
+	# Authoring rule for the whole map: a few readable groups and a lot of
+	# quiet ground. Scattering every prop over a jittered grid was what made
+	# the field look seeded at random instead of planted.
+	var context := {"rng":rng,"pads":pads,"goals":goal_points,"entries":entries,"placed":placed}
+	# 1. Small woodlands: two groves of three to four trunks each.
+	var groves := _grove_anchors(pool,context,3,62.0)
+	for grove in groves:
+		var trunks := 3 + int(Routes.uniform(rng,2))
+		for index in range(trunks):
+			var angle := TAU*float(index)/float(trunks)+float(Routes.uniform(rng,60))/100.0
+			var reach := 24.0+float(Routes.uniform(rng,24))
+			var point := grove+Vector2.from_angle(angle)*Vector2(reach,reach*.58)
+			_place_group_member("trees",_pick_decor(trees,rng),point,_decor_scale(decor,"trees",rng),context)
+	# 2. Undergrowth hugs the grove floor, then the map edge.
+	for grove in groves:
+		var clumps := 2+int(Routes.uniform(rng,2))
+		for index in range(clumps):
+			var angle := TAU*(float(index)/float(clumps)+.18)
+			var point := grove+Vector2.from_angle(angle)*Vector2(52.0+float(Routes.uniform(rng,26)),38.0+float(Routes.uniform(rng,18)))
+			_place_group_member("bushes",_pick_decor(bushes,rng),point,_decor_scale(decor,"bushes",rng),context)
+	_edge_clumps(pool,context,bushes,decor,3)
+	# 3. Props only where a farmhand would leave them: the yard, a grove edge,
+	#    and one signpost at a lane mouth.
+	for point in _prop_spots(pool,context,groves,2):
+		_place_group_member("props",_pick_decor(props,rng),point,_decor_scale(decor,"props",rng),context)
+	# 4. Loose ground plants sit in thin drifts, not an even sprinkle.
+	_ground_drifts(pool,context,plants,decor)
+	if goal_points.size()==1:
+		_add_granary_setting(goal_points[0],decor,context)
+	for lane in range(entries.size()):
+		_add_entry_setting(entries[lane],lane,decor,placed)
+	queue_redraw()
+
+func _decor_pool(decor: Dictionary, category: String) -> Array:
+	var items: Array = decor.get(category,{}).get("items",[])
+	return items
+
+func _decor_scale(decor: Dictionary, category: String, rng: Array) -> float:
+	var span: Array = decor.get(category,{}).get("scale",[.44,.6])
+	return lerpf(float(span[0]),float(span[1]),float(Routes.uniform(rng,100))/100.0)
+
+func _pick_decor(items: Array, rng: Array) -> String:
+	if items.is_empty():return ""
+	return String(items[Routes.uniform(rng,items.size())])
+
+## Groves are chosen from open ground, kept far from each other and from the
+## road, so a map never ends up with one lonely tree in a corner.
+func _grove_anchors(pool: Array[Dictionary], context: Dictionary, wanted: int, clearance: float) -> Array[Vector2]:
+	var groves: Array[Vector2] = []
+	for candidate in pool:
+		if groves.size()>=wanted:break
+		var point: Vector2=candidate.p
+		if candidate.road<clearance:continue
+		# A grove needs headroom above its foot or the canopy is clipped by the
+		# board edge, which reads as a tree growing out of the frame.
+		if point.y<126.0 or point.y>468.0:continue
+		if not _open_ground(point,context,30.0):continue
+		var too_close := false
+		for grove in groves:
+			if grove.distance_to(point)<180.0:
+				too_close=true
+				break
+		if too_close:continue
+		groves.append(point)
+	return groves
+
+func _open_ground(point: Vector2, context: Dictionary, radius: float) -> bool:
+	if point.x<34.0 or point.x>926.0 or point.y<30.0 or point.y>516.0:return false
+	for pad in context.pads:
+		if point.distance_to(Vector2(pad[0],pad[1]))<radius+56.0:return false
+	for goal in context.goals:
+		if point.distance_to(goal)<128.0:return false
+	for entry in context.entries:
+		if point.distance_to(entry)<66.0:return false
+	for item in context.placed:
+		if point.distance_to(item.at)<radius+float(item.radius)*.3:return false
+	return true
+
+func _place_group_member(category: String, alias: String, point: Vector2, scale: float, context: Dictionary) -> bool:
+	if alias.is_empty():return false
+	var crown := _decor_radius(alias,scale,category)
+	if not _decor_spot_free(category,point,_road_distance(point),context.pads,context.goals,context.entries,context.placed,crown):
+		return false
+	_spawn_decor(alias,point,scale,_decor_height(alias,scale))
+	context.placed.append({"at":point,"radius":crown,"category":category})
+	return true
+
+## A short run of undergrowth along the outer edge of the field. It stops the
+## canvas border from reading as a hard cut without covering playable ground.
+func _edge_clumps(pool: Array[Dictionary], context: Dictionary, bushes: Array, decor: Dictionary, wanted: int) -> void:
+	var made := 0
+	var rng: Array=context.rng
+	for candidate in pool:
+		if made>=wanted:break
+		var point: Vector2=candidate.p
+		var edge := minf(minf(point.x,960.0-point.x),minf(point.y,540.0-point.y))
+		if edge>92.0:continue
+		if candidate.road<34.0:continue
+		var anchor_ok := _open_ground(point,context,18.0)
+		if not anchor_ok:continue
+		for index in range(3):
+			var offset := Vector2(float(index-1)*16.0,float(index%2)*9.0)
+			_place_group_member("bushes",_pick_decor(bushes,rng),point+offset,_decor_scale(decor,"bushes",rng)*.88,context)
+		made+=1
+
+## Props belong to a place: crates and barrels near the yard, a stump at a
+## woodland edge, a signpost where a lane begins.
+func _prop_spots(pool: Array[Dictionary], context: Dictionary, groves: Array[Vector2], wanted: int) -> Array[Vector2]:
+	var spots: Array[Vector2] = []
+	for grove in groves:
+		for angle in [2.1,4.4]:
+			var point := grove+Vector2.from_angle(angle)*Vector2(56.0,42.0)
+			if _open_ground(point,context,8.0):
+				spots.append(point)
+				break
+		if spots.size()>=wanted:break
+	if spots.size()<wanted:
+		for candidate in pool:
+			if candidate.road<40.0:continue
+			if not _open_ground(candidate.p,context,8.0):continue
+			spots.append(candidate.p)
+			if spots.size()>=wanted:break
+	return spots
+
+## Ground plants in loose drifts of three to five, only along the road shoulder
+## and the grove floor. This replaces the evenly repeated round weed patches.
+func _ground_drifts(pool: Array[Dictionary], context: Dictionary, plants: Array, decor: Dictionary) -> void:
+	if plants.is_empty():return
+	var rng: Array=context.rng
+	var drifts := 0
+	for candidate in pool:
+		if drifts>=4:break
+		var point: Vector2=candidate.p
+		if candidate.road<30.0:continue
+		if not _open_ground(point,context,12.0):continue
+		var size := 3+int(Routes.uniform(rng,3))
+		for index in range(size):
+			var offset := Vector2(float(Routes.uniform(rng,36))-18.0,float(Routes.uniform(rng,22))-11.0)
+			_place_group_member("ground",_pick_decor(plants,rng),point+offset,_decor_scale(decor,"ground",rng),context)
+		drifts+=1
+
+func _scene_candidates(rng: Array) -> Array[Dictionary]:
+	var list: Array[Dictionary] = []
+	for row in range(10):
+		for column in range(14):
+			var p := Vector2(24.0+column*68.0+float(Routes.uniform(rng,46)),20.0+row*52.0+float(Routes.uniform(rng,40)))
+			list.append({"p":p,"road":_road_distance(p)})
+	for i in range(list.size()-1,0,-1):
+		var j: int=Routes.uniform(rng,i+1)
+		var swap=list[i];list[i]=list[j];list[j]=swap
+	return list
+
+func _road_distance(point: Vector2) -> float:
+	var best := 9999.0
+	for lane in route_surface.lanes:
+		for i in range(lane.size()-1):
+			var closest := Geometry2D.get_closest_point_to_segment(point,lane[i],lane[i+1])
+			best=minf(best,closest.distance_to(point))
+	return best
+
+func _goal_points() -> Array[Vector2]:
+	var m=app.model
+	var b: Dictionary=m.state.battle
+	var points: Array[Vector2] = []
+	if b.goal.kind=="dual":
+		for lane in range(2):
+			points.append(m.enemy_position({"lane":lane,"distance":m.path_length(lane)}))
+		return points
+	var end: Vector2=m.enemy_position({"lane":0,"distance":m.path_length(0)})
+	points.append(Vector2(end.x,maxf(end.y,106.0)))
+	return points
+
+func _decor_height(alias: String, scale: float) -> float:
+	var texture: Texture2D=app.art.texture(alias)
+	if texture==null:return 0.0
+	var row := Anchor.entry(alias)
+	var visible: Array = row.get("visible", [])
+	var height: float = float(visible[1]) if visible.size() == 2 else float(texture.get_height())
+	return height*scale
+
+func _decor_radius(alias: String, scale: float, category: String) -> float:
+	var texture: Texture2D=app.art.texture(alias)
+	if texture==null:return 0.0
+	var row := Anchor.entry(alias)
+	var visible: Array = row.get("visible", [])
+	var width: float = (float(visible[0]) if visible.size() == 2 else float(texture.get_width())) * scale
+	if category=="trees":return width*.42
+	return width*.34
+
+func _decor_spot_free(category: String, point: Vector2, road: float, pads: Array, goal_points: Array[Vector2], entries: Array[Vector2], placed: Array[Dictionary], crown: float) -> bool:
+	# The clearance includes the real canopy, not only the trunk anchor.
+	var clearance := 24.0
+	var pad_clear := 42.0
+	match category:
+		"trees": clearance=26.0+crown*.55; pad_clear=48.0+crown*.55
+		"bushes": clearance=30.0+crown*.55; pad_clear=56.0+crown*.4
+		"props": clearance=30.0; pad_clear=58.0
+		"farm": clearance=32.0; pad_clear=60.0
+		"ground": clearance=26.0; pad_clear=54.0
+	if road < clearance:return false
+	if point.x<20.0 or point.x>940.0 or point.y<14.0 or point.y>526.0:return false
+	if category=="farm":
+		var edge := minf(minf(point.x,960.0-point.x),minf(point.y,540.0-point.y))
+		if edge>190.0 and road>86.0:return false
+	for pad in pads:
+		var d := point.distance_to(Vector2(pad[0],pad[1]))
+		if d<pad_clear:return false
+	for goal in goal_points:
+		if point.distance_to(goal)<128.0+crown*.6:return false
+	if category=="trees":
+		# Never let a canopy stand in front of a guardian's body.
+		for pad2 in pads:
+			var base := Vector2(pad2[0],pad2[1])
+			if absf(point.x-base.x)<52.0+crown*.4 and point.y>base.y-132.0-crown*.4 and point.y<base.y+48.0:return false
+	for entry in entries:
+		if point.distance_to(entry)<64.0+crown*.5:return false
+	for item in placed:
+		var need: float = 40.0 if category=="trees" else 30.0 if category=="bushes" else 28.0 if category=="props" else 24.0
+		if point.distance_to(item.at)<need+ (crown+float(item.radius))*.25:return false
+	return true
+
+func _spawn_decor(alias: String, point: Vector2, scale: float, height: float) -> void:
+	var texture: Texture2D=app.art.texture(alias)
+	if texture==null:return
+	# Position by the measured foot point, never by the texture rectangle: the
+	# painted sheets carry between 4 and 26 px of empty margin at the base, and
+	# that margin is exactly what made the props float.
+	var foot := Anchor.foot(alias)
+	var sprite := Sprite2D.new()
+	sprite.texture=texture
+	sprite.centered=false
+	sprite.scale=Vector2.ONE*scale
+	sprite.offset=Vector2(-texture.get_width()*foot.x,-texture.get_height()*foot.y)
+	sprite.position=point
+	sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.set_meta("alias",alias)
+	actor_layer.add_child(sprite)
+	decor_nodes.append(sprite)
+	if alias.begins_with("s5_scene_tree"):
+		canopy_nodes.append(sprite)
+	decor_shadows.append({
+		"at":point,
+		"alias":alias,
+		"scale":scale,
+		"size":texture.get_size(),
+		"foot":foot,
+		"contact":Anchor.shadow_box(alias,texture.get_size(),scale,"contact"),
+		"cast":Anchor.shadow_box(alias,texture.get_size(),scale,"cast"),
+	})
+
+func draw_decor_shadows(canvas: CanvasItem) -> void:
+	var contact := Anchor.contact_shadow()
+	var ink := Color(.20,.19,.13)
+	# The cast shadow is the prop's own silhouette, flattened and pushed away
+	# from the light. A plain ellipse reads as a painted disc lying on the
+	# meadow; the silhouette keeps the canopy shape, which is what the eye reads
+	# as a tree's shadow. One pass for all casts, then one for all contacts, so
+	# a cluster never doubles up its own darkness.
+	for shadow in decor_shadows:
+		var cast: Dictionary=shadow.get("cast",{})
+		var alpha := float(cast.get("alpha",0.0))
+		if alpha<=.004:continue
+		var texture: Texture2D=app.art.texture(String(shadow.get("alias","")))
+		if texture==null:continue
+		var size: Vector2=Vector2(shadow.size)*float(shadow.scale)
+		var foot: Vector2=shadow.foot
+		var at: Vector2=MAP_ORIGIN+shadow.at+Vector2(size.x*.09,size.y*.012)
+		# Two passes: a wide soft halo under a slightly tighter silhouette. The
+		# halo does the blurring that a flat texture pass cannot, so the shadow
+		# never reads as a second tree lying on the grass.
+		canvas.draw_set_transform(at,0.0,Vector2(1.06,.50))
+		canvas.draw_texture_rect(texture,Rect2(-size.x*foot.x,-size.y*foot.y,size.x,size.y),false,Color(ink,alpha*.5))
+		canvas.draw_set_transform(at,0.0,Vector2(.96,.44))
+		canvas.draw_texture_rect(texture,Rect2(-size.x*foot.x,-size.y*foot.y,size.x,size.y),false,Color(ink,alpha*.55))
+		canvas.draw_set_transform(Vector2.ZERO)
+	for shadow in decor_shadows:
+		var shade: Dictionary=shadow.get("contact",{})
+		if shade.is_empty() or float(shade.alpha)<=.004:continue
+		var at2: Vector2=MAP_ORIGIN+shadow.at+shade.offset
+		var box2: Vector2=shade.size
+		canvas.draw_texture_rect(contact,Rect2(at2-box2*.5,box2),false,Color(ink,shade.alpha))
+
+func sync_canopy_occlusion(guardians: Array) -> void:
+	var pads := PackedInt32Array()
+	for guardian in guardians:
+		if guardian.hp > 0:
+			pads.append(guardian.pad)
+	if pads == occupied_pads:
+		return
+	occupied_pads = pads
+	for sprite in canopy_nodes:
+		var crown := _canopy_rect(sprite)
+		var overlap := false
+		for index in pads:
+			var anchor: Vector2 = app.model.pad_position(index)
+			if sprite.position.y > anchor.y and crown.intersects(Rect2(anchor - Vector2(30, 74), Vector2(60, 72))):
+				overlap = true
+				break
+		_fade_canopy(sprite, .58 if overlap else 1.0)
+
+## The crown is the painted silhouette, not the texture rectangle: a tall tree
+## keeps a narrow trunk and a wide canopy, and the fade has to follow the leaves.
+func _canopy_rect(sprite: Sprite2D) -> Rect2:
+	var size := sprite.texture.get_size() * sprite.scale
+	var foot := Anchor.foot(String(sprite.get_meta("alias", "")))
+	var row := Anchor.entry(String(sprite.get_meta("alias", "")))
+	var bbox: Array = row.get("bbox", [0.0, 0.0, 1.0, 1.0])
+	var top_left := sprite.position - size * foot
+	return Rect2(top_left + Vector2(size.x * float(bbox[0]), size.y * float(bbox[1])),
+		Vector2(size.x * (float(bbox[2]) - float(bbox[0])), size.y * (float(bbox[3]) - float(bbox[1])) * .74))
+
+## Fade instead of snapping: a canopy that jumps between two opacities reads as
+## a flicker, especially while a guardian is walking behind it.
+func _fade_canopy(sprite: Sprite2D, target: float) -> void:
+	if absf(sprite.modulate.a - target) < .01:
+		return
+	var previous: Variant = sprite.get_meta("occlusion_tween") if sprite.has_meta("occlusion_tween") else null
+	if previous is Tween and previous.is_valid():
+		previous.kill()
+	var tween := sprite.create_tween()
+	sprite.set_meta("occlusion_tween", tween)
+	tween.tween_property(sprite, "modulate:a", target, .24).set_trans(Tween.TRANS_SINE)
+
+## The barn gets a working yard instead of two loose fence pieces: a fence run
+## on each side, then the crates, barrels and hay that belong to a storehouse.
+## Everything here checks the road and the pads, so the yard never narrows a
+## lane or covers a deployable spot.
+func _add_granary_setting(anchor: Vector2, decor: Dictionary, context: Dictionary) -> void:
+	if anchor.x>=9999.0:return
+	var fence := "s5_scene_prop_fence"
+	for alias in _decor_pool(decor,"farm"):
+		if "fence" in alias:fence=String(alias);break
+	var yard := [
+		[fence,Vector2(-116,18),.60],
+		[fence,Vector2(108,22),.60],
+		["s5_scene_prop_crate",Vector2(-62,54),.46],
+		["s5_scene_prop_barrel",Vector2(-104,62),.42],
+		["s5_scene_prop_bucket",Vector2(44,62),.36],
+		["s5_scene_prop_haystack",Vector2(98,58),.44],
+	]
+	var placed: Array[Dictionary]=context.placed
+	for row in yard:
+		var point: Vector2=anchor+row[1]
+		var scale: float=row[2]
+		if point.x<26.0 or point.x>934.0 or point.y<20.0 or point.y>522.0:continue
+		if _road_distance(point)<30.0:continue
+		var blocked := false
+		for pad in context.pads:
+			if point.distance_to(Vector2(pad[0],pad[1]))<52.0:
+				blocked=true
+				break
+		if blocked:continue
+		var alias: String=row[0]
+		if app.art.texture(alias)==null:continue
+		_spawn_decor(alias,point,scale,_decor_height(alias,scale))
+		placed.append({"at":point,"radius":_decor_radius(alias,scale,"farm"),"category":"farm"})
+
+## Every lane entrance gets a matching frame so the road reads as an opening
+## in the countryside instead of a strip that starts at the canvas edge. The
+## pieces are the theme's own props, so no new style enters the map.
+func _add_entry_setting(entry: Vector2, lane: int, decor: Dictionary, placed: Array[Dictionary]) -> void:
+	var m=app.model
+	var b: Dictionary=m.state.battle
+	var ahead: Vector2=m.enemy_position({"lane":lane,"distance":26.0})
+	var direction := (ahead-entry)
+	if direction.length() < 1.0: direction = Vector2.RIGHT
+	direction = direction.normalized()
+	var side := Vector2(-direction.y,direction.x)
+	var theme_id := String(SceneTheme.theme(b.map).get("id","meadow_spring"))
+	var kind := 0.0 if theme_id=="meadow_spring" else 1.0 if theme_id=="golden_wheat" else 2.0
+	# The mouth is dressed on the ground layer: small stones, grass and reeds
+	# along the shoulder. A prop standing here would sit on the roadway, hide
+	# the direction chevrons or be clipped by the map edge, so the opening
+	# itself stays clear and the lane keeps its full width.
+	for index in range(4):
+		var angle := direction.angle() + PI * .5 * float(1 if index % 2 == 0 else -1)
+		var spread := 27.0 + float(index % 3) * 7.0
+		var along := 6.0 + float(index / 2) * 13.0
+		var point: Vector2 = entry + direction*along + Vector2.from_angle(angle)*spread
+		if point.x<6.0 or point.x>954.0 or point.y<6.0 or point.y>534.0:continue
+		if _road_distance(point)<21.0:continue
+		entry_details.append(Vector3(point.x,point.y,3.0 if index % 3 == 0 else kind))
+
+## Sparse ground detail that only the wide maps need: stubble rows in the wheat,
+## reed tufts in the wetland, clover in the meadow. Cached on the scene layer so
+## it never redraws per frame.
+func build_ground_details() -> void:
+	ground_details.clear()
+	var m=app.model
+	var b: Dictionary=m.state.battle
+	var theme_id := String(SceneTheme.theme(b.map).get("id","meadow_spring"))
+	var kind := 0.0 if theme_id=="meadow_spring" else 1.0 if theme_id=="golden_wheat" else 2.0
+	var target := 14 if kind == 0.0 else 22
+	var rng := [m.Routes.stream(977, b.route.recipe_id+"|"+str(b.map)+"|detail","ground_detail")]
+	var pads: Array = m.map_data().pads
+	var made := 0
+	for candidate in _scene_candidates(rng):
+		if made>=target:break
+		var point: Vector2=candidate.p
+		if candidate.road<38.0:continue
+		var blocked := false
+		for pad in pads:
+			if point.distance_to(Vector2(pad[0],pad[1]))<40.0:
+				blocked=true;break
+		if blocked:continue
+		ground_details.append(Vector3(point.x,point.y,kind))
+		made+=1
+	if detail_layer!=null:
+		detail_layer.queue_redraw()
+
+func draw_ground_details() -> void:
+	if detail_layer==null or not app.model.is_s5():
+		return
+	var marks: Array[Vector3] = []
+	marks.append_array(ground_details)
+	marks.append_array(entry_details)
+	for entry in marks:
+		var point := Vector2(entry.x,entry.y)
+		var seed := int(absf(entry.x))*13 + int(absf(entry.y))*7
+		var angle := float(posmod(seed,63))*0.017 - .53
+		detail_layer.draw_set_transform(point,angle,Vector2.ONE)
+		match int(entry.z):
+			1:
+				# Cut wheat stubble: three short golden stalks per clump.
+				for index in range(2):
+					var x := (index-.5)*5.4
+					var tall := 5.0 + float(posmod(seed+index*7,5))
+					detail_layer.draw_line(Vector2(x,2.0),Vector2(x-1.4,-tall),Color("c6a45f",.34),1.3,true)
+			2:
+				# Wetland rushes with a hint of standing water underneath.
+				detail_layer.draw_arc(Vector2(0,2),7.0,.4,2.7,10,Color("8fb3b6",.22),1.2,true)
+				for index in range(2):
+					var x2 := (index-.5)*4.6
+					var tall2 := 6.0 + float(posmod(seed+index*5,6))
+					detail_layer.draw_line(Vector2(x2,2.0),Vector2(x2+1.2,-tall2),Color("718b57",.36),1.2,true)
+			3:
+				# Flat field stones seat the lane mouth without narrowing it.
+				detail_layer.draw_set_transform(point+Vector2(0,1.0),0.0,Vector2(1.0,.62))
+				for index2 in range(2):
+					var offset2 := Vector2((index2-1)*5.6,float(index2%2)*2.6)
+					detail_layer.draw_circle(offset2+Vector2(.6,1.0),3.9,Color(.24,.22,.15,.18),true,-1,true)
+					detail_layer.draw_circle(offset2,3.4,Color("9c9280",.92),true,-1,true)
+					detail_layer.draw_circle(offset2+Vector2(-.9,-.7),1.7,Color("d6cdb8",.42),true,-1,true)
+				detail_layer.draw_set_transform(Vector2.ZERO)
+			_:
+				detail_layer.draw_circle(Vector2(0,0),1.6,Color("8fa971",.30),true,-1,true)
+				detail_layer.draw_circle(Vector2(3.4,1.6),1.1,Color("8fa971",.24),true,-1,true)
+	detail_layer.draw_set_transform(Vector2.ZERO)
 
 func cache_route_directions() -> void:
 	route_directions.clear()
@@ -1038,6 +2723,22 @@ func cache_route_directions() -> void:
 			marks.append(Vector3(point.x,point.y,behind.angle_to_point(ahead)))
 		route_directions.append(marks)
 
+func draw_ambient() -> void:
+	# A handful of drifting leaves and a faint sway; deliberately sparse.
+	if ambient_seeds.is_empty():return
+	var reduced: bool=app.model.state.settings.reduced_motion
+	for i in range(ambient_seeds.size()):
+		var seed: Vector3=ambient_seeds[i]
+		var speed := 7.0 + seed.z * 9.0
+		var t := 0.0 if reduced else ambient_clock
+		var x := fposmod(seed.x + t * speed * .62 + sin(t * .55 + seed.z * 6.0) * 22.0, 930.0)
+		var y := fposmod(seed.y + t * speed * .38, 520.0)
+		var drift := sin(t * .9 + seed.z * 4.0) * .5
+		ambient.draw_set_transform(Vector2(x, y), drift, Vector2.ONE)
+		var tint := Color(0.78, 0.62, 0.30, .55) if i % 3 == 0 else Color(0.55, 0.66, 0.34, .42)
+		ambient.draw_colored_polygon(PackedVector2Array([Vector2(-4, 0), Vector2(-1, -2.4), Vector2(4, -1), Vector2(4.6, 1.6), Vector2(0, 2.6), Vector2(-4.2, 1.8)]), tint)
+	ambient.draw_set_transform(Vector2.ZERO)
+
 func is_raised_pad(index: int) -> bool:
 	var m=app.model
 	return m.is_s5() and index==m.state.battle.route.highground_pad and "highground" in m.level().enabled_terrain
@@ -1051,11 +2752,25 @@ func sync_goal_health() -> void:
 		if not goal_health.has(index):goal_health[index]=GoalHealth.new()
 		goal_health[index].set_value(b.goal.hp[index] if dual else b.hp,6 if dual else 10,app.model.state.settings.reduced_motion)
 
+## A purchased scene skin sits on the map with the same ground rules as the
+## built-in art: its base rests on the anchor, it gets a contact shadow, and it
+## is graded onto the meadow key instead of keeping the flat shop palette.
 func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool) -> void:
 	var id: String = app.cosmetic_visuals.scene_equipped(profile, target)
 	var image: Texture2D = app.cosmetic_visuals.scene_texture(target, id, "damaged" if damaged else "default")
 	if image == null: return
-	draw_texture_rect(image, rect, false, app.cosmetic_visuals.scene_tint(id, damaged))
+	var seat := Rect2(Vector2(rect.position.x, rect.end.y - rect.size.y), rect.size)
+	var soft := Anchor.soft_shadow()
+	var foot := Vector2(seat.get_center().x, seat.end.y)
+	var width := seat.size.x
+	draw_texture_rect(soft, Rect2(foot - Vector2(width * .62, width * .20), Vector2(width * 1.24, width * .40)), false, Color(.20, .19, .13, .22))
+	draw_texture_rect(soft, Rect2(foot - Vector2(width * .44, width * .11), Vector2(width * .88, width * .22)), false, Color(.20, .19, .13, .26))
+	draw_texture_rect(image, seat, false, app.cosmetic_visuals.scene_tint(id, damaged))
+	# A whisper of the map's own grain over the flat vector art: without it the
+	# shop skins read as stickers laid on top of a painting.
+	var grain: Texture2D = app.art.texture("s5_scene_dirt")
+	if grain != null:
+		draw_texture_rect(grain, seat, true, Color(1, 1, 1, .10))
 	if damaged and not id.is_empty():
 		var mark = rect.position + Vector2(rect.size.x * .78, rect.size.y * .44)
 		draw_circle(mark, 7, Color("fff0ca"), true, -1, true)
@@ -1074,22 +2789,31 @@ func _draw() -> void:
 	if route_surface==null:return
 	var m=app.model;var b=m.state.battle;var origin: Vector2=MAP_ORIGIN
 	route_surface.visible=m.is_s5()
-	if m.is_s5() and (not is_same(sample_route,b.route) or sample_map!=b.map):
-		sample_route=b.route;sample_map=b.map;road_samples=[]
-		route_surface.setup(b.route,b.map)
-		for lane in range(b.route.paths.size()):
-			for distance in range(0,int(m.path_length(lane))+1,10):road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
-		cache_ground_details()
-		cache_route_directions()
 	if m.is_s5():
-		for detail in ground_details:GroundArt.verge(self,origin+Vector2(detail.x,detail.y),int(detail.z),route_surface.palette[0])
-		GroundArt.wetland(self,wetland_points,0.0 if m.state.settings.reduced_motion else elapsed)
-	else:
+		draw_decor_shadows(self)
+	if not m.is_s5():
 		var aliases={"M01":["scene_garden_01","road_overlay_01"],"M02":["scene_garden_02","road_overlay_02"],"M03":["scene_garden_03","road_overlay_03"]}[b.map]
 		for alias in aliases:draw_texture_rect(app.art.texture(alias),Rect2(origin,Vector2(960,540)),false)
+	# Hovering a spot before choosing a guardian is the only place the pad may
+	# advertise itself; once a guardian is selected the range preview takes over.
+	var pointed_pad := -1
+	if board != null and not app.modal_open and selected.is_empty() and app.aim_tool.is_empty():
+		var local := board.get_local_mouse_position()
+		if Rect2(Vector2.ZERO, board.size).has_point(local):
+			pointed_pad = nearest_pad(local)
+	var deployable := true
+	if not selected.is_empty() and selected_guard_id < 0:
+		var probe := nearest_pad(board.get_local_mouse_position()) if board != null else -1
+		if probe >= 0:
+			deployable = app.model.placement_error(selected, probe).is_empty()
+	var reduced_pads: bool = app.model.state.settings.reduced_motion
+	var crowded: bool = b.get("enemies", []).size() > 14
 	for i in range(m.map_data().pads.size()):
 		var p=origin+m.pad_position(i)
-		GroundArt.pad(self,p,is_raised_pad(i),i==selected_pad)
+		var hover := 1.0 if i == pointed_pad else 0.0
+		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/3.4+float(i)*.13,1.0)
+		var can_show: bool = not crowded and String(b.phase) == "prep"
+		GroundArt.pad(self,p,is_raised_pad(i),i==selected_pad,hover if can_show else 0.0,pulse if can_show else -1.0,not deployable,can_show)
 	if m.is_s5():
 		var reduced: bool=m.state.settings.reduced_motion
 		var highlight_slot := hovered_facility if reduced else facility_highlight_slot
@@ -1123,19 +2847,24 @@ func _draw() -> void:
 		for zone in b.zones:draw_circle(origin+Vector2(zone.x,zone.y),zone.radius,Color(.5,.7,.7,.2))
 		if b.goal.kind=="escort" and b.goal.cart.spawned:
 			var p=m.enemy_position({"lane":1,"distance":b.goal.cart.distance})+origin
-			draw_scene_item(m.state.profile,"scene_cart",Rect2(p-Vector2(30,43),Vector2(60,60)),b.goal.cart.hp<=0)
+			draw_scene_item(m.state.profile,"scene_cart",Rect2(p-Vector2(30,60),Vector2(60,60)),b.goal.cart.hp<=0)
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin
-				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,48),Vector2(64,64)),b.goal.hp[lane]<=2)
+				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2)
 				draw_goal_health(p+Vector2(0,-59), b.goal.hp[lane], 6,lane)
 		else:
 			var end: Vector2=m.enemy_position({"lane":0,"distance":m.path_length(0)})+origin
 			var structure_anchor := Vector2(end.x,maxf(end.y,origin.y+106.0))
 			if app.cosmetic_visuals.scene_equipped(m.state.profile,"scene_home").is_empty():
-				GroundArt.granary(self, structure_anchor, route_surface.palette[0], route_surface.palette[1], GRANARY_SCALE)
+				var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
+				var wobble := Vector2.ZERO
+				if granary_shake > 0.0 and not m.state.settings.reduced_motion:
+					var strength: float = 3.4 * (granary_shake / .30)
+					wobble = Vector2(sin(granary_shake * 96.0) * strength, cos(granary_shake * 71.0) * strength * .34)
+				GroundArt.granary(self, structure_anchor, GRANARY_SCALE, damage, wobble, granary_cheer)
 			else:
-				draw_scene_item(m.state.profile,"scene_home",Rect2(structure_anchor-Vector2(70,91),Vector2(140,105)),b.hp<=3)
+				draw_scene_item(m.state.profile,"scene_home",Rect2(structure_anchor-Vector2(100,150),Vector2(200,150)),b.hp<=3)
 			var bar_offset := -119.0 if end.y >= origin.y + 138.0 else 38.0
 			draw_goal_health(structure_anchor+Vector2(0,bar_offset), b.hp, 10)
 	if not app.aim_tool.is_empty() and board!=null:
@@ -1151,3 +2880,6 @@ func _draw() -> void:
 				for target in targets:draw_arc(origin+m.enemy_position(target),21,0,TAU,32,tint,3,true)
 	for effect in effects:
 		draw_arc(origin+effect.p,14+effect.age*70,0,TAU,32,Color(.8,.65,.35,1-effect.age*2),3,true)
+	for mote in granary_motes:
+		var fade: float = 1.0 - float(mote.age) / .6
+		draw_circle(origin+mote.at, 1.9, Color("8a6c48", .55*fade), true, -1, true)

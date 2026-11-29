@@ -1,6 +1,7 @@
 extends SceneTree
 const Model=preload("res://scripts/garden_guard/model.gd")
 const Store=preload("res://scripts/garden_guard/save_store.gd")
+const Arcade = preload("res://scripts/garden_guard/s5_arcade.gd")
 class FailingStore:
 	extends "res://scripts/garden_guard/save_store.gd"
 	var fail_next=true
@@ -54,12 +55,12 @@ func model_checks() -> void:
 	check(a.score==0,"mouse moves guardian, clicking a seed cannot score")
 	goals.activity_tick(.02);check(a.score==1 and a.pea.is_empty() and a.feedback_for>0,"physical catch commits score and overhead feedback")
 	a.paused=true;var before=a.duplicate(true);goals.activity_tick(1);check(a==before,"pause freezes timer physics and scoring");a.paused=false
-	a.score=12;a.elapsed=29.99;m.state.profile.supply=0;goals.activity_tick(.05)
-	check(c.activity.is_empty() and c.activity_result.score==12 and m.state.profile.supply==2,"seed thresholds award two first-time supplies")
+	a.score=Arcade.GOALS.play_pea[-1];a.elapsed=29.99;m.state.profile.supply=0;goals.activity_tick(.05)
+	check(c.activity.is_empty() and c.activity_result.score==Arcade.GOALS.play_pea[-1] and m.state.profile.supply==2,"seed thresholds award two first-time supplies")
 	check(c.activity_done.size()==1 and c.play_rewards.size()==2,"one completion and persistent reward identities")
 	check(store.save(m.state),"result atomically saved: "+store.error);var loaded=store.load_state();check(loaded!=null and loaded.camp.play_rewards==c.play_rewards,"reward identities survive reload")
 	goals.finish_activity();check(m.state.profile.supply==2,"completion cannot repeat")
-	goals.stop_activity();goals.start_activity_legacy("play_pea");a=c.activity;a.score=12;a.elapsed=29.99;goals.activity_tick(.1)
+	goals.stop_activity();goals.start_activity_legacy("play_pea");a=c.activity;a.score=Arcade.GOALS.play_pea[-1];a.elapsed=29.99;goals.activity_tick(.1)
 	check(m.state.profile.supply==2 and c.activity_result.reward==0,"replaying thresholds cannot farm supplies")
 	goals.stop_activity();goals.start_activity_legacy("play_ball");a=c.activity
 	check(store.valid(m.state),"ball save with velocity and bricks valid: "+store.error)
@@ -69,15 +70,17 @@ func model_checks() -> void:
 	check(a.velocity[1]<0 and a.lives==3,"paddle collision reflects upward without life loss")
 	a.ball=[20.0,198.0];a.velocity=[0.0,130.0];goals.activity_tick(.02)
 	check(a.lives==2 and a.ball[1]<170,"miss loses a life and relaunches")
-	a.score=60;a.elapsed=29.99;m.state.profile.supply=3;goals.activity_tick(.05)
+	a.score=60;a.elapsed=29.99;goals.activity_tick(.05)
+	check(not c.activity.is_empty() and a.elapsed>30,"legacy breakout continues past its old deadline")
+	a.lives=1;a.ball=[20.0,198.0];a.velocity=[0.0,130.0];m.state.profile.supply=3;goals.activity_tick(.05)
 	check(c.activity_result.full and not "play_ball_30" in c.play_rewards,"full supply preserves unclaimed milestones")
-	goals.stop_activity();goals.start_activity_legacy("play_ball");a=c.activity;a.score=60;a.elapsed=29.99;m.state.profile.supply=0;goals.activity_tick(.05)
+	goals.stop_activity();goals.start_activity_legacy("play_ball");a=c.activity;a.score=60;a.lives=1;a.ball=[20.0,198.0];a.velocity=[0.0,130.0];m.state.profile.supply=0;goals.activity_tick(.05)
 	check(m.state.profile.supply==2 and c.play_rewards.size()==4,"ball milestone rewards after capacity freed")
 	goals.stop_activity();goals.start_activity_legacy("play_pea");var rewards=c.play_rewards.duplicate();var records=c.activity_records.size();goals.stop_activity()
 	check(c.play_rewards==rewards and c.activity_records.size()==records,"early exit gives no completion or reward")
 	goals.start_activity_legacy("play_ball");check(store.save(m.state),"active game save passes validation");loaded=store.load_state();check(loaded.camp.activity==Model.normalize(c.activity),"active physics restored exactly")
 	var bad=m.state.duplicate(true);bad.camp.activity.velocity=[9999,1];check(not store.valid(bad),"invalid physics rejected")
-	bad=m.state.duplicate(true);bad.camp.play_rewards=["play_pea_6","play_pea_6"];check(not store.valid(bad),"duplicate milestone rejected")
+	bad=m.state.duplicate(true);bad.camp.play_rewards=["play_pea_100","play_pea_100"];check(not store.valid(bad),"duplicate milestone rejected")
 	# Upgrade an actual old activity shape without granting an old completion twice.
 	c.activity={"id":c.activity_counter,"kind":"play_pea","actor":"bigmouth","elapsed":5.0,"score":1,"easy":false,"paused":false,"spawn":2,"pea":{},"bowl_x":160.0,"ball":[180.0,155.0],"pet_x":80.0,"rng":12345}
 	check(store.valid(m.state),"old 1.3.2 activity accepted");goals.activity_tick(.1);check(c.activity.version==2 and c.activity.score==1,"old activity upgrades in place")
@@ -114,33 +117,41 @@ func run() -> void:
 		var event=InputEventKey.new();event.keycode=key;event.pressed=true;app.companion_window.push_input(event,true)
 		check(not a.paused,"old pause shortcut leaves the activity running")
 	app.minimize_to_tray();var elapsed: float=a.elapsed;app._process(.25)
-	check(a.elapsed>elapsed and not a.paused,"activity advances while minimized")
+	check(a.elapsed==elapsed and not a.paused,"minimizing suspends the activity clock")
 	app.restore_from_tray();await frames()
 	app.switch_mode("main");elapsed=a.elapsed;app._process(.25)
-	check(a.elapsed>elapsed and not a.paused,"activity advances after switching to main")
+	check(a.elapsed==elapsed and not a.paused,"switching to main suspends the activity clock")
 	app.switch_mode("pet");await frames()
 	await click_exit();check(app.model.state.camp.activity.is_empty() and app.companion_window.content_scale_size==app.desktop_view.PetLife.CANVAS,"actual GUI exit restores pet size")
 	await fresh_game("play_ball");await shot("ball_game")
 	await click_exit();check(app.model.state.camp.activity.is_empty(),"ball exit button works")
-	await fresh_game("play_pea");a=app.model.state.camp.activity;a.score=12;a.elapsed=29.99;app.model.camp_goals.activity_tick(.05);await frames();app.desktop_view.refresh();await shot("result")
+	await fresh_game("play_pea");a=app.model.state.camp.activity;a.score=Arcade.GOALS.play_pea[-1];a.elapsed=29.99;app.model.camp_goals.activity_tick(.05);await frames();app.desktop_view.refresh();await shot("result")
 	check(app.desktop_view.activity_open() and app.model.state.camp.activity.is_empty(),"completion screen remains until player leaves")
 	await click_exit();check(not app.desktop_view.activity_open(),"result return closes both result and game")
 	await fresh_game("play_bubble")
 	check(not find_text(app.desktop_view,"暂停") and not find_text(app.desktop_view,"继续"),"version 3 arcade view omits pause and resume controls")
 	var legacy: Dictionary=app.model.state.camp.activity
 	var previous_coins: int=app.model.state.profile.coins
+	legacy.elapsed = 59.95
 	app.minimize_to_tray()
-	legacy.elapsed=legacy.duration-.05
 	app._process(.25);await frames()
-	check(app.minimized_to_tray or app.companion_window.mode==Window.MODE_MINIMIZED,"background completion leaves the window minimized")
-	check(app.model.state.camp.activity_result.get("id")==legacy.id and app.model.state.profile.coins==previous_coins+2,"old game settles once in the background")
+	check(app.minimized_to_tray or app.companion_window.mode==Window.MODE_MINIMIZED,"active cabinet stays minimized")
+	check(legacy.elapsed == 59.95 and app.model.state.profile.coins == previous_coins,
+		"minimizing neither advances nor pays a legacy game")
+	app.restore_from_tray();await frames()
+	app._process(.25)
+	check(legacy.elapsed > 60.0 and not legacy.ended, "legacy bubble game keeps playing past the old deadline")
+	legacy.grid = [{"row": 6, "col": 5, "color": 1}]
+	Arcade.attach_bubble(legacy, Arcade.bubble_position({"row": 7, "col": 5}), 0)
+	app._process(.02);await frames()
+	check(app.model.state.camp.activity_result.get("id") == legacy.id,
+		"the legacy bubble game settles on the failure line")
 	var save_deadline := Time.get_ticks_msec()+3000
 	while (app.save_thread!=null or not app.pending_save.is_empty()) and Time.get_ticks_msec()<save_deadline:
 		await process_frame
 	var saved: Variant=app.store.load_state()
-	check(saved!=null and saved.camp.activity_result.get("id")==legacy.id,"background result is saved")
-	app.restore_from_tray();await frames()
-	check(app.companion_window.content_scale_size==Vector2i(320,240),"restored window fits the legacy result")
+	check(saved!=null and saved.camp.activity_result.get("id")==legacy.id,"natural arcade result is saved")
+	check(app.companion_window.content_scale_size == Vector2i(480,400), "window fits the legacy result")
 	app.desktop_view.exit_activity()
 	# Exercise real asynchronous saves while the main window renders.
 	app.switch_mode("main");app.preview=false;app.paused=true;var durations=[]

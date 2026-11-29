@@ -1,4 +1,5 @@
 extends Control
+const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 单张卡牌。外层 SubViewportContainer 负责透视（翻面 + 倾斜），
 ## 卡面材质、纹章、插画和文字依次绘制，鼠标视差只移动插画和纹章。
 ## SubViewport 不在主场景的主题继承链上，所以卡面文字必须显式给字体。
@@ -616,7 +617,7 @@ func set_price_visible(shown: bool) -> void:
 		_price_row.visible = shown and not _price.text.is_empty()
 
 func set_price_amount(amount: int) -> void:
-	_price.text = str(amount) if data.coin_value > 0 or defer_price_reveal else ""
+	_price.text = CoinFormat.format(amount) if data.coin_value > 0 or defer_price_reveal else ""
 
 func style_price(font_size: int, highlighted: bool = false) -> void:
 	_price.add_theme_font_size_override("font_size", font_size)
