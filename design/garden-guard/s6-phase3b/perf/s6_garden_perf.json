@@ -1,0 +1,652 @@
+{
+  "default_four_plots": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 0.030099,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 13.123531,
+        "static_bytes": 142964072.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 1.063421,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 14.1568553333333,
+        "static_bytes": 142966576.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 159,
+        "elapsed": 2.063423,
+        "harvests": 1,
+        "nodes": 282,
+        "online": 15.163618,
+        "static_bytes": 143051760.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 159,
+        "elapsed": 3.096736,
+        "harvests": 1,
+        "nodes": 282,
+        "online": 16.1969513333333,
+        "static_bytes": 143052760.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 4.130056,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 17.2302846666667,
+        "static_bytes": 143051620.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 5.163386,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 18.2636543333334,
+        "static_bytes": 143052752.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 6.163386,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 19.2636543333335,
+        "static_bytes": 143053676.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 7.196694,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 20.2969876666669,
+        "static_bytes": 143054948.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 8.230015,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 21.3303210000002,
+        "static_bytes": 143055800.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 9.230027,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 22.3303210000003,
+        "static_bytes": 143056748.0
+      }
+    ],
+    "fps": 30.0099611136707,
+    "frames_over_50ms": 0,
+    "max_ms": 48.431999206543,
+    "p95_ms": 33.3639984130859,
+    "p99_ms": 33.7159996032715,
+    "seconds": 10.030003
+  },
+  "environment": {
+    "display": "Windows",
+    "dpi": 96,
+    "engine": "4.7.2-stable (official)",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+    "pid": 24940,
+    "processors": 16,
+    "screens": 1
+  },
+  "manage_open_ms": 166.374,
+  "management": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 253,
+        "elapsed": 0.002957,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 23.1636543333337,
+        "static_bytes": 148265883.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 1.016765,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 24.3121993333336,
+        "static_bytes": 148269463.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 2.033379,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 25.3288236666669,
+        "static_bytes": 148270503.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 3.050005,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 26.3454503333336,
+        "static_bytes": 148271659.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 4.066639,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 27.3620740000002,
+        "static_bytes": 148272979.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 5.083264,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 28.3787016666668,
+        "static_bytes": 148273831.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 6.099903,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 29.3953266666668,
+        "static_bytes": 148275387.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 7.116509,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 30.4119546666668,
+        "static_bytes": 148276239.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 254,
+        "elapsed": 8.133135,
+        "harvests": 1,
+        "nodes": 389,
+        "online": 31.4285790000001,
+        "static_bytes": 148278039.0
+      }
+    ],
+    "fps": 60.2232118447412,
+    "frames_over_50ms": 0,
+    "max_ms": 28.6580009460449,
+    "p95_ms": 16.6979999542236,
+    "p99_ms": 16.8320007324219,
+    "seconds": 9.016457
+  },
+  "minimum": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 165,
+        "elapsed": 0.030755,
+        "harvests": 1,
+        "nodes": 283,
+        "online": 1.090319,
+        "static_bytes": 143533578.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 160,
+        "elapsed": 1.064048,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 2.123641,
+        "static_bytes": 143498234.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 160,
+        "elapsed": 2.097375,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 3.15696266666667,
+        "static_bytes": 143499294.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 160,
+        "elapsed": 3.130704,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 4.19028566666666,
+        "static_bytes": 143504256.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 160,
+        "elapsed": 4.164033,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 5.22360933333332,
+        "static_bytes": 143504996.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 160,
+        "elapsed": 5.197363,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 6.25693266666665,
+        "static_bytes": 143506128.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 6.230665,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 7.29025699999998,
+        "static_bytes": 143507052.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 7.263986,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 8.32357933333331,
+        "static_bytes": 143508324.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 8.264002,
+        "harvests": 1,
+        "nodes": 281,
+        "online": 9.32356966666664,
+        "static_bytes": 143509176.0
+      }
+    ],
+    "fps": 30.0088908259942,
+    "frames_over_50ms": 0,
+    "max_ms": 33.6749992370605,
+    "p95_ms": 33.3559989929199,
+    "p99_ms": 33.3689994812012,
+    "seconds": 9.030657
+  },
+  "shop": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 0.000093,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 32.3285440000001,
+        "static_bytes": 150968503.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 1.016744,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 33.3916713333334,
+        "static_bytes": 150971215.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 2.033366,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 34.4082980000001,
+        "static_bytes": 150972255.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 3.050008,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 35.4249223333334,
+        "static_bytes": 150973411.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 4.066619,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 36.4415503333334,
+        "static_bytes": 150974731.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 5.083251,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 37.4581763333334,
+        "static_bytes": 150975583.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 6.099876,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 38.4748023333335,
+        "static_bytes": 150977139.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 7.116502,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 39.4914283333335,
+        "static_bytes": 150977991.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 8.133133,
+        "harvests": 1,
+        "nodes": 522,
+        "online": 40.5080543333336,
+        "static_bytes": 150979791.0
+      }
+    ],
+    "fps": 60.2234255816468,
+    "frames_over_50ms": 0,
+    "max_ms": 17.0970001220703,
+    "p95_ms": 16.6879997253418,
+    "p99_ms": 16.7250003814697,
+    "seconds": 9.016425
+  },
+  "shop_first_draw_ms": 49.477,
+  "shop_ready_ms": 49.486,
+  "smooth_four_plots": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 0.013219,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 55.1985133333341,
+        "static_bytes": 151601098.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 1.029839,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 56.2151393333342,
+        "static_bytes": 151603686.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 2.04646,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 57.2317653333342,
+        "static_bytes": 151604850.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 3.0631,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 58.2483913333343,
+        "static_bytes": 151606006.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 4.079714,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 59.2650173333343,
+        "static_bytes": 151607326.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 5.096343,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 60.2816433333344,
+        "static_bytes": 151608178.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 6.112965,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 61.2982693333344,
+        "static_bytes": 151609734.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 7.113358,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 62.2982293333345,
+        "static_bytes": 151610586.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 8.129556,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 63.3148553333345,
+        "static_bytes": 151612386.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 158,
+        "elapsed": 9.146184,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 64.3314813333346,
+        "static_bytes": 151613334.0
+      }
+    ],
+    "fps": 60.0230684331892,
+    "frames_over_50ms": 0,
+    "max_ms": 17.1079998016357,
+    "p95_ms": 16.6909999847412,
+    "p99_ms": 16.8980007171631,
+    "seconds": 10.012817
+  },
+  "switches": [
+    {
+      "mode": "pet",
+      "ms": 12.951
+    },
+    {
+      "mode": "garden",
+      "ms": 25.879
+    },
+    {
+      "mode": "typing",
+      "ms": 48.676
+    },
+    {
+      "mode": "garden",
+      "ms": 28.75
+    },
+    {
+      "mode": "main",
+      "ms": 75.455
+    },
+    {
+      "mode": "garden",
+      "ms": 78.039
+    },
+    {
+      "mode": "pet",
+      "ms": 13.739
+    },
+    {
+      "mode": "garden",
+      "ms": 31.046
+    },
+    {
+      "mode": "typing",
+      "ms": 26.007
+    },
+    {
+      "mode": "garden",
+      "ms": 28.642
+    },
+    {
+      "mode": "main",
+      "ms": 76.582
+    },
+    {
+      "mode": "garden",
+      "ms": 84.041
+    },
+    {
+      "mode": "pet",
+      "ms": 12.869
+    },
+    {
+      "mode": "garden",
+      "ms": 27.941
+    },
+    {
+      "mode": "typing",
+      "ms": 22.939
+    },
+    {
+      "mode": "garden",
+      "ms": 28.899
+    },
+    {
+      "mode": "main",
+      "ms": 63.886
+    },
+    {
+      "mode": "garden",
+      "ms": 72.571
+    }
+  ],
+  "tray": {
+    "checkpoints": [
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 0.029955,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 41.4080183333336,
+        "static_bytes": 149235987.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 1.096758,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 42.4579863333337,
+        "static_bytes": 148501651.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 2.163287,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 43.5246530000004,
+        "static_bytes": 148502595.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 3.229926,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 44.5913196666671,
+        "static_bytes": 151131763.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 4.296589,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 45.6579863333338,
+        "static_bytes": 148504579.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 5.363244,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 46.7246850000005,
+        "static_bytes": 148505431.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 6.429895,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 47.7913516666673,
+        "static_bytes": 148506543.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 7.496561,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 48.858018333334,
+        "static_bytes": 148507395.0
+      },
+      {
+        "coins": 1864160,
+        "draw_calls": 262,
+        "elapsed": 8.563209,
+        "harvests": 1,
+        "nodes": 335,
+        "online": 49.9246850000007,
+        "static_bytes": 148508247.0
+      }
+    ],
+    "fps": 15.0611115676203,
+    "frames_over_50ms": 135,
+    "max_ms": 66.8059997558594,
+    "p95_ms": 66.6849975585938,
+    "p99_ms": 66.8050003051758,
+    "seconds": 9.029878
+  }
+}

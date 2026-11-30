@@ -9,6 +9,8 @@ const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
 const CabinetSounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const PetLife = preload("res://scripts/garden_guard/s5_pet_life.gd")
+const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 class FoodButton extends Button:
 	var food_id := "snack"
 	func _get_drag_data(_at: Vector2) -> Variant:
@@ -38,10 +40,24 @@ class LifeTarget extends Control:
 			owner_view.pet_life.offer_food(data.food, position + at)
 		else:
 			owner_view.feed_selected(data.food)
+class GardenGlyph extends Control:
+	## Small runtime glyph for the one quick-bar entry without painted art.
+	var kind := ""
+	func _draw() -> void:
+		var ink := Color("5c4229")
+		if kind == "keyboard":
+			var box := Rect2(Vector2(3, 6), Vector2(16, 11))
+			draw_rect(box, ink, false, 1.4)
+			for row in range(3):
+				for column in range(4):
+					draw_circle(box.position + Vector2(3 + column * 3.3, 3 + row * 3.1), 0.9, ink)
+			draw_rect(Rect2(box.position + Vector2(3, 8), Vector2(10, 1.6)), ink)
+
 class ReactionOverlay extends Control:
 	var owner_view: Control
 	func _draw() -> void:
-		var c=owner_view.app.model.state.camp;var foot=owner_view.foot_position()
+		var c=owner_view.app.model.state.camp
+		var foot=owner_view.foot_position()
 		var goals = owner_view.app.model.camp_goals
 		var actor: String = c.selected_companion_id
 		var reduced: bool = owner_view.app.model.state.settings.reduced_motion
@@ -150,6 +166,12 @@ var result_was_shown=false
 var garden_menu_button: Button
 var garden_plot_button: Button
 var production_button: Button
+var garden_scene: Control
+var visitor_chip: Button
+var garden_quick_tab: Button
+var garden_quick_bar: HBoxContainer
+var garden_quick_hold := 0.0
+var garden_quick_tween: Tween
 var garden_decor := {}
 var pose_revision := -1
 var play_leaf: TextureRect
@@ -185,7 +207,7 @@ func window_factor() -> float:return app.companion_window.size.x/float(app.compa
 func foot_position() -> Vector2:
 	if app.typing_mode():return Vector2(TypingView.GUARD_X, TypingView.FLOOR_Y)
 	if activity_open():return Vector2(app.model.state.camp.activity.get("pet_x",160),194)
-	if app.model.state.mode=="garden":return Vector2(335,218)
+	if app.model.state.mode=="garden":return Vector2(398,242)
 	return pet_life.foot() if is_instance_valid(pet_life) else PetLife.ORIGIN
 
 func furniture_captured() -> bool:
@@ -215,9 +237,17 @@ func clear_view() -> void:
 	stop_leaf_play()
 	end_encounter()
 	for child in get_children():remove_child(child);child.queue_free()
-	buttons=[];wish_label=null;farm_label=null;activity_label=null;activity_tip=null;crop_picture=null;planter_picture=null;sprite=null;character=null;garden_menu_button=null
+	buttons=[];wish_label=null;farm_label=null;activity_label=null;activity_tip=null;crop_picture=null;planter_picture=null;sprite=null;character=null;	garden_menu_button=null
 	garden_plot_button = null
 	production_button = null
+	garden_scene = null
+	visitor_chip = null
+	garden_quick_tab = null
+	# The collapse tween outlives the bar; stop it before the nodes go away.
+	if is_instance_valid(garden_quick_tween):
+		garden_quick_tween.kill()
+	garden_quick_tween = null
+	garden_quick_bar = null
 	garden_decor.clear()
 func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
 	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
@@ -258,13 +288,14 @@ func draw_arcade_icon(button: Button, icon: String) -> void:
 		button.draw_line(center + Vector2(-3, -6), center + Vector2(-3, 6), ink, 3.2, true)
 		button.draw_line(center + Vector2(3, -6), center + Vector2(3, 6), ink, 3.2, true)
 
-func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true) -> void:
+func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true) -> Control:
 	var handle := Control.new()
 	handle.name = "WindowDragHandle"
 	handle.position = rect.position
 	handle.size = rect.size
 	parent.add_child(handle)
 	app.enable_window_drag(handle,show_hint)
+	return handle
 
 func refresh() -> void:
 	if app==null:return
@@ -276,8 +307,6 @@ func refresh() -> void:
 		return
 	var c=app.model.state.camp
 	var key := str([app.model.state.mode, c.activity.get("id", 0), c.get("activity_result", {}).get("id", 0), c.selected_companion_id])
-	if app.model.state.mode == "garden":
-		key += str([c.active_wish, c.claimed.size(), c.theme])
 	if app.model.state.mode not in ["pet", "garden"]:
 		presence = ""
 	if app.typing_mode():
@@ -310,7 +339,14 @@ func refresh() -> void:
 		update_quick_crop()
 	if not previewing_actor and sprite != null and not activity_open() and not is_instance_valid(pet_life):
 		update_reaction_pose()
-	if garden_menu_button!=null:garden_menu_button.text="菜单 · 访客" if not c.visitor.is_empty() else "☰ 菜单"
+	if garden_menu_button!=null:garden_menu_button.tooltip_text="小院管理中心" if c.visitor.is_empty() else "小院管理中心 · 有访客在等你"
+	if is_instance_valid(garden_scene):garden_scene.refresh()
+	if is_instance_valid(visitor_chip):
+		var visitor: Dictionary=app.model.lookup(app.model.rules.visitors,c.visitor)
+		visitor_chip.visible=not visitor.is_empty()
+		if not visitor.is_empty():
+			visitor_chip.text="访客 · "+String(visitor.name)
+			visitor_chip.tooltip_text="接待 %s · 打开伙伴与访客" % visitor.name
 	for slot in garden_decor:
 		var picture: TextureRect = garden_decor[slot]
 		var alias: String = c.decor_slots[slot]
@@ -391,40 +427,11 @@ func rebuild() -> void:
 		add_window_drag_region(self, Rect2(0, 0, 480, 64))
 		return
 	elif garden:
-		add_window_drag_region(self,Rect2(0,0,480,300),false)
-		var theme=c.theme;var background="desktop_island" if theme.is_empty() else theme
-		app.picture(self,background,Rect2(0,35,480,240))
-		for i in 3:
-			var slot: String = ["A", "B", "C"][i]
-			var decoration: TextureRect = app.picture(self, "", Rect2(196 + 28 * i, 187, 26, 28))
-			decoration.name = "GardenDecor" + slot
-			garden_decor[slot] = decoration
-		var title_rect := Rect2(12,8,146,42)
-		app.panel(self,title_rect,Color("fff3db"))
-		var title: Label = app.label(self,"萝卜小院",title_rect.position,20)
-		title.name="GardenTitle"
-		title.size=title_rect.size
-		title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-		add_window_drag_region(self,title_rect,false)
-		add_button("打字模式",Rect2(166,10,78,36),func():app.switch_mode("typing"))
-		var pet_button := add_button("桌宠模式",Rect2(252,10,96,36),func():app.switch_mode("pet"),"s5_mode_pet")
-		pet_button.add_theme_constant_override("icon_max_width",20)
-		garden_menu_button=add_button("☰ 菜单",Rect2(356,10,108,36),func():app.s4_menu.garden_menu("伙伴" if not app.model.state.camp.visitor.is_empty() else ""))
-		production_button=add_button("田地",Rect2(48,65,144,30),app.s4_menu.garden_plot_menu)
-		production_button.name = "ProductionPlots"
-		production_button.tooltip_text = "查看全部地块、扩建与托管"
-		var plot=add_button("",Rect2(48,102,144,124),farm)
-		garden_plot_button=plot
-		planter_picture=app.picture(plot,"planter",Rect2(8,38,128,60));crop_picture=app.picture(plot,"crop_daikon",Rect2(38,6,68,68));farm_label=app.label(plot,"",Vector2(12,98),14);farm_label.size=Vector2(120,24);farm_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		add_button("小游戏",Rect2(48,244,128,40),app.s4_menu.play_menu)
-		add_button("塔防主线",Rect2(192,244,128,40),func():app.switch_mode("main"))
-		var shop_button := add_button("商城",Rect2(336,244,128,40),app.open_shop,"supply_satchel")
-		shop_button.add_theme_constant_override("icon_max_width",20)
+		build_garden()
 	if activity and c.activity.kind!="play_pea":return
 	sprite=AnimatedSprite2D.new();var actor=c.selected_companion_id
 	if app.art.config.get("life",{}).has(actor) and ResourceLoader.exists(app.art.config.life[actor]):sprite.sprite_frames=app.art.life_frames(actor)
-	sprite.position=foot_position()-Vector2(0,24 if activity else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else .9 if garden else 1.0)*app.art.life_render_scale(actor);sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.position=foot_position()-Vector2(0,24 if activity else 42 if garden else 48);sprite.scale=Vector2.ONE*(.45 if activity else .7 if result else garden_actor_scale(actor) if garden else 1.0)*app.art.life_render_scale(actor);sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	if not activity and not result and not garden:
 		pet_life = PetLife.new()
 		pet_life.name = "DesktopPet"
@@ -434,12 +441,228 @@ func rebuild() -> void:
 		pet_life.focus_done = pet_focus_done
 	else:
 		add_child(sprite)
+	if garden and not activity and not result:
+		# The diorama draws its props up to z 7; keep the companion above them.
+		sprite.z_index = 20
 	screen_facing = 0.0
 	update_pet_facing(0.18)
 	if not activity:
-		var reaction=ReactionOverlay.new();reaction.name="InteractionFeedback";reaction.owner_view=self;reaction.mouse_filter=Control.MOUSE_FILTER_IGNORE;reaction.z_index=10;add_child(reaction)
+		var reaction=ReactionOverlay.new();reaction.name="InteractionFeedback";reaction.owner_view=self;reaction.mouse_filter=Control.MOUSE_FILTER_IGNORE;reaction.z_index=21 if garden else 10;add_child(reaction)
 	if not activity and not result:
-		character=LifeTarget.new();character.owner_view=self;character.position=foot_position()-Vector2(72,132);character.size=Vector2(144,154);character.mouse_filter=Control.MOUSE_FILTER_STOP;character.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND;character.gui_input.connect(character_input);add_child(character)
+		character=LifeTarget.new();character.owner_view=self;character.position=foot_position()-Vector2(72,132);character.size=Vector2(144,154);character.mouse_filter=Control.MOUSE_FILTER_STOP;character.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND;character.gui_input.connect(character_input);character.z_index=22 if garden else 0;add_child(character)
+	if garden and not activity and not result:
+		build_garden_overlay()
+
+func garden_actor_scale(actor: String) -> float:
+	return .77 if actor in ["longneck", "mushroom", "claude"] else .79 if actor in ["bell", "deepseek"] else .81
+
+func build_garden() -> void:
+	# The diorama owns the island, the beds and the ambient motion. Only the
+	# window drag handle, the management entry and the hover bar are UI.
+	add_window_drag_region(self, GardenScene.SIGN_BOARD.grow(3), false)
+	garden_scene = GardenScene.new()
+	add_child(garden_scene)
+	garden_scene.setup(app, self)
+	# Keep the slot dictionary for callers that inspect hung charms.
+	for i in range(3):
+		garden_decor[["A", "B", "C"][i]] = garden_scene.charms[i]
+	garden_plot_button = garden_scene.beds[0]
+	garden_plot_button.name = "MainPlot"
+	garden_plot_button.tooltip_text = "第一块田 · 右键田地详情"
+	garden_scene.refresh()
+
+func play_plot_expand() -> void:
+	if is_instance_valid(garden_scene):
+		var count: int = garden_scene.plot_count
+		garden_scene.refresh()
+		garden_scene.play_expand(count - 1)
+
+func build_garden_overlay() -> void:
+	# Added after the companion sprite so the bar and chips always read on top.
+	garden_menu_button = garden_round_button("", Vector2(436, 8), func() -> void: app.open_manage_center("overview"), "s5_mode_garden")
+	garden_menu_button.name = "GardenMenuButton"
+	garden_menu_button.tooltip_text = "小院管理中心 · 种植、仓库、伙伴与设置"
+	production_button = garden_chip("田地", Vector2(148, 10), func() -> void: app.open_manage_center("planting"))
+	production_button.name = "ProductionPlots"
+	production_button.tooltip_text = "查看全部地块、扩建与自动种植"
+	visitor_chip = garden_chip("访客", Vector2(148, 40), func() -> void: app.open_manage_center("companions"))
+	visitor_chip.name = "GardenVisitor"
+	visitor_chip.visible = false
+	garden_quick_tab = garden_round_button("", Vector2(402, 8), toggle_garden_quick_bar)
+	garden_quick_tab.name = "GardenQuickTab"
+	garden_quick_tab.tooltip_text = "模式快捷栏 · 主线、游乐园、桌宠、打字与商城"
+	garden_quick_tab.icon = Kit.gamepad_icon(26)
+	garden_quick_bar = HBoxContainer.new()
+	garden_quick_bar.name = "GardenQuickBar"
+	garden_quick_bar.position = Vector2(230, 8)
+	garden_quick_bar.add_theme_constant_override("separation", 3)
+	garden_quick_bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	garden_quick_bar.modulate.a = 0.0
+	garden_quick_bar.visible = false
+	garden_quick_bar.z_index = 24
+	add_child(garden_quick_bar)
+	for entry in [["塔防主线", "s5_mode_main", func() -> void: app.switch_mode("main")],
+			["游乐园", "s5_camp_ball", func() -> void: app.s4_menu.play_menu()],
+			["桌宠模式", "s5_mode_pet", func() -> void: app.switch_mode("pet")],
+			["打字模式", "", func() -> void: app.switch_mode("typing")],
+			["萝卜小铺", "supply_satchel", func() -> void: app.open_shop()]]:
+		var entry_button := garden_round_button("", Vector2.ZERO, entry[2], entry[1])
+		entry_button.reparent(garden_quick_bar, false)
+		entry_button.custom_minimum_size = Vector2(31, 31)
+		entry_button.tooltip_text = entry[0]
+		entry_button.accessibility_name = entry[0]
+		if String(entry[1]).is_empty():
+			var glyph := GardenGlyph.new()
+			glyph.kind = "keyboard"
+			glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			entry_button.add_child(glyph)
+	garden_quick_bar.mouse_entered.connect(func() -> void: garden_quick_hold = 6.0)
+	garden_quick_bar.mouse_exited.connect(func() -> void: garden_quick_hold = 1.0)
+
+func garden_round_button(glyph: String, at: Vector2, action: Callable, alias: String = "") -> Button:
+	var button := Button.new()
+	button.flat = true
+	button.text = glyph
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.position = at
+	button.size = Vector2(34, 34)
+	button.add_theme_color_override("font_color", Color("5c4229"))
+	button.add_theme_color_override("font_hover_color", Color("3f2d1a"))
+	button.add_theme_color_override("font_pressed_color", Color("3f2d1a"))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("fbeed4")
+	normal.border_color = Color("b58a5b")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(17)
+	normal.shadow_color = Color(.30, .20, .12, .18)
+	normal.shadow_size = 2
+	normal.shadow_offset = Vector2(0, 1)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("fff8e6")
+	hover.border_color = Color("8a6440")
+	for state in ["normal", "disabled"]:
+		button.add_theme_stylebox_override(state, normal)
+	for state in ["hover", "pressed", "hover_pressed", "focus"]:
+		button.add_theme_stylebox_override(state, hover)
+	button.add_theme_constant_override("icon_max_width", 20)
+	if not alias.is_empty():
+		button.icon = app.art.texture(alias)
+		button.expand_icon = true
+	button.pressed.connect(action)
+	button.mouse_entered.connect(func() -> void: garden_quick_hold = 6.0)
+	button.mouse_exited.connect(func() -> void: garden_quick_hold = 1.0)
+	add_child(button)
+	return button
+
+func garden_chip(value: String, at: Vector2, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = value
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.position = at
+	button.custom_minimum_size = Vector2(0, 25)
+	button.add_theme_font_size_override("font_size", 13 if not app.model.state.settings.large_text else 15)
+	button.add_theme_color_override("font_color", Color("57402a"))
+	button.add_theme_color_override("font_hover_color", Color("3f2d1a"))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("fff8e9", .92)
+	normal.border_color = Color("c8a877")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(9)
+	normal.content_margin_left = 9
+	normal.content_margin_right = 9
+	normal.content_margin_top = 2
+	normal.content_margin_bottom = 2
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("fffdf4")
+	hover.border_color = Color("a07a4c")
+	for state in ["normal", "disabled"]:
+		button.add_theme_stylebox_override(state, normal)
+	for state in ["hover", "pressed", "hover_pressed", "focus"]:
+		button.add_theme_stylebox_override(state, hover)
+	button.pressed.connect(action)
+	button.mouse_entered.connect(func() -> void: garden_quick_hold = 6.0)
+	button.mouse_exited.connect(func() -> void: garden_quick_hold = 1.0)
+	add_child(button)
+	return button
+
+func toggle_garden_quick_bar() -> void:
+	if not is_instance_valid(garden_quick_bar):
+		return
+	if garden_quick_bar.visible and garden_quick_bar.modulate.a > .5:
+		garden_quick_hold = 0.0
+		return
+	garden_quick_bar.visible = true
+	garden_quick_hold = 6.0
+	if not is_instance_valid(garden_quick_tween) or not garden_quick_tween.is_running():
+		garden_quick_tween = create_tween()
+		garden_quick_tween.tween_property(garden_quick_bar, "modulate:a", 1.0, .16)
+
+func update_garden_quick_bar(dt: float) -> void:
+	if not is_instance_valid(garden_quick_bar):
+		return
+	garden_quick_hold -= dt
+	# Screen coordinates stay correct even while the management window has focus.
+	var pointer := Vector2(DisplayServer.mouse_get_position() - app.companion_window.position) / maxf(.1, window_factor())
+	var over_tab := is_instance_valid(garden_quick_tab) and garden_quick_tab.get_rect().grow(4).has_point(pointer)
+	var inside := (garden_quick_bar.visible and garden_quick_bar.get_rect().grow(6).has_point(pointer)) or over_tab
+	if inside:
+		garden_quick_hold = 2.2
+		# Hovering the tab is enough to reveal the bar; clicking only pins it.
+		if not garden_quick_bar.visible:
+			garden_quick_bar.visible = true
+			if not is_instance_valid(garden_quick_tween) or not garden_quick_tween.is_running():
+				garden_quick_tween = create_tween()
+				garden_quick_tween.tween_property(garden_quick_bar, "modulate:a", 1.0, .16)
+	if garden_quick_hold <= 0.0 and garden_quick_bar.visible and garden_quick_bar.modulate.a > 0.0:
+		if not is_instance_valid(garden_quick_tween) or not garden_quick_tween.is_running():
+			garden_quick_tween = create_tween()
+			garden_quick_tween.tween_property(garden_quick_bar, "modulate:a", 0.0, .22)
+			garden_quick_tween.tween_callback(func() -> void:
+				if is_instance_valid(garden_quick_bar):
+					garden_quick_bar.visible = false)
+
+func request_bed_action(index: int) -> void:
+	var camp: Dictionary = app.model.state.camp
+	if index == 0:
+		if not camp.crop:
+			sow_bed(index, String(camp.crop_id))
+		elif float(camp.remaining) > 0.0:
+			water_plot()
+		else:
+			farm()
+		return
+	var plots: Array = app.model.camp_goals.production_plots()
+	if index - 1 >= plots.size():
+		return
+	var plot: Dictionary = plots[index - 1]
+	if String(plot.crop_id).is_empty():
+		sow_bed(index, String(app.model.camp_goals.auto_seed()))
+	elif float(plot.remaining) > 0.0:
+		var message: String = app.model.camp_goals.tend_plot(index - 1)
+		if message == "已浇水" and app.commit("已浇水 · 生长缩短 15 秒"):
+			garden_scene.play_water(index)
+		elif not message.is_empty():
+			app.notify(message)
+	else:
+		var message: String = app.model.camp_goals.tend_plot(index - 1)
+		if message.begins_with("已收获") and app.commit(message, "harvest"):
+			garden_scene.play_pop(index)
+		elif not message.is_empty() and not message.begins_with("已收获"):
+			app.notify(message)
+
+func sow_bed(index: int, crop: String) -> void:
+	var camp: Dictionary = app.model.state.camp
+	var plots: Array = app.model.camp_goals.production_plots()
+	if index == 0 and not camp.crop:
+		app.commit(app.model.camp_farm(crop), "sow")
+	elif index > 0 and index <= plots.size() and String(plots[index - 1].crop_id).is_empty():
+		app.commit(app.model.camp_goals.tend_plot(index - 1, crop), "sow")
+
+func open_bed_detail(index: int) -> void:
+	app.open_manage_center("planting", index)
 
 func favorite_celebration() -> bool:
 	var c: Dictionary = app.model.state.camp
@@ -472,7 +695,7 @@ func update_pet_facing(_dt: float) -> void:
 
 func update_reaction_pose() -> void:
 	var c: Dictionary = app.model.state.camp
-	sprite.position = foot_position() - Vector2(0, 48)
+	sprite.position = foot_position() - Vector2(0, 42 if app.model.state.mode == "garden" else 48)
 	sprite.rotation = 0.0
 	if app.model.state.settings.reduced_motion:
 		return
@@ -700,9 +923,9 @@ func update_ambient(dt: float) -> void:
 	var arrival := smoothstep(0.0, .55, encounter_clock)
 	var departure := smoothstep(1.5, 2.05, encounter_clock)
 	if app.model.state.settings.reduced_motion:
-		encounter_sprite.position = Vector2(403, 173)
+		encounter_sprite.position = Vector2(350, 240)
 	else:
-		encounter_sprite.position = Vector2(444 - 41 * (arrival - departure), 173)
+		encounter_sprite.position = Vector2(452 - 102 * (arrival - departure), 240)
 		encounter_sprite.modulate.a = minf(arrival, 1.0 - departure)
 		encounter_sprite.rotation = -.12 * sin(PI * smoothstep(.55, 1.5, encounter_clock))
 	if encounter_clock >= 2.05:
@@ -999,6 +1222,7 @@ func claim_or_manage() -> void:
 	else:app.s4_menu.camp_menu()
 func water_plot() -> void:
 	if app.model.water():
+		if is_instance_valid(garden_scene):garden_scene.play_water(0)
 		app.commit("已浇水 · 生长缩短15秒")
 	else:
 		app.notify("这株作物已经浇过水" if app.model.state.camp.watered else "作物生长时可浇水")
@@ -1010,6 +1234,7 @@ func farm() -> void:
 		water_plot()
 		return
 	var result: String = app.model.camp_farm(c.crop_id)
+	if not c.crop and is_instance_valid(garden_scene):garden_scene.play_pop(0)
 	app.commit(result, "harvest" if not c.crop else "click")
 func interact(kind: String) -> void:
 	if kind in ["garden","main"]:app.switch_mode(kind);return
@@ -1247,10 +1472,12 @@ func _input(event: InputEvent) -> void:
 		if mode in ["garden", "typing"] and not activity_open() and not pressed and event.button_index==MOUSE_BUTTON_RIGHT:
 			if mode=="typing":
 				app.s4_menu.typing_menu.call_deferred()
-			elif is_instance_valid(garden_plot_button) and garden_plot_button.get_global_rect().has_point(event.position):
-				app.s4_menu.garden_plot_menu.call_deferred()
-			else:
-				app.s4_menu.garden_menu.call_deferred()
+			elif is_instance_valid(garden_scene):
+				var index: int = garden_scene.bed_at(event.position)
+				if index >= 0:
+					open_bed_detail.call_deferred(index)
+				else:
+					app.open_manage_center.call_deferred("overview")
 			get_viewport().set_input_as_handled()
 			return
 		if event.ctrl_pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
@@ -1297,6 +1524,8 @@ func _process(dt: float) -> void:
 			stop_leaf_play()
 		update_toy_motion(dt)
 	update_ambient(minf(dt, .1))
+	if app.model.state.mode == "garden":
+		update_garden_quick_bar(dt)
 	if is_instance_valid(pet_life):
 		var hidden: bool = app.minimized_to_tray or not app.companion_window.visible or app.companion_window.mode == Window.MODE_MINIMIZED
 		if furniture_captured() and (hidden or app.modal_open or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
@@ -1321,7 +1550,7 @@ func _process(dt: float) -> void:
 			hold_attempted = true
 			if app.model.care("pet"):
 				camp.pet_held=true;pet_started=true;commit_pet_response()
-	if not is_instance_valid(pet_life):
+	if not is_instance_valid(pet_life) and app.model.state.mode != "garden":
 		refresh()
 	update_pet_facing(dt)
 func input_polygon() -> PackedVector2Array:
@@ -1336,6 +1565,12 @@ func input_polygon() -> PackedVector2Array:
 			outline[i] *= factor
 		return outline
 	if app.model.state.mode=="garden":
+		if is_instance_valid(garden_scene):
+			# Scale a private copy; the scene caches its outline between frames.
+			var points: PackedVector2Array = garden_scene.input_polygon().duplicate()
+			for i in points.size():
+				points[i] *= factor
+			return points
 		var sz=Vector2(app.companion_window.size);return PackedVector2Array([Vector2.ZERO,Vector2(sz.x,0),sz,Vector2(0,sz.y)])
 	var points=PackedVector2Array()
 	if app.toast_back.is_visible_in_tree() and app.toast_back.get_viewport()==app.companion_window:

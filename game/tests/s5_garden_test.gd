@@ -66,24 +66,27 @@ func check_model() -> void:
 	camp.auto_care = true
 	camp.auto_mode = "fixed"
 	camp.auto_seed = "tomato"
+	var before_zero: Dictionary = camp.duplicate(true)
 	model.camp_tick(0)
+	check(camp == before_zero, "zero time does not sow, water or award production")
+	model.camp_tick(.01)
 	check(camp.crop and camp.crop_id == "tomato" and not camp.watered, "auto planting sows the selected vegetable")
-	model.camp_tick(0)
-	check(camp.watered and camp.remaining == model.crop("tomato").desktop_seconds - 15, "auto planting waters only once")
+	model.camp_tick(.01)
+	check(camp.watered and is_equal_approx(camp.remaining, model.crop("tomato").desktop_seconds - 15.01), "auto planting waters only once")
 	camp.remaining = 1.0
 	model.camp_tick(1)
 	check(not camp.crop and camp.materials.tomato == 1 and profile.garden_harvests == 1, "auto planting puts harvest in storage once")
-	model.camp_tick(0)
+	model.camp_tick(.01)
 	camp.remaining = 0.0
 	camp.materials.tomato = Garden.CAPACITY - 1
 	profile.supply = 3
-	model.camp_tick(0)
+	model.camp_tick(.01)
 	check(not camp.crop and camp.materials.tomato == Garden.CAPACITY and profile.garden_harvests == 2,
 		"automatic harvesting adds one vegetable at high stock even with full supplies")
-	model.camp_tick(0)
+	model.camp_tick(.01)
 	check(camp.crop and camp.crop_id == "tomato", "automation keeps planting at the numeric inventory cap")
 	camp.remaining = 0.0
-	model.camp_tick(0)
+	model.camp_tick(.01)
 	check(not camp.crop and camp.materials.tomato == Garden.CAPACITY,
 		"ripe harvest clears the plot at the cap without overflowing stock")
 	var shop = model.cosmetic_shop
@@ -148,7 +151,7 @@ func check_model() -> void:
 	camp.remaining = 0.0
 	model.camp_farm()
 	check(camp.materials.root == 1 and model.camp_goals.need("root") == 1, "harvest goes directly to the warehouse with a wish active")
-	model.camp_tick(0)
+	model.camp_tick(.01)
 	check(camp.materials.root == 0 and model.camp_goals.need("root") == 0 and camp.crop and camp.crop_id == "daikon",
 		"following a wish uses stock first, then continues planting while waiting for the interaction")
 	model.camp_goals.action("pet")
@@ -158,13 +161,88 @@ func check_model() -> void:
 	camp.active_wish = ""
 	camp.crop = false
 	var cycle: int = camp.cycle
-	model.camp_tick(0)
-	model.camp_tick(0)
+	model.camp_tick(.01)
+	model.camp_tick(.01)
 	check(camp.crop and camp.watered and camp.cycle == cycle + 1, "an empty plot sows and waters without an active wish")
 	camp.remaining = 0
-	model.camp_tick(0)
-	model.camp_tick(0)
+	model.camp_tick(.01)
+	model.camp_tick(.01)
 	check(camp.crop and camp.cycle == cycle + 2, "automation harvests and reseeds without input")
+
+func check_production() -> void:
+	# Every crop must advance on a real time step, and the three bought plots
+	# must run or rest independently of the original field.
+	var model := Model.new()
+	model.state = model.fresh()
+	model.state.mode = "garden"
+	var profile: Dictionary = model.state.profile
+	profile.crops = ["leafy", "daikon", "edamame", "carrot", "tomato", "pumpkin"]
+	var camp: Dictionary = model.state.camp
+	camp.auto_care = false
+	for id in profile.crops:
+		camp.crop = false
+		camp.watered = false
+		camp.remaining = 0.0
+		model.camp_farm(id)
+		var full := float(model.crop(id).desktop_seconds)
+		check(camp.crop and camp.crop_id == id and is_equal_approx(camp.remaining, full),
+			id + " plants with its own desktop duration")
+		model.camp_tick(1.0)
+		check(is_equal_approx(camp.remaining, full - 1.0), id + " advances on a positive step")
+		check(not camp.watered and camp.crop, id + " stays unwatered without input")
+	camp.crop = false
+	camp.remaining = 0.0
+	model.camp_tick(1.0)
+	check(not camp.crop and camp.auto_status.contains("已关闭"), "auto planting off leaves the field empty")
+
+	model.add_coins(200000)
+	for i in 3:
+		check(model.camp_goals.buy_plot(), "production plot %d bought" % (i + 1))
+	check(model.camp_goals.production_plots().size() == 3, "three expansion plots are recorded")
+	camp.auto_care = false
+	camp.auto_mode = "fixed"
+	camp.auto_seed = "carrot"
+	camp.crop = false
+	camp.remaining = 0.0
+	var plots: Array = model.camp_goals.production_plots()
+	plots[0].auto = true
+	plots[1].auto = false
+	plots[2].auto = true
+	var before_zero: Array = plots.duplicate(true)
+	model.camp_tick(0)
+	check(plots == before_zero, "zero time leaves every expansion plot untouched")
+	model.camp_tick(.01)
+	check(plots[0].crop_id == "carrot" and plots[2].crop_id == "carrot" and plots[1].crop_id.is_empty(),
+		"each expansion plot keeps its own auto switch")
+	check(is_equal_approx(float(plots[0].remaining), float(model.crop("carrot").desktop_seconds)),
+		"a fresh expansion plot starts at the crop duration")
+	var coins: int = profile.coins
+	var harvests: int = profile.garden_harvests
+	for i in 62:
+		model.camp_tick(2.0)
+	check(plots[0].harvested == 1 and plots[2].harvested == 1 and plots[1].harvested == 0,
+		"each auto plot harvests once after a full growth cycle")
+	check(profile.garden_harvests == harvests + 2,
+		"two auto plots credit two harvests and the resting plot none")
+	check(profile.coins == coins + 2 * model.Economy.harvest(int(model.crop("carrot").desktop_seconds)),
+		"the auto plots credit the unified wallet exactly once each")
+	plots[1].auto = true
+	model.camp_tick(.01)
+	check(plots[1].crop_id == "carrot", "enabling a plot starts its own planting")
+	plots[1].auto = false
+	plots[1].crop_id = ""
+	plots[1].remaining = 0.0
+	model.camp_tick(.01)
+	check(plots[1].crop_id.is_empty(), "disabling a plot stops it again")
+	camp.auto_mode = "wish"
+	camp.materials.root = 0
+	camp.active_wish = "wish_bigmouth_1"
+	plots[1].auto = true
+	plots[1].crop_id = ""
+	plots[1].remaining = 0.0
+	model.camp_tick(.01)
+	check(plots[1].crop_id == "daikon", "wish mode sows what the active wish still needs")
+	camp.active_wish = ""
 
 func frames() -> void:
 	for i in 4:
@@ -195,7 +273,7 @@ func click(window: Window, control: Control, button := MOUSE_BUTTON_LEFT) -> voi
 
 func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
-	var window: Window = app.companion_menu if app.companion_menu.visible else app.companion_window
+	var window: Window = app.manage_window if app.manage_open() else app.companion_menu if app.companion_menu.visible else app.companion_window
 	var filename := OS.get_cmdline_user_args()[0].get_base_dir() + "/s5_garden_" + name + ".png"
 	window.get_texture().get_image().save_png(filename)
 
@@ -218,25 +296,26 @@ func check_window() -> void:
 	await shot("watering")
 	camp.watered = false
 	await click(garden_window, app.desktop_view.garden_plot_button, MOUSE_BUTTON_RIGHT)
-	var water := find_title(app.modal, "浇水")
+	var water := find_title(app.manage_center, "浇水")
 	check(is_instance_valid(water), "right-click crop card includes watering")
 	if is_instance_valid(water):
-		await click(menu, water)
+		await click(app.manage_window, water)
 		check(camp.watered, "watering works from the context card")
-	app.close_modal()
+	app.close_manage_center()
 	camp.materials.tomato = 2
 	app.model.state.settings.large_text = true
 	app.refresh_text_size()
 	await click(garden_window, app.desktop_view.garden_menu_button)
-	await click(menu, find_title(app.modal, "仓库"))
-	check(find_title(app.modal, "胡萝卜") != null and find_title(app.modal, "番茄") != null
-		and find_title(app.modal, "南瓜") != null, "warehouse cards include the three new vegetables")
-	check(find_title(app.modal, "2 份") != null, "warehouse displays actual stock at large text size")
+	var manage: Window = app.manage_window
+	await click(manage, find_title(manage, "仓库与料理"))
+	check(find_title(manage, "胡萝卜") != null and find_title(manage, "番茄") != null
+		and find_title(manage, "南瓜") != null, "warehouse cards include the three new vegetables")
+	check(find_title(manage, "2 份") != null, "warehouse displays actual stock at large text size")
 	camp.materials.tomato = 123456789
 	await create_timer(0.3).timeout
-	check(find_title(app.modal, "123456789 份") != null, "warehouse displays high stock while it is open")
+	check(find_title(manage, "123456789 份") != null, "warehouse displays high stock while it is open")
 	await shot("warehouse")
-	app.close_modal()
+	app.close_manage_center()
 	app.model.state.settings.large_text = false
 	app.refresh_text_size()
 
@@ -272,8 +351,16 @@ func check_window() -> void:
 	await click(menu, find_title(app.modal, "挂在中间"))
 	check(camp.decor_slots.B == "camp_decor_01" and app.desktop_view.garden_decor.B.texture != null, "selected hanging decoration appears in the garden")
 	app.close_modal()
-	await click(garden_window, find_title(app.desktop_view, "商城"))
-	var shop: Control = app.shop_view
+	app.desktop_view.toggle_garden_quick_bar()
+	await frames()
+	await click(garden_window, app.desktop_view.garden_quick_bar.get_child(4))
+	var deadline := Time.get_ticks_msec() + 5000
+	while not is_instance_valid(app.manage_center.shop_host) and Time.get_ticks_msec() < deadline:
+		await process_frame
+	var shop: Control = app.manage_center.shop_host
+	check(is_instance_valid(shop), "garden shortcut opens the embedded shop")
+	if not is_instance_valid(shop):
+		return
 	shop.change_scope("scene")
 	for i in shop.targets.item_count:
 		if shop.targets.get_item_metadata(i) == "scene_basket":
@@ -285,21 +372,22 @@ func check_window() -> void:
 	shop.scroll.ensure_control_visible(tile)
 	await frames()
 	camp.materials.tomato = 2
-	await click(menu, tile)
-	check(shop.buy_button.disabled and "番茄" in shop.buy_button.text and "兑换" in shop.buy_button.text, "shop shows a vegetable price and disables an unaffordable exchange")
+	await click(app.manage_window, tile)
+	check(shop.buy_button.disabled and shop.buy_button.text == "材料不足" and "番茄" in shop.buy_button.tooltip_text, "shop shows a vegetable price and disables an unaffordable exchange")
 	camp.materials.tomato = 3
 	await frames()
 	await shot("exchange")
 	var coins: int = app.model.state.profile.coins
-	await click(menu, shop.buy_button)
+	await click(app.manage_window, shop.buy_button)
 	check("scene_basket_leafwrap" in app.model.state.profile.cosmetics.owned and camp.materials.tomato == 0
 		and app.model.state.profile.coins == coins, "shop exchanges the stock for an owned scene item")
-	app.close_modal()
+	app.close_manage_center()
 	app.flush_save()
 	app.audio.stop_all()
 
 func run() -> void:
 	check_model()
+	check_production()
 	if DisplayServer.get_name() != "headless":
 		await check_window()
 	var result := {"assertions": assertions, "failures": failures}

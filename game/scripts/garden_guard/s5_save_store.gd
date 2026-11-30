@@ -348,6 +348,8 @@ func valid_serial(value: Variant) -> bool:
 		if not s.settings[key] is bool:return reject("设置类型错误")
 	for key in ["garden_scale","pet_scale","typing_scale"]:
 		if s.settings.has(key) and not number(s.settings[key],.75 if key=="garden_scale" else .5,2 if key=="garden_scale" else 3):return reject("窗口缩放越界")
+	if s.settings.has("garden_fps") and not (number(s.settings.garden_fps, 30, 60) and s.settings.garden_fps in [30, 60]):
+		return reject("小院帧率设置无效")
 	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("旧打字角色设置无效")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")

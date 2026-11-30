@@ -1,0 +1,122 @@
+{
+	"assertions": 151,
+	"failures": [],
+	"native_samples": [
+		{
+			"after": "(32, 48)",
+			"before": "(32, 48)",
+			"label": "main_menu Alt+Q"
+		},
+		{
+			"after": "(84, 96)",
+			"before": "(84, 96)",
+			"label": "main_menu Alt+Q"
+		},
+		{
+			"after": "(32, 48)",
+			"before": "(32, 48)",
+			"label": "hub Alt+Q"
+		},
+		{
+			"after": "(84, 96)",
+			"before": "(84, 96)",
+			"label": "hub Alt+Q"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "garden",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "pet",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "garden",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "pet",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": false
+			},
+			"label": "tray_garden",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (3155.0, 1392.0), S: (32.0, 48.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "tray_restore",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "unexpected_main_restore",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		},
+		{
+			"companion": {
+				"iconic": false,
+				"visible": true
+			},
+			"label": "main_to_pet",
+			"main": {
+				"iconic": true,
+				"visible": false
+			},
+			"tray_rect": "[P: (0.0, 0.0), S: (0.0, 0.0)]"
+		}
+	]
+}

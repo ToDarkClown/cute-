@@ -770,6 +770,25 @@ func garden_plot_menu() -> void:
 	garden_production_plots(body)
 	garden_auto_planting(body, garden_plot_menu)
 
+func plot_seed_menu(bed_index: int) -> void:
+	var m = app.model
+	var plot_index: int = bed_index - 1
+	if plot_index < 0 or plot_index >= m.camp_goals.production_plots().size():
+		return
+	var body := page("第 %d 块田 · 选种" % (bed_index + 1), false, true, 720)
+	info_card(body, "选择作物", "播下后按真实时间生长，成熟后收获金币与库存。", app.art.texture("sprout_icon"), FEATURE_TINT)
+	var seeds := card_grid(body, 3)
+	for id in m.state.profile.crops:
+		var crop_id := String(id)
+		var spec: Dictionary = m.crop(crop_id)
+		var card := info_card(seeds, m.crop_name(crop_id), "%d 秒成熟" % int(spec.desktop_seconds), app.art.texture("crop_" + crop_id))
+		var sow := func() -> void:
+			var message: String = m.camp_goals.tend_plot(plot_index, crop_id)
+			app.close_modal()
+			if app.commit(message, "sow"):
+				app.desktop_view.refresh()
+		choice(card, "播种" + m.crop_name(crop_id), sow)
+
 func garden_production_plots(body: VBoxContainer) -> void:
 	var model = app.model
 	var goals = model.camp_goals
@@ -810,6 +829,7 @@ func garden_production_plots(body: VBoxContainer) -> void:
 		choice(card, "扩建 · %s 金币" % model.Economy.format(price), func():
 			if goals.buy_plot():
 				app.commit("小院已扩建")
+				app.desktop_view.play_plot_expand()
 				garden_plot_menu()
 			else:
 				app.notify("扩建未完成")
@@ -871,82 +891,13 @@ func garden_warehouse(body: VBoxContainer) -> void:
 	grid.add_child(timer)
 
 func garden_menu(section: String="") -> void:
+	# The old six-tab sheet became the independent management centre in
+	# S6 third-stage A. Keep this entry point so existing callers still land on
+	# the matching page.
 	if not section.is_empty():garden_section=section
-	if garden_section == "图鉴":
-		card_dex(garden_menu.bind("收藏"))
-		return
-	var m=app.model;var c=m.state.camp
-	var body: VBoxContainer = app.open_companion_menu("小院菜单", true, 600, true, false) if app.small_mode() else page("小院菜单")
-	var tabs=HBoxContainer.new()
-	tabs.add_theme_constant_override("separation",8)
-	if app.small_mode():
-		add_return_to_main_button()
-		var scroll := body.get_parent()
-		var layout := scroll.get_parent()
-		layout.add_child(tabs)
-		layout.move_child(tabs,scroll.get_index())
-	else:
-		body.add_child(tabs)
-	if m.state.mode=="garden":
-		app.add_window_size_control(body)
-	for name in ["种植","仓库","伙伴","收藏","图鉴","系统"]:
-		var tab=Button.new();tab.text=name;tab.size_flags_horizontal=Control.SIZE_EXPAND_FILL;tab.custom_minimum_size.y=46;tab.theme_type_variation="CompanionMenuButton";tab.toggle_mode=true;tab.button_pressed=name==garden_section;tabs.add_child(tab);tab.pressed.connect(func():garden_menu(name))
-	match garden_section:
-		"种植":
-			var plot:=info_card(body,"田地","已有作物，收获后可更换种子。" if c.crop else "空田 · 可选择作物播种",app.art.texture("sprout_icon"),FEATURE_TINT)
-			choice(plot,"播种 / 选择作物",func():app.choose_seed(0,true),"",c.crop)
-			garden_auto_planting(body, garden_menu.bind("种植"))
-			var kitchen:=info_card(body,"料理台","出征补给 %d / 3" % m.state.profile.supply,app.art.texture("s5_cook_pot"),QUIET_TINT)
-			choice(kitchen,"查看料理",cooking)
-		"仓库":
-			garden_warehouse(body)
-		"伙伴":
-			var actor: Dictionary=m.lookup(m.data.guardians,c.selected_companion_id)
-			var companion:=info_card(body,actor.name,"正在休息" if c.sleep else "正在院里陪你",app.art.portrait(c.selected_companion_id),FEATURE_TINT)
-			var actions:=card_grid(companion,2,true)
-			menu_button(actions,"摸摸",func():app.close_modal();app.desktop_view.interact("pet"),"hand_icon")
-			menu_button(actions,"喂食",food,"s5_camp_snack")
-			menu_button(actions,"更换 / 口味记录",companions)
-			menu_button(actions,"唤醒" if c.sleep else "休息",func():app.close_modal();app.desktop_view.interact("sleep"))
-			affection_card(companion, actor.id, true)
-			if not c.visitor.is_empty():
-				var visitor: Dictionary=m.lookup(m.rules.visitors,c.visitor)
-				var visit:=info_card(body,visitor.name,"来访中",app.art.texture("speech_bubble"))
-				choice(visit,"接待这位访客",app.desktop_view.visitor_menu)
-			else:info_card(body,"访客","暂时没有访客",app.art.texture("speech_bubble"))
-		"收藏":
-			var status:=info_card(body,"当前心愿",m.camp_goals.status(),app.art.texture("s5_camp_goal_slot"),FEATURE_TINT)
-			var active_wish: Dictionary = m.camp_goals.wish()
-			if not active_wish.is_empty():
-				text(status, "奖励 · " + WISH_REWARDS[active_wish.reward_kind])
-				if m.camp_goals.ready():choice(status,"领取心愿奖励",app.desktop_view.claim_or_manage,"s5_camp_wish_done")
-				elif active_wish.materials.keys().any(func(id): return m.camp_goals.need(id) > 0):
-					choice(status,"从仓库交付所需蔬菜",func():
-						if m.camp_goals.deliver():app.commit("蔬菜已交付");garden_menu()
-						else:app.notify("仓库里没有心愿所需的蔬菜"))
-				if c.auto_care and c.auto_mode == "wish":
-					text(status, "自动种植会先交付库存，再种植所需蔬菜。")
-			var collection:=info_card(body,"已收藏的奖励","",app.art.texture("s5_camp_wish_done"))
-			var albums := card_grid(collection, 3, true)
-			for entry in [["相册","photo"],["挂饰","hanging"],["小院配色","theme"]]:
-				menu_button(albums,entry[0],collections.bind(entry[1])).tooltip_text=""
-			var available: Array = m.rules.wishes.filter(func(w): return w.id not in c.claimed and w.id != c.active_wish and m.camp_goals.available(w))
-			if not available.is_empty():
-				var wishes := card_section(body, "可接心愿")
-				for w in available:
-					var wish:=info_card(wishes,w.title,w.request+"\n奖励 · "+WISH_REWARDS[w.reward_kind])
-					choice(wish,"接受心愿" if active_wish.is_empty() else "切换到这个心愿",func():
-						if m.camp_goals.select_wish(w.id) and app.commit("已接受心愿"):garden_menu("收藏"))
-		"系统":
-			var progress:=info_card(body,"成就","查看已达成项目与目标。",app.art.texture("s3_badge_c01"))
-			choice(progress,"查看成就",achievements)
-			var window:=info_card(body,"窗口与桌宠","可切换桌宠模式，也可隐藏到系统托盘。",app.art.texture("s5_mode_pet"))
-			var actions:=card_grid(window,2)
-			menu_button(actions,"桌宠模式",func():app.switch_mode("pet"))
-			menu_button(actions,"隐藏到托盘",app.hide_desktop)
-			var settings:=info_card(body,"设置","调整声音及辅助选项。",app.art.texture("settings_button"))
-			choice(settings,"打开设置",app.open_settings)
-			if not app.small_mode():menu_button(app.modal_actions,"退出并保存",app.quit_game)
+	var page: String = {"种植": "planting", "仓库": "storage", "伙伴": "companions",
+		"收藏": "wishes", "图鉴": "codex", "系统": "settings"}.get(garden_section, "overview")
+	app.open_manage_center(page)
 func companions() -> void:
 	var m=app.model;var body=page("伙伴与32条口味记录")
 	var current_id: String = m.state.camp.selected_companion_id
@@ -1300,7 +1251,7 @@ func fruit_prizes(round: Dictionary) -> void:
 	if round.spun:
 		var special: String = round.special
 		if not special.is_empty():
-			text(body, "超级大奖 · 大篮球鸡" if special == rules.CHICKEN_SUPER else rules.SPECIAL_NAMES[special], 18)
+			text(body, "%s · 大篮球鸡" % rules.SPECIAL_NAMES.super if special == rules.CHICKEN_SUPER else rules.SPECIAL_NAMES[special], 18)
 		var lamps: Array = round.gifts if not round.gifts.is_empty() else [round.stop]
 		var awards := FruitResult.awards(round)
 		var base: int = rules.chicken_base(round)

@@ -12,6 +12,7 @@ var _theme: Theme
 var _panel_style: StyleBoxFlat
 var _hosts: Dictionary = {}
 var _active: Dictionary = {}
+var native_host: Window
 
 func setup(theme: Theme) -> void:
 	_theme = theme
@@ -54,7 +55,7 @@ func _process(_delta: float) -> void:
 		var state: Dictionary = _active[id]
 		var host: Window = state.host
 		var owner: Control = state.owner
-		if not owner.is_visible_in_tree() or not host.visible or host.position != state.position or host.mode == Window.MODE_MINIMIZED:
+		if not is_instance_valid(owner) or not is_instance_valid(host) or not owner.is_visible_in_tree() or not host.visible or host.position != state.position or host.mode == Window.MODE_MINIMIZED:
 			_close(id)
 
 func _on_node_added(node: Node) -> void:
@@ -70,6 +71,8 @@ func _on_node_added(node: Node) -> void:
 		return
 	if panel.get_child_count() != 1:
 		return
+	if host == native_host:
+		panel.force_native = true
 	var label := panel.get_child(0) as Label
 	if label != null:
 		style_label(label, owner)

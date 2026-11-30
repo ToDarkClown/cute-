@@ -36,6 +36,9 @@ var editor_current_id="G001"
 var companion_window: Window
 var companion_root: Control
 var companion_menu: Window
+var manage_window: Window
+var manage_center: Control
+var manage_script: Script
 var menu_height := 600
 var menu_fitted_height := 0
 var content_layout: VBoxContainer
@@ -62,6 +65,7 @@ var window_check_timer=0.0
 var companion_minimized=false
 var passthrough_queued=false
 var applying_window=false
+var arcade_geometry_wait=0.0
 var save_thread: Thread
 var pending_save: Dictionary={}
 var saving_snapshot: Dictionary={}
@@ -102,6 +106,7 @@ var arcade_hub_open := false
 var arcade_source := ""
 var card_cabinet_loading := false
 var arcade_opening_position: Variant
+var hidden_arcade_position: Variant
 var arcade_resize_grip: Control
 var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
@@ -525,11 +530,50 @@ func commit(message: String = "", sound_name: String = "click", refresh_ui: bool
 	show_resource_changes()
 	return true
 
+func garden_fps() -> int:
+	return int(model.state.settings.get("garden_fps", 30))
+
+func set_garden_fps(fps: int) -> void:
+	if fps not in [30, 60]:
+		return
+	model.state.settings.garden_fps = fps
+	update_garden_presentation()
+	request_save()
+
+var previous_frame_cap := -1
+
+func garden_idle() -> bool:
+	return model.state.mode == "garden" and not desktop_view.activity_open() and arcade_source.is_empty()
+
+func garden_surface_visible() -> bool:
+	return not minimized_to_tray and companion_window.visible and companion_window.mode != Window.MODE_MINIMIZED
+
+func update_garden_presentation() -> void:
+	if garden_idle():
+		tooltip_style.native_host = companion_window
+		if previous_frame_cap < 0:
+			previous_frame_cap = Engine.max_fps
+		var show_garden := garden_surface_visible()
+		# Keep model ticks and tray input alive while the native viewport sleeps.
+		var cap := 60 if manage_open() else garden_fps() if show_garden else 15
+		if Engine.max_fps != cap:
+			Engine.max_fps = cap
+		var visual_mode := Node.PROCESS_MODE_INHERIT if show_garden else Node.PROCESS_MODE_DISABLED
+		if desktop_view.process_mode != visual_mode:
+			desktop_view.process_mode = visual_mode
+	elif previous_frame_cap >= 0:
+		tooltip_style.native_host = null
+		Engine.max_fps = previous_frame_cap
+		previous_frame_cap = -1
+		desktop_view.process_mode = Node.PROCESS_MODE_INHERIT
+
 func refresh_active_views() -> void:
+	if manage_open():
+		manage_center.refresh()
 	if minimized_to_tray:
 		return
 	if small_mode():
-		if companion_window.visible:
+		if companion_window.visible and (not garden_idle() or garden_surface_visible()):
 			desktop_view.refresh()
 	elif main_view.is_visible_in_tree() and not card_stage:
 		main_view.refresh()
@@ -628,6 +672,8 @@ func flush_save() -> bool:
 		model.state.save_sequence=maxi(model.state.save_sequence,saving_snapshot.save_sequence);saving_snapshot={}
 	pending_save={};return not save_failure
 func _exit_tree() -> void:
+	if previous_frame_cap >= 0:
+		Engine.max_fps = previous_frame_cap
 	if economy_dev != null:
 		economy_dev.finish_export()
 		model.Wallet.dev_rejected = Callable()
@@ -731,7 +777,11 @@ func set_hidden_audio(hidden: bool) -> void:
 
 func minimize_to_tray() -> void:
 	if minimized_to_tray:return
+	if tray != null and small_mode() and desktop_view.activity_open() and companion_window.mode == Window.MODE_WINDOWED:
+		# Main and hub arcade sessions borrow the companion HWND without saving its position.
+		hidden_arcade_position = companion_window.position
 	sync_typing_input(false)
+	if manage_open():close_manage_center()
 	if not small_mode() and not card_stage:main_size=get_window().size;main_position=get_window().position
 	desktop_view.cancel_character_gesture()
 	desktop_view.cancel_furniture_drag()
@@ -745,7 +795,9 @@ func minimize_to_tray() -> void:
 	apply_mode()
 	commit()
 func restore_from_tray() -> void:
-	minimized_to_tray=false;companion_minimized=false;apply_mode()
+	var opening_position: Variant = hidden_arcade_position
+	hidden_arcade_position = null
+	minimized_to_tray=false;companion_minimized=false;apply_mode(opening_position)
 	if not small_mode():get_window().grab_focus()
 func companion_scale(mode: String) -> float:
 	var settings=model.state.settings
@@ -799,6 +851,65 @@ func arcade_scale_for(extent: Vector2i, logical: Vector2i) -> float:
 func arcade_extent(logical: Vector2i, factor: float, screen_size: Vector2i) -> Vector2i:
 	var limit := minf(2.5, arcade_scale_for(screen_size, logical)) if screen_size.x > 0 and screen_size.y > 0 else 2.5
 	return Vector2i((Vector2(logical) * clampf(factor, minf(.6, limit), limit)).round())
+
+# 目标窗口尺寸：优先沿用上次拖动结果，比例对不上时退回等比尺寸。
+func arcade_target_extent(logical: Vector2i, area: Vector2i) -> Vector2i:
+	var extent := arcade_extent(logical, arcade_scale(), area)
+	var saved_extent: Array = model.state.settings.get("arcade_window_sizes", {}).get(str(logical), [])
+	if saved_extent.size() == 2:
+		var saved_size := Vector2i(saved_extent[0], saved_extent[1])
+		extent = arcade_extent(logical, arcade_scale_for(saved_size, logical), area)
+		# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
+		if (extent - saved_size).abs().length_squared() <= 1:
+			extent = saved_size.clamp(companion_window.min_size, arcade_extent(logical, 2.5, area))
+	return extent
+
+# 画布锚点与偏移一次性写死，不依赖容器预设：
+# arcade 打开时画布按逻辑尺寸居中，其余模式贴左上角。
+func anchor_canvas(control: Control, logical: Vector2i, centered: bool) -> void:
+	if control == null or not is_instance_valid(control):
+		return
+	var anchor := .5 if centered else 0.0
+	if not is_equal_approx(control.anchor_left, anchor) or not is_equal_approx(control.anchor_top, anchor):
+		control.anchor_left = anchor
+		control.anchor_top = anchor
+		control.anchor_right = anchor
+		control.anchor_bottom = anchor
+	control.offset_left = -float(logical.x) * .5 if centered else 0.0
+	control.offset_top = -float(logical.y) * .5 if centered else 0.0
+	control.offset_right = float(logical.x) * .5 if centered else float(logical.x)
+	control.offset_bottom = float(logical.y) * .5 if centered else float(logical.y)
+
+# 窗口比例被系统吸附、拖拽或 DPI 切换改坏时，画布会被裁或纵向拉伸。
+# 低频纠一次比例，等比窗口不受影响。
+func guard_arcade_geometry(dt: float) -> void:
+	if not small_mode() or minimized_to_tray or not is_instance_valid(desktop_view) or not desktop_view.activity_open():
+		arcade_geometry_wait = 0.0
+		return
+	var win := companion_window
+	if win == null or not win.visible or win.mode == Window.MODE_MINIMIZED:
+		return
+	arcade_geometry_wait += dt
+	if arcade_geometry_wait < .4:
+		return
+	arcade_geometry_wait = 0.0
+	var logical := ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
+	var want := float(logical.x) / float(logical.y)
+	var has := float(win.size.x) / maxf(1.0, float(win.size.y))
+	# 先把坏状态记下来再纠正，否则改完 aspect 就比不出原来的比例了。
+	var broken: bool = absf(want - has) > want * .02 or win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND
+	if win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
+		win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	if win.content_scale_size != logical:
+		win.content_scale_size = logical
+		anchor_canvas(companion_root, logical, true)
+		anchor_canvas(desktop_view, logical, true)
+	if not broken:
+		return
+	var area := DisplayServer.screen_get_usable_rect(win.current_screen)
+	var extent := arcade_target_extent(logical, area.size)
+	if win.size != extent:
+		win.size = extent
 
 func remember_arcade_size() -> void:
 	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
@@ -880,6 +991,7 @@ func quit_game() -> void:
 	if not model.camp_goals.checkpoint_activity():
 		return
 	if not editor_test_backup.is_empty():model.state=editor_test_backup;editor_test_backup={}
+	if manage_open():close_manage_center()
 	remember_window()
 	if not flush_save():paused=true;show_storage_problem();return
 	super.quit_game()
@@ -974,7 +1086,12 @@ func layout_notice() -> void:
 			position_value.y = 184
 		else:
 			position_value.y = 51 if model.state.mode=="garden" else 8
-		if companion_menu.visible:
+		if manage_open():
+			host = manage_window
+			canvas = Vector2(host.content_scale_size)
+			extent = measure_notice(410.0, 120.0, font_size, padding)
+			position_value = Vector2(canvas.x - extent.x - 24, 60)
+		elif companion_menu.visible:
 			# Keep feedback beside the floating menu when the companion remains visible.
 			var on_screen := host.get_stretch_transform() * Rect2(companion_root.position + position_value, extent)
 			on_screen.position += Vector2(host.position)
@@ -1148,6 +1265,8 @@ func launch_arcade_activity(entry: Dictionary, stage: int, source: String) -> vo
 			return
 	elif not model.camp_goals.start_activity(entry.id, model.state.settings.easy_play, stage):
 		return
+	if manage_open():
+		close_manage_center()
 	pause_for_arcade()
 	remember_window()
 	if model.state.mode == "main":
@@ -1189,6 +1308,7 @@ func switch_mode(mode: String, opening_position: Variant = null) -> void:
 	desktop_view.cancel_furniture_drag()
 	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet()
 	if mode=="typing" and model.state.battle.phase=="battle":paused=true
+	if manage_open():close_manage_center()
 	if not small_mode() and not card_stage and not minimized_to_tray and get_window().mode!=Window.MODE_MINIMIZED:
 		main_size=get_window().size;main_position=get_window().position
 	remember_window()
@@ -1214,6 +1334,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 		companion_window.hide()
 		park_main_window()
 		applying_window=false
+		update_garden_presentation()
 		return
 	var capture_typing := typing_mode() and not modal_open
 	sync_typing_input(capture_typing)
@@ -1270,25 +1391,18 @@ func apply_mode(opening_position: Variant = null) -> void:
 		var aspect := Window.CONTENT_SCALE_ASPECT_EXPAND if arcade_open else Window.CONTENT_SCALE_ASPECT_KEEP
 		if win.content_scale_aspect!=aspect:win.content_scale_aspect=aspect
 		if win.content_scale_size!=logical:win.content_scale_size=logical
-		if companion_root.size!=Vector2(logical):companion_root.size=Vector2(logical)
-		if desktop_view.size!=Vector2(logical):desktop_view.size=Vector2(logical)
-		var panel_anchor := Control.PRESET_CENTER if arcade_open else Control.PRESET_TOP_LEFT
-		if companion_root.anchor_left!=(.5 if arcade_open else 0.0):
-			companion_root.set_anchors_and_offsets_preset(panel_anchor, Control.PRESET_MODE_KEEP_SIZE)
+		# content_scale 改动要下一帧才更新可视矩形，居中锚点必须每次按逻辑尺寸硬设。
+		# 只按 anchor_left 判断会在“窗口先变大、画布后居中”的连续切换里留下旧偏移量，
+		# 画布就会偏出窗口、内容被裁。
+		anchor_canvas(companion_root, logical, arcade_open)
+		anchor_canvas(desktop_view, logical, arcade_open)
 		if opening_position != null and win.position != opening_position:
 			win.position = opening_position
 		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
 		var minimum := arcade_extent(logical, .6, area.size) if arcade_open else Vector2i.ZERO
 		if win.min_size!=minimum:win.min_size=minimum
 		if arcade_open:
-			var extent := arcade_extent(logical, arcade_scale(), area.size)
-			var saved_extent: Array=model.state.settings.get("arcade_window_sizes",{}).get(str(logical),[])
-			if saved_extent.size()==2:
-				var saved_size := Vector2i(saved_extent[0], saved_extent[1])
-				extent = arcade_extent(logical, arcade_scale_for(saved_size, logical), area.size)
-				# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
-				if (extent - saved_size).abs().length_squared() <= 1:
-					extent = saved_size.clamp(win.min_size, arcade_extent(logical, 2.5, area.size))
+			var extent := arcade_target_extent(logical, area.size)
 			if win.size!=extent:win.size=extent
 		else:
 			var factor := minf(companion_scale(model.state.mode), arcade_scale_for(area.size, logical))
@@ -1330,6 +1444,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 	clamp_window()
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
+	update_garden_presentation()
 	set_hidden_audio(false)
 func resize_companion(opening_position: Variant = null) -> void:
 	if desktop_view.activity_open():
@@ -1337,7 +1452,7 @@ func resize_companion(opening_position: Variant = null) -> void:
 		return
 	var factor=desktop_view.window_factor();var foot=Vector2(companion_window.position)+desktop_view.foot_position()*factor
 	desktop_view.cancel_furniture_drag()
-	if not is_instance_valid(desktop_view.pet_life):
+	if not garden_idle() and not is_instance_valid(desktop_view.pet_life):
 		desktop_view.layout_key=""
 	apply_mode()
 	companion_window.position=Vector2i(foot-desktop_view.foot_position()*desktop_view.window_factor());clamp_window();update_passthrough()
@@ -1355,6 +1470,8 @@ func clamp_window() -> void:
 		var target=Vector2i(clampi(win.position.x,area.position.x,maxi(area.position.x,area.end.x-win.size.x)),clampi(win.position.y,area.position.y,maxi(area.position.y,area.end.y-win.size.y)))
 		if win.position!=target:win.position=target
 	if companion_menu.visible:place_companion_menu()
+	if manage_open():
+		place_manage_window()
 
 func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
 	handle.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -1410,7 +1527,7 @@ func restore_companion_visibility() -> void:
 func flush_passthrough() -> void:
 	passthrough_queued=false
 	if companion_window==null or desktop_view==null:return
-	if not small_mode() or typing_window_wait_until>0:return
+	if not small_mode() or not garden_surface_visible() or typing_window_wait_until>0:return
 	# Leave the native region intact while the pet moves underneath the pointer.
 	if desktop_view.dragging:return
 	# Transparent arcade shells use the full client area, including the resize grip.
@@ -1473,6 +1590,7 @@ func export_economy_statistics() -> void:
 
 func _process(dt: float) -> void:
 	if main_view==null:return
+	update_garden_presentation()
 	economy_production_frame = 0.0
 	if interface_loader != null or not interface_queue.is_empty():poll_interfaces()
 	poll_mode_art()
@@ -1490,6 +1608,7 @@ func _process(dt: float) -> void:
 		for _press in range(presses):
 			toggle_boss_key()
 	if not applying_window:
+		guard_arcade_geometry(dt)
 		if small_mode() or minimized_to_tray:park_main_window()
 		if DisplayServer.get_name() != "headless" and not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
 	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
@@ -1807,6 +1926,8 @@ func dismiss_unfocused_menu() -> void:
 	if not companion_menu.has_focus():dismiss_companion_menu()
 
 func reset_modal(host: Node) -> void:
+	if manage_open():
+		close_manage_center()
 	tooltip_style.dismiss()
 	cancel_aim()
 	if not modal_open and notice_priority == 0:
@@ -2146,7 +2267,9 @@ func new_mission(assist: bool, level_id: String = "") -> void:
 func hide_desktop() -> void:
 	call_deferred("minimize_to_tray")
 func add_window_size_control(body: VBoxContainer) -> void:
-	var mode: String = model.state.mode
+	build_window_size_control(body, model.state.mode)
+
+func build_window_size_control(body: VBoxContainer, mode: String) -> void:
 	var title: String = {"main":"主线大小","garden":"小院大小","pet":"桌宠大小","typing":"打字模式大小"}[mode]
 	var value_label: Label = s4_menu.text(body, title, 18)
 	var slider := HSlider.new()
@@ -2194,7 +2317,9 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 			var offset=scroll.scroll_vertical
 			refresh_text_size()
 			open_settings(offset)
-		elif key in ["topmost","compatibility"]:apply_mode())
+		elif key in ["topmost","compatibility"]:
+			if is_instance_valid(manage_window):manage_window.always_on_top=model.state.settings.topmost
+			apply_mode())
 
 func open_settings(scroll_offset: int = 0) -> void:
 	var body=s4_menu.page("设置",false,true,800)
@@ -2448,7 +2573,108 @@ func state_v2_codex() -> bool:
 func shop_open() -> bool:
 	return is_instance_valid(shop_view) and not shop_view.is_queued_for_deletion() and shop_view.active
 
+func manage_open() -> bool:
+	return is_instance_valid(manage_window) and manage_window.visible
+
+func ensure_manage_window() -> bool:
+	if is_instance_valid(manage_window) and is_instance_valid(manage_center):
+		return true
+	if manage_script == null:
+		manage_script = load("res://scripts/garden_guard/s6_manage_center.gd")
+	manage_window = Window.new()
+	manage_window.name = "GardenManage"
+	manage_window.title = "萝卜小院 · 管理中心"
+	manage_window.hide()
+	manage_window.force_native = true
+	manage_window.borderless = true
+	manage_window.unresizable = true
+	manage_window.minimize_disabled = true
+	manage_window.maximize_disabled = true
+	manage_window.transient = OS.get_name() != "Windows"
+	manage_window.always_on_top = model.state.settings.topmost
+	manage_window.gui_embed_subwindows = true
+	manage_window.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	manage_window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	manage_window.content_scale_size = Vector2i(900, 640)
+	manage_window.theme = ui_theme
+	add_child(manage_window)
+	manage_center = manage_script.new()
+	manage_window.add_child(manage_center)
+	manage_center.setup(self, manage_window)
+	manage_window.close_requested.connect(close_manage_center)
+	manage_window.window_input.connect(manage_input)
+	manage_window.focus_exited.connect(func() -> void:
+		if is_instance_valid(manage_center):
+			manage_center.refresh())
+	tooltip_style.watch(manage_window)
+	return is_instance_valid(manage_center)
+
+func open_manage_center(page: String = "overview", plot_index: int = -1) -> void:
+	if not garden_idle() or minimized_to_tray or arcade_hub_open or card_cabinet_loading:
+		return
+	if not ensure_manage_window():
+		return
+	if modal_open:
+		close_modal()
+	manage_center.open_page(page, plot_index)
+	manage_window.always_on_top = model.state.settings.topmost
+	place_manage_window()
+	if not manage_window.visible:
+		manage_window.show()
+	manage_window.grab_focus()
+	update_garden_presentation()
+	manage_center.refresh()
+
+func place_manage_window() -> void:
+	if not is_instance_valid(manage_window) or not is_instance_valid(companion_window):
+		return
+	var screen := companion_window.current_screen
+	var area := DisplayServer.screen_get_usable_rect(screen)
+	if area.size.x <= 0 or area.size.y <= 0:
+		area = Rect2i(0, 0, 1280, 720)
+	# Preserve the 900×640 design while fitting the owner monitor work area.
+	var factor := minf(area.size.x / 940.0, area.size.y / 700.0)
+	factor = minf(1.35, maxf(.1, floorf(factor * 20.0) / 20.0))
+	var extent := Vector2i((Vector2(900, 640) * factor).floor())
+	if manage_window.content_scale_size != Vector2i(900, 640):
+		manage_window.content_scale_size = Vector2i(900, 640)
+	if manage_window.size != extent:
+		manage_window.size = extent
+	var owner := Rect2i(companion_window.position, companion_window.size)
+	var location := owner.get_center() - extent / 2
+	location = location.clamp(area.position, area.end - extent)
+	if manage_window.position != location:
+		manage_window.position = location
+
+func close_manage_center() -> void:
+	if not manage_open():
+		return
+	tooltip_style.dismiss()
+	if is_instance_valid(boss_key_capture) and manage_center.is_ancestor_of(boss_key_capture):
+		boss_key_capture = null
+		boss_key.configure(boss_binding())
+	if is_instance_valid(manage_center):
+		manage_center.close_center()
+	manage_window.hide()
+	if toast.visible:
+		layout_notice()
+	update_garden_presentation()
+	if model.state.mode == "garden" and companion_window.visible and not minimized_to_tray:
+		companion_window.grab_focus()
+
+func manage_input(event: InputEvent) -> void:
+	if handle_economy_export(event) or (event is InputEventKey and handle_boss_key(event)):
+		manage_window.set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if is_instance_valid(boss_key_capture):
+			return
+		manage_window.set_input_as_handled()
+		call_deferred("close_manage_center")
+
 func open_shop() -> void:
+	if garden_idle():
+		open_manage_center("shop")
+		return
 	if not cosmetic_visuals.ready():
 		notify("商城素材正在制作，当前未开放购买。")
 		return

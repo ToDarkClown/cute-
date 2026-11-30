@@ -267,7 +267,9 @@ func world_seed() -> int:
 	return int(app.model.state.camp.get("arcade_seed", 1))
 
 func muted() -> bool:
-	return app.model.state.settings.camp_mute or app.audio == null or app.audio.volume <= 0
+	# camp_mute 是「桌边环境静音」，只关闭小院/桌宠的环境声，
+	# 不能连带把玩家主动打开的小游戏一起变哑。
+	return app.audio == null or app.audio.volume <= 0 or app.model.state.settings.volume <= 0
 
 func set_music(kind: String) -> void:
 	if kind == music_kind:
@@ -287,7 +289,8 @@ func set_music(kind: String) -> void:
 func step_music(dt: float, paused: bool) -> void:
 	var target := 0.0
 	if not music_kind.is_empty() and not paused and not muted():
-		target = 1.0
+		# 选关/待出发当菜单，音乐压低当背景，进飞行再抬起来。
+		target = .55 if app.model.camp_goals.sky_run == null else 1.0
 	duck = maxf(0.0, duck - dt)
 	music_mix = move_toward(music_mix, target, dt * (2.6 if target > music_mix else 4.5))
 	var base: float = app.audio.volume * .30 if app.audio != null else .3
@@ -349,8 +352,9 @@ func _process(dt: float) -> void:
 		if loud:
 			duck = .38
 	else:
-		set_music("")
-	step_music(dt, active.phase != "flight" or active.paused or app.modal_open)
+		# 菜单界面也留一段低音量航线音乐，避免点进小游戏像没开声音。
+		set_music("stage")
+	step_music(dt, active.paused or app.modal_open)
 	if run != null:
 		hull_display = move_toward(hull_display, float(run.hull), dt * 8.0)
 		energy_display = move_toward(energy_display, float(run.energy), dt * 140.0)

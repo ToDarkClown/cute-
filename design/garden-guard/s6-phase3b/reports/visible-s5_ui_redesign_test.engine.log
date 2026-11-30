@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.56 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+
+ERROR: 分类数量与注册信息一致: 闯关挑战
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:204)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 分类数量与注册信息一致: 分数挑战
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:204)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 分类数量与注册信息一致: 金币娱乐
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:204)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 分类数量与注册信息一致: 卡片收藏
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:204)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 最近游玩为空时给出真实空状态
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:209)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 本次会话游玩后出现最近记录
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:213)
+       [2] frames (res://tests/s5_ui_redesign_test.gd:24)
+ERROR: 悬停有轻微提升
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_ui_redesign_test.gd:20)
+       [1] run (res://tests/s5_ui_redesign_test.gd:222)
+S5 UI redesign: 129 assertions, 7 failures

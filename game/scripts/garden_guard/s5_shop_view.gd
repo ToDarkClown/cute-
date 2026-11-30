@@ -44,6 +44,7 @@ var scene_variant = "default"
 var previously_previewed_scene = false
 var filters: HBoxContainer
 var small_fitting: PanelContainer
+var embedded := false
 
 func box(color: Color, border: Color = Color("d7c7a9")) -> StyleBoxFlat:
 	var style = StyleBoxFlat.new()
@@ -63,7 +64,7 @@ func column(parent: Node) -> VBoxContainer:
 
 func row(parent: Node) -> HBoxContainer:
 	var node = HBoxContainer.new()
-	node.add_theme_constant_override("separation", 10)
+	node.add_theme_constant_override("separation", 6 if embedded else 10)
 	parent.add_child(node)
 	return node
 
@@ -92,7 +93,7 @@ func button(parent: Node, value: String, action: Callable, primary: bool = false
 
 func setup(controller: Node) -> void:
 	app = controller
-	small = app.small_mode()
+	small = app.small_mode() and not embedded
 	target = app.model.state.camp.selected_companion_id
 	if not target in app.model.cosmetic_shop.targets: target = "bigmouth"
 	add_theme_color_override("font_color", Color("513c30"))
@@ -100,23 +101,27 @@ func setup(controller: Node) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var margin = MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 16 if small else 24)
+	for side in ["left", "right", "top", "bottom"]: margin.add_theme_constant_override("margin_" + side, 0 if embedded else 16 if small else 24)
 	add_child(margin)
 	var content = row(margin)
 	if not small: build_preview(content)
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel", box(Color("fff9ed"), Color("795247")))
+	var shelf_style := box(Color("fff9ed"), Color("795247"))
+	if embedded:
+		shelf_style.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", shelf_style)
 	content.add_child(panel)
 	var shop = column(panel)
 	shop.add_theme_constant_override("separation", 7 if small else 8)
-	var heading = row(shop)
-	var title = label(heading, "萝卜小铺", 26)
-	if small: app.enable_window_drag(title)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	wallet = label(heading, "", 20)
-	var close_button = button(heading, "关闭", app.close_modal)
-	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	if not embedded:
+		var heading = row(shop)
+		var title = label(heading, "萝卜小铺", 26)
+		if small: app.enable_window_drag(title)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		wallet = label(heading, "", 20)
+		var close_button = button(heading, "关闭", app.close_modal)
+		close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	var tabs = row(shop)
 	for entry in [["守卫", "guardian"], ["怪物", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
 		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
@@ -129,7 +134,7 @@ func setup(controller: Node) -> void:
 	targets = OptionButton.new()
 	targets.clip_text = true
 	targets.fit_to_longest_item = false
-	targets.custom_minimum_size.x = 150
+	targets.custom_minimum_size.x = 105 if embedded else 150
 	targets.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	filter_row.add_child(targets)
 	targets.item_selected.connect(func(index):
@@ -142,13 +147,21 @@ func setup(controller: Node) -> void:
 	var categories = OptionButton.new()
 	category_picker = categories
 	categories.tooltip_text = "装扮分类"
-	for entry in [["全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
+	if embedded:
+		categories.clip_text = true
+		categories.fit_to_longest_item = false
+		categories.custom_minimum_size.x = 100
+	for entry in [[ "全部" if embedded else "全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
 		categories.add_item(entry[0])
 		categories.set_item_metadata(categories.item_count - 1, entry[1])
 	categories.item_selected.connect(func(index): category = categories.get_item_metadata(index); refresh())
 	filter_row.add_child(categories)
 	var sort = OptionButton.new()
 	if small: sort.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if embedded:
+		sort.clip_text = true
+		sort.fit_to_longest_item = false
+		sort.custom_minimum_size.x = 108
 	sort.add_item("推荐")
 	sort.add_item("低价优先")
 	sort.add_item("已拥有优先")
@@ -166,14 +179,18 @@ func setup(controller: Node) -> void:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	shop.add_child(scroll)
 	grid = GridContainer.new()
-	grid.columns = 2 if small else 3
+	grid.columns = 2 if small or embedded else 3
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(grid)
 	shop.add_child(HSeparator.new())
-	var transaction_row = row(shop)
+	var transaction: Container = column(shop) if embedded else shop
+	var transaction_row := HBoxContainer.new()
+	transaction_row.add_theme_constant_override("separation", 6 if embedded else 10)
 	transaction_row.custom_minimum_size.y = 40
+	if not embedded:
+		transaction.add_child(transaction_row)
 	shortage_help = PanelContainer.new()
 	shortage_help.custom_minimum_size = Vector2(24, 24)
 	shortage_help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -188,10 +205,15 @@ func setup(controller: Node) -> void:
 	question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	question.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_shortage_help("")
-	var message = column(transaction_row)
+	var message = column(transaction if embedded else transaction_row)
 	message.alignment = BoxContainer.ALIGNMENT_CENTER
 	detail = label(message, "选择一件装扮试穿", 17)
 	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if embedded:
+		detail.custom_minimum_size.y = 38
+		detail.max_lines_visible = 2
+		detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		transaction.add_child(transaction_row)
 	default_button = button(transaction_row, "恢复默认", restore_default)
 	default_button.custom_minimum_size = Vector2(96, 40)
 	default_button.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -200,7 +222,7 @@ func setup(controller: Node) -> void:
 	default_button.tooltip_text = "卸下当前外观，恢复初始样子（免费）"
 	default_button.visible = false
 	action_button = button(transaction_row, "选择一件装扮", primary_action, true)
-	action_button.custom_minimum_size = Vector2(224, 40)
+	action_button.custom_minimum_size = Vector2(145 if embedded else 224, 40)
 	action_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	action_button.disabled = true
 	buy_button = action_button
@@ -210,22 +232,24 @@ func setup(controller: Node) -> void:
 	refresh()
 
 func build_preview(parent: Node) -> void:
+	var dock_width := 196.0 if embedded else 310.0
 	var dock = Control.new()
-	dock.custom_minimum_size.x = 310
+	dock.custom_minimum_size.x = dock_width
 	dock.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	parent.add_child(dock)
 	preview_panel = PanelContainer.new()
-	preview_panel.custom_minimum_size.x = 310
+	preview_panel.custom_minimum_size.x = dock_width
 	preview_panel.add_theme_stylebox_override("panel", box(Color("fff9ed"), Color("795247")))
 	dock.add_child(preview_panel)
 	preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var body = column(preview_panel)
 	var title = label(body, "试衣间", 23)
-	title.tooltip_text = "拖动标题可移动试衣间"
-	title.mouse_filter = Control.MOUSE_FILTER_STOP
-	title.gui_input.connect(drag_preview)
+	if not embedded:
+		title.tooltip_text = "拖动标题可移动试衣间"
+		title.mouse_filter = Control.MOUSE_FILTER_STOP
+		title.gui_input.connect(drag_preview)
 	preview_area = Control.new()
-	preview_area.custom_minimum_size.y = 280
+	preview_area.custom_minimum_size.y = 175 if embedded else 280
 	preview_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	preview_area.mouse_filter = Control.MOUSE_FILTER_STOP
 	preview_area.tooltip_text = "点击角色预览一个动作"
@@ -252,12 +276,11 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 	fitting_status = label(status_row, "", 15)
 	fitting_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fitting_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var tools = row(body)
-	tools.add_theme_constant_override("separation", 6)
+	var tools = row(body) if not embedded else body
 	clip_picker = OptionButton.new()
 	clip_picker.clip_text = true
 	clip_picker.fit_to_longest_item = false
-	clip_picker.custom_minimum_size.x = 135
+	clip_picker.custom_minimum_size.x = 100 if embedded else 135
 	clip_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clip_picker.add_theme_font_size_override("font_size", 16 + (2 if app.model.state.settings.large_text else 0))
 	clip_picker.tooltip_text = "预览角色动作"
@@ -269,18 +292,19 @@ func build_fitting_controls(body: VBoxContainer) -> void:
 			refresh_preview()
 		else:
 			show_action(value))
-	compare_button = button(tools, "对比", func():
+	var compare_row = row(body) if embedded else tools
+	compare_button = button(compare_row, "对比", func():
 		comparing = compare_button.button_pressed
 		refresh())
 	compare_button.toggle_mode = true
 	compare_button.tooltip_text = "切换查看正式搭配和试穿搭配"
-	reset_button = button(tools, "还原", reset_preview)
+	reset_button = button(compare_row, "还原", reset_preview)
 	reset_button.tooltip_text = "撤销本次试穿，恢复正式搭配"
 	for control in [clip_picker, compare_button, reset_button]:
 		control.custom_minimum_size.y = 34
 	for control in [compare_button, reset_button]:
 		control.flat = true
-		control.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL if embedded else Control.SIZE_SHRINK_BEGIN
 	slots = row(body)
 	slots.add_theme_constant_override("separation", 5)
 
@@ -354,7 +378,8 @@ func refresh() -> void:
 	for id in scope_buttons: scope_buttons[id].set_pressed_no_signal(id == scope)
 	var profile = app.model.state.profile
 	var owned = profile.cosmetics.owned
-	wallet.text = "%s 金币" % app.model.Economy.format(profile.coins)
+	if wallet != null:
+		wallet.text = "%s 金币" % app.model.Economy.format(profile.coins)
 	var old_scroll = scroll.scroll_vertical
 	for child in grid.get_children(): grid.remove_child(child); child.queue_free()
 	if scope == "toys":
@@ -438,7 +463,7 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 		var item_name: String = app.model.cosmetic_shop.by_id[id].name
 		var btn = button(slots, "", func(): draft().erase(slot); refresh())
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		btn.custom_minimum_size = Vector2(50, 36)
+		btn.custom_minimum_size = Vector2(36 if embedded else 50, 36)
 		btn.icon = app.cosmetic_visuals.item_texture(id)
 		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		btn.expand_icon = true
@@ -570,7 +595,7 @@ func populate_clips() -> void:
 func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	var tile = Button.new()
 	tile.name = "Product_" + item.id
-	tile.custom_minimum_size = Vector2(150 if small else 175, 190)
+	tile.custom_minimum_size = Vector2(145 if embedded else 150 if small else 175, 190)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var focused_item = selected.get("id") == item.id
 	tile.add_theme_stylebox_override("normal", box(Color("e4ecd8"), Color("526b41")) if focused_item else box(Color("fffaf0")))
@@ -626,17 +651,18 @@ func make_scene_preview(parent: Node) -> TextureRect:
 
 func refresh_preview() -> void:
 	var scene = is_scene_target()
-	if not small:
+	var live: bool = small
+	if not live:
 		scene_preview.visible = scene
 		preview_sprite.visible = not scene
 	if scene:
-		if small and not previously_previewed_scene:
+		if live and not previously_previewed_scene:
 			app.desktop_view.layout_key = ""
 			app.desktop_view.refresh()
 		previously_previewed_scene = true
 		action_left = 0
 		action_queue.clear()
-		if small: return
+		if live: return
 		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
 		var id: String = loadout.get("skin", "")
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
@@ -657,7 +683,7 @@ func refresh_preview() -> void:
 		sprite.set_meta("shop_preview_actor", target + "/" + context)
 		action_left = 0
 		action_queue.clear()
-	var factor = 2.0
+	var factor = 1.32 if embedded else 2.0
 	if small:
 		factor = 0.9 if app.model.state.mode == "garden" else 1.0
 	else:
@@ -737,6 +763,8 @@ func _process(delta: float) -> void:
 
 func show_transaction_notice(message: String) -> void:
 	transaction_notice = message
+	if embedded:
+		detail.tooltip_text = message
 	app.notify(message)
 
 func clear_transaction_notice() -> void:
@@ -862,7 +890,7 @@ func reset_preview() -> void:
 	refresh()
 
 func _input(event: InputEvent) -> void:
-	if active and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if active and not embedded and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
 		app.close_modal()
 

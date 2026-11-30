@@ -14,7 +14,7 @@ func settle() -> void:
 	for i in range(5): await process_frame
 func click(control: Control, mouse_button: MouseButton = MOUSE_BUTTON_LEFT) -> void:
 	if control.name.begins_with("Product_"):
-		app.shop_view.scroll.ensure_control_visible(control)
+		control.get_parent().get_parent().ensure_control_visible(control)
 		await settle()
 	elif is_instance_valid(app.companion_menu_scroll) and app.companion_menu_scroll.is_ancestor_of(control):
 		app.companion_menu_scroll.ensure_control_visible(control)
@@ -37,8 +37,12 @@ func button_with_text(parent: Node, title: String) -> Button:
 	for button in parent.find_children("*", "Button", true, false):
 		if button.text == title: return button
 	return null
+func active_shop() -> Control:
+	if is_instance_valid(app.manage_center) and is_instance_valid(app.manage_center.shop_host):
+		return app.manage_center.shop_host
+	return app.shop_view
 func product(id: String) -> Control:
-	return app.shop_view.grid.find_child("Product_" + id, false, false)
+	return active_shop().grid.find_child("Product_" + id, false, false)
 func capture(name: String, viewport: Viewport) -> void:
 	await RenderingServer.frame_post_draw
 	var path = folder + "/" + name + ".png"
@@ -212,40 +216,62 @@ func run() -> void:
 	app.main_view.sync_actors()
 	app.switch_mode("garden")
 	await settle()
-	var garden_title := app.desktop_view.get_node_or_null("GardenTitle") as Label
+	var garden_title := app.desktop_view.find_child("GardenTitle", true, false) as Label
 	check(is_instance_valid(garden_title) and garden_title.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER
 		and garden_title.vertical_alignment == VERTICAL_ALIGNMENT_CENTER, "garden title is centered in its plaque")
 	await click(app.desktop_view.garden_menu_button)
-	check(app.companion_menu.visible and not app.shop_open()
-		and button_with_text(app.modal,"萝卜小铺 · 装扮商城") == null, "garden menu has no storefront link")
-	app.close_modal()
+	check(app.manage_open() and not app.shop_open()
+		and button_with_text(app.manage_window,"萝卜小铺 · 装扮商城") == null
+		and button_with_text(app.manage_window,"逛萝卜小铺") == null, "garden menu has no storefront link")
+	app.close_manage_center()
 	await settle()
-	for mode in ["garden", "pet"]:
+	app.desktop_view.toggle_garden_quick_bar()
+	await settle()
+	await click(app.desktop_view.garden_quick_bar.get_child(4))
+	var garden_shop_deadline := Time.get_ticks_msec() + 5000
+	while not is_instance_valid(app.manage_center.shop_host) and Time.get_ticks_msec() < garden_shop_deadline:
+		await process_frame
+	var garden_shop: Control = app.manage_center.shop_host
+	check(is_instance_valid(garden_shop) and app.manage_open() and not app.modal_open, "garden quick bar opens the embedded shop")
+	if is_instance_valid(garden_shop):
+		var drag_regions: Array = app.desktop_view.find_children("*", "Control", false, false)
+		drag_regions = drag_regions.filter(func(node): return node.mouse_default_cursor_shape == Control.CURSOR_MOVE)
+		check(drag_regions.size() == 1 and drag_regions[0].tooltip_text.is_empty(), "garden keeps its plaque drag handle during preview")
+		var actual_sprite: AnimatedSprite2D = app.desktop_view.sprite
+		var actual_frames: SpriteFrames = actual_sprite.sprite_frames
+		garden_shop.change_scope("monster")
+		await settle()
+		await click(garden_shop.grid.find_child("Product_slime_garden", false, false))
+		check(garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), "garden previews monster in the fitting room")
+		await click(garden_shop.compare_button)
+		check(garden_shop.comparing and garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {}), "garden compares the saved look in the fitting room")
+		await click(garden_shop.compare_button)
+		check(not garden_shop.comparing and garden_shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("slime", "battle", {"skin":"slime_garden"}), "garden restores its fitting draft")
+		check(actual_sprite.sprite_frames == actual_frames, "garden partner retains its saved appearance during fitting")
+		await capture("garden_storefront", app.manage_window)
+		app.close_manage_center()
+		await settle()
+		check(not is_instance_valid(garden_shop) and actual_sprite.sprite_frames == actual_frames, "closing discards the fitting room and retains the saved garden actor")
+	for mode in ["pet"]:
 		var shop_entry: Button
-		if mode == "garden":
-			shop_entry = button_with_text(app.desktop_view,"商城")
-		else:
-			var pet_entry := button_with_text(app.desktop_view,"桌宠模式")
-			check(is_instance_valid(pet_entry), "garden header exposes desktop pet mode")
-			if not is_instance_valid(pet_entry): break
-			await click(pet_entry)
-			check(app.model.state.mode == "pet", "garden button switches directly to desktop pet mode")
-			await click(app.desktop_view.character, MOUSE_BUTTON_RIGHT)
-			shop_entry = app.modal.find_child("PetShopButton",true,false) as Button
-			if is_instance_valid(shop_entry):
-				var card := shop_entry.get_parent()
-				var shop_icon := card.get_child(0).get_child(0) as TextureRect
-				check(card.get_parent().get_meta("menu_card",false) and shop_icon != null and shop_icon.texture != null, "desktop pet context menu shows the shop icon on its own card")
+		app.desktop_view.toggle_garden_quick_bar()
+		await settle()
+		var pet_entry := app.desktop_view.garden_quick_bar.get_child(2) as Button
+		check(is_instance_valid(pet_entry), "garden quick bar exposes desktop pet mode")
+		if not is_instance_valid(pet_entry): break
+		await click(pet_entry)
+		check(app.model.state.mode == "pet", "quick bar switches directly to desktop pet mode")
+		await click(app.desktop_view.character, MOUSE_BUTTON_RIGHT)
+		shop_entry = app.modal.find_child("PetShopButton",true,false) as Button
+		if is_instance_valid(shop_entry):
+			var card := shop_entry.get_parent()
+			var shop_icon := card.get_child(0).get_child(0) as TextureRect
+			check(card.get_parent().get_meta("menu_card",false) and shop_icon != null and shop_icon.texture != null, "desktop pet context menu shows the shop icon on its own card")
 		check(is_instance_valid(shop_entry), mode + " exposes its shop entry")
 		if not is_instance_valid(shop_entry): break
 		await click(shop_entry)
 		check(await storefront_ready(), mode + " shop entry opens the storefront")
 		if not app.shop_open(): break
-		if mode == "garden":
-			var drag_regions: Array = app.desktop_view.find_children("*", "Control", false, false)
-			drag_regions = drag_regions.filter(func(node): return node.mouse_default_cursor_shape == Control.CURSOR_MOVE)
-			check(drag_regions.size() == 2 and drag_regions.all(func(node): return node.tooltip_text.is_empty()),
-				"garden drag regions remain available without showing hover hints over the shop preview")
 		await settle()
 		shop = app.shop_view
 		fit(shop, mode)
@@ -352,7 +378,7 @@ func verify_disguise_equipment() -> void:
 	var guard: Dictionary = app.model.state.battle.guardians.back()
 	var battle_sprite: AnimatedSprite2D = app.main_view.nodes[guard.id].sprite
 	check(battle_sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "battle", outfit), "main field renders the purchased disguise")
-	app.model.state.camp.selected_companion_id = "deepseek"
+	app.model.camp_goals.select_actor("deepseek")
 	app.switch_mode("garden")
 	await settle()
 	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "garden renders the saved disguise")
@@ -361,7 +387,7 @@ func verify_disguise_equipment() -> void:
 	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "desktop pet renders the saved disguise")
 
 func select_scene(id: String) -> void:
-	var shop = app.shop_view
+	var shop = active_shop()
 	for i in range(shop.targets.item_count):
 		if shop.targets.get_item_metadata(i) == id:
 			shop.targets.select(i)
@@ -381,7 +407,7 @@ func verify_scene_equipment() -> void:
 	await capture("field_default_battle",root)
 	app.switch_mode("garden")
 	await settle()
-	check(app.desktop_view.planter_picture.texture == default_field, "default artwork appears in the garden")
+	check(app.desktop_view.garden_scene.beds[0].bed_texture() == default_field, "default artwork appears in the garden")
 	await capture("field_default_garden",app.companion_window)
 	app.switch_mode("main")
 	await settle()
@@ -466,22 +492,34 @@ func verify_scene_equipment() -> void:
 	app.model.state.battle.goal = goal
 	app.switch_mode("garden")
 	await settle()
-	check(app.desktop_view.planter_picture.texture == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"),"garden renders the saved field design")
+	check(app.desktop_view.garden_scene.beds[0].bed_texture() == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"),"garden renders the saved field design")
 	await app.open_shop()
+	var garden_shop_deadline := Time.get_ticks_msec() + 5000
+	while not is_instance_valid(app.manage_center.shop_host) and Time.get_ticks_msec() < garden_shop_deadline:
+		await process_frame
 	await settle()
-	shop = app.shop_view
+	shop = app.manage_center.shop_host
+	check(is_instance_valid(shop), "garden scene shop lives in the management centre")
+	if not is_instance_valid(shop):
+		return
 	await click(shop.scope_buttons.scene)
 	await select_scene("scene_seed")
 	await click(product("scene_seed_honey"))
-	check(shop.scene_preview == null and not shop.clip_picker.visible and app.desktop_view.sprite.visible,
-		"small scene shop reserves space for products and leaves the real companion visible")
+	check(shop.embedded and shop.wallet == null, "garden scene shop shares the centre header and wallet")
+	check(is_instance_valid(shop.scene_preview) and shop.scene_preview.visible,
+		"wide garden shop keeps its scene preview panel")
 	var filter_row: HBoxContainer = shop.targets.get_parent()
 	var sort := filter_row.get_child(-1) as OptionButton
 	check(sort != null and sort.is_visible_in_tree() and sort.get_item_text(0) == "推荐",
 		"sort shares the scene selector row")
 	check(shop.find_children("*", "LineEdit", true, false).all(func(input): return input.placeholder_text != "搜装扮"),
 		"shop has no product search box")
-	check(app.model.cosmetic_shop.outfit(app.model.state.profile,"scene_seed").get("skin") == "scene_seed_jar","small shop also keeps trial state separate")
-	fit(shop,"small scene store")
-	await capture("scene_models_small_shop",app.companion_menu)
-	app.close_modal()
+	check(app.model.cosmetic_shop.outfit(app.model.state.profile,"scene_seed").get("skin") == "scene_seed_jar","garden shop also keeps trial state separate")
+	var bounds: Rect2 = shop.get_global_rect().grow(1)
+	for control in [shop.targets, shop.grid.get_parent(), shop.slots, shop.buy_button, shop.apply_button, shop.clip_picker, shop.compare_button, shop.reset_button]:
+		if control == null:
+			continue
+		check(bounds.encloses(control.get_global_rect()),
+			"garden shop control stays inside its page: " + str(control))
+	await capture("scene_models_small_shop",app.manage_window)
+	app.close_manage_center()

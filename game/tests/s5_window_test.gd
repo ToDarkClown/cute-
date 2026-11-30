@@ -23,6 +23,12 @@ func native(window: Window) -> Dictionary:
 	var handle=DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE,window.get_window_id());var output=[]
 	OS.execute("python",["-c","import ctypes,json,sys;u=ctypes.windll.user32;u.IsWindowVisible.argtypes=[ctypes.c_void_p];u.IsIconic.argtypes=[ctypes.c_void_p];h=int(sys.argv[1]);print(json.dumps(dict(visible=bool(u.IsWindowVisible(h)),iconic=bool(u.IsIconic(h)))))",str(handle)],output)
 	return JSON.parse_string(output[0]) if not output.is_empty() else {}
+func button_with_text(root_node: Node, value: String) -> Button:
+	for node in root_node.find_children("*", "Button", true, false):
+		var button := node as Button
+		if button != null and button.text == value and button.is_visible_in_tree():
+			return button
+	return null
 func check_tray(expected: bool, label: String) -> void:
 	check(app.tray != null and app.tray.visible == expected and app.tray.get_rect().has_area() == expected,
 		label + (" shows the Windows tray icon" if expected else " hides the Windows tray icon"))
@@ -60,6 +66,28 @@ func press_windows(keys: Array) -> void:
 	check(OS.execute("python",args)==0,"Windows sends the test key chord")
 	await create_timer(.18).timeout
 
+func check_arcade_boss_key() -> void:
+	for source in ["main_menu", "hub"]:
+		if source == "hub":app.open_arcade_hub()
+		app.start_arcade_game("play_pea")
+		await frames()
+		var win: Window = app.companion_window
+		check(app.arcade_source == source and native(win).get("visible",false), source + " opens the native arcade window")
+		var area := DisplayServer.screen_get_usable_rect(win.current_screen)
+		for offset in [Vector2i(32, 48), Vector2i(84, 96)]:
+			win.position = area.position + offset
+			await frames()
+			var before := win.position
+			await press_windows([18,81])
+			check(app.minimized_to_tray and not win.visible, source + " Alt+Q hides the arcade window")
+			await press_windows([18,81])
+			native_samples.append({"label":source + " Alt+Q", "before":str(before), "after":str(win.position)})
+			check(not app.minimized_to_tray and native(win).get("visible",false) and win.position == before,
+				"%s Alt+Q restores arcade position %s (actual %s)" % [source, before, win.position])
+		app.desktop_view.exit_activity()
+		if source == "hub":app.close_arcade_hub()
+		await frames()
+
 func check_boss_key() -> void:
 	for i in range(80):
 		if app.boss_key.ready:break
@@ -87,6 +115,7 @@ func check_boss_key() -> void:
 	await press_windows([18,81])
 	check(not app.minimized_to_tray and native(root).get("visible",false),"global Alt+Q restores main while Godot is unfocused")
 	check(not AudioServer.is_bus_mute(master), "Alt+Q restores the original audio output")
+	await check_arcade_boss_key()
 	app.switch_mode("pet")
 	app.model.camp_goals.start_activity("play_pea")
 	app.resize_companion()
@@ -177,32 +206,46 @@ func run() -> void:
 	check(app.model.state.mode == "garden" and not menu.visible, "footer button returns to the garden and closes the pet menu")
 	app.set_companion_scale("garden",1.25);await frames()
 	check(app.companion_window.size==Vector2i(600,375) and is_equal_approx(app.companion_scale("pet"),1.9),"garden and pet size preferences stay independent")
+	var garden_position: Vector2i = app.companion_window.position
+	var garden_size: Vector2i = app.companion_window.size
 	right_click_at(Vector2(28,66));await frames()
-	check_quit_button("garden")
-	check(app.modal.find_child("garden_scale_slider",true,false)!=null and app.modal.find_children("*_scale_slider","HSlider",true,false).size()==1,
-		"garden menu shows only the garden size")
-	var garden_return_button := app.modal_actions.get_child(0) as Button
-	check(app.modal_actions.get_child_count() == 2 and garden_return_button != null
-		and garden_return_button.text == "回主线" and garden_return_button.is_visible_in_tree(),
-		"garden menu footer offers return to main followed by quit")
-	garden_return_button.pressed.emit();await frames()
-	check(app.model.state.mode == "main" and not menu.visible, "garden footer returns to main and closes the menu")
+	# S6 third-stage A: the six-tab sheet became the independent management centre.
+	check(app.manage_open() and app.manage_center.page_id == "overview", "garden right-click opens the management centre")
+	check(app.companion_window.position == garden_position and app.companion_window.size == garden_size,
+		"opening the management centre never moves or resizes the garden")
+	app.manage_center.open_page("settings");await frames()
+	check(app.manage_window.find_child("garden_scale_slider",true,false)!=null
+		and app.manage_window.find_children("*_scale_slider","HSlider",true,false).size()==1,
+		"settings page owns the only garden size slider")
+	var quit_button := button_with_text(app.manage_window, "退出并保存") as Button
+	check(quit_button != null, "settings page exposes save and quit")
+	app.manage_center.open_page("overview");await frames()
+	var manage_back := app.manage_window.find_child("ManageBack",true,false) as Button
+	check(manage_back != null and manage_back.text == "返回小院", "centre footer ends with return to the garden")
+	manage_back.pressed.emit();await frames()
+	check(not app.manage_open() and app.model.state.mode == "garden", "returning from the centre keeps the garden mode")
+	app.s4_menu.garden_menu();await frames()
+	var main_mode_button := button_with_text(app.manage_window, "塔防主线") as Button
+	check(app.manage_open() and main_mode_button != null, "centre footer offers the other modes")
+	main_mode_button.pressed.emit();await frames()
+	check(app.model.state.mode == "main" and not app.manage_open(), "footer mode switch closes the centre")
 	app.switch_mode("garden");await frames()
 	await shot("garden_125")
 	var area=DisplayServer.screen_get_usable_rect(app.companion_window.current_screen)
 	for corner in [area.position,area.end-app.companion_window.size]:
 		app.companion_window.position=corner
 		app.s4_menu.garden_menu();await frames()
-		var menu_bounds=Rect2i(menu.position,menu.size)
-		check(area.encloses(menu_bounds),"garden popup stays within usable desktop at "+str(corner))
-		check(not Rect2i(app.companion_window.position,app.companion_window.size).encloses(menu_bounds),"popup can extend beyond garden")
-		check(app.companion_window.position==corner,"menu opening never moves the garden")
-		app.close_modal()
+		var manage_bounds=Rect2i(app.manage_window.position,app.manage_window.size)
+		check(area.encloses(manage_bounds),"management centre stays within usable desktop at "+str(corner))
+		check(not Rect2i(app.companion_window.position,app.companion_window.size).encloses(manage_bounds),"centre can extend beyond the garden")
+		check(app.companion_window.position==corner,"opening the centre never moves the garden")
+		app.close_manage_center()
 	app.s4_menu.garden_menu();await frames()
 	var remaining=app.model.state.camp.remaining;app.hide_desktop();await frames();sample("tray_garden")
 	check(app.minimized_to_tray and not app.companion_window.visible,"minimize hides both windows and retains tray")
 	check_tray(true, "Hide garden to tray")
 	check(not menu.visible and not native(menu).get("visible",true),"minimize dismisses the floating menu")
+	check(not app.manage_open(),"minimize also hides the management centre")
 	app.apply_mode();await frames();check(not app.companion_window.visible,"settings refresh cannot unhide tray-resident game")
 	await create_timer(1.15).timeout;check(app.model.state.camp.remaining==remaining,"hidden garden does not advance crop across periodic window checks")
 	app.tray.pressed.emit(MOUSE_BUTTON_LEFT,Vector2i.ZERO);await frames()

@@ -145,11 +145,18 @@ func run() -> void:
 	var b=app.model.state.battle;var snapshot=b.duplicate(true);app.switch_mode("garden");await frames()
 	check(app.companion_window.visible and root.mode==Window.MODE_MINIMIZED and app.companion_window.size==Vector2i(960,600),"exclusive native garden uses readable fixed pixel size")
 	check(app.model.state.battle==snapshot,"switch keeps exact battle")
-	for point in [Vector2(2,2),Vector2(240,65),Vector2(470,225),Vector2(250,296)]:
-		mouse_at(point,true)
-		check(is_instance_valid(app.window_drag_handle),"garden background drag at "+str(point))
-		mouse_at(point,false)
-		check(app.window_drag_handle==null,"garden background drag releases")
+	# Third stage A moved the drag affordance onto the wooden sign. The open
+	# desktop gaps are cut out of the native region, so they must pass through
+	# instead of grabbing the window. Push coordinates are canvas units.
+	var sign_point: Vector2 = app.desktop_view.garden_scene.SIGN_BOARD.get_center()
+	mouse_at(sign_point,true)
+	check(is_instance_valid(app.window_drag_handle),"garden wooden sign starts a window drag")
+	mouse_at(sign_point,false)
+	check(app.window_drag_handle==null,"garden wooden sign drag releases")
+	for gap in [Vector2(1,1),Vector2(478,296),Vector2(240,3)]:
+		mouse_at(gap,true)
+		check(not is_instance_valid(app.window_drag_handle),"garden desktop gap passes through at "+str(gap))
+		mouse_at(gap,false)
 	await capture("garden",app.companion_window)
 	app.switch_mode("pet");await frames();check(app.companion_window.size==app.desktop_view.PetLife.CANVAS * 2,"native pet size")
 	check(app.companion_window.unresizable and app.companion_window.borderless,"pet has no native resize border")
