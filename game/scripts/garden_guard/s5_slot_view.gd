@@ -48,6 +48,8 @@ const CRUISE_END = 2.55
 const SPIN_CLOSING_BEATS = [2.99, 3.15, 3.35, 3.60, 3.85, SPIN_TIME]
 # Measured note starts in the V3 draw and spawn WAVs, in source seconds.
 const DRAW_FLASH_ONSETS = [0.0, .388, .643, .898]
+const TRAIN_DEPARTURE_FLASH_ONSETS = [0.0, .26]
+const TRAIN_DEPARTURE_FLASH_TIME := .49
 const AWARD_SPAWN_NOTE_INTERVAL = .068
 const AWARD_SPAWN_NOTE_COUNT = 19
 const STOP_BEAT = .20
@@ -61,7 +63,9 @@ const REPEAT_INTERVAL = .075
 ## 扣款飘字落在中央显示屏上：够大、可读，又不压住永久金币、灯圈与按钮。
 const STAKE_BADGE_AREA = Rect2(286, 58, 374, 36)
 const VOICE_TAIL = .08
-const CELEBRATION_TIME := 2.6
+const ORDINARY_CELEBRATION_TIME := 2.6
+const SMALL_TRIPLE_STEP := .52
+const LARGE_TRIPLE_STEP := .83
 const BULB_COLORS := [Color("ff625e"), Color("ffa759"), Color("ffe26b"),
 	Color("7ee294"), Color("57cbe9"), Color("b38bfa")]
 var app: Node
@@ -89,7 +93,7 @@ var awards_at := -1.0
 var voice_played := false
 var voice_duck := 0.0
 var celebration_rim: ColorRect
-var celebration_left := 0.0
+var celebration_age := -1.0
 var draw_count := 0
 var total_label: Label
 var total_ink: ShaderMaterial
@@ -137,7 +141,9 @@ func setup(controller: Node, parent_view: Control) -> void:
 	size = Vector2(CANVAS)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	fruit = activity().kind == Rules.FRUIT
-	stake_hint = " / ".join(PackedStringArray(Rules.STAKES.map(func(value): return str(value))))
+	if fruit:
+		stake_hint = "%d 起，每次 ±%d，上限 %s" % [
+			Rules.FRUIT_BET_STEP, Rules.FRUIT_BET_STEP, app.model.Economy.format(Rules.FRUIT_BET_MAX)]
 	font_size_bonus = 2 if app.model.state.settings.large_text else 0
 	for actor in Rules.FRUIT_ACTORS if fruit else Rules.REEL_ACTORS:
 		var portrait: Texture2D = app.art.portrait(actor)
@@ -441,6 +447,8 @@ func begin_fruit_round(a: Dictionary) -> void:
 	var offset := int(a.stop) - maxi(0, prior_lamp) - MIN_LAMP_STEPS
 	lamp_beats = fruit_lamp_beats(MIN_LAMP_STEPS + posmod(offset, count))
 	prepare_fruit_round(a)
+	if fruit_audio_enabled() and jackpot_victory(a):
+		sounds.clip("fruit_victory")
 	if not app.model.state.settings.reduced_motion and fruit_audio_enabled():
 		play_fruit_events()
 
@@ -483,14 +491,16 @@ func finish_motion() -> void:
 func can_skip_fruit() -> bool:
 	return fruit_win.active or (motion == "spin" and elapsed >= SPIN_TIME)
 
-## 结算音效按真实盈亏分档：未中奖 / 中性到账 / 盈利庆祝。
+func jackpot_victory(a: Dictionary) -> bool:
+	return not SlotPanel.voice_kind(a).is_empty() and FruitWinEffect.round_net(a) > 0
+
+## 大奖的胜利曲从结算开始完整播放，其余回合沿用到账音。
 func fruit_settle_cue(a: Dictionary) -> AudioStream:
 	var net := int(a.paid) - Rules.bet_total(a.staked)
 	if int(a.paid) <= 0:
 		return sounds.clip("miss")
 	if net > 0:
-		var kind := SlotPanel.voice_kind(a)
-		return Sounds.FRUIT_WIN if kind.is_empty() else sounds.clip("close_" + kind)
+		return sounds.clip("fruit_victory") if jackpot_victory(a) else Sounds.FRUIT_WIN
 	return sounds.clip("payout_even" if net == 0 else "payout_short")
 
 func skip_fruit_win() -> void:
@@ -515,29 +525,32 @@ func begin_celebration(a: Dictionary) -> void:
 	var net := FruitWinEffect.round_net(a)
 	if a.gifts.is_empty() or int(a.paid) <= 0 or net < 0 or (jackpot and net == 0):
 		return
-	celebration_left = CELEBRATION_TIME
+	celebration_age = 0.0
 	celebration_rim.visible = jackpot
 	update_celebration(0.0)
 
 func clear_celebration() -> void:
-	celebration_left = 0.0
+	celebration_age = -1.0
 	celebration_rim.hide()
 	queue_redraw()
 
 func update_celebration(dt: float) -> void:
-	celebration_left = maxf(0.0, celebration_left - dt)
-	if celebration_left == 0.0:
+	var last_frame := floori(celebration_age * 30.0)
+	celebration_age += dt
+	if not celebration_rim.visible and celebration_age >= ORDINARY_CELEBRATION_TIME:
 		clear_celebration()
 		return
-	var age := CELEBRATION_TIME - celebration_left
+	if dt > 0.0 and floori(celebration_age * 30.0) == last_frame:
+		return
 	var reduced: bool = app.model.state.settings.reduced_motion
 	var material := celebration_rim.material as ShaderMaterial
-	material.set_shader_parameter("phase", 0.0 if reduced else age * .19)
+	material.set_shader_parameter("phase", 0.0 if reduced else fposmod(celebration_age * .19, 1.0))
 	material.set_shader_parameter("strength", celebration_strength() * (.45 if reduced else 1.0))
 	queue_redraw()
 
 func celebration_strength() -> float:
-	return smoothstep(0.0, .18, CELEBRATION_TIME - celebration_left) * smoothstep(0.0, .42, celebration_left)
+	var fade := 1.0 if celebration_rim.visible else smoothstep(0.0, .42, ORDINARY_CELEBRATION_TIME - celebration_age)
+	return smoothstep(0.0, .18, celebration_age) * fade
 
 ## 开发环境固定样本：全部由正式规则拼出，只在本机预览，不碰真实回合与钱包。
 const FRUIT_SAMPLES := [
@@ -554,12 +567,12 @@ const FRUIT_SAMPLES := [
 	{"name": "开火车 12 节 · 含零金币格", "stop": 9, "special": "train", "cars": 12, "bets": {}},
 	{"name": "小三元", "stop": 9, "special": "small_triple", "bets": {}},
 	{"name": "大三元", "stop": 9, "special": "large_triple", "bets": {}},
-	{"name": "超级大奖", "stop": 9, "special": "super", "bets": {}},
-	{"name": "最高合法派彩 480000", "stop": 9, "special": "super", "stake": 1000, "bets": {}},
+	{"name": "大满贯", "stop": 9, "special": "super", "bets": {}},
+	{"name": "大满贯 · 480000", "stop": 9, "special": "super", "stake": 1000, "bets": {}},
 	{"name": "开火车 24 节 · 最长", "stop": 9, "special": "train", "cars": 24, "bets": {}},
 	{"name": "左小篮球鸡 · 额外大三元", "stop": 2, "special": "large_triple", "bets": {}},
 	{"name": "右小篮球鸡 · 额外小三元", "stop": 4, "special": "small_triple", "bets": {}},
-	{"name": "大篮球鸡 · 全圈超级大奖", "stop": 3, "special": "chicken_super", "bets": {0: 500, 2: 0, 7: 0}},
+	{"name": "大篮球鸡 · 全圈大满贯", "stop": 3, "special": "chicken_super", "bets": {0: 500, 2: 0, 7: 0}},
 ]
 
 func sample_round(index: int) -> Dictionary:
@@ -619,7 +632,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			preview_fruit_win(sample)
 	elif fruit and preview_enabled and event.keycode == KEY_F9 and not app.modal_open:
 		preview_fruit_win(FRUIT_SAMPLES.size())
-	elif fruit and event.keycode == KEY_SPACE and (can_skip_fruit() or celebration_left > 0.0) and not app.modal_open:
+	elif fruit and event.keycode == KEY_SPACE and can_skip_fruit() and not app.modal_open:
 		skip_fruit_win()
 	elif not fruit and event.keycode == KEY_SPACE and reel_win.active and not app.modal_open:
 		skip_reel_win()
@@ -655,11 +668,8 @@ func _process(dt: float) -> void:
 	var a := activity()
 	if a.is_empty():
 		return
-	if fruit and celebration_left > 0.0:
-		if a.paused:
-			clear_celebration()
-		else:
-			update_celebration(dt)
+	if fruit and celebration_age >= 0.0 and not a.paused:
+		update_celebration(dt)
 	if held_index >= 0:
 		if not ready_to_act():
 			stop_repeat()
@@ -748,6 +758,8 @@ func prepare_fruit_round(a: Dictionary) -> void:
 	voice_at = reveal_at + .09
 	var spoken := narrator.length(voice_kind) if fruit_audio_enabled() else 0.0
 	awards_at = maxf(reveal_at + SPECIAL_TITLE_TIME, voice_at + spoken + VOICE_TAIL)
+	if voice_kind == "train":
+		awards_at += TRAIN_DEPARTURE_FLASH_TIME
 	duration = awards_at
 	if Rules.is_continuous_award(a):
 		prepare_train(a)
@@ -759,9 +771,14 @@ func prepare_fruit_round(a: Dictionary) -> void:
 func prepare_train(a: Dictionary) -> void:
 	var landings := PackedFloat32Array()
 	var count: int = a.gifts.size()
+	var train: bool = a.special == "train"
+	var end_step := LARGE_TRIPLE_STEP if train else .41
+	var cruise_step := SMALL_TRIPLE_STEP if count >= 10 else .65
+	if not train:
+		cruise_step = .185 if count >= 10 else .30
 	for index in range(count):
 		var ramp := minf(1.0, minf(index * .42, (count - 1 - index) * .40))
-		var step := lerpf(.41, .185 if count >= 10 else .30, ramp)
+		var step := lerpf(end_step, cruise_step, ramp)
 		var landing := duration + step
 		award_times.append(Vector3(duration, duration, landing))
 		landings.append(landing - awards_at)
@@ -770,7 +787,7 @@ func prepare_train(a: Dictionary) -> void:
 	duration += .42
 
 func prepare_special_hits(a: Dictionary) -> void:
-	var step: float = {"small_triple": .52, "large_triple": .83, "super": .34}[voice_kind]
+	var step: float = {"small_triple": SMALL_TRIPLE_STEP, "large_triple": LARGE_TRIPLE_STEP, "super": .34}[voice_kind]
 	for index in range(a.gifts.size()):
 		var landing := duration + step
 		award_times.append(Vector3(duration, duration, landing))
@@ -865,7 +882,8 @@ func refresh() -> void:
 	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
 		return
 	last_signature = signature
-	counter.text = "永久金币  %s" % app.model.Economy.format(display_balance())
+	var balance_prefix := "金币" if fruit else "永久金币"
+	counter.text = "%s  %s" % [balance_prefix, app.model.Economy.format(display_balance())]
 	details_button.disabled = not allowed or (not fruit and reel_win.active)
 	var counting := motion == "spin" and last_coin_sound >= 0.0 and elapsed - last_coin_sound < .14
 	var wallet_pop: float = fruit_win.wallet_pulse() if fruit else reel_win.wallet_pulse()
@@ -1005,12 +1023,17 @@ func display_balance() -> int:
 	return maxi(0, available_amount() - fruit_pending())
 
 func draw_flash_time() -> float:
-	return Sounds.FRUIT_DRAW.get_length() if int(fruit_round().stop) in Rules.draw_cells() else 0.0
+	var a := fruit_round()
+	var draw_stop: bool = int(a.stop) in Rules.draw_cells() or a.special == "train"
+	return Sounds.FRUIT_DRAW.get_length() if draw_stop else 0.0
 
 func draw_flash_strength() -> float:
 	var age := elapsed - SPIN_TIME
 	if motion.is_empty() or age < 0.0 or draw_flash_time() <= 0.0:
 		return -1.0
+	if voice_kind == "train" and elapsed >= awards_at - TRAIN_DEPARTURE_FLASH_TIME and elapsed < awards_at:
+		var departure_age := elapsed - (awards_at - TRAIN_DEPARTURE_FLASH_TIME)
+		return flash_on_beats(departure_age, TRAIN_DEPARTURE_FLASH_ONSETS, .09, .21)
 	if age < draw_flash_time():
 		if age < DRAW_FLASH_ONSETS[1]:
 			return 1.0 - smoothstep(.27, .344, age)
@@ -1045,23 +1068,24 @@ func award_route(a: Dictionary, flight: int) -> Vector2i:
 	var first: int = a.gifts[flight - 1] if train and flight > 0 else a.stop
 	var count := Rules.TRACK.size()
 	var steps := posmod(int(a.gifts[flight]) - first, count)
-	if not train and a.gifts.size() <= 3 and steps < count / 2.0:
+	if not a.special.is_empty() and not train and steps > count / 2.0:
+		steps -= count
+	elif a.special.is_empty() and steps < count / 2.0:
 		steps += count
 	return Vector2i(first, steps)
 
-func award_step(route: Vector2i, timing: Vector3, time: float) -> int:
+func award_distance(route: Vector2i, timing: Vector3, time: float) -> float:
 	var progress := clampf(inverse_lerp(timing.y, timing.z, time), 0.0, 1.0)
-	var travel: float = Tween.interpolate_value(0.0, float(route.y), progress, 1.0, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
-	return floori(travel)
+	return Tween.interpolate_value(0.0, float(absi(route.y)), progress, 1.0, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 
 func lamp_trail(index: int, head: int) -> float:
 	if motion != "spin" or elapsed >= SPIN_TIME:
 		return 0.0
 	var behind := posmod(head - index, Rules.TRACK.size())
-	if behind == 0 or behind > 7 or behind > lamp_step:
+	if behind == 0 or behind > 10 or behind > lamp_step:
 		return 0.0
 	var passed := elapsed - lamp_beats[lamp_step - behind]
-	return clampf(1.17 - passed / .63 - float(behind) / 10.0, 0.0, 1.0)
+	return clampf(1.28 - passed / .95 - float(behind) / 12.0, 0.0, 1.0)
 
 func cabinet_style(fill: Color, border: Color, radius: int, width: int = 2) -> StyleBoxFlat:
 	var id := [fill, border, radius, width]
@@ -1222,7 +1246,7 @@ func draw_fruit() -> void:
 	var flash := draw_flash_strength()
 	var chase := award_chase(a)
 	var bets := a.staked as Array if motion == "spin" else a.repeat_bets as Array
-	ink("左键加押 · 右键减少 · %s 金币" % stake_hint, Vector2(222, 67), 12, MINT)
+	ink("左键加押 · 右键减少 · %s" % stake_hint, Vector2(222, 67), 12, MINT)
 	box(Rect2(18, 112, 645, 294), BED, Color("9c8050"), 14)
 	var shake := Vector2.ZERO
 	var strike := elapsed + (fruit_win.time if fruit_win.active else 0.0) - SPIN_TIME
@@ -1233,6 +1257,8 @@ func draw_fruit() -> void:
 		draw_lamp(a, i, highlighted, shown_lamps, flash, chase, bets)
 	if Rules.is_continuous_award(a):
 		draw_train_couplings(a, shown_lamps)
+	elif not a.special.is_empty() and chase.x >= 0:
+		draw_special_chase_light(a)
 	SlotPanel.draw(self)
 	draw_set_transform(Vector2.ZERO)
 	# 底部操作台：一体压铸的凹面板，投入键与开始键都坐在上面。
@@ -1277,8 +1303,9 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 	tile_rect = Rect2(tile_rect.get_center() - LAMP_SIZE * zoom * .5, LAMP_SIZE * zoom)
 	var hit_flash := FruitWinEffect.envelope(lamp_age, FruitWinEffect.HIT_TIME) if impact_grade > 0 else 0.0
 	var power: float = fruit_win.lamp_power(index)
-	var behind := posmod(chase.x - index, Rules.TRACK.size())
-	var chase_light := 1.0 - .18 * behind if chase.x >= 0 and behind <= chase.y else 0.0
+	var direction := -1 if chase.y < 0 else 1
+	var behind := posmod((chase.x - index) * direction, Rules.TRACK.size())
+	var chase_light := 1.0 - .18 * behind if chase.x >= 0 and behind <= absi(chase.y) else 0.0
 	var trail := lamp_trail(index, highlighted)
 	var glow: float = maxf(maxf(power, hit_flash), maxf(chase_light, trail))
 	var dim := 0.0
@@ -1307,7 +1334,7 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 			rim = Color("e5fff0") if prize and continuous else Color("fff8cc")
 	if trail > 0.0 and not head:
 		# 余辉：比主灯暗一档的暖色，只染边与底色，不盖住格子内容。
-		surface = surface.lerp(Color("ffb347"), trail * .70)
+		surface = surface.lerp(Color("ffae40"), trail * .84)
 		rim = rim.lerp(Color("ffd98a"), trail)
 	surface = surface.darkened(dim).lerp(FruitWinEffect.WarmWhite, maxf(hit_flash * .55, glow * .62))
 	rim = rim.darkened(dim).lerp(FruitWinEffect.Gold, maxf(glow, .0))
@@ -1350,11 +1377,14 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 		draw_rect(tile_rect.grow(-3), Color(FruitWinEffect.WarmWhite, chase_light), false, 3.5 if lead else 2.0, true)
 		if lead:
 			draw_circle(bulb, 6.0, FruitWinEffect.WarmWhite, true, -1, true)
-	if celebration_left > 0.0:
+	if trail > 0.0 and not head:
+		draw_line(Vector2(tile_rect.position.x + 10, tile_rect.end.y - 5),
+			Vector2(tile_rect.end.x - 10, tile_rect.end.y - 5), Color("ffb74f", .66 * trail), 2.5, true)
+	if celebration_age >= 0.0:
 		draw_celebration_bulb(bulb, index, light)
 
 func draw_celebration_bulb(bulb: Vector2, index: int, original: Color) -> void:
-	var age := CELEBRATION_TIME - celebration_left
+	var age := celebration_age
 	var reduced: bool = app.model.state.settings.reduced_motion
 	var phase := float(index) + (0.0 if reduced else age * 3.1)
 	var hue := floori(phase) % BULB_COLORS.size()
@@ -1379,28 +1409,28 @@ func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
 		draw_circle(first.lerp(second, .5), 3.2, Color("ffe0a2"), true, -1, true)
 		first = second
 	var flight := flight_index()
-	var direction: Vector2
-	var head: Vector2
-	if flight >= 0:
-		var next := lamp_center(a.gifts[flight])
-		var timing := award_times[flight]
-		direction = (next - first).normalized()
-		head = first.lerp(next, clampf(inverse_lerp(timing.x, timing.z, elapsed), 0.0, 1.0))
-	elif not shown_lamps.is_empty():
-		var previous := int(a.stop) if shown_lamps.size() == 1 else int(shown_lamps[-2])
-		direction = (first - lamp_center(previous)).normalized()
-		head = first
-	else:
+	if flight < 0:
 		return
-	var edge := direction.orthogonal()
-	head += edge * (13.0 if direction.x != 0.0 else 32.0)
-	draw_line(head - direction * 12, head, Color("183f38"), 7.0, true)
-	draw_colored_polygon(PackedVector2Array([
-		head + direction * 9, head - direction * 6 + edge * 5,
-		head - direction * 6 - edge * 5]), Color("15352f"))
-	draw_colored_polygon(PackedVector2Array([
-		head + direction * 6, head - direction * 4 + edge * 3,
-		head - direction * 4 - edge * 3]), Color("acffe6"))
+	var target := lamp_center(a.gifts[flight])
+	var direction := (target - first).normalized()
+	var trim := maxf(0.0, absf(direction.dot(LAMP_SIZE)) * .5 - 2.0)
+	var source := first + direction * trim
+	var timing := award_times[flight]
+	var progress := clampf(inverse_lerp(timing.x, timing.z, elapsed), 0.0, 1.0)
+	draw_line(source, source.lerp(target - direction * trim, progress), Color("9ae5c5"), 3.4, true)
+
+func draw_special_chase_light(a: Dictionary) -> void:
+	var flight := flight_index()
+	var route := award_route(a, flight)
+	var timing := award_times[flight]
+	var travel := award_distance(route, timing, elapsed)
+	var first := route.x + floori(travel) * signi(route.y)
+	var count := Rules.TRACK.size()
+	var source := lamp_center(posmod(first, count))
+	var target := lamp_center(posmod(first + signi(route.y), count))
+	var bulb := source.lerp(target, fposmod(travel, 1.0)) + Vector2(28, -8)
+	draw_circle(bulb, 9.0, Color("ffcf6e", .25), true, -1, true)
+	draw_circle(bulb, 4.5, FruitWinEffect.WarmWhite, true, -1, true)
 
 ## 底部投入区：实体按键。按下真的往下走，悬停抬亮，不可用时明显退灰。
 func draw_bet_keys(a: Dictionary, bets: Array, due: int) -> void:
@@ -1431,8 +1461,9 @@ func draw_bet_keys(a: Dictionary, bets: Array, due: int) -> void:
 			Color(0, 0, 0, .22), 1.2, true)
 		var shade := Color.WHITE if live else Color(.62, .66, .58)
 		draw_texture_rect(portraits[i], fitted_portrait(portraits[i], spot + Vector2(0, lift) + Vector2(24, 26), 34.0), false, shade)
-		ink(str(bets[i]), spot + Vector2(34, 34) + Vector2(0, lift), 14,
-			GOLD if on and live else MINT if live else Color("8b9a84"), 35, true)
+		var max_bet: bool = bets[i] == Rules.FRUIT_BET_MAX
+		ink(str(bets[i]), spot + Vector2(34, 34) + Vector2(0, lift), 12 if max_bet else 14,
+			GOLD if on and live else MINT if live else Color("8b9a84"), 39 if max_bet else 35, true)
 		var label: String = Rules.FRUIT_LABELS[i]
 		var label_size := 13 - font_size_bonus if label.length() >= 5 else 13
 		ink(label, spot + Vector2(3, 60) + Vector2(0, lift), label_size,
@@ -1468,14 +1499,14 @@ func fruit_lamp_hit_age(a: Dictionary, lamp: int) -> float:
 
 func award_chase(a: Dictionary) -> Vector2i:
 	var flight := flight_index()
-	if flight < 0 or app.model.state.settings.reduced_motion or voice_kind in ["train", "small_triple", "large_triple", "super"]:
+	if flight < 0 or app.model.state.settings.reduced_motion or Rules.is_continuous_award(a):
 		return Vector2i(-1, 0)
 	var timing := award_times[flight]
 	if elapsed < timing.y:
 		return Vector2i(-1, 0)
 	var route := award_route(a, flight)
-	var step := award_step(route, timing, elapsed)
-	return Vector2i(posmod(route.x + step, Rules.TRACK.size()), mini(4, step))
+	var step := floori(award_distance(route, timing, elapsed)) * signi(route.y)
+	return Vector2i(posmod(route.x + step, Rules.TRACK.size()), mini(4, absi(step)) * signi(step))
 
 ## 单次派彩的角色飞入：从真实停下的灯格升到中央肖像位。
 func draw_fruit_reveal(lamp: int, age: float, settled: bool) -> void:

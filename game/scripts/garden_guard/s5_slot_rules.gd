@@ -10,10 +10,12 @@ const VERSION := 8
 const REPLAY := -1
 const REPLAY_ACTOR := "frost_moth"
 const REPLAY_LABEL := "霜扇蛾"
-const SPECIAL_NAMES = {"super": "超级大奖", "train": "开火车", "large_triple": "大三元", "small_triple": "小三元"}
+const SPECIAL_NAMES = {"super": "大满贯", "train": "开火车", "large_triple": "大三元", "small_triple": "小三元"}
 const SMALL_CHICKEN_LAMPS := [2, 4]
 const BIG_CHICKEN_LAMP := 3
 const CHICKEN_SUPER := "chicken_super"
+const FRUIT_BET_STEP := 100
+const FRUIT_BET_MAX := 10000
 static var schedule: Dictionary = Economy.config().cabinets
 static var STAKES: Array = schedule.stakes.map(func(value): return int(value))
 static var TRACK: Array = schedule.fruit.track.map(func(tile): return tile.map(func(value): return int(value)))
@@ -83,9 +85,12 @@ static func winning_lines(grid: Array) -> Array:
 static func bet_total(bets: Array) -> int:
 	return bets.reduce(func(total, bet): return total + int(bet), 0)
 
-static func valid_bets(values: Variant) -> bool:
+static func valid_bets(values: Variant, kind: String = FRUIT) -> bool:
 	return values is Array and values.size() == FRUIT_ACTORS.size() \
-		and values.all(func(value): return valid_stake(value, true))
+		and values.all(func(value):
+			if kind == FRUIT:
+				return ArcadeRandom.integer(value, 0, FRUIT_BET_MAX) and int(value) % FRUIT_BET_STEP == 0
+			return valid_stake(value, true))
 
 static func reel_payout(stake: int, lines: int) -> int:
 	@warning_ignore("integer_division")
@@ -155,7 +160,7 @@ static func adjust_bet(a: Dictionary, balance: int, index: int, amount: int) -> 
 	if a.kind != FRUIT or a.paused or index < 0 or index >= FRUIT_ACTORS.size() or amount not in [-1, 1]:
 		return false
 	var current := int(a.repeat_bets[index])
-	var next := next_stake(current, amount, true)
+	var next := clampi(current + amount * FRUIT_BET_STEP, 0, FRUIT_BET_MAX)
 	if next == current or (next > current and bet_total(a.repeat_bets) - current + next > balance):
 		return false
 	a.repeat_bets[index] = next
@@ -222,7 +227,7 @@ static func valid(a: Dictionary) -> bool:
 	for key in ranges:
 		if not ArcadeRandom.integer(a.get(key), ranges[key][0], ranges[key][1]):
 			return false
-	if not valid_bets(a.get("repeat_bets")) or not valid_bets(a.get("staked")):
+	if not valid_bets(a.get("repeat_bets"), a.kind) or not valid_bets(a.get("staked"), a.kind):
 		return false
 	if not valid_stake(a.get("stake")) or not valid_stake(a.get("round_stake"), true):
 		return false

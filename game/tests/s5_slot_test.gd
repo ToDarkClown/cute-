@@ -140,6 +140,8 @@ func check_rules() -> void:
 	fruit.rng = seed_for_draw()
 	check(m.camp_goals.play_cabinet_round(fruit.id, 0) and fruit.gifts.size() == 1 and fruit.stop in Slots.draw_cells(),
 		"ordinary draw awards exactly one large lamp")
+	check(View.SlotVoice.new().stream(SlotPanel.voice_kind(fruit)) == null,
+		"the ordinary draw keeps its award but has no voice announcement")
 	check(fruit.paid == Slots.fruit_payout(fruit) and m.state.profile.coins == before - 800 + fruit.paid, "wallet follows charged stake and payout")
 	var store := Store.new()
 	store.folder = "user://slot_test"
@@ -150,11 +152,15 @@ func check_rules() -> void:
 	corrupt.camp.activity.gifts.append(corrupt.camp.activity.gifts[0])
 	check(not store.valid(corrupt), "save rejects duplicate gift lights")
 	var reserve := Slots.new_game(Slots.FRUIT, 42)
-	for _trial in range(3):
-		Slots.adjust_bet(reserve, 1000, 7, 1)
-	check(not Slots.adjust_bet(reserve, 1000, 0, 1), "draft total cannot exceed wallet")
-	check(not Slots.adjust_bet(reserve, 2000, 7, 1), "per-character bet cap")
-	check(Slots.adjust_bet(reserve, 400, 7, -1) and reserve.repeat_bets[7] == 500, "over-limit draft can be reduced")
+	for expected in range(100, 10100, 100):
+		check(Slots.adjust_bet(reserve, 10000, 7, 1) and reserve.repeat_bets[7] == expected,
+			"each fruit bet increase is 100")
+	check(not Slots.adjust_bet(reserve, 10000, 0, 1), "draft total cannot exceed wallet")
+	check(not Slots.adjust_bet(reserve, 20000, 7, 1), "fruit bet is capped at 10000 per character")
+	check(Slots.adjust_bet(reserve, 400, 7, -1) and reserve.repeat_bets[7] == 9900, "over-limit draft can be reduced by 100")
+	check(not Slots.valid_bets([101, 0, 0, 0, 0, 0, 0, 0]) and not Slots.valid_bets([10100, 0, 0, 0, 0, 0, 0, 0]),
+		"fruit rejects bets outside the 100-coin steps or maximum")
+	check(not Slots.valid_bets([200, 0, 0, 0, 0, 0, 0, 0], Slots.REELS), "fruit bet steps do not apply to reels")
 	var balance: int = m.state.profile.coins
 	var played: int = m.state.profile.arcade_completed
 	m.camp_goals.activity_tick(10)
@@ -164,6 +170,12 @@ func check_rules() -> void:
 	check(m.state.profile.coins == balance and m.state.profile.arcade_completed == played, "exit keeps the settled wallet")
 	check(m.camp_goals.start_activity(Slots.FRUIT) and Slots.bet_total(m.state.camp.activity.repeat_bets) == 0,
 		"reopening starts with an empty draft")
+	var high_bet: Dictionary = m.state.camp.activity
+	m.state.profile.coins = 25000
+	high_bet.repeat_bets = [200, 0, 0, 10000, 0, 0, 0, 0]
+	high_bet.rng = seed_for_lamp(8)
+	check(m.camp_goals.play_cabinet_round(high_bet.id, 0) and Slots.valid(high_bet) and high_bet.paid == 20000
+		and m.state.profile.coins == 34800, "a 10000 coin bet settles through the normal wallet transaction")
 	var bank := Sounds.new()
 	for cue in Sounds.CUES:
 		var stream := bank.clip(cue)
@@ -863,13 +875,17 @@ func check_features(view: Control, fruit: Dictionary) -> void:
 		view.elapsed = view.lamp_beats[18]
 		view._process(.01)
 		var previous := posmod(view.highlight() - 1, Slots.TRACK.size())
-		check(view.lamp_trail(previous, view.highlight()) > 0.3, "running lamp leaves a visible trail")
+		check(view.lamp_trail(previous, view.highlight()) > .7
+			and view.lamp_trail(posmod(view.highlight() - 8, Slots.TRACK.size()), view.highlight()) > .15,
+			"the running lamp has a bright tail across the previous cells")
 		if feature == "super":
 			await snapshot("s5_slots_fruit_trail", app.companion_window)
 		view.elapsed = lerpf(view.award_times[0].y, view.award_times[0].z, .52)
 		view._process(.01)
 		check(view.flight_index() == 0 and view.revealed_gifts() == 0 and fruit.stop in Slots.draw_cells(),
 			"the special reaches its first step without revealing results early " + feature)
+		if feature != "train":
+			check(view.award_chase(fruit).x >= 0, "the chase animates from the draw lamp before payout " + feature)
 		check(view.get_node_or_null("SlotResultLight") == null, "feature light waits for the prize reveal " + feature)
 		if feature == "large_triple":
 			await snapshot("s5_slots_fruit_triple_flight", app.companion_window)
@@ -883,7 +899,7 @@ func check_features(view: Control, fruit: Dictionary) -> void:
 		check(view.fruit_win.active and app.model.state.profile.coins == before - 800 + fruit.paid,
 			"feature celebration plays without a duplicate debit or payout " + feature)
 		if DisplayServer.get_name() != "headless":
-			check(view.fruit_fanfare.stream == view.sounds.clip("close_" + feature), "profit uses the distinct type cue " + feature)
+			check(view.fruit_fanfare.stream == view.sounds.clip("fruit_victory"), "profit plays the victory music after " + feature)
 			if feature == "super":
 				var directory := OS.get_cmdline_user_args()[0].get_base_dir()
 				check(view.fruit_fanfare.stream.save_to_wav(directory.path_join("s5_slots_fruit_super.wav")) == OK, "super prize audio preview")
@@ -918,6 +934,10 @@ func check_two_awards(view: Control, fruit: Dictionary) -> void:
 	check(is_equal_approx(view.award_times[0].x, view.awards_at) and
 		is_equal_approx(view.award_times[1].x, view.award_times[0].z),
 		"the second car departs exactly when the first car arrives")
+	if audible:
+		view.elapsed = view.awards_at - View.TRAIN_DEPARTURE_FLASH_TIME + .02
+		view.queue_redraw()
+		await snapshot("s5_slots_fruit_train_departure", app.companion_window)
 	var running := 0
 	for i in range(fruit.gifts.size()):
 		var timing: Vector3 = view.award_times[i]
@@ -971,8 +991,16 @@ func check_special_timeline(view: Control) -> void:
 		view.elapsed = view.reveal_at + .1
 		check(SlotPanel.state_of(view) == SlotPanel.CONFIRM and view.revealed_gifts() == 0 and
 			view.fruit_shown_total() == 0, "the name reveal precedes and conceals the train awards")
+		var departure: float = view.awards_at - View.TRAIN_DEPARTURE_FLASH_TIME
+		for onset in View.TRAIN_DEPARTURE_FLASH_ONSETS:
+			view.elapsed = departure + onset + .02
+			check(view.draw_flash_strength() > .95 and view.flight_index() == -1 and view.revealed_gifts() == 0,
+				"the departure lamp pulses before the train moves or reveals payouts")
+		view.elapsed = departure + .23
+		check(is_zero_approx(view.draw_flash_strength()), "the departure lamp dims between the two pulses")
 		view.elapsed = view.awards_at + .02
-		check(SlotPanel.state_of(view) == SlotPanel.AWARDS and view.award_chase(a).x == -1,
+		check(SlotPanel.state_of(view) == SlotPanel.AWARDS and view.award_chase(a).x == -1 and
+			view.draw_flash_strength() < 0.0 and view.flight_index() == 0,
 			"the contiguous train starts while the first prize is still covered")
 		check(view.fruit_events.size() == 3, "one mechanical track covers every train length")
 		var running := 0
@@ -982,6 +1010,9 @@ func check_special_timeline(view: Control) -> void:
 			var timing: Vector3 = view.award_times[i]
 			check(is_equal_approx(timing.x, prior_time) and timing.z > timing.x,
 				"the entire train has adjacent travel segments")
+			check(timing.z - timing.x >= View.SMALL_TRIPLE_STEP - .001
+				and (i != 0 or is_equal_approx(timing.z - timing.x, View.LARGE_TRIPLE_STEP)),
+				"the train uses the same range of beats as the triples")
 			check(a.gifts[i] == posmod(previous + 1, Slots.TRACK.size()), "the next car is the actual clockwise cell")
 			view.elapsed = timing.z - .01
 			check(view.fruit_shown_total() == running, "no car credits a displayed payout early")
@@ -999,15 +1030,31 @@ func check_special_timeline(view: Control) -> void:
 	View.SlotVoice.cache = cache
 	for kind in View.SlotVoice.CLIPS:
 		var stream: AudioStreamWAV = view.narrator.stream(kind) as AudioStreamWAV
-		check(stream != null and stream.mix_rate == 24000 and stream.get_length() < 1.5,
-			"the matching V3.5 announcement is imported at its original sample rate: " + kind)
+		check(stream != null and stream.mix_rate == 32000 and stream.get_length() < 1.5,
+			"the supplied announcement is imported at its original sample rate: " + kind)
 
 func check_special_audio_and_skip(view: Control) -> void:
 	var wallet: int = view.available_amount()
+	var victory: AudioStreamWAV = view.sounds.clip("fruit_victory")
+	check(victory.get_length() > 4.0 and victory.loop_mode == AudioStreamWAV.LOOP_DISABLED,
+		"the victory music is a full one-shot fanfare")
+	var audible := DisplayServer.get_name() != "headless"
+	for sample in [6, 8, 10, 11, 12, 15, 16, 17]:
+		view.preview_fruit_win(sample)
+		check(view.fruit_settle_cue(view.fruit_round()) == victory, "each profitable special uses the victory music")
+		view.elapsed = view.award_times[-1].z - .01
+		view._process(.001)
+		check(not view.fruit_fanfare.playing, "victory music waits for the last payout")
+		view.elapsed = view.duration - .001
+		view._process(.002)
+		if audible:
+			check(view.fruit_fanfare.playing and view.fruit_fanfare.stream == victory and not view.fruit_phase.playing,
+				"settlement plays the full victory music after the phase sound")
+		view.skip_fruit_win()
+		check(not view.fruit_fanfare.playing, "skipping settlement stops the victory music")
 	view.preview_fruit_win(8)
 	view.elapsed = view.voice_at + .17
 	view._process(.001)
-	var audible := DisplayServer.get_name() != "headless"
 	if audible:
 		check(view.fruit_voice.playing and view.fruit_voice.stream == view.narrator.stream("train"),
 			"the train title plays only the matching spoken recording")
@@ -1019,6 +1066,16 @@ func check_special_audio_and_skip(view: Control) -> void:
 	check(view.motion.is_empty() and not view.fruit_fanfare.playing and view.available_amount() == wallet,
 		"skipping the muted title cannot replay sound or move the wallet")
 	app.audio.volume = volume
+	if audible:
+		for sample in [10, 11, 12, 17]:
+			view.preview_fruit_win(sample)
+			var round: Dictionary = view.fruit_round()
+			var kind := SlotPanel.voice_kind(round)
+			view.elapsed = view.voice_at + .15
+			view._process(.001)
+			check(view.fruit_voice.playing and view.fruit_voice.stream == view.narrator.stream(kind)
+				and view.elapsed < view.awards_at, "the supplied voice plays before the award: " + str(round.sample_name))
+			view.skip_fruit_win()
 
 func check_v35_rules() -> void:
 	var m := Model.new()
@@ -1066,7 +1123,10 @@ func check_v35_effects(view: Control) -> void:
 	view.preview_fruit_win(17)
 	var round: Dictionary = view.fruit_round()
 	check(round.gifts.size() == 24 and view.fruit_events.size() == 3 and view.voice_kind == "super",
-		"dedicated super uses the super voice and one continuous running track")
+		"the dedicated grand slam uses one continuous running track")
+	check(SlotPanel.special_name(round) == "大满贯" and SlotPanel.special_name(view.sample_round(12)) == "大满贯"
+		and view.narrator.line(view.voice_kind) == "大满贯！"
+		and view.narrator.has(view.voice_kind), "both grand slams use the supplied announcement")
 	var running := 0
 	for i in range(round.gifts.size()):
 		view.elapsed = view.award_times[i].z - .001
@@ -1077,13 +1137,14 @@ func check_v35_effects(view: Control) -> void:
 	check(running == round.paid, "all 24 revealed amounts add up to the paid result")
 	view.elapsed = view.duration
 	view._process(.001)
-	check(view.celebration_left == 0.0, "the rainbow waits for settlement")
+	check(view.celebration_age < 0.0, "the rainbow waits for settlement")
 	view._process(1.4)
-	check(view.celebration_left > 0.0 and view.celebration_rim.visible and view.ready_to_act(),
+	view._process(12.0)
+	check(view.celebration_age >= 12.0 and view.celebration_rim.visible and view.ready_to_act(),
 		"profit flows around the window without blocking input")
 	check(view.celebration_rim.mouse_filter == Control.MOUSE_FILTER_IGNORE, "the rim passes through all mouse input")
 	view.hide()
-	check(view.celebration_left == 0.0 and not view.celebration_rim.visible, "closing clears the overlay")
+	check(view.celebration_age < 0.0 and not view.celebration_rim.visible, "closing clears the overlay")
 	view.show()
 	for sample in [6, 7, 5, 4, 10, 11, 12, 15, 16]:
 		view.preview_fruit_win(sample)
@@ -1098,25 +1159,28 @@ func check_v35_effects(view: Control) -> void:
 		view.elapsed = view.duration
 		view._process(.001)
 		view._process(2.7)
-		check((view.celebration_left > 0.0) == (sample not in [7, 4]), "only profitable draws or jackpots celebrate")
+		check((view.celebration_age >= 0.0) == (sample not in [7, 4]), "only profitable draws or jackpots celebrate")
 		check(view.celebration_rim.visible == (sample in [10, 11, 12, 15, 16]), "ordinary draws use bulbs only")
 		view.skip_fruit_win()
-		check(view.celebration_left == 0.0 and not view.celebration_rim.visible, "skip clears both visual effects")
+		check(view.celebration_age < 0.0 and not view.celebration_rim.visible, "skip clears both visual effects")
 	for paid in [0, 500, 800]:
 		var draw: Dictionary = view.sample_round(5)
 		draw.paid = paid
 		view.begin_celebration(draw)
-		check((view.celebration_left > 0.0) == (paid == 800) and not view.celebration_rim.visible,
+		check((view.celebration_age >= 0.0) == (paid == 800) and not view.celebration_rim.visible,
 			"ordinary zero and losses stay neutral, while a break-even payout can light the bulbs")
+		if view.celebration_age >= 0.0:
+			view.update_celebration(3.0)
+		check(view.celebration_age < 0.0, "ordinary bulbs still expire")
 		view.clear_celebration()
 	app.model.state.settings.reduced_motion = true
 	view.preview_fruit_win(17)
 	view._process(.01)
 	view._process(.4)
-	check(view.celebration_left > 0.0 and view.celebration_rim.material.get_shader_parameter("phase") == 0.0
+	check(view.celebration_age >= 0.0 and view.celebration_rim.material.get_shader_parameter("phase") == 0.0
 		and view.celebration_rim.material.get_shader_parameter("strength") <= .45, "reduced motion uses a dim stationary rim")
 	view._process(3.0)
-	check(view.celebration_left == 0.0 and not view.celebration_rim.visible, "the overlay expires automatically")
+	check(view.celebration_age >= 3.0 and view.celebration_rim.visible, "the static overlay also lasts until the next spin")
 	view.skip_fruit_win()
 	app.model.state.settings.reduced_motion = false
 
@@ -1133,6 +1197,7 @@ func check_fruit_only() -> void:
 	var view := View.new()
 	app.root.add_child(view)
 	view.setup(app, app.desktop_view)
+	check(view.counter.text.begins_with("金币  "), "the fruit machine uses the short wallet label")
 	check_v35_effects(view)
 	check_special_timeline(view)
 	await check_fruit_cumulative(view)
@@ -1141,8 +1206,10 @@ func check_fruit_only() -> void:
 	a.repeat_bets.fill(100)
 	a.rng = seed_for_feature("train", 2)
 	var before: int = view.available_amount()
+	view.begin_celebration(view.sample_round(17))
 	view.start()
 	check(view.motion == "spin" and a.gifts.size() == 2, "the normal start commits the two-car result")
+	check(view.celebration_age < 0.0 and not view.celebration_rim.visible, "the next actual spin clears the previous lights")
 	check(view.available_amount() == before - 800 + int(a.paid) and view.display_balance() == before - 800,
 		"the wallet is committed while the display holds unrevealed gold")
 	view.elapsed = view.award_times[0].z + .01

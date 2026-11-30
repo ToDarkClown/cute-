@@ -83,9 +83,7 @@ func run() -> void:
 			return
 		evidence[slug]["settlement_frame"] = Engine.get_process_frames()
 		evidence[slug]["rim"] = view.celebration_rim.visible
-		while view.celebration_left > 0.0 and Engine.get_process_frames() < deadline:
-			await process_frame
-		for i in range(30):
+		for i in range(roundi(3.0 / maxf(root.get_process_delta_time(), 1.0 / 120.0))):
 			await process_frame
 		evidence[slug]["end"] = Engine.get_process_frames()
 	var output := FileAccess.open(args[0], FileAccess.WRITE)

@@ -6,11 +6,10 @@ const DIR := "res://assets/audio/s5/fruit_machine_v3/voice/"
 
 ## 资源名与真实玩法类型一一对应。语音文本只用于制作说明与字幕核对。
 const CLIPS := {
-	"random_big": {"file": "fruit_voice_random_big.wav", "line": "随机大图！"},
 	"train": {"file": "fruit_voice_train.wav", "line": "开火车！"},
 	"small_triple": {"file": "fruit_voice_small_triple.wav", "line": "小三元！"},
 	"large_triple": {"file": "fruit_voice_big_triple.wav", "line": "大三元！"},
-	"super": {"file": "fruit_voice_super_jackpot.wav", "line": "超级大奖！"},
+	"super": {"file": "fruit_voice_super_jackpot.wav", "line": "大满贯！"},
 }
 
 ## 载入结果按类型缓存；null 表示当前资源不可用。

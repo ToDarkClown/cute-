@@ -345,7 +345,7 @@ func play_cabinet_round(activity_id: int, revision: int) -> bool:
 		return false
 	var stake: int = (rules.bet_total(active.repeat_bets) if active.kind == rules.FRUIT else int(active.stake))
 	var profile: Dictionary = m.state.profile
-	if stake <= 0 or not rules.valid_stake(active.stake) or not rules.valid_bets(active.repeat_bets):
+	if stake <= 0 or not rules.valid_stake(active.stake) or not rules.valid_bets(active.repeat_bets, active.kind):
 		return false
 	if stake > profile.coins:
 		m.report_economy_rejection("funds")

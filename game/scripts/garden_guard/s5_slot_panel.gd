@@ -57,7 +57,7 @@ static func state_of(view) -> int:
 static func special_name(a: Dictionary) -> String:
 	var kind := str(a.get("special", ""))
 	if kind == Rules.CHICKEN_SUPER:
-		return "超级大奖"
+		return Rules.SPECIAL_NAMES.super
 	if not kind.is_empty():
 		return str(Rules.SPECIAL_NAMES.get(kind, "特殊派奖"))
 	if a.gifts.size() == 1:

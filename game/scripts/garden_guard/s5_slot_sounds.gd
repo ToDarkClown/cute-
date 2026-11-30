@@ -58,19 +58,6 @@ const CUES = {
 	"hit_small_triple": [[0.0, .078, 224.0, .46, "kick"], [.035, .14, 654.0, .25, "bell"]],
 	"hit_large_triple": [[0.0, .18, 144.0, .40, "cabinet"], [.048, .20, 432.0, .28, "bell"]],
 	"hit_super": [[0.0, .084, 392.0, .26, "body"], [.021, .16, 990.0, .28, "bell"]],
-	"close_random_big": [[0.0, .22, 523.25, .45, "bell"], [.16, .45, 783.99, .40, "bell"],
-		[.16, .40, 261.63, .24, "cabinet"]],
-	"close_train": [[0.0, .16, 130.81, .33, "body"], [.10, .27, 392.0, .32, "cabinet"],
-		[.30, .47, 523.25, .33, "cabinet"], [.33, .39, 349.23, .20, "bell"]],
-	"close_small_triple": [[0.0, .19, 440.0, .32, "bell"], [.14, .21, 523.25, .32, "bell"],
-		[.29, .43, 659.25, .36, "bell"], [.29, .36, 220.0, .25, "body"]],
-	"close_large_triple": [[0.0, .42, 196.0, .32, "cabinet"], [.07, .28, 293.66, .28, "chip"],
-		[.24, .40, 392.0, .34, "bell"], [.40, .54, 587.33, .38, "bell"],
-		[.40, .54, 392.0, .22, "cabinet"]],
-	"close_super": [[0.0, .26, 130.81, .30, "cabinet"], [.09, .21, 523.25, .31, "chip"],
-		[.25, .24, 659.25, .31, "chip"], [.43, .25, 783.99, .32, "chip"],
-		[.61, .62, 1046.50, .36, "bell"], [.61, .58, 523.25, .21, "cabinet"],
-		[.61, .55, 659.25, .20, "bell"]],
 }
 # The generated streams are immutable and keyed by the fixed cue list.
 static var streams: Dictionary = {}
@@ -79,8 +66,36 @@ func clip(cue: String) -> AudioStreamWAV:
 	if cue == "fruit_win":
 		return FRUIT_WIN
 	if not streams.has(cue):
-		streams[cue] = synthesize(CUES[cue])
+		streams[cue] = fruit_victory() if cue == "fruit_victory" else synthesize(CUES[cue])
 	return streams[cue]
+
+## Original major-key fanfare, with brass calls, a snare build and a full-band final chord.
+func fruit_victory() -> AudioStreamWAV:
+	const BEAT := .425
+	var notes: Array = []
+	# Entries are beat, length in beats and MIDI note.
+	for lead in [[0.0, .68, 67], [.75, .23, 67], [1.0, .91, 72], [2.0, .7, 76],
+			[2.75, .23, 76], [3.0, .85, 79], [4.0, .72, 81], [4.75, .24, 79],
+			[5.0, .84, 77], [6.0, .45, 74], [6.5, .45, 79], [7.0, .42, 83], [8.0, 2.05, 84]]:
+		notes.append([lead[0] * BEAT, lead[1] * BEAT, midi_frequency(lead[2]), .43, "brass"])
+	for chord in [[0.0, .72, [36, 48, 60, 64]], [1.0, .9, [36, 55, 64, 67]],
+			[2.0, .72, [36, 55, 60, 67]], [3.0, .9, [40, 52, 60, 72]],
+			[4.0, .72, [41, 53, 65, 72]], [5.0, .82, [41, 53, 60, 69]],
+			[6.0, .88, [43, 55, 65, 71]], [7.0, .48, [43, 55, 62, 77]],
+			[8.0, 2.05, [36, 48, 60, 64, 67, 72]]]:
+		for pitch: int in chord[2]:
+			notes.append([chord[0] * BEAT, chord[1] * BEAT, midi_frequency(pitch),
+				.24 if pitch < 48 else .13, "cabinet" if pitch < 60 else "brass"])
+	for beat in [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0]:
+		notes.append([beat * BEAT, .16, 84.0, .37, "kick"])
+	for beat in [1.0, 3.0, 5.0, 6.5, 6.75, 7.0, 7.25, 7.5, 7.75]:
+		notes.append([beat * BEAT, .12, 186.0, .25, "snare"])
+	notes.append([8.0 * BEAT, .57, 4110.0, .26, "snare"])
+	notes.append([8.0 * BEAT, .77, midi_frequency(96), .20, "bell"])
+	return synthesize(notes)
+
+static func midi_frequency(pitch: int) -> float:
+	return 440.0 * pow(2.0, (pitch - 69) / 12.0)
 
 ## Build one playback stream from the picture's landing times. The motor stays
 ## under the wheels and the hit at each landing never restarts the phase player.
@@ -146,6 +161,15 @@ func synthesize(notes: Array) -> AudioStreamWAV:
 					envelope = minf(i / 90.0, 1.0) * minf((1.0 - progress) * 5.0, 1.0) * (1.0 - .38 * progress)
 				"bell":
 					wave = .55 * wave + .29 * sin(phase * 2.76) * exp(-2.0 * progress) + .16 * sin(phase * 4.05)
+				"brass":
+					var vibrato := phase + .11 * smoothstep(.25, 1.0, progress) * sin(TAU * 5.5 * i / RATE)
+					wave = .55 * sin(vibrato) + .26 * sin(vibrato * 2.0) + .13 * sin(vibrato * 3.0) + .06 * sin(vibrato * 4.0)
+					envelope = smoothstep(0.0, .017, float(i) / RATE) * (1.0 - smoothstep(.55, 1.0, progress))
+				"snare":
+					# Deterministic noise avoids touching the game's random state.
+					var noise := float((i * 16807 ^ (i * 48271 >> 5) ^ (i * 9973 >> 11)) & 65535) / 32768.0 - 1.0
+					wave = .8 * noise + .2 * sin(phase * (1.0 - .4 * progress))
+					envelope *= exp(-progress * 4.0)
 				"kick":
 					wave = sin(phase + 11.0 * (1.0 - exp(-17.0 * progress)))
 					envelope *= exp(-3.0 * progress)
