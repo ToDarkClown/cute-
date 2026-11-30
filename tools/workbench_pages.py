@@ -270,6 +270,9 @@ class Pages:
             "使用当前配置", "后期四路", "密集战斗", "高清人物", "桌宠待机", "窗口反复切换",
         ], width=16)
         self.lab_unlocked = self.entry(row, "追加解锁伙伴（英文逗号分隔）", "", 29)
+        row = self.row(page)
+        self.lab_fruit_special = self.entry(row, "水果机大奖概率倍率", "1", 7)
+        ttk.Label(row, text="涵盖超级大奖、开火车、大三元、小三元。1 为原概率，10000 每轮必出其中一种。").pack(side="left", padx=6)
         ttk.Label(page, text="尺寸例如 1600x900。小院和桌宠按宽度保持比例。截图为游戏画面，原生边框见窗口专项。").pack(anchor="w")
         self.lab_report = detail_panel(page)
         show(self.lab_report, "单关支持 G001–G100 和经典关编号。模拟使用正式模型，按所选策略布阵。\n"
@@ -291,6 +294,11 @@ class Pages:
                 "activity":ARCADE.get(mode, ""), "actor":"" if self.lab_actor.get() == "默认" else self.lab_actor.get(),
                 "clip":self.lab_clip.get().strip(), "notice":self.lab_notice.get(), "capture":True,
                 "large":self.lab_large.get(), "lineup":[], "direct_wave":self.lab_direct.get()}
+        if opts["activity"] == "play_fruit":
+            multiplier = self.lab_fruit_special.get().strip()
+            if not re.fullmatch(r"[0-9]{1,5}", multiplier) or not 1 <= int(multiplier) <= 10000:
+                raise ValueError("水果机大奖概率倍率需为 1–10000 的整数。")
+            opts["fruit_special_multiplier"] = int(multiplier)
         if opts["unlock"] == "selected":
             opts["unlocked_actors"] = [item.strip() for item in self.lab_unlocked.get().split(",") if item.strip()]
         if self.lab_size.get() != "默认":

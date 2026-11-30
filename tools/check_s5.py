@@ -720,9 +720,10 @@ class S5Checker(S4Checker):
  def check_audio(self, game):
   baseline = self.load('research/garden-guard/audio_manifest_s5.json')
   fruit = self.load('research/garden-guard/audio_manifest_s5_fruit_machine_v3.json')['sounds']
-  approved = {entry['path'][6:]: entry['sha256'] for entry in baseline + fruit}
-  self.require(len(baseline) == 34 and len(fruit) == 9 and len(approved) == 43,
-               'audio_count', '34 baseline WAVs plus 9 registered fruit machine WAVs')
+  voices = self.load('research/garden-guard/audio_manifest_s5_fruit_voice_v35.json')['sounds']
+  approved = {entry['path'][6:]: entry['sha256'] for entry in baseline + fruit + voices}
+  self.require(len(baseline) == 34 and len(fruit) == 9 and len(voices) == 5 and len(approved) == 48,
+               'audio_count', '34 baseline WAVs, 9 fruit machine effects and 5 V3.5 announcements')
   actual = {path.relative_to(game).as_posix() for path in (game / 'assets/audio').rglob('*.wav')}
   self.require(actual == approved.keys(), 'audio_inventory',
                f'Missing: {sorted(approved.keys() - actual)}; unregistered: {sorted(actual - approved.keys())}')

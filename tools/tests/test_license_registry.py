@@ -24,7 +24,7 @@ class LicenseRegistryTests(unittest.TestCase):
 
     def test_manifest_is_structurally_valid(self):
         self.assertEqual([], self.report['errors'])
-        self.assertEqual(11, self.report['components'])
+        self.assertEqual(12, self.report['components'])
         self.assertEqual(0, self.report['blockers'])
 
     def test_every_in_pck_license_is_exported(self):
@@ -48,10 +48,11 @@ class LicenseRegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / 'release'
             result = stage_licenses(output)
-            self.assertEqual(11, result['components'])
+            self.assertEqual(12, result['components'])
             self.assertTrue((output / 'THIRD-PARTY-NOTICES.txt').exists())
             self.assertTrue((output / 'THIRD-PARTY-REFERENCES.md').exists())
             self.assertTrue((output / 'licenses' / 'COMPONENTS.txt').exists())
+            self.assertTrue((output / 'licenses' / 'Kokoro-Apache-2.0.txt').exists())
             self.assertFalse((output / 'licenses' / 'UNRESOLVED-RIGHTS.md').exists())
             self.assertFalse((output / 'licenses' / 'manifest.json').exists())
             self.assertTrue(check_staged(output, commercial=True)['ok'])

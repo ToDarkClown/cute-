@@ -10,12 +10,14 @@ class S5ProfileTests(unittest.TestCase):
   for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
+  voice_manifest = 'research/garden-guard/audio_manifest_s5_fruit_voice_v35.json'
+  shutil.copyfile(ROOT/voice_manifest, self.root/voice_manifest)
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop.json',self.root/'tools/policy_garden_guard_s5_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
-  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish']:
+  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish','arcade_covers']:
    rel=f'tools/policy_garden_guard_s5_{name}.json'
    shutil.copyfile(ROOT/rel,self.root/rel)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
@@ -29,6 +31,7 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copytree(ROOT/'research/garden-guard/radish_cat_typing',self.root/'research/garden-guard/radish_cat_typing')
   shutil.copytree(ROOT/'research/garden-guard/sky',self.root/'research/garden-guard/sky')
   shutil.copytree(ROOT/'research/garden-guard/scene',self.root/'research/garden-guard/scene')
+  shutil.copytree(ROOT/'research/garden-guard/arcade',self.root/'research/garden-guard/arcade')
   for path in set(extension['evidence'])|set(extension['source_masters']):
    dest=self.root/path
    if dest.exists():continue
@@ -39,8 +42,8 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  # 952 = S5 初始基线；997 = 追加主线场景美术与战斗打磨后的当前审核总数（check.ps1 同值）。
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),997)
+  # 997 已审核图加第六阶段的 9 张街机摊位封面。
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1006)
  def test_sky_sprite_tampering(self):
   path=self.root/'game/assets/garden_guard_s5_sky/ship_00.png'
   path.write_bytes(path.read_bytes()+b'changed')
@@ -52,10 +55,13 @@ class S5ProfileTests(unittest.TestCase):
   self.assertFalse(checker.errors, checker.errors)
   audio = game / 'assets/audio/s5/fruit_machine_v3'
   hit = audio / '03c_bonus_1_hit.wav'
+  (audio / 'voice' / 'fruit_voice_train.wav').unlink()
   hit.write_bytes(hit.read_bytes() + b'fault')
   (audio / 'preview.wav').write_bytes(b'preview')
   checker.check_audio(game)
   self.assertEqual({error['code'] for error in checker.errors}, {'audio_hash', 'audio_inventory'})
+  self.assertTrue(any('fruit_voice_train.wav' in error['message'] for error in checker.errors
+                      if error['code'] == 'audio_inventory'))
  def test_battle_support_art_tampering(self):
   path=self.root/'game/assets/garden_guard_s5_battle_support/wind_hare_support_cast.png'
   path.write_bytes(path.read_bytes()+b'changed')

@@ -1,0 +1,48 @@
+{
+  "source": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+  "revision": "1407ce15c7bf5d33d1fac9a50cd5651bd5e5cb01",
+  "model_sha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b",
+  "voice_sha256": "9bdc9a87e13e9bb1ea3e7803259c2ecbfebaeeb2ff80b5d0c76df1a464c1c962",
+  "license": "Apache-2.0 (model and voice); only locally generated PCM WAVs distributed",
+  "license_file": "licenses/Kokoro-Apache-2.0.txt",
+  "generator": "Kokoro 0.9.4 with Misaki 0.9.4 zh 1.1 frontend",
+  "settings": "zf_001; speed 1.08; torch seed 0",
+  "processing": "24 kHz mono signed 16-bit PCM; silence trim with 35/55 ms margins, peak 0.83 and 5 ms edge fades",
+  "sounds": [
+    {
+      "id": "random_big",
+      "text": "随机大图！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav",
+      "sha256": "b276f3218c4ccda0de994ca16da0d797a6e1681ba7edc9c089c46608f79a7613",
+      "duration_seconds": 1.125458
+    },
+    {
+      "id": "train",
+      "text": "开火车！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_train.wav",
+      "sha256": "c448ed6a75aa9e95c5f9e9995e519162d3e734bb4910e03a16044178df30a2f6",
+      "duration_seconds": 0.838875
+    },
+    {
+      "id": "small_triple",
+      "text": "小三元！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_small_triple.wav",
+      "sha256": "7b184c4725c3fb9ff6f8cae772e3177d92837b06c6a114201ed4ec5a4a56bc7d",
+      "duration_seconds": 0.860875
+    },
+    {
+      "id": "large_triple",
+      "text": "大三元！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_big_triple.wav",
+      "sha256": "4aad27ed3cc2c39f01a7b093a663539f121765bac0db368b1c707418f803c134",
+      "duration_seconds": 0.7775
+    },
+    {
+      "id": "super",
+      "text": "超级大奖！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_super_jackpot.wav",
+      "sha256": "5a5f7b56e17b920357a9e2955136dd170916a919ceedf21589f36c53cbe57931",
+      "duration_seconds": 1.085333
+    }
+  ]
+}

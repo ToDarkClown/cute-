@@ -1,7 +1,6 @@
 extends "res://tests/s5_campaign_test.gd"
 
 const Art = preload("res://scripts/garden_guard/art_library.gd")
-const SlotRules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 var options: Dictionary
 var output: String
 var command_path: String
@@ -244,9 +243,15 @@ func make_fixture() -> void:
 
 func preview() -> void:
 	var starting_coins: Variant = options.get("starting_coins")
-	if options.has("starting_coins") and (not starting_coins is int or starting_coins < 0 or starting_coins > SlotRules.MAX_COINS):
-		finish({"error":"启动金币需为 0–%d 之间的整数" % SlotRules.MAX_COINS}, 1)
+	if options.has("starting_coins") and (not starting_coins is int or starting_coins < 0 or starting_coins > Model.Wallet.MAX_BALANCE):
+		finish({"error":"启动金币需为 0–%d 之间的整数" % Model.Wallet.MAX_BALANCE}, 1)
 		return
+	var fruit_special_multiplier: Variant = 1
+	if options.action == "preview" and options.get("activity") == Model.Companion.Arcade.Slots.FRUIT:
+		fruit_special_multiplier = options.get("fruit_special_multiplier", options.get("fruit_super_multiplier", 1))
+		if not fruit_special_multiplier is int or fruit_special_multiplier < 1 or fruit_special_multiplier > 10000:
+			finish({"error":"水果机大奖概率倍率需为 1–10000 的整数"}, 1)
+			return
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
 	root.add_child(app)
 	await process_frame
@@ -302,6 +307,7 @@ func preview() -> void:
 		app.model.camp_goals.animate(clip)
 	if starting_coins != null:
 		app.model.state.profile.coins = starting_coins
+	app.model.camp_goals.fruit_special_multiplier = fruit_special_multiplier
 	if options.get("activity", "") != "" and options.has("seed"):
 		seed(int(options.seed))
 		app.model.state.camp.activity_counter = int(options.seed) & 0x7ffffffe

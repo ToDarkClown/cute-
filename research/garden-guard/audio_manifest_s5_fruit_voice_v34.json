@@ -1,0 +1,40 @@
+{
+  "source": "https://sourceforge.net/projects/espeak/files/espeak/espeak-1.48/setup_espeak-1.48.04.exe/download",
+  "source_sha256": "875a2ae7634420b8653b70f7f555179fb4ce5746bbb5c2557bbe58f72439c58f",
+  "output_permission": "https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/",
+  "generator": "eSpeak 1.48.04 Windows distribution, command-line build identifies as 1.48.03 (2014-03-04)",
+  "settings": "-v zh+m3 -b 1 -s 178 -p 42 -g 0",
+  "processing": "22,050 Hz PCM mono; trim, cabinet EQ (190–3300 Hz), 21 ms echo, light 51 Hz amplitude modulation, normalization and edge fades",
+  "sounds": [
+    {
+      "id": "random_big",
+      "text": "随机大图！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav",
+      "sha256": "4196000b0b1c2233e06f2a8897e951f23a6d14e28f64a024157955cf880916c7"
+    },
+    {
+      "id": "train",
+      "text": "开火车！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_train.wav",
+      "sha256": "c37a2d37e3e384313e1da8c9646c87bf413f903053d906df7bb2fc143b216deb"
+    },
+    {
+      "id": "small_triple",
+      "text": "小三元！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_small_triple.wav",
+      "sha256": "e4423816d8c9366c707bab7119fb98a8f124b68180911e2eb312d20ee87bc6c9"
+    },
+    {
+      "id": "large_triple",
+      "text": "大三元！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_big_triple.wav",
+      "sha256": "d6954f924c6f94ac84993aea4c576b83549af32a54b2ea252dcb95818830c9ab"
+    },
+    {
+      "id": "super",
+      "text": "超级大奖！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_super_jackpot.wav",
+      "sha256": "1f3ca25adf5bf7ab5f6fb96a1169ac735954d9e78715a9593e09041e1a0627c6"
+    }
+  ]
+}
