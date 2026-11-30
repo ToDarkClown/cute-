@@ -11,6 +11,7 @@ const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const PetLife = preload("res://scripts/garden_guard/s5_pet_life.gd")
 const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const GARDEN_MENU_TIP := "小院管理中心 · 管理田地、查看仓库和伙伴、调整设置"
 class FoodButton extends Button:
 	var food_id := "snack"
 	func _get_drag_data(_at: Vector2) -> Variant:
@@ -339,7 +340,8 @@ func refresh() -> void:
 		update_quick_crop()
 	if not previewing_actor and sprite != null and not activity_open() and not is_instance_valid(pet_life):
 		update_reaction_pose()
-	if garden_menu_button!=null:garden_menu_button.tooltip_text="小院管理中心" if c.visitor.is_empty() else "小院管理中心 · 有访客在等你"
+	if is_instance_valid(garden_menu_button):
+		garden_menu_button.tooltip_text = GARDEN_MENU_TIP if c.visitor.is_empty() else GARDEN_MENU_TIP + "\n有访客在等你"
 	if is_instance_valid(garden_scene):garden_scene.refresh()
 	if is_instance_valid(visitor_chip):
 		var visitor: Dictionary=app.model.lookup(app.model.rules.visitors,c.visitor)
@@ -459,10 +461,14 @@ func garden_actor_scale(actor: String) -> float:
 func build_garden() -> void:
 	# The diorama owns the island, the beds and the ambient motion. Only the
 	# window drag handle, the management entry and the hover bar are UI.
-	add_window_drag_region(self, GardenScene.SIGN_BOARD.grow(3), false)
 	garden_scene = GardenScene.new()
 	add_child(garden_scene)
 	garden_scene.setup(app, self)
+	var drag_handle := add_window_drag_region(self, GardenScene.SIGN_BOARD.grow(3), false)
+	drag_handle.tooltip_text = "按住左键拖动小院"
+	drag_handle.accessibility_name = drag_handle.tooltip_text
+	drag_handle.mouse_entered.connect(garden_scene.set_sign_hovered.bind(true))
+	drag_handle.mouse_exited.connect(garden_scene.set_sign_hovered.bind(false))
 	# Keep the slot dictionary for callers that inspect hung charms.
 	for i in range(3):
 		garden_decor[["A", "B", "C"][i]] = garden_scene.charms[i]
@@ -481,7 +487,8 @@ func build_garden_overlay() -> void:
 	# Added after the companion sprite so the bar and chips always read on top.
 	garden_menu_button = garden_round_button("", Vector2(436, 8), func() -> void: app.open_manage_center("overview"), "s5_mode_garden")
 	garden_menu_button.name = "GardenMenuButton"
-	garden_menu_button.tooltip_text = "小院管理中心 · 种植、仓库、伙伴与设置"
+	garden_menu_button.tooltip_text = GARDEN_MENU_TIP
+	garden_menu_button.accessibility_name = "小院管理中心"
 	production_button = garden_chip("田地", Vector2(148, 10), func() -> void: app.open_manage_center("planting"))
 	production_button.name = "ProductionPlots"
 	production_button.tooltip_text = "查看全部地块、扩建与自动种植"
@@ -490,7 +497,8 @@ func build_garden_overlay() -> void:
 	visitor_chip.visible = false
 	garden_quick_tab = garden_round_button("", Vector2(402, 8), toggle_garden_quick_bar)
 	garden_quick_tab.name = "GardenQuickTab"
-	garden_quick_tab.tooltip_text = "模式快捷栏 · 主线、游乐园、桌宠、打字与商城"
+	garden_quick_tab.tooltip_text = "模式快捷栏 · 悬停展开，快速前往其他模式"
+	garden_quick_tab.accessibility_name = "模式快捷栏"
 	garden_quick_tab.icon = Kit.gamepad_icon(26)
 	garden_quick_bar = HBoxContainer.new()
 	garden_quick_bar.name = "GardenQuickBar"
@@ -501,15 +509,15 @@ func build_garden_overlay() -> void:
 	garden_quick_bar.visible = false
 	garden_quick_bar.z_index = 24
 	add_child(garden_quick_bar)
-	for entry in [["塔防主线", "s5_mode_main", func() -> void: app.switch_mode("main")],
-			["游乐园", "s5_camp_ball", func() -> void: app.s4_menu.play_menu()],
-			["桌宠模式", "s5_mode_pet", func() -> void: app.switch_mode("pet")],
-			["打字模式", "", func() -> void: app.switch_mode("typing")],
-			["萝卜小铺", "supply_satchel", func() -> void: app.open_shop()]]:
+	for entry in [["塔防主线", "s5_mode_main", func() -> void: app.switch_mode("main"), "继续守护萝卜田的关卡"],
+			["游乐园", "s5_camp_ball", func() -> void: app.s4_menu.play_menu(), "挑选一个小游戏"],
+			["桌宠模式", "s5_mode_pet", func() -> void: app.switch_mode("pet"), "让伙伴单独在桌面上陪你"],
+			["打字模式", "", func() -> void: app.switch_mode("typing"), "让伙伴陪你打字"],
+			["萝卜小铺", "supply_satchel", func() -> void: app.open_shop(), "购买或更换装扮"]]:
 		var entry_button := garden_round_button("", Vector2.ZERO, entry[2], entry[1])
 		entry_button.reparent(garden_quick_bar, false)
 		entry_button.custom_minimum_size = Vector2(31, 31)
-		entry_button.tooltip_text = entry[0]
+		entry_button.tooltip_text = "%s · %s" % [entry[0], entry[3]]
 		entry_button.accessibility_name = entry[0]
 		if String(entry[1]).is_empty():
 			var glyph := GardenGlyph.new()
@@ -1039,11 +1047,11 @@ func add_result_coins(result: Dictionary) -> void:
 		medal.modulate = Color("c1b5a1")
 	medal.draw.connect(draw_medal_coin.bind(medal))
 	add_child(medal)
-	var hero := result_text("+" + app.model.Economy.format(coins), Vector2(108, 102), 42, Color("724615"))
+	var hero := result_text("+" + app.model.Economy.format(coins), Vector2(108, 102), 42, Kit.COIN_INK)
 	hero.name = "ArcadeCoinResult"
 	fit_result_label(hero, 182.0)
 	result_text("金币", Vector2(166, 132), 15, Color("785526"))
-	var wallet := result_text("余额 %s" % app.model.Economy.format(balance), Vector2(108, 168), 12, Color("785526"))
+	var wallet := result_text("余额 %s" % app.model.Economy.format(balance), Vector2(108, 168), 12, Kit.COIN_INK)
 	wallet.name = "ArcadeCoinBalance"
 	if amount > 0:
 		animate_coin_hero(hero, medal, coins, wallet, amount, balance)

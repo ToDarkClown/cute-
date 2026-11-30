@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 ## Reads snapshots of committed rounds. This controller has no wallet write path.
 
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
@@ -269,7 +270,7 @@ func show_payout(amount: int, gold: bool, age: float, count_time: float, bounce_
 			scale_value += .09 * sin(TAU * bounce) * (1.0 - bounce)
 	payout_label.text = "+0" if amount > 0 and shown == 0 and count_time > 0.0 else coin_text(shown, true)
 	payout_label.material = payout_ink if gold else null
-	payout_label.add_theme_color_override("font_color", WarmWhite if gold else Color("d5dfcf"))
+	payout_label.add_theme_color_override("font_color", WarmWhite if gold else Kit.COIN_LIGHT)
 	var font := payout_label.get_theme_font("font")
 	var points: int = (58 if gold else 50) + cabinet.font_size_bonus
 	# Fit against the final string so digit-count changes do not resize the rolling counter.

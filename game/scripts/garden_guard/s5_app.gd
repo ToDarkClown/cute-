@@ -1124,7 +1124,10 @@ func layout_notice() -> void:
 	style.shadow_size = 3
 	style.shadow_offset = Vector2(0, 2)
 	toast_back.add_theme_stylebox_override("panel", style)
-	toast.add_theme_color_override("font_color", Color("493126") if field else Color("fff6e3"))
+	var ink := Color("493126") if field else Color("fff6e3")
+	if "获得金币 +" in toast.text or (toast.text.begins_with("还差 ") and toast.text.ends_with(" 金币")):
+		ink = UiKit.COIN_INK if field else UiKit.COIN_LIGHT
+	toast.add_theme_color_override("font_color", ink)
 	var layer_parent: Node = self if host==get_window() else host
 	if notice_layer.get_parent()!=layer_parent:
 		notice_layer.reparent(layer_parent,false)
@@ -2237,9 +2240,11 @@ func show_result() -> void:
 		if quote.base > 0:parts.append("首胜 "+model.Economy.format(quote.base))
 		if quote.chapter > 0:parts.append("章末 "+model.Economy.format(quote.chapter))
 		if quote.replay > 0:parts.append("重打 "+model.Economy.format(quote.replay))
-		if not parts.is_empty():s4_menu.text(summary, " · ".join(parts))
-		s4_menu.text(summary,"到账 +%s  ·  余额 %s%s" % [model.Economy.format(coins),
+		if not parts.is_empty():
+			s4_menu.text(summary, " · ".join(parts)).add_theme_color_override("font_color", UiKit.COIN_INK)
+		var coin_summary: Label = s4_menu.text(summary,"到账 +%s  ·  余额 %s%s" % [model.Economy.format(coins),
 			model.Economy.format(model.state.profile.coins), " · 余额封顶" if coins < planned else ""],21)
+		coin_summary.add_theme_color_override("font_color", UiKit.COIN_INK)
 	if not feedback.is_empty():s4_menu.text(summary,feedback)
 	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""

@@ -114,7 +114,12 @@ func build_header() -> Control:
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(spacer)
 	var purse := PanelContainer.new()
-	purse.add_theme_stylebox_override("panel", Kit.paper(Color("f7e6c2"), Color("d3b183"), 10, 1))
+	var purse_style := Kit.paper(Color("f7e6c2"), Color("d3b183"), 10, 1)
+	purse_style.content_margin_left = 8
+	purse_style.content_margin_right = 8
+	purse_style.content_margin_top = 3
+	purse_style.content_margin_bottom = 3
+	purse.add_theme_stylebox_override("panel", purse_style)
 	purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var purse_row := HBoxContainer.new()
 	purse_row.add_theme_constant_override("separation", 6)
@@ -129,6 +134,7 @@ func build_header() -> Control:
 	wallet.name = "ManageWallet"
 	wallet.text = "0"
 	wallet.theme_type_variation = "BigNumber"
+	wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 	purse_row.add_child(wallet)
 	header.add_child(purse)
 	var close := Button.new()
@@ -157,15 +163,16 @@ func build_nav() -> Control:
 		var button := Button.new()
 		button.name = "Nav_" + String(entry.id)
 		button.text = entry.label
-		button.theme_type_variation = "NavChip"
+		button.theme_type_variation = "ManageButton"
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.custom_minimum_size.y = 40
 		button.icon = app.art.texture(entry.icon)
 		button.expand_icon = true
 		button.add_theme_constant_override("icon_max_width", 22)
 		button.toggle_mode = true
-		var selected_style := Kit.paper(Color("526840"), Color("384d30"), 7, 1)
-		selected_style.content_margin_left = 10
+		var selected_style := theme.get_stylebox("pressed", "ManageButton").duplicate() as StyleBoxFlat
+		selected_style.bg_color = Color("526840")
+		selected_style.border_color = Color("384d30")
 		button.add_theme_stylebox_override("pressed", selected_style)
 		button.add_theme_stylebox_override("hover_pressed", selected_style)
 		button.add_theme_color_override("font_pressed_color", Color("fff7df"))
@@ -201,7 +208,7 @@ func build_content() -> Control:
 	body_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var body_style := Kit.paper(Color("fffaf0"), Color("e0cbaa"), 13, 1)
 	body_style.content_margin_left = 16
-	body_style.content_margin_right = 8
+	body_style.content_margin_right = 12
 	body_style.content_margin_top = 14
 	body_style.content_margin_bottom = 12
 	body_host.add_theme_stylebox_override("panel", body_style)
@@ -219,7 +226,11 @@ func build_content() -> Control:
 	content.name = "ManageBody"
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 10)
-	scroll.add_child(content)
+	var content_margin := MarginContainer.new()
+	content_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_margin.add_theme_constant_override("margin_right", 8)
+	scroll.add_child(content_margin)
+	content_margin.add_child(content)
 	return body_host
 
 func build_footer() -> Control:
@@ -233,12 +244,13 @@ func build_footer() -> Control:
 			["打字模式", "", func() -> void: app.switch_mode("typing")]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.theme_type_variation = "NavChip"
+		button.theme_type_variation = "ManageButton"
 		button.custom_minimum_size = Vector2(116, 42)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.tooltip_text = "切换到" + String(entry[0])
 		if not String(entry[1]).is_empty():
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			button.icon = app.art.texture(entry[1])
 			button.expand_icon = true
 			button.add_theme_constant_override("icon_max_width", 18)
@@ -356,14 +368,15 @@ func card(parent: Container, title: String, detail: String = "", icon: Texture2D
 	column.add_theme_constant_override("separation", 6)
 	pad.add_child(column)
 	var heading := HBoxContainer.new()
-	heading.add_theme_constant_override("separation", 8)
+	heading.add_theme_constant_override("separation", 6)
 	column.add_child(heading)
 	if icon != null:
 		var image := TextureRect.new()
 		image.texture = icon
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		image.custom_minimum_size = Vector2(34, 34)
+		image.custom_minimum_size = Vector2(30, 30)
+		image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		heading.add_child(image)
 	var label := Label.new()
@@ -390,7 +403,7 @@ func action(parent: Container, label: String, handler: Callable, primary: bool =
 		disabled: bool = false, minimum: float = 0.0) -> Button:
 	var button := Button.new()
 	button.text = label
-	button.theme_type_variation = "PrimaryAction" if primary else "NavChip"
+	button.theme_type_variation = "PrimaryAction" if primary else "ManageButton"
 	button.custom_minimum_size = Vector2(minimum, 42 if primary else 38)
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -425,7 +438,7 @@ func bar(parent: Container, value: float, maximum: float, fill: Color = Color("8
 func small_button(parent: Container, label: String, handler: Callable, disabled: bool = false) -> Button:
 	var button := Button.new()
 	button.text = label
-	button.theme_type_variation = "NavChip"
+	button.theme_type_variation = "ManageButton"
 	button.custom_minimum_size = Vector2(0, 30)
 	button.add_theme_font_size_override("font_size", 13 + text_step())
 	button.focus_mode = Control.FOCUS_NONE

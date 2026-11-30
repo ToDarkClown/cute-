@@ -1,5 +1,6 @@
 extends Control
 
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Progress = preload("res://scripts/garden_guard/sky_progress.gd")
 const Battle = preload("res://scripts/garden_guard/sky_battle.gd")
 const Audio = preload("res://scripts/garden_guard/sky_audio.gd")
@@ -413,7 +414,9 @@ func draw_menu(active: Dictionary, config: Dictionary, run: Battle) -> void:
 	art.ship("ship_00", Vector2(200, 253), Vector2(64, 68), .08 if won else 0.0)
 	art.title("航线已守住" if won else "战机返航" if lost else title, Vector2(200, 316), 30, GOLD if won else CREAM, true)
 	if won or lost:
-		art.title("得分 %06d   ·   获得金币 +%s" % [int(active.score), app.model.Economy.format(app.model.Economy.presented_amount(active, "coins"))], Vector2(200, 352), 17, MINT, true)
+		art.title("得分 %06d" % int(active.score), Vector2(102, 352), 17, MINT, true)
+		art.title("获得金币 +%s" % app.model.Economy.format(app.model.Economy.presented_amount(active, "coins")),
+			Vector2(264, 352), 17, Kit.COIN_LIGHT, true)
 		if won:
 			art.title("武器强化随下一次出航保留", Vector2(200, 376), 12, CREAM, true)
 	else:

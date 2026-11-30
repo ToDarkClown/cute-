@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const EconomyText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 结果页：展示本次开出的卡与合计，不参与结算。
@@ -56,12 +57,12 @@ func _build() -> void:
 	_list.alignment = BoxContainer.ALIGNMENT_CENTER
 	_panel.add_child(_list)
 
-	_coins = _label("", 19, Color("ffe9a8"))
+	_coins = _label("", 19, Kit.COIN_LIGHT)
 	_coins.position = Vector2(0, 352)
 	_coins.size = Vector2(940, 32)
 	_panel.add_child(_coins)
 
-	_balance = _label("", 17, Color("bcd0bb"))
+	_balance = _label("", 17, Kit.COIN_LIGHT)
 	_balance.position = Vector2(0, 384)
 	_balance.size = Vector2(940, 24)
 	_panel.add_child(_balance)
@@ -196,7 +197,7 @@ func _thumb(card: Resource, meta: Dictionary) -> Control:
 	if card.coin_value > 0:
 		captions.append("+%s 金币" % CoinFormat.format(card.coin_value))
 	if not captions.is_empty():
-		var tag := _label(" · ".join(captions), 14, Color("2f6b33") if is_new else Color("654c33"))
+		var tag := _label(" · ".join(captions), 14, Kit.COIN_INK if card.coin_value > 0 else Color("2f6b33") if is_new else Color("654c33"))
 		tag.position = Vector2(0,208)
 		tag.size = Vector2(THUMB.x,24)
 		root.add_child(tag)

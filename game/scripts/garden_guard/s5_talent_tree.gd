@@ -3,6 +3,7 @@ extends HBoxContainer
 # The Bézier links and selection/details interaction are adapted from Skill Tree Kit.
 # https://github.com/BennyTheHeal/godot-skill-tree-kit/blob/ad47763d73f6c4f0e71caa2c6bd40c5e33a8c3a2/addons/skill_tree_kit/ui/tree_view.gd
 # MIT license in SKILL-TREE-KIT-LICENSE.txt.
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const PAPER=Color("fcf4df")
 const GREEN=Color("4b694c")
@@ -114,7 +115,7 @@ func setup(controller: Node, initial: String) -> void:
 	detail.size_flags_horizontal = SIZE_EXPAND_FILL
 	detail_scroll.add_child(detail)
 	balance=app.s4_menu.text(detail,"",24)
-	balance.add_theme_color_override("font_color",GREEN)
+	balance.add_theme_color_override("font_color", Kit.COIN_INK)
 	app.s4_menu.text(detail,"向上滚动查看后续天赋。",14)
 	app.s4_menu.text(detail,"通关 +12 · 小院收获 +3\n小游戏结算 +2 / +4 / +7",14)
 	detail.add_child(HSeparator.new())
@@ -166,6 +167,11 @@ func select(id: String) -> void:
 	detail_effect.text = node.effect + ("\n"+" · ".join(conditions) if not conditions.is_empty() else "")
 	detail_status.text="已解锁" if owned else status if not status.is_empty() else "条件已满足"
 	buy.text="已解锁" if owned else "解锁 · %s 金币" % app.model.Economy.format(app.model.talent_price(id))
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+		if owned:
+			buy.remove_theme_color_override(state)
+		else:
+			buy.add_theme_color_override(state, Kit.COIN_INK)
 	buy.disabled=not status.is_empty()
 	garden.queue_redraw()
 

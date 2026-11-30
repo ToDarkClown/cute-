@@ -1,5 +1,6 @@
 extends Control
 ## Cabinet presentation. Outcomes are already committed when a reel or lamp starts moving.
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Sounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
 const ReelWinEffect = preload("res://scripts/garden_guard/s5_slot_win_effect.gd")
@@ -60,7 +61,7 @@ const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
 const REPEAT_DELAY = .35
 const REPEAT_INTERVAL = .075
-## 扣款飘字落在中央显示屏上：够大、可读，又不压住永久金币、灯圈与按钮。
+## 扣款飘字落在中央显示屏上：够大、可读，又不压住金币、灯圈与按钮。
 const STAKE_BADGE_AREA = Rect2(286, 58, 374, 36)
 const VOICE_TAIL = .08
 const ORDINARY_CELEBRATION_TIME := 2.6
@@ -156,7 +157,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 	owner_view.add_arcade_toolbar(self, 659, 15)
 	get_window().focus_exited.connect(stop_repeat)
 	counter = app.label(self, "", Vector2(25, 61), 17)
-	counter.add_theme_color_override("font_color", CREAM)
+	counter.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	preview_enabled = app.preview and OS.is_debug_build() and "--slot-effects-debug" in OS.get_cmdline_user_args()
 	if fruit:
 		fruit_win.setup(self)
@@ -402,7 +403,7 @@ func start() -> void:
 	var accepted: bool = app.model.camp_goals.play_cabinet_round(a.id, a.round_revision)
 	if accepted and app.commit("", ""):
 		if due > 0:
-			# 扣款飘字落在中央显示屏上：看得清，又不压住永久金币、灯圈和按钮。
+			# 扣款飘字落在中央显示屏上：看得清，又不压住金币、灯圈和按钮。
 			app.resource_badge(currency(), -due, false, STAKE_BADGE_AREA)
 		if not fruit:
 			reel_win.clear()
@@ -882,14 +883,11 @@ func refresh() -> void:
 	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
 		return
 	last_signature = signature
-	var balance_prefix := "金币" if fruit else "永久金币"
-	counter.text = "%s  %s" % [balance_prefix, app.model.Economy.format(display_balance())]
+	counter.text = "金币  %s" % app.model.Economy.format(display_balance())
 	details_button.disabled = not allowed or (not fruit and reel_win.active)
-	var counting := motion == "spin" and last_coin_sound >= 0.0 and elapsed - last_coin_sound < .14
 	var wallet_pop: float = fruit_win.wallet_pulse() if fruit else reel_win.wallet_pulse()
 	counter.pivot_offset = counter.size * .5
 	counter.scale = Vector2.ONE * (1.0 + .09 * wallet_pop)
-	counter.add_theme_color_override("font_color", GOLD if counting or wallet_pop > .03 else CREAM)
 	if fruit:
 		var due := Rules.bet_total(a.repeat_bets)
 		var skippable := can_skip_fruit()
@@ -1178,7 +1176,7 @@ func draw_reels() -> void:
 	draw_circle(knob - Vector2(9, 12), 6, Color("ffd59a"), true, -1, true)
 	draw_set_transform(Vector2.ZERO)
 	box(Rect2(24, 407, 287, 47), Color("745025"), GOLD, 12)
-	ink("投入  %d %s" % [a.stake, currency()], Vector2(25, 427), 17, CREAM, 285, true)
+	ink("投入  %d %s" % [a.stake, currency()], Vector2(25, 427), 17, Kit.COIN_LIGHT, 285, true)
 	ink("左键加押 · 右键减押", Vector2(25, 445), 12, MINT, 285, true)
 	var result := ""
 	var detail := ""
@@ -1206,9 +1204,9 @@ func draw_reels() -> void:
 	if not result.is_empty():
 		box(Rect2(24, 455, 630, 84), Color("594322") if won else BED, GOLD if won else Color("52735b"))
 		if not reel_win.active:
-			ink(result, Vector2(28, 483), 24 if won else 19, GOLD if won else CREAM, 622, true)
+			ink(result, Vector2(28, 483), 24 if won else 19, Kit.COIN_LIGHT, 622, true)
 			if not detail.is_empty():
-				ink(detail, Vector2(28, 507), 13, MINT, 622, true)
+				ink(detail, Vector2(28, 507), 13, Kit.COIN_LIGHT, 622, true)
 
 static func trim_portrait(portrait: Texture2D) -> Texture2D:
 	if trimmed_portraits.has(portrait):
@@ -1276,7 +1274,7 @@ func draw_fruit() -> void:
 	if short_of_coins:
 		summary = "差 %d %s · 右键减少投入" % [due - available_amount(), currency()]
 		box(Rect2(215, 70, 436, 20), WARNING_FILL, WARNING_RIM, 6)
-	ink(summary, Vector2(222, 86), 13, CREAM if short_of_coins else GOLD)
+	ink(summary, Vector2(222, 86), 13, Kit.COIN_LIGHT)
 	draw_bet_keys(a, bets, due)
 
 ## 灯格四种状态：未点亮 / 主跑灯 / 余辉 / 已确认派奖。
@@ -1463,7 +1461,7 @@ func draw_bet_keys(a: Dictionary, bets: Array, due: int) -> void:
 		draw_texture_rect(portraits[i], fitted_portrait(portraits[i], spot + Vector2(0, lift) + Vector2(24, 26), 34.0), false, shade)
 		var max_bet: bool = bets[i] == Rules.FRUIT_BET_MAX
 		ink(str(bets[i]), spot + Vector2(34, 34) + Vector2(0, lift), 12 if max_bet else 14,
-			GOLD if on and live else MINT if live else Color("8b9a84"), 39 if max_bet else 35, true)
+			Kit.COIN_LIGHT if live else Color(Kit.COIN_LIGHT, .68), 39 if max_bet else 35, true)
 		var label: String = Rules.FRUIT_LABELS[i]
 		var label_size := 13 - font_size_bonus if label.length() >= 5 else 13
 		ink(label, spot + Vector2(3, 60) + Vector2(0, lift), label_size,

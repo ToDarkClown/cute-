@@ -366,6 +366,17 @@ func run() -> void:
 	await process_frame
 	await check_companion_exit("garden")
 	app.s4_menu.garden_menu("图鉴")
+	await process_frame
+	var garden_dex: Button
+	for button in app.manage_center.content.find_children("*", "Button", true, false):
+		if button.text.begins_with("卡牌图鉴"):
+			garden_dex = button
+			break
+	check(garden_dex != null, "小院管理中心的图鉴页提供卡牌图鉴入口")
+	if garden_dex == null:
+		finish()
+		return
+	garden_dex.pressed.emit()
 	await check_book(app.companion_menu, "companion")
 	app.switch_mode("pet")
 	await process_frame

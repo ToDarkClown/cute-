@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation for 连珠小径. The activity owns every rule; this view only plays
 ## back numbered events and draws the garden the chain travels through.
@@ -1413,7 +1414,7 @@ func draw_overlay() -> void:
 	panel(c, Rect2(76, 105, 184, 94), Color("fbeac0"), Color("dbb771"), 11)
 	copy(c, "预计金币", Vector2(91, 126), 12, MUTED)
 	draw_coin(c, Vector2(109, 160), 13, 1.0)
-	copy(c, "+" + CoinFormat.format(roundi(shown_coin)), Vector2(130, 173), 35, Color("724615"))
+	copy(c, "+" + CoinFormat.format(roundi(shown_coin)), Vector2(130, 173), 35, Kit.COIN_INK)
 	copy(c, "离开小游戏时结算", Vector2(91, 189), 11, MUTED)
 	panel(c, Rect2(269, 105, 135, 94), Color("f8efd9"), Color("dcc59a"), 11)
 	copy(c, "总得分", Vector2(285, 127), 12, MUTED)

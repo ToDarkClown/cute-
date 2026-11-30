@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation for the garden bubble shooter. The activity owns every rule;
 ## this view only plays back numbered events with a shared bubble material.
@@ -1243,17 +1244,15 @@ func draw_hud() -> void:
 	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
 	draw_coin(foreground, Vector2(343, 24.5), 9.5 * bump, 1.0)
 	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
-	var purse_color := Color("745020")
 
 	# While coins fly in, the purse itself reports the gain.
 	if coin_flight > 0.0 and coin_delta > 0:
 		purse_text = "获得 +%s" % CoinFormat.format(coin_delta)
-		purse_color = Color("b8801d")
 	var purse_px := 14
 	if purse_text.length() > 12:
 		while purse_px > 8 and font.get_string_size(purse_text, HORIZONTAL_ALIGNMENT_LEFT, -1, purse_px).x > 98.0:
 			purse_px -= 1
-	copy(foreground, purse_text, Vector2(359, 24), purse_px, purse_color)
+	copy(foreground, purse_text, Vector2(359, 24), purse_px, Kit.COIN_INK)
 	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
 		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
 	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)

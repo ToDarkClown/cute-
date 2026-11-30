@@ -1,4 +1,5 @@
 extends "res://scripts/garden_guard/breakout_art.gd"
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 
 const Cabinet = preload("res://scripts/garden_guard/breakout_cabinet.gd")
@@ -351,7 +352,7 @@ func draw_header(a: Dictionary) -> void:
 	# The brass plate carries the one number a run is paid on.
 	text_at("预计金币", Vector2(372, 22), 8, MUTED)
 	glyph("gold", Vector2(376, 35), GOLD, 4.6)
-	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, GOLD)
+	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, Kit.COIN_LIGHT)
 	var tier := "满档"
 	if a.score < int(tiers[0]):
 		tier = "%d/%d" % [a.score, int(tiers[0])]

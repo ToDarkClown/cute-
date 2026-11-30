@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const EconomyText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 开包演出控制器。只播放调用方传入的 PackPayload，不抽卡、不扣费、不结算奖励。
@@ -438,7 +439,7 @@ func _build_backdrop() -> void:
 	_name_label.text = "萝卜卡包" if _stand or _payload == null else str(_payload.meta.get("title","萝卜卡包"))
 	_name_label.position = Vector2(32,22)
 	add_child(_name_label)
-	_balance_label = _label(22 if _dex_large_text else 20, Color("ffd35f"))
+	_balance_label = _label(22 if _dex_large_text else 20, Kit.COIN_LIGHT)
 	_balance_label.name = "CardPackBalance"
 	_balance_label.position = Vector2(32, 60)
 	add_child(_balance_label)
@@ -517,7 +518,7 @@ func _build_stand_bar() -> void:
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(line)
 
-		var value := _label(34, Color("ffd35f"))
+		var value := _label(34, Kit.COIN_LIGHT)
 		value.text = CoinFormat.format(int(item.get("price", 0)))
 		value.add_theme_constant_override("outline_size", 9)
 		value.add_theme_color_override("font_outline_color", Color("3a2205"))
@@ -569,7 +570,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 8)
 	card.add_child(box)
-	var title := _label(24, Color("ffe9ad"))
+	var title := _label(24, Kit.COIN_LIGHT)
 	title.text = "%s · %s 金币" % [item.name, CoinFormat.format(item.price)]
 	box.add_child(title)
 
@@ -585,7 +586,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 		grid.add_child(label)
 	for i in item.probabilities.size():
 		for cell in ["%d★" % (i + 1), "%.1f%%" % (100.0 * item.probabilities[i]), "%s 金币" % CoinFormat.format(item.pay[i])]:
-			var label := _label(16, Color("f6ecd8"))
+			var label := _label(16, Kit.COIN_LIGHT if cell.ends_with("金币") else Color("f6ecd8"))
 			label.text = cell
 			grid.add_child(label)
 
@@ -933,7 +934,7 @@ func _build_reward_header() -> void:
 	_reward_line.alignment = BoxContainer.ALIGNMENT_CENTER
 	_reward_line.add_theme_constant_override("separation", 8)
 	_reward_header.add_child(_reward_line)
-	_reward_number = _label(35, RewardStyle.GOLD)
+	_reward_number = _label(35, Kit.COIN_LIGHT)
 	_reward_number.name = "ValueAmount"
 	var bold := FontVariation.new()
 	bold.base_font = FontUI
@@ -945,7 +946,7 @@ func _build_reward_header() -> void:
 	var coin := CoinIcon.make(24)
 	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_reward_line.add_child(coin)
-	_reward_details = _label(16 if _dex_large_text else 14, RewardStyle.NEUTRAL)
+	_reward_details = _label(16 if _dex_large_text else 14, Kit.COIN_LIGHT)
 	_reward_details.name = "ValueDetails"
 	_reward_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reward_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -967,9 +968,10 @@ func _show_reward_summary(amount: int, final: bool) -> void:
 		if _coin_balance >= 0:
 			details += "   ·   当前金币 %s" % CoinFormat.format(_coin_balance)
 	_reward_number.text = _signed(amount) if final else CoinFormat.format(amount)
-	_reward_title.text = title
+	if _reward_title.text != title:
+		_reward_title.text = title
+		_reward_title.add_theme_color_override("font_color", Kit.COIN_LIGHT if final and net != 0 else Color("f2dfb5"))
 	_reward_number.add_theme_font_size_override("font_size", 42 if final else 35)
-	_reward_number.add_theme_color_override("font_color", RewardStyle.GOLD if final and net > 0 else RewardStyle.NEUTRAL)
 	# 明细每帧都要跟上计数，否则滚动过程中金额会停在旧值上。
 	if _reward_details.text != details:
 		_reward_details.text = details
@@ -1175,7 +1177,7 @@ func _show_pack_cost() -> void:
 	var cost := _pack_cost()
 	if cost <= 0:
 		return
-	var label := _label(15, Color("d9a096"))
+	var label := _label(15, Kit.COIN_LIGHT)
 	label.name = "CardPackCoinCost"
 	label.position = _balance_label.position + Vector2(2.0, 32.0)
 	label.text = "−"+CoinFormat.format(cost)

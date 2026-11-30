@@ -168,13 +168,14 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	surface.add_theme_stylebox_override("panel", look)
 	parent.add_child(surface)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 6)
 	surface.add_child(row)
 	var portrait := TextureRect.new()
 	portrait.texture = app.art.portrait(actor)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.custom_minimum_size = Vector2(80, 80)
+	portrait.custom_minimum_size = Vector2(70, 70)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(portrait)
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -183,6 +184,7 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	var title := Label.new()
 	title.text = String(spec.get("name", actor)) + (" · 当前伙伴" if current else "")
 	title.theme_type_variation = "CardTitle"
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(title)
 	page_line(column, "正在休息" if m.state.camp.sleep and current else "正在院里陪你" if current else "在伙伴名单里", 13, Kit.INK_MUTED)
 	var value: int = goals.affection(actor)
@@ -192,16 +194,17 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	meter.name = "AffectionProgress" if current else "AffectionProgress_" + actor
 	page_line(column, "好感度 %d / %d · %s" % [value, goals.AFFECTION_MAX,
 		"初见" if value < goals.AFFECTION_GREETING else "熟悉" if value < goals.AFFECTION_MAX else "亲近"], 12, Kit.INK_MUTED)
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 6)
-	column.add_child(actions)
+	var actions: HBoxContainer = center.row(column, 6)
+	actions.name = "CompanionActions"
 	if current:
 		page_small(actions, "摸摸", interact_pet)
 		page_small(actions, "喂食", open_food)
 		page_small(actions, "休息" if not m.state.camp.sleep else "唤醒", interact_sleep)
 		if goals.affection(actor) >= goals.AFFECTION_MAX:
-			page_small(actions, "亲昵互动", func() -> void: play_affection(actor))
-			page_small(actions, "拍合照" if actor not in m.state.camp.companion_affection.photos else "查看合照",
+			var extras: HBoxContainer = center.row(column, 6)
+			extras.name = "CompanionExtras"
+			page_small(extras, "亲昵互动", func() -> void: play_affection(actor))
+			page_small(extras, "拍合照" if actor not in m.state.camp.companion_affection.photos else "查看合照",
 				func() -> void: take_photo(actor))
 	else:
 		var locked: bool = actor not in m.state.profile.unlocked
@@ -387,9 +390,8 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(status)
 	var meter := page_bar(column, 0, 1)
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 6)
-	column.add_child(actions)
+	var actions: HBoxContainer = center.row(column, 6)
+	actions.name = "PlotActions"
 	var seed := OptionButton.new()
 	seed.name = "PlotSeed%d" % index
 	seed.custom_minimum_size = Vector2(90, 38)
@@ -402,7 +404,7 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 			seed.select(seed.item_count - 1)
 	actions.add_child(seed)
 	var primary := Button.new()
-	primary.theme_type_variation = "NavChip"
+	primary.theme_type_variation = "ManageButton"
 	primary.custom_minimum_size = Vector2(76, 38)
 	primary.add_theme_font_size_override("font_size", 13 + center.text_step())
 	primary.focus_mode = Control.FOCUS_NONE
@@ -411,13 +413,14 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 	var auto_button: Button = null
 	if index > 0:
 		auto_button = Button.new()
-		auto_button.theme_type_variation = "NavChip"
+		auto_button.theme_type_variation = "ManageButton"
 		auto_button.toggle_mode = true
 		auto_button.custom_minimum_size = Vector2(76, 38)
 		auto_button.add_theme_font_size_override("font_size", 12 + center.text_step())
 		auto_button.focus_mode = Control.FOCUS_NONE
 		auto_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		actions.add_child(auto_button)
+		auto_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		column.add_child(auto_button)
 	var entry := {"index": index, "surface": surface, "icon": icon, "name": name_label, "status": status, "meter": meter,
 		"button": primary, "seed": seed, "auto": auto_button, "title": title}
 	var bed := index
@@ -558,13 +561,16 @@ func expansion(parent: Container) -> void:
 		page_line(parent, "四块生产地都已扩建完成。", 13, Kit.INK_MUTED)
 		return
 	var section := page_section(parent, "扩建")
-	var card := page_card(section, "再开一块田 · %s 金币" % m.Economy.format(price),
+	var card := page_card(section, "再开一块田",
 		"新地块直接出现在小院里，可以单独播种、浇水、收获和托管。", app.art.texture("scene_plot"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	card.add_child(row)
 	var blocked: bool = m.state.profile.coins < price or app.store.blocked or app.save_failure
-	page_action(row, "扩建 · %s 金币" % m.Economy.format(price), buy_plot, true, blocked, 0.0)
+	var button := page_action(row, "扩建 · %s 金币" % m.Economy.format(price), buy_plot, true, blocked, 0.0)
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(state, Kit.COIN_LIGHT)
+	button.add_theme_color_override("font_disabled_color", Kit.COIN_INK)
 	page_line(card, "不会改变作物收益、生长速度或已有托管规则。", 12, Kit.INK_MUTED)
 
 func buy_plot() -> void:
@@ -591,7 +597,7 @@ func storage() -> void:
 		var button := Button.new()
 		button.text = String(entry[0])
 		button.toggle_mode = true
-		button.theme_type_variation = "NavChip"
+		button.theme_type_variation = "ManageButton"
 		button.custom_minimum_size = Vector2(96, 34)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -719,7 +725,7 @@ func companions() -> void:
 		var button := Button.new()
 		button.text = String(entry[0])
 		button.toggle_mode = true
-		button.theme_type_variation = "NavChip"
+		button.theme_type_variation = "ManageButton"
 		button.custom_minimum_size = Vector2(96, 34)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -767,7 +773,7 @@ func toy_page(host: Container) -> void:
 				app.desktop_view.start_leaf_play(toy_id)
 			page_small(card, "在小院陪玩", play)
 		else:
-			page_line(card, "在萝卜小铺购买 · %d 金币" % int(spec.price), 12, Kit.INK_MUTED)
+			page_line(card, "在萝卜小铺购买 · %d 金币" % int(spec.price), 12, Kit.COIN_INK)
 	page_action(host, "去小铺看看", func() -> void: center.open_page("shop"))
 
 func visitor_page(host: Container) -> void:
@@ -867,7 +873,7 @@ func collections_page() -> void:
 		var button := Button.new()
 		button.text = String(entry[0])
 		button.toggle_mode = true
-		button.theme_type_variation = "NavChip"
+		button.theme_type_variation = "ManageButton"
 		button.custom_minimum_size = Vector2(96, 34)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -1068,7 +1074,7 @@ func settings() -> void:
 	var hotkey := Button.new()
 	hotkey.name = "ManageBossKey"
 	hotkey.text = "修改快捷键"
-	hotkey.theme_type_variation = "NavChip"
+	hotkey.theme_type_variation = "ManageButton"
 	hotkey.custom_minimum_size = Vector2(130, 34)
 	hotkey.focus_mode = Control.FOCUS_NONE
 	hotkey.pressed.connect(func() -> void:

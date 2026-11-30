@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 单张卡牌。外层 SubViewportContainer 负责透视（翻面 + 倾斜），
 ## 卡面材质、纹章、插画和文字依次绘制，鼠标视差只移动插画和纹章。
@@ -446,7 +447,7 @@ func _build_front(w: float, h: float) -> void:
 	_price.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_price.add_theme_font_size_override("font_size", 40)
-	_price.add_theme_color_override("font_color", Color("ffd35f"))
+	_price.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	_price.add_theme_constant_override("outline_size", 6)
 	_price.add_theme_color_override("font_outline_color", Color(0.22, 0.12, 0.03, 0.95))
 	_price.add_theme_color_override("font_shadow_color", Color("1c130ab3"))
@@ -621,7 +622,7 @@ func set_price_amount(amount: int) -> void:
 
 func style_price(font_size: int, highlighted: bool = false) -> void:
 	_price.add_theme_font_size_override("font_size", font_size)
-	_price.add_theme_color_override("font_color", Color("fff1bb") if highlighted else Color("ffd35f"))
+	_price.add_theme_color_override("font_color", Kit.COIN_LIGHT.lightened(.28) if highlighted else Kit.COIN_LIGHT)
 
 func set_price_emphasis(value: float) -> void:
 	_price_row.scale = Vector2.ONE * value

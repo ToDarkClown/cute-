@@ -2,6 +2,7 @@ extends Control
 ## 接种子结算面板。金币是这里唯一的主视觉：种子飞进钱袋、数字滚动增长、到账音。
 ## 评价、纪录、统计按三级字号排开，不平铺、不抢金币。
 
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
 
@@ -179,7 +180,7 @@ func _coin_card() -> void:
 		var pop := 1.0
 		if not landed and pending_amount > 0:
 			pop = 1.0 + 0.03 * sin(count_elapsed * 26.0)
-		draw_string(font, Vector2(46, 172), number, HORIZONTAL_ALIGNMENT_LEFT, -1, int(number_size * pop), Color("6b451a"))
+		draw_string(font, Vector2(46, 172), number, HORIZONTAL_ALIGNMENT_LEFT, -1, int(number_size * pop), Kit.COIN_INK)
 		draw_string(font, Vector2(46 + w + 6, 172), "金币", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8a5f24"))
 		# 金币图案：三枚叠在一起的圆
 		var coin_at := Vector2(46 + w + 44, 158)
@@ -189,9 +190,9 @@ func _coin_card() -> void:
 		draw_arc(coin_at, 5.4, 3.4, 5.6, 8, Color(GOLD_DEEP, 0.5), 1.0, true)
 		var balance_text := "余额 %s" % app.model.Economy.format(balance_total - count_total + count_shown)
 		var bw: float = font.get_string_size(balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-		draw_string(font, Vector2(298 - bw, 196), balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("8a7448"))
+		draw_string(font, Vector2(298 - bw, 196), balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Kit.COIN_INK)
 	else:
-		draw_string(font, Vector2(42, 150), "本局获得金币 +0", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, INK)
+		draw_string(font, Vector2(42, 150), "本局获得金币 +0", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Kit.COIN_INK)
 		draw_string(font, Vector2(42, 172), "第一档需要 %d 分，再来一局" % int(C.COIN_GOALS[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, MUTED)
 	# 种子 → 金币：飞行的小种子，落地前变成一枚小金币

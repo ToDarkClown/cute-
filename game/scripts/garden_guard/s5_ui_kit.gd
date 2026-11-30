@@ -19,6 +19,8 @@ const CLAY := Color("c2704a")
 const CLAY_DARK := Color("9c5232")
 const WHEAT := Color("e2bd76")
 const GOLD := Color("c9a24a")
+const COIN_INK := Color("896007")
+const COIN_LIGHT := Color("ffd36d")
 const SKY := Color("8fb6bf")
 const ROSE := Color("c98a86")
 const DANGER := Color("b4553c")
@@ -114,6 +116,16 @@ static func install(theme: Theme, large: bool = false) -> void:
 		"disabled": paper(DISABLED_BG, BORDER, 11, 1),
 		"focus": outline(LEAF, 11, 2),
 	})
+	_button(theme, "ManageButton", regular, 14 + step, INK, {
+		"normal": _manage_button_style(PAPER, BORDER),
+		"hover": _manage_button_style(Color("fffdf6"), BORDER_STRONG),
+		"pressed": _manage_button_style(Color("f3e4c9"), BORDER_STRONG),
+		"hover_pressed": _manage_button_style(Color("f3e4c9"), BORDER_STRONG),
+		"disabled": _manage_button_style(DISABLED_BG, BORDER),
+		"focus": outline(LEAF, 11, 2),
+	})
+	if not theme.has_meta(&"s5_kit_install"):
+		theme.set_constant("h_separation", "ManageButton", 6)
 	_button(theme, "GroupPanel", regular, 13 + step, INK, {
 		"normal": paper(PAPER_DEEP, BORDER, 12, 1, 2),
 		"hover": paper(PAPER_DEEP, BORDER, 12, 1, 2),
@@ -216,6 +228,14 @@ static func _cta_style(fill: Color, edge: Color, shadow: int) -> StyleBoxFlat:
 	var style := paper(fill, edge, 14, 1, shadow)
 	style.content_margin_left = 14
 	style.content_margin_right = 14
+	return style
+
+static func _manage_button_style(fill: Color, edge: Color) -> StyleBoxFlat:
+	var style := paper(fill, edge, 11, 1)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 5
+	style.content_margin_bottom = 5
 	return style
 
 # ---------------------------------------------------------------- icons

@@ -58,7 +58,7 @@ const REEL_STOPS = [1.08, 1.36, 1.64]
 const REEL_COLORS = [Color("f3cdac"), Color("d6e6ab"), Color("e8cfeb")]
 const REPEAT_DELAY = .35
 const REPEAT_INTERVAL = .075
-## 扣款飘字落在中央显示屏上：够大、可读，又不压住永久金币、灯圈与按钮。
+## 扣款飘字落在中央显示屏上：够大、可读，又不压住金币、灯圈与按钮。
 const STAKE_BADGE_AREA = Rect2(286, 58, 374, 36)
 ## 播报从派奖格闪烁的中段起播，优先吃掉原有等待，不额外拉长演出。
 const VOICE_LEAD = .5
@@ -381,7 +381,7 @@ func start() -> void:
 	var accepted: bool = app.model.camp_goals.play_cabinet_round(a.id, a.round_revision)
 	if accepted and app.commit("", ""):
 		if due > 0:
-			# 扣款飘字落在中央显示屏上：看得清，又不压住永久金币、灯圈和按钮。
+			# 扣款飘字落在中央显示屏上：看得清，又不压住金币、灯圈和按钮。
 			app.resource_badge(currency(), -due, false, STAKE_BADGE_AREA)
 		if not fruit:
 			reel_win.clear()
@@ -751,7 +751,7 @@ func refresh() -> void:
 	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
 		return
 	last_signature = signature
-	counter.text = "永久金币  %s" % app.model.Economy.format(display_balance())
+	counter.text = "金币  %s" % app.model.Economy.format(display_balance())
 	details_button.disabled = not allowed or (not fruit and reel_win.active)
 	var counting := motion == "spin" and last_coin_sound >= 0.0 and elapsed - last_coin_sound < .14
 	var wallet_pop: float = fruit_win.wallet_pulse() if fruit else reel_win.wallet_pulse()

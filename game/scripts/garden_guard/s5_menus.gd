@@ -7,6 +7,7 @@ const DexBook=preload("res://scripts/garden_guard/s5_card_dex_book.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const FruitResult=preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 const RewardText=preload("res://scripts/garden_guard/s5_reward_text.gd")
+const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
 const WISH_REWARDS := {"photo": "照片", "hanging": "挂饰", "theme": "小院配色"}
 const FEATURE_TINT := Color("edf1dd")
@@ -49,7 +50,7 @@ func card_section(body: VBoxContainer, title: String) -> VBoxContainer:
 	section.add_child(HSeparator.new())
 	return section
 
-func info_card(parent: Container, title: String, description: String, icon: Texture2D = null, tint: Color = Color("fff9eb"), vertical_padding: int = 12) -> VBoxContainer:
+func info_card(parent: Container, title: String, description: String, icon: Texture2D = null, tint: Color = Color("fff9eb"), vertical_padding: int = 12, detail_ink: Color = Color("665447")) -> VBoxContainer:
 	var surface=PanelContainer.new()
 	surface.set_meta("menu_card",true)
 	surface.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -81,7 +82,7 @@ func info_card(parent: Container, title: String, description: String, icon: Text
 	label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if not description.is_empty():
 		var detail := text(content,description,15)
-		detail.add_theme_color_override("font_color", Color("665447"))
+		detail.add_theme_color_override("font_color", detail_ink)
 		detail.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	return content
 
@@ -203,6 +204,9 @@ func menu_button(parent: Container, title: String, action: Callable, alias: Stri
 	if not alias.is_empty():btn.icon=app.art.texture(alias);btn.expand_icon=true;btn.add_theme_constant_override("icon_max_width",30)
 	btn.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	btn.tooltip_text=title
+	if title.ends_with(" 金币"):
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+			btn.add_theme_color_override(state, Kit.COIN_INK)
 	if app.small_mode():
 		btn.theme_type_variation="CompanionMenuButton"
 		btn.remove_theme_font_size_override("font_size")
@@ -335,7 +339,8 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	choice(elite,"已开启 · 点击关闭" if pending_elite else "已关闭 · 点击开启" if not elite_locked else "未解锁",func():
 		pending_elite=not pending_elite
 		mission(level_id,scroll.scroll_vertical),"",elite_locked)
-	var tree=info_card(options,"萝卜天赋树","持有 %s 金币。战斗加成从下次出征生效。" % m.Economy.format(m.state.profile.coins),app.art.texture("sprout_icon"))
+	var tree=info_card(options,"萝卜天赋树","战斗加成从下次出征生效。",app.art.texture("sprout_icon"))
+	text(tree, "持有 %s 金币" % m.Economy.format(m.state.profile.coins)).add_theme_color_override("font_color", Kit.COIN_INK)
 	choice(tree,"查看天赋树",func():var position=scroll.scroll_vertical;talents(func():mission(level_id,position)))
 	menu_button(row,"不带补给 · 出征",func():app.new_mission(false,level_id),"play_button")
 	menu_button(row,"带1份补给 · 出征",func():app.new_mission(true,level_id),"shield_icon").disabled=m.state.profile.supply<1
@@ -1162,7 +1167,8 @@ func _show_play_section(body: VBoxContainer, scroll: ScrollContainer, section: S
 	scroll.scroll_vertical = 0
 	match section:
 		Registry.CABINET:
-			var wallet := info_card(body, "金币余额  %s" % app.model.Economy.format(app.model.state.profile.coins), "", null, Color("f4e4bf"), 8)
+			var wallet := info_card(body, "金币余额", app.model.Economy.format(app.model.state.profile.coins),
+				null, Color("f4e4bf"), 8, Kit.COIN_INK)
 			wallet.get_parent().name = "ArcadeWallet"
 			build_arcade_cards(body, section)
 		Registry.CHALLENGE:
@@ -1233,8 +1239,9 @@ func fruit_prizes(round: Dictionary) -> void:
 	var body = page(("水果机 · 规则与结果") if fruit_table else ("老虎机 · 派彩概率"))
 	if round.spun:
 		var cost: int = rules.bet_total(round.staked) if fruit_table else int(round.round_stake)
-		info_card(body, RewardText.net_title(round.paid - cost, "金币"),
-			RewardText.net_detail(round.paid, cost, app.model.state.profile.coins, "金币"))
+		var result := info_card(body, "本轮结算",
+			RewardText.net_detail(round.paid, cost, app.model.state.profile.coins, "金币"), null, Kit.PAPER, 12, Kit.COIN_INK)
+		text(result, RewardText.net_title(round.paid - cost, "金币")).add_theme_color_override("font_color", Kit.COIN_INK)
 	if not fruit_table:
 		var counts: Array = rules.reel_distribution()
 		var denominator: int = rules.bet_total(counts)
@@ -1257,7 +1264,7 @@ func fruit_prizes(round: Dictionary) -> void:
 		var base: int = rules.chicken_base(round)
 		if base > 0:
 			info_card(body, "小篮球鸡 · 主停奖励", "获得 %s 金币" % FruitResult.coin_text(mini(int(round.paid), base)),
-				app.art.portrait(rules.FRUIT_ACTORS[0]))
+				app.art.portrait(rules.FRUIT_ACTORS[0]), Kit.PAPER, 12, Kit.COIN_INK)
 		for i in range(lamps.size()):
 			var tile: Array = rules.TRACK[int(lamps[i])]
 			var actor: int = int(tile[0])
@@ -1267,7 +1274,8 @@ func fruit_prizes(round: Dictionary) -> void:
 			var factor: int = int(tile[1]) * (int(rules.schedule.fruit.super_factor) if special == "super" else 1)
 			var credited := int(round.paid) if awards.is_empty() else awards[i]
 			info_card(body, rules.FRUIT_LABELS[actor], "该项投入 %d 金币 · ×%d · 获得 %s 金币" % [
-				round.staked[actor], factor, FruitResult.coin_text(credited)], app.art.portrait(rules.FRUIT_ACTORS[actor]))
+				round.staked[actor], factor, FruitResult.coin_text(credited)], app.art.portrait(rules.FRUIT_ACTORS[actor]),
+				Kit.PAPER, 12, Kit.COIN_INK)
 	var draw_weight := 0
 	for lamp in rules.draw_cells():
 		draw_weight += int(rules.TRACK[lamp][2])

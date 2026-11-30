@@ -257,7 +257,7 @@ func build_header() -> void:
 	wallet_coin = coin
 	var caption: Label = _text(wallet_panel, "金币", Vector2(46, 5), 9, Kit.INK_MUTED)
 	caption.size=Vector2(146, 13)
-	wallet = _text(wallet_panel, "0", Vector2(46, 18), 17, Kit.INK)
+	wallet = _text(wallet_panel, "0", Vector2(46, 18), 17, Kit.COIN_INK)
 	wallet.size=Vector2(146, 24)
 	wallet.clip_text=true
 

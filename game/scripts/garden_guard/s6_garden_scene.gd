@@ -22,6 +22,7 @@ const PLOT_SLOTS := [Rect2(34, 132, 112, 56), Rect2(172, 132, 112, 56),
 const REST_MAT := Rect2(346, 202, 92, 44)
 const COMPANION_FOOT := Vector2(392, 238)
 const SIGN_BOARD := Rect2(18, 14, 101, 34)
+const SIGN_FEET := [Vector2(38, 126), Vector2(95, 106)]
 # Aliases are registered S5 scene textures. The reward identifiers remain in camp.theme.
 const THEME_SCENERY := {
 	"bigmouth": ["meadow", "fruit", "flower", "fence", "bucket", Color("f3c8aa"), Color("bc806a")],
@@ -67,6 +68,7 @@ var theme_id := "-"
 var theme_settings: Array = []
 var large_title := false
 var sign: Control
+var sign_hovered := false
 var path_centers := PackedVector2Array()
 var native_outline := PackedVector2Array()
 var native_overlays: Array[Rect2] = []
@@ -207,33 +209,12 @@ func build_sign() -> Control:
 	holder.name = "Sign"
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.size = CANVAS
-	holder.draw.connect(func() -> void:
-		# A slightly uneven quad keeps the board hand-made while staying convex.
-		var board := PackedVector2Array([
-			SIGN_BOARD.position + Vector2(3, -2), SIGN_BOARD.position + Vector2(SIGN_BOARD.size.x - 4, 1),
-			SIGN_BOARD.end + Vector2(-2, -2), SIGN_BOARD.position + Vector2(4, SIGN_BOARD.size.y - 1),
-		])
-		# Two posts planted in the grass keep the sign grounded.
-		for x in [SIGN_BOARD.position.x + 20.0, SIGN_BOARD.end.x - 24.0]:
-			holder.draw_rect(Rect2(x - 2.2, SIGN_BOARD.end.y - 4, 4.4, 52), Color("8a6440"))
-			holder.draw_line(Vector2(x + 1.3, SIGN_BOARD.end.y), Vector2(x + 1.3, SIGN_BOARD.end.y + 44), Color("a9805a"), 1.1, true)
-		holder.draw_colored_polygon(board, theme_settings[6] if not theme_settings.is_empty() else Color("c08f5f"))
-		holder.draw_polyline(board, Color("6b4a31"), 1.8, true)
-		holder.draw_colored_polygon(PackedVector2Array([board[0] + Vector2(5, 4), board[1] + Vector2(-5, 5),
-			board[2] + Vector2(-6, -5), board[3] + Vector2(6, -4)]), Color("d3a373", .40))
-		for row in range(2):
-			var y := SIGN_BOARD.position.y + 11.0 + row * 13.0
-			holder.draw_line(Vector2(SIGN_BOARD.position.x + 9, y), Vector2(SIGN_BOARD.position.x + 40, y + .8), Color("8b6237", .26), 1.0, true)
-			holder.draw_line(Vector2(SIGN_BOARD.end.x - 44, y + .4), Vector2(SIGN_BOARD.end.x - 11, y), Color("8b6237", .26), 1.0, true)
-		for nail in [Vector2(SIGN_BOARD.position.x + 8, SIGN_BOARD.position.y + 7), Vector2(SIGN_BOARD.end.x - 8, SIGN_BOARD.position.y + 8)]:
-			holder.draw_circle(nail, 1.7, Color("6b4a31"), true, -1.0, true)
-		holder.draw_texture_rect(art.texture("sprout_icon"), Rect2(SIGN_BOARD.position + Vector2(6, 11), Vector2(18, 15)), false)
-	)
+	holder.draw.connect(draw_sign.bind(holder))
 	title_label = Label.new()
 	title_label.name = "GardenTitle"
 	title_label.text = "萝卜小院"
-	title_label.position = SIGN_BOARD.position + Vector2(23, 4)
-	title_label.size = Vector2(SIGN_BOARD.size.x - 27, 25)
+	title_label.position = SIGN_BOARD.position + Vector2(17, 4)
+	title_label.size = Vector2(72, 25)
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title_label.add_theme_font_size_override("font_size", 17)
@@ -255,6 +236,41 @@ func build_sign() -> Control:
 		holder.add_child(charm)
 		charms.append(charm)
 	return holder
+
+func set_sign_hovered(hovered: bool) -> void:
+	sign_hovered = hovered
+	sign.queue_redraw()
+
+func draw_sign(holder: Control) -> void:
+	for foot: Vector2 in SIGN_FEET:
+		holder.draw_set_transform(foot + Vector2(1, 0), 0.0, Vector2(1, .37))
+		holder.draw_circle(Vector2.ZERO, 8, Color("53472b", .26), true, -1.0, true)
+		holder.draw_circle(Vector2(-1, 0), 4.8, Color("675634", .56), true, -1.0, true)
+		holder.draw_set_transform(Vector2.ZERO)
+		var top := SIGN_BOARD.end.y - 4
+		holder.draw_rect(Rect2(foot.x - 2.5, top, 5, foot.y - top), Color("8a6440"))
+		holder.draw_line(Vector2(foot.x + 1.2, top), foot + Vector2(1.2, -2), Color("a9805a"), 1.1, true)
+		holder.draw_polyline(PackedVector2Array([foot + Vector2(-4, -3), foot + Vector2(-2, 0),
+			foot + Vector2(1, -.5), foot + Vector2(4, -2)]), Color("657747"), 1.4, true)
+
+	var board := PackedVector2Array([
+		SIGN_BOARD.position + Vector2(1, 0), Vector2(SIGN_BOARD.end.x - 2, SIGN_BOARD.position.y + 1),
+		SIGN_BOARD.end + Vector2(-1, -2), Vector2(SIGN_BOARD.position.x + 2, SIGN_BOARD.end.y - 1),
+	])
+	var wood: Color = theme_settings[6] if not theme_settings.is_empty() else Color("c08f5f")
+	holder.draw_colored_polygon(board, wood.lightened(.13) if sign_hovered else wood)
+	holder.draw_colored_polygon(PackedVector2Array([board[0] + Vector2(4, 4), board[1] + Vector2(-4, 5),
+		board[2] + Vector2(-5, -5), board[3] + Vector2(5, -4)]), Color("d3a373", .40))
+	board.append(board[0])
+	holder.draw_polyline(board, Color("6b4a31"), 1.8, true)
+	holder.draw_circle(SIGN_BOARD.position + Vector2(6, 7), 1.5, Color("6b4a31"), true, -1.0, true)
+	holder.draw_texture_rect(art.texture("sprout_icon"), Rect2(SIGN_BOARD.position + Vector2(4, 11), Vector2(13, 13)), false)
+
+	var grip := Vector2(SIGN_BOARD.end.x - 7, SIGN_BOARD.get_center().y)
+	holder.draw_line(grip + Vector2(0, -5), grip + Vector2(0, 5), Color("795638", .64), 8, true)
+	for row in [-4, 0, 4]:
+		for column in [-1.6, 1.6]:
+			holder.draw_circle(grip + Vector2(column, row), 1, Color("f3d4a8"), true, -1.0, true)
 
 func prop(alias: String, foot: Vector2, width: float, layer: int, flip: bool = false, tint: Color = Color.WHITE) -> TextureRect:
 	var texture: Texture2D = art.texture(alias)

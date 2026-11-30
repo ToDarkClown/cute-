@@ -11,10 +11,10 @@ const CHALLENGE := "分数挑战"
 const ACTIVITY_CANVAS := Vector2i(480, 400)
 const LEGACY_CANVAS := Vector2i(320, 240)
 const GAMES := {
-	Arcade.Slots.REELS: {"title": Arcade.Slots.NAMES[Arcade.Slots.REELS], "description": "使用永久金币投入，按连线数量派彩。",
+	Arcade.Slots.REELS: {"title": Arcade.Slots.NAMES[Arcade.Slots.REELS], "description": "使用金币投入，按连线数量派彩。",
 		"category": CABINET, "order": 10, "cover": ["arcade", ""], "economy": "coin_wager", "window": SlotView.CANVAS,
 		"start_label": "进入机台", "resume": "saved_round", "stats": []},
-	Arcade.Slots.FRUIT: {"title": Arcade.Slots.NAMES[Arcade.Slots.FRUIT], "description": "使用永久金币分项投入，跑灯停格后按本轮结果派彩。",
+	Arcade.Slots.FRUIT: {"title": Arcade.Slots.NAMES[Arcade.Slots.FRUIT], "description": "使用金币分项投入，跑灯停格后按本轮结果派彩。",
 		"category": CABINET, "order": 20, "cover": ["arcade", ""], "economy": "coin_wager", "window": SlotView.CANVAS,
 		"start_label": "进入机台", "resume": "saved_round", "stats": []},
 	"play_pack": {"title": Packs.NAME, "description": "每包五张闪卡，每张卡按星级折算金币。",

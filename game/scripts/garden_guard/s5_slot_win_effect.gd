@@ -1,5 +1,6 @@
 extends Control
 ## One cabinet-local presentation clock. Inputs are a snapshot of a committed round.
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Profile = preload("res://scripts/garden_guard/s5_slot_win_profile.gd")
 const TypeShader = preload("res://scripts/garden_guard/shaders/slot_win_type.gdshader")
 const ClipShader = preload("res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader")
@@ -65,6 +66,7 @@ func setup(view: Control) -> void:
 	if coin_texture == null:
 		coin_texture = make_coin_texture()
 	reward_label = make_label(Rect2(25, 467, 628, 40), 29)
+	reward_label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	title_label = make_label(Rect2(451, 109, 222, 48), 25)
 	for i in range(3):
 		var voice := AudioStreamPlayer.new()

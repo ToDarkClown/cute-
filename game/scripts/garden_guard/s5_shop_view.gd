@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 ## Browse products and preview a draft before saving an outfit.
@@ -120,6 +121,7 @@ func setup(controller: Node) -> void:
 		if small: app.enable_window_drag(title)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		wallet = label(heading, "", 20)
+		wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 		var close_button = button(heading, "关闭", app.close_modal)
 		close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	var tabs = row(shop)
@@ -434,7 +436,10 @@ func refresh_toys(profile: Dictionary) -> void:
 		var description := label(content, item.description, 15)
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		label(content, "已拥有 · 永久" if id in owned else "%s 金币 · 永久" % app.model.Economy.format(item.price), 15).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var price := label(content, "已拥有 · 永久" if id in owned else "%s 金币 · 永久" % app.model.Economy.format(item.price), 15)
+		if id not in owned:
+			price.add_theme_color_override("font_color", Kit.COIN_INK)
+		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.pressed.connect(select_toy.bind(id))
 	detail.text = "所有守卫都能玩。永久拥有，在桌宠或小院的「陪玩」中使用。"
 	set_shortage_help("")
@@ -477,6 +482,9 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 	fitting_status.tooltip_text = fitting_status.text
 
 func refresh_purchase(profile: Dictionary, owned: Array) -> void:
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		action_button.remove_theme_color_override(state)
+	action_button.add_theme_color_override("font_color", Color("fff9ed"))
 	observed_exchange_stock = -1
 	set_shortage_help("")
 	if default_button != null:
@@ -507,6 +515,8 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 		detail.text += " · 已拥有"
 		return
 	action_button.text = ("兑换并应用 · " if selected.has("exchange") or selected.has("token") else "购买并应用 · ") + shop.price_text(selected)
+	if action_button.text.ends_with("金币"):
+		style_coin_action()
 	action_button.tooltip_text = action_button.text
 	if selected.has("token"):
 		observed_exchange_stock = profile.get("arcade_tokens", {}).get(selected.token, 0)
@@ -550,10 +560,16 @@ func refresh_toy_action(profile: Dictionary, owned: Array) -> void:
 		action_button.disabled = true
 		return
 	action_button.text = "购买 · %s 金币" % app.model.Economy.format(selected.price)
+	style_coin_action()
 	if profile.coins < selected.price:
 		action_button.disabled = true
 		detail.text = "还差 %s 金币" % app.model.Economy.format(selected.price - profile.coins)
 		set_shortage_help(COIN_SOURCE_HINT)
+
+func style_coin_action() -> void:
+	action_button.add_theme_color_override("font_color", Kit.COIN_LIGHT)
+	for state in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+		action_button.add_theme_color_override(state, Kit.COIN_INK)
 
 func set_shortage_help(hint: String) -> void:
 	shortage_help.tooltip_text = hint
@@ -622,6 +638,8 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	if shown_outfit.get(item.slot) == item.id:
 		price_text += " · " + ("已搭配" if formal.get(item.slot) == item.id else "试穿中")
 	var price = label(content, price_text, 15)
+	if item.id not in owned and not item.has("exchange") and not item.has("token"):
+		price.add_theme_color_override("font_color", Kit.COIN_INK)
 	price.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tile.pressed.connect(func():
 		selected = item

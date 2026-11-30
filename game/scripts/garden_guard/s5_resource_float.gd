@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation only: balances are already committed before this node is created.
 const LIFETIME := 2.0
@@ -21,7 +22,7 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	var settings := LabelSettings.new()
 	settings.font=font
 	settings.font_size=(32 if compact else 48)+(2 if large_text else 0)
-	settings.font_color=Color("f8d779") if currency=="金币" and amount>0 else Color("c4e6a0") if amount>0 else Color("f5afa0")
+	settings.font_color=Kit.COIN_LIGHT if currency == "金币" else Color("c4e6a0") if amount>0 else Color("f5afa0")
 	# Cream inner edge and warm brown outer edge echo the painted UI outlines.
 	settings.outline_color=Color("fff5dc")
 	settings.outline_size=3

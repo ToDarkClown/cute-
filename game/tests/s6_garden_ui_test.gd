@@ -6,6 +6,7 @@ extends SceneTree
 const AppScene = preload("res://scenes/garden_guard/app.tscn")
 const Bed = preload("res://scripts/garden_guard/s6_plot_bed.gd")
 const GardenScene = preload("res://scripts/garden_guard/s6_garden_scene.gd")
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 
 var app: Node
 var assertions := 0
@@ -84,6 +85,19 @@ func run() -> void:
 	app.model.state.profile.crops = ["leafy", "daikon", "edamame", "carrot", "tomato", "pumpkin"]
 	app.switch_mode("garden")
 	await frames(20)
+
+	if "--manage-only" in args:
+		app.model.state.profile.coins = 999999
+		while app.model.camp_goals.plot_price() > 0:
+			if not app.model.camp_goals.buy_plot():
+				check(false, "the management layout fixture can expand all four beds")
+				break
+		var actor: String = app.model.state.camp.selected_companion_id
+		for experience in ["pet", "feed", "play", "visit", "rest"]:
+			app.model.camp_goals.record_experience(actor, experience)
+		await manage_test()
+		finish()
+		return
 
 	garden_test()
 	await bed_test()
@@ -209,6 +223,8 @@ func manage_test() -> void:
 	app.open_manage_center("overview")
 	await frames(12)
 	check(app.manage_open(), "the management centre opens in its own window")
+	check(app.manage_center.wallet.get_theme_color("font_color") == Kit.COIN_INK,
+		"the management wallet uses the shared gold ink")
 	check(app.manage_window.size.x > app.companion_window.size.x, "the centre is larger than the idle garden")
 	check(app.companion_window.position == garden_position and app.companion_window.size == garden_size,
 		"opening the centre never moves or resizes the garden")
@@ -240,6 +256,26 @@ func manage_test() -> void:
 			if is_instance_valid(shop):
 				check(not shop.scroll.is_ancestor_of(shop.buy_button), "purchase controls stay outside the product scroll")
 				check(shop.buy_button.get_global_rect().end.x <= 901, "purchase dock fits the management canvas")
+		else:
+			check_manage_content_width(id)
+	var center: Control = app.manage_center
+	for button: Button in center.nav_buttons.values():
+		for state in ["normal", "pressed", "hover_pressed"]:
+			var style := button.get_theme_stylebox(state)
+			check(style.get_margin(SIDE_LEFT) >= 10 and style.get_margin(SIDE_RIGHT) >= 10,
+				"sidebar retains left and right padding: %s / %s" % [button.name, state])
+	for child in center.footer.get_children():
+		if child is Button and child.icon != null:
+			check(child.alignment == HORIZONTAL_ALIGNMENT_LEFT and child.get_theme_constant("h_separation") == 6,
+				"footer icon sits next to its label: " + child.text)
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	for id in ["planting", "companions", "settings"]:
+		center.open_page(id)
+		await frames(8)
+		check_manage_content_width(id + " / large text")
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
 	app.manage_center.open_page("overview")
 	await frames(6)
 	check(app.manage_center.nav_panel.visible, "navigation returns with ordinary pages")
@@ -257,6 +293,23 @@ func manage_test() -> void:
 	app.desktop_view.garden_quick_hold = 0.0
 	await create_timer(0.6).timeout
 	check(not app.desktop_view.garden_quick_bar.visible, "the quick bar collapses instead of covering the scene")
+
+func check_manage_content_width(page: String) -> void:
+	var center: Control = app.manage_center
+	var content: Control = center.content
+	var scrollbar: VScrollBar = center.scroll.get_v_scroll_bar()
+	var content_edge: float = scrollbar.get_global_rect().position.x if scrollbar.visible else center.scroll.get_global_rect().end.x
+	check(content.get_global_rect().end.x + 7.0 <= content_edge,
+		"content leaves a gutter beside the scrollbar: " + page)
+	for child in content.get_children():
+		if child is Control:
+			check(child.get_global_rect().end.x <= content.get_global_rect().end.x + 1.0,
+				"page rows fit without horizontal scrolling: %s / %s" % [page, child.name])
+	for row_name in ["CompanionActions", "CompanionExtras", "PlotActions"]:
+		for row: HBoxContainer in content.find_children(row_name, "HBoxContainer", true, false):
+			var column: Control = row.get_parent()
+			check(row.get_global_rect().end.x <= column.get_global_rect().end.x + 1.0,
+				"action rows fit inside their card: %s / %s" % [page, row_name])
 
 func lifecycle_test() -> void:
 	var m = app.model
@@ -366,4 +419,10 @@ func capture_test() -> void:
 	app.open_manage_center("planting")
 	await frames(10)
 	await shoot("centre_planting", app.manage_window)
+	app.model.state.camp.visitor = app.model.rules.visitors[0].id
+	app.model.camp_goals.select_actor("bigmouth")
+	app.clear_notice()
+	app.manage_center.open_page("companions")
+	await frames(10)
+	await shoot("centre_companions", app.manage_window)
 	app.close_manage_center()

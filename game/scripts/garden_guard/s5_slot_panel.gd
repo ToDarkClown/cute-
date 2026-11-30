@@ -2,6 +2,7 @@ extends RefCounted
 ## 中央显示屏：把已提交的真实回合翻译成一块复古机台的信息屏。
 ## 只读快照，不认识钱包、不结算、不掷骰。所有金额都是已经到账的真实数字。
 
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const FruitWin = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 
@@ -133,7 +134,7 @@ static func _draw_glass(view) -> void:
 
 static func _draw_idle(view) -> void:
 	line(view, "押选底部角色", 232, 24, MINT)
-	line(view, "每项 %s 金币" % view.stake_hint, 276, 17, INK)
+	line(view, "每项 %s 金币" % view.stake_hint, 276, 17, Kit.COIN_LIGHT)
 	line(view, "转向抽奖格触发特殊派奖", 318, 12, DIM)
 
 static func _draw_spinning(view, invested: int) -> void:
@@ -146,7 +147,7 @@ static func _draw_spinning(view, invested: int) -> void:
 		lit = clampf(lit, 0.0, 1.0)
 		view.draw_circle(Vector2(340.0 + (i - 5) * 24.0, 296), 3.0 + 2.4 * lit,
 			Color(GOLD, .16 + .74 * lit), true, -1, true)
-	line(view, "本轮投入 %s 金币" % money(invested, false), 332, 13, Color("e8dcc0"))
+	line(view, "本轮投入 %s 金币" % money(invested, false), 332, 13, Kit.COIN_LIGHT)
 
 static func _draw_title(view, a: Dictionary) -> void:
 	var kind := voice_kind(a)
@@ -239,7 +240,7 @@ static func _draw_special(view, a: Dictionary, revealed: int, invested: int, clo
 		footer = "本轮累计获得  ·  %s" % footer
 	else:
 		footer += "  ·  累计获得"
-	line(view, footer, 346, 12, INK if closed else MINT)
+	line(view, footer, 346, 12, Kit.COIN_LIGHT if closed else MINT)
 
 static func _set_total(view, total: int, profit: bool, rect: Rect2) -> void:
 	var label: Label = view.total_label
@@ -252,7 +253,7 @@ static func _set_total(view, total: int, profit: bool, rect: Rect2) -> void:
 	if width > rect.size.x - 16:
 		points = maxi(22, floori(points * (rect.size.x - 16) / width))
 	label.add_theme_font_size_override("font_size", points)
-	label.add_theme_color_override("font_color", INK if profit else Color("e1eee4"))
+	label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	label.material = view.total_ink if profit else null
 
 static func _portrait(view, a: Dictionary, index: int, center: Vector2, extent: float, tint: Color = Color.WHITE) -> void:
@@ -298,7 +299,7 @@ static func _draw_train(view, a: Dictionary, revealed: int, tint: Color) -> void
 	var unit := "格" if a.special == Rules.CHICKEN_SUPER else "节"
 	view.ink("第 %d %s" % [revealed, unit], Vector2(254, 270), 14, tint, 92)
 	view.ink(money(view.fruit_award(index)), Vector2(340, 273), 24,
-		tint if view.fruit_award(index) > 0 else DIM, 142, true)
+		Kit.COIN_LIGHT, 142, true)
 
 static func _draw_small_triple(view, a: Dictionary, revealed: int, tint: Color) -> void:
 	var pins := [Vector2(204, 277), Vector2(340, 267), Vector2(476, 277)]
@@ -312,7 +313,7 @@ static func _draw_small_triple(view, a: Dictionary, revealed: int, tint: Color) 
 		view.draw_arc(center, 35, 0, TAU, 40, shade, 2.5, true)
 		if locked:
 			_portrait(view, a, i, center + Vector2(0, -8 * hit), 61)
-			view.ink(money(view.fruit_award(i)), center + Vector2(-60, 51), 16, INK, 120, true)
+			view.ink(money(view.fruit_award(i)), center + Vector2(-60, 51), 16, Kit.COIN_LIGHT, 120, true)
 		else:
 			_diamond(view, center, 8, shade)
 
@@ -326,7 +327,7 @@ static func _draw_large_triple(view, a: Dictionary, revealed: int, tint: Color) 
 		view.box(rect, Color(tint, .12) if locked else BED.darkened(.21), tint if locked else COOL, 5, 2)
 		if locked:
 			_portrait(view, a, i, center - Vector2(0, 9), 61 if i == 0 else 51)
-			view.ink(money(view.fruit_award(i)), Vector2(rect.position.x, rect.end.y - 7), 16, INK, rect.size.x, true)
+			view.ink(money(view.fruit_award(i)), Vector2(rect.position.x, rect.end.y - 7), 16, Kit.COIN_LIGHT, rect.size.x, true)
 		var flight: int = view.flight_index()
 		if not locked or _hit(view, a, i, .42) > 0.0:
 			var opening := 0.0
@@ -356,7 +357,7 @@ static func _draw_super(view, a: Dictionary, revealed: int, tint: Color) -> void
 			view.draw_rect(lane.grow(-3), Color(tint, .12 * hit))
 		_portrait(view, a, i, lane.position + Vector2(21, 21), 32 + 3 * hit)
 		var value: int = view.fruit_award(i)
-		view.ink(money(value), lane.position + Vector2(40, 27), 13, INK if value > 0 else DIM, 62, true)
+		view.ink(money(value), lane.position + Vector2(40, 27), 13, Kit.COIN_LIGHT, 62, true)
 
 static func _draw_close(view, kind: String, tint: Color, closed: bool, profit: bool) -> void:
 	if not closed or not view.fruit_win.active:
@@ -403,5 +404,4 @@ static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gol
 	view.fruit_win.multiplier.hide()
 	view.fruit_win.show_payout(paid, money_gold, counted, 0.0 if settled else FruitWin.NET_COUNT,
 		FruitWin.NET_BOUNCE, 286)
-	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 344, 13,
-		MINT if money_gold else Color("d5dfcf"))
+	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 344, 13, Kit.COIN_LIGHT)

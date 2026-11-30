@@ -206,7 +206,7 @@ func test_gold_views() -> void:
 			if child is SlotView:
 				view = child
 				break
-		check(is_instance_valid(view) and view.counter.text == "永久金币  1,599",
+		check(is_instance_valid(view) and view.counter.text == "金币  1,599",
 			"gold cabinet shows the full permanent balance " + kind)
 		if not is_instance_valid(view):
 			app.queue_free()
@@ -217,7 +217,7 @@ func test_gold_views() -> void:
 			active.repeat_bets.fill(100)
 		view.start()
 		var formatted: String = Model.Economy.format(app.model.state.profile.coins)
-		check(active.spun and view.counter.text == "永久金币  " + formatted and
+		check(active.spun and view.counter.text == "金币  " + formatted and
 			app.observed_coins == app.model.state.profile.coins, "round refreshes cabinet and global wallet immediately")
 		app.desktop_view.exit_activity()
 		await process_frame

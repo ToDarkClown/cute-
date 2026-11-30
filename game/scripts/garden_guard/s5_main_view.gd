@@ -26,6 +26,7 @@ const HELP_RECT := Rect2(1224, 22, 32, 32)
 const SCENE_TAG_RECT := Rect2(766, 74, 206, 40)
 const GOAL_TEXT := {"survive": "守住仓库", "harvest": "收获成熟作物", "escort": "护送运菜车", "dual": "守住两只粮筐"}
 const GRANARY_SCALE := 1.5
+const GRANARY_FRONT_DEPTH := 40.0
 const ENTRY_CUE_PERIOD := 1.45
 const FACILITY_PULSE_PERIOD := 3.2
 const FACILITY_HOVER_SECONDS := .14
@@ -280,6 +281,7 @@ func build_global_navigation() -> void:
 	var coin := build_resource_chip(COIN_RECT, Kit.coin_icon(44), "金币", Color("fdf0cf"), Color("e2c58b"),
 		"金币 · 通关、小院收获与小游戏结算获得，用于成长和装扮。")
 	coin_label = coin
+	coin_label.add_theme_color_override("font_color", Kit.COIN_INK)
 	food_label.tooltip_text = "筹备粮"
 	coin_label.tooltip_text = "金币"
 	build_mode_strip()
@@ -1158,8 +1160,7 @@ func defeat_focus() -> Vector2:
 		"basket_lost":
 			var lane := 0 if goal.hp[0] <= 0 else 1
 			return board.position + model.enemy_position({"lane": lane, "distance": model.path_length(lane)}) - Vector2(0, 15)
-	var end: Vector2 = model.enemy_position({"lane": 0, "distance": model.path_length(0)})
-	return board.position + Vector2(end.x, maxf(end.y, 106.0) - 30.0)
+	return board.position + _granary_anchor() - Vector2(0, 30)
 
 func refresh() -> void:
 	if app==null or hud==null:return
@@ -1864,6 +1865,8 @@ func granary_hit(event: Dictionary) -> void:
 	var point:=Vector2(event.position[0],event.position[1]) if event.has("position") else Vector2.ZERO
 	if point == Vector2.ZERO:
 		return
+	if app.model.is_s5() and app.model.state.battle.goal.kind != "dual":
+		point = _granary_anchor()
 	var count := 0 if app.model.state.settings.reduced_motion else (7 if lost > 0 else 3)
 	for index in range(count):
 		granary_motes.append({"at":point+Vector2((index%4-1.5)*9.0,-24.0-(index%3)*7.0),
@@ -2431,9 +2434,15 @@ func _goal_points() -> Array[Vector2]:
 		for lane in range(2):
 			points.append(m.enemy_position({"lane":lane,"distance":m.path_length(lane)}))
 		return points
-	var end: Vector2=m.enemy_position({"lane":0,"distance":m.path_length(0)})
-	points.append(Vector2(end.x,maxf(end.y,106.0)))
+	points.append(_granary_anchor())
 	return points
+
+func _granary_anchor() -> Vector2:
+	var model = app.model
+	var end: Vector2 = model.enemy_position({"lane": 0, "distance": model.path_length(0)})
+	# Let the road run beneath the building before reaching its front edge.
+	var front_depth := GRANARY_FRONT_DEPTH if model.is_s5() else 0.0
+	return Vector2(end.x, maxf(end.y + front_depth, 106.0))
 
 func _decor_height(alias: String, scale: float) -> float:
 	var texture: Texture2D=app.art.texture(alias)
@@ -2609,19 +2618,21 @@ func _add_granary_setting(anchor: Vector2, decor: Dictionary, context: Dictionar
 	]
 	var placed: Array[Dictionary]=context.placed
 	for row in yard:
+		var alias: String=row[0]
 		var point: Vector2=anchor+row[1]
 		var scale: float=row[2]
 		if point.x<26.0 or point.x>934.0 or point.y<20.0 or point.y>522.0:continue
 		if _road_distance(point)<30.0:continue
+		var height := _decor_height(alias,scale)
+		if alias==fence and _road_distance(point-Vector2(0,height))<30.0:continue
 		var blocked := false
 		for pad in context.pads:
 			if point.distance_to(Vector2(pad[0],pad[1]))<52.0:
 				blocked=true
 				break
 		if blocked:continue
-		var alias: String=row[0]
 		if app.art.texture(alias)==null:continue
-		_spawn_decor(alias,point,scale,_decor_height(alias,scale))
+		_spawn_decor(alias,point,scale,height)
 		placed.append({"at":point,"radius":_decor_radius(alias,scale,"farm"),"category":"farm"})
 
 ## Every lane entrance gets a matching frame so the road reads as an opening
@@ -2871,8 +2882,7 @@ func _draw() -> void:
 				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2)
 				draw_goal_health(p+Vector2(0,-59), b.goal.hp[lane], 6,lane)
 		else:
-			var end: Vector2=m.enemy_position({"lane":0,"distance":m.path_length(0)})+origin
-			var structure_anchor := Vector2(end.x,maxf(end.y,origin.y+106.0))
+			var structure_anchor := origin + _granary_anchor()
 			if app.cosmetic_visuals.scene_equipped(m.state.profile,"scene_home").is_empty():
 				var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
 				var wobble := Vector2.ZERO
