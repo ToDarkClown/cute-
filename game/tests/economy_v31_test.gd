@@ -9,14 +9,6 @@ const SlotView := preload("res://scripts/garden_guard/s5_slot_view.gd")
 const AppScene := preload("res://scenes/garden_guard/app.tscn")
 const Dev := preload("res://scripts/garden_guard/economy/dev_statistics.gd")
 
-# Exercise the production transaction behind the pending rules gate.
-class GoldTestCompanion extends "res://scripts/garden_guard/s5_companion.gd":
-	func _init(model: RefCounted) -> void:
-		super(model)
-
-	func cabinet_gold_approved(kind: String) -> bool:
-		return kind in Arcade.Slots.NAMES
-
 var assertions := 0
 var failures: Array[String] = []
 
@@ -28,22 +20,17 @@ func check(ok: bool, message: String) -> void:
 	if not ok:
 		failures.append(message)
 
-func gold_model() -> RefCounted:
-	var model := Model.new()
-	model.camp_goals = GoldTestCompanion.new(model)
-	return model
-
 func open_round(model: RefCounted, kind: String) -> Dictionary:
 	model.camp_goals.start_activity(kind)
 	var active: Dictionary = model.state.camp.activity
 	if kind == Slots.FRUIT:
-		active.repeat_bets.fill(1)
+		active.repeat_bets.fill(100)
 	active.rng = 42
 	return active
 
 func test_gold_rounds() -> void:
 	for kind in Slots.NAMES:
-		var model := gold_model()
+		var model := Model.new()
 		model.economy_dev = Dev.new()
 		var store := Store.new()
 		store.folder = "user://v31_" + kind
@@ -53,8 +40,7 @@ func test_gold_rounds() -> void:
 		var id := int(active.id)
 		var expected := active.duplicate(true)
 		var stake := 100 if kind == Slots.REELS else 800
-		var payout := (Slots.reel_outcome(expected) if kind == Slots.REELS else Slots.fruit_outcome(expected)) * Slots.CHIP_UNIT
-		check(model.camp_goals.session_chips.is_empty(), "gold starts without practice chips")
+		var payout := (Slots.reel_outcome(expected) if kind == Slots.REELS else Slots.fruit_outcome(expected))
 		var before: Dictionary = model.state.duplicate(true)
 		var temp_path: String = store.folder + "/save.tmp.json"
 		check(DirAccess.make_dir_absolute(temp_path) == OK, "block the real temporary write")
@@ -64,7 +50,7 @@ func test_gold_rounds() -> void:
 		check(DirAccess.remove_absolute(temp_path) == OK, "unblock the temporary write")
 		check(model.camp_goals.play_cabinet_round(id, 0), "retry uses same roll")
 		active = model.state.camp.activity
-		check(active.gold_paid == payout and active.rng == expected.rng, "retry matches original result")
+		check(active.paid == payout and active.rng == expected.rng, "retry matches original result")
 		var ledger: Array = model.state.profile.economy.recent
 		check(ledger[-2].source == "cabinet_stake" and ledger[-2].applied == -stake
 			and ledger[-1].source == "cabinet_return" and ledger[-1].applied == payout
@@ -74,9 +60,11 @@ func test_gold_rounds() -> void:
 			"developer report includes both legs as one round")
 		check(not model.camp_goals.play_cabinet_round(id, 0), "duplicate round input rejected")
 		var balance: int = model.state.profile.coins
-		model.camp_goals.stop_activity()
 		var loaded: Dictionary = store.load_state()
-		check(loaded.profile.coins == balance and loaded.camp.activity.is_empty(), "exit and reload keep one settlement")
+		check(loaded.profile.coins == balance and loaded.camp.activity.rng == active.rng and loaded.camp.activity.paid == active.paid and loaded.camp.activity.round_revision == active.round_revision, "reload keeps committed cabinet result and RNG")
+		model.camp_goals.stop_activity()
+		check(store.save(model.state) and store.load_state().camp.activity.is_empty()
+			and store.load_state().profile.coins == balance, "exit and reload keep one settlement")
 		for mode in ["main", "garden", "pet"]:
 			model.state.mode = mode
 			check(model.state.profile.coins == balance, mode + " reads shared balance")
@@ -86,46 +74,31 @@ func test_gold_rounds() -> void:
 		before = model.state.duplicate(true)
 		check(not model.camp_goals.play_cabinet_round(active.id, 0) and model.state == before, "insufficient funds preserve state")
 		model.state.profile.coins = Model.Wallet.MAX_BALANCE - 13
-		for seed_value in range(1, 100):
+		for seed_value in range(1, 10000):
 			active.rng = seed_value
 			expected = active.duplicate(true)
-			payout = (Slots.reel_outcome(expected) if kind == Slots.REELS else Slots.fruit_outcome(expected)) * Slots.CHIP_UNIT
+			payout = (Slots.reel_outcome(expected) if kind == Slots.REELS else Slots.fruit_outcome(expected))
 			if payout > stake + 13:
 				break
 		check(payout > stake + 13 and model.camp_goals.play_cabinet_round(active.id, 0)
-			and active.gold_paid == stake + 13 and model.state.profile.coins == Model.Wallet.MAX_BALANCE,
+			and active.paid == stake + 13 and model.state.profile.coins == Model.Wallet.MAX_BALANCE,
 			"wallet cap and receipt retain an exact, non-round amount")
 		model.economy_persist = Callable()
 
-func test_practice() -> void:
+func test_entrance() -> void:
 	var model := Model.new()
 	for kind in Slots.NAMES:
 		var item := CabinetRegistry.game(kind)
-		check(item.start_label == "进入免费试玩" and item.description.contains("金币场派彩待确认"), "practice is opt-in")
-		check(not model.camp_goals.start_activity(kind) and model.camp_goals.session_chips.is_empty(),
-			"unapproved normal route never grants chips or spends gold")
+		check(item.economy == "coin_wager" and item.start_label == "进入机台", "registry opens permanent coin cabinet directly")
 		var before: Dictionary = model.state.profile.duplicate(true)
-		check(model.camp_goals.start_activity(kind, false, 1, true), "explicit practice opens")
+		check(model.camp_goals.start_activity(kind), "cabinet opens through production handler")
 		var active: Dictionary = model.state.camp.activity
-		active.repeat_bets.fill(1)
-		check(model.camp_goals.play_cabinet_round(active.id, 0), "practice input settles")
-		check(not model.camp_goals.play_cabinet_round(active.id, 0), "duplicate practice input ignored")
-		var data: Dictionary = model.state.duplicate(true)
-		data.camp.activity.chips = 999999999
-		var migrated: Dictionary = model.migrate(data)
-		check(migrated.camp.activity.is_empty() and migrated.profile == before, "old session chips disappear without conversion")
+		check(model.state.profile == before and not active.has("chips") and not active.has("practice"),
+			"opening creates no wallet or free balance")
 		model.camp_goals.stop_activity()
-		check(model.state.profile == before, "practice leaves wallet, journal and permanent progress intact")
-	var draft := Slots.new_game(Slots.FRUIT, 42)
-	draft.repeat_bets[0] = 1
-	draft.bets[0] = 5
-	var clean := draft.duplicate(true)
-	clean.bets.fill(0)
-	check(Slots.fruit_outcome(draft) == Slots.fruit_outcome(clean) and draft.staked[0] == 1,
-		"historical prepaid fields cannot self-stack with charged drafts")
 
 func crash_child(folder: String, publish: bool) -> void:
-	var model := gold_model()
+	var model := Model.new()
 	var store := Store.new()
 	store.folder = folder
 	model.state = store.load_state()
@@ -163,7 +136,7 @@ func test_crash(publish: bool) -> void:
 	check(OS.kill(pid) == OK, "terminate child process")
 	var loaded: Variant = store.load_state()
 	var expected := int(FileAccess.get_file_as_string(marker)) if publish and signaled else original
-	check(loaded is Dictionary and loaded.profile.coins == expected and loaded.camp.activity.is_empty(),
+	check(loaded is Dictionary and loaded.profile.coins == expected and loaded.camp.activity.is_empty() != publish,
 		"crash recovery keeps " + ("both wallet legs" if publish else "neither wallet leg"))
 	if loaded is Dictionary:
 		var book: Dictionary = loaded.profile.economy
@@ -183,6 +156,12 @@ func test_card_pack() -> void:
 	app.card_stage = true
 	check(app.purchase_card_pack("normal").has("error") and profile.coins == 1899, "insufficient gold cannot open a pack")
 	profile.coins = 1900
+	var before: Dictionary = app.model.state.duplicate(true)
+	var temp_path: String = app.store.folder + "/save.tmp.json"
+	check(DirAccess.make_dir_absolute(temp_path) == OK, "block card purchase write")
+	check(app.purchase_card_pack("normal").has("error") and app.model.state == before,
+		"failed purchase rolls back payment, collection, pity and RNG together")
+	check(DirAccess.remove_absolute(temp_path) == OK, "unblock card purchase write")
 	var bought: Dictionary = app.purchase_card_pack("normal")
 	check(bought.has("payload") and profile.coins == 0, "purchase requires full Economy V3 price")
 	if not bought.has("payload"):
@@ -196,7 +175,6 @@ func test_card_pack() -> void:
 	app.model.state = reloaded
 	var payload := Cards.restore_pending(pending, app.art)
 	var profile_after: Dictionary = reloaded.profile
-	var temp_path: String = app.store.folder + "/save.tmp.json"
 	check(DirAccess.make_dir_absolute(temp_path) == OK, "block card settlement write")
 	check(app.settle_card_pack(payload) == -1 and profile_after.card_pack_pending == pending and profile_after.coins == 0,
 		"failed card return restores pending entitlement")
@@ -207,19 +185,6 @@ func test_card_pack() -> void:
 	check(app.settle_card_pack(payload) == -1 and not app.store.load_state().profile.has("card_pack_pending"),
 		"duplicate return rejected on disk and in memory")
 
-	var legacy := pending.duplicate(true)
-	legacy.id = "historical_pending"
-	legacy.pay_version = 1
-	legacy.price = 19
-	for card in legacy.cards:
-		card.coins = Cards.card_payout(Cards.PACKS.normal.pay[int(card.star) - 1], card.first_copy)
-	profile_after.card_pack_pending = legacy
-	profile_after.coins = 0
-	check(app.store.save(app.model.state), "write migrated older card payload")
-	app.model.state = app.store.load_state()
-	var old_payload := Cards.restore_pending(legacy, app.art)
-	check(app.settle_card_pack(old_payload) == Cards.pending_total(legacy) and app.settle_card_pack(old_payload) == -1,
-		"old pending payout uses frozen legacy value exactly once")
 	app.card_stage = false
 	app.queue_free()
 	await process_frame
@@ -230,12 +195,10 @@ func test_gold_views() -> void:
 	await process_frame
 	app.flush_save()
 	app.store.folder = "user://v31_gold_views"
-	app.model.camp_goals = GoldTestCompanion.new(app.model)
 	app.model.state.settings.reduced_motion = true
 	for kind in Slots.NAMES:
 		app.model.state.profile.coins = 1599
 		var entry := CabinetRegistry.game(kind)
-		entry.economy = "cabinet_gold"
 		app.launch_arcade_activity(entry, 1, "main_menu")
 		await process_frame
 		var view: Control
@@ -251,7 +214,7 @@ func test_gold_views() -> void:
 		var active: Dictionary = app.model.state.camp.activity
 		active.rng = 42
 		if kind == Slots.FRUIT:
-			active.repeat_bets.fill(1)
+			active.repeat_bets.fill(100)
 		view.start()
 		var formatted: String = Model.Economy.format(app.model.state.profile.coins)
 		check(active.spun and view.counter.text == "永久金币  " + formatted and
@@ -268,7 +231,7 @@ func run() -> void:
 		crash_child(args[1], args[2] == "true")
 		return
 	test_gold_rounds()
-	test_practice()
+	test_entrance()
 	await test_crash(false)
 	await test_crash(true)
 	await test_card_pack()

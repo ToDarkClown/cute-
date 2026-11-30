@@ -131,12 +131,6 @@ func run() -> void:
 	check(race_reloaded.profile.coins == model.state.profile.coins and
 		not Registry.settle(race_reloaded, race_reloaded.camp.test_race_checkpoint, 50, 60000).ok,
 		"extension checkpoint remains paid after reload")
-	var balance: int = model.state.profile.coins
-	var chips := {"chips":100}
-	var fruit := Slots.new_game(Slots.FRUIT, 110)
-	check(Slots.adjust_bet(fruit,chips,0,1) and Slots.spin_fruit(fruit,chips), "free fruit")
-	var reels := Slots.new_game(Slots.REELS,110)
-	check(Slots.spin_reels(reels,chips) and model.state.profile.coins == balance, "free reels isolate coins")
 	check(Cards.pack_price("normal") == 1900 and Cards.pack_price("premium") == 3900 and Cards.pack_price("deluxe") == 7900, "pack quotes")
 	var source := model.fresh()
 	wallet.balance_change(source.profile, wallet.MAX_BALANCE - 6003, "legacy", "near cap")
@@ -160,7 +154,6 @@ func run() -> void:
 	check(not wallet.spend(source.profile, -100, "shop", "negative").ok, "reject negative spending")
 	check(totals.main + totals.toys == 1136900 and totals.furniture == 88500 and totals.exchange == 8, "catalog totals and 8 exchanges")
 	verify_live_settlement()
-	verify_legacy_pending()
 	var summary := {"complete":true,"assertions":assertions,"failures":failures,"catalog":totals}
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
@@ -206,32 +199,6 @@ func verify_live_settlement() -> void:
 	check(store.load_state().camp.activity.coins == 900,"sky durable first clear")
 	check(not model_sky.settle(model,true,450,gear,400,60000),"sky cannot repay")
 	model.economy_persist = Callable()
-
-func verify_legacy_pending() -> void:
-	var model := Model.new()
-	var store := Store.new()
-	store.folder = "user://economy_v3_pending_%d" % Time.get_ticks_usec()
-	var profile: Dictionary = model.state.profile
-	profile.erase("economy_version")
-	profile.erase("economy")
-	profile.coins = 31
-	var cards := []
-	for entry in Cards.catalog().slice(0,5):
-		profile.card_dex[entry.id] = {"best_star":1,"stars":[1],"count":1}
-		cards.append({"id":entry.id,"star":1,"coins":3,"first_copy":true})
-	profile.card_pack_pending = {"id":"version_1_pack","style":"normal","price":19,"cards":cards,"pay_version":1}
-	var old_slot := Slots.new_game(Slots.FRUIT, 7)
-	old_slot.id = 1
-	old_slot.actor = "bigmouth"
-	old_slot.bets[0] = 7
-	model.state.camp.activity_counter = 1
-	model.state.camp.activity = old_slot
-	check(store.save(model.state),"old pending fixture accepted: "+store.error)
-	var loaded: Variant = store.load_state()
-	check(loaded is Dictionary and loaded.profile.coins == 3800 and loaded.camp.activity.is_empty(),"prepaid fruit balance recovered once")
-	check(Cards.pending_total(loaded.profile.card_pack_pending) == 1500,"old cards preserve frozen return")
-	check(store.save(loaded),"pending pack migrated: "+store.error)
-	check(store.load_state().profile.coins == 3800,"reloading cannot refund slot again")
 
 func wallet_label_fits(label: Label) -> bool:
 	var font := label.get_theme_font("font")

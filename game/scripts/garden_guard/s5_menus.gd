@@ -6,6 +6,7 @@ const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const DexBook=preload("res://scripts/garden_guard/s5_card_dex_book.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const FruitResult=preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
+const RewardText=preload("res://scripts/garden_guard/s5_reward_text.gd")
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
 const WISH_REWARDS := {"photo": "照片", "hanging": "挂饰", "theme": "小院配色"}
 const FEATURE_TINT := Color("edf1dd")
@@ -21,14 +22,7 @@ class BurrowGlyph extends Control:
 class MenuChoice extends Button:
 	var controller: Node
 	func _make_custom_tooltip(for_text: String) -> Object:
-		var label=Label.new()
-		label.theme=controller.ui_theme
-		label.text=for_text
-		label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		var font=controller.ui_theme.default_font
-		label.custom_minimum_size.x=minf(ceilf(font.get_string_size(for_text,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x),minf(get_viewport_rect().size.x-64,480))
-		label.add_theme_font_size_override("font_size",17)
-		return label
+		return controller.tooltip_style.content_for(self, for_text)
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 var recipe_selected="leaf_roll"
 var garden_section="种植"
@@ -1283,44 +1277,75 @@ func start_companion_toy(id: String) -> void:
 	app.desktop_view.start_leaf_play(id)
 
 func fruit_prizes(round: Dictionary) -> void:
-	var rules=Arcade.Slots
-	var body=page("水果机 · 中奖详情")
+	var rules = Arcade.Slots
+	var fruit_table: bool = round.kind == rules.FRUIT
+	var body = page(("水果机 · 规则与结果") if fruit_table else ("老虎机 · 派彩概率"))
 	if round.spun:
-		var special: String=round.get("special","")
-		var currency := "筹码" if round.get("practice", false) else "金币"
-		var paid := int(round.get("gold_paid", int(round.paid) * rules.CHIP_UNIT))
-		var summary := "已返还 %s %s" % [FruitResult.coin_text(paid), currency]
-		if not special.is_empty():summary=rules.SPECIAL_NAMES[special]+" · "+summary
-		var invested: int = rules.bet_total(round.staked) * rules.CHIP_UNIT
-		var result := FruitResult.coin_text(paid - invested, true)
-		info_card(body,summary,"本轮投入 %s %s · 实际净变化 %s %s" % [FruitResult.coin_text(invested), currency, result, currency])
-		var lamps: Array=round.gifts if not round.gifts.is_empty() else [round.stop]
-		var awards := FruitResult.awards(round, true)
+		var cost: int = rules.bet_total(round.staked) if fruit_table else int(round.round_stake)
+		info_card(body, RewardText.net_title(round.paid - cost, "金币"),
+			RewardText.net_detail(round.paid, cost, app.model.state.profile.coins, "金币"))
+	if not fruit_table:
+		var counts: Array = rules.reel_distribution()
+		var denominator: int = rules.bet_total(counts)
+		var schedule: Dictionary = rules.schedule.reels
+		var mean := 0.0
+		var table_text := PackedStringArray()
+		for i in range(counts.size()):
+			var factor := float(schedule.payout_numerators[i]) / float(schedule.payout_denominator)
+			mean += counts[i] * factor
+			table_text.append("%d 线   %.4f%%   ×%s" % [i, 100.0 * counts[i] / denominator, str(factor)])
+		info_card(body, "九格各自等概率抽取三种符号", "横、竖、斜共八条线。每条几何线只计一次。长期理论毛返还率 %.4f%%。" % (100.0 * mean / denominator))
+		info_card(body, "连线数 · 盘面概率 · 派彩倍率", "\n".join(table_text))
+		return
+	if round.spun:
+		var special: String = round.special
+		if not special.is_empty():
+			text(body, "超级大奖 · 大篮球鸡" if special == rules.CHICKEN_SUPER else rules.SPECIAL_NAMES[special], 18)
+		var lamps: Array = round.gifts if not round.gifts.is_empty() else [round.stop]
+		var awards := FruitResult.awards(round)
+		var base: int = rules.chicken_base(round)
+		if base > 0:
+			info_card(body, "小篮球鸡 · 主停奖励", "获得 %s 金币" % FruitResult.coin_text(mini(int(round.paid), base)),
+				app.art.portrait(rules.FRUIT_ACTORS[0]))
 		for i in range(lamps.size()):
-			var lamp: int=lamps[i]
-			var tile: Array=rules.TRACK[lamp]
-			var index: int=tile[0]
-			if index==rules.REPLAY:
-				info_card(body,"抽奖格","列车经过，继续向前。",app.art.portrait(rules.REPLAY_ACTOR))
+			var tile: Array = rules.TRACK[int(lamps[i])]
+			var actor: int = int(tile[0])
+			if actor == rules.REPLAY:
+				info_card(body, "抽奖格", "列车经过，继续向前。", app.art.portrait(rules.REPLAY_ACTOR))
 				continue
-			var stake: int=round.staked[index]
-			var prefix="送灯 · " if special.is_empty() and not round.gifts.is_empty() else ""
-			var multiplier: int=tile[1]*(2 if special=="super" else 1)
-			var credited := paid if awards.is_empty() else awards[i]
-			info_card(body,prefix+rules.FRUIT_LABELS[index],"投入 %d · ×%d · 实际返还 %s %s" % [stake*rules.CHIP_UNIT,multiplier,FruitResult.coin_text(credited),currency],
-				app.art.portrait(rules.FRUIT_ACTORS[index]))
-	text(body,"抽奖格 · 停在这两格时的测试概率",18)
-	info_card(body,"随机大图 · %d%%" % rules.SINGLE_DRAW_ODDS,"随机点亮一个大图格，按该格倍率派彩。")
+			var factor: int = int(tile[1]) * (int(rules.schedule.fruit.super_factor) if special == "super" else 1)
+			var credited := int(round.paid) if awards.is_empty() else awards[i]
+			info_card(body, rules.FRUIT_LABELS[actor], "该项投入 %d 金币 · ×%d · 获得 %s 金币" % [
+				round.staked[actor], factor, FruitResult.coin_text(credited)], app.art.portrait(rules.FRUIT_ACTORS[actor]))
+	var draw_weight := 0
+	for lamp in rules.draw_cells():
+		draw_weight += int(rules.TRACK[lamp][2])
+	text(body, "抽奖格合计 %.4f%% · 下列为停在抽奖格后的概率" % (100.0 * draw_weight / rules.stop_weight), 18)
+	var branches: Dictionary = rules.schedule.fruit.branches
+	var branch_total: int = rules.bet_total(branches.values())
+	info_card(body, "随机大图 · %.2f%%" % (100.0 * branches.large_lamp / branch_total),
+		"在 %d 个大图格中等概率抽一个，按该格倍率派彩。" % rules.large_lamps().size())
 	for special in rules.SPECIAL_NAMES:
-		info_card(body,"%s · %d%%" % [rules.SPECIAL_NAMES[special],rules.TEST_SPECIAL_ODDS[special]],rules.SPECIAL_RULES[special])
-	text(body,"全部中奖倍率",18)
-	var grid=card_grid(body,2)
-	for i in range(rules.FRUIT_ACTORS.size()):
-		var odds: String=rules.ODDS_TEXT[i]+" 倍"
-		if i==0:odds="暖橙框 25 倍 · 冰蓝框 50 倍 · 彩虹框 100 倍"
-		elif "/" in odds:odds=odds.replace("2/","小图 2 倍 · 大图 ")
-		info_card(grid,rules.FRUIT_LABELS[i],odds,app.art.portrait(rules.FRUIT_ACTORS[i]))
-	info_card(body,rules.REPLAY_LABEL+" · 抽奖格","青绿框通常送出一个大图，小概率开启特殊开奖。",app.art.portrait(rules.REPLAY_ACTOR))
+		var description: String = rules.SPECIAL_RULES[special]
+		if special in ["large_triple", "small_triple"]:
+			var prizes := PackedStringArray()
+			for lamp in rules.SPECIAL_LAMPS[special]:
+				var tile: Array = rules.TRACK[int(lamp)]
+				prizes.append("%s ×%d" % [rules.FRUIT_LABELS[int(tile[0])], tile[1]])
+			description = "、".join(prizes)
+		info_card(body, "%s · %.2f%%" % [rules.SPECIAL_NAMES[special], 100.0 * branches[special] / branch_total], description)
+	info_card(body, "小篮球鸡", "主灯停在两侧篮球鸡时，先保留本格奖励，再按上方四种大奖的原概率额外抽一次。")
+	info_card(body, "大篮球鸡", "主灯停在中间篮球鸡时，从下一格起顺时针逐格派彩，共 24 格。")
+	text(body, "从机台左上角顺时针 · 主停概率与格子倍率", 18)
+	var grid = card_grid(body, 2)
+	for i in range(rules.TRACK.size()):
+		var tile: Array = rules.TRACK[i]
+		var actor: int = int(tile[0])
+		var title: String = rules.REPLAY_LABEL if actor == rules.REPLAY else rules.FRUIT_LABELS[actor]
+		var detail := "%.4f%%" % (100.0 * tile[2] / rules.stop_weight)
+		detail += " · 抽奖格" if actor == rules.REPLAY else " · ×%d" % tile[1]
+		info_card(grid, "%d · %s" % [i + 1, title], detail)
+
 
 func game_card(grid: GridContainer, entry: Dictionary) -> void:
 	var kind: String = entry.id

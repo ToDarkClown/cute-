@@ -6,12 +6,6 @@ func _initialize() -> void:
 	var target := "res://data/economy_v3.json"
 	var config: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(target))
 	var model := Model.new()
-	config.packs = {}
-	for style in model.Progress.Cards.PACKS:
-		var pack: Dictionary = model.Progress.Cards.PACKS[style].duplicate(true)
-		pack.price = int(pack.price) * int(config.card_multiplier)
-		pack.pay = pack.pay.map(func(value):return int(value) * int(config.card_multiplier))
-		config.packs[style] = pack
 	config.battle_step_seconds = model.STEP
 	for id in model.Progress.NODES:
 		config.talents[id] = {"roots":1500, "watch":3000, "orbit":4500, "paper":4500}.get(id, model.Progress.NODES[id].cost * 450)

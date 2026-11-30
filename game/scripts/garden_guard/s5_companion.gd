@@ -7,7 +7,7 @@ const MarbleLevels=preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const SkyProgress = preload("res://scripts/garden_guard/sky_progress.gd")
 var sky_run: RefCounted
-var session_chips: Dictionary = {}
+var fruit_special_multiplier := 1
 const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
 const Registry := preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 const Wallet := preload("res://scripts/garden_guard/economy/wallet.gd")
@@ -266,7 +266,7 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 	m.update_achievements()
 	if not m.commit_economy(before):
 		return m.last_error
-	return message + " · 金币 +" + Economy.format(earned.applied)
+	return message + " · 获得金币 +" + Economy.format(earned.applied)
 
 func begin_cooking(id: String) -> bool:
 	if m.lookup(m.s5.recipes,id).is_empty():return false
@@ -305,8 +305,7 @@ func feed_meal(id: String) -> bool:
 	action("meal");action("feed");animate("eat","celebrate" if first or favorite else "idle")
 	reaction_food = id
 	return true
-func start_activity(kind: String, easy: bool = false, starting_stage: int = 1,
-		cabinet_practice: bool = false) -> bool:
+func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -> bool:
 	var c=m.state.camp
 	if kind == SkyProgress.KIND:
 		if not c.activity.is_empty():
@@ -320,8 +319,6 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1,
 		animate("idle")
 		return true
 	if (kind not in Arcade.NAMES and kind not in Arcade.Slots.NAMES) or not c.activity.is_empty():return false
-	if kind in Arcade.Slots.NAMES and not cabinet_practice and not cabinet_gold_approved(kind):
-		return false
 	if starting_stage < 1:return false
 	if starting_stage > 1 and kind not in ["play_ball", "play_marble", "play_bubble"]:return false
 	if kind == "play_ball":
@@ -334,10 +331,6 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1,
 	c.activity_counter+=1;c.activity_result={}
 	if kind in Arcade.Slots.NAMES:
 		c.activity=Arcade.Slots.new_game(kind,randi())
-		c.activity.practice = cabinet_practice
-		c.activity.round_revision = 0
-		if cabinet_practice:
-			reset_slot_session()
 	else:
 		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage,
 			Levels.world(c))
@@ -345,34 +338,14 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1,
 		if kind == "play_bubble" and c.activity.has("bubble"):
 			c.activity.bubble.best_stage = bubble_stage_record().reached
 	c.activity.id=c.activity_counter;c.activity.actor=c.selected_companion_id;animate("idle");return true
-func reset_slot_session() -> void:
-	var active: Dictionary = m.state.camp.activity
-	if not Arcade.Slots.is_slot(active) or not active.get("practice", false):
-		return
-	@warning_ignore("integer_division")
-	session_chips.chips = int(Economy.config().session.opening) / Arcade.Slots.CHIP_UNIT
-	active.merge(Arcade.Slots.new_game(active.kind, active.rng), true)
-
-func cabinet_gold_approved(_kind: String) -> bool:
-	# The audited practice tables are positive-expectation. A separate review
-	# must approve the permanent-gold rules before enabling either cabinet.
-	return false
-
 func play_cabinet_round(activity_id: int, revision: int) -> bool:
 	var active: Dictionary = m.state.camp.activity
 	var rules = Arcade.Slots
 	if not rules.is_slot(active) or active.id != activity_id or active.paused or active.round_revision != revision:
 		return false
-	if active.practice:
-		var spun: bool = rules.spin_fruit(active, session_chips) if active.kind == rules.FRUIT else rules.spin_reels(active, session_chips)
-		if spun:
-			active.round_revision += 1
-		return spun
-	if not cabinet_gold_approved(active.kind):
-		return false
-	var stake: int = (rules.bet_total(active.repeat_bets) if active.kind == rules.FRUIT else int(active.stake)) * rules.CHIP_UNIT
+	var stake: int = (rules.bet_total(active.repeat_bets) if active.kind == rules.FRUIT else int(active.stake))
 	var profile: Dictionary = m.state.profile
-	if stake <= 0 or not active.bets.all(func(bet): return bet == 0):
+	if stake <= 0 or not rules.valid_stake(active.stake) or not rules.valid_bets(active.repeat_bets):
 		return false
 	if stake > profile.coins:
 		m.report_economy_rejection("funds")
@@ -384,14 +357,12 @@ func play_cabinet_round(activity_id: int, revision: int) -> bool:
 	var tx_id := "%s/%d" % [active.kind, seq]
 	if not Wallet.spend(profile, stake, "cabinet_stake", tx_id, "cabinet_stake", seq).ok:
 		return false
-	var payout: int = rules.fruit_outcome(active) if active.kind == rules.FRUIT else rules.reel_outcome(active)
-	var earned := Wallet.credit(profile, payout * rules.CHIP_UNIT, "cabinet_return", tx_id, "cabinet_return", seq)
+	var payout: int = rules.fruit_outcome(active, fruit_special_multiplier) if active.kind == rules.FRUIT else rules.reel_outcome(active)
+	var earned := Wallet.credit(profile, payout, "cabinet_return", tx_id, "cabinet_return", seq)
 	if not earned.ok:
 		m.rollback_economy(before)
 		return false
-	active.gold_paid = earned.applied
-	@warning_ignore("integer_division")
-	active.paid = int(earned.applied) / rules.CHIP_UNIT
+	active.paid = int(earned.applied)
 	active.round_revision += 1
 	# The debit, result and credit are one save. There is no persisted
 	# debit-only state for exit or process recovery to settle a second time.
@@ -441,7 +412,6 @@ func stop_activity() -> void:
 			finish_activity()
 			if not m.state.camp.activity.is_empty():
 				return
-	session_chips.clear()
 	c.activity={};c.activity_result={};animate("idle")
 func activity_feedback(message: String) -> void:
 	var a=m.state.camp.activity;a.feedback=message;a.feedback_for=.65
@@ -690,7 +660,7 @@ func tend_plot(index: int, crop_id: String = "") -> String:
 	m.state.profile.supply = mini(3, m.state.profile.supply + 1)
 	m.state.profile.garden_harvests += 1
 	m.update_achievements()
-	return "已收获 · 金币 +" + Economy.format(earned.applied) if m.commit_economy(before) else m.last_error
+	return "已收获 · 获得金币 +" + Economy.format(earned.applied) if m.commit_economy(before) else m.last_error
 
 func advance_garden(dt: float) -> void:
 	var camp: Dictionary = m.state.camp

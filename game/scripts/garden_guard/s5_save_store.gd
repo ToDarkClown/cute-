@@ -265,7 +265,6 @@ func valid_serial(value: Variant) -> bool:
 		if not peak is Dictionary or not number(peak.get("stage"), 0, Arcade.Deluxe.Breakout.Data.MAX_STAGE, true) \
 				or not number(peak.get("combo"), 0, Arcade.Limits.COUNTER, true) \
 				or not number(peak.get("cleared", 0), 0, Arcade.Limits.STAGE, true):return reject("弹球最高纪录无效")
-	if c.has("fruit_last_bets") and not Arcade.Slots.valid_bets(c.fruit_last_bets):return reject("水果机上局押分无效")
 	if c.activity.get("kind") == SkyProgress.KIND:
 		if not SkyProgress.valid(c.activity,c,p.unlocked,progress_rules.ARCADE_COINS):return reject("萝卜空战存档无效")
 	elif not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
@@ -507,11 +506,4 @@ func save_serial(s: Dictionary) -> bool:
 			var backup=folder+"/save.s%d-original.json" % stage
 			if old.schema_version<=stage and not FileAccess.file_exists(backup):
 				if DirAccess.copy_absolute(dest,backup)!=OK:return reject("原阶段存档备份失败")
-	if Arcade.Slots.is_slot(s.camp.activity) and s.profile.has("economy_version"):
-		var snapshot := s.duplicate(true)
-		snapshot.camp.activity = {}
-		if not super.save(snapshot):
-			return false
-		s.save_sequence = snapshot.save_sequence
-		return true
 	return super.save(s)

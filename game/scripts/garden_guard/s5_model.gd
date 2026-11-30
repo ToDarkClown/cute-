@@ -147,16 +147,9 @@ func migrate(old: Dictionary) -> Dictionary:
 		Progress.install(current)
 		Cosmetics.install(current.profile)
 		cosmetic_shop.migrate_fieldwear(current.profile)
-		if current.profile.has("economy_version") and Companion.Arcade.Slots.is_slot(current.camp.activity):
-			current.camp.activity = {}
 		if not current.profile.has("economy_version"):
 			var active: Dictionary = current.camp.activity
-			if Companion.Arcade.Slots.is_slot(active):
-				Companion.Arcade.Slots.migrate(active,current.profile)
-				if active.get("kind") == Companion.Arcade.Slots.FRUIT:
-					Companion.Arcade.Slots.refund_bets(active,current.profile)
-				current.camp.activity = {}
-			elif not active.is_empty():
+			if not active.is_empty():
 				active.economy_legacy = true
 			var balance: int = current.profile.coins
 			if balance > Wallet.MAX_BALANCE / int(Economy.config().legacy_multiplier):
