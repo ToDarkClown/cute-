@@ -11,7 +11,7 @@ var text_extent := Vector2.ZERO
 var accent := Color.WHITE
 var stack_tween: Tween
 
-func setup(base_font: Font, currency: String, amount: int, compact: bool, large_text: bool, reduced_motion: bool, amount_first: bool = false) -> void:
+func setup(base_font: Font, currency: String, amount: int, compact: bool, large_text: bool, reduced_motion: bool, cabinet_stake: bool = false) -> void:
 	name="ResourceFloat"
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var font := FontVariation.new()
@@ -33,10 +33,21 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	settings.shadow_offset=Vector2(1,4)
 	var value := Label.new()
 	value.name="Value"
-	var delta := ("+" if amount >= 0 else "") + CoinFormat.format(amount)
-	value.text=delta+currency if amount_first else currency+delta
+	# 正常收益读作「获得金币 +X」；扣除（开包、下注）用「-X 金币」，单位跟在后面。
+	if currency == "金币" and amount > 0:
+		value.text = "获得金币 +" + CoinFormat.format(amount)
+	else:
+		value.text = CoinFormat.format(amount) + " " + currency
+	if not compact and value.text.length() > 12:
+		settings.font_size = 38 + (2 if large_text else 0)
 	if compact and value.text.length() > 10:
 		settings.font_size = 24 + int(large_text) * 2
+	if cabinet_stake:
+		# 机台投入是玩家最需要确认的一次扣款，保留公共金币反馈的字号与描边，
+		# 只比常驻窗口略小，绝不再退化成 14px 的角标。
+		settings.font_size = 34 + (2 if large_text else 0)
+		if value.text.length() > 9:
+			settings.font_size = 30 + (2 if large_text else 0)
 	value.label_settings=settings
 	value.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -58,7 +69,8 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	visibility.tween_callback(queue_free)
 	if not reduced_motion:
 		var lift := create_tween()
-		lift.tween_property(self,"rise",-38.0 if compact else -84.0,LIFETIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		var travel := -8.0 if cabinet_stake else -38.0 if compact else -84.0
+		lift.tween_property(self,"rise",travel,LIFETIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		var pop := create_tween()
 		pop.tween_property(self,"scale",Vector2.ONE*1.045,.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		pop.tween_property(self,"scale",Vector2.ONE,.20).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

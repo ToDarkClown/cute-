@@ -4,17 +4,11 @@
 
 ## 运行
 
-```bash
-godot --path game res://scenes/card_pack/card_pack_demo.tscn
+从游戏的游乐园打开「萝卜卡包」。自动化使用独立的测试档运行正式开包入口。
+
+```powershell
+python -X utf8 -c "import sys; sys.path.insert(0,'tools'); from run_s5_runtime import run; run('s5_card_pack_test', True, extra=['--test-user'])"
 ```
-
-演示自带金币与卡池，不读写存档。调试参数：
-
-| 参数 | 作用 |
-|---|---|
-| `--shot` | 自动走完一遍并截图到 `user://cardpack_shots/`，Windows 上为 `%APPDATA%/GardenGuardS1/cardpack_shots/` |
-| `--stress` | 连续开 20 包，打印帧率、节点数、静态内存 |
-| `--click` | 用真实输入事件逐张点击，验证 5 张都能翻开 |
 
 ## 文件
 
@@ -26,14 +20,12 @@ game/scripts/card_pack/
 ├── tearable_pack.gd        可撕卡包：双片 Polygon2D 共享 UV
 ├── card_pack_opening.gd    演出状态机
 ├── rarity_reveal.gd        四档稀有度演出
-├── result_panel.gd         结果页
-├── card_demo.gd            演示入口（卡包货架 + 调试按钮）
+├── result_panel.gd         未接线的旧结果面板，当前结算在 card_pack_opening.gd 内呈现
 ├── card_preview.gd         单卡调试预览
 └── shaders/
     ├── perspective.gdshader        外层透视（flip_deg / tilt_deg）
     └── holographic_foil.gdshader   内层镭射（README §材质）
 game/scenes/card_pack/
-├── card_pack_demo.tscn     完整演示
 └── demo.tscn               单卡预览
 ```
 

@@ -176,6 +176,9 @@ var decor_nodes: Array[Node2D]=[]
 var decor_shadows: Array[Dictionary]=[]
 var canopy_nodes: Array[Sprite2D] = []
 var occupied_pads := PackedInt32Array()
+## 仓库/粮筐占用的地面矩形。装饰不能落进来：树冠压到屋顶会遮住血条，
+## 也会让建筑看起来长在灌木里。
+var structure_rect := Rect2()
 
 var sample_map := ""
 var scene_key := ""
@@ -1195,6 +1198,7 @@ func refresh() -> void:
 		for spawn in m.wave_queue():
 			if spawn.at_tick>=lower and spawn.at_tick<=lower+160:upcoming.append("第%d路 %.2f秒 %s%s" % [spawn.lane+1,(spawn.at_tick-lower)*.05,m.definition(spawn.enemy,false).name," · 精英" if spawn.get("elite",false) else ""])
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
+		forecast.set_meta(&"tooltip_summary", "未来 8 秒有 %d 条入场预告 · 点击查看完整波次和来客属性" % upcoming.size())
 	if speed_note!=null:speed_note.text=str(app.speed)+"×"
 	refresh_start(b)
 	refresh_farm(b)
@@ -2248,6 +2252,9 @@ func build_scene_decor() -> void:
 	var placed: Array[Dictionary] = []
 	var pads: Array = m.map_data().pads
 	var goal_points := _goal_points()
+	structure_rect = Rect2()
+	if goal_points.size() == 1:
+		structure_rect = Rect2(goal_points[0] - Vector2(132, 212), Vector2(264, 272))
 	var entries: Array[Vector2] = []
 	for lane in range(b.route.lanes.size()):
 		entries.append(Vector2(float(b.route.lanes[lane][0][0]),float(b.route.lanes[lane][0][1])))
@@ -2460,6 +2467,10 @@ func _decor_spot_free(category: String, point: Vector2, road: float, pads: Array
 	if category=="farm":
 		var edge := minf(minf(point.x,960.0-point.x),minf(point.y,540.0-point.y))
 		if edge>190.0 and road>86.0:return false
+	if structure_rect.has_area():
+		# Grow by half the crown so a trunk parked just outside still cannot
+		# hang its leaves over the roof.
+		if structure_rect.grow(crown*.45).has_point(point):return false
 	for pad in pads:
 		var d := point.distance_to(Vector2(pad[0],pad[1]))
 		if d<pad_clear:return false
@@ -2808,11 +2819,17 @@ func _draw() -> void:
 			deployable = app.model.placement_error(selected, probe).is_empty()
 	var reduced_pads: bool = app.model.state.settings.reduced_motion
 	var crowded: bool = b.get("enemies", []).size() > 14
+	# Occupied spots keep the trodden ground but lose the deploy hint, so a free
+	# spot and a taken one never look the same during the same prep phase.
+	var taken := PackedInt32Array()
+	for guardian in b.get("guardians", []):
+		if int(guardian.hp) > 0:
+			taken.append(int(guardian.pad))
 	for i in range(m.map_data().pads.size()):
 		var p=origin+m.pad_position(i)
 		var hover := 1.0 if i == pointed_pad else 0.0
 		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/3.4+float(i)*.13,1.0)
-		var can_show: bool = not crowded and String(b.phase) == "prep"
+		var can_show: bool = not crowded and String(b.phase) == "prep" and not i in taken
 		GroundArt.pad(self,p,is_raised_pad(i),i==selected_pad,hover if can_show else 0.0,pulse if can_show else -1.0,not deployable,can_show)
 	if m.is_s5():
 		var reduced: bool=m.state.settings.reduced_motion
@@ -2865,8 +2882,14 @@ func _draw() -> void:
 				GroundArt.granary(self, structure_anchor, GRANARY_SCALE, damage, wobble, granary_cheer)
 			else:
 				draw_scene_item(m.state.profile,"scene_home",Rect2(structure_anchor-Vector2(100,150),Vector2(200,150)),b.hp<=3)
-			var bar_offset := -119.0 if end.y >= origin.y + 138.0 else 38.0
-			draw_goal_health(structure_anchor+Vector2(0,bar_offset), b.hp, 10)
+			# The plate rides just above the roof when the barn sits low enough;
+			# otherwise it is pushed down until it clears the level tag, which
+			# shares this corner of the board.
+			var floor_y := origin.y + 10.0
+			if absf(structure_anchor.x - SCENE_TAG_RECT.get_center().x) < SCENE_TAG_RECT.size.x * .5 + 66.0:
+				floor_y = SCENE_TAG_RECT.end.y + 24.0
+			var bar_y := clampf(structure_anchor.y - 226.0, floor_y, structure_anchor.y + 20.0)
+			draw_goal_health(Vector2(structure_anchor.x, bar_y), b.hp, 10)
 	if not app.aim_tool.is_empty() and board!=null:
 		var p=board.get_local_mouse_position()
 		if Rect2(Vector2.ZERO,board.size).has_point(p):

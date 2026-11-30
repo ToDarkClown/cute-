@@ -1,4 +1,5 @@
 extends Control
+const EconomyText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 结果页：展示本次开出的卡与合计，不参与结算。
 signal replay_requested
@@ -13,6 +14,7 @@ var _panel: Panel
 var _title: Label
 var _list: HBoxContainer
 var _coins: Label
+var _balance: Label
 var _new_tag: Label
 var _close: Button
 var reduced_motion := false
@@ -55,17 +57,22 @@ func _build() -> void:
 	_panel.add_child(_list)
 
 	_coins = _label("", 19, Color("ffe9a8"))
-	_coins.position = Vector2(0, 356)
-	_coins.size = Vector2(940, 36)
+	_coins.position = Vector2(0, 352)
+	_coins.size = Vector2(940, 32)
 	_panel.add_child(_coins)
 
+	_balance = _label("", 17, Color("bcd0bb"))
+	_balance.position = Vector2(0, 384)
+	_balance.size = Vector2(940, 24)
+	_panel.add_child(_balance)
+
 	_new_tag = _label("", 17, Color("a6c9b0"))
-	_new_tag.position = Vector2(0, 392)
-	_new_tag.size = Vector2(940, 28)
+	_new_tag.position = Vector2(0, 410)
+	_new_tag.size = Vector2(940, 26)
 	_panel.add_child(_new_tag)
 
 	var row := HBoxContainer.new()
-	row.position = Vector2(0, 440)
+	row.position = Vector2(0, 442)
 	row.size = Vector2(940, 52)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 22)
@@ -115,7 +122,12 @@ func _layout() -> void:
 	if s.x < 100.0:
 		s = Vector2(1280, 720)
 	_panel.size = Vector2(940, 520)
-	_panel.position = (s - _panel.size) * 0.5
+	# 最小窗口、大字号和高 DPI 下都要完整显示：整块按可用空间等比缩放，
+	# 而不是把绝对坐标的排版挤出屏幕。
+	var fit := clampf(minf((s.x - 28.0) / _panel.size.x, (s.y - 28.0) / _panel.size.y), .62, 1.12)
+	_panel.scale = Vector2(fit, fit)
+	_panel.pivot_offset = Vector2.ZERO
+	_panel.position = (s - _panel.size * fit) * 0.5
 
 func show_result(cards: Array, meta: Dictionary) -> void:
 	_layout()
@@ -126,10 +138,15 @@ func show_result(cards: Array, meta: Dictionary) -> void:
 		if card != null:
 			_list.add_child(_thumb(card, meta))
 	var total: int = int(meta.get("coin_total", 0))
+	var price: int = int(meta.get("price", 0))
 	if meta.has("balance"):
-		_coins.text = "售价 %s   ·   返还 %s   ·   余额 %s 金币" % [CoinFormat.format(meta.price),CoinFormat.format(total),CoinFormat.format(meta.balance)]
+		_coins.text = "获得 %s 金币   ·   开包投入 %s 金币   ·   %s" % [
+			CoinFormat.format(total), CoinFormat.format(price), EconomyText.net_title(total - price, "金币")]
+		_balance.text = "当前金币 %s" % CoinFormat.format(int(meta.balance))
+		_balance.show()
 	else:
-		_coins.text = "本包返还 %s 金币" % CoinFormat.format(total)
+		_coins.text = "本次获得 %s 金币" % CoinFormat.format(total)
+		_balance.hide()
 	var new_ids: Array = meta.get("new_ids", [])
 	_new_tag.text = "新收集 %d 张" % new_ids.size()
 	_title.text = str(meta.get("title", "开包结果"))

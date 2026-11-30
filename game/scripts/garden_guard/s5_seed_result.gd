@@ -191,7 +191,7 @@ func _coin_card() -> void:
 		var bw: float = font.get_string_size(balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
 		draw_string(font, Vector2(298 - bw, 196), balance_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("8a7448"))
 	else:
-		draw_string(font, Vector2(42, 150), "本局金币 +0", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, INK)
+		draw_string(font, Vector2(42, 150), "本局获得金币 +0", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, INK)
 		draw_string(font, Vector2(42, 172), "第一档需要 %d 分，再来一局" % int(C.COIN_GOALS[0]),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, MUTED)
 	# 种子 → 金币：飞行的小种子，落地前变成一枚小金币

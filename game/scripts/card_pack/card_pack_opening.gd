@@ -1,4 +1,5 @@
 extends Control
+const EconomyText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## 开包演出控制器。只播放调用方传入的 PackPayload，不抽卡、不扣费、不结算奖励。
 ## 状态机集中在这一处，单卡动画由 CardView 自己防重入，避免多套异步动画互相抢。
@@ -389,9 +390,10 @@ func set_coin_balance(coins: int) -> void:
 
 func _build_backdrop() -> void:
 	var gradient := Gradient.new()
-	gradient.set_color(0,Color("344c43"))
-	gradient.set_color(1,Color("0d181d"))
-	gradient.add_point(.56,Color("202f2e"))
+	# 森林宝库仍然是深色的，但色调往暖褐偏一点，和主线的木/麦色接上。
+	gradient.set_color(0,Color("3c4a3c"))
+	gradient.set_color(1,Color("0f1a1c"))
+	gradient.add_point(.56,Color("24302c"))
 	var texture := GradientTexture2D.new()
 	texture.width = 768
 	texture.height = 432
@@ -406,6 +408,32 @@ func _build_backdrop() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
+	# 宝库的环境光：一盏暖灯从架子上方打下来，桌面下沿压暗，避免整片死色。
+	var lamp := Gradient.new()
+	lamp.set_color(0,Color(1, .82, .55, .16))
+	lamp.set_color(1,Color(1, .82, .55, 0))
+	var glow := GradientTexture2D.new()
+	glow.width = 512
+	glow.height = 256
+	glow.gradient = lamp
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(.5,.18)
+	glow.fill_to = Vector2(1,1)
+	var light := TextureRect.new()
+	light.name = "CardTableLight"
+	light.texture = glow
+	light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	light.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	light.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(light)
+	var shelf := ColorRect.new()
+	shelf.name = "CardTableShelf"
+	shelf.color = Color(.05, .08, .07, .55)
+	shelf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shelf.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	shelf.offset_top = -6
+	shelf.offset_bottom = 0
+	add_child(shelf)
 	_name_label = _label(23,Color("f8dfaa"))
 	_name_label.text = "萝卜卡包" if _stand or _payload == null else str(_payload.meta.get("title","萝卜卡包"))
 	_name_label.position = Vector2(32,22)
@@ -505,7 +533,7 @@ func _build_stand_bar() -> void:
 
 		var rate := _label(12, Color("f0e2bb"))
 		rate.name = "PackRate"
-		rate.text = "五星 %.1f%%/张 · 每包 %.1f%%" % [100.0 * item.card_five, 100.0 * item.pack_five]
+		rate.text = "五星 %.1f%%/张 · 本包 %.1f%%" % [100.0 * item.card_five, 100.0 * item.next_five]
 		box.add_child(rate)
 
 		var pity_line := _label(12, Color("e2cf9c"))
@@ -551,7 +579,7 @@ func _show_pack_odds(item: Dictionary) -> void:
 	grid.add_theme_constant_override("v_separation", 4)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(grid)
-	for heading in ["星级", "单张概率", "基础价值"]:
+	for heading in ["星级", "基础抽取概率", "基础价值"]:
 		var label := _label(16, Color("ffe9ad"))
 		label.text = heading
 		grid.add_child(label)
@@ -563,13 +591,13 @@ func _show_pack_odds(item: Dictionary) -> void:
 
 	var notes := _label(16, Color("f0e2bb"))
 	notes.name = "PackOddsNotes"
-	notes.text = ("每组五张。自然出五星 %.1f%%，兑付保底后每包 %.1f%%。\n"
-		+ "五星卡基础价值 %d，是包价的 %.1f 倍。\n"
-		+ "同档已连续 %d 包无五星，最多再开 %d 包必出；各档独立，出五星清零。\n"
-		+ "五张全是一星时升一张为二星；首获该卡位价值 ×1.5 向上取整。\n"
-		+ "长期卡片总价值约为包价的 %.1f%%，含升星与保底，首获和图鉴奖励另计。") % [
-			100.0 * item.pack_five, 100.0 * item.five_star, item.pay[4],
-			float(item.pay[4]) / float(item.price), item.missed, item.pity - item.missed, 100.0 * item.rtp]
+	notes.text = ("每包 %d 张不同角色，自然出五星 %.2f%%，含保底长期 %.2f%%。\n"
+		+ "各档独立计数。已连续 %d 包无五星，最多再开 %d 包必出。\n"
+		+ "全一星时随机升一张至 %d 星。首次收藏价值 ×%s，向上取整。\n"
+		+ "重复卡长期回收率 %.2f%%，含升星与保底。图鉴每页另得星级 × %s 金币。") % [
+			item.card_count, 100.0 * item.pack_five, 100.0 * item.five_star, item.missed, item.pity - item.missed,
+			item.floor_star, str(item.first_ratio), 100.0 * item.rtp, CoinFormat.format(item.page_reward)]
+
 	box.add_child(notes)
 	var close := _button("关闭", close_pack_odds)
 	close.name = "PackOddsClose"
@@ -891,9 +919,10 @@ func _build_reward_header() -> void:
 	_reward_header.add_theme_constant_override("separation", -1)
 	add_child(_reward_header)
 	_reward_header.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_reward_header.offset_left = -220.0
-	_reward_header.offset_right = 220.0
-	_reward_header.offset_top = 10.0
+	# 结算明细有三段数字，440 宽塞不下；给足宽度并允许换行。
+	_reward_header.offset_left = -300.0
+	_reward_header.offset_right = 300.0
+	_reward_header.offset_top = 8.0
 	_reward_header.hide()
 
 	_reward_title = _label(19 if _dex_large_text else 17, Color("f2dfb5"))
@@ -918,6 +947,8 @@ func _build_reward_header() -> void:
 	_reward_line.add_child(coin)
 	_reward_details = _label(16 if _dex_large_text else 14, RewardStyle.NEUTRAL)
 	_reward_details.name = "ValueDetails"
+	_reward_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_reward_details.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_reward_header.add_child(_reward_details)
 	_reward_fx = RewardParticles.new()
 	_reward_fx.name = "CardPackCoins"
@@ -927,21 +958,21 @@ func _build_reward_header() -> void:
 
 func _show_reward_summary(amount: int, final: bool) -> void:
 	var net := amount if final else amount - _pack_cost()
-	var title := "本包卡片总价值"
-	var details := "卡包成本 %s   ·   预计净变化 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
+	var title := "卡片总价值"
+	var details := "开包花费 %s   ·   预计净收益 %s" % [CoinFormat.format(_pack_cost()), _signed(net)]
 	if final:
-		title = "本包净赚" if net > 0 else "本包净收益"
-		if RewardStyle.profit_tier(net, _pack_cost()) == RewardStyle.Profit.EXCEPTIONAL:
-			title += "  ·  超值卡包"
-		details = "卡片总价值 %s   ·   卡包成本 %s" % [CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost())]
-		if _received_value() != _pack_value():
-			details += "   ·   实际到账 %s" % CoinFormat.format(_received_value())
+		title = EconomyText.net_title(net, "金币")
+		details = "获得 %s 金币   ·   卡片总价值 %s   ·   开包投入 %s 金币" % [
+			CoinFormat.format(_received_value()), CoinFormat.format(_pack_value()), CoinFormat.format(_pack_cost())]
+		if _coin_balance >= 0:
+			details += "   ·   当前金币 %s" % CoinFormat.format(_coin_balance)
 	_reward_number.text = _signed(amount) if final else CoinFormat.format(amount)
-	if _reward_title.text != title:
-		_reward_title.text = title
-		_reward_number.add_theme_font_size_override("font_size", 45 if final else 35)
-		_reward_number.add_theme_color_override("font_color", RewardStyle.NEUTRAL if final and net <= 0 else RewardStyle.GOLD)
-	_reward_details.text = details
+	_reward_title.text = title
+	_reward_number.add_theme_font_size_override("font_size", 42 if final else 35)
+	_reward_number.add_theme_color_override("font_color", RewardStyle.GOLD if final and net > 0 else RewardStyle.NEUTRAL)
+	# 明细每帧都要跟上计数，否则滚动过程中金额会停在旧值上。
+	if _reward_details.text != details:
+		_reward_details.text = details
 
 func _signed(amount: int) -> String:
 	return ("+" if amount > 0 else "") + CoinFormat.format(amount)

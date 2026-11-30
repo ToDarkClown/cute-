@@ -45,14 +45,16 @@ func advance(dt: float, reduced: bool) -> void:
 func draw_bar(canvas: CanvasItem, center: Vector2, font: Font, icon: Texture2D, title: String, large: bool = false) -> void:
 	var critical := hp*10<=maximum*3
 	frame.border_color=Color("ac6750") if critical else Color("795b46")
-	canvas.draw_style_box(frame,Rect2(center+Vector2(-72,-20),Vector2(144,44)))
-	if icon:canvas.draw_texture_rect(icon,Rect2(center+Vector2(-62,-14),Vector2(18,18)),false)
-	var font_size := 17 if large else 15
-	var baseline := center+Vector2(-39,0)
+	# A 144x44 plate covered most of the barn roof. The compact plate keeps the
+	# same information and lets the building stay the subject.
+	canvas.draw_style_box(frame,Rect2(center+Vector2(-59,-18),Vector2(118,36)))
+	if icon:canvas.draw_texture_rect(icon,Rect2(center+Vector2(-51,-13),Vector2(16,16)),false)
+	var font_size := 13 if large else 12
+	var baseline := center+Vector2(-32,0)
 	var status := "失守" if hp==0 else "告急" if critical else title
-	canvas.draw_string(font,baseline,status,HORIZONTAL_ALIGNMENT_LEFT,49,font_size,Color("98523d") if critical else Color("69533c"))
-	canvas.draw_string(font,center+Vector2(9,0),"%d/%d" % [hp,maximum],HORIZONTAL_ALIGNMENT_RIGHT,52,font_size,Color("49372d"))
-	var bar := Rect2(center+Vector2(-62,8),Vector2(124,9))
+	canvas.draw_string(font,baseline,status,HORIZONTAL_ALIGNMENT_LEFT,40,font_size,Color("98523d") if critical else Color("69533c"))
+	canvas.draw_string(font,center+Vector2(4,0),"%d/%d" % [hp,maximum],HORIZONTAL_ALIGNMENT_RIGHT,48,font_size,Color("49372d"))
+	var bar := Rect2(center+Vector2(-51,6),Vector2(102,8))
 	canvas.draw_style_box(track,bar.grow(2))
 	var color := Color("91aa6b") if hp*2>maximum else Color("c5a160") if not critical else Color("cc8a70")
 	fill.bg_color=color.lightened(hit_time*.3)

@@ -14,6 +14,13 @@ const RING_ALPHA := [0.0, 0.62, 1.0, 1.0, 1.0, 0.62, 0.0]
 const SMOOTH_STEP := 7.0
 const CORNER_RADIUS := 27.0
 const MAX_ACTOR_OFFSET := 12.0
+## A lane always starts on cell 0, sixty pixels inside the board, so a ribbon
+## that simply stops there is cut by a vertical line in the middle of the
+## meadow. The mouth is pushed out to the frame and the tail is tucked a little
+## further under the goal building, which is what makes both ends read as a road
+## running through the map instead of a painted rectangle.
+const MOUTH_MAX_REACH := 132.0
+const TAIL_TUCK := 18.0
 
 class ActorRoute:
 	var points: PackedVector2Array
@@ -185,7 +192,7 @@ func _build_ground_layout(rng: Array) -> void:
 
 func _build_road_detail(rng: Array) -> void:
 	for lane_index in range(lanes.size()):
-		var path := _rounded(lanes[lane_index], CORNER_RADIUS)
+		var path := _extend_ends(_rounded(lanes[lane_index], CORNER_RADIUS))
 		var samples := _resample(path, SMOOTH_STEP)
 		if samples.size() < 4:
 			continue
@@ -257,6 +264,39 @@ func _rounded(points: PackedVector2Array, radius: float) -> PackedVector2Array:
 	return out
 
 
+## Push both ends of an authored lane onto the frame. The map is drawn by hand
+## inside a 960x540 board but the route cells only cover 60..844, so without
+## this the dirt ends on a clean vertical edge with meadow on both sides.
+func _extend_ends(points: PackedVector2Array) -> PackedVector2Array:
+	if points.size() < 2:
+		return points
+	var out := points
+	var head := (points[1] - points[0]).normalized()
+	var tail := (points[points.size() - 1] - points[points.size() - 2]).normalized()
+	if not head.is_zero_approx():
+		var reach := clampf(_border_reach(points[0], -head), 0.0, MOUTH_MAX_REACH)
+		if reach > .5:
+			out.insert(0, points[0] - head * reach)
+	if not tail.is_zero_approx():
+		var reach2 := minf(TAIL_TUCK, maxf(0.0, _border_reach(points[points.size() - 1], tail)))
+		if reach2 > .5:
+			out.append(points[points.size() - 1] + tail * reach2)
+	return out
+
+## Distance until a ray leaves the board, used to stop an extension exactly on
+## the frame instead of overshooting onto the page behind the map.
+func _border_reach(point: Vector2, direction: Vector2) -> float:
+	var best := INF
+	if direction.x < -.0001:
+		best = minf(best, (0.0 - point.x) / direction.x)
+	elif direction.x > .0001:
+		best = minf(best, (BOARD_SIZE.x - point.x) / direction.x)
+	if direction.y < -.0001:
+		best = minf(best, (0.0 - point.y) / direction.y)
+	elif direction.y > .0001:
+		best = minf(best, (BOARD_SIZE.y - point.y) / direction.y)
+	return best if best < INF else 0.0
+
 func _resample(points: PackedVector2Array, step: float) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	if points.size() < 2:
@@ -296,7 +336,7 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 	if shoulder:
 		tint = Color(theme.get("road", {}).get("shoulder", "#7f6847"))
 	for lane_index in range(lanes.size()):
-		var path := _rounded(lanes[lane_index], CORNER_RADIUS)
+		var path := _extend_ends(_rounded(lanes[lane_index], CORNER_RADIUS))
 		var samples := _resample(path, SMOOTH_STEP)
 		if samples.size() < 2:
 			continue
@@ -367,7 +407,9 @@ func _draw() -> void:
 	var ground: Dictionary = theme.get("ground", {})
 	var base_texture: Texture2D = art.texture(ground.get("base", ""))
 	if base_texture:
-		draw_texture_rect(base_texture, Rect2(-6, -8, 972, 556), false, Color(ground.get("tint", "#ffffff")))
+		# Exactly the board: the texture used to overhang six pixels, which left
+		# a hard-edged grass rectangle sitting on the page outside the frame.
+		draw_texture_rect(base_texture, Rect2(Vector2.ZERO, BOARD_SIZE), false, Color(ground.get("tint", "#ffffff")))
 	else:
 		draw_rect(Rect2(0, 0, BOARD_SIZE.x, BOARD_SIZE.y), palette[0])
 	var tile: Texture2D = art.texture(ground.get("tile", ""))
@@ -393,6 +435,7 @@ func _draw() -> void:
 		draw_mesh(road_detail_mesh, art.texture(theme.get("road", {}).get("texture", "")))
 	_draw_road_detail()
 	_draw_vignette()
+	_draw_frame_soft()
 
 
 func _draw_wash(wash: Dictionary) -> void:
@@ -506,3 +549,30 @@ func _draw_vignette() -> void:
 	]
 	for i in range(quads.size()):
 		draw_polygon(PackedVector2Array(quads[i]), PackedColorArray(palettes[i]))
+
+## The last ten pixels before the frame. A road that reaches the border still
+## needs the border itself to be a gradient rather than a cut, otherwise the map
+## reads as a screenshot pasted into a panel.
+func _draw_frame_soft() -> void:
+	var ink: Color = Color(theme.get("ground", {}).get("vignette", "#4d5c38"))
+	var edge := Color(ink, theme.get("ground", {}).get("vignette_alpha", .16) * 1.25)
+	var clear := Color(ink, 0.0)
+	var w := BOARD_SIZE.x
+	var h := BOARD_SIZE.y
+	var reach := 11.0
+	var band := [
+		[Rect2(0, 0, w, reach), [true, true, false, false]],
+		[Rect2(0, h - reach, w, reach), [false, false, true, true]],
+		[Rect2(0, 0, reach, h), [true, false, false, true]],
+		[Rect2(w - reach, 0, reach, h), [false, true, true, false]],
+	]
+	for row in band:
+		var rect: Rect2 = row[0]
+		var near: Array = row[1]
+		var points := PackedVector2Array([
+			rect.position, Vector2(rect.end.x, rect.position.y),
+			rect.end, Vector2(rect.position.x, rect.end.y)])
+		var colors := PackedColorArray([
+			edge if near[0] else clear, edge if near[1] else clear,
+			edge if near[2] else clear, edge if near[3] else clear])
+		draw_polygon(points, colors)

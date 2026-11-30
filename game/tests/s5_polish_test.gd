@@ -304,7 +304,11 @@ func companion_affection() -> void:
 		check(id in camp.companion_affection.toys and m.state.profile.coins == balance - m.Economy.shop_price(goals.TOYS[id].price),
 			"purchases save permanent ownership and exact price for %s (%s / %d)" % [id, app.toast.text, m.state.profile.coins])
 		if id in camp.companion_affection.toys:
-			check(not shop.buy_button.visible and not goals.buy_toy(id).is_empty() and m.state.profile.coins == balance - m.Economy.shop_price(goals.TOYS[id].price), "owned toys cannot be charged again")
+			check(shop.buy_button.is_visible_in_tree() and shop.buy_button.disabled and shop.buy_button.text == "已拥有",
+				"owned toys show a disabled ownership action")
+			var duplicate_error: String = goals.buy_toy(id)
+			check(not duplicate_error.is_empty() and m.state.profile.coins == balance - m.Economy.shop_price(goals.TOYS[id].price),
+				"owned toys cannot be charged again")
 	await shot("affection_toy_shop")
 	app.close_modal()
 	app.model.state.settings.large_text = false

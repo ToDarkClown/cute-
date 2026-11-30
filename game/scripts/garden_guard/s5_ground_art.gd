@@ -40,9 +40,14 @@ static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, ho
 	var soft := Anchor.soft_shadow()
 	var contact := Anchor.contact_shadow()
 	# Contact shade first: a broken ring of dry soil, then the compacted centre.
-	_soft_disc(canvas, p + Vector2(1, 5), Vector2(47, 30), Color("585a36"), .20, soft)
-	_soft_disc(canvas, p + Vector2(0, 1), Vector2(36, 22), Color("9c8f62"), .38, contact)
-	_soft_disc(canvas, p + Vector2(-3, -3), Vector2(25, 15), Color("b9aa7c"), .26, contact)
+	_soft_disc(canvas, p + Vector2(1, 5), Vector2(46, 29), Color("585a36"), .26, soft)
+	_soft_disc(canvas, p + Vector2(0, 1), Vector2(36, 22), Color("9c8f62"), .52, contact)
+	_soft_disc(canvas, p + Vector2(-3, -3), Vector2(25, 15), Color("b9aa7c"), .40, contact)
+	# A thin dark rim seats the trodden patch in the meadow. Without it the soft
+	# discs have no edge and the pad reads as a fog blob instead of ground.
+	canvas.draw_set_transform(p + Vector2(0, 1), 0.0, Vector2(1, .62))
+	canvas.draw_arc(Vector2.ZERO, 36.0, 0.0, TAU, 44, Color(.26, .24, .15, .20), 1.6, true)
+	canvas.draw_set_transform(Vector2.ZERO)
 	if raised:
 		_soft_disc(canvas, p + Vector2(2, 8), Vector2(41, 26), Color("4e5333"), .20, soft)
 		_soft_disc(canvas, p, Vector2(30, 17), Color("a2956a"), .44, contact)
@@ -84,15 +89,17 @@ static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, ho
 	# turns into grey there, so the ring leans almost white and only the motes
 	# carry the cool colour.
 	var light := Color("e9fbf6").lerp(Color("a8f2ff"), clampf(hover, 0.0, 1.0))
-	var idle := (.46 + .10 * breath) if not blocked else 0.0
-	var alpha := lerpf(idle, .52 + .16 * breath, hover)
+	var idle := (.42 + .10 * breath) if not blocked else 0.0
+	var alpha := lerpf(idle, .56 + .16 * breath, hover)
 	if alpha > 0.004:
-		_soft_disc(canvas, p + Vector2(0, -1), Vector2(27, 17), light, alpha * .55, soft)
+		# The breath stays inside the trodden patch: a disc wider than the soil
+		# is what turned the old marker into a glowing plate.
+		_soft_disc(canvas, p + Vector2(0, -1), Vector2(23, 14.5), light, alpha * .42, soft)
 		canvas.draw_set_transform(p, 0.0, Vector2(1, .62))
 		var segs := 12 if hover > 0.05 else 6
 		for i in range(segs):
 			var from := TAU * float(i) / float(segs) + breath * .10
-			canvas.draw_arc(Vector2.ZERO, 34.0, from, from + (12.0 / float(segs)) * .12, 6, Color(light, alpha * .95), 1.7, true)
+			canvas.draw_arc(Vector2.ZERO, 29.0, from, from + (12.0 / float(segs)) * .12, 6, Color(light, alpha * .95), 2.0, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 		for i in range(4):
 			var phase := fposmod(breath + float(i) * .27, 1.0)
@@ -102,12 +109,12 @@ static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, ho
 		canvas.draw_set_transform(p, 0.0, Vector2(1, .62))
 		for i in range(8):
 			var from2 := TAU * float(i) / 8.0
-			canvas.draw_arc(Vector2.ZERO, 32.0, from2, from2 + .26, 6, Color("c07a63", .34), 1.6, true)
+			canvas.draw_arc(Vector2.ZERO, 29.0, from2, from2 + .26, 6, Color("c07a63", .40), 1.8, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 	if selected:
 		canvas.draw_set_transform(p, 0.0, Vector2(1, .63))
-		canvas.draw_arc(Vector2.ZERO, 40, 0, TAU, 56, Color(.34, .46, .30, .48), 2.2, true)
-		canvas.draw_arc(Vector2.ZERO, 34, 0, TAU, 56, Color("fff3d2", .50), 1.2, true)
+		canvas.draw_arc(Vector2.ZERO, 40, 0, TAU, 56, Color(.34, .46, .30, .52), 2.2, true)
+		canvas.draw_arc(Vector2.ZERO, 34, 0, TAU, 56, Color("fff3d2", .58), 1.4, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 
 ## Soft-edged ellipse used for every shadow and soil patch on the ground plane.
@@ -208,22 +215,33 @@ static func granary(canvas: CanvasItem, point: Vector2, scale: float,
 	if texture == null:
 		granary_cache = tex("s5_scene_bld_granary")
 		texture = granary_cache
-	# A worn earth apron and a soft contact shadow seat the building.
+	var size := Vector2(384, 384) * scale * .38
+	# A worn earth apron and a soft contact shadow seat the building. Both are
+	# measured from the drawn footprint, not from an arbitrary multiplier: the
+	# old shadow was wider than the stone foundation, so the light under the
+	# walls read as a gap and the barn looked like it was hovering.
 	var soil := tex("s5_scene_patch_soil")
-	var seat := point
 	if soil:
-		var apron := Vector2(250, 132) * scale * .86
-		canvas.draw_texture_rect(soil, Rect2(point - Vector2(apron.x * .5, apron.y * .62), apron), false, Color(1, 1, 1, .55))
+		var apron := Vector2(size.x * 1.30, size.x * .40)
+		canvas.draw_texture_rect(soil, Rect2(point - Vector2(apron.x * .5, apron.y * .30), apron), false, Color(1, 1, 1, .62))
 	var soft := Anchor.soft_shadow()
-	_soft_disc(canvas, point + Vector2(10, 7) * scale, Vector2(104, 34) * scale, Color("4a4330"), .20, soft)
-	_soft_disc(canvas, point + Vector2(3, 2) * scale, Vector2(80, 21) * scale, Color("3b3524"), .26, Anchor.contact_shadow())
+	_soft_disc(canvas, point + Vector2(0, size.x * .030), Vector2(size.x * .50, size.x * .105), Color("4a4330"), .13, soft)
+	_soft_disc(canvas, point + Vector2(0, size.x * .014), Vector2(size.x * .385, size.x * .062), Color("38321f"), .30, Anchor.contact_shadow())
+	# Three field stones break the straight bottom edge of the foundation; a
+	# building that ends on a perfect horizontal line always reads as a sticker.
+	var stones := tex("s5_scene_prop_stones")
+	if stones:
+		for i in range(3):
+			var at := point + Vector2(-size.x * .34 + float(i) * size.x * .33, size.x * .012)
+			var stone := size.x * (.085 + .02 * float(i % 2))
+			canvas.draw_texture_rect(stones, Rect2(at - Vector2(stone * .5, stone * .55), Vector2(stone, stone)), false,
+				Color(1.0, .97, .90, .72))
 	if texture == null:
 		oval(canvas, point, Vector2(60, 60), Color("c8a37a"))
 		return
-	var size := Vector2(384, 384) * scale * .38
 	# Only the building shakes; the apron, shadow and the rest of the map stay
 	# planted so a hit never reads as the whole battlefield moving.
-	var rect := Rect2(seat + shake - Vector2(size.x * .5, size.y * .95), size)
+	var rect := Rect2(point + shake - Vector2(size.x * .5, size.y * .95), size)
 	# Damage is read at a glance from a dusty tint as well as the cracks; the
 	# building itself never changes shape, so its silhouette stays familiar.
 	var tint := Color(1, 1, 1).lerp(Color(.72, .68, .66), clampf(damage, 0.0, 1.0) * .62)

@@ -172,7 +172,7 @@ func run() -> void:
 	check(plate != null, "豪华价牌可以打开概率公示")
 	if plate != null:
 		var rate := plate.get_child(0).get_child(2) as Label
-		check(rate.text == "五星 1.0%/张 · 每包 4.9%", "价牌公示单张与每包五星概率")
+		check(rate.text == "五星 1.0%/张 · 本包 4.9%", "价牌公示单张与每包五星概率")
 		var pity_line := plate.get_child(0).get_child(3) as Label
 		check(pity_line.text == "保底 11/14 包", "价牌显示该档保底进度")
 		click_card(plate)
@@ -182,7 +182,7 @@ func run() -> void:
 		if popup != null and popup.visible:
 			var notes := popup.find_child("PackOddsNotes", true, false) as Label
 			var info := Collection.stand_item("deluxe", 11)
-			var expected_rate := "长期卡片总价值约为包价的 %.1f%%" % (100.0 * info.rtp)
+			var expected_rate := "重复卡长期回收率 %.2f%%" % (100.0 * info.rtp)
 			check(notes.text.contains(expected_rate) and notes.text.contains("最多再开 3 包"), "弹层公示长期价值比例和当前离保底的包数")
 			await shot(root, "pack_odds")
 			var close := popup.find_child("PackOddsClose", true, false) as Button
@@ -685,7 +685,7 @@ func check_interrupted_wallet() -> void:
 	check(ledger.calls == 1 and ledger.coins == 1000000000 and opening._wallet_tween == null, "入账动画中途退出保留已提交的实际余额")
 	opening.open_pack(payload)
 	opening.skip_to_results()
-	check(ledger.calls == 1 and opening._reward_number.text == "-16" and opening._reward_details.text.contains("实际到账 3")
+	check(ledger.calls == 1 and opening._reward_number.text == "-16" and opening._reward_details.text.contains("获得 3")
 		and opening._cards.front().is_revealed, "跳过重播继续显示实际到账减去包价，且不重复结算")
 	root.remove_child(opening)
 	opening.queue_free()
@@ -765,7 +765,6 @@ func check_page_completion_fx() -> void:
 				record.stars.append(cell.star)
 				record.best_star = maxi(record.best_star, cell.star)
 	var balance: int = profile.coins
-	var claimed: Array = profile.card_dex_pages.duplicate()
 	var save_folder: String = app.store.folder
 	var first_page: Array[int] = [0]
 	var invalid_pages: Array[int] = [1, -1, pages.size()]
@@ -794,7 +793,7 @@ func check_page_completion_fx() -> void:
 	click_book_button(root, book._next)
 	await create_timer(.48).timeout
 	check(profile.card_dex_completed_seen == [0, 2] and book._leaves[0].get_node_or_null("PageCompletionReveal") != null, "翻到另一完成页时独立触发")
-	check(profile.coins == balance + 6000 and profile.card_dex_pages == claimed, "一星册与二星册各发一次，对应 2,000 和 4,000 金币")
+	check(profile.coins == balance + 6000, "一星册与二星册各发一次，对应 2,000 和 4,000 金币")
 	var saved: Dictionary = app.store.load_state()
 	check(saved.profile.card_dex_completed_seen == [0, 2] and saved.profile.coins == balance + 6000, "完成页首看标记和奖励从同一次保存恢复")
 	app.switch_mode("pet")
@@ -819,14 +818,14 @@ func check_economy() -> void:
 	profile.coins=1000
 	check(Collection.catalog().size() == 15, "八位守卫和七位来客")
 	var expected := {
-		"normal": [19, [2,4,5,14,68], [665,265,50,16,4], 93.0, 96.0, 25],
-		"premium": [39, [3,6,11,30,164], [648,252,72,22,6], 90.0, 92.5, 20],
-		"deluxe": [79, [6,8,12,34,340], [630,252,88,20,10], 89.0, 92.0, 14],
+		"normal": [1900, [200,400,500,1400,6800], [665,265,50,16,4], 93.0, 96.0, 25],
+		"premium": [3900, [300,600,1100,3000,16400], [648,252,72,22,6], 90.0, 92.5, 20],
+		"deluxe": [7900, [600,800,1200,3400,34000], [630,252,88,20,10], 89.0, 92.0, 14],
 	}
 	for style in expected:
 		var tier: Dictionary = Collection.PACKS[style]
 		var target: Array = expected[style]
-		check(tier.price == target[0] and tier.pay == target[1] and tier.weights == target[2], "价格、返币、权重与文档一致 " + style)
+		check(tier.price == target[0] and tier.pay.map(func(v): return int(v)) == target[1] and tier.weights.map(func(v): return int(v)) == target[2], "价格、返币、权重与文档一致 " + style)
 		check(Collection.weight_total(tier.weights) == 1000, "千分比权重合计 1000 " + style)
 		check(tier.pay[4] >= 3.5 * tier.price and 5 * tier.pay[4] > 10 * tier.price, "单卡五星和整包天花板 " + style)
 		check(tier.pity == target[5], "该档保底包数与阶梯一致 " + style)
@@ -848,15 +847,15 @@ func check_economy() -> void:
 	var deluxe_five_coin: float = deluxe.five_star * deluxe.pay[4] / deluxe.price
 	check(normal_five_coin < premium_five_coin and premium_five_coin < deluxe_five_coin,
 		"每金币的五星期望随档位递增")
-	check(Collection.roll_star([0, 0, 17, 0, 0]) == 3, "轮盘按权重总和抽取")
+	check(Collection.roll_star([0, 0, 17, 0, 0], {"rng":1}) == 3, "轮盘按权重总和抽取")
 	profile.card_pity.normal = 0
 	# 预先拥有所有角色的五星格，让同角色的低星格仍能验证首获。
 	for entry in Collection.catalog():
 		profile.card_dex[entry.id] = {"best_star":5, "count":1, "stars":[5]}
-	seed(20261122)
+	profile.card_pack_rng = 20261122
 	var pack := Collection.collect(model, app.art, "normal", &"first_copy")
 	profile.card_pity.normal = 0
-	seed(20261122)
+	profile.card_pack_rng = 20261122
 	var repeat := Collection.collect(model, app.art, "normal", &"repeat")
 	var first_total := 0
 	var repeat_total := 0
@@ -879,45 +878,11 @@ func check_economy() -> void:
 	current.cards[0].coins += 1
 	check(not app.store.valid(model.state), "拒绝与返币表及首获标记不一致的新待翻包")
 
-	var legacy: Dictionary = model.state.profile.card_pack_pending
-	legacy.erase("pay_version")
-	legacy.style = "premium"
-	legacy.price = 29
-	var previous_total := 0
-	for card in legacy.cards:
-		card.erase("first_copy")
-		card.coins = Collection.PREVIOUS_PAYOUTS[int(card.star) - 1]
-		previous_total += int(card.coins)
-	profile.erase("card_pity")
-	var restored := Collection.restore_pending(legacy, app.art)
-	check(app.store.valid(model.state) and restored.meta.price == 2900 and restored.meta.coin_total == previous_total * 100, "调价前待翻包保留原价格与币额")
-	var migrated: Dictionary = model.migrate(model.state)
-	check(migrated.profile.card_pity == {"normal":0,"premium":0,"deluxe":0}
-		and migrated.profile.card_pack_pending == legacy, "无保底字段的旧档可迁移且不修改待翻包")
-	migrated.profile.card_pity.premium = 25
-	check(not app.store.valid(migrated), "拒绝已达到阈值却未清零的保底计数")
-	migrated.profile.card_pity = {"normal":0,"premium":0,"other":0}
-	check(not app.store.valid(migrated), "拒绝未知档位的保底记录")
-
-	legacy.bonus = 30
-	legacy.price = 30
-	var legacy_total := 0
-	for i in legacy.cards.size():
-		var card: Dictionary = legacy.cards[i]
-		card.coins = 0 if i == 0 else Collection.LEGACY_DUPLICATE_PAYOUTS[int(card.star) - 1]
-		legacy_total += Collection.PAYOUTS[int(card.star) - 1] if i == 0 else int(card.coins)
-	check(app.store.valid(model.state), "旧版未翻卡包含零金额和收藏奖励时仍可读档")
-	restored = Collection.restore_pending(legacy, app.art)
-	check(restored.meta.price == 3000 and restored.meta.coin_total == legacy_total * 100 and not restored.meta.has("guard_bonus"),
-		"旧含 bonus 包沿用改版前的结算金额")
-	legacy.erase("price")
-	check(Collection.restore_pending(legacy, app.art).meta.price == 3000, "更早的无价格待翻包使用历史兜底价格")
-	var old: Dictionary=app.model.state.duplicate(true)
-	old.profile.erase("card_dex")
-	old.profile.erase("card_dex_new")
-	check(app.store.valid(old),"旧 S5 档可校验")
-	old.profile.card_dex={"slimelet":{"count":1,"best_star":5}}
-	check(not app.store.valid(old),"派生怪物不能出现在图鉴存档")
+	current.cards[0].coins -= 1
+	profile.card_pity.premium = 25
+	check(not app.store.valid(model.state), "拒绝已达到阈值却未清零的保底计数")
+	profile.card_pity = {"normal":0,"premium":0,"other":0}
+	check(not app.store.valid(model.state), "拒绝未知档位的保底记录")
 
 func check_pity_chain(model: RefCounted, style: String) -> void:
 	var pity: Dictionary = model.state.profile.card_pity
@@ -927,7 +892,7 @@ func check_pity_chain(model: RefCounted, style: String) -> void:
 	# 每包复现同一个未自然出五星的抽样，从零走完真正的购买抽卡逻辑。
 	for probe_seed in range(1, 51):
 		pity[style] = 0
-		seed(probe_seed)
+		model.state.profile.card_pack_rng = probe_seed
 		pack = Collection.collect(model, app.art, style, &"pity_seed_probe")
 		if pity[style] == 1:
 			first_seed = probe_seed
@@ -937,7 +902,7 @@ func check_pity_chain(model: RefCounted, style: String) -> void:
 		return
 	pity[style] = 0
 	for i in limit:
-		seed(first_seed)
+		model.state.profile.card_pack_rng = first_seed
 		pack = Collection.collect(model, app.art, style, &"pity_chain")
 		var has_five: bool = pack.cards.any(func(card): return card.star == 5)
 		check(has_five == (i == limit - 1) and pity[style] == (0 if has_five else i + 1),

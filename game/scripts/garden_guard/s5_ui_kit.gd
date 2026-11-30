@@ -94,6 +94,12 @@ static func install(theme: Theme, large: bool = false) -> void:
 		return
 	var step := 2 if large else 0
 	var regular: Font = theme.default_font
+	var font_id := regular.get_instance_id() if regular != null else 0
+	var install_key := [step, font_id]
+	if theme.get_meta(&"s5_kit_install", []) == install_key:
+		return
+	var blocked := theme.is_blocking_signals()
+	theme.set_block_signals(true)
 	var bold := font(regular, .55)
 	_label(theme, "Overline", regular, 10 + step, INK_MUTED)
 	_label(theme, "Meta", regular, 11 + step, INK_MUTED)
@@ -178,6 +184,10 @@ static func install(theme: Theme, large: bool = false) -> void:
 		"disabled": paper(DISABLED_BG, BORDER, 10, 1),
 		"focus": outline(LEAF, 10, 2),
 	})
+	theme.set_meta(&"s5_kit_install", install_key)
+	theme.set_block_signals(blocked)
+	if not blocked:
+		theme.emit_changed()
 
 static func _label(theme: Theme, name: String, font_value: Font, size: int, color: Color) -> void:
 	theme.set_type_variation(name, "Label")
@@ -186,9 +196,12 @@ static func _label(theme: Theme, name: String, font_value: Font, size: int, colo
 	theme.set_color("font_color", name, color)
 
 static func _button(theme: Theme, name: String, font_value: Font, size: int, color: Color, styles: Dictionary) -> void:
+	var installed := theme.has_meta(&"s5_kit_install")
 	theme.set_type_variation(name, "Button")
 	theme.set_font("font", name, font_value)
 	theme.set_font_size("font_size", name, size)
+	if installed:
+		return
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(state, name, color)
 	theme.set_color("font_disabled_color", name, Color("9a8b75"))
