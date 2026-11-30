@@ -1,0 +1,1569 @@
+{
+	"components": {},
+	"cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+	"display": "Windows",
+	"dpi": 96,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"gpu": "NVIDIA GeForce RTX 2070 SUPER",
+	"paths": {
+		"cold/enter_play_ball": [
+			{
+				"call_us": 123298,
+				"components": {
+					"companion_view_build": [
+						67866
+					],
+					"mode_apply": [
+						121622
+					]
+				},
+				"drawn_us": 163345,
+				"frame_us": [
+					169564,
+					14166
+				],
+				"memory": 201608208.0,
+				"nodes": 309,
+				"objects": 4191.0,
+				"ready_us": 123310,
+				"tweens": 0,
+				"vram": 272089895
+			}
+		],
+		"cold/enter_play_bubble": [
+			{
+				"call_us": 126454,
+				"components": {
+					"companion_view_build": [
+						65268
+					],
+					"mode_apply": [
+						115623
+					]
+				},
+				"drawn_us": 173906,
+				"frame_us": [
+					177346,
+					4610
+				],
+				"memory": 203378986.0,
+				"nodes": 303,
+				"objects": 4126.0,
+				"ready_us": 126462,
+				"tweens": 0,
+				"vram": 270139657
+			}
+		],
+		"cold/enter_play_fruit": [
+			{
+				"call_us": 551092,
+				"components": {
+					"companion_view_build": [
+						492946
+					],
+					"mode_apply": [
+						549520
+					]
+				},
+				"drawn_us": 597113,
+				"frame_us": [
+					600722,
+					3822
+				],
+				"memory": 164536934.0,
+				"nodes": 295,
+				"objects": 4001.0,
+				"ready_us": 551099,
+				"tweens": 0,
+				"vram": 249504921
+			}
+		],
+		"cold/enter_play_marble": [
+			{
+				"call_us": 79789,
+				"components": {
+					"companion_view_build": [
+						4638
+					],
+					"mode_apply": [
+						77549
+					]
+				},
+				"drawn_us": 192833,
+				"frame_us": [
+					196241,
+					18047
+				],
+				"memory": 203730400.0,
+				"nodes": 303,
+				"objects": 4108.0,
+				"ready_us": 79801,
+				"tweens": 0,
+				"vram": 271672913
+			}
+		],
+		"cold/enter_play_pack": [
+			{
+				"call_us": 19218,
+				"components": {
+					"feature_art_wait": [
+						29
+					],
+					"interface_request": [
+						11
+					],
+					"mode_apply": [
+						70
+					]
+				},
+				"drawn_us": 94732,
+				"frame_us": [
+					94827,
+					2306
+				],
+				"memory": 164588039.0,
+				"nodes": 364,
+				"objects": 4180.0,
+				"ready_us": 19223,
+				"tweens": 6,
+				"vram": 248319331
+			}
+		],
+		"cold/enter_play_pea": [
+			{
+				"call_us": 73481,
+				"components": {
+					"companion_view_build": [
+						6315
+					],
+					"mode_apply": [
+						72469
+					]
+				},
+				"drawn_us": 124952,
+				"frame_us": [
+					128525,
+					8990
+				],
+				"memory": 170984777.0,
+				"nodes": 288,
+				"objects": 4008.0,
+				"ready_us": 73489,
+				"tweens": 0,
+				"vram": 257270219
+			}
+		],
+		"cold/enter_play_pinball": [
+			{
+				"call_us": 76747,
+				"components": {
+					"companion_view_build": [
+						4269
+					],
+					"mode_apply": [
+						75477
+					]
+				},
+				"drawn_us": 153908,
+				"frame_us": [
+					159128,
+					13617
+				],
+				"memory": 202148594.0,
+				"nodes": 291,
+				"objects": 4104.0,
+				"ready_us": 76773,
+				"tweens": 0,
+				"vram": 276410583
+			}
+		],
+		"cold/enter_play_sky": [
+			{
+				"call_us": 417215,
+				"components": {
+					"companion_view_build": [
+						363266
+					],
+					"mode_apply": [
+						415404
+					]
+				},
+				"drawn_us": 462325,
+				"frame_us": [
+					465214,
+					3090
+				],
+				"memory": 190513294.0,
+				"nodes": 290,
+				"objects": 4161.0,
+				"ready_us": 417222,
+				"tweens": 0,
+				"vram": 261585075
+			}
+		],
+		"cold/enter_play_slots": [
+			{
+				"call_us": 214664,
+				"components": {
+					"companion_view_build": [
+						161480
+					],
+					"mode_apply": [
+						213773
+					]
+				},
+				"drawn_us": 252393,
+				"frame_us": [
+					258806,
+					2643
+				],
+				"memory": 158357738.0,
+				"nodes": 331,
+				"objects": 3194.0,
+				"ready_us": 214673,
+				"tweens": 0,
+				"vram": 72465945
+			}
+		],
+		"cold/exit_play_ball": [
+			{
+				"call_us": 281622,
+				"components": {
+					"mode_apply": [
+						40981
+					]
+				},
+				"drawn_us": 314724,
+				"frame_us": [
+					315041,
+					2127
+				],
+				"memory": 202298598.0,
+				"nodes": 275,
+				"objects": 4064.0,
+				"ready_us": 281629,
+				"tweens": 0,
+				"vram": 267420887
+			}
+		],
+		"cold/exit_play_bubble": [
+			{
+				"call_us": 298060,
+				"components": {
+					"mode_apply": [
+						37663
+					]
+				},
+				"drawn_us": 448002,
+				"frame_us": [
+					448292,
+					2436
+				],
+				"memory": 199768016.0,
+				"nodes": 275,
+				"objects": 4026.0,
+				"ready_us": 298069,
+				"tweens": 0,
+				"vram": 266476117
+			}
+		],
+		"cold/exit_play_fruit": [
+			{
+				"call_us": 44696,
+				"components": {
+					"mode_apply": [
+						42045
+					]
+				},
+				"drawn_us": 84174,
+				"frame_us": [
+					84483,
+					5916
+				],
+				"memory": 161743058.0,
+				"nodes": 275,
+				"objects": 3940.0,
+				"ready_us": 44702,
+				"tweens": 0,
+				"vram": 242041841
+			}
+		],
+		"cold/exit_play_marble": [
+			{
+				"call_us": 209924,
+				"components": {
+					"mode_apply": [
+						36261
+					]
+				},
+				"drawn_us": 258432,
+				"frame_us": [
+					258843,
+					5645
+				],
+				"memory": 200407132.0,
+				"nodes": 275,
+				"objects": 4037.0,
+				"ready_us": 209931,
+				"tweens": 0,
+				"vram": 266852909
+			}
+		],
+		"cold/exit_play_pack": [
+			{
+				"call_us": 951,
+				"components": {
+					"mode_apply": [
+						79
+					]
+				},
+				"drawn_us": 49972,
+				"frame_us": [
+					50485,
+					5022
+				],
+				"memory": 162554103.0,
+				"nodes": 275,
+				"objects": 3949.0,
+				"ready_us": 955,
+				"tweens": 0,
+				"vram": 245591979
+			}
+		],
+		"cold/exit_play_pea": [
+			{
+				"call_us": 42931,
+				"components": {
+					"mode_apply": [
+						40473
+					]
+				},
+				"drawn_us": 96360,
+				"frame_us": [
+					96634,
+					1980
+				],
+				"memory": 184158005.0,
+				"nodes": 275,
+				"objects": 4011.0,
+				"ready_us": 42939,
+				"tweens": 0,
+				"vram": 265471233
+			}
+		],
+		"cold/exit_play_pinball": [
+			{
+				"call_us": 317853,
+				"components": {
+					"mode_apply": [
+						37327
+					]
+				},
+				"drawn_us": 390292,
+				"frame_us": [
+					390668,
+					1897
+				],
+				"memory": 200862146.0,
+				"nodes": 275,
+				"objects": 4063.0,
+				"ready_us": 317858,
+				"tweens": 0,
+				"vram": 273712343
+			}
+		],
+		"cold/exit_play_sky": [
+			{
+				"call_us": 41415,
+				"components": {
+					"mode_apply": [
+						39463
+					]
+				},
+				"drawn_us": 77337,
+				"frame_us": [
+					79677,
+					3373
+				],
+				"memory": 191561434.0,
+				"nodes": 275,
+				"objects": 4089.0,
+				"ready_us": 41421,
+				"tweens": 0,
+				"vram": 257096019
+			}
+		],
+		"cold/exit_play_slots": [
+			{
+				"call_us": 60445,
+				"components": {
+					"mode_apply": [
+						57455
+					]
+				},
+				"drawn_us": 120259,
+				"frame_us": [
+					120740,
+					3486
+				],
+				"memory": 162039750.0,
+				"nodes": 275,
+				"objects": 3054.0,
+				"ready_us": 60455,
+				"tweens": 0,
+				"vram": 65357289
+			}
+		],
+		"cold/filter": [
+			{
+				"call_us": 258,
+				"components": {},
+				"drawn_us": 27173,
+				"frame_us": [
+					27493,
+					1809
+				],
+				"memory": 148500770.0,
+				"nodes": 271,
+				"objects": 2972.0,
+				"ready_us": 262,
+				"tweens": 0,
+				"vram": 63068391
+			},
+			{
+				"call_us": 1137,
+				"components": {},
+				"drawn_us": 33865,
+				"frame_us": [
+					33937,
+					1542
+				],
+				"memory": 148502246.0,
+				"nodes": 271,
+				"objects": 2972.0,
+				"ready_us": 1141,
+				"tweens": 0,
+				"vram": 63068391
+			},
+			{
+				"call_us": 1259,
+				"components": {},
+				"drawn_us": 33882,
+				"frame_us": [
+					33950,
+					1557
+				],
+				"memory": 148503562.0,
+				"nodes": 271,
+				"objects": 2972.0,
+				"ready_us": 1263,
+				"tweens": 0,
+				"vram": 63068391
+			},
+			{
+				"call_us": 1124,
+				"components": {},
+				"drawn_us": 33567,
+				"frame_us": [
+					33627,
+					1238
+				],
+				"memory": 148504902.0,
+				"nodes": 271,
+				"objects": 2972.0,
+				"ready_us": 1128,
+				"tweens": 0,
+				"vram": 63068391
+			},
+			{
+				"call_us": 1109,
+				"components": {},
+				"drawn_us": 33445,
+				"frame_us": [
+					33521,
+					1201
+				],
+				"memory": 148506266.0,
+				"nodes": 271,
+				"objects": 2972.0,
+				"ready_us": 1112,
+				"tweens": 0,
+				"vram": 63068391
+			},
+			{
+				"call_us": 3391,
+				"components": {},
+				"drawn_us": 34616,
+				"frame_us": [
+					35285,
+					1887
+				],
+				"memory": 148852142.0,
+				"nodes": 275,
+				"objects": 2985.0,
+				"ready_us": 3396,
+				"tweens": 0,
+				"vram": 63232655
+			}
+		],
+		"cold/game_to_garden": [
+			{
+				"call_us": 15938,
+				"components": {
+					"companion_view_build": [
+						5270
+					],
+					"mode_apply": [
+						14828
+					]
+				},
+				"drawn_us": 50234,
+				"frame_us": [
+					50426,
+					2347
+				],
+				"memory": 189428142.0,
+				"nodes": 300,
+				"objects": 4131.0,
+				"ready_us": 15945,
+				"tweens": 0,
+				"vram": 259885285
+			}
+		],
+		"cold/garden_to_game": [
+			{
+				"call_us": 20144,
+				"components": {
+					"companion_view_build": [
+						3870
+					],
+					"mode_apply": [
+						18123
+					]
+				},
+				"drawn_us": 79002,
+				"frame_us": [
+					82175,
+					10276
+				],
+				"memory": 191380846.0,
+				"nodes": 288,
+				"objects": 4110.0,
+				"ready_us": 20154,
+				"tweens": 0,
+				"vram": 266836935
+			}
+		],
+		"cold/garden_to_pet": [
+			{
+				"call_us": 6390,
+				"components": {
+					"companion_view_build": [
+						457
+					],
+					"mode_apply": [
+						5229
+					]
+				},
+				"drawn_us": 50601,
+				"frame_us": [
+					50701,
+					4582
+				],
+				"memory": 188050634.0,
+				"nodes": 286,
+				"objects": 4091.0,
+				"ready_us": 6395,
+				"tweens": 0,
+				"vram": 256222379
+			}
+		],
+		"cold/hub_to_main": [
+			{
+				"call_us": 1479,
+				"components": {},
+				"drawn_us": 55091,
+				"frame_us": [
+					55182,
+					12362
+				],
+				"memory": 189623094.0,
+				"nodes": 275,
+				"objects": 4088.0,
+				"ready_us": 1483,
+				"tweens": 0,
+				"vram": 257711211
+			}
+		],
+		"cold/main_to_garden": [
+			{
+				"call_us": 75663,
+				"components": {
+					"companion_view_build": [
+						6211
+					],
+					"mode_apply": [
+						73387
+					]
+				},
+				"drawn_us": 100960,
+				"frame_us": [
+					101741,
+					6053
+				],
+				"memory": 189602774.0,
+				"nodes": 300,
+				"objects": 4133.0,
+				"ready_us": 75677,
+				"tweens": 0,
+				"vram": 259885285
+			}
+		],
+		"cold/main_to_hub": [
+			{
+				"call_us": 10136,
+				"components": {
+					"mode_apply": [
+						149
+					]
+				},
+				"drawn_us": 67676,
+				"frame_us": [
+					68475,
+					5403
+				],
+				"memory": 147507938.0,
+				"nodes": 271,
+				"objects": 2813.0,
+				"ready_us": 10142,
+				"tweens": 0,
+				"vram": 44788480
+			}
+		],
+		"cold/pet_to_main": [
+			{
+				"call_us": 43915,
+				"components": {
+					"mode_apply": [
+						41881
+					]
+				},
+				"drawn_us": 122099,
+				"frame_us": [
+					122419,
+					14230
+				],
+				"memory": 187856814.0,
+				"nodes": 275,
+				"objects": 4072.0,
+				"ready_us": 43922,
+				"tweens": 0,
+				"vram": 255323451
+			}
+		],
+		"hot/enter_play_ball": [
+			{
+				"call_us": 101486,
+				"components": {
+					"companion_view_build": [
+						5944
+					],
+					"mode_apply": [
+						99815
+					]
+				},
+				"drawn_us": 145495,
+				"frame_us": [
+					149478,
+					9540
+				],
+				"memory": 196677584.0,
+				"nodes": 309,
+				"objects": 4220.0,
+				"ready_us": 101497,
+				"tweens": 0,
+				"vram": 266841903
+			}
+		],
+		"hot/enter_play_bubble": [
+			{
+				"call_us": 84410,
+				"components": {
+					"companion_view_build": [
+						11636
+					],
+					"mode_apply": [
+						82414
+					]
+				},
+				"drawn_us": 107031,
+				"frame_us": [
+					110159,
+					3834
+				],
+				"memory": 191571690.0,
+				"nodes": 303,
+				"objects": 4181.0,
+				"ready_us": 84420,
+				"tweens": 0,
+				"vram": 265574291
+			}
+		],
+		"hot/enter_play_fruit": [
+			{
+				"call_us": 85806,
+				"components": {
+					"companion_view_build": [
+						3169
+					],
+					"mode_apply": [
+						84073
+					]
+				},
+				"drawn_us": 121406,
+				"frame_us": [
+					127370,
+					2809
+				],
+				"memory": 189807964.0,
+				"nodes": 295,
+				"objects": 4142.0,
+				"ready_us": 85818,
+				"tweens": 0,
+				"vram": 263694045
+			}
+		],
+		"hot/enter_play_marble": [
+			{
+				"call_us": 76562,
+				"components": {
+					"companion_view_build": [
+						5302
+					],
+					"mode_apply": [
+						74718
+					]
+				},
+				"drawn_us": 161623,
+				"frame_us": [
+					167370,
+					9620
+				],
+				"memory": 193797536.0,
+				"nodes": 303,
+				"objects": 4157.0,
+				"ready_us": 76572,
+				"tweens": 0,
+				"vram": 266861827
+			}
+		],
+		"hot/enter_play_pack": [
+			{
+				"call_us": 15219,
+				"components": {
+					"feature_art_wait": [
+						36
+					],
+					"interface_request": [
+						13
+					],
+					"mode_apply": [
+						77
+					]
+				},
+				"drawn_us": 75826,
+				"frame_us": [
+					75991,
+					1200
+				],
+				"memory": 187692122.0,
+				"nodes": 364,
+				"objects": 4307.0,
+				"ready_us": 15224,
+				"tweens": 6,
+				"vram": 258958317
+			}
+		],
+		"hot/enter_play_pea": [
+			{
+				"call_us": 82121,
+				"components": {
+					"companion_view_build": [
+						6480
+					],
+					"mode_apply": [
+						80463
+					]
+				},
+				"drawn_us": 135704,
+				"frame_us": [
+					141272,
+					8941
+				],
+				"memory": 192291332.0,
+				"nodes": 288,
+				"objects": 4112.0,
+				"ready_us": 82128,
+				"tweens": 0,
+				"vram": 266841663
+			}
+		],
+		"hot/enter_play_pinball": [
+			{
+				"call_us": 74045,
+				"components": {
+					"companion_view_build": [
+						3328
+					],
+					"mode_apply": [
+						72406
+					]
+				},
+				"drawn_us": 115991,
+				"frame_us": [
+					120049,
+					10505
+				],
+				"memory": 195212208.0,
+				"nodes": 291,
+				"objects": 4131.0,
+				"ready_us": 74069,
+				"tweens": 0,
+				"vram": 269065439
+			}
+		],
+		"hot/enter_play_sky": [
+			{
+				"call_us": 78945,
+				"components": {
+					"companion_view_build": [
+						8421
+					],
+					"mode_apply": [
+						77335
+					]
+				},
+				"drawn_us": 111978,
+				"frame_us": [
+					115297,
+					2741
+				],
+				"memory": 193375240.0,
+				"nodes": 290,
+				"objects": 4165.0,
+				"ready_us": 78972,
+				"tweens": 0,
+				"vram": 264171585
+			}
+		],
+		"hot/enter_play_slots": [
+			{
+				"call_us": 81078,
+				"components": {
+					"companion_view_build": [
+						7246
+					],
+					"mode_apply": [
+						79883
+					]
+				},
+				"drawn_us": 127306,
+				"frame_us": [
+					131343,
+					4602
+				],
+				"memory": 190095396.0,
+				"nodes": 331,
+				"objects": 4224.0,
+				"ready_us": 81085,
+				"tweens": 0,
+				"vram": 262815333
+			}
+		],
+		"hot/exit_play_ball": [
+			{
+				"call_us": 210745,
+				"components": {
+					"mode_apply": [
+						35956
+					]
+				},
+				"drawn_us": 250037,
+				"frame_us": [
+					251910,
+					2799
+				],
+				"memory": 193063094.0,
+				"nodes": 275,
+				"objects": 4091.0,
+				"ready_us": 210753,
+				"tweens": 0,
+				"vram": 262172895
+			}
+		],
+		"hot/exit_play_bubble": [
+			{
+				"call_us": 332932,
+				"components": {
+					"mode_apply": [
+						38839
+					]
+				},
+				"drawn_us": 373817,
+				"frame_us": [
+					374098,
+					1750
+				],
+				"memory": 193207690.0,
+				"nodes": 275,
+				"objects": 4086.0,
+				"ready_us": 332939,
+				"tweens": 0,
+				"vram": 261910751
+			}
+		],
+		"hot/exit_play_fruit": [
+			{
+				"call_us": 46842,
+				"components": {
+					"mode_apply": [
+						44746
+					]
+				},
+				"drawn_us": 89305,
+				"frame_us": [
+					89641,
+					2344
+				],
+				"memory": 188121984.0,
+				"nodes": 275,
+				"objects": 4079.0,
+				"ready_us": 46850,
+				"tweens": 0,
+				"vram": 256230965
+			}
+		],
+		"hot/exit_play_marble": [
+			{
+				"call_us": 316875,
+				"components": {
+					"mode_apply": [
+						40065
+					]
+				},
+				"drawn_us": 346472,
+				"frame_us": [
+					346846,
+					3500
+				],
+				"memory": 191045668.0,
+				"nodes": 275,
+				"objects": 4087.0,
+				"ready_us": 316884,
+				"tweens": 0,
+				"vram": 262041823
+			}
+		],
+		"hot/exit_play_pack": [
+			{
+				"call_us": 1288,
+				"components": {
+					"mode_apply": [
+						298
+					]
+				},
+				"drawn_us": 24022,
+				"frame_us": [
+					24111,
+					3663
+				],
+				"memory": 188512274.0,
+				"nodes": 275,
+				"objects": 4080.0,
+				"ready_us": 1294,
+				"tweens": 0,
+				"vram": 256230965
+			}
+		],
+		"hot/exit_play_pea": [
+			{
+				"call_us": 42611,
+				"components": {
+					"mode_apply": [
+						39626
+					]
+				},
+				"drawn_us": 88335,
+				"frame_us": [
+					90398,
+					3995
+				],
+				"memory": 192756608.0,
+				"nodes": 275,
+				"objects": 4083.0,
+				"ready_us": 42619,
+				"tweens": 0,
+				"vram": 261255391
+			}
+		],
+		"hot/exit_play_pinball": [
+			{
+				"call_us": 207253,
+				"components": {
+					"mode_apply": [
+						42279
+					]
+				},
+				"drawn_us": 246464,
+				"frame_us": [
+					246673,
+					2686
+				],
+				"memory": 193366250.0,
+				"nodes": 275,
+				"objects": 4091.0,
+				"ready_us": 207260,
+				"tweens": 0,
+				"vram": 264270047
+			}
+		],
+		"hot/exit_play_sky": [
+			{
+				"call_us": 48329,
+				"components": {
+					"mode_apply": [
+						45412
+					]
+				},
+				"drawn_us": 93997,
+				"frame_us": [
+					94406,
+					3500
+				],
+				"memory": 189587668.0,
+				"nodes": 275,
+				"objects": 4090.0,
+				"ready_us": 48483,
+				"tweens": 0,
+				"vram": 259682529
+			}
+		],
+		"hot/exit_play_slots": [
+			{
+				"call_us": 46330,
+				"components": {
+					"mode_apply": [
+						44405
+					]
+				},
+				"drawn_us": 76042,
+				"frame_us": [
+					76370,
+					5454
+				],
+				"memory": 187815460.0,
+				"nodes": 275,
+				"objects": 4078.0,
+				"ready_us": 46337,
+				"tweens": 0,
+				"vram": 255706677
+			}
+		],
+		"hot/filter": [
+			{
+				"call_us": 271,
+				"components": {},
+				"drawn_us": 27247,
+				"frame_us": [
+					27316,
+					1999
+				],
+				"memory": 184923134.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 275,
+				"tweens": 0,
+				"vram": 254745483
+			},
+			{
+				"call_us": 1149,
+				"components": {},
+				"drawn_us": 18334,
+				"frame_us": [
+					18421,
+					2246
+				],
+				"memory": 184924606.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 1154,
+				"tweens": 0,
+				"vram": 254745483
+			},
+			{
+				"call_us": 1499,
+				"components": {},
+				"drawn_us": 23399,
+				"frame_us": [
+					23481,
+					4026
+				],
+				"memory": 184925922.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 1507,
+				"tweens": 0,
+				"vram": 254745483
+			},
+			{
+				"call_us": 1325,
+				"components": {},
+				"drawn_us": 23130,
+				"frame_us": [
+					23197,
+					4468
+				],
+				"memory": 184927262.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 1330,
+				"tweens": 0,
+				"vram": 254745483
+			},
+			{
+				"call_us": 1285,
+				"components": {},
+				"drawn_us": 29680,
+				"frame_us": [
+					29939,
+					4674
+				],
+				"memory": 184928626.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 1290,
+				"tweens": 0,
+				"vram": 254745483
+			},
+			{
+				"call_us": 1222,
+				"components": {},
+				"drawn_us": 22668,
+				"frame_us": [
+					22758,
+					5091
+				],
+				"memory": 184929942.0,
+				"nodes": 275,
+				"objects": 4066.0,
+				"ready_us": 1227,
+				"tweens": 0,
+				"vram": 254745483
+			}
+		],
+		"hot/game_to_garden": [
+			{
+				"call_us": 19329,
+				"components": {
+					"companion_view_build": [
+						4837
+					],
+					"mode_apply": [
+						18045
+					]
+				},
+				"drawn_us": 46563,
+				"frame_us": [
+					46769,
+					5534
+				],
+				"memory": 186394266.0,
+				"nodes": 300,
+				"objects": 4132.0,
+				"ready_us": 19336,
+				"tweens": 0,
+				"vram": 261938747
+			}
+		],
+		"hot/garden_to_game": [
+			{
+				"call_us": 15135,
+				"components": {
+					"companion_view_build": [
+						3581
+					],
+					"mode_apply": [
+						13664
+					]
+				},
+				"drawn_us": 80071,
+				"frame_us": [
+					83000,
+					11145
+				],
+				"memory": 193227932.0,
+				"nodes": 288,
+				"objects": 4111.0,
+				"ready_us": 15144,
+				"tweens": 0,
+				"vram": 268890397
+			}
+		],
+		"hot/garden_to_pet": [
+			{
+				"call_us": 6428,
+				"components": {
+					"companion_view_build": [
+						626
+					],
+					"mode_apply": [
+						5453
+					]
+				},
+				"drawn_us": 36564,
+				"frame_us": [
+					36651,
+					4847
+				],
+				"memory": 188353312.0,
+				"nodes": 286,
+				"objects": 4087.0,
+				"ready_us": 6433,
+				"tweens": 0,
+				"vram": 258275841
+			}
+		],
+		"hot/hub_to_main": [
+			{
+				"call_us": 1782,
+				"components": {},
+				"drawn_us": 47269,
+				"frame_us": [
+					47731,
+					13080
+				],
+				"memory": 190549172.0,
+				"nodes": 275,
+				"objects": 4090.0,
+				"ready_us": 1786,
+				"tweens": 0,
+				"vram": 260288961
+			}
+		],
+		"hot/main_to_garden": [
+			{
+				"call_us": 66245,
+				"components": {
+					"companion_view_build": [
+						6185
+					],
+					"mode_apply": [
+						65007
+					]
+				},
+				"drawn_us": 107177,
+				"frame_us": [
+					107585,
+					1908
+				],
+				"memory": 186941990.0,
+				"nodes": 300,
+				"objects": 4132.0,
+				"ready_us": 66249,
+				"tweens": 0,
+				"vram": 261938747
+			}
+		],
+		"hot/main_to_hub": [
+			{
+				"call_us": 620,
+				"components": {},
+				"drawn_us": 27632,
+				"frame_us": [
+					27700,
+					2066
+				],
+				"memory": 186563598.0,
+				"nodes": 275,
+				"objects": 4069.0,
+				"ready_us": 623,
+				"tweens": 0,
+				"vram": 254745483
+			}
+		],
+		"hot/pet_to_main": [
+			{
+				"call_us": 42411,
+				"components": {
+					"mode_apply": [
+						40327
+					]
+				},
+				"drawn_us": 100701,
+				"frame_us": [
+					101040,
+					12891
+				],
+				"memory": 186592324.0,
+				"nodes": 275,
+				"objects": 4070.0,
+				"ready_us": 42417,
+				"tweens": 0,
+				"vram": 257376913
+			}
+		]
+	},
+	"screen_count": 1,
+	"steady_frames": {
+		"hub": [
+			756,
+			2554,
+			1579,
+			6571,
+			6961,
+			6858,
+			6982,
+			6927,
+			6981,
+			6914,
+			7296,
+			6618,
+			6925,
+			7681,
+			6199,
+			6984,
+			6933,
+			6942,
+			7000,
+			6915,
+			6953,
+			7440,
+			6446,
+			6930,
+			6949,
+			6920,
+			6954,
+			6953,
+			6913,
+			6926,
+			7374,
+			6552,
+			7000,
+			6989,
+			6961,
+			6812,
+			6960,
+			6945,
+			6913,
+			7128,
+			6742,
+			6982,
+			7556,
+			6289,
+			6987,
+			6889,
+			6936,
+			6992,
+			6915,
+			7007,
+			6938,
+			6944,
+			7086,
+			6785,
+			6925,
+			6931,
+			7043,
+			6853,
+			6941,
+			6937
+		],
+		"play_pack": [
+			426,
+			1243,
+			3132,
+			6665,
+			6992,
+			6990,
+			7131,
+			6673,
+			6887,
+			6888,
+			7023,
+			6964,
+			6892,
+			7497,
+			6453,
+			6909,
+			6983,
+			6925,
+			6878,
+			6973,
+			7283,
+			6572,
+			6971,
+			6927,
+			7017,
+			6854,
+			7006,
+			6880,
+			6943,
+			7486,
+			6412,
+			6963,
+			6927,
+			6951,
+			6944,
+			6917,
+			6995,
+			6964,
+			6904,
+			6974,
+			7444,
+			6483,
+			6864,
+			6983,
+			6903,
+			6955,
+			6901,
+			6944,
+			6973,
+			7514,
+			6377,
+			6899,
+			6971,
+			6974,
+			6908,
+			6976,
+			6914,
+			6894,
+			7090,
+			6853
+		],
+		"play_pea": [
+			216,
+			4921,
+			4313,
+			7031,
+			7000,
+			6964,
+			6842,
+			7002,
+			6973,
+			7012,
+			6869,
+			8129,
+			5691,
+			8340,
+			5738,
+			6880,
+			7137,
+			6600,
+			7051,
+			6820,
+			7110,
+			6696,
+			6956,
+			6987,
+			6916,
+			7295,
+			6598,
+			6898,
+			6979,
+			6981,
+			6902,
+			7045,
+			6871,
+			7013,
+			6821,
+			7570,
+			7423,
+			5928,
+			6834,
+			7996,
+			5895,
+			7074,
+			7075,
+			7921,
+			6015,
+			6666,
+			7164,
+			8191,
+			5478,
+			6930,
+			7937,
+			6198,
+			7759,
+			5882,
+			7011,
+			6899,
+			6936,
+			6946,
+			8303,
+			5612
+		],
+		"play_slots": [
+			411,
+			2251,
+			4593,
+			6926,
+			7185,
+			6587,
+			6923,
+			6880,
+			6923,
+			6874,
+			6895,
+			6976,
+			6939,
+			6789,
+			6930,
+			6872,
+			6922,
+			6900,
+			7352,
+			6530,
+			6924,
+			6918,
+			7919,
+			6265,
+			7289,
+			6188,
+			7040,
+			7010,
+			6981,
+			6871,
+			6904,
+			7761,
+			6132,
+			6965,
+			6997,
+			6891,
+			7021,
+			7017,
+			7334,
+			6542,
+			6914,
+			6955,
+			7080,
+			6857,
+			6934,
+			6906,
+			7004,
+			6914,
+			6940,
+			8093,
+			5726,
+			7046,
+			6860,
+			6926,
+			6957,
+			7025,
+			7043,
+			6769,
+			8059,
+			5953
+		]
+	},
+	"user_dir": "E:/game code/new game by art/tmp/s5_s6_switch_probe_1795958748248919500/appdata/GardenGuardS1"
+}

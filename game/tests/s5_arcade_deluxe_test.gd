@@ -559,7 +559,7 @@ func run() -> void:
 		and legacy_tip.get_rect().end.y <= 55, "旧版泡泡龙的规则和反馈使用顶部提示位")
 	app.model.camp_goals.stop_activity()
 	for kind in [Arcade.Slots.REELS, Arcade.Slots.FRUIT]:
-		check(app.model.camp_goals.start_activity(kind, false, 1, true), kind + " opens cabinet practice")
+		check(app.model.camp_goals.start_activity(kind), kind + " opens permanent coin cabinet")
 		app.resize_companion()
 		await frames()
 		await check_arcade_resize(kind)

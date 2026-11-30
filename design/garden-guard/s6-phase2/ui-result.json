@@ -1,0 +1,60 @@
+{
+  "assertions": 72,
+  "captures": [
+    "hub_large.jpg",
+    "notice_modal.jpg",
+    "main_960.jpg",
+    "main_1440.jpg",
+    "native_tooltip.jpg",
+    "garden.jpg",
+    "companion_menu.jpg",
+    "pet.jpg",
+    "cabinet_stake.jpg",
+    "card_pack.jpg"
+  ],
+  "failures": [],
+  "geometry": [
+    {
+      "capture": "main_960",
+      "dpi": 96,
+      "embedded": true,
+      "logical": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+      "popup": "[P: (129.0, 23.0), S: (155.0, 45.0)]",
+      "window": "(960, 540)"
+    },
+    {
+      "capture": "main_1440",
+      "dpi": 96,
+      "embedded": true,
+      "logical": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+      "popup": "[P: (664.0, 545.0), S: (468.0, 175.0)]",
+      "window": "(1440, 810)"
+    },
+    {
+      "capture": "native_tooltip",
+      "dpi": 96,
+      "embedded": false,
+      "logical": "[P: (0.0, 0.0), S: (1280.0, 720.0)]",
+      "popup": "[P: (998.0, 26.0), S: (276.0, 51.0)]",
+      "window": "(1440, 810)"
+    },
+    {
+      "capture": "garden",
+      "dpi": 96,
+      "embedded": true,
+      "logical": "[P: (0.0, 0.0), S: (480.0, 300.0)]",
+      "popup": "[P: (122.0, 21.0), S: (296.0, 279.0)]",
+      "window": "(960, 600)"
+    },
+    {
+      "capture": "companion_menu",
+      "dpi": 96,
+      "embedded": true,
+      "logical": "[P: (0.0, 0.0), S: (548.0, 170.0)]",
+      "popup": "[P: (95.0, 12.0), S: (275.0, 45.0)]",
+      "window": "(685, 212)"
+    }
+  ],
+  "screens": 1,
+  "test_user": "E:/game code/new game by art/tmp/s5_s6_public_ui_test_1795959028038912300/appdata/GardenGuardS1"
+}

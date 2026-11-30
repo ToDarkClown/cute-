@@ -28,6 +28,15 @@ func send_key(window: Window, key: Key) -> void:
 	event.pressed = true
 	window.push_input(event)
 
+## 启动是异步的（素材预热与界面线程），弱机上一帧内主界面还没重建完。
+func wait_for_entry() -> Button:
+	var deadline := Time.get_ticks_msec() + 8000
+	var node := app.main_view.get_node_or_null("ArcadeMenuButton") as Button
+	while node == null and Time.get_ticks_msec() < deadline:
+		await process_frame
+		node = app.main_view.get_node_or_null("ArcadeMenuButton") as Button
+	return node
+
 func wait_for_card() -> void:
 	var deadline := Time.get_ticks_msec() + 10000
 	while app.card_cabinet_loading and Time.get_ticks_msec() < deadline:
@@ -48,7 +57,11 @@ func run() -> void:
 	root.add_child(app)
 	await frames()
 	app.close_modal()
-	var entry: Button = app.main_view.get_node("ArcadeMenuButton")
+	var entry: Button = await wait_for_entry()
+	check(entry != null, "main view exposes the arcade entry")
+	if entry == null:
+		quit(1)
+		return
 	var prep: Dictionary = app.model.state.battle.duplicate(true)
 	entry.pressed.emit()
 	check_hub()

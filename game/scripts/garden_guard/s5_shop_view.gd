@@ -516,7 +516,10 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 func refresh_toy_action(profile: Dictionary, owned: Array) -> void:
 	if selected.is_empty():
 		action_button.visible = false
+		action_button.disabled = true
 		return
+	action_button.visible = true
+	action_button.disabled = app.save_failure or app.store.blocked
 	if selected.id in owned:
 		action_button.text = "已拥有"
 		action_button.disabled = true

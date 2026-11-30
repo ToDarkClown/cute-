@@ -1,0 +1,362 @@
+{
+  "s5_app_test": {
+    "assertions": 203,
+    "failures": [
+      "life rendered bigmouthwalk",
+      "life rendered bigmouthplay",
+      "life rendered bigmouthheld",
+      "life rendered bigmouthland",
+      "life rendered bigmouthdrowsy",
+      "life rendered bigmouthcelebrate",
+      "life rendered healerwalk",
+      "life rendered healerplay",
+      "life rendered healerheld",
+      "life rendered healerland",
+      "life rendered healerdrowsy",
+      "life rendered healercelebrate",
+      "life rendered longneckwalk",
+      "life rendered longneckplay",
+      "life rendered longneckheld",
+      "life rendered longneckland",
+      "life rendered longneckdrowsy",
+      "life rendered longneckcelebrate",
+      "life rendered fogwalk",
+      "life rendered fogplay",
+      "life rendered fogheld",
+      "life rendered fogland",
+      "life rendered fogdrowsy",
+      "life rendered fogcelebrate",
+      "life rendered mushroomwalk",
+      "life rendered mushroomplay",
+      "life rendered mushroomheld",
+      "life rendered mushroomland",
+      "life rendered mushroomdrowsy",
+      "life rendered mushroomcelebrate",
+      "life rendered bellwalk",
+      "life rendered bellplay",
+      "life rendered bellheld",
+      "life rendered bellland",
+      "life rendered belldrowsy",
+      "life rendered bellcelebrate",
+      "HD life frame deepseek",
+      "HD art preserves logical actor size deepseek",
+      "life rendered deepseekwalk",
+      "life rendered deepseekeat",
+      "life rendered deepseekplay",
+      "life rendered deepseekheld",
+      "life rendered deepseekland",
+      "life rendered deepseekdrowsy",
+      "life rendered deepseekcelebrate",
+      "life rendered claudewalk",
+      "life rendered claudeplay",
+      "life rendered claudeheld",
+      "life rendered claudeland",
+      "life rendered claudedrowsy",
+      "life rendered claudecelebrate",
+      "actual arcade HWND has visible native resizable frame"
+    ],
+    "verification": "automated native Window and view checks; no manual play or human acceptance claimed"
+  },
+  "s5_arcade_hub_test": {
+    "assertions": 136,
+    "failures": [],
+    "windows": [
+      {
+        "dpi": 96,
+        "extent": "(1156, 938)",
+        "focused": true,
+        "id": "play_slots",
+        "logical": "(680, 552)"
+      },
+      {
+        "dpi": 96,
+        "extent": "(912, 760)",
+        "focused": true,
+        "id": "play_pea",
+        "logical": "(480, 400)"
+      },
+      {
+        "dpi": 96,
+        "extent": "(840, 1281)",
+        "focused": true,
+        "id": "play_sky",
+        "logical": "(400, 610)"
+      }
+    ]
+  },
+  "s5_card_pack_test": {
+    "assertions": 549,
+    "economy": {
+      "deluxe": {
+        "break_even_pct": 10.03,
+        "five_star_pct": 9.745,
+        "long_run_five_pct": 9.70184101206414,
+        "long_run_rtp_pct": 89.6381106845853,
+        "max_possible": 170000.0,
+        "min": 3200,
+        "p25": 3200,
+        "p50": 3600,
+        "p75": 4200,
+        "p90": 8600,
+        "p95": 36800,
+        "p99": 37600,
+        "rtp_pct": 89.8007594936709,
+        "sample_max": 70800,
+        "samples": 20000,
+        "seed": 20261126,
+        "standard_deviation": 10072.3418852023
+      },
+      "normal": {
+        "break_even_pct": 14.2,
+        "five_star_pct": 5.1,
+        "long_run_five_pct": 5.03470875831718,
+        "long_run_rtp_pct": 94.3431412163553,
+        "max_possible": 34000.0,
+        "min": 1200,
+        "p25": 1200,
+        "p50": 1400,
+        "p75": 1600,
+        "p90": 2400,
+        "p95": 7600,
+        "p99": 8100,
+        "rtp_pct": 94.4365789473684,
+        "sample_max": 14600,
+        "samples": 20000,
+        "seed": 20261126,
+        "standard_deviation": 1485.81491208528
+      },
+      "premium": {
+        "break_even_pct": 16.715,
+        "five_star_pct": 6.58,
+        "long_run_five_pct": 6.55539818568094,
+        "long_run_rtp_pct": 91.0575601657231,
+        "max_possible": 82000.0,
+        "min": 1800,
+        "p25": 1800,
+        "p50": 2300,
+        "p75": 2900,
+        "p90": 4800,
+        "p95": 17900,
+        "p99": 19000,
+        "rtp_pct": 90.9984615384615,
+        "sample_max": 34300,
+        "samples": 20000,
+        "seed": 20261126,
+        "standard_deviation": 4084.73559442958
+      }
+    },
+    "environment_notes": [
+      "五张五星卡同时显示时，24 帧平均 12.5 ms"
+    ],
+    "failures": [],
+    "portraits": {
+      "armadillo": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(118.0, 123.0)",
+        "name": "顺风哨兔",
+        "source": "res://assets/garden_guard_s5_battle_support/wind_hare_idle.png"
+      },
+      "bell": {
+        "canvas_px": "(96.0, 96.0)",
+        "effective_px": "(63.0, 82.0)",
+        "name": "铃铛团子",
+        "source": "res://assets/garden_guard_s3/actors/bell/portrait.png"
+      },
+      "bigmouth": {
+        "canvas_px": "(128.0, 128.0)",
+        "effective_px": "(110.0, 83.0)",
+        "name": "大嘴守卫",
+        "source": "res://assets/garden_guard_s5/life/bigmouth/idle.png"
+      },
+      "burrow_mole": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(139.0, 122.0)",
+        "name": "霜扇蛾",
+        "source": "res://assets/garden_guard_s5_battle_support/frost_moth_idle.png"
+      },
+      "claude": {
+        "canvas_px": "(512.0, 512.0)",
+        "effective_px": "(472.0, 313.0)",
+        "name": "萝卜猫",
+        "source": "res://assets/garden_guard_s5/life_hd/claude/idle.png"
+      },
+      "deepseek": {
+        "canvas_px": "(512.0, 512.0)",
+        "effective_px": "(332.0, 364.0)",
+        "name": "篮球鸡",
+        "source": "res://assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      },
+      "fog": {
+        "canvas_px": "(128.0, 128.0)",
+        "effective_px": "(105.0, 76.0)",
+        "name": "雾团守护",
+        "source": "res://assets/garden_guard_s5/life/fog/idle.png"
+      },
+      "healer": {
+        "canvas_px": "(128.0, 128.0)",
+        "effective_px": "(99.0, 102.0)",
+        "name": "叶帽医师",
+        "source": "res://assets/garden_guard_s5/life/healer/idle.png"
+      },
+      "herb_snail": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(98.0, 123.0)",
+        "name": "三叶药果",
+        "source": "res://assets/garden_guard_s5_battle_support/clover_medic_idle.png"
+      },
+      "longneck": {
+        "canvas_px": "(128.0, 128.0)",
+        "effective_px": "(89.0, 103.0)",
+        "name": "长颈哨兵",
+        "source": "res://assets/garden_guard_s5/life/longneck/idle.png"
+      },
+      "mushroom": {
+        "canvas_px": "(96.0, 96.0)",
+        "effective_px": "(79.0, 73.0)",
+        "name": "蘑菇投手",
+        "source": "res://assets/garden_guard_s3/actors/mushroom/portrait.png"
+      },
+      "roller": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(110.0, 123.0)",
+        "name": "晚风哨兔",
+        "source": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_idle.png"
+      },
+      "shell_slime": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(126.0, 123.0)",
+        "name": "铜铃甲虫",
+        "source": "res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png"
+      },
+      "slime": {
+        "canvas_px": "(128.0, 128.0)",
+        "effective_px": "(103.0, 101.0)",
+        "name": "果壳投筐怪",
+        "source": "res://assets/garden_guard_s5/shell_thrower/shell_thrower_idle.png"
+      },
+      "sprout_slime": {
+        "canvas_px": "(192.0, 192.0)",
+        "effective_px": "(126.0, 123.0)",
+        "name": "玫瑰铜铃",
+        "source": "res://assets/garden_guard_s5_battle_support/brass_beetle_rose_idle.png"
+      }
+    }
+  },
+  "s5_flow_test": {
+    "assertions": 74,
+    "failures": [],
+    "manual_play_performed": false,
+    "modal_open_close_max_ms": 21.742
+  },
+  "s5_pet_regression_test": {
+    "assertions": 86,
+    "failures": [],
+    "max_gap_seconds": 0.117,
+    "observed_animation_frames": 2,
+    "observed_poses": [
+      "idle0",
+      "idle2"
+    ],
+    "p95_frame_ms": 7.413,
+    "sample_fps": 144.069879375126
+  },
+  "s5_polish_test": {
+    "assertions": 519,
+    "failures": [],
+    "gameplay": [
+      {
+        "elapsed": 0.75,
+        "kind": "play_bubble",
+        "score": 100,
+        "shots": 2
+      },
+      {
+        "elapsed": 1.45,
+        "kind": "play_marble",
+        "score": 90,
+        "shots": 3
+      },
+      {
+        "elapsed": 15.7249999999997,
+        "kind": "play_pinball",
+        "lives": 0,
+        "score": 80
+      }
+    ]
+  },
+  "s5_result_dialog_test": {
+    "assertions": 63,
+    "failures": [],
+    "shots": 9
+  },
+  "s5_shop_test": {
+    "assertions": 184,
+    "failures": []
+  },
+  "s5_slot_test": {
+    "assertions": 700,
+    "failures": [],
+    "fruit_performance": {},
+    "reel_performance": {
+      "0": {
+        "fps": 144.333372107101,
+        "frames": 304,
+        "max_ms": 8.701,
+        "p95_ms": 7.561
+      },
+      "8": {
+        "fps": 131.834826668139,
+        "frames": 277,
+        "max_ms": 13.763,
+        "p95_ms": 9.427
+      }
+    }
+  },
+  "s5_typing_test": {
+    "assertions": 183,
+    "cold_entry_ms": 276,
+    "failures": [],
+    "warm_entry_ms": 44
+  },
+  "historical_toy_probe": {
+    "assertions": 467,
+    "failures": [
+      "purchase is actionable for bell_ball at (147.0, 250.5) (selection bell_ball)",
+      "purchases save permanent ownership and exact price for bell_ball ( / 100000)",
+      "purchase is actionable for pinwheel at (395.0, 250.5) (selection pinwheel)",
+      "purchases save permanent ownership and exact price for pinwheel ( / 100000)",
+      "purchase is actionable for bubbles at (147.0, 485.5) (selection bubbles)",
+      "purchases save permanent ownership and exact price for bubbles ( / 100000)",
+      "purchase is actionable for feather at (395.0, 485.5) (selection feather)",
+      "purchases save permanent ownership and exact price for feather ( / 100000)",
+      "purchase is actionable for yarn at (147.0, 540.5) (selection yarn)",
+      "purchases save permanent ownership and exact price for yarn ( / 100000)",
+      "purchase is actionable for music_box at (395.0, 540.5) (selection music_box)",
+      "purchases save permanent ownership and exact price for music_box ( / 100000)",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "owned toys appear in the play menu",
+      "bigmouth can use bell_ball",
+      "bigmouth can use pinwheel",
+      "healer can use bell_ball",
+      "healer can use pinwheel",
+      "longneck can use bell_ball",
+      "longneck can use pinwheel",
+      "fog can use bell_ball",
+      "fog can use pinwheel",
+      "mushroom can use bell_ball",
+      "mushroom can use pinwheel",
+      "bell can use bell_ball",
+      "bell can use pinwheel",
+      "deepseek can use bell_ball",
+      "deepseek can use pinwheel",
+      "claude can use bell_ball",
+      "claude can use pinwheel"
+    ]
+  }
+}

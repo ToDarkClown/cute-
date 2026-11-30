@@ -983,7 +983,7 @@ func exit_activity() -> void:
 	var completed: bool = not result.is_empty() or active.get("phase") in ["clear", "lost"] or app.model.state.profile.arcade_completed > previous_rounds
 	var message: String="已返回，得分与奖励已保存" if completed else "已退出本局，未发放奖励"
 	if Arcade.Slots.is_slot(active):
-		message = "已结束机台试玩" if active.get("practice", false) else "已返回，金币交易已保存"
+		message = "已返回，金币交易已保存"
 	was_activity=false
 	pending_arcade_coins = 0
 	app.arcade_gain_pending = app.model.state.profile.coins > previous_coins

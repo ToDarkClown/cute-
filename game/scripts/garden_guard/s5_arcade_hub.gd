@@ -53,7 +53,10 @@ var model: Object
 var art: Object
 var filter := ALL
 var recent: Array[String] = []
-var hovered: Control
+var stalls: Dictionary = {}
+var empty_state: Control
+var large_text := false
+var pending_covers: Dictionary = {}
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -197,7 +200,7 @@ func build_header() -> void:
 	back.add_theme_stylebox_override("focus", Kit.outline(Color("f4e2ac"), 10, 2))
 	back.add_theme_color_override("font_color", Kit.INK_SOFT)
 	back.add_theme_color_override("font_hover_color", Kit.INK)
-	back.add_theme_font_size_override("font_size", 13 + (2 if model != null and model.state.settings.large_text else 0))
+	_size_text(back, 13)
 	back.focus_mode=Control.FOCUS_ALL
 	back.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	back.tooltip_text="返回主线 · Esc"
@@ -227,7 +230,7 @@ func build_header() -> void:
 		tab.text=name
 		tab.toggle_mode=true
 		tab.button_group=group
-		tab.add_theme_font_size_override("font_size",13 + (2 if model != null and model.state.settings.large_text else 0))
+		_size_text(tab, 13)
 		tab.custom_minimum_size=Vector2(TAB_W, TAB_H)
 		tab.focus_mode=Control.FOCUS_ALL
 		tab.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -259,16 +262,20 @@ func build_header() -> void:
 	wallet.clip_text=true
 
 func select_filter(name: String) -> void:
+	var changed := filter != name
 	filter = name
 	for key in tab_buttons:
 		var tab: Button = tab_buttons[key]
 		tab.set_pressed_no_signal(key == name)
 		_style_tab(tab, key == name)
-	if scroll != null:
+	if changed:
 		scroll.scroll_vertical=0
 	rebuild_body()
 
 func _style_tab(tab: Button, active: bool) -> void:
+	if tab.has_meta(&"active_style") and tab.get_meta(&"active_style") == active:
+		return
+	tab.set_meta(&"active_style", active)
 	var normal := Kit.paper(Color("f6e7cc"), Color("c9a97c"), 9, 1, 1)
 	var hover := Kit.paper(Color("fdf2dc"), Color("b08b60"), 9, 1, 2)
 	if active:
@@ -291,6 +298,12 @@ func refresh_header(coins: String, easy_mode: bool) -> void:
 	if is_instance_valid(easy):
 		easy.text="轻松模式 · " + ("已开启" if easy_mode else "已关闭")
 
+func cover_ready(id: String, texture: Texture2D) -> void:
+	if stalls.has(id):
+		var card: StallCard = stalls[id]
+		card.cover = texture
+		card.queue_redraw()
+
 func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> void:
 	model=source
 	art=art_source
@@ -299,32 +312,37 @@ func enter(source: Object, art_source: Object, resume_scroll: bool = false) -> v
 		inherited = get_parent().theme
 	if inherited != null:
 		Kit.install(inherited, model.state.settings.large_text)
-	var offset := int(scroll.scroll_vertical) if resume_scroll else 0
-	var active: String=Registry.session_kind(model.state.camp)
+	var active: String = Registry.session_kind(model.state.camp)
 	if not active.is_empty():
 		_remember(active)
 	refresh_header(model.Economy.format(model.state.profile.coins), model.state.settings.easy_play)
-	var wanted := filter if resume_scroll else ALL
+	_refresh_settings()
+	if not resume_scroll:
+		scroll.scroll_vertical = 0
 	show()
-	if resume_scroll and wanted == filter and cards.get_child_count() > 0:
-		# Reuse the stalls that are already built. Re-creating nine painted
-		# covers on the way back from a game is what produced the blank frame
-		# before the hub appeared again.
-		for key in tab_buttons:
-			var tab: Button = tab_buttons[key]
-			tab.set_pressed_no_signal(key == filter)
-			_style_tab(tab, key == filter)
-		scroll.set_deferred("scroll_vertical", offset)
-	else:
-		select_filter(wanted)
+	select_filter(filter if resume_scroll else ALL)
 	back.grab_focus()
 
 func leave() -> void:
 	var focus := get_viewport().gui_get_focus_owner()
+	hide()
 	if is_instance_valid(focus) and is_ancestor_of(focus):
 		focus.release_focus()
-	hovered=null
-	hide()
+	for stall in stalls.values():
+		_set_hover(stall, true)
+
+func _refresh_settings() -> void:
+	var enabled: bool = model.state.settings.large_text
+	if large_text == enabled:
+		return
+	large_text = enabled
+	for control in find_children("*", "Control", true, false):
+		if control.has_meta(&"arcade_font_size"):
+			_size_text(control, control.get_meta(&"arcade_font_size"))
+
+func _size_text(control: Control, point_size: int) -> void:
+	control.set_meta(&"arcade_font_size", point_size)
+	control.add_theme_font_size_override("font_size", point_size + (2 if large_text else 0))
 
 func _remember(id: String) -> void:
 	recent.erase(id)
@@ -340,7 +358,7 @@ func _facet_entries(name: String) -> Array:
 		SCORES:
 			return all.filter(func(entry): return bool(entry.get("high_score", false)))
 		CABINET:
-			return all.filter(func(entry): return entry.economy == "session_entertainment")
+			return all.filter(func(entry): return entry.economy == "coin_wager")
 		CARDS:
 			return all.filter(func(entry): return entry.economy == "purchase" or entry.handler == "open_card_cabinet")
 		RECENT:
@@ -355,84 +373,108 @@ func _facet_entries(name: String) -> Array:
 # ---------------------------------------------------------------- 摊位墙
 
 func rebuild_body() -> void:
-	if cards == null:
-		return
-	for child in cards.get_children():
-		cards.remove_child(child)
-		child.queue_free()
-	grid=null
+	if grid == null:
+		grid = GridContainer.new()
+		grid.name = "ArcadeGrid"
+		grid.columns = 3
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override("h_separation", GAP)
+		grid.add_theme_constant_override("v_separation", ROW_GAP)
+		cards.add_child(grid)
+		for entry in Registry.entries():
+			var card := _build_card(entry)
+			stalls[entry.id] = card
+			grid.add_child(card)
 	var entries := _facet_entries(filter)
-	if entries.is_empty():
-		cards.add_child(_empty_state())
-		return
-	grid=GridContainer.new()
-	grid.name="ArcadeGrid"
-	grid.columns=3
-	grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", GAP)
-	grid.add_theme_constant_override("v_separation", ROW_GAP)
-	cards.add_child(grid)
-	for entry in entries:
-		grid.add_child(_build_card(entry))
+	var shown: Dictionary = {}
+	for index in entries.size():
+		var entry: Dictionary = entries[index]
+		var card: StallCard = stalls[entry.id]
+		shown[entry.id] = true
+		card.show()
+		if card.get_index() != index:
+			grid.move_child(card, index)
+	_refresh_cards()
+	for id in stalls:
+		var card: StallCard = stalls[id]
+		if card.visible and not shown.has(id):
+			card.hide()
+			_set_hover(card, true)
+	if entries.is_empty() and empty_state == null:
+		empty_state = _empty_state()
+		cards.add_child(empty_state)
+	if empty_state != null:
+		empty_state.visible = entries.is_empty()
+	grid.visible = not entries.is_empty()
 
-func _build_card(entry: Dictionary) -> Control:
+func _build_card(entry: Dictionary) -> StallCard:
 	var card := StallCard.new()
-	card.name="ArcadeCard_"+str(entry.id)
-	card.custom_minimum_size=Vector2(CARD_W, CARD_H)
-	card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	card.info_h=INFO_H
-	card.title_text=_title_of(entry)
-	card.meta_text=" · ".join(_type_tags(entry))
-	card.cover=Registry.cover(entry, art)
-	card.kind=_kind_tone(entry)
-	card.resized.connect(func(): card.pivot_offset=card.size*.5; card.queue_redraw())
-	var locked: bool=not Registry.enabled(entry, model)
-	var active := Registry.session_kind(model.state.camp)
-	var resuming: bool = active == str(entry.id) and entry.resume != ""
-	var pending_pack: bool = str(entry.id) == "play_pack" and not model.state.profile.get("card_pack_pending", {}).is_empty()
-	if locked:
-		card.state_text="未解锁"
-		card.state_tone=Color("8b7457")
-		card.dim=Color(.80,.78,.74)
-	elif resuming or pending_pack:
-		card.state_text="本局进行中" if resuming else "待开卡包"
-		card.state_tone=Color("a9812f")
+	card.name = "ArcadeCard_" + str(entry.id)
+	card.custom_minimum_size = Vector2(CARD_W, CARD_H)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.info_h = INFO_H
+	card.title_text = _title_of(entry)
+	card.meta_text = " · ".join(_type_tags(entry))
+	if not pending_covers.has(entry.id):
+		card.cover = Registry.cover(entry, art)
+	card.kind = _kind_tone(entry)
+	card.resized.connect(func(): card.pivot_offset = card.size * .5; card.queue_redraw())
 	var glow := Panel.new()
 	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	glow.offset_left=-2;glow.offset_top=-2;glow.offset_right=2;glow.offset_bottom=2
+	glow.offset_left = -2; glow.offset_top = -2; glow.offset_right = 2; glow.offset_bottom = 2
 	glow.add_theme_stylebox_override("panel", Kit.outline(Color("f6d79a"), 13, 2))
-	glow.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	glow.hide()
 	card.add_child(glow)
-	var overlay := _overlay(card, "Arcade_"+str(entry.id))
-	overlay.disabled=locked
-	overlay.tooltip_text=_title_of(entry) if not locked else "通关后解锁"
-	overlay.pressed.connect(func(): _launch(str(entry.id), 1))
-	# 真实检查点才给续玩入口；没有进度的游戏不会出现“继续”按钮。
-	if not locked and not resuming and active.is_empty() and str(entry.get("resume", "")) == "checkpoint":
-		var checkpoint: int=model.camp_goals.breakout_checkpoint()
-		if checkpoint > 1:
-			var resume_button := Button.new()
-			resume_button.text="续玩 %d 关" % checkpoint
-			resume_button.theme_type_variation="GhostButton"
-			resume_button.add_theme_stylebox_override("normal", Kit.paper(Color("f9e7bd"), Color("d5b06a"), 8, 1))
-			resume_button.add_theme_stylebox_override("hover", Kit.paper(Color("fdf2d4"), Color("b98f42"), 8, 1))
-			resume_button.add_theme_stylebox_override("pressed", Kit.paper(Color("eed6a4"), Color("b98f42"), 8, 1))
-			resume_button.add_theme_stylebox_override("focus", Kit.outline(Kit.LEAF, 8, 1))
-			resume_button.add_theme_color_override("font_color",Color("6b4a22"))
-			resume_button.add_theme_font_size_override("font_size", 10 + (2 if model.state.settings.large_text else 0))
-			resume_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-			resume_button.offset_left=-92
-			resume_button.offset_top=8
-			resume_button.offset_right=-10
-			resume_button.offset_bottom=34
-			resume_button.focus_mode=Control.FOCUS_ALL
-			resume_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-			resume_button.tooltip_text="从第 %d 关继续，保留已通过的关卡" % checkpoint
-			resume_button.pressed.connect(func(): _launch(str(entry.id), checkpoint))
-			card.add_child(resume_button)
-	_hover_pair(card, overlay, glow)
+	card.glow = glow
+	card.action = _overlay(card, "Arcade_" + str(entry.id))
+	card.action.pressed.connect(_launch.bind(str(entry.id), 1))
+	_bind_hover(card, card.action)
+	if entry.resume == "checkpoint":
+		var resume_button := Button.new()
+		resume_button.theme_type_variation = "GhostButton"
+		resume_button.add_theme_stylebox_override("normal", Kit.paper(Color("f9e7bd"), Color("d5b06a"), 8, 1))
+		resume_button.add_theme_stylebox_override("hover", Kit.paper(Color("fdf2d4"), Color("b98f42"), 8, 1))
+		resume_button.add_theme_stylebox_override("pressed", Kit.paper(Color("eed6a4"), Color("b98f42"), 8, 1))
+		resume_button.add_theme_stylebox_override("focus", Kit.outline(Kit.LEAF, 8, 1))
+		resume_button.add_theme_color_override("font_color", Color("6b4a22"))
+		_size_text(resume_button, 10)
+		resume_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		resume_button.offset_left = -92
+		resume_button.offset_top = 8
+		resume_button.offset_right = -10
+		resume_button.offset_bottom = 34
+		resume_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		resume_button.hide()
+		card.add_child(resume_button)
+		card.resume_button = resume_button
+		resume_button.pressed.connect(func(): _launch(str(entry.id), card.checkpoint))
+		_bind_hover(card, resume_button)
 	return card
+
+func _refresh_cards() -> void:
+	var active := Registry.session_kind(model.state.camp)
+	var pending_pack: bool = not model.state.profile.get("card_pack_pending", {}).is_empty()
+	var checkpoint: int = model.camp_goals.breakout_checkpoint() if active.is_empty() else 0
+	for id in stalls:
+		var entry := Registry.game(id)
+		var card: StallCard = stalls[id]
+		var locked := not Registry.enabled(entry, model)
+		var resuming: bool = active == id and not entry.resume.is_empty()
+		var pending: bool = id == "play_pack" and pending_pack
+		var state := "未解锁" if locked else "本局进行中" if resuming else "待开卡包" if pending else ""
+		var title := _title_of(entry)
+		card.action.disabled = locked
+		card.action.tooltip_text = "通关后解锁" if locked else title + " · " + Registry.action_label(entry, model, resuming)
+		card.update_text(title, state, locked, large_text)
+		if card.resume_button != null:
+			card.checkpoint = checkpoint
+			card.resume_button.visible = not locked and checkpoint > 1
+			if card.resume_button.visible:
+				card.resume_button.text = "续玩 %d 关" % checkpoint
+				card.resume_button.tooltip_text = "从第 %d 关继续，保留已通过的关卡" % checkpoint
+		if card.visible and model.state.settings.reduced_motion and (card.hover_tween != null or card.scale != Vector2.ONE):
+			_set_hover(card, true)
 
 func _overlay(parent: Control, node_name: String) -> Button:
 	var button := Button.new()
@@ -447,37 +489,38 @@ func _overlay(parent: Control, node_name: String) -> Button:
 	parent.add_child(button)
 	return button
 
-func _hover_pair(card: Control, button: Control, glow: Control) -> void:
-	var enter := func(): _set_hover(card, button, glow, true)
-	var exit := func(): _set_hover(card, button, glow, false)
-	button.mouse_entered.connect(enter)
-	button.mouse_exited.connect(exit)
-	button.focus_entered.connect(enter)
-	button.focus_exited.connect(exit)
+func _bind_hover(card: StallCard, button: Button) -> void:
+	var update := func(): _set_hover(card)
+	button.mouse_entered.connect(update)
+	button.mouse_exited.connect(update)
+	button.focus_entered.connect(update)
+	button.focus_exited.connect(update)
 
-func _set_hover(card: Control, button: Control, glow: Control, on: bool) -> void:
-	if not is_instance_valid(card):
+func _set_hover(card: StallCard, immediate: bool = false) -> void:
+	var on := card.is_visible_in_tree() and (
+		(not card.action.disabled and (card.action.is_hovered() or card.action.has_focus())) or
+		(card.resume_button != null and card.resume_button.visible and
+		(card.resume_button.is_hovered() or card.resume_button.has_focus())))
+	var reduced: bool = model.state.settings.reduced_motion
+	var target := Vector2.ONE * 1.018 if on and not reduced else Vector2.ONE
+	if card.hovered_now == on and (not immediate or (card.hover_tween == null and card.scale == target)):
 		return
-	var reduced: bool = model != null and model.state.settings.reduced_motion
-	var target := Vector2(1.014, 1.014) if on else Vector2.ONE
-	if glow != null:
-		glow.visible=on
-	if card is StallCard:
-		var stall := card as StallCard
-		stall.settled=on
-		if reduced:
-			stall.hover=1.0 if on else 0.0
-		stall.queue_redraw()
-	if reduced:
-		card.scale=target
+	card.hovered_now = on
+	card.glow.visible = on
+	var weight := 1.0 if on else 0.0
+	if card.hover_tween != null:
+		card.hover_tween.kill()
+		card.hover_tween = null
+	if immediate or reduced:
+		card.scale = target
+		card.hover = weight
+		card.queue_redraw()
 		return
 	var tween := card.create_tween().set_parallel()
-	tween.tween_property(card, "scale", target, .13).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	if card is StallCard:
-		var stall2 := card as StallCard
-		tween.tween_method(func(value: float): stall2.hover=value; stall2.queue_redraw(), stall2.hover, 1.0 if on else 0.0, .13)
-	if button is Button:
-		button.modulate=Color(1,1,1,1)
+	card.hover_tween = tween
+	tween.tween_property(card, "scale", target, .15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_method(func(value: float): card.hover = value; card.queue_redraw(), card.hover, weight, .15)
+	tween.chain().tween_callback(func(): card.hover_tween = null)
 
 func _empty_state() -> Control:
 	var panel := Panel.new()
@@ -507,8 +550,8 @@ func _type_tags(entry: Dictionary) -> Array[String]:
 		tags.append("关卡进度")
 	if bool(entry.get("high_score", false)):
 		tags.append("最高分")
-	if entry.economy == "session_entertainment":
-		tags.append("免费试玩")
+	if entry.economy == "coin_wager":
+		tags.append("金币投入")
 	if entry.economy == "purchase":
 		tags.append("金币开包")
 	if entry.get("resume", "") in ["checkpoint", "saved_route", "saved_round", "pending_purchase"]:
@@ -520,7 +563,7 @@ func _type_tags(entry: Dictionary) -> Array[String]:
 func _kind_tag(entry: Dictionary) -> String:
 	if entry.economy == "purchase":
 		return "卡包"
-	if entry.economy == "session_entertainment":
+	if entry.economy == "coin_wager":
 		return "机台"
 	if bool(entry.get("levels", false)):
 		return "闯关"
@@ -531,7 +574,7 @@ func _kind_tag(entry: Dictionary) -> String:
 func _kind_tone(entry: Dictionary) -> Color:
 	if entry.economy == "purchase":
 		return Kit.ROSE
-	if entry.economy == "session_entertainment":
+	if entry.economy == "coin_wager":
 		return Kit.GOLD
 	if entry.id == "play_sky":
 		return Kit.SKY
@@ -547,7 +590,7 @@ func _text(parent: Node, value: String, position: Vector2, font_size: int, color
 	var label := Label.new()
 	label.text=value
 	label.position=position
-	label.add_theme_font_size_override("font_size", font_size + (2 if model != null and model.state.settings.large_text else 0))
+	_size_text(label, font_size)
 	label.add_theme_color_override("font_color", color)
 	label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
@@ -566,12 +609,21 @@ class StallCard extends Control:
 	var state_tone := Kit.INK_MUTED
 	var kind := Kit.LEAF
 	var hover := 0.0
-	var settled := false
+	var hovered_now := false
+	var hover_tween: Tween = null
 	var dim := Color(1, 1, 1)
 	var info_h := 40.0
 	var title_label: Label
 	var meta_label: Label
 	var state_label: Label
+	var glow: Panel
+	var action: Button
+	var resume_button: Button
+	var checkpoint := 0
+	var large := false
+	static var shadow_style := Kit.paper(Color(.34, .23, .13, .16), Color.TRANSPARENT, 13, 0, 9)
+	static var body_style := Kit.paper(Color("f8eed9"), Color("5b4128"), 13, 1)
+	var frame_style := Kit.paper(Color.TRANSPARENT, Color("8a6444"), 11, 3)
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -606,9 +658,24 @@ class StallCard extends Control:
 		node.set_anchors_preset(preset)
 		return node
 
+	func update_text(title: String, state: String, locked: bool, large_size: bool) -> void:
+		var shade := Color(.80, .78, .74) if locked else Color.WHITE
+		if title_text == title and state_text == state and dim == shade and large == large_size:
+			return
+		title_text = title
+		state_text = state
+		state_tone = Kit.INK_MUTED if locked else Color("a9812f")
+		dim = shade
+		large = large_size
+		refresh_text()
+
 	func refresh_text() -> void:
 		if title_label == null:
 			return
+		var step := 2 if large else 0
+		title_label.add_theme_font_size_override("font_size", 15 + step)
+		meta_label.add_theme_font_size_override("font_size", 9 + step)
+		state_label.add_theme_font_size_override("font_size", 9 + step)
 		title_label.text = title_text
 		meta_label.text = meta_text
 		state_label.text = state_text
@@ -618,15 +685,13 @@ class StallCard extends Control:
 
 	func _draw() -> void:
 		var full := Rect2(Vector2.ZERO, size)
+		var body := Color("f8eed9")
 		# 落影：只在下方，不给卡片加一圈均匀描边。
-		draw_style_box(Kit.paper(Color(.34, .23, .13, .16), Color(0, 0, 0, 0), 13, 0, 9), Rect2(3, 7, size.x - 6, size.y - 6))
+		draw_style_box(shadow_style, Rect2(3, 7, size.x - 6, size.y - 6))
 		var frame := Color("8a6444").lerp(Color("b5895a"), clampf(hover, 0.0, 1.0))
-		draw_style_box(Kit.paper(Color("f8eed9"), Color("5b4128"), 13, 1), full)
-		draw_style_box(Kit.paper(Color(0, 0, 0, 0), frame, 11, 3), full.grow(-1))
-		# 木框受光的一侧：左上一条浅高光，右下一条暗边。
-		draw_line(Vector2(9, 4), Vector2(size.x - 9, 4), Color(1, .94, .82, .55), 1.4)
-		draw_line(Vector2(4, 9), Vector2(4, size.y - 9), Color(1, .94, .82, .30), 1.2)
-		draw_line(Vector2(size.x - 4, 12), Vector2(size.x - 4, size.y - 9), Color(.32, .22, .13, .22), 1.2)
+		draw_style_box(body_style, full)
+		frame_style.border_color = frame
+		draw_style_box(frame_style, full.grow(-1))
 		var inner := Rect2(5, 5, size.x - 10, size.y - 10)
 		if cover != null:
 			# Keep the illustration's aspect: stretching a painted cover is what
@@ -653,4 +718,30 @@ class StallCard extends Control:
 		# 品类色只留一个小方点，代替重复的“机台/闯关”标签。
 		draw_rect(Rect2(plate.position.x + 7, plate.position.y + 4, 4, 4), Color(kind, .9))
 		if hover > 0.0:
-			draw_rect(Rect2(inner.position, inner.size), Color(1, .93, .74, .07 * hover))
+			draw_rect(inner, Color(1, .93, .74, .07 * hover))
+		# 封面与信息条都是矩形，圆角只存在于外框。把四个圆角外侧补回卡片底色，
+		# 内容看起来就像被圆角裁过：不需要 SubViewport，也不需要每张卡一个 Shader。
+		_round_corners(inner, 8.0, body)
+		# 木框受光的一侧：左上一条浅高光，右下一条暗边。
+		draw_line(Vector2(9, 4), Vector2(size.x - 9, 4), Color(1, .94, .82, .55), 1.4)
+		draw_line(Vector2(4, 9), Vector2(4, size.y - 9), Color(1, .94, .82, .30), 1.2)
+		draw_line(Vector2(size.x - 4, 12), Vector2(size.x - 4, size.y - 9), Color(.32, .22, .13, .22), 1.2)
+
+	## Fill the four spandrels of a rounded rectangle: the exact area a square
+	## child leaves uncovered inside a rounded parent.
+	func _round_corners(rect: Rect2, radius: float, fill: Color) -> void:
+		var r := minf(radius, minf(rect.size.x, rect.size.y) * .5)
+		if r <= .5:
+			return
+		_corner(Vector2(rect.position.x, rect.position.y), Vector2(1, 1), -PI * .5, r, fill)
+		_corner(Vector2(rect.end.x, rect.position.y), Vector2(-1, 1), 0.0, r, fill)
+		_corner(Vector2(rect.end.x, rect.end.y), Vector2(-1, -1), PI * .5, r, fill)
+		_corner(Vector2(rect.position.x, rect.end.y), Vector2(1, -1), PI, r, fill)
+
+	func _corner(corner: Vector2, inward: Vector2, start: float, r: float, fill: Color) -> void:
+		var pivot := corner + inward * r
+		var points := PackedVector2Array([corner])
+		for step in range(7):
+			var angle := start - PI * .5 * float(step) / 6.0
+			points.append(pivot + Vector2(cos(angle), sin(angle)) * r)
+		draw_colored_polygon(points, fill)

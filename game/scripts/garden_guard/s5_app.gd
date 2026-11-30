@@ -10,6 +10,7 @@ var interface_request := 0
 var mode_warm_paths: Array[String] = []
 var mode_warm_path := ""
 var warmed_mode_assets: Array[Resource] = []
+var arcade_cover_requests: Dictionary = {}
 var cosmetic_visuals: RefCounted
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const ArcadeHub=preload("res://scripts/garden_guard/s5_arcade_hub.gd")
@@ -22,6 +23,8 @@ const ResourceFloat=preload("res://scripts/garden_guard/s5_resource_float.gd")
 const CoinCount=preload("res://scripts/garden_guard/s5_coin_count.gd")
 const BattleResultEffect=preload("res://scripts/garden_guard/s5_battle_result_effect.gd")
 const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
+const UiKit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const TooltipStyle=preload("res://scripts/garden_guard/s5_tooltip.gd")
 const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const CARD_OPENING = "res://scripts/card_pack/card_pack_opening.gd"
 const MAIN_CANVAS := Vector2i(1280, 720)
@@ -82,6 +85,9 @@ var notice_layer: CanvasLayer
 var toast_back: Panel
 var field_notice_icon: TextureRect
 var center_modal_on_board := false
+var modal_fit_queued := false
+var notice_priority := 0
+var interrupted_achievement := ""
 var startup_restoring=true
 var resource_badges: Control
 var slot_stake_badge: Control
@@ -101,6 +107,7 @@ var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
 var card_stage := false
 var card_opening: Control
+var tooltip_style := TooltipStyle.new()
 func typing_mode() -> bool:
 	return model.state.mode == "typing"
 
@@ -236,8 +243,9 @@ func _ready() -> void:
 		track.content_margin_top=4
 		track.content_margin_bottom=4
 		ui_theme.set_stylebox(key,"CompanionMenuSlider",track)
-	var tip=StyleBoxFlat.new();tip.bg_color=Color("fff3db");tip.border_color=Color("795247");tip.set_border_width_all(2);tip.set_corner_radius_all(10);tip.set_content_margin_all(10);ui_theme.set_stylebox("panel","TooltipPanel",tip)
+	style_scrollbars()
 	style_form_controls()
+	UiKit.install(ui_theme, model.state.settings.large_text)
 	root=Control.new()
 	root.custom_minimum_size=Vector2(MAIN_CANVAS)
 	root.grow_horizontal=Control.GROW_DIRECTION_BOTH
@@ -246,6 +254,10 @@ func _ready() -> void:
 	root.theme=ui_theme
 	add_child(root)
 	companion_window=Window.new();companion_window.visible=false;companion_window.title="桌边团子伙伴 · S5";companion_window.force_native=true;companion_window.borderless=true;companion_window.transient=false;add_child(companion_window)
+	tooltip_style.setup(ui_theme)
+	add_child(tooltip_style)
+	tooltip_style.watch(get_window())
+	tooltip_style.watch(companion_window)
 	companion_root=Control.new();companion_root.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT);companion_root.theme=ui_theme;companion_window.add_child(companion_root)
 	companion_menu=Window.new()
 	companion_menu.name="CompanionMenu"
@@ -264,6 +276,7 @@ func _ready() -> void:
 	companion_menu.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	companion_menu.theme=ui_theme
 	companion_window.add_child(companion_menu)
+	tooltip_style.watch(companion_menu)
 	companion_menu.window_input.connect(on_menu_input)
 	companion_menu.close_requested.connect(dismiss_companion_menu)
 	companion_menu.focus_exited.connect(func():call_deferred("dismiss_unfocused_menu"))
@@ -296,7 +309,8 @@ func _ready() -> void:
 	add_child(notice_layer)
 	root.item_rect_changed.connect(func():
 		if notice_layer.get_parent()==self:
-			notice_layer.offset=root.position)
+			notice_layer.offset=root.position
+		queue_modal_fit())
 	companion_root.item_rect_changed.connect(func():
 		if notice_layer.get_parent()==companion_window:
 			notice_layer.offset=companion_root.position)
@@ -500,16 +514,27 @@ func request_interface(path: String) -> Script:
 		notify("界面加载失败，请重试。")
 	return script
 
-func commit(message: String = "", sound_name: String = "click") -> bool:
+func commit(message: String = "", sound_name: String = "click", refresh_ui: bool = true) -> bool:
 	remember_window()
 	if not preview:
 		if store.blocked or save_failure:paused=true;if_storage_error();return false
 		request_save()
 	if not message.is_empty():notify(message)
 	if not sound_name.is_empty():audio.sound(sound_name)
-	main_view.refresh();desktop_view.refresh()
+	if refresh_ui:refresh_active_views()
 	show_resource_changes()
 	return true
+
+func refresh_active_views() -> void:
+	if minimized_to_tray:
+		return
+	if small_mode():
+		if companion_window.visible:
+			desktop_view.refresh()
+	elif main_view.is_visible_in_tree() and not card_stage:
+		main_view.refresh()
+	elif arcade_hub.is_visible_in_tree():
+		arcade_hub.refresh_header(model.Economy.format(model.state.profile.coins), model.state.settings.easy_play)
 
 func show_resource_changes() -> void:
 	var b: Dictionary=model.state.battle
@@ -562,11 +587,11 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 	resource_badges.add_child(value)
 	if slot_area.has_area():
 		slot_stake_badge = value
-	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion)
+	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion,slot_area.has_area())
 	if animate_gain:
 		var label := value.get_node("Value") as Label
 		CoinCount.animate(label, amount, reduced_motion, func(shown: int, _previous: int) -> void:
-			label.text = currency + "+" + model.Economy.format(shown)
+			label.text = "获得金币 +" + model.Economy.format(shown)
 		, desktop_view.play_arcade_coin_tick)
 func persist_economy() -> bool:
 	if preview or not editor_test_backup.is_empty():
@@ -614,6 +639,9 @@ func _exit_tree() -> void:
 	if not mode_warm_path.is_empty():
 		ResourceLoader.load_threaded_get(mode_warm_path)
 		mode_warm_path = ""
+	for path in arcade_cover_requests.values():
+		ResourceLoader.load_threaded_get(path)
+	arcade_cover_requests.clear()
 	typing_input.stop()
 	boss_key.stop()
 	set_hidden_audio(false)
@@ -873,7 +901,18 @@ func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
 func notify(message: String) -> void:
 	if toast==null:return
-	if desktop_view!=null and desktop_view.activity_open() and not "失败" in message and not (message.begins_with("成就达成") and arcade_achievement_slot()):toast_time=0;toast.visible=false;toast_back.visible=false;return
+	var failed := "失败" in message
+	var important := "保存失败" in message or message.begins_with("小游戏结算失败") or message.begins_with("存档需要")
+	var achievement := message.begins_with("成就达成")
+	var priority := 2 if important else 1 if achievement else 0
+	if desktop_view!=null and desktop_view.activity_open() and not failed and not important and not (achievement and arcade_achievement_slot()):
+		return
+	if toast_time > 0:
+		if toast.text == message or (notice_priority == 2 and not important):
+			return
+		if notice_priority == 1:
+			interrupted_achievement = toast.text
+	notice_priority = priority
 	toast.text=message
 	toast_time=clampf(2.5+message.length()*.08,3.5,15)
 	toast.visible=true
@@ -882,6 +921,7 @@ func notify(message: String) -> void:
 
 func clear_notice() -> void:
 	toast_time=0
+	notice_priority=0
 	toast.text=""
 	toast.hide()
 	toast_back.hide()
@@ -1019,15 +1059,32 @@ func notice_around_modal(footer: Rect2, canvas: Vector2, font_size: int, padding
 	measure_notice(footer.size.x,canvas.y-32,font_size,padding,leading_space)
 	# On a dialog that fills the window, keep the bottom actions clear.
 	return Rect2(Vector2(footer.position.x,8),footer.size)
-## Start loading the nine stall covers while the player is still on the field.
-## A cold synchronous load of nine painted PNGs is the slowest part of opening
-## the hub, and the one that used to show up as an empty beige frame.
 func prewarm_arcade_covers() -> void:
-	for id in ["play_slots", "play_fruit", "play_pack", "play_pea", "play_bubble",
-			"play_marble", "play_ball", "play_pinball", "play_sky"]:
-		var path := "res://assets/garden_guard_s5_arcade/%s.png" % id
-		if not ResourceLoader.has_cached(path):
-			ResourceLoader.load_threaded_request(path)
+	for id in ArcadeRegistry.GAMES:
+		var alias := "s5_arcade_cover_" + str(id)
+		var path: String = art.config.textures.get(alias, "")
+		if path.is_empty() or arcade_cover_requests.has(id) or art.textures.has(alias):
+			continue
+		var cached := ResourceLoader.get_cached_ref(path) as Texture2D
+		if cached != null:
+			art.textures[alias] = cached
+		elif ResourceLoader.load_threaded_request(path) == OK:
+			arcade_cover_requests[id] = path
+
+func poll_arcade_covers() -> void:
+	for id in arcade_cover_requests.keys():
+		var path: String = arcade_cover_requests[id]
+		var status := ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		arcade_cover_requests.erase(id)
+		var texture := ResourceLoader.load_threaded_get(path) as Texture2D
+		if texture != null:
+			art.textures["s5_arcade_cover_" + str(id)] = texture
+		else:
+			# Let the existing art library retry once if a background request failed.
+			texture = ArcadeRegistry.cover(ArcadeRegistry.game(id), art)
+		arcade_hub.cover_ready(id, texture)
 
 func open_arcade_hub() -> void:
 	if arcade_hub_open or small_mode() or modal_open or card_stage or card_cabinet_loading:
@@ -1037,8 +1094,11 @@ func open_arcade_hub() -> void:
 	cancel_aim()
 	main_view.cancel_drag()
 	pause_for_arcade()
+	tooltip_style.dismiss()
 	arcade_hub_open = true
 	main_view.hide()
+	poll_arcade_covers()
+	arcade_hub.pending_covers = arcade_cover_requests
 	arcade_hub.enter(model, art)
 
 func close_arcade_hub() -> void:
@@ -1086,7 +1146,7 @@ func launch_arcade_activity(entry: Dictionary, stage: int, source: String) -> vo
 	if not active.is_empty():
 		if active != entry.id or entry.resume.is_empty() or stage != 1 or small_mode():
 			return
-	elif not model.camp_goals.start_activity(entry.id, model.state.settings.easy_play, stage, entry.economy == "session_entertainment"):
+	elif not model.camp_goals.start_activity(entry.id, model.state.settings.easy_play, stage):
 		return
 	pause_for_arcade()
 	remember_window()
@@ -1098,17 +1158,18 @@ func launch_arcade_activity(entry: Dictionary, stage: int, source: String) -> vo
 	if source == "hub":
 		arcade_hub.leave()
 	apply_mode(opening_position)
-	commit()
-	companion_window.grab_focus()
+	commit("", "click", false)
+	if not companion_window.has_focus():companion_window.grab_focus()
 
 func return_from_arcade(message: String) -> void:
 	var source := arcade_source
 	arcade_source = ""
+	if toast.text.begins_with("小游戏结算失败"):clear_notice()
 	apply_mode()
-	commit(message)
+	commit(message, "click", false)
 	if source == "hub":
 		arcade_hub.enter(model, art, true)
-	if not small_mode():
+	if not small_mode() and not get_window().has_focus():
 		get_window().grab_focus()
 
 func close_companion_window() -> void:
@@ -1132,15 +1193,17 @@ func switch_mode(mode: String, opening_position: Variant = null) -> void:
 		main_size=get_window().size;main_position=get_window().position
 	remember_window()
 	close_modal()
-	minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode(opening_position);commit()
+	minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode(opening_position);commit("", "click", false)
 	if mode=="main" and model.state.battle.phase=="reward":show_reward()
 	elif mode=="main" and model.state.battle.phase in ["victory","defeat"]:show_result()
 func apply_mode(opening_position: Variant = null) -> void:
 	if applying_window:return
 	applying_window=true
+	tooltip_style.dismiss()
 	if tray != null:
 		tray.visible = minimized_to_tray
-	var small=small_mode();var win=companion_window
+	var small := small_mode()
+	var win := companion_window
 	if opening_position != null:
 		arcade_opening_position = opening_position
 	elif not card_stage and not (small and desktop_view.activity_open()):
@@ -1154,7 +1217,8 @@ func apply_mode(opening_position: Variant = null) -> void:
 		return
 	var capture_typing := typing_mode() and not modal_open
 	sync_typing_input(capture_typing)
-	if capture_typing and not win.visible:desktop_view.refresh()
+	var typing_prepared := capture_typing and not win.visible
+	if typing_prepared:desktop_view.refresh()
 	if capture_typing and typing_input.supported() and not typing_input.ready and not typing_input.failed:
 		if typing_window_wait_until == 0:
 			typing_window_wait_until = Time.get_ticks_msec() + TYPING_STARTUP_TIMEOUT_MS
@@ -1164,36 +1228,58 @@ func apply_mode(opening_position: Variant = null) -> void:
 			applying_window=false
 			return
 	typing_window_wait_until=0
-	if desktop_view.activity_open() and not "失败" in toast.text:toast_time=0;toast.visible=false;toast_back.visible=false
-	desktop_view.refresh()
+	if desktop_view.activity_open() and notice_priority < 2:
+		if toast_time > 0 and notice_priority == 1:
+			interrupted_achievement = toast.text
+		clear_notice()
 	if small:
 		# Layout changes do not need to reapply the main window's native flags.
 		park_main_window();companion_root.visible=true
-		if win.always_on_top!=model.state.settings.topmost:win.always_on_top=model.state.settings.topmost
-		set_companion_unfocusable(not desktop_view.activity_open())
 		var arcade_open: bool=desktop_view.activity_open()
+		# A Windows flag change can make Godot's borderless HWND temporarily invisible.
+		var restore_hwnd := not win.visible
+		if win.always_on_top!=model.state.settings.topmost:
+			win.always_on_top=model.state.settings.topmost
+			restore_hwnd=true
+		if win.unfocusable==arcade_open:
+			win.unfocusable=not arcade_open
+			restore_hwnd=true
 		arcade_resize_grip.visible = arcade_open
 		if not arcade_open:arcade_resize_initial_size=Vector2i.ZERO
-		if not win.borderless:win.borderless=true
-		if not win.unresizable:win.unresizable=true
-		if not win.transparent:win.transparent=true
+		if not win.borderless:
+			win.borderless=true
+			restore_hwnd=true
+		if not win.unresizable:
+			win.unresizable=true
+			restore_hwnd=true
+		if not win.transparent:
+			win.transparent=true
+			restore_hwnd=true
 		# Each arcade panel draws its own rounded shell over the clear viewport.
 		var transparent_background: bool = arcade_open or not model.state.settings.compatibility
-		if win.transparent_bg!=transparent_background:win.transparent_bg=transparent_background
+		if win.transparent_bg!=transparent_background:
+			win.transparent_bg=transparent_background
+			restore_hwnd=true
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else desktop_view.PetLife.CANVAS
 		if typing_mode():logical=desktop_view.TypingView.CANVAS
 		if arcade_open:
 			logical = ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
-		win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		if win.content_scale_mode!=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS:
+			win.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		# Let the transparent canvas extend into resize margins instead of adding opaque bars.
-		win.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_EXPAND if arcade_open else Window.CONTENT_SCALE_ASPECT_KEEP
-		win.content_scale_size=logical;companion_root.size=Vector2(logical);desktop_view.size=Vector2(logical)
+		var aspect := Window.CONTENT_SCALE_ASPECT_EXPAND if arcade_open else Window.CONTENT_SCALE_ASPECT_KEEP
+		if win.content_scale_aspect!=aspect:win.content_scale_aspect=aspect
+		if win.content_scale_size!=logical:win.content_scale_size=logical
+		if companion_root.size!=Vector2(logical):companion_root.size=Vector2(logical)
+		if desktop_view.size!=Vector2(logical):desktop_view.size=Vector2(logical)
 		var panel_anchor := Control.PRESET_CENTER if arcade_open else Control.PRESET_TOP_LEFT
-		companion_root.set_anchors_and_offsets_preset(panel_anchor, Control.PRESET_MODE_KEEP_SIZE)
-		if opening_position != null:
+		if companion_root.anchor_left!=(.5 if arcade_open else 0.0):
+			companion_root.set_anchors_and_offsets_preset(panel_anchor, Control.PRESET_MODE_KEEP_SIZE)
+		if opening_position != null and win.position != opening_position:
 			win.position = opening_position
 		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
-		win.min_size = arcade_extent(logical, .6, area.size) if arcade_open else Vector2i.ZERO
+		var minimum := arcade_extent(logical, .6, area.size) if arcade_open else Vector2i.ZERO
+		if win.min_size!=minimum:win.min_size=minimum
 		if arcade_open:
 			var extent := arcade_extent(logical, arcade_scale(), area.size)
 			var saved_extent: Array=model.state.settings.get("arcade_window_sizes",{}).get(str(logical),[])
@@ -1203,37 +1289,45 @@ func apply_mode(opening_position: Variant = null) -> void:
 				# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
 				if (extent - saved_size).abs().length_squared() <= 1:
 					extent = saved_size.clamp(win.min_size, arcade_extent(logical, 2.5, area.size))
-			win.size = extent
+			if win.size!=extent:win.size=extent
 		else:
 			var factor := minf(companion_scale(model.state.mode), arcade_scale_for(area.size, logical))
-			win.size = Vector2i(Vector2(logical) * factor)
+			var extent := Vector2i(Vector2(logical) * factor)
+			if win.size!=extent:win.size=extent
 		var saved=model.state.settings.companion_window
 		if opening_position == null and not win.visible:
-			win.position=Vector2i(saved.position[0],saved.position[1]) if saved.has("position") else DisplayServer.screen_get_usable_rect().end-win.size-Vector2i(24,32)
+			var target := Vector2i(saved.position[0],saved.position[1]) if saved.has("position") else DisplayServer.screen_get_usable_rect().end-win.size-Vector2i(24,32)
+			if win.position!=target:win.position=target
 		if win.mode!=Window.MODE_WINDOWED:win.mode=Window.MODE_WINDOWED
-		win.show();restore_companion_visibility()
-		if opening_position != null:
+		if not typing_prepared:desktop_view.refresh()
+		if not win.visible:win.show()
+		if restore_hwnd:restore_companion_visibility()
+		if opening_position != null and win.position != opening_position:
 			win.position = opening_position
 	else:
 		var main := get_window()
 		var restoring := startup_restoring or not root.visible or main.mode == Window.MODE_MINIMIZED
-		win.hide();root.show();main.unfocusable=false
+		if win.visible:win.hide()
+		if model.state.mode=="main" and desktop_view.get_child_count()>0:
+			desktop_view.refresh()
+		if not root.visible:root.show()
+		if main.unfocusable:main.unfocusable=false
 		if main_view.board==null:main_view.rebuild()
 		if native_root_hidden:
 			boss_key.command("show")
 			native_root_hidden=false
 		if restoring:
-			main.mode = Window.MODE_WINDOWED
-			main.content_scale_size = MAIN_CANVAS
-			if opening_position != null:
-				main.position = opening_position
-			main.size = main_size.clamp(MAIN_MIN_SIZE,main_window_limit())
-		if opening_position != null:
+			if main.mode!=Window.MODE_WINDOWED:main.mode=Window.MODE_WINDOWED
+			if main.content_scale_size!=MAIN_CANVAS:main.content_scale_size=MAIN_CANVAS
+			var extent := main_size.clamp(MAIN_MIN_SIZE,main_window_limit())
+			if main.size!=extent:main.size=extent
+		if opening_position != null and main.position!=opening_position:
 			main.position = opening_position
-		elif restoring:
+		elif opening_position == null and restoring and main.position!=main_position:
 			main.position = main_position
 		focused=true
-	clamp_window();desktop_view.refresh();main_view.refresh()
+		if main_view.visible and not card_stage:main_view.refresh()
+	clamp_window()
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
 	set_hidden_audio(false)
@@ -1313,9 +1407,6 @@ func restore_companion_visibility() -> void:
 	# no-focus windows. Reapplying BORDERLESS uses SW_SHOWNOACTIVATE and
 	# restores the same HWND without stealing keyboard focus or recreating it.
 	if OS.get_name()=="Windows" and companion_window.borderless:DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,true,companion_window.get_window_id())
-func set_companion_unfocusable(value: bool) -> void:
-	if companion_window==null or companion_window.unfocusable==value:return
-	companion_window.unfocusable=value;restore_companion_visibility()
 func flush_passthrough() -> void:
 	passthrough_queued=false
 	if companion_window==null or desktop_view==null:return
@@ -1385,6 +1476,7 @@ func _process(dt: float) -> void:
 	economy_production_frame = 0.0
 	if interface_loader != null or not interface_queue.is_empty():poll_interfaces()
 	poll_mode_art()
+	if not arcade_cover_requests.is_empty():poll_arcade_covers()
 	var input_was_ready := typing_input.ready
 	var typing_events := typing_input.poll()
 	if input_was_ready and typing_input.failed:
@@ -1460,17 +1552,20 @@ func _process(dt: float) -> void:
 			accumulator = battle_clock.accumulator
 	show_resource_changes()
 	refresh_timer+=dt;save_timer+=dt;toast_time-=dt;toast.visible=toast_time>0;toast_back.visible=toast.visible
-	fit_content_modal()
 	var tips: Array=model.state.profile.achievement_tips
-	if visible and not is_instance_valid(battle_result_effect) and not typing_mode() and editor_test_backup.is_empty() and toast_time<=0 and not tips.is_empty() and (not desktop_view.activity_open() or arcade_achievement_slot()):
-		var id=tips.pop_front()
-		for entry in model.Progress.ACHIEVEMENTS:
-			if entry[0]==id:notify("成就达成 · "+entry[1]);break
-		request_save()
+	if visible and not is_instance_valid(battle_result_effect) and not typing_mode() and editor_test_backup.is_empty() and toast_time<=0 and (not desktop_view.activity_open() or arcade_achievement_slot()):
+		if not interrupted_achievement.is_empty():
+			notify(interrupted_achievement)
+			interrupted_achievement = ""
+		elif not tips.is_empty():
+			var id=tips.pop_front()
+			for entry in model.Progress.ACHIEVEMENTS:
+				if entry[0]==id:notify("成就达成 · "+entry[1]);break
+			request_save()
 	window_check_timer+=dt
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
-	if refresh_timer>=.1:refresh_timer=0;main_view.refresh();desktop_view.refresh();update_passthrough()
-	if not small_mode() and not arcade_hub_open:main_view.sync_actors()
+	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
+	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
 	if save_timer>=5:save_timer=0;request_save()
 func combat_step() -> bool:
 	if model.state.battle.phase!="battle":return false
@@ -1556,13 +1651,22 @@ func open_content_modal(title: String, dismiss: bool, width: float, fixed_height
 		var close_button=button(modal_actions,"关闭",Rect2(),close_modal)
 		close_button.custom_minimum_size=Vector2(128,42)
 	if toast.visible:layout_notice()
-	fit_content_modal.call_deferred()
+	content_body.minimum_size_changed.connect(queue_modal_fit)
+	modal_actions.minimum_size_changed.connect(queue_modal_fit)
+	queue_modal_fit()
 	return content_body
 
 func fixed_content_height() -> float:
 	return active_box.custom_minimum_size.y if is_instance_valid(content_layout) else 0.0
 
+func queue_modal_fit() -> void:
+	if modal_fit_queued or not is_instance_valid(content_layout):
+		return
+	modal_fit_queued = true
+	fit_content_modal.call_deferred()
+
 func fit_content_modal() -> void:
+	modal_fit_queued = false
 	if not is_instance_valid(content_layout):return
 	var previous_bounds := active_box.get_rect()
 	var chrome := 30.0
@@ -1703,11 +1807,10 @@ func dismiss_unfocused_menu() -> void:
 	if not companion_menu.has_focus():dismiss_companion_menu()
 
 func reset_modal(host: Node) -> void:
+	tooltip_style.dismiss()
 	cancel_aim()
-	if not modal_open:
-		toast_time=0
-		toast.hide()
-		toast_back.hide()
+	if not modal_open and notice_priority == 0:
+		clear_notice()
 	reward_buttons=[]
 	clear_modal_contents()
 	if host!=companion_menu:companion_menu.hide()
@@ -1735,6 +1838,7 @@ func clear_modal_contents() -> void:
 
 func close_modal() -> void:
 	if modal==null:return
+	tooltip_style.dismiss()
 	clear_modal_contents()
 	modal.hide()
 	companion_menu.hide()
@@ -1798,7 +1902,7 @@ func show_card_pack_shop(source: String = "") -> void:
 		if arcade_hub_open:
 			arcade_hub.leave()
 		apply_mode(opening_position)
-		get_window().grab_focus()
+		if not get_window().has_focus():get_window().grab_focus()
 	active_box=null
 	content_layout=null
 	content_scroll=null
@@ -1810,7 +1914,6 @@ func show_card_pack_shop(source: String = "") -> void:
 	opening.opening_closed.connect(func():
 		finish_card_opening.call_deferred(opening))
 	opening.replay_requested.connect(func(_style):opening.set_meta("return_to_shop",true))
-	main_view.refresh()
 
 func mark_card_dex_seen() -> void:
 	var fresh: Array = model.state.profile.card_dex_new
@@ -1958,7 +2061,7 @@ func play_battle_result() -> void:
 		detail = "守住全部 %d 波" % model.level().waves.size()
 		var coins := result_coins(battle)
 		if coins > 0:
-			detail += "  ·  金币 +%d" % coins
+			detail += "  ·  通关奖励 +%d" % coins
 	else:
 		detail = defeat_reason(battle)
 	var focus: Vector2 = Vector2.ZERO if won else main_view.defeat_focus()
@@ -2182,6 +2285,8 @@ func show_codex() -> void:
 
 func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
+	UiKit.install(ui_theme, model.state.settings.large_text)
+	queue_modal_fit()
 	ui_theme.set_font_size("font_size","CompanionMenuButton",21 if model.state.settings.large_text else 19)
 	if toast.visible:layout_notice();update_passthrough()
 func handle_economy_export(event: InputEvent) -> bool:
@@ -2297,6 +2402,29 @@ func start_editor_test(draft: Dictionary) -> void:
 	model.campaign.cached_levels[draft.id]=old
 	if not ok:model.state=editor_test_backup;editor_test_backup={};notify("无法开始验证");return
 	editor_layer.hide();close_modal();main_view.show();main_view.rebuild();paused=false;notify("关卡验证 · 不写入玩家进度，底部可返回编辑器")
+## 滚动条以前是引擎默认的深灰，和纸质界面完全不是一套语言。
+## 这里只在 ui_theme 上登记一次，所有 ScrollContainer 共用。
+func style_scrollbars() -> void:
+	for orientation in ["VScrollBar", "HScrollBar"]:
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color(.38, .28, .17, .05)
+		track.set_corner_radius_all(4)
+		track.content_margin_left = 3
+		track.content_margin_right = 3
+		track.content_margin_top = 3
+		track.content_margin_bottom = 3
+		ui_theme.set_stylebox("scroll", orientation, track)
+		var grabber := StyleBoxFlat.new()
+		grabber.bg_color = Color("c6a67c")
+		grabber.set_corner_radius_all(4)
+		ui_theme.set_stylebox("grabber", orientation, grabber)
+		var highlight := grabber.duplicate() as StyleBoxFlat
+		highlight.bg_color = Color("b08b60")
+		ui_theme.set_stylebox("grabber_highlight", orientation, highlight)
+		var pressed := grabber.duplicate() as StyleBoxFlat
+		pressed.bg_color = Color("9a7648")
+		ui_theme.set_stylebox("grabber_pressed", orientation, pressed)
+
 func style_form_controls() -> void:
 	for type in ["LineEdit","TextEdit","OptionButton","SpinBox","TabBar","PopupMenu"]:
 		ui_theme.set_font("font",type,ui_theme.default_font)

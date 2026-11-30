@@ -39,7 +39,7 @@ const FREQUENT := ["shot", "shot_heavy", "hit", "hit_heavy", "pop", "pop_mid", "
 const MUSIC_BPM := {"stage": 132.0, "boss": 152.0}
 
 var cooldowns := {}
-var clips := {}
+static var clips := {}
 static var music := {}
 var sequence := 0
 var frame_count := 0

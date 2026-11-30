@@ -22,7 +22,7 @@ const VOICES := {
 }
 const RATE := 24000
 const MAX_VOICES := 7
-var clips: Dictionary = {}
+static var clips: Dictionary = {}
 var audio: Node
 var players: Array[AudioStreamPlayer] = []
 var priorities: Array[int] = []
@@ -31,8 +31,9 @@ var after := {}
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	for key in VOICES:
-		clips[key] = synthesize(key)
+	if clips.is_empty():
+		for key in VOICES:
+			clips[key] = synthesize(key)
 	for i in range(MAX_VOICES):
 		var player := AudioStreamPlayer.new()
 		add_child(player)

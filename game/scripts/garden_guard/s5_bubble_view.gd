@@ -1247,7 +1247,7 @@ func draw_hud() -> void:
 
 	# While coins fly in, the purse itself reports the gain.
 	if coin_flight > 0.0 and coin_delta > 0:
-		purse_text = "+%s 金币" % CoinFormat.format(coin_delta)
+		purse_text = "获得 +%s" % CoinFormat.format(coin_delta)
 		purse_color = Color("b8801d")
 	var purse_px := 14
 	if purse_text.length() > 12:

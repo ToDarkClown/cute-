@@ -53,7 +53,7 @@ func expected_count(name: String) -> int:
 		"分数挑战":
 			return Registry.entries().filter(func(entry): return bool(entry.get("high_score", false))).size()
 		"金币娱乐":
-			return Registry.entries().filter(func(entry): return entry.economy == "session_entertainment").size()
+			return Registry.entries().filter(func(entry): return entry.economy == "coin_wager").size()
 		"卡片收藏":
 			return Registry.entries().filter(func(entry): return entry.economy == "purchase" or entry.handler == "open_card_cabinet").size()
 	return 0
@@ -183,8 +183,8 @@ func run() -> void:
 		check(hit != null and not hit.disabled, "每款游戏可直接进入: " + str(entry.id))
 	for child in hub.grid.get_children():
 		check(absf(child.size.x / maxf(1.0, child.size.y) - 2.51) < .06, "摊位封面统一为宽幅招牌")
-	check(hub.find_child("Arcade_play_slots", true, false).get_parent().find_child("CardMeta", true, false).text.find("可续玩") < 0,
-		"不保存进度的机台不显示续玩标签")
+	check(hub.find_child("Arcade_play_slots", true, false).get_parent().find_child("CardMeta", true, false).text.contains("可续玩"),
+		"已保存轮次可恢复的金币机台显示续玩标签")
 	check(hub.find_child("Arcade_play_pea", true, false).get_parent().find_child("CardMeta", true, false).text.find("可续玩") >= 0,
 		"可恢复的活动显示续玩标签")
 	app.model.state.camp.breakout_checkpoint = 4
