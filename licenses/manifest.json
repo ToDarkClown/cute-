@@ -18,19 +18,15 @@
       "name": "Kokoro — generated fruit cabinet speech",
       "category": "C",
       "author": "Hexgrad (Kokoro); Garden Guard project (generated audio)",
-      "copyright": "Kokoro model and zf_001 voice: Hexgrad and contributors. Five generated lines and audio processing: Garden Guard project.",
+      "copyright": "Kokoro model and zf_001 voice: Hexgrad and contributors. Generated audio and processing: Garden Guard project.",
       "source": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
       "version": "Kokoro-82M-v1.1-zh, 1407ce15c7bf5d33d1fac9a50cd5651bd5e5cb01",
       "license": "Apache-2.0 (model and voice); locally generated WAV output.",
       "license_file": "licenses/Kokoro-Apache-2.0.txt",
       "pck_path": null,
-      "scope": "Five rendered Mandarin WAVs. Model, code, voice weights and dictionaries are build-time only.",
+      "scope": "The retained random-big WAV, inactive in gameplay. Model, code, voice weights and dictionaries are build-time only.",
       "local_files": [
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav",
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_train.wav",
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_small_triple.wav",
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_big_triple.wav",
-        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_super_jackpot.wav"
+        "game/assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav"
       ],
       "code_markers": [],
       "obligations": [

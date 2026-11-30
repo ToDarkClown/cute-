@@ -97,7 +97,8 @@ S5 主线地图环境美术（AI 辅助生成）
 权利状态：项目原创、AI 辅助生成的素材，不引用任何第三方游戏截图、贴图、角色或商标；不声明为 MIT、CC0 或其他第三方许可证。
 登记：tools/policy_garden_guard_s5_scene_art.json 记录来源图哈希、提示词摘要、成品画布与 SHA-256，批准后不自动刷新。
 Kokoro 水果机普通话女声播报
-模型与音色：Hexgrad 的 Kokoro-82M-v1.1-zh，统一使用 zf_001。上游模型与音色采用 Apache-2.0。
+模型与音色：Hexgrad 的 Kokoro-82M-v1.1-zh，使用 zf_001。上游模型与音色采用 Apache-2.0。
 来源：https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
-发行内容为本项目离线生成的五条 WAV，经过静音裁剪、峰值归一和边缘淡化。
+本声明覆盖工程保留的「随机大图」WAV，游戏内已停用该条播报。
+当前四条播报由项目用户直接提供，来源与哈希单独登记在 research/garden-guard/audio_manifest_s5_fruit_voice_v35.json。
 完整许可见 licenses/Kokoro-Apache-2.0.txt。音频目录为 game/assets/audio/s5/fruit_machine_v3/voice/。
