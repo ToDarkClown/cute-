@@ -80,9 +80,14 @@ func test_gold_rounds() -> void:
 			payout = (Slots.reel_outcome(expected) if kind == Slots.REELS else Slots.fruit_outcome(expected))
 			if payout > stake + 13:
 				break
-		check(payout > stake + 13 and model.camp_goals.play_cabinet_round(active.id, 0)
-			and active.paid == stake + 13 and model.state.profile.coins == Model.Wallet.MAX_BALANCE,
-			"wallet cap and receipt retain an exact, non-round amount")
+		if kind == Slots.FRUIT:
+			var capped: Dictionary = model.state.duplicate(true)
+			check(payout > stake + 13 and not model.camp_goals.play_cabinet_round(active.id, 0)
+				and model.state == capped, "fruit declines a wager that could exceed wallet capacity")
+		else:
+			check(payout > stake + 13 and model.camp_goals.play_cabinet_round(active.id, 0)
+				and active.paid == stake + 13 and model.state.profile.coins == Model.Wallet.MAX_BALANCE,
+				"wallet cap and receipt retain an exact, non-round amount")
 		model.economy_persist = Callable()
 
 func test_entrance() -> void:
@@ -123,7 +128,7 @@ func test_crash(publish: bool) -> void:
 	check(store.save(model.state), "seed crash fixture")
 	var original: int = model.state.profile.coins
 	var pid := OS.create_process(OS.get_executable_path(), ["--headless", "--path", ProjectSettings.globalize_path("res://"),
-		"--script", "res://tests/economy_v31_test.gd", "--", "crash-child", store.folder, str(publish)])
+		"--script", "res://tests/economy_v31_test.gd", "--", "crash-child", store.folder, str(publish), "--test-user"])
 	check(pid > 0, "spawn isolated cabinet process")
 	if pid <= 0:
 		return

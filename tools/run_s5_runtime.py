@@ -13,7 +13,9 @@ def run(name,visible=False,extra=(),timeout=600,project=None):
  # handing paths to it so relative CLI/workbench destinations still work.
  report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks').resolve()
  report=report_dir/(name+'.json');report.parent.mkdir(parents=True,exist_ok=True);report.unlink(missing_ok=True)
- cmd=[GODOT,'--path',str(project or ROOT/'game'),'--script','res://tests/'+name+'.gd']
+ # 可见窗口测试在无屏幕阅读器的 CI 机器上会触发 accesskit 初始化崩溃（0x80070008）。
+ # 无障碍与画面无关，统一关掉，避免环境噪声干扰回归结果。
+ cmd=[GODOT,'--path',str(project or ROOT/'game'),'--script','res://tests/'+name+'.gd','--accessibility','disabled']
  if not visible:cmd.append('--headless')
  with (runtime/'engine.log').open('w',encoding='utf8') as log:
   result=subprocess.run(cmd+['--',str(report),*extra],env=env,stdout=log,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',timeout=timeout)

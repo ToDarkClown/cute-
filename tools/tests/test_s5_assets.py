@@ -7,10 +7,10 @@ ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
   fixtures.S4ProfileTests.setUp(self)
-  for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
+  for rel in ['tools/policy_garden_guard_s5.json','tools/policy_garden_guard_s5_typing.json','tools/tests/s4_runtime_fixture.zip','research/garden-guard/catalog_garden_guard_s5.json','research/garden-guard/generated_art_manifest_s5.json','research/garden-guard/audio_manifest_s5.json','research/garden-guard/audio_manifest_s5_fruit_machine_v3.json','research/garden-guard/audio_manifest_s5_fruit_generated.json','design/garden-guard/s5_asset_plan.json','design/garden-guard/s5_plan.json']:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   shutil.copytree(ROOT/'research/garden-guard/s5',self.root/'research/garden-guard/s5')
-  voice_manifest = 'research/garden-guard/audio_manifest_s5_fruit_voice_v35.json'
+  voice_manifest = 'research/garden-guard/audio_manifest_s5_fruit_voice_v4.json'
   shutil.copyfile(ROOT/voice_manifest, self.root/voice_manifest)
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_hd.json',self.root/'tools/policy_garden_guard_s5_hd.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop.json',self.root/'tools/policy_garden_guard_s5_shop.json')
