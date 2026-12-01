@@ -3,6 +3,7 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 ## Reads snapshots of committed rounds. This controller has no wallet write path.
 
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
+const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 const TypeShader = preload("res://scripts/garden_guard/shaders/slot_win_type.gdshader")
 const Gold := Color("ffc464")
 const WarmWhite := Color("fff2c3")
@@ -18,8 +19,8 @@ const NET_START := MULTIPLIER_START + MULTIPLIER_HOLD + MULTIPLIER_SLIDE
 const NET_COUNT := .53
 const NET_BOUNCE := .16
 const LAMP_INTERVAL := 0.033
-const CENTER := Vector2(340, 251)
-const PANEL := Rect2(109, 159, 461, 199)
+const CENTER := Vector2(383, 352)
+const PANEL := Rect2(262, 300, 242, 112)
 # Level 0 has no celebration. Coin counts are visual density alone.
 # 3 级与 4 级用不同的时长与结构：一次脉冲 vs 两段脉冲加金色环扫。
 const LEVELS := [
@@ -45,6 +46,8 @@ var payout_label: Label
 var payout_ink: ShaderMaterial
 ## 多次派奖的金额已经在追光阶段逐笔揭晓并入账，庆祝只负责收尾，不再重数一次。
 var banked := false
+## 特殊奖的收尾也允许金币飞进钱包：钱包数字早已到账，这里只是把过程演给玩家看。
+var fly_banked := false
 var special_close := 0.0
 var frame_style := StyleBoxFlat.new()
 
@@ -53,11 +56,11 @@ func setup(view: Control) -> void:
 	frame_style.draw_center = false
 	frame_style.set_corner_radius_all(18)
 	frame_style.set_border_width_all(3)
-	multiplier = result_label(Rect2(155, 257, 370, 56), cabinet.app.ui_theme.default_font)
+	multiplier = result_label(Rect2(272, 330, 222, 34), cabinet.app.ui_theme.default_font)
 	var bold := FontVariation.new()
 	bold.base_font = cabinet.app.ui_theme.default_font
 	bold.variation_embolden = 1.15
-	payout_label = result_label(Rect2(137, 260, 406, 65), bold)
+	payout_label = result_label(Rect2(264, 326, 238, 56), bold)
 	payout_ink = gold_ink(payout_label.size.y)
 	multiplier.material = gold_ink(multiplier.size.y)
 
@@ -107,9 +110,9 @@ static func grade(round: Dictionary) -> int:
 	if net < 1000:
 		return 1
 	var jackpot := cabinet_multiplier(round)
-	if not round.special.is_empty() or (jackpot == 100 and net >= 5000):
+	if round.special in ["train", "small_triple", "large_triple", "grand_slam", Rules.CHICKEN_SUPER] or (not round.special.is_empty() and net >= 5000):
 		return 4
-	if (jackpot in [25, 50, 100] and net >= 1500) or (net >= 3000 and paid >= 2 * stake):
+	if (jackpot > 0 and net >= 1500) or (net >= 3000 and paid >= 2 * stake):
 		return 3
 	return 2 if paid >= 2000 else 1
 
@@ -121,13 +124,7 @@ static func cabinet_multiplier(round: Dictionary) -> int:
 	return best
 
 static func awards(round: Dictionary) -> PackedInt32Array:
-	var amounts := PackedInt32Array()
-	var remaining := maxi(0, int(round.paid) - Rules.chicken_base(round))
-	for lamp in round.gifts:
-		var part := mini(remaining, Rules.prize_for_lamp(round, lamp))
-		amounts.append(part)
-		remaining -= part
-	return amounts
+	return PackedInt32Array(round.get("gift_amounts", []))
 
 func begin(round: Dictionary) -> void:
 	clear()
@@ -159,19 +156,25 @@ func begin(round: Dictionary) -> void:
 		arrived_batches = LEVELS[level].arrivals.size()
 	queue_redraw()
 
-func begin_special(round: Dictionary, span: float) -> void:
+## 特殊奖的收尾：金额已经逐笔到账，这里只演「庆祝」。
+## `celebration` 用真实派彩与净收益分级（0 表示不值得庆祝），与奖项等级无关。
+func begin_special(round: Dictionary, span: float, celebration: int = 0) -> void:
 	clear()
 	time = 0.0
-	level = 0
+	level = clampi(celebration, 0, LEVELS.size() - 1)
 	banked = true
+	fly_banked = level >= 2
+	pulse_at = float(LEVELS[level].burst)
 	committed_payout = int(round.paid)
 	arrived = committed_payout
 	special_close = span
 	active = true
+	queue_redraw()
 
 func clear() -> void:
 	active = false
 	special_close = 0.0
+	fly_banked = false
 	arrived = committed_payout
 	hide_result()
 	queue_redraw()
@@ -193,20 +196,33 @@ func advance(delta: float) -> void:
 	queue_redraw()
 
 func wallet_pulse() -> float:
-	if not active or banked or arrived_batches == 0:
+	if not active:
 		return 0.0
-	var arrival := float(LEVELS[level].arrivals[arrived_batches - 1])
-	var span := minf(.11, float(LEVELS[level].duration) - arrival)
-	return sin(PI * clampf((time - arrival) / span, 0.0, 1.0))
+	if banked and not fly_banked:
+		return 0.0
+	var arrivals: Array = LEVELS[level].arrivals
+	if arrivals.is_empty():
+		return 0.0
+	if special_close > 0.0:
+		# 特殊奖收尾：金币最后飞进钱包时给一次脉冲（数字本身早已到账）。
+		var arrival := float(arrivals[-1])
+		var span := minf(.11, maxf(.04, special_close - arrival))
+		return sin(PI * clampf((time - arrival) / span, 0.0, 1.0))
+	if arrived_batches == 0:
+		return 0.0
+	var last := float(arrivals[arrived_batches - 1])
+	var window := minf(.11, float(LEVELS[level].duration) - last)
+	return sin(PI * clampf((time - last) / window, 0.0, 1.0))
 
 func finish_fade() -> float:
 	if special_close > 0.0:
-		return 1.0
+		# 特殊奖收尾期间一直保持满亮，最后一小段才随关屏淡出。
+		return 1.0 - smoothstep(special_close - .22, special_close, time)
 	var end := float(LEVELS[level].duration)
 	return 1.0 - smoothstep(end - .18, end, time)
 
 func lamp_power(lamp: int) -> float:
-	if not active or level < 2:
+	if not active or level < 2 or lamp < 0 or lamp >= distances.size():
 		return 0.0
 	var distance := distances[lamp]
 	if level == 2:
@@ -252,7 +268,7 @@ func show_multiplier(value: int, age: float, slide: float, target: Vector2, titl
 		scale_value = lerpf(1.20, .96, smoothstep(.085, .18, age))
 	elif age < .25:
 		scale_value = lerpf(.96, 1.0, smoothstep(.18, .25, age))
-	multiplier.position = Vector2(340, 289).lerp(target, slide) - multiplier.pivot_offset
+	multiplier.position = Vector2(PANEL.get_center().x, 352).lerp(target, slide) - multiplier.pivot_offset
 	multiplier.scale = Vector2.ONE * lerpf(scale_value, float(title_size) / points, slide)
 
 ## 主数字永远是真实派彩 `paid`。`gold` 只表示本轮净收益是否为正，
@@ -291,7 +307,7 @@ func _draw() -> void:
 		var pulse := envelope(time - pulse_at, .34)
 		if pulse > 0.0:
 			frame_style.border_color = Color(Gold, pulse * .86)
-			draw_style_box(frame_style, Rect2(13, 13, 654, 526))
+			draw_style_box(frame_style, Rect2(10, 10, 740, 700))
 			draw_arc(CENTER, lerpf(49.0, 145.0, 1.0 - pulse), 0, TAU, 48, Color(Gold, pulse * .72), 2.5, true)
 	if level >= 4:
 		# 头奖多一段慢速黄铜环扫，用它代替更大面积的频闪。
@@ -334,20 +350,20 @@ func draw_coins(profile: Dictionary) -> void:
 			continue
 		var phase := age / life
 		var lift := float(11 + (i * 17) % 40)
-		var start := CENTER + Vector2(side * (105.0 if level >= 2 else 58.0), 49)
+		var start := CENTER + Vector2(side * (86.0 if level >= 2 else 48.0), 41)
 		var arc := start + Vector2(side * float(31 + (i * 13) % 68), -lift)
 		var point := start.lerp(arc, ease(minf(phase / .42, 1.0), .45))
 		point.y -= sin(PI * minf(phase / .42, 1.0)) * lift * .50
 		if phase > .42:
 			var pull := pow((phase - .42) / .58, 1.65)
-			if banked:
+			if banked and not fly_banked:
 				# 钱早就入账了，这里只是金币散落的收尾，不再飞向钱包。
 				point = arc.lerp(arc + Vector2(side * 26.0, 40.0), pull)
 			else:
 				# Travel up the sides of the reveal before curving back toward the wallet.
 				var bend := Vector2(arc.x, 87)
 				point = arc.lerp(bend, pull).lerp(bend.lerp(target, pull), pull)
-		if not Rect2(17, 23, 646, 371).has_point(point):
+		if not Rect2(26, 180, 708, 356).has_point(point):
 			continue
 		var depth := .72 + (i * 7 % 5) * .10
 		var radius := float(profile.radius) * depth * lerpf(1.0, .33, smoothstep(.50, 1.0, phase))
@@ -356,8 +372,8 @@ func draw_coins(profile: Dictionary) -> void:
 		if level >= 2 and phase < .54:
 			draw_line(start.lerp(point, .80), point, Color(Gold, opacity * .25), 2.0, true)
 		draw_set_transform(point, side * .17, Vector2(maxf(.18, absf(turn)), 1.0))
-		draw_circle(Vector2(1, 1.5), radius, Color(Amber, opacity), true, -1, true)
-		draw_circle(Vector2.ZERO, radius, Color(Gold, opacity), true, -1, true)
+		Cabinet.disc(self, Vector2(1, 1.5), radius, Color(Amber, opacity))
+		Cabinet.disc(self, Vector2.ZERO, radius, Color(Gold, opacity))
 		draw_arc(Vector2.ZERO, radius * .76, 0, TAU, 14, Color(WarmWhite, opacity), 1.2, true)
 		draw_line(Vector2(0, -radius * .36), Vector2(0, radius * .36), Color(Amber, opacity), 1.4, true)
 		draw_set_transform(Vector2.ZERO)
