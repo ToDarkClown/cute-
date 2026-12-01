@@ -3,6 +3,10 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation only: balances are already committed before this node is created.
 const LIFETIME := 2.0
+## 机台投入只是「这一注已经扣掉」的普通操作反馈：0.40 s 内出现、轻移、淡出。
+## 它压在中央显示屏上，不能像获得金币那样长时间占位，也不阻塞跑灯。
+const STAKE_LIFETIME := .40
+const STAKE_RISE := -10.0
 var rise := 0.0
 var stack_offset := 0.0
 var stack_target := 0.0
@@ -46,9 +50,9 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	if cabinet_stake:
 		# 机台投入是玩家最需要确认的一次扣款，保留公共金币反馈的字号与描边，
 		# 只比常驻窗口略小，绝不再退化成 14px 的角标。
-		settings.font_size = 34 + (2 if large_text else 0)
+		settings.font_size = 30 + (2 if large_text else 0)
 		if value.text.length() > 9:
-			settings.font_size = 30 + (2 if large_text else 0)
+			settings.font_size = 26 + (2 if large_text else 0)
 	value.label_settings=settings
 	value.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -63,6 +67,20 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	modulate.a=0.0
 	scale=Vector2.ONE if reduced_motion else Vector2.ONE*.86
 	position=get_parent_control().size*.5
+	if cabinet_stake:
+		# 短的独立时间轴：0.06 出现 + 0.10 停留 + 0.24 淡出 = 0.40 s。
+		var brief := create_tween()
+		brief.tween_property(self,"modulate:a",1.0,.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		brief.tween_interval(.10)
+		brief.tween_property(self,"modulate:a",0.0,.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		brief.tween_callback(queue_free)
+		if not reduced_motion:
+			var drift := create_tween()
+			drift.tween_property(self,"rise",STAKE_RISE,STAKE_LIFETIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			var settle := create_tween()
+			settle.tween_property(self,"scale",Vector2.ONE*1.02,.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			settle.tween_property(self,"scale",Vector2.ONE,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		return
 	var visibility := create_tween()
 	visibility.tween_property(self,"modulate:a",1.0,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	visibility.tween_interval(1.36)
@@ -70,7 +88,7 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	visibility.tween_callback(queue_free)
 	if not reduced_motion:
 		var lift := create_tween()
-		var travel := -8.0 if cabinet_stake else -38.0 if compact else -84.0
+		var travel := -38.0 if compact else -84.0
 		lift.tween_property(self,"rise",travel,LIFETIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		var pop := create_tween()
 		pop.tween_property(self,"scale",Vector2.ONE*1.045,.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

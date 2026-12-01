@@ -185,6 +185,8 @@ func migrate(old: Dictionary) -> Dictionary:
 					activity.erase("hold_result")
 					activity.events = activity.events.filter(func(event): return event.kind != "finish")
 			activity.duration = 0
+		Companion.Arcade.Slots.migrate_fruit(current.camp)
+		activity = current.camp.activity
 		# Modal pauses are transient across application restarts.
 		if not activity.is_empty():
 			activity.paused = false

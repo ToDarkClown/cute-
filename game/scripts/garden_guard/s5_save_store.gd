@@ -265,11 +265,16 @@ func valid_serial(value: Variant) -> bool:
 		if not peak is Dictionary or not number(peak.get("stage"), 0, Arcade.Deluxe.Breakout.Data.MAX_STAGE, true) \
 				or not number(peak.get("combo"), 0, Arcade.Limits.COUNTER, true) \
 				or not number(peak.get("cleared", 0), 0, Arcade.Limits.STAGE, true):return reject("弹球最高纪录无效")
+	if c.has("fruit_v4") and not Arcade.Slots.Fruit.valid_history(c.fruit_v4):
+		return reject("跑灯水果机记录无效")
 	if c.activity.get("kind") == SkyProgress.KIND:
 		if not SkyProgress.valid(c.activity,c,p.unlocked,progress_rules.ARCADE_COINS):return reject("萝卜空战存档无效")
 	elif not c.activity.is_empty() and Arcade.Slots.is_slot(c.activity):
 		var a=c.activity
-		if not Arcade.Slots.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("老虎机状态无效")
+		if not Arcade.Slots.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("机台状态无效")
+		if a.kind == Arcade.Slots.FRUIT and a.get("version") == Arcade.Slots.FRUIT_VERSION and a.spun:
+			if not c.has("fruit_v4") or c.fruit_v4.pool != a.fruit_result.pool_after:
+				return reject("跑灯水果机彩金与上轮结果不一致")
 	elif not c.activity.is_empty() and Arcade.is_modern(c.activity):
 		var a=c.activity
 		if not Arcade.valid(a) or not a.get("actor") in p.unlocked or not number(a.get("id"),1,c.activity_counter,true) or a.id in c.activity_done:return reject("新小游戏状态无效")

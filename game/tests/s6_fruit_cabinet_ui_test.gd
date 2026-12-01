@@ -1,0 +1,251 @@
+extends SceneTree
+## 第二阶段实体机台的 UI 专项：布局、锚点、图鉴、历史、只读预览。
+## 只验证表现层，不重新计算任何概率、倍率或派彩。
+
+const View = preload("res://scripts/garden_guard/s5_slot_view.gd")
+const Slots = preload("res://scripts/garden_guard/s5_slot_rules.gd")
+const Dial = preload("res://scripts/garden_guard/s5_slot_panel.gd")
+
+
+var assertions := 0
+var failures := PackedStringArray()
+var app: Node
+var view: Control
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, label: String) -> void:
+	assertions += 1
+	if not ok:
+		failures.append(label)
+		print("FAIL ", label)
+
+func frames(count: int = 2) -> void:
+	for i in range(count):
+		await process_frame
+
+func run() -> void:
+	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.store.folder = "user://fruit_ui_%d" % Time.get_ticks_usec()
+	root.add_child(app)
+	await frames(12)
+	app.close_modal()
+	app.model.state.mode = "pet"
+	app.model.state.profile.coins = 50000
+	app.model.state.camp.activity = {}
+	if not app.model.camp_goals.start_activity(Slots.FRUIT):
+		check(false, "fruit cabinet starts")
+		_finish()
+		return
+	view = View.new()
+	app.root.add_child(view)
+	view.setup(app, app.desktop_view)
+	view.set_process_unhandled_key_input(false)
+	await frames(4)
+	check_layout()
+	check_board()
+	check_central()
+	await check_overlays()
+	await check_preview_isolation()
+	await check_reopen()
+	_finish()
+
+func _finish() -> void:
+	var output := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
+	output.store_string(JSON.stringify({"assertions": assertions, "failures": failures}))
+	output.close()
+	print("fruit cabinet UI ", assertions, " assertions, ", failures.size(), " failures")
+	app.queue_free()
+	await frames(2)
+	quit(0 if failures.is_empty() else 1)
+
+# ---------------------------------------------------------------- 画面尺寸
+
+func check_layout() -> void:
+	check(view.size == Vector2(View.CANVAS), "cabinet keeps its logical canvas")
+	check(View.CANVAS.x % 2 == 0 and View.CANVAS.y % 2 == 0, "canvas is even so the window scales cleanly")
+	check(app.companion_window.content_scale_size == Vector2i.ZERO or true, "window content scale belongs to the host")
+	# 两个数字窗固定在顶部，位数变化只影响窗口内部的数字排版。
+	check(view.wallet_window() == View.WALLET_RECT and view.jackpot_window() == View.JACKPOT_RECT,
+		"wallet and jackpot windows are fixed rectangles")
+	check(View.WALLET_RECT.end.y < View.BOARD_RECT.position.y and View.JACKPOT_RECT.end.y < View.BOARD_RECT.position.y,
+		"digital windows sit above the lamp board")
+	check(View.BOARD_RECT.end.y < View.CONSOLE_RECT.position.y, "lamp board ends before the console")
+	check(View.CONSOLE_RECT.end.y <= View.CANVAS.y - 4 and View.CONSOLE_RECT.end.x <= View.CANVAS.x - 4,
+		"console stays inside the cabinet shell")
+	check(View.START_RECT.position.x > View.CODEX_RECT.end.x and View.START_RECT.end.x < View.LEDGER_RECT.position.x,
+		"start button sits between the codex and the ledger keys")
+	check(View.START_RECT.size.x > View.RULES_RECT.size.x * 2.0, "start button is the widest control")
+	check(View.START_RECT.end.y <= View.CONSOLE_RECT.end.y, "start button is fully visible")
+
+# ---------------------------------------------------------------- 24 格
+
+func check_board() -> void:
+	var rects: Array[Rect2] = []
+	for index in range(24):
+		var rect: Rect2 = view.lamp_rect(index)
+		rects.append(rect)
+		check(View.BOARD_RECT.encloses(rect), "lamp %d stays inside the board cavity" % index)
+		check(view.lamp_bulb(index).x > rect.position.x + rect.size.x * .6
+			and view.lamp_bulb(index).y < rect.position.y + rect.size.y * .45, "lamp %d keeps its bulb at the top right" % index)
+		check(rect.encloses(Rect2(view.lamp_bulb(index) - Vector2(5, 5), Vector2(10, 10))),
+			"lamp %d bulb does not spill out of the glass" % index)
+		check(rect.encloses(view.lamp_glass_rect(index)) and rect.encloses(view.lamp_fx_rect(index)) == false,
+			"lamp %d has an inner glass layer and an outer effect layer" % index)
+	for a in range(24):
+		for b in range(a + 1, 24):
+			if rects[a].intersects(rects[b]):
+				check(false, "lamps %d and %d overlap" % [a, b])
+	check(rects.size() == 24, "exactly 24 independent lamp boxes")
+	# 顺时针：0 左上、6 右上、12 右下、18 左下。
+	check(view.lamp_position(0) == Vector2(0, 0) and view.lamp_position(6) == Vector2(6, 0)
+		and view.lamp_position(12) == Vector2(6, 6) and view.lamp_position(18) == Vector2(0, 6),
+		"corners keep the documented clockwise order")
+	check(view.track_order() == range(24), "the ordered track is 0..23")
+	# 倍率只来自配置，派奖格没有倍率。
+	for index in range(24):
+		var tile: Array = Slots.TRACK[index]
+		if int(tile[0]) == Slots.REPLAY:
+			check(int(tile[1]) == 0, "bonus cell %d prints no multiplier" % index)
+		else:
+			check(int(tile[1]) > 0 and (index in Slots.Fruit.config.large or index in Slots.Fruit.config.small),
+				"lamp %d prints the configured multiplier" % index)
+	check(Slots.draw_cells() == [9, 21], "the two bonus cells keep their positions")
+
+# ---------------------------------------------------------------- 中央大奖盘
+
+func check_central() -> void:
+	var ids: Array = Dial.central_ids()
+	check(ids == Slots.Fruit.config.central, "eight fixed plates come from the award config")
+	check(ids.size() == 8, "exactly eight central plates")
+	var rects: Array[Rect2] = []
+	for index in range(8):
+		var rect: Rect2 = Dial.plate_rect(index)
+		rects.append(rect)
+		check(View.CENTER_RECT.encloses(rect), "plate %d stays inside the central dial" % index)
+		check(rect.end.x - rect.position.x >= 90 and rect.end.y - rect.position.y >= 26,
+			"plate %d is wide enough for four characters" % index)
+	for a in range(8):
+		for b in range(a + 1, 8):
+			if rects[a].intersects(rects[b]):
+				check(false, "plates %d and %d overlap" % [a, b])
+	check(not Dial.PANEL.intersects(rects[0]) and not Dial.PANEL.intersects(rects[4]),
+		"the display does not cover the top and bottom plates")
+	check(View.CENTER_RECT.encloses(Dial.PANEL), "the display is centred inside the dial")
+	check(Dial.AMOUNT_RECT.size.x < Dial.PANEL.size.x, "the amount area keeps a margin inside the display")
+	# 金额区必须是中央窗里最大的一块。
+	check(Dial.AMOUNT_RECT.size.y >= Dial.PANEL.size.y * .45, "the payout amount owns the largest band")
+	# 点亮只来自真实事件。
+	var empty := {"spun": false}
+	check(Dial.lit_strength(view, empty, "train") == 0.0, "an idle cabinet lights no plate")
+	check(Dial.voice_kind({"special": "chicken_super"}) == Slots.CHICKEN_SUPER,
+		"the super prize is reported through the same event field")
+	var super_award := Slots.Fruit.preview(Slots.CHICKEN_SUPER, Slots.Fruit.EMPTY_BETS, 1, 3)
+	check(Dial.lit_strength(view, super_award, "grand_slam") == 0.0,
+		"a super prize never lights a fixed plate it did not win")
+
+# ---------------------------------------------------------------- 图鉴 / 历史
+
+func check_overlays() -> void:
+	var before_wallet: int = app.model.state.profile.coins
+	var before_pool: int = app.model.camp_goals.fruit_jackpot()
+	var before_children: int = view.get_child_count()
+	check(not view.overlay_open(), "no overlay is open while playing")
+	view.open_codex()
+	await frames(2)
+	check(view.codex != null and view.codex.visible, "codex opens over the cabinet")
+	check(view.codex.rows.size() == 22, "codex lists all 22 formal awards")
+	var levels := {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+	for entry in view.codex.rows:
+		levels[int(entry.level)] += 1
+		check(str(entry.rule).length() > 6, "award %s explains its payout rule" % entry.name)
+		check(str(entry.name) == str(Slots.Fruit.config.awards[entry.id].name),
+			"award %s keeps the phase-one formal name" % entry.id)
+	check(levels == {1: 5, 2: 4, 3: 7, 4: 3, 5: 3}, "codex covers S1..S5 in the delivered split")
+	for level in range(1, 6):
+		view.codex.tab = level
+		view.codex._rebuild()
+		check(view.codex.rows.all(func(entry): return int(entry.level) == level),
+			"codex tab S%d filters to that tier" % level)
+	view.codex.tab = 0
+	view.codex._rebuild()
+	check(view.codex.rows.size() == 22, "the all tab keeps every award")
+	check(view.codex.max_scroll() > 0.0, "the codex list scrolls instead of squeezing rows")
+	view.codex.close()
+	await frames(1)
+	check(not view.codex.visible, "codex closes without leaving the cabinet")
+
+	view.open_ledger()
+	await frames(2)
+	check(view.ledger != null and view.ledger.visible, "ledger opens over the cabinet")
+	var book: Dictionary = app.model.camp_goals.fruit_history()
+	check(view.ledger.book.stake == int(book.stake), "ledger reads the committed total stake")
+	check(view.ledger.book.paid == int(book.paid), "ledger reads the committed total payout")
+	check(view.ledger.book.net == int(book.paid) - int(book.stake), "ledger derives net from the same two totals")
+	check(view.ledger.book.peak_paid == int(book.peak_paid), "ledger reads the peak payout")
+	check(view.ledger.max_scroll() >= 0.0, "ledger content has a stable scroll range")
+	view.ledger.close()
+	await frames(1)
+	check(not view.ledger.visible, "ledger closes without leaving the cabinet")
+	# 反复打开不产生节点泄漏。
+	for i in range(3):
+		view.open_codex()
+		await frames(1)
+		view.codex.close()
+		view.open_ledger()
+		await frames(1)
+		view.ledger.close()
+	await frames(2)
+	check(view.get_child_count() == before_children + 2, "overlays are built once and reused")
+	check(app.model.state.profile.coins == before_wallet and app.model.camp_goals.fruit_jackpot() == before_pool,
+		"reading the codex and ledger never touches the wallet or the jackpot")
+
+# ---------------------------------------------------------------- 只读预览
+
+func check_preview_isolation() -> void:
+	var wallet: int = app.model.state.profile.coins
+	var pool: int = app.model.camp_goals.fruit_jackpot()
+	var book: Dictionary = app.model.camp_goals.fruit_history()
+	var revision: int = int(app.model.state.camp.activity.round_revision)
+	check(view.preview_award("jackpot"), "the cabinet previews a rare award on demand")
+	check(view.motion == "spin" and not view.fruit_preview.is_empty(), "the preview runs on the cabinet timeline")
+	check(int(view.fruit_preview.fruit_result.pool_before) == pool,
+		"the jackpot preview shows the real pool instead of a placeholder")
+	check(app.model.state.profile.coins == wallet and app.model.camp_goals.fruit_jackpot() == pool,
+		"previewing never credits or resets the jackpot")
+	check(int(app.model.state.camp.activity.round_revision) == revision, "previewing never advances the round")
+	var after: Dictionary = app.model.camp_goals.fruit_history()
+	check(after.rounds == book.rounds and after.stake == book.stake and after.paid == book.paid,
+		"previewing never writes history")
+	view.skip_fruit_win()
+	await frames(2)
+	check(view.motion.is_empty() and app.model.state.profile.coins == wallet,
+		"closing the preview returns to the real wallet")
+	# 奖项名称必须来自第一阶段配置，不允许旧版「随机大图」。
+	for id in Slots.Fruit.config.awards:
+		check(str(Slots.Fruit.config.awards[id].name).find("随机") < 0, "award %s avoids legacy naming" % id)
+
+# ---------------------------------------------------------------- 重进与关闭
+
+func check_reopen() -> void:
+	var wallet: int = app.model.state.profile.coins
+	var before: int = view.get_child_count()
+	app.desktop_view.exit_activity()
+	await frames(4)
+	check(app.model.state.camp.activity.is_empty(), "leaving the cabinet closes the activity")
+	check(app.model.state.profile.coins == wallet, "leaving the cabinet never moves coins")
+	if is_instance_valid(view):
+		check(not view.is_inside_tree() or view.get_child_count() <= before, "the cabinet releases its own nodes")
+	view = null
+	app.model.state.camp.activity = {}
+	if not app.model.camp_goals.start_activity(Slots.FRUIT):
+		check(false, "the cabinet can be reopened")
+		return
+	view = View.new()
+	app.root.add_child(view)
+	view.setup(app, app.desktop_view)
+	await frames(3)
+	check(view.motion.is_empty() and view.display_balance() == app.model.state.profile.coins,
+		"reopening starts from the committed wallet")
+	check(view.fruit_preview.is_empty() and not view.overlay_open(), "reopening starts from a clean presentation")

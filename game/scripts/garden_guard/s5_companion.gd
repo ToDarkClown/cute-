@@ -7,7 +7,6 @@ const MarbleLevels=preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const SkyProgress = preload("res://scripts/garden_guard/sky_progress.gd")
 var sky_run: RefCounted
-var fruit_special_multiplier := 1
 const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
 const Registry := preload("res://scripts/garden_guard/economy/arcade_registry.gd")
 const Wallet := preload("res://scripts/garden_guard/economy/wallet.gd")
@@ -331,6 +330,9 @@ func start_activity(kind: String, easy: bool = false, starting_stage: int = 1) -
 	c.activity_counter+=1;c.activity_result={}
 	if kind in Arcade.Slots.NAMES:
 		c.activity=Arcade.Slots.new_game(kind,randi())
+		if kind == Arcade.Slots.FRUIT:
+			var book: Dictionary = c.get("fruit_v4", Arcade.Slots.Fruit.history_default())
+			c.activity.repeat_bets = book.bets.duplicate()
 	else:
 		c.activity=Arcade.new_game(kind,Routes.stream(c.activity_counter,"camp",kind),easy,starting_stage,
 			Levels.world(c))
@@ -351,22 +353,50 @@ func play_cabinet_round(activity_id: int, revision: int) -> bool:
 		m.report_economy_rejection("funds")
 		return false
 
+	var fruit: bool = active.kind == rules.FRUIT
+	if fruit:
+		m.last_error = ""
+	var book: Dictionary = fruit_book() if fruit else {}
+	if fruit and int(profile.coins) - stake + rules.Fruit.max_payout(active.repeat_bets, int(book.pool)) > Wallet.MAX_BALANCE:
+		m.last_error = "金币钱包余量不足，无法保证完整派彩"
+		return false
 	var before: Dictionary = m.state.duplicate(true)
 	var watermarks: Dictionary = profile.economy.watermarks
 	var seq := maxi(int(watermarks.get("cabinet_stake", 0)), int(watermarks.get("cabinet_return", 0))) + 1
 	var tx_id := "%s/%d" % [active.kind, seq]
 	if not Wallet.spend(profile, stake, "cabinet_stake", tx_id, "cabinet_stake", seq).ok:
 		return false
-	var payout: int = rules.fruit_outcome(active, fruit_special_multiplier) if active.kind == rules.FRUIT else rules.reel_outcome(active)
+	var payout: int = rules.fruit_outcome(active, int(book.pool)) if fruit else rules.reel_outcome(active)
 	var earned := Wallet.credit(profile, payout, "cabinet_return", tx_id, "cabinet_return", seq)
-	if not earned.ok:
+	if not earned.ok or (fruit and int(earned.applied) != payout):
 		m.rollback_economy(before)
 		return false
 	active.paid = int(earned.applied)
 	active.round_revision += 1
+	if fruit:
+		active.fruit_result.id = seq
+		active.fruit_result.balance = int(profile.coins)
+		rules.Fruit.record(book, active.fruit_result)
+		m.state.camp.fruit_v4 = book
 	# The debit, result and credit are one save. There is no persisted
 	# debit-only state for exit or process recovery to settle a second time.
 	return m.commit_economy(before)
+
+func fruit_book() -> Dictionary:
+	return m.state.camp.fruit_v4 if m.state.camp.has("fruit_v4") else Arcade.Slots.Fruit.history_default()
+
+func fruit_jackpot() -> int:
+	return int(m.state.camp.get("fruit_v4", {}).get("pool", Arcade.Slots.Fruit.config.jackpot.seed))
+
+func fruit_catalog() -> Array:
+	return Arcade.Slots.Fruit.catalog(fruit_book())
+
+func fruit_history() -> Dictionary:
+	return Arcade.Slots.Fruit.history_view(fruit_book())
+
+func fruit_snapshot() -> Dictionary:
+	var activity: Dictionary = m.state.camp.activity
+	return activity.get("fruit_result", {}).duplicate(true)
 
 func bubble_stage_record() -> Dictionary:
 	var entry: Variant = m.state.camp.get("bubble_stage", {})
@@ -398,6 +428,11 @@ func activity_input(p: Vector2) -> bool:
 	if a.get("version")==4:return Arcade.input(a,p)
 	a.pet_x=clampf(p.x,30,290);a.bowl_x=a.pet_x;return true
 func stop_activity() -> void:
+	var cabinet: Dictionary = m.state.camp.activity
+	if cabinet.get("kind") == Arcade.Slots.FRUIT:
+		var book: Dictionary = m.state.camp.get("fruit_v4", Arcade.Slots.Fruit.history_default())
+		book.bets = cabinet.repeat_bets.duplicate()
+		m.state.camp.fruit_v4 = book
 	var c: Dictionary=m.state.camp
 	var a: Dictionary=c.activity
 	if a.get("kind") == SkyProgress.KIND:

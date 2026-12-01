@@ -1,22 +1,35 @@
 extends RefCounted
-## 中央显示屏：把已提交的真实回合翻译成一块复古机台的信息屏。
-## 只读快照，不认识钱包、不结算、不掷骰。所有金额都是已经到账的真实数字。
+## 中央大奖盘与中央收益显示器。
+##
+## 只读已提交的快照：不认识钱包、不结算、不掷骰、不临时抽奖。
+## 八枚奖牌固定来自 `fruit_v4.json` 的 `central`，点亮只由真实奖励事件触发。
 
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const FruitWin = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
+const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 
-const PANEL := Rect2(109, 159, 461, 199)
-const SPAN := 441.0
-const LEFT := 119.0
+## 中央显示器：整台机器的信息核心。金额永远占据最大的那块。
+const PANEL := Rect2(262, 297, 242, 106)
+const AMOUNT_RECT := Rect2(266, 320, 234, 54)
+const RING := Rect2(150, 227, 466, 242)
+const RING_INNER := Rect2(160, 237, 446, 222)
+const PLATE_SIZE := Vector2(96, 28)
+
+## 八枚固定铭牌的圆心（顺时针，从正上方开始）。顺序与 `central` 一致。
+const SLOT_POSITIONS := [
+	Vector2(383, 246), Vector2(528, 277), Vector2(588, 351), Vector2(528, 425),
+	Vector2(383, 456), Vector2(238, 425), Vector2(178, 351), Vector2(238, 277),
+]
+
 const INK := Color("fff2c3")
 const MINT := Color("c9e8a7")
 const GOLD := Color("ffc464")
-const AMBER := Color("af702c")
+const AMBER := Color("c08a44")
 const BRASS := Color("d8b06a")
-const DIM := Color("8fa08a")
-const BED := Color("152e29")
-const COOL := Color("52735b")
+const DIM := Color("9c8f74")
+const BED := Color("102019")
+const COOL := Color("3f5a49")
 
 ## 中央屏沿同一条表现时间轴推进。
 const IDLE := 0         # 待机：说明 + 待投入
@@ -26,54 +39,41 @@ const AWARDS := 3       # 逐项派奖（含累计金额）
 const RESULT := 4       # 单次派彩结算
 const AWARD_RESULT := 5 # 特殊派奖结算（累计金额不再重数）
 const DRAW_LOCKED := 6  # 抽奖格闪烁，尚未展示类型
-const TYPE_COLORS := {
-	"random_big": Color("efce9d"), "train": Color("98dcc5"),
-	"small_triple": Color("d9c9f3"), "large_triple": Color("efb79c"),
-	"super": Color("ffe6a8"),
-}
+
 const FINISH_DURATIONS := {
-	"random_big": .68, "train": .86, "small_triple": .82, "large_triple": 1.02, "super": 1.30,
+	"lucky_lamp": .68, "train": .86, "small_triple": .82, "large_triple": 1.02, "grand_slam": 1.30,
 }
 
 static func close_time(kind: String) -> float:
-	return float(FINISH_DURATIONS.get(kind, .65))
+	return float(FINISH_DURATIONS.get("grand_slam" if kind == Rules.CHICKEN_SUPER else kind, .65))
 
 static func state_of(view) -> int:
 	var a: Dictionary = view.fruit_round()
 	if a.is_empty() or not a.spun or int(a.stop) < 0:
 		return IDLE
+	# 有效改注之后上一局的结果已经让位给新的下注信息，面板回到待机。
+	if view.get("hold_hidden") == true:
+		return IDLE
 	if view.motion == "spin" and view.elapsed < view.SPIN_TIME:
 		return SPINNING
 	if view.motion == "spin":
-		if a.gifts.is_empty():
+		if voice_kind(a).is_empty():
 			return RESULT
 		if view.elapsed < view.reveal_at:
 			return DRAW_LOCKED
 		return CONFIRM if view.elapsed < view.awards_at else AWARDS
-	if not a.gifts.is_empty():
+	if not voice_kind(a).is_empty():
 		return AWARD_RESULT
 	return RESULT
 
-## 语音与标题共用的真实类型。随机大图是「抽奖格 + 单个大图格」这一支。
 static func special_name(a: Dictionary) -> String:
-	var kind := str(a.get("special", ""))
-	if kind == Rules.CHICKEN_SUPER:
-		return Rules.SPECIAL_NAMES.super
-	if not kind.is_empty():
-		return str(Rules.SPECIAL_NAMES.get(kind, "特殊派奖"))
-	if a.gifts.size() == 1:
-		return "随机大图"
-	if a.gifts.size() > 1:
-		return "送灯"
-	return ""
+	return str(Rules.Fruit.config.awards.get(voice_kind(a), {}).get("name", ""))
 
 static func voice_kind(a: Dictionary) -> String:
-	var kind := str(a.get("special", ""))
-	if kind == Rules.CHICKEN_SUPER:
-		return "super"
-	if not kind.is_empty():
-		return kind
-	return "random_big" if a.gifts.size() == 1 else ""
+	return str(a.get("special", ""))
+
+static func art_kind(a: Dictionary) -> String:
+	return "grand_slam" if voice_kind(a) == Rules.CHICKEN_SUPER else voice_kind(a)
 
 static func money(amount: int, show_plus: bool = true) -> String:
 	return FruitWin.coin_text(amount, show_plus)
@@ -86,322 +86,353 @@ static func net_phrase(net: int) -> String:
 		return "净亏 " + money(-net, false)
 	return "收支持平"
 
-static func line(view, text: String, baseline: float, points: int, shade: Color) -> void:
-	view.ink(text, Vector2(LEFT, baseline), points, shade, SPAN, true)
+# ---------------------------------------------------------------- 中央奖盘
 
+## 八枚固定铭牌。返回顺序与 `config.central` 一致，供第三阶段取锚点。
+static func central_ids() -> Array:
+	return Rules.Fruit.config.central.duplicate()
+
+static func plate_center(index: int) -> Vector2:
+	return SLOT_POSITIONS[index % SLOT_POSITIONS.size()]
+
+static func plate_rect(index: int) -> Rect2:
+	var size := PLATE_SIZE
+	return Rect2(plate_center(index) - size * .5, size)
+
+## 完整一层：背景层已经画好盘面时，只调用后两个。
 static func draw(view) -> void:
 	var a: Dictionary = view.fruit_round()
+	draw_ring(view)
+	draw_plates(view, a)
+	draw_screen(view, a)
+
+## 八角奖盘：内外两圈黄铜八边形 + 放射灯路 + 分度刻度。
+## 八枚铭牌压在外圈上，中央显示器落在内圈正中。
+static func octagon(center: Vector2, radii: Vector2) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index in range(8):
+		var angle := -PI * .5 + float(index) * TAU / 8.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	return points
+
+static func close_outline(points: PackedVector2Array, offset: Vector2 = Vector2.ZERO) -> PackedVector2Array:
+	var closed := PackedVector2Array()
+	for point in points:
+		closed.append(point + offset)
+	closed.append(points[0] + offset)
+	return closed
+
+static func draw_ring(view) -> void:
+	var control: Control = view
+	var center := Vector2(383, 351)
+	var outer := octagon(center, Vector2(232, 120))
+	var inner := octagon(center, Vector2(152, 80))
+	# 盘面：一块压进木壳的深色金属板。
+	control.draw_colored_polygon(outer, Color("08120d"))
+	control.draw_colored_polygon(octagon(center, Vector2(214, 108)), Color("122019"))
+	control.draw_colored_polygon(octagon(center, Vector2(160, 86)), Color("16261d"))
+	control.draw_polyline(close_outline(outer), Color(Cabinet.BRASS_DEEP, .85), 3.0, true)
+	control.draw_polyline(close_outline(outer, Vector2(-1, -1)), Color(Cabinet.BRASS, .45), 1.2, true)
+	control.draw_polyline(close_outline(inner), Color(Cabinet.BRASS, .42), 1.4, true)
+	control.draw_polyline(close_outline(octagon(center, Vector2(146, 76))), Color(Cabinet.BRASS_DEEP, .55), 1.0, true)
+	# 八条放射灯路：每个铭牌一条，压在铭牌下面。
+	for index in range(8):
+		var from: Vector2 = inner[index]
+		var to: Vector2 = outer[index]
+		control.draw_line(from, to, Color(Cabinet.BRASS_DEEP, .55), 2.4, true)
+		control.draw_line(from, to, Color(Cabinet.BRASS, .28), 1.0, true)
+		var node := from.lerp(to, .62)
+		control.draw_circle(node, 2.2, Color(Cabinet.AMBER, .34), true, -1, true)
+	# 放射纹：内圈到外圈之间的 24 道极淡刻线，读作机械盘面的导光槽。
+	for index in range(12):
+		var angle := -PI * .5 + float(index) * TAU / 12.0
+		var near := center + Vector2(cos(angle) * 158.0, sin(angle) * 84.0)
+		var far := center + Vector2(cos(angle) * 206.0, sin(angle) * 104.0)
+		control.draw_line(near, far, Color(Cabinet.BRASS, .14), 1.0, true)
+	# 分度刻度：沿外八边形每条边排三根短刻线。
+	for index in range(8):
+		var p0 := outer[index]
+		var p1 := outer[(index + 1) % 8]
+		var inward := (center - p0.lerp(p1, .5)).normalized()
+		for step in range(1, 3):
+			var at := p0.lerp(p1, float(step) / 3.0)
+			control.draw_line(at, at + inward * 5.0, Color(Cabinet.BRASS, .30), 1.0, true)
+	# 四角装饰铆钉，落在外圈的斜边上。
+	for index in [1, 3, 5, 7]:
+		Cabinet.rivet(view, outer[index].lerp(inner[index], .28), 3.0)
+	# 相邻铭牌之间压一条黄铜连桥：八角盘读作一台有线路的机器，而不是一块空板。
+	for index in range(8):
+		var head: Vector2 = SLOT_POSITIONS[index]
+		var tail: Vector2 = SLOT_POSITIONS[(index + 1) % 8]
+		var bow: Vector2 = head.lerp(tail, .5).lerp(center, .22)
+		var previous := head
+		for step in range(1, 9):
+			var t := float(step) / 8.0
+			var point := head.lerp(bow, t).lerp(bow.lerp(tail, t), t)
+			control.draw_line(previous, point, Color(Cabinet.BRASS_DEEP, .32), 1.2, true)
+			previous = point
+		control.draw_circle(bow, 1.6, Color(Cabinet.BRASS, .30), true, -1, true)
+	# 中央屏外的一圈导光槽：把显示器与奖盘在结构上连起来。
+	control.draw_polyline(close_outline(octagon(center, Vector2(138, 72))), Color(Cabinet.BRASS, .20), 1.0, true)
+	# 四个斜向空隙里的田园纹样：一枚极小的芽，不堆装饰。
+	for index in [0, 2, 4, 6]:
+		var mid: Vector2 = SLOT_POSITIONS[index].lerp(SLOT_POSITIONS[(index + 1) % 8], .5)
+		var inward: Vector2 = (center - mid).normalized()
+		var stem: Vector2 = mid + inward * 17.0
+		control.draw_line(stem, stem + inward * 15.0, Color(Cabinet.BRASS, .24), 1.2, true)
+		for side in [-1.0, 1.0]:
+			var tip: Vector2 = stem + inward * 9.0 + Vector2(-inward.y, inward.x) * side * 7.0
+			control.draw_line(stem + inward * 4.0, tip, Color(Cabinet.MINT, .26), 1.0, true)
+			control.draw_circle(tip, 2.1, Color(Cabinet.MINT, .20), true, -1, true)
+
+static func _near_plate(point: Vector2, pad: float) -> bool:
+	for index in range(SLOT_POSITIONS.size()):
+		var rect := plate_rect(index).grow(pad)
+		if rect.has_point(point):
+			return true
+	return false
+
+## 八枚大奖铭牌：默认是暗铜，点亮是暖金 + 亮灯珠 + 外溢光。
+## `only_lit` 为真时只画会亮的铭牌：背景层已经铺过全部暗版。
+static func draw_plates(view, a: Dictionary, only_lit: bool = false, font: Font = null,
+		bonus: int = -1) -> void:
+	var ink_font: Font = font if font != null else view.app.ui_theme.default_font
+	var extra: int = bonus if bonus >= 0 else int(view.font_size_bonus)
+	var ids: Array = central_ids()
+	for index in range(ids.size()):
+		var id: String = str(ids[index])
+		var rect := plate_rect(index)
+		var lit := lit_strength(view, a, id)
+		if only_lit and lit < 0.02:
+			continue
+		var name: String = str(Rules.Fruit.config.awards.get(id, {}).get("name", id))
+		if id == "jackpot" and str(a.get("special", "")) == "jackpot":
+			name = "幸运彩金"
+		# 默认状态也要有金属感：暗铜底板 + 一条稳定的受光，不靠点亮才看得见文字。
+		if lit > 0.02:
+			Cabinet.disc(view, rect.get_center(), rect.size.x * .62, Color(Cabinet.AMBER, .12 * lit))
+		Cabinet.plate(view, rect, 7, maxf(lit, .30))
+		if lit > 0.02:
+			# 点亮：铭牌内部透光 + 内沿亮线，不是只把边框调亮。
+			(view as Control).draw_rect(rect.grow(-2), Color(Cabinet.AMBER_HOT, .16 * lit), true)
+			Cabinet.box(view, rect.grow(-1), Color.TRANSPARENT, Color(Cabinet.BRASS_GLOW, .55 * lit), 8, 1)
+		# 左侧一枚等级徽记，右端留给文字：读起来才像一块铸出来的铭牌。
+		var badge := Vector2(rect.position.x + 10, rect.get_center().y)
+		view.draw_colored_polygon(PackedVector2Array([
+			badge + Vector2(0, -5), badge + Vector2(4, 0), badge + Vector2(0, 5), badge + Vector2(-4, 0)]),
+			Color(Cabinet.BRASS_GLOW, .40 + .50 * lit))
+		var tone: Color = Color("e6d0a4").lerp(Color("fff9e2"), lit)
+		Cabinet.engrave(view, ink_font, name,
+			Rect2(rect.position.x + 4, rect.position.y, rect.size.x - 8, rect.size.y),
+			14 + extra, tone, Color("120a03"))
+		# 每枚铭牌左右各一颗小灯珠，点亮时一起亮。
+		for side in [-1.0, 1.0]:
+			var bulb := Vector2(rect.get_center().x + side * (rect.size.x * .5 - 6.0),
+				rect.position.y + 5.0)
+			Cabinet.bulb(view, bulb, 2.2, maxf(lit, .12), Cabinet.AMBER)
+		if lit > 0.02:
+			Cabinet.box(view, rect.grow(1), Color.TRANSPARENT, Color(Cabinet.BRASS_GLOW, .45 * lit), 9, 1)
+
+## 某一枚铭牌的点亮强度。只认真实事件：没有这个奖就是 0。
+static func lit_strength(view, a: Dictionary, id: String) -> float:
+	if a.is_empty() or not bool(a.get("spun", false)):
+		return 0.0
+	var events: Array = a.get("fruit_result", {}).get("events", [])
+	if events.is_empty():
+		return 0.0
+	var found := false
+	for entry in events:
+		if str(entry.id) == id:
+			found = true
+			break
+	if not found:
+		return 0.0
+	if view.motion == "spin":
+		# 揭晓之前不亮：不能用「预亮」代替真实事件。
+		if view.elapsed < view.reveal_at:
+			return 0.0
+		return smoothstep(0.0, .22, view.elapsed - view.reveal_at)
+	if view.fruit_win.active:
+		return clampf(1.0 - view.fruit_win.finish_fade() * .25, .6, 1.0)
+	# 结果保持：铭牌一直亮着，只做很慢的呼吸（不再重复庆祝）。
+	var age := 0.0
+	if view.get("hold_age") != null:
+		age = float(view.hold_age)
+	return .88 + .12 * sin(age * 1.15 + float(absi(id.hash()) % 7))
+
+# ---------------------------------------------------------------- 中央显示器
+
+static func line(view, text: String, baseline: float, points: int, shade: Color) -> void:
+	view.ink(text, Vector2(PANEL.position.x, baseline), points, shade, PANEL.size.x, true)
+
+## 玻璃屏：内暗角 + 一道斜向反光。透明度压得很低，只加质感，不影响读数。
+static func draw_screen(view, a: Dictionary) -> void:
 	var state := state_of(view)
 	var invested := Rules.bet_total(a.staked)
 	var net := int(a.paid) - invested
 	var revealed: int = view.revealed_gifts() if state == AWARDS else a.gifts.size()
-	# 派彩真正揭完之前不按最终盈亏上色：特殊类型的颜色只是机台结构色。
 	var closed: bool = state == RESULT or state == AWARD_RESULT
 	var money_gold: bool = closed and net > 0
+	var glow: Color = Cabinet.AMBER if (closed and int(a.paid) > 0) else Cabinet.BRASS
+	# 显示器：三层外框 + 深玻璃，读作一台嵌进奖盘的小屏幕。
+	Cabinet.box(view, PANEL.grow(3), Color("140d06"), Color("070402"), 10, 1)
+	Cabinet.box(view, PANEL.grow(1.4), Color("3b2714"), Color(Cabinet.BRASS_DEEP, .9), 9, 1)
+	Cabinet.box(view, PANEL, Cabinet.GLASS_DARK, Color(Cabinet.BRASS, .35), 8, 1)
+	Cabinet.vgrad(view, Rect2(PANEL.position + Vector2(3, 2), Vector2(PANEL.size.x - 6, 26)),
+		Color(glow, .10 if closed and int(a.paid) > 0 else .05), Color(glow, 0.0))
+	if closed and int(a.paid) > 0:
+		Cabinet.box(view, PANEL, Color.TRANSPARENT, Color(glow, .35), 9, 1)
 	view.total_label.visible = state == AWARD_RESULT or (state == AWARDS and (
-		revealed > 0 or Rules.is_continuous_award(a) or Rules.chicken_base(a) > 0))
-	view.box(PANEL, BED.lerp(GOLD, .10) if money_gold else BED.lerp(COOL, .10),
-		GOLD if money_gold else COOL, 14)
+		revealed > 0 or Rules.is_continuous_award(a) or view.fruit_shown_total() > 0))
 	match state:
 		IDLE:
 			_draw_idle(view)
 		SPINNING:
 			_draw_spinning(view, invested)
 		DRAW_LOCKED:
-			line(view, "抽奖格已锁定", 264, 25, MINT)
+			line(view, "派奖格已锁定", 338, 19, MINT)
+			line(view, "即将揭晓", 360, 11, DIM)
 		CONFIRM:
 			_draw_title(view, a)
 		AWARDS:
-			_draw_special(view, a, revealed, invested, false, false)
+			_draw_special(view, a, revealed, invested, false)
 		AWARD_RESULT:
-			_draw_special(view, a, a.gifts.size(), invested, true, money_gold)
+			_draw_special(view, a, a.gifts.size(), invested, true)
 		_:
 			_draw_result(view, a, invested, net, money_gold)
 	_draw_glass(view)
+	# 顶部两颗指示灯：左侧表示「本轮已锁定」，右侧表示「已结算」。
+	Cabinet.bulb(view, PANEL.position + Vector2(12, 8), 2.6, 1.0 if state != IDLE else .0, Cabinet.AMBER)
+	Cabinet.bulb(view, PANEL.position + Vector2(PANEL.size.x - 12, 8), 2.6, 1.0 if closed else .0,
+		Cabinet.MINT)
 
-## 玻璃屏：内暗角 + 一道斜向反光。透明度压得很低，只加质感，不影响读数。
 static func _draw_glass(view) -> void:
-	var inner := PANEL.grow(-6)
-	view.band(Rect2(inner.position.x, inner.position.y, inner.size.x, 22),
-		Color(1.0, .95, .82, .07), Color(1.0, .95, .82, 0.0))
-	view.band(Rect2(inner.position.x, inner.end.y - 26, inner.size.x, 26),
-		Color(0, 0, 0, 0.0), Color(0, 0, 0, .12))
+	var inner := PANEL.grow(-4)
+	Cabinet.vgrad(view, Rect2(inner.position.x, inner.position.y, inner.size.x, 16),
+		Color(1.0, .95, .82, .06), Color(1.0, .95, .82, 0.0))
 	view.draw_colored_polygon(PackedVector2Array([
-		Vector2(inner.position.x + 34, inner.position.y),
-		Vector2(inner.position.x + 96, inner.position.y),
-		Vector2(inner.position.x + 18, inner.end.y),
-		Vector2(inner.position.x - 44, inner.end.y)]), Color(1, 1, 1, .035))
+		Vector2(inner.position.x + 22, inner.position.y),
+		Vector2(inner.position.x + 58, inner.position.y),
+		Vector2(inner.position.x + 10, inner.end.y),
+		Vector2(inner.position.x - 26, inner.end.y)]), Color(1, 1, 1, .030))
 
 static func _draw_idle(view) -> void:
-	line(view, "押选底部角色", 232, 24, MINT)
-	line(view, "每项 %s 金币" % view.stake_hint, 276, 17, Kit.COIN_LIGHT)
-	line(view, "转向抽奖格触发特殊派奖", 318, 12, DIM)
+	# 待机时屏幕不空着：中间一枚极淡的黄铜纹章，下面两行提示。
+	var center := PANEL.get_center()
+	var control: Control = view
+	control.draw_colored_polygon(PackedVector2Array([
+		center + Vector2(0, -22), center + Vector2(20, 0), center + Vector2(0, 22), center + Vector2(-20, 0)]),
+		Color(Cabinet.BRASS, .10))
+	control.draw_colored_polygon(PackedVector2Array([
+		center + Vector2(0, -13), center + Vector2(12, 0), center + Vector2(0, 13), center + Vector2(-12, 0)]),
+		Color(Cabinet.BRASS, .16))
+	line(view, "等待下注", 338, 20, MINT)
+	line(view, "押选底部角色 · 每注 100 起", 364, 10, DIM)
 
 static func _draw_spinning(view, invested: int) -> void:
-	line(view, "正在跑灯", 226, 24, MINT)
-	line(view, "等待停灯", 262, 16, INK)
+	line(view, "正在跑灯", 336, 19, MINT)
+	line(view, "本轮投入 %s" % money(invested, false), 360, 12, Kit.COIN_LIGHT)
 	# 一排跑动指示点：只用真实时间驱动，不透露任何结果。
 	var beat: float = view.elapsed * .85
-	for i in range(11):
-		var lit := 1.0 - fposmod(beat - i * .09, 1.1)
+	for i in range(9):
+		var lit := 1.0 - fposmod(beat - i * .10, 1.15)
 		lit = clampf(lit, 0.0, 1.0)
-		view.draw_circle(Vector2(340.0 + (i - 5) * 24.0, 296), 3.0 + 2.4 * lit,
-			Color(GOLD, .16 + .74 * lit), true, -1, true)
-	line(view, "本轮投入 %s 金币" % money(invested, false), 332, 13, Kit.COIN_LIGHT)
+		Cabinet.disc(view, Vector2(PANEL.get_center().x + (i - 4) * 20.0, 384), 2.0 + 1.6 * lit,
+			Color(Cabinet.AMBER, .12 + .68 * lit))
 
 static func _draw_title(view, a: Dictionary) -> void:
-	var kind := voice_kind(a)
-	var tint: Color = TYPE_COLORS.get(kind, BRASS)
+	var kind := art_kind(a)
 	var age: float = view.elapsed - view.reveal_at
 	var open := ease(clampf(age / .24, 0.0, 1.0), .32)
-	var face := Rect2(126, 173, 427, 167)
-	view.box(face, BED.darkened(.16), Color(tint, .58), 12, 2)
-	var center := Vector2(340, 222)
-	match kind:
-		"random_big":
-			view.draw_arc(center, 32 * open, 0, TAU, 36, tint, 2.0, true)
-			view.draw_circle(center, 22 * open, Color(tint, .12), true, -1, true)
-			for side in [-1, 1]:
-				var tab := center + Vector2(side * 37 * open, 0)
-				view.draw_line(tab + Vector2(0, -16), tab + Vector2(0, 16), tint, 3, true)
-		"train":
-			for y in [-8, 8]:
-				view.draw_line(center + Vector2(-124, y), center + Vector2(124, y), Color(tint, .65), 2, true)
-			var offset := fposmod(age * 50, 20.0)
-			for i in range(12):
-				var x := -118 + i * 20 + offset
-				view.draw_line(center + Vector2(x, -12), center + Vector2(x, 12), Color(tint, .45), 3)
-			for i in range(3):
-				view.box(Rect2(center + Vector2(-66 + i * (27 + open * 6), -16), Vector2(24, 28)),
-					BED, tint, 4, 2)
-			var nose := center + Vector2(47, 0)
-			view.draw_colored_polygon(PackedVector2Array([nose + Vector2(14, 0), nose + Vector2(-7, -12),
-				nose + Vector2(-7, 12)]), tint)
-		"small_triple":
-			for i in range(3):
-				var pin := center + Vector2((i - 1) * 63.0, -11 if i == 1 else 7)
-				view.draw_circle(pin, 20 * open, Color(tint, .17), true, -1, true)
-				view.draw_arc(pin, 20 * open, 0, TAU, 24, tint, 2.0, true)
-				_diamond(view, pin, 7 * open, tint)
-		"large_triple":
-			for side in [-1, 1]:
-				var wing := center + Vector2(side * (38 + open * 24), 0)
-				view.box(Rect2(wing - Vector2(20, 20), Vector2(40, 40)), BED, tint, 3, 2)
-			_diamond(view, center, 32 * open, tint)
-			_diamond(view, center, 21 * open, BED)
-		"super":
-			for i in range(8):
-				var direction := Vector2.from_angle(float(i) * TAU / 8.0)
-				var ray := Vector2(direction.x * 101, direction.y * 30)
-				view.draw_line(center + ray * .38, center + ray * open, Color(tint, .63), 2.5, true)
-			_diamond(view, center, 22 * open, tint)
-	for side in [-1, 1]:
-		var pin := Vector2(340 + side * 177, 289)
-		_diamond(view, pin, 5, tint)
-	line(view, special_name(a), 306 - 7 * open, 52, tint)
-	view.draw_line(Vector2(340 - 114 * open, 321), Vector2(340 + 114 * open, 321), Color(tint, .64), 2, true)
+	var name := special_name(a)
+	line(view, name, 334, 19 + roundi(3.0 * open), Color("ffe6b4"))
+	# 一条对称的装饰线，随时间展开。
+	var width := 66.0 * open
+	view.draw_line(Vector2(PANEL.get_center().x - width, 344), Vector2(PANEL.get_center().x + width, 344),
+		Color(Cabinet.BRASS, .55), 1.2, true)
+	line(view, "已确认奖项", 366, 11, DIM)
+	for side in [-1.0, 1.0]:
+		Cabinet.bulb(view, Vector2(PANEL.get_center().x + side * 52.0, 356), 2.4, open, Cabinet.AMBER)
 
-static func _diamond(view, center: Vector2, radius: float, tone: Color) -> void:
-	view.draw_colored_polygon(PackedVector2Array([
-		center + Vector2(0, -radius), center + Vector2(radius, 0),
-		center + Vector2(0, radius), center + Vector2(-radius, 0)]), tone)
+## 演出导演是机台的可选部件：没有它（例如只画中央盘的测试）也照常显示。
+static func director(view):
+	return view.get("director")
 
-static func _draw_special(view, a: Dictionary, revealed: int, invested: int, closed: bool, profit: bool) -> void:
-	var kind := voice_kind(a)
-	var tint: Color = TYPE_COLORS.get(kind, BRASS)
-	if closed and not profit:
-		tint = Color("aabcad")
-	line(view, special_name(a), 181, 16, tint)
+static func _draw_special(view, a: Dictionary, revealed: int, invested: int, closed: bool) -> void:
+	var profit := closed and int(a.paid) - invested > 0
+	var tint: Color = Color("ffe6b4") if not closed or profit else Color("c8d4c6")
+	var show = director(view)
+	# 复合奖进入子奖项后换成子奖项的正式名称；父级标题期间仍是父级名称。
+	var title: String = special_name(a)
+	if show != null and not show.empty():
+		title = show.current_name(a)
+	var finishing: bool = show != null and show.finishing() and not closed
+	line(view, title, 330, 14, tint)
 	var total := int(a.paid) if closed else int(view.fruit_shown_total())
-	var amount_rect := Rect2(133, 180, 414, 52)
-	if kind == "random_big":
-		amount_rect = Rect2(284, 235, 258, 61)
-	_draw_close(view, kind, tint, closed, profit)
 	if view.total_label.visible:
-		_set_total(view, total, profit, amount_rect)
-	match kind:
-		"random_big":
-			_draw_random_big(view, a, revealed, tint, closed)
-		"small_triple":
-			_draw_small_triple(view, a, revealed, tint)
-		"large_triple":
-			_draw_large_triple(view, a, revealed, tint)
-		"super":
-			if a.special == Rules.CHICKEN_SUPER:
-				_draw_train(view, a, revealed, tint)
-			else:
-				_draw_super(view, a, revealed, tint)
-		_:
-			_draw_train(view, a, revealed, tint)
-	var footer := "已确认 %d / %d" % [revealed, a.gifts.size()]
-	if closed:
-		footer = "本轮结算  ·  投入 %s  ·  %s" % [money(invested, false), net_phrase(total - invested)]
-	elif Rules.is_continuous_award(a):
-		footer = "本轮累计获得  ·  %s" % footer
-	else:
-		footer += "  ·  累计获得"
-	line(view, footer, 346, 12, Kit.COIN_LIGHT if closed else MINT)
+		_set_total(view, total, profit, 0.0 if show == null else show.completion_pulse())
+	var footer := "已揭晓 %d / %d" % [revealed, a.gifts.size()]
+	if a.gifts.is_empty():
+		footer = "彩金到账"
+	if a.special == "train" and not closed:
+		footer = "已行进 %d 格" % revealed
+	# 复合奖的分段提示：父级只作分段标记，金额来自子事件。和脚注同一行，避免两行挤在一起。
+	var segment: Dictionary = {} if show == null else show.active_segment()
+	var tag := ""
+	if not closed and not segment.is_empty() and int(segment.get("order", 0)) > 0:
+		var count: int = show.segment_count()
+		tag = "第 %d / %d 段 · " % [int(segment.order), count]
+		if count <= 1:
+			tag = "×2 双倍结算 · " if str(a.get("special", "")) == "double_award" else ""
+	if finishing:
+		# 派奖完成：这一局的钱已经全部到账，先把「完成」说清楚，再进结算。
+		footer = "派奖完成  ·  投入 %s  ·  %s" % [money(invested, false), net_phrase(total - invested)]
+		tag = ""
+	elif closed:
+		footer = "投入 %s  ·  %s" % [money(invested, false), net_phrase(total - invested)]
+		# 复合奖：结果保持阶段保留子奖项摘要，玩家不用回忆刚才演了哪几段。
+		var record: Dictionary = view.get("hold") if view.get("hold") != null else {}
+		if record is Dictionary and str(record.get("summary", "")) != "":
+			footer = "%s  ·  %s" % [str(record.summary), net_phrase(total - invested)]
+	line(view, tag + footer, 396, 9, Kit.COIN_LIGHT if closed or finishing else MINT)
 
-static func _set_total(view, total: int, profit: bool, rect: Rect2) -> void:
+static func _set_total(view, total: int, profit: bool, pulse: float = 0.0) -> void:
 	var label: Label = view.total_label
-	label.position = rect.position
-	label.size = rect.size
+	label.position = AMOUNT_RECT.position
+	label.size = AMOUNT_RECT.size
+	label.pivot_offset = label.size * .5
 	label.text = money(total, true)
-	var points: int = 43 + view.font_size_bonus
+	var points: int = 38 + view.font_size_bonus
 	var font := label.get_theme_font("font")
 	var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
-	if width > rect.size.x - 16:
-		points = maxi(22, floori(points * (rect.size.x - 16) / width))
+	if width > AMOUNT_RECT.size.x - 12:
+		points = maxi(20, floori(points * (AMOUNT_RECT.size.x - 12) / width))
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	label.material = view.total_ink if profit else null
+	label.scale = Vector2.ONE * (1.0 + .13 * clampf(pulse, 0.0, 1.0))
 
-static func _portrait(view, a: Dictionary, index: int, center: Vector2, extent: float, tint: Color = Color.WHITE) -> void:
-	var tile: Array = Rules.TRACK[int(a.gifts[index])]
-	var portrait: Texture2D = view.replay_portrait if int(tile[0]) == Rules.REPLAY else view.portraits[int(tile[0])]
-	view.draw_texture_rect(portrait, view.fitted_portrait(portrait, center, extent), false, tint)
-
-static func _hit(view, a: Dictionary, index: int, length: float) -> float:
-	return FruitWin.envelope(view.fruit_lamp_hit_age(a, int(a.gifts[index])), length)
-
-static func _draw_random_big(view, a: Dictionary, revealed: int, tint: Color, closed: bool) -> void:
-	var center := Vector2(205, 259)
-	view.draw_circle(center, 64, Color(tint, .09), true, -1, true)
-	view.draw_arc(center, 63, 0, TAU, 54, Color(tint, .72), 2, true)
-	if revealed == 0:
-		view.draw_arc(center, 51, view.elapsed * 4, view.elapsed * 4 + PI * .7, 24, tint, 3, true)
-		view.ink("等待开图", Vector2(283, 267), 25, DIM, 257, true)
-		return
-	var hit := 0.0 if closed else _hit(view, a, 0, .30)
-	_portrait(view, a, 0, center, 119 - hit * 24)
-	var odds := int(Rules.TRACK[a.gifts[0]][1])
-	view.ink("实际倍率 ×%d" % odds, Vector2(282, 220), 17, tint, 260, true)
-	view.ink("本轮获得", Vector2(282, 315), 14, MINT, 260, true)
-
-static func _draw_train(view, a: Dictionary, revealed: int, tint: Color) -> void:
-	var count: int = a.gifts.size()
-	var gap := minf(34, 374.0 / maxf(1, count - 1))
-	var left := 340 - (count - 1) * gap * .5
-	for y in [303, 315]:
-		view.draw_line(Vector2(140, y), Vector2(540, y), Color(tint, .32), 2, true)
-	for i in range(count):
-		var center := Vector2(left + i * gap, 309)
-		var shade := Color(DIM, .38)
-		if i < revealed:
-			shade = tint if view.fruit_award(i) > 0 else DIM
-		view.box(Rect2(center - Vector2(5, 8), Vector2(10, 16)), shade, BED, 3, 1)
-	if revealed == 0:
-		line(view, "全圈派奖" if a.special == Rules.CHICKEN_SUPER else "列车发车", 273, 18, tint)
-		return
-	var index := revealed - 1
-	view.box(Rect2(184, 236, 312, 56), Color(tint, .10), Color(tint, .45), 8, 1)
-	_portrait(view, a, index, Vector2(222, 264), 44)
-	var unit := "格" if a.special == Rules.CHICKEN_SUPER else "节"
-	view.ink("第 %d %s" % [revealed, unit], Vector2(254, 270), 14, tint, 92)
-	view.ink(money(view.fruit_award(index)), Vector2(340, 273), 24,
-		Kit.COIN_LIGHT, 142, true)
-
-static func _draw_small_triple(view, a: Dictionary, revealed: int, tint: Color) -> void:
-	var pins := [Vector2(204, 277), Vector2(340, 267), Vector2(476, 277)]
-	view.draw_polyline(PackedVector2Array(pins), Color(tint, .43), 3, true)
-	for i in range(a.gifts.size()):
-		var center: Vector2 = pins[i]
-		var locked := i < revealed
-		var hit := _hit(view, a, i, .25) if locked else 0.0
-		var shade := tint if locked else COOL
-		view.draw_circle(center, 35, BED.darkened(.16), true, -1, true)
-		view.draw_arc(center, 35, 0, TAU, 40, shade, 2.5, true)
-		if locked:
-			_portrait(view, a, i, center + Vector2(0, -8 * hit), 61)
-			view.ink(money(view.fruit_award(i)), center + Vector2(-60, 51), 16, Kit.COIN_LIGHT, 120, true)
-		else:
-			_diamond(view, center, 8, shade)
-
-static func _draw_large_triple(view, a: Dictionary, revealed: int, tint: Color) -> void:
-	# Centre gate first, then the two wings, in committed order.
-	var gates := [Rect2(277, 228, 126, 99), Rect2(144, 244, 124, 83), Rect2(412, 244, 124, 83)]
-	for i in range(a.gifts.size()):
-		var rect: Rect2 = gates[i]
-		var center := rect.get_center()
-		var locked := i < revealed
-		view.box(rect, Color(tint, .12) if locked else BED.darkened(.21), tint if locked else COOL, 5, 2)
-		if locked:
-			_portrait(view, a, i, center - Vector2(0, 9), 61 if i == 0 else 51)
-			view.ink(money(view.fruit_award(i)), Vector2(rect.position.x, rect.end.y - 7), 16, Kit.COIN_LIGHT, rect.size.x, true)
-		var flight: int = view.flight_index()
-		if not locked or _hit(view, a, i, .42) > 0.0:
-			var opening := 0.0
-			if locked:
-				opening = 1 - _hit(view, a, i, .42)
-			elif flight == i:
-				var timing: Vector3 = view.award_times[i]
-				opening = .16 * smoothstep(timing.x, timing.z, view.elapsed)
-			var leaf := (rect.size.x * .5 - 3) * (1 - opening)
-			for side in [-1, 1]:
-				var left := rect.position.x + 2 if side < 0 else rect.end.x - 2 - leaf
-				view.draw_rect(Rect2(left, rect.position.y + 3, leaf, rect.size.y - 6), BED.lightened(.085))
-				view.draw_line(Vector2(left + leaf * .5, rect.position.y + 13),
-					Vector2(left + leaf * .5, rect.end.y - 13), Color(tint, .50), 1, true)
-
-static func _draw_super(view, a: Dictionary, revealed: int, tint: Color) -> void:
-	for i in range(a.gifts.size()):
-		var lane := Rect2(124 + (i % 4) * 109, 232 + floori(i / 4.0) * 48, 105, 43)
-		var locked := i < revealed
-		var hit := _hit(view, a, i, .26) if locked else 0.0
-		view.box(lane, Color(tint, .10) if locked else BED.darkened(.22),
-			Color(tint, .67) if locked else Color(COOL, .65), 6, 1)
-		if not locked:
-			_diamond(view, lane.get_center(), 4, COOL)
-			continue
-		if hit > 0.0:
-			view.draw_rect(lane.grow(-3), Color(tint, .12 * hit))
-		_portrait(view, a, i, lane.position + Vector2(21, 21), 32 + 3 * hit)
-		var value: int = view.fruit_award(i)
-		view.ink(money(value), lane.position + Vector2(40, 27), 13, Kit.COIN_LIGHT, 62, true)
-
-static func _draw_close(view, kind: String, tint: Color, closed: bool, profit: bool) -> void:
-	if not closed or not view.fruit_win.active:
-		return
-	var progress: float = clampf(view.fruit_win.time / close_time(kind), 0.0, 1.0)
-	var shade := Color(tint, (1 - progress) * (.74 if profit else .42))
-	match kind:
-		"random_big":
-			view.draw_arc(Vector2(205, 259), 67, -PI / 2, -PI / 2 + TAU * progress, 48, shade, 2, true)
-		"train":
-			var width := 204 * (1.0 - pow(1 - progress, 3))
-			view.draw_line(Vector2(340 - width, 330), Vector2(340 + width, 330), shade, 2, true)
-		"small_triple":
-			for i in range(3):
-				_diamond(view, Vector2(204 + i * 136, 234 - sin(progress * PI) * 10), 4, shade)
-		"large_triple":
-			for side in [-1, 1]:
-				var x: float = 340 + side * lerpf(210, 134, progress)
-				view.draw_line(Vector2(x, 191), Vector2(x, 224), shade, 5, true)
-		"super":
-			var radius := 51 + 155 * progress
-			view.draw_rect(Rect2(340 - radius, 185, radius * 2, 45), shade, false, 2, true)
-
-## 单次派彩：最大数字是真实派彩，倍率退到脚注，净盈亏落在明细行。
+## 单次派彩：最大数字是真实派彩，倍率退到标题行，净盈亏落在明细行。
 static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gold: bool) -> void:
 	var settled: bool = view.motion.is_empty() and not view.fruit_win.active
 	var paid := int(a.paid)
-	line(view, "本轮获得" if paid > 0 else "本轮未获得金币", 183, 20, GOLD if money_gold else INK)
 	var lamp := int(a.stop)
 	var odds := int(Rules.TRACK[lamp][1])
-	# 倍率降级为标题行右端的辅助信息，不参与金币数字的视觉中心。
-	view.ink("×%d" % odds, Vector2(LEFT + SPAN - 76, 183), 13, AMBER, 76, true)
-	var age: float = 3.0 if settled else view.fruit_lamp_hit_age(a, lamp)
-	view.draw_fruit_reveal(lamp, age, settled)
+	line(view, "本轮获得" if paid > 0 else "本轮未获得金币", 330, 14,
+		Color("ffe6b4") if money_gold or paid > 0 else INK)
+	view.ink("×%d" % odds, Vector2(PANEL.position.x + PANEL.size.x - 58, 330), 10, AMBER, 46, true)
 	# 倍率先在数字位闪一下，再折成脚注；随后同一位置开始数真实派彩。
+	var age: float = 3.0 if settled else view.fruit_lamp_hit_age(a, lamp)
 	if not settled and age < FruitWin.NET_START:
 		view.fruit_win.multiplier.visible = false
 		view.fruit_win.show_multiplier(odds, age - FruitWin.MULTIPLIER_START,
 			smoothstep(FruitWin.MULTIPLIER_START + FruitWin.MULTIPLIER_HOLD, FruitWin.NET_START, age),
-			Vector2(340, 286), 21 + view.font_size_bonus)
+			Vector2(PANEL.get_center().x, 356), 16 + view.font_size_bonus)
 		view.fruit_win.payout_label.hide()
+		line(view, "投入 %s" % money(invested, false), 396, 9, Kit.COIN_LIGHT)
 		return
 	var counted: float = 0.0 if settled else age - FruitWin.NET_START
 	view.fruit_win.multiplier.hide()
 	view.fruit_win.show_payout(paid, money_gold, counted, 0.0 if settled else FruitWin.NET_COUNT,
-		FruitWin.NET_BOUNCE, 286)
-	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 344, 13, Kit.COIN_LIGHT)
+		FruitWin.NET_BOUNCE, 352)
+	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 396, 9, Kit.COIN_LIGHT)
