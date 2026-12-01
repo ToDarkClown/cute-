@@ -1,0 +1,762 @@
+{
+  "track": [
+    [
+      6,
+      10,
+      30089
+    ],
+    [
+      4,
+      20,
+      12420
+    ],
+    [
+      0,
+      60,
+      1000
+    ],
+    [
+      0,
+      120,
+      200
+    ],
+    [
+      0,
+      30,
+      1983
+    ],
+    [
+      7,
+      5,
+      22273
+    ],
+    [
+      5,
+      15,
+      14469
+    ],
+    [
+      3,
+      20,
+      21235
+    ],
+    [
+      3,
+      3,
+      114865
+    ],
+    [
+      -1,
+      0,
+      75000
+    ],
+    [
+      7,
+      5,
+      22273
+    ],
+    [
+      6,
+      2,
+      109491
+    ],
+    [
+      6,
+      10,
+      30089
+    ],
+    [
+      4,
+      3,
+      49290
+    ],
+    [
+      1,
+      3,
+      96844
+    ],
+    [
+      1,
+      40,
+      7953
+    ],
+    [
+      7,
+      5,
+      22273
+    ],
+    [
+      5,
+      3,
+      91181
+    ],
+    [
+      5,
+      15,
+      14469
+    ],
+    [
+      2,
+      30,
+      12516
+    ],
+    [
+      2,
+      3,
+      103524
+    ],
+    [
+      -1,
+      0,
+      75000
+    ],
+    [
+      7,
+      5,
+      22273
+    ],
+    [
+      4,
+      3,
+      49290
+    ]
+  ],
+  "actors": [
+    "deepseek",
+    "claude",
+    "bell",
+    "wind_hare",
+    "healer",
+    "clover_medic",
+    "longneck",
+    "shell_thrower"
+  ],
+  "labels": [
+    "篮球鸡",
+    "萝卜猫",
+    "铃铛",
+    "顺风哨兔",
+    "叶帽",
+    "三叶药果",
+    "哨兵",
+    "果壳投筐怪"
+  ],
+  "large": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    12,
+    15,
+    16,
+    18,
+    19,
+    22
+  ],
+  "small": [
+    8,
+    11,
+    13,
+    14,
+    17,
+    20,
+    23
+  ],
+  "low": [
+    5,
+    8,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    20,
+    22,
+    23
+  ],
+  "sides": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      10,
+      11
+    ],
+    [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    [
+      18,
+      19,
+      20,
+      22,
+      23
+    ]
+  ],
+  "side_chickens": [
+    2,
+    4
+  ],
+  "center_chicken": 3,
+  "side_extra_weight": 1800,
+  "ratio_scale": 10000,
+  "low_weight": 8000,
+  "train_lengths": [
+    2,
+    24
+  ],
+  "level_weights": [
+    7950,
+    1500,
+    450,
+    80,
+    20
+  ],
+  "central": [
+    "grand_slam",
+    "train",
+    "large_triple",
+    "nine_lotus",
+    "eight_dragons",
+    "lucky_six",
+    "small_slam",
+    "jackpot"
+  ],
+  "jackpot": {
+    "seed": 100,
+    "max": 5000,
+    "increment": 1
+  },
+  "awards": {
+    "lucky_lamp": {
+      "number": 1,
+      "id": "lucky_lamp",
+      "name": "幸运送灯",
+      "voice_text": "幸运送灯",
+      "audio_id": "lucky_lamp",
+      "level": 1,
+      "rule": "大图格中亮起一格，按该格的固定倍率结算。",
+      "event_type": "lucky_lamp",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "幸运送灯",
+      "kind": "sample",
+      "weight": 4,
+      "count": 1,
+      "pool": "large",
+      "voice_file": "lucky_lamp.wav",
+      "voice_enabled": false
+    },
+    "small_apple": {
+      "number": 2,
+      "id": "small_apple",
+      "name": "小苹果",
+      "voice_text": "小苹果",
+      "audio_id": "small_apple",
+      "level": 1,
+      "rule": "四个果壳投筐怪格全部亮灯，各按固定倍率结算。",
+      "event_type": "small_apple",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "小苹果",
+      "kind": "fixed",
+      "weight": 1,
+      "cells": [
+        5,
+        10,
+        16,
+        22
+      ],
+      "voice_file": "small_apple.wav"
+    },
+    "double_cannon": {
+      "number": 3,
+      "id": "double_cannon",
+      "name": "双响炮",
+      "voice_text": "双响炮",
+      "audio_id": "double_cannon",
+      "level": 1,
+      "rule": "两格依次亮灯，每格按对应角色的投入和固定倍率结算。",
+      "event_type": "double_cannon",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "双响炮",
+      "kind": "sample",
+      "weight": 2,
+      "count": 2,
+      "pool": "eligible",
+      "voice_file": "double_cannon.wav"
+    },
+    "small_four": {
+      "number": 4,
+      "id": "small_four",
+      "name": "小四喜",
+      "voice_text": "小四喜",
+      "audio_id": "small_four",
+      "level": 1,
+      "rule": "四个不同小倍率格依次亮灯，各按固定倍率结算。",
+      "event_type": "small_four",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "小四喜",
+      "kind": "sample",
+      "weight": 4,
+      "count": 4,
+      "pool": "small",
+      "voice_file": "small_four.wav"
+    },
+    "lightning": {
+      "number": 5,
+      "id": "lightning",
+      "name": "霹雳闪电",
+      "voice_text": "霹雳闪电",
+      "audio_id": "lightning",
+      "level": 1,
+      "rule": "三格依次亮灯，各按固定倍率结算。",
+      "event_type": "lightning",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "霹雳闪电",
+      "kind": "sample",
+      "weight": 1,
+      "count": 3,
+      "pool": "eligible",
+      "voice_file": "lightning.wav"
+    },
+    "small_triple": {
+      "number": 6,
+      "id": "small_triple",
+      "name": "小三元",
+      "voice_text": "小三元",
+      "audio_id": "small_triple",
+      "level": 2,
+      "rule": "指定的哨兵、叶帽、三叶药果大图格各亮一次。",
+      "event_type": "small_triple",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "小三元",
+      "kind": "fixed",
+      "weight": 2,
+      "cells": [
+        0,
+        1,
+        6
+      ],
+      "voice_file": "fruit_voice_small_triple.wav"
+    },
+    "large_four": {
+      "number": 7,
+      "id": "large_four",
+      "name": "大四喜",
+      "voice_text": "大四喜",
+      "audio_id": "large_four",
+      "level": 2,
+      "rule": "指定的萝卜猫、铃铛、顺风哨兔、叶帽大图格各亮一次。",
+      "event_type": "large_four",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "大四喜",
+      "kind": "fixed",
+      "weight": 1,
+      "cells": [
+        15,
+        19,
+        7,
+        1
+      ],
+      "voice_file": "large_four.wav"
+    },
+    "flower_shower": {
+      "number": 8,
+      "id": "flower_shower",
+      "name": "天女散花",
+      "voice_text": "天女散花",
+      "audio_id": "flower_shower",
+      "level": 2,
+      "rule": "五个不同格依次亮灯，各按固定倍率结算。",
+      "event_type": "flower_shower",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "天女散花",
+      "kind": "sample",
+      "weight": 1,
+      "count": 5,
+      "pool": "eligible",
+      "voice_file": "flower_shower.wav"
+    },
+    "four_seas": {
+      "number": 9,
+      "id": "four_seas",
+      "name": "纵横四海",
+      "voice_text": "纵横四海",
+      "audio_id": "four_seas",
+      "level": 2,
+      "rule": "从上边开始顺时针，每条边选一格；角落归顺时针离开该角的边。",
+      "event_type": "four_seas",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "纵横四海",
+      "kind": "sides",
+      "weight": 3,
+      "voice_file": "four_seas.wav"
+    },
+    "train": {
+      "number": 10,
+      "id": "train",
+      "name": "开火车",
+      "voice_text": "开火车",
+      "audio_id": "train",
+      "level": 3,
+      "rule": "从停灯格的下一格出发，行进 2 至 24 格。经过派奖格时继续前行。",
+      "event_type": "train",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "开火车",
+      "kind": "train",
+      "weight": 2,
+      "voice_file": "fruit_voice_train.wav"
+    },
+    "large_triple": {
+      "number": 11,
+      "id": "large_triple",
+      "name": "大三元",
+      "voice_text": "大三元",
+      "audio_id": "large_triple",
+      "level": 3,
+      "rule": "指定的顺风哨兔、铃铛、萝卜猫大图格各亮一次。",
+      "event_type": "large_triple",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "大三元",
+      "kind": "fixed",
+      "weight": 1,
+      "cells": [
+        7,
+        19,
+        15
+      ],
+      "voice_file": "fruit_voice_big_triple.wav"
+    },
+    "lucky_six": {
+      "number": 12,
+      "id": "lucky_six",
+      "name": "六六大顺",
+      "voice_text": "六六大顺",
+      "audio_id": "lucky_six",
+      "level": 3,
+      "rule": "六个不同格依次亮灯，各按固定倍率结算。",
+      "event_type": "lucky_six",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "六六大顺",
+      "kind": "sample",
+      "weight": 2,
+      "count": 6,
+      "pool": "eligible",
+      "voice_file": "lucky_six.wav"
+    },
+    "eight_dragons": {
+      "number": 13,
+      "id": "eight_dragons",
+      "name": "天龙八部",
+      "voice_text": "天龙八部",
+      "audio_id": "eight_dragons",
+      "level": 3,
+      "rule": "八位角色各亮一个格位，各按固定倍率结算。",
+      "event_type": "eight_dragons",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "天龙八部",
+      "kind": "actors",
+      "weight": 1,
+      "voice_file": "eight_dragons.wav"
+    },
+    "nine_lotus": {
+      "number": 14,
+      "id": "nine_lotus",
+      "name": "九莲宝灯",
+      "voice_text": "九莲宝灯",
+      "audio_id": "nine_lotus",
+      "level": 3,
+      "rule": "九个不同格依次亮灯，各按固定倍率结算。",
+      "event_type": "nine_lotus",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "九莲宝灯",
+      "kind": "sample",
+      "weight": 1,
+      "count": 9,
+      "pool": "eligible",
+      "voice_file": "nine_lotus.wav"
+    },
+    "small_slam": {
+      "number": 15,
+      "id": "small_slam",
+      "name": "小满贯",
+      "voice_text": "小满贯",
+      "audio_id": "small_slam",
+      "level": 3,
+      "rule": "盘面上全部 ×2、×3 小图格各亮一次。",
+      "event_type": "small_slam",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "小满贯",
+      "kind": "fixed",
+      "weight": 3,
+      "cells": [
+        8,
+        11,
+        13,
+        14,
+        17,
+        20,
+        23
+      ],
+      "voice_file": "small_slam.wav"
+    },
+    "all_win": {
+      "number": 16,
+      "id": "all_win",
+      "name": "通通有奖",
+      "voice_text": "通通有奖",
+      "audio_id": "all_win",
+      "level": 3,
+      "rule": "八位角色各亮一个最低倍率格，各按固定倍率结算。同倍率时取顺时针首格。",
+      "event_type": "all_win",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "bonus_cell",
+        "side_chicken",
+        "compound"
+      ],
+      "history_name": "通通有奖",
+      "kind": "minimum",
+      "weight": 3,
+      "voice_file": "all_win.wav"
+    },
+    "double_award": {
+      "number": 17,
+      "id": "double_award",
+      "name": "双倍派奖",
+      "voice_text": "双倍派奖",
+      "audio_id": "double_award",
+      "level": 4,
+      "rule": "先选一个基础花式奖，再将该奖的格位派彩合计翻倍。",
+      "event_type": "double_award",
+      "central": false,
+      "compound": true,
+      "sources": [
+        "bonus_cell"
+      ],
+      "history_name": "双倍派奖",
+      "kind": "double",
+      "weight": 2,
+      "voice_file": "double_award.wav"
+    },
+    "chain_award": {
+      "number": 18,
+      "id": "chain_award",
+      "name": "连环派奖",
+      "voice_text": "连环派奖",
+      "audio_id": "chain_award",
+      "level": 4,
+      "rule": "连续揭晓两个不同的基础花式奖，合并派奖。",
+      "event_type": "chain_award",
+      "central": false,
+      "compound": true,
+      "sources": [
+        "bonus_cell"
+      ],
+      "history_name": "连环派奖",
+      "kind": "chain",
+      "weight": 1,
+      "voice_file": "chain_award.wav"
+    },
+    "extra_award": {
+      "number": 19,
+      "id": "extra_award",
+      "name": "追加派奖",
+      "voice_text": "追加派奖",
+      "audio_id": "extra_award",
+      "level": 4,
+      "rule": "揭晓一个基础花式奖，再独立选一次，可以获得同一奖项。",
+      "event_type": "extra_award",
+      "central": false,
+      "compound": true,
+      "sources": [
+        "bonus_cell"
+      ],
+      "history_name": "追加派奖",
+      "kind": "extra",
+      "weight": 1,
+      "voice_file": "extra_award.wav"
+    },
+    "grand_slam": {
+      "number": 20,
+      "id": "grand_slam",
+      "name": "大满贯",
+      "voice_text": "大满贯",
+      "audio_id": "grand_slam",
+      "level": 5,
+      "rule": "八位角色各亮一个最高倍率格，各格派彩相加后翻倍。同倍率时取顺时针首格。",
+      "event_type": "grand_slam",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell"
+      ],
+      "history_name": "大满贯",
+      "kind": "maximum",
+      "weight": 2,
+      "voice_file": "fruit_voice_super_jackpot.wav"
+    },
+    "chicken_super": {
+      "number": 21,
+      "id": "chicken_super",
+      "name": "超级大奖",
+      "voice_text": "超级大奖",
+      "audio_id": "chicken_super",
+      "level": 5,
+      "rule": "停在中央篮球鸡后，从下一格起环绕一整圈，最后结算中央篮球鸡格。派奖格只经过。",
+      "event_type": "chicken_super",
+      "central": false,
+      "compound": false,
+      "sources": [
+        "center_chicken"
+      ],
+      "history_name": "超级大奖",
+      "kind": "full",
+      "weight": 0,
+      "voice_file": "chicken_super.wav"
+    },
+    "jackpot": {
+      "number": 22,
+      "id": "jackpot",
+      "name": "幸运彩金",
+      "voice_text": "幸运彩金",
+      "audio_id": "jackpot",
+      "level": 5,
+      "rule": "领取开奖前显示的完整彩金，彩金随后重置。",
+      "event_type": "jackpot",
+      "central": true,
+      "compound": false,
+      "sources": [
+        "bonus_cell"
+      ],
+      "history_name": "幸运彩金",
+      "kind": "jackpot",
+      "weight": 3,
+      "voice_file": "jackpot.wav"
+    }
+  },
+  "notices": {
+    "bonus_trigger": {
+      "id": "bonus_trigger",
+      "voice_text": "幸运派奖",
+      "voice_file": "bonus_trigger.wav",
+      "voice_enabled": false
+    },
+    "congratulations": {
+      "id": "congratulations",
+      "voice_text": "恭喜中奖",
+      "voice_file": "congratulations.wav",
+      "voice_enabled": false
+    }
+  },
+  "voice_directory": "res://assets/audio/s5/fruit_machine_v3/voice/"
+}

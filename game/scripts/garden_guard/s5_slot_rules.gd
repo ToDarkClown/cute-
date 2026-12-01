@@ -7,44 +7,38 @@ const REELS := "play_slots"
 const FRUIT := "play_fruit"
 const NAMES = {REELS: "摇杆老虎机", FRUIT: "跑灯水果机"}
 const VERSION := 8
-const REPLAY := -1
+const FRUIT_VERSION := 9
+const Fruit := preload("res://scripts/garden_guard/s6_fruit_rules.gd")
+const REPLAY := Fruit.SYSTEM
 const REPLAY_ACTOR := "frost_moth"
 const REPLAY_LABEL := "霜扇蛾"
-const SPECIAL_NAMES = {"super": "大满贯", "train": "开火车", "large_triple": "大三元", "small_triple": "小三元"}
-const SMALL_CHICKEN_LAMPS := [2, 4]
-const BIG_CHICKEN_LAMP := 3
+static var SPECIAL_NAMES: Dictionary = fruit_names()
 const CHICKEN_SUPER := "chicken_super"
-const FRUIT_BET_STEP := 100
-const FRUIT_BET_MAX := 10000
+const FRUIT_BET_STEP := Fruit.BET_STEP
+const FRUIT_BET_MAX := Fruit.BET_MAX
 static var schedule: Dictionary = Economy.config().cabinets
 static var STAKES: Array = schedule.stakes.map(func(value): return int(value))
-static var TRACK: Array = schedule.fruit.track.map(func(tile): return tile.map(func(value): return int(value)))
-static var FRUIT_ACTORS: Array = schedule.fruit.actors
-static var FRUIT_LABELS: Array = schedule.fruit.labels
+static var TRACK: Array = Fruit.track
+static var FRUIT_ACTORS: Array = Fruit.config.actors
+static var FRUIT_LABELS: Array = Fruit.config.labels
 static var REEL_ACTORS: Array = schedule.reels.actors
 static var LINES: Array = schedule.reels.lines.map(func(line): return line.map(func(cell): return int(cell)))
+## Compatibility for archived V3 capture fixtures. V4 uses Fruit.config.awards.
 static var SPECIAL_LAMPS: Dictionary = schedule.fruit.special_lamps
-static var SPECIAL_RULES: Dictionary = {
-	"super": "八位角色各取一个最高倍率格，合计派彩再乘 %d。" % schedule.fruit.super_factor,
-	"train": "从抽奖格下一格起等概率前进 %d–%d 格，经过抽奖格继续前进。" % [schedule.fruit.train_lengths[0], schedule.fruit.train_lengths[1]],
-	"large_triple": "按指定的三个大图格分别派彩。",
-	"small_triple": "按指定的三个大图格分别派彩。",
-}
-static var stop_weight: int = TRACK.reduce(func(total, tile): return total + int(tile[2]), 0)
+static var stop_weight: int = Fruit.stop_weight
+
+static func fruit_names() -> Dictionary:
+	var result := {}
+	for id in Fruit.config.awards:
+		result[id] = Fruit.config.awards[id].name
+	result["super"] = result.grand_slam
+	return result
 
 static func draw_cells() -> Array:
-	var cells := []
-	for i in range(TRACK.size()):
-		if TRACK[i][0] == REPLAY:
-			cells.append(i)
-	return cells
+	return Fruit.bonus.duplicate()
 
 static func large_lamps() -> Array:
-	var cells := []
-	for i in range(TRACK.size()):
-		if TRACK[i][1] >= schedule.fruit.large_lamp_min:
-			cells.append(i)
-	return cells
+	return Fruit.config.large.duplicate()
 
 static func valid_stake(value: Variant, allow_zero: bool = false) -> bool:
 	return (value is int or value is float) and value == int(value) \
@@ -58,7 +52,7 @@ static func new_game(kind: String, seed_value: int) -> Dictionary:
 	empty_bets.resize(FRUIT_ACTORS.size())
 	empty_bets.fill(0)
 	return {
-		"version": VERSION, "kind": kind, "paused": false, "rng": maxi(1, seed_value),
+		"version": FRUIT_VERSION if kind == FRUIT else VERSION, "kind": kind, "paused": false, "rng": maxi(1, seed_value),
 		"grid": [0, 1, 2, 2, 1, 0, 1, 2, 0], "stake": int(schedule.stakes[0]),
 		"staked": empty_bets.duplicate(), "repeat_bets": empty_bets,
 		"stop": -1, "gifts": [], "special": "", "paid": 0, "round_stake": 0,
@@ -86,11 +80,10 @@ static func bet_total(bets: Array) -> int:
 	return bets.reduce(func(total, bet): return total + int(bet), 0)
 
 static func valid_bets(values: Variant, kind: String = FRUIT) -> bool:
+	if kind == FRUIT:
+		return Fruit.valid_bets(values)
 	return values is Array and values.size() == FRUIT_ACTORS.size() \
-		and values.all(func(value):
-			if kind == FRUIT:
-				return ArcadeRandom.integer(value, 0, FRUIT_BET_MAX) and int(value) % FRUIT_BET_STEP == 0
-			return valid_stake(value, true))
+		and values.all(func(value): return valid_stake(value, true))
 
 static func reel_payout(stake: int, lines: int) -> int:
 	@warning_ignore("integer_division")
@@ -104,51 +97,24 @@ static func reel_outcome(a: Dictionary) -> int:
 	return reel_payout(int(a.round_stake), winning_lines(a.grid).size())
 
 static func next_light(a: Dictionary) -> int:
-	var roll := random_index(a, stop_weight)
-	for i in range(TRACK.size()):
-		roll -= int(TRACK[i][2])
-		if roll < 0:
-			return i
-	return 0
+	return Fruit.pick(a, range(TRACK.size()), TRACK.map(func(tile): return tile[2]))
 
 static func prize_for_lamp(a: Dictionary, index: int) -> int:
-	var tile: Array = TRACK[index]
-	if tile[0] == REPLAY:
-		return 0
-	var factor := int(schedule.fruit.super_factor) if a.special == "super" else 1
-	return int(a.staked[int(tile[0])]) * int(tile[1]) * factor
+	return int(Fruit.lamp(a.staked, index, 2 if a.special in ["super", "grand_slam"] else 1).paid)
 
 static func fruit_payout(a: Dictionary) -> int:
-	var payout := chicken_base(a)
-	for lamp in a.gifts if not a.gifts.is_empty() else [a.stop]:
-		payout += prize_for_lamp(a, int(lamp))
-	return payout
+	return int(a.fruit_result.paid) if a.has("fruit_result") else 0
 
 static func chicken_base(a: Dictionary) -> int:
-	if int(a.stop) in SMALL_CHICKEN_LAMPS and not a.gifts.is_empty():
-		var tile: Array = TRACK[int(a.stop)]
-		return int(a.staked[int(tile[0])]) * int(tile[1])
+	if a.has("fruit_result") and not a.fruit_result.events.is_empty():
+		return int(a.fruit_result.base.get("paid", 0))
 	return 0
 
 static func is_continuous_award(a: Dictionary) -> bool:
 	return a.special in ["train", CHICKEN_SUPER]
 
-static func draw_special(a: Dictionary, jackpots_only: bool = false) -> String:
-	var branches: Dictionary = schedule.fruit.branches
-	var modes: Array = SPECIAL_NAMES.keys() if jackpots_only else branches.keys()
-	var total: int = modes.reduce(func(sum, mode): return sum + int(branches[mode]), 0)
-	var roll := random_index(a, total)
-	for mode in modes:
-		roll -= int(branches[mode])
-		if roll < 0:
-			return mode
-	return ""
-
 static func train_lamps(stop: int, length: int) -> Array:
-	var path := []
-	for offset in range(1, length + 1):
-		path.append((stop + offset) % TRACK.size())
-	return path
+	return Fruit.crossing(stop, length)
 
 static func next_stake(current: int, direction: int, allow_zero: bool) -> int:
 	var choices: Array = STAKES.duplicate()
@@ -166,58 +132,39 @@ static func adjust_bet(a: Dictionary, balance: int, index: int, amount: int) -> 
 	a.repeat_bets[index] = next
 	return true
 
-static func boosted_jackpot_stop(a: Dictionary, multiplier: int, cells: Array) -> int:
-	var draw_weight: int = cells.reduce(func(total, cell): return total + int(TRACK[cell][2]), 0)
-	var branches: Dictionary = schedule.fruit.branches
-	var branch_weight: int = branches.values().reduce(func(total, weight): return total + int(weight), 0)
-	var jackpot_branch_weight: int = SPECIAL_NAMES.keys().reduce(func(total, mode): return total + int(branches[mode]), 0)
-	var jackpot_weight := draw_weight * jackpot_branch_weight
-	var other_weight := stop_weight * branch_weight - jackpot_weight
-	# Mix in a forced jackpot with probability (target - base) / (1 - base).
-	var boost_weight := (multiplier - 1) * jackpot_weight
-	if boost_weight < other_weight and random_index(a, other_weight) >= boost_weight:
-		return -1
-	var roll := random_index(a, draw_weight)
-	for cell in cells:
-		roll -= int(TRACK[cell][2])
-		if roll < 0:
-			return int(cell)
-	return -1
+static func fruit_outcome(a: Dictionary, pool: int = -1) -> int:
+	var result := Fruit.roll(a, a.repeat_bets, pool if pool >= 0 else int(Fruit.config.jackpot.seed))
+	apply_fruit_result(a, result)
+	return int(result.paid)
 
-static func fruit_outcome(a: Dictionary, special_multiplier: int = 1) -> int:
-	a.staked = a.repeat_bets.duplicate()
-	var cells := draw_cells()
-	var jackpot_stop := boosted_jackpot_stop(a, special_multiplier, cells) if special_multiplier > 1 else -1
-	a.stop = jackpot_stop if jackpot_stop >= 0 else next_light(a)
-	a.special = ""
+static func apply_fruit_result(a: Dictionary, result: Dictionary) -> void:
+	a.fruit_result = result
+	a.staked = result.bets.duplicate()
+	a.stop = result.stop
+	a.special = "" if result.events.is_empty() else result.events[0].id
 	a.gifts = []
-	if int(a.stop) == BIG_CHICKEN_LAMP:
-		a.special = CHICKEN_SUPER
-		a.gifts = train_lamps(a.stop, TRACK.size())
-	elif int(a.stop) in SMALL_CHICKEN_LAMPS:
-		var mode := draw_special(a)
-		if mode in SPECIAL_NAMES:
-			set_special_gifts(a, mode)
-	elif int(a.stop) in cells:
-		var mode := draw_special(a, jackpot_stop >= 0)
-		if mode == "large_lamp":
-			var eligible := large_lamps()
-			a.gifts = [eligible[random_index(a, eligible.size())]]
-		else:
-			set_special_gifts(a, mode)
+	a.gift_amounts = []
+	for entry in result.events:
+		for cell in entry.cells:
+			a.gifts.append(cell.cell)
+			a.gift_amounts.append(cell.paid)
+	a.paid = result.paid
 	a.spun = true
-	return fruit_payout(a)
 
-static func set_special_gifts(a: Dictionary, mode: String) -> void:
-	a.special = mode
-	if mode == "train":
-		var bounds: Array = schedule.fruit.train_lengths
-		a.gifts = train_lamps(a.stop, int(bounds[0]) + random_index(a, int(bounds[1] - bounds[0] + 1)))
-	else:
-		a.gifts = SPECIAL_LAMPS[mode].map(func(lamp): return int(lamp))
+static func migrate_fruit(camp: Dictionary) -> void:
+	var a: Dictionary = camp.activity
+	if a.get("kind") != FRUIT or a.get("version") != VERSION:
+		return
+	var replacement := new_game(FRUIT, int(a.rng))
+	for key in ["id", "actor", "repeat_bets"]:
+		replacement[key] = a[key]
+	camp.activity = replacement
+	if not camp.has("fruit_v4"):
+		camp.fruit_v4 = Fruit.history_default()
+	camp.fruit_v4.bets = replacement.repeat_bets.duplicate()
 
 static func valid(a: Dictionary) -> bool:
-	if a.get("version") != VERSION or not is_slot(a):
+	if not is_slot(a) or (a.get("version") != VERSION and not (a.kind == FRUIT and a.get("version") == FRUIT_VERSION)):
 		return false
 	for key in ["paused", "spun"]:
 		if not a.get(key) is bool:
@@ -241,28 +188,24 @@ static func valid(a: Dictionary) -> bool:
 		return false
 	if not a.spun:
 		return a.paid == 0 and a.round_stake == 0 and a.stop == -1 and a.gifts.is_empty() \
-			and a.special.is_empty() and bet_total(a.staked) == 0
+			and a.special.is_empty() and bet_total(a.staked) == 0 and not a.has("fruit_result")
 	if a.kind == REELS:
 		return a.stop == -1 and a.gifts.is_empty() and a.special.is_empty() and a.round_stake > 0 \
 			and a.paid <= reel_payout(int(a.round_stake), winning_lines(a.grid).size())
 	if a.stop < 0 or a.round_stake != 0 or bet_total(a.staked) == 0:
 		return false
-	if a.special == CHICKEN_SUPER:
-		if int(a.stop) != BIG_CHICKEN_LAMP or a.gifts.map(func(lamp): return int(lamp)) != train_lamps(int(a.stop), TRACK.size()):
-			return false
-	elif int(a.stop) not in draw_cells() and (int(a.stop) not in SMALL_CHICKEN_LAMPS or a.special.is_empty()):
-		if not a.special.is_empty() or not a.gifts.is_empty():
-			return false
-	elif a.special == "train":
-		var bounds: Array = schedule.fruit.train_lengths
-		if a.gifts.size() < bounds[0] or a.gifts.size() > bounds[1] or a.gifts.map(func(lamp): return int(lamp)) != train_lamps(int(a.stop), a.gifts.size()):
-			return false
-	elif a.special.is_empty():
-		if a.gifts.size() != 1 or int(a.gifts[0]) not in large_lamps():
-			return false
-	elif not SPECIAL_LAMPS.has(a.special) or a.gifts.map(func(lamp): return int(lamp)) != SPECIAL_LAMPS[a.special].map(func(lamp): return int(lamp)):
+	if a.version == VERSION:
+		# V3 results were already paid. Retain their validated settings and RNG,
+		# then reopen the V4 cabinet at idle without reinterpreting old payouts.
+		return a.gifts.size() <= TRACK.size() and a.special in ["", "super", "train",
+			"small_triple", "large_triple", CHICKEN_SUPER]
+	var result: Variant = a.get("fruit_result")
+	if not Fruit.valid_round(result, a.staked) or result.stop != a.stop or result.paid != a.paid:
 		return false
-	return a.paid <= fruit_payout(a)
+	var rebuilt := {}
+	apply_fruit_result(rebuilt, result)
+	return Fruit.matches(a.gifts, rebuilt.gifts) and rebuilt.special == a.special \
+		and Fruit.matches(a.get("gift_amounts"), rebuilt.gift_amounts)
 
 static func reel_distribution() -> Array:
 	var counts := []

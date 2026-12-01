@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] texture (res://scripts/garden_guard/art_library.gd:10)
+       [1] tex (res://scripts/garden_guard/s5_ground_art.gd:19)
+       [2] granary (res://scripts/garden_guard/s5_ground_art.gd:216)
+       [3] _draw (res://scripts/garden_guard/s5_main_view.gd:2892)
+TIMELINE {"cells":1,"id":"lucky_lamp","span":1.865,"step":1.865,"tail":0.6,"title":0.92,"total":8.825}
+TIMELINE {"cells":4,"id":"small_apple","span":2.4,"step":0.6,"tail":1.0,"title":1.319,"total":10.159}
+TIMELINE {"cells":2,"id":"double_cannon","span":1.2,"step":0.6,"tail":1.0,"title":1.476,"total":9.116}
+TIMELINE {"cells":4,"id":"small_four","span":2.4,"step":0.6,"tail":1.0,"title":1.267,"total":10.107}
+TIMELINE {"cells":3,"id":"lightning","span":1.8,"step":0.6,"tail":1.0,"title":1.372,"total":9.612}
+TIMELINE {"cells":3,"id":"small_triple","span":1.8,"step":0.6,"tail":1.0,"title":1.581,"total":9.821}
+TIMELINE {"cells":4,"id":"large_four","span":2.4,"step":0.6,"tail":1.0,"title":1.555,"total":10.394}
+TIMELINE {"cells":5,"id":"flower_shower","span":3.0,"step":0.6,"tail":1.0,"title":1.633,"total":11.073}
+TIMELINE {"cells":4,"id":"four_seas","span":2.4,"step":0.6,"tail":1.0,"title":1.816,"total":10.656}
+TIMELINE {"cells":7,"id":"train","span":4.9,"step":0.7,"tail":1.0,"title":2.201,"total":13.541}
+TIMELINE {"cells":3,"id":"large_triple","span":1.8,"step":0.6,"tail":1.0,"title":1.842,"total":10.082}
+TIMELINE {"cells":6,"id":"lucky_six","span":3.6,"step":0.6,"tail":1.0,"title":1.868,"total":11.908}
+TIMELINE {"cells":8,"id":"eight_dragons","span":4.8,"step":0.6,"tail":1.0,"title":1.502,"total":12.742}
+TIMELINE {"cells":9,"id":"nine_lotus","span":5.4,"step":0.6,"tail":1.0,"title":1.972,"total":13.812}
+TIMELINE {"cells":7,"id":"small_slam","span":4.2,"step":0.6,"tail":1.0,"title":1.737,"total":12.377}
+TIMELINE {"cells":8,"id":"all_win","span":4.8,"step":0.6,"tail":1.0,"title":1.555,"total":12.794}
+TIMELINE {"cells":4,"id":"double_award","span":2.4,"step":0.6,"tail":1.0,"title":2.129,"total":12.446}
+TIMELINE {"cells":7,"id":"chain_award","span":6.782,"step":0.6,"tail":1.0,"title":1.946,"total":16.645}
+TIMELINE {"cells":8,"id":"extra_award","span":7.277,"step":0.6,"tail":1.0,"title":1.816,"total":17.01}
+TIMELINE {"cells":8,"id":"grand_slam","span":4.8,"step":0.6,"tail":1.0,"title":1.685,"total":12.925}
+TIMELINE {"cells":24,"id":"chicken_super","span":16.8,"step":0.7,"tail":1.0,"title":2.077,"total":24.277}
+TIMELINE {"cells":0,"id":"jackpot","span":3.0,"step":0.6,"tail":0.8,"title":2.103,"total":10.543}
+fruit pace 352 assertions, 0 failures

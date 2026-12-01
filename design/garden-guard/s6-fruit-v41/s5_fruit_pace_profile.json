@@ -1,0 +1,313 @@
+{
+  "cell_step": 0.6,
+  "dissipate": 0.4,
+  "hold": 0.6,
+  "path_step": 0.7,
+  "rounds": 4000,
+  "seed": 20261201,
+  "spin_seconds": 4.2,
+  "summary": {
+    "average_round_seconds": 5.245,
+    "average_show_seconds": 1.045,
+    "awards": {
+      "all_win": {
+        "average_seconds": 12.646,
+        "net": 36800,
+        "rounds": 7
+      },
+      "chicken_super": {
+        "average_seconds": 24.277,
+        "net": 40200,
+        "rounds": 1
+      },
+      "double_award": {
+        "average_seconds": 11.599,
+        "net": 10600,
+        "rounds": 4
+      },
+      "double_cannon": {
+        "average_seconds": 9.116,
+        "net": 24000,
+        "rounds": 94
+      },
+      "eight_dragons": {
+        "average_seconds": 12.742,
+        "net": 71000,
+        "rounds": 5
+      },
+      "extra_award": {
+        "average_seconds": 17.062,
+        "net": 2300,
+        "rounds": 1
+      },
+      "flower_shower": {
+        "average_seconds": 11.073,
+        "net": 25100,
+        "rounds": 12
+      },
+      "four_seas": {
+        "average_seconds": 10.656,
+        "net": 320600,
+        "rounds": 54
+      },
+      "large_four": {
+        "average_seconds": 10.394,
+        "net": 71400,
+        "rounds": 7
+      },
+      "large_triple": {
+        "average_seconds": 10.082,
+        "net": 24600,
+        "rounds": 3
+      },
+      "lightning": {
+        "average_seconds": 9.612,
+        "net": 29500,
+        "rounds": 45
+      },
+      "lucky_lamp": {
+        "average_seconds": 8.819,
+        "net": 10600,
+        "rounds": 173
+      },
+      "lucky_six": {
+        "average_seconds": 11.908,
+        "net": 16000,
+        "rounds": 2
+      },
+      "nine_lotus": {
+        "average_seconds": 13.812,
+        "net": 11500,
+        "rounds": 1
+      },
+      "plain": {
+        "average_seconds": 4.4,
+        "net": -883300,
+        "rounds": 3372
+      },
+      "small_apple": {
+        "average_seconds": 10.137,
+        "net": 59400,
+        "rounds": 47
+      },
+      "small_four": {
+        "average_seconds": 10.107,
+        "net": 46400,
+        "rounds": 136
+      },
+      "small_slam": {
+        "average_seconds": 12.377,
+        "net": 3600,
+        "rounds": 3
+      },
+      "small_triple": {
+        "average_seconds": 9.821,
+        "net": 107300,
+        "rounds": 29
+      },
+      "train": {
+        "average_seconds": 16.166,
+        "net": 74900,
+        "rounds": 4
+      }
+    },
+    "net_per_minute": 293,
+    "rounds": 4000,
+    "rounds_per_minute": 11.44,
+    "rtp": 1.032031,
+    "slowest_award": "chicken_super",
+    "slowest_round": 24.277,
+    "stake_per_minute": 9152
+  },
+  "timeline": [
+    {
+      "cells": 1,
+      "id": "lucky_lamp",
+      "span": 1.865,
+      "step": 1.865,
+      "tail": 0.6,
+      "title": 0.92,
+      "total": 8.825
+    },
+    {
+      "cells": 4,
+      "id": "small_apple",
+      "span": 2.4,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.319,
+      "total": 10.159
+    },
+    {
+      "cells": 2,
+      "id": "double_cannon",
+      "span": 1.2,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.476,
+      "total": 9.116
+    },
+    {
+      "cells": 4,
+      "id": "small_four",
+      "span": 2.4,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.267,
+      "total": 10.107
+    },
+    {
+      "cells": 3,
+      "id": "lightning",
+      "span": 1.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.372,
+      "total": 9.612
+    },
+    {
+      "cells": 3,
+      "id": "small_triple",
+      "span": 1.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.581,
+      "total": 9.821
+    },
+    {
+      "cells": 4,
+      "id": "large_four",
+      "span": 2.4,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.555,
+      "total": 10.394
+    },
+    {
+      "cells": 5,
+      "id": "flower_shower",
+      "span": 3.0,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.633,
+      "total": 11.073
+    },
+    {
+      "cells": 4,
+      "id": "four_seas",
+      "span": 2.4,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.816,
+      "total": 10.656
+    },
+    {
+      "cells": 2,
+      "id": "train",
+      "span": 1.4,
+      "step": 0.7,
+      "tail": 1.0,
+      "title": 2.201,
+      "total": 10.041
+    },
+    {
+      "cells": 12,
+      "id": "train",
+      "span": 8.4,
+      "step": 0.7,
+      "tail": 1.0,
+      "title": 2.201,
+      "total": 17.041
+    },
+    {
+      "cells": 24,
+      "id": "train",
+      "span": 16.8,
+      "step": 0.7,
+      "tail": 1.0,
+      "title": 2.201,
+      "total": 25.441
+    },
+    {
+      "cells": 3,
+      "id": "large_triple",
+      "span": 1.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.842,
+      "total": 10.082
+    },
+    {
+      "cells": 6,
+      "id": "lucky_six",
+      "span": 3.6,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.868,
+      "total": 11.908
+    },
+    {
+      "cells": 8,
+      "id": "eight_dragons",
+      "span": 4.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.502,
+      "total": 12.742
+    },
+    {
+      "cells": 9,
+      "id": "nine_lotus",
+      "span": 5.4,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.972,
+      "total": 13.812
+    },
+    {
+      "cells": 7,
+      "id": "small_slam",
+      "span": 4.2,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.737,
+      "total": 12.377
+    },
+    {
+      "cells": 8,
+      "id": "all_win",
+      "span": 4.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.555,
+      "total": 12.794
+    },
+    {
+      "cells": 8,
+      "id": "grand_slam",
+      "span": 4.8,
+      "step": 0.6,
+      "tail": 1.0,
+      "title": 1.685,
+      "total": 12.925
+    },
+    {
+      "cells": 24,
+      "id": "chicken_super",
+      "span": 16.8,
+      "step": 0.7,
+      "tail": 1.0,
+      "title": 2.077,
+      "total": 24.277
+    },
+    {
+      "cells": 0,
+      "id": "jackpot",
+      "span": 3.0,
+      "step": 3.0,
+      "tail": 0.8,
+      "title": 2.103,
+      "total": 10.543
+    }
+  ]
+}

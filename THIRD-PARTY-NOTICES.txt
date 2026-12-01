@@ -100,5 +100,5 @@ Kokoro 水果机普通话女声播报
 模型与音色：Hexgrad 的 Kokoro-82M-v1.1-zh，使用 zf_001。上游模型与音色采用 Apache-2.0。
 来源：https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
 本声明覆盖工程保留的「随机大图」WAV，游戏内已停用该条播报。
-当前四条播报由项目用户直接提供，来源与哈希单独登记在 research/garden-guard/audio_manifest_s5_fruit_voice_v35.json。
+当前 22 条播报由项目用户直接提供，交付的 MP3 已转为 WAV。来源与哈希登记在 research/garden-guard/audio_manifest_s5_fruit_voice_v4.json。
 完整许可见 licenses/Kokoro-Apache-2.0.txt。音频目录为 game/assets/audio/s5/fruit_machine_v3/voice/。
