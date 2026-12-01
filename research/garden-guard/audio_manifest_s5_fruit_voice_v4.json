@@ -1,0 +1,268 @@
+{
+  "active_source": "22 MP3 recordings supplied by the project user for integration into the game.",
+  "processing": "Decoded to 32 kHz mono signed 16-bit PCM WAV and peak-normalized to -3 dBFS. Original clip timing retained.",
+  "retained_kokoro_asset": {
+    "source": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+    "revision": "1407ce15c7bf5d33d1fac9a50cd5651bd5e5cb01",
+    "model_sha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b",
+    "voice_sha256": "9bdc9a87e13e9bb1ea3e7803259c2ecbfebaeeb2ff80b5d0c76df1a464c1c962",
+    "license": "Apache-2.0 (model and voice); only locally generated PCM WAVs distributed",
+    "license_file": "licenses/Kokoro-Apache-2.0.txt",
+    "generator": "Kokoro 0.9.4 with Misaki 0.9.4 zh 1.1 frontend",
+    "settings": "zf_001; speed 1.08; torch seed 0",
+    "processing": "24 kHz mono signed 16-bit PCM; silence trim with 35/55 ms margins, peak 0.83 and 5 ms edge fades"
+  },
+  "sounds": [
+    {
+      "id": "random_big",
+      "text": "随机大图！",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_random_big.wav",
+      "sha256": "b276f3218c4ccda0de994ca16da0d797a6e1681ba7edc9c089c46608f79a7613",
+      "duration_seconds": 1.125458,
+      "source": "retained_kokoro_asset",
+      "announcement_enabled": false
+    },
+    {
+      "id": "small_apple",
+      "text": "小苹果",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/small_apple.wav",
+      "sha256": "e005ebe2278694687f70993af860c891dc0e47276b06198d4873c1f0353a7272",
+      "duration_seconds": 1.149406,
+      "source": "project_user_attachment",
+      "source_filename": "小苹果.mp3",
+      "source_sha256": "567cce848e8ebe1b977eb0076bf15be4e70098e2e03d963b232351a156b3f5fc",
+      "announcement_enabled": true
+    },
+    {
+      "id": "double_cannon",
+      "text": "双响炮",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/double_cannon.wav",
+      "sha256": "93e5cd6e2f2dbd52c478a90ceda4dec78b05630f6c8fc46ffd0f96db97e2034a",
+      "duration_seconds": 1.306125,
+      "source": "project_user_attachment",
+      "source_filename": "双响炮.mp3",
+      "source_sha256": "ce7f4db6f59764106ae88b349d6c3a3e8f957834cec0546743f7eab3edf17dd4",
+      "announcement_enabled": true
+    },
+    {
+      "id": "small_four",
+      "text": "小四喜",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/small_four.wav",
+      "sha256": "0a1022380dc4c4de98b24ed535db4287bdda750277ce1bba9f27eac77affb1fa",
+      "duration_seconds": 1.097156,
+      "source": "project_user_attachment",
+      "source_filename": "小四喜.mp3",
+      "source_sha256": "d52fe5725ab86c58e2f3705fadafb0010d892049ce22cf7863cda50abb266e0f",
+      "announcement_enabled": true
+    },
+    {
+      "id": "lightning",
+      "text": "霹雳闪电",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/lightning.wav",
+      "sha256": "b70089b28001224aa26ee3df2279231baceed9fede2b3df476decc39091accbc",
+      "duration_seconds": 1.201656,
+      "source": "project_user_attachment",
+      "source_filename": "霹雳闪电.mp3",
+      "source_sha256": "4f253dc4222b68c452cf2db9df75a82254504733dbe9ed92e8879d860df0985b",
+      "announcement_enabled": true
+    },
+    {
+      "id": "small_triple",
+      "text": "小三元",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_small_triple.wav",
+      "sha256": "54bc232a8938ddd0c2c531662b36ef5bca08cb642894b7d767a3c55a3e565d5c",
+      "duration_seconds": 1.410625,
+      "source": "project_user_attachment",
+      "source_filename": "小三元.mp3",
+      "source_sha256": "924287f7275c385dd47ec6914b467b07eefbbb34b669b555fd717058e811ec39",
+      "announcement_enabled": true
+    },
+    {
+      "id": "large_four",
+      "text": "大四喜",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/large_four.wav",
+      "sha256": "522e96645f572cf86b3ab4f3e160d9caf235d2d9a54197cf412f355376228ce3",
+      "duration_seconds": 1.3845,
+      "source": "project_user_attachment",
+      "source_filename": "大四喜.mp3",
+      "source_sha256": "0e11f98e0ba1e94fddddad5e496893fae4883d42b03c7d0e0a2efee7260c6771",
+      "announcement_enabled": true
+    },
+    {
+      "id": "flower_shower",
+      "text": "天女散花",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/flower_shower.wav",
+      "sha256": "f5f5bdb4d82211c3cf25fcdccafac02588abf834d9cce788afee7037d5e28f03",
+      "duration_seconds": 1.462875,
+      "source": "project_user_attachment",
+      "source_filename": "天女散花.mp3",
+      "source_sha256": "cbcc87d6b9c23ffb094cdf3ea0cea3531b3a9e5fe90d4d16d7a23040f7b6c365",
+      "announcement_enabled": true
+    },
+    {
+      "id": "four_seas",
+      "text": "纵横四海",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/four_seas.wav",
+      "sha256": "637f39bd3228f4f99cdbdf3877bfa8f7b0ce1c625272b54a4d398bf63c44fba1",
+      "duration_seconds": 1.645719,
+      "source": "project_user_attachment",
+      "source_filename": "纵横四海.mp3",
+      "source_sha256": "908c2571825d98637a0c6a96f3268bd7e3e624ea9d69450ecf0856bd28d47117",
+      "announcement_enabled": true
+    },
+    {
+      "id": "train",
+      "text": "开火车",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_train.wav",
+      "sha256": "eebe2d895c6ae1487671a8f72ca2b983071d6c46f9b3823b41b6334bbacfd7da",
+      "duration_seconds": 1.54125,
+      "source": "project_user_attachment",
+      "source_filename": "开火车.mp3",
+      "source_sha256": "1f50a6dfb19d70bf83d205182284027a7c3fda465755eec0e9e4a5a9d78e9571",
+      "announcement_enabled": true
+    },
+    {
+      "id": "large_triple",
+      "text": "大三元",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_big_triple.wav",
+      "sha256": "10bcf8b9d2a949696c1705941e92c72e826594768c31625ef8594932b54cc112",
+      "duration_seconds": 1.671844,
+      "source": "project_user_attachment",
+      "source_filename": "大三元.mp3",
+      "source_sha256": "ec0651ca7c9e64f8d71b18e588a762e0a33be2adb7dcf075deab29605b02ba59",
+      "announcement_enabled": true
+    },
+    {
+      "id": "lucky_six",
+      "text": "六六大顺",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/lucky_six.wav",
+      "sha256": "a8db74fb723156bc4af6de2b12bb279ed3e42882875f0c042b5f458c8e4aef97",
+      "duration_seconds": 1.697938,
+      "source": "project_user_attachment",
+      "source_filename": "六六大顺.mp3",
+      "source_sha256": "ff1e04b1cf9a6f451e7e3af0f248b6e7acba0858909109d25a2d8ddd9c904c75",
+      "announcement_enabled": true
+    },
+    {
+      "id": "eight_dragons",
+      "text": "天龙八部",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/eight_dragons.wav",
+      "sha256": "e00b42f55fc9e6d5f71492101cc020896656b0d6f1739c94bffa69b017c050e0",
+      "duration_seconds": 1.33225,
+      "source": "project_user_attachment",
+      "source_filename": "天龙八部.mp3",
+      "source_sha256": "48bac6cc6e70987bc2e18d1cb5630343f9a4f40b27631e6839d970952c614737",
+      "announcement_enabled": true
+    },
+    {
+      "id": "nine_lotus",
+      "text": "九莲宝灯",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/nine_lotus.wav",
+      "sha256": "3a9ccd19ee929bbc6ae5bbc2508eb876a403867c969425140bf0f88353a58bf0",
+      "duration_seconds": 1.802469,
+      "source": "project_user_attachment",
+      "source_filename": "九莲宝灯.mp3",
+      "source_sha256": "df7c0fb037628113934a8b4c58f1cc421db84ab5efa87f9d36c5ec179652bdb8",
+      "announcement_enabled": true
+    },
+    {
+      "id": "small_slam",
+      "text": "小满贯",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/small_slam.wav",
+      "sha256": "e410d9bd120082a6c3074c55f6a6097e0a79e02cd259ee72793744c1ae32a22f",
+      "duration_seconds": 1.567375,
+      "source": "project_user_attachment",
+      "source_filename": "小满贯.mp3",
+      "source_sha256": "379fd80f92fa392db02995197b7727b4b147a164e9790409023232b0f092eb1d",
+      "announcement_enabled": true
+    },
+    {
+      "id": "all_win",
+      "text": "通通有奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/all_win.wav",
+      "sha256": "bbf1e6ab8ab928967496ddaf2ec1366506bae02011ba10cf5b006942cd7fc3b7",
+      "duration_seconds": 1.3845,
+      "source": "project_user_attachment",
+      "source_filename": "通通有奖.mp3",
+      "source_sha256": "5185c517c44c40810f592387f0b968155833f65f66a6b4c1e034212603135955",
+      "announcement_enabled": true
+    },
+    {
+      "id": "double_award",
+      "text": "双倍派奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/double_award.wav",
+      "sha256": "43655c32acffe40c8c6a65a7988c812e303b0f13fbc24948a5955fedb82746ca",
+      "duration_seconds": 1.959188,
+      "source": "project_user_attachment",
+      "source_filename": "双倍派奖.mp3",
+      "source_sha256": "e1918dd4959f2bbd93ff5bc66f904c9cc568d583a8b2ad29de728097c55b4b88",
+      "announcement_enabled": true
+    },
+    {
+      "id": "chain_award",
+      "text": "连环派奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/chain_award.wav",
+      "sha256": "1617c5f3b456bedf486b4730d16d00e778af54bc086722124d173a6521cea871",
+      "duration_seconds": 1.776344,
+      "source": "project_user_attachment",
+      "source_filename": "连环派奖.mp3",
+      "source_sha256": "f791f4acf0e92785b5d8b137d118857dce90f5a4964d1e297859ca8b85402e99",
+      "announcement_enabled": true
+    },
+    {
+      "id": "extra_award",
+      "text": "追加派奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/extra_award.wav",
+      "sha256": "fc92ed0b4f760119f903a23857bc3262187dd2e70a486fe308bec47d1e55bd1e",
+      "duration_seconds": 1.645719,
+      "source": "project_user_attachment",
+      "source_filename": "追加派奖.mp3",
+      "source_sha256": "9f0539cadab9b519f9f142135efd912dabd0ef2f9b7f27aefba1625524619916",
+      "announcement_enabled": true
+    },
+    {
+      "id": "grand_slam",
+      "text": "大满贯",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/fruit_voice_super_jackpot.wav",
+      "sha256": "75d1bdc3f171846a7101bb7655119cfb4028211f77b134e94992d4319a053ce3",
+      "duration_seconds": 1.515125,
+      "source": "project_user_attachment",
+      "source_filename": "大满贯.mp3",
+      "source_sha256": "f3fa28fac9002a61c1266ec1325ede93b09191ca6437cf3cc6ac6e057c299713",
+      "announcement_enabled": true
+    },
+    {
+      "id": "chicken_super",
+      "text": "超级大奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/chicken_super.wav",
+      "sha256": "9276191e735df469a8762ceb6d4a77994cef744d77b44b197c4c714dd7b3087b",
+      "duration_seconds": 1.906969,
+      "source": "project_user_attachment",
+      "source_filename": "超级大奖.mp3",
+      "source_sha256": "d4c87323374602705523a941d79a63e762f41cadb71b78c89d8402d541045b15",
+      "announcement_enabled": true
+    },
+    {
+      "id": "jackpot",
+      "text": "幸运彩金",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/jackpot.wav",
+      "sha256": "e627c1c767bffe449e234d4fc844f231ffc6b60a43b8e4ee65674dc4bbf19606",
+      "duration_seconds": 1.933062,
+      "source": "project_user_attachment",
+      "source_filename": "幸运彩金.mp3",
+      "source_sha256": "cc0b232ddef9a627d7d3791b535f522a236c67f2a768af7534a1a8f12bd9b2d4",
+      "announcement_enabled": true
+    },
+    {
+      "id": "bonus_trigger",
+      "text": "幸运派奖",
+      "path": "res://assets/audio/s5/fruit_machine_v3/voice/bonus_trigger.wav",
+      "sha256": "58127e4d35996eb94e56d2dd99acc47356a48ce2e9ba5ff7bd23c97d2032f142",
+      "duration_seconds": 1.828594,
+      "source": "project_user_attachment",
+      "source_filename": "幸运派奖.mp3",
+      "source_sha256": "73dcc5563ea6581de0679a9c477736f6d7f455c2bc3ec5f1f2430fbe05faef86",
+      "announcement_enabled": true
+    }
+  ]
+}

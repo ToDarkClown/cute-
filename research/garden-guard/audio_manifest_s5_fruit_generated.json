@@ -1,0 +1,209 @@
+{
+  "source": "V4 第四阶段：用同一份合成代码在构建期预生成的长音轨",
+  "format": "WAV mono PCM16 22050 Hz",
+  "generator": "game/tools/build_fruit_audio.gd",
+  "reason": "首次触发时逐样本合成会卡住 0.66 s（胜利曲）与 0.23–0.47 s（开火车），预生成后首播不再有合成停顿；V4.1 起开火车改为匀速 0.70 s/格，音轨按同一份落点重新生成",
+  "verified_by": "game/tests/s5_fruit_pace_test.gd（逐字节比对实时合成结果）",
+  "sounds": [
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/fruit_victory.wav",
+      "duration": 4.271293,
+      "sha256": "beeec61e5718370bb0f357d6a162dd6e2c56b7f027a8bbacb37c7bcce58aa17d",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "fruit_victory() 胜利曲（4.271 s）",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_02.wav",
+      "duration": 1.730023,
+      "sha256": "3815cd84ead3ee00631774b842ec572e649b74ea7e15964a3cdf2f9b901b0f30",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(2 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_03.wav",
+      "duration": 2.430023,
+      "sha256": "15d241ed9b914dc489f4aa38d88968be5577a62f34ec73abbcacdc2a5504cbb2",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(3 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_04.wav",
+      "duration": 3.130023,
+      "sha256": "c40fc5acd07ff6bb90c9c83fde9658e129b315f34653a84b6d9d5f337a8a53ac",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(4 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_05.wav",
+      "duration": 3.830023,
+      "sha256": "2f6f3bc56b7dbf695b30cc7ba2248fc519267cf0f34ec48ddf45a78a4f3f8453",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(5 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_06.wav",
+      "duration": 4.530023,
+      "sha256": "5da40b6d94c5bd61a4c9509727a50b3805cf9417b53f3b740198f717f5eb4709",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(6 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_07.wav",
+      "duration": 5.230023,
+      "sha256": "bf633e0b41552ef297f19adc0086e467f06c6d6ca1f271e46d346171223f09e2",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(7 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_08.wav",
+      "duration": 5.930023,
+      "sha256": "9406064bf0b96052eb8f74d25865a35732c1dd1940ab8d39943172361b912c97",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(8 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_09.wav",
+      "duration": 6.630023,
+      "sha256": "1ef6aae589ab5fa8069964fe79fbd8defdb43bc99c01e8b414dd8787be4e902f",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(9 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_10.wav",
+      "duration": 7.330023,
+      "sha256": "70906a7f6021a6c0c57685777680734b4e0300aa0ec368ea514e9aca61da684d",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(10 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_11.wav",
+      "duration": 8.030023,
+      "sha256": "9851fde6a508c5a80eafc7939518c61fada793a80739f0a4b6c045b7aeb5deef",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(11 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_12.wav",
+      "duration": 8.730023,
+      "sha256": "aa50b8ce80255285aea2b423b3bac12caea8875ee62a7554a7a51fd046ae60da",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(12 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_13.wav",
+      "duration": 9.430023,
+      "sha256": "4a91abd18b70cbf571ca7d4e5144ee15a59489e33f9ea359ec1a3502b1bfcda1",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(13 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_14.wav",
+      "duration": 10.130023,
+      "sha256": "3e2017d1888591d6be66b236bf79b5fabc78549d1210a6d30bc2aed9336809ba",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(14 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_15.wav",
+      "duration": 10.830023,
+      "sha256": "baea0528e897b435e598ab55233432d273b50b9a177049c81c7bd71555bcf828",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(15 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_16.wav",
+      "duration": 11.530023,
+      "sha256": "e4227b8bc971b2431b1873472882d3c50f1a871ef57e0d5e002505c34575ff98",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(16 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_17.wav",
+      "duration": 12.230023,
+      "sha256": "422481c8060e1918a628b98a6efcf61cbf8c4b5977d802514d0581bad1d62f66",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(17 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_18.wav",
+      "duration": 12.930023,
+      "sha256": "308c0c4db39aa90c5f8a0c5dcdfc858f1287f8e7d6b059e768bab0fcbe24a711",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(18 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_19.wav",
+      "duration": 13.630023,
+      "sha256": "31a8264ff846e9f9b51199782088f202e98e21630c05ca1cb7c479507735755f",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(19 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_20.wav",
+      "duration": 14.330023,
+      "sha256": "24d01258d699735046786fad6a98e35261395851846ca0f29c8759492367fac7",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(20 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_21.wav",
+      "duration": 15.030023,
+      "sha256": "a61c4fcb0a8072c70fa7f4f0f93a5b6101dba36e03a17cba77637525687284fb",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(21 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_22.wav",
+      "duration": 15.730023,
+      "sha256": "1a991b34e4cd6f3b83a86d624bd5ea4bce9b1c08e09e20561293602bc6045ecb",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(22 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_23.wav",
+      "duration": 16.430023,
+      "sha256": "07b2d6a1b616033a8d25bfe275ed54adfaaf4722243bdaa3e64d49cf8d753842",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(23 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/train_24.wav",
+      "duration": 17.130023,
+      "sha256": "96215c48be77ac2fb18d0788bc5e3ac6e563cf54927b6354b79208fcc35ce952",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(24 格，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    },
+    {
+      "path": "res://assets/audio/s5/fruit_machine_v3/train/super_24.wav",
+      "duration": 17.130023,
+      "sha256": "96215c48be77ac2fb18d0788bc5e3ac6e563cf54927b6354b79208fcc35ce952",
+      "author": "本项目合成（game/scripts/garden_guard/s5_slot_sounds.gd）",
+      "source": "train_run(24 格整圈，0.70 s/格 匀速落点)",
+      "rights": "工程自有原创合成；由构建期工具按同一份合成代码生成，逐字节等于运行期实时合成结果"
+    }
+  ]
+}

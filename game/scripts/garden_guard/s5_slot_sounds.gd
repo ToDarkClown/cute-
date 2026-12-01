@@ -55,19 +55,62 @@ const CUES = {
 		[.57, .22, 1710.0, .23, "coin"], [.68, .22, 2140.0, .26, "coin"], [.78, .27, 2660.0, .24, "coin"]],
 	"fruit_special": [[0.0, .14, 1190.0, .44, "bell"], [.14, .23, 795.0, .36, "cabinet"]],
 	"dry_latch": [[0.0, .064, 146.0, .28, "body"]],
+	# 派奖完成：一段很短的上行双音，小奖用亮铃、大奖多一个低音底。
+	"award_done": [[0.0, .10, 1046.50, .24, "bell"], [.07, .13, 1567.98, .20, "bell"]],
+	"award_done_big": [[0.0, .12, 783.99, .26, "bell"], [.08, .13, 1046.50, .24, "bell"],
+		[.16, .30, 1567.98, .26, "bell"], [.16, .28, 392.00, .18, "body"]],
 	"hit_small_triple": [[0.0, .078, 224.0, .46, "kick"], [.035, .14, 654.0, .25, "bell"]],
 	"hit_large_triple": [[0.0, .18, 144.0, .40, "cabinet"], [.048, .20, 432.0, .28, "bell"]],
 	"hit_super": [[0.0, .084, 392.0, .26, "body"], [.021, .16, 990.0, .28, "bell"]],
 }
 # The generated streams are immutable and keyed by the fixed cue list.
 static var streams: Dictionary = {}
+## 第四阶段：长音轨在构建期用同一份合成代码预生成，运行期只做一次文件读取。
+## 这样首次触发的发声路径不再有逐样本合成，音色仍是逐字节相同的同一份结果。
+## 末尾保留斜杠：素材校验只要求「指向文件」的路径必须存在。
+const GENERATED := "res://assets/audio/s5/fruit_machine_v3/"
+static var generated: Dictionary = {}
 
 func clip(cue: String) -> AudioStreamWAV:
 	if cue == "fruit_win":
 		return FRUIT_WIN
+	if cue == "fruit_victory":
+		return victory()
 	if not streams.has(cue):
-		streams[cue] = fruit_victory() if cue == "fruit_victory" else synthesize(CUES[cue])
+		streams[cue] = synthesize(CUES[cue])
 	return streams[cue]
+
+## 胜利曲：优先读预生成的 WAV；资源缺失时退回实时合成，
+## 宁可回到第三阶段那次卡顿，也不能让大奖没声音。
+func victory() -> AudioStreamWAV:
+	if generated.has("fruit_victory"):
+		return generated["fruit_victory"]
+	var stream := pregenerated("fruit_victory", false)
+	if stream == null:
+		stream = fruit_victory()
+	generated["fruit_victory"] = stream
+	return stream
+
+## 开火车的整段音轨：`count` 与 `train` 唯一决定落点，所以按它们缓存。
+## 找不到预生成文件时退回 `train_run()`，落点仍然与灯位时间轴一致。
+func train_track(count: int, train: bool, landings: PackedFloat32Array) -> AudioStreamWAV:
+	var key := "%s_%02d" % ["train" if train else "super", count]
+	if generated.has(key):
+		return generated[key]
+	var stream := pregenerated("train/" + key, false)
+	if stream == null:
+		stream = train_run(landings)
+	generated[key] = stream
+	return stream
+
+func pregenerated(name: String, remember: bool = true) -> AudioStreamWAV:
+	if remember and generated.has(name):
+		return generated[name]
+	var location := GENERATED + name + ".wav"
+	var stream: AudioStreamWAV = load(location) as AudioStreamWAV if ResourceLoader.exists(location) else null
+	if remember:
+		generated[name] = stream
+	return stream
 
 ## Original major-key fanfare, with brass calls, a snare build and a full-band final chord.
 func fruit_victory() -> AudioStreamWAV:
