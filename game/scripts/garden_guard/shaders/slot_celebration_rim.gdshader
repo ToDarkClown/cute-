@@ -7,8 +7,8 @@ uniform float strength;
 
 void fragment() {
 	vec2 point = (UV - vec2(0.5)) * canvas_size;
-	vec2 edge = abs(point) - (canvas_size * 0.5 - vec2(24.0));
-	float distance = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0) - 20.0;
+	vec2 edge = abs(point) - (canvas_size * 0.5 - vec2(14.0));
+	float distance = length(max(edge, vec2(0.0))) + min(max(edge.x, edge.y), 0.0) - 9.0;
 	float band = (1.0 - smoothstep(0.8, 2.7, abs(distance))) * 0.82;
 	float glow = (1.0 - smoothstep(1.0, 6.0, abs(distance))) * 0.30;
 	float hue = fract(atan(point.y, point.x) / TAU - phase);

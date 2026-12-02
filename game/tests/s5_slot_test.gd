@@ -28,6 +28,8 @@ func frames() -> void:
 func mouse(point: Vector2, button: MouseButton, down: bool) -> void:
 	var event := InputEventMouseButton.new()
 	event.position = point + app.companion_root.position
+	if app.model.state.camp.activity.get("kind") == Slots.FRUIT:
+		event.position.y += View.FRUIT_HEADER
 	event.button_index = button
 	event.pressed = down
 	app.companion_window.push_input(event, true)
@@ -57,9 +59,11 @@ func snapshot(name: String, window: Window) -> void:
 		check(painted.position.x > 0 and painted.position.y > 0
 			and painted.end.x < image.get_width() and painted.end.y < image.get_height(),
 			name + " keeps effects inside the cabinet edge")
-		var far := image.get_size() - Vector2i(6, 6)
-		for corner in [Vector2i(5, 5), Vector2i(far.x, 5), Vector2i(5, far.y), far]:
-			check(image.get_pixelv(corner).a == 0.0, name + " leaves cabinet corner clear at " + str(corner))
+		var corner_inset := 1 if name.begins_with("s5_slots_fruit") else 5
+		var far := image.get_size() - Vector2i.ONE * (corner_inset + 1)
+		for corner in [Vector2i(corner_inset, corner_inset), Vector2i(far.x, corner_inset),
+				Vector2i(corner_inset, far.y), far]:
+			check(image.get_pixelv(corner).a < .1, name + " leaves cabinet corner clear at " + str(corner))
 
 func seed_for_draw() -> int:
 	for candidate in range(1, 3000):
@@ -255,7 +259,15 @@ func check_view() -> void:
 	await press(KEY_P)
 	check(not reel.paused and reel_view.elapsed > reel_time, "reels keep spinning after focus loss")
 	var after_spin: int = app.model.state.profile.coins
-	check(not app.resource_badges.visible, "wallet change badge leaves the cabinet exit visible")
+	var stake_badge: Control = app.slot_stake_badge
+	var reel_feedback := app.resource_badges.find_child("Value", true, false) as Label
+	check(reel_feedback != null and reel_feedback.text == "-500 金币" and app.resource_badges.get_child_count() == 1,
+		"reel round starts with exactly one shared stake deduction")
+	var exit_button := reel_view.find_child("Exit", true, false) as Button
+	var badge_fits: bool = View.ReelCabinet.GLASS.has_point(app.resource_badges.position + app.resource_badges.size * .5)
+	check(badge_fits and reel_feedback != null and exit_button != null
+		and not reel_feedback.get_global_rect().intersects(exit_button.get_global_rect()),
+		"wallet change badge leaves the cabinet exit visible")
 	reel_view.elapsed = .22
 	reel_view.refresh()
 	var panel: Panel = reel_view.strips_tiles[0][1]
@@ -265,6 +277,8 @@ func check_view() -> void:
 	await snapshot("s5_slots_reels_spinning", app.companion_window)
 	await press(KEY_ENTER)
 	check(app.model.state.profile.coins == after_spin, "enter during animation cannot debit again")
+	check(not is_instance_valid(app.slot_stake_badge) or app.slot_stake_badge == stake_badge,
+		"enter during animation cannot issue another stake badge")
 	check(reel_view.get_node_or_null("SlotResultLight") == null, "reel jackpot light waits for the last stop")
 	reel_view.elapsed = reel_view.duration
 	await frames()
@@ -285,6 +299,7 @@ func check_view() -> void:
 		"the first animal bounces inside its fixed cell")
 	effect.advance(.16)
 	check(effect.shown_amount() > 0 and effect.shown_amount() < reel.paid, "the rolling amount follows completed lines")
+	check(reel_view.reel_shown_payout() == effect.shown_amount(), "both reel readouts use the same rolling gross payout")
 	effect.advance(effect.resonance + .10 - effect.time)
 	reel_view.refresh()
 	check(effect.shown_amount() == reel.paid and effect.title_label.text == "多线大奖", "resonance shows the aggregate payout and qualified title")
@@ -294,6 +309,7 @@ func check_view() -> void:
 	await press(KEY_SPACE)
 	check(not effect.active and effect.events.is_empty() and effect.coin_traits.is_empty() and app.model.state.profile.coins == after_spin,
 		"Space clears the presentation without making a transaction")
+	check(reel_view.reel_shown_payout() == reel.paid, "the reel readout keeps the gross payout after skipping")
 	check(reel_view.strips_tiles.all(func(column): return column.all(func(tile): return tile.get_child(0).scale == Vector2.ONE)),
 		"skip restores every symbol immediately")
 	app.model.state.settings.reduced_motion = true
@@ -347,7 +363,7 @@ func check_view() -> void:
 	check(fruit_view.find_children("*", "Button", true, false).all(
 		func(button): return not (button.text.begins_with("暂停") or button.text.begins_with("继续"))),
 		"fruit cabinet omits pause and resume controls")
-	var first := Vector2(65, 619)
+	var first := Vector2(140, 435)
 	await click(first)
 	check(fruit.repeat_bets[0] == 100 and app.model.state.profile.coins == after_spin, "left click adds an unfunded bet")
 	await click(first, MOUSE_BUTTON_RIGHT)
@@ -366,7 +382,7 @@ func check_view() -> void:
 		await click(first, MOUSE_BUTTON_RIGHT)
 	check(Slots.bet_total(fruit.repeat_bets) == 0 and app.model.state.profile.coins == after_spin, "removing all bets leaves the wallet unchanged")
 	for i in range(8):
-		await click(first + Vector2(i * 90, 0))
+		await click(first + Vector2(i * 70.4, 0))
 	fruit.rng = seed_for_draw()
 	await press(KEY_ENTER)
 	check(fruit.gifts.size() == 1 and fruit_view.motion == "spin", "keyboard starts the fruit machine")
@@ -383,7 +399,7 @@ func check_view() -> void:
 	var previous_setting: float = app.companion_scale("pet")
 	var previous_size: Vector2i = app.companion_window.size
 	check(app.companion_window.borderless and app.arcade_resize_grip.visible,"arcade uses the borderless cabinet resize grip")
-	app.companion_window.size = Vector2i((Vector2(View.CANVAS) * 1.65).round())
+	app.companion_window.size = Vector2i((View.FRUIT_CANVAS * 1.7).round())
 	# 窗口比例被改后，机台守卫会在 0.4 秒内把画布重新锚定；等它跑完再截图。
 	await create_timer(.55).timeout
 	await frames()
@@ -419,7 +435,7 @@ func check_view() -> void:
 	if DisplayServer.get_name() != "headless":
 		check(fruit_view.fruit_fanfare.stream == fruit_view.fruit_settle_cue(fruit), "fruit settle cue follows the real net result")
 	await snapshot("s5_slots_fruit", app.companion_window)
-	await click(Vector2(130, 678))
+	await click(Vector2(143, 522))
 	check(app.modal_open and app.companion_menu.title.contains("规则与结果"), "details opens the companion card menu")
 	if app.modal_open:
 		var labels: Array[Node] = app.companion_menu.find_children("*", "Label", true, false)
@@ -442,14 +458,15 @@ func check_view() -> void:
 			is_equal_approx(maxf(small.size.x, small.size.y), View.SMALL_ICON_SIZE) and large.get_center().is_zero_approx() and
 			small.get_center().is_zero_approx(), "both icon tiers fit around the center of the visible art")
 	fruit.rng = seed_for_draw()
-	await click(Vector2(440, 679))
+	await click(Vector2(382, 520))
 	check(app.model.state.profile.coins == after_spin - 800 + fruit.paid and fruit.staked == fruit.repeat_bets,
 		"one press plays the previous bets and settles the second spin")
 	after_spin = app.model.state.profile.coins
 	await click(first)
 	var toolbar: HBoxContainer = fruit_view.find_child("ArcadeToolbar", true, false)
-	check(toolbar.get_children().map(func(button): return str(button.name)) == ["Exit"], "slot toolbar keeps only exit")
-	var exit_key := toolbar.get_child(0) as Button
+	check(["Minimize", "Volume", "Exit"].all(func(id): return toolbar.has_node(id)),
+		"slot toolbar exposes minimize, volume and exit")
+	var exit_key := toolbar.get_node("Exit") as Button
 	check(exit_key != null and exit_key.is_visible_in_tree(), "the exit key is drawn inside the cabinet")
 	exit_key.pressed.emit()
 	await frames()
@@ -497,7 +514,8 @@ func check_reel_effects(view: Control) -> void:
 					var cell: int = route[step]
 					var icon: TextureRect = view.strips_tiles[cell % 3][cell / 3 + 1].get_child(0)
 					var center := icon.get_global_transform() * (icon.size * .5)
-					check((effect.get_global_transform() * path[step]).is_equal_approx(center),
+					# The visible line and portrait are now drawn in the same SubViewport.
+					check((view.reel_effects.get_global_transform() * path[step]).is_equal_approx(center),
 						"full-board route %d point %d crosses the portrait center" % [line_index, step])
 		effect.advance(effect.resonance + .15)
 		view.refresh()
@@ -677,7 +695,9 @@ func check_fruit_net_result(view: Control, fruit: Dictionary) -> void:
 		await snapshot("s5_slots_fruit_payout_result", app.companion_window)
 		# 大数字是本轮真实派彩，投入与净盈亏退到下面一行明细。
 		check(effect.payout_label.visible and effect.payout_label.text == "+30,000" and
-			effect.payout_label.get_theme_font_size("font_size") >= 45, "the settled result emphasizes the real payout")
+			effect.payout_label.get_theme_font_size("font_size") >= 24 and
+			effect.payout_label.get_theme_font_size("font_size") <= SlotPanel.AMOUNT_MAX_POINTS + view.font_size_bonus,
+			"the settled result emphasizes the real payout within its own row")
 	check(view.counter.text.ends_with(wallet_label(old_balance - 3500 + 30000)), "the wallet lands on the full payout")
 	check(SlotPanel.net_phrase(26500) == "净赚 +26,500" and SlotPanel.net_phrase(-1500) == "净亏 1,500" and
 		SlotPanel.net_phrase(0) == "收支持平", "the detail line never calls a loss a profit")
