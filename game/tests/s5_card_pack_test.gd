@@ -382,14 +382,10 @@ func run() -> void:
 	await process_frame
 	await check_companion_exit("pet")
 	app.s4_menu.pet_menu()
-	for button in app.modal.find_children("*", "Button", true, false):
-		if button.text == "卡牌图鉴":
-			button.pressed.emit()
-			break
 	await process_frame
-	var pet_book: Node = app.modal.find_child("CardDexBook", true, false)
-	check(pet_book != null and pet_book.skin == "companion", "桌宠菜单打开同一本小窗卡牌书")
-	await check_book(app.companion_menu, "companion")
+	check(app.companion_menu.visible and app.companion_menu_body.find_children("*", "Button", true, false).size() > 0,
+		"桌宠菜单保持紧凑，不再塞入卡牌图鉴")
+	app.close_modal()
 	app.model.state.settings.reduced_motion = true
 	app.s4_menu.card_dex()
 	await process_frame

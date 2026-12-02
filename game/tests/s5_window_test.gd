@@ -15,14 +15,34 @@ func right_click_at(position: Vector2) -> void:
 	event.position = position
 	event.pressed = true
 	app.companion_window.push_input(event, true)
-func check_quit_button(mode_name: String) -> void:
-	var button := app.companion_menu.find_child("QuitGameButton", true, false) as Button
-	check(app.companion_menu.visible and button != null and button.is_visible_in_tree() and button.text == "退出游戏" and button.pressed.is_connected(app.quit_game), mode_name+" right-click menu exposes save and quit")
 func native(window: Window) -> Dictionary:
 	if window.get_window_id()==DisplayServer.INVALID_WINDOW_ID:return {"visible":false,"iconic":false}
 	var handle=DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE,window.get_window_id());var output=[]
-	OS.execute("python",["-c","import ctypes,json,sys;u=ctypes.windll.user32;u.IsWindowVisible.argtypes=[ctypes.c_void_p];u.IsIconic.argtypes=[ctypes.c_void_p];h=int(sys.argv[1]);print(json.dumps(dict(visible=bool(u.IsWindowVisible(h)),iconic=bool(u.IsIconic(h)))))",str(handle)],output)
+	OS.execute("python",["-c","import ctypes,json,sys;u=ctypes.windll.user32;u.IsWindowVisible.argtypes=[ctypes.c_void_p];u.IsIconic.argtypes=[ctypes.c_void_p];u.GetWindowLongW.argtypes=[ctypes.c_void_p,ctypes.c_int];u.GetWindow.argtypes=[ctypes.c_void_p,ctypes.c_uint];u.GetWindow.restype=ctypes.c_void_p;h=int(sys.argv[1]);s=u.GetWindowLongW(h,-20);print(json.dumps(dict(visible=bool(u.IsWindowVisible(h)),iconic=bool(u.IsIconic(h)),taskbar=bool(s & 0x40000 or not (s & 0x08000080 or u.GetWindow(h,4))))))",str(handle)],output)
 	return JSON.parse_string(output[0]) if not output.is_empty() else {}
+
+func native_system_command(window: Window, command: int) -> void:
+	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window.get_window_id())
+	check(OS.execute("python", ["-c", "import ctypes,sys;u=ctypes.windll.user32;u.PostMessageW.argtypes=[ctypes.c_void_p,ctypes.c_uint,ctypes.c_size_t,ctypes.c_ssize_t];assert u.PostMessageW(int(sys.argv[1]),0x112,int(sys.argv[2]),0)", str(handle), str(command)]) == 0,
+		"posts native window system command")
+	await frames()
+
+func check_taskbar_minimize(window: Window, label: String) -> void:
+	for attempt in range(12):
+		if window.mode == Window.MODE_MINIMIZED:
+			break
+		await create_timer(.05).timeout
+	var state := native(window)
+	check(window.mode == Window.MODE_MINIMIZED and state.get("visible", false) and state.get("iconic", false) and state.get("taskbar", false),
+		label + " keeps an iconic HWND eligible for the taskbar: " + str(state))
+	check(not app.minimized_to_tray, label + " leaves tray state off")
+	check_tray(false, label)
+	await native_system_command(window, 0xF120) # SC_RESTORE
+	var restored := native(window)
+	native_samples.append({"label": label, "minimized": state, "restored": restored})
+	check(window.mode != Window.MODE_MINIMIZED and restored.get("visible", false) and not restored.get("iconic", true),
+		label + " restores the same native window")
+
 func button_with_text(root_node: Node, value: String) -> Button:
 	for node in root_node.find_children("*", "Button", true, false):
 		var button := node as Button
@@ -73,6 +93,11 @@ func check_arcade_boss_key() -> void:
 		await frames()
 		var win: Window = app.companion_window
 		check(app.arcade_source == source and native(win).get("visible",false), source + " opens the native arcade window")
+		var minimize := win.find_child("Minimize", true, false) as Button
+		check(minimize != null, source + " exposes its arcade minimize button")
+		if minimize != null:
+			minimize.pressed.emit()
+			await check_taskbar_minimize(win, source + " arcade")
 		var area := DisplayServer.screen_get_usable_rect(win.current_screen)
 		for offset in [Vector2i(32, 48), Vector2i(84, 96)]:
 			win.position = area.position + offset
@@ -159,7 +184,7 @@ func run() -> void:
 	app=load("res://scenes/garden_guard/app.tscn").instantiate();root.add_child(app);await frames()
 	check_tray(false, "Windowed startup")
 	await check_boss_key()
-	check(app.tray_menu.is_valid() and NativeMenu.get_item_count(app.tray_menu)==8,"tray offers restore, four modes, size, hide and quit")
+	check(app.tray_menu.is_valid() and NativeMenu.get_item_count(app.tray_menu)==7,"tray offers restore, four modes, size and quit")
 	check(app.tray.icon==app.art.texture("crop_daikon"),"tray reuses approved radish icon")
 	check(app.companion_scale("garden")==2 and app.companion_scale("pet")==2,"fresh startup uses the revised readable window defaults")
 	var battle=app.model.state.battle.duplicate(true)
@@ -174,13 +199,12 @@ func run() -> void:
 	app.set_companion_scale("pet",2);await frames();var next_foot=Vector2(app.companion_window.position)+app.desktop_view.foot_position()*app.desktop_view.window_factor()
 	check(foot.distance_to(next_foot)<=2,"size change keeps pet foot anchored")
 	right_click_at(Vector2(80,110));await frames()
-	check_quit_button("pet")
-	check(app.modal.find_child("pet_scale_slider",true,false)!=null,"pet menu directly shows its size slider")
-	var footer_labels: Array[String] = []
-	for action in app.modal_actions.get_children():
-		if action is Button and action.is_visible_in_tree():
-			footer_labels.append(action.text)
-	check(footer_labels == ["回主线", "回小院", "退出游戏"], "pet menu footer ends with quit and omits close")
+	check(button_with_text(app.companion_menu,"隐藏桌宠")!=null,"pet menu offers hide")
+	check(app.modal_actions.get_child_count()==0,"compact pet menu has no separate footer")
+	button_with_text(app.companion_menu,"桌宠设置").pressed.emit();await frames()
+	check(app.modal.find_child("pet_scale_slider",true,false)!=null,"pet settings own the size slider")
+	check(app.modal.find_children("*_scale_slider","HSlider",true,false).size()==1,"pet settings show only the pet size")
+	app.s4_menu.pet_menu();await frames()
 	var menu: Window=app.companion_menu
 	check(app.companion_window.size==app.desktop_view.PetLife.CANVAS * 2,"pet stays at the chosen size while menu is open")
 	check(menu.borderless and menu.always_on_top and not menu.is_embedded() and native(menu).get("visible",false),"independent borderless menu is visible above the companion in Windows")
@@ -196,14 +220,15 @@ func run() -> void:
 	var wheel=InputEventMouseButton.new();wheel.button_index=MOUSE_BUTTON_WHEEL_DOWN;wheel.ctrl_pressed=true;wheel.pressed=true;wheel.position=Vector2(80,110);app.companion_window.push_input(wheel,true);await frames()
 	check(is_equal_approx(app.companion_scale("pet"),1.9),"Ctrl wheel adjusts pet by ten percent")
 	right_click_at(Vector2(80,110));await frames()
-	var return_button := app.modal_actions.get_child(0) as Button
+	var return_button := button_with_text(app.companion_menu,"返回游戏")
 	return_button.pressed.emit();await frames()
-	check(app.model.state.mode == "main" and not menu.visible, "footer button returns to main and closes the pet menu")
+	check(app.model.state.mode == "main" and not menu.visible, "return entry goes back to the main game and closes the pet menu")
 	app.switch_mode("pet");await frames()
 	right_click_at(Vector2(80,110));await frames()
-	var garden_button := app.modal_actions.get_child(1) as Button
-	garden_button.pressed.emit();await frames()
-	check(app.model.state.mode == "garden" and not menu.visible, "footer button returns to the garden and closes the pet menu")
+	check(button_with_text(app.companion_menu,"回小院")==null and button_with_text(app.companion_menu,"退出游戏")==null,
+		"pet menu drops the extra garden and quit entries")
+	app.close_modal()
+	app.switch_mode("garden");await frames()
 	app.set_companion_scale("garden",1.25);await frames()
 	check(app.companion_window.size==Vector2i(600,375) and is_equal_approx(app.companion_scale("pet"),1.9),"garden and pet size preferences stay independent")
 	var garden_position: Vector2i = app.companion_window.position
@@ -220,6 +245,12 @@ func run() -> void:
 	var quit_button := button_with_text(app.manage_window, "退出并保存") as Button
 	check(quit_button != null, "settings page exposes save and quit")
 	app.manage_center.open_page("overview");await frames()
+	var manage_minimize := app.manage_window.find_child("ManageMinimize", true, false) as Button
+	check(manage_minimize != null, "management centre offers taskbar minimize")
+	if manage_minimize != null:
+		manage_minimize.pressed.emit()
+		await check_taskbar_minimize(app.manage_window, "management centre")
+		check(app.manage_center.page_id == "overview" and app.garden_surface_visible(), "centre minimizes independently and restores its page")
 	var manage_back := app.manage_window.find_child("ManageBack",true,false) as Button
 	check(manage_back != null and manage_back.text == "返回小院", "centre footer ends with return to the garden")
 	manage_back.pressed.emit();await frames()
@@ -241,8 +272,8 @@ func run() -> void:
 		check(app.companion_window.position==corner,"opening the centre never moves the garden")
 		app.close_manage_center()
 	app.s4_menu.garden_menu();await frames()
-	var remaining=app.model.state.camp.remaining;app.hide_desktop();await frames();sample("tray_garden")
-	check(app.minimized_to_tray and not app.companion_window.visible,"minimize hides both windows and retains tray")
+	var remaining=app.model.state.camp.remaining;app.toggle_boss_key();await frames();sample("tray_garden")
+	check(app.minimized_to_tray and not app.companion_window.visible,"boss key hides both windows and retains tray")
 	check_tray(true, "Hide garden to tray")
 	check(not menu.visible and not native(menu).get("visible",true),"minimize dismisses the floating menu")
 	check(not app.manage_open(),"minimize also hides the management centre")
@@ -254,12 +285,31 @@ func run() -> void:
 	sample("tray_restore")
 	# Windows restoration attempts must never reveal the hidden main scene.
 	root.mode=Window.MODE_WINDOWED;await frames();sample("unexpected_main_restore")
-	app.switch_mode("pet");await frames();app.companion_window.mode=Window.MODE_MINIMIZED;await frames()
-	check(app.minimized_to_tray and not app.companion_window.visible,"native companion minimize reaches tray")
-	check_tray(true, "Minimized pet")
-	app.tray_action("main");await frames();check(app.root.visible and root.mode==Window.MODE_WINDOWED and not app.companion_window.visible,"tray main action restores only main battle")
-	check(not AudioServer.is_bus_mute(AudioServer.get_bus_index("Master")), "Restoring through the tray menu unmutes audio")
-	check_tray(false, "Main window restored by tray menu")
+	app.open_manage_center("settings");await frames()
+	var garden_minimize := button_with_text(app.manage_window, "最小化小院到任务栏")
+	check(garden_minimize != null, "garden settings offers taskbar minimize")
+	if garden_minimize != null:
+		garden_minimize.pressed.emit()
+		await check_taskbar_minimize(app.companion_window, "garden")
+		check(not app.manage_open(), "garden minimize closes its management centre")
+	app.switch_mode("pet");await frames()
+	right_click_at(Vector2(80,110));await frames()
+	var pet_minimize := button_with_text(app.companion_menu, "隐藏桌宠")
+	check(pet_minimize != null, "pet menu offers taskbar minimize")
+	if pet_minimize != null:
+		pet_minimize.pressed.emit()
+		await check_taskbar_minimize(app.companion_window, "pet menu")
+		check(not menu.visible, "ordinary pet minimize dismisses the menu")
+	await native_system_command(app.companion_window, 0xF020) # SC_MINIMIZE
+	await check_taskbar_minimize(app.companion_window, "native pet")
+	app.switch_mode("typing");await create_timer(.8).timeout
+	app.s4_menu.typing_menu();await frames()
+	var typing_minimize := button_with_text(app.companion_menu, "隐藏桌宠")
+	check(typing_minimize != null, "typing menu offers taskbar minimize")
+	if typing_minimize != null:
+		typing_minimize.pressed.emit()
+		await check_taskbar_minimize(app.companion_window, "typing")
+	app.switch_mode("main");await frames()
 	root.mode = Window.MODE_MAXIMIZED
 	await frames()
 	check(root.mode == Window.MODE_MAXIMIZED, "main window is maximized")
@@ -270,10 +320,9 @@ func run() -> void:
 	root.size=Vector2i(1440,810);root.position=Vector2i(100,120);await frames()
 	app.apply_mode();await frames()
 	check(root.size==Vector2i(1440,810) and root.position==Vector2i(100,120),"refreshing the active main window preserves its size and position")
-	root.mode=Window.MODE_MINIMIZED;await frames();check(app.minimized_to_tray and not app.root.visible,"main title-bar minimize reaches tray")
-	check_tray(true, "Minimized main window")
-	app.restore_from_tray();await frames();check(root.size==Vector2i(1440,810) and root.position==Vector2i(100,120),"main restoration preserves custom size and position")
-	check_tray(false, "Restored main window")
+	await native_system_command(root, 0xF020) # SC_MINIMIZE
+	await check_taskbar_minimize(root, "main title bar")
+	check(root.size==Vector2i(1440,810) and root.position==Vector2i(100,120),"main restoration preserves custom size and position")
 	app.open_settings();await frames()
 	var main_slider := app.modal.find_child("main_scale_slider",true,false) as HSlider
 	check(main_slider!=null and app.modal.find_children("*_scale_slider","HSlider",true,false).size()==1,"main settings show only the main size")

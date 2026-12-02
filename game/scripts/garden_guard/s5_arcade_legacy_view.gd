@@ -50,7 +50,7 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:fire(event.position)
 func _input(event: InputEvent) -> void:
 	var a=app.model.state.camp.activity
-	if a.is_empty() or app.modal_open or not event is InputEventKey or not event.pressed or event.echo:return
+	if a.is_empty() or app.modal_open or not event is InputEventKey or not event.pressed or event.echo or owner_view.arcade_volume_has_focus():return
 	if a.kind=="play_pinball" and event.keycode in [KEY_A,KEY_LEFT,KEY_D,KEY_RIGHT]:fire(Vector2(140 if event.keycode in [KEY_A,KEY_LEFT] else 340,310));get_viewport().set_input_as_handled()
 	elif event.keycode in [KEY_ENTER,KEY_Z]:fire(Vector2(a.aim[0],a.aim[1]));get_viewport().set_input_as_handled()
 	elif event.keycode==KEY_X:Arcade.input(a,Vector2(a.aim[0],a.aim[1]),false,true);get_viewport().set_input_as_handled()

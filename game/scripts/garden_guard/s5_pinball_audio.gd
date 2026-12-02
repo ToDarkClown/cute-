@@ -19,6 +19,7 @@ func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	layer = AudioStreamPlayer.new()
+	layer.bus = audio.ARCADE_BUS
 	add_child(layer)
 
 func update(dt: float, active: bool, paused: bool) -> void:

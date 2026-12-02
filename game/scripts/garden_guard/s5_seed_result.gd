@@ -174,13 +174,16 @@ func _coin_card() -> void:
 	draw_string(font, Vector2(42, 118), "本局获得", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("8a7048"))
 	if count_total > 0:
 		var number := str(count_shown)
-		var number_size := 50
-		var w: float = font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size).x
 		# 数字弹一下再落定，幅度很小，不抖
 		var pop := 1.0
 		if not landed and pending_amount > 0:
 			pop = 1.0 + 0.03 * sin(count_elapsed * 26.0)
-		draw_string(font, Vector2(46, 172), number, HORIZONTAL_ALIGNMENT_LEFT, -1, int(number_size * pop), Kit.COIN_INK)
+		var number_size := roundi(50 * pop)
+		var w: float = font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size).x
+		if w > 204.0:
+			number_size = floori(number_size * 204.0 / w)
+			w = font.get_string_size(number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size).x
+		draw_string(font, Vector2(46, 172), number, HORIZONTAL_ALIGNMENT_LEFT, -1, number_size, Kit.COIN_INK)
 		draw_string(font, Vector2(46 + w + 6, 172), "金币", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("8a5f24"))
 		# 金币图案：三枚叠在一起的圆
 		var coin_at := Vector2(46 + w + 44, 158)

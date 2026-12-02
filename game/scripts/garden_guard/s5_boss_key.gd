@@ -23,7 +23,26 @@ using System.Threading.Tasks;
 public static class GardenGuardHotkey {
     [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] static extern bool ShowWindowAsync(IntPtr window, int command);
+    [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr window, int index);
+    [DllImport("user32.dll")] static extern int SetWindowLongW(IntPtr window, int index, int value);
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out int processId);
     static bool Down(int key) { return GetAsyncKeyState(key) < 0; }
+
+    // Godot's no-focus subwindows need WS_EX_APPWINDOW to appear on the taskbar.
+    static void AddTaskbarButton(IntPtr window) {
+        const int extendedStyle = -20, appWindow = 0x40000, noActivate = 0x08000000;
+        const uint keepPlacement = 0x1 | 0x2 | 0x4 | 0x10; // size, position, Z order, activation
+        int style = GetWindowLongW(window, extendedStyle);
+        if ((style & noActivate) == 0 || (style & appWindow) != 0 || !IsWindowVisible(window)) return;
+        // Refresh the shell's classification by hiding and showing the same HWND.
+        bool minimized = IsIconic(window);
+        SetWindowPos(window, IntPtr.Zero, 0, 0, 0, 0, keepPlacement | 0x80);
+        SetWindowLongW(window, extendedStyle, style | appWindow);
+        ShowWindowAsync(window, minimized ? 7 : 8); // SW_SHOWMINNOACTIVE / SW_SHOWNA
+    }
 
     public static void Run(int parentId, long windowHandle, int key, int modifiers) {
         var parent = Process.GetProcessById(parentId);
@@ -44,6 +63,16 @@ public static class GardenGuardHotkey {
                 else if (command == "show") ShowWindowAsync(window, 5);
                 else {
                     var parts = command.Split(' ');
+                    if (parts[0] == "taskbar" || parts[0] == "minimize") {
+                        var target = new IntPtr(long.Parse(parts[1]));
+                        int owner;
+                        GetWindowThreadProcessId(target, out owner);
+                        if (owner == parentId && IsWindowVisible(target)) {
+                            AddTaskbarButton(target);
+                            if (parts[0] == "minimize") ShowWindowAsync(target, 7); // SW_SHOWMINNOACTIVE
+                        }
+                        continue;
+                    }
                     key = int.Parse(parts[0]);
                     modifiers = int.Parse(parts[1]);
                     held = key != 0 && Down(key);
@@ -122,6 +151,11 @@ func command(value: String) -> void:
 	if not runner.is_empty():
 		var pipe: FileAccess = runner.stdio
 		pipe.store_line(value)
+
+func window_command(action: String, window: Window) -> void:
+	var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, window.get_window_id())
+	if handle != 0:
+		command("%s %d" % [action, handle])
 
 func configure(binding: Array) -> void:
 	command("%d %d" % [virtual_key(int(binding[0])), int(binding[1])])

@@ -16,6 +16,12 @@ func find_button(node: Node,title: String) -> Button:
 		var found=find_button(child,title)
 		if found!=null:return found
 	return null
+func find_label(node: Node,value: String) -> Label:
+	if node is Label and value in node.text:return node
+	for child in node.get_children():
+		var found=find_label(child,value)
+		if found!=null:return found
+	return null
 func find_text(node: Node,value: String) -> bool:
 	if node is Label and value in node.text:return true
 	for child in node.get_children():
@@ -253,15 +259,20 @@ func companion_affection() -> void:
 			goals.animate("idle")
 			await frames()
 			check(goals.affection_pose == "greet" and view.presence == mode + "/" + actor, "familiar partner greets when entering " + mode)
-			await open_partner_card(mode)
-			var surface: Node = app.modal if mode == "pet" else app.manage_window
-			var bar := surface.find_child("AffectionProgress", true, false) as ProgressBar
-			check(bar != null and bar.value == before and bar.max_value == 5 and find_text(surface, "好感度"), "affection meter shows progress in " + mode)
-			if actor == "bigmouth" and mode == "pet":
-				await shot("affection_progress")
 			if mode == "pet":
+				app.s4_menu.pet_menu()
+				await frames()
+				check(find_text(app.companion_menu_body, "更换伙伴") != null
+					and app.companion_menu_body.find_child("AffectionProgress", true, false) == null,
+					"pet menu keeps partner switching and drops the affection panel")
 				app.close_modal()
 			else:
+				await open_partner_card(mode)
+				var bar := app.manage_window.find_child("AffectionProgress", true, false) as ProgressBar
+				check(bar != null and bar.value == before and bar.max_value == 5 and find_text(app.manage_window, "好感度"),
+					"affection meter lives in the garden management centre")
+				if actor == "bigmouth":
+					await shot("affection_progress")
 				app.close_manage_center()
 		goals.care("feed")
 		if goals.affection(actor) < goals.AFFECTION_MAX:
@@ -628,11 +639,11 @@ func run() -> void:
 	for i in range(24):app.model.camp_tick(.05)
 	check(app.model.state.camp.life_clip=="idle","release ends held loop normally")
 	app.s4_menu.pet_menu();await frames()
-	var feeding=find_button(app.modal,"喂食")
-	await click(app.companion_menu,feeding.get_global_rect().get_center())
-	var food=find_button(app.modal,"喂食");check(find_text(app.modal,"免费小点心") and food!=null,"free feeding available from the floating context menu")
-	await click(app.companion_menu,food.get_global_rect().get_center())
-	check(app.model.state.camp.life_clip=="eat" and not app.modal_open,"selecting food immediately plays eating and dismisses the window")
+	var feeding := find_label(app.companion_menu_body,"喂食")
+	check(feeding != null,"compact menu keeps the quick feed action")
+	if feeding != null:
+		await click(app.companion_menu,feeding.get_global_rect().get_center())
+	check(app.model.state.camp.life_clip=="eat" and not app.modal_open,"the quick feed action plays eating and dismisses the window")
 	await shot("eat_reaction")
 	for i in range(65):app.model.camp_tick(.05)
 	check(app.model.state.camp.life_clip=="idle","eating and the first affection unlock finish naturally")

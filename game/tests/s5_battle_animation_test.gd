@@ -138,13 +138,17 @@ func test_view() -> void:
 		var battle: Dictionary = m.state.battle
 		battle.food = 30
 		view.rebuild()
+		# This fixture inspects the authored landing clip after its assets are resident.
+		app.art.life_frames(actor)
 		var slot: int = battle.route.highground_pad if battle.route.highground_pad >= 0 else 0
 		view.drop_actor(actor, slot)
 		check(battle.guardians.size() == 1, "real placement " + actor)
 		var guard: Dictionary = battle.guardians[0]
 		var node = view.nodes[guard.id]
-		asset_frames[actor] = {"battle":scan_frames(node.sprite.sprite_frames), "land":scan_frames(node.landing.sprite_frames).get("land", {})}
 		check(node.guard_animation.state == &"spawn" and is_instance_valid(node.landing), actor + " enters through land clip")
+		if not is_instance_valid(node.landing):
+			continue
+		asset_frames[actor] = {"battle":scan_frames(node.sprite.sprite_frames), "land":scan_frames(node.landing.sprite_frames).get("land", {})}
 		await take(actor + "_landing")
 		var nearby_pads := []
 		for pad in range(battle.route.pads.size()):

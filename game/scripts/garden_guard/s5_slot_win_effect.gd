@@ -3,7 +3,6 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Profile = preload("res://scripts/garden_guard/s5_slot_win_profile.gd")
 const TypeShader = preload("res://scripts/garden_guard/shaders/slot_win_type.gdshader")
-const ClipShader = preload("res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader")
 const RewardText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const GOLD = Color("ffd36d")
 const COPPER = Color("d6a34c")
@@ -11,8 +10,7 @@ const WHITE_GOLD = Color("fff2c7")
 const STAR = Color("fff9e9")
 const FIRST_LINE = .055
 const SWEEP = .10
-const REWARD = Vector2(339, 487)
-const LEVER_BASE = Vector2(561, 340)
+const REWARD = Vector2(220, 265)
 const HIT_FRACTIONS = [0.0, .5, 1.0]
 const COIN_UVS = [Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN]
 static var coin_texture: ImageTexture
@@ -58,18 +56,15 @@ func setup(view: Control) -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	z_index = 2
 	size = cabinet.size
-	var clip := ShaderMaterial.new()
-	clip.shader = ClipShader
-	clip.set_shader_parameter("panel_rect", Vector4(2, 2, size.x - 4, size.y - 4))
-	clip.set_shader_parameter("corner_radius", 22.0)
-	material = clip
+	material = cabinet.reel_shell_mask(cabinet.REEL_SHIFT)
 	if coin_texture == null:
 		coin_texture = make_coin_texture()
-	reward_label = make_label(Rect2(25, 467, 628, 40), 29)
+	reward_label = make_label(Rect2(cabinet.ReelCabinet.RAIL.position - cabinet.REEL_SHIFT, cabinet.ReelCabinet.RAIL.size).grow(-6.0), 24)
 	reward_label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
-	title_label = make_label(Rect2(451, 109, 222, 48), 25)
+	title_label = make_label(Rect2(122, 92, 220, 42), 22)
 	for i in range(3):
 		var voice := AudioStreamPlayer.new()
+		voice.bus = cabinet.app.audio.ARCADE_BUS
 		add_child(voice)
 		voices.append(voice)
 	fanfare = voices[0]
@@ -327,16 +322,16 @@ func update_type() -> void:
 static func point_on(path: PackedVector2Array, progress: float) -> Vector2:
 	return path[0].lerp(path[1], progress * 2) if progress <= .5 else path[1].lerp(path[2], progress * 2 - 1)
 
-func stroke(path: PackedVector2Array, from: float, to: float, color: Color, width: float) -> void:
+func stroke(target: Control, path: PackedVector2Array, from: float, to: float, color: Color, width: float) -> void:
 	var head := point_on(path, to)
 	var tail := point_on(path, from)
 	if from < .5 and to > .5:
-		draw_polyline(PackedVector2Array([tail, path[1], head]), color, width, true)
-		draw_circle(path[1], width * .48, color, true, -1, true)
+		target.draw_polyline(PackedVector2Array([tail, path[1], head]), color, width, true)
+		target.draw_circle(path[1], width * .48, color, true, -1, true)
 	else:
-		draw_line(tail, head, color, width, true)
+		target.draw_line(tail, head, color, width, true)
 
-func draw_paths() -> void:
+func draw_paths(target: Control) -> void:
 	var echo := 1.0 - smoothstep(0.0, .30, time - resonance) if time >= resonance else 0.0
 	for index in range(paths.size()):
 		var age := time - FIRST_LINE - index * float(profile.interval)
@@ -349,9 +344,9 @@ func draw_paths() -> void:
 			.88 - .41 * smoothstep(extend + SWEEP, extend + SWEEP + .24, age) + echo * .52)
 		if reduced_fx:
 			power *= .72
-		stroke(path, 0.0, front, Color(GOLD, power * .18), 10.0 + 2 * echo)
-		stroke(path, 0.0, front, Color(Color("b78438"), power * .87), 5.0)
-		stroke(path, 0.0, front, Color(WHITE_GOLD, minf(1.0, power * 1.3)), 2.0)
+		stroke(target, path, 0.0, front, Color(GOLD, power * .18), 10.0 + 2 * echo)
+		stroke(target, path, 0.0, front, Color(Color("b78438"), power * .87), 5.0)
+		stroke(target, path, 0.0, front, Color(WHITE_GOLD, minf(1.0, power * 1.3)), 2.0)
 		var scan := age / extend if age < extend else (age - extend) / SWEEP
 		if scan < 1.0:
 			var head := point_on(path, scan)
@@ -359,15 +354,15 @@ func draw_paths() -> void:
 				var end := maxf(0.0, scan - (trail - 1) * .045)
 				var start := maxf(0.0, end - .045)
 				if end > start:
-					stroke(path, start, end, Color(STAR, .68 - trail * .13), 4.5 - trail * .55)
-			draw_circle(head, 3.0, Color(STAR, .86), true, -1, true)
+					stroke(target, path, start, end, Color(STAR, .68 - trail * .13), 4.5 - trail * .55)
+			target.draw_circle(head, 3.0, Color(STAR, .86), true, -1, true)
 			if not reduced_fx:
 				for spark in range(1, 4):
 					var tail := point_on(path, maxf(0.0, scan - spark * .038))
-					draw_circle(tail + Vector2(0, sin(scan * 15.0 + spark) * (2 + spark)), 1.2,
+					target.draw_circle(tail + Vector2(0, sin(scan * 15.0 + spark) * (2 + spark)), 1.2,
 						Color(STAR, .55 - spark * .12), true, -1, true)
 
-func draw_hits() -> void:
+func draw_hits(target: Control) -> void:
 	for cell in range(9):
 		if hit_counts[cell] == 0:
 			continue
@@ -376,44 +371,44 @@ func draw_hits() -> void:
 		var rect := cell_rects[cell]
 		if age < .16:
 			var flash := 1.0 - smoothstep(0.0, .16, age)
-			draw_rect(rect.grow(-4), Color(GOLD, flash * .085))
+			target.draw_rect(rect.grow(-4), Color(GOLD, flash * .085))
 			var y := rect.position.y + 8 + age / .16 * (rect.size.y - 16)
-			draw_line(Vector2(rect.position.x + 7, y), Vector2(rect.end.x - 7, y),
+			target.draw_line(Vector2(rect.position.x + 7, y), Vector2(rect.end.x - 7, y),
 				Color(WHITE_GOLD, flash * .34), 2.0, true)
-			draw_star(point_for(cell), 3.0 + 1.7 * hit, flash)
+			draw_star(target, point_for(cell), 3.0 + 1.7 * hit, flash)
 		if hit >= 2:
-			draw_rings(point_for(cell), age, mini(hit - 1, 1 if reduced_fx else 3), 25.0)
-			draw_rings(point_for(cell), time - resonance, mini(hit - 1, 1 if reduced_fx else 2), 33.0)
+			draw_rings(target, point_for(cell), age, mini(hit - 1, 1 if reduced_fx else 3), 25.0)
+			draw_rings(target, point_for(cell), time - resonance, mini(hit - 1, 1 if reduced_fx else 2), 33.0)
 			if age < .20 and not reduced_fx:
 				for i in range(hit + 1):
 					var direction := Vector2.from_angle(TAU * i / (hit + 1) + cell)
-					draw_star(point_for(cell) + direction * (6.0 + age * 140.0), 2.4, 1.0 - age / .20)
+					draw_star(target, point_for(cell) + direction * (6.0 + age * 140.0), 2.4, 1.0 - age / .20)
 		if hit >= 4 and age < .19 and not reduced_fx:
-			draw_rays(point_for(cell), 8, 7, 30, (1.0 - age / .19) * .32)
+			draw_rays(target, point_for(cell), 8, 7, 30, (1.0 - age / .19) * .32)
 	for i in range(star_times.size()):
 		var age := time - star_times[i]
 		if age >= 0.0 and age < .27:
-			draw_star(star_origins[i] + star_velocities[i] * age, 1.7 + i % 3, 1.0 - age / .27)
+			draw_star(target, star_origins[i] + star_velocities[i] * age, 1.7 + i % 3, 1.0 - age / .27)
 
-func draw_rings(center: Vector2, age: float, layers: int, radius: float) -> void:
+func draw_rings(target: Control, center: Vector2, age: float, layers: int, radius: float) -> void:
 	for layer in range(layers):
 		var p := (age - layer * .038) / .25
 		if p >= 0.0 and p < 1.0:
-			draw_arc(center, lerpf(7.0, radius, p), 0, TAU, 24,
+			target.draw_arc(center, lerpf(7.0, radius, p), 0, TAU, 24,
 				Color(WHITE_GOLD if layer == 0 else GOLD, (1.0 - p) * .78), 1.8, true)
 
-func draw_star(point: Vector2, radius: float, alpha: float) -> void:
-	draw_line(point - Vector2(radius, 0), point + Vector2(radius, 0), Color(STAR, alpha), 1.3, true)
-	draw_line(point - Vector2(0, radius), point + Vector2(0, radius), Color(STAR, alpha), 1.3, true)
+func draw_star(target: Control, point: Vector2, radius: float, alpha: float) -> void:
+	target.draw_line(point - Vector2(radius, 0), point + Vector2(radius, 0), Color(STAR, alpha), 1.3, true)
+	target.draw_line(point - Vector2(0, radius), point + Vector2(0, radius), Color(STAR, alpha), 1.3, true)
 
-func draw_rays(center: Vector2, count: int, inner: float, outer: float, alpha: float, aspect := 1.0) -> void:
+func draw_rays(target: Control, center: Vector2, count: int, inner: float, outer: float, alpha: float, aspect := 1.0) -> void:
 	for i in range(count):
 		var angle := TAU * i / count - time * .3
 		var axis := Vector2.from_angle(angle)
 		var spread := axis.orthogonal() * 4.3
 		var stretch := Vector2(1.0, aspect)
 		var tip := center + axis * stretch * (outer - 8.0 * (i % 3))
-		draw_polygon(PackedVector2Array([center + (axis * inner + spread) * stretch,
+		target.draw_polygon(PackedVector2Array([center + (axis * inner + spread) * stretch,
 			tip, center + (axis * inner - spread) * stretch]),
 			PackedColorArray([Color(GOLD, alpha), Color(GOLD, 0), Color(GOLD, alpha)]))
 
@@ -422,9 +417,9 @@ func draw_cabinet() -> void:
 	if profile.bulbs == 0 or age < 0.0:
 		return
 	var fade := finish_fade()
-	var perimeter := PackedVector2Array([Vector2(24, 16), Vector2(656, 16), Vector2(664, 24),
-		Vector2(664, 527), Vector2(656, 536), Vector2(24, 536), Vector2(16, 527),
-		Vector2(16, 24), Vector2(24, 16)])
+	var perimeter := PackedVector2Array([Vector2(4, 117), Vector2(436, 117), Vector2(440, 121),
+		Vector2(440, 407), Vector2(436, 411), Vector2(4, 411), Vector2(0, 407),
+		Vector2(0, 121), Vector2(4, 117)])
 	var bulbs: int = int(profile.bulbs) / (2 if reduced_fx else 1)
 	for i in range(bulbs):
 		var fraction := float(i) / bulbs
@@ -434,27 +429,23 @@ func draw_cabinet() -> void:
 		draw_circle(point, 4.5, Color(GOLD, alpha * .28), true, -1, true)
 		draw_circle(point, 1.9, Color(WHITE_GOLD, alpha), true, -1, true)
 	var warmth := sin(PI * clampf(age / .57, 0, 1)) * fade
-	draw_arc(LEVER_BASE, 37, 0, TAU, 48, Color(GOLD, warmth * .65), 3.0, true)
-	draw_rect(Rect2(25, 462, 628, 73), Color(GOLD, warmth * .22), false, 2.0)
+	draw_arc(cabinet.ReelCabinet.BASE - position, 37, 0, TAU, 48, Color(GOLD, warmth * .65), 3.0, true)
+	var rail := reward_label.get_rect()
+	draw_line(Vector2(rail.position.x + 8, rail.end.y), Vector2(rail.end.x - 8, rail.end.y),
+		Color(GOLD, warmth * .34), 1.5, true)
 	if time >= burst:
-		draw_rays(REWARD + Vector2(0, 11), profile.rays / (2 if reduced_fx else 1), 97.0, 204.0,
+		draw_rays(self, REWARD + Vector2(0, 11), profile.rays / (2 if reduced_fx else 1), 97.0, 204.0,
 			(1.0 - smoothstep(.05, .60, time - burst)) * .65 * fade, .17)
-	if full_board:
-		var wave := clampf(age / .48, 0, 1)
-		for layer in range(2 if reduced_fx else 3):
-			var radius := lerpf(35.0, 239.0 - 21.0 * layer, ease(wave, .53))
-			draw_arc(Vector2(232, 254), radius, 0, TAU, 48,
-				Color(GOLD, (1.0 - wave) * (.52 - layer * .12)), 2.3, true)
-		if wave < 1.0:
-			draw_rect(Rect2(23, 135, 396, 249), Color(GOLD, sin(PI * wave) * .10))
 	if title_label.visible:
 		var at := title_label.get_rect().get_center()
-		draw_star(at + Vector2(-76, 0), 5.0, title_label.modulate.a)
-		draw_star(at + Vector2(76, 0), 5.0, title_label.modulate.a)
+		draw_star(self, at + Vector2(-76, 0), 5.0, title_label.modulate.a)
+		draw_star(self, at + Vector2(76, 0), 5.0, title_label.modulate.a)
 
 static func perimeter_point(points: PackedVector2Array, progress: float) -> Vector2:
-	var distance := progress * (2.0 * (632 + 503) + points[1].distance_to(points[2]) * 2
-		+ points[3].distance_to(points[4]) * 2)
+	var total := 0.0
+	for i in range(points.size() - 1):
+		total += points[i].distance_to(points[i + 1])
+	var distance := progress * total
 	for i in range(points.size() - 1):
 		var length := points[i].distance_to(points[i + 1])
 		if distance <= length:
@@ -466,7 +457,7 @@ func draw_coins() -> void:
 	var age := time - burst
 	if age < 0.0:
 		return
-	var destination: Vector2 = cabinet.counter.get_rect().get_center()
+	var destination: Vector2 = cabinet.counter.get_rect().get_center() - position
 	for i in range(coin_traits.size()):
 		var traits := coin_traits[i]
 		var local_time := age - traits.w
@@ -492,15 +483,32 @@ func draw_coins() -> void:
 			point + right + down, point - right + down]), Color(1.0, shine, shine, alpha), COIN_UVS, coin_texture)
 	var pulse := wallet_pulse()
 	if pulse > 0.0:
-		draw_rings(destination, time - collection, 1, 29.0)
-		draw_star(destination + Vector2(28, 0), 7.0, pulse)
+		draw_rings(self, destination, time - collection, 1, 29.0)
+		draw_star(self, destination + Vector2(28, 0), 7.0, pulse)
+
+func draw_reel_light(target: Control) -> void:
+	if not active:
+		return
+	target.draw_set_transform(shake_offset())
+	draw_paths(target)
+	draw_hits(target)
+	var age := time - resonance
+	var fade := finish_fade()
+	if age >= 0.0:
+		if full_board:
+			var wave := clampf(age / .48, 0, 1)
+			for layer in range(2 if reduced_fx else 3):
+				var radius := lerpf(35.0, 239.0 - 21.0 * layer, ease(wave, .53))
+				target.draw_arc(Vector2(220, 265), radius, 0, TAU, 48,
+					Color(GOLD, (1.0 - wave) * (.52 - layer * .12)), 2.3, true)
+			if wave < 1.0:
+				target.draw_rect(Rect2(0, 113, 440, 300), Color(GOLD, sin(PI * wave) * .10))
+	target.draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
 	if not active:
 		return
 	draw_set_transform(shake_offset())
-	draw_paths()
-	draw_hits()
 	draw_cabinet()
 	draw_set_transform(Vector2.ZERO)
 	draw_coins()

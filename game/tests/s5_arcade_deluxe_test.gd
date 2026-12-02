@@ -541,7 +541,8 @@ func run() -> void:
 				"pinball settlement foregrounds coins and retains the mission count")
 			await shot("pinball_result")
 		var toolbar: HBoxContainer = app.desktop_view.find_child("ArcadeToolbar", true, false)
-		check(toolbar.get_children().map(func(b): return str(b.name)) == ["Exit"], kind + " keeps only exit")
+		check(["Minimize", "Volume", "Exit"].all(func(id): return toolbar.has_node(id)),
+			kind + " exposes minimize, volume and exit")
 		var exit_button: Button = toolbar.get_node("Exit")
 		await click(app.companion_window, exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(), kind + " exits through visible control")

@@ -137,6 +137,16 @@ func build_header() -> Control:
 	wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 	purse_row.add_child(wallet)
 	header.add_child(purse)
+	var minimize := Button.new()
+	minimize.name = "ManageMinimize"
+	minimize.text = "−"
+	minimize.theme_type_variation = "QuietIcon"
+	minimize.custom_minimum_size = Vector2(34, 34)
+	minimize.add_theme_font_size_override("font_size", 24)
+	minimize.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	minimize.tooltip_text = "最小化到任务栏"
+	minimize.pressed.connect(func() -> void: app.minimize_window(window))
+	header.add_child(minimize)
 	var close := Button.new()
 	close.name = "ManageClose"
 	close.text = "×"

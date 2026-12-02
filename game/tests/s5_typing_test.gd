@@ -558,24 +558,47 @@ func run() -> void:
 	await process_frame
 	check(app.companion_menu.visible and not app.typing_listening and view.held.is_empty(), "right-click menu stops capture and clears input")
 	var slider := app.modal.find_child("typing_scale_slider", true, false) as HSlider
-	var exit_button := app.modal_actions.get_child(0) as Button
 	check(slider != null and app.modal.find_children("*_scale_slider", "HSlider", true, false).size() == 1,
 		"typing menu directly shows just its own size slider")
-	check(app.modal_actions.get_child_count() == 1 and exit_button.text == "退出游戏"
-		and exit_button.size.y <= 44 and exit_button.size.x <= 120, "typing footer contains one compact exit button")
+	check(app.modal_actions.get_child_count() == 0 and app.companion_menu.size.x <= 520,
+		"typing menu has no separate footer; every action lives in the compact grid")
 	await RenderingServer.frame_post_draw
 	var menu_screenshot := OS.get_cmdline_user_args()[0].get_base_dir().path_join("s5_typing_menu.png")
 	app.companion_menu.get_texture().get_image().save_png(menu_screenshot)
-	var toggle := app.companion_menu.find_child("TypingKeyFeedback", true, false) as CheckButton
-	check(toggle != null and toggle.text == "键位反馈" and toggle.button_pressed, "right-click menu shows persisted feedback")
-	if toggle != null:
-		toggle.button_pressed = false
-		check(not view.key_feedback, "turning off feedback clears the view")
-		check(await save_typing_state(app), "disabled feedback preference saves")
-		var disabled = app.store.load_state()
-		check(disabled is Dictionary and not disabled.settings.typing_key_feedback,
-			"explicitly disabled feedback survives migration and reload")
-		toggle.button_pressed = true
+	var settings_entry: Button
+	for button in app.companion_menu.find_children("*", "Button", true, false):
+		if button.text == "桌宠设置":
+			settings_entry = button
+			break
+	check(is_instance_valid(settings_entry), "typing menu opens the shared pet settings")
+	if is_instance_valid(settings_entry):
+		settings_entry.pressed.emit()
+		await process_frame
+		await process_frame
+		var feedback: Button
+		for button in app.companion_menu.find_children("*", "Button", true, false):
+			if button.text == "键位反馈":
+				feedback = button
+				break
+		check(feedback != null and app.model.state.settings.typing_key_feedback,
+			"typing settings keeps the persisted feedback preference")
+		if feedback != null:
+			feedback.pressed.emit()
+			await process_frame
+			check(not view.key_feedback, "turning off feedback clears the view")
+			check(await save_typing_state(app), "disabled feedback preference saves")
+			var disabled = app.store.load_state()
+			check(disabled is Dictionary and not disabled.settings.typing_key_feedback,
+				"explicitly disabled feedback survives migration and reload")
+			# The settings page rebuilds after every change, so re-find the row.
+			for button in app.companion_menu.find_children("*", "Button", true, false):
+				if button.text == "键位反馈":
+					feedback = button
+					break
+			feedback.pressed.emit()
+			await process_frame
+			check(app.model.state.settings.typing_key_feedback and view.key_feedback,
+				"turning feedback back on restores key labels")
 	app.close_modal()
 	check(await save_typing_state(app), "typing mode saves")
 	var saved = app.store.load_state()
@@ -641,24 +664,16 @@ func run() -> void:
 	var destinations := {}
 	for button in app.companion_menu.find_children("*", "Button", true, false):
 		destinations[button.text] = button
-	check(destinations.has_all(["返回主线塔防","返回小院","返回桌宠"]), "typing menu offers all three return destinations")
-	destinations["返回小院"].pressed.emit()
+	check(destinations.has("返回游戏") and destinations.has("切换陪伴模式"),
+		"typing menu keeps the two mode exits")
+	destinations["切换陪伴模式"].pressed.emit()
 	await process_frame
-	check(app.model.state.mode == "garden" and not app.typing_listening, "return to garden closes typing input")
-	app.switch_mode("typing")
-	check(await wait_for_typing_window(app) and is_equal_approx(app.desktop_view.window_factor(), .5),
-		"switching back restores the chosen typing size")
-	app.s4_menu.typing_menu()
-	for button in app.companion_menu.find_children("*", "Button", true, false):
-		if button.text == "返回桌宠":
-			button.pressed.emit()
-			break
-	await process_frame
-	check(app.model.state.mode == "pet" and app.desktop_view.sprite != null and not app.typing_listening, "ordinary pet has no typing subscription")
+	check(app.model.state.mode == "pet" and app.desktop_view.sprite != null and not app.typing_listening,
+		"switching to companion mode closes typing input")
 	app.s4_menu.pet_menu()
 	var entry: Button
 	for button in app.companion_menu.find_children("*", "Button", true, false):
-		if button.text == "打字模式":
+		if button.text == "切换打字模式":
 			entry = button
 			break
 	check(entry != null, "pet menu offers typing")
@@ -667,9 +682,10 @@ func run() -> void:
 	else:
 		app.switch_mode("typing")
 	check(await wait_for_typing_window(app) and app.typing_mode(), "pet menu opens typing")
+	check(is_equal_approx(app.desktop_view.window_factor(), .5), "re-entering typing keeps the chosen size")
 	app.s4_menu.typing_menu()
 	for button in app.companion_menu.find_children("*", "Button", true, false):
-		if button.text == "返回主线塔防":
+		if button.text == "返回游戏":
 			button.pressed.emit()
 			break
 	await process_frame

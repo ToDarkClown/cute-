@@ -253,30 +253,65 @@ func clear_view() -> void:
 func add_button(text: String, rect: Rect2, action: Callable, alias: String = "") -> Button:
 	var btn=app.button(self,text,rect,action,alias);btn.add_theme_font_size_override("font_size",13);btn.focus_mode=Control.FOCUS_NONE;btn.z_index=20;buttons.append(btn);return btn
 func add_arcade_toolbar(parent: Control, right: float, top: float, height: float = 32,
-		extras: Array = []) -> void:
+		extras: Array = [], include_exit: bool = true) -> void:
 	var items := extras.duplicate()
 	var kind: String = app.model.state.camp.activity.get("kind", "")
+	var audio_kind: String = app.arcade_audio_kind()
 	var exit_text := "结束并结算"
 	if kind == "play_pea":exit_text = "退出并放弃未完成局"
 	elif kind.is_empty() or kind in Arcade.Slots.NAMES:exit_text = "返回"
-	items.append(["Exit", exit_text, null])
+	var volume_panel := build_arcade_volume_panel(parent, audio_kind, right, top, height)
+	items.append(["Minimize", "最小化窗口", app.minimize_arcade_window])
+	items.append(["Volume", "本小游戏音量设置", func(): volume_panel.visible = not volume_panel.visible])
+	if include_exit:
+		items.append(["Exit", exit_text, func(): exit_activity.call_deferred()])
 	var row := HBoxContainer.new()
 	row.name = "ArcadeToolbar"
+	row.z_index = 35
 	row.position = Vector2(right - (36.0 * items.size() + 6.0 * (items.size() - 1)), top)
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(row)
 	for item in items:
-		var action: Callable = func(): exit_activity.call_deferred()
-		if item.size() > 2 and item[2] is Callable:
-			action = item[2]
-		var button: Button = app.button(row, "", Rect2(), action)
+		var button: Button = app.button(row, "", Rect2(), item[2])
 		button.name = item[0]
 		button.tooltip_text = item[1]
 		button.accessibility_name = item[1]
 		button.focus_mode = Control.FOCUS_NONE
 		button.custom_minimum_size = Vector2(36, height)
 		button.draw.connect(draw_arcade_icon.bind(button, item[0]))
+
+func build_arcade_volume_panel(parent: Control, kind: String, right: float, top: float, height: float) -> Panel:
+	const WIDTH := 204.0
+	const HEIGHT := 65.0
+	var panel := Panel.new()
+	panel.name = "ArcadeVolumeSettings"
+	panel.z_index = 36
+	panel.position = Vector2(right - WIDTH, top + height + 6 if top < 100 else top - HEIGHT - 6)
+	panel.size = Vector2(WIDTH, HEIGHT)
+	panel.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 10, 1, 2))
+	parent.add_child(panel)
+	var caption: Label = app.label(panel, "", Vector2(12, 6), 13)
+	caption.add_theme_color_override("font_color", Kit.INK)
+	var slider := HSlider.new()
+	slider.name = "ArcadeVolumeSlider"
+	slider.accessibility_name = "本小游戏音量"
+	slider.position = Vector2(12, 33)
+	slider.size = Vector2(WIDTH - 24, 24)
+	slider.max_value = 1.0
+	slider.step = .05
+	slider.value = app.arcade_volume(kind)
+	caption.text = "本小游戏音量  %d%%" % roundi(slider.value * 100)
+	slider.value_changed.connect(func(gain: float):
+		caption.text = "本小游戏音量  %d%%" % roundi(gain * 100)
+		app.set_arcade_volume(kind, gain))
+	panel.add_child(slider)
+	panel.hide()
+	return panel
+
+func arcade_volume_has_focus() -> bool:
+	var focus := get_viewport().gui_get_focus_owner()
+	return focus != null and focus.name == "ArcadeVolumeSlider"
 
 func draw_arcade_icon(button: Button, icon: String) -> void:
 	var center := (button.size * .5).floor()
@@ -288,6 +323,14 @@ func draw_arcade_icon(button: Button, icon: String) -> void:
 	elif icon == "Pause":
 		button.draw_line(center + Vector2(-3, -6), center + Vector2(-3, 6), ink, 3.2, true)
 		button.draw_line(center + Vector2(3, -6), center + Vector2(3, 6), ink, 3.2, true)
+	elif icon == "Minimize":
+		button.draw_line(center + Vector2(-7, 4), center + Vector2(7, 4), ink, 2, true)
+	elif icon == "Volume":
+		button.draw_colored_polygon(PackedVector2Array([
+			center + Vector2(-8, -3), center + Vector2(-5, -3), center + Vector2(0, -7),
+			center + Vector2(0, 7), center + Vector2(-5, 3), center + Vector2(-8, 3)]), ink)
+		button.draw_arc(center, 5.0, -PI * .3, PI * .3, 10, ink, 1.4, true)
+		button.draw_arc(center, 9.0, -PI * .3, PI * .3, 10, ink, 1.4, true)
 
 func add_window_drag_region(parent: Control, rect: Rect2, show_hint: bool = true) -> Control:
 	var handle := Control.new()
@@ -401,7 +444,8 @@ func rebuild() -> void:
 		var cabinet := SlotView.new()
 		add_child(cabinet)
 		# Add the handle before the cabinet controls so the toolbar stays clickable.
-		add_window_drag_region(cabinet, Rect2(0, 0, SlotView.CANVAS.x, 50))
+		var header: int = SlotView.FRUIT_HEADER if c.activity.kind == Arcade.Slots.FRUIT else 0
+		add_window_drag_region(cabinet, Rect2(0, -header, SlotView.CANVAS.x, 50 + header))
 		cabinet.setup(app,self)
 		return
 	if activity and c.activity.get("kind") == app.model.camp_goals.SkyProgress.KIND:
@@ -1039,7 +1083,7 @@ func add_result_coins(result: Dictionary) -> void:
 	var amount := clampi(pending_arcade_coins, 0, coins)
 	pending_arcade_coins = 0
 	result_panel(Rect2(24, 76, 280, 117), Color("fbeac0"), Color("dbb771"), 12)
-	result_text("本局获得", Vector2(39, 84), 12, Color("785526"))
+	result_text("本局获得金币", Vector2(39, 84), 13, Color("785526"))
 	var medal := Control.new()
 	medal.position = Vector2(72, 137)
 	medal.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1050,7 +1094,6 @@ func add_result_coins(result: Dictionary) -> void:
 	var hero := result_text("+" + app.model.Economy.format(coins), Vector2(108, 102), 42, Kit.COIN_INK)
 	hero.name = "ArcadeCoinResult"
 	fit_result_label(hero, 182.0)
-	result_text("金币", Vector2(166, 132), 15, Color("785526"))
 	var wallet := result_text("余额 %s" % app.model.Economy.format(balance), Vector2(108, 168), 12, Kit.COIN_INK)
 	wallet.name = "ArcadeCoinBalance"
 	if amount > 0:

@@ -80,7 +80,7 @@ func check_screens() -> void:
 			app.switch_mode(mode)
 			await frames()
 			var suffix=mode+("_large" if large else "")
-			for screen in [app.open_settings,app.campaign_view.legacy_levels,app.s4_menu.encounter,app.s4_menu.collections,app.s4_menu.guide,app.s4_menu.companions,app.s4_menu.cooking,app.s4_menu.food]:
+			for screen in [app.open_settings,app.campaign_view.legacy_levels,app.s4_menu.encounter,app.s4_menu.collections,app.s4_menu.guide,app.s4_menu.cooking,app.s4_menu.food]:
 				screen.call()
 				await frames()
 				await page_check(str(screen.get_method())+"_"+suffix)
@@ -115,56 +115,35 @@ func check_screens() -> void:
 func check_pet_menu(large: bool) -> void:
 	app.s4_menu.pet_menu()
 	await frames()
-	await page_check("pet_menu_large" if large else "pet_menu")
 	var body: VBoxContainer=app.companion_menu_body
-	var interaction: VBoxContainer=find_text(body,"伙伴互动").get_parent().get_parent()
-	var game: Control=find_text(body,"打开小游戏")
-	var shop: Control=find_text(body,"逛萝卜小铺")
-	for action in ["摸摸","喂食","休息","陪伴玩具","更换伙伴"]:
-		check(find_text(interaction,action)!=null,"pet interactions stay together: "+action)
-	check(game.get_parent()!=shop.get_parent() and game.get_parent().get_parent().get_meta("menu_card",false)
-		and shop.get_parent().get_parent().get_meta("menu_card",false),"arcade and shop have separate feature cards")
-	check(game.get_global_rect().position.y==shop.get_global_rect().position.y,"arcade and shop are visible side by side")
-	check(find_text(body,"卡牌图鉴").get_global_rect().position.y>game.get_global_rect().end.y,"collection comes after the main actions")
-	await capture("pet_menu_large" if large else "pet_menu")
-	await click_control(game)
-	check(app.modal.find_child("Arcade_play_pack",true,false)!=null,"pet menu opens the arcade library")
+	var suffix := "_large" if large else ""
+	check(app.companion_menu.visible and app.companion_menu.size.x<=580,"pet menu stays compact")
+	check(body.find_children("*","ScrollContainer",true,false).is_empty(),"main pet menu never scrolls")
+	for action in ["摸摸","喂食","休息","更换伙伴","更换装扮","桌面家具","桌宠设置","切换打字模式","返回游戏","隐藏桌宠"]:
+		check(find_text(body,action)!=null,"pet menu keeps "+action)
+	for gone in ["相册","图鉴","小游戏","萝卜小铺","陪伴玩具","好感度"]:
+		check(find_text(body,gone)==null,"pet menu drops "+gone)
+	await capture("pet_menu"+suffix)
+	await click_control(find_text(body,"更换伙伴"))
+	check(app.companion_menu.visible and find_text(app.companion_menu_body,"当前")!=null
+		and app.companion_menu_body.find_children("*","Button",true,false).size()>=8,"partner picker is a compact avatar grid")
+	await capture("pet_partners"+suffix)
 	app.s4_menu.pet_menu()
 	await frames()
-	await click_control(find_text(app.companion_menu_body,"陪伴玩具"))
-	check(find_text(app.companion_menu_body,"拿出叶片")!=null,"companion interaction opens the toy list directly")
+	await click_control(find_text(app.companion_menu_body,"更换装扮"))
+	check(find_text(app.companion_menu_body,"皮肤")!=null and find_text(app.companion_menu_body,"光效")!=null
+		and app.companion_menu_body.find_children("*","Button",true,false).size()>=6,"cosmetic panel groups by slot and lists pieces")
+	await capture("pet_cosmetics"+suffix)
 	app.s4_menu.pet_menu()
 	await frames()
-	await click_control(find_text(app.companion_menu_body,"逛萝卜小铺"))
-	var shop_deadline := Time.get_ticks_msec()+3000
-	while not app.shop_open() and Time.get_ticks_msec()<shop_deadline:await process_frame
-	check(app.shop_open(),"shop feature card opens the shop")
-	app.close_modal()
+	await click_control(find_text(app.companion_menu_body,"桌面家具"))
+	check(find_text(app.companion_menu_body,"软垫")!=null and find_text(app.companion_menu_body,"音乐盒")!=null,"furniture panel lists the placeable props")
+	await capture("pet_furniture"+suffix)
 	app.s4_menu.pet_menu()
 	await frames()
-	await click_control(find_text(app.companion_menu_body,"卡牌图鉴"))
-	var book: Node=app.modal.find_child("CardDexBook",true,false)
-	check(is_instance_valid(book),"pet menu opens the card dex")
-	if is_instance_valid(book):
-		app.menu_height=410
-		await app.fit_companion_menu(app.companion_menu_body)
-		await frames()
-		var scroll: ScrollContainer=app.companion_menu_scroll
-		check(scroll.get_v_scroll_bar().max_value>scroll.get_v_scroll_bar().page,"short card dex scrolls the book")
-		check(not scroll.is_ancestor_of(book._next) and app.active_box.get_global_rect().encloses(book._next.get_global_rect()),"short card dex keeps next page inside the window")
-		scroll.scroll_vertical=roundi(scroll.get_v_scroll_bar().max_value)
-		await frames()
-		await capture("pet_dex_short_large" if large else "pet_dex_short")
-		var before: int=book.spread
-		await click_control(book._next)
-		await create_timer(.45).timeout
-		check(book.spread==before+1,"short card dex turns to the next page from the fixed footer")
-		await click_control(book._previous)
-		await create_timer(.45).timeout
-		check(book.spread==before,"short card dex returns to the previous page")
-		await click_control(find_text(app.modal_actions,"返回"))
-	await click_control(find_text(app.companion_menu_body,"设置"))
-	check(find_text(app.companion_menu_body,"窗口大小")!=null,"pet menu opens settings through card action")
+	await click_control(find_text(app.companion_menu_body,"桌宠设置"))
+	check(find_text(app.companion_menu_body,"桌宠大小")!=null and find_text(app.companion_menu_body,"始终置顶")!=null,
+		"pet settings exposes the real toggles")
 	app.close_modal()
 
 func check_actions() -> void:
@@ -295,7 +274,8 @@ func check_other_dialogs() -> void:
 	app.desktop_view.farm()
 	await frames()
 	check(not app.companion_menu.visible and not camp.crop, "harvest completes directly in the garden window")
-	check(app.model.state.profile.coins == coins + app.model.Progress.HARVEST_COINS, "harvest awards coins once")
+	var expected_harvest: int = app.model.Economy.harvest(int(app.model.crop("daikon").desktop_seconds))
+	check(app.model.state.profile.coins == coins + expected_harvest, "harvest credits the economy value once")
 	check(camp.materials == {"leaf":3,"root":4,"bean":3} and app.model.state.profile.supply == 3,
 		"harvest adds only the selected vegetable when supplies are full")
 	app.s4_menu.story(app.model.rules.wishes[0])

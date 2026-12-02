@@ -230,12 +230,12 @@ func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_audio.service = app.audio
 	add_child(garden_bubble_audio)
 	var row := Vector2(358, 30)
-	action = button("发射 · 空格", 44, 118, activate, row)
+	action = button("发射 · 空格", 24, 118, activate, row)
 	dress_button(action, true, 14)
-	var swap_entry := button("换色 · X", 168, 92, swap_color, row)
+	var swap_entry := button("换色 · X", 148, 92, swap_color, row)
 	dress_button(swap_entry, false, 12)
 	swap_entry.tooltip_text = "交换当前与下一颗泡泡（X 键 / 右键）"
-	settings_button = button("⚙ 设置", 266, 76, toggle_settings, row)
+	settings_button = button("⚙ 设置", 246, 76, toggle_settings, row)
 	dress_button(settings_button, false, 12)
 	settings_button.tooltip_text = "色弱符号 · 轻量特效"
 	var hit: Rect2 = GardenBubbleView.NEXT_HIT
@@ -493,7 +493,7 @@ func _gui_input(event: InputEvent) -> void:
 			fire(event.position)
 
 func _input(event: InputEvent) -> void:
-	if not event is InputEventKey:
+	if not event is InputEventKey or (event.pressed and owner_view.arcade_volume_has_focus()):
 		return
 	if breakout_view != null and event.keycode in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT]:
 		if event.pressed and not app.modal_open:

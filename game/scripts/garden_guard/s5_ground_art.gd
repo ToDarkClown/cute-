@@ -36,7 +36,7 @@ static func spot_noise(p: Vector2, index: int) -> float:
 ## Trodden ground where a guardian can stand. Built from overlapping soft discs
 ## instead of one textured circle: the round patch edge was the reason a pad
 ## read as a mud pit sitting on the meadow.
-static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, hover: float = 0.0, pulse: float = -1.0, blocked: bool = false, hint: bool = true) -> void:
+static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool) -> void:
 	var soft := Anchor.soft_shadow()
 	var contact := Anchor.contact_shadow()
 	# Contact shade first: a broken ring of dry soil, then the compacted centre.
@@ -81,6 +81,7 @@ static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, ho
 			var angle3 := TAU * spot_noise(p, i + 47) + .9
 			var at3 := p + Vector2(cos(angle3), sin(angle3) * .58) * Vector2(26.0, 16.0)
 			canvas.draw_texture_rect(flowers, Rect2(at3 - Vector2(7, 8), Vector2(14, 16)), false, Color(1, 1, 1, .82))
+static func pad_hint(canvas: CanvasItem, p: Vector2, selected: bool, hover: float, pulse: float, blocked: bool, hint: bool) -> void:
 	# Deployable hint: a cool breath and a broken ring, never a filled plate.
 	if not hint:
 		return
@@ -94,7 +95,7 @@ static func pad(canvas: CanvasItem, p: Vector2, raised: bool, selected: bool, ho
 	if alpha > 0.004:
 		# The breath stays inside the trodden patch: a disc wider than the soil
 		# is what turned the old marker into a glowing plate.
-		_soft_disc(canvas, p + Vector2(0, -1), Vector2(23, 14.5), light, alpha * .42, soft)
+		_soft_disc(canvas, p + Vector2(0, -1), Vector2(23, 14.5), light, alpha * .42, Anchor.soft_shadow())
 		canvas.draw_set_transform(p, 0.0, Vector2(1, .62))
 		var segs := 12 if hover > 0.05 else 6
 		for i in range(segs):

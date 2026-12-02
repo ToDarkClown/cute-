@@ -1088,15 +1088,17 @@ func settings() -> void:
 		app.boss_key.configure(app.boss_binding())
 		app.commit()
 		center.open_page("settings"))
-	var tray_row := HBoxContainer.new()
-	tray_row.add_theme_constant_override("separation", 6)
-	system.add_child(tray_row)
-	page_small(tray_row, "隐藏到系统托盘", func() -> void: app.hide_desktop())
-	page_small(tray_row, "重看生活引导", func() -> void:
+	var window_row := HBoxContainer.new()
+	window_row.add_theme_constant_override("separation", 6)
+	system.add_child(window_row)
+	page_small(window_row, "最小化小院到任务栏", func() -> void:
+		app.close_manage_center()
+		app.hide_desktop())
+	page_small(window_row, "重看生活引导", func() -> void:
 		app.close_manage_center()
 		app.s4_menu.guide())
 	page_action(system, "退出并保存", quit_game, false, false, 140.0)
-	page_line(system, "退出会保存当前进度；游戏也支持随时从托盘恢复。", 12, Kit.INK_MUTED)
+	page_line(system, "最小化后从任务栏恢复。用老板键隐藏后，可按同一快捷键或点击托盘图标恢复。", 12, Kit.INK_MUTED)
 
 func quit_game() -> void:
 	app.close_manage_center()

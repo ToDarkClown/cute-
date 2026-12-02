@@ -151,6 +151,15 @@ func frames(actor: String, context: String, outfit: Dictionary) -> SpriteFrames:
 			frames_cache[key] = art.life_frames(renderer) if context == "life" else art.actor_frames(renderer)
 	return frames_cache[key]
 
+func equipped_art_paths(actor: String, context: String, outfit: Dictionary) -> Array:
+	var key := actor + "/" + str(outfit.get("skin", "default")) + "/" + context
+	var paths := [config.frames.get(key, "")]
+	for slot in ["head", "aura"]:
+		paths.append(config.items.get(outfit.get(slot, ""), {}).get("texture", ""))
+	if outfit.has("color"):
+		paths.append_array(config.get("masks", {}).get(key, {}).values())
+	return paths
+
 func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dictionary, reduced: bool = false) -> void:
 	var default_key = actor + "/default/" + context
 	var default_poses = config.poses.get(default_key, expansion_poses.get(default_key, {}))

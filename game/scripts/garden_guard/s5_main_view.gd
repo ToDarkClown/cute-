@@ -16,7 +16,7 @@ const SIDEBAR_GAP := 8
 const SIDEBAR_RECT := Rect2(990, 90, 266, 540)
 const COMMAND_NOTE_BOUNDS := Rect2(550, 641, 335, 50)
 const LEVEL_RECT := Rect2(12, 10, 294, 56)
-const FOOD_RECT := Rect2(318, 16, 118, 44)
+const FOOD_RECT := Rect2(318, 12, 118, 50)
 const COIN_RECT := Rect2(444, 16, 134, 44)
 const MODE_STRIP := Rect2(582, 14, 236, 48)
 const GROWTH_STRIP := Rect2(830, 14, 158, 48)
@@ -136,6 +136,7 @@ var food_label: Label
 var coin_label: Label
 var forecast: Button
 var route_surface: Node2D
+var ground_markers: Node2D
 var editor_return: Button
 var selected=""
 var guard_info: Label
@@ -187,6 +188,11 @@ var sample_route: Dictionary={}
 var guard_buttons=[]
 var recruit_preview: Control
 var recruit_sprite: AnimatedSprite2D
+var recruit_portrait: TextureRect
+var recruit_art_actor := ""
+var recruit_art_outfit: Dictionary = {}
+var recruit_art_paths: Array = []
+var recruit_art_loaded := false
 var recruit_pointer := Vector2.ZERO
 var preview_actor := ""
 var level_chapter: Label
@@ -222,6 +228,7 @@ func rebuild() -> void:
 	effects.clear()
 	nodes={};plot_buttons=[];tool_buttons=[];guard_buttons=[]
 	preview_actor=""
+	recruit_art_actor = ""
 	recruit_pointer=get_local_mouse_position()
 	sample_route={}
 	sample_map=""
@@ -255,6 +262,11 @@ func rebuild() -> void:
 	route_surface.position=MAP_ORIGIN
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
+	ground_markers = Node2D.new()
+	ground_markers.name = "StaticGroundMarkers"
+	ground_markers.show_behind_parent = true
+	ground_markers.draw.connect(draw_ground_markers)
+	add_child(ground_markers)
 	build_global_navigation()
 	build_battlefield()
 	controls=Control.new();controls.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(controls)
@@ -271,13 +283,73 @@ func rebuild() -> void:
 	recruit_sprite=AnimatedSprite2D.new()
 	recruit_sprite.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
 	recruit_preview.add_child(recruit_sprite)
+	recruit_portrait = TextureRect.new()
+	recruit_portrait.position = Vector2(12, 12)
+	recruit_portrait.size = Vector2(72, 72)
+	recruit_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	recruit_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	recruit_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	recruit_preview.add_child(recruit_portrait)
 	refresh()
+	if not app.small_mode():
+		update_entry_light(0.0)
+		warm_recruit_art()
+
+func warm_recruit_art() -> void:
+	var paths: Array = []
+	for button in guard_buttons:
+		var actor: String = button.actor_id
+		if actor not in app.model.state.profile.unlocked:
+			continue
+		paths.append_array(app.art.battle_paths(actor))
+		if app.cosmetic_visuals != null:
+			var outfit: Dictionary = app.model.cosmetic_shop.outfit(app.model.state.profile, actor)
+			paths.append_array(app.cosmetic_visuals.equipped_art_paths(actor, "battle", outfit))
+		if actor == "bigmouth":
+			paths.append_array(recruit_life_paths(actor))
+	app.queue_art(paths)
+
+func warm_scene_art(map_id: String, priority: bool = false) -> void:
+	var scene := SceneTheme.theme(map_id)
+	var ground: Dictionary = scene.get("ground", {})
+	var road: Dictionary = scene.get("road", {})
+	var aliases := [ground.get("base", ""), ground.get("tile", ""), road.get("texture", ""),
+		road.get("gravel", ""), scene.get("granary", "")]
+	aliases.append_array(road.get("fringe", []))
+	for pool in scene.get("decor", {}).values():
+		aliases.append_array(pool.get("items", []))
+	var paths: Array = []
+	for alias in aliases:
+		paths.append(app.art.config.textures.get(alias, ""))
+	app.queue_art(paths, priority)
+
+func recruit_life_paths(actor: String) -> Array:
+	var paths: Array = app.art.life_paths(actor)
+	if app.cosmetic_visuals != null:
+		var outfit: Dictionary = app.model.cosmetic_shop.outfit(app.model.state.profile, actor)
+		paths.append_array(app.cosmetic_visuals.equipped_art_paths(actor, "life", outfit))
+	return paths
+
+func recruit_life_ready(actor: String) -> bool:
+	return art_paths_ready(recruit_life_paths(actor))
+
+func art_paths_ready(paths: Array) -> bool:
+	for path in paths:
+		if not path.is_empty() and not ResourceLoader.has_cached(path):
+			return false
+	return true
 func build_global_navigation() -> void:
 	build_level_sign()
-	var food := build_resource_chip(FOOD_RECT, app.art.texture("supply_satchel"), "筹备粮", Color("f2f6e6"), Color("c8d2af"),
+	var food := build_resource_chip(FOOD_RECT, app.art.texture("supply_satchel"), "筹备粮", Color("e1ebbd"), Color("8da35f"),
 		"筹备粮 · 战斗中布阵与施放技能消耗，由主线菜地和关卡补给获得。")
 	food_label = food
-	food.add_theme_color_override("font_color", Color("4d6338"))
+	food.position.y = 19
+	food.size.y = 29
+	food.add_theme_font_size_override("font_size", 19)
+	food.add_theme_color_override("font_color", Color("334921"))
+	var food_caption := food.get_parent().get_node("ResourceCaption") as Label
+	food_caption.add_theme_font_size_override("font_size", 12)
+	food_caption.add_theme_color_override("font_color", Color("3f5427"))
 	var coin := build_resource_chip(COIN_RECT, Kit.coin_icon(44), "金币", Color("fdf0cf"), Color("e2c58b"),
 		"金币 · 通关、小院收获与小游戏结算获得，用于成长和装扮。")
 	coin_label = coin
@@ -353,11 +425,6 @@ func build_level_sign() -> void:
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	level_progress.add_theme_color_override("font_color",Kit.INK_SOFT)
 	level_progress.name="LevelProgress"
-	hud=app.label(sign,"",Vector2(170,4),9)
-	hud.size=Vector2(108,13)
-	hud.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	hud.clip_text=true
-	hud.add_theme_color_override("font_color",Kit.INK_MUTED)
 
 func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, edge: Color, tip: String) -> Label:
 	var panel := Panel.new()
@@ -377,6 +444,7 @@ func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Co
 	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	panel.add_child(art)
 	var head: Label = app.label(panel,caption,Vector2(40,3),9)
+	head.name="ResourceCaption"
 	head.size=Vector2(rect.size.x-46,13)
 	head.clip_text=true
 	head.add_theme_color_override("font_color",Kit.INK_MUTED)
@@ -662,11 +730,22 @@ func build_battle_controls() -> void:
 	start.pressed.connect(app.start_or_resume)
 	controls.add_child(start)
 func select_recruit(actor: String) -> bool:
+	if app.model.state.battle.guardians.size() >= app.model.team_cap():
+		app.notify("守卫已满 · 上限 %d 位" % app.model.team_cap())
+		return false
 	if app.model.state.battle.phase!="prep":
 		app.notify("战斗中点击场上伙伴查看范围；过波后可布阵")
 		return false
 	selected=actor;selected_guard_id=-1;selected_pad=-1
-	refresh()
+	update_recruit_preview()
+	if not app.aim_tool.is_empty():
+		refresh()
+		return true
+	refresh_recruit_cards(app.model.state.battle)
+	hint.text="点草垫放置 "+app.model.definition(actor).name+"\n右键取消"
+	guard_info.hide()
+	hint.visible=not editor_return.visible
+	queue_redraw()
 	return true
 
 func update_recruit_preview() -> void:
@@ -677,6 +756,21 @@ func update_recruit_preview() -> void:
 		carrying=false
 	recruit_preview.visible=carrying and is_visible_in_tree() and not app.small_mode() and not app.modal_open and app.aim_tool.is_empty()
 	if not recruit_preview.visible:return
+	recruit_preview.position=recruit_pointer-recruit_preview.size*.5+Vector2(22,-16)
+	var outfit: Dictionary = app.model.cosmetic_shop.outfit(app.model.state.profile, selected)
+	if recruit_art_actor != selected or recruit_art_outfit != outfit:
+		recruit_art_actor = selected
+		recruit_art_outfit = outfit
+		recruit_art_paths = recruit_life_paths(selected)
+		recruit_art_loaded = false
+		app.queue_art(recruit_art_paths, true)
+	if not recruit_art_loaded:
+		recruit_art_loaded = art_paths_ready(recruit_art_paths)
+	recruit_sprite.visible = recruit_art_loaded
+	recruit_portrait.visible = not recruit_art_loaded
+	if not recruit_art_loaded:
+		recruit_portrait.texture = app.art.portrait(selected)
+		return
 	if preview_actor!=selected:
 		recruit_sprite.sprite_frames=app.art.life_frames(selected)
 		recruit_sprite.scale=Vector2.ONE*.75*app.art.life_render_scale(selected)
@@ -684,9 +778,8 @@ func update_recruit_preview() -> void:
 		preview_actor=selected
 	recruit_sprite.speed_scale=0.0 if app.model.state.settings.reduced_motion else 1.0
 	recruit_sprite.position=recruit_preview.size*.5
-	recruit_preview.position=recruit_pointer-recruit_preview.size*.5+Vector2(22,-16)
 	if app.cosmetic_visuals!=null:
-		app.cosmetic_visuals.apply(recruit_sprite,selected,"life",app.model.cosmetic_shop.outfit(app.model.state.profile,selected),app.model.state.settings.reduced_motion)
+		app.cosmetic_visuals.apply(recruit_sprite,selected,"life",outfit,app.model.state.settings.reduced_motion)
 
 func paper_seal_description(shield: int, form_effect: String = "") -> String:
 	var effect := form_effect
@@ -802,7 +895,7 @@ func play_recruit_landing(guard_id: int) -> void:
 	if view == null:
 		return
 	emit_battle_feedback({"kind":"guard_placed", "from":guard_id, "position":[view.position.x, view.position.y]})
-	if app.model.state.settings.reduced_motion:
+	if app.model.state.settings.reduced_motion or not recruit_life_ready(view.actor):
 		return
 	var landing := AnimatedSprite2D.new()
 	landing.name="RecruitLanding"
@@ -914,6 +1007,9 @@ func build_sidebar() -> void:
 	var head_title: Label = app.label(head,"守卫营帐",Vector2.ZERO,13)
 	head_title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
 	head_title.add_theme_color_override("font_color",Kit.INK)
+	hud=app.label(head,"",Vector2.ZERO,12)
+	hud.name="GuardCapacity"
+	hud.tooltip_text="已上场守卫 / 本关守卫上限"
 	var head_gap := Control.new()
 	head_gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head_gap.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -941,6 +1037,9 @@ func build_sidebar() -> void:
 		btn.disabled=locked or unavailable
 		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else cost_text+" · "+output_type+"\n"+guard_combat_description(g.id,display_stats))
 		btn.pressed.connect(func():select_recruit(g.id))
+		btn.mouse_entered.connect(func():
+			if not btn.disabled and m.state.battle.phase == "prep":
+				app.queue_art(recruit_life_paths(g.id), true))
 		recruits.add_child(btn);guard_buttons.append(btn)
 		var frame:=Panel.new()
 		frame.position=Vector2(5,5)
@@ -1178,7 +1277,10 @@ func refresh() -> void:
 			recruit.tooltip_text = "%s\n%s · %s\n%s" % [stats.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, stats)]
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		cancel_drag()
-	hud.text="伙伴 %d/%d" % [b.guardians.size(),m.team_cap()]
+	var cap: int = m.team_cap()
+	var count: int = b.guardians.size()
+	hud.text="守卫 %d/%d" % [count, cap]
+	hud.add_theme_color_override("font_color", Kit.CLAY_DARK if count >= cap else Kit.LEAF_DARK)
 	food_label.text="%d" % b.food
 	var coin_text: String = m.Economy.format(m.state.profile.coins)
 	if coin_label.text != coin_text:
@@ -2073,7 +2175,8 @@ func update_entry_light(delta: float) -> void:
 		throw_spawns.clear()
 		throw_preview.set_pressed_no_signal(false)
 		var queue: Array=m.wave_queue()
-		var support_paths: Array=[]
+		var enemy_paths: Array = []
+		var enemies := {}
 		for index in range(queue.size()):
 			var lane: int=queue[index].lane
 			var window: Vector2i=entry_spawn_windows.get(lane,Vector2i(index,index))
@@ -2081,13 +2184,16 @@ func update_entry_light(delta: float) -> void:
 			entry_spawn_windows[lane]=window
 			var spawn: Dictionary=queue[index]
 			if spawn.has("throw_damage"):throw_spawns.append(spawn)
-			if spawn.enemy in m.Balance.SUPPORT_ENEMIES:
-				var outfit: Dictionary=m.cosmetic_shop.outfit(m.state.profile,spawn.enemy)
-				var base: Variant=m.Balance.support().frames[spawn.enemy+"/default/battle"]
-				var look: String=spawn.enemy+"/"+outfit.get("skin","default")+"/battle"
-				for path in [base,m.Balance.support().frames.get(look,base)]:
-					if not path in support_paths:support_paths.append(path)
-		app.queue_art(support_paths,true)
+			enemies[spawn.enemy] = true
+			if spawn.enemy == "sprout_slime":
+				enemies["slimelet"] = true
+		for enemy in enemies:
+			var renderer: String = m.definition(enemy, false).get("actor", enemy)
+			enemy_paths.append(app.art.actor_path(renderer))
+			if app.cosmetic_visuals != null:
+				var outfit: Dictionary = m.cosmetic_shop.outfit(m.state.profile, enemy)
+				enemy_paths.append_array(app.cosmetic_visuals.equipped_art_paths(enemy, "battle", outfit))
+		app.queue_art(enemy_paths, true)
 		entry_light_time=0.0
 		var times: Array[String]=[]
 		for spawn in throw_spawns:times.append("%s %.2f 秒" % [throw_lane_name(spawn.lane),spawn.at_tick*.05])
@@ -2224,6 +2330,7 @@ func sync_scene() -> void:
 			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
 	cache_route_directions()
 	build_scene_decor()
+	ground_markers.queue_redraw()
 	build_ground_details()
 	ambient_seeds.clear()
 	if ambient != null:
@@ -2807,12 +2914,18 @@ func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) ->
 	var title: String=("上筐" if index==0 else "下筐") if maximum==6 else "仓库"
 	goal_health[index].draw_bar(self,center,app.ui_theme.default_font,icon,title,app.model.state.settings.large_text)
 
+func draw_ground_markers() -> void:
+	var m = app.model
+	if not m.is_s5():
+		return
+	draw_decor_shadows(ground_markers)
+	for index in range(m.map_data().pads.size()):
+		GroundArt.pad_ground(ground_markers, MAP_ORIGIN + m.pad_position(index), is_raised_pad(index))
+
 func _draw() -> void:
 	if route_surface==null:return
 	var m=app.model;var b=m.state.battle;var origin: Vector2=MAP_ORIGIN
 	route_surface.visible=m.is_s5()
-	if m.is_s5():
-		draw_decor_shadows(self)
 	if not m.is_s5():
 		var aliases={"M01":["scene_garden_01","road_overlay_01"],"M02":["scene_garden_02","road_overlay_02"],"M03":["scene_garden_03","road_overlay_03"]}[b.map]
 		for alias in aliases:draw_texture_rect(app.art.texture(alias),Rect2(origin,Vector2(960,540)),false)
@@ -2841,7 +2954,9 @@ func _draw() -> void:
 		var hover := 1.0 if i == pointed_pad else 0.0
 		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/3.4+float(i)*.13,1.0)
 		var can_show: bool = not crowded and String(b.phase) == "prep" and not i in taken
-		GroundArt.pad(self,p,is_raised_pad(i),i==selected_pad,hover if can_show else 0.0,pulse if can_show else -1.0,not deployable,can_show)
+		if not m.is_s5():
+			GroundArt.pad_ground(self, p, is_raised_pad(i))
+		GroundArt.pad_hint(self,p,i==selected_pad,hover if can_show else 0.0,pulse if can_show else -1.0,not deployable,can_show)
 	if m.is_s5():
 		var reduced: bool=m.state.settings.reduced_motion
 		var highlight_slot := hovered_facility if reduced else facility_highlight_slot

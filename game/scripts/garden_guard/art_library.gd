@@ -11,9 +11,7 @@ func texture(alias: String) -> Texture2D:
 	return textures[alias]
 func actor_frames(actor: String) -> SpriteFrames:
 	if not frames.has(actor):
-		var path: String=config.actors.get(actor,"")
-		if path.is_empty() and actor in Balance.SUPPORT_ENEMIES:path=Balance.support().frames[actor+"/default/battle"]
-		frames[actor]=load(path)
+		frames[actor]=load(actor_path(actor))
 	return frames[actor]
 ## S5 battle look: the reviewed base clips plus an extended attack clip built
 ## from an approved extra-frame sheet. Legacy stages keep the base resource.
@@ -67,6 +65,23 @@ func life_frames(actor: String) -> SpriteFrames:
 	return frames[key]
 func life_render_scale(actor: String) -> float:
 	return .25 if config.get("life_hd",{}).has(actor) else 1.0
+
+func life_paths(actor: String) -> Array:
+	if frames.has("life_" + actor):
+		return []
+	var paths := [config.life[actor]]
+	paths.append_array(config.get("life_hd", {}).get(actor, {}).values())
+	return paths
+
+func actor_path(actor: String) -> String:
+	var path: String = config.actors.get(actor, "")
+	if path.is_empty() and actor in Balance.SUPPORT_ENEMIES:
+		return Balance.support().frames[actor + "/default/battle"]
+	return path
+
+func battle_paths(actor: String) -> Array:
+	var spec: Dictionary = config.get("battle_sheets", {}).get(actor, {})
+	return [actor_path(actor), config.textures.get(spec.get("sheet", ""), "")]
 func portrait(actor: String) -> Texture2D:
 	if actor in ["deepseek","claude"]:return texture("s5_portrait_"+actor)
 	if actor in ["mushroom","bell"]: return texture("s3_"+actor+"_portrait")

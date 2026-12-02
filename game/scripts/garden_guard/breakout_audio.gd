@@ -36,6 +36,7 @@ func _ready() -> void:
 			clips[key] = synthesize(key)
 	for i in range(MAX_VOICES):
 		var player := AudioStreamPlayer.new()
+		player.bus = audio.ARCADE_BUS
 		add_child(player)
 		players.append(player)
 		priorities.append(0)

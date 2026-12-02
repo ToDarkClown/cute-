@@ -166,7 +166,8 @@ func run() -> void:
 	var pet_bounds=Rect2i(app.companion_window.position,app.companion_window.size)
 	app.s4_menu.pet_menu();await frames()
 	check(Rect2i(app.companion_window.position,app.companion_window.size)==pet_bounds,"menu preserves physical pet position and size")
-	check(app.companion_menu.visible and app.companion_menu.size.x>=685,"pet menu has its own readable fixed pixel width")
+	check(app.companion_menu.visible and app.companion_menu.size.x>=380 and app.companion_menu.size.x<=560,
+		"pet menu keeps its own compact pixel width")
 	await capture("pet_menu",app.companion_menu)
 	app.close_modal()
 	for actor in app.model.s5.companions:

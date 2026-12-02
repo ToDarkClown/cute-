@@ -44,6 +44,17 @@ func card(actor: String) -> Button:
 		if button.actor_id==actor:return button
 	return null
 
+func wait_for_preview(actor: String) -> void:
+	var view = app.main_view
+	var deadline := Time.get_ticks_msec() + 8000
+	var fallback_visible := true
+	while view.selected == actor and not view.recruit_art_loaded and Time.get_ticks_msec() < deadline:
+		fallback_visible = fallback_visible and view.recruit_preview.visible and view.recruit_portrait.visible
+		await process_frame
+	check(fallback_visible, "cold guardian still follows the pointer while its animation loads")
+	check(view.selected == actor and view.recruit_art_loaded and view.recruit_sprite.visible,
+		"guardian animation and equipped art are ready for " + actor)
+
 func shot(name: String) -> void:
 	if DisplayServer.get_name()=="headless":return
 	await RenderingServer.frame_post_draw
@@ -84,6 +95,7 @@ func check_skin_preview() -> void:
 	check(shop.apply_outfit(profile,"bigmouth",outfit).is_empty(),"equip guardian skin with palette and accessories")
 	check(shop.apply_outfit(profile,"claude",{"skin":"claude_coco"}).is_empty(),"equip a distinct HD guardian skin")
 	await click(card("bigmouth").get_global_rect().get_center())
+	await wait_for_preview("bigmouth")
 	var sprite: AnimatedSprite2D=view.recruit_sprite
 	check(sprite.animation=="held" and sprite.sprite_frames==app.cosmetic_visuals.frames("bigmouth","life",outfit),"carried guardian uses the equipped skin's held animation")
 	check(sprite.material!=null and sprite.get_meta("cosmetic_palette_key","")=="bigmouth/bigmouth_garden/life/bigmouth_palette","carried guardian uses its equipped palette")
@@ -93,16 +105,20 @@ func check_skin_preview() -> void:
 	await frames()
 	await shot("skinned_carrying")
 	await click(card("claude").get_global_rect().get_center())
+	await wait_for_preview("claude")
 	check(sprite.sprite_frames==app.cosmetic_visuals.frames("claude","life",{"skin":"claude_coco"}) and sprite.scale==Vector2.ONE*.75*app.art.life_render_scale("claude"),"switching guardian shows its own skin at the correct HD scale")
 	check(sprite.material==null and not rig.head.visible and not rig.aura.visible,"switching guardian clears the previous palette and accessories")
 	await click(card("healer").get_global_rect().get_center())
+	await wait_for_preview("healer")
 	check(sprite.sprite_frames==app.art.life_frames("healer") and not rig.head.visible and not rig.aura.visible,"unskinned guardian keeps its default look without stale accessories")
 	await click(card("bigmouth").get_global_rect().get_center())
 	check(shop.apply_outfit(profile,"bigmouth",{}).is_empty(),"remove the selected guardian's outfit")
 	await frames()
+	await wait_for_preview("bigmouth")
 	check(sprite.animation=="held" and sprite.sprite_frames==app.art.life_frames("bigmouth") and sprite.material==null and not rig.head.visible and not rig.aura.visible,"changing the same guardian's equipment refreshes the pending preview")
 	shop.apply_outfit(profile,"bigmouth",outfit)
 	await frames()
+	await wait_for_preview("bigmouth")
 	var before_food: int=app.model.state.battle.food
 	await click(view.MAP_ORIGIN+app.model.pad_position(3))
 	var placed: Dictionary=app.model.state.battle.guardians.back()
@@ -111,8 +127,8 @@ func check_skin_preview() -> void:
 	check(placed.pad==3 and landing!=null and not view.recruit_preview.visible,"place the equipped guardian and remove its pointer preview")
 	if landing!=null:
 		check(landing.animation=="land" and landing.sprite_frames==app.cosmetic_visuals.frames("bigmouth","life",outfit) and landing.material!=null,"landing keeps the equipped skin and palette")
-		var landing_rig: Node2D=landing.get_meta("cosmetic_rig")
-		check(landing_rig.head.visible and landing_rig.aura.visible and landing_rig.missing.is_empty(),"landing accessories follow the land pose")
+		var landing_rig: Node2D=landing.get_meta("cosmetic_rig", null) if landing.has_meta("cosmetic_rig") else null
+		check(landing_rig != null and landing_rig.head.visible and landing_rig.aura.visible and landing_rig.missing.is_empty(),"landing accessories follow the land pose")
 	await create_timer(.4).timeout
 	check(actor.sprite.visible and actor.sprite.sprite_frames==app.cosmetic_visuals.frames("bigmouth","battle",outfit),"landing returns to the same equipped battle skin")
 	check(app.model.state.battle.food==before_food-app.model.stats("bigmouth").cost,"skin preview and landing spend only the single placement cost")
@@ -138,6 +154,7 @@ func run() -> void:
 	var before: Dictionary=battle.duplicate(true)
 	await click(card("bigmouth").get_global_rect().get_center())
 	check(view.selected=="bigmouth" and view.recruit_preview.visible,"clicking a card immediately carries the guardian")
+	await wait_for_preview("bigmouth")
 	check(view.recruit_sprite.animation=="held" and view.recruit_sprite.sprite_frames==app.art.life_frames("bigmouth"),"preview uses the guardian's desktop held animation")
 	check(view.recruit_preview.mouse_filter==Control.MOUSE_FILTER_IGNORE,"preview does not intercept placement clicks")
 	move_mouse(Vector2(450,350))
@@ -147,6 +164,7 @@ func run() -> void:
 	await click(Vector2(850,604))
 	check(view.selected=="bigmouth" and view.recruit_preview.visible and battle==before,"clicking empty ground keeps carrying without changing battle state")
 	await click(card("healer").get_global_rect().get_center())
+	await wait_for_preview("healer")
 	check(view.selected=="healer" and view.recruit_sprite.sprite_frames==app.art.life_frames("healer"),"switching cards replaces the carried guardian")
 	await click(card("healer").get_global_rect().get_center(),MOUSE_BUTTON_RIGHT)
 	check(view.selected.is_empty() and not view.recruit_preview.visible and battle==before,"right click over the card area cancels without spending food")
@@ -171,6 +189,7 @@ func run() -> void:
 	await click(view.MAP_ORIGIN+app.model.pad_position(0))
 	check(view.selected_guard_id==guard_id and not view.recruit_preview.visible,"inspecting a placed guardian does not carry a duplicate")
 	await click(card("claude").get_global_rect().get_center())
+	await wait_for_preview("claude")
 	check(view.recruit_sprite.sprite_frames==app.art.life_frames("claude") and view.recruit_sprite.scale==Vector2.ONE*.75*app.art.life_render_scale("claude"),"HD guardian held art uses the normalized desktop scale")
 	app.open_modal("测试")
 	await frames()

@@ -52,6 +52,31 @@ func check_hub() -> void:
 	check(app.arcade_hub_open and app.arcade_hub.is_visible_in_tree() and not app.small_mode(), "hub owns the main canvas")
 	check(not app.main_view.is_visible_in_tree() and not app.modal_open, "battlefield and menu are both inactive in the hub")
 
+func check_arcade_audio(host: Control, id: String) -> void:
+	var toolbar := host.find_child("ArcadeToolbar", true, false)
+	check(toolbar != null, id + " exposes the arcade toolbar")
+	if toolbar == null:
+		return
+	check(toolbar.get_node_or_null("Minimize") is Button, id + " exposes a minimize button")
+	var volume := toolbar.get_node_or_null("Volume") as Button
+	var panel := host.find_child("ArcadeVolumeSettings", true, false) as Control
+	check(volume != null and panel != null and not panel.visible, id + " exposes a closed audio panel")
+	if volume == null or panel == null:
+		return
+	volume.pressed.emit()
+	check(panel.visible, id + " opens the audio panel")
+	var slider := panel.get_node("ArcadeVolumeSlider") as HSlider
+	check(is_equal_approx(slider.value, 1.0), id + " starts with its own default volume")
+	slider.value = 0.0
+	var bus := AudioServer.get_bus_index(app.audio.ARCADE_BUS)
+	check(AudioServer.is_bus_mute(bus) and is_zero_approx(app.arcade_volume(id)), id + " mutes its own audio")
+	slider.value = 0.35
+	check(not AudioServer.is_bus_mute(bus) and is_equal_approx(AudioServer.get_bus_volume_db(bus), linear_to_db(0.35)),
+		"%s uses its own audio gain (muted: %s, gain: %f, mode: %d)" % [id, AudioServer.is_bus_mute(bus),
+			AudioServer.get_bus_volume_db(bus), app.current_window().mode])
+	volume.pressed.emit()
+	check(not panel.visible, id + " closes the audio panel")
+
 func run() -> void:
 	app = AppScene.instantiate()
 	root.add_child(app)
@@ -63,6 +88,19 @@ func run() -> void:
 		quit(1)
 		return
 	var prep: Dictionary = app.model.state.battle.duplicate(true)
+	var cap: int = app.model.team_cap()
+	app.model.state.battle.food = 200
+	for pad in range(app.model.map_data().pads.size()):
+		if app.model.state.battle.guardians.size() == cap:
+			break
+		app.model.place("bigmouth", pad)
+	app.main_view.refresh()
+	check(app.main_view.hud.text == "守卫 %d/%d" % [cap, cap], "roster displays the current guard count and limit")
+	check(not app.main_view.select_recruit("bigmouth") and app.toast.text == "守卫已满 · 上限 %d 位" % cap,
+		"recruiting at the limit tells the player why")
+	app.model.state.battle = prep.duplicate(true)
+	app.clear_notice()
+	app.main_view.refresh()
 	entry.pressed.emit()
 	check_hub()
 	check(app.model.state.mode == "main" and app.arcade_hub.size == Vector2(1280, 720), "hub preserves saved mode and logical dimensions")
@@ -98,6 +136,7 @@ func run() -> void:
 			await frames()
 			check(app.card_stage and app.modal_open and not app.arcade_hub.visible, "card cabinet owns the main window")
 			check(app.model.state.camp.activity_counter == attempts, "opening a card cabinet does not create a score round")
+			check_arcade_audio(app.modal, id)
 			if is_instance_valid(app.card_opening):
 				app.card_opening.close_opening()
 		else:
@@ -106,6 +145,7 @@ func run() -> void:
 			check(app.companion_window.content_scale_size == game.window, "window specification: " + id)
 			check(app.model.state.camp.activity.get("kind") == id and app.model.state.camp.activity_counter == attempts + 1, "one activity created: " + id)
 			check(app.model.state.mode == "main" and not app.companion_window.unfocusable, "main source and keyboard focus eligibility: " + id)
+			check_arcade_audio(app.desktop_view, id)
 			if id in ["play_pea", "play_slots", "play_sky"]:
 				app.adjust_arcade_scale(.2)
 				await frames()
@@ -221,6 +261,8 @@ func run() -> void:
 	await frames()
 	var elapsed: float = app.model.state.camp.activity.get("elapsed", -1)
 	app._process(0.5)
+	check(Registry.entries().all(func(game): return is_equal_approx(app.arcade_volume(game.id), 0.35)),
+		"each game's volume persists through app restart")
 	check(not app.arcade_hub_open and app.model.state.mode == "main" and app.paused, "restart restores safe main mode")
 	check(app.model.state.profile.coins == saved_coins and app.model.state.profile.arcade_completed == saved_rounds,
 		"restart preserves wallet and settlement counter")

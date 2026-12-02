@@ -1,19 +1,32 @@
 extends Node
 
 const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+const ARCADE_BUS := &"GardenGuardArcade"
+const COMMON_EFFECTS := {
+	"click": preload("res://assets/audio/click.wav"),
+	"night": preload("res://assets/audio/night.wav"),
+	"order": preload("res://assets/audio/order.wav"),
+}
 
 var garden: AudioStreamPlayer
 var battle: AudioStreamPlayer
 var main_story_music: AudioStreamPlayer
 var main_story_active := false
+var arcade_active := false
+var arcade_gain := -1.0
+var arcade_muted := false
 var effects: Array = []
 var current = ""
 var volume = .65
 var desktop_mute = true
 var desktop = false
 var last_effect = 0
+var effect_streams := COMMON_EFFECTS.duplicate()
 var s4_sounds=["split_soft","heal_blossom","dig_soft","focus_whistle","aid_pop","wish_complete","visitor_note"]
 func _ready() -> void:
+	if AudioServer.get_bus_index(ARCADE_BUS) < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, ARCADE_BUS)
 	for name in ["garden_loop","battle_loop"]:
 		var player = AudioStreamPlayer.new(); player.stream = load("res://assets/audio/"+name+".wav")
 		player.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD; player.stream.loop_end = player.stream.data.size()/2
@@ -53,8 +66,10 @@ func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	last_effect = Time.get_ticks_msec()
 	var player := free_effect()
 	if player!=null:
-		var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
-		play_effect(player,load(clip),pitch,.55)
+		if not effect_streams.has(name):
+			var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
+			effect_streams[name] = load(clip)
+		play_effect(player,effect_streams[name],pitch,.55)
 
 func free_effect() -> AudioStreamPlayer:
 	for player in effects:
@@ -62,10 +77,30 @@ func free_effect() -> AudioStreamPlayer:
 	return null
 
 func play_effect(player: AudioStreamPlayer, stream: AudioStream, pitch: float, gain: float) -> void:
+	player.bus = ARCADE_BUS if arcade_active else &"Master"
 	player.stream=stream
 	player.volume_db=linear_to_db(maxf(.0001,float(volume)*gain))
 	player.pitch_scale=pitch
 	player.play()
+
+func set_arcade_mix(active: bool, gain: float, hidden: bool) -> void:
+	if arcade_active != active:
+		for music in [garden, battle, main_story_music]:
+			if is_instance_valid(music):
+				music.bus = ARCADE_BUS if active else &"Master"
+	if arcade_active and not active:
+		for player in effects:
+			if player.bus == ARCADE_BUS:
+				player.stop()
+	arcade_active = active
+	var muted := hidden or gain <= 0.0
+	if arcade_gain == gain and arcade_muted == muted:
+		return
+	arcade_gain = gain
+	arcade_muted = muted
+	var bus := AudioServer.get_bus_index(ARCADE_BUS)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(.0001, gain)))
+	AudioServer.set_bus_mute(bus, muted)
 
 func battle_outcome(won: bool) -> void:
 	if DisplayServer.get_name() == "headless" or volume <= 0:

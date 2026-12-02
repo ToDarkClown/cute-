@@ -359,6 +359,12 @@ func valid_serial(value: Variant) -> bool:
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
 	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
+	if s.settings.has("arcade_volumes"):
+		if not s.settings.arcade_volumes is Dictionary:
+			return reject("小游戏音量设置无效")
+		for gain in s.settings.arcade_volumes.values():
+			if not number(gain, 0.0, 1.0):
+				return reject("小游戏音量越界")
 	var old=Store4.new()
 	if not old.valid(project4(s)):return reject("继承状态："+old.error)
 	var b=s.battle

@@ -33,6 +33,10 @@ func storefront_ready() -> bool:
 	if not app.shop_open():return false
 	await settle()
 	return true
+func label_with_text(parent: Node, title: String) -> Label:
+	for label in parent.find_children("*", "Label", true, false):
+		if label.text == title: return label
+	return null
 func button_with_text(parent: Node, title: String) -> Button:
 	for button in parent.find_children("*", "Button", true, false):
 		if button.text == title: return button
@@ -236,7 +240,7 @@ func run() -> void:
 	if is_instance_valid(garden_shop):
 		var drag_regions: Array = app.desktop_view.find_children("*", "Control", false, false)
 		drag_regions = drag_regions.filter(func(node): return node.mouse_default_cursor_shape == Control.CURSOR_MOVE)
-		check(drag_regions.size() == 1 and drag_regions[0].tooltip_text.is_empty(), "garden keeps its plaque drag handle during preview")
+		check(drag_regions.size() == 1 and "拖动" in drag_regions[0].tooltip_text, "garden keeps its plaque drag handle during preview")
 		var actual_sprite: AnimatedSprite2D = app.desktop_view.sprite
 		var actual_frames: SpriteFrames = actual_sprite.sprite_frames
 		garden_shop.change_scope("monster")
@@ -253,7 +257,6 @@ func run() -> void:
 		await settle()
 		check(not is_instance_valid(garden_shop) and actual_sprite.sprite_frames == actual_frames, "closing discards the fitting room and retains the saved garden actor")
 	for mode in ["pet"]:
-		var shop_entry: Button
 		app.desktop_view.toggle_garden_quick_bar()
 		await settle()
 		var pet_entry := app.desktop_view.garden_quick_bar.get_child(2) as Button
@@ -262,15 +265,17 @@ func run() -> void:
 		await click(pet_entry)
 		check(app.model.state.mode == "pet", "quick bar switches directly to desktop pet mode")
 		await click(app.desktop_view.character, MOUSE_BUTTON_RIGHT)
-		shop_entry = app.modal.find_child("PetShopButton",true,false) as Button
-		if is_instance_valid(shop_entry):
-			var card := shop_entry.get_parent()
-			var shop_icon := card.get_child(0).get_child(0) as TextureRect
-			check(card.get_parent().get_meta("menu_card",false) and shop_icon != null and shop_icon.texture != null, "desktop pet context menu shows the shop icon on its own card")
-		check(is_instance_valid(shop_entry), mode + " exposes its shop entry")
-		if not is_instance_valid(shop_entry): break
-		await click(shop_entry)
-		check(await storefront_ready(), mode + " shop entry opens the storefront")
+		var cosmetic_entry := label_with_text(app.companion_menu, "更换装扮")
+		check(is_instance_valid(cosmetic_entry), mode + " context menu exposes the compact cosmetic entry")
+		if not is_instance_valid(cosmetic_entry): break
+		await click(cosmetic_entry)
+		check(app.companion_menu.visible and button_with_text(app.companion_menu_body, "皮肤") != null
+			and button_with_text(app.companion_menu_body, "光效") != null,
+			mode + " cosmetic entry opens the thumbnail fitting panel")
+		app.close_modal()
+		await settle()
+		await app.open_shop()
+		check(await storefront_ready(), mode + " keeps the full storefront available")
 		if not app.shop_open(): break
 		await settle()
 		shop = app.shop_view

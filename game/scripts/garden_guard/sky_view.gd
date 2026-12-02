@@ -60,6 +60,7 @@ func setup(controller: Node, companion: Control) -> void:
 	music_a = AudioStreamPlayer.new()
 	music_b = AudioStreamPlayer.new()
 	for player in [music_a, music_b]:
+		player.bus = app.audio.ARCADE_BUS
 		player.volume_db = -80
 		add_child(player)
 	cues.prepare()
@@ -241,7 +242,7 @@ func _input(event: InputEvent) -> void:
 			fire_super()
 			get_viewport().set_input_as_handled()
 		return
-	if not event is InputEventKey:
+	if not event is InputEventKey or (event.pressed and owner_view.arcade_volume_has_focus()):
 		return
 	if event.keycode in [KEY_W, KEY_A, KEY_S, KEY_D, KEY_LEFT, KEY_UP, KEY_RIGHT, KEY_DOWN]:
 		if event.pressed:
