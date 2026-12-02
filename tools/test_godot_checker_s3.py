@@ -5,8 +5,10 @@ import shutil
 import tempfile
 from pathlib import Path
 from check_s3 import S3Checker
+from tests.fixtures import prune_scratch
 ROOT=Path(__file__).resolve().parents[1]
 def main():
+    prune_scratch()
     parser=argparse.ArgumentParser();parser.add_argument('--godot',required=True);args=parser.parse_args()
     scratch=ROOT/'tmp/checker-tests';scratch.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='s3-',dir=scratch) as tmp:

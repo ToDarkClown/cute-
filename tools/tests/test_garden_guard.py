@@ -8,11 +8,13 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from check_garden_guard import GardenChecker
+from fixtures import prune_scratch
 
 ROOT=Path(__file__).resolve().parents[2]
 
 class GardenProfileTests(unittest.TestCase):
     def setUp(self):
+        prune_scratch()
         scratch=ROOT/'tmp/checker-tests'; scratch.mkdir(parents=True,exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(dir=scratch)
         self.root=Path(self.temp.name)

@@ -3,13 +3,40 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+import time
 
 PROJECT = Path(__file__).resolve().parents[2]
 SCRATCH = PROJECT / "tmp/checker-tests"
 
 
+def prune_scratch(max_age_hours=6, keep_recent=5):
+    """删除陈旧的隔离沙箱，避免测试副本在工程 tmp 无限堆积。
+
+    只动超过 max_age_hours 的目录，且始终保留最近 keep_recent 个；
+    正在运行的测试目录 mtime 是新的，不会被误删。删除失败一律忽略。
+    """
+    if not SCRATCH.exists():
+        return
+    cutoff = time.time() - max_age_hours * 3600
+    try:
+        entries = sorted(
+            (p for p in SCRATCH.iterdir() if p.is_dir()),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+    except OSError:
+        return
+    for stale in entries[keep_recent:]:
+        try:
+            if stale.stat().st_mtime < cutoff:
+                shutil.rmtree(stale, ignore_errors=True)
+        except OSError:
+            continue
+
+
 def workspace_fixture():
     SCRATCH.mkdir(parents=True, exist_ok=True)
+    prune_scratch()
     temporary = tempfile.TemporaryDirectory(prefix="fixture-", dir=SCRATCH)
     root = Path(temporary.name)
     assert root.resolve().is_relative_to(SCRATCH.resolve())
