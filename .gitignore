@@ -3,6 +3,18 @@ __pycache__/
 *.pyc
 .godot/
 
+# 本机构建输出与 Python tempfile 临时目录
+/builds/
+/tmp????????/
+
+# 可重新采集的机台验收截图、录音和运行日志
+/design/garden-guard/s6-fruit-check/
+/design/garden-guard/s6-fruit-depth/
+/design/garden-guard/s6-fruit-pastoral/
+/design/garden-guard/s6-reel/
+/design/garden-guard/s6-reel-v5/
+/design/garden-guard/s6-reel-v51/
+
 # 本地整工作区归档（含 ZIP 与整份拷贝，体积超 1G），仅保存在本机
 backup/
 
