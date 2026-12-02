@@ -84,7 +84,36 @@ class S5Checker(S4Checker):
   self.stages['scene_art']={'status':'checked','images':scene_images}
   self.stages['arcade_covers']={'status':'checked','images':arcade_covers}
   self.stages['battle_polish']={'status':'checked','images':battle_polish}
-  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture)-sky_images,'sky_images':sky_images,'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)};return approved
+  self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture)-sky_images,'sky_images':sky_images,'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)}
+  self.check_cabinet_art(approved)
+  self.stages['garden_guard_profile'].update(images=len(approved),png=sum(path.endswith('.png') for path in approved))
+  return approved
+
+ def check_cabinet_art(self, approved):
+  policy=self.load('tools/policy_garden_guard_s5_cabinet_art.json')
+  approval=policy['approval']
+  self.require(policy['id']=='s5_cabinet_art' and approval['status']=='approved'
+               and all(approval[key] for key in ('date','source','scope')),
+               'cabinet_art_provenance','Both cabinet kits require recorded source and approval')
+  self.cabinet_reference_art=set()
+  counts={}
+  for kit,count in [('fruit',99),('reel',5)]:
+   rows=policy['kits'][kit]['images']
+   counts[f'{kit}_images']=len(rows)
+   self.require(len(rows)==count,'cabinet_art_count',kit)
+   for row in rows:
+    name=row['file']
+    path=f'assets/garden_guard/s5_{kit}_kit/{name}'
+    self.require(re.fullmatch(r'[a-z0-9_]+\.png',name) is not None and path not in approved,
+                 'cabinet_art_path',path)
+    self.require(row['use'] in ('runtime','reference') and bool(row['source']),
+                 'cabinet_art_provenance',path)
+    raw=exact_file(self.root/'game',path).read_bytes()
+    self.require(image_metadata(raw)==(*row['canvas'],1),'cabinet_art_canvas',path)
+    self.require(sha(raw)==row['sha256'],'cabinet_art_hash',path)
+    approved[path]=row['sha256']
+    if row['use']=='reference':self.cabinet_reference_art.add(path)
+  self.stages['cabinet_art']={'status':'checked',**counts,'reference_images':len(self.cabinet_reference_art)}
 
  def check_arcade_covers(self, approved):
   """Independent approval for the nine stall covers cut from one contact sheet."""
@@ -714,7 +743,8 @@ class S5Checker(S4Checker):
      except ValueError as exc:self.error('missing_reference',str(exc))
      refs.add(path[6:])
   for path in approved:
-   if path not in retired_paths:self.require(path in refs,'missing_art_reference',path)
+   if path not in retired_paths and path not in self.cabinet_reference_art:
+    self.require(path in refs,'missing_art_reference',path)
   library=self.load('game/data/art_library.json')
   self.require(library['textures']==aliases,'alias_mapping','S5 texture bindings')
   actor_bindings={a['id']:a['resource'] for a in self.policy['actors'] if a.get('context')!='life'}

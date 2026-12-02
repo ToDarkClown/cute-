@@ -15,14 +15,23 @@ const Rules = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 
 # ---------------------------------------------------------------- 美术素材
 ## 只存放无法用程序稳定复现的件：树脂球头、黄铜杆身、机械底座、美术字标题牌、红按钮。
-const KIT := "res://assets/garden_guard/s5_reel_kit/"
+const KIT_TEXTURE_PATHS := {
+	"lever_ball": "res://assets/garden_guard/s5_reel_kit/lever_ball.png",
+	"lever_shaft": "res://assets/garden_guard/s5_reel_kit/lever_shaft.png",
+	"lever_base": "res://assets/garden_guard/s5_reel_kit/lever_base.png",
+	"marquee": "res://assets/garden_guard/s5_reel_kit/marquee.png",
+	"pull_button": "res://assets/garden_guard/s5_reel_kit/pull_button.png",
+}
 static var _art: Dictionary = {}
 
 ## 同一张切片只读一次，绘制里不再反复创建纹理。
 static func art(id: String) -> Texture2D:
 	if _art.has(id):
 		return _art[id]
-	var texture := load(KIT + id + ".png") as Texture2D
+	var path: String = KIT_TEXTURE_PATHS.get(id, "")
+	if path.is_empty():
+		return null
+	var texture := load(path) as Texture2D
 	_art[id] = texture
 	return texture
 

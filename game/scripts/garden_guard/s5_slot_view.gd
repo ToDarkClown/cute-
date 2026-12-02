@@ -20,14 +20,32 @@ const Ledger = preload("res://scripts/garden_guard/s5_fruit_ledger.gd")
 const FruitShow = preload("res://scripts/garden_guard/s5_fruit_show.gd")
 
 ## 水果机美术资源包，切片按源图坐标拼入 4:3 画布。
-const KIT := "res://assets/garden_guard/s5_fruit_kit/"
+const KIT_TEXTURE_PATHS := {
+	"shell_top_bg": "res://assets/garden_guard/s5_fruit_kit/shell_top_bg.png",
+	"shell_middle_bg": "res://assets/garden_guard/s5_fruit_kit/shell_middle_bg.png",
+	"shell_console_bg": "res://assets/garden_guard/s5_fruit_kit/shell_console_bg.png",
+	"shell_base_bg": "res://assets/garden_guard/s5_fruit_kit/shell_base_bg.png",
+	"wallet": "res://assets/garden_guard/s5_fruit_kit/wallet.png",
+	"wallet_glass": "res://assets/garden_guard/s5_fruit_kit/wallet_glass.png",
+	"jackpot": "res://assets/garden_guard/s5_fruit_kit/jackpot.png",
+	"jackpot_glass": "res://assets/garden_guard/s5_fruit_kit/jackpot_glass.png",
+	"bet_faces_depth": "res://assets/garden_guard/s5_fruit_kit/bet_faces_depth.png",
+	"button_faces": "res://assets/garden_guard/s5_fruit_kit/button_faces.png",
+	"button_seats_depth": "res://assets/garden_guard/s5_fruit_kit/button_seats_depth.png",
+	"dial_backing_depth": "res://assets/garden_guard/s5_fruit_kit/dial_backing_depth.png",
+	"dial_faces_depth": "res://assets/garden_guard/s5_fruit_kit/dial_faces_depth.png",
+	"led_segments_depth": "res://assets/garden_guard/s5_fruit_kit/led_segments_depth.png",
+}
 var kit_textures: Dictionary = {}
 
 ## 资源按需加载并缓存：同一张切片只读一次，不在绘制里反复创建。
 func tex(id: String) -> Texture2D:
 	if kit_textures.has(id):
 		return kit_textures[id]
-	var texture := load(KIT + id + ".png") as Texture2D
+	var path: String = KIT_TEXTURE_PATHS.get(id, "")
+	if path.is_empty():
+		return null
+	var texture := load(path) as Texture2D
 	kit_textures[id] = texture
 	return texture
 

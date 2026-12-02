@@ -17,7 +17,7 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_expansion.json',self.root/'tools/policy_garden_guard_s5_shop_expansion.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_shop.json',self.root/'tools/policy_garden_guard_s5_scene_shop.json')
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_scene_models.json',self.root/'tools/policy_garden_guard_s5_scene_models.json')
-  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish','arcade_covers']:
+  for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish','arcade_covers','cabinet_art']:
    rel=f'tools/policy_garden_guard_s5_{name}.json'
    shutil.copyfile(ROOT/rel,self.root/rel)
   rel='tools/policy_garden_guard_s6_typing.json'
@@ -44,8 +44,13 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  # 1006 原审核图加第四阶段 A 的 9 张图。
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1015)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1119)
+  self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':5,'reference_images':85})
+ def test_cabinet_art_tampering(self):
+  path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  checker=S5Checker(self.root);checker.check_cabinet_art({})
+  self.assertEqual({e['code'] for e in checker.errors},{'cabinet_art_hash'})
  def test_s6_typing_part_tampering(self):
   path=self.root/'game/assets/garden_guard_s6_typing/fog_puff.png'
   path.write_bytes(path.read_bytes()+b'changed')

@@ -1,0 +1,1061 @@
+{
+  "id": "s5_cabinet_art",
+  "approval": {
+    "date": "2026-12-03",
+    "status": "approved",
+    "source": "Project owner confirmed in the cabinet artwork review that the references are GPT-generated and approved for use.",
+    "scope": "The existing 99 fruit PNGs and five reel PNGs in the reviewed inventory, including their cabinet derivatives."
+  },
+  "kits": {
+    "fruit": {
+      "reference_kit": "fruit_machine_reference_kit",
+      "images": [
+        {
+          "file": "a0.png",
+          "canvas": [
+            162,
+            55
+          ],
+          "sha256": "3db73b1d4ce71a16d6315031e4115575d3cf11d2d43aab13a3f626b84236599c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a1.png",
+          "canvas": [
+            173,
+            51
+          ],
+          "sha256": "7e53b07c081960cb8dd2377d15585df1c7cc4c6a980dfcdd4a6ee78aa6fa5a15",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a2.png",
+          "canvas": [
+            173,
+            51
+          ],
+          "sha256": "d5e97f2eeb96b38979edecdf1fafc59d9310a720d653f1e35346073c19691f3f",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a3.png",
+          "canvas": [
+            148,
+            56
+          ],
+          "sha256": "4d47a23387a6807232be5856e0379a4518ce2c1d01152f310059d282ba156791",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a4.png",
+          "canvas": [
+            150,
+            56
+          ],
+          "sha256": "60e8d9968aee43a2637e46370285fd821b0916190bba5bc2acf6a9b28672aa98",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a5.png",
+          "canvas": [
+            169,
+            51
+          ],
+          "sha256": "544db3d240d4269b7d169b2cc52497cfeacfa7a73f0fe41f97d8b5d46b035636",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a6.png",
+          "canvas": [
+            174,
+            51
+          ],
+          "sha256": "40474067947762a22913109b12e4e6f5ee438610656a3239c0c1316010a70a5b",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "a7.png",
+          "canvas": [
+            173,
+            52
+          ],
+          "sha256": "21bcf73e741a4b757aa7fc0693174b864b3865f58cab62e20f1829ce04ec1e67",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b0.png",
+          "canvas": [
+            133,
+            168
+          ],
+          "sha256": "969f36af0729d9f2ccfa0f3f113c3d1352a9110eacb978a688929e5f10a137e4",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b0_glass.png",
+          "canvas": [
+            104,
+            33
+          ],
+          "sha256": "8232db0db5f419da778713232c9f0a9ab4503dc04a2bd1cd97413fec0f94de4e",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b0_icon.png",
+          "canvas": [
+            106,
+            98
+          ],
+          "sha256": "49f0d2319b541e1da80c1cb55b214f1e31ccac54784c676ce67f2528977281b0",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b0_plate_off.png",
+          "canvas": [
+            133,
+            115
+          ],
+          "sha256": "f46086708b8d8e22dc384388009e48d1e8c018e94c88f25c3a5d0a4776bd5387",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b0_plate_on.png",
+          "canvas": [
+            133,
+            115
+          ],
+          "sha256": "ed2aaf1329daa966e7f69418ea177c3e2a170d6879404db45f5483a76772f321",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b1.png",
+          "canvas": [
+            134,
+            168
+          ],
+          "sha256": "7ebb782bbc804b12116a717c8521233257c01b0084c6cef1150715b0f8f1e969",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b1_glass.png",
+          "canvas": [
+            105,
+            33
+          ],
+          "sha256": "042f09b96037fb78beafd49d594184e8d2d1668560f556a4a744db796a3e9f75",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b1_icon.png",
+          "canvas": [
+            107,
+            98
+          ],
+          "sha256": "3ea7e853bf5f25eab7e9ae6b7dc826622de1221a20a574daaa9899843d8bf511",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b1_plate_off.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "45558ed33caf0ed8b1c10d2e97323813c4e72739e3ca011d1ebdaf9ad1cb0b57",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b1_plate_on.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "bc9878fd5c1ba17e26477481edc02214dc540f5f447ca6b7283003404549b319",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b2.png",
+          "canvas": [
+            134,
+            168
+          ],
+          "sha256": "84f539cfdfedb913af101f37961b241482fec6929c973e933446aa4bedb073d6",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b2_glass.png",
+          "canvas": [
+            105,
+            33
+          ],
+          "sha256": "c38bc9bb81a687e78493f702698f4c4d5a327be7a3c7ac1db573a164fcc42351",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b2_icon.png",
+          "canvas": [
+            107,
+            98
+          ],
+          "sha256": "5e656672a8130d6f93854ed82ed93d1c6122049e258703f3ed700434deb5da3a",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b2_plate_off.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "f31d6f0f6f3232a8afeffe320a44a5bcca169763f749887ab6b1f935f0f8b2bc",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b2_plate_on.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "9fc2d5868cde77f5144f192ef378a57196095269fca09d83b51addc167b2aa79",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b3.png",
+          "canvas": [
+            133,
+            168
+          ],
+          "sha256": "5f1e655c2a93deba3339d5a5e250468aa88d6f83f9ca0668bbb5a23efc59718c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b3_glass.png",
+          "canvas": [
+            104,
+            33
+          ],
+          "sha256": "7d589775ef9f727598b9c3da4d1a9010742bd155b5a27ad4fcf57460c68d25a7",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b3_icon.png",
+          "canvas": [
+            106,
+            98
+          ],
+          "sha256": "7e189aae79d54c7d31959dfead452c9f4c613297217e76f2333b15a85377e0bc",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b3_plate_off.png",
+          "canvas": [
+            133,
+            115
+          ],
+          "sha256": "69d71286aba9484828b7d072d5a8c618fa2de334ff5706aa6cf96980cda05b7e",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b3_plate_on.png",
+          "canvas": [
+            133,
+            115
+          ],
+          "sha256": "b2dc19064683bcb9ff4322db243fb1bbefb76a1fb7e1e1294b03ca417bdeb757",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b4.png",
+          "canvas": [
+            134,
+            168
+          ],
+          "sha256": "b6bec5c4038f8a72a5d0c4833088014036b6f0653e7c290323ac3cefdfd188e9",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b4_glass.png",
+          "canvas": [
+            105,
+            33
+          ],
+          "sha256": "940a0a873ddf3a07c92431b61f489b50e6abe5515fe81bc2f5d4d9eb867d0b45",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b4_icon.png",
+          "canvas": [
+            107,
+            98
+          ],
+          "sha256": "f97b070fc95c8fca86724da103d0db2b0abbb6767d9fe21342070373ca017b99",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b4_plate_off.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "fe5a3f07bbacb5c0d700b52f82414ff4eee08eae8f40765a07749f9e5fe0bc5e",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b4_plate_on.png",
+          "canvas": [
+            134,
+            115
+          ],
+          "sha256": "c86579b7263eece682fa685a0da83a2f3b4be74f6c53f920b2050135aa964b9d",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b5.png",
+          "canvas": [
+            130,
+            168
+          ],
+          "sha256": "bee20cbd49cdd95a041f4c8c72a3ea310b96c7208cc1ee1619532dbc6ebc896c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b5_glass.png",
+          "canvas": [
+            101,
+            33
+          ],
+          "sha256": "96feb2b5baeca241cfa1a35924a367d4b825cd34e58ddcb087dafb88357556f2",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b5_icon.png",
+          "canvas": [
+            103,
+            98
+          ],
+          "sha256": "f8277e91e90682ff7cb740d51be00e28247c0903dc05e5e51de1bd06cf02603f",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b5_plate_off.png",
+          "canvas": [
+            130,
+            115
+          ],
+          "sha256": "532100383c173d4fa7fe15cfde9ad046fb781f1053c4440ed6cc7a8feaaa979a",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b5_plate_on.png",
+          "canvas": [
+            130,
+            115
+          ],
+          "sha256": "a32dd49b7c346778e71ef54a8cfdaed1f9e77ed2b2ed48882e2a6a16347c5dd0",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b6.png",
+          "canvas": [
+            129,
+            168
+          ],
+          "sha256": "53839ff213d6dc0f50d429d646ba16c4bdd1342060172253ddb5fcd1b8b4de83",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b6_glass.png",
+          "canvas": [
+            100,
+            33
+          ],
+          "sha256": "7f94906a4493b1d7fa00f802b864b6d387d1e3697eb250deeb1f416d98370478",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b6_icon.png",
+          "canvas": [
+            102,
+            98
+          ],
+          "sha256": "5af67c0cebab300303438f7a382382a033c5bde2a527bb43a22c132a45a74e35",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b6_plate_off.png",
+          "canvas": [
+            129,
+            115
+          ],
+          "sha256": "301710512c5e0830b1ed6131995d7f36c2c31fbcc153c4e20e9ca59d123e880f",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b6_plate_on.png",
+          "canvas": [
+            129,
+            115
+          ],
+          "sha256": "f030d9a931ed4f82923fe75c5bb5a381d5127e7614ee18d65f6616dd8530ce5c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b7.png",
+          "canvas": [
+            130,
+            168
+          ],
+          "sha256": "f5a61b99eafa0e4654fffc9ab6d6e30add5c02e78d90935b63351a76e2ddb686",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b7_glass.png",
+          "canvas": [
+            101,
+            33
+          ],
+          "sha256": "548a8031dcec5b7aeb7d23a8870d9b0671b33e21231adca4cc701f7725eb64d1",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b7_icon.png",
+          "canvas": [
+            103,
+            98
+          ],
+          "sha256": "36e92a9868730e39b424033db456203a45bdbe6ab46c89ec1c7e998d0aba84c3",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b7_plate_off.png",
+          "canvas": [
+            130,
+            115
+          ],
+          "sha256": "857ccb51f012bf8c026abe496eda98d492fb9e7955bce1dbcb29f9662c3c16f9",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "b7_plate_on.png",
+          "canvas": [
+            130,
+            115
+          ],
+          "sha256": "53acb0939d63566aac43634414f205ce3cd64062dbea60c822466f361e83cc22",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "bet_faces_depth.png",
+          "canvas": [
+            272,
+            928
+          ],
+          "sha256": "c2a859de5d7f4002f714000482065640bac51b307337e69f9308932a942ec769",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "button_faces.png",
+          "canvas": [
+            1448,
+            161
+          ],
+          "sha256": "8e9261172869a46b76972c05d2984cadb7615b94e7f02621992adbb4c125e709",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "button_seats_depth.png",
+          "canvas": [
+            1448,
+            161
+          ],
+          "sha256": "58ae47d87446d5abf584c83c9ac66d1a7e06cb5747edb72b81371cd54ec1e7d2",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "cell_plate.png",
+          "canvas": [
+            144,
+            76
+          ],
+          "sha256": "32e793d9171e4d5721ec5baeed5d6b597b08d19c7258e5e4958f64983b07175f",
+          "use": "reference",
+          "source": "Project cleanup and crop of p3_neutral.png."
+        },
+        {
+          "file": "dial_backing_depth.png",
+          "canvas": [
+            739,
+            358
+          ],
+          "sha256": "05f9f347befee14a4f94d69f334826a1b22b7a687213b70f2249ac235005b7bf",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "dial_faces_depth.png",
+          "canvas": [
+            1448,
+            520
+          ],
+          "sha256": "205cac6b3dbf3d92abbca9ef3a41ec37597fd2ab1d13cfae8310ce8c5b4dd4a4",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "gallery.png",
+          "canvas": [
+            173,
+            81
+          ],
+          "sha256": "aeb760edf69ed4ce8236b1ab5892d3a04e637b4d4cb410bc69905f37c6b1f629",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "jackpot.png",
+          "canvas": [
+            502,
+            72
+          ],
+          "sha256": "38abca532ed1e350af952df52563771b6e22329d3760611479d08d7394c4669c",
+          "use": "runtime",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "jackpot_glass.png",
+          "canvas": [
+            253,
+            46
+          ],
+          "sha256": "99dce2eb361a67fdb4efed8311a6fe54451dbe9ec2f36234887cbbd6e4f16226",
+          "use": "runtime",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "led_segments_depth.png",
+          "canvas": [
+            336,
+            32
+          ],
+          "sha256": "4727e7737668fe1399bed22e0f4e16c82d64e66dc51238ae3984191dcf8d2eed",
+          "use": "runtime",
+          "source": "Cabinet rendering atlas in the approved GPT-derived kit set; individual build recipe was not archived."
+        },
+        {
+          "file": "p0.png",
+          "canvas": [
+            149,
+            80
+          ],
+          "sha256": "2a22668059db49ec3be9a5734d0af12571bcf618810f937a522187c3d100ba03",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p1.png",
+          "canvas": [
+            151,
+            80
+          ],
+          "sha256": "cadefed633ebb7b6faf2a8f598a54c8d8c1cd30325b65ab5fff32138979288a7",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p10.png",
+          "canvas": [
+            150,
+            73
+          ],
+          "sha256": "4c48d830b9ffb564cc0ded0ae44b8e9dc4986fc25ab00f8d0f11b87228765307",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p11.png",
+          "canvas": [
+            150,
+            70
+          ],
+          "sha256": "fb595c6255cb5f85b1882e7a80a5589dc8ee75ce4c7dd9d25b4607d12783e537",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p12.png",
+          "canvas": [
+            150,
+            77
+          ],
+          "sha256": "79c10dbf25c477ab549bf6635ec6de549b88e4b0c5572e753302a37e7f804db4",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p13.png",
+          "canvas": [
+            147,
+            77
+          ],
+          "sha256": "dcfc1ea006f5b10ea8961329fac15659d41c5fa443919986d6b1de1a62c3aa91",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p14.png",
+          "canvas": [
+            145,
+            77
+          ],
+          "sha256": "dc2397978645bf31de410ae54bd38010e62f453f88f557a73de2107ea80be1df",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p15.png",
+          "canvas": [
+            148,
+            77
+          ],
+          "sha256": "0d8ab8bff3fa2ca0f7c3eb6f37e9ac2365319389e5dc04c0043b98492633690a",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p16.png",
+          "canvas": [
+            147,
+            77
+          ],
+          "sha256": "d7262e7c71fa3c345d97f1a3b141c13bcac089caf437ac2b0a5f4ddcebb3fa32",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p17.png",
+          "canvas": [
+            151,
+            77
+          ],
+          "sha256": "a8c6a941bb83a4b152c4733ba155937606d2a156ad4acb054c63353afa4a712c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p18.png",
+          "canvas": [
+            149,
+            77
+          ],
+          "sha256": "47ba6538c7472fe6906ba2724d755cf2c3e8648517575c41f1db42bbd62fba46",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p19.png",
+          "canvas": [
+            149,
+            70
+          ],
+          "sha256": "665c2e87c4a69a57854d1172be4f0417d38f370d7ac6b0f918d0ca8dfde406d7",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p2.png",
+          "canvas": [
+            147,
+            80
+          ],
+          "sha256": "c19d648cff627a205916c98fc53875e9b8effda9750140dc731c85760563e731",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p20.png",
+          "canvas": [
+            149,
+            73
+          ],
+          "sha256": "9f7fa83a1772f78044ff132224fbef0714a263ccc9bc2c9df75d140990cd81f7",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p21.png",
+          "canvas": [
+            149,
+            72
+          ],
+          "sha256": "1e3bc185e474f4b42faa97b0f3ab170052f6de8e91f310139940596b7ca3b338",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p22.png",
+          "canvas": [
+            149,
+            72
+          ],
+          "sha256": "b2650e95b87eb77fa79be92037498cd49c4d415177dfe78c83e015cfd3a6122e",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p23.png",
+          "canvas": [
+            149,
+            73
+          ],
+          "sha256": "ddcec84802c71eab2e8451f5279d5df1db3509f801f5088920f39b197017204f",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p3.png",
+          "canvas": [
+            148,
+            80
+          ],
+          "sha256": "311840f9b93955b30295f6be4ea570f8df05b3541d746bfe2596caac24d2fa04",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p3_neutral.png",
+          "canvas": [
+            148,
+            80
+          ],
+          "sha256": "3a9a8fb7430446564410952cf567eaaddebb897fc62267f504c5f600d6438dad",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p4.png",
+          "canvas": [
+            145,
+            80
+          ],
+          "sha256": "0baabe4c3abb4b9a848fab6c0fc32c6f2a2191a1df00420b3d89b05bca84e12a",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p5.png",
+          "canvas": [
+            147,
+            80
+          ],
+          "sha256": "03eec51b3163cef8345d6232dd1c3723330c4eefdab249fec3850dab59f5e7b7",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p6.png",
+          "canvas": [
+            150,
+            80
+          ],
+          "sha256": "ca5d7fc51717f1d3eaf510dbb916d81c6df114d1a16d56f598c15af8629f82cd",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p7.png",
+          "canvas": [
+            150,
+            73
+          ],
+          "sha256": "11f47ad828a98e32e3cf48c55a328b82c530a616a5f02ac8158da5364b53b2db",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p8.png",
+          "canvas": [
+            150,
+            72
+          ],
+          "sha256": "9b2a41f38e7b2e168412ae805dc6232ecae28e535c074a01247cdd40890ae5eb",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "p9.png",
+          "canvas": [
+            150,
+            72
+          ],
+          "sha256": "f578464c1a649ab15040fa9dc4e62464c7c84ca6fa7d5dc76c3b02f1936ee805",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "record.png",
+          "canvas": [
+            223,
+            81
+          ],
+          "sha256": "43ea226a5bde037aa94b9c1597f8d19951820efef2c982234b13ddd558bb0be0",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "result.png",
+          "canvas": [
+            402,
+            181
+          ],
+          "sha256": "a08db7b9e88d93ef12fc4ddfae2fec72dc5e80602f554c8a2e444934350d4ddb",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "result_blank.png",
+          "canvas": [
+            402,
+            181
+          ],
+          "sha256": "f8ad057495f792bdb61315f4b2cd887b055feb075a50fd28e7ed9646dcddc682",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "rules.png",
+          "canvas": [
+            170,
+            81
+          ],
+          "sha256": "13fa32fabfc978aea09c9c4a12c7478427b96fa0c52a4c43674351855102ea6c",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "shell_base.png",
+          "canvas": [
+            1448,
+            161
+          ],
+          "sha256": "916a06afe567c027d50c2dd613b6b5384c76809e7eadc14a25b1237b10f1c6ac",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "shell_base_bg.png",
+          "canvas": [
+            1448,
+            161
+          ],
+          "sha256": "16c21932b2a9ad4c14dd15b20af48322c998c89f79c37ea96fd20128c8dd3116",
+          "use": "runtime",
+          "source": "Project underlay derived from the corresponding shell strip to fill transparent openings."
+        },
+        {
+          "file": "shell_console.png",
+          "canvas": [
+            1448,
+            230
+          ],
+          "sha256": "ff525e86b8eda1dc3d0c73d719c46ec0a5d0a46e888bf8f4d2d78b2266a20739",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "shell_console_bg.png",
+          "canvas": [
+            1448,
+            230
+          ],
+          "sha256": "11db86c9544a6814431fc01a2b42cd1f7fa5313032622aa7e51f68542b20e0c7",
+          "use": "runtime",
+          "source": "Project underlay derived from the corresponding shell strip to fill transparent openings."
+        },
+        {
+          "file": "shell_middle.png",
+          "canvas": [
+            1448,
+            520
+          ],
+          "sha256": "66e26d6ffb48093ef6a11893b329156cf3ee476698ed3de0e29ca4413d2ff8f5",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "shell_middle_bg.png",
+          "canvas": [
+            1448,
+            520
+          ],
+          "sha256": "9dfb9d2f2b5ddff6c9b7125759c258ba146dae39024b398f30731b82edaa94b6",
+          "use": "runtime",
+          "source": "Project underlay derived from the corresponding shell strip to fill transparent openings."
+        },
+        {
+          "file": "shell_top.png",
+          "canvas": [
+            1448,
+            175
+          ],
+          "sha256": "0010921c2646b6febd3304aaf956dc88e5305a6da5bb465a58c1102bb536f863",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "shell_top_bg.png",
+          "canvas": [
+            1448,
+            175
+          ],
+          "sha256": "5f4a3e7a677adbafd6879a4a0c84c720d425e7cc6f1a057ab1cde1f644b96698",
+          "use": "runtime",
+          "source": "Project underlay derived from the corresponding shell strip to fill transparent openings."
+        },
+        {
+          "file": "start.png",
+          "canvas": [
+            361,
+            125
+          ],
+          "sha256": "d28c1274935eef0800ec8aa501e3487d1f3cb348b963f627969255c979422268",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "total_blank.png",
+          "canvas": [
+            380,
+            24
+          ],
+          "sha256": "7548476ddae64d1cccf6c1cf4150e8534549f3c00ba84b5740166b5c98291edb",
+          "use": "reference",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "wallet.png",
+          "canvas": [
+            514,
+            72
+          ],
+          "sha256": "801dc36d0c1ddd8fb3ccd950c62acb7fc93ca7177b727ed861f5e7a039cabea1",
+          "use": "runtime",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        },
+        {
+          "file": "wallet_glass.png",
+          "canvas": [
+            289,
+            46
+          ],
+          "sha256": "cb563cd019d5c03473296cb436f749e717186ba8fa70f146a17f2d6c84375047",
+          "use": "runtime",
+          "source": "Supplied GPT-generated fruit reference kit slice."
+        }
+      ]
+    },
+    "reel": {
+      "reference_kit": "slot_machine_reference_kit/target_reference.png",
+      "images": [
+        {
+          "file": "lever_ball.png",
+          "canvas": [
+            112,
+            112
+          ],
+          "sha256": "b9b9051108024e7c1f860d35b7693f4b5155d0cda660ca58b8e43e28323f8654",
+          "use": "runtime",
+          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+        },
+        {
+          "file": "lever_base.png",
+          "canvas": [
+            174,
+            174
+          ],
+          "sha256": "1a45a947abb1fd6c2f81d922a256a2695b0783b54314a0d9f7d0b8fc07a90358",
+          "use": "runtime",
+          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+        },
+        {
+          "file": "lever_shaft.png",
+          "canvas": [
+            29,
+            134
+          ],
+          "sha256": "4d324f49372d698b13145e59743a6a6983876ae4f40e34e3c52957731903d962",
+          "use": "runtime",
+          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+        },
+        {
+          "file": "marquee.png",
+          "canvas": [
+            428,
+            65
+          ],
+          "sha256": "480458d185fe1102d5f33ca2336c94eb603da3415026e89d1089f129ae5e8538",
+          "use": "runtime",
+          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+        },
+        {
+          "file": "pull_button.png",
+          "canvas": [
+            356,
+            109
+          ],
+          "sha256": "f518de300cc3a6a8f2f4c907f9338cff3eb36211d1e241746f1c3ba30b190a25",
+          "use": "runtime",
+          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+        }
+      ]
+    }
+  }
+}
