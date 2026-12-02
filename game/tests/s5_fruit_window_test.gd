@@ -60,6 +60,8 @@ func run() -> void:
 		_finish(args[0])
 		return
 	check(view.size == Vector2(SlotView.CANVAS), "cabinet keeps its logical canvas at every scale")
+	# 机台是普通窗口：玩的时候不能被钉在所有窗口上面。
+	check(not app.companion_window.always_on_top, "an open cabinet is not pinned above other windows")
 
 	for index in range(SCALES.size()):
 		var extent := Vector2i((Vector2(SlotView.CANVAS) * SCALES[index]).round())
@@ -83,6 +85,12 @@ func run() -> void:
 			check(ViewRect.canvas_rect().encloses(rect), "%s window keeps a control inside the cabinet" % NAMES[index])
 		check(app.companion_window.size.x > 0 and app.companion_window.size.y > 0, "%s window has a real size" % NAMES[index])
 		await shoot("fruit_window_" + NAMES[index])
+	# 退出机台回到桌宠：置顶设置重新生效，窗口恢复成小院/桌宠该有的层叠。
+	app.model.camp_goals.stop_activity()
+	app.apply_mode()
+	await frames(8)
+	check(app.companion_window.always_on_top == bool(app.model.state.settings.topmost),
+		"the companion window returns to the topmost setting after the cabinet")
 	_finish(args[0])
 
 ## 只在这里复制的常量，避免测试依赖视图实例。

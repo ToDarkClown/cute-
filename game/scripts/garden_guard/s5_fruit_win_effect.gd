@@ -21,6 +21,8 @@ const NET_BOUNCE := .16
 const LAMP_INTERVAL := 0.033
 const CENTER := Vector2(383, 352)
 const PANEL := Rect2(262, 300, 242, 112)
+## 与 `SlotPanel.AMOUNT_RECT` 同一块金额区：中央累计金额和本轮派彩共用一套定位。
+const AMOUNT_BOX := Rect2(264, 328, 238, 64)
 # Level 0 has no celebration. Coin counts are visual density alone.
 # 3 级与 4 级用不同的时长与结构：一次脉冲 vs 两段脉冲加金色环扫。
 const LEVELS := [
@@ -60,7 +62,7 @@ func setup(view: Control) -> void:
 	var bold := FontVariation.new()
 	bold.base_font = cabinet.app.ui_theme.default_font
 	bold.variation_embolden = 1.15
-	payout_label = result_label(Rect2(264, 326, 238, 56), bold)
+	payout_label = result_label(Rect2(264, 328, 238, 64), bold)
 	payout_ink = gold_ink(payout_label.size.y)
 	multiplier.material = gold_ink(multiplier.size.y)
 
@@ -288,15 +290,21 @@ func show_payout(amount: int, gold: bool, age: float, count_time: float, bounce_
 	payout_label.material = payout_ink if gold else null
 	payout_label.add_theme_color_override("font_color", WarmWhite if gold else Kit.COIN_LIGHT)
 	var font := payout_label.get_theme_font("font")
-	var points: int = (58 if gold else 50) + cabinet.font_size_bonus
-	# Fit against the final string so digit-count changes do not resize the rolling counter.
-	var width := font.get_string_size(coin_text(amount, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
-	if width > payout_label.size.x - 26.0:
-		points = floori(points * (payout_label.size.x - 26.0) / width)
+	# 数字位数少时撑满金额区，位数多时自动收小；滚动过程中按最终金额定字号，
+	# 所以数位变化不会带着整块数字跳大小。
+	var points: int = Cabinet.fit_points(font, coin_text(amount, true), AMOUNT_BOX,
+		(50 if gold else 46) + cabinet.font_size_bonus, 12)
 	payout_label.add_theme_font_size_override("font_size", points)
-	payout_label.size.y = maxf(65.0, payout_label.get_minimum_size().y)
-	payout_label.pivot_offset = payout_label.size * .5
-	payout_label.position.y = center_y - payout_label.pivot_offset.y
+	# 和中央累计金额用同一套定位：支点落在数字墨迹中心，放大与弹跳都绕中心长。
+	payout_label.size = Vector2(AMOUNT_BOX.size.x, maxf(AMOUNT_BOX.size.y, payout_label.get_minimum_size().y))
+	# 金色渐变的基线跟着实际行盒走，大小字号的金顶都在同一条线上。
+	payout_ink.set_shader_parameter("baseline_height", payout_label.size.y)
+	payout_label.pivot_offset = Vector2(payout_label.size.x * .5, float(points) * Cabinet.INK_CENTER)
+	payout_label.position = Vector2(AMOUNT_BOX.position.x, center_y - payout_label.pivot_offset.y)
+	# 弹跳只放大到还放得下的程度：顶到玻璃边的长数字不再外溢。
+	var ink_size := Vector2(font.get_string_size(coin_text(amount, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x,
+		float(points) * Cabinet.INK_HEIGHT)
+	scale_value = minf(scale_value, Cabinet.scale_room(AMOUNT_BOX, ink_size))
 	payout_label.scale = Vector2.ONE * scale_value
 
 func _draw() -> void:

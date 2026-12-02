@@ -104,7 +104,7 @@ func check_rules() -> void:
 				and Fruit.valid_round(settled(train), BETS), "valid train path %s/%s" % [stop, length])
 	check(Fruit.preview("train", BETS, 1, 9, [10]).is_empty(), "one-lamp train invalid")
 	check(Fruit.preview("chicken_super", BETS, 1, 9).is_empty(), "super unavailable on bonus")
-	var maximum_bets := [10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000]
+	var maximum_bets := [9900, 9900, 9900, 9900, 9900, 9900, 9900, 9900]
 	var maximum := Fruit.preview("double_award", maximum_bets, 1742)
 	check(maximum.events[1].id == "train" and maximum.events[1].path.size() == 24
 		and maximum.paid == Fruit.max_payout(maximum_bets, 5000), "all maximum wagers have a reachable exact payout bound")
@@ -189,7 +189,7 @@ func check_paid_awards() -> void:
 	var goals = model.camp_goals
 	check(goals.start_activity(Slots.FRUIT), "open cabinet for 22 real transactions")
 	var active: Dictionary = model.state.camp.activity
-	active.repeat_bets = [10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000]
+	active.repeat_bets = [9900, 9900, 9900, 9900, 9900, 9900, 9900, 9900]
 	for id in ROOT_SEEDS:
 		active.rng = ROOT_SEEDS[id]
 		var opening := int(model.state.profile.coins)

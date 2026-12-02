@@ -277,6 +277,12 @@ static func seg(view, from: Vector2, to: Vector2, t: float, color: Color, lit: b
 
 const CHAR_WIDTH := .74
 
+## 数字墨迹在整行行盒里的位置（都以字号为单位）：
+## 中心 .72 em、高度 .80 em。中央金额用它们把数字对准视觉中心，
+## 不然 Label 的整行高度会把数字整体往下推，放大时尤其明显。
+const INK_CENTER := .72
+const INK_HEIGHT := .80
+
 ## 每个字符在数码管里真正占的宽度（以数字高度为单位）。
 ## 千位逗号与小数点是实体机上的窄字符，必须自己占一个窄位并真的画出来，
 ## 否则 "999,999" 会在中间空出一整位数字的宽度——这正是 V4 第二阶段的实际缺陷。
@@ -357,6 +363,37 @@ static func measure(text: String, height: float, spacing: float = .18) -> float:
 	for i in range(text.length()):
 		total += glyph_width(text.substr(i, 1), height)
 	return total + height * spacing * maxf(0.0, float(text.length() - 1))
+
+## 金额/读数在给定区域里的最大字号：位数少就撑满整块，位数多就按宽度收紧。
+## 宽度与高度同时约束，所以 11 位累计金额不会被裁掉半位，3 位小额也不会缩在角落。
+## 高度按数字实际占的墨迹（大写高度 ≈ .80 em）算，不用包含行距的整行高度，
+## 否则 38 pt 的整行高度就有 56 px，永远撑不满数字窗。
+static func fit_points(font: Font, text: String, area: Rect2, max_points: int,
+		min_points: int = 10, padding: float = 8.0, ink: float = INK_HEIGHT) -> int:
+	if font == null or text.is_empty() or area.size.x <= 0.0 or area.size.y <= 0.0:
+		return max_points
+	var top := maxi(min_points, max_points)
+	var width_limit: float = maxf(1.0, area.size.x - padding)
+	var height_limit: float = area.size.y / maxf(ink, .1)
+	top = mini(top, maxi(min_points, floori(height_limit)))
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, top).x
+	var scale := minf(1.0, width_limit / maxf(width, 1.0))
+	var points := clampi(floori(float(top) * scale), min_points, top)
+	# 字体度量不是严格线性：按实测再收几档，保证一定落进数字区。
+	for attempt in range(8):
+		if points <= min_points:
+			break
+		if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x <= width_limit:
+			break
+		points -= 1
+	return points
+
+## 放大（脉冲、弹跳）之后仍然不越出数字区的最大倍率。
+static func scale_room(area: Rect2, text_size: Vector2, padding: float = 6.0) -> float:
+	if text_size.x <= 0.0 or text_size.y <= 0.0:
+		return 1.0
+	return clampf(minf((area.size.x - padding) / text_size.x, (area.size.y - padding * .5) / text_size.y),
+		1.0, 1.35)
 
 # ---------------------------------------------------------------- 铭牌 / 按键
 

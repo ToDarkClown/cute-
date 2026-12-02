@@ -140,14 +140,14 @@ class Audit:
 
 STRATEGIES = {
     **{f"solo_{i}": [100 if j == i else 0 for j in range(8)] for i in range(8)},
-    "solo_max_chicken": [10000, 0, 0, 0, 0, 0, 0, 0],
+    "solo_max_chicken": [9900, 0, 0, 0, 0, 0, 0, 0],
     "double_equal": [100, 100, 0, 0, 0, 0, 0, 0],
-    "double_unequal": [10000, 0, 0, 0, 0, 0, 100, 0],
+    "double_unequal": [9900, 0, 0, 0, 0, 0, 100, 0],
     "triple_equal": [0, 0, 100, 100, 0, 100, 0, 0],
     "triple_unequal": [1000, 0, 0, 0, 500, 0, 0, 100],
     "all_min": [100] * 8,
     "all_unequal": [100, 200, 300, 400, 500, 600, 700, 800],
-    "all_max": [10000] * 8,
+    "all_max": [9900] * 8,
 }
 PARITY_BETS = [100, 200, 0, 400, 500, 0, 700, 800]
 BANDS = ["zero", "big_loss", "small_loss", "even", "small_win", "big_win", "tenfold"]

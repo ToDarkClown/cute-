@@ -148,13 +148,13 @@ func check_rules() -> void:
 	corrupt.camp.activity.gifts.append(corrupt.camp.activity.gifts[0])
 	check(not store.valid(corrupt), "save rejects duplicate gift lights")
 	var reserve := Slots.new_game(Slots.FRUIT, 42)
-	for expected in range(100, 10100, 100):
+	for expected in range(100, 10000, 100):
 		check(Slots.adjust_bet(reserve, 10000, 7, 1) and reserve.repeat_bets[7] == expected,
 			"each fruit bet increase is 100")
-	check(not Slots.adjust_bet(reserve, 10000, 0, 1), "draft total cannot exceed wallet")
-	check(not Slots.adjust_bet(reserve, 20000, 7, 1), "fruit bet is capped at 10000 per character")
-	check(Slots.adjust_bet(reserve, 400, 7, -1) and reserve.repeat_bets[7] == 9900, "over-limit draft can be reduced by 100")
-	check(not Slots.valid_bets([101, 0, 0, 0, 0, 0, 0, 0]) and not Slots.valid_bets([10100, 0, 0, 0, 0, 0, 0, 0]),
+	check(not Slots.adjust_bet(reserve, 9900, 0, 1), "draft total cannot exceed wallet")
+	check(not Slots.adjust_bet(reserve, 20000, 7, 1), "fruit bet is capped at 9900 per character")
+	check(Slots.adjust_bet(reserve, 400, 7, -1) and reserve.repeat_bets[7] == 9800, "over-limit draft can be reduced by 100")
+	check(not Slots.valid_bets([101, 0, 0, 0, 0, 0, 0, 0]) and not Slots.valid_bets([10000, 0, 0, 0, 0, 0, 0, 0]),
 		"fruit rejects bets outside the 100-coin steps or maximum")
 	check(not Slots.valid_bets([200, 0, 0, 0, 0, 0, 0, 0], Slots.REELS), "fruit bet steps do not apply to reels")
 	var balance: int = m.state.profile.coins
@@ -168,10 +168,10 @@ func check_rules() -> void:
 		"reopening remembers the wager draft")
 	var high_bet: Dictionary = m.state.camp.activity
 	m.state.profile.coins = 25000
-	high_bet.repeat_bets = [200, 0, 0, 10000, 0, 0, 0, 0]
+	high_bet.repeat_bets = [200, 0, 0, 9900, 0, 0, 0, 0]
 	high_bet.rng = seed_for_lamp(8)
-	check(m.camp_goals.play_cabinet_round(high_bet.id, 0) and Slots.valid(high_bet) and high_bet.paid == 30000
-		and m.state.profile.coins == 44800, "a 10000 coin bet settles through the normal wallet transaction")
+	check(m.camp_goals.play_cabinet_round(high_bet.id, 0) and Slots.valid(high_bet) and high_bet.paid == 29700
+		and m.state.profile.coins == 44600, "a 9900 coin bet settles through the normal wallet transaction")
 	var bank := Sounds.new()
 	for cue in Sounds.CUES:
 		var stream := bank.clip(cue)

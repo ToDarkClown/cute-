@@ -5,6 +5,7 @@ extends SceneTree
 const View = preload("res://scripts/garden_guard/s5_slot_view.gd")
 const Slots = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Dial = preload("res://scripts/garden_guard/s5_slot_panel.gd")
+const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 
 
 var assertions := 0
@@ -136,6 +137,7 @@ func check_central() -> void:
 	check(Dial.AMOUNT_RECT.size.x < Dial.PANEL.size.x, "the amount area keeps a margin inside the display")
 	# 金额区必须是中央窗里最大的一块。
 	check(Dial.AMOUNT_RECT.size.y >= Dial.PANEL.size.y * .45, "the payout amount owns the largest band")
+	check_auto_fit()
 	# 点亮只来自真实事件。
 	var empty := {"spun": false}
 	check(Dial.lit_strength(view, empty, "train") == 0.0, "an idle cabinet lights no plate")
@@ -144,6 +146,29 @@ func check_central() -> void:
 	var super_award := Slots.Fruit.preview(Slots.CHICKEN_SUPER, Slots.Fruit.EMPTY_BETS, 1, 3)
 	check(Dial.lit_strength(view, super_award, "grand_slam") == 0.0,
 		"a super prize never lights a fixed plate it did not win")
+
+## 中央金额自适应：位数越多字号越小，但任何位数都必须落在金额区里。
+func check_auto_fit() -> void:
+	var bold := FontVariation.new()
+	bold.base_font = view.app.ui_theme.default_font
+	bold.variation_embolden = 1.15
+	var previous := 0
+	for text in ["0", "+300", "+9,900", "+120,000", "+2,400,000", "+20,000,000"]:
+		var points: int = Cabinet.fit_points(bold, text, Dial.AMOUNT_RECT,
+			Dial.AMOUNT_MAX_POINTS, Dial.AMOUNT_MIN_POINTS)
+		check(points >= Dial.AMOUNT_MIN_POINTS and points <= Dial.AMOUNT_MAX_POINTS,
+			"amount %s keeps a legal font size" % text)
+		check(bold.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x <= Dial.AMOUNT_RECT.size.x,
+			"amount %s fits the display width" % text)
+		check(previous == 0 or points <= previous, "more digits never enlarge the amount type: " + text)
+		previous = points
+	check(previous >= 30, "an eleven-character payout still reads at a usable size")
+	# 区域变大时字号只会变大：自适应是尺子，不是随机数。
+	var roomy := Rect2(Dial.AMOUNT_RECT.position, Dial.AMOUNT_RECT.size * Vector2(1.4, 1.2))
+	check(Cabinet.fit_points(bold, "+300", roomy, Dial.AMOUNT_MAX_POINTS, Dial.AMOUNT_MIN_POINTS)
+		>= Cabinet.fit_points(bold, "+300", Dial.AMOUNT_RECT, Dial.AMOUNT_MAX_POINTS, Dial.AMOUNT_MIN_POINTS),
+		"a roomier amount area never shrinks the number")
+
 
 # ---------------------------------------------------------------- 图鉴 / 历史
 

@@ -10,8 +10,15 @@ const FruitWin = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
 
 ## 中央显示器：整台机器的信息核心。金额永远占据最大的那块。
+## 金额区按「墨迹」定位：数字以 `AMOUNT_INK_CENTER` 为中心排布，位数少时字号可以
+## 撑到 48，位数多时按宽度自动收紧（`Cabinet.fit_points`），两种情况下都不会压到
+## 上方标题（基线 330）和下方脚注（基线 398）。
 const PANEL := Rect2(262, 297, 242, 106)
-const AMOUNT_RECT := Rect2(266, 320, 234, 54)
+const AMOUNT_RECT := Rect2(264, 328, 238, 64)
+const AMOUNT_CENTER_Y := 357.0
+const AMOUNT_INK_CENTER := Cabinet.INK_CENTER
+const AMOUNT_MAX_POINTS := 48
+const AMOUNT_MIN_POINTS := 12
 const RING := Rect2(150, 227, 466, 242)
 const RING_INNER := Rect2(160, 237, 446, 222)
 const PLATE_SIZE := Vector2(96, 28)
@@ -394,23 +401,30 @@ static func _draw_special(view, a: Dictionary, revealed: int, invested: int, clo
 		var record: Dictionary = view.get("hold") if view.get("hold") != null else {}
 		if record is Dictionary and str(record.get("summary", "")) != "":
 			footer = "%s  ·  %s" % [str(record.summary), net_phrase(total - invested)]
-	line(view, tag + footer, 396, 9, Kit.COIN_LIGHT if closed or finishing else MINT)
+	line(view, tag + footer, 398, 9, Kit.COIN_LIGHT if closed or finishing else MINT)
 
 static func _set_total(view, total: int, profit: bool, pulse: float = 0.0) -> void:
 	var label: Label = view.total_label
-	label.position = AMOUNT_RECT.position
-	label.size = AMOUNT_RECT.size
-	label.pivot_offset = label.size * .5
 	label.text = money(total, true)
-	var points: int = 38 + view.font_size_bonus
 	var font := label.get_theme_font("font")
-	var width := font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
-	if width > AMOUNT_RECT.size.x - 12:
-		points = maxi(20, floori(points * (AMOUNT_RECT.size.x - 12) / width))
+	# 位数少就大、位数多就小：字号一直算到能放进金额区为止。
+	var points: int = Cabinet.fit_points(font, label.text, AMOUNT_RECT,
+		AMOUNT_MAX_POINTS + view.font_size_bonus, AMOUNT_MIN_POINTS)
 	label.add_theme_font_size_override("font_size", points)
 	label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
 	label.material = view.total_ink if profit else null
-	label.scale = Vector2.ONE * (1.0 + .13 * clampf(pulse, 0.0, 1.0))
+	# Label 的 size 会被最小高度撑大，所以位置按「墨迹中心」反推：
+	# 支点落在数字中心，脉冲放大时两头一起长，不会只往下坠。
+	label.size = Vector2(AMOUNT_RECT.size.x, maxf(AMOUNT_RECT.size.y, label.get_minimum_size().y))
+	view.total_ink.set_shader_parameter("baseline_height", label.size.y)
+	label.pivot_offset = Vector2(label.size.x * .5, float(points) * AMOUNT_INK_CENTER)
+	label.position = Vector2(AMOUNT_RECT.position.x, AMOUNT_CENTER_Y - label.pivot_offset.y)
+	# 完成脉冲只在还有余量时放大，长数字不会被顶出玻璃屏。
+	var ink_size := Vector2(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x,
+		float(points) * Cabinet.INK_HEIGHT)
+	var room := Cabinet.scale_room(AMOUNT_RECT, ink_size)
+	# 放大上限仍是 13%（和封版时一致），长数字只会更少，不会更多。
+	label.scale = Vector2.ONE * (1.0 + minf(room - 1.0, .13) * clampf(pulse, 0.0, 1.0))
 
 ## 单次派彩：最大数字是真实派彩，倍率退到标题行，净盈亏落在明细行。
 static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gold: bool) -> void:
@@ -429,10 +443,10 @@ static func _draw_result(view, a: Dictionary, invested: int, net: int, money_gol
 			smoothstep(FruitWin.MULTIPLIER_START + FruitWin.MULTIPLIER_HOLD, FruitWin.NET_START, age),
 			Vector2(PANEL.get_center().x, 356), 16 + view.font_size_bonus)
 		view.fruit_win.payout_label.hide()
-		line(view, "投入 %s" % money(invested, false), 396, 9, Kit.COIN_LIGHT)
+		line(view, "投入 %s" % money(invested, false), 398, 9, Kit.COIN_LIGHT)
 		return
 	var counted: float = 0.0 if settled else age - FruitWin.NET_START
 	view.fruit_win.multiplier.hide()
 	view.fruit_win.show_payout(paid, money_gold, counted, 0.0 if settled else FruitWin.NET_COUNT,
-		FruitWin.NET_BOUNCE, 352)
-	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 396, 9, Kit.COIN_LIGHT)
+		FruitWin.NET_BOUNCE, AMOUNT_CENTER_Y)
+	line(view, "投入 %s  ·  %s" % [money(invested, false), net_phrase(net)], 398, 9, Kit.COIN_LIGHT)

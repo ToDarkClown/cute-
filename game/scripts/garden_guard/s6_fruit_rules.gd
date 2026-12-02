@@ -4,7 +4,8 @@ extends RefCounted
 const FILE := "res://data/fruit_v4.json"
 const Random := preload("res://scripts/garden_guard/s5_arcade_deluxe.gd")
 const BET_STEP := 100
-const BET_MAX := 10000
+## 单项上限 9900：仍然是 100 的整数倍，所以加满时不会出现 9800 之后一次跳两档的观感。
+const BET_MAX := 9900
 const BET_SLOTS := 8
 const SYSTEM := -1
 const EMPTY_BETS := [0, 0, 0, 0, 0, 0, 0, 0]

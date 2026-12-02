@@ -1360,10 +1360,13 @@ func apply_mode(opening_position: Variant = null) -> void:
 		# Layout changes do not need to reapply the main window's native flags.
 		park_main_window();companion_root.visible=true
 		var arcade_open: bool=desktop_view.activity_open()
+		# 小游戏窗口按普通窗口参与层叠：只有桌宠/小院模式才沿用「小窗置顶」设置。
+		# 机台与分数挑战都借这个 HWND，玩的时候必须能被其他窗口压到下面。
+		var topmost: bool = bool(model.state.settings.topmost) and not arcade_open
 		# A Windows flag change can make Godot's borderless HWND temporarily invisible.
 		var restore_hwnd := not win.visible
-		if win.always_on_top!=model.state.settings.topmost:
-			win.always_on_top=model.state.settings.topmost
+		if win.always_on_top!=topmost:
+			win.always_on_top=topmost
 			restore_hwnd=true
 		if win.unfocusable==arcade_open:
 			win.unfocusable=not arcade_open

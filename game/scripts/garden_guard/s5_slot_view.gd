@@ -2175,7 +2175,11 @@ func draw_bet_console(target: Control, index: int, bet: int, due: int, available
 	var tone: Color = Color("ffd28c") if on else Color("6d5940")
 	if short and on:
 		tone = Color("ff8a63")
-	Cabinet.digits(target, Rect2(glass.position + Vector2(3, 1), glass.size - Vector2(6, 2)), text, tone, .14)
+	# 满注时右端要留给「满」小牌，数字区先让出它的宽度，最后一位不会被盖住。
+	var digits_area := Rect2(glass.position + Vector2(3, 1), glass.size - Vector2(6, 2))
+	if full:
+		digits_area.size.x -= 15.0
+	Cabinet.digits(target, digits_area, text, tone, .14)
 	if full:
 		var chip := Rect2(dial.end.x - 17, dial.position.y + 2, 14, 11)
 		Cabinet.box(target, chip, Color("2a1a08"), Color("c9924a"), 3, 1)
