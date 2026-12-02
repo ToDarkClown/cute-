@@ -28,12 +28,19 @@ func check(ok: bool, label: String) -> void:
 		print("FAIL ", label)
 
 func shoot(label: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
 	await frames(2)
 	var image: Image = app.companion_window.get_texture().get_image()
 	if image == null:
 		failures.append("capture " + label)
 		return
+	var end := image.get_size() - Vector2i.ONE
+	for corner in [Vector2i(1, 1), Vector2i(end.x - 1, 1),
+			Vector2i(1, end.y - 1), end - Vector2i.ONE]:
+		check(image.get_pixelv(corner).a < .05, label + " has transparent rounded corners")
+	check(image.get_pixel(floori(end.x * .5), 2).a > .95, label + " fills the top edge up to the rounded frame")
 	image.save_png(folder.path_join(label + ".png"))
 
 func run() -> void:
@@ -59,20 +66,21 @@ func run() -> void:
 		failures.append("cabinet view missing")
 		_finish(args[0])
 		return
-	check(view.size == Vector2(SlotView.CANVAS), "cabinet keeps its logical canvas at every scale")
+	check(view.size == Vector2(SlotView.FRUIT_BODY) and view.position.y == SlotView.FRUIT_HEADER,
+		"the extended header preserves the original control layout")
 	# 机台是普通窗口：玩的时候不能被钉在所有窗口上面。
 	check(not app.companion_window.always_on_top, "an open cabinet is not pinned above other windows")
 
 	for index in range(SCALES.size()):
-		var extent := Vector2i((Vector2(SlotView.CANVAS) * SCALES[index]).round())
+		var extent := Vector2i((Vector2(SlotView.FRUIT_CANVAS) * SCALES[index]).round())
 		app.companion_window.size = extent
 		# 机台守卫 0.4 秒纠正一次画布锚点，等它稳定后再断言。
 		await create_timer(.55).timeout
 		await frames(3)
 		var visible_rect: Vector2 = app.companion_window.get_visible_rect().size
-		check(visible_rect.x >= SlotView.CANVAS.x - .5 and visible_rect.y >= SlotView.CANVAS.y - .5,
+		check(visible_rect.x >= SlotView.FRUIT_CANVAS.x - .5 and visible_rect.y >= SlotView.FRUIT_CANVAS.y - .5,
 			"%s window keeps the full logical canvas" % NAMES[index])
-		var cabinet := view.get_global_rect()
+		var cabinet := (view.get_node("FruitWindowFrame") as Control).get_global_rect()
 		check(cabinet.position.x >= -.5 and cabinet.position.y >= -.5,
 			"%s window does not clip the top or left edge" % NAMES[index])
 		check(cabinet.end.x <= visible_rect.x + .5 and cabinet.end.y <= visible_rect.y + .5,
@@ -84,7 +92,15 @@ func run() -> void:
 		for rect: Rect2 in targets:
 			check(ViewRect.canvas_rect().encloses(rect), "%s window keeps a control inside the cabinet" % NAMES[index])
 		check(app.companion_window.size.x > 0 and app.companion_window.size.y > 0, "%s window has a real size" % NAMES[index])
+		var ratio := float(SlotView.FRUIT_CANVAS.x) / SlotView.FRUIT_CANVAS.y
+		check(absf(app.companion_window.size.x - app.companion_window.size.y * ratio) <= 1.2,
+			"%s window uses the new locked aspect ratio" % NAMES[index])
 		await shoot("fruit_window_" + NAMES[index])
+	app.companion_window.size += Vector2i(15, 0)
+	app.guard_arcade_geometry(.4)
+	var repaired: Vector2i = app.companion_window.size
+	check(absf(repaired.x - repaired.y * float(SlotView.FRUIT_CANVAS.x) / SlotView.FRUIT_CANVAS.y) <= 1.2,
+		"an out-of-ratio resize returns to the fixed canvas proportions")
 	# 退出机台回到桌宠：置顶设置重新生效，窗口恢复成小院/桌宠该有的层叠。
 	app.model.camp_goals.stop_activity()
 	app.apply_mode()
@@ -96,16 +112,16 @@ func run() -> void:
 ## 只在这里复制的常量，避免测试依赖视图实例。
 class ViewRect:
 	static func canvas_rect() -> Rect2:
-		return Rect2(Vector2.ZERO, Vector2(SlotView.CANVAS))
+		return Rect2(Vector2.ZERO, Vector2(SlotView.FRUIT_BODY))
 	static func start() -> Rect2:
-		return Rect2(315, 650, 250, 58)
+		return Rect2(287.7, 488.2, 189.5, 65.6)
 	static func codex() -> Rect2:
-		return Rect2(195, 652, 110, 52)
+		return Rect2(191.6, 501.4, 90.8, 42.5)
 	static func ledger() -> Rect2:
-		return Rect2(575, 652, 110, 52)
+		return Rect2(508.7, 501.4, 117.1, 42.5)
 	static func rules() -> Rect2:
-		return Rect2(75, 652, 110, 52)
-	const BET_KEY := Rect2(4, 52, 78, 58)
+		return Rect2(99.2, 501.4, 89.2, 42.5)
+	const BET_KEY := Rect2(0, 26.0, 69.8, 60.0)
 
 func _finish(path: String) -> void:
 	var output := FileAccess.open(path, FileAccess.WRITE)

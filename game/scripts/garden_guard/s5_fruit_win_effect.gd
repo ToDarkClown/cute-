@@ -19,10 +19,7 @@ const NET_START := MULTIPLIER_START + MULTIPLIER_HOLD + MULTIPLIER_SLIDE
 const NET_COUNT := .53
 const NET_BOUNCE := .16
 const LAMP_INTERVAL := 0.033
-const CENTER := Vector2(383, 352)
-const PANEL := Rect2(262, 300, 242, 112)
-## 与 `SlotPanel.AMOUNT_RECT` 同一块金额区：中央累计金额和本轮派彩共用一套定位。
-const AMOUNT_BOX := Rect2(264, 328, 238, 64)
+const CENTER := Vector2(382.2, 231)
 # Level 0 has no celebration. Coin counts are visual density alone.
 # 3 级与 4 级用不同的时长与结构：一次脉冲 vs 两段脉冲加金色环扫。
 const LEVELS := [
@@ -58,28 +55,25 @@ func setup(view: Control) -> void:
 	frame_style.draw_center = false
 	frame_style.set_corner_radius_all(18)
 	frame_style.set_border_width_all(3)
-	multiplier = result_label(Rect2(272, 330, 222, 34), cabinet.app.ui_theme.default_font)
+	multiplier = result_label(cabinet.app.ui_theme.default_font)
 	var bold := FontVariation.new()
 	bold.base_font = cabinet.app.ui_theme.default_font
 	bold.variation_embolden = 1.15
-	payout_label = result_label(Rect2(264, 328, 238, 64), bold)
+	payout_label = result_label(bold)
 	payout_ink = gold_ink(payout_label.size.y)
 	multiplier.material = gold_ink(multiplier.size.y)
 
-func result_label(rect: Rect2, font: Font) -> Label:
+func result_label(font: Font) -> Label:
 	var label := Label.new()
-	label.position = rect.position
-	label.size = rect.size
-	label.pivot_offset = rect.size * .5
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	label.mouse_filter = MOUSE_FILTER_IGNORE
 	label.add_theme_font_override("font", font)
 	label.add_theme_color_override("font_color", WarmWhite)
 	label.add_theme_color_override("font_outline_color", Color("523329"))
-	label.add_theme_constant_override("outline_size", 6)
+	label.add_theme_constant_override("outline_size", 3)
 	label.add_theme_color_override("font_shadow_color", Color("231813"))
-	label.add_theme_constant_override("shadow_offset_y", 3)
+	label.add_theme_constant_override("shadow_offset_y", 2)
 	add_child(label)
 	label.hide()
 	return label
@@ -256,13 +250,12 @@ func hide_result() -> void:
 	multiplier.hide()
 	payout_label.hide()
 
-func show_multiplier(value: int, age: float, slide: float, target: Vector2, title_size: int) -> void:
+func show_multiplier(value: int, age: float, slide: float, area: Rect2, target: Vector2, title_size: int) -> void:
 	multiplier.visible = age >= 0.0
 	if not multiplier.visible:
 		return
 	multiplier.text = "×%d" % value
-	var points: int = 44 + cabinet.font_size_bonus
-	multiplier.add_theme_font_size_override("font_size", points)
+	var points: int = 31 + cabinet.font_size_bonus
 	var scale_value := 1.0
 	if age < .085:
 		scale_value = lerpf(.65, 1.20, smoothstep(0.0, .085, age))
@@ -270,12 +263,15 @@ func show_multiplier(value: int, age: float, slide: float, target: Vector2, titl
 		scale_value = lerpf(1.20, .96, smoothstep(.085, .18, age))
 	elif age < .25:
 		scale_value = lerpf(.96, 1.0, smoothstep(.18, .25, age))
-	multiplier.position = Vector2(PANEL.get_center().x, 352).lerp(target, slide) - multiplier.pivot_offset
-	multiplier.scale = Vector2.ONE * lerpf(scale_value, float(title_size) / points, slide)
+	layout_amount(multiplier, multiplier.material, multiplier.text, area, points, 10, scale_value)
+	var displayed_points := multiplier.get_theme_font_size("font_size")
+	multiplier.scale = multiplier.scale.lerp(Vector2.ONE * (float(title_size) / displayed_points), slide)
+	multiplier.position = area.get_center().lerp(target, slide) - multiplier.pivot_offset
 
 ## 主数字永远是真实派彩 `paid`。`gold` 只表示本轮净收益是否为正，
 ## 亏损与持平时使用中性白色，不给庆祝性的金色与弹跳。
-func show_payout(amount: int, gold: bool, age: float, count_time: float, bounce_time: float, center_y: float) -> void:
+func show_payout(amount: int, gold: bool, age: float, count_time: float, bounce_time: float,
+		area: Rect2, max_points: int, min_points: int) -> void:
 	payout_label.visible = age >= 0.0
 	if not payout_label.visible:
 		return
@@ -289,23 +285,22 @@ func show_payout(amount: int, gold: bool, age: float, count_time: float, bounce_
 	payout_label.text = "+0" if amount > 0 and shown == 0 and count_time > 0.0 else coin_text(shown, true)
 	payout_label.material = payout_ink if gold else null
 	payout_label.add_theme_color_override("font_color", WarmWhite if gold else Kit.COIN_LIGHT)
-	var font := payout_label.get_theme_font("font")
-	# 数字位数少时撑满金额区，位数多时自动收小；滚动过程中按最终金额定字号，
-	# 所以数位变化不会带着整块数字跳大小。
-	var points: int = Cabinet.fit_points(font, coin_text(amount, true), AMOUNT_BOX,
-		(50 if gold else 46) + cabinet.font_size_bonus, 12)
-	payout_label.add_theme_font_size_override("font_size", points)
-	# 和中央累计金额用同一套定位：支点落在数字墨迹中心，放大与弹跳都绕中心长。
-	payout_label.size = Vector2(AMOUNT_BOX.size.x, maxf(AMOUNT_BOX.size.y, payout_label.get_minimum_size().y))
-	# 金色渐变的基线跟着实际行盒走，大小字号的金顶都在同一条线上。
-	payout_ink.set_shader_parameter("baseline_height", payout_label.size.y)
-	payout_label.pivot_offset = Vector2(payout_label.size.x * .5, float(points) * Cabinet.INK_CENTER)
-	payout_label.position = Vector2(AMOUNT_BOX.position.x, center_y - payout_label.pivot_offset.y)
-	# 弹跳只放大到还放得下的程度：顶到玻璃边的长数字不再外溢。
-	var ink_size := Vector2(font.get_string_size(coin_text(amount, true), HORIZONTAL_ALIGNMENT_LEFT, -1, points).x,
-		float(points) * Cabinet.INK_HEIGHT)
-	scale_value = minf(scale_value, Cabinet.scale_room(AMOUNT_BOX, ink_size))
-	payout_label.scale = Vector2.ONE * scale_value
+	# 按最终金额定字号，计数过程中的位数变化不会引发字号跳动。
+	layout_amount(payout_label, payout_ink, coin_text(amount, true), area, max_points, min_points, scale_value)
+
+static func layout_amount(label: Label, ink: ShaderMaterial, final_text: String, area: Rect2,
+		max_points: int, min_points: int, requested_scale: float) -> void:
+	var font := label.get_theme_font("font")
+	var points := Cabinet.fit_points(font, final_text, area, max_points, min_points)
+	var ink_height := float(points) * Cabinet.INK_HEIGHT
+	var ink_size := Vector2(font.get_string_size(final_text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x, ink_height)
+	label.add_theme_font_size_override("font_size", points)
+	label.size = Vector2(area.size.x, label.get_minimum_size().y)
+	ink.set_shader_parameter("baseline_height", label.size.y)
+	# 行盒的基线随字体变化。以数字实际占用的区域为支点，放大时上下留白一致。
+	label.pivot_offset = Vector2(area.size.x * .5, font.get_ascent(points) - ink_height * .4)
+	label.position = area.get_center() - label.pivot_offset
+	label.scale = Vector2.ONE * minf(requested_scale, Cabinet.scale_room(area, ink_size))
 
 func _draw() -> void:
 	if not active:
@@ -315,7 +310,7 @@ func _draw() -> void:
 		var pulse := envelope(time - pulse_at, .34)
 		if pulse > 0.0:
 			frame_style.border_color = Color(Gold, pulse * .86)
-			draw_style_box(frame_style, Rect2(10, 10, 740, 700))
+			draw_style_box(frame_style, Rect2(Vector2(10, 10), cabinet.size - Vector2(20, 20)))
 			draw_arc(CENTER, lerpf(49.0, 145.0, 1.0 - pulse), 0, TAU, 48, Color(Gold, pulse * .72), 2.5, true)
 	if level >= 4:
 		# 头奖多一段慢速黄铜环扫，用它代替更大面积的频闪。
@@ -371,7 +366,7 @@ func draw_coins(profile: Dictionary) -> void:
 				# Travel up the sides of the reveal before curving back toward the wallet.
 				var bend := Vector2(arc.x, 87)
 				point = arc.lerp(bend, pull).lerp(bend.lerp(target, pull), pull)
-		if not Rect2(26, 180, 708, 356).has_point(point):
+		if not Rect2(26, 72, 708, 384).has_point(point):
 			continue
 		var depth := .72 + (i * 7 % 5) * .10
 		var radius := float(profile.radius) * depth * lerpf(1.0, .33, smoothstep(.50, 1.0, phase))

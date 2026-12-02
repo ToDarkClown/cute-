@@ -47,7 +47,7 @@ const SHOWS := {
 	"jackpot": {"engines": ["plate", "column"], "tint": Color("f4c451"), "accent": Color("fff8dc")},
 }
 
-const FALLBACK := {"engines": ["ray"], "tint": Color("ffc45e"), "accent": Color("ffe9b0")}
+const FALLBACK := {"engines": ["lamp"], "tint": Color("ffc45e"), "accent": Color("ffe9b0")}
 
 var view: Control
 ## 本局的演出分段。每段 = 一个真实奖项事件（复合奖的父级是没有格位的标题段）。
@@ -237,7 +237,6 @@ func draw_segment(control: Control, segment: Dictionary, fade: float) -> void:
 	var accent: Color = segment.accent
 	for engine in segment.engines:
 		match engine:
-			"ray": _ray(control, segment, tint, accent, fade)
 			"lamp": _lamp(control, segment, tint, accent, fade)
 			"ray2": _ray2(control, segment, tint, accent, fade)
 			"hop": _hop(control, segment, tint, accent, fade)
@@ -353,21 +352,6 @@ func _lamp(control: Control, segment: Dictionary, tint: Color, accent: Color, fa
 				Color(accent, .50 * fade * flare), 2.0, true)
 			spark(control, target, 3.0 + 6.0 * flare, accent, fade)
 
-## 幸运送灯：从触发派奖格射出一道暖色追光。
-func _ray(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float) -> void:
-	if segment.cells.is_empty():
-		return
-	var origin: Vector2 = view.lamp_center(int(view.fruit_round().stop))
-	for item in segment.cells:
-		var progress := cell_progress(item)
-		if progress <= 0.0:
-			continue
-		var target: Vector2 = view.lamp_center(int(item.lamp))
-		beam(control, origin, target, progress, tint, fade)
-		if progress >= 1.0:
-			var age: float = view.elapsed - float(item.land)
-			spark(control, target, 6.0 * (1.0 - smoothstep(.0, .34, age)) + 2.0, accent, fade)
-
 ## 双响炮：两道不同方向、不同颜色的追光，各自打在自己的格子上。
 func _ray2(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float) -> void:
 	var count: int = segment.cells.size()
@@ -387,7 +371,8 @@ func _ray2(control: Control, segment: Dictionary, tint: Color, accent: Color, fa
 
 ## 小苹果：一颗果子从上一格抛进下一格，落筐时压一下。
 func _hop(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float) -> void:
-	var previous: Vector2 = view.lamp_center(int(view.fruit_round().stop))
+	var origin: Vector2 = view.lamp_center(int(view.fruit_round().stop))
+	var previous := origin
 	for item in segment.cells:
 		var target: Vector2 = view.lamp_center(int(item.lamp))
 		var progress := cell_progress(item)
@@ -395,7 +380,8 @@ func _hop(control: Control, segment: Dictionary, tint: Color, accent: Color, fad
 			var lift := 30.0 + 8.0 * sin(float(item.lamp))
 			var point := previous.lerp(target, progress)
 			point.y -= sin(PI * progress) * lift
-			control.draw_line(previous.lerp(point, .55), point, Color(tint, .16 * fade), 3.0, true)
+			if previous != origin:
+				control.draw_line(previous.lerp(point, .55), point, Color(tint, .16 * fade), 3.0, true)
 			Cabinet.disc(control, point, 7.0, Color(tint, .22 * fade))
 			Cabinet.disc(control, point, 3.4, Color(accent, .92 * fade))
 		if progress >= 1.0:
@@ -626,7 +612,6 @@ func _train(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 	var stop := int(view.fruit_round().stop)
 	var rail := PackedVector2Array()
 	var previous := track_point(stop)
-	rail.append(previous)
 	var head := previous
 	var found := false
 	var heading := Vector2.RIGHT
@@ -635,7 +620,8 @@ func _train(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 		var land: float = item.land
 		var point := track_point(int(item.lamp))
 		if clock >= land:
-			rail.append(point)
+			if int(item.lamp) != stop:
+				rail.append(point)
 			previous = point
 			head = point
 			found = true
@@ -644,7 +630,8 @@ func _train(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 			var progress := clampf((clock - start) / maxf(.001, land - start), 0.0, 1.0)
 			head = previous.lerp(point, progress)
 			heading = (point - previous).normalized()
-			rail.append(head)
+			if int(item.lamp) != stop and not rail.is_empty():
+				rail.append(head)
 			found = true
 		break
 	if not found:

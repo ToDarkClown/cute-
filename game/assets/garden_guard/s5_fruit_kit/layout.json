@@ -1,0 +1,569 @@
+{
+  "canvas": {
+    "width": 1448,
+    "height": 1086
+  },
+  "source": "user supplied target reference, 1448x1086",
+  "shell": [
+    {
+      "id": "shell_top",
+      "x": 0,
+      "y": 0,
+      "w": 1448,
+      "h": 175
+    },
+    {
+      "id": "shell_middle",
+      "x": 0,
+      "y": 175,
+      "w": 1448,
+      "h": 520
+    },
+    {
+      "id": "shell_console",
+      "x": 0,
+      "y": 695,
+      "w": 1448,
+      "h": 230
+    },
+    {
+      "id": "shell_base",
+      "x": 0,
+      "y": 925,
+      "w": 1448,
+      "h": 161
+    }
+  ],
+  "parts": [
+    {
+      "id": "p0",
+      "kind": "prize",
+      "x": 206,
+      "y": 175,
+      "w": 149,
+      "h": 80,
+      "label": "哨兵 ×10",
+      "index": 0
+    },
+    {
+      "id": "p1",
+      "kind": "prize",
+      "x": 355,
+      "y": 175,
+      "w": 151,
+      "h": 80,
+      "label": "叶帽 ×20",
+      "index": 1
+    },
+    {
+      "id": "p2",
+      "kind": "prize",
+      "x": 506,
+      "y": 175,
+      "w": 147,
+      "h": 80,
+      "label": "篮球鸡 ×60",
+      "index": 2
+    },
+    {
+      "id": "p3",
+      "kind": "prize",
+      "x": 653,
+      "y": 175,
+      "w": 148,
+      "h": 80,
+      "label": "篮球鸡 ×120",
+      "index": 3
+    },
+    {
+      "id": "p4",
+      "kind": "prize",
+      "x": 801,
+      "y": 175,
+      "w": 145,
+      "h": 80,
+      "label": "篮球鸡 ×30",
+      "index": 4
+    },
+    {
+      "id": "p5",
+      "kind": "prize",
+      "x": 946,
+      "y": 175,
+      "w": 147,
+      "h": 80,
+      "label": "果壳投壶怪 ×5",
+      "index": 5
+    },
+    {
+      "id": "p6",
+      "kind": "prize",
+      "x": 1093,
+      "y": 175,
+      "w": 150,
+      "h": 80,
+      "label": "三叶药果 ×15",
+      "index": 6
+    },
+    {
+      "id": "p7",
+      "kind": "prize",
+      "x": 1093,
+      "y": 255,
+      "w": 150,
+      "h": 73,
+      "label": "顺风帆兔 ×20",
+      "index": 7
+    },
+    {
+      "id": "p8",
+      "kind": "prize",
+      "x": 1093,
+      "y": 328,
+      "w": 150,
+      "h": 72,
+      "label": "顺风帆兔 ×3",
+      "index": 8
+    },
+    {
+      "id": "p9",
+      "kind": "prize",
+      "x": 1093,
+      "y": 400,
+      "w": 150,
+      "h": 72,
+      "label": "派奖",
+      "index": 9
+    },
+    {
+      "id": "p10",
+      "kind": "prize",
+      "x": 1093,
+      "y": 472,
+      "w": 150,
+      "h": 73,
+      "label": "果壳投壶怪 ×5",
+      "index": 10
+    },
+    {
+      "id": "p11",
+      "kind": "prize",
+      "x": 1093,
+      "y": 545,
+      "w": 150,
+      "h": 70,
+      "label": "哨兵 ×2",
+      "index": 11
+    },
+    {
+      "id": "p12",
+      "kind": "prize",
+      "x": 1093,
+      "y": 615,
+      "w": 150,
+      "h": 77,
+      "label": "哨兵 ×10",
+      "index": 12
+    },
+    {
+      "id": "p13",
+      "kind": "prize",
+      "x": 946,
+      "y": 615,
+      "w": 147,
+      "h": 77,
+      "label": "叶帽 ×3",
+      "index": 13
+    },
+    {
+      "id": "p14",
+      "kind": "prize",
+      "x": 801,
+      "y": 615,
+      "w": 145,
+      "h": 77,
+      "label": "萝卜猫 ×3",
+      "index": 14
+    },
+    {
+      "id": "p15",
+      "kind": "prize",
+      "x": 653,
+      "y": 615,
+      "w": 148,
+      "h": 77,
+      "label": "萝卜猫 ×40",
+      "index": 15
+    },
+    {
+      "id": "p16",
+      "kind": "prize",
+      "x": 506,
+      "y": 615,
+      "w": 147,
+      "h": 77,
+      "label": "果壳投壶怪 ×5",
+      "index": 16
+    },
+    {
+      "id": "p17",
+      "kind": "prize",
+      "x": 355,
+      "y": 615,
+      "w": 151,
+      "h": 77,
+      "label": "三叶药果 ×3",
+      "index": 17
+    },
+    {
+      "id": "p18",
+      "kind": "prize",
+      "x": 206,
+      "y": 615,
+      "w": 149,
+      "h": 77,
+      "label": "三叶药果 ×15",
+      "index": 18
+    },
+    {
+      "id": "p19",
+      "kind": "prize",
+      "x": 206,
+      "y": 545,
+      "w": 149,
+      "h": 70,
+      "label": "铃铛 ×30",
+      "index": 19
+    },
+    {
+      "id": "p20",
+      "kind": "prize",
+      "x": 206,
+      "y": 472,
+      "w": 149,
+      "h": 73,
+      "label": "铃铛 ×3",
+      "index": 20
+    },
+    {
+      "id": "p21",
+      "kind": "prize",
+      "x": 206,
+      "y": 400,
+      "w": 149,
+      "h": 72,
+      "label": "派奖",
+      "index": 21
+    },
+    {
+      "id": "p22",
+      "kind": "prize",
+      "x": 206,
+      "y": 328,
+      "w": 149,
+      "h": 72,
+      "label": "果壳投壶怪 ×5",
+      "index": 22
+    },
+    {
+      "id": "p23",
+      "kind": "prize",
+      "x": 206,
+      "y": 255,
+      "w": 149,
+      "h": 73,
+      "label": "叶帽 ×3",
+      "index": 23
+    },
+    {
+      "id": "wallet",
+      "kind": "display",
+      "x": 215,
+      "y": 93,
+      "w": 514,
+      "h": 72,
+      "label": "持有金币"
+    },
+    {
+      "id": "jackpot",
+      "kind": "display",
+      "x": 744,
+      "y": 93,
+      "w": 502,
+      "h": 72,
+      "label": "幸运彩金"
+    },
+    {
+      "id": "b0",
+      "kind": "bet",
+      "x": 200,
+      "y": 745,
+      "w": 133,
+      "h": 168,
+      "label": "篮球鸡",
+      "index": 0
+    },
+    {
+      "id": "b1",
+      "kind": "bet",
+      "x": 333,
+      "y": 745,
+      "w": 134,
+      "h": 168,
+      "label": "萝卜猫",
+      "index": 1
+    },
+    {
+      "id": "b2",
+      "kind": "bet",
+      "x": 467,
+      "y": 745,
+      "w": 134,
+      "h": 168,
+      "label": "铃铛",
+      "index": 2
+    },
+    {
+      "id": "b3",
+      "kind": "bet",
+      "x": 601,
+      "y": 745,
+      "w": 133,
+      "h": 168,
+      "label": "顺风帆兔",
+      "index": 3
+    },
+    {
+      "id": "b4",
+      "kind": "bet",
+      "x": 734,
+      "y": 745,
+      "w": 134,
+      "h": 168,
+      "label": "叶帽",
+      "index": 4
+    },
+    {
+      "id": "b5",
+      "kind": "bet",
+      "x": 868,
+      "y": 745,
+      "w": 130,
+      "h": 168,
+      "label": "三叶药果",
+      "index": 5
+    },
+    {
+      "id": "b6",
+      "kind": "bet",
+      "x": 998,
+      "y": 745,
+      "w": 129,
+      "h": 168,
+      "label": "哨兵",
+      "index": 6
+    },
+    {
+      "id": "b7",
+      "kind": "bet",
+      "x": 1127,
+      "y": 745,
+      "w": 130,
+      "h": 168,
+      "label": "果壳投壶怪",
+      "index": 7
+    },
+    {
+      "id": "rules",
+      "kind": "control",
+      "x": 189,
+      "y": 955,
+      "w": 170,
+      "h": 81,
+      "label": "规则"
+    },
+    {
+      "id": "gallery",
+      "kind": "control",
+      "x": 365,
+      "y": 955,
+      "w": 173,
+      "h": 81,
+      "label": "图鉴"
+    },
+    {
+      "id": "start",
+      "kind": "control",
+      "x": 548,
+      "y": 930,
+      "w": 361,
+      "h": 125,
+      "label": "开始"
+    },
+    {
+      "id": "record",
+      "kind": "control",
+      "x": 969,
+      "y": 955,
+      "w": 223,
+      "h": 81,
+      "label": "记录"
+    },
+    {
+      "id": "a0",
+      "kind": "award",
+      "x": 641,
+      "y": 258,
+      "w": 162,
+      "h": 55,
+      "label": "大满贯"
+    },
+    {
+      "id": "a1",
+      "kind": "award",
+      "x": 430,
+      "y": 311,
+      "w": 173,
+      "h": 51,
+      "label": "幸运彩金"
+    },
+    {
+      "id": "a2",
+      "kind": "award",
+      "x": 847,
+      "y": 311,
+      "w": 173,
+      "h": 51,
+      "label": "开火车"
+    },
+    {
+      "id": "a3",
+      "kind": "award",
+      "x": 369,
+      "y": 408,
+      "w": 148,
+      "h": 56,
+      "label": "小满贯"
+    },
+    {
+      "id": "a4",
+      "kind": "award",
+      "x": 934,
+      "y": 408,
+      "w": 150,
+      "h": 56,
+      "label": "大三元"
+    },
+    {
+      "id": "a5",
+      "kind": "award",
+      "x": 423,
+      "y": 517,
+      "w": 169,
+      "h": 51,
+      "label": "六六大顺"
+    },
+    {
+      "id": "a6",
+      "kind": "award",
+      "x": 863,
+      "y": 517,
+      "w": 174,
+      "h": 51,
+      "label": "九莲宝灯"
+    },
+    {
+      "id": "a7",
+      "kind": "award",
+      "x": 639,
+      "y": 557,
+      "w": 173,
+      "h": 52,
+      "label": "天龙八部"
+    },
+    {
+      "id": "result",
+      "kind": "result",
+      "x": 527,
+      "y": 349,
+      "w": 402,
+      "h": 181,
+      "label": "幸运送灯"
+    }
+  ],
+  "glass_rect_local": {
+    "wallet": [
+      204,
+      13,
+      289,
+      46
+    ],
+    "jackpot": [
+      204,
+      13,
+      253,
+      46
+    ],
+    "b0": [
+      13,
+      9,
+      104,
+      33
+    ],
+    "b1": [
+      13,
+      9,
+      105,
+      33
+    ],
+    "b2": [
+      13,
+      9,
+      105,
+      33
+    ],
+    "b3": [
+      13,
+      9,
+      104,
+      33
+    ],
+    "b4": [
+      13,
+      9,
+      105,
+      33
+    ],
+    "b5": [
+      13,
+      9,
+      101,
+      33
+    ],
+    "b6": [
+      13,
+      9,
+      100,
+      33
+    ],
+    "b7": [
+      13,
+      9,
+      101,
+      33
+    ]
+  },
+  "total_rect": [
+    209,
+    714,
+    380,
+    24
+  ],
+  "bet_face": {
+    "plate_y": 49,
+    "icon_x": 14,
+    "icon_y": 55,
+    "label_y": 135
+  },
+  "notes": "Reference-state crops include sample artwork/text; live-state glass/plate overlays remove baked values. Use original Godot data and actual character assets. Crop borders contain adjacent background pixels; use as reference or trim alpha for reusable components."
+}

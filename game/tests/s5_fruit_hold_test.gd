@@ -12,6 +12,7 @@ const View = preload("res://scripts/garden_guard/s5_slot_view.gd")
 const Slots = preload("res://scripts/garden_guard/s5_slot_rules.gd")
 const Dial = preload("res://scripts/garden_guard/s5_slot_panel.gd")
 const FruitWin = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
+const Sounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
 
 var assertions := 0
 var failures := PackedStringArray()
@@ -55,11 +56,14 @@ func run() -> void:
 	await frames(4)
 	await normal_round()
 	await lucky_lamp_round()
+	await lucky_lamp_miss_cue()
+	await alternating_awards()
 	await multi_cell_round()
 	await big_win_round()
 	await zero_payout_round()
 	await clearing_rules()
 	await overlay_and_preview()
+	await every_award_has_a_loop()
 	await skip_and_reentry()
 	await no_repeat_and_no_settle()
 	_finish()
@@ -72,6 +76,24 @@ func _finish() -> void:
 	app.queue_free()
 	await frames(2)
 	quit(0 if failures.is_empty() else 1)
+
+func every_award_has_a_loop() -> void:
+	for id in Slots.Fruit.config.awards:
+		check(view.preview_award(id), id + " preview starts")
+		view.elapsed = view.duration
+		view._process(.01)
+		var brightness := PackedFloat32Array()
+		view.hold_age = 0.0
+		for lamp in range(Slots.TRACK.size()):
+			brightness.append(view.hold_bulb_power(lamp))
+		view.hold_age = 0.8
+		var changing := false
+		for lamp in range(Slots.TRACK.size()):
+			if absf(brightness[lamp] - view.hold_bulb_power(lamp)) > .15:
+				changing = true
+				break
+		check(changing, id + " has changing lights after its payout sequence")
+		await settle()
 
 # ---------------------------------------------------------------- 驱动
 
@@ -148,7 +170,12 @@ func normal_round() -> void:
 	check(before.is_empty() and after.is_empty(), "the stop lamp is not an award cell")
 	check(view.result_visible(a), "the stop lamp stays part of the visible result")
 	check(view.highlight() == stop, "the stop lamp stays the highlighted lamp")
-	check(view.hold_bulb_power(stop) >= 0.0, "the stop lamp keeps its result bulb")
+	var original_age: float = view.hold_age
+	view.hold_age = 0.0
+	var bright: float = view.hold_bulb_power(stop)
+	view.hold_age = View.HOLD_BULB_PERIOD * .5
+	check(absf(bright - view.hold_bulb_power(stop)) > .5, "an ordinary win keeps pulsing after settlement")
+	view.hold_age = original_age
 	check(Dial.state_of(view) == Dial.RESULT and int(view.hold.paid) == int(a.paid),
 		"30 s later the plain result is still there")
 
@@ -186,7 +213,7 @@ func lucky_lamp_round() -> void:
 		"the two groups swap brightness instead of blinking together")
 	var lit := 0
 	for index in range(Slots.TRACK.size()):
-		if view.hold_bulb_power(index) >= .2:
+		if view.hold_bulb_power(index) > 0.0:
 			lit += 1
 	check(lit == Slots.TRACK.size(), "all 24 bulbs take part in the result blink")
 	check(view.hold_light(int(a.stop + 3) % Slots.TRACK.size()).is_empty(),
@@ -200,6 +227,46 @@ func seed_for_cells(id: String, bets: Array) -> int:
 		if result.events.size() == 1 and str(result.events[0].id) == id and int(result.paid) > 0:
 			return candidate
 	return 0
+
+func lucky_lamp_miss_cue() -> void:
+	var bets := bets_for({0: 100})
+	var seed_value := seed_for(func(result):
+		return result.events.size() == 1 and result.events[0].id == "lucky_lamp" and int(result.paid) == 0)
+	var started := seed_value > 0 and await spin(seed_value, bets)
+	check(started, "a zero-payout lucky lamp starts")
+	if not started:
+		return
+	var landing: float = view.award_times[0].z
+	check(view.fruit_events.any(func(cue):
+		return is_equal_approx(cue[0], landing) and cue[1] == Sounds.FRUIT_AWARDS[0][2]),
+		"zero-payout lucky lamp plays the regular impact on landing")
+	await settle()
+
+func alternating_awards() -> void:
+	var bets := bets_for({0: 100, 1: 100, 2: 100, 3: 100, 4: 100, 5: 100, 6: 100, 7: 100})
+	for id in ["small_four", "small_slam"]:
+		var seed_value := seed_for_cells(id, bets)
+		var started := seed_value > 0 and await spin(seed_value, bets)
+		check(started, id + " starts")
+		if not started:
+			continue
+		view.elapsed = view.duration
+		view._process(.01)
+		check(view.fruit_win.active and view.hold_bulb_power(0) > .9,
+			id + " starts alternating while the payout fanfare plays")
+		await settle()
+		hold_seconds(20.0)
+		check(view.hold_live(), id + " keeps celebrating after the fanfare")
+		view.hold_age = 0.0
+		for index in range(Slots.TRACK.size()):
+			check(is_equal_approx(view.hold_bulb_power(index), 1.0 if index % 2 == 0 else .16),
+				id + " lights the first group at %d" % index)
+		view.hold_age = View.HOLD_BULB_PERIOD * .5
+		for index in range(Slots.TRACK.size()):
+			check(is_equal_approx(view.hold_bulb_power(index), .16 if index % 2 == 0 else 1.0),
+				id + " lights the second group at %d" % index)
+		view.reset_result()
+		check(is_zero_approx(view.hold_bulb_power(0)), id + " stops alternating when the result clears")
 
 # ---------------------------------------------------------------- 多格派奖
 
@@ -231,6 +298,11 @@ func multi_cell_round() -> void:
 		if not view.hold_light(int(lamp)).is_empty():
 			still += 1
 	check(still == cells.size(), "20 s later every awarded cell is still lit")
+	view.hold_age = 0.0
+	var order: int = view.hold.cells[cells[1]].order
+	var early: float = view.hold_bulb_power(cells[1])
+	view.hold_age = View.HOLD_BULB_PERIOD * (float(order) * .16 + .5)
+	check(absf(early - view.hold_bulb_power(cells[1])) > .25, "multi-cell award bulbs still cycle after their one-shot show")
 	check(view.director.empty() == false or view.motion.is_empty(),
 		"the held result is not a running show")
 	check(Dial.lit_strength(view, a, "nine_lotus") > .7, "the real plate stays lit")

@@ -9,16 +9,33 @@ const CoinCount = preload("res://scripts/garden_guard/s5_coin_count.gd")
 const FruitWinEffect = preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 const SlotPanel = preload("res://scripts/garden_guard/s5_slot_panel.gd")
 const SlotVoice = preload("res://scripts/garden_guard/s5_slot_voice.gd")
-const RewardText = preload("res://scripts/garden_guard/s5_reward_text.gd")
 const RoundedPanelClip = preload("res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader")
 const CelebrationRim = preload("res://scripts/garden_guard/shaders/slot_celebration_rim.gdshader")
+const FruitWindowFrame = preload("res://scripts/garden_guard/shaders/fruit_window_frame.gdshader")
 const Cabinet = preload("res://scripts/garden_guard/s5_fruit_cabinet.gd")
+const FruitDepth = preload("res://scripts/garden_guard/s5_fruit_depth.gd")
+const ReelCabinet = preload("res://scripts/garden_guard/s5_reel_cabinet.gd")
 const Codex = preload("res://scripts/garden_guard/s5_fruit_codex.gd")
 const Ledger = preload("res://scripts/garden_guard/s5_fruit_ledger.gd")
 const FruitShow = preload("res://scripts/garden_guard/s5_fruit_show.gd")
 
+## 水果机美术资源包，切片按源图坐标拼入 4:3 画布。
+const KIT := "res://assets/garden_guard/s5_fruit_kit/"
+var kit_textures: Dictionary = {}
+
+## 资源按需加载并缓存：同一张切片只读一次，不在绘制里反复创建。
+func tex(id: String) -> Texture2D:
+	if kit_textures.has(id):
+		return kit_textures[id]
+	var texture := load(KIT + id + ".png") as Texture2D
+	kit_textures[id] = texture
+	return texture
+
 ## 整台机台的逻辑画布。窗口按这个比例等比缩放，机台本身不再自己改尺寸。
 const CANVAS = Vector2i(760, 720)
+const FRUIT_BODY := Vector2i(760, 570)
+const FRUIT_HEADER := 20
+const FRUIT_CANVAS := Vector2i(FRUIT_BODY.x, FRUIT_BODY.y + FRUIT_HEADER)
 const SHELL_INSET = 3.0
 const CABINET_RADIUS = 24
 
@@ -31,43 +48,68 @@ const WARNING_FILL = Color("523329")
 const GREEN = Color("233f36")
 const BED = Color("152e29")
 
-# ---------------------------------------------------------------- 水果机布局
-# 24 格仍然是 7×7 的外圈；每一格都是一只独立的灯箱。
-const CELL_ORIGIN := Vector2(26, 178)
-const CELL_STEP := Vector2(102, 50)
-const CELL_SIZE := Vector2(96, 46)
-const BOARD_RECT := Rect2(18, 170, 724, 362)
-const CENTER_RECT := Rect2(128, 228, 510, 250)
-const SIGN_RECT := Rect2(126, 18, 508, 70)
-const WALLET_RECT := Rect2(26, 98, 340, 62)
-const JACKPOT_RECT := Rect2(394, 98, 340, 62)
-const CONSOLE_RECT := Rect2(18, 536, 724, 176)
-const BET_ORIGIN := Vector2(22, 538)
-const BET_STEP := 90.0
-const BET_SIZE := Vector2(86, 108)
-const BET_DIAL := Rect2(5, 22, 76, 26)
-const BET_KEY := Rect2(4, 52, 78, 58)
-const ACTION_Y := 652.0
-const ACTION_H := 56.0
-const START_RECT := Rect2(315, 650, 250, 58)
-const RULES_RECT := Rect2(75, 652, 110, 52)
-const CODEX_RECT := Rect2(195, 652, 110, 52)
-const LEDGER_RECT := Rect2(575, 652, 110, 52)
-## 印刷面板的底色：同一族奶油色，只做极轻微的冷暖差。
-const PANEL_TINTS := [
-	Color("f7e6c2"), Color("f4e3c6"), Color("f6ead0"), Color("f3e0bd"),
-	Color("f8ead0"), Color("f3e6c8"), Color("f6e2c0"), Color("f5e8cc"),
+# ---------------------------------------------------------------- 水果机布局（资源包 1448×1086 → 760×570，等比 0.525）
+## 直接按 layout.json ×0.525 落位：机台、遮阳棚、两侧农场和底座一次性完整露出，
+## 不再需要底部草地补丁。所有动态内容画在资源包的孔位里。
+const REF_SCALE := .525
+const SHELL_BASE_Y := 925
+const SIGN_RECT := Rect2(0, 0, 760.2, 91.9)
+const WALLET_RECT := Rect2(112.9, 48.8, 269.9, 37.8)
+const JACKPOT_RECT := Rect2(390.6, 48.8, 263.6, 37.8)
+const BOARD_RECT := Rect2(103, 88, 556, 277)
+const CENTER_RECT := Rect2(185, 128, 400, 200)
+const CONSOLE_RECT := Rect2(58, 368, 568, 202)
+const CONSOLE_STATUS_RECT := Rect2(109, 373, 542, 13)
+const BET_ORIGIN := Vector2(105.0, 391.1)
+const BET_STEP := 70.4
+const BET_SIZE := Vector2(69.8, 88.2)
+const BET_DIAL := Rect2(6.8, 4.7, 54.6, 17.3)
+const BET_KEY := Rect2(0, 26.0, 69.8, 60.0)
+const ACTION_Y := 501.4
+const ACTION_H := 42.5
+const START_ART := Rect2(548, 930, 361, 125)
+const RULES_ART := Rect2(189, 955, 170, 81)
+const CODEX_ART := Rect2(365, 955, 173, 81)
+const LEDGER_ART := Rect2(969, 955, 223, 81)
+const START_RECT := Rect2(START_ART.position * REF_SCALE, START_ART.size * REF_SCALE)
+const RULES_RECT := Rect2(RULES_ART.position * REF_SCALE, RULES_ART.size * REF_SCALE)
+const CODEX_RECT := Rect2(CODEX_ART.position * REF_SCALE, CODEX_ART.size * REF_SCALE)
+const LEDGER_RECT := Rect2(LEDGER_ART.position * REF_SCALE, LEDGER_ART.size * REF_SCALE)
+## 24 个灯格在源图里的孔位（顺时针，和 TRACK 同序）。
+const CELL_RECTS := [
+	Rect2(108.2, 91.9, 78.2, 42.0), Rect2(186.4, 91.9, 79.3, 42.0),
+	Rect2(265.7, 91.9, 77.2, 42.0), Rect2(342.8, 91.9, 77.7, 42.0),
+	Rect2(420.5, 91.9, 76.1, 42.0), Rect2(496.7, 91.9, 77.2, 42.0),
+	Rect2(573.8, 91.9, 78.8, 42.0), Rect2(573.8, 133.9, 78.8, 38.3),
+	Rect2(573.8, 172.2, 78.8, 37.8), Rect2(573.8, 210.0, 78.8, 37.8),
+	Rect2(573.8, 247.8, 78.8, 38.3), Rect2(573.8, 286.1, 78.8, 36.8),
+	Rect2(573.8, 322.9, 78.8, 40.4), Rect2(496.7, 322.9, 77.2, 40.4),
+	Rect2(420.5, 322.9, 76.1, 40.4), Rect2(342.8, 322.9, 77.7, 40.4),
+	Rect2(265.7, 322.9, 77.2, 40.4), Rect2(186.4, 322.9, 79.3, 40.4),
+	Rect2(108.2, 322.9, 78.2, 40.4), Rect2(108.2, 286.1, 78.2, 36.8),
+	Rect2(108.2, 247.8, 78.2, 38.3), Rect2(108.2, 210.0, 78.2, 37.8),
+	Rect2(108.2, 172.2, 78.2, 37.8), Rect2(108.2, 133.9, 78.2, 38.3),
 ]
-## 八个角色的可见主体大小并不一致，逐项补偿后再统一放进灯箱。
+const CELL_SIZE := Vector2(78, 40)
+const LAMP_BULB_INSET := Vector2(-9, 9)
+const BET_RECTS := [
+	Rect2(105.0, 391.1, 69.8, 88.2), Rect2(174.8, 391.1, 70.4, 88.2),
+	Rect2(245.2, 391.1, 70.4, 88.2), Rect2(315.5, 391.1, 69.8, 88.2),
+	Rect2(385.4, 391.1, 70.4, 88.2), Rect2(455.7, 391.1, 68.2, 88.2),
+	Rect2(524.0, 391.1, 67.7, 88.2), Rect2(591.7, 391.1, 68.2, 88.2),
+]
+const PANEL_TINTS := [
+	Color("ffecc4"), Color("ffe6b8"), Color("fff0cf"), Color("ffe2b2"),
+	Color("fff1d2"), Color("ffe9c2"), Color("ffe4b6"), Color("ffedc9"),
+]
 const PORTRAIT_SCALE := [1.0, 1.14, 0.95, 1.0, 1.0, 1.02, 0.94, 0.92]
-const LAMP_BULB_INSET := Vector2(-13, 12)
 
 const REEL_SIZE = Vector2(124, 84)
 const REEL_STEP = Vector2(132, REEL_SIZE.y)
 const REEL_TILE_SIZE = REEL_SIZE - Vector2(0, 4)
-const REEL_ICON_SIZE = Vector2(58, 58)
+const REEL_ICON_SIZE = Vector2(66, 66)
 const REEL_ORIGIN = Vector2(26, 137)
-const REEL_SHIFT := Vector2(40, 84)
+const REEL_SHIFT := Vector2(40, 81)
 const LAMP_ORIGIN = Vector2(25, 118)
 const LAMP_STEP = Vector2(92, 41)
 const LAMP_SIZE = Vector2(79, 36)
@@ -126,6 +168,9 @@ const HOLD_TICK := 1.0 / 24.0
 const HOLD_BULB_PERIOD := 1.60
 const BULB_COLORS := [Color("ff625e"), Color("ffa759"), Color("ffe26b"),
 	Color("7ee294"), Color("57cbe9"), Color("b38bfa")]
+## 24 格各自的实体灯珠颜色（未点亮也看得见）。
+const BEAD_COLORS := [Color("ff5f57"), Color("ffc447"), Color("7ad06a"),
+	Color("5fc8ef"), Color("ff8fd0")]
 ## 灯箱内部的三种基本光色：跑灯、停灯、派奖各自一眼能分辨。
 ## 灯箱背光层开关：保留给性能 A/B 与低配降级，正常构建恒为 true。
 const LAMP_LIGHT := true
@@ -135,6 +180,7 @@ var app: Node
 var owner_view: Control
 var fruit: bool
 var font_size_bonus: int
+var canvas_size: Vector2
 var counter: Label
 var start_button: Button
 
@@ -163,10 +209,15 @@ var celebration_grade := 0
 var draw_count := 0
 var total_label: Label
 var total_ink: ShaderMaterial
-var draw_flash_style: StyleBoxFlat
 var portraits: Array[Texture2D] = []
 var replay_portrait: Texture2D
 var strips_tiles: Array = []
+## 与 `strips_tiles` 一一对应的亚克力面：符号换色时只重绘这一层。
+var reel_faces: Array = []
+var reel_viewport: SubViewport
+var reel_surface: TextureRect
+var reel_effects: Control
+var reel_glass: Control
 var reel_lines: Array = []
 var reel_win: Control
 var effects_key: Button
@@ -216,6 +267,7 @@ var lamp_light_style := StyleBoxFlat.new()
 var backdrop: Control
 var lamp_fx: Control
 var console_layer: Control
+var console_shell: Control
 var console_key: Array
 var center_fx: Control
 var codex: Control
@@ -237,12 +289,30 @@ class ConsoleLayer extends Control:
 		if not view.fruit_preview.is_empty():
 			view.draw_preview_ribbon(self)
 
+## 一格转轮符号：面板自己画亚克力材质，图标与高亮圈是它的子节点。
+## 材质必须画在 Panel 自身上——用 `show_behind_parent` 的子层会绕过滚轮的裁切。
+class ReelTile extends Panel:
+	var tint := Color("f3cdac")
+
+	func apply(next: Color) -> void:
+		if next == tint:
+			return
+		tint = next
+		queue_redraw()
+
+	func _draw() -> void:
+		ReelCabinet.acrylic_face(self,
+			Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), tint)
+
 func setup(controller: Node, parent_view: Control) -> void:
 	app = controller
 	owner_view = parent_view
-	size = Vector2(CANVAS)
-	mouse_filter = Control.MOUSE_FILTER_STOP
 	fruit = activity().kind == Rules.FRUIT
+	canvas_size = Vector2(FRUIT_BODY) if fruit else Vector2(CANVAS)
+	if fruit:
+		position.y = FRUIT_HEADER
+	size = canvas_size
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	if fruit:
 		stake_hint = "%d 起，每次 ±%d，上限 %s" % [
 			Rules.FRUIT_BET_STEP, Rules.FRUIT_BET_STEP, app.model.Economy.format(Rules.FRUIT_BET_MAX)]
@@ -257,14 +327,37 @@ func setup(controller: Node, parent_view: Control) -> void:
 		setup_reels()
 	# 静态背景（木壳、招牌、盘面、控制台底板）只画一次，之后整帧只贴它；
 	# 每帧重绘的只有灯格、数字和按钮，这是保持 60 FPS 的关键。
+	# 静态背景画在一个被木壳裁切的子层里：机身投影、光晕、装饰都不会漏到窗口边缘。
 	backdrop = Control.new()
 	backdrop.name = "CabinetBackdrop"
-	backdrop.size = Vector2(CANVAS)
+	backdrop.position = Vector2.ONE * SHELL_INSET
+	backdrop.size = canvas_size - Vector2.ONE * SHELL_INSET * 2.0
 	backdrop.mouse_filter = MOUSE_FILTER_IGNORE
 	backdrop.z_index = -2
-	backdrop.draw.connect(func(): paint_backdrop(backdrop))
+	backdrop.clip_contents = true
+	var paint := Control.new()
+	paint.name = "ShellPaint"
+	paint.position = -Vector2.ONE * SHELL_INSET
+	paint.size = canvas_size
+	paint.mouse_filter = MOUSE_FILTER_IGNORE
+	paint.draw.connect(func(): paint_backdrop(paint))
+	backdrop.add_child(paint)
 	add_child(backdrop)
-	owner_view.add_arcade_toolbar(self, CANVAS.x - 24, 12)
+	if fruit:
+		backdrop.position = Vector2.ZERO
+		backdrop.size = canvas_size
+		paint.position = Vector2.ZERO
+		var mask := fruit_frame_material(true)
+		mask.set_shader_parameter("backdrop_offset_y", float(FRUIT_HEADER))
+		paint.material = mask
+	else:
+		paint.material = reel_shell_mask()
+		var surround := Control.new()
+		surround.mouse_filter = MOUSE_FILTER_IGNORE
+		surround.z_index = 3
+		surround.draw.connect(func(): ReelCabinet.outer_trim(surround))
+		add_child(surround)
+	owner_view.add_arcade_toolbar(self, canvas_size.x - 24, 12)
 	get_window().focus_exited.connect(stop_repeat)
 	# 顶部金币读数由数码管绘制；这个 Label 只作为数值镜像，供金币飞行定位与
 	# 无障碍读取使用，所以位置对齐数字区但本身不显示。
@@ -273,9 +366,8 @@ func setup(controller: Node, parent_view: Control) -> void:
 	counter.visible = false
 	# 机台是一块固定尺寸的面板：把自身画布裁到木壳以内，
 	# 任何演出特效（包括第三阶段的粒子）都不会漏到窗口边缘之外。
-	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), true,
-		Rect2(Vector2.ONE * SHELL_INSET, Vector2(CANVAS) - Vector2.ONE * SHELL_INSET * 2.0))
-	RenderingServer.canvas_item_set_clip(get_canvas_item(), true)
+	if not fruit:
+		clip_to_shell(self)
 	preview_enabled = app.preview and OS.is_debug_build() and "--slot-effects-debug" in OS.get_cmdline_user_args()
 	if fruit:
 		fruit_win.setup(self)
@@ -289,10 +381,29 @@ func setup(controller: Node, parent_view: Control) -> void:
 		add_child(reel_win)
 		reel_win.position = REEL_SHIFT
 		reel_win.setup(self)
+		reel_effects.draw.connect(reel_win.draw_reel_light.bind(reel_effects))
 	refresh()
 
+func reel_shell_mask(offset := Vector2.ZERO) -> ShaderMaterial:
+	var mask := ShaderMaterial.new()
+	mask.shader = RoundedPanelClip
+	var rect := ReelCabinet.SHELL
+	mask.set_shader_parameter("panel_rect", Vector4(
+		rect.position.x - offset.x, rect.position.y - offset.y, rect.size.x, rect.size.y))
+	mask.set_shader_parameter("corner_radius", 24.0)
+	return mask
+
+## 子画布也要跟随机身裁切：投影和装饰只允许落在机台以内，不能漏到窗口边缘。
+func clip_to_shell(layer: Control) -> void:
+	RenderingServer.canvas_item_set_custom_rect(layer.get_canvas_item(), true,
+		Rect2(Vector2.ONE * SHELL_INSET, canvas_size - Vector2.ONE * SHELL_INSET * 2.0))
+	RenderingServer.canvas_item_set_clip(layer.get_canvas_item(), true)
+
 ## 金币读数 Label 的锚点：落在金币数码窗的数字区中心。
+## 摇杆机的金币窗是它自己的宽度，金币飞行跟着窗口走。
 func ledger_origin() -> Vector2:
+	if not fruit:
+		return ReelCabinet.WALLET.position + Vector2(ReelCabinet.WALLET.size.x - 120, 32)
 	return WALLET_RECT.position + Vector2(WALLET_RECT.size.x - 150, 26)
 
 func key(title: String, rect: Rect2, action: Callable) -> Button:
@@ -322,15 +433,24 @@ func set_action_hover(id: String) -> void:
 	if action_hover != id:
 		action_hover = id
 		queue_redraw()
+		if console_layer != null:
+			console_layer.queue_redraw()
 
 func set_action_press(id: String) -> void:
 	if action_press != id:
 		action_press = id
 		queue_redraw()
+		if console_layer != null:
+			console_layer.queue_redraw()
+
+func fruit_frame_material(backdrop_mask: bool) -> ShaderMaterial:
+	var frame := ShaderMaterial.new()
+	frame.shader = FruitWindowFrame
+	frame.set_shader_parameter("canvas_size", Vector2(FRUIT_CANVAS))
+	frame.set_shader_parameter("backdrop", backdrop_mask)
+	return frame
 
 func setup_fruit() -> void:
-	draw_flash_style = StyleBoxFlat.new()
-	draw_flash_style.set_corner_radius_all(7)
 	# 灯格面板与内部透光各用一个可复用的 StyleBox：颜色每帧在变，
 	# 但样式对象只有一个，不会因为演出时长而堆积资源。
 	for pair in [[lamp_panel_style, 3], [lamp_light_style, 3]]:
@@ -340,14 +460,36 @@ func setup_fruit() -> void:
 		style.anti_aliasing = true
 	director.setup(self)
 	fruit_phase = AudioStreamPlayer.new()
+	fruit_phase.bus = app.audio.ARCADE_BUS
 	add_child(fruit_phase)
 	fruit_fanfare = AudioStreamPlayer.new()
+	fruit_fanfare.bus = app.audio.ARCADE_BUS
 	add_child(fruit_fanfare)
 	fruit_voice = AudioStreamPlayer.new()
+	fruit_voice.bus = app.audio.ARCADE_BUS
 	add_child(fruit_voice)
+	var header := ColorRect.new()
+	header.name = "FruitHeader"
+	header.position.y = -FRUIT_HEADER
+	header.size = Vector2(FRUIT_CANVAS.x, FRUIT_HEADER + .5)
+	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header.z_index = -3
+	var header_material := fruit_frame_material(true)
+	header_material.set_shader_parameter("extend_header", true)
+	header_material.set_shader_parameter("header_source", tex("shell_top_bg"))
+	header.material = header_material
+	add_child(header)
+	var window_frame := ColorRect.new()
+	window_frame.name = "FruitWindowFrame"
+	window_frame.position.y = -FRUIT_HEADER
+	window_frame.size = Vector2(FRUIT_CANVAS)
+	window_frame.mouse_filter = MOUSE_FILTER_IGNORE
+	window_frame.z_index = 4
+	window_frame.material = fruit_frame_material(false)
+	add_child(window_frame)
 	celebration_rim = ColorRect.new()
-	celebration_rim.position = Vector2.ONE * SHELL_INSET
-	celebration_rim.size = Vector2(CANVAS) - Vector2.ONE * SHELL_INSET * 2.0
+	celebration_rim.position = window_frame.position
+	celebration_rim.size = window_frame.size
 	celebration_rim.mouse_filter = MOUSE_FILTER_IGNORE
 	celebration_rim.z_index = 5
 	var rim_material := ShaderMaterial.new()
@@ -365,13 +507,23 @@ func setup_fruit() -> void:
 	center_fx = make_fx_layer("CenterEffects", CENTER_RECT, 3)
 	lamp_fx = make_fx_layer("LampEffects", BOARD_RECT, 4)
 	# 下注台与操作键是一层独立画布：不随灯格每帧重绘，只在内容变化时更新。
+	# 下注台也是一层被木壳裁切的画布：按键投影不会漏到窗口边缘之外。
+	console_shell = Control.new()
+	console_shell.name = "ConsoleShell"
+	console_shell.position = Vector2.ONE * SHELL_INSET
+	console_shell.size = canvas_size - Vector2.ONE * SHELL_INSET * 2.0
+	console_shell.mouse_filter = MOUSE_FILTER_IGNORE
+	console_shell.z_index = 1
+	console_shell.clip_contents = true
 	console_layer = ConsoleLayer.new()
 	console_layer.name = "ConsoleLayer"
 	console_layer.view = self
-	console_layer.size = Vector2(CANVAS)
+	console_layer.position = -Vector2.ONE * SHELL_INSET
+	console_layer.size = canvas_size
 	console_layer.mouse_filter = MOUSE_FILTER_IGNORE
-	console_layer.z_index = 1
-	add_child(console_layer)
+	console_shell.add_child(console_layer)
+	add_child(console_shell)
+	clip_to_shell(console_layer)
 	var bold := FontVariation.new()
 	bold.base_font = app.ui_theme.default_font
 	bold.variation_embolden = 1.15
@@ -380,14 +532,14 @@ func setup_fruit() -> void:
 	total_label.size = SlotPanel.AMOUNT_RECT.size
 	total_label.pivot_offset = total_label.size * .5
 	total_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	total_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	total_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	total_label.mouse_filter = MOUSE_FILTER_IGNORE
 	total_label.add_theme_font_override("font", bold)
 	total_label.add_theme_color_override("font_color", FruitWinEffect.WarmWhite)
 	total_label.add_theme_color_override("font_outline_color", Color("523329"))
-	total_label.add_theme_constant_override("outline_size", 6)
+	total_label.add_theme_constant_override("outline_size", 3)
 	total_label.add_theme_color_override("font_shadow_color", Color("231813"))
-	total_label.add_theme_constant_override("shadow_offset_y", 3)
+	total_label.add_theme_constant_override("shadow_offset_y", 2)
 	total_label.z_index = 1
 	total_ink = FruitWinEffect.gold_ink(total_label.size.y)
 	add_child(total_label)
@@ -429,18 +581,43 @@ func center_effect_layer() -> Control:
 func setup_reels() -> void:
 	# Port of the off-screen tile recycling and staggered stops in
 	# CadanoX/Godot-Slot-Machine (MIT). See GODOT-SLOT-MACHINE-LICENSE.txt.
+	# A separate render target keeps every moving pixel inside the aperture,
+	# including custom drawing, child textures, shadows and winning-line effects.
+	var aperture := ReelCabinet.GLASS
+	reel_viewport = SubViewport.new()
+	reel_viewport.transparent_bg = true
+	reel_viewport.disable_3d = true
+	reel_viewport.gui_disable_input = true
+	reel_viewport.size = Vector2i(aperture.size * 2)
+	reel_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(reel_viewport)
+	var reel_canvas := Control.new()
+	reel_canvas.scale = Vector2(2, 2)
+	reel_viewport.add_child(reel_canvas)
+	reel_surface = TextureRect.new()
+	reel_surface.name = "ReelAperture"
+	reel_surface.mouse_filter = MOUSE_FILTER_IGNORE
+	reel_surface.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	reel_surface.position = aperture.position
+	reel_surface.size = aperture.size
+	reel_surface.texture = reel_viewport.get_texture()
+	var composite := ShaderMaterial.new()
+	composite.shader = preload("res://scripts/garden_guard/shaders/reel_aperture.gdshader")
+	composite.set_shader_parameter("aperture_size", aperture.size)
+	reel_surface.material = composite
+	add_child(reel_surface)
 	for col in range(3):
 		var strip := Control.new()
-		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0) + REEL_SHIFT
-		strip.size = Vector2(REEL_SIZE.x, REEL_SIZE.y * 3)
-		strip.clip_contents = true
-		strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(strip)
+		strip.mouse_filter = MOUSE_FILTER_IGNORE
+		reel_canvas.add_child(strip)
 		var tiles: Array[Panel] = []
+		var faces: Array[ReelTile] = []
 		for row in range(4):
-			var tile := Panel.new()
+			var tile := ReelTile.new()
 			tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tile.size = REEL_TILE_SIZE
+			# 面板本身不填色：亚克力面是它下面的一个子层，会跟着符号一起滚动。
+			tile.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 			strip.add_child(tile)
 			tiles.append(tile)
 			var icon := TextureRect.new()
@@ -457,29 +634,56 @@ func setup_reels() -> void:
 			var rim := Panel.new()
 			rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			rim.size = tile.size
-			rim.add_theme_stylebox_override("panel", cabinet_style(Color.TRANSPARENT, GOLD, 10))
+			var glow := StyleBoxFlat.new()
+			glow.bg_color = Color.TRANSPARENT
+			glow.border_color = Color("ffe2ac")
+			glow.set_border_width_all(2)
+			glow.set_corner_radius_all(10)
+			glow.shadow_color = Color(1, .78, .38, .55)
+			glow.shadow_size = 7
+			glow.anti_aliasing = true
+			rim.add_theme_stylebox_override("panel", glow)
 			tile.add_child(rim)
+			faces.append(tile)
 		strips_tiles.append(tiles)
-	lever_hit = key("", Rect2(Vector2(473, 130) + REEL_SHIFT, Vector2(178, 266)), start)
+		reel_faces.append(faces)
+	reel_effects = Control.new()
+	reel_effects.mouse_filter = MOUSE_FILTER_IGNORE
+	reel_effects.position = REEL_SHIFT - aperture.position
+	reel_canvas.add_child(reel_effects)
+	# 符号窗的玻璃层：压在转轮之上、中奖特效之下，只在进入机台时画一次。
+	reel_glass = Control.new()
+	reel_glass.name = "ReelGlass"
+	# 玻璃层用机台坐标绘制，所以它自己也铺满整块画布（只在窗口矩形内落笔）。
+	reel_glass.position = Vector2.ZERO
+	reel_glass.size = canvas_size
+	reel_glass.mouse_filter = MOUSE_FILTER_IGNORE
+	reel_glass.z_index = 1
+	reel_glass.draw.connect(func(): ReelCabinet.draw_glass(reel_glass))
+	add_child(reel_glass)
+	clip_to_shell(reel_glass)
+	lever_hit = key("", ReelCabinet.LEVER, start)
 	lever_hit.flat = true
 	lever_hit.tooltip_text = "拉摇杆或按 Enter"
 	lever_hit.button_down.connect(queue_redraw)
 	lever_hit.button_up.connect(queue_redraw)
-	start_button = key("摇杆  ↵", Rect2(Vector2(473, 411) + REEL_SHIFT, Vector2(178, 42)), start)
+	lever_hit.mouse_entered.connect(queue_redraw)
+	lever_hit.mouse_exited.connect(queue_redraw)
+	start_button = key("摇杆  ↵", ReelCabinet.BIG, start)
 	var wager := Control.new()
 	wager.name = "ReelWager"
-	wager.position = Vector2(24, 407) + REEL_SHIFT
-	wager.size = Vector2(287, 47)
+	wager.position = ReelCabinet.WAGER.position
+	wager.size = ReelCabinet.WAGER.size
 	wager.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	wager.tooltip_text = "左键加押 · 右键减押 · 支持长按"
 	wager.gui_input.connect(bet_input.bind(0))
 	wager.mouse_exited.connect(stop_repeat)
 	add_child(wager)
-	effects_key = key(tr("完整特效"), Rect2(Vector2(321, 412) + REEL_SHIFT, Vector2(74, 38)), toggle_effects)
-	shake_key = key(tr("震动开"), Rect2(Vector2(399, 412) + REEL_SHIFT, Vector2(64, 38)), toggle_shake)
-	details_button = key("派彩概率", Rect2(Vector2(541, 54) + REEL_SHIFT, Vector2(110, 34)), show_details)
+	effects_key = key(tr("完整特效"), ReelCabinet.FUNC[0], toggle_effects)
+	shake_key = key(tr("震动开"), ReelCabinet.FUNC[1], toggle_shake)
+	details_button = key("派彩概率", ReelCabinet.TAG, show_details)
 	for option in [effects_key, shake_key]:
-		option.add_theme_font_size_override("font_size", 12 + font_size_bonus)
+		option.add_theme_font_size_override("font_size", 11 + font_size_bonus)
 	effects_key.tooltip_text = tr("切换完整或轻量中奖特效")
 	shake_key.tooltip_text = tr("切换机身局部震动")
 
@@ -621,12 +825,12 @@ func start() -> void:
 	stop_repeat()
 	prior_grid = a.grid.duplicate()
 	prior_lamp = int(a.stop)
-	var due := Rules.bet_total(a.repeat_bets) if fruit else 0
+	var due := Rules.bet_total(a.repeat_bets) if fruit else int(a.stake)
 	var accepted: bool = app.model.camp_goals.play_cabinet_round(a.id, a.round_revision)
 	if accepted and (app.commit("", "") or fruit):
 		if due > 0:
 			# 扣款飘字落在中央显示屏上：看得清，又不压住灯圈与按钮。
-			app.resource_badge(currency(), -due, false, STAKE_BADGE_AREA)
+			app.resource_badge(currency(), -due, false, STAKE_BADGE_AREA if fruit else ReelCabinet.GLASS)
 		if not fruit:
 			reel_win.clear()
 			preview_grid.clear()
@@ -788,8 +992,11 @@ func build_hold(a: Dictionary) -> void:
 	var children: Array = []
 	var index := 0
 	var amounts: Array = a.get("gift_amounts", [])
+	var alternate := false
 	for entry in a.fruit_result.events:
 		var id := str(entry.id)
+		if id in ["lucky_lamp", "small_four", "small_slam"]:
+			alternate = true
 		if int(entry.order) > 0:
 			children.append(str(entry.name))
 		if bool(entry.get("central", false)):
@@ -798,20 +1005,23 @@ func build_hold(a: Dictionary) -> void:
 			lights[int(cell)] = {
 				"tint": FruitShow.tint_of(id), "accent": FruitShow.accent_of(id),
 				"amount": int(amounts[index]) if index < amounts.size() else 0,
+				"order": index,
+				"award": id,
 			}
 			index += 1
 	hold = {
 		"cells": lights, "plates": plates, "summary": " + ".join(children),
+		"alternate": alternate,
 		"kind": str(a.special), "stop": int(a.stop),
 		"name": str(Rules.Fruit.config.awards.get(str(a.special), {}).get("name", "")),
 		"paid": int(a.paid), "net": int(a.paid) - Rules.bet_total(a.staked),
 		"balance": int(app.model.state.profile.coins), "grade": fruit_grade,
 	}
 
-## 结果保持是否可见：开奖已完成、没有在跑的演出、也没有被有效改注清掉。
+## 派奖走完后立即接上循环灯光，结算音乐和收尾效果可同时播放。
 func hold_live() -> bool:
 	return fruit and not hold.is_empty() and not hold_hidden \
-		and motion.is_empty() and not fruit_win.active
+		and motion.is_empty()
 
 ## 结果灯光是否应该出现在机台上（演出期间也成立：停灯格与奖励格一直亮）。
 func result_visible(a: Dictionary) -> bool:
@@ -830,19 +1040,27 @@ func hold_light(lamp: int) -> Dictionary:
 	return {"tint": info.tint, "accent": info.accent,
 		"glow": RESULT_GLOW * breath, "done": true}
 
-## 结果保持的灯珠：幸运送灯用奇偶分组交替；其余奖项只做很低的呼吸底光。
-## 返回 0 表示这一格不额外点灯（真实奖励格与停灯格由 `locked` 负责）。
+## 保持阶段沿已开奖的顺序循环点亮，彩金没有派奖路径，沿外圈走灯。
 func hold_bulb_power(index: int) -> float:
 	if not hold_live():
 		return 0.0
 	var wave: float = .5 + .5 * cos(hold_age * TAU / HOLD_BULB_PERIOD)
-	if str(hold.get("kind", "")) == "lucky_lamp":
+	if hold.alternate:
+		if app.model.state.settings.reduced_motion:
+			return .65
 		var even: bool = index % 2 == 0
-		return lerpf(.22, .92, wave if even else 1.0 - wave)
+		return lerpf(.16, 1.0, wave if even else 1.0 - wave)
 	var lights: Dictionary = hold.cells
-	if not lights.has(index):
+	var jackpot: bool = "jackpot" in hold.plates
+	var ordinary_win: bool = hold.kind.is_empty() and int(hold.paid) > 0 and index == int(hold.stop)
+	if not lights.has(index) and not jackpot and not ordinary_win:
 		return 0.0
-	return .18 + .10 * wave
+	if app.model.state.settings.reduced_motion:
+		return .76
+	var phase := float(lights[index].order) * .16 if lights.has(index) else float(index) / Rules.TRACK.size()
+	var period := 2.4 if hold.kind in ["train", Rules.CHICKEN_SUPER, "jackpot"] else HOLD_BULB_PERIOD
+	var pulse := .5 + .5 * cos(TAU * (hold_age / period - phase))
+	return lerpf(.25, 1.0, smoothstep(.2, .95, pulse))
 
 ## 有效改注：立即清掉上一局的灯光与面板，回到正常待机。
 ## 只动表现层，快照、存档、历史与钱包都不变。
@@ -1119,7 +1337,6 @@ func _process(dt: float) -> void:
 				last_signature.clear()
 			else:
 				begin_celebration(fruit_round())
-				build_hold(fruit_round())
 	if fruit:
 		sync_console(fruit_round())
 	refresh()
@@ -1127,7 +1344,7 @@ func _process(dt: float) -> void:
 
 ## 持续灯光只用一个轻量时钟：24 Hz 重绘一次，不推进回合、不重发任何演出。
 func advance_hold(dt: float) -> void:
-	if not hold_live():
+	if not hold_live() or app.model.state.settings.reduced_motion:
 		hold_tick = 0.0
 		return
 	hold_age += dt
@@ -1181,7 +1398,6 @@ func prepare_fruit_round(a: Dictionary) -> void:
 	if voice_kind == "train":
 		awards_at += TRAIN_DEPARTURE_FLASH_TIME
 	duration = awards_at
-	var first_lamp := 0
 	for entry in events:
 		if entry.compound:
 			continue
@@ -1195,10 +1411,9 @@ func prepare_fruit_round(a: Dictionary) -> void:
 		elif entry.id in ["train", Rules.CHICKEN_SUPER]:
 			prepare_train(entry.path.size(), entry.id == "train")
 		elif entry.id == "lucky_lamp":
-			prepare_ordinary_chase(first_lamp)
+			prepare_ordinary_chase()
 		else:
 			prepare_special_hits(entry.id, entry.path.size())
-		first_lamp += entry.path.size()
 	if not award_times.is_empty():
 		# 派奖完成的那一下「收尾音」：小奖短促、大奖带低音底。
 		var done: float = award_times.back().z
@@ -1245,7 +1460,7 @@ func prepare_special_hits(_id: String, count: int) -> void:
 ## 幸运送灯：只保留跑灯追光（横跨机台的连线光束已在 V4.1 删除）。
 ## 核心跑灯时长压到原来的 70%，起飞与行进按真实采样长度分配；
 ## 播放速率仍是 `AWARD_CHASE_RATE`，命中音仍是原速原调（不降调、不变速）。
-func prepare_ordinary_chase(first_lamp: int) -> void:
+func prepare_ordinary_chase() -> void:
 	var clips: Array = Sounds.FRUIT_AWARDS[0]
 	var spawn: float = clips[0].get_length() / AWARD_CHASE_RATE
 	var travel: float = clips[1].get_length() / AWARD_CHASE_RATE
@@ -1255,7 +1470,7 @@ func prepare_ordinary_chase(first_lamp: int) -> void:
 	fruit_events.append([duration, clips[0], AWARD_CHASE_RATE])
 	fruit_events.append([takeoff, clips[1], AWARD_CHASE_RATE])
 	award_times.append(Vector3(duration, takeoff, landing))
-	fruit_events.append([landing, clips[2] if fruit_awards[first_lamp] > 0 else sounds.clip("dry_latch"), 1.0])
+	fruit_events.append([landing, clips[2], 1.0])
 	# 命中音 0.31 s，落在完成保持里播完，不再额外留一段消散。
 	duration = landing + AWARD_HOLD
 
@@ -1336,7 +1551,8 @@ func refresh() -> void:
 	var signature := [available_amount(), a.stake, a.stop, a.paid, a.spun, a.repeat_bets.hash(), allowed, motion,
 		[fruit_win.active, displayed_payout, fruit_preview.hash(), display_jackpot(), hover_index, held_index,
 			hold.size(), hold_hidden] if fruit else [],
-		reel_win.active if not fruit else false, app.model.state.settings.reduced_motion]
+		[reel_win.active, preview_grid.hash(), preview_paid] if not fruit else [],
+		app.model.state.settings.reduced_motion]
 	if signature == last_signature and motion.is_empty() and (not fruit_win.active if fruit else not reel_win.active):
 		return
 	last_signature = signature
@@ -1355,7 +1571,7 @@ func refresh() -> void:
 		reel_lines = preview_lines if not preview_grid.is_empty() else (
 			Rules.winning_lines(a.grid) if motion.is_empty() and a.spun else [])
 
-		start_button.text = tr("跳过庆祝  ↵") if reel_win.active else tr("摇杆  ↵")
+		start_button.text = tr("跳过庆祝") if reel_win.active else tr("摇杆")
 		lever_hit.tooltip_text = tr("跳过庆祝 · Enter / 空格") if reel_win.active else tr("拉摇杆或按 Enter")
 		start_button.disabled = not allowed or (not reel_win.active and available_amount() < a.stake)
 		lever_hit.disabled = start_button.disabled
@@ -1366,7 +1582,7 @@ func update_reels(grid: Array) -> void:
 	var shake: Vector2 = reel_win.shake_offset()
 	for col in range(3):
 		var strip: Control = strips_tiles[col][0].get_parent()
-		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0) + REEL_SHIFT + shake
+		strip.position = REEL_ORIGIN + Vector2(col * REEL_STEP.x, 0) + REEL_SHIFT - ReelCabinet.GLASS.position + shake
 		var steps := 9 + 3 * col
 		var travel := float(steps)
 		if motion == "spin":
@@ -1377,7 +1593,7 @@ func update_reels(grid: Array) -> void:
 		for i in range(4):
 			var tile: Panel = strips_tiles[col][i]
 			var row := i - 1
-			tile.visible=motion=="spin" or row>=0
+			tile.visible = motion == "spin" or row >= 0
 			var index := row - whole
 			var final_row := index + steps
 			var symbol := posmod(index + col * 7, portraits.size())
@@ -1388,6 +1604,7 @@ func update_reels(grid: Array) -> void:
 			tile.position.y = (row + fposmod(travel, 1.0)) * REEL_SIZE.y
 			var icon: TextureRect = tile.get_child(0)
 			var rim: Panel = tile.get_child(1)
+			var face: ReelTile = reel_faces[col][i]
 			var cell := row * 3 + col
 			var highlight := 0.0
 			var dim := 0.0
@@ -1401,12 +1618,15 @@ func update_reels(grid: Array) -> void:
 					highlight = .55
 			if icon.texture != portraits[symbol]:
 				icon.texture = portraits[symbol]
-				tile.add_theme_stylebox_override("panel", cabinet_style(REEL_COLORS[symbol], Color("a7895c"), 10))
+				face.apply(REEL_COLORS[symbol])
 			icon.scale = Vector2.ONE * bounce
 			icon.material.set_shader_parameter("dim", dim)
 			rim.visible = highlight > 0.0
 			rim.modulate.a = highlight
 			tile.self_modulate = Color.WHITE.lerp(Color("8b886c"), dim)
+			face.modulate = Color.WHITE.lerp(Color("9a9480"), dim * .85)
+	reel_effects.queue_redraw()
+	reel_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 # ---------------------------------------------------------------- 24 格锚点
 # 第三阶段只需要这几个函数：格子矩形、格子中心、灯珠位置、玻璃层矩形、粒子层矩形。
@@ -1421,18 +1641,19 @@ func lamp_position(index: int) -> Vector2:
 	return Vector2(0, 24 - index)
 
 func lamp_rect(index: int) -> Rect2:
-	return Rect2(CELL_ORIGIN + lamp_position(index) * CELL_STEP, CELL_SIZE)
+	return (CELL_RECTS[index % CELL_RECTS.size()] as Rect2).grow(-2.05)
 
 func lamp_center(index: int) -> Vector2:
 	return lamp_rect(index).get_center()
 
 func lamp_bulb(index: int) -> Vector2:
+	# 灯珠落在右上角，和参考格位切图里的灯位一致（约 88% 宽、22% 高）。
 	var rect := lamp_rect(index)
-	return rect.position + Vector2(rect.size.x, 0) + LAMP_BULB_INSET
+	return rect.position + Vector2(rect.size.x * .885, rect.size.y * .24)
 
 ## 灯箱内的玻璃层：覆盖面板但避开金属外框。
 func lamp_glass_rect(index: int) -> Rect2:
-	return lamp_rect(index).grow(-3.0)
+	return lamp_rect(index).grow_individual(-2.6, -2.3, -3.1, -3.6)
 
 ## 第三阶段挂粒子的区域：整格再往外放 6px，允许光溢出到相邻格之间。
 func lamp_fx_rect(index: int) -> Rect2:
@@ -1665,50 +1886,56 @@ func paint_backdrop(target: Control) -> void:
 	if app == null or activity().is_empty():
 		return
 	draw_shell(target)
-	if fruit:
-		# 灯区内腔、盘面与控制台底板都不随演出变化，一起缓存。
-		Cabinet.recess(target, BOARD_RECT, 14, Color("0e1f19"))
-		SlotPanel.draw_ring(target)
-		SlotPanel.draw_plates(target, {"spun": false}, false, app.ui_theme.default_font, font_size_bonus)
-		# 每格的玻璃反光是静态的，放在背景层，省下每帧 24 次多边形。
-		for index in range(Rules.TRACK.size()):
-			Cabinet.glass(target, lamp_rect(index).grow(-3.6), 3, .75)
-		paint_console_backdrop(target)
-	else:
-		paint_reel_backdrop(target)
 
-## 摇杆机的木壳内部也是静态的，一起缓存。
+## 摇杆机的机身、符号窗、摇杆与控制台底板全部是静态的，一起缓存。
 func paint_reel_backdrop(target: Control) -> void:
-	target.draw_set_transform(REEL_SHIFT)
-	Cabinet.recess(target, Rect2(14, 46, 652, 452), 16, Color("10241e"))
-	target.draw_set_transform(Vector2.ZERO)
+	ReelCabinet.shell(target, app.ui_theme.default_font, 26 + font_size_bonus)
 
-## 外壳：木框、黄铜包边、招牌、两个独立数码窗。
-## 两个机台共用，所以换游戏不会换掉整台机器的物理结构。
+## 外壳：两个机台共用材质语言，但各有自己的布局与挂件。
+## 水果机保持原样；摇杆机走 `s5_reel_cabinet` 的独立结构。
 func draw_shell(target: Control) -> void:
-	# 机台四周留 3px 透明：窗口的任何吸附或缩放都不会把木壳切掉一条边。
-	var shell := Rect2(Vector2.ONE * SHELL_INSET, Vector2(CANVAS) - Vector2.ONE * SHELL_INSET * 2.0)
-	Cabinet.wood_shell(target, shell, CABINET_RADIUS)
-	Cabinet.brass_frame(target, shell.grow(-9), 18, .40, 2.0)
-	for corner in [shell.position + Vector2(12, 12), Vector2(shell.end.x - 12, shell.position.y + 12),
-			Vector2(shell.position.x + 12, shell.end.y - 12), Vector2(shell.end.x - 12, shell.end.y - 12)]:
-		Cabinet.rivet(target, corner, 3.6)
-	Cabinet.ambient(target, shell)
-	var title: String = "田园 · 幸运水果机" if fruit else "田园 · 摇杆老虎机"
-	Cabinet.signboard(target, SIGN_RECT, title, app.ui_theme.default_font, 30 + font_size_bonus)
+	if not fruit:
+		paint_reel_backdrop(target)
+		return
+	# 四段静态壳体：上（遮阳棚+标题+数码窗框）、中（灯区+绿色奖盘）、控制台、底座。
+	for strip in [["shell_top_bg", 0], ["shell_middle_bg", 175],
+			["shell_console_bg", 695], ["shell_base_bg", SHELL_BASE_Y]]:
+		var texture := tex(str(strip[0]))
+		if texture != null:
+			target.draw_texture_rect(texture,
+				Rect2(Vector2(0, float(strip[1]) * REF_SCALE), texture.get_size() * REF_SCALE), false)
 	draw_led_frame(target, WALLET_RECT, "持有金币")
 	draw_led_frame(target, JACKPOT_RECT, "幸运彩金" if fruit else "本轮派彩")
-	if fruit and preview_enabled:
-		# 预览样本名画在底部预览条上（每帧重绘），不占招牌与灯区的位置。
-		pass
+	draw_side_lamps(target)
+	FruitDepth.track_well(target)
+	SlotPanel.paint_dial(self, target)
+	for index in range(Rules.TRACK.size()):
+		FruitDepth.lamp_mount(target, lamp_rect(index), lamp_glass_rect(index),
+			int(Rules.TRACK[index][0]) == Rules.REPLAY, index == int(Rules.Fruit.config.center_chicken))
+	paint_console_backdrop(target)
+
+## 资源包的外壳上已经有整排暖黄灯，这里不再画程序灯柱。
+func draw_side_lamps(_target: Control) -> void:
+	pass
 
 ## 每帧重绘的读数：数码管数字与调试提示。
 func draw_shell_readouts() -> void:
-	draw_led_digits(WALLET_RECT, app.model.Economy.format(display_balance()), Cabinet.AMBER, 28 + font_size_bonus)
-	if fruit:
-		draw_led_digits(JACKPOT_RECT, jackpot_text(display_jackpot()), Color("ffcf72"), 28 + font_size_bonus)
-	else:
-		draw_led_digits(JACKPOT_RECT, app.model.Economy.format(int(activity().paid)), Color("ffcf72"), 28 + font_size_bonus)
+	if not fruit:
+		draw_reel_readout(ReelCabinet.WALLET, app.model.Economy.format(display_balance()),
+			Color("ff7a3c"), 26.0)
+		draw_reel_readout(ReelCabinet.PAYOUT, app.model.Economy.format(reel_shown_payout()),
+			Cabinet.AMBER, 24.0)
+		return
+	draw_led_digits(WALLET_RECT, app.model.Economy.format(display_balance()), Color("ff7a3c"), 28 + font_size_bonus)
+	draw_led_digits(JACKPOT_RECT, jackpot_text(display_jackpot()), Cabinet.AMBER, 28 + font_size_bonus)
+
+## 摇杆机数码窗里的七段数字：左侧留给币种图标，右侧右对齐。
+func draw_reel_readout(rect: Rect2, text: String, tint: Color, indent: float) -> void:
+	var glass := ReelCabinet.glass_of(rect)
+	# 铭条占玻璃顶部 15 px，数字在剩下的一条里撑到最大。
+	var area := Rect2(glass.position + Vector2(8 + indent, 16),
+		Vector2(glass.size.x - 16 - indent, glass.size.y - 18))
+	FruitDepth.readout(self, tex("led_segments_depth"), area, text, tint, .14)
 
 func jackpot_text(amount: int) -> String:
 	var digits_value := str(maxi(0, amount))
@@ -1716,29 +1943,28 @@ func jackpot_text(amount: int) -> String:
 		digits_value = "0" + digits_value
 	return digits_value
 
-## 数字窗的静态部分：黄铜外框 + 深色玻璃 + 顶置说明。
+## 数码显示牌：直接使用资源包的铭牌与空玻璃，数字用真实数据绘制。
 func draw_led_frame(target: Control, rect: Rect2, caption: String) -> void:
-	Cabinet.box(target, rect, Color("1b120a"), Color("0d0703"), 9, 2)
-	Cabinet.plate(target, rect, 9, .55)
-	var glass := Rect2(rect.position + Vector2(6, 18), Vector2(rect.size.x - 12, rect.size.y - 24))
-	Cabinet.box(target, glass, Cabinet.GLASS_DARK, Color("050a07"), 6, 1)
-	Cabinet.vgrad(target, Rect2(glass.position + Vector2(1, 1), Vector2(glass.size.x - 2, glass.size.y * .45)),
-		Color(1.0, .86, .60, .09), Color(1.0, .86, .60, 0.0))
-	target.draw_string(app.ui_theme.default_font, Vector2(rect.position.x + 12, rect.position.y + 13),
-		caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("e8c88e"))
-	if caption == "持有金币":
-		target.draw_texture_rect(Kit.coin_icon(30),
-			Rect2(glass.position + Vector2(5, glass.size.y * .5 - 11), Vector2(22, 22)), false, Color(1, 1, 1, .92))
-	Cabinet.glass(target, glass, 6, .5)
+	var art := "wallet" if caption == "持有金币" else "jackpot"
+	var frame_tex := tex(art)
+	if frame_tex != null:
+		target.draw_texture_rect(frame_tex, rect, false)
+	var glass_tex := tex(art + "_glass")
+	if glass_tex != null:
+		var glass := led_glass(rect)
+		target.draw_texture_rect(glass_tex, glass, false)
+		FruitDepth.glass_trim(target, glass)
+
+func led_glass(rect: Rect2) -> Rect2:
+	# wallet_glass 289×46、jackpot_glass 253×46，按 0.6 缩放后贴在玻璃孔位。
+	var width := 151.7 if rect == WALLET_RECT else 132.8
+	return Rect2(rect.position + Vector2(107.1, 6.8), Vector2(width, 24.2))
 
 ## 数字窗的动态部分：七段数字。
-func draw_led_digits(rect: Rect2, text: String, tint: Color, points: int) -> void:
-	var glass := Rect2(rect.position + Vector2(6, 18), Vector2(rect.size.x - 12, rect.size.y - 24))
-	var area := Rect2(glass.position + Vector2(10, 4), glass.size - Vector2(20, 8))
-	if rect == WALLET_RECT:
-		area.position.x += 24
-		area.size.x -= 24
-	Cabinet.digits(self, area, text, tint, .22)
+func draw_led_digits(rect: Rect2, text: String, tint: Color, _points: int) -> void:
+	var glass := led_glass(rect)
+	var area := glass.grow_individual(-7, -3.5, -7, -3.5)
+	FruitDepth.readout(self, tex("led_segments_depth"), area, text, tint, .13)
 
 ## 二阶段对外接口：币与彩金的数字窗口，第三阶段的滚动数字直接改这两个区域。
 func wallet_window() -> Rect2:
@@ -1747,66 +1973,74 @@ func wallet_window() -> Rect2:
 func jackpot_window() -> Rect2:
 	return JACKPOT_RECT
 
-# ---------------------------------------------------------------- 摇杆老虎机（保留原布局）
+# ---------------------------------------------------------------- 摇杆老虎机
+## 3×3 转轮机台：机壳、符号窗、摇杆与说明面板都在背景层；
+## 每帧只重画会变的东西——摇杆、读数、战报与按键状态。
 func draw_reels() -> void:
-	draw_set_transform(REEL_SHIFT)
-	Cabinet.recess(self, Rect2(14, 46, 652, 452), 16, Color("10241e"))
 	var a := activity()
 	var preview := not preview_grid.is_empty()
-	var heading := ("特效预览 · %d 线" % reel_lines.size()) if preview else tr("横、竖、斜共 8 条线路")
-	ink(heading, Vector2(34, 78), 13, MINT)
-	box(Rect2(17, 106, 430, 289), BED, Color("9c8050"), 14)
-	var lever_base := Vector2(561, 340)
-	var pressed := lever_hit.is_pressed() or motion == "spin" and elapsed < .2
-	var knob := Vector2(561, 171).lerp(Vector2(610, 292), 1.0 if pressed else 0.0)
-	box(Rect2(473, 106, 178, 289), BED, Color("9c8050"), 14)
-	draw_circle(lever_base, 41, Color("735843"), true, -1, true)
-	draw_circle(lever_base, 29, Color("2e2825"), true, -1, true)
-	draw_line(lever_base, knob, Color("a87948"), 17, true)
-	draw_line(lever_base + Vector2(-3, 0), knob + Vector2(-3, 0), GOLD, 5, true)
-	draw_circle(knob, 26, Color("864737"), true, -1, true)
-	draw_circle(knob - Vector2(2, 4), 21, Color("d98262"), true, -1, true)
-	draw_circle(knob - Vector2(9, 12), 6, Color("ffd59a"), true, -1, true)
-	draw_set_transform(Vector2.ZERO)
-	box(Rect2(24, 407, 287, 47), Color("745025"), GOLD, 12)
-	ink("投入  %d %s" % [a.stake, currency()], Vector2(25, 427), 17, Kit.COIN_LIGHT, 285, true)
-	ink("左键加押 · 右键减押", Vector2(25, 445), 12, MINT, 285, true)
-	var result := ""
-	var detail := ""
-	var hint := "按有效连线数派彩"
-	var won := false
+	var font: Font = app.ui_theme.default_font
+	# 摇杆：球头与杆身是一个整体，按压时整根往下走。
+	var pressed := lever_hit.is_pressed() or (motion == "spin" and elapsed < .2)
+	var grip: Vector2 = ReelCabinet.BALL.lerp(ReelCabinet.PULLED, 1.0 if pressed else 0.0)
+	ReelCabinet.lever(self, grip, 1.0 if lever_hit.is_hovered() else 0.0)
+	# 下注条：投入额用数码管读，提示走下面一行小字。
+	var short_stake: bool = motion.is_empty() and not preview and available_amount() < a.stake
+	var strip := ReelCabinet.WAGER
+	self.draw_texture_rect(Kit.coin_icon(32), Rect2(strip.position + Vector2(12, 16), Vector2(20, 20)),
+		false, Color(1, 1, 1, .95))
+	ink("投入", strip.position + Vector2(38, 30), 13, Color("ffe6b4"))
+	FruitDepth.readout(self, tex("led_segments_depth"), Rect2(strip.position + Vector2(78, 13), Vector2(strip.size.x - 92, 22)),
+		app.model.Economy.format(int(a.stake)), Color("ff7a3c") if not short_stake else Color("ff4a2a"), .14)
+	var hint := "就绪"
+	var has_result: bool = motion.is_empty() and (a.spun or preview)
 	if motion == "spin":
-		result = "转轮转动中…"
-	elif a.spun or preview:
-		var paid := preview_paid if preview else int(a.paid)
-		var round_stake := (int(Rules.schedule.stakes[0]) if preview else int(a.round_stake))
-		var net := paid - round_stake
-		# 收益决定语气：只有真正赚到才用金色，中奖但净亏仍然是亏损。
-		won = net > 0
-		result = RewardText.net_title(net, currency())
-		detail = RewardText.net_detail(paid, round_stake, available_amount(), currency())
-		hint = "连成 %d 线" % reel_lines.size() if not reel_lines.is_empty() else "本轮未连线"
-		if preview:
-			hint = tr("调试样本   ·   %s") % hint
-	var short_of_coins: bool = motion.is_empty() and not preview and available_amount() < a.stake
-	if short_of_coins:
-		hint = "%s不足" % currency() if not a.spun else hint
-	box(Rect2(223, 58, 428, 29), WARNING_FILL if short_of_coins else Color("594322") if won else BED,
-		WARNING_RIM if short_of_coins else GOLD if won else Color("52735b"), 6)
-	ink(hint, Vector2(231, 78), 14, CREAM if short_of_coins or won else MINT, 306, true)
-	if not result.is_empty():
-		box(Rect2(24, 455, 630, 84), Color("594322") if won else BED, GOLD if won else Color("52735b"))
-		if not reel_win.active:
-			ink(result, Vector2(28, 483), 24 if won else 19, Kit.COIN_LIGHT, 622, true)
-			if not detail.is_empty():
-				ink(detail, Vector2(28, 507), 13, Kit.COIN_LIGHT, 622, true)
-	# 摇杆机自己的按键文字画在按钮面上（按钮只负责命中）。
+		hint = "转轮转动中…"
+	elif short_stake:
+		hint = "金币不足"
+	elif preview:
+		hint = "特效预览"
+	if not reel_win.active:
+		draw_rail(font, reel_result_text(reel_shown_payout()) if has_result else hint,
+			reel_shown_payout() > 0, short_stake)
+	draw_reel_sign(font, "达成 %d 条连线" % reel_lines.size() if has_result else "调整投入")
 	draw_reel_keys()
 
+func reel_shown_payout() -> int:
+	if not motion.is_empty():
+		return 0
+	if reel_win.active:
+		return reel_win.shown_amount()
+	return preview_paid if not preview_grid.is_empty() else int(activity().paid)
+
+static func reel_result_text(paid: int) -> String:
+	return "获得 %s 金币" % FruitWinEffect.coin_text(paid, false) if paid > 0 else "本轮未获奖励"
+
+func draw_rail(font: Font, result: String, paid: bool, short_stake: bool) -> void:
+	var rail := ReelCabinet.RAIL
+	var tone := Color("ffb19a") if short_stake else (Kit.COIN_LIGHT if paid else Color("ffe6b4"))
+	ReelCabinet.text(self, font, result, rail.grow_individual(-13, -9, -34, -9),
+		18 + font_size_bonus, tone)
+	Cabinet.bulb(self, Vector2(rail.end.x - 19, rail.get_center().y), 3.4,
+		1.0 if paid else .12, Cabinet.AMBER_HOT)
+
+func draw_reel_sign(font: Font, caption: String) -> void:
+	var plate := ReelCabinet.SIGN2.grow(-12.0)
+	ReelCabinet.carved(self, font, caption,
+		Rect2(plate.position.x, plate.get_center().y - 19, plate.size.x, 29), 15 + font_size_bonus)
+	ReelCabinet.carved(self, font, "加押／减押 · 左键／右键",
+		Rect2(plate.position.x, plate.get_center().y + 12, plate.size.x, 22), 11 + font_size_bonus)
+
 func draw_reel_keys() -> void:
-	var offset := REEL_SHIFT
-	draw_action_face(Rect2(Vector2(473, 411) + offset, Vector2(178, 42)), tr("摇杆  ↵"),
-		start_button, Color("c05c3c"), Color("f7c46b"))
+	var font: Font = app.ui_theme.default_font
+	ReelCabinet.dome_button(self, ReelCabinet.BIG, start_button.text, font, not start_button.disabled,
+		1.0 if start_button.is_hovered() else 0.0, start_button.is_pressed())
+	ReelCabinet.tag(self, ReelCabinet.TAG, details_button.text, font, not details_button.disabled,
+		details_button.is_hovered(), details_button.is_pressed())
+	ReelCabinet.small_key(self, ReelCabinet.FUNC[0], effects_key.text, font, true,
+		1.0 if effects_key.is_hovered() else 0.0, effects_key.is_pressed())
+	ReelCabinet.small_key(self, ReelCabinet.FUNC[1], shake_key.text, font, true,
+		1.0 if shake_key.is_hovered() else 0.0, shake_key.is_pressed())
 
 func draw_action_face(rect: Rect2, label: String, button: Button, face: Color, edge: Color) -> void:
 	var hover := action_hover == button.text or action_hover == label
@@ -1838,9 +2072,25 @@ func draw_fruit() -> void:
 	# 第三阶段：22 种奖项的灯语叠加在灯格之上、中央盘之下，
 	# 所以光束永远不会盖住中央金额，也不会漏到木壳外面。
 	director.draw_overlay(self)
-	SlotPanel.draw_plates(self, a, true)
-	SlotPanel.draw_screen(self, a)
 	draw_set_transform(Vector2.ZERO)
+	SlotPanel.draw_plates(self, a, false)
+	SlotPanel.draw_screen(self, a)
+	if hold_live() and not app.model.state.settings.reduced_motion:
+		draw_held_plate_lights()
+
+func draw_held_plate_lights() -> void:
+	for index in range(hold.plates.size()):
+		var id: String = hold.plates[index]
+		if not SlotPanel.PLATE_RECTS.has(id):
+			continue
+		var plate: Rect2 = SlotPanel.PLATE_RECTS[id]
+		var pulse := .5 + .5 * cos(TAU * hold_age / HOLD_BULB_PERIOD - index * .6)
+		var tint := FruitShow.accent_of(id)
+		for side in [-1, 1]:
+			var at := plate.get_center() + Vector2(side * (plate.size.x * .5 - 3.0), 0)
+			var power := pulse if side < 0 else 1.0 - pulse
+			Cabinet.disc(self, at, 8.0, Color(tint, .20 * power))
+			Cabinet.disc(self, at, 2.4, Color(tint, .80 * power))
 
 
 ## 格内的椭圆亮斑：把圆按格子的高宽比压扁，光就不会糊到相邻格上。
@@ -1888,91 +2138,53 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 		dim = .30 * (1.0 - glow)
 		if fruit_win.active:
 			dim *= fruit_win.finish_fade()
-	if zoom != 1.0:
-		rect = Rect2(rect.get_center() - rect.size * zoom * .5, rect.size * zoom)
-	# 1. 金属外框：一圈铜条压在暗边上，读作一块独立模块。
-	Cabinet.box(self, rect, Color("3d2814"), Color("0a0503"), 6, 2)
-	# 2. 内凹槽：压进金属里的一圈暗缝。
-	Cabinet.box(self, rect.grow(-2.4), Color("0b0603"), Color("170d05"), 4, 1)
-	# 3. 印刷面板：派奖格是深珐琅，普通格是奶油玻璃；面板色只由格位属性决定。
-	# 八种角色各有一档极接近的印刷底色，整排看起来才像真的印上去的面板。
-	var surface: Color = PANEL_TINTS[clampi(actor, 0, PANEL_TINTS.size() - 1)] if actor >= 0 else Cabinet.CREAM
-	var surface_low := Cabinet.CREAM_SHADE
-	if bonus_cell:
-		surface = Cabinet.ENAMEL_LIGHT
-		surface_low = Cabinet.ENAMEL_DEEP
-	elif center_chicken:
-		surface = Cabinet.RED_ENAMEL_LIGHT
-		surface_low = Cabinet.RED_ENAMEL
-	elif large:
-		surface = Cabinet.CREAM_WARM
-	if bet > 0 and not bonus_cell:
-		surface = surface.lerp(Color("fff8e2"), .40)
-	# 灯箱内部的透光：跑灯青绿、余辉低强度、停灯暖金、派奖用奖项配色。
-	# 这一层只染玻璃内部，不重画整格，也不改角色图案与倍率文字。
-	# 演出期间读导演的灯语；演出结束后由结果保持层接手，亮度基准完全一致。
+	# 每格的金属框和亚克力底板固定在机壳原位；动态光和符号只画在格内。
+	var inner := lamp_glass_rect(index)
+	if dim > 0.0 and not bonus_cell:
+		var shade := Color(.26, .18, .11, dim * .55)
+		Cabinet.fill_round(self, inner, 5.0, shade, shade)
+	# 2. 灯箱内部的透光：跑灯青绿、停灯暖金、派奖用奖项配色。
 	var award_light: Dictionary = director.cell_light(index) if motion == "spin" else hold_light(index)
 	var light_tint := RUN_TINT
 	var light_power := 0.0
-	if running:
+	if flashing:
+		light_tint = Color("ffd873")
+		light_power = flash
+	elif running:
 		light_power = 1.0
 	elif not award_light.is_empty():
 		light_tint = award_light.tint
 		light_power = clampf(float(award_light.glow), 0.0, 1.0)
 	elif parked:
-		# 普通停灯是暖金；停在派奖格、等待揭晓时用青金色，和普通派彩区分开。
 		light_tint = Color("8ff0d8") if bonus_cell else STOP_TINT
 		light_power = 1.0
 	elif trail > .03:
 		light_tint = RUN_TINT
-		# 余辉只留一点点内部透光，主要靠灯珠与边框收尾。
 		light_power = .26 * pow(clampf(trail, 0.0, 1.0), 2.4)
 	if zero_award:
 		light_power *= .30
-	if light_power > .01:
-		surface = surface.lerp(light_tint, .40 * light_power)
-		surface_low = surface_low.lerp(light_tint.darkened(.35), .32 * light_power)
-	if glow > .02 and not zero_award:
-		surface = surface.lightened(.08 * glow)
-		surface_low = surface_low.lightened(.06 * glow)
-	surface = surface.darkened(dim * .82)
-	surface_low = surface_low.darkened(dim * .82)
-	var inner := rect.grow(-3.6)
-	lamp_panel_style.bg_color = surface_low.lerp(surface, .35)
-	lamp_panel_style.border_color = Color("8a6338")
-	draw_style_box(lamp_panel_style, inner)
-	# 背光灯箱：整格内部透光 + 顶部受光 + 中心亮斑 + 内沿亮线。
 	if LAMP_LIGHT and light_power > .01:
-		lamp_light_style.bg_color = Color(light_tint, .62 * light_power)
-		lamp_light_style.border_color = Color(light_tint.lightened(.30), .95 * light_power)
-		draw_style_box(lamp_light_style, inner)
-		band(Rect2(inner.position + Vector2(1, 1), Vector2(inner.size.x - 2, inner.size.y * .46)),
-			Color(light_tint.lightened(.70), .46 * light_power), Color(light_tint.lightened(.30), 0.0))
-		# 中心亮斑压成椭圆：光只留在这一格的灯箱里，绝不糊到相邻格上。
-		cell_ellipse(inner.get_center() + Vector2(2, 0), inner.size.x * .46,
-			Color(light_tint.lightened(.55), .26 * light_power))
-		if running:
-			# 灯头：内部再压一层白热核心与一圈内亮边，和余辉彻底拉开。
-			Cabinet.disc(self, Vector2(inner.get_center().x, inner.position.y + inner.size.y * .34),
-				inner.size.x * .20, Color(1.0, 1.0, .94, .20))
-			Cabinet.box(self, inner, Color.TRANSPARENT, Color(1.0, 1.0, .92, .82), 3, 1.6)
-	# 4. 灯芯的暖光从灯珠方向渗进面板：给「点亮」再加一层方向感。
-	if glow > 0.02 and not zero_award:
-		# 光只渗进本格：半径按格子算，绝不越过相邻格或机台边缘。
-		cell_ellipse(inner.get_center() + Vector2(10, -4), inner.size.x * .58,
-			Color(Cabinet.AMBER_HOT, .12 * glow))
-	# 5. 内容：角色 + 倍率，或派奖图案。
-	if bonus_cell:
-		draw_bonus_face(inner, locked, head or chase_light > .02)
-	else:
-		var portrait := replay_portrait if replay else portraits[actor]
-		var target_height := (26.0 if index in Rules.Fruit.config.small else 34.0)
+		Cabinet.fill_round(self, inner, 6.0, Color(light_tint, .26 * light_power),
+			Color(light_tint.darkened(.10), .12 * light_power))
+		Cabinet.fill_round(self, Rect2(inner.position + Vector2(1, 1), Vector2(inner.size.x - 2, inner.size.y * .42)),
+			5.0, Color(light_tint.lightened(.70), .34 * light_power), Color(light_tint.lightened(.30), 0.0))
+		if flashing:
+			Cabinet.fill_round(self, inner, 6.0, Color("fff1a5", .48 * flash), Color("ffc24e", .28 * flash))
+		elif running:
+			Cabinet.box(self, inner, Color.TRANSPARENT, Color(1, 1, .92, .80), 5, 1.4)
+	# 派奖格和普通格共用灯箱结构，各自的内容都落在玻璃安全区。
+	if not bonus_cell:
+		var portrait := portraits[actor]
+		var target_height := (26.0 if index in Rules.Fruit.config.small else 32.0)
 		target_height *= PORTRAIT_SCALE[clampi(actor, 0, PORTRAIT_SCALE.size() - 1)]
-		var extent := portrait_extent(portrait, target_height)
+		var extent := minf(portrait_extent(portrait, target_height) * zoom, inner.size.x * .49)
 		var shade := Color.WHITE.darkened(dim)
-		var at := inner.position + Vector2(28, inner.size.y * .5 - 1)
+		var at := inner.position + Vector2(inner.size.x * .32, inner.size.y * .52)
+		if light_power > .05:
+			# 背光亚克力：角色后面垫一圈柔和的暗晕，图案边缘在亮面板上仍然清楚。
+			Cabinet.ellipse(self, at, extent * .62, .68, Color(0.12, .10, .06, .22 * light_power))
 		draw_texture_rect(portrait, fitted_portrait(portrait, at, extent), false, shade)
-		draw_multiplier_tag(inner, int(tile[1]), bet > 0, dim)
+		draw_multiplier_tag(inner, int(tile[1]), bet > 0, dim, center_chicken)
 		if center_chicken:
 			# 中央篮球鸡是超级大奖的入口：一顶极简的铜冠，只做标记。
 			var crown := inner.position + Vector2(29, 4)
@@ -1980,53 +2192,83 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 				crown + Vector2(-8, 0), crown + Vector2(-6, -5), crown + Vector2(-2, -2),
 				crown + Vector2(0, -7), crown + Vector2(2, -2), crown + Vector2(6, -5),
 				crown + Vector2(8, 0)]), Color("ffd98a", .9))
+	else:
+		var jewel := inner.position + Vector2(19, inner.size.y * .54)
+		draw_colored_polygon(PackedVector2Array([jewel + Vector2(0, -9), jewel + Vector2(7, 0),
+			jewel + Vector2(0, 9), jewel + Vector2(-7, 0)]), Color("93e9ca"))
+		draw_colored_polygon(PackedVector2Array([jewel + Vector2(0, -6), jewel + Vector2(4, 0),
+			jewel + Vector2(0, 6), jewel + Vector2(-4, 0)]), Color("d3ffed"))
+		ink("派奖", inner.position + Vector2(29, inner.size.y * .5 + 5),
+			11, Color("e0fff1"), inner.size.x - 39, true)
 	# 6. 灯珠：右上角，独立灯座 + 灯罩 + 光晕。
 	var bulb_power: float = maxf(maxf(power, hit_flash), maxf(chase_light, trail * .34))
 	if head or parked:
 		bulb_power = maxf(bulb_power, 1.0)
 	elif locked:
 		bulb_power = maxf(bulb_power, .85)
-	# 结果保持：幸运送灯命中后，外圈 24 颗灯珠按奇偶分组交替。
-	# 这只是机台的结果灯光，不代表其他格子也获得了奖励。
-	bulb_power = maxf(bulb_power, hold_bulb_power(index))
-	var bulb_tint: Color = Cabinet.MINT if bonus_cell else Cabinet.AMBER
+	var hold_power := hold_bulb_power(index)
+	if flashing:
+		bulb_power = flash
+	elif hold_power > 0.0:
+		bulb_power = hold_power
+	# 待机时灯珠留一点底光：实体机台的灯是亮着的，但远不到满亮。
+	bulb_power = maxf(bulb_power, .16)
+	# 未点亮也保留实体灯珠：每格一颗自己的颜色（红、黄、绿、蓝、粉循环）。
+	var bulb_tint: Color = BEAD_COLORS[index % BEAD_COLORS.size()]
+	if bonus_cell:
+		bulb_tint = Cabinet.MINT
 	if light_power > .2:
-		bulb_tint = light_tint.lerp(Color.WHITE, .25)
-	Cabinet.bulb(self, lamp_bulb(index), 5.0, bulb_power, bulb_tint)
+		bulb_tint = light_tint.lerp(bulb_tint, .45)
+	Cabinet.bulb(self, lamp_bulb(index), 4.8, bulb_power, bulb_tint)
+	if hold_power > 0.0 and not app.model.state.settings.reduced_motion:
+		draw_held_lamp_effect(index, hold_power, bulb_tint)
 	# 7. 外框光：跑灯/停灯/派奖都用同一圈光，只在亮度上区分。
 	if running or locked or chase_light > .02 or trail > .02:
 		var rim := maxf(maxf(1.0 if running else 0.0, .82 if locked else 0.0), maxf(chase_light, trail))
 		Cabinet.box(self, rect.grow(1), Color.TRANSPARENT, Color(Cabinet.BRASS_GLOW, .75 * rim), 7, 2)
 		Cabinet.box(self, rect.grow(3), Color.TRANSPARENT, Color(Cabinet.AMBER, .16 * rim), 9, 1)
 	if hit_flash > 0.0 and impact_grade >= 2:
-		var ring := rect.grow(lerpf(2.0, 8.0, 1.0 - hit_flash))
-		Cabinet.box(self, ring, Color.TRANSPARENT, Color(FruitWinEffect.Gold, hit_flash * .75), 7, 2)
-	if celebration_age >= 0.0:
+		var shock := rect.grow(lerpf(2.0, 8.0, 1.0 - hit_flash))
+		Cabinet.box(self, shock, Color.TRANSPARENT, Color(FruitWinEffect.Gold, hit_flash * .75), 7, 2)
+	if celebration_age >= 0.0 and hold_power <= 0.0 and not flashing:
 		draw_celebration_bulb(lamp_bulb(index), index, Cabinet.AMBER)
 
-## 派奖格：深珐琅底 + 菱形 + 「派奖」，不显示倍率。
-func draw_bonus_face(inner: Rect2, locked: bool, active: bool) -> void:
-	var tone: Color = Cabinet.MINT if active or locked else Color("7fbfa5")
-	var center := Vector2(inner.position.x + 22, inner.get_center().y)
-	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(0, -12), center + Vector2(9, 0), center + Vector2(0, 12), center + Vector2(-9, 0)]),
-		Color(tone, .26))
-	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(0, -7), center + Vector2(5, 0), center + Vector2(0, 7), center + Vector2(-5, 0)]),
-		Color(tone, .88))
-	draw_string(app.ui_theme.default_font, Vector2(inner.position.x + 40, inner.get_center().y + 6),
-		"派奖", HORIZONTAL_ALIGNMENT_CENTER, 46, 14 + font_size_bonus, Color("d8f6e4"))
+func draw_held_lamp_effect(index: int, power: float, tint: Color) -> void:
+	var glow := smoothstep(.48, 1.0, power)
+	if glow <= .0:
+		return
+	var bulb := lamp_bulb(index)
+	var light: Dictionary = hold.cells.get(index, {})
+	match str(light.get("award", hold.kind)):
+		"nine_lotus", "flower_shower":
+			var angle := hold_age * 1.6 + index
+			for petal in range(6):
+				var at := bulb + Vector2.from_angle(angle + petal * TAU / 6.0) * (5.5 + 2.8 * glow)
+				Cabinet.disc(self, at, 1.7, Color(tint.lightened(.35), .78 * glow))
+		"train", Rules.CHICKEN_SUPER, "jackpot":
+			for trail in range(1, 4):
+				var at := bulb + Vector2(-trail * 3.2, 0)
+				Cabinet.disc(self, at, 2.0, Color(tint, (.64 - trail * .12) * glow))
+		_:
+			Cabinet.disc(self, bulb, 9.0, Color(tint, .23 * glow))
 
 ## 倍率像印刷在玻璃面板上的信息：右下角、小字号、带一点刻痕。
-func draw_multiplier_tag(inner: Rect2, value: int, backed: bool, dim: float) -> void:
+func draw_multiplier_tag(inner: Rect2, value: int, backed: bool, dim: float, light_text: bool = false) -> void:
 	var text := "×%d" % value
-	var points := 11 + font_size_bonus
-	var left := inner.position.x + 52
-	var width := inner.end.x - 3 - left
+	var font: Font = app.ui_theme.default_font
+	var right := inner.end.x - 5
+	var width := right - (inner.position.x + inner.size.x * .52)
+	var points := Cabinet.fit_points(font, text, Rect2(0, 0, width, 18),
+		(10 if value >= 100 else 12) + font_size_bonus, 8, 1.0, 1.0)
+	var left := right - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x
 	var baseline := inner.end.y - 5
-	draw_string(app.ui_theme.default_font, Vector2(left, baseline), text,
-		HORIZONTAL_ALIGNMENT_RIGHT, width, points,
-		(Color("4a3218") if not backed else Color("33200c")).lerp(Color("6f5f4a"), dim))
+	var tag_color := Color("5b3a16")
+	if light_text:
+		tag_color = Color("fff2d8")
+	elif not backed:
+		tag_color = Color("46280c")
+	draw_string(font, Vector2(left, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, points,
+		tag_color.lerp(Color(0.55, .50, .42), dim))
 
 func draw_celebration_bulb(bulb: Vector2, index: int, original: Color) -> void:
 	var age := celebration_age
@@ -2049,7 +2291,8 @@ func draw_celebration_bulb(bulb: Vector2, index: int, original: Color) -> void:
 func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
 	if motion == "spin" and elapsed < awards_at:
 		return
-	var first := lamp_center(a.stop)
+	var origin := lamp_center(a.stop)
+	var first := origin
 	for lamp in shown_lamps:
 		var second := lamp_center(lamp)
 		var direction := (second - first).normalized()
@@ -2057,12 +2300,13 @@ func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
 		var from := first + direction * trim
 		var to := second - direction * trim
 		# 车钩：暗底 + 薄荷色导轨 + 一条白色高光，读起来是一节真正的车厢连接。
-		draw_line(from, to, Color("22150a"), 11.0, true)
-		draw_line(from, to, Color("6fb79d"), 5.0, true)
-		draw_line(from, to, Color("d8fff0", .70), 1.6, true)
-		var hook := first.lerp(second, .5)
-		draw_rect(Rect2(hook - Vector2(4, 2.4), Vector2(8, 4.8)), Color("2a1a0c"), true)
-		draw_rect(Rect2(hook - Vector2(3, 1.6), Vector2(6, 3.2)), Color("ffe0a2"), true)
+		if first != origin and second != origin:
+			draw_line(from, to, Color("22150a"), 11.0, true)
+			draw_line(from, to, Color("6fb79d"), 5.0, true)
+			draw_line(from, to, Color("d8fff0", .70), 1.6, true)
+			var hook := first.lerp(second, .5)
+			draw_rect(Rect2(hook - Vector2(4, 2.4), Vector2(8, 4.8)), Color("2a1a0c"), true)
+			draw_rect(Rect2(hook - Vector2(3, 1.6), Vector2(6, 3.2)), Color("ffe0a2"), true)
 		first = second
 	var flight := flight_index()
 	if flight < 0:
@@ -2074,8 +2318,9 @@ func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
 	var timing := award_times[flight]
 	var progress := clampf(inverse_lerp(timing.x, timing.z, elapsed), 0.0, 1.0)
 	var head := source.lerp(target - direction * trim, progress)
-	draw_line(source, head, Color("2a1a0c"), 9.0, true)
-	draw_line(source, head, Color("9ae5c5"), 4.0, true)
+	if first != origin and target != origin:
+		draw_line(source, head, Color("2a1a0c"), 9.0, true)
+		draw_line(source, head, Color("9ae5c5"), 4.0, true)
 	Cabinet.disc(self, head, 7.0, Color("9ae5c5", .30))
 	Cabinet.disc(self, head, 3.2, Color("f2fff8"))
 
@@ -2093,45 +2338,28 @@ func draw_special_chase_light(a: Dictionary) -> void:
 	Cabinet.disc(self, bulb, 5.0, FruitWinEffect.WarmWhite)
 
 # ---------------------------------------------------------------- 底部控制台
-## 控制台的静态底板：压铸面板、受光线、拉丝与状态条凹槽。
+## 控制台的底板、按键孔位、黄铜压条都在资源包的 shell_console 里，这里不再重画。
 func paint_console_backdrop(target: Control) -> void:
-	Cabinet.box(target, CONSOLE_RECT, Color("241708"), Color("0e0803"), 12, 2)
-	Cabinet.plate(target, CONSOLE_RECT.grow(-3), 10, .35)
-	Cabinet.vgrad(target, Rect2(CONSOLE_RECT.position + Vector2(6, 4), Vector2(CONSOLE_RECT.size.x - 12, 18)),
-		Color(1.0, .90, .70, .10), Color(1.0, .90, .70, 0.0))
-	# 拉丝：一排极淡的横线，读作一次成型的金属控制台。
-	for row in range(4, 174, 14):
-		Cabinet.line(target, Vector2(CONSOLE_RECT.position.x + 6, CONSOLE_RECT.position.y + row),
-			Vector2(CONSOLE_RECT.end.x - 6, CONSOLE_RECT.position.y + row), Color(1.0, .86, .62, .018), 1.0)
-	# 顶部一条窄铭牌，专门放本局状态；下注台从它下面开始，互不压字。
-	Cabinet.box(target, Rect2(CONSOLE_RECT.position + Vector2(8, 2), Vector2(CONSOLE_RECT.size.x - 16, 15)),
-		Color("1a1008"), Color("0b0602"), 5, 1)
-	paint_bet_backdrop(target)
+	FruitDepth.console_well(target)
+	for index in range(BET_RECTS.size()):
+		FruitDepth.bet_module(target, bet_module_rect(index))
+	var seats := tex("button_seats_depth")
+	for source: Rect2 in [RULES_ART, CODEX_ART, LEDGER_ART, START_ART]:
+		var rect := Rect2(source.position * REF_SCALE, source.size * REF_SCALE)
+		source.position.y -= SHELL_BASE_Y
+		FruitDepth.action_mount(target, seats, rect, source)
 
-## 一个角色的下注台：独立数码窗 + 嵌在凹槽里的机械按键。
-func paint_bet_backdrop(target: Control) -> void:
-	for index in range(Rules.FRUIT_ACTORS.size()):
-		var origin := bet_position(index)
-		var bay := Rect2(origin + Vector2(0, 18), Vector2(BET_SIZE.x, BET_SIZE.y - 18))
-		Cabinet.box(target, bay, Color("1c1209"), Color("3a2814"), 8, 1)
-		Cabinet.vgrad(target, Rect2(bay.position + Vector2(3, 1), Vector2(bay.size.x - 6, 8)),
-			Color(0, 0, 0, .40), Color(0, 0, 0, 0.0))
-		var dial := Rect2(origin + BET_DIAL.position, BET_DIAL.size)
-		Cabinet.box(target, dial, Color("160e07"), Color("080402"), 5, 1)
-		Cabinet.box(target, dial.grow(-1.4), Color("2a1c10"), Color("0a0502"), 4, 1)
-		var glass := dial.grow(-2.6)
-		Cabinet.box(target, glass, Cabinet.GLASS_DARK, Color("040806"), 3, 1)
-		Cabinet.vgrad(target, Rect2(glass.position + Vector2(1, 1), Vector2(glass.size.x - 2, 4)),
-			Color(1, .86, .6, .08), Color(1, .86, .6, 0))
+func bet_module_rect(index: int) -> Rect2:
+	return (BET_RECTS[index] as Rect2).grow_individual(-2.6, -.5, -2.6, -.9)
 
-## 下注台一整层。画到传入的画布上：`console_layer` 只在内容真的变了时重绘，
-## 演出期间每一帧就不用再算 8 个角色的按键、数码窗与铭牌。
+## 下注台一整层：状态行 + 八个下注位 + 底部操作键。
 func draw_console(a: Dictionary, target: Control) -> void:
 	var bets: Array = a.staked if motion == "spin" else a.repeat_bets
 	var due := Rules.bet_total(bets)
 	var available := available_amount()
 	var live := ready_to_act()
-	draw_console_status(target, a, due, available, live)
+	if fruit_preview.is_empty():
+		draw_console_status(target, a, due, available, live)
 	for i in range(Rules.FRUIT_ACTORS.size()):
 		draw_bet_console(target, i, int(bets[i]), due, available, live)
 	draw_action_row(target, due, available, live)
@@ -2142,10 +2370,9 @@ func draw_console_status(target: Control, a: Dictionary, due: int, available: in
 	var tone: Color = Cabinet.BRASS_LIGHT
 	if motion == "spin":
 		text = "本轮投入  %s 金币" % app.model.Economy.format(Rules.bet_total(a.staked))
-		tone = Cabinet.BRASS_LIGHT
 	elif due == 0:
 		text = "选择下方角色下注 · 左键加押 · 右键减押"
-		tone = Color("c8b48c")
+		tone = Color("d8c9a2")
 	elif due > available:
 		text = "金币不足，还差 %s · 右键减少下注" % app.model.Economy.format(due - available)
 		tone = Color("f0a07a")
@@ -2153,107 +2380,98 @@ func draw_console_status(target: Control, a: Dictionary, due: int, available: in
 		text = "下注合计  %s · 按开始再跑一轮" % app.model.Economy.format(due)
 	if not live and motion.is_empty():
 		tone = tone.darkened(.18)
-	ink_on(target, text, Vector2(CONSOLE_RECT.position.x + 16, CONSOLE_RECT.position.y + 11), 9, tone)
+	draw_status_line(target, text, tone)
 
-## 一个角色的下注台：独立数码窗 + 嵌在凹槽里的机械按键。
-func draw_bet_console(target: Control, index: int, bet: int, due: int, available: int, live: bool) -> void:
-	var origin := bet_position(index)
-	var held := held_index == index
-	var hovered := hover_index == index and live
+func draw_status_line(target: Control, text: String, tone: Color) -> void:
+	var rect := CONSOLE_STATUS_RECT
+	var font: Font = app.ui_theme.default_font
+	var points := 10 + font_size_bonus
+	var baseline := rect.get_center().y + (font.get_ascent(points) - font.get_descent(points)) * .5
+	target.draw_string(font, Vector2(rect.position.x, baseline), text,
+		HORIZONTAL_ALIGNMENT_LEFT, rect.size.x, points, tone)
+
+func draw_bet_console(target: Control, index: int, bet: int, _due: int, _available: int, live: bool) -> void:
+	var rect := bet_module_rect(index)
 	var on := bet > 0
-	var full: bool = bet >= Rules.FRUIT_BET_MAX
-	var short: bool = due > available and live
-	# 凹槽与数码窗外框在背景层，这里只画会变的内容。
-	var dial := Rect2(origin + BET_DIAL.position, BET_DIAL.size)
-	var glass := dial.grow(-2.6)
-	# 已下注的数字窗整块点亮：这是「这一注算数」最直接的信号。
-	if on:
-		Cabinet.box(target, glass.grow(-.6), Color(0.40, .25, .06, .62), Color(0.85, .64, .32, .55), 3, 1)
-		Cabinet.vgrad(target, Rect2(glass.position + Vector2(2, 1), Vector2(glass.size.x - 4, 4)),
-			Color(1.0, .86, .58, .22), Color(1.0, .86, .58, 0.0))
-	var text := str(bet)
-	var tone: Color = Color("ffd28c") if on else Color("6d5940")
-	if short and on:
-		tone = Color("ff8a63")
-	# 满注时右端要留给「满」小牌，数字区先让出它的宽度，最后一位不会被盖住。
-	var digits_area := Rect2(glass.position + Vector2(3, 1), glass.size - Vector2(6, 2))
-	if full:
-		digits_area.size.x -= 15.0
-	Cabinet.digits(target, digits_area, text, tone, .14)
-	if full:
-		var chip := Rect2(dial.end.x - 17, dial.position.y + 2, 14, 11)
-		Cabinet.box(target, chip, Color("2a1a08"), Color("c9924a"), 3, 1)
-		target.draw_string(app.ui_theme.default_font, Vector2(chip.position.x, chip.position.y + 9),
-			"满", HORIZONTAL_ALIGNMENT_CENTER, chip.size.x, 8, Color("ffd58d"))
-	# 按键
-	var rect := Rect2(origin + BET_KEY.position, BET_KEY.size)
-	var face := Color("9a6626") if on else Color("32261a")
+	var hovered := hover_index == index and live
+	var held := held_index == index
+	var face := Rect2(rect.position + Vector2(3, 26), rect.size - Vector2(6, 35))
+	var base := Rect2(face.position + Vector2(.55, 3.4), face.size + Vector2(.3, .5))
+	Cabinet.fill_round(target, base, 5, Color("89603c") if on else Color("513627"), Color("291d15"))
+	Cabinet.line(target, Vector2(base.position.x + 6, base.end.y - .9),
+		Vector2(base.end.x - 6, base.end.y - .9), Color("bc8f56", .65))
+	if held:
+		face.position.y += 2.0
+	var shade := Color.WHITE
 	if not live:
-		face = face.darkened(.22)
-	var edge := Color("f5d186") if on else Color("4e3d26")
-	var top := Cabinet.keycap(target, rect, 7, face, edge, 1.0 if held else 0.0, live, 1.0 if hovered else 0.0)
-	if on:
-		Cabinet.vgrad(target, Rect2(top.position + Vector2(2, 1), Vector2(top.size.x - 4, top.size.y * .46)),
-			Color(1.0, .86, .58, .26), Color(1.0, .86, .58, 0.0))
-		Cabinet.brass_frame(target, top.grow(-1), 6, .50, 1.2)
-	var shade := Color.WHITE if live else Color(.68, .66, .60)
-	if live and not on:
-		# 未下注的角色整体压暗一档，和已下注的暖金状态拉开距离。
-		shade = Color(.72, .70, .64)
-	var head_extent := portrait_extent(portraits[index],
-		30.0 * PORTRAIT_SCALE[clampi(index, 0, PORTRAIT_SCALE.size() - 1)])
-	target.draw_texture_rect(portraits[index], fitted_portrait(portraits[index],
-		top.position + Vector2(top.size.x * .5, 23), head_extent), false, shade)
+		shade = Color(.92, .9, .86)
+	elif held:
+		shade = Color(.87, .83, .77)
+	elif hovered:
+		shade = Color(1.06, 1.05, 1.02)
+	FruitDepth.bet_face(target, tex("bet_faces_depth"), index, face, on, shade)
+	var glass_rect := FruitDepth.bet_glass(rect)
+	FruitDepth.readout(target, tex("led_segments_depth"), glass_rect.grow(-3), str(bet),
+		Color("ffb347") if on else Color("ae663b"), .12)
+	var icon_rect := Rect2(face.position + Vector2(5, 3.5), Vector2(face.size.x - 10, 31))
+	portrait_into(target, portraits[index], icon_rect, Color(1, 1, 1) if live else Color(.93, .91, .86))
 	var label: String = Rules.FRUIT_LABELS[index]
-	var label_size := 9 + font_size_bonus if label.length() >= 5 else 11 + font_size_bonus
-	target.draw_string(app.ui_theme.default_font, Vector2(top.position.x, top.end.y - 6), label,
-		HORIZONTAL_ALIGNMENT_CENTER, top.size.x, label_size,
-		(Color("fdf0d0") if live else Color("aa9f8a")))
+	var label_area := Rect2(face.position + Vector2(3, 34.5), Vector2(face.size.x - 6, 12))
+	var font: Font = app.ui_theme.default_font
+	var points := Cabinet.fit_points(font, label, label_area, 10 + font_size_bonus, 8, 1)
+	var baseline := label_area.get_center().y + (font.get_ascent(points) - font.get_descent(points)) * .5
+	var origin := Vector2(label_area.position.x, baseline)
+	target.draw_string(font, origin + Vector2(0, .8), label, HORIZONTAL_ALIGNMENT_CENTER,
+		label_area.size.x, points, Color("fff3ce", .44) if on else Color("1c0f08", .9))
+	target.draw_string(font, origin, label, HORIZONTAL_ALIGNMENT_CENTER,
+		label_area.size.x, points, Color("482a12") if on else Color("fff2d2"))
+
+## 把立绘按「可见高度」放进给定框里，保持横宽角色的比例。
+func portrait_into(target: Control, portrait: Texture2D, box: Rect2, shade: Color) -> void:
+	if portrait == null:
+		return
+	var size := portrait.get_size()
+	var scale := minf(box.size.x / maxf(1.0, size.x), box.size.y / maxf(1.0, size.y))
+	var fitted := size * scale
+	target.draw_texture_rect(portrait, Rect2(box.get_center() - fitted * .5, fitted), false, shade)
 
 ## 底部操作键：开始最大最显眼，其余三个是同一族的次级键。
 func draw_action_row(target: Control, due: int, available: int, live: bool) -> void:
 	var enabled := live and due > 0 and due <= available and motion.is_empty() and not fruit_win.active
 	if can_skip_fruit():
 		enabled = true
-	draw_action_button(target, RULES_RECT, "规则", "规则与结果", details_button, Color("4a3a24"), Color("8d7346"),
-		details_button != null and not details_button.disabled)
-	draw_action_button(target, CODEX_RECT, "图鉴", "图鉴", null, Color("4a3a24"), Color("8d7346"), live or can_skip_fruit())
-	draw_action_button(target, LEDGER_RECT, "记录", "记录", null, Color("4a3a24"), Color("8d7346"), live or can_skip_fruit())
-	var label := "跳过庆祝" if can_skip_fruit() else "开 始"
-	draw_start_button(target, label, enabled)
+	draw_art_button(target, RULES_ART, "规则", details_button != null and not details_button.disabled)
+	draw_art_button(target, CODEX_ART, "图鉴", live or can_skip_fruit())
+	draw_art_button(target, LEDGER_ART, "记录", live or can_skip_fruit())
+	draw_art_button(target, START_ART, "开始", enabled)
+	if can_skip_fruit():
+		# 跳过庆祝时在按钮上沿加一条小提示，贴图上的「开始」保持不动。
+		var tag := Rect2(START_RECT.position.x + 52, START_RECT.position.y + 4, 86, 12)
+		Cabinet.fill_round(target, tag, 6.0, Color(0.18, .06, .02, .72), Color(0.18, .06, .02, .72))
+		target.draw_string(app.ui_theme.default_font, Vector2(tag.position.x, tag.position.y + 9.5),
+			"点一下跳过庆祝", HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 8, Color("ffe6b2"))
 
-func draw_action_button(target: Control, rect: Rect2, label: String, id: String, button: Button,
-		face: Color, edge: Color, enabled: bool) -> void:
-	var hover := action_hover == label
-	var lift := 1.0 if action_press == label else 0.0
-	var top := Cabinet.keycap(target, rect, 8, face, edge, lift, enabled, 1.0 if hover else 0.0)
-	Cabinet.engrave(target, app.ui_theme.default_font, label, top, 15 + font_size_bonus,
-		Color("f7e3bd") if enabled else Color("b7a992"))
-
-func draw_start_button(target: Control, label: String, enabled: bool) -> void:
-	var hover := action_hover == "开始"
-	var lift := 1.0 if action_press == "开始" or (start_button != null and start_button.is_pressed()) else 0.0
-	# 底座：一块凸起的铸件，按钮坐在上面。
-	Cabinet.box(target, Rect2(START_RECT.position + Vector2(-4, 4), START_RECT.size + Vector2(8, 4)),
-		Color("1a1006"), Color("0a0502"), 12, 1)
-	var face := Color("c8562f") if enabled else Color("6b5a44")
-	var edge := Color("f5cf7f") if enabled else Color("9c8b70")
-	var top := Cabinet.keycap(target, START_RECT, 10, face, edge, lift, enabled, 1.0 if hover else 0.0)
-	if enabled:
-		Cabinet.vgrad(target, Rect2(top.position + Vector2(4, 1), Vector2(top.size.x - 8, top.size.y * .44)),
-			Color(1.0, .80, .48, .30), Color(1.0, .80, .48, 0.0))
-		Cabinet.brass_frame(target, top.grow(-1), 9, .55, 1.4)
-	Cabinet.engrave(target, app.ui_theme.default_font, label, top, 22 + font_size_bonus,
-		Color("fff4d6") if enabled else Color("d8c9b0"))
+## 按下时让亚克力面向底座下沉，底座和原生点击矩形固定。
+func draw_art_button(target: Control, source: Rect2, id: String, enabled: bool) -> void:
+	var texture := tex("button_faces")
+	if texture == null:
+		return
+	var shade := Color.WHITE if enabled else Color(.78, .76, .72)
+	var rect := Rect2(source.position * REF_SCALE, source.size * REF_SCALE)
+	if enabled and action_press == id:
+		shade = Color(.87, .82, .76)
+		rect.position.y += 1.45
+	elif enabled and action_hover == id:
+		shade = Color(1.07, 1.06, 1.03)
+	source.position.y -= SHELL_BASE_Y
+	target.draw_texture_rect_region(texture, rect, source, shade)
 
 ## 预览条压在控制台状态行上：这一行本来就是「本轮投入」，预览时让位给提示。
 func draw_preview_ribbon(target: Control) -> void:
 	var label := "演出预览 · 不扣款 · 不影响彩金与历史 · 空格退出"
 	if not fruit_preview.is_empty():
 		label = "演出预览 · %s · 不扣款 · 空格退出" % str(fruit_preview.get("sample_name", "上次真实回合"))
-	var rect := Rect2(CONSOLE_RECT.position.x + 8, 538, CONSOLE_RECT.size.x - 16, 14)
-	Cabinet.box(target, rect, Color(0.06, .10, .07, .94), Color(Cabinet.MINT, .55), 5, 1)
-	ink_on(target, label, rect.position + Vector2(0, 10), 9, Cabinet.MINT, rect.size.x, true)
+	draw_status_line(target, label, Cabinet.MINT)
 
 # ---------------------------------------------------------------- 兼容旧接口
 func lamp_position_of(index: int) -> Vector2:

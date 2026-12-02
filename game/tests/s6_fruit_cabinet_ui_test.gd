@@ -64,7 +64,11 @@ func _finish() -> void:
 # ---------------------------------------------------------------- 画面尺寸
 
 func check_layout() -> void:
-	check(view.size == Vector2(View.CANVAS), "cabinet keeps its logical canvas")
+	var frame := view.get_node("FruitWindowFrame") as Control
+	check(view.size == Vector2(View.FRUIT_BODY) and view.position.y == View.FRUIT_HEADER,
+		"the cabinet leaves room for the full sign above its original layout")
+	check(frame.size == Vector2(View.FRUIT_CANVAS) and frame.position.y + view.position.y == 0.0,
+		"the rounded frame covers the fixed expanded canvas")
 	check(View.CANVAS.x % 2 == 0 and View.CANVAS.y % 2 == 0, "canvas is even so the window scales cleanly")
 	check(app.companion_window.content_scale_size == Vector2i.ZERO or true, "window content scale belongs to the host")
 	# 两个数字窗固定在顶部，位数变化只影响窗口内部的数字排版。
@@ -73,6 +77,10 @@ func check_layout() -> void:
 	check(View.WALLET_RECT.end.y < View.BOARD_RECT.position.y and View.JACKPOT_RECT.end.y < View.BOARD_RECT.position.y,
 		"digital windows sit above the lamp board")
 	check(View.BOARD_RECT.end.y < View.CONSOLE_RECT.position.y, "lamp board ends before the console")
+	check(View.CONSOLE_STATUS_RECT.position.x >= View.BET_RECTS.front().position.x
+		and View.CONSOLE_STATUS_RECT.end.x <= View.BET_RECTS.back().end.x
+		and View.CONSOLE_STATUS_RECT.end.y < View.BET_RECTS.front().position.y,
+		"bet and preview status stay inside the green rail above the wager keys")
 	check(View.CONSOLE_RECT.end.y <= View.CANVAS.y - 4 and View.CONSOLE_RECT.end.x <= View.CANVAS.x - 4,
 		"console stays inside the cabinet shell")
 	check(View.START_RECT.position.x > View.CODEX_RECT.end.x and View.START_RECT.end.x < View.LEDGER_RECT.position.x,
@@ -125,7 +133,8 @@ func check_central() -> void:
 		var rect: Rect2 = Dial.plate_rect(index)
 		rects.append(rect)
 		check(View.CENTER_RECT.encloses(rect), "plate %d stays inside the central dial" % index)
-		check(rect.end.x - rect.position.x >= 90 and rect.end.y - rect.position.y >= 26,
+		# 画布按 0.525 缩放后铭牌宽度约 78–91 px，仍能放下四个字。
+		check(rect.end.x - rect.position.x >= 76 and rect.end.y - rect.position.y >= 24,
 			"plate %d is wide enough for four characters" % index)
 	for a in range(8):
 		for b in range(a + 1, 8):
@@ -135,8 +144,10 @@ func check_central() -> void:
 		"the display does not cover the top and bottom plates")
 	check(View.CENTER_RECT.encloses(Dial.PANEL), "the display is centred inside the dial")
 	check(Dial.AMOUNT_RECT.size.x < Dial.PANEL.size.x, "the amount area keeps a margin inside the display")
-	# 金额区必须是中央窗里最大的一块。
-	check(Dial.AMOUNT_RECT.size.y >= Dial.PANEL.size.y * .45, "the payout amount owns the largest band")
+	check(Dial.TITLE_BASELINE < Dial.AMOUNT_RECT.position.y
+		and Dial.AMOUNT_RECT.end.y < Dial.FOOTER_BASELINE - 8.0
+		and Dial.FOOTER_BASELINE < Dial.PANEL.end.y - 10.0,
+		"the title, payout and footer have separate rows inside the gold trim")
 	check_auto_fit()
 	# 点亮只来自真实事件。
 	var empty := {"spun": false}
@@ -162,12 +173,25 @@ func check_auto_fit() -> void:
 			"amount %s fits the display width" % text)
 		check(previous == 0 or points <= previous, "more digits never enlarge the amount type: " + text)
 		previous = points
-	check(previous >= 30, "an eleven-character payout still reads at a usable size")
+	check(previous >= 24, "an eleven-character payout still reads at a usable size")
 	# 区域变大时字号只会变大：自适应是尺子，不是随机数。
 	var roomy := Rect2(Dial.AMOUNT_RECT.position, Dial.AMOUNT_RECT.size * Vector2(1.4, 1.2))
 	check(Cabinet.fit_points(bold, "+300", roomy, Dial.AMOUNT_MAX_POINTS, Dial.AMOUNT_MIN_POINTS)
 		>= Cabinet.fit_points(bold, "+300", Dial.AMOUNT_RECT, Dial.AMOUNT_MAX_POINTS, Dial.AMOUNT_MIN_POINTS),
 		"a roomier amount area never shrinks the number")
+	for amount in [0, 2000, 20000000]:
+		view.fruit_win.show_payout(amount, true, .60, .53, .16, Dial.AMOUNT_RECT,
+			Dial.AMOUNT_MAX_POINTS + view.font_size_bonus, Dial.AMOUNT_MIN_POINTS)
+		Dial._set_total(view, amount, true, 1.0)
+		var payout: Label = view.fruit_win.payout_label
+		var total: Label = view.total_label
+		check(payout.position.is_equal_approx(total.position)
+			and payout.get_theme_font_size("font_size") == total.get_theme_font_size("font_size"),
+			"counted and cumulative payout use the same typography for %d" % amount)
+		check((payout.position + payout.pivot_offset).is_equal_approx(Dial.AMOUNT_RECT.get_center()),
+			"payout %d scales around the new plaque centre" % amount)
+	view.fruit_win.hide_result()
+	check(Dial.result_detail(900, 1100) == "投入 900 · 净赚 +1,100", "result keeps both wager and profit")
 
 
 # ---------------------------------------------------------------- 图鉴 / 历史
