@@ -1,0 +1,761 @@
+extends RefCounted
+## S6 桌宠菜单（陪伴 / 打字共用）
+##
+## 设计边界：
+## - 只做入口编排与表现，不碰经济、存档、角色行为与窗口底层。
+## - 两种模式共用同一套纸面、按钮、图标与分组，各自维护入口配置。
+## - 主菜单按内容定高，不放滚动条；二级面板才允许滚动。
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+
+const PET_WIDTH := 340
+const TYPING_WIDTH := 336
+const COMPANION_WIDTH := 368
+const COSMETIC_WIDTH := 392
+const FURNITURE_WIDTH := 344
+const SETTINGS_WIDTH := 344
+
+const CARD_BG := Color("fbf3e2")
+const CARD_HOVER := Color("fffaf1")
+const CARD_PRESS := Color("f0e2c6")
+const CARD_EDGE := Color("e6d5b8")
+const CARD_EDGE_HOVER := Color("cdb692")
+const CHIP_BG := Color("edf2df")
+const CHIP_EDGE := Color("b6c79a")
+const DISABLED_BG := Color("f1ece1")
+
+var app: Node
+var body: VBoxContainer
+
+func _init(controller: Node) -> void:
+	app = controller
+
+# ------------------------------------------------------------------ 入口
+
+func show_pet() -> void:
+	var actor: String = app.model.state.camp.selected_companion_id
+	body = app.open_compact_menu(PET_WIDTH, 330)
+	body.add_theme_constant_override("separation", 0)
+	_header(body, actor, _actor_name(actor), _pet_status())
+	_gap(body, 10)
+	var quick := _hbox(body, 6)
+	_tile(quick, "hand_icon", "摸摸", _care.bind("pet"))
+	_tile(quick, "s5_camp_snack", "喂食", _care.bind("feed"))
+	var resting: bool = bool(app.model.state.camp.sleep) or _pet_mode() == "rest"
+	_tile(quick, "s5_camp_sleep", "唤醒" if resting else "休息", _care.bind("sleep"))
+	_gap(body, 12)
+	_section(body, "个性化")
+	var personal := _hbox(body, 6)
+	_tile(personal, "s5_mode_pet", "更换伙伴", companions)
+	_tile(personal, "supply_satchel", "更换装扮", func() -> void: cosmetics(""))
+	_tile(personal, "s5_pet_cushion", "桌面家具", furniture)
+	_gap(body, 12)
+	_section(body, "桌宠")
+	var grid := _grid(body, 2, 6)
+	_row(grid, "settings_button", "桌宠设置", settings)
+	_row(grid, "s5_typing_slender_head", "切换打字模式", func() -> void: app.switch_mode("typing"))
+	_row(grid, "play_button", "返回游戏", func() -> void: app.switch_mode("main"))
+	_row(grid, "cancel_button", "隐藏桌宠", app.hide_desktop)
+	app.fit_compact_menu(body)
+
+func show_typing() -> void:
+	body = app.open_compact_menu(TYPING_WIDTH, 268)
+	body.add_theme_constant_override("separation", 0)
+	_header(body, "claude", _actor_name("claude"), _typing_status())
+	_gap(body, 10)
+	app.build_window_size_control(body, "typing", 13)
+	_gap(body, 8)
+	_toggle_row(body, "静音", bool(app.model.state.settings.camp_mute), _set_mute)
+	_gap(body, 6)
+	var grid := _grid(body, 2, 6)
+	_row(grid, "settings_button", "桌宠设置", settings)
+	_row(grid, "s5_mode_pet", "切换陪伴模式", func() -> void: app.switch_mode("pet"))
+	_row(grid, "play_button", "返回游戏", func() -> void: app.switch_mode("main"))
+	_row(grid, "cancel_button", "隐藏桌宠", app.hide_desktop)
+	app.fit_compact_menu(body)
+
+func companions() -> void:
+	body = app.open_compact_menu(COMPANION_WIDTH, 300)
+	body.add_theme_constant_override("separation", 0)
+	_back_header(body, "更换伙伴", show_pet_for_mode())
+	_gap(body, 10)
+	var current: String = app.model.state.camp.selected_companion_id
+	var grid := _grid(body, 4, 8)
+	for actor in app.model.guardian_ids_by_food():
+		if actor not in app.model.s5.companions:
+			continue
+		_companion_card(grid, actor, actor == current)
+	app.fit_compact_menu(body)
+
+func cosmetics(slot: String) -> void:
+	if slot.is_empty():
+		slot = "skin"
+	body = app.open_compact_menu(COSMETIC_WIDTH, 430, true)
+	body.add_theme_constant_override("separation", 0)
+	var actor: String = app.model.state.camp.selected_companion_id
+	_back_header(body, _actor_name(actor) + " · 装扮", show_pet_for_mode())
+	_gap(body, 8)
+	var tabs := _hbox(body, 6)
+	for entry in [["skin", "皮肤"], ["head", "头饰"], ["color", "配色"], ["aura", "光效"]]:
+		_tab(tabs, entry[1], slot == entry[0], func() -> void: cosmetics(entry[0]))
+	_gap(body, 8)
+	var items := _cosmetic_items(actor, slot)
+	if items.is_empty():
+		_empty(body, "这一类还没有适合它的装扮")
+	else:
+		var grid := _grid(body, 3, 8)
+		for item in items:
+			_cosmetic_card(grid, actor, item)
+	app.fit_compact_menu(body, true)
+
+func furniture() -> void:
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return
+	body = app.open_compact_menu(FURNITURE_WIDTH, 250)
+	body.add_theme_constant_override("separation", 0)
+	_back_header(body, "桌面家具", show_pet_for_mode())
+	_gap(body, 8)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 6)
+	body.add_child(list)
+	for id in pet.Profiles.FURNITURE_ART:
+		_furniture_row(list, pet, id)
+	app.fit_compact_menu(body)
+
+func settings() -> void:
+	var pet = app.desktop_view.pet_life
+	body = app.open_compact_menu(SETTINGS_WIDTH, 400)
+	body.add_theme_constant_override("separation", 0)
+	_back_header(body, "桌宠设置", show_pet_for_mode())
+	_gap(body, 8)
+	var size_mode := "typing" if app.typing_mode() else "pet"
+	app.build_window_size_control(body, size_mode, 14)
+	var reset := Button.new()
+	reset.text = "恢复默认大小"
+	reset.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	reset.focus_mode = Control.FOCUS_NONE
+	reset.custom_minimum_size = Vector2(0, 26)
+	reset.add_theme_font_size_override("font_size", 11 + (2 if app.model.state.settings.large_text else 0))
+	_style(reset, Color.TRANSPARENT, Color("f3e6cd"), Color("ead8b8"), Color.TRANSPARENT, 8)
+	reset.pressed.connect(func() -> void:
+		app.set_companion_scale(size_mode, 2.0)
+		settings())
+	body.add_child(reset)
+	_gap(body, 8)
+	var settings: Dictionary = app.model.state.settings
+	_toggle_row(body, "始终置顶", bool(settings.topmost), func(on: bool) -> void:
+		settings.topmost = on
+		app.apply_mode()
+		app.commit("", "")
+		settings())
+	_toggle_row(body, "环境静音", bool(settings.camp_mute), func(on: bool) -> void:
+		settings.camp_mute = on
+		app.audio.desktop_mute = on
+		app.commit("", "")
+		settings())
+	_toggle_row(body, "减少动作", bool(settings.reduced_motion), func(on: bool) -> void:
+		settings.reduced_motion = on
+		app.commit("", "")
+		app.desktop_view.refresh()
+		settings())
+	if app.typing_mode():
+		_toggle_row(body, "键位反馈", bool(settings.typing_key_feedback), func(on: bool) -> void:
+			app.set_typing_key_feedback(on)
+			settings())
+	_gap(body, 10)
+	_section(body, "陪伴方式")
+	var modes := _hbox(body, 5)
+	var pet_life = app.desktop_view.pet_life
+	var current_mode: String = pet_life.life.mode if is_instance_valid(pet_life) else "free"
+	var labels := {"free": "自由活动", "quiet": "安静陪伴", "focus": "专注陪伴", "rest": "休息"}
+	for id in ["free", "quiet", "focus", "rest"]:
+		_segment(modes, labels[id], current_mode == id, func() -> void: _set_mode(id))
+	_gap(body, 10)
+	_section(body, "活跃程度")
+	var levels := _hbox(body, 5)
+	var current_level: String = pet_life.life.activity if is_instance_valid(pet_life) else "natural"
+	for entry in [["quiet", "安静"], ["natural", "自然"], ["lively", "活泼"]]:
+		_segment(levels, entry[1], current_level == entry[0], func() -> void: _set_activity(entry[0]))
+	app.fit_compact_menu(body)
+
+func show_pet_for_mode() -> Callable:
+	return show_typing if app.typing_mode() else show_pet
+
+# ------------------------------------------------------------------ 头部
+
+func _header(parent: Container, actor: String, title: String, subtitle: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.custom_minimum_size.y = 46
+	parent.add_child(row)
+	var chip := PanelContainer.new()
+	chip.custom_minimum_size = Vector2(46, 46)
+	var chip_style := Kit.paper(Color("f4e9d2"), Color("ddc8a6"), 11, 1)
+	chip_style.set_content_margin_all(3)
+	chip.add_theme_stylebox_override("panel", chip_style)
+	row.add_child(chip)
+	var frame := TextureRect.new()
+	frame.texture = app.art.portrait(actor)
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(frame)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 1)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(box)
+	var name_label := _label(box, title, 16, Kit.INK, true)
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var status := _label(box, subtitle, 11, Kit.INK_MUTED)
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+func _back_header(parent: Container, title: String, back: Callable) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.custom_minimum_size.y = 30
+	parent.add_child(row)
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(28, 28)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = "返回"
+	_style(button, Color.TRANSPARENT, Color("f3e6cd"), Color("ead8b8"), Color.TRANSPARENT, 9)
+	button.draw.connect(func() -> void:
+		var center := (button.size * .5).floor()
+		button.draw_polyline(PackedVector2Array([
+			center + Vector2(2, -5), center + Vector2(-3, 0), center + Vector2(2, 5)]),
+			Kit.INK_SOFT, 1.8, true))
+	button.pressed.connect(back)
+	row.add_child(button)
+	var label := _label(row, title, 15, Kit.INK, true)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+# ------------------------------------------------------------------ 基础控件
+
+func _label(parent: Container, value: String, size: int, color: Color, bold: bool = false) -> Label:
+	var node := Label.new()
+	node.text = value
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	node.add_theme_color_override("font_color", color)
+	if bold:
+		node.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .42))
+	node.add_theme_font_size_override("font_size", size + (2 if app.model.state.settings.large_text else 0))
+	parent.add_child(node)
+	return node
+
+func _style(button: Button, fill: Color, hover: Color, pressed: Color, edge: Color, radius: int = 9,
+		disabled_fill: Color = DISABLED_BG) -> void:
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var color := fill
+		var border := edge
+		if state == "hover":
+			color = hover
+		elif state == "pressed" or state == "hover_pressed":
+			color = pressed
+		elif state == "disabled":
+			color = disabled_fill
+		var style := StyleBoxFlat.new()
+		style.bg_color = color
+		style.border_color = border
+		style.set_border_width_all(1 if border.a > 0.0 else 0)
+		style.set_corner_radius_all(radius)
+		style.content_margin_left = 8
+		style.content_margin_right = 8
+		style.content_margin_top = 3
+		style.content_margin_bottom = 3
+		style.anti_aliasing = true
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_stylebox_override("focus", Kit.outline(Kit.LEAF, radius, 1))
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(state, Kit.INK)
+	button.add_theme_color_override("font_disabled_color", Color("a2967f"))
+
+func _selected_style(button: Button) -> void:
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = CHIP_BG if state != "hover" else Color("f3f7ea")
+		style.border_color = CHIP_EDGE
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(9)
+		style.content_margin_left = 8
+		style.content_margin_right = 8
+		style.content_margin_top = 3
+		style.content_margin_bottom = 3
+		button.add_theme_stylebox_override(state, style)
+	button.add_theme_color_override("font_color", Kit.LEAF_DARK)
+	button.add_theme_color_override("font_hover_color", Kit.LEAF_DARK)
+	button.add_theme_color_override("font_pressed_color", Kit.LEAF_DARK)
+	button.add_theme_color_override("font_hover_pressed_color", Kit.LEAF_DARK)
+
+func _hbox(parent: Container, separation: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", separation)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(row)
+	return row
+
+func _grid(parent: Container, columns: int, separation: int) -> GridContainer:
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.add_theme_constant_override("h_separation", separation)
+	grid.add_theme_constant_override("v_separation", separation)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(grid)
+	return grid
+
+func _gap(parent: Container, height: int) -> void:
+	var gap := Control.new()
+	gap.custom_minimum_size.y = height
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(gap)
+
+func _section(parent: Container, title: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	parent.add_child(row)
+	var line := ColorRect.new()
+	line.color = Color("e6d5b8")
+	line.custom_minimum_size = Vector2(12, 1)
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(line)
+	_label(row, title, 11, Kit.INK_MUTED)
+	var rest := ColorRect.new()
+	rest.color = Color("e6d5b8")
+	rest.custom_minimum_size = Vector2(0, 1)
+	rest.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(rest)
+	_gap(parent, 4)
+
+func _empty(parent: Container, value: String) -> void:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", Kit.paper(Color("f8f1e1"), Color("e6d5b8"), 10, 1))
+	parent.add_child(card)
+	var label := _label(card, value, 12, Kit.INK_MUTED)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# ------------------------------------------------------------------ 项目
+
+func _tile(parent: Container, alias: String, title: String, action: Callable, height: float = 54.0) -> Button:
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(0, height)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = title
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
+	parent.add_child(button)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 1)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 2
+	box.offset_right = -2
+	box.offset_top = 5
+	box.offset_bottom = -4
+	button.add_child(box)
+	var icon := TextureRect.new()
+	icon.texture = app.art.texture(alias)
+	icon.custom_minimum_size = Vector2(23, 23)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(icon)
+	var label := _label(box, title, 12, Kit.INK_SOFT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.pressed.connect(action)
+	return button
+
+func _row(parent: Container, alias: String, title: String, action: Callable, disabled: bool = false) -> Button:
+	var button := Button.new()
+	button.text = title
+	button.custom_minimum_size = Vector2(0, 34)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_NONE
+	button.disabled = disabled
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.tooltip_text = title
+	button.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 9)
+	button.icon = app.art.texture(alias)
+	button.expand_icon = true
+	button.add_theme_constant_override("icon_max_width", 18)
+	parent.add_child(button)
+	button.pressed.connect(action)
+	return button
+
+func _toggle_row(parent: Container, title: String, on: bool, action: Callable) -> Button:
+	var button := _row(parent, "", title, func() -> void: action.call(not on))
+	button.icon = null
+	var knob := HBoxContainer.new()
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	knob.add_theme_constant_override("separation", 6)
+	button.add_child(knob)
+	knob.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	knob.offset_left = -46
+	knob.offset_right = -10
+	knob.offset_top = -10
+	knob.offset_bottom = 10
+	var state := _label(knob, "开" if on else "关", 11, Kit.LEAF_DARK if on else Kit.INK_MUTED)
+	state.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var track := Panel.new()
+	track.custom_minimum_size = Vector2(30, 17)
+	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var track_style := Kit.paper(Color("9fb584") if on else Color("e0d7c5"), Color("8fa676") if on else Color("d3c8b4"), 9, 1)
+	track.add_theme_stylebox_override("panel", track_style)
+	knob.add_child(track)
+	var dot := Panel.new()
+	dot.custom_minimum_size = Vector2(13, 13)
+	dot.position = Vector2(14, 2) if on else Vector2(2, 2)
+	dot.size = Vector2(13, 13)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var dot_style := Kit.paper(Color("fffdf6"), Color("fffdf6"), 7, 0)
+	dot.add_theme_stylebox_override("panel", dot_style)
+	track.add_child(dot)
+	return button
+
+func _segment(parent: Container, title: String, selected: bool, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = title
+	button.custom_minimum_size = Vector2(0, 30)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_font_size_override("font_size", 12 + (2 if app.model.state.settings.large_text else 0))
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 9)
+	if selected:
+		_selected_style(button)
+	parent.add_child(button)
+	button.pressed.connect(action)
+	return button
+
+func _tab(parent: Container, title: String, selected: bool, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = title
+	button.custom_minimum_size = Vector2(0, 28)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_font_size_override("font_size", 12 + (2 if app.model.state.settings.large_text else 0))
+	_style(button, Color("f8f1e1"), CARD_HOVER, CARD_PRESS, Color("e6d5b8"), 8)
+	if selected:
+		_selected_style(button)
+	parent.add_child(button)
+	button.pressed.connect(action)
+	return button
+
+# ------------------------------------------------------------------ 卡牌
+
+func _companion_card(parent: Container, actor: String, current: bool) -> void:
+	var unlocked: bool = actor in app.model.state.profile.unlocked
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(80, 100)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
+	button.tooltip_text = String(info.name) if unlocked else String(info.name) + " · " + app.model.guard_unlock_hint(actor)
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
+	if current:
+		_selected_style(button)
+	parent.add_child(button)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 1)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 3
+	box.offset_right = -3
+	box.offset_top = 6
+	box.offset_bottom = -5
+	button.add_child(box)
+	var frame := TextureRect.new()
+	frame.texture = app.art.portrait(actor)
+	frame.custom_minimum_size = Vector2(48, 48)
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not unlocked:
+		frame.modulate = Color(1, 1, 1, .38)
+	box.add_child(frame)
+	var name_label := _label(box, String(info.name), 12, Kit.INK if unlocked else Kit.INK_MUTED)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var state := "当前" if current else "已解锁" if unlocked else "未解锁"
+	var color := Kit.LEAF_DARK if current else Kit.INK_MUTED
+	var state_label := _label(box, state, 10, color)
+	state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.pressed.connect(func() -> void:
+		if not unlocked:
+			app.notify(String(info.name) + " · " + app.model.guard_unlock_hint(actor))
+			return
+		if actor != app.model.state.camp.selected_companion_id:
+			app.model.camp_goals.select_actor(actor)
+			app.commit("换上了 " + String(info.name), "click")
+		app.close_modal())
+
+func _cosmetic_items(actor: String, slot: String) -> Array:
+	var result: Array = []
+	for item in app.model.cosmetic_shop.items:
+		if item.get("slot", "") == slot and actor in item.targets:
+			result.append(item)
+	var owned: Array = app.model.state.profile.cosmetics.owned
+	result.sort_custom(func(a, b) -> bool:
+		var a_owned: bool = a.id in owned
+		var b_owned: bool = b.id in owned
+		if a_owned != b_owned:
+			return a_owned
+		return int(a.get("price", 0)) < int(b.get("price", 0)))
+	return result
+
+func _cosmetic_card(parent: Container, actor: String, item: Dictionary) -> void:
+	var profile: Dictionary = app.model.state.profile
+	var shop = app.model.cosmetic_shop
+	var outfit: Dictionary = shop.outfit(profile, actor)
+	var worn: bool = String(outfit.get(item.get("slot", ""), "")) == String(item.id)
+	var owned: bool = item.id in profile.cosmetics.owned
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(108, 112)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = String(item.name)
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
+	if worn:
+		_selected_style(button)
+	parent.add_child(button)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 1)
+	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.offset_left = 4
+	box.offset_right = -4
+	box.offset_top = 5
+	box.offset_bottom = -5
+	button.add_child(box)
+	var preview := TextureRect.new()
+	preview.texture = app.cosmetic_visuals.item_texture(String(item.id))
+	preview.custom_minimum_size = Vector2(58, 58)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	preview.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not owned:
+		preview.modulate = Color(1, 1, 1, .72)
+	box.add_child(preview)
+	var name_label := _label(box, String(item.name), 11, Kit.INK)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var detail: String = "使用中" if worn else "已拥有" if owned else str(shop.price_text(item))
+	var color := Kit.LEAF_DARK if worn else Kit.INK_MUTED
+	_label(box, detail, 10, color).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.pressed.connect(func() -> void: _wear_or_buy(actor, item, worn, owned))
+
+func _wear_or_buy(actor: String, item: Dictionary, worn: bool, owned: bool) -> void:
+	if app.save_failure or app.store.blocked:
+		app.notify("存档暂时不可写，先处理保存问题")
+		return
+	var profile: Dictionary = app.model.state.profile
+	var shop = app.model.cosmetic_shop
+	var outfit: Dictionary = shop.outfit(profile, actor)
+	if worn:
+		outfit.erase(String(item.slot))
+		var problem: String = shop.apply_outfit(profile, actor, outfit)
+		if not problem.is_empty():
+			app.notify(problem)
+			return
+		app.commit("已取下 " + String(item.name), "")
+	else:
+		outfit[String(item.slot)] = String(item.id)
+		if owned:
+			var problem: String = shop.apply_outfit(profile, actor, outfit)
+			if not problem.is_empty():
+				app.notify(problem)
+				return
+			app.commit("已换上 " + String(item.name), "")
+		else:
+			var shortfall: String = shop.cost_problem(profile, item, app.model.state.camp.materials)
+			if not shortfall.is_empty():
+				app.notify(shortfall)
+				return
+			if not app.flush_save():
+				app.notify("存档尚未写入，稍后再试")
+				return
+			var problem: String = app.model.buy_and_equip_cosmetic(String(item.id), actor, outfit)
+			if not problem.is_empty():
+				app.notify(problem)
+				return
+			app.commit("已购买并换上 " + String(item.name), "coin")
+		app.desktop_view.refresh()
+	cosmetics(String(item.slot))
+
+func _furniture_row(parent: Container, pet, id: String) -> void:
+	var spec: Dictionary = pet.Profiles.FURNITURE[id]
+	var owned: bool = id in pet.life.furniture
+	var placed: bool = String(pet.life.placed) == id
+	var price: int = app.model.Economy.shop_price(spec.price)
+	var action := ""
+	if placed:
+		action = "收起"
+	elif owned:
+		action = "摆放"
+	else:
+		action = "购买"
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(0, 54)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.tooltip_text = String(spec.hint)
+	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
+	if placed:
+		_selected_style(button)
+	parent.add_child(button)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 9)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 10
+	row.offset_right = -10
+	button.add_child(row)
+	var icon := TextureRect.new()
+	icon.texture = app.art.texture(spec.icon)
+	icon.custom_minimum_size = Vector2(34, 34)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not owned:
+		icon.modulate = Color(1, 1, 1, .55)
+	row.add_child(icon)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 0)
+	row.add_child(box)
+	_label(box, String(spec.name), 13, Kit.INK, true)
+	var detail: String = "已摆放" if placed else "已拥有" if owned else "%s 金币" % app.model.Economy.format(price)
+	_label(box, detail, 10, Kit.LEAF_DARK if placed else Kit.INK_MUTED)
+	var action_label := _label(row, action, 11, Kit.LEAF_DARK if owned else Kit.COIN_INK)
+	action_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(func() -> void: _use_furniture(pet, id, owned, placed))
+
+func _use_furniture(pet, id: String, owned: bool, placed: bool) -> void:
+	if placed:
+		pet.remove_prop(true)
+		app.commit("已收起家具", "")
+		furniture()
+		return
+	if owned:
+		app.close_modal()
+		pet.show_furniture(id)
+		app.commit("家具摆好了", "")
+		return
+	if app.save_failure or app.store.blocked:
+		app.notify("存档暂时不可写，先处理保存问题")
+		return
+	var problem: String = app.model.camp_goals.buy_furniture(id)
+	if not problem.is_empty():
+		app.notify(problem)
+		return
+	app.close_modal()
+	pet.show_furniture(id)
+	app.commit("买下并摆好了", "coin")
+
+# ------------------------------------------------------------------ 行为
+
+func _care(kind: String) -> void:
+	var view = app.desktop_view
+	app.close_modal()
+	if kind == "feed":
+		view.feed_selected("snack")
+		return
+	view.interact(kind)
+
+func _set_mute(on: bool) -> void:
+	app.model.state.settings.camp_mute = on
+	app.audio.desktop_mute = on
+	app.commit("", "")
+	show_typing()
+
+func _set_mode(id: String) -> void:
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return
+	pet.set_mode(id)
+	if id == "rest":
+		app.model.state.camp.sleep = true
+	else:
+		app.model.state.camp.sleep = false
+	app.commit("", "")
+	settings()
+
+func _set_activity(id: String) -> void:
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return
+	pet.set_activity(id)
+	app.commit("", "")
+	settings()
+
+func _pet_mode() -> String:
+	var pet = app.desktop_view.pet_life
+	return pet.life.mode if is_instance_valid(pet) else ""
+
+func _actor_name(actor: String) -> String:
+	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
+	return String(info.get("name", actor))
+
+func _pet_status() -> String:
+	var camp: Dictionary = app.model.state.camp
+	var pet = app.desktop_view.pet_life
+	if not is_instance_valid(pet):
+		return "休息中" if camp.sleep else "安静地待着"
+	var mode: String = pet.life.mode
+	if mode == "rest":
+		return "休息中"
+	if mode == "focus":
+		return "专注陪伴中"
+	if mode == "quiet":
+		return "安静陪伴中"
+	match String(pet.state):
+		"sleep":
+			return "睡着啦"
+		"walk":
+			return "散步中"
+		"play":
+			return "玩耍中"
+		"stroke":
+			return "被摸得很舒服"
+		"approach_food":
+			return "有点饿了"
+		"approach_toy":
+			return "想找玩具"
+		"approach_furniture":
+			return "在摆弄家具"
+		"special":
+			return "出神中"
+		"surprise":
+			return "好奇中"
+		"rest":
+			return "休息中"
+	return "发呆中"
+
+func _typing_status() -> String:
+	if app.model.state.settings.camp_mute:
+		return "安静地陪你敲键盘 · 已静音"
+	return "跟着你的节奏敲键盘"

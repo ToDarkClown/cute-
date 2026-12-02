@@ -215,91 +215,21 @@ func menu_button(parent: Container, title: String, action: Callable, alias: Stri
 		btn.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	return btn
 
+## S6 桌宠第一阶段：两个模式各用一份入口配置，共用同一套紧凑菜单组件。
+## 旧的大型管理面板与收藏/商城/小游戏入口不再出现在桌宠侧。
+var pet_ui: RefCounted
+
+func pet_menu_ui() -> RefCounted:
+	if pet_ui == null:
+		pet_ui = load("res://scripts/garden_guard/s6_pet_menu.gd").new(app)
+	return pet_ui
+
 func typing_menu() -> void:
-	var body: VBoxContainer = app.open_companion_menu("萝卜猫打字模式", true, 540, true, false)
-	app.add_window_size_control(body)
-	var feedback := info_card(body, "敲击反馈", "", null, FEATURE_TINT)
-	var toggle := CheckButton.new()
-	toggle.name = "TypingKeyFeedback"
-	toggle.text = "键位反馈"
-	toggle.button_pressed = app.model.state.settings.typing_key_feedback
-	feedback.add_child(toggle)
-	toggle.toggled.connect(app.set_typing_key_feedback)
-	text(feedback, "关闭时只显示敲击节奏。开启后，旁人也能看到对应键位。", 16)
-	var card := card_section(body, "切换模式")
-	if not app.typing_input.supported() or app.typing_input.failed:
-		text(card, "后台键盘输入不可用。可返回桌宠后重新进入。", 16)
-	var destinations := card_grid(card, 3, true)
-	for entry in [["返回主线塔防","main"],["返回小院","garden"],["返回桌宠","pet"]]:
-		menu_button(destinations,entry[0],app.switch_mode.bind(entry[1])).alignment=HORIZONTAL_ALIGNMENT_CENTER
-	var actions := card_grid(body, 2, true)
-	menu_button(actions, "设置", app.open_settings, "settings_button")
-	menu_button(actions, "隐藏到托盘", app.hide_desktop)
+	pet_menu_ui().show_typing()
 
 func pet_menu() -> void:
-	var body: VBoxContainer=app.open_companion_menu("桌宠菜单",true,600,true,false)
-	app.add_window_size_control(body)
-	var view=app.desktop_view
-	var camp: Dictionary = app.model.state.camp
-	var actor: Dictionary=app.model.lookup(app.model.data.guardians,camp.selected_companion_id)
-	var companion := info_card(body, "伙伴互动", "", app.art.portrait(actor.id), FEATURE_TINT, 10)
-	var heading := companion.get_child(0) as HBoxContainer
-	var status: Label = app.label(heading, actor.name + (" · 休息中" if camp.sleep else ""), Vector2.ZERO, 15)
-	status.add_theme_color_override("font_color", Color("52603d"))
-	var care := card_grid(companion, 3, true)
-	menu_button(care,"摸摸",func():app.close_modal();view.interact("pet"),"hand_icon")
-	menu_button(care,"喂食",food,"s5_camp_snack")
-	menu_button(care,"唤醒" if camp.sleep else "休息",func():app.close_modal();view.interact("sleep"),"rest_mat")
-	var more := card_grid(companion, 2, true)
-	menu_button(more,"陪伴玩具",companion_toys_menu,"s5_camp_pea")
-	menu_button(more,"更换伙伴",companions,"s5_mode_pet")
-	menu_button(more,"桌面家具",pet_furniture,"rest_mat")
-	menu_button(more,"快捷栏",func():app.close_modal();view.toggle_quick_bar(),"hand_icon")
-	for row in [care, more]:
-		for action in row.get_children():
-			action.custom_minimum_size.y = 46
-	affection_card(companion, actor.id, true, true)
+	pet_menu_ui().show_pet()
 
-	var destinations := card_grid(body, 2, true)
-	var games := info_card(destinations, "小游戏", "分数挑战与金币机台", app.art.texture("s5_camp_ball"), Color("f9ead0"), 10)
-	feature_action(choice(games, "打开小游戏", play_menu), Color("785137"))
-	var shop := info_card(destinations, "装扮商城", "萝卜小铺 · 装扮与玩具", app.art.texture("supply_satchel"), Color("f2e7e0"), 10)
-	var shop_entry := choice(shop, "逛萝卜小铺", app.open_shop)
-	shop_entry.name = "PetShopButton"
-	feature_action(shop_entry, Color("795143"))
-
-	var collection := card_grid(card_section(body, "收藏"), 2, true)
-	menu_button(collection,"生活图鉴",pet_journal.bind(camp.selected_companion_id),"s4_report")
-	menu_button(collection,"卡牌图鉴",card_dex.bind(pet_menu),"coin")
-	if not camp.companion_affection.photos.is_empty():
-		menu_button(collection, "伙伴相册", collections, "s4_report")
-	var system := card_grid(card_section(body, "模式与窗口"), 2, true)
-	menu_button(system,"陪伴模式",pet_modes,"rest_mat")
-	menu_button(system,"打字模式",func():app.switch_mode("typing"),"s5_mode_pet")
-	menu_button(system,"设置",app.open_settings,"settings_button")
-	menu_button(system,"隐藏到托盘",app.hide_desktop)
-	add_return_to_main_button()
-	var garden_button := menu_button(app.modal_actions, "回小院", func(): app.switch_mode("garden"))
-	garden_button.custom_minimum_size = Vector2(140, 44)
-	garden_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	app.modal_actions.move_child(garden_button, 1)
-
-func add_return_to_main_button() -> void:
-	var return_button := menu_button(app.modal_actions, "回主线", func(): app.switch_mode("main"))
-	return_button.custom_minimum_size = Vector2(140, 44)
-	return_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	app.modal_actions.move_child(return_button, 0)
-
-func feature_action(button: Button, fill: Color) -> void:
-	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var base_style := button.get_theme_stylebox("normal") as StyleBoxFlat
-	for state in ["normal", "hover", "pressed", "hover_pressed"]:
-		var style := base_style.duplicate() as StyleBoxFlat
-		style.bg_color = fill if state == "normal" else fill.darkened(0.12)
-		style.border_color = fill
-		button.add_theme_stylebox_override(state, style)
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
-		button.add_theme_color_override(state, Color("fff9ed"))
 func mission(level_id: String, scroll_offset: int = 0) -> void:
 	var m=app.model
 	if pending_level!=level_id:pending_level=level_id;pending_modifier="";pending_elite=false
@@ -904,68 +834,8 @@ func garden_menu(section: String="") -> void:
 		"收藏": "wishes", "图鉴": "codex", "系统": "settings"}.get(garden_section, "overview")
 	app.open_manage_center(page)
 func companions() -> void:
-	var m=app.model;var body=page("伙伴与32条口味记录")
-	var current_id: String = m.state.camp.selected_companion_id
-	var roster := card_section(body, "伙伴")
-	for actor in m.guardian_ids_by_food():
-		if actor not in m.s5.companions:
-			continue
-		var d=m.lookup(m.data.guardians,actor)
-		var locked: bool=actor not in m.state.profile.unlocked
-		var current: bool=actor==current_id
-		var tasted=[]
-		for r in m.s5.recipes:
-			if actor+"|"+r.id in m.state.camp.tastes:tasted.append(r.name)
-		var status: String=m.guard_unlock_hint(actor)+"\n" if locked else ""
-		status+=("尝过："+"、".join(tasted)) if not tasted.is_empty() else "还没尝过料理"
-		if m.camp_goals.knows_favorite(actor):
-			var favorite: Dictionary = m.lookup(m.s5.recipes, m.s5.favorite_meals[actor])
-			status += "\n最喜欢 " + favorite.name
-		var card:=info_card(roster,d.name+(" · 当前伙伴" if current else ""),status,app.art.portrait(actor),FEATURE_TINT if current else QUIET_TINT if locked else Color("fff9eb"))
-		if not locked:
-			affection_card(card, actor)
-		choice(card,"未解锁" if locked else "选择伙伴",func():
-			if m.camp_goals.select_actor(actor):app.commit();app.close_modal(),"",locked)
-
-func affection_card(card: VBoxContainer, actor: String, current: bool = false, compact: bool = false) -> void:
-	var goals = app.model.camp_goals
-	var value: int = goals.affection(actor)
-	var milestone := "初见" if value < goals.AFFECTION_GREETING else "熟悉" if value < goals.AFFECTION_MAX else "亲近"
-	text(card, "好感度 %d / %d · %s" % [value, goals.AFFECTION_MAX, milestone], 16)
-	var meter := ProgressBar.new()
-	meter.name = "AffectionProgress"
-	meter.max_value = goals.AFFECTION_MAX
-	meter.value = value
-	meter.show_percentage = false
-	meter.accessibility_name = "好感度"
-	meter.custom_minimum_size.y = 10
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color("e6d5b8")
-	track.set_corner_radius_all(5)
-	var fill := track.duplicate() as StyleBoxFlat
-	fill.bg_color = Color("ba665f")
-	meter.add_theme_stylebox_override("background", track)
-	meter.add_theme_stylebox_override("fill", fill)
-	card.add_child(meter)
-	if value < goals.AFFECTION_GREETING:
-		text(card, "%d 点解锁主动招呼。%s" % [goals.AFFECTION_GREETING, "" if compact else "试试摸头、喂食或陪玩。"], 14)
-	elif value < goals.AFFECTION_MAX:
-		text(card, "%d 点解锁亲昵动作和合照。%s" % [goals.AFFECTION_MAX, "" if compact else "尝试新的互动可以增加好感度。"], 14)
-	elif current:
-		var actions := card_grid(card, 2, true)
-		menu_button(actions, "亲昵互动", func():
-			app.close_modal()
-			if goals.show_affection("close"):
-				app.desktop_view.refresh()
-				if actor == "bell":app.audio.sound("bell_chime", false)
-		, "heart_icon")
-		var saved: bool = actor in app.model.state.camp.companion_affection.photos
-		menu_button(actions, "查看合照" if saved else "拍合照", func():
-			if saved:
-				companion_photo(actor)
-			elif not app.save_failure and not app.store.blocked and goals.take_photo(actor) and app.commit("合照已收入相册", ""):
-				companion_photo(actor)
-		, "s4_report")
+	# 桌宠侧的伙伴选择已收成紧凑头像网格；完整口味与好感记录在小院管理中心。
+	pet_menu_ui().companions()
 
 func companion_photo(actor: String) -> void:
 	var reaction: Dictionary = app.model.camp_goals.REACTIONS[actor]
@@ -1016,104 +886,12 @@ func food() -> void:
 			choice(crop, "喂食", func():app.close_modal();app.desktop_view.feed_selected(id), "", stock <= 0)
 
 func pet_furniture() -> void:
-	var pet = app.desktop_view.pet_life
-	if not is_instance_valid(pet):
-		return
-	var body := page("桌面家具")
-	var collection: Array = pet.life.furniture
-	for id in pet.Profiles.FURNITURE_ART:
-		var spec: Dictionary = pet.Profiles.FURNITURE[id]
-		var card := info_card(body, spec.name, spec.hint, app.art.texture(spec.icon))
-		if id == pet.life.placed:
-			choice(card, "已摆放 · 收起", func():
-				pet.remove_prop(true)
-				pet_furniture())
-		elif id in collection:
-			choice(card, "摆到桌面", func():
-				app.close_modal()
-				pet.show_furniture(id))
-		else:
-			choice(card, "购买 · %s 金币" % app.model.Economy.format(app.model.Economy.shop_price(spec.price)), func():
-				if app.save_failure or app.store.blocked:
-					return
-				var result: String = app.model.camp_goals.buy_furniture(id)
-				if result.is_empty():
-					app.commit("已永久收入家具", "")
-					pet_furniture()
-				else:
-					app.notify(result)
-			, "", app.model.state.profile.coins < app.model.Economy.shop_price(spec.price) or app.save_failure or app.store.blocked)
-	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
+	# 家具面板已收成轻量摆放工具，逻辑与坐标管理不变。
+	pet_menu_ui().furniture()
 
 func pet_modes() -> void:
-	var pet = app.desktop_view.pet_life
-	if not is_instance_valid(pet):
-		return
-	var body := page("陪伴模式")
-	var activity_card := info_card(body, "桌宠活跃度", "影响自主走动与探索。")
-	var level := OptionButton.new()
-	var levels: Array = pet.Profiles.ACTIVITY.keys()
-	for id in levels:
-		level.add_item(pet.Profiles.ACTIVITY[id])
-	level.select(levels.find(pet.life.activity))
-	level.item_selected.connect(func(index: int): pet.set_activity(levels[index]))
-	activity_card.add_child(level)
-	var descriptions := {
-		"free": "散步、探索，主动使用玩具和家具。",
-		"quiet": "减少走动，以观察、呼吸和小憩为主。",
-		"focus": "安静陪伴，可启动专注计时。",
-		"rest": "优先打盹，恢复精力。"
-	}
-	for id in pet.Profiles.MODES:
-		var card := info_card(body, pet.Profiles.MODES[id], descriptions[id], app.art.texture("rest_mat"))
-		choice(card, "当前模式" if pet.life.mode == id else "切换", func():
-			app.close_modal()
-			pet.set_mode(id)
-		, "", pet.life.mode == id)
-		if id == "focus":
-			var text := "开始 25 分钟"
-			if pet.focus_left > 0:
-				text = "重新开始 · 还剩 %d 分钟" % ceili(pet.focus_left / 60.0)
-			choice(card, text, func():app.close_modal();pet.start_focus(25))
-			if pet.focus_left > 0:
-				choice(card, "结束计时", func():app.close_modal();pet.set_mode("focus"))
-	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
-
-func pet_journal(actor: String) -> void:
-	var profiles = app.model.camp_goals.PetProfiles
-	var life: Dictionary = app.model.state.camp.pet_life
-	var record: Dictionary = life.actors.get(actor, {"bond": 0, "mood": 72, "fullness": 76, "energy": 82, "seen": []})
-	var body := page("生活图鉴")
-	var picker := OptionButton.new()
-	var available: Array = app.model.state.profile.unlocked.filter(func(id): return profiles.ACTORS.has(id))
-	for id in available:
-		picker.add_item(app.model.lookup(app.model.data.guardians, id).name)
-	picker.select(available.find(actor))
-	picker.item_selected.connect(func(index: int):pet_journal.call_deferred(available[index]))
-	body.add_child(picker)
-	var status := "亲密度 %d　心情 %d　饱腹 %d　精力 %d" % [record.bond, record.mood, record.fullness, record.energy]
-	var notes := info_card(body, "陪伴记录", status, app.art.portrait(actor))
-	var pet = app.desktop_view.pet_life
-	if is_instance_valid(pet) and pet.actor == actor:
-		var has_special: bool = record.bond >= profiles.BOND_SPECIAL
-		choice(notes, "专属互动" if has_special else "亲密度 %d 解锁专属互动" % profiles.BOND_SPECIAL, func():
-			app.close_modal()
-			pet.special()
-		, "", not has_special)
-		if record.bond >= profiles.BOND_MEMENTO:
-			choice(notes, "展示伙伴纪念徽记", func():
-				app.close_modal()
-				pet.show_memento())
-	for id in profiles.EVENTS:
-		if id.begins_with("toy:") and id != "toy:" + profiles.ACTORS[actor].toy:
-			continue
-		var seen: bool = id in record.seen
-		if id.begins_with("furniture:") and id != "furniture:" + profiles.ACTORS[actor].furniture and not seen:
-			continue
-		if id in ["hungry", "bed"] and not seen:
-			continue
-		info_card(body, profiles.EVENTS[id], "已记录" if seen else "待发现", app.art.texture("heart_icon" if seen else "rest_mat"))
-	menu_button(app.modal_actions, "返回桌宠菜单", pet_menu)
+	# 陪伴方式与活跃程度并入桌宠设置，不再单独开一页。
+	pet_menu_ui().settings()
 
 func play_menu() -> void:
 	var body := page("小游戏", false, true, 960)

@@ -85,10 +85,10 @@ func check_interactions(app: Node) -> void:
 	pet.finish_food()
 	check(camp.materials.root == 1 and "favorite" in pet.record.seen, "feeding saves the preference and cannot settle again")
 
-	profile.coins = 1000
+	profile.coins = 10000000
 	goals.animate("idle")
 	for id in goals.TOYS:
-		var cost: int = goals.TOYS[id].price
+		var cost: int = app.model.Economy.shop_price(goals.TOYS[id].price)
 		var before: int = profile.coins
 		check(goals.buy_toy(id).is_empty() and profile.coins == before - cost, id + " purchase uses shared wallet")
 		check(not goals.buy_toy(id).is_empty() and profile.coins == before - cost, id + " cannot be charged twice")
@@ -201,7 +201,7 @@ func check_interactions(app: Node) -> void:
 		await check_prop_hint(app)
 		view.toggle_quick_bar()
 		await capture(app, "desktop")
-		for entry in [["journal", app.s4_menu.pet_journal.bind("bigmouth")], ["furniture", app.s4_menu.pet_furniture], ["modes", app.s4_menu.pet_modes]]:
+		for entry in [["furniture", app.s4_menu.pet_furniture], ["modes", app.s4_menu.pet_modes]]:
 			entry[1].call()
 			for i in 3:
 				await process_frame

@@ -53,6 +53,10 @@ var window_drag_mouse_offset := Vector2i.ZERO
 var companion_menu_layout: VBoxContainer
 var companion_menu_body: VBoxContainer
 var companion_menu_scroll: ScrollContainer
+## S6 桌宠浮层：宽度和高度按内容定制，主菜单不放滚动条。
+var menu_width := 548
+var compact_menu := false
+const MENU_PANEL_INSET := 10
 var aim_tool=""
 var aim_was_paused=false
 var reward_ready_at=0
@@ -240,7 +244,6 @@ func _ready() -> void:
 	ui_theme.set_constant("h_separation","CompanionMenuButton",10)
 	ui_theme.set_constant("h_separation","CompanionMenuCheck",10)
 	ui_theme.set_type_variation("CompanionMenuSlider","HSlider")
-	prewarm_arcade_covers.call_deferred()
 	for key in ["slider","grabber_area","grabber_area_highlight"]:
 		var track := StyleBoxFlat.new()
 		track.bg_color=Color("e2d7c2") if key=="slider" else Color("91a77e")
@@ -278,6 +281,9 @@ func _ready() -> void:
 	companion_menu.transient=not windows
 	companion_menu.always_on_top=windows
 	companion_menu.gui_embed_subwindows=true
+	# 菜单是一块浮在桌面上的圆角纸片：留出 8 px 让投影落在透明区。
+	companion_menu.transparent = true
+	companion_menu.transparent_bg = true
 	companion_menu.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	companion_menu.theme=ui_theme
 	companion_window.add_child(companion_menu)
@@ -335,7 +341,7 @@ func _ready() -> void:
 	resource_badges.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	root.add_child(resource_badges)
 	setup_tray()
-	if tray != null:boss_key.start(boss_binding(), get_window())
+	boss_key.start(boss_binding(), get_window())
 	for win in [get_window(),companion_window]:
 		win.focus_exited.connect(func():
 			if win==current_window():on_focus_exited())
@@ -381,12 +387,16 @@ func _ready() -> void:
 func finish_startup() -> void:
 	# The first native ShowWindow may inherit a launcher's minimized state.
 	# Restore the saved gameplay mode after Windows has created both HWNDs;
-	# only a later explicit minimize action should send this session to tray.
+	# only later user input should minimize this session.
 	await get_tree().process_frame
 	minimized_to_tray=false;companion_minimized=false;apply_mode()
 	startup_restoring=false
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
+	if not small_mode() and model.is_s5():
+		for map_id in ["M01", "M02", "M03"]:
+			if map_id != model.state.battle.map:
+				main_view.warm_scene_art(map_id)
 	for path in [SHOP_VIEW, MAP_EDITOR, CARD_OPENING]:
 		queue_interface(path)
 	if DisplayServer.get_name() != "headless":
@@ -555,7 +565,7 @@ func update_garden_presentation() -> void:
 			previous_frame_cap = Engine.max_fps
 		var show_garden := garden_surface_visible()
 		# Keep model ticks and tray input alive while the native viewport sleeps.
-		var cap := 60 if manage_open() else garden_fps() if show_garden else 15
+		var cap := 60 if manage_open() and manage_window.mode != Window.MODE_MINIMIZED else garden_fps() if show_garden else 15
 		if Engine.max_fps != cap:
 			Engine.max_fps = cap
 		var visual_mode := Node.PROCESS_MODE_INHERIT if show_garden else Node.PROCESS_MODE_DISABLED
@@ -702,14 +712,13 @@ func setup_tray() -> void:
 	tray.visible = false
 	add_child(tray)
 	tray_menu=NativeMenu.create_menu()
-	for entry in [["恢复当前窗口","restore"],["主战场","main"],["小院","garden"],["桌宠","pet"],["打字模式","typing"],["当前窗口大小…","size"],["隐藏到托盘","hide"],["退出并保存","quit"]]:
+	for entry in [["恢复当前窗口","restore"],["主战场","main"],["小院","garden"],["桌宠","pet"],["打字模式","typing"],["当前窗口大小…","size"],["退出并保存","quit"]]:
 		NativeMenu.add_item(tray_menu,entry[0],func(action):call_deferred("tray_action",action),Callable(),entry[1])
 	tray.pressed.connect(func(mouse_button,mouse_position):
 		if mouse_button==MOUSE_BUTTON_LEFT:call_deferred("restore_from_tray")
 		elif mouse_button==MOUSE_BUTTON_RIGHT:NativeMenu.popup(tray_menu,mouse_position))
 func tray_action(action: String) -> void:
 	if action=="quit":quit_game();return
-	if action=="hide":minimize_to_tray();return
 	if action in ["main","garden","pet","typing"]:
 		if action==model.state.mode:restore_from_tray()
 		else:switch_mode(action)
@@ -722,7 +731,7 @@ func matches_boss_key(event: InputEventKey) -> bool:
 	return BossKey.from_event(event) == boss_binding()
 
 func toggle_boss_key() -> void:
-	if minimized_to_tray or current_window().mode == Window.MODE_MINIMIZED:
+	if minimized_to_tray or (tray == null and current_window().mode == Window.MODE_MINIMIZED):
 		restore_from_tray()
 	else:
 		minimize_to_tray()
@@ -782,14 +791,16 @@ func minimize_to_tray() -> void:
 		hidden_arcade_position = companion_window.position
 	sync_typing_input(false)
 	if manage_open():close_manage_center()
-	if not small_mode() and not card_stage:main_size=get_window().size;main_position=get_window().position
+	if not small_mode() and not card_stage and get_window().mode != Window.MODE_MINIMIZED:
+		main_size=get_window().size;main_position=get_window().position
 	desktop_view.cancel_character_gesture()
 	desktop_view.cancel_furniture_drag()
 	remember_window();cancel_aim();main_view.cancel_drag();model.camp_goals.end_pet()
 	close_modal()
 	set_hidden_audio(true)
 	if tray==null:
-		current_window().unfocusable=false;current_window().mode=Window.MODE_MINIMIZED;return
+		minimize_window(current_window())
+		return
 	minimized_to_tray = true
 	companion_minimized = true
 	apply_mode()
@@ -856,7 +867,8 @@ func arcade_extent(logical: Vector2i, factor: float, screen_size: Vector2i) -> V
 func arcade_target_extent(logical: Vector2i, area: Vector2i) -> Vector2i:
 	var extent := arcade_extent(logical, arcade_scale(), area)
 	var saved_extent: Array = model.state.settings.get("arcade_window_sizes", {}).get(str(logical), [])
-	if saved_extent.size() == 2:
+	# 存档里若留了 0×0 / 极小尺寸（比如窗口最小化时被记下），直接忽略，避免把窗口缩没。
+	if saved_extent.size() == 2 and int(saved_extent[0]) > 100 and int(saved_extent[1]) > 100:
 		var saved_size := Vector2i(saved_extent[0], saved_extent[1])
 		extent = arcade_extent(logical, arcade_scale_for(saved_size, logical), area)
 		# Preserve rounding from a previous drag. Older wide windows are fitted to the cabinet.
@@ -896,8 +908,10 @@ func guard_arcade_geometry(dt: float) -> void:
 	var logical := ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
 	var want := float(logical.x) / float(logical.y)
 	var has := float(win.size.x) / maxf(1.0, float(win.size.y))
+	var fruit: bool = model.state.camp.activity.get("kind") == ArcadeRegistry.Arcade.Slots.FRUIT
+	var wrong_ratio := absf(win.size.x - win.size.y * want) > 1.2 if fruit else absf(want - has) > want * .02
 	# 先把坏状态记下来再纠正，否则改完 aspect 就比不出原来的比例了。
-	var broken: bool = absf(want - has) > want * .02 or win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND
+	var broken: bool = wrong_ratio or win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND
 	if win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
 		win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 	if win.content_scale_size != logical:
@@ -913,8 +927,13 @@ func guard_arcade_geometry(dt: float) -> void:
 
 func remember_arcade_size() -> void:
 	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
+	var logical := companion_window.content_scale_size
+	var extent := companion_window.size
+	if model.state.camp.activity.get("kind") == ArcadeRegistry.Arcade.Slots.FRUIT \
+			and absf(extent.x - extent.y * float(logical.x) / maxf(1.0, logical.y)) > 1.2:
+		return
 	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
-	sizes[str(companion_window.content_scale_size)]=[companion_window.size.x,companion_window.size.y]
+	sizes[str(logical)]=[extent.x,extent.y]
 	model.state.settings.arcade_window_sizes=sizes
 
 func setup_arcade_resize_grip() -> void:
@@ -1217,6 +1236,7 @@ func open_arcade_hub() -> void:
 	tooltip_style.dismiss()
 	arcade_hub_open = true
 	main_view.hide()
+	prewarm_arcade_covers()
 	poll_arcade_covers()
 	arcade_hub.pending_covers = arcade_cover_requests
 	arcade_hub.enter(model, art)
@@ -1299,6 +1319,42 @@ func close_companion_window() -> void:
 		desktop_view.exit_activity()
 	else:
 		quit_game()
+
+func arcade_audio_kind() -> String:
+	if card_stage:
+		return "play_pack"
+	return ArcadeRegistry.session_kind(model.state.camp) if small_mode() and desktop_view.activity_open() else ""
+
+func arcade_volume(kind: String) -> float:
+	return float(model.state.settings.get("arcade_volumes", {}).get(kind, 1.0))
+
+func set_arcade_volume(kind: String, gain: float) -> void:
+	var volumes: Dictionary = model.state.settings.get("arcade_volumes", {})
+	volumes[kind] = clampf(gain, 0.0, 1.0)
+	model.state.settings.arcade_volumes = volumes
+	update_arcade_mix()
+	if not preview:
+		request_save()
+
+func update_arcade_mix() -> void:
+	var kind := arcade_audio_kind()
+	var native_minimized := DisplayServer.get_name() != "headless" and current_window().mode == Window.MODE_MINIMIZED
+	audio.set_arcade_mix(not kind.is_empty(), arcade_volume(kind), minimized_to_tray or native_minimized)
+
+func minimize_arcade_window() -> void:
+	if not arcade_audio_kind().is_empty():
+		minimize_window(current_window())
+		update_arcade_mix()
+
+func minimize_window(window: Window) -> void:
+	if not window.visible or window.mode == Window.MODE_MINIMIZED:
+		return
+	tooltip_style.dismiss()
+	if OS.get_name() == "Windows" and boss_key.ready and window != get_window():
+		# Godot's mode setter rewrites the styles of borderless child windows.
+		boss_key.window_command("minimize", window)
+	else:
+		window.mode = Window.MODE_MINIMIZED
 
 func switch_mode(mode: String, opening_position: Variant = null) -> void:
 	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
@@ -1450,6 +1506,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 	clamp_window()
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
+	update_arcade_mix()
 	update_garden_presentation()
 	set_hidden_audio(false)
 func resize_companion(opening_position: Variant = null) -> void:
@@ -1476,7 +1533,7 @@ func clamp_window() -> void:
 		var target=Vector2i(clampi(win.position.x,area.position.x,maxi(area.position.x,area.end.x-win.size.x)),clampi(win.position.y,area.position.y,maxi(area.position.y,area.end.y-win.size.y)))
 		if win.position!=target:win.position=target
 	if companion_menu.visible:place_companion_menu()
-	if manage_open():
+	if manage_open() and manage_window.mode != Window.MODE_MINIMIZED:
 		place_manage_window()
 
 func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
@@ -1530,6 +1587,7 @@ func restore_companion_visibility() -> void:
 	# no-focus windows. Reapplying BORDERLESS uses SW_SHOWNOACTIVATE and
 	# restores the same HWND without stealing keyboard focus or recreating it.
 	if OS.get_name()=="Windows" and companion_window.borderless:DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS,true,companion_window.get_window_id())
+	if boss_key.ready and companion_window.unfocusable:boss_key.window_command("taskbar", companion_window)
 func flush_passthrough() -> void:
 	passthrough_queued=false
 	if companion_window==null or desktop_view==null:return
@@ -1609,18 +1667,24 @@ func _process(dt: float) -> void:
 		apply_mode()
 	if not aim_tool.is_empty() and model.state.battle.phase!="battle":cancel_aim()
 	poll_save()
+	var bridge_was_ready := boss_key.ready
 	var presses := boss_key.poll()
+	if not bridge_was_ready and boss_key.ready:
+		if companion_window.visible and companion_window.unfocusable:
+			boss_key.window_command("taskbar", companion_window)
 	if not is_instance_valid(boss_key_capture) and not typing_keeps_plain_keys():
 		for _press in range(presses):
 			toggle_boss_key()
 	if not applying_window:
 		guard_arcade_geometry(dt)
 		if small_mode() or minimized_to_tray:park_main_window()
-		if DisplayServer.get_name() != "headless" and not startup_restoring and not minimized_to_tray and current_window().mode==Window.MODE_MINIMIZED:call_deferred("minimize_to_tray")
-	var win=current_window();var visible=win.visible and win.mode!=Window.MODE_MINIMIZED
+	var win := current_window()
+	var visible := win.visible and win.mode != Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
-	if tray == null and visible:
-		set_hidden_audio(false)
+	var native_minimized := DisplayServer.get_name() != "headless" and win.mode == Window.MODE_MINIMIZED
+	set_hidden_audio(minimized_to_tray or (native_minimized and arcade_audio_kind().is_empty()
+		and (not manage_open() or manage_window.mode == Window.MODE_MINIMIZED)))
+	update_arcade_mix()
 	sync_typing_input(typing_mode() and not modal_open and (visible or typing_window_wait_until > 0))
 	if typing_listening and visible and typing_input.ready:
 		dispatch_typing_events(typing_events)
@@ -1821,6 +1885,8 @@ func confirm(message: String, action: Callable) -> void:
 
 func open_companion_menu(title: String, dismiss: bool, height: int, show_quit: bool = false, show_close_button: bool = true) -> VBoxContainer:
 	reset_modal(companion_menu)
+	menu_width = 548
+	compact_menu = false
 	menu_height=height
 	menu_dismissible=dismiss
 	companion_menu.title=title
@@ -1879,8 +1945,93 @@ func fit_companion_menu(body: VBoxContainer) -> void:
 	await get_tree().process_frame
 	if not is_instance_valid(body) or body != companion_menu_body:
 		return
-	var chrome := companion_menu_layout.get_combined_minimum_size().y - companion_menu_scroll.get_combined_minimum_size().y + 40
+	var scroll_height := companion_menu_scroll.get_combined_minimum_size().y if is_instance_valid(companion_menu_scroll) else 0.0
+	var chrome := companion_menu_layout.get_combined_minimum_size().y - scroll_height + 40
 	menu_fitted_height = clampi(ceili(chrome + body.get_combined_minimum_size().y), 170, menu_height)
+	place_companion_menu()
+	if not companion_menu.visible:
+		companion_menu.show()
+		companion_menu.grab_focus()
+	if toast.visible:
+		layout_notice()
+
+## S6 桌宠浮层：一块干净的圆角纸面，尺寸由调用方给定。
+## scrollable 只留给二级选择面板；主菜单必须一屏放下，不出现滚动条。
+func open_compact_menu(width: int, height: int, scrollable: bool = false) -> VBoxContainer:
+	reset_modal(companion_menu)
+	menu_width = width + MENU_PANEL_INSET * 2
+	menu_height = height + MENU_PANEL_INSET * 2
+	menu_fitted_height = height
+	compact_menu = true
+	menu_dismissible = true
+	companion_menu.title = "桌宠菜单"
+	if not companion_menu.visible:
+		place_companion_menu()
+	active_box = Panel.new()
+	active_box.name = "PetMenuSurface"
+	active_box.mouse_filter = Control.MOUSE_FILTER_STOP
+	var surface := UiKit.paper(Color("fdf6e7"), Color("dcc7a5"), 15, 1, 10)
+	surface.shadow_color = Color(0.30, 0.20, 0.12, 0.18)
+	surface.shadow_offset = Vector2(0, 3)
+	active_box.add_theme_stylebox_override("panel", surface)
+	modal.add_child(active_box)
+	active_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	active_box.offset_left = MENU_PANEL_INSET
+	active_box.offset_top = MENU_PANEL_INSET
+	active_box.offset_right = -MENU_PANEL_INSET
+	active_box.offset_bottom = -MENU_PANEL_INSET
+	var margin := MarginContainer.new()
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for edge in ["left", "right"]:
+		margin.add_theme_constant_override("margin_" + edge, 14)
+	for edge in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + edge, 12)
+	active_box.add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 0)
+	margin.add_child(layout)
+	companion_menu_layout = layout
+	var list := VBoxContainer.new()
+	list.name = "PetMenuBody"
+	list.add_theme_constant_override("separation", 8)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if scrollable:
+		var scroll := ScrollContainer.new()
+		scroll.name = "PetMenuScroll"
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.follow_focus = true
+		layout.add_child(scroll)
+		scroll.add_child(list)
+		companion_menu_scroll = scroll
+	else:
+		layout.add_child(list)
+		companion_menu_scroll = null
+	companion_menu_body = list
+	modal_actions = HBoxContainer.new()
+	modal_actions.visible = false
+	modal_actions.alignment = BoxContainer.ALIGNMENT_END
+	modal_actions.add_theme_constant_override("separation", 8)
+	layout.add_child(modal_actions)
+	if toast.visible:
+		layout_notice()
+	return list
+
+func fit_compact_menu(body: VBoxContainer, keep_height: bool = false) -> void:
+	# 一帧后再量，等容器把换行文本的宽度分配好。
+	await get_tree().process_frame
+	if not is_instance_valid(body) or body != companion_menu_body:
+		return
+	if not keep_height:
+		var measured := ceili(body.get_combined_minimum_size().y) + 24 + MENU_PANEL_INSET * 2
+		# 无头运行拿不到真实屏幕，退一个常规桌面高度，避免把高度夹成最小值。
+		var limit := DisplayServer.screen_get_usable_rect().size.y
+		if limit <= 0:
+			limit = 900
+		menu_height = clampi(measured, 96, limit)
+	menu_fitted_height = menu_height
 	place_companion_menu()
 	if not companion_menu.visible:
 		companion_menu.show()
@@ -1893,9 +2044,9 @@ func place_companion_menu() -> void:
 	var area := DisplayServer.screen_get_usable_rect(screen)
 	if area.size.x<=0 or area.size.y<=0:
 		area=Rect2i(0,0,1280,720)
-	var scale := minf(1.25,minf(area.size.x/548.0,area.size.y/360.0))
+	var scale := minf(1.25,minf(area.size.x/float(menu_width+48),area.size.y/360.0))
 	var desired_height := mini(menu_fitted_height, menu_height) if menu_fitted_height > 0 else menu_height
-	var logical := Vector2i(mini(548,floori(area.size.x/scale)),mini(desired_height,floori(area.size.y/scale)))
+	var logical := Vector2i(mini(menu_width,floori(area.size.x/scale)),mini(desired_height,floori(area.size.y/scale)))
 	var extent := Vector2i((Vector2(logical)*scale).floor())
 	var location := companion_menu.position
 	if not menu_moved:
@@ -2037,6 +2188,7 @@ func show_card_pack_shop(source: String = "") -> void:
 	modal_actions=null
 	opening.sound_hook=card_pack_sound
 	opening.cabinet_sound_hook=audio.cabinet_sound
+	desktop_view.add_arcade_toolbar(modal, MAIN_CANVAS.x - 178, 23, 36, [], false)
 	opening.dex_requested.connect(mark_card_dex_seen)
 	opening.opening_closed.connect(func():
 		finish_card_opening.call_deferred(opening))
@@ -2273,13 +2425,18 @@ func new_mission(assist: bool, level_id: String = "") -> void:
 	if model.start_mission(assist,level_id,s4_menu.pending_modifier if configured else "",s4_menu.pending_elite if configured else false):paused=false;accumulator=0;close_modal();main_view.rebuild();apply_mode();commit("收获成熟萝卜，再选择伙伴和草垫布阵")
 	else:notify(model.last_error if not model.last_error.is_empty() else "关卡或补给条件不满足")
 func hide_desktop() -> void:
-	call_deferred("minimize_to_tray")
+	if small_mode() and companion_menu.visible:
+		close_modal()
+	minimize_window(current_window())
 func add_window_size_control(body: VBoxContainer) -> void:
 	build_window_size_control(body, model.state.mode)
 
-func build_window_size_control(body: VBoxContainer, mode: String) -> void:
+func build_window_size_control(body: VBoxContainer, mode: String, title_size: int = 18) -> void:
 	var title: String = {"main":"主线大小","garden":"小院大小","pet":"桌宠大小","typing":"打字模式大小"}[mode]
-	var value_label: Label = s4_menu.text(body, title, 18)
+	var value_label: Label = s4_menu.text(body, title, title_size)
+	# 这是一行固定短句；自动换行会让窄面板按最小宽度算成多行高。
+	value_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	value_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	var slider := HSlider.new()
 	slider.name = mode+"_scale_slider"
 	slider.accessibility_name = title
@@ -2385,8 +2542,8 @@ func open_settings(scroll_offset: int = 0) -> void:
 	var help=s4_menu.info_card(management,"操作说明与工具","")
 	s4_menu.choice(help,"重看生活引导",s4_menu.guide)
 	if not small_mode():s4_menu.choice(help,"地图编辑器 · 100关",func():open_editor())
-	var session=s4_menu.info_card(management,"托盘与退出","隐藏后可从系统托盘恢复；退出时保存进度。")
-	s4_menu.choice(session,"隐藏到托盘",func():call_deferred("minimize_to_tray"))
+	var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
+	s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
 	s4_menu.choice(session,"退出并保存",quit_game)
 	if scroll_offset>0:
 		var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
@@ -2596,7 +2753,6 @@ func ensure_manage_window() -> bool:
 	manage_window.force_native = true
 	manage_window.borderless = true
 	manage_window.unresizable = true
-	manage_window.minimize_disabled = true
 	manage_window.maximize_disabled = true
 	manage_window.transient = OS.get_name() != "Windows"
 	manage_window.always_on_top = model.state.settings.topmost
@@ -2627,6 +2783,8 @@ func open_manage_center(page: String = "overview", plot_index: int = -1) -> void
 	manage_center.open_page(page, plot_index)
 	manage_window.always_on_top = model.state.settings.topmost
 	place_manage_window()
+	if manage_window.mode == Window.MODE_MINIMIZED:
+		manage_window.mode = Window.MODE_WINDOWED
 	if not manage_window.visible:
 		manage_window.show()
 	manage_window.grab_focus()
@@ -2693,6 +2851,8 @@ func open_shop() -> void:
 	main_view.cancel_drag()
 	reset_modal(companion_menu if small_mode() else root)
 	if small_mode():
+		# 桌宠浮层可能是紧凑宽度；整间小铺要恢复 548 的设计宽度。
+		menu_width=548;compact_menu=false
 		menu_height=760;menu_fitted_height=0;menu_dismissible=true;companion_menu.title="萝卜小铺";place_companion_menu();companion_menu.show()
 	else:
 		var dim=ColorRect.new();dim.color=Color(.2,.12,.07,.3);dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);modal.add_child(dim)
