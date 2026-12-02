@@ -24,7 +24,7 @@ class LifeTarget extends Control:
 		var pet = owner_view.pet_life
 		if pet.prop_at(position + at):
 			return false
-		var sleeping: bool = owner_view.app.model.state.camp.sleep or pet.state in ["sleep", "rest", "rock"]
+		var sleeping: bool = owner_view.app.model.state.camp.sleep or pet.state in ["sleep", "desk_sleep", "rest", "rock"]
 		var top: float = 68.0 if sleeping else pet.config.head + 110.0
 		if owner_view.app.model.state.camp.life_clip == "held":
 			top -= 11.0
@@ -185,6 +185,8 @@ var toy_art: Control
 var toy_spin := 0.0
 var release_position := Vector2.ZERO
 var screen_facing := 0.0
+var overlay_visual_elapsed := 0.0
+var typing_cursor := Vector2.INF
 var presence := ""
 var encounter_delay := 15.0
 var encounter_clock := 0.0
@@ -220,7 +222,10 @@ func cancel_furniture_drag() -> void:
 
 func clear_view() -> void:
 	typing_view = null
+	typing_cursor = Vector2.INF
+	overlay_visual_elapsed = 0.0
 	if is_instance_valid(pet_life):
+		pet_life.interrupt()
 		cancel_furniture_drag()
 		pet_life.interrupt()
 		if dragging:
@@ -355,9 +360,12 @@ func refresh() -> void:
 		presence = ""
 	if app.typing_mode():
 		if app.typing_window_wait_until>0 and app.companion_window.visible:return
+		var actor := TypingView.Actors.choice(app.model.state)
 		if not is_instance_valid(typing_view):
 			layout_key = key
 			rebuild()
+		elif typing_view.requested_actor != actor:
+			typing_view.set_actor(app.art, actor)
 		return
 	if key!=layout_key:layout_key=key;rebuild()
 	var previewing_actor: bool = app.shop_open() and app.shop_view.scope != "toys" and not app.shop_view.is_scene_target()
@@ -378,7 +386,10 @@ func refresh() -> void:
 				sprite.speed_scale = 0 if app.model.state.settings.reduced_motion else .7
 
 	if not previewing_actor and sprite!=null and app.cosmetic_visuals!=null:
-		app.cosmetic_visuals.apply(sprite,c.selected_companion_id,"life",app.model.cosmetic_shop.outfit(app.model.state.profile,c.selected_companion_id),app.model.state.settings.reduced_motion)
+		var outfit: Dictionary = app.model.cosmetic_shop.outfit(app.model.state.profile, c.selected_companion_id)
+		app.cosmetic_visuals.apply(sprite, c.selected_companion_id, "life", outfit, app.model.state.settings.reduced_motion)
+		if is_instance_valid(pet_life):
+			pet_life.sync_chicken_art(outfit)
 	if is_instance_valid(quick_crop):
 		update_quick_crop()
 	if not previewing_actor and sprite != null and not activity_open() and not is_instance_valid(pet_life):
@@ -436,7 +447,8 @@ func rebuild() -> void:
 		typing_view.name = "TypingGuard"
 		add_child(typing_view)
 		var settings: Dictionary = app.model.state.settings
-		typing_view.setup(app.art, settings.typing_key_feedback, settings.reduced_motion, app.ui_theme.default_font)
+		typing_view.setup(app.art, settings.typing_key_feedback, settings.reduced_motion, app.ui_theme.default_font,
+			TypingView.Actors.choice(app.model.state))
 		add_window_drag_region(self, Rect2(12, 19, TypingView.CANVAS.x - 24, TypingView.FLOOR_Y - 19), false)
 		queue_redraw()
 		return
@@ -1365,6 +1377,8 @@ func move_character(mouse: Vector2i) -> void:
 				pet_life.stroked()
 				commit_pet_response()
 			return
+		if app.position_locked():
+			return
 		pet_life.drag_tilt = clampf(step.x * .012, -.15, .15)
 	if float(offset.length()) / (maxf(.1, window_factor()) if is_instance_valid(pet_life) else 1.0) >= 6.0 and not dragging:
 		dragging=true;app.model.camp_goals.end_pet()
@@ -1373,6 +1387,8 @@ func move_character(mouse: Vector2i) -> void:
 		app.model.camp_goals.animate("held")
 	if dragging:
 		var target := window_down + offset
+		if is_instance_valid(pet_life) and app.desk_furniture.area.has_area():
+			target = app.DeskSpace.clamp_window(target, app.companion_window.size, app.desk_furniture.area)
 		if app.companion_window.position != target:
 			app.companion_window.position = target
 
@@ -1390,6 +1406,8 @@ func release_character() -> void:
 	if not pressed:return
 	if dragging:
 		cancel_character_gesture()
+		if is_instance_valid(pet_life):
+			app.update_pet_home()
 		app.commit()
 		return
 	pressed=false
@@ -1548,11 +1566,18 @@ func _input(event: InputEvent) -> void:
 		release_character()
 func _process(dt: float) -> void:
 	if app==null or not app.small_mode():return
+	if app.desktop_overlay() and (not app.companion_window.visible or app.companion_window.mode == Window.MODE_MINIMIZED):
+		return
 	if app.typing_mode():
 		if is_instance_valid(typing_view) and app.typing_listening:
 			var mouse := DisplayServer.mouse_get_position()
 			var cursor := Vector2(mouse - app.companion_window.position) / window_factor()
-			typing_view.advance(dt, cursor, app.model.state.settings.reduced_motion)
+			overlay_visual_elapsed += dt
+			var busy: bool = typing_view.clock - typing_view.last_activity < typing_view.SLEEP_AFTER + 1.0 or not typing_view.held.is_empty() or typing_view.mouse_engaged()
+			if not app.model.state.settings.get("pet_low_power", true) or busy or not typing_cursor.is_finite() or typing_cursor.distance_squared_to(cursor) >= 16.0 or overlay_visual_elapsed >= .08:
+				typing_view.advance(overlay_visual_elapsed, cursor, app.model.state.settings.reduced_motion)
+				typing_cursor = cursor
+				overlay_visual_elapsed = 0.0
 		return
 	if not app.shop_open(): shop_pressed = false
 	if shop_pressed:
@@ -1585,7 +1610,11 @@ func _process(dt: float) -> void:
 			cancel_character_gesture()
 			app.model.camp_goals.end_pet()
 		if not app.shop_open():
-			pet_life.advance(minf(dt, .1), pressed or app.modal_open, hidden)
+			overlay_visual_elapsed += dt
+			var calm: bool = pet_life.state in ["idle", "sleep", "desk_sleep"] and not pressed and not pet_life.motion.falling and pet_life.effect_time <= 0.0 and camp.life_clip in ["idle", "sleep_loop"]
+			if not calm or not app.model.state.settings.get("pet_low_power", true) or overlay_visual_elapsed >= .05:
+				pet_life.advance(minf(overlay_visual_elapsed, .1), pressed or app.modal_open, hidden)
+				overlay_visual_elapsed = 0.0
 		character.position = foot_position() - Vector2(72, 132)
 	var has_activity=not app.model.state.camp.activity.is_empty()
 	if was_activity and not has_activity and not camp.get("activity_result",{}).is_empty() and app.companion_window.visible and app.companion_window.mode!=Window.MODE_MINIMIZED:app.resize_companion()
@@ -1612,6 +1641,10 @@ func input_polygon() -> PackedVector2Array:
 			Vector2(241, 145), Vector2(241, 198), Vector2(227, 243),
 			Vector2(58, 247), Vector2(43, 196), Vector2(43, 131)
 		])
+		if is_instance_valid(typing_view) and typing_view.anchors.has("outline"):
+			outline.clear()
+			for coords: Array in typing_view.anchors.outline:
+				outline.append(TypingView.point(coords))
 		for i in outline.size():
 			outline[i] *= factor
 		return outline

@@ -8,6 +8,16 @@ const INTERVALS := {
 	"furniture": Vector2(60, 180), "special": Vector2(90, 240), "rest": Vector2(65, 135)
 }
 const TIME_BUDGET := {"quiet": .70, "subtle": .15, "explore": .10, "active": .05}
+const PERSONALITY := {
+	"bigmouth": {"idle": Vector2(25, 48), "walk": .9, "sleep": 1.0, "prop": "bowl", "special": .6},
+	"healer": {"idle": Vector2(32, 62), "walk": .75, "sleep": 1.0, "prop": "plant", "special": .5},
+	"fog": {"idle": Vector2(42, 80), "walk": .45, "sleep": 1.5, "prop": "cushion", "special": .4},
+	"bell": {"idle": Vector2(22, 46), "walk": 1.25, "sleep": .8, "prop": "music_box", "special": 1.0},
+	"longneck": {"idle": Vector2(26, 52), "walk": 1.05, "sleep": .9, "prop": "plant", "special": .8},
+	"deepseek": {"idle": Vector2(24, 48), "walk": 1.2, "sleep": .85, "prop": "bell_ball", "special": 1.2},
+	"claude": {"idle": Vector2(20, 43), "walk": 1.25, "sleep": 1.05, "prop": "bell_ball", "special": 1.25},
+	"mushroom": {"idle": Vector2(48, 85), "walk": .55, "sleep": 1.25, "prop": "cushion", "special": .5},
+}
 # Entries refer to original frame indices so outfit masks and accessories stay registered.
 const DESK_ART := {
 	"claude": {"idle": 1, "blink": 2, "walk_fps": 10.0, "eat_baked": true, "breath": .008, "period": 4.7,
@@ -61,6 +71,8 @@ const FURNITURE_ART := {
 		"occupancy": Rect2(.17, .79, .66, .19), "hit": Rect2(.04, .05, .92, .91)},
 }
 const FURNITURE := {
+	"bowl": {"name": "食盆", "icon": "food_bowl", "price": 30, "hint": "伙伴偶尔过来吃一点免费点心"},
+	"bell_ball": {"name": "小铃球", "icon": "s5_basket_ok", "price": 0, "hint": "单击拨动，伙伴也会过来推球"},
 	"cushion": {"name": "软垫", "icon": "s5_pet_cushion", "price": 35, "action": "rest", "time": 22.0, "hint": "在软垫上安静歇一会儿"},
 	"bed": {"name": "小床", "icon": "rest_mat", "price": 35, "action": "sleep", "time": 10.0, "offset": -42.0, "hint": "依在软垫旁打盹"},
 	"plant": {"name": "盆栽", "icon": "s5_pet_plant", "price": 30, "action": "tend", "time": 5.6, "hint": "走到盆栽旁观察花叶"},
@@ -85,8 +97,12 @@ const BOND_MEMENTO := 20
 static func install(camp: Dictionary) -> void:
 	if not camp.has("pet_life"):
 		camp.pet_life = {"mode": "free", "actors": {}, "furniture": [], "placed": "", "furniture_x": .86, "toy": "", "toy_x": .2, "activity": "natural"}
-	elif not camp.pet_life.has("activity"):
-		camp.pet_life.activity = "natural"
+	elif camp.pet_life is Dictionary:
+		if not camp.pet_life.has("activity"):
+			camp.pet_life.activity = "natural"
+		var old_x: Variant = camp.pet_life.get("furniture_x")
+		if not (old_x is int or old_x is float) or not is_finite(old_x) or old_x < 0.0 or old_x > 1.0:
+			camp.pet_life.furniture_x = .86
 
 static func actor_record(life: Dictionary, actor: String) -> Dictionary:
 	if not life.actors.has(actor):

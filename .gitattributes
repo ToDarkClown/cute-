@@ -1,1 +1,6 @@
+# Asset policies hash the original bytes. Use LF for tracked text on all hosts.
+* text=auto eol=lf
 *.pdf binary
+# These approved originals end with one CRLF after LF text.
+/game/scripts/garden_guard/s2_frozen/model.gd -text whitespace=cr-at-eol
+/research/garden-guard/radish_cat_typing/master.svg -text whitespace=cr-at-eol

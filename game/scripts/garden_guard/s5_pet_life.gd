@@ -23,7 +23,6 @@ var target_side := 1.0
 var speed := 0.0
 var cooldowns := {}
 var reward_cooldowns: Dictionary
-var company := 0.0
 var last_input := 100.0
 var clock := 0.0
 var performed_toy := false
@@ -72,10 +71,45 @@ var activity_counts := {}
 var autonomous_kind := ""
 var last_autonomous := ""
 var was_drawing := false
+var personality: Dictionary
+var desk_goal := Vector2.ZERO
+var desk_route := Vector2.ZERO
+var desk_position := Vector2.ZERO
+var desk_speed := 0.0
+var desk_seat_from := Vector2.ZERO
+var desk_seat_to := Vector2.ZERO
+var desk_lip: Sprite2D
+var ball_followed := false
+var desk_route_points: Array[Vector2] = []
+var leaving_cushion := false
+var desk_path_revision := 0
 
 func has_clip(name: StringName, index: int = 0) -> bool:
 	var frames: SpriteFrames = motion.body.sprite_frames
 	return frames != null and frames.has_animation(name) and frames.get_frame_count(name) > index
+
+func walk_clip() -> StringName:
+	return &"walk_no_ball" if actor == "deepseek" else &"walk"
+
+func walk_rate() -> float:
+	return 8.0 if actor == "deepseek" else float(visual.walk_fps)
+
+func can_walk() -> bool:
+	return (has_clip(walk_clip(), 1) and walk_rate() > 0.0) or config.move == "float"
+
+func sync_chicken_art(outfit: Dictionary) -> void:
+	if actor != "deepseek":
+		return
+	var body: AnimatedSprite2D = motion.body
+	var base: SpriteFrames = app.art.life_frames(actor)
+	if outfit.is_empty() and body.sprite_frames == base:
+		body.sprite_frames = app.art.chicken_desktop_frames()
+		visual.eat_baked = has_clip(&"eat_no_ball")
+		sync_body()
+	elif not outfit.is_empty():
+		if has_clip(&"walk_no_ball"):
+			body.sprite_frames = base
+		visual.eat_baked = false
 
 func still(name: StringName, index: int) -> void:
 	var body: AnimatedSprite2D = motion.body
@@ -93,6 +127,8 @@ func sync_body() -> void:
 	var frames: SpriteFrames = body.sprite_frames
 	var camp: Dictionary = app.model.state.camp
 	var clip_name: StringName = camp.life_clip
+	var eat_clip: StringName = &"eat_no_ball" if actor == "deepseek" else &"eat"
+	var move_clip := walk_clip()
 	var age: float = camp.life_elapsed
 	var reduced: bool = app.model.state.settings.reduced_motion
 	var anchor_y := 47.5 if body.scale.y < .5 else 48.0
@@ -109,23 +145,32 @@ func sync_body() -> void:
 			still(&"sleep_loop", 0)
 	elif seat_layers and state == "leave_furniture" and remaining > float(fit.exit.x) - .10 and has_clip(&"sleep_start"):
 		still(&"sleep_start", 0)
-	elif not reduced and absf(speed) > 1.0 and visual.walk_fps > 0 and has_clip(&"walk", 1):
-		if body.animation != &"walk" or not body.is_playing():
-			body.play(&"walk")
-		body.speed_scale = float(visual.walk_fps) / frames.get_animation_speed(&"walk")
-	elif clip_name == &"sleep_loop" or state == "sleep":
+	elif state == "desk_eat" and has_clip(eat_clip):
+		var phase := 7.0 - remaining
+		var count := frames.get_frame_count(eat_clip)
+		still(eat_clip, 0 if reduced else mini(count - 1, floori(fposmod(phase, 1.8) * frames.get_animation_speed(eat_clip) * .6)))
+	elif state == "desk_sleep":
 		still(&"sleep_loop", 0)
-	elif clip_name in [&"pet_start", &"pet_loop", &"pet_end", &"eat", &"sleep_start", &"wake"] and has_clip(clip_name) and not (actor == "deepseek" and clip_name == &"eat"):
-		var count := frames.get_frame_count(clip_name)
+	elif state == "desk_wake" and has_clip(&"wake"):
+		still(&"wake", 0 if reduced else mini(frames.get_frame_count(&"wake") - 1, floori((.75 - remaining) * 5.0)))
+	elif not reduced and absf(speed) > 1.0 and walk_rate() > 0 and has_clip(move_clip, 1):
+		if body.animation != move_clip or not body.is_playing():
+			body.play(move_clip)
+		body.speed_scale = walk_rate() / frames.get_animation_speed(move_clip) * clampf(absf(speed) / float(config.speed), .55, 1.25)
+	elif clip_name == &"sleep_loop" or state in ["sleep", "rest"]:
+		still(&"sleep_loop", 0)
+	elif clip_name in [&"pet_start", &"pet_loop", &"pet_end", &"eat", &"sleep_start", &"wake"] and has_clip(eat_clip if clip_name == &"eat" else clip_name):
+		var animation := eat_clip if clip_name == &"eat" else clip_name
+		var count := frames.get_frame_count(animation)
 		if actor == "deepseek" and clip_name == &"pet_loop":
 			count = mini(count, 2)
 		if actor == "deepseek" and clip_name == &"wake":
 			count = mini(count, 3)
-		var fps := frames.get_animation_speed(clip_name) * .7
+		var fps := frames.get_animation_speed(animation) * .7
 		var frame := mini(count - 1, floori(age * fps))
 		if clip_name == &"pet_loop":
 			frame = mini(frame, 1)
-		still(clip_name, (1 if clip_name == &"pet_loop" and count > 1 else 0) if reduced else frame)
+		still(animation, (1 if clip_name == &"pet_loop" and count > 1 else 0) if reduced else frame)
 	else:
 		var index: int = visual.idle
 		if state == "idle" and blink_left > 0 and not reduced:
@@ -143,7 +188,8 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 		rewards[actor] = {}
 	reward_cooldowns = rewards[actor]
 	config = Profiles.ACTORS[actor].duplicate()
-	visual = Profiles.DESK_ART[actor]
+	personality = Profiles.PERSONALITY[actor]
+	visual = Profiles.DESK_ART[actor].duplicate()
 	fit = Profiles.FURNITURE_FIT[actor]
 	config.breath = visual.breath
 	config.period = visual.period
@@ -156,17 +202,25 @@ func setup(controller: Node, sprite: AnimatedSprite2D, origin: Vector2) -> void:
 	add_child(motion)
 	motion.setup(sprite)
 	motion.position = anchor
+	desk_lip = Sprite2D.new()
+	desk_lip.texture = app.art.texture("s5_pet_cushion_front")
+	desk_lip.centered = false
+	desk_lip.z_index = 2
+	desk_lip.hide()
+	add_child(desk_lip)
 	sprite.position = Vector2(0, -48)
 	furniture_player = AudioStreamPlayer.new()
 	furniture_player.name = "FurnitureMelody"
 	add_child(furniture_player)
 	sync_body()
-	remaining = rng.randf_range(8, 20)
+	remaining = idle_span()
 	reset_schedule()
 	if not life.toy.is_empty():
 		show_toy(life.toy, life.toy_x, false)
-	if not life.placed.is_empty():
-		show_furniture(life.placed, life.furniture_x, false)
+
+func idle_span() -> float:
+	var span: Vector2 = personality.idle
+	return rng.randf_range(span.x, span.y) * sqrt(float(Profiles.TEMPO[life.activity]))
 	
 func foot() -> Vector2:
 	return anchor + Vector2(offset, ground_depth + seat_lift)
@@ -183,6 +237,12 @@ func schedule(kind: String, recently_used: bool = false) -> void:
 		tempo = clampf(float(visual.tempo), .9, 1.1)
 	else:
 		tempo *= float(visual.tempo)
+		if kind == "walk":
+			tempo /= personality.walk
+		elif kind == "rest":
+			tempo /= personality.sleep
+		elif kind == "special":
+			tempo /= personality.special
 	scheduled[kind] = clock + rng.randf_range(span.x, span.y) * tempo * (1.15 if recently_used else 1.0)
 
 func set_activity(id: String) -> void:
@@ -191,7 +251,7 @@ func set_activity(id: String) -> void:
 	life.activity = id
 	reset_schedule()
 	if state == "idle":
-		remaining = rng.randf_range(8, 20)
+		remaining = idle_span()
 	app.commit("", "")
 
 func activity_group(kind: String) -> String:
@@ -226,7 +286,8 @@ func enter(next: String, duration: float) -> void:
 
 func idle(delay: float = -1.0) -> void:
 	if delay < 0.0:
-		delay = rng.randf_range(20, 45) if autonomous_kind == "special" or state in ["play", "listen"] else rng.randf_range(8, 20)
+		delay = idle_span()
+	end_desk_visit()
 	autonomous_kind = ""
 	interaction_id = ""
 	walk_around_furniture = false
@@ -283,16 +344,17 @@ func advance(dt: float, motion_locked: bool, hidden: bool) -> void:
 	last_input += dt
 	var camp: Dictionary = app.model.state.camp
 	var reduced: bool = app.model.state.settings.reduced_motion
+	if state.begins_with("desk_") and (state != "desk_wake" or not interaction_id.is_empty()) and not app.pet_can_roam():
+		idle()
 	if not motion_locked:
 		update_props(dt)
-		update_needs(dt)
 		if state_is_disembarking():
 			advance_disembark(dt)
 		elif active() and not props_block_autonomy():
 			if state == "stroke":
 				idle(remaining)
 			if (state == "idle" and last_input > .5) or not autonomous_kind.is_empty():
-				var group := "quiet" if state in ["rest", "sleep"] else activity_group("blink" if blink_left > 0 else autonomous_kind)
+				var group := "quiet" if state in ["rest", "sleep", "desk_sleep"] else activity_group("blink" if blink_left > 0 else autonomous_kind)
 				activity_seconds[group] += dt
 			if state != "idle" or not motion.falling:
 				update_behavior(dt)
@@ -313,26 +375,17 @@ func advance(dt: float, motion_locked: bool, hidden: bool) -> void:
 	sync_body()
 	var calm: bool = motion.body.animation in [&"idle", &"sleep_loop"] and camp.life_clip not in ["held", "land", "eat"]
 	motion.tilt = drag_tilt if camp.life_clip == "held" else 0.0
-	motion.advance(dt, config, foot(), calm and absf(speed) < 1.0, reduced, camp.life_clip == "held", seat_layers)
+	motion.advance(dt, config, foot(), calm and absf(speed) < 1.0, reduced, camp.life_clip == "held", seat_layers or desk_lip.visible)
 	var drawing := effect_time > 0.0 or focus_done > 0.0 or memento_left > 0.0 or not food.is_empty()
 	if drawing or was_drawing:
 		queue_redraw()
 	was_drawing = drawing
 
-func update_needs(dt: float) -> void:
-	var sleeping: bool = state in ["sleep", "rest", "rock"] or app.model.state.camp.sleep
-	var moving := absf(speed) > 1 or state == "play"
-	record.fullness = maxf(8.0, record.fullness - dt * (.035 if sleeping else .075))
-	record.energy = clampf(record.energy + dt * (1.8 if sleeping else -.48 if moving else -.08), 0.0, 100.0)
-	record.mood = move_toward(record.mood, 60.0, dt * .028)
-	company += dt
-	if company >= 240:
-		company -= 240
-		Profiles.reward(record, "company")
-		app.request_save()
-
 func update_behavior(dt: float) -> void:
 	remaining -= dt
+	if state.begins_with("desk_"):
+		update_desk_visit(dt)
+		return
 	match state:
 		"enter_furniture", "leave_furniture":
 			advance_cushion_transition()
@@ -351,6 +404,9 @@ func update_behavior(dt: float) -> void:
 		_:
 			if remaining > 0:
 				return
+	if state == "sleep" or (state == "rest" and not seat_layers):
+		enter("desk_wake", .75)
+		return
 	if state == "rest" and seat_layers:
 		start_cushion_transition(false)
 		return
@@ -360,18 +416,21 @@ func update_behavior(dt: float) -> void:
 	choose()
 
 func choose() -> void:
-	var free: bool = life.mode == "free" and life.activity != "quiet"
-	var walking: bool = (has_clip(&"walk", 1) and visual.walk_fps > 0) or config.move == "float"
+	var free: bool = life.mode == "free" and life.activity != "quiet" and not app.model.state.settings.reduced_motion
+	var walking := can_walk()
 	var candidates: Array[String] = []
-	if free and walking and record.energy > 28:
+	var desk_id := preferred_desk_piece(walking) if app.pet_can_roam() else ""
+	if free and walking and app.pet_can_roam():
 		candidates.append("walk")
 		if is_instance_valid(item) and not item.grabbed:
 			candidates.append("toy")
-		if can_use_furniture():
-			candidates.append("furniture")
-	if free and record.bond >= Profiles.BOND_SPECIAL and visual.get("auto_special", false):
+	if free and (not desk_id.is_empty() or (walking and app.pet_can_roam() and can_use_furniture())):
+		candidates.append("furniture")
+	if free and last_autonomous != "special" and visual.get("auto_special", false):
 		candidates.append("special")
-	if awaiting_nap or record.energy < 47 or life.mode == "rest":
+	if not desk_id.is_empty() and desk_id == "cushion" and life.mode == "rest" and "furniture" not in candidates:
+		candidates.append("furniture")
+	if awaiting_nap or life.mode != "focus":
 		candidates.append("rest")
 	var eligible := candidates.filter(func(kind: String): return is_due(kind))
 	if eligible.is_empty():
@@ -384,14 +443,22 @@ func choose() -> void:
 	last_autonomous = choice
 	match choice:
 		"walk":
-			var direction := -1.0 if offset > 15.0 else (1.0 if offset < -15.0 or rng.randf() < .5 else -1.0)
-			target = clampf(offset + direction * rng.randf_range(22.0, 40.0), -36, 45)
-			enter("walk", 5.0)
+			var from: Vector2 = app.desktop_foot()
+			var direction := -1.0 if rng.randf() < .5 else 1.0
+			var delta: Vector2 = Vector2(direction * rng.randf_range(36.0, 88.0), rng.randf_range(-14.0, 14.0)) * app.desktop_view.window_factor()
+			if app.pet_can_reach(from + delta):
+				start_desk_walk(from + delta)
+			elif app.pet_can_reach(from - delta):
+				start_desk_walk(from - delta)
 		"toy": begin_toy()
-		"furniture": begin_furniture()
-		"special": special()
+		"furniture":
+			if desk_id.is_empty():
+				begin_furniture()
+			else:
+				begin_desk_visit(desk_id)
+		"special": special(false)
 		"rest":
-			enter("rest", rng.randf_range(14.0, 28.0))
+			enter("rest", rng.randf_range(48.0, 92.0) * personality.sleep)
 			if awaiting_nap:
 				discover("nap")
 				awaiting_nap = false
@@ -483,14 +550,15 @@ func discover(event: String) -> void:
 	if Profiles.discover(record, event):
 		app.request_save()
 
-func special() -> void:
+func special(manual: bool = true) -> void:
 	interrupt()
 	app.model.state.camp.sleep = false
 	app.model.camp_goals.animate("idle")
 	enter("special", 1.15)
 	feedback(config.effect)
-	discover("special")
-	if actor == "bell":
+	if manual:
+		discover("special")
+	if manual and actor == "bell":
 		chime()
 	if config.effect == "ball" and not is_instance_valid(item):
 		show_toy("bell_ball", .8, false)
@@ -690,6 +758,9 @@ func update_props(dt: float) -> void:
 
 func begin_toy() -> void:
 	if not is_instance_valid(item):
+		idle()
+		return
+	if app.position_locked() or app.position_range() == "fixed":
 		idle()
 		return
 	app.model.state.camp.sleep = false
@@ -972,10 +1043,12 @@ func set_mode(id: String) -> void:
 	focus_done = 0
 	interrupt()
 	if id == "rest":
-		if can_use_furniture(true):
+		if app.desk_furniture.available("cushion", true) and desk_entry("cushion").is_finite():
+			begin_desk_visit("cushion", true)
+		elif can_use_furniture(true):
 			begin_furniture(true)
-		else:
-			enter("sleep", 14.0)
+		if state == "idle":
+			enter("sleep", 75.0 * personality.sleep)
 	app.commit("", "")
 
 func start_focus(minutes: int) -> void:
@@ -1000,4 +1073,252 @@ func prop_bounds() -> Array[Rect2]:
 			var hint_rect: Rect2 = prop.hint_bounds()
 			if hint_rect.has_area():
 				result.append(hint_rect)
+	if desk_lip.visible:
+		var footprint := Rect2(desk_lip.position, desk_lip.texture.get_size() * desk_lip.scale)
+		result.append(footprint.intersection(Rect2(Vector2.ZERO, Vector2(CANVAS))))
 	return result
+
+func desk_entry(id: String) -> Vector2:
+	var bounds: Rect2 = app.desk_furniture.bounds(id)
+	var from: Vector2 = app.desktop_foot()
+	var margin: float = (float(fit.footprint) * .5 + 5.0) * app.desktop_view.window_factor()
+	var floor_y := bounds.position.y + bounds.size.y * .9
+	var left := Vector2(bounds.position.x - margin, floor_y)
+	var right := Vector2(bounds.end.x + margin, floor_y)
+	if from.distance_squared_to(left) > from.distance_squared_to(right):
+		var swap := left
+		left = right
+		right = swap
+	for point in [left, right, Vector2(bounds.get_center().x, bounds.end.y + margin)]:
+		if app.pet_can_reach(point):
+			return point
+	return Vector2.INF
+
+func preferred_desk_piece(walking: bool) -> String:
+	var selected := ""
+	var total := 0.0
+	for id: String in app.desk_furniture.windows:
+		if not app.desk_furniture.available(id, false) or (life.mode == "rest" and id != "cushion"):
+			continue
+		var point := desk_entry(id)
+		if not point.is_finite() or app.desktop_foot().distance_to(point) > (280.0 if walking else 10.0) * app.desktop_view.window_factor():
+			continue
+		if not walking and id == "cushion":
+			continue
+		var weight := 4.0 if id == personality.prop else 1.0
+		total += weight
+		if rng.randf() * total < weight:
+			selected = id
+	return selected
+
+func begin_desk_visit(id: String, manual: bool = false) -> void:
+	if not app.pet_can_roam() or not app.desk_furniture.available(id, manual):
+		return
+	var point := desk_entry(id)
+	if not point.is_finite():
+		return
+	var walking := can_walk()
+	if not walking and app.desktop_foot().distance_to(point) > 10.0 * app.desktop_view.window_factor():
+		return
+	interrupt()
+	app.model.state.camp.sleep = false
+	app.model.camp_goals.animate("idle")
+	interaction_id = id
+	ball_followed = false
+	if walking:
+		start_desk_walk(point)
+	elif id != "cushion":
+		arrive_at_desk_piece()
+	else:
+		idle()
+
+func start_desk_walk(point: Vector2) -> void:
+	desk_position = app.desktop_foot()
+	desk_goal = point
+	desk_speed = 0.0
+	desk_path_revision = app.desk_furniture.layout_revision
+	desk_route_points = desktop_path(desk_position, point)
+	if not desk_route_points.is_empty():
+		desk_route = desk_route_points.pop_front()
+		enter("desk_travel", 16.0)
+	else:
+		idle()
+
+func desktop_path(from: Vector2, to: Vector2) -> Array[Vector2]:
+	var margin: float = (float(fit.footprint) * .5 + 3.0) * app.desktop_view.window_factor()
+	var obstacles: Array[Rect2] = []
+	var graph := AStar2D.new()
+	graph.add_point(0, from)
+	graph.add_point(1, to)
+	for id: String in app.desk_furniture.windows:
+		var bounds: Rect2 = app.desk_furniture.bounds(id)
+		var floor := Rect2(Vector2(bounds.position.x, bounds.end.y - bounds.size.y * .24), Vector2(bounds.size.x, bounds.size.y * .24))
+		var obstacle := floor.grow_individual(margin, margin * .24, margin, margin * .24)
+		if obstacle.has_point(from) and id == interaction_id and leaving_cushion:
+			continue
+		if obstacle.has_point(to):
+			return []
+		obstacles.append(obstacle)
+		var route := obstacle.grow(4.0)
+		for corner: Vector2 in [route.position, Vector2(route.end.x, route.position.y), route.end, Vector2(route.position.x, route.end.y)]:
+			if app.pet_can_reach(corner):
+				graph.add_point(graph.get_available_point_id(), corner)
+	var nodes := graph.get_point_ids()
+	nodes.sort()
+	for left in nodes.size():
+		for right in range(left + 1, nodes.size()):
+			var a := graph.get_point_position(nodes[left])
+			var b := graph.get_point_position(nodes[right])
+			var blocked := obstacles.any(func(obstacle: Rect2) -> bool:
+				return obstacle.has_point(b) or (not (left == 0 and obstacle.has_point(a)) and (obstacle.has_point(a) or segment_hits(a, b, obstacle))))
+			if not blocked:
+				graph.connect_points(nodes[left], nodes[right])
+	var result: Array[Vector2] = []
+	for point in graph.get_point_path(0, 1):
+		result.append(point)
+	if not result.is_empty():
+		result.pop_front()
+	return result
+
+func segment_hits(from: Vector2, to: Vector2, bounds: Rect2) -> bool:
+	var corners := [bounds.position, Vector2(bounds.end.x, bounds.position.y), bounds.end, Vector2(bounds.position.x, bounds.end.y)]
+	for index in 4:
+		if Geometry2D.segment_intersects_segment(from, to, corners[index], corners[(index + 1) % 4]) != null:
+			return true
+	return false
+
+func move_desk_foot(point: Vector2) -> void:
+	var at: Vector2i = app.pet_position_for(point)
+	if at != app.companion_window.position:
+		app.companion_window.position = at
+
+func update_desk_visit(dt: float) -> void:
+	var furniture_manager = app.desk_furniture
+	if not interaction_id.is_empty() and (interaction_id not in furniture_manager.windows or interaction_id == furniture_manager.grabbed):
+		idle()
+		return
+	match state:
+		"desk_travel":
+			if remaining <= 0.0 or not app.pet_can_reach(desk_goal):
+				idle()
+			elif not furniture_manager.grabbed.is_empty():
+				speed = 0.0
+			elif desk_path_revision != furniture_manager.layout_revision:
+				start_desk_walk(desk_goal)
+			elif walk_desktop(dt):
+				arrive_at_desk_piece()
+		"desk_board":
+			var t := smoothstep(0.0, 1.0, 1.0 - remaining / .65)
+			move_desk_foot(desk_seat_from.lerp(desk_seat_to, t) - Vector2(0, sin(t * PI) * 9.0))
+			refresh_desk_lip()
+			if remaining <= 0.0:
+				enter("desk_sleep", rng.randf_range(75.0, 155.0) * personality.sleep)
+		"desk_sleep":
+			if remaining <= 0.0:
+				enter("desk_wake", .75)
+		"desk_wake":
+			if remaining <= 0.0:
+				if interaction_id == "cushion" and app.pet_can_reach(desk_goal):
+					desk_lip.hide()
+					leaving_cushion = true
+					start_desk_walk(desk_goal)
+				else:
+					idle()
+		"desk_ball":
+			if remaining <= 0.0:
+				var next := desk_entry("bell_ball")
+				if not ball_followed and next.is_finite() and can_walk():
+					ball_followed = true
+					start_desk_walk(next)
+				else:
+					idle()
+		"desk_bowl_look":
+			if remaining <= 0.0:
+				furniture_manager.animate("bowl", 0.0, false)
+				enter("desk_eat", rng.randf_range(4.5, 6.0))
+		_:
+			if remaining <= 0.0:
+				idle()
+
+func walk_desktop(dt: float) -> bool:
+	var distance := desk_route - desk_position
+	if distance.length_squared() <= 2.0:
+		speed = 0.0
+		if desk_route_points.is_empty():
+			return true
+		desk_route = desk_route_points.pop_front()
+		return false
+	var direction := signf(distance.x) if absf(distance.x) > 3.0 else facing
+	if direction != 0.0 and direction != facing:
+		facing = direction
+		desk_speed = 0.0
+		cooldowns["turn"] = clock + .12
+	if clock < float(cooldowns.get("turn", 0.0)):
+		return false
+	var factor: float = app.desktop_view.window_factor()
+	var desired := minf(float(config.speed) * factor, maxf(7.0, distance.length() * 4.0))
+	desk_speed = move_toward(desk_speed, desired, dt * 85.0 * factor)
+	desk_position = desk_position.move_toward(desk_route, desk_speed * dt)
+	move_desk_foot(desk_position)
+	speed = (direction if direction != 0.0 else 1.0) * desk_speed / maxf(factor, .01)
+	return false
+
+func arrive_at_desk_piece() -> void:
+	if interaction_id.is_empty() or ball_followed or leaving_cushion:
+		idle()
+		return
+	var manager = app.desk_furniture
+	var bounds: Rect2 = manager.bounds(interaction_id)
+	var direction := signf(bounds.get_center().x - app.desktop_foot().x)
+	if direction != 0.0:
+		facing = direction
+		motion.body.flip_h = direction < 0.0 if actor == "claude" else direction > 0.0
+	var spec: Dictionary = manager.USE[interaction_id]
+	var duration := rng.randf_range(spec.duration.x, spec.duration.y)
+	match interaction_id:
+		"cushion":
+			desk_seat_from = app.desktop_foot()
+			desk_seat_to = bounds.position + bounds.size * Vector2(.5, .56) + Vector2(fit.seat) * app.desktop_view.window_factor()
+			if app.pet_can_reach(desk_seat_to):
+				enter("desk_board", .65)
+				refresh_desk_lip()
+			else:
+				idle()
+		"bowl":
+			manager.animate(interaction_id, 0.0, true)
+			enter("desk_bowl_look", 1.05)
+		"bell_ball":
+			manager.push_ball(direction if direction != 0.0 else 1.0)
+			enter("desk_ball", 1.05)
+		_:
+			manager.animate(interaction_id, 2.0)
+			enter("desk_observe", duration)
+
+func refresh_desk_lip() -> void:
+	if desk_lip.texture == null:
+		return
+	var bounds: Rect2 = app.desk_furniture.bounds("cushion")
+	var factor: float = app.desktop_view.window_factor()
+	desk_lip.position = (bounds.position - Vector2(app.companion_window.position)) / factor
+	desk_lip.scale = bounds.size / desk_lip.texture.get_size() / factor
+	desk_lip.show()
+	app.update_passthrough()
+
+func end_desk_visit() -> void:
+	if not state.begins_with("desk_"):
+		return
+	if desk_lip != null and desk_lip.visible:
+		desk_lip.hide()
+		app.update_passthrough()
+	if not interaction_id.is_empty():
+		app.desk_furniture.finish_use(interaction_id)
+	desk_seat_to = Vector2.ZERO
+	leaving_cushion = false
+
+func toggle_desk_music() -> void:
+	if furniture_music:
+		stop_furniture_music()
+	else:
+		furniture_music = true
+		furniture_note = 0
+		furniture_note_wait = 0.0

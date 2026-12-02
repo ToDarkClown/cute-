@@ -20,6 +20,8 @@ class S5ProfileTests(unittest.TestCase):
   for name in ['card_pack','root_bun','garden','shell_thrower','guardian_refresh','radish_cat_idle','battle_support','pet_v21','sky','scene_art','scene_models','scene_shop','battle_polish','arcade_covers']:
    rel=f'tools/policy_garden_guard_s5_{name}.json'
    shutil.copyfile(ROOT/rel,self.root/rel)
+  rel='tools/policy_garden_guard_s6_typing.json'
+  shutil.copyfile(ROOT/rel,self.root/rel)
   shutil.copyfile(ROOT/'research/garden-guard/generated_art_manifest_s5_shop.json',self.root/'research/garden-guard/generated_art_manifest_s5_shop.json')
   extension=json.loads((ROOT/'tools/policy_garden_guard_s5_shop.json').read_text('utf8'))
   shutil.copyfile(ROOT/'tools/policy_garden_guard_s5_shop_disguises.json',self.root/'tools/policy_garden_guard_s5_shop_disguises.json')
@@ -42,8 +44,14 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  # 997 已审核图加第六阶段的 9 张街机摊位封面。
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1006)
+  # 1006 原审核图加第四阶段 A 的 9 张图。
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1015)
+ def test_s6_typing_part_tampering(self):
+  path=self.root/'game/assets/garden_guard_s6_typing/fog_puff.png'
+  path.write_bytes(path.read_bytes()+b'changed')
+  checker=S5Checker(self.root)
+  checker.check_s6_typing_art({})
+  self.assertEqual({e['code'] for e in checker.errors},{'s6_typing_hash'})
  def test_sky_sprite_tampering(self):
   path=self.root/'game/assets/garden_guard_s5_sky/ship_00.png'
   path.write_bytes(path.read_bytes()+b'changed')

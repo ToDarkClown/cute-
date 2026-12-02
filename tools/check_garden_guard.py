@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 
 from check_assets import Checker, IMAGE_SUFFIXES, TEXT_SUFFIXES, exact_file, image_metadata, sha, engine_errors
@@ -101,7 +102,8 @@ class GardenChecker(Checker):
         if self.errors: return
         binary = godot or os.environ.get('GODOT_BIN') or shutil.which('godot')
         if not binary: self.error('godot_missing','Engine inspection is required'); return
-        scratch = self.root/'tmp/checks/garden_guard'; scratch.mkdir(parents=True,exist_ok=True)
+        scratch_root = self.root/'tmp/checks/garden_guard'; scratch_root.mkdir(parents=True,exist_ok=True)
+        scratch = Path(tempfile.mkdtemp(prefix='run-', dir=scratch_root))
         expected = []
         aliases = {f['alias']:f for f in self.policy['files']}
         for actor in self.policy['actors']:
@@ -110,16 +112,16 @@ class GardenChecker(Checker):
                 expected.append({'resource':actor['resource'],'name':clip['name'],'fps_initial':clip['fps'],'loop':clip['loop'],'frames':[{'source':aliases[clip['source_alias']]['target'],'region':[i*w,0,w,h]} for i in range(clip['frames'])]})
         config = scratch/'expected.json'; report = scratch/'godot.json'
         config.write_text(json.dumps(expected),'utf8')
-        engine_env = dict(os.environ)
-        for variable in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
-            directory = scratch/variable.lower(); directory.mkdir(exist_ok=True)
-            engine_env[variable] = str(directory)
-        if report.exists(): report.unlink()
-        for command in [
-            [binary,'--headless','--path',str(game),'--editor','--import','--log-file',str(scratch/'import.log')],
-            [binary,'--headless','--path',str(game),'--script',str(self.root/'tools/check_godot_assets.gd'),'--log-file',str(scratch/'inspect.log'),'--',str(config),str(report)],
-            [binary,'--headless','--path',str(game),'--quit-after','8','--log-file',str(scratch/'runtime.log'),'--','--preview']]:
-            result = subprocess.run(command,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=180,env=engine_env)
+        for stage, args in [
+            ('import',['--editor','--import','--','--test-user']),
+            ('inspect',['--script',str(self.root/'tools/check_godot_assets.gd'),'--',str(config),str(report),'--test-user']),
+            ('runtime',['--quit-after','8','--','--preview','--test-user'])]:
+            engine_env = dict(os.environ)
+            for variable in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
+                directory = scratch/stage/variable.lower(); directory.mkdir(parents=True)
+                engine_env[variable] = str(directory)
+            command = [binary,'--headless','--path',str(game),'--log-file',str(scratch/(stage+'.log')),*args]
+            result = subprocess.run(command,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=90,env=engine_env)
             fatal, notes = engine_errors(result.stdout+result.stderr)
             for error in fatal: self.error('godot_execution',error)
             if result.returncode: self.error('godot_exit',result.returncode)

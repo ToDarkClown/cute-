@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tests"))
 from fixtures import create_game_fixture, workspace_fixture
@@ -18,6 +19,7 @@ from s2_fixture import install_s2_runtime
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True)
+    parser.add_argument("--headless-only", action="store_true", help="skip the native S1 window regression")
     args = parser.parse_args()
     temporary, root = workspace_fixture()
     try:
@@ -56,13 +58,18 @@ def main():
         assert good['stages']['godot']['animations']==21 and good['stages']['godot']['frames']==61
         print('PASS: new S1 21-clip / 61-frame resources and runtime accepted')
         regression=source/'tmp/checks';regression.mkdir(exist_ok=True)
-        engine_env=dict(os.environ)
-        for variable in ['APPDATA','LOCALAPPDATA']:
-            directory=root/variable.lower();directory.mkdir(exist_ok=True);engine_env[variable]=str(directory)
         for script,headless,report in [('model_test.gd',True,'s1_model_regression.json'),('app_test.gd',False,'s1_app_regression.json')]:
+            if args.headless_only and not headless:
+                print('SKIP: frozen S1 native app test (--headless-only)')
+                continue
+            engine_env=dict(os.environ)
+            environment=Path(tempfile.mkdtemp(prefix='s1-runtime-',dir=root))
+            for variable in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
+                directory=environment/variable.lower();directory.mkdir();engine_env[variable]=str(directory)
             command=[args.godot,'--path',str(new_root/'game'),'--script','res://tests/'+script,'--quit-after','1000']
             if headless:command.append('--headless')
             command+=['--']+([str(regression/report)] if headless else ['--preview','--report',str(regression/report)])
+            command.append('--test-user')
             proc=subprocess.run(command,capture_output=True,text=True,encoding='utf8',errors='replace',env=engine_env,timeout=90)
             result=json.loads((regression/report).read_text('utf8'))
             assert proc.returncode==0 and not result['failures'],(script,proc.stdout,proc.stderr,result)

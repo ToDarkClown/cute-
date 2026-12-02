@@ -319,17 +319,17 @@ class Checker:
                 expected.append({**clip, "resource": animation["resource"], "frames": frames})
             config_path.write_text(json.dumps(expected), encoding="utf8")
             commands = [
-                [str(binary), "--headless", "--path", str(game), "--log-file", str(Path(scratch) / "import.log"), "--editor", "--import"],
-                [str(binary), "--headless", "--path", str(game), "--log-file", str(Path(scratch) / "inspection.log"), "--script", str(self.root / "tools/check_godot_assets.gd"), "--", str(config_path), str(output_path)],
+                [str(binary), "--headless", "--path", str(game), "--log-file", str(Path(scratch) / "import.log"), "--editor", "--import", "--", "--test-user"],
+                [str(binary), "--headless", "--path", str(game), "--log-file", str(Path(scratch) / "inspection.log"), "--script", str(self.root / "tools/check_godot_assets.gd"), "--", str(config_path), str(output_path), "--test-user"],
             ]
-            engine_env = dict(os.environ)
             variables = ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP") if os.name == "nt" else ("XDG_DATA_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME")
-            for variable in variables:
-                directory = Path(scratch) / variable.lower()
-                directory.mkdir()
-                engine_env[variable] = str(directory)
             notes = []
-            for command in commands:
+            for index, command in enumerate(commands):
+                engine_env = dict(os.environ)
+                for variable in variables:
+                    directory = Path(scratch) / str(index) / variable.lower()
+                    directory.mkdir(parents=True)
+                    engine_env[variable] = str(directory)
                 try:
                     process = subprocess.run(command, capture_output=True, text=True, encoding="utf8", errors="replace", timeout=90, env=engine_env)
                 except (OSError, subprocess.TimeoutExpired) as exc:

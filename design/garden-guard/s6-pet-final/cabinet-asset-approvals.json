@@ -1,0 +1,1364 @@
+{
+  "groups": {
+    "跑灯水果机": 99,
+    "摇杆老虎机": 5
+  },
+  "assets": [
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a0.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        162,
+        55
+      ],
+      "current_sha256": "3db73b1d4ce71a16d6315031e4115575d3cf11d2d43aab13a3f626b84236599c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a1.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        173,
+        51
+      ],
+      "current_sha256": "7e53b07c081960cb8dd2377d15585df1c7cc4c6a980dfcdd4a6ee78aa6fa5a15",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a2.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        173,
+        51
+      ],
+      "current_sha256": "d5e97f2eeb96b38979edecdf1fafc59d9310a720d653f1e35346073c19691f3f",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a3.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        148,
+        56
+      ],
+      "current_sha256": "4d47a23387a6807232be5856e0379a4518ce2c1d01152f310059d282ba156791",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a4.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        56
+      ],
+      "current_sha256": "60e8d9968aee43a2637e46370285fd821b0916190bba5bc2acf6a9b28672aa98",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a5.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        169,
+        51
+      ],
+      "current_sha256": "544db3d240d4269b7d169b2cc52497cfeacfa7a73f0fe41f97d8b5d46b035636",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a6.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        174,
+        51
+      ],
+      "current_sha256": "40474067947762a22913109b12e4e6f5ee438610656a3239c0c1316010a70a5b",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/a7.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        173,
+        52
+      ],
+      "current_sha256": "21bcf73e741a4b757aa7fc0693174b864b3865f58cab62e20f1829ce04ec1e67",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b0.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        168
+      ],
+      "current_sha256": "969f36af0729d9f2ccfa0f3f113c3d1352a9110eacb978a688929e5f10a137e4",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b0_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        104,
+        33
+      ],
+      "current_sha256": "8232db0db5f419da778713232c9f0a9ab4503dc04a2bd1cd97413fec0f94de4e",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b0_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        106,
+        98
+      ],
+      "current_sha256": "49f0d2319b541e1da80c1cb55b214f1e31ccac54784c676ce67f2528977281b0",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b0_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        115
+      ],
+      "current_sha256": "f46086708b8d8e22dc384388009e48d1e8c018e94c88f25c3a5d0a4776bd5387",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b0_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        115
+      ],
+      "current_sha256": "ed2aaf1329daa966e7f69418ea177c3e2a170d6879404db45f5483a76772f321",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b1.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        168
+      ],
+      "current_sha256": "7ebb782bbc804b12116a717c8521233257c01b0084c6cef1150715b0f8f1e969",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b1_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        105,
+        33
+      ],
+      "current_sha256": "042f09b96037fb78beafd49d594184e8d2d1668560f556a4a744db796a3e9f75",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b1_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        107,
+        98
+      ],
+      "current_sha256": "3ea7e853bf5f25eab7e9ae6b7dc826622de1221a20a574daaa9899843d8bf511",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b1_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "45558ed33caf0ed8b1c10d2e97323813c4e72739e3ca011d1ebdaf9ad1cb0b57",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b1_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "bc9878fd5c1ba17e26477481edc02214dc540f5f447ca6b7283003404549b319",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b2.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        168
+      ],
+      "current_sha256": "84f539cfdfedb913af101f37961b241482fec6929c973e933446aa4bedb073d6",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b2_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        105,
+        33
+      ],
+      "current_sha256": "c38bc9bb81a687e78493f702698f4c4d5a327be7a3c7ac1db573a164fcc42351",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b2_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        107,
+        98
+      ],
+      "current_sha256": "5e656672a8130d6f93854ed82ed93d1c6122049e258703f3ed700434deb5da3a",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b2_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "f31d6f0f6f3232a8afeffe320a44a5bcca169763f749887ab6b1f935f0f8b2bc",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b2_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "9fc2d5868cde77f5144f192ef378a57196095269fca09d83b51addc167b2aa79",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b3.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        168
+      ],
+      "current_sha256": "5f1e655c2a93deba3339d5a5e250468aa88d6f83f9ca0668bbb5a23efc59718c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b3_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        104,
+        33
+      ],
+      "current_sha256": "7d589775ef9f727598b9c3da4d1a9010742bd155b5a27ad4fcf57460c68d25a7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b3_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        106,
+        98
+      ],
+      "current_sha256": "7e189aae79d54c7d31959dfead452c9f4c613297217e76f2333b15a85377e0bc",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b3_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        115
+      ],
+      "current_sha256": "69d71286aba9484828b7d072d5a8c618fa2de334ff5706aa6cf96980cda05b7e",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b3_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        133,
+        115
+      ],
+      "current_sha256": "b2dc19064683bcb9ff4322db243fb1bbefb76a1fb7e1e1294b03ca417bdeb757",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b4.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        168
+      ],
+      "current_sha256": "b6bec5c4038f8a72a5d0c4833088014036b6f0653e7c290323ac3cefdfd188e9",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b4_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        105,
+        33
+      ],
+      "current_sha256": "940a0a873ddf3a07c92431b61f489b50e6abe5515fe81bc2f5d4d9eb867d0b45",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b4_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        107,
+        98
+      ],
+      "current_sha256": "f97b070fc95c8fca86724da103d0db2b0abbb6767d9fe21342070373ca017b99",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b4_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "fe5a3f07bbacb5c0d700b52f82414ff4eee08eae8f40765a07749f9e5fe0bc5e",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b4_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        134,
+        115
+      ],
+      "current_sha256": "c86579b7263eece682fa685a0da83a2f3b4be74f6c53f920b2050135aa964b9d",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b5.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        168
+      ],
+      "current_sha256": "bee20cbd49cdd95a041f4c8c72a3ea310b96c7208cc1ee1619532dbc6ebc896c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b5_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        101,
+        33
+      ],
+      "current_sha256": "96feb2b5baeca241cfa1a35924a367d4b825cd34e58ddcb087dafb88357556f2",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b5_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        103,
+        98
+      ],
+      "current_sha256": "f8277e91e90682ff7cb740d51be00e28247c0903dc05e5e51de1bd06cf02603f",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b5_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        115
+      ],
+      "current_sha256": "532100383c173d4fa7fe15cfde9ad046fb781f1053c4440ed6cc7a8feaaa979a",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b5_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        115
+      ],
+      "current_sha256": "a32dd49b7c346778e71ef54a8cfdaed1f9e77ed2b2ed48882e2a6a16347c5dd0",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b6.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        129,
+        168
+      ],
+      "current_sha256": "53839ff213d6dc0f50d429d646ba16c4bdd1342060172253ddb5fcd1b8b4de83",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b6_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        100,
+        33
+      ],
+      "current_sha256": "7f94906a4493b1d7fa00f802b864b6d387d1e3697eb250deeb1f416d98370478",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b6_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        102,
+        98
+      ],
+      "current_sha256": "5af67c0cebab300303438f7a382382a033c5bde2a527bb43a22c132a45a74e35",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b6_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        129,
+        115
+      ],
+      "current_sha256": "301710512c5e0830b1ed6131995d7f36c2c31fbcc153c4e20e9ca59d123e880f",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b6_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        129,
+        115
+      ],
+      "current_sha256": "f030d9a931ed4f82923fe75c5bb5a381d5127e7614ee18d65f6616dd8530ce5c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b7.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        168
+      ],
+      "current_sha256": "f5a61b99eafa0e4654fffc9ab6d6e30add5c02e78d90935b63351a76e2ddb686",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b7_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        101,
+        33
+      ],
+      "current_sha256": "548a8031dcec5b7aeb7d23a8870d9b0671b33e21231adca4cc701f7725eb64d1",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b7_icon.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        103,
+        98
+      ],
+      "current_sha256": "36e92a9868730e39b424033db456203a45bdbe6ab46c89ec1c7e998d0aba84c3",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b7_plate_off.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        115
+      ],
+      "current_sha256": "857ccb51f012bf8c026abe496eda98d492fb9e7955bce1dbcb29f9662c3c16f9",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/b7_plate_on.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        130,
+        115
+      ],
+      "current_sha256": "53acb0939d63566aac43634414f205ce3cd64062dbea60c822466f361e83cc22",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/bet_faces_depth.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        272,
+        928
+      ],
+      "current_sha256": "c2a859de5d7f4002f714000482065640bac51b307337e69f9308932a942ec769",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/button_faces.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        161
+      ],
+      "current_sha256": "8e9261172869a46b76972c05d2984cadb7615b94e7f02621992adbb4c125e709",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/button_seats_depth.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        161
+      ],
+      "current_sha256": "58ae47d87446d5abf584c83c9ac66d1a7e06cb5747edb72b81371cd54ec1e7d2",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/cell_plate.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        144,
+        76
+      ],
+      "current_sha256": "32e793d9171e4d5721ec5baeed5d6b597b08d19c7258e5e4958f64983b07175f",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/dial_backing_depth.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        739,
+        358
+      ],
+      "current_sha256": "05f9f347befee14a4f94d69f334826a1b22b7a687213b70f2249ac235005b7bf",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/dial_faces_depth.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        520
+      ],
+      "current_sha256": "205cac6b3dbf3d92abbca9ef3a41ec37597fd2ab1d13cfae8310ce8c5b4dd4a4",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/gallery.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        173,
+        81
+      ],
+      "current_sha256": "aeb760edf69ed4ce8236b1ab5892d3a04e637b4d4cb410bc69905f37c6b1f629",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/jackpot.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        502,
+        72
+      ],
+      "current_sha256": "38abca532ed1e350af952df52563771b6e22329d3760611479d08d7394c4669c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/jackpot_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        253,
+        46
+      ],
+      "current_sha256": "99dce2eb361a67fdb4efed8311a6fe54451dbe9ec2f36234887cbbd6e4f16226",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/led_segments_depth.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        336,
+        32
+      ],
+      "current_sha256": "4727e7737668fe1399bed22e0f4e16c82d64e66dc51238ae3984191dcf8d2eed",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p0.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        80
+      ],
+      "current_sha256": "2a22668059db49ec3be9a5734d0af12571bcf618810f937a522187c3d100ba03",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p1.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        151,
+        80
+      ],
+      "current_sha256": "cadefed633ebb7b6faf2a8f598a54c8d8c1cd30325b65ab5fff32138979288a7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p10.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        73
+      ],
+      "current_sha256": "4c48d830b9ffb564cc0ded0ae44b8e9dc4986fc25ab00f8d0f11b87228765307",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p11.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        70
+      ],
+      "current_sha256": "fb595c6255cb5f85b1882e7a80a5589dc8ee75ce4c7dd9d25b4607d12783e537",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p12.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        77
+      ],
+      "current_sha256": "79c10dbf25c477ab549bf6635ec6de549b88e4b0c5572e753302a37e7f804db4",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p13.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        147,
+        77
+      ],
+      "current_sha256": "dcfc1ea006f5b10ea8961329fac15659d41c5fa443919986d6b1de1a62c3aa91",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p14.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        145,
+        77
+      ],
+      "current_sha256": "dc2397978645bf31de410ae54bd38010e62f453f88f557a73de2107ea80be1df",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p15.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        148,
+        77
+      ],
+      "current_sha256": "0d8ab8bff3fa2ca0f7c3eb6f37e9ac2365319389e5dc04c0043b98492633690a",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p16.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        147,
+        77
+      ],
+      "current_sha256": "d7262e7c71fa3c345d97f1a3b141c13bcac089caf437ac2b0a5f4ddcebb3fa32",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p17.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        151,
+        77
+      ],
+      "current_sha256": "a8c6a941bb83a4b152c4733ba155937606d2a156ad4acb054c63353afa4a712c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p18.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        77
+      ],
+      "current_sha256": "47ba6538c7472fe6906ba2724d755cf2c3e8648517575c41f1db42bbd62fba46",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p19.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        70
+      ],
+      "current_sha256": "665c2e87c4a69a57854d1172be4f0417d38f370d7ac6b0f918d0ca8dfde406d7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p2.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        147,
+        80
+      ],
+      "current_sha256": "c19d648cff627a205916c98fc53875e9b8effda9750140dc731c85760563e731",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p20.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        73
+      ],
+      "current_sha256": "9f7fa83a1772f78044ff132224fbef0714a263ccc9bc2c9df75d140990cd81f7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p21.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        72
+      ],
+      "current_sha256": "1e3bc185e474f4b42faa97b0f3ab170052f6de8e91f310139940596b7ca3b338",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p22.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        72
+      ],
+      "current_sha256": "b2650e95b87eb77fa79be92037498cd49c4d415177dfe78c83e015cfd3a6122e",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p23.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        149,
+        73
+      ],
+      "current_sha256": "ddcec84802c71eab2e8451f5279d5df1db3509f801f5088920f39b197017204f",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p3.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        148,
+        80
+      ],
+      "current_sha256": "311840f9b93955b30295f6be4ea570f8df05b3541d746bfe2596caac24d2fa04",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p3_neutral.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        148,
+        80
+      ],
+      "current_sha256": "3a9a8fb7430446564410952cf567eaaddebb897fc62267f504c5f600d6438dad",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p4.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        145,
+        80
+      ],
+      "current_sha256": "0baabe4c3abb4b9a848fab6c0fc32c6f2a2191a1df00420b3d89b05bca84e12a",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p5.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        147,
+        80
+      ],
+      "current_sha256": "03eec51b3163cef8345d6232dd1c3723330c4eefdab249fec3850dab59f5e7b7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p6.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        80
+      ],
+      "current_sha256": "ca5d7fc51717f1d3eaf510dbb916d81c6df114d1a16d56f598c15af8629f82cd",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p7.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        73
+      ],
+      "current_sha256": "11f47ad828a98e32e3cf48c55a328b82c530a616a5f02ac8158da5364b53b2db",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p8.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        72
+      ],
+      "current_sha256": "9b2a41f38e7b2e168412ae805dc6232ecae28e535c074a01247cdd40890ae5eb",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/p9.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        150,
+        72
+      ],
+      "current_sha256": "f578464c1a649ab15040fa9dc4e62464c7c84ca6fa7d5dc76c3b02f1936ee805",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/record.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        223,
+        81
+      ],
+      "current_sha256": "43ea226a5bde037aa94b9c1597f8d19951820efef2c982234b13ddd558bb0be0",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/result.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        402,
+        181
+      ],
+      "current_sha256": "a08db7b9e88d93ef12fc4ddfae2fec72dc5e80602f554c8a2e444934350d4ddb",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/result_blank.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        402,
+        181
+      ],
+      "current_sha256": "f8ad057495f792bdb61315f4b2cd887b055feb075a50fd28e7ed9646dcddc682",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/rules.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        170,
+        81
+      ],
+      "current_sha256": "13fa32fabfc978aea09c9c4a12c7478427b96fa0c52a4c43674351855102ea6c",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_base.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        161
+      ],
+      "current_sha256": "916a06afe567c027d50c2dd613b6b5384c76809e7eadc14a25b1237b10f1c6ac",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_base_bg.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        161
+      ],
+      "current_sha256": "16c21932b2a9ad4c14dd15b20af48322c998c89f79c37ea96fd20128c8dd3116",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_console.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        230
+      ],
+      "current_sha256": "ff525e86b8eda1dc3d0c73d719c46ec0a5d0a46e888bf8f4d2d78b2266a20739",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_console_bg.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        230
+      ],
+      "current_sha256": "11db86c9544a6814431fc01a2b42cd1f7fa5313032622aa7e51f68542b20e0c7",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_middle.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        520
+      ],
+      "current_sha256": "66e26d6ffb48093ef6a11893b329156cf3ee476698ed3de0e29ca4413d2ff8f5",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_middle_bg.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        520
+      ],
+      "current_sha256": "9dfb9d2f2b5ddff6c9b7125759c258ba146dae39024b398f30731b82edaa94b6",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_top.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        175
+      ],
+      "current_sha256": "0010921c2646b6febd3304aaf956dc88e5305a6da5bb465a58c1102bb536f863",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/shell_top_bg.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        1448,
+        175
+      ],
+      "current_sha256": "5f4a3e7a677adbafd6879a4a0c84c720d425e7cc6f1a057ab1cde1f644b96698",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/start.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        361,
+        125
+      ],
+      "current_sha256": "d28c1274935eef0800ec8aa501e3487d1f3cb348b963f627969255c979422268",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/total_blank.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        380,
+        24
+      ],
+      "current_sha256": "7548476ddae64d1cccf6c1cf4150e8534549f3c00ba84b5740166b5c98291edb",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/wallet.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        514,
+        72
+      ],
+      "current_sha256": "801dc36d0c1ddd8fb3ccd950c62acb7fc93ca7177b727ed861f5e7a039cabea1",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_fruit_kit/wallet_glass.png",
+      "module": "跑灯水果机",
+      "format": "PNG",
+      "canvas": [
+        289,
+        46
+      ],
+      "current_sha256": "cb563cd019d5c03473296cb436f749e717186ba8fa70f146a17f2d6c84375047",
+      "expected_sha256": null,
+      "import_report": "V4.4-水果机美术资源包移植报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_reel_kit/lever_ball.png",
+      "module": "摇杆老虎机",
+      "format": "PNG",
+      "canvas": [
+        112,
+        112
+      ],
+      "current_sha256": "b9b9051108024e7c1f860d35b7693f4b5155d0cda660ca58b8e43e28323f8654",
+      "expected_sha256": null,
+      "import_report": "V5.1-摇杆老虎机视觉修复与动态验收报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_reel_kit/lever_base.png",
+      "module": "摇杆老虎机",
+      "format": "PNG",
+      "canvas": [
+        174,
+        174
+      ],
+      "current_sha256": "1a45a947abb1fd6c2f81d922a256a2695b0783b54314a0d9f7d0b8fc07a90358",
+      "expected_sha256": null,
+      "import_report": "V5.1-摇杆老虎机视觉修复与动态验收报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_reel_kit/lever_shaft.png",
+      "module": "摇杆老虎机",
+      "format": "PNG",
+      "canvas": [
+        29,
+        134
+      ],
+      "current_sha256": "4d324f49372d698b13145e59743a6a6983876ae4f40e34e3c52957731903d962",
+      "expected_sha256": null,
+      "import_report": "V5.1-摇杆老虎机视觉修复与动态验收报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_reel_kit/marquee.png",
+      "module": "摇杆老虎机",
+      "format": "PNG",
+      "canvas": [
+        428,
+        65
+      ],
+      "current_sha256": "480458d185fe1102d5f33ca2336c94eb603da3415026e89d1089f129ae5e8538",
+      "expected_sha256": null,
+      "import_report": "V5.1-摇杆老虎机视觉修复与动态验收报告.md",
+      "state": "awaiting_source_and_release_approval"
+    },
+    {
+      "path": "game/assets/garden_guard/s5_reel_kit/pull_button.png",
+      "module": "摇杆老虎机",
+      "format": "PNG",
+      "canvas": [
+        356,
+        109
+      ],
+      "current_sha256": "f518de300cc3a6a8f2f4c907f9338cff3eb36211d1e241746f1c3ba30b190a25",
+      "expected_sha256": null,
+      "import_report": "V5.1-摇杆老虎机视觉修复与动态验收报告.md",
+      "state": "awaiting_source_and_release_approval"
+    }
+  ],
+  "required_evidence": [
+    "可复核的参考原包或其来源记录",
+    "同意按当前裁片、范围和授权条件正式发行"
+  ]
+}

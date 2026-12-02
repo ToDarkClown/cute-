@@ -29,7 +29,39 @@ public static class GardenGuardHotkey {
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
     [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr window, out int processId);
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern IntPtr GetShellWindow();
+    [DllImport("user32.dll")] static extern IntPtr GetDesktopWindow();
+    [DllImport("user32.dll")] static extern IntPtr MonitorFromWindow(IntPtr window, uint flags);
+    [DllImport("user32.dll")] static extern IntPtr MonitorFromPoint(Point point, uint flags);
+    [DllImport("user32.dll")] static extern bool GetMonitorInfoW(IntPtr monitor, ref MonitorInfo info);
+    [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr window);
+    [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out Rect bounds, int size);
+    [StructLayout(LayoutKind.Sequential)] struct Point { public int X, Y; }
+    [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] struct MonitorInfo { public int Size; public Rect Monitor, Work; public uint Flags; }
     static bool Down(int key) { return GetAsyncKeyState(key) < 0; }
+
+    static bool ForegroundFullscreen(int ownPid, Point overlay) {
+        var foreground = GetForegroundWindow();
+        if (foreground == IntPtr.Zero || foreground == GetShellWindow() || foreground == GetDesktopWindow() ||
+            IsIconic(foreground) || IsZoomed(foreground)) return false;
+        int owner;
+        GetWindowThreadProcessId(foreground, out owner);
+        if (owner == 0 || owner == ownPid) return false;
+        const int caption = 0x00C00000, thickFrame = 0x00040000;
+        int style = GetWindowLongW(foreground, -16);
+        if ((style & caption) == caption || (style & thickFrame) != 0) return false;
+        var monitor = MonitorFromWindow(foreground, 0);
+        if (monitor == IntPtr.Zero || monitor != MonitorFromPoint(overlay, 0)) return false;
+        var info = new MonitorInfo { Size = Marshal.SizeOf(typeof(MonitorInfo)) };
+        Rect bounds;
+        if (!GetMonitorInfoW(monitor, ref info) ||
+            DwmGetWindowAttribute(foreground, 9, out bounds, Marshal.SizeOf(typeof(Rect))) != 0) return false;
+        return Math.Abs(bounds.Left - info.Monitor.Left) <= 2 && Math.Abs(bounds.Top - info.Monitor.Top) <= 2 &&
+            Math.Abs(bounds.Right - info.Monitor.Right) <= 2 && Math.Abs(bounds.Bottom - info.Monitor.Bottom) <= 2;
+    }
 
     // Godot's no-focus subwindows need WS_EX_APPWINDOW to appear on the taskbar.
     static void AddTaskbarButton(IntPtr window) {
@@ -55,6 +87,11 @@ public static class GardenGuardHotkey {
         var output = Console.OpenStandardOutput();
         Action<byte> send = signal => { output.WriteByte(signal); output.Flush(); };
         bool held = Down(key);
+        bool monitorFullscreen = false;
+        Point overlay = new Point();
+        long nextSample = 0;
+        var clock = Stopwatch.StartNew();
+        try { SetThreadDpiAwarenessContext(new IntPtr(-4)); } catch (EntryPointNotFoundException) {}
         send(82);
         while (!parent.HasExited) {
             string command;
@@ -63,13 +100,22 @@ public static class GardenGuardHotkey {
                 else if (command == "show") ShowWindowAsync(window, 5);
                 else {
                     var parts = command.Split(' ');
-                    if (parts[0] == "taskbar" || parts[0] == "minimize") {
+                    if (parts[0] == "fullscreen") {
+                        monitorFullscreen = parts.Length == 3;
+                        if (monitorFullscreen) overlay = new Point { X = int.Parse(parts[1]), Y = int.Parse(parts[2]) };
+                        continue;
+                    }
+                    if (parts[0] == "taskbar" || parts[0] == "minimize" || parts[0] == "raise") {
                         var target = new IntPtr(long.Parse(parts[1]));
                         int owner;
                         GetWindowThreadProcessId(target, out owner);
                         if (owner == parentId && IsWindowVisible(target)) {
-                            AddTaskbarButton(target);
-                            if (parts[0] == "minimize") ShowWindowAsync(target, 7); // SW_SHOWMINNOACTIVE
+                            if (parts[0] == "raise")
+                                SetWindowPos(target, IntPtr.Zero, 0, 0, 0, 0, 0x1 | 0x2 | 0x10);
+                            else {
+                                AddTaskbarButton(target);
+                                if (parts[0] == "minimize") ShowWindowAsync(target, 7); // SW_SHOWMINNOACTIVE
+                            }
                         }
                         continue;
                     }
@@ -85,6 +131,10 @@ public static class GardenGuardHotkey {
                 if (active == modifiers) send(80);
             }
             held = pressed;
+            if (monitorFullscreen && clock.ElapsedMilliseconds >= nextSample) {
+                nextSample = clock.ElapsedMilliseconds + 450;
+                send(ForegroundFullscreen(parentId, overlay) ? (byte)70 : (byte)78);
+            }
             Thread.Sleep(8);
         }
     }
@@ -95,6 +145,7 @@ public static class GardenGuardHotkey {
 
 var runner: Dictionary = {}
 var ready := false
+var fullscreen_sample := -1
 
 static func virtual_key(key: int) -> int:
 	if (key >= KEY_A and key <= KEY_Z) or (key >= KEY_0 and key <= KEY_9):
@@ -142,9 +193,12 @@ func poll() -> int:
 			ready=true
 		elif signal_byte == 80:
 			presses+=1
+		elif signal_byte in [70, 78]:
+			fullscreen_sample = int(signal_byte == 70)
 	if not OS.is_process_running(runner.pid):
 		runner={}
 		ready=false
+		fullscreen_sample = -1
 	return presses
 
 func command(value: String) -> void:

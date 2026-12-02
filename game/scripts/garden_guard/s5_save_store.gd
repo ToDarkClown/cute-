@@ -10,6 +10,7 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const SkyProgress=preload("res://scripts/garden_guard/sky_progress.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
+const DeskSpace = preload("res://scripts/garden_guard/s6_desktop_space.gd")
 var validation_model: RefCounted
 var validation_defaults: Dictionary
 var inherited_wishes: Array=[]
@@ -49,6 +50,14 @@ func valid_pet_life(life: Variant, unlocked: Array, toys: Array) -> bool:
 		return false
 	if not number(life.get("toy_x"), 0, 1) or not number(life.get("furniture_x"), 0, 1):
 		return false
+	if life.has("desktop_furniture"):
+		if not life.desktop_furniture is Dictionary:
+			return false
+		for id in life.desktop_furniture:
+			var placement: Variant = life.desktop_furniture[id]
+			if id not in life.furniture or not placement is Dictionary or not placement.get("placed") is bool:
+				return false
+			# Disconnected monitors and invalid coordinates are recovered at placement time.
 	for actor in life.actors:
 		var entry: Variant = life.actors[actor]
 		if not actor in unlocked or not profiles.ACTORS.has(actor) or not entry is Dictionary:
@@ -356,7 +365,17 @@ func valid_serial(value: Variant) -> bool:
 	if s.settings.has("garden_fps") and not (number(s.settings.garden_fps, 30, 60) and s.settings.garden_fps in [30, 60]):
 		return reject("小院帧率设置无效")
 	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("旧打字角色设置无效")
+	if s.settings.has("typing_companion_id") and (not s.settings.typing_companion_id is String or s.settings.typing_companion_id.length() > 64):
+		return reject("打字伙伴设置无效")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
+	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide"]:
+		if s.settings.has(key) and not s.settings[key] is bool:
+			return reject("桌宠设置无效")
+	if s.settings.get("pet_range", "nearby") not in DeskSpace.RANGES:
+		return reject("桌宠活动范围无效")
+	for key in ["pet_window", "typing_window"]:
+		if s.settings.has(key) and not s.settings[key] is Dictionary:
+			return reject("桌宠窗口设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
 	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
 	if s.settings.has("arcade_volumes"):

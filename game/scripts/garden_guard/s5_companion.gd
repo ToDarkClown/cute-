@@ -166,7 +166,7 @@ func buy_toy(id: String) -> String:
 	return "" if m.commit_economy(before) else m.last_error
 
 func buy_furniture(id: String) -> String:
-	if not PetProfiles.FURNITURE_ART.has(id):
+	if id not in ["cushion", "plant", "music_box", "bowl"]:
 		return "找不到这件家具"
 	var owned: Array = m.state.camp.pet_life.furniture
 	if id in owned:
@@ -180,6 +180,14 @@ func buy_furniture(id: String) -> String:
 		return "购买未完成"
 	owned.append(id)
 	return "" if m.commit_economy(before) else m.last_error
+
+func place_owned_ball() -> bool:
+	var camp: Dictionary = m.state.camp
+	if "bell_ball" not in camp.companion_affection.toys:
+		return false
+	if "bell_ball" not in camp.pet_life.furniture:
+		camp.pet_life.furniture.append("bell_ball")
+	return true
 
 func feed_crop(id: String) -> bool:
 	var camp: Dictionary = m.state.camp

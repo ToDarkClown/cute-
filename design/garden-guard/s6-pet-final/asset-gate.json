@@ -1,0 +1,519 @@
+{
+  "ok": false,
+  "profile": "garden_guard",
+  "stage": "S5",
+  "stages": {
+    "source_catalog": {
+      "status": "checked",
+      "images": 148,
+      "adopted": 46
+    },
+    "document": {
+      "status": "checked",
+      "rows": 148
+    },
+    "garden_guard_profile": {
+      "status": "checked",
+      "images": 1015,
+      "baseline_images": 400,
+      "hd_images": 28,
+      "shop_images": 451,
+      "sky_images": 24,
+      "pet_furniture_images": 5,
+      "typing_images": 22,
+      "card_pack_images": 4,
+      "garden_crop_images": 6,
+      "revised_meal_images": 1,
+      "thrower_images": 12,
+      "radish_cat_idle_images": 2,
+      "battle_support_images": 60,
+      "png": 712,
+      "svg": 303,
+      "resources": 59,
+      "animations": 387,
+      "frames": 3419
+    },
+    "shop": {
+      "status": "checked",
+      "images": 162,
+      "png": 144,
+      "svg": 18,
+      "resources": 6,
+      "animations": 48,
+      "frames": 169,
+      "body_poses": 338,
+      "head_poses": 300,
+      "products": 18
+    },
+    "shop_expansion": {
+      "status": "checked",
+      "products": 33,
+      "targets": 12,
+      "poses": 508
+    },
+    "shop_disguises": {
+      "status": "checked",
+      "products": 4,
+      "images": 120,
+      "resources": 8,
+      "animations": 80,
+      "frames": 312
+    },
+    "scene_shop": {
+      "status": "checked",
+      "products": 26,
+      "images": 38
+    },
+    "scene_models": {
+      "status": "checked",
+      "products": 30,
+      "images": 43
+    },
+    "s6_typing_art": {
+      "status": "checked",
+      "images": 9
+    },
+    "card_pack": {
+      "status": "checked",
+      "images": 4
+    },
+    "scene_art": {
+      "status": "checked",
+      "images": 41
+    },
+    "arcade_covers": {
+      "status": "checked",
+      "images": 9
+    },
+    "battle_polish": {
+      "status": "checked",
+      "images": 5
+    },
+    "game": {
+      "status": "checked",
+      "images": 1015,
+      "literal_references": 1307
+    }
+  },
+  "errors": [
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a0.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a1.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a2.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a3.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a4.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a5.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a6.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/a7.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b0.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b0_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b0_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b0_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b0_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b1.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b1_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b1_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b1_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b1_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b2.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b2_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b2_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b2_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b2_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b3.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b3_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b3_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b3_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b3_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b4.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b4_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b4_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b4_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b4_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b5.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b5_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b5_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b5_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b5_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b6.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b6_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b6_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b6_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b6_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b7.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b7_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b7_icon.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b7_plate_off.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/b7_plate_on.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/bet_faces_depth.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/button_faces.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/button_seats_depth.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/cell_plate.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/dial_backing_depth.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/dial_faces_depth.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/gallery.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/jackpot.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/jackpot_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/led_segments_depth.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p0.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p1.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p10.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p11.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p12.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p13.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p14.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p15.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p16.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p17.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p18.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p19.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p2.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p20.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p21.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p22.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p23.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p3.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p3_neutral.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p4.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p5.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p6.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p7.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p8.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/p9.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/record.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/result.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/result_blank.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/rules.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_base.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_base_bg.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_console.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_console_bg.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_middle.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_middle_bg.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_top.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/shell_top_bg.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/start.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/total_blank.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/wallet.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_fruit_kit/wallet_glass.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_reel_kit/lever_ball.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_reel_kit/lever_base.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_reel_kit/lever_shaft.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_reel_kit/marquee.png"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s5_reel_kit/pull_button.png"
+    }
+  ],
+  "limits": [
+    "Literal reference coverage plus code audit; actual visual/input/gameplay/export acceptance is recorded separately."
+  ]
+}

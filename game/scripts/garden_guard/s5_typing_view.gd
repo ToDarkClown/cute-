@@ -1,5 +1,7 @@
 extends Control
 
+const Actors = preload("res://scripts/garden_guard/s6_typing_actors.gd")
+
 const CANVAS := Vector2i(268, 282)
 const GUARD_X := 134.0
 const FLOOR_Y := 238.0
@@ -58,8 +60,14 @@ var held: Dictionary = {}
 var held_keycaps: Dictionary = {}
 var flashes: Dictionary = {}
 var bubbles: Array[Dictionary] = []
-var contacts := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
-var rest_hands := PackedVector2Array()
+var contacts := PackedVector2Array(PAW_REST)
+var rest_hands := PackedVector2Array(PAW_REST)
+var shoulders := PackedVector2Array(PAW_SHOULDERS)
+var rhythm_targets := PackedVector2Array(PAW_BEAT)
+var part_textures: Array[Texture2D] = []
+var actor_id := ""
+var requested_actor := ""
+var canvas := CANVAS
 var strikes: Array[Dictionary] = [{}, {}]
 var strike_sequence := 0
 var next_space_hand := 0
@@ -85,6 +93,7 @@ var last_cursor := Vector2.INF
 var mouse_until := -1.0
 var mouse_motion_until := -1.0
 var last_key_at := -1.0
+var mouse_rest := MOUSE_CENTER + Vector2(-9.0, -5.5)
 var mouse_buttons := 0
 var mouse_pulses := Vector3.ZERO
 var wheel_until := -1.0
@@ -96,22 +105,12 @@ var cap_shadow := StyleBoxFlat.new()
 var cap_face := StyleBoxFlat.new()
 var bubble_style := StyleBoxFlat.new()
 
-func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font) -> void:
+func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font, actor := Actors.DEFAULT) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(CANVAS)
 	key_feedback = feedback
 	reduced_motion = reduced
 	label_font = font if font != null else ThemeDB.fallback_font
-	anchors = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_typing_slender.json"))
-	body_pivot = point(anchors.body_pivot)
-	head_pivot = point(anchors.head_pivot)
-	tail_pivot = point(anchors.tail_pivot)
-	for layer: String in anchors.layers:
-		var spec: Dictionary = anchors.layers[layer]
-		var coords: Array = spec.rect
-		var rect := Rect2(coords[0], coords[1], coords[2], coords[3])
-		art_layers[layer] = {"texture": art.texture(spec.alias), "rect": rect}
-	rest_hands = PackedVector2Array(PAW_REST)
 	head_sprite = Sprite2D.new()
 	head_sprite.name = "Head"
 	head_sprite.centered = false
@@ -137,7 +136,59 @@ func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font) -> void:
 	bubble_style.set_border_width_all(1)
 	bubble_style.border_color = Color("78472e")
 	bubble_style.bg_color = Color("fff3d9")
+	set_actor(art, actor)
+
+func set_actor(art: RefCounted, desired: String) -> bool:
+	var pose := Actors.spec(desired)
+	var resolved := desired
+	if not Actors.available(art, pose):
+		resolved = Actors.DEFAULT
+		pose = Actors.spec(resolved)
+		if not Actors.available(art, pose):
+			return false
+	var loaded := {}
+	for layer: String in pose.layers:
+		var spec: Dictionary = pose.layers[layer]
+		var coords: Array = spec.rect
+		var rect := Rect2(coords[0], coords[1], coords[2], coords[3])
+		var texture: Texture2D = art.texture(spec.alias)
+		if texture == null:
+			if resolved != Actors.DEFAULT:
+				set_actor(art, Actors.DEFAULT)
+			return false
+		loaded[layer] = {"texture": texture, "rect": rect}
+	var parts: Array[Texture2D] = []
+	for hand: Dictionary in pose.hands:
+		if hand.has("alias"):
+			var texture: Texture2D = art.texture(hand.alias)
+			if texture == null:
+				if resolved != Actors.DEFAULT:
+					set_actor(art, Actors.DEFAULT)
+				return false
+			parts.append(texture)
+	anchors = pose
+	actor_id = resolved
+	requested_actor = desired
+	art_layers = loaded
+	part_textures = parts
+	canvas = Vector2i(point(pose.get("canvas", [CANVAS.x, CANVAS.y])))
+	size = Vector2(canvas)
+	body_pivot = point(pose.body_pivot)
+	head_pivot = point(pose.get("head_pivot", pose.body_pivot))
+	tail_pivot = point(pose.get("tail_pivot", pose.body_pivot))
+	mouse_rest = point(pose.get("mouse_contact", [MOUSE_CENTER.x - 9.0, MOUSE_CENTER.y - 5.5]))
+	shoulders = PackedVector2Array(PAW_SHOULDERS)
+	rest_hands = PackedVector2Array(PAW_REST)
+	rhythm_targets = PackedVector2Array(PAW_BEAT)
+	if not part_textures.is_empty():
+		for index in 2:
+			shoulders[index] = point(pose.hands[index].shoulder)
+			rest_hands[index] = point(pose.hands[index].rest)
+			rhythm_targets[index] = point(pose.hands[index].beat)
+	head_sprite.hide()
+	head_sprite.texture = null
 	reset()
+	return resolved == desired
 
 static func point(coords: Array) -> Vector2:
 	return Vector2(coords[0], coords[1])
@@ -194,7 +245,7 @@ func feed_rhythm(taps: int) -> void:
 	for _tap in mini(taps, 1 if using_mouse else 2):
 		var hand := 0 if using_mouse else next_rhythm_hand
 		next_rhythm_hand = 1 - hand
-		start_strike(hand, PAW_BEAT[hand])
+		start_strike(hand, rhythm_targets[hand])
 	queue_redraw()
 
 func feed_mouse(flags: int) -> void:
@@ -217,7 +268,7 @@ func mouse_engaged() -> bool:
 
 func mouse_contact() -> Vector2:
 	var click := maxf(mouse_button_strength(0), maxf(mouse_button_strength(1), mouse_button_strength(2)))
-	return MOUSE_CENTER + Vector2(-9.0 + 5.0 * mouse_button_strength(1), -5.5 + click * 2.7) + mouse_motion
+	return mouse_rest + Vector2(5.0 * mouse_button_strength(1), click * 2.7) + mouse_motion
 
 func mouse_button_strength(button: int) -> float:
 	return 1.0 if mouse_buttons & (1 << button) else clampf(mouse_pulses[button] / .11, 0.0, 1.0)
@@ -227,7 +278,7 @@ func choose_hand(key: Dictionary) -> int:
 	var right_busy := hand_busy(1)
 	if mouse_engaged() and not right_busy:
 		var aim: Vector2 = key.rect.get_center()
-		return -1 if left_busy or aim.distance_to(PAW_SHOULDERS[0]) > UPPER_ARM + FOREARM else 0
+		return -1 if left_busy or aim.distance_to(shoulders[0]) > UPPER_ARM + FOREARM else 0
 	if left_busy and right_busy:
 		return -1
 	if key.id != "space":
@@ -250,6 +301,18 @@ func key_contact(key: Dictionary, hand: int) -> Vector2:
 	return position
 
 func start_strike(hand: int, target: Vector2, key: Dictionary = {}, scan := -1) -> void:
+	var current := strikes[hand]
+	if not current.is_empty():
+		var age: float = clock - current.start
+		# Keep an airborne strike on course. One packet batch can change its
+		# initial target, and the caps still acknowledge every separate tap.
+		if is_zero_approx(age):
+			current.target = target
+			current.key = key
+			current.scan = scan
+			return
+		if age < REBOUND_AT:
+			return
 	strikes[hand] = {"start": clock, "origin": contacts[hand], "target": target, "key": key, "scan": scan}
 	if not reduced_motion:
 		var side := -1.0 if hand == 0 else 1.0
@@ -299,6 +362,9 @@ func cap_depth(id: String) -> float:
 		return KEY_TRAVEL
 	return KEY_TRAVEL * clampf((flashes.get(id, clock) - clock) / KEY_RETURN_TIME, 0.0, 1.0)
 
+func input_animating() -> bool:
+	return clock - last_activity < .55 or not held.is_empty() or mouse_engaged()
+
 func advance(dt: float, cursor: Vector2, reduced: bool) -> void:
 	if dt > .5:
 		reset()
@@ -328,7 +394,7 @@ func advance(dt: float, cursor: Vector2, reduced: bool) -> void:
 	if not held.is_empty() or mouse_engaged():
 		last_activity = clock
 	var quiet := clock - last_activity
-	var target_sleep := 1.0 if quiet >= SLEEP_AFTER else 0.0
+	var target_sleep := 1.0 if quiet >= SLEEP_AFTER and art_layers.has("sleep") else 0.0
 	sleep_mix = 0.0 if reduced else move_toward(sleep_mix, target_sleep, dt * (2.5 if target_sleep > 0.0 else 6.0))
 
 	var gaze := ((cursor - Vector2(GUARD_X + 17.0, 77.0)) / 118.0).limit_length()
@@ -384,32 +450,39 @@ func _draw() -> void:
 	draw_desk_legs()
 	if awake > 0.0:
 		draw_layer("tail", body_transform * around(tail_pivot, tail_angle), awake)
-		draw_layer("body", body_transform, awake)
+		var period := float(anchors.get("expression_period", 0.0))
+		var expression := not reduced_motion and art_layers.has("expression") and period > 0.0 and fposmod(clock, period) > period - .24
+		draw_layer("expression" if expression else "body", body_transform, awake)
 	draw_desk_surface()
 	if sleep_mix > 0.0:
-		draw_layer("sleep", Transform2D(0.0, Vector2(0, -62)), sleep_mix)
+		draw_layer("sleep", Transform2D(0.0, point(anchors.get("sleep_shift", [0, -62]))), sleep_mix)
 	draw_board()
 	draw_mouse()
 	if awake > 0.0:
 		for hand in 2:
-			draw_paw(hand, body_transform, awake)
+			if part_textures.is_empty():
+				draw_paw(hand, body_transform, awake)
+			else:
+				draw_art_part(hand, body_transform, awake)
 	var head_angle := 0.0 if reduced_motion else head_spring.value
 	var head_transform := body_transform * around(head_pivot, head_angle, Vector2.ONE, Vector2(0, sleep_mix * 21.0))
-	update_head(head_transform, awake)
+	if art_layers.has("head"):
+		update_head(head_transform, awake)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	if not reduced_motion:
 		draw_bubbles()
 
 func live_body_transform() -> Transform2D:
 	var breathing := 0.0 if reduced_motion else sin(clock * 2.1) * (1.0 - sleep_mix)
-	var angle := 0.0 if reduced_motion else body_spring.value
-	return around(body_pivot, angle, Vector2(1.0, 1.0 + breathing * .004 - sleep_mix * .30))
+	var angle := 0.0 if reduced_motion else body_spring.value * float(anchors.get("sway", 1.0))
+	var lift := breathing * float(anchors.get("float", 0.0))
+	return around(body_pivot, angle, Vector2(1.0, 1.0 + breathing * .004 - sleep_mix * .30), Vector2(0, lift))
 
 func update_head(transform: Transform2D, opacity: float) -> void:
 	head_sprite.visible = opacity > 0.0
 	if not head_sprite.visible:
 		return
-	var blinking := not reduced_motion and fposmod(clock + .4, 4.3) > 4.18
+	var blinking := not reduced_motion and art_layers.has("blink") and fposmod(clock + .4, 4.3) > 4.18
 	var art: Dictionary = art_layers["blink" if blinking else "head"]
 	var texture: Texture2D = art.texture
 	var rect: Rect2 = art.rect
@@ -425,6 +498,8 @@ static func around(pivot: Vector2, angle: float, art_scale := Vector2.ONE, shift
 	return transform
 
 func draw_layer(layer: String, transform: Transform2D, opacity: float) -> void:
+	if not art_layers.has(layer):
+		return
 	var art: Dictionary = art_layers[layer]
 	draw_set_transform_matrix(transform)
 	draw_texture_rect(art.texture, art.rect, false, Color(1., 1., 1., opacity))
@@ -547,10 +622,31 @@ func draw_rounded_stroke(points: PackedVector2Array, radius: float, color: Color
 		draw_circle(point_on_stroke, radius, color, true, -1., true)
 
 func rendered_paw_tip(hand: int, body_transform: Transform2D) -> Vector2:
-	var shoulder: Vector2 = body_transform * PAW_SHOULDERS[hand]
+	var shoulder: Vector2 = body_transform * shoulders[hand]
 	var curl := body_transform * rest_hands[hand]
 	var tip := curl.lerp(contacts[hand], smoothstep(0.0, .86, reach_mix[hand]))
 	return shoulder + (tip - shoulder).limit_length(UPPER_ARM + FOREARM - .8)
+
+func draw_art_part(hand: int, body_transform: Transform2D, opacity: float) -> void:
+	var spec: Dictionary = anchors.hands[hand]
+	var part_size := point(spec.size)
+	var tip := rendered_paw_tip(hand, body_transform)
+	var color := Color(1., 1., 1., opacity)
+	if not spec.has("root"):
+		var horizontal := -1.0 if spec.get("flip", false) else 1.0
+		draw_set_transform(tip, horizontal * reach_mix[hand] * .16, Vector2(horizontal, 1.0))
+		draw_texture_rect(part_textures[hand], Rect2(-part_size * .5, part_size), false, color)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+		return
+	var joint := point(spec.root)
+	var source_axis := point(spec.tip) - joint
+	var shoulder: Vector2 = body_transform * shoulders[hand]
+	var reach := tip - shoulder
+	var rotation := Transform2D(reach.angle(), shoulder)
+	rotation.x *= clampf(reach.length() / source_axis.length(), .65, 2.86)
+	draw_set_transform_matrix(rotation * Transform2D(-source_axis.angle(), Vector2.ZERO))
+	draw_texture_rect(part_textures[hand], Rect2(-joint, part_size), false, color)
+	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 static func work_elbow(shoulder: Vector2, tip: Vector2, side: float) -> Vector2:
 	var length := maxf(4.0, shoulder.distance_to(tip))

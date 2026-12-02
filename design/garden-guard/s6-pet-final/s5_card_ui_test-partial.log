@@ -1,0 +1,382 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: open_settings_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: legacy_levels_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: encounter_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: collections_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: guide_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cooking_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: food_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: seeds_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:100)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: decor_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:105)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: confirm_garden: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:109)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cancel preserves current work
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_screens (res://tests/s5_card_ui_test.gd:111)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: open_settings_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: legacy_levels_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: encounter_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: collections_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: guide_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cooking_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: food_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: seeds_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:100)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: decor_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:105)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: confirm_pet: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:109)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cancel preserves current work
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_screens (res://tests/s5_card_ui_test.gd:111)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: partner picker is a compact avatar grid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:128)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cosmetic panel groups by slot and lists pieces
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:134)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: furniture panel lists the placeable props
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:140)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: pet settings exposes the real toggles
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:145)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: open_settings_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: legacy_levels_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: encounter_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: collections_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: guide_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cooking_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: food_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: seeds_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:100)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: decor_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:105)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: confirm_garden_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:109)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cancel preserves current work
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_screens (res://tests/s5_card_ui_test.gd:111)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: open_settings_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: legacy_levels_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: encounter_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: collections_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: guide_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cooking_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: food_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:86)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: seeds_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:100)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: decor_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:105)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: confirm_pet_large: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_screens (res://tests/s5_card_ui_test.gd:109)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cancel preserves current work
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_screens (res://tests/s5_card_ui_test.gd:111)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: partner picker is a compact avatar grid
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:128)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: cosmetic panel groups by slot and lists pieces
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:134)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: furniture panel lists the placeable props
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:140)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: pet settings exposes the real toggles
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] check_pet_menu (res://tests/s5_card_ui_test.gd:145)
+       [2] click_control (res://tests/s5_card_ui_test.gd:46)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: collection_story: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_other_dialogs (res://tests/s5_card_ui_test.gd:283)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)
+ERROR: empty_decor: window fits screen
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_card_ui_test.gd:15)
+       [1] page_check (res://tests/s5_card_ui_test.gd:65)
+       [2] check_other_dialogs (res://tests/s5_card_ui_test.gd:289)
+       [3] frames (res://tests/s5_card_ui_test.gd:18)

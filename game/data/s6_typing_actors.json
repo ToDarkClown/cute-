@@ -1,0 +1,39 @@
+{
+  "claude": {"pose": "res://data/s5_typing_slender.json", "cosmetics": []},
+  "fog": {
+    "canvas": [268, 282],
+    "body_pivot": [134, 151],
+    "sway": 0.45,
+    "float": 1.8,
+    "expression_period": 12.4,
+    "mouse_contact": [194, 166.5],
+    "sleep_shift": [0, 0],
+    "cosmetics": [],
+    "hands": [
+      {"rest": [106, 146], "shoulder": [106, 134], "beat": [116, 165], "alias": "s6_typing_fog_puff", "size": [28, 28], "flip": false},
+      {"rest": [164, 146], "shoulder": [162, 134], "beat": [146, 165], "alias": "s6_typing_fog_puff", "size": [28, 28], "flip": true}
+    ],
+    "layers": {
+      "body": {"alias": "s6_typing_fog_body", "rect": [60, 17, 148, 148]},
+      "expression": {"alias": "s6_typing_fog_smile", "rect": [60, 17, 148, 148]},
+      "sleep": {"alias": "s6_typing_fog_sleep", "rect": [64, 48, 140, 140]}
+    }
+  },
+  "deepseek": {
+    "canvas": [268, 282],
+    "body_pivot": [134, 158],
+    "sway": 0.53,
+    "expression_period": 0,
+    "mouse_contact": [195, 166.5],
+    "sleep_shift": [0, 0],
+    "cosmetics": [],
+    "hands": [
+      {"rest": [105, 152], "shoulder": [110, 140], "beat": [116, 165], "alias": "s6_typing_chicken_left", "size": [24, 27.6], "root": [19, 3], "tip": [6, 19]},
+      {"rest": [164, 152], "shoulder": [154, 140], "beat": [146, 165], "alias": "s6_typing_chicken_right", "size": [22.8, 26.4], "root": [5, 3], "tip": [17, 19]}
+    ],
+    "layers": {
+      "body": {"alias": "s6_typing_chicken_body", "rect": [36, 19, 196, 196]},
+      "sleep": {"alias": "s6_typing_chicken_sleep", "rect": [43, 22, 182, 182]}
+    }
+  }
+}

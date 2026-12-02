@@ -309,9 +309,8 @@
       "license": "OpenTracks Audio Source Usage License（自定义）",
       "license_file": "licenses/OpenTracks-Sweet-Shade.md",
       "pck_path": null,
-      "scope": "主线游戏背景音乐，以 Godot AudioStreamMP3 嵌入 PCK。",
+      "scope": "可选本地主线背景音乐。正式 Windows 导出排除本曲，待发行侧保护措施确认后另行评估。",
       "local_files": [
-        "game/assets/audio/music/sweet_shade_in_summer_noon.mp3.import",
         "game/scripts/garden_guard/audio_service.gd"
       ],
       "code_markers": [
@@ -324,7 +323,7 @@
         "不得用于违法、政治、宗教或其他意识形态内容"
       ],
       "status": "cleared",
-      "local_files_optional": [
+      "optional_godot_imports": [
         "game/assets/audio/music/sweet_shade_in_summer_noon.mp3"
       ]
     }

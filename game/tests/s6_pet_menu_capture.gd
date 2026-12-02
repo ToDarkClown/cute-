@@ -53,10 +53,10 @@ func run() -> void:
 	var pet_size: Vector2i = app.companion_menu.size
 	check(app.companion_menu.visible, "pet menu opens")
 	check(pet_size.x <= 560 and pet_size.y <= 620, "pet menu stays compact (%s)" % pet_size)
-	check(app.companion_menu_body.find_children("*", "ScrollContainer", true, false).is_empty(),
-		"pet menu has no scroll container")
+	check(not is_instance_valid(app.companion_menu_scroll), "pet menu has no scroll container")
 	await shot("01_pet_menu", app.companion_menu)
-	desktop_grab("desktop_pet_menu", app.companion_menu)
+	if "--viewport-only" not in args:
+		desktop_grab("desktop_pet_menu", app.companion_menu)
 
 	app.s4_menu.pet_menu()
 	await frames(2)
@@ -69,6 +69,17 @@ func run() -> void:
 	await frames(4)
 	check(app.companion_menu.visible, "cosmetic panel opens")
 	await shot("03_cosmetics", app.companion_menu)
+	var scroll: ScrollContainer = app.companion_menu_scroll
+	app.menu_height = 150
+	app.menu_fitted_height = 150
+	app.place_companion_menu()
+	await frames(4)
+	var scrollbar := scroll.get_v_scroll_bar()
+	check(scrollbar.max_value > scrollbar.page, "cosmetic rows scroll inside a short window")
+	scroll.scroll_vertical = ceili(scrollbar.max_value)
+	await frames(2)
+	check(is_equal_approx(scrollbar.value + scrollbar.page, scrollbar.max_value),
+		"scrolling reaches the cosmetic panel's bottom padding")
 
 	app.s4_menu.pet_menu_ui().furniture()
 	await frames(4)
@@ -90,6 +101,15 @@ func run() -> void:
 	check(typing_size.y <= pet_size.y, "typing menu is not taller than the pet menu (%s vs %s)" % [typing_size, pet_size])
 	check(app.companion_menu_body.find_child("typing_scale_slider", true, false) != null, "typing size slider is inline")
 	await shot("06_typing_menu", app.companion_menu)
+
+	app.s4_menu.pet_menu_ui().typing_companions()
+	await frames(4)
+	var picker: GridContainer = app.companion_menu_body.get_child(1)
+	check(picker.columns == 3 and picker.get_child_count() == 3, "typing picker has one compact row")
+	check(picker.get_combined_minimum_size().x <= picker.size.x and picker.get_child(0).size.x >= 80.0,
+		"the cards fit across the available width")
+	check(app.companion_menu.size.y < typing_size.y, "typing picker is shorter than its main menu")
+	await shot("08_typing_companions", app.companion_menu)
 
 	app.s4_menu.pet_menu_ui().settings()
 	await frames(4)

@@ -1,0 +1,52 @@
+{
+	"failures": [],
+	"measurements": {
+		"bridge_ready": true,
+		"hidden": {
+			"fps": 16.2,
+			"nodes": 62,
+			"p95_ms": 66.71,
+			"static_mib": 108.2
+		},
+		"hidden_furniture": 0,
+		"hidden_pet_clock_delta": 0.0,
+		"idle_empty": {
+			"fps": 30.1,
+			"nodes": 62,
+			"p95_ms": 33.36,
+			"static_mib": 108.0
+		},
+		"idle_four": {
+			"fps": 32.0,
+			"nodes": 71,
+			"p95_ms": 33.35,
+			"static_mib": 108.3
+		},
+		"idle_four_full_rate": {
+			"fps": 60.0,
+			"nodes": 71,
+			"p95_ms": 16.69,
+			"static_mib": 108.3
+		},
+		"moving": {
+			"fps": 62.1,
+			"nodes": 71,
+			"p95_ms": 16.68,
+			"static_mib": 108.3
+		},
+		"save_sequence": 0,
+		"screen_dpi": 192,
+		"work_area": [
+			0,
+			0,
+			3072,
+			1824
+		]
+	},
+	"shots": [
+		"01-desktop-furniture.png",
+		"02-cushion-sleep.png",
+		"03-bowl-eating.png",
+		"04-ball-roll.png"
+	]
+}

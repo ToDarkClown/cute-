@@ -199,6 +199,8 @@ func migrate(old: Dictionary) -> Dictionary:
 	Wallet.initialize(s.profile, false)
 	return s
 func migrate_settings(settings: Dictionary) -> void:
+	# The retired rig stored its own selection. The current picker persists
+	# typing_companion_id independently of that migration and the camp actor.
 	settings.erase("typing_actor")
 	if not settings.has("typing_key_feedback"):
 		settings.typing_key_feedback = true

@@ -66,6 +66,32 @@ func life_frames(actor: String) -> SpriteFrames:
 func life_render_scale(actor: String) -> float:
 	return .25 if config.get("life_hd",{}).has(actor) else 1.0
 
+func chicken_desktop_frames() -> SpriteFrames:
+	const KEY := "life_deepseek_desktop"
+	if not frames.has(KEY):
+		var sheet: Texture2D = texture("s6_pet_chicken_walk")
+		if sheet == null:
+			frames[KEY] = life_frames("deepseek")
+			return frames[KEY]
+		var original := life_frames("deepseek")
+		var clips: SpriteFrames = original.duplicate()
+		clips.add_animation(&"walk_no_ball")
+		clips.set_animation_speed(&"walk_no_ball", 8.0)
+		clips.set_animation_loop(&"walk_no_ball", true)
+		for i in 6:
+			var frame := AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(i * 512, 0, 512, 512)
+			frame.filter_clip = true
+			clips.add_frame(&"walk_no_ball", frame)
+		clips.add_animation(&"eat_no_ball")
+		clips.set_animation_speed(&"eat_no_ball", original.get_animation_speed(&"eat"))
+		clips.set_animation_loop(&"eat_no_ball", false)
+		for i in [0, 1, 2, 4, 5]:
+			clips.add_frame(&"eat_no_ball", original.get_frame_texture(&"eat", i), original.get_frame_duration(&"eat", i))
+		frames[KEY] = clips
+	return frames[KEY]
+
 func life_paths(actor: String) -> Array:
 	if frames.has("life_" + actor):
 		return []

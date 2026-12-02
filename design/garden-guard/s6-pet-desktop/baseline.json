@@ -1,0 +1,28 @@
+{
+	"hidden": {
+		"fps": 146.7,
+		"nodes": 61,
+		"p95_ms": 6.93,
+		"static_mib": 107.7
+	},
+	"hidden_pet_clock_delta": 0.0,
+	"idle_empty": {
+		"fps": 15.8,
+		"nodes": 61,
+		"p95_ms": 67.14,
+		"static_mib": 107.4
+	},
+	"idle_one": {
+		"fps": 16.0,
+		"nodes": 71,
+		"p95_ms": 64.84,
+		"static_mib": 111.0
+	},
+	"moving": {
+		"fps": 16.0,
+		"nodes": 61,
+		"p95_ms": 66.49,
+		"static_mib": 107.6
+	},
+	"screen_dpi": 192
+}

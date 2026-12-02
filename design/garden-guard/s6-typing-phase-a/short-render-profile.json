@@ -1,0 +1,75 @@
+{
+  "actors": {
+    "claude": {
+      "idle": {
+        "mean_ms": 40.3036833333333,
+        "p50_ms": 40.295,
+        "p95_ms": 41.772
+      },
+      "input": {
+        "mean_ms": 38.8923,
+        "p50_ms": 38.657,
+        "p95_ms": 40.482
+      },
+      "load_ms": 0.379,
+      "nodes": 2,
+      "warm_reload_ms": 0.43
+    },
+    "deepseek": {
+      "idle": {
+        "mean_ms": 35.88695,
+        "p50_ms": 35.908,
+        "p95_ms": 36.839
+      },
+      "input": {
+        "mean_ms": 36.2595166666667,
+        "p50_ms": 36.353,
+        "p95_ms": 37.346
+      },
+      "load_ms": 15.961,
+      "nodes": 2,
+      "warm_reload_ms": 0.127
+    },
+    "fog": {
+      "idle": {
+        "mean_ms": 35.5792166666667,
+        "p50_ms": 35.391,
+        "p95_ms": 36.962
+      },
+      "input": {
+        "mean_ms": 35.6262666666667,
+        "p50_ms": 35.64,
+        "p95_ms": 36.508
+      },
+      "load_ms": 4.175,
+      "nodes": 2,
+      "warm_reload_ms": 0.123
+    }
+  },
+  "screenshots": 51,
+  "baseline": {
+    "idle": {
+      "mean_ms": 37.8981333333333,
+      "p50_ms": 37.851,
+      "p95_ms": 40.348
+    },
+    "input": {
+      "mean_ms": 38.1081,
+      "p50_ms": 38.139,
+      "p95_ms": 39.94
+    },
+    "nodes": 2
+  },
+  "runtime_png_bytes": {
+    "chicken_body": 144832,
+    "chicken_left": 10868,
+    "chicken_right": 13183,
+    "chicken_sleep": 103282,
+    "chicken_walk": 254039,
+    "fog_body": 11516,
+    "fog_puff": 2408,
+    "fog_sleep": 9933,
+    "fog_smile": 11943
+  },
+  "conditions": "Godot 4.7.2 Compatibility, Intel Iris Xe, 2x SubViewport, 60 sampled frames per interval."
+}

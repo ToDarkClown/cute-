@@ -66,6 +66,7 @@ class S5Checker(S4Checker):
   self.check_scene_shop(approved, 'scene_models', 's5_shop_scene_models',
                         dict.fromkeys(counts, 6), {'scene_plot': 'field_default.svg'})
   typing=self.check_typing_art(approved)
+  typing+=self.check_s6_typing_art(approved)
   card_pack=self.check_card_pack(approved)
   garden_art=self.check_garden_art(approved)
   self.check_root_bun_art(approved)
@@ -345,6 +346,29 @@ class S5Checker(S4Checker):
   return len(rows)
  def typing_art(self):
   return self.load('tools/policy_garden_guard_s5_typing.json')
+ def s6_typing_art(self):
+  return self.load('tools/policy_garden_guard_s6_typing.json')
+ def check_s6_typing_art(self, approved):
+  policy=self.s6_typing_art()
+  roster=self.load('game/data/s6_typing_actors.json')
+  parts={entry['alias'] for actor in ('fog','deepseek')
+         for entry in [*roster[actor]['layers'].values(), *roster[actor]['hands']]}
+  rows=policy['images']
+  self.require(len(rows)==9 and {row['id'] for row in rows}==parts|{'s6_pet_chicken_walk'},
+               's6_typing_binding','Typing parts and the six-frame chicken walk')
+  for path,digest in policy['sources'].items():
+   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'s6_typing_source',path)
+  for row in rows:
+   relative=row['target'].removeprefix('res://')
+   self.require(relative.startswith('assets/garden_guard_s6_typing/') and relative not in approved
+                and bool(row['sources']) and all(path in policy['sources'] for path in row['sources'])
+                and bool(row['license']),'s6_typing_provenance',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'s6_typing_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'s6_typing_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['s6_typing_art']={'status':'checked','images':len(rows)}
+  return len(rows)
  def check_typing_art(self, approved):
   item=self.typing_art()
   cat=item['cat']
@@ -659,6 +683,7 @@ class S5Checker(S4Checker):
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_battle_polish.json')['images']})
   typing=self.typing_art()
   aliases.update({row['id']:row['target'] for row in typing['slender']['images']})
+  aliases.update({row['id']:row['target'] for row in self.s6_typing_art()['images']})
   retired_typing=[*(row['target'] for row in typing['cat']['images'])]
   retired_planter=aliases['planter']
   aliases['planter']=self.load('game/data/s5_shop_scene_models.json')['default_images']['scene_plot']
@@ -666,6 +691,9 @@ class S5Checker(S4Checker):
   retired_root_bun=aliases[root_bun['id']]
   aliases[root_bun['id']]=root_bun['target']
   retired_paths={retired_planter[6:],retired_root_bun[6:],*(path[6:] for path in retired_typing)}
+  # AudioService uses its built-in music when the licensed local MP3 is absent.
+  # Its optional import is checked by the license registry when supplied.
+  optional_music='res://assets/audio/music/sweet_shade_in_summer_noon.mp3'
   refs=set()
   for p in game.rglob('*'):
    if not p.is_file() or '.godot' in p.relative_to(game).parts:continue
@@ -680,6 +708,8 @@ class S5Checker(S4Checker):
     self.require(not any(path in text for path in retired_typing),'retired_typing_reference',relative)
     for path in re.findall(r'"(res://[^"\n]+)"',text):
      if '%' in path or path.endswith('/') or path=='res://assets/audio/':continue
+     if (relative=='scripts/garden_guard/audio_service.gd' and path==optional_music
+         and not (game/path[6:]).exists()):continue
      try:exact_file(game,path[6:])
      except ValueError as exc:self.error('missing_reference',str(exc))
      refs.add(path[6:])

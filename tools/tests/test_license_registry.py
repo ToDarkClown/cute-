@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -26,6 +27,22 @@ class LicenseRegistryTests(unittest.TestCase):
         self.assertEqual([], self.report['errors'])
         self.assertEqual(12, self.report['components'])
         self.assertEqual(0, self.report['blockers'])
+
+    def test_optional_music_with_source_requires_godot_import(self):
+        source = ROOT / 'game/assets/audio/music/sweet_shade_in_summer_noon.mp3'
+        sidecar = source.with_suffix('.mp3.import')
+        real_is_file = Path.is_file
+
+        def source_without_import(path):
+            if path == source:
+                return True
+            if path == sidecar:
+                return False
+            return real_is_file(path)
+
+        with patch.object(Path, 'is_file', source_without_import):
+            report = validate_manifest(self.manifest)
+        self.assertTrue(any('run Godot import for optional audio' in error for error in report['errors']))
 
     def test_every_in_pck_license_is_exported(self):
         patterns = self.report['export_patterns']
@@ -77,6 +94,8 @@ class LicenseRegistryTests(unittest.TestCase):
         self.assertIn('scripts/garden_guard/GODOT-SLOT-MACHINE-LICENSE.txt', preset)
         self.assertIn('scripts/garden_guard/PINHEAD-LICENSE.txt', preset)
         self.assertIn('assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt', preset)
+        exclude = next(line for line in preset.splitlines() if line.startswith('exclude_filter='))
+        self.assertIn('assets/audio/music/sweet_shade_in_summer_noon.mp3', exclude)
 
 
 if __name__ == '__main__':

@@ -6,6 +6,12 @@ extends RefCounted
 ## - 两种模式共用同一套纸面、按钮、图标与分组，各自维护入口配置。
 ## - 主菜单按内容定高，不放滚动条；二级面板才允许滚动。
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const TypingActors = preload("res://scripts/garden_guard/s6_typing_actors.gd")
+const TYPING_PORTRAITS := {
+	"claude": Rect2(3, 22, 122, 84),
+	"fog": Rect2(2, 22, 125, 91),
+	"deepseek": Rect2(19, 15, 89, 97),
+}
 
 const PET_WIDTH := 340
 const TYPING_WIDTH := 336
@@ -60,17 +66,42 @@ func show_pet() -> void:
 func show_typing() -> void:
 	body = app.open_compact_menu(TYPING_WIDTH, 268)
 	body.add_theme_constant_override("separation", 0)
-	_header(body, "claude", _actor_name("claude"), _typing_status())
+	var current := _typing_actor()
+	_header(body, current, _actor_name(current), _typing_status())
 	_gap(body, 10)
 	app.build_window_size_control(body, "typing", 13)
 	_gap(body, 8)
 	_toggle_row(body, "静音", bool(app.model.state.settings.camp_mute), _set_mute)
 	_gap(body, 6)
+	if _typing_choices().size() >= 2:
+		_row(body, "s5_mode_pet", "更换伙伴", typing_companions)
+		_gap(body, 6)
 	var grid := _grid(body, 2, 6)
 	_row(grid, "settings_button", "桌宠设置", settings)
 	_row(grid, "s5_mode_pet", "切换陪伴模式", func() -> void: app.switch_mode("pet"))
 	_row(grid, "play_button", "返回游戏", func() -> void: app.switch_mode("main"))
 	_row(grid, "cancel_button", "隐藏桌宠", app.hide_desktop)
+	app.fit_compact_menu(body)
+
+func _typing_actor() -> String:
+	var view: Control = app.desktop_view.typing_view
+	return view.actor_id if is_instance_valid(view) and not view.actor_id.is_empty() else TypingActors.DEFAULT
+
+func _typing_choices() -> Array[String]:
+	var choices: Array[String] = []
+	for id: String in TypingActors.roster:
+		if TypingActors.available(app.art, TypingActors.spec(id)):
+			choices.append(id)
+	return choices
+
+func typing_companions() -> void:
+	var choices := _typing_choices()
+	body = app.open_compact_menu(TYPING_WIDTH, 192)
+	_back_header(body, "更换伙伴", show_typing)
+	var grid := _grid(body, maxi(1, choices.size()), 10)
+	var current := _typing_actor()
+	for actor in choices:
+		_companion_card(grid, actor, actor == current, true)
 	app.fit_compact_menu(body)
 
 func companions() -> void:
@@ -105,26 +136,29 @@ func cosmetics(slot: String) -> void:
 		var grid := _grid(body, 3, 8)
 		for item in items:
 			_cosmetic_card(grid, actor, item)
+	_gap(body, 12)
 	app.fit_compact_menu(body, true)
 
 func furniture() -> void:
 	var pet = app.desktop_view.pet_life
 	if not is_instance_valid(pet):
 		return
-	body = app.open_compact_menu(FURNITURE_WIDTH, 250)
+	body = app.open_compact_menu(FURNITURE_WIDTH, 360, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "桌面家具", show_pet_for_mode())
 	_gap(body, 8)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 6)
 	body.add_child(list)
-	for id in pet.Profiles.FURNITURE_ART:
-		_furniture_row(list, pet, id)
-	app.fit_compact_menu(body)
+	for id in ["cushion", "bowl", "plant", "bell_ball", "music_box", "bed", "basket", "tea", "chair"]:
+		if id in app.desk_furniture.USE or id in pet.life.furniture:
+			_furniture_row(list, pet, id)
+	_gap(body, 12)
+	app.fit_compact_menu(body, true)
 
 func settings() -> void:
 	var pet = app.desktop_view.pet_life
-	body = app.open_compact_menu(SETTINGS_WIDTH, 400)
+	body = app.open_compact_menu(SETTINGS_WIDTH, 470 if app.typing_mode() else 565, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "桌宠设置", show_pet_for_mode())
 	_gap(body, 8)
@@ -143,6 +177,22 @@ func settings() -> void:
 	body.add_child(reset)
 	_gap(body, 8)
 	var settings: Dictionary = app.model.state.settings
+	var lock_key := size_mode + "_locked"
+	_toggle_row(body, "锁定位置", bool(settings.get(lock_key, false)), func(on: bool) -> void:
+		settings[lock_key] = on
+		if is_instance_valid(pet):
+			pet.interrupt()
+		app.commit("", "")
+		settings())
+	if app.boss_key.ready:
+		_toggle_row(body, "全屏时自动隐藏", bool(settings.get("pet_fullscreen_hide", false)), func(on: bool) -> void:
+			settings.pet_fullscreen_hide = on
+			app.commit("", "")
+			settings())
+	_toggle_row(body, "自动低功耗", bool(settings.get("pet_low_power", true)), func(on: bool) -> void:
+		settings.pet_low_power = on
+		app.commit("", "")
+		settings())
 	_toggle_row(body, "始终置顶", bool(settings.topmost), func(on: bool) -> void:
 		settings.topmost = on
 		app.apply_mode()
@@ -162,6 +212,19 @@ func settings() -> void:
 		_toggle_row(body, "键位反馈", bool(settings.typing_key_feedback), func(on: bool) -> void:
 			app.set_typing_key_feedback(on)
 			settings())
+		_gap(body, 12)
+		app.fit_compact_menu(body, true)
+		return
+	_gap(body, 10)
+	_section(body, "活动范围")
+	var ranges := _hbox(body, 5)
+	for option in [["fixed", "固定位置"], ["nearby", "附近活动"], ["screen", "全屏活动"]]:
+		_segment(ranges, option[1], settings.get("pet_range", "nearby") == option[0], func() -> void:
+			settings.pet_range = option[0]
+			if is_instance_valid(pet):
+				pet.interrupt()
+			app.commit("", "")
+			settings())
 	_gap(body, 10)
 	_section(body, "陪伴方式")
 	var modes := _hbox(body, 5)
@@ -176,7 +239,8 @@ func settings() -> void:
 	var current_level: String = pet_life.life.activity if is_instance_valid(pet_life) else "natural"
 	for entry in [["quiet", "安静"], ["natural", "自然"], ["lively", "活泼"]]:
 		_segment(levels, entry[1], current_level == entry[0], func() -> void: _set_activity(entry[0]))
-	app.fit_compact_menu(body)
+	_gap(body, 12)
+	app.fit_compact_menu(body, true)
 
 func show_pet_for_mode() -> Callable:
 	return show_typing if app.typing_mode() else show_pet
@@ -456,12 +520,15 @@ func _tab(parent: Container, title: String, selected: bool, action: Callable) ->
 
 # ------------------------------------------------------------------ 卡牌
 
-func _companion_card(parent: Container, actor: String, current: bool) -> void:
-	var unlocked: bool = actor in app.model.state.profile.unlocked
+func _companion_card(parent: Container, actor: String, current: bool, typing := false) -> void:
+	var unlocked: bool = TypingActors.selectable(app.model.state, actor) if typing else actor in app.model.state.profile.unlocked
 	var button := Button.new()
-	button.custom_minimum_size = Vector2(80, 100)
+	button.custom_minimum_size = Vector2(80, 110 if typing else 100)
+	if typing:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.disabled = not unlocked
 	button.focus_mode = Control.FOCUS_NONE
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if unlocked or not typing else Control.CURSOR_ARROW
 	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
 	button.tooltip_text = String(info.name) if unlocked else String(info.name) + " · " + app.model.guard_unlock_hint(actor)
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
@@ -471,7 +538,7 @@ func _companion_card(parent: Container, actor: String, current: bool) -> void:
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 1)
+	box.add_theme_constant_override("separation", 3 if typing else 1)
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	box.offset_left = 3
 	box.offset_right = -3
@@ -479,31 +546,51 @@ func _companion_card(parent: Container, actor: String, current: bool) -> void:
 	box.offset_bottom = -5
 	button.add_child(box)
 	var frame := TextureRect.new()
-	frame.texture = app.art.portrait(actor)
-	frame.custom_minimum_size = Vector2(48, 48)
+	frame.texture = _typing_portrait(actor) if typing else app.art.portrait(actor)
+	frame.custom_minimum_size = Vector2(76, 58) if typing else Vector2(48, 48)
 	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	frame.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if not unlocked:
-		frame.modulate = Color(1, 1, 1, .38)
+		frame.modulate = Color(1, 1, 1, .62 if typing else .38)
 	box.add_child(frame)
-	var name_label := _label(box, String(info.name), 12, Kit.INK if unlocked else Kit.INK_MUTED)
+	var name_label := _label(box, String(info.name), 13 if typing else 12, Kit.INK if unlocked else Kit.INK_MUTED, typing)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var state := "当前" if current else "已解锁" if unlocked else "未解锁"
+	var state := ("使用中" if typing else "当前") if current else "已解锁" if unlocked else "未解锁"
 	var color := Kit.LEAF_DARK if current else Kit.INK_MUTED
-	var state_label := _label(box, state, 10, color)
+	var state_label := _label(box, state, 11 if typing else 10, color, current and typing)
 	state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(func() -> void:
 		if not unlocked:
 			app.notify(String(info.name) + " · " + app.model.guard_unlock_hint(actor))
 			return
+		if typing:
+			if app.select_typing_companion(actor):
+				app.close_modal()
+			return
 		if actor != app.model.state.camp.selected_companion_id:
 			app.model.camp_goals.select_actor(actor)
 			app.commit("换上了 " + String(info.name), "click")
 		app.close_modal())
+
+func _typing_portrait(actor: String) -> Texture2D:
+	var source: Texture2D = app.art.portrait(actor)
+	if not TYPING_PORTRAITS.has(actor):
+		return source
+	# Frame coordinates refer to the first idle cel for Fog and the approved
+	# portrait canvases for the Cat and Chicken. Preserve the full silhouette.
+	var crop := AtlasTexture.new()
+	crop.region = TYPING_PORTRAITS[actor]
+	if source is AtlasTexture:
+		crop.atlas = source.atlas
+		crop.region.position += source.region.position
+	else:
+		crop.atlas = source
+	crop.filter_clip = true
+	return crop
 
 func _cosmetic_items(actor: String, slot: String) -> Array:
 	var result: Array = []
@@ -603,9 +690,10 @@ func _wear_or_buy(actor: String, item: Dictionary, worn: bool, owned: bool) -> v
 
 func _furniture_row(parent: Container, pet, id: String) -> void:
 	var spec: Dictionary = pet.Profiles.FURNITURE[id]
-	var owned: bool = id in pet.life.furniture
-	var placed: bool = String(pet.life.placed) == id
-	var price: int = app.model.Economy.shop_price(spec.price)
+	var owned: bool = id in pet.life.furniture or (id == "bell_ball" and id in app.model.state.camp.companion_affection.toys)
+	var placed: bool = app.desk_furniture.placed(id)
+	var base_price: int = app.model.camp_goals.TOYS[id].price if id == "bell_ball" else spec.price
+	var price: int = app.model.Economy.shop_price(base_price)
 	var action := ""
 	if placed:
 		action = "收起"
@@ -618,7 +706,7 @@ func _furniture_row(parent: Container, pet, id: String) -> void:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.tooltip_text = String(spec.hint)
+	button.tooltip_text = String(spec.hint) if id in app.desk_furniture.USE else "桌面装饰"
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
 	if placed:
 		_selected_style(button)
@@ -638,6 +726,13 @@ func _furniture_row(parent: Container, pet, id: String) -> void:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if id == "bell_ball":
+		var ball: Control = app.desk_furniture.Toy.new()
+		ball.kind = id
+		ball.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		icon.texture = null
+		icon.add_child(ball)
+		ball.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not owned:
 		icon.modulate = Color(1, 1, 1, .55)
 	row.add_child(icon)
@@ -652,28 +747,32 @@ func _furniture_row(parent: Container, pet, id: String) -> void:
 	_label(box, detail, 10, Kit.LEAF_DARK if placed else Kit.INK_MUTED)
 	var action_label := _label(row, action, 11, Kit.LEAF_DARK if owned else Kit.COIN_INK)
 	action_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	button.pressed.connect(func() -> void: _use_furniture(pet, id, owned, placed))
+	button.pressed.connect(func() -> void: _use_furniture(id, owned, placed))
 
-func _use_furniture(pet, id: String, owned: bool, placed: bool) -> void:
+func _use_furniture(id: String, owned: bool, placed: bool) -> void:
 	if placed:
-		pet.remove_prop(true)
+		app.desk_furniture.store_piece(id)
 		app.commit("已收起家具", "")
 		furniture()
 		return
 	if owned:
 		app.close_modal()
-		pet.show_furniture(id)
+		if id == "bell_ball":
+			app.model.camp_goals.place_owned_ball()
+		app.desk_furniture.place(id)
 		app.commit("家具摆好了", "")
 		return
 	if app.save_failure or app.store.blocked:
 		app.notify("存档暂时不可写，先处理保存问题")
 		return
-	var problem: String = app.model.camp_goals.buy_furniture(id)
+	var problem: String = app.model.camp_goals.buy_toy(id) if id == "bell_ball" else app.model.camp_goals.buy_furniture(id)
 	if not problem.is_empty():
 		app.notify(problem)
 		return
 	app.close_modal()
-	pet.show_furniture(id)
+	if id == "bell_ball":
+		app.model.camp_goals.place_owned_ball()
+	app.desk_furniture.place(id)
 	app.commit("买下并摆好了", "coin")
 
 # ------------------------------------------------------------------ 行为
@@ -745,8 +844,16 @@ func _pet_status() -> String:
 			return "有点饿了"
 		"approach_toy":
 			return "想找玩具"
-		"approach_furniture":
+		"approach_furniture", "desk_travel", "desk_observe", "desk_board":
 			return "在摆弄家具"
+		"desk_bowl_look", "desk_eat":
+			return "在食盆边"
+		"desk_ball":
+			return "在玩铃球"
+		"desk_sleep":
+			return "睡着了"
+		"desk_wake":
+			return "刚睡醒"
 		"special":
 			return "出神中"
 		"surprise":

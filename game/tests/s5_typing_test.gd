@@ -8,6 +8,10 @@ var cold_entry_ms := -1
 var _finished := false
 
 func _initialize() -> void:
+	if "--simulation-only" in OS.get_cmdline_user_args():
+		run_simulation.call_deferred()
+		_watchdog()
+		return
 	# 需要桌宠窗口真的显示出来才能验证键盘/手部/原生键位；无头模式下会一直等不到窗口。
 	if DisplayServer.get_name() == "headless":
 		print("S5_TYPING SKIP: 需要真实窗口，请去掉 --headless 运行")
@@ -15,6 +19,18 @@ func _initialize() -> void:
 		return
 	run.call_deferred()
 	_watchdog()
+
+func run_simulation() -> void:
+	var app := App.instantiate()
+	root.add_child(app)
+	await process_frame
+	app.switch_mode("typing")
+	var view: Control = app.desktop_view.typing_view
+	check(view != null, "typing view loads without a native input window")
+	if view != null:
+		verify_gestures(app, view)
+		verify_mouse_and_sleep(app, view)
+	finish()
 
 ## 这条测试会最小化/恢复窗口、等帧绘制，任何一步被系统卡住就会永久挂。
 ## 用一个硬超时兜底：到点输出已有断言并退出，至少能看到跑到哪一步。
@@ -249,7 +265,14 @@ func verify_gestures(app: Node, view: Control) -> void:
 	check(view.art_layers.size() == 5 and view.art_layers.head.texture.get_size() == view.art_layers.blink.texture.get_size(),
 		"slender poses and aligned blink are loaded")
 	for layer in view.art_layers:
-		check(view.art_layers[layer].texture.get_image().get_used_rect().has_area(), "layer contains visible artwork: " + layer)
+		var texture: Texture2D = view.art_layers[layer].texture
+		var layer_image: Image
+		if DisplayServer.get_name() == "headless":
+			layer_image = Image.new()
+			layer_image.load_png_from_buffer(FileAccess.get_file_as_bytes(texture.resource_path))
+		else:
+			layer_image = texture.get_image()
+		check(layer_image != null and layer_image.get_used_rect().has_area(), "layer contains visible artwork: " + layer)
 	check(view.keycaps.size() == 62 and view.key_map.size() == 64, "62 caps and 64 physical scan codes")
 	check(view.key_map[0x2a].id != view.key_map[0x36].id, "left and right Shift are distinct")
 	check(view.key_map[0x0e].row == 0 and view.key_map[0xcd].row == 4, "typing uses all five rows")

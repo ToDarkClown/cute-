@@ -194,6 +194,21 @@ def validate_manifest(manifest: dict | None = None) -> dict:
             if not _path_exists(local):
                 warnings.append(f"{cid}: optional local file absent (expected in a fresh clone): {local}")
 
+        for local in component.get("optional_godot_imports", []):
+            source = _resolve(local)
+            sidecar = source.with_name(source.name + ".import")
+            if not source.is_file():
+                if sidecar.exists():
+                    errors.append(f"{cid}: Godot import has no source: {local}")
+                else:
+                    warnings.append(f"{cid}: optional audio absent from this checkout: {local}")
+            elif not sidecar.is_file():
+                errors.append(f"{cid}: run Godot import for optional audio: {local}")
+            else:
+                resource_path = "res://" + source.relative_to(ROOT / "game").as_posix()
+                if f'source_file="{resource_path}"' not in sidecar.read_text("utf8").splitlines():
+                    errors.append(f"{cid}: Godot import points at a different source: {local}")
+
         if not component.get("source", "").startswith(("http://", "https://")):
             errors.append(f"{cid}: source must be an http(s) URL")
 

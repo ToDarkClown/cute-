@@ -29,6 +29,18 @@ const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
 const CARD_OPENING = "res://scripts/card_pack/card_pack_opening.gd"
 const MAIN_CANVAS := Vector2i(1280, 720)
 const MAIN_MIN_SIZE := Vector2i(960, 540)
+const DeskSpace = preload("res://scripts/garden_guard/s6_desktop_space.gd")
+const DeskFurniture = preload("res://scripts/garden_guard/s6_desktop_furniture.gd")
+var desk_furniture := DeskFurniture.new(self)
+var pet_anchor: Variant
+var desk_geometry_wait := 0.0
+var overlay_hidden := false
+var fullscreen_samples := 0
+var fullscreen_subscription := ""
+var auto_hidden_position := Vector2i.ZERO
+var parked_overlay_rendering := false
+var companion_geometry_key := ""
+var overlay_work_area := Rect2i()
 var campaign_view: RefCounted
 var editor_layer: Control
 var editor_test_backup: Dictionary={}
@@ -119,6 +131,24 @@ var card_opening: Control
 var tooltip_style := TooltipStyle.new()
 func typing_mode() -> bool:
 	return model.state.mode == "typing"
+
+func select_typing_companion(id: String) -> bool:
+	var view: Control = desktop_view.typing_view
+	if not typing_mode() or not is_instance_valid(view) or not view.Actors.selectable(model.state, id):
+		return false
+	var settings: Dictionary = model.state.settings
+	if id == view.actor_id and id == view.Actors.choice(model.state):
+		return true
+	var canvas: Vector2i = view.canvas
+	if id != view.actor_id and not view.set_actor(art, id):
+		return false
+	typing_rhythm_held.clear()
+	settings[view.Actors.SAVE_KEY] = id
+	if view.canvas != canvas:
+		apply_mode()
+	update_passthrough()
+	commit("", "")
+	return true
 
 func set_typing_key_feedback(enabled: bool) -> void:
 	model.state.settings.typing_key_feedback = enabled
@@ -212,6 +242,10 @@ func _ready() -> void:
 	if loaded!=null:
 		model.state=loaded
 		if not store.persist_migration(model.state):save_failure=true
+	var legacy_position: Dictionary = model.state.settings.companion_window
+	for key in ["pet_window", "typing_window"]:
+		if not model.state.settings.has(key) and legacy_position.has("position"):
+			model.state.settings[key] = legacy_position.duplicate(true)
 	if preview and "--qa-large-text" in args:model.state.settings.large_text=true
 	model.state.camp.pet_held=false
 	if model.state.mode=="desktop":model.state.mode="garden"
@@ -571,6 +605,20 @@ func update_garden_presentation() -> void:
 		var visual_mode := Node.PROCESS_MODE_INHERIT if show_garden else Node.PROCESS_MODE_DISABLED
 		if desktop_view.process_mode != visual_mode:
 			desktop_view.process_mode = visual_mode
+	elif desktop_overlay():
+		tooltip_style.native_host = null
+		desktop_view.process_mode = Node.PROCESS_MODE_INHERIT
+		if previous_frame_cap < 0:
+			previous_frame_cap = Engine.max_fps
+		var pet: Node2D = desktop_view.pet_life
+		var moving: bool = is_instance_valid(pet) and (not pet.state in ["idle", "sleep", "rest", "desk_sleep"] or pet.motion.falling or pet.effect_time > 0)
+		var typist: Control = desktop_view.typing_view
+		var typing_active: bool = is_instance_valid(typist) and typist.input_animating()
+		var busy: bool = not model.state.settings.get("pet_low_power", true) or typing_active or modal_open or moving or desktop_view.pressed or not desk_furniture.grabbed.is_empty() or not desk_furniture.rolled.is_empty()
+		var cap := (60 if busy else 30) if garden_surface_visible() else 15
+		cap = mini(previous_frame_cap, cap) if previous_frame_cap > 0 else cap
+		if Engine.max_fps != cap:
+			Engine.max_fps = cap
 	elif previous_frame_cap >= 0:
 		tooltip_style.native_host = null
 		Engine.max_fps = previous_frame_cap
@@ -799,6 +847,7 @@ func minimize_to_tray() -> void:
 	close_modal()
 	set_hidden_audio(true)
 	if tray==null:
+		desk_furniture.sync(false)
 		minimize_window(current_window())
 		return
 	minimized_to_tray = true
@@ -996,11 +1045,118 @@ func finish_arcade_resize() -> void:
 
 func remember_window() -> void:
 	if companion_window==null or card_stage or minimized_to_tray or arcade_source in ["hub", "main_menu"] and small_mode():return
+	if typing_window_wait_until > 0:
+		return
 	var win=current_window()
 	if not win.visible or win.mode==Window.MODE_MINIMIZED:return
 	var area=DisplayServer.screen_get_usable_rect(win.current_screen)
 	var record={"size":[win.size.x,win.size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen),"screen":[area.position.x,area.position.y,area.size.x,area.size.y],"margins":[area.end.x-win.position.x-win.size.x,area.end.y-win.position.y-win.size.y]}
+	if desktop_overlay():
+		var key: String = model.state.mode + "_window"
+		if model.state.mode == "pet" and pet_anchor != null:
+			record.position = DeskSpace.write_point(Vector2i(Vector2(pet_anchor) - desktop_view.foot_position() * desktop_view.window_factor()))
+		model.state.settings[key] = record
+		return
 	model.state.settings["companion_window" if small_mode() else "main_window"]=record
+
+func desktop_overlay() -> bool:
+	return model.state.mode in ["pet", "typing"] and not desktop_view.activity_open() and not card_stage
+
+func position_locked() -> bool:
+	return desktop_overlay() and model.state.settings.get(model.state.mode + "_locked", false)
+
+func pet_home() -> Vector2:
+	return pet_anchor if pet_anchor != null else desktop_foot()
+
+func desktop_foot() -> Vector2:
+	return DeskSpace.to_desktop(desktop_view.foot_position(), companion_window.position, desktop_view.window_factor())
+
+func update_pet_home() -> void:
+	pet_anchor = desktop_foot()
+	desk_furniture.sync(companion_window.visible and not minimized_to_tray and not overlay_hidden)
+
+func position_range() -> String:
+	return model.state.settings.get("pet_range", "nearby")
+
+func pet_can_roam() -> bool:
+	return not position_locked() and position_range() != "fixed" and not model.state.settings.reduced_motion
+
+func pet_position_for(point: Vector2) -> Vector2i:
+	var foot_offset: Vector2 = desktop_view.foot_position() * desktop_view.window_factor()
+	var origin := Vector2i((point - foot_offset).round())
+	var area: Rect2i = desk_furniture.area
+	return DeskSpace.clamp_window(origin, companion_window.size, area) if area.has_area() else origin
+
+func pet_can_reach(point: Vector2) -> bool:
+	if not pet_can_roam() or not desk_furniture.area.has_area():
+		return false
+	if position_range() == "nearby" and point.distance_to(pet_home()) > 155.0 * desktop_view.window_factor():
+		return false
+	var foot_offset: Vector2 = desktop_view.foot_position() * desktop_view.window_factor()
+	return point.distance_to(Vector2(pet_position_for(point)) + foot_offset) < 2.0
+
+func update_overlay_environment() -> void:
+	if not overlay_hidden and companion_window.mode != Window.MODE_MINIMIZED and not desktop_view.dragging and window_drag_handle == null:
+		var before := companion_window.position
+		var work := DeskSpace.work_area(before)
+		if work.has_area() and work != overlay_work_area:
+			overlay_work_area = work
+			var logical := companion_window.content_scale_size
+			var scale_factor := minf(companion_scale(model.state.mode), arcade_scale_for(work.size, logical))
+			if companion_window.size != Vector2i(Vector2(logical) * scale_factor):
+				resize_companion()
+		clamp_window()
+		var pet_needs_anchor: bool = model.state.mode == "pet" and pet_anchor == null
+		if before != companion_window.position or pet_needs_anchor:
+			if model.state.mode == "pet":
+				pet_anchor = desktop_foot()
+			remember_window()
+			request_save()
+	if model.state.mode == "pet" and not overlay_hidden:
+		desk_furniture.sync(companion_window.visible and companion_window.mode != Window.MODE_MINIMIZED)
+
+func poll_overlay_fullscreen() -> void:
+	var enabled: bool = boss_key.ready and desktop_overlay() and not minimized_to_tray and model.state.settings.get("pet_fullscreen_hide", false)
+	if enabled and not fullscreen_subscription.begins_with("fullscreen "):
+		subscribe_fullscreen()
+	elif not enabled and fullscreen_subscription != "fullscreen":
+		boss_key.command("fullscreen")
+		fullscreen_subscription = "fullscreen"
+	var sample := boss_key.fullscreen_sample
+	boss_key.fullscreen_sample = -1
+	if not enabled:
+		fullscreen_samples = 0
+		if overlay_hidden and not minimized_to_tray:
+			overlay_hidden = false
+			apply_mode(auto_hidden_position)
+		return
+	if sample < 0:
+		return
+	var hide_overlay := sample == 1
+	if hide_overlay == overlay_hidden:
+		fullscreen_samples = 0
+		return
+	fullscreen_samples += 1
+	if fullscreen_samples < 2:
+		return
+	fullscreen_samples = 0
+	if hide_overlay:
+		if companion_window.mode == Window.MODE_MINIMIZED:
+			return
+		auto_hidden_position = companion_window.position
+		desktop_view.cancel_character_gesture()
+		close_modal()
+	overlay_hidden = hide_overlay
+	apply_mode(null if hide_overlay else auto_hidden_position)
+
+func subscribe_fullscreen() -> void:
+	var point := auto_hidden_position if overlay_hidden else companion_window.position
+	var area := DeskSpace.work_area(point)
+	var monitor_point := area.get_center() if area.has_area() else point
+	var command := "fullscreen %d %d" % [monitor_point.x, monitor_point.y]
+	if command != fullscreen_subscription:
+		boss_key.command(command)
+		fullscreen_subscription = command
 func quit_game() -> void:
 	var run: RefCounted = model.camp_goals.sky_run
 	if run != null and run.phase in ["death", "won", "lost"] and model.state.camp.activity.get("phase") == "flight":
@@ -1372,6 +1528,9 @@ func switch_mode(mode: String, opening_position: Variant = null) -> void:
 		main_size=get_window().size;main_position=get_window().position
 	remember_window()
 	close_modal()
+	overlay_hidden = false
+	fullscreen_samples = 0
+	pet_anchor = null
 	minimized_to_tray=false;companion_minimized=false;model.state.mode=mode;apply_mode(opening_position);commit("", "click", false)
 	if mode=="main" and model.state.battle.phase=="reward":show_reward()
 	elif mode=="main" and model.state.battle.phase in ["victory","defeat"]:show_result()
@@ -1383,13 +1542,25 @@ func apply_mode(opening_position: Variant = null) -> void:
 		tray.visible = minimized_to_tray
 	var small := small_mode()
 	var win := companion_window
+	var overlay := desktop_overlay()
+	if overlay != parked_overlay_rendering:
+		parked_overlay_rendering = overlay
+		RenderingServer.viewport_set_update_mode(get_window().get_viewport_rid(),
+				RenderingServer.VIEWPORT_UPDATE_DISABLED if overlay else RenderingServer.VIEWPORT_UPDATE_WHEN_VISIBLE)
+	if not overlay:
+		overlay_hidden = false
+		fullscreen_samples = 0
+	if minimized_to_tray or overlay_hidden or model.state.mode != "pet" or not overlay:
+		desk_furniture.sync(false)
 	if opening_position != null:
 		arcade_opening_position = opening_position
 	elif not card_stage and not (small and desktop_view.activity_open()):
 		arcade_opening_position = null
-	if minimized_to_tray:
+	if minimized_to_tray or (overlay and overlay_hidden):
 		typing_window_wait_until=0
 		sync_typing_input(false)
+		if is_instance_valid(desktop_view.pet_life):
+			desktop_view.pet_life.advance(0.0, false, true)
 		companion_window.hide()
 		park_main_window()
 		applying_window=false
@@ -1408,6 +1579,9 @@ func apply_mode(opening_position: Variant = null) -> void:
 			applying_window=false
 			return
 	typing_window_wait_until=0
+	if capture_typing and not typing_prepared:
+		desktop_view.refresh()
+		typing_prepared = true
 	if desktop_view.activity_open() and notice_priority < 2:
 		if toast_time > 0 and notice_priority == 1:
 			interrupted_achievement = toast.text
@@ -1444,7 +1618,10 @@ func apply_mode(opening_position: Variant = null) -> void:
 			win.transparent_bg=transparent_background
 			restore_hwnd=true
 		var logical=Vector2i(480,300) if model.state.mode=="garden" else desktop_view.PetLife.CANVAS
-		if typing_mode():logical=desktop_view.TypingView.CANVAS
+		var geometry_key: String = "arcade" if arcade_open else model.state.mode
+		if typing_mode():
+			var typing_view: Control = desktop_view.typing_view
+			logical = typing_view.canvas if is_instance_valid(typing_view) else desktop_view.TypingView.CANVAS
 		if arcade_open:
 			logical = ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
 		if win.content_scale_mode!=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS:
@@ -1460,27 +1637,39 @@ func apply_mode(opening_position: Variant = null) -> void:
 		anchor_canvas(desktop_view, logical, arcade_open)
 		if opening_position != null and win.position != opening_position:
 			win.position = opening_position
-		var area=DisplayServer.screen_get_usable_rect(win.current_screen)
+		var saved: Dictionary = model.state.settings.get(model.state.mode + "_window", model.state.settings.companion_window) if overlay else model.state.settings.companion_window
+		var restore_position := opening_position == null and (not win.visible or (not arcade_open and geometry_key != companion_geometry_key))
+		var saved_position := DeskSpace.read_point(saved.get("position"), win.position)
+		var area := DeskSpace.work_area(Vector2i(opening_position) if opening_position != null else saved_position if restore_position else win.position)
 		var minimum := arcade_extent(logical, .6, area.size) if arcade_open else Vector2i.ZERO
 		if win.min_size!=minimum:win.min_size=minimum
 		if arcade_open:
 			var extent := arcade_target_extent(logical, area.size)
 			if win.size!=extent:win.size=extent
 		else:
-			var factor := minf(companion_scale(model.state.mode), arcade_scale_for(area.size, logical))
+			var factor := companion_scale(model.state.mode)
+			if area.has_area():
+				factor = minf(factor, arcade_scale_for(area.size, logical))
 			var extent := Vector2i(Vector2(logical) * factor)
 			if win.size!=extent:win.size=extent
-		var saved=model.state.settings.companion_window
-		if opening_position == null and not win.visible:
-			var target := Vector2i(saved.position[0],saved.position[1]) if saved.has("position") else DisplayServer.screen_get_usable_rect().end-win.size-Vector2i(24,32)
+		if restore_position:
+			var target := DeskSpace.read_point(saved.get("position"), area.end-win.size-Vector2i(24,32))
 			if win.position!=target:win.position=target
+		companion_geometry_key = geometry_key
+		if overlay:
+			overlay_work_area = area
 		if win.mode!=Window.MODE_WINDOWED:win.mode=Window.MODE_WINDOWED
 		if not typing_prepared:desktop_view.refresh()
 		if not win.visible:win.show()
 		if restore_hwnd:restore_companion_visibility()
+		if OS.get_name() == "Windows" and DisplayServer.get_name() != "headless":
+			var vsync := DisplayServer.VSYNC_DISABLED if overlay else int(ProjectSettings.get_setting("display/window/vsync/vsync_mode", DisplayServer.VSYNC_ENABLED))
+			if DisplayServer.window_get_vsync_mode(win.get_window_id()) != vsync:
+				DisplayServer.window_set_vsync_mode(vsync, win.get_window_id())
 		if opening_position != null and win.position != opening_position:
 			win.position = opening_position
 	else:
+		companion_geometry_key = ""
 		var main := get_window()
 		var restoring := startup_restoring or not root.visible or main.mode == Window.MODE_MINIMIZED
 		if win.visible:win.hide()
@@ -1504,6 +1693,12 @@ func apply_mode(opening_position: Variant = null) -> void:
 		focused=true
 		if main_view.visible and not card_stage:main_view.refresh()
 	clamp_window()
+	if overlay and model.state.mode == "pet":
+		if pet_anchor == null:
+			pet_anchor = desktop_foot()
+		desk_furniture.sync(not overlay_hidden and win.visible)
+	else:
+		pet_anchor = null
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
 	update_arcade_mix()
@@ -1515,6 +1710,8 @@ func resize_companion(opening_position: Variant = null) -> void:
 		return
 	var factor=desktop_view.window_factor();var foot=Vector2(companion_window.position)+desktop_view.foot_position()*factor
 	desktop_view.cancel_furniture_drag()
+	if is_instance_valid(desktop_view.pet_life):
+		desktop_view.pet_life.interrupt()
 	if not garden_idle() and not is_instance_valid(desktop_view.pet_life):
 		desktop_view.layout_key=""
 	apply_mode()
@@ -1525,9 +1722,10 @@ func clamp_window() -> void:
 	if desktop_view.dragging:return
 	if is_instance_valid(window_drag_handle) and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):return
 	var win=current_window();var screen=clampi(win.current_screen,0,DisplayServer.get_screen_count()-1);var area=DisplayServer.screen_get_usable_rect(screen)
+	if not area.has_area():return
 	if win.mode==Window.MODE_MINIMIZED:return
 	# Keep the arcade resize grip on screen even when opening from a pet near the edge.
-	var fits := area.encloses(Rect2i(win.position, win.size)) if small_mode() and desktop_view.activity_open() else area.has_point(win.position)
+	var fits := area.encloses(Rect2i(win.position, win.size)) if small_mode() and (desktop_view.activity_open() or desktop_overlay()) else area.has_point(win.position)
 	if arcade_opening_position != win.position or not fits:
 		arcade_opening_position = null
 		var target=Vector2i(clampi(win.position.x,area.position.x,maxi(area.position.x,area.end.x-win.size.x)),clampi(win.position.y,area.position.y,maxi(area.position.y,area.end.y-win.size.y)))
@@ -1552,6 +1750,8 @@ func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
 func window_drag_input(event: InputEvent, handle: Control) -> void:
 	var window := handle.get_window()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if window == companion_window and typing_mode() and position_locked():
+			return
 		window_drag_handle = handle
 		window_drag_origin = window.position
 		window_drag_mouse_offset = DisplayServer.mouse_get_position() - window.position
@@ -1672,17 +1872,29 @@ func _process(dt: float) -> void:
 	if not bridge_was_ready and boss_key.ready:
 		if companion_window.visible and companion_window.unfocusable:
 			boss_key.window_command("taskbar", companion_window)
+			if desktop_overlay() and not desk_furniture.windows.is_empty() and not companion_menu.visible:
+				boss_key.window_command("raise", companion_window)
 	if not is_instance_valid(boss_key_capture) and not typing_keeps_plain_keys():
 		for _press in range(presses):
 			toggle_boss_key()
+	poll_overlay_fullscreen()
 	if not applying_window:
 		guard_arcade_geometry(dt)
 		if small_mode() or minimized_to_tray:park_main_window()
+		if desktop_overlay() and not minimized_to_tray:
+			desk_geometry_wait -= dt
+			if desk_geometry_wait <= 0.0:
+				desk_geometry_wait = .75
+				update_overlay_environment()
+				if fullscreen_subscription.begins_with("fullscreen "):
+					subscribe_fullscreen()
+			if model.state.mode == "pet" and not overlay_hidden:
+				desk_furniture.advance(minf(dt, .1))
 	var win := current_window()
 	var visible := win.visible and win.mode != Window.MODE_MINIMIZED
 	visible=visible and not minimized_to_tray
 	var native_minimized := DisplayServer.get_name() != "headless" and win.mode == Window.MODE_MINIMIZED
-	set_hidden_audio(minimized_to_tray or (native_minimized and arcade_audio_kind().is_empty()
+	set_hidden_audio(minimized_to_tray or overlay_hidden or (native_minimized and arcade_audio_kind().is_empty()
 		and (not manage_open() or manage_window.mode == Window.MODE_MINIMIZED)))
 	update_arcade_mix()
 	sync_typing_input(typing_mode() and not modal_open and (visible or typing_window_wait_until > 0))
@@ -1755,7 +1967,12 @@ func _process(dt: float) -> void:
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
 	if visible and not small_mode() and not arcade_hub_open and not card_stage:main_view.sync_actors()
-	if save_timer>=5:save_timer=0;request_save()
+	if save_timer >= 5:
+		save_timer = 0
+		# Typing advances no persistent simulation. Mode, settings, selection and
+		# position changes save at their own entry points.
+		if not typing_mode():
+			request_save()
 func combat_step() -> bool:
 	if model.state.battle.phase!="battle":return false
 	if not small_mode() and not minimized_to_tray:
@@ -1970,7 +2187,7 @@ func open_compact_menu(width: int, height: int, scrollable: bool = false) -> VBo
 	active_box = Panel.new()
 	active_box.name = "PetMenuSurface"
 	active_box.mouse_filter = Control.MOUSE_FILTER_STOP
-	var surface := UiKit.paper(Color("fdf6e7"), Color("dcc7a5"), 15, 1, 10)
+	var surface := UiKit.paper(Color("fdf6e7"), Color("dcc7a5"), 15, 1, MENU_PANEL_INSET - 3)
 	surface.shadow_color = Color(0.30, 0.20, 0.12, 0.18)
 	surface.shadow_offset = Vector2(0, 3)
 	active_box.add_theme_stylebox_override("panel", surface)
@@ -2025,12 +2242,7 @@ func fit_compact_menu(body: VBoxContainer, keep_height: bool = false) -> void:
 	if not is_instance_valid(body) or body != companion_menu_body:
 		return
 	if not keep_height:
-		var measured := ceili(body.get_combined_minimum_size().y) + 24 + MENU_PANEL_INSET * 2
-		# 无头运行拿不到真实屏幕，退一个常规桌面高度，避免把高度夹成最小值。
-		var limit := DisplayServer.screen_get_usable_rect().size.y
-		if limit <= 0:
-			limit = 900
-		menu_height = clampi(measured, 96, limit)
+		menu_height = maxi(96, ceili(body.get_combined_minimum_size().y) + 24 + MENU_PANEL_INSET * 2)
 	menu_fitted_height = menu_height
 	place_companion_menu()
 	if not companion_menu.visible:
@@ -2046,11 +2258,22 @@ func place_companion_menu() -> void:
 		area=Rect2i(0,0,1280,720)
 	var scale := minf(1.25,minf(area.size.x/float(menu_width+48),area.size.y/360.0))
 	var desired_height := mini(menu_fitted_height, menu_height) if menu_fitted_height > 0 else menu_height
+	if compact_menu and not is_instance_valid(companion_menu_scroll):
+		scale = minf(scale, area.size.y / float(desired_height))
 	var logical := Vector2i(mini(menu_width,floori(area.size.x/scale)),mini(desired_height,floori(area.size.y/scale)))
 	var extent := Vector2i((Vector2(logical)*scale).floor())
 	var location := companion_menu.position
 	if not menu_moved:
 		var owner := Rect2i(companion_window.position,companion_window.size)
+		if compact_menu and owner.intersects(area):
+			# If neither side has room at the normal size, preserve the gap by
+			# reducing the panel just enough to fit the nearest free side.
+			var side_fit := maxi(area.end.x - owner.end.x, owner.position.x - area.position.x) / float(logical.x + 12)
+			var vertical_fit := maxi(area.end.y - owner.end.y, owner.position.y - area.position.y) / float(logical.y + 12)
+			var available := maxf(side_fit, vertical_fit)
+			if available >= .7 and available < scale:
+				scale = available
+				extent = Vector2i((Vector2(logical) * scale).floor())
 		var gap := roundi(12*scale)
 		location = Vector2i(owner.end.x+gap,owner.get_center().y-floori(extent.y*.5))
 		if location.x+extent.x>area.end.x:

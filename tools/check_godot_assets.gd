@@ -12,6 +12,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
+	args.erase("--test-user")
 	if args.size() != 2:
 		push_error("Expected inspection config and report paths")
 		quit(2)

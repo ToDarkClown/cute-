@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 32.0.101.7085 - Compatibility - Using Device: Intel - Intel(R) Iris(R) Xe Graphics
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: quick bar switches directly to desktop pet mode
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_shop_test.gd:12)
+       [1] run (res://tests/s5_shop_test.gd:266)
+       [2] click (res://tests/s5_shop_test.gd:29)
+       [3] settle (res://tests/s5_shop_test.gd:14)
+ERROR: pet context menu exposes the compact cosmetic entry
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_shop_test.gd:12)
+       [1] run (res://tests/s5_shop_test.gd:269)
+       [2] click (res://tests/s5_shop_test.gd:29)
+       [3] settle (res://tests/s5_shop_test.gd:14)
+ERROR: shortage help receives the mouse hover
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_shop_test.gd:12)
+       [1] verify_scene_equipment (res://tests/s5_shop_test.gd:436)

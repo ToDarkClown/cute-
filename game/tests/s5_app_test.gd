@@ -171,7 +171,10 @@ func run() -> void:
 	await capture("pet_menu",app.companion_menu)
 	app.close_modal()
 	for actor in app.model.s5.companions:
-		app.model.camp_goals.animate("idle");app.model.camp_goals.select_actor(actor);await frames()
+		app.model.camp_goals.animate("idle")
+		app.model.camp_goals.select_actor(actor)
+		app.commit("", "")
+		await frames()
 		if actor in ["deepseek","claude"]:
 			check(app.desktop_view.sprite.sprite_frames.get_frame_texture("idle",0).get_size()==Vector2(512,512),"HD life frame "+actor)
 			check(is_equal_approx(app.desktop_view.sprite.scale.x,.25),"HD art preserves logical actor size "+actor)

@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from check_garden_guard import GardenChecker
@@ -98,7 +99,8 @@ class S3Checker(GardenChecker):
 
     def inspect_s3(self,binary,game):
         if not binary:self.error('godot_missing','Godot resource check required');return
-        scratch=self.root/'tmp/checks/s3_assets';scratch.mkdir(parents=True,exist_ok=True)
+        scratch_root=self.root/'tmp/checks/s3_assets';scratch_root.mkdir(parents=True,exist_ok=True)
+        scratch=Path(tempfile.mkdtemp(prefix='run-',dir=scratch_root))
         aliases={x['alias']:x['target'] for x in self.policy['files']}
         aliases.update({x['id']:x['target'] for x in self.policy['generated_assets']})
         expected=[]
@@ -115,18 +117,28 @@ class S3Checker(GardenChecker):
             w,h=clip['cell']
             expected.append({'resource':clip['resource'],'name':clip['clip'],'fps_initial':clip['fps'],'loop':clip['loop'],'frames':[{'source':aliases[clip['source_alias']],'region':[i*w,0,w,h]} for i in range(clip['frames'])]})
         config=scratch/'expected.json';report=scratch/'godot.json';config.write_text(json.dumps(expected),'utf8');report.unlink(missing_ok=True)
-        env=dict(os.environ)
-        for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
-            folder=scratch/key.lower();folder.mkdir(exist_ok=True);env[key]=str(folder)
         notes=[]
-        for command in [
-            [binary,'--headless','--path',str(game),'--editor','--import'],
-            [binary,'--headless','--path',str(game),'--script',str(self.root/'tools/check_godot_assets.gd'),'--',str(config),str(report)],
-            [binary,'--headless','--path',str(game),'--quit-after','8','--','--preview','--qa-all']]:
-            result=subprocess.run(command,env=env,capture_output=True,text=True,encoding='utf8',errors='replace',timeout=180)
-            fatal,environment=engine_errors(result.stdout+result.stderr);notes+=environment
+        for stage,args in [
+            ('import',['--editor','--import','--','--test-user']),
+            ('inspect',['--script',str(self.root/'tools/check_godot_assets.gd'),'--',str(config),str(report),'--test-user']),
+            ('startup',['--quit-after','8','--','--preview','--qa-all','--test-user'])]:
+            env=dict(os.environ)
+            for key in ['APPDATA','LOCALAPPDATA','TEMP','TMP']:
+                folder=scratch/stage/key.lower();folder.mkdir(parents=True);env[key]=str(folder)
+            log_path=scratch/(stage+'.log')
+            try:
+                with log_path.open('w',encoding='utf8') as log:
+                    result=subprocess.run([binary,'--headless','--path',str(game),*args],
+                                          env=env,stdout=log,stderr=subprocess.STDOUT,timeout=90)
+            except (OSError,subprocess.TimeoutExpired) as exc:
+                self.error('godot_execution',f'{stage}: {exc}; see {log_path}')
+                return
+            fatal,environment=engine_errors(log_path.read_text('utf8',errors='replace'));notes+=environment
             for error in fatal:self.error('godot_execution',error)
             if result.returncode:self.error('godot_exit',result.returncode)
+            if fatal or result.returncode:
+                if stage=='inspect' and report.is_file():break
+                return
         if not report.exists():self.error('godot_report','No fresh report');return
         result=json.loads(report.read_text('utf8'))
         for error in result['errors']:self.error('godot_resource',error)
