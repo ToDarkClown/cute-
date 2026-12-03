@@ -1,0 +1,62 @@
+{
+  "actors": {
+    "claude": {
+      "idle": {
+        "draw_wait_p95_ms": 17.384,
+        "mean_ms": 16.6622666666667,
+        "p50_ms": 16.632,
+        "p95_ms": 17.471,
+        "update_p95_ms": 0.101
+      },
+      "input": {
+        "draw_wait_p95_ms": 17.372,
+        "mean_ms": 16.6598,
+        "p50_ms": 16.742,
+        "p95_ms": 17.486,
+        "update_p95_ms": 0.157
+      },
+      "load_ms": 0.695,
+      "nodes": 5,
+      "warm_reload_ms": 0.89
+    },
+    "deepseek": {
+      "idle": {
+        "draw_wait_p95_ms": 17.454,
+        "mean_ms": 16.6625833333333,
+        "p50_ms": 16.632,
+        "p95_ms": 17.54,
+        "update_p95_ms": 0.093
+      },
+      "input": {
+        "draw_wait_p95_ms": 17.304,
+        "mean_ms": 16.6725666666667,
+        "p50_ms": 16.627,
+        "p95_ms": 17.387,
+        "update_p95_ms": 0.138
+      },
+      "load_ms": 8.584,
+      "nodes": 5,
+      "warm_reload_ms": 0.119
+    },
+    "fog": {
+      "idle": {
+        "draw_wait_p95_ms": 17.398,
+        "mean_ms": 16.6586,
+        "p50_ms": 16.649,
+        "p95_ms": 17.472,
+        "update_p95_ms": 0.084
+      },
+      "input": {
+        "draw_wait_p95_ms": 17.424,
+        "mean_ms": 16.6587333333333,
+        "p50_ms": 16.649,
+        "p95_ms": 17.508,
+        "update_p95_ms": 0.155
+      },
+      "load_ms": 8.508,
+      "nodes": 5,
+      "warm_reload_ms": 0.203
+    }
+  },
+  "screenshots": 51
+}

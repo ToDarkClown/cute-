@@ -1,9 +1,8 @@
 {
-  "provenance": "Derived only from the approved S5 fog pose sheets and HD basketball chicken sheets. See tools/build_s6_typing_art.py.",
+  "provenance": "Fog bodies are original hand-authored SVG geometry drawn after the approved S5 fog pose sheets (no crops, no matting). The basketball chicken body and sleep pose are the approved S5 HD frames kept whole; the typing rig hides the wing roots behind the body instead of cutting the wings out. See tools/build_s6_typing_art.py.",
   "sources": {
     "game/assets/garden_guard_s5/life/fog/idle.png": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
     "game/assets/garden_guard_s5/life/fog/sleep_loop.png": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
-    "game/assets/garden_guard_s5/life/fog/eat.png": "037ba7d39e4a14db10c09acfc3959ab4f837cde929a45633793c724a8d841a00",
     "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
     "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2",
     "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84"
@@ -11,55 +10,42 @@
   "images": [
     {
       "id": "s6_typing_fog_body",
-      "target": "res://assets/garden_guard_s6_typing/fog_body.png",
+      "target": "res://assets/garden_guard_s6_typing/fog_body.svg",
       "sources": [
         "game/assets/garden_guard_s5/life/fog/idle.png"
       ],
       "canvas": [
-        128,
-        128
+        160,
+        120
       ],
-      "sha256": "fb8a56086d31b0ddfff939a8c2dbaab93a9ce5cd35755da337aec7d4f5bc782d",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "sha256": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     },
     {
       "id": "s6_typing_fog_smile",
-      "target": "res://assets/garden_guard_s6_typing/fog_smile.png",
+      "target": "res://assets/garden_guard_s6_typing/fog_smile.svg",
       "sources": [
         "game/assets/garden_guard_s5/life/fog/idle.png"
       ],
       "canvas": [
-        128,
-        128
+        160,
+        120
       ],
-      "sha256": "d5b194f935e7d39504f5824a5e2af7fd33fdc853c27e4bbef1c85b873c7b8388",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "sha256": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     },
     {
       "id": "s6_typing_fog_sleep",
-      "target": "res://assets/garden_guard_s6_typing/fog_sleep.png",
+      "target": "res://assets/garden_guard_s6_typing/fog_sleep.svg",
       "sources": [
         "game/assets/garden_guard_s5/life/fog/sleep_loop.png"
       ],
       "canvas": [
-        128,
-        128
+        160,
+        120
       ],
-      "sha256": "9701b261989200a6b54ea43f97ea50ee5bf2110b59a92b766bc320a2c1875143",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
-    },
-    {
-      "id": "s6_typing_fog_puff",
-      "target": "res://assets/garden_guard_s6_typing/fog_puff.png",
-      "sources": [
-        "game/assets/garden_guard_s5/life/fog/eat.png"
-      ],
-      "canvas": [
-        32,
-        32
-      ],
-      "sha256": "e21971305a816807291db8d65396cd5108e602f7305bbc93c3ead1e900c64a22",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "sha256": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     },
     {
       "id": "s6_typing_chicken_body",
@@ -71,34 +57,8 @@
         512,
         512
       ],
-      "sha256": "fe7bc67e14ddcbc7c7ea1910504e4dd184eb9f818a83eb86fa0477f8a79e7071",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
-    },
-    {
-      "id": "s6_typing_chicken_left",
-      "target": "res://assets/garden_guard_s6_typing/chicken_left.png",
-      "sources": [
-        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
-      ],
-      "canvas": [
-        80,
-        92
-      ],
-      "sha256": "86bf878cd54d70d559f86e2d5ccaa33253a94561928044a35026a7a3ebcf4f6a",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
-    },
-    {
-      "id": "s6_typing_chicken_right",
-      "target": "res://assets/garden_guard_s6_typing/chicken_right.png",
-      "sources": [
-        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
-      ],
-      "canvas": [
-        76,
-        88
-      ],
-      "sha256": "9b09fb77dc19ede65d8c7569fbcb50997d116c6bcb19853796c5aac5164c2ebe",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "sha256": "c5b673ec0c5daec472a1032418ee16ec06123535ab1ac56437417a607df80156",
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     },
     {
       "id": "s6_typing_chicken_sleep",
@@ -111,7 +71,7 @@
         512
       ],
       "sha256": "a1437a5a804071389adeab14ab49cdda1593165e9dec58fb794d8359c9b8172e",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     },
     {
       "id": "s6_pet_chicken_walk",
@@ -125,7 +85,7 @@
         512
       ],
       "sha256": "11baa5feeae359753ec392428ca0e2e47d67872e01c932ccad9796bf0ddff303",
-      "license": "Existing S5 project-use original art; derived crops and registered composites."
+      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
     }
   ]
 }

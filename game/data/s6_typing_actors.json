@@ -1,39 +1,192 @@
 {
-  "claude": {"pose": "res://data/s5_typing_slender.json", "cosmetics": []},
+  "claude": {
+    "pose": "res://data/s5_typing_slender.json",
+    "cosmetics": []
+  },
   "fog": {
-    "canvas": [268, 282],
-    "body_pivot": [134, 151],
-    "sway": 0.45,
-    "float": 1.8,
+    "canvas": [
+      268,
+      282
+    ],
+    "body_pivot": [
+      136,
+      150
+    ],
+    "sway": 0.42,
+    "float": 1.6,
     "expression_period": 12.4,
-    "mouse_contact": [194, 166.5],
-    "sleep_shift": [0, 0],
+    "mouse_contact": [
+      188,
+      166
+    ],
+    "sleep_shift": [
+      0,
+      0
+    ],
     "cosmetics": [],
+    "limb": {
+      "style": "puff",
+      "behind": true,
+      "upper": 28,
+      "lower": 28,
+      "root": 13,
+      "waist": 12,
+      "tip": 22,
+      "flare": 0,
+      "cap": 1.0,
+      "lobes": 2,
+      "notch": 0.08,
+      "fill": "f9ddcc",
+      "shade": "eec3ad",
+      "outline": "553029",
+      "line": 2.3
+    },
     "hands": [
-      {"rest": [106, 146], "shoulder": [106, 134], "beat": [116, 165], "alias": "s6_typing_fog_puff", "size": [28, 28], "flip": false},
-      {"rest": [164, 146], "shoulder": [162, 134], "beat": [146, 165], "alias": "s6_typing_fog_puff", "size": [28, 28], "flip": true}
+      {
+        "rest": [
+          103,
+          164
+        ],
+        "shoulder": [
+          100,
+          140
+        ],
+        "beat": [
+          118,
+          174
+        ]
+      },
+      {
+        "rest": [
+          165,
+          164
+        ],
+        "shoulder": [
+          168,
+          140
+        ],
+        "beat": [
+          152,
+          174
+        ]
+      }
     ],
     "layers": {
-      "body": {"alias": "s6_typing_fog_body", "rect": [60, 17, 148, 148]},
-      "expression": {"alias": "s6_typing_fog_smile", "rect": [60, 17, 148, 148]},
-      "sleep": {"alias": "s6_typing_fog_sleep", "rect": [64, 48, 140, 140]}
+      "body": {
+        "alias": "s6_typing_fog_body",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      },
+      "expression": {
+        "alias": "s6_typing_fog_smile",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      },
+      "sleep": {
+        "alias": "s6_typing_fog_sleep",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      }
     }
   },
   "deepseek": {
-    "canvas": [268, 282],
-    "body_pivot": [134, 158],
-    "sway": 0.53,
+    "canvas": [
+      268,
+      282
+    ],
+    "body_pivot": [
+      136,
+      150
+    ],
+    "sway": 0.5,
     "expression_period": 0,
-    "mouse_contact": [195, 166.5],
-    "sleep_shift": [0, 0],
+    "mouse_contact": [
+      188,
+      166
+    ],
+    "sleep_shift": [
+      0,
+      0
+    ],
     "cosmetics": [],
+    "limb": {
+      "style": "wing",
+      "behind": true,
+      "upper": 28,
+      "lower": 28,
+      "root": 12,
+      "waist": 24,
+      "tip": 17,
+      "span": 50,
+      "cap": 1.0,
+      "lobes": 3,
+      "notch": 0.14,
+      "fill": "f9e6c6",
+      "shade": "eccfa6",
+      "outline": "4a332a",
+      "line": 2.2
+    },
     "hands": [
-      {"rest": [105, 152], "shoulder": [110, 140], "beat": [116, 165], "alias": "s6_typing_chicken_left", "size": [24, 27.6], "root": [19, 3], "tip": [6, 19]},
-      {"rest": [164, 152], "shoulder": [154, 140], "beat": [146, 165], "alias": "s6_typing_chicken_right", "size": [22.8, 26.4], "root": [5, 3], "tip": [17, 19]}
+      {
+        "rest": [
+          102,
+          168
+        ],
+        "shoulder": [
+          99,
+          140
+        ],
+        "beat": [
+          120,
+          176
+        ]
+      },
+      {
+        "rest": [
+          166,
+          168
+        ],
+        "shoulder": [
+          169,
+          140
+        ],
+        "beat": [
+          150,
+          176
+        ]
+      }
     ],
     "layers": {
-      "body": {"alias": "s6_typing_chicken_body", "rect": [36, 19, 196, 196]},
-      "sleep": {"alias": "s6_typing_chicken_sleep", "rect": [43, 22, 182, 182]}
+      "body": {
+        "alias": "s6_typing_chicken_body",
+        "rect": [
+          36,
+          19,
+          196,
+          196
+        ]
+      },
+      "sleep": {
+        "alias": "s6_typing_chicken_sleep",
+        "rect": [
+          43,
+          22,
+          182,
+          182
+        ]
+      }
     }
   }
 }

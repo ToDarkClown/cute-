@@ -5,6 +5,10 @@ const Actors = preload("res://scripts/garden_guard/s6_typing_actors.gd")
 const CANVAS := Vector2i(268, 282)
 const GUARD_X := 134.0
 const FLOOR_Y := 238.0
+# The desk's back edge is the only horizontal occluder in the scene. The pet is
+# drawn above it and the keyboard below it, so a limb that crosses this line is
+# split exactly the way a real animal behind a desk is split.
+const DESK_EDGE := 150.0
 const BOARD := Rect2(71, 156, 116, 34)
 const KEY_ORIGIN := Vector2(76.0, 159)
 const KEY_UNIT := Vector2(7.1, 5.5)
@@ -30,6 +34,7 @@ const STRIKE_TIME := .12
 const CONTACT_AT := .056
 const REBOUND_AT := .091
 const FLASH_TIME := .12
+const SPINE_STEPS := 14
 
 # Keyboard layout, body spring, bent rest paw, exponential paw follow and
 # gaze clamping adapted from KuroCat, commit 3279a8af377c33149f9cd0318da0025a8d1427be.
@@ -54,6 +59,16 @@ class Spring:
 		value = 0.0
 		velocity = 0.0
 
+# A child canvas item that forwards drawing to one of the view's passes. The
+# pass split is what keeps a limb rooted behind the body while the body itself
+# is clipped to the part that shows above the desk.
+class Layer extends Control:
+	var painter: Callable
+
+	func _draw() -> void:
+		if painter.is_valid():
+			painter.call(self)
+
 var key_map: Dictionary = {}
 var keycaps: Dictionary = {}
 var held: Dictionary = {}
@@ -64,7 +79,6 @@ var contacts := PackedVector2Array(PAW_REST)
 var rest_hands := PackedVector2Array(PAW_REST)
 var shoulders := PackedVector2Array(PAW_SHOULDERS)
 var rhythm_targets := PackedVector2Array(PAW_BEAT)
-var part_textures: Array[Texture2D] = []
 var actor_id := ""
 var requested_actor := ""
 var canvas := CANVAS
@@ -81,6 +95,10 @@ var head_spring := Spring.new()
 var label_font: Font
 var anchors: Dictionary
 var art_layers: Dictionary = {}
+var body_clip: Control
+var body_sprites: Dictionary = {}
+var front_layer: Layer
+var bubble_layer: Layer
 var head_sprite: Sprite2D
 var gaze_material: ShaderMaterial
 var reach_mix := Vector2.ZERO
@@ -111,12 +129,38 @@ func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font, actor := 
 	key_feedback = feedback
 	reduced_motion = reduced
 	label_font = font if font != null else ThemeDB.fallback_font
+	body_clip = Control.new()
+	body_clip.name = "Body"
+	body_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body_clip.clip_contents = true
+	body_clip.position = Vector2.ZERO
+	body_clip.size = Vector2(CANVAS.x, DESK_EDGE)
+	add_child(body_clip)
+	for layer: String in ["tail", "body", "expression"]:
+		var sprite := Sprite2D.new()
+		sprite.name = layer.capitalize()
+		sprite.centered = false
+		sprite.visible = false
+		body_clip.add_child(sprite)
+		body_sprites[layer] = sprite
+	front_layer = Layer.new()
+	front_layer.name = "FrontLimbs"
+	front_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	front_layer.size = Vector2(CANVAS)
+	front_layer.painter = draw_front_pass
+	add_child(front_layer)
 	head_sprite = Sprite2D.new()
 	head_sprite.name = "Head"
 	head_sprite.centered = false
 	gaze_material = ShaderMaterial.new()
 	gaze_material.shader = GAZE_SHADER
 	add_child(head_sprite)
+	bubble_layer = Layer.new()
+	bubble_layer.name = "Bubbles"
+	bubble_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bubble_layer.size = Vector2(CANVAS)
+	bubble_layer.painter = draw_bubble_pass
+	add_child(bubble_layer)
 	var layout: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_typing_keyboard.json"))
 	for key: Dictionary in layout.keys:
 		# The cat sits across the desk, with the spacebar nearest its paws.
@@ -157,20 +201,10 @@ func set_actor(art: RefCounted, desired: String) -> bool:
 				set_actor(art, Actors.DEFAULT)
 			return false
 		loaded[layer] = {"texture": texture, "rect": rect}
-	var parts: Array[Texture2D] = []
-	for hand: Dictionary in pose.hands:
-		if hand.has("alias"):
-			var texture: Texture2D = art.texture(hand.alias)
-			if texture == null:
-				if resolved != Actors.DEFAULT:
-					set_actor(art, Actors.DEFAULT)
-				return false
-			parts.append(texture)
 	anchors = pose
 	actor_id = resolved
 	requested_actor = desired
 	art_layers = loaded
-	part_textures = parts
 	canvas = Vector2i(point(pose.get("canvas", [CANVAS.x, CANVAS.y])))
 	size = Vector2(canvas)
 	body_pivot = point(pose.body_pivot)
@@ -180,11 +214,15 @@ func set_actor(art: RefCounted, desired: String) -> bool:
 	shoulders = PackedVector2Array(PAW_SHOULDERS)
 	rest_hands = PackedVector2Array(PAW_REST)
 	rhythm_targets = PackedVector2Array(PAW_BEAT)
-	if not part_textures.is_empty():
+	# The cat's pose file still carries the early per-hand demo anchors, but its
+	# rig has always run on the tuned constants above. Only a pose that brings
+	# its own limb spec replaces them.
+	if pose.has("limb"):
 		for index in 2:
-			shoulders[index] = point(pose.hands[index].shoulder)
-			rest_hands[index] = point(pose.hands[index].rest)
-			rhythm_targets[index] = point(pose.hands[index].beat)
+			var hand: Dictionary = pose.hands[index]
+			shoulders[index] = point(hand.shoulder)
+			rest_hands[index] = point(hand.rest)
+			rhythm_targets[index] = point(hand.get("beat", hand.get("demo", hand.rest)))
 	head_sprite.hide()
 	head_sprite.texture = null
 	reset()
@@ -192,6 +230,26 @@ func set_actor(art: RefCounted, desired: String) -> bool:
 
 static func point(coords: Array) -> Vector2:
 	return Vector2(coords[0], coords[1])
+
+func limb_spec() -> Dictionary:
+	return anchors.get("limb", {})
+
+func limb_behind() -> bool:
+	return bool(limb_spec().get("behind", false))
+
+func reach() -> float:
+	var spec := limb_spec()
+	return float(spec.get("upper", UPPER_ARM)) + float(spec.get("lower", FOREARM))
+
+# The limbs and the bubbles live on their own canvas items so they can sit on
+# either side of the body. Those items keep their last draw commands, so every
+# state change has to invalidate them along with the view itself.
+func invalidate() -> void:
+	queue_redraw()
+	if is_instance_valid(front_layer):
+		front_layer.queue_redraw()
+	if is_instance_valid(bubble_layer):
+		bubble_layer.queue_redraw()
 
 func set_key_feedback(enabled: bool) -> void:
 	key_feedback = enabled
@@ -232,7 +290,7 @@ func feed(events: PackedInt32Array) -> void:
 			bubbles.append({"pos": key.rect.get_center(), "label": key.label, "until": clock + .30})
 			if bubbles.size() > 4:
 				bubbles.pop_front()
-	queue_redraw()
+	invalidate()
 
 func note_key_activity() -> void:
 	last_activity = clock
@@ -246,7 +304,7 @@ func feed_rhythm(taps: int) -> void:
 		var hand := 0 if using_mouse else next_rhythm_hand
 		next_rhythm_hand = 1 - hand
 		start_strike(hand, rhythm_targets[hand])
-	queue_redraw()
+	invalidate()
 
 func feed_mouse(flags: int) -> void:
 	last_activity = clock
@@ -261,7 +319,7 @@ func feed_mouse(flags: int) -> void:
 	if flags & 0xc0:
 		wheel_until = clock + .22
 		wheel_direction = 1.0 if flags & 0x40 else -1.0
-	queue_redraw()
+	invalidate()
 
 func mouse_engaged() -> bool:
 	return mouse_buttons != 0 or clock < mouse_until or clock < mouse_motion_until
@@ -278,7 +336,7 @@ func choose_hand(key: Dictionary) -> int:
 	var right_busy := hand_busy(1)
 	if mouse_engaged() and not right_busy:
 		var aim: Vector2 = key.rect.get_center()
-		return -1 if left_busy or aim.distance_to(shoulders[0]) > UPPER_ARM + FOREARM else 0
+		return -1 if left_busy or aim.distance_to(shoulders[0]) > reach() else 0
 	if left_busy and right_busy:
 		return -1
 	if key.id != "space":
@@ -346,7 +404,7 @@ func reset() -> void:
 	look = Vector2.ZERO
 	body_spring.reset()
 	head_spring.reset()
-	queue_redraw()
+	invalidate()
 
 func latest_held_key_for(hand: int) -> Dictionary:
 	var latest := {}
@@ -407,7 +465,7 @@ func advance(dt: float, cursor: Vector2, reduced: bool) -> void:
 	var drowse := smoothstep(DROWSY_AFTER, SLEEP_AFTER, quiet)
 	body_spring.step(clampf(lean / 650.0, -.075, .075), dt, 4.5, .8)
 	head_spring.step(look.x * .085 + drowse * .10, dt, 2.4, .76)
-	queue_redraw()
+	invalidate()
 
 func update_paw(hand: int, dt: float) -> void:
 	var strike := strikes[hand]
@@ -443,40 +501,101 @@ func _draw() -> void:
 	if art_layers.is_empty():
 		return
 	var awake := 1.0 - sleep_mix
-	var rock := 0.0 if reduced_motion else body_spring.value
 	var body_transform := live_body_transform()
-	var tail_angle := 0.0 if reduced_motion else sin(clock * 2.7) * .04 - rock * .55
 	draw_ground()
 	draw_desk_legs()
-	if awake > 0.0:
-		draw_layer("tail", body_transform * around(tail_pivot, tail_angle), awake)
-		var period := float(anchors.get("expression_period", 0.0))
-		var expression := not reduced_motion and art_layers.has("expression") and period > 0.0 and fposmod(clock, period) > period - .24
-		draw_layer("expression" if expression else "body", body_transform, awake)
+	# A pet whose limbs sit in front of its body keeps the original order: the
+	# body goes down before the desk and the desk covers its waist. A pet whose
+	# limbs come out from behind the body draws the body last, clipped to the
+	# part above the desk, so the limbs can pass behind it.
+	if not limb_behind():
+		draw_body(body_transform, awake)
 	draw_desk_surface()
-	if sleep_mix > 0.0:
-		draw_layer("sleep", Transform2D(0.0, point(anchors.get("sleep_shift", [0, -62]))), sleep_mix)
 	draw_board()
 	draw_mouse()
-	if awake > 0.0:
+	if sleep_mix > 0.0:
+		draw_layer("sleep", Transform2D(0.0, point(anchors.get("sleep_shift", [0, -62]))), sleep_mix)
+	if awake > 0.0 and limb_behind():
 		for hand in 2:
-			if part_textures.is_empty():
-				draw_paw(hand, body_transform, awake)
-			else:
-				draw_art_part(hand, body_transform, awake)
+			draw_limb(self, hand, body_transform, awake)
+	# Sprite state is refreshed here, not in advance(), so a caller that pokes a
+	# spring or the clock between two frames still renders the state it set.
+	refresh_art()
+
+func refresh_art() -> void:
+	if art_layers.is_empty():
+		return
+	var awake := 1.0 - sleep_mix
+	var body_transform := live_body_transform()
+	var period := float(anchors.get("expression_period", 0.0))
+	var expression := awake > 0.0 and not reduced_motion and art_layers.has("expression") \
+		and period > 0.0 and fposmod(clock, period) > period - .24
+	update_body(body_transform, awake, expression)
 	var head_angle := 0.0 if reduced_motion else head_spring.value
 	var head_transform := body_transform * around(head_pivot, head_angle, Vector2.ONE, Vector2(0, sleep_mix * 21.0))
 	if art_layers.has("head"):
 		update_head(head_transform, awake)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-	if not reduced_motion:
-		draw_bubbles()
+	else:
+		head_sprite.hide()
+
+func draw_body(body_transform: Transform2D, awake: float) -> void:
+	var period := float(anchors.get("expression_period", 0.0))
+	var expression := awake > 0.0 and not reduced_motion and art_layers.has("expression") \
+		and period > 0.0 and fposmod(clock, period) > period - .24
+	var tail_angle := 0.0 if reduced_motion else sin(clock * 2.7) * .04 - body_spring.value * .55
+	if awake <= 0.0:
+		return
+	draw_layer("tail", body_transform * around(tail_pivot, tail_angle), awake)
+	draw_layer("expression" if expression else "body", body_transform, awake)
+
+func draw_front_pass(item: CanvasItem) -> void:
+	if art_layers.is_empty() or limb_behind():
+		return
+	var awake := 1.0 - sleep_mix
+	if awake <= 0.0:
+		return
+	var body_transform := live_body_transform()
+	for hand in 2:
+		draw_limb(item, hand, body_transform, awake)
+
+func draw_bubble_pass(item: CanvasItem) -> void:
+	if art_layers.is_empty() or reduced_motion:
+		return
+	draw_bubbles(item)
 
 func live_body_transform() -> Transform2D:
 	var breathing := 0.0 if reduced_motion else sin(clock * 2.1) * (1.0 - sleep_mix)
 	var angle := 0.0 if reduced_motion else body_spring.value * float(anchors.get("sway", 1.0))
 	var lift := breathing * float(anchors.get("float", 0.0))
 	return around(body_pivot, angle, Vector2(1.0, 1.0 + breathing * .004 - sleep_mix * .30), Vector2(0, lift))
+
+func update_body(body_transform: Transform2D, awake: float, expression: bool) -> void:
+	# A front-limbed pet draws its body inside _draw, before the desk. Only the
+	# behind-limbed rig uses the clipped sprite copies.
+	if not limb_behind():
+		for layer: String in body_sprites:
+			body_sprites[layer].visible = false
+		return
+	var tail_angle := 0.0 if reduced_motion else sin(clock * 2.7) * .04 - body_spring.value * .55
+	for layer: String in body_sprites:
+		var sprite: Sprite2D = body_sprites[layer]
+		var art: Dictionary = art_layers.get(layer, {})
+		var shown := awake > 0.0 and not art.is_empty()
+		if layer == "expression":
+			shown = shown and expression
+		elif layer == "body":
+			shown = shown and not (expression and art_layers.has("expression"))
+		sprite.visible = shown
+		if not shown:
+			continue
+		var texture: Texture2D = art.texture
+		var rect: Rect2 = art.rect
+		var transform := body_transform
+		if layer == "tail":
+			transform = body_transform * around(tail_pivot, tail_angle)
+		sprite.texture = texture
+		sprite.transform = transform * Transform2D(0.0, rect.size / texture.get_size(), 0.0, rect.position)
+		sprite.modulate = Color(1., 1., 1., awake)
 
 func update_head(transform: Transform2D, opacity: float) -> void:
 	head_sprite.visible = opacity > 0.0
@@ -520,7 +639,7 @@ func draw_desk_legs() -> void:
 
 func draw_desk_surface() -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
-	var edge := PackedVector2Array([Vector2(62, 150), Vector2(215, 150),
+	var edge := PackedVector2Array([Vector2(62, DESK_EDGE), Vector2(215, DESK_EDGE),
 		Vector2(231, 180), Vector2(233, 187), Vector2(230, 192),
 		Vector2(52, 192), Vector2(48, 188), Vector2(49, 182)])
 	draw_colored_polygon(edge, Color("a97553"))
@@ -583,9 +702,18 @@ func draw_mouse() -> void:
 	draw_line(Vector2(-3, 0), Vector2(3, 0), Color("78874b"), .9, true)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
+# One limb entry point. Paws are the cat's approved vector paw; puff and wing
+# build a single closed silhouette from the same two-bone chain, so the root is
+# always a solid shape hidden behind the body instead of a stretched sprite.
+func draw_limb(item: CanvasItem, hand: int, body_transform: Transform2D, opacity: float) -> void:
+	if String(limb_spec().get("style", "paw")) == "paw":
+		draw_paw(item, hand, body_transform, opacity)
+	else:
+		draw_formed_limb(item, hand, body_transform, opacity)
+
 # KuroCat keeps a locally anchored curled paw separate from its working pose.
 # The transition below keeps the root on the chest and solves a bounded elbow.
-func draw_paw(hand: int, body_transform: Transform2D, opacity: float) -> void:
+func draw_paw(item: CanvasItem, hand: int, body_transform: Transform2D, opacity: float) -> void:
 	var side := -1.0 if hand == 0 else 1.0
 	var shoulder: Vector2 = body_transform * PAW_SHOULDERS[hand]
 	var work := reach_mix[hand]
@@ -596,71 +724,168 @@ func draw_paw(hand: int, body_transform: Transform2D, opacity: float) -> void:
 	for i in 11:
 		var t := float(i) / 10.0
 		path.append(shoulder.lerp(elbow, t).lerp(elbow.lerp(tip, t), t))
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+	item.draw_set_transform_matrix(Transform2D.IDENTITY)
 	if work > .72:
-		draw_set_transform(tip + Vector2(0, 2), 0., Vector2(1.0, .32))
-		draw_circle(Vector2.ZERO, 7.0, Color(.21, .11, .07, .23 * opacity), true, -1., true)
-		draw_set_transform_matrix(Transform2D.IDENTITY)
-	draw_rounded_stroke(path, 6.5, Color(OUTLINE, opacity))
-	draw_rounded_stroke(path, 5.2, Color(FUR, opacity))
+		item.draw_set_transform(tip + Vector2(0, 2), 0., Vector2(1.0, .32))
+		item.draw_circle(Vector2.ZERO, 7.0, Color(.21, .11, .07, .23 * opacity), true, -1., true)
+		item.draw_set_transform_matrix(Transform2D.IDENTITY)
+	draw_rounded_stroke(item, path, 6.5, Color(OUTLINE, opacity))
+	draw_rounded_stroke(item, path, 5.2, Color(FUR, opacity))
 	if work > .65:
-		draw_line(path[5], path[6], Color(STRIPE, opacity), 8.0, true)
+		item.draw_line(path[5], path[6], Color(STRIPE, opacity), 8.0, true)
 	else:
-		draw_circle(path[5], 3.3, Color(FUR.lerp(STRIPE, .55), opacity), true, -1., true)
+		item.draw_circle(path[5], 3.3, Color(FUR.lerp(STRIPE, .55), opacity), true, -1., true)
 	var angle := lerp_angle(-side * .24, (tip - path[8]).angle(), work)
-	draw_set_transform(tip, angle, Vector2(1.0, lerpf(.9, .77, work)))
-	draw_circle(Vector2.ZERO, 8.0, Color(OUTLINE, opacity), true, -1., true)
-	draw_circle(Vector2(-.35, -.35), 6.65, Color(CREAM, opacity), true, -1., true)
-	draw_arc(Vector2(3.4, -2.6), 2.0, -.2, 1.24, 7, Color("b87954", opacity), .9, true)
-	draw_arc(Vector2(3.4, 1.8), 2.0, -.2, 1.24, 7, Color("b87954", opacity), .9, true)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+	item.draw_set_transform(tip, angle, Vector2(1.0, lerpf(.9, .77, work)))
+	item.draw_circle(Vector2.ZERO, 8.0, Color(OUTLINE, opacity), true, -1., true)
+	item.draw_circle(Vector2(-.35, -.35), 6.65, Color(CREAM, opacity), true, -1., true)
+	item.draw_arc(Vector2(3.4, -2.6), 2.0, -.2, 1.24, 7, Color("b87954", opacity), .9, true)
+	item.draw_arc(Vector2(3.4, 1.8), 2.0, -.2, 1.24, 7, Color("b87954", opacity), .9, true)
+	item.draw_set_transform_matrix(Transform2D.IDENTITY)
 
-func draw_rounded_stroke(points: PackedVector2Array, radius: float, color: Color) -> void:
+func draw_rounded_stroke(item: CanvasItem, points: PackedVector2Array, radius: float, color: Color) -> void:
 	for i in range(1, points.size()):
-		draw_line(points[i - 1], points[i], color, radius * 2.0, true)
+		item.draw_line(points[i - 1], points[i], color, radius * 2.0, true)
 	for point_on_stroke in points:
-		draw_circle(point_on_stroke, radius, color, true, -1., true)
+		item.draw_circle(point_on_stroke, radius, color, true, -1., true)
 
 func rendered_paw_tip(hand: int, body_transform: Transform2D) -> Vector2:
 	var shoulder: Vector2 = body_transform * shoulders[hand]
 	var curl := body_transform * rest_hands[hand]
 	var tip := curl.lerp(contacts[hand], smoothstep(0.0, .86, reach_mix[hand]))
-	return shoulder + (tip - shoulder).limit_length(UPPER_ARM + FOREARM - .8)
+	return shoulder + (tip - shoulder).limit_length(reach() - .8)
 
-func draw_art_part(hand: int, body_transform: Transform2D, opacity: float) -> void:
-	var spec: Dictionary = anchors.hands[hand]
-	var part_size := point(spec.size)
-	var tip := rendered_paw_tip(hand, body_transform)
-	var color := Color(1., 1., 1., opacity)
-	if not spec.has("root"):
-		var horizontal := -1.0 if spec.get("flip", false) else 1.0
-		draw_set_transform(tip, horizontal * reach_mix[hand] * .16, Vector2(horizontal, 1.0))
-		draw_texture_rect(part_textures[hand], Rect2(-part_size * .5, part_size), false, color)
-		draw_set_transform_matrix(Transform2D.IDENTITY)
-		return
-	var joint := point(spec.root)
-	var source_axis := point(spec.tip) - joint
-	var shoulder: Vector2 = body_transform * shoulders[hand]
-	var reach := tip - shoulder
-	var rotation := Transform2D(reach.angle(), shoulder)
-	rotation.x *= clampf(reach.length() / source_axis.length(), .65, 2.86)
-	draw_set_transform_matrix(rotation * Transform2D(-source_axis.angle(), Vector2.ZERO))
-	draw_texture_rect(part_textures[hand], Rect2(-joint, part_size), false, color)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-
-static func work_elbow(shoulder: Vector2, tip: Vector2, side: float) -> Vector2:
+static func work_elbow(shoulder: Vector2, tip: Vector2, side: float, upper := UPPER_ARM, lower := FOREARM) -> Vector2:
 	var length := maxf(4.0, shoulder.distance_to(tip))
 	var direction := (tip - shoulder).normalized()
-	var along := (UPPER_ARM * UPPER_ARM - FOREARM * FOREARM + length * length) / (2.0 * length)
-	var offset := sqrt(maxf(0.0, UPPER_ARM * UPPER_ARM - along * along))
+	var along := (upper * upper - lower * lower + length * length) / (2.0 * length)
+	var offset := sqrt(maxf(0.0, upper * upper - along * along))
 	# Keep the elbow tucked toward the chest in the desktop-camera projection.
 	var normal := Vector2(direction.y, -direction.x) * side
 	return shoulder + direction * along + normal * minf(offset * .48, 13.0)
 
-func draw_bubbles() -> void:
+func draw_formed_limb(item: CanvasItem, hand: int, body_transform: Transform2D, opacity: float) -> void:
+	var spec := limb_spec()
+	var style := String(spec.get("style", "puff"))
+	var side := -1.0 if hand == 0 else 1.0
+	var shoulder: Vector2 = body_transform * shoulders[hand]
+	var tip := rendered_paw_tip(hand, body_transform)
+	var span := shoulder.distance_to(tip)
+	var direction := (tip - shoulder) / maxf(span, .001)
+	var normal := Vector2(direction.y, -direction.x) * side
+	# A formed limb is one closed silhouette, so the bow has to stay well under
+	# its own half-width; otherwise the flank offsets cross and the polygon
+	# cannot be triangulated.
+	var bow := minf(3.0, span * .14)
+	var elbow := shoulder.lerp(tip, .5) + normal * bow
+	var path := PackedVector2Array()
+	for i in SPINE_STEPS:
+		var t := float(i) / float(SPINE_STEPS - 1)
+		path.append(shoulder.lerp(elbow, t).lerp(elbow.lerp(tip, t), t))
+	# A wing keeps its proportions: the whole shape grows with the reach instead
+	# of being stretched along one axis. A cloud wisp keeps its puff size and
+	# only changes how far the puff travels.
+	var grow := 1.0
+	if style == "wing":
+		grow = clampf(span / float(spec.get("span", 50.0)), .72, 1.0)
+	var root_width := float(spec.get("root", 14.0)) * grow
+	var waist_width := float(spec.get("waist", 12.0)) * grow
+	var tip_width := float(spec.get("tip", 14.0)) * grow
+	var flare := float(spec.get("flare", 0.0))
+	var widths := PackedFloat32Array()
+	for i in SPINE_STEPS:
+		var t := float(i) / float(SPINE_STEPS - 1)
+		var width := lerpf(root_width, waist_width, smoothstep(0.0, .6, t))
+		width = lerpf(width, tip_width, smoothstep(.6, 1.0, t))
+		if flare > 0.0:
+			# Circular cap profile: the end of the limb is a round puff whose
+			# width follows a circle, so it reads as a cloud lump rather than a
+			# balloon on a string.
+			var radius := tip_width * .5
+			var away := tip.distance_to(path[i])
+			if away < radius:
+				var falloff := 1.0 - (away / radius) * (away / radius)
+				width = maxf(width, tip_width * pow(falloff, .42))
+		widths.append(width)
+	var outline := limb_silhouette(path, widths, float(spec.get("cap", 1.0)), int(spec.get("lobes", 0)),
+		float(spec.get("notch", .22)))
+	var fill := Color(spec.get("fill", "f8d9c8"))
+	var line := Color(spec.get("outline", "553029"))
+	var line_width := float(spec.get("line", 2.4))
+	item.draw_set_transform_matrix(Transform2D.IDENTITY)
+	item.draw_colored_polygon(outline, Color(fill, opacity))
+	var closed := outline.duplicate()
+	closed.append(outline[0])
+	item.draw_polyline(closed, Color(line, opacity), line_width, true)
+	draw_limb_detail(item, spec, path, widths, opacity)
+	# A soft contact shadow keeps the limb sitting on the caps instead of floating.
+	if reach_mix[hand] > .72:
+		item.draw_set_transform(tip + Vector2(0, 2.2), 0., Vector2(1.0, .34))
+		item.draw_circle(Vector2.ZERO, tip_width * .52, Color(.21, .11, .07, .22 * opacity), true, -1., true)
+		item.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+# Builds one closed silhouette: the left flank of the spine, the cap (round, or
+# scalloped for feathers), then the right flank back to the root.
+func limb_silhouette(path: PackedVector2Array, widths: PackedFloat32Array, cap_scale: float,
+		lobes: int, notch: float) -> PackedVector2Array:
+	var count := path.size()
+	var points := PackedVector2Array()
+	var normals := PackedVector2Array()
+	for i in count:
+		var ahead := path[mini(i + 1, count - 1)]
+		var behind := path[maxi(i - 1, 0)]
+		var direction := (ahead - behind).normalized()
+		if direction.is_zero_approx():
+			direction = Vector2.DOWN
+		normals.append(Vector2(direction.y, -direction.x))
+		points.append(path[i] + normals[i] * widths[i] * .5)
+	var last := count - 1
+	var tip := path[last]
+	var direction := (path[last] - path[last - 1]).normalized()
+	if direction.is_zero_approx():
+		direction = Vector2.DOWN
+	var cap_radius := widths[last] * .5 * cap_scale
+	var start := normals[last].angle()
+	for step in 7:
+		var t := float(step + 1) / 7.0
+		var angle := start + PI * t
+		var radius := cap_radius
+		if lobes > 0:
+			radius *= 1.0 - notch * (0.5 - 0.5 * cos(TAU * lobes * t))
+		points.append(tip + Vector2.from_angle(angle) * radius)
+	for i in range(last - 1, -1, -1):
+		points.append(path[i] - normals[i] * widths[i] * .5)
+	return points
+
+func draw_limb_detail(item: CanvasItem, spec: Dictionary, path: PackedVector2Array,
+		widths: PackedFloat32Array, opacity: float) -> void:
+	var style := String(spec.get("style", "puff"))
+	var shade := Color(spec.get("shade", "eec3ad"))
+	if style == "wing":
+		# Two short quill lines read as feathers without adding another outline.
+		for i in 2:
+			var at := path.size() - 4 - i * 3
+			var direction := (path[mini(at + 2, path.size() - 1)] - path[maxi(at - 2, 0)]).normalized()
+			var normal := Vector2(direction.y, -direction.x)
+			var start := path[at] + normal * widths[at] * .16
+			item.draw_line(start, start + direction * 7.0 + normal * 1.4, Color(shade, opacity * .85), 1.15, true)
+		return
+	if style == "puff":
+		# A soft highlight on the upper half keeps the wisp reading as cloud
+		# rather than as a flat tube.
+		var mid := path[path.size() * 2 / 3]
+		var back := (path[path.size() * 2 / 3] - path[path.size() * 2 / 3 - 1]).normalized()
+		item.draw_circle(mid + Vector2(back.y, -back.x) * widths[path.size() * 2 / 3] * .16,
+			widths[path.size() * 2 / 3] * .26, Color(1, 1, 1, opacity * .35), true, -1., true)
+
+func draw_bubbles(item: CanvasItem) -> void:
 	for bubble in bubbles:
 		var remaining: float = (bubble.until - clock) / .30
 		var pos: Vector2 = bubble.pos - Vector2(0, 16.0 + (1.0 - remaining) * 21.0)
 		var rect := Rect2(pos - Vector2(9, 7), Vector2(18, 14))
-		draw_style_box(bubble_style, rect)
-		draw_caption(bubble.label, pos, 9, Color("693b2c"))
+		item.draw_set_transform_matrix(Transform2D.IDENTITY)
+		item.draw_style_box(bubble_style, rect)
+		var width := label_font.get_string_size(bubble.label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+		var baseline := (label_font.get_ascent(9) - label_font.get_descent(9)) * .5
+		item.draw_string(label_font, pos + Vector2(-width * .5, baseline), bubble.label,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("693b2c"))

@@ -30,8 +30,11 @@ func run() -> void:
 	check(not app.select_typing_companion("healer"), "unadapted actor cannot be equipped")
 	var menu: RefCounted = app.s4_menu.pet_menu_ui()
 	menu.typing_companions()
+	# The typing picker uses the companion hint; guard_unlock_hint may add a
+	# campaign gate for the same actor, so the card must be looked up with the
+	# hint the card itself renders.
 	var locked_card: Button = button_with_tooltip(menu.body,
-		app.model.definition("deepseek").name + " · " + app.model.guard_unlock_hint("deepseek"))
+		app.model.definition("deepseek").name + " · " + app.model.companion_unlock_hint("deepseek"))
 	check(locked_card != null and locked_card.disabled, "locked card keeps its unlock hint and disables selection")
 	app.close_modal()
 	check(not app.art.textures.has("s6_typing_fog_body") and not app.art.textures.has("s6_typing_chicken_body"),
@@ -65,12 +68,13 @@ func run() -> void:
 	check(window.position == Vector2i(180, 130) and window.size == original_size, "switch preserves the window geometry")
 	check(settings.typing_locked and settings.camp_mute and settings.topmost, "switch preserves settings")
 	check(state.camp.selected_companion_id == "deepseek", "typing never overwrites the companion selection")
-	check(view.get_instance_id() == id and view.get_child_count() == 1, "the picker reuses the view and head node")
+	check(view.get_instance_id() == id and is_instance_valid(view.head_sprite)
+		and view.head_sprite.get_parent() == view, "the picker reuses the view and head node")
 	await verify_idle_budget(view)
-	var texture_path: String = app.art.config.textures.s6_typing_chicken_left
-	app.art.config.textures.s6_typing_chicken_left = "res://".path_join("missing.png")
+	var texture_path: String = app.art.config.textures.s6_typing_chicken_body
+	app.art.config.textures.s6_typing_chicken_body = "res://".path_join("missing.png")
 	check(not view.set_actor(app.art, "deepseek") and view.actor_id == Actors.DEFAULT, "missing texture falls back to the cat")
-	app.art.config.textures.s6_typing_chicken_left = texture_path
+	app.art.config.textures.s6_typing_chicken_body = texture_path
 	for actor: String in Actors.roster:
 		verify_animation(view, actor)
 	verify_scale(view)
@@ -79,7 +83,7 @@ func run() -> void:
 		check(app.select_typing_companion(actor), "switch to " + actor + " during input")
 		check(view.held.is_empty() and not view.mouse_engaged() and view.get_instance_id() == id,
 			"only the current actor receives input")
-	check(app.typing_listening and view.get_child_count() == 1, "one view and one active input subscription")
+	check(app.typing_listening and is_instance_valid(view.head_sprite), "one view and one active input subscription")
 	# Headless DisplayServer has no tray or HWND. Drive the same visibility
 	# transition that the tray adapter requests once it is available.
 	app.minimized_to_tray = true

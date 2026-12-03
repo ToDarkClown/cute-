@@ -530,7 +530,7 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if unlocked or not typing else Control.CURSOR_ARROW
 	var info: Dictionary = app.model.lookup(app.model.data.guardians, actor)
-	button.tooltip_text = String(info.name) if unlocked else String(info.name) + " · " + app.model.guard_unlock_hint(actor)
+	button.tooltip_text = String(info.name) if unlocked else String(info.name) + " · " + app.model.companion_unlock_hint(actor)
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
 	if current:
 		_selected_style(button)
@@ -565,7 +565,7 @@ func _companion_card(parent: Container, actor: String, current: bool, typing := 
 	state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.pressed.connect(func() -> void:
 		if not unlocked:
-			app.notify(String(info.name) + " · " + app.model.guard_unlock_hint(actor))
+			app.notify(String(info.name) + " · " + app.model.companion_unlock_hint(actor))
 			return
 		if typing:
 			if app.select_typing_companion(actor):
