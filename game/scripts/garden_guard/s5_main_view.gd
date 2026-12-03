@@ -518,7 +518,7 @@ func build_growth_strip() -> void:
 	talents.alignment=HORIZONTAL_ALIGNMENT_CENTER
 	talents.focus_mode=Control.FOCUS_ALL
 	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	talents.tooltip_text="天赋树 · 用成长点强化守护"
+	talents.tooltip_text="天赋树 · 用金币强化守护"
 	talents.pressed.connect(app.s4_menu.talents)
 	add_child(talents)
 

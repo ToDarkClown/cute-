@@ -16,7 +16,7 @@ static func valid_configuration(value: Variant) -> bool:
 		return false
 	if value.get("opening", -1) < 0 or value.get("legacy_multiplier", 0) <= 0:
 		return false
-	if not value.campaign is Dictionary or value.campaign.is_empty() or not value.talents is Dictionary or value.talents.size() != 28:
+	if not value.campaign is Dictionary or value.campaign.is_empty() or not value.talents is Dictionary or value.talents.is_empty():
 		return false
 	for row in value.campaign.values():
 		if not row is Dictionary or not positive_integer(row.get("first")) or not positive_integer(row.get("replay")):

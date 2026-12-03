@@ -45,12 +45,15 @@ func check_model() -> void:
 	model.state = model.fresh()
 	model.state.profile.cleared.append("G021")
 	model.state.profile.crops = harvests.keys()
+	# Plant all six crops using the supported prior-profile seed permissions.
+	model.state.profile.campaign_legacy_systems = {"crops": harvests.keys(), "tools": [], "third_plot": false}
 	check(model.start_mission(false, "G022") and model.is_fertile_plot(PLOT), "campaign has a fertile second plot")
 	var fertile_battle: Dictionary = model.state.battle
+	const S7_FERTILE := {"leafy": 1, "carrot": 2, "daikon": 5, "tomato": 5, "edamame": 8, "pumpkin": 8}
 	for id in harvests:
 		model.farm(PLOT, false, id)
 		fertile_battle.plots[PLOT] = harvests[id][0]
-		var expected: int = harvests[id][2]
+		var expected: int = S7_FERTILE[id]
 		var food: int = fertile_battle.food
 		check(model.plot_harvest_food(PLOT) == expected, id + " previews the fertile harvest")
 		model.farm(PLOT, false, id)
@@ -73,22 +76,26 @@ func check_model() -> void:
 	check(camp.crop and camp.crop_id == "tomato" and not camp.watered, "auto planting sows the selected vegetable")
 	model.camp_tick(.01)
 	check(camp.watered and is_equal_approx(camp.remaining, model.crop("tomato").desktop_seconds - 15.01), "auto planting waters only once")
+	camp.remaining = 0.0
+	model.camp_tick(.01)
+	check(camp.crop and profile.garden_harvests == 0, "early tending leaves a ripe crop for manual harvest")
+	profile.cleared.append("G042")
+	model.add_coins(12000)
+	check(model.buy_growth("caretaker", 1), "purchase automatic harvesting through the G042 offer")
 	camp.remaining = 1.0
 	model.camp_tick(1)
-	check(not camp.crop and camp.materials.tomato == 1 and profile.garden_harvests == 1, "auto planting puts harvest in storage once")
-	model.camp_tick(.01)
+	check(camp.crop and camp.materials.tomato == 1 and profile.garden_harvests == 1, "auto planting puts harvest in storage once and resows")
 	camp.remaining = 0.0
 	camp.materials.tomato = Garden.CAPACITY - 1
 	profile.supply = 3
-	model.camp_tick(.01)
-	check(not camp.crop and camp.materials.tomato == Garden.CAPACITY and profile.garden_harvests == 2,
+	for i in range(900):model.camp_tick(2.0)
+	check(camp.crop and camp.materials.tomato == Garden.CAPACITY and profile.garden_harvests == 2,
 		"automatic harvesting adds one vegetable at high stock even with full supplies")
-	model.camp_tick(.01)
 	check(camp.crop and camp.crop_id == "tomato", "automation keeps planting at the numeric inventory cap")
 	camp.remaining = 0.0
-	model.camp_tick(.01)
-	check(not camp.crop and camp.materials.tomato == Garden.CAPACITY,
-		"ripe harvest clears the plot at the cap without overflowing stock")
+	for i in range(900):model.camp_tick(2.0)
+	check(camp.crop and camp.materials.tomato == Garden.CAPACITY and profile.garden_harvests == 3,
+		"automatic harvest replants at the cap without overflowing stock")
 	var shop = model.cosmetic_shop
 	var item := "scene_basket_leafwrap"
 	var coins: int = profile.coins
@@ -146,6 +153,8 @@ func check_model() -> void:
 
 	camp.auto_mode = "wish"
 	camp.materials.root = 0
+	camp.crop = false
+	camp.remaining = 0.0
 	model.camp_goals.select_wish("wish_bigmouth_1")
 	model.camp_farm("daikon")
 	camp.remaining = 0.0
@@ -165,8 +174,7 @@ func check_model() -> void:
 	model.camp_tick(.01)
 	check(camp.crop and camp.watered and camp.cycle == cycle + 1, "an empty plot sows and waters without an active wish")
 	camp.remaining = 0
-	model.camp_tick(.01)
-	model.camp_tick(.01)
+	for i in range(901):model.camp_tick(2.0)
 	check(camp.crop and camp.cycle == cycle + 2, "automation harvests and reseeds without input")
 
 func check_production() -> void:
@@ -198,6 +206,8 @@ func check_production() -> void:
 	model.add_coins(200000)
 	for i in 3:
 		check(model.camp_goals.buy_plot(), "production plot %d bought" % (i + 1))
+	if not "G042" in profile.cleared:profile.cleared.append("G042")
+	check(model.buy_growth("caretaker", 1), "expansion plots have the purchased auto-harvest tier")
 	check(model.camp_goals.production_plots().size() == 3, "three expansion plots are recorded")
 	camp.auto_care = false
 	camp.auto_mode = "fixed"

@@ -20,7 +20,19 @@ func show_chapter(index: int) -> void:
 	if chapters.is_empty(): return
 	chapter = clampi(index, 0, chapters.size() - 1)
 	var body = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ids().size(), false, false, 1120)
-	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN;body.add_child(selector)
+	var header := HBoxContainer.new()
+	body.add_child(header)
+	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
+	header.add_child(selector)
+	var profile: Dictionary = m.state.profile
+	for item in m.Growth.milestones(m):
+		if item.get("planned", false) or m.Growth.milestone_open(item, profile):
+			continue
+		var objective := "%s · %s" % [item.name, m.Growth.progress_label(item, profile)]
+		var button: Button = app.s4_menu.menu_button(header, objective, app.s4_menu.growth_journey.bind(show_chapter.bind(chapter)))
+		button.name = "GrowthMilestone"
+		break
+	app.s4_menu.menu_button(header, "成长旅程", app.s4_menu.growth_journey.bind(show_chapter.bind(chapter)))
 	for section in chapters:
 		selector.add_item("%s · 第%d章 · %s" % [section.region_name, section.number, section.name])
 	selector.select(chapter);selector.item_selected.connect(show_chapter)

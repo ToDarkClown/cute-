@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"assertions":307,"cases":[{"passed":true,"phase":"prep","ruleset":"S4"},{"passed":true,"phase":"battle","ruleset":"S4"},{"passed":true,"phase":"reward","ruleset":"S4"},{"passed":true,"phase":"next_preparation","ruleset":"S4"},{"passed":true,"phase":"victory","ruleset":"S4"}],"failures":[]}
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+

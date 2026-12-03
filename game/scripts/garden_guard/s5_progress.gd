@@ -40,7 +40,7 @@ const NODES := {
 	"harvest_shield": {"name":"丰收护阵", "parent":"front_guard", "cost":42, "at":Vector2(319,54), "icon":"shield_icon", "effect":"本场首次在主战场收获时，所有在场且存活的守卫各获 2 点护盾。"},
 }
 
-const ACHIEVEMENTS := [
+static var ACHIEVEMENTS := [
 	["first_clear","第一夜","通关任意一场塔防", "wins",1],
 	["ten_clears","守夜人","累计通关 10 场塔防","wins",10],
 	["campaign","百田巡守","通关首批 100 个主线关卡","campaign",100],
@@ -51,7 +51,7 @@ const ACHIEVEMENTS := [
 	["arcade_master","小院高手","五种小游戏均达到第二档分数","arcade_high",5],
 	["first_talent","新枝","解锁 1 项天赋","talents",1],
 	["all_talents","枝繁叶茂","解锁 11 项天赋","talents",11],
-	["full_tree","满树新芽","解锁整棵天赋树","talents",28],
+	["full_tree","满树新芽","解锁全部初版天赋","legacy_talents",NODES.size()],
 ]
 
 static func install(state: Dictionary) -> void:

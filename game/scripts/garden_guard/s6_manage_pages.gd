@@ -46,7 +46,7 @@ func refresh_overview() -> void:
 			ready += 1
 	if is_instance_valid(overview_refs.get("status")):
 		var label: Label = overview_refs.status
-		var text := String(camp.auto_status) if camp.auto_care else "开启后按方案播种、浇水与收获"
+		var text := String(camp.auto_status) if camp.auto_care else "可开启播种与浇水托管"
 		if label.text != text:
 			label.text = text
 	if is_instance_valid(overview_refs.get("ready")):
@@ -356,6 +356,7 @@ func planting() -> void:
 		for entry in plot_widgets:
 			refresh_plot_card(entry))
 	expansion(center.content)
+	construction(center.content)
 
 func plot_card(parent: Container, index: int) -> Dictionary:
 	var title := "第一块田" if index == 0 else "第 %d 块田" % (index + 1)
@@ -435,13 +436,15 @@ func plot_data(index: int) -> Dictionary:
 	var camp: Dictionary = m.state.camp
 	if index == 0:
 		return {"crop": String(camp.crop_id) if camp.crop else "", "remaining": float(camp.remaining),
-			"watered": bool(camp.watered), "auto": bool(camp.auto_care)}
+			"watered": bool(camp.watered), "auto": bool(camp.auto_care), "units": m.camp_goals.harvest_units(camp),
+			"credit": floori(camp.get("auto_credit", 0.0)), "rate": m.camp_goals.automation_rate(camp)}
 	var plots: Array = m.camp_goals.production_plots()
 	if index - 1 >= plots.size():
 		return {}
 	var plot: Dictionary = plots[index - 1]
 	return {"crop": String(plot.crop_id), "remaining": float(plot.remaining),
-		"watered": bool(plot.watered), "auto": bool(plot.auto)}
+		"watered": bool(plot.watered), "auto": bool(plot.auto), "units": m.camp_goals.harvest_units(plot),
+		"credit": floori(plot.get("auto_credit", 0.0)), "rate": m.camp_goals.automation_rate(plot)}
 
 func refresh_plot_card(entry: Dictionary) -> void:
 	var m := model()
@@ -453,7 +456,7 @@ func refresh_plot_card(entry: Dictionary) -> void:
 	var name_label: Label = entry.name
 	var status: Label = entry.status
 	var meter: ProgressBar = entry.meter
-	var look := [crop, ceili(remaining), data.watered, data.auto]
+	var look := [crop, ceili(remaining), data.watered, data.auto, data.units, data.credit, data.rate]
 	if entry.get("shown") == look:
 		return
 	entry.shown = look
@@ -461,20 +464,19 @@ func refresh_plot_card(entry: Dictionary) -> void:
 	entry.seed.visible = crop.is_empty()
 	if crop.is_empty():
 		name_label.text = String(entry.title) + " · 空田"
-		status.text = "可以播种 · 按真实时间生长"
+		status.text = "可以播种 · 小院运行时生长"
 		meter.value = 0
 		entry.icon.texture = app.art.texture("scene_plot")
 		button.text = "播种"
 		button.disabled = false
 		button.tooltip_text = "选择种子并播在这块田"
 	else:
-		var spec: Dictionary = m.crop(crop)
-		var total := maxf(1.0, float(spec.desktop_seconds))
+		var total: float = m.camp_goals.production_seconds(crop)
 		name_label.text = String(entry.title) + " · " + m.crop_name(crop)
 		meter.value = 1.0 if remaining <= 0.0 else clampf(1.0 - remaining / total, 0.0, 1.0)
 		entry.icon.texture = app.art.texture("crop_" + crop if remaining <= 0.0 else "s5_growth_" + crop if meter.value >= 1.0 / 3.0 else "sprout_icon")
 		if remaining <= 0.0:
-			status.text = "可收获 · 会存入仓库并获得金币"
+			status.text = "可收获 %d 株 · %s 金币" % [data.units, m.Economy.format(data.units * m.camp_goals.production_coins(crop))]
 			button.text = "收获"
 			button.disabled = false
 		elif bool(data.watered):
@@ -486,10 +488,12 @@ func refresh_plot_card(entry: Dictionary) -> void:
 			button.text = "浇水"
 			button.disabled = false
 		button.tooltip_text = status.text
+	if data.auto and data.rate > 0:
+		status.text += " · 自动收获余量 %d 株" % data.credit
 	if entry.auto != null:
 		var auto_button: Button = entry.auto
 		auto_button.text = "托管中" if bool(data.auto) else "托管"
-		auto_button.tooltip_text = "关闭本地块托管" if bool(data.auto) else "开启本地块托管：空地自动播种，成熟自动收获"
+		auto_button.tooltip_text = "关闭本地块托管" if bool(data.auto) else "开启托管。自动播种、浇水，收获需要自动收种额度。"
 		auto_button.set_pressed_no_signal(bool(data.auto))
 
 func toggle_auto(index: int) -> void:
@@ -557,12 +561,13 @@ func choose_plan(follows: bool, crop_id: String) -> void:
 func expansion(parent: Container) -> void:
 	var m := model()
 	var price: int = m.camp_goals.plot_price()
+	var count: int = 1 + m.camp_goals.production_plots().size()
+	var section := page_section(parent, "小院建设 · 已开垦 %d / 4 块田" % count)
 	if price <= 0:
-		page_line(parent, "四块生产地都已扩建完成。", 13, Kit.INK_MUTED)
+		page_line(section, "四块生产地都已扩建完成。", 13, Kit.INK_MUTED)
 		return
-	var section := page_section(parent, "扩建")
-	var card := page_card(section, "再开一块田",
-		"新地块直接出现在小院里，可以单独播种、浇水、收获和托管。", app.art.texture("scene_plot"))
+	var card := page_card(section, "第 %d 块生产田" % (count + 1),
+		"可直接开垦 · 相同作物和收获节奏下，理想总产量 +%.0f%%。" % (100.0 / count), app.art.texture("scene_plot"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	card.add_child(row)
@@ -571,7 +576,42 @@ func expansion(parent: Container) -> void:
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Kit.COIN_LIGHT)
 	button.add_theme_color_override("font_disabled_color", Kit.COIN_INK)
-	page_line(card, "不会改变作物收益、生长速度或已有托管规则。", 12, Kit.INK_MUTED)
+
+func construction(parent: Container) -> void:
+	var m := model()
+	var goals = m.camp_goals
+	var section := page_section(parent, "生产设施")
+	var crops: Array[String] = []
+	var count: int = 1 + goals.production_plots().size()
+	for id in m.state.profile.crops:
+		var seconds: int = goals.production_seconds(id)
+		var coins: int = goals.production_coins(id)
+		crops.append("%s · %d 秒 / 株 · %d 金币 / 株 · %.0f 金币 / 小时" % [m.crop_name(id), seconds, coins, 3600.0 / seconds * coins * count])
+	page_card(section, "当前理想产量 · %d 块田" % count,
+		"\n".join(crops) + "\n按同种作物连续种收计算，未计浇水、空田和操作间隔。", app.art.texture("sprout_icon"))
+	var grid := page_grid(section, 2)
+	for id in m.Growth.config().garden:
+		var item: Dictionary = m.Growth.items()[id]
+		var offer: Dictionary = m.Growth.offer(m.state.profile, id)
+		var card := page_card(grid, item.name + " · %d/%d" % [offer.rank, offer.maximum], m.Growth.active_text(id, offer.rank))
+		if not offer.maxed:
+			page_line(card, "每级提升 · " + offer.next.text)
+		for rank_index in range(offer.rank + 1, offer.maximum + 1):
+			var next: Dictionary = m.Growth.level(id, rank_index)
+			page_line(card, "Lv.%d · %s · %s 金币" % [rank_index, m.Growth.gate_label(next.gate), m.Economy.format(int(next.cost))])
+		var text := "升至 Lv.%d" % (offer.rank + 1) if offer.ready else String(offer.reason)
+		page_action(card, text, buy_construction.bind(id, offer.rank + 1), offer.ready, not offer.ready or app.store.blocked or app.save_failure)
+	page_line(section, "自动收种按小院实际运行时间补充额度，关闭游戏后暂停。单田额度上限为每小时补充量加 4 株。", 13, Kit.INK_MUTED)
+
+func buy_construction(id: String, target: int) -> void:
+	var m := model()
+	if m.buy_growth(id, target):
+		app.commit("小院建设升级")
+		var position: int = center.scroll.scroll_vertical
+		center.open_page("planting")
+		center.scroll.set_deferred("scroll_vertical", position)
+	else:
+		app.notify(m.last_error)
 
 func buy_plot() -> void:
 	var m := model()

@@ -425,7 +425,7 @@ func refresh() -> void:
 		garden_plot_button.tooltip_text = "左键播种%s，右键换种" % app.model.crop_name(c.crop_id) if not c.crop else "左键收获" if c.remaining <= 0 else "本株已浇水" if c.watered else "左键浇水 · 生长缩短 15 秒"
 		var material_alias: String = "crop_" + c.crop_id
 		if c.crop and c.remaining>0:
-			var fraction=1-c.remaining/app.model.crop(c.crop_id).desktop_seconds
+			var fraction=1-c.remaining/app.model.camp_goals.production_seconds(c.crop_id)
 			material_alias="s5_growth_"+c.crop_id if fraction>=1.0/3 else "sprout_icon"
 		var profile: Dictionary = app.model.state.profile
 		var seed_id: String = app.cosmetic_visuals.scene_equipped(profile, "scene_seed")

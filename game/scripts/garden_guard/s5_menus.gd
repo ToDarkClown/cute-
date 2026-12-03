@@ -558,12 +558,64 @@ func guardian_metric(parent: GridContainer, caption: String, value: String) -> v
 	text(cell, caption, 14).add_theme_color_override("font_color", Color("765b47"))
 	text(cell, value, 22)
 
-func talents(back: Callable = Callable()) -> void:
+func talents(back: Callable = Callable(), back_label: String = "返回高级出征") -> void:
 	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1080, 620)
 	var tree=TalentTree.new()
 	body.add_child(tree)
 	tree.setup(app,"roots")
-	if back.is_valid():menu_button(app.modal_actions,"返回高级出征",back)
+	menu_button(app.modal_actions, "伙伴专精", partner_growth.bind(talents.bind(back, back_label)))
+	menu_button(app.modal_actions, "成长旅程", growth_journey.bind(talents.bind(back, back_label)))
+	if back.is_valid():menu_button(app.modal_actions,back_label,back)
+
+func partner_growth(back: Callable) -> void:
+	var m = app.model
+	var profile: Dictionary = m.state.profile
+	var body := page("伙伴专精", false, true, 940)
+	text(body, "主线出征生效 · 余额 %s 金币" % m.Economy.format(profile.coins), 17)
+	var grid := card_grid(body, 2)
+	for id in m.Growth.config().partners:
+		var item: Dictionary = m.Growth.items()[id]
+		var data: Dictionary = m.Growth.offer(profile, id)
+		var actor_name: String = m.lookup(m.data.guardians, item.actor).name
+		var card := info_card(grid, "%s · %s" % [actor_name, item.name],
+			"专精 %d / %d 星" % [data.rank, data.maximum], app.art.portrait(item.actor), FEATURE_TINT if data.active else Color("fff9eb"))
+		if data.active:
+			text(card, "已获得 · " + m.Growth.active_text(id, data.rank), 14)
+		if not data.maxed:
+			text(card, "每星增量 · " + data.next.text, 14)
+		for rank_index in range(data.rank + 1, data.maximum + 1):
+			var next: Dictionary = m.Growth.level(id, rank_index)
+			text(card, "%d 星 · %s · %s 金币" % [rank_index, m.Growth.gate_label(next.gate), m.Economy.format(int(next.cost))], 14)
+		var label: String = "升至 %d 星" % (data.rank + 1) if data.ready else data.reason
+		var button := choice(card, label, purchase_specialty.bind(id, data.rank + 1, back), "", not data.ready)
+		button.name = "Specialty_" + str(item.actor)
+	if back.is_valid():menu_button(app.modal_actions, "返回", back)
+
+func purchase_specialty(id: String, target: int, back: Callable) -> void:
+	if app.model.buy_growth(id, target):
+		app.commit("下次主线出征生效")
+		partner_growth(back)
+	else:
+		app.notify(app.model.last_error)
+
+func growth_journey(back: Callable) -> void:
+	var m = app.model
+	var body := page("成长旅程", false, true, 940)
+	var profile: Dictionary = m.state.profile
+	var active := card_grid(body, 2)
+	for item in m.Growth.milestones(m):
+		var open: bool = m.Growth.milestone_open(item, profile)
+		var status: String = "已开放" if open else "规划中 · " + item.gate if item.get("planned", false) and not item.gate.is_empty() else m.Growth.progress_label(item, profile)
+		var card := info_card(active, item.name, status + "\n" + item.details, null, FEATURE_TINT if open else Color("fff9eb"))
+		match item.preview:
+			"talents": choice(card, "查看天赋", talents.bind(growth_journey.bind(back), "返回成长旅程"))
+			"partners": choice(card, "查看伙伴专精", partner_growth.bind(growth_journey.bind(back)))
+			"garden": choice(card, "前往小院建设", open_growth_garden)
+	if back.is_valid():menu_button(app.modal_actions, "返回", back)
+
+func open_growth_garden() -> void:
+	app.switch_mode("garden")
+	app.open_manage_center("planting")
 	
 func achievements(back: Callable = Callable()) -> void:
 	var m=app.model

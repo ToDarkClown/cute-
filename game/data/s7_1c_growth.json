@@ -1,0 +1,1191 @@
+{
+	"version": 1,
+	"talents": {
+		"watch": {
+			"levels": [
+				{
+					"gate": "G065",
+					"cost": 9000,
+					"effects": {
+						"bigmouth_damage": 1,
+						"healer_heal": 1
+					},
+					"text": "大嘴普通伤害 +1，医师每次治疗 +1"
+				},
+				{
+					"gate": "G130",
+					"cost": 25000,
+					"effects": {
+						"bigmouth_damage": 1,
+						"healer_heal": 1
+					},
+					"text": "大嘴普通伤害 +1，医师每次治疗 +1"
+				}
+			]
+		},
+		"strike": {
+			"levels": [
+				{
+					"gate": "G065",
+					"cost": 16000,
+					"effects": {
+						"ranged_damage": 1
+					},
+					"text": "长颈、蘑菇、篮球鸡和萝卜猫普通伤害 +1"
+				},
+				{
+					"gate": "G130",
+					"cost": 40000,
+					"effects": {
+						"ranged_damage": 1
+					},
+					"text": "长颈、蘑菇、篮球鸡和萝卜猫普通伤害 +1"
+				}
+			]
+		},
+		"signal": {
+			"levels": [
+				{
+					"gate": "G070",
+					"cost": 18000,
+					"effects": {
+						"whistle_damage": 4
+					},
+					"text": "哨声直接伤害 +4"
+				},
+				{
+					"gate": "G150",
+					"cost": 42000,
+					"effects": {
+						"whistle_damage": 4
+					},
+					"text": "哨声直接伤害 +4"
+				}
+			]
+		},
+		"bomb_force": {
+			"levels": [
+				{
+					"gate": "G060",
+					"cost": 14000,
+					"effects": {
+						"bomb_damage": 3
+					},
+					"text": "爆豆荚物理伤害 +3"
+				},
+				{
+					"gate": "G140",
+					"cost": 38000,
+					"effects": {
+						"bomb_damage": 3
+					},
+					"text": "爆豆荚物理伤害 +3"
+				}
+			]
+		},
+		"tide_damage": {
+			"levels": [
+				{
+					"gate": "G070",
+					"cost": 15000,
+					"effects": {
+						"deepseek_damage": 1
+					},
+					"text": "篮球鸡普通伤害 +1"
+				},
+				{
+					"gate": "G145",
+					"cost": 42000,
+					"effects": {
+						"deepseek_damage": 1
+					},
+					"text": "篮球鸡普通伤害 +1"
+				}
+			]
+		},
+		"tide_health": {
+			"levels": [
+				{
+					"gate": "G075",
+					"cost": 16000,
+					"effects": {
+						"deepseek_hp": 8
+					},
+					"text": "篮球鸡生命上限 +8"
+				},
+				{
+					"gate": "G155",
+					"cost": 43000,
+					"effects": {
+						"deepseek_hp": 8
+					},
+					"text": "篮球鸡生命上限 +8"
+				}
+			]
+		},
+		"paper_damage": {
+			"levels": [
+				{
+					"gate": "G085",
+					"cost": 16000,
+					"effects": {
+						"claude_damage": 1
+					},
+					"text": "萝卜猫普通伤害 +1"
+				},
+				{
+					"gate": "G160",
+					"cost": 44000,
+					"effects": {
+						"claude_damage": 1
+					},
+					"text": "萝卜猫普通伤害 +1"
+				}
+			]
+		},
+		"paper_health": {
+			"levels": [
+				{
+					"gate": "G090",
+					"cost": 17500,
+					"effects": {
+						"claude_hp": 8
+					},
+					"text": "萝卜猫生命上限 +8"
+				},
+				{
+					"gate": "G170",
+					"cost": 46000,
+					"effects": {
+						"claude_hp": 8
+					},
+					"text": "萝卜猫生命上限 +8"
+				}
+			]
+		},
+		"front_guard": {
+			"levels": [
+				{
+					"gate": "G085",
+					"cost": 18000,
+					"effects": {
+						"bigmouth_hp": 10
+					},
+					"text": "大嘴生命上限 +10"
+				},
+				{
+					"gate": "G165",
+					"cost": 48000,
+					"effects": {
+						"bigmouth_hp": 10
+					},
+					"text": "大嘴生命上限 +10"
+				}
+			]
+		},
+		"bomb_finish": {
+			"levels": [
+				{
+					"gate": "G085",
+					"cost": 18000,
+					"effects": {
+						"bomb_damage": 3
+					},
+					"text": "爆豆荚物理伤害 +3"
+				},
+				{
+					"gate": "G175",
+					"cost": 48000,
+					"effects": {
+						"bomb_damage": 3
+					},
+					"text": "爆豆荚物理伤害 +3"
+				}
+			]
+		},
+		"bark": {
+			"name": "硬皮",
+			"parent": "watch",
+			"icon": "shield_icon",
+			"levels": [
+				{
+					"gate": "G006",
+					"cost": 4200,
+					"effects": {
+						"bigmouth_hp": 4
+					},
+					"text": "大嘴生命上限 +4"
+				},
+				{
+					"gate": "G050",
+					"cost": 7500,
+					"effects": {
+						"bigmouth_hp": 4
+					},
+					"text": "大嘴生命上限 +4"
+				},
+				{
+					"gate": "G105",
+					"cost": 18000,
+					"effects": {
+						"bigmouth_hp": 4
+					},
+					"text": "大嘴生命上限 +4"
+				},
+				{
+					"gate": "G180",
+					"cost": 38000,
+					"effects": {
+						"bigmouth_hp": 4
+					},
+					"text": "大嘴生命上限 +4"
+				},
+				{
+					"gate": "G250",
+					"cost": 72000,
+					"effects": {
+						"bigmouth_hp": 4
+					},
+					"text": "大嘴生命上限 +4"
+				}
+			]
+		},
+		"herbs": {
+			"name": "常备药",
+			"parent": "watch",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G008",
+					"cost": 4800,
+					"effects": {
+						"healer_heal": 1
+					},
+					"text": "医师每次治疗 +1"
+				},
+				{
+					"gate": "G050",
+					"cost": 8500,
+					"effects": {
+						"healer_heal": 1
+					},
+					"text": "医师每次治疗 +1"
+				},
+				{
+					"gate": "G105",
+					"cost": 19000,
+					"effects": {
+						"healer_heal": 1
+					},
+					"text": "医师每次治疗 +1"
+				},
+				{
+					"gate": "G180",
+					"cost": 39500,
+					"effects": {
+						"healer_heal": 1
+					},
+					"text": "医师每次治疗 +1"
+				},
+				{
+					"gate": "G250",
+					"cost": 74000,
+					"effects": {
+						"healer_heal": 1
+					},
+					"text": "医师每次治疗 +1"
+				}
+			]
+		},
+		"fog_body": {
+			"name": "凝雾",
+			"parent": "watch",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G015",
+					"cost": 6000,
+					"effects": {
+						"fog_hp": 8
+					},
+					"text": "雾团生命上限 +8"
+				},
+				{
+					"gate": "G065",
+					"cost": 10500,
+					"effects": {
+						"fog_hp": 8
+					},
+					"text": "雾团生命上限 +8"
+				},
+				{
+					"gate": "G130",
+					"cost": 24500,
+					"effects": {
+						"fog_hp": 8
+					},
+					"text": "雾团生命上限 +8"
+				}
+			]
+		},
+		"spore": {
+			"name": "饱孢",
+			"parent": "reach",
+			"icon": "leaf_projectile",
+			"levels": [
+				{
+					"gate": "G015",
+					"cost": 6500,
+					"effects": {
+						"mushroom_damage": 1
+					},
+					"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+				},
+				{
+					"gate": "G050",
+					"cost": 10500,
+					"effects": {
+						"mushroom_damage": 1
+					},
+					"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+				},
+				{
+					"gate": "G105",
+					"cost": 24000,
+					"effects": {
+						"mushroom_damage": 1
+					},
+					"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+				},
+				{
+					"gate": "G180",
+					"cost": 45000,
+					"effects": {
+						"mushroom_damage": 1
+					},
+					"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+				},
+				{
+					"gate": "G250",
+					"cost": 78000,
+					"effects": {
+						"mushroom_damage": 1
+					},
+					"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+				}
+			]
+		},
+		"sentinel": {
+			"name": "叶刃打磨",
+			"parent": "reach",
+			"icon": "leaf_projectile",
+			"levels": [
+				{
+					"gate": "G018",
+					"cost": 7400,
+					"effects": {
+						"longneck_armor_damage": 1
+					},
+					"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+				},
+				{
+					"gate": "G055",
+					"cost": 12000,
+					"effects": {
+						"longneck_armor_damage": 1
+					},
+					"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+				},
+				{
+					"gate": "G140",
+					"cost": 32500,
+					"effects": {
+						"longneck_armor_damage": 1
+					},
+					"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+				}
+			]
+		},
+		"chime": {
+			"name": "稳铃",
+			"parent": "watch",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G022",
+					"cost": 7200,
+					"effects": {
+						"bell_hp": 8
+					},
+					"text": "铃铛生命上限 +8"
+				},
+				{
+					"gate": "G065",
+					"cost": 12000,
+					"effects": {
+						"bell_hp": 8
+					},
+					"text": "铃铛生命上限 +8"
+				},
+				{
+					"gate": "G130",
+					"cost": 28000,
+					"effects": {
+						"bell_hp": 8
+					},
+					"text": "铃铛生命上限 +8"
+				}
+			]
+		},
+		"aid": {
+			"name": "药囊加量",
+			"parent": "commands",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G012",
+					"cost": 5600,
+					"effects": {
+						"aid_heal": 4
+					},
+					"text": "萝卜急救治疗 +4"
+				},
+				{
+					"gate": "G050",
+					"cost": 10000,
+					"effects": {
+						"aid_heal": 4
+					},
+					"text": "萝卜急救治疗 +4"
+				},
+				{
+					"gate": "G105",
+					"cost": 22500,
+					"effects": {
+						"aid_heal": 4
+					},
+					"text": "萝卜急救治疗 +4"
+				},
+				{
+					"gate": "G180",
+					"cost": 42000,
+					"effects": {
+						"aid_heal": 4
+					},
+					"text": "萝卜急救治疗 +4"
+				},
+				{
+					"gate": "G250",
+					"cost": 77000,
+					"effects": {
+						"aid_heal": 4
+					},
+					"text": "萝卜急救治疗 +4"
+				}
+			]
+		},
+		"pod": {
+			"name": "爆荚加料",
+			"parent": "commands",
+			"icon": "s5_tool_bomb",
+			"levels": [
+				{
+					"gate": "G020",
+					"cost": 6500,
+					"effects": {
+						"pod_damage": 3
+					},
+					"text": "路线爆荚伤害 +3"
+				},
+				{
+					"gate": "G060",
+					"cost": 12000,
+					"effects": {
+						"pod_damage": 3
+					},
+					"text": "路线爆荚伤害 +3"
+				},
+				{
+					"gate": "G150",
+					"cost": 30000,
+					"effects": {
+						"pod_damage": 3
+					},
+					"text": "路线爆荚伤害 +3"
+				}
+			]
+		},
+		"trap": {
+			"name": "粗根绳",
+			"parent": "hedge",
+			"icon": "s5_tool_hedge",
+			"levels": [
+				{
+					"gate": "G028",
+					"cost": 8000,
+					"effects": {
+						"trap_ticks": 4
+					},
+					"text": "藤根陷阱减速延长 0.2 秒"
+				},
+				{
+					"gate": "G075",
+					"cost": 14000,
+					"effects": {
+						"trap_ticks": 4
+					},
+					"text": "藤根陷阱减速延长 0.2 秒"
+				},
+				{
+					"gate": "G165",
+					"cost": 36000,
+					"effects": {
+						"trap_ticks": 4
+					},
+					"text": "藤根陷阱减速延长 0.2 秒"
+				}
+			]
+		},
+		"care": {
+			"name": "田间整备",
+			"parent": "nurture",
+			"icon": "crop_daikon",
+			"levels": [
+				{
+					"gate": "G035",
+					"cost": 10000,
+					"effects": {
+						"harvest_recovery": 2
+					},
+					"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+				},
+				{
+					"gate": "G075",
+					"cost": 16000,
+					"effects": {
+						"harvest_recovery": 2
+					},
+					"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+				},
+				{
+					"gate": "G155",
+					"cost": 39000,
+					"effects": {
+						"harvest_recovery": 2
+					},
+					"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+				}
+			]
+		},
+		"fog_stable": {
+			"name": "护雾",
+			"parent": "fog_body",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G042",
+					"cost": 9800,
+					"effects": {
+						"fog_hp": 6
+					},
+					"text": "雾团生命上限 +6"
+				},
+				{
+					"gate": "G090",
+					"cost": 16500,
+					"effects": {
+						"fog_hp": 6
+					},
+					"text": "雾团生命上限 +6"
+				},
+				{
+					"gate": "G180",
+					"cost": 42500,
+					"effects": {
+						"fog_hp": 6
+					},
+					"text": "雾团生命上限 +6"
+				}
+			]
+		},
+		"chime_stable": {
+			"name": "铃绳",
+			"parent": "chime",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G047",
+					"cost": 10500,
+					"effects": {
+						"bell_hp": 6
+					},
+					"text": "铃铛生命上限 +6"
+				},
+				{
+					"gate": "G095",
+					"cost": 17000,
+					"effects": {
+						"bell_hp": 6
+					},
+					"text": "铃铛生命上限 +6"
+				},
+				{
+					"gate": "G185",
+					"cost": 44000,
+					"effects": {
+						"bell_hp": 6
+					},
+					"text": "铃铛生命上限 +6"
+				}
+			]
+		},
+		"healer_body": {
+			"name": "药圃步法",
+			"parent": "herbs",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G031",
+					"cost": 8500,
+					"effects": {
+						"healer_hp": 6
+					},
+					"text": "医师生命上限 +6"
+				},
+				{
+					"gate": "G080",
+					"cost": 14500,
+					"effects": {
+						"healer_hp": 6
+					},
+					"text": "医师生命上限 +6"
+				},
+				{
+					"gate": "G165",
+					"cost": 35000,
+					"effects": {
+						"healer_hp": 6
+					},
+					"text": "医师生命上限 +6"
+				}
+			]
+		},
+		"claude_body": {
+			"name": "厚纸背衬",
+			"parent": "paper",
+			"icon": "heart_icon",
+			"levels": [
+				{
+					"gate": "G040",
+					"cost": 9400,
+					"effects": {
+						"claude_hp": 6
+					},
+					"text": "萝卜猫生命上限 +6"
+				},
+				{
+					"gate": "G085",
+					"cost": 16000,
+					"effects": {
+						"claude_hp": 6
+					},
+					"text": "萝卜猫生命上限 +6"
+				},
+				{
+					"gate": "G170",
+					"cost": 38500,
+					"effects": {
+						"claude_hp": 6
+					},
+					"text": "萝卜猫生命上限 +6"
+				}
+			]
+		}
+	},
+	"partners": {
+		"spec_bigmouth": {
+			"name": "屹立",
+			"actor": "bigmouth",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"brace_pct": 4
+					},
+					"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"brace_pct": 4
+					},
+					"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"brace_pct": 4
+					},
+					"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+				}
+			]
+		},
+		"spec_healer": {
+			"name": "紧急救护",
+			"actor": "healer",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"triage_heal": 2
+					},
+					"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"triage_heal": 2
+					},
+					"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"triage_heal": 2
+					},
+					"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+				}
+			]
+		},
+		"spec_fog": {
+			"name": "浓雾延留",
+			"actor": "fog",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"mist_ticks": 4
+					},
+					"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"mist_ticks": 4
+					},
+					"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"mist_ticks": 4
+					},
+					"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+				}
+			]
+		},
+		"spec_mushroom": {
+			"name": "孢群",
+			"actor": "mushroom",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"splash_damage": 1
+					},
+					"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"splash_damage": 1
+					},
+					"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"splash_damage": 1
+					},
+					"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+				}
+			]
+		},
+		"spec_longneck": {
+			"name": "定心",
+			"actor": "longneck",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"power_bonus": 2
+					},
+					"text": "每第四次普攻的定心叶刃附伤 +2"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"power_bonus": 2
+					},
+					"text": "每第四次普攻的定心叶刃附伤 +2"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"power_bonus": 2
+					},
+					"text": "每第四次普攻的定心叶刃附伤 +2"
+				}
+			]
+		},
+		"spec_bell": {
+			"name": "合奏余音",
+			"actor": "bell",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"bell_ticks": 4
+					},
+					"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"bell_ticks": 4
+					},
+					"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"bell_ticks": 4
+					},
+					"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+				}
+			]
+		},
+		"spec_deepseek": {
+			"name": "后撤一步",
+			"actor": "deepseek",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"tidal_pixels": 6
+					},
+					"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"tidal_pixels": 6
+					},
+					"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"tidal_pixels": 6
+					},
+					"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+				}
+			]
+		},
+		"spec_claude": {
+			"name": "覆纸结界",
+			"actor": "claude",
+			"levels": [
+				{
+					"gate": "G100",
+					"cost": 15000,
+					"effects": {
+						"seal_shield": 1
+					},
+					"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+				},
+				{
+					"gate": "G150",
+					"cost": 26000,
+					"effects": {
+						"seal_shield": 1
+					},
+					"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+				},
+				{
+					"gate": "G250",
+					"cost": 50000,
+					"effects": {
+						"seal_shield": 1
+					},
+					"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+				}
+			]
+		}
+	},
+	"garden": {
+		"irrigation": {
+			"name": "滴灌",
+			"parent": "",
+			"levels": [
+				{
+					"cost": 4500,
+					"gate": "G010",
+					"effects": {
+						"seconds": 6
+					},
+					"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+				},
+				{
+					"cost": 8200,
+					"gate": "G030",
+					"effects": {
+						"seconds": 6
+					},
+					"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+				},
+				{
+					"cost": 14500,
+					"gate": "G055",
+					"effects": {
+						"seconds": 6
+					},
+					"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+				},
+				{
+					"cost": 26000,
+					"gate": "G085",
+					"effects": {
+						"seconds": 6
+					},
+					"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+				},
+				{
+					"cost": 43000,
+					"gate": "G120",
+					"effects": {
+						"seconds": 6
+					},
+					"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+				}
+			]
+		},
+		"cultivation": {
+			"name": "丰收培育",
+			"parent": "",
+			"levels": [
+				{
+					"cost": 5200,
+					"gate": "G015",
+					"effects": {
+						"coins": 10
+					},
+					"text": "每株收获 +10 永久金币"
+				},
+				{
+					"cost": 9400,
+					"gate": "G038",
+					"effects": {
+						"coins": 10
+					},
+					"text": "每株收获 +10 永久金币"
+				},
+				{
+					"cost": 17000,
+					"gate": "G065",
+					"effects": {
+						"coins": 10
+					},
+					"text": "每株收获 +10 永久金币"
+				},
+				{
+					"cost": 28500,
+					"gate": "G095",
+					"effects": {
+						"coins": 10
+					},
+					"text": "每株收获 +10 永久金币"
+				},
+				{
+					"cost": 48000,
+					"gate": "G135",
+					"effects": {
+						"coins": 10
+					},
+					"text": "每株收获 +10 永久金币"
+				}
+			]
+		},
+		"storage": {
+			"name": "成熟作物储藏",
+			"parent": "",
+			"levels": [
+				{
+					"cost": 6400,
+					"gate": "G025",
+					"effects": {
+						"reserve": 1
+					},
+					"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+				},
+				{
+					"cost": 13200,
+					"gate": "G060",
+					"effects": {
+						"reserve": 1
+					},
+					"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+				},
+				{
+					"cost": 25500,
+					"gate": "G105",
+					"effects": {
+						"reserve": 1
+					},
+					"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+				}
+			]
+		},
+		"caretaker": {
+			"name": "自动收种",
+			"parent": "",
+			"levels": [
+				{
+					"cost": 9800,
+					"gate": "G042",
+					"effects": {
+						"auto": 2
+					},
+					"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+				},
+				{
+					"cost": 19800,
+					"gate": "G080",
+					"effects": {
+						"auto": 2
+					},
+					"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+				},
+				{
+					"cost": 36000,
+					"gate": "G125",
+					"effects": {
+						"auto": 2
+					},
+					"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+				}
+			]
+		}
+	},
+	"plots": {
+		"gates": [
+			"",
+			"",
+			""
+		],
+		"prices_in": "economy_v3.json"
+	},
+	"defeat": {
+		"completed_weight": 60,
+		"kills_weight": 40,
+		"payout_cap_pct": 50
+	},
+	"milestones": [
+		{
+			"id": "talents",
+			"name": "战斗天赋",
+			"gate": "",
+			"details": "使用金币培养守卫、工具与战场种植。",
+			"preview": "talents"
+		},
+		{
+			"id": "advanced",
+			"name": "进阶天赋",
+			"gate": "G050",
+			"details": "更多多级天赋陆续开放。",
+			"preview": "talents"
+		},
+		{
+			"id": "specialization",
+			"name": "伙伴专精 ★",
+			"gate": "G100",
+			"details": "八名守卫的专属机制开始成长。",
+			"preview": "partners"
+		},
+		{
+			"id": "specialization_2",
+			"name": "伙伴专精 ★★",
+			"gate": "G150",
+			"details": "八名守卫的第二级专精。",
+			"preview": "partners"
+		},
+		{
+			"id": "specialization_3",
+			"name": "伙伴专精 ★★★",
+			"gate": "G250",
+			"details": "八名守卫的最终一级专精。",
+			"preview": "partners"
+		},
+		{
+			"id": "region_3",
+			"name": "第三大区域",
+			"gate": "G100",
+			"details": "未来主线区域与新挑战。",
+			"preview": "",
+			"planned": true
+		},
+		{
+			"id": "region_4",
+			"name": "第四大区域",
+			"gate": "G150",
+			"details": "未来机制挑战与高级成长。",
+			"preview": "",
+			"planned": true
+		},
+		{
+			"id": "region_5",
+			"name": "第五大区域",
+			"gate": "G200",
+			"details": "未来综合资源规划关卡。",
+			"preview": "",
+			"planned": true
+		},
+		{
+			"id": "region_6",
+			"name": "第六大区域",
+			"gate": "G250",
+			"details": "未来阶段终局挑战。",
+			"preview": "",
+			"planned": true
+		},
+		{
+			"id": "new_boss",
+			"name": "新首领与护送机制",
+			"gate": "",
+			"details": "S7-2 设计中，开放条件待定。",
+			"preview": "",
+			"planned": true
+		}
+	]
+}

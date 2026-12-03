@@ -41,6 +41,6 @@ class BalanceDataTests(unittest.TestCase):
         self.assertIn("G100 version",check(self.root)["failures"])
     def test_unmapped_talent_rejected(self):
         self.mutate("game/data/s5_balance_v2.json",lambda d:d["talent_mapping"].pop("paper_guard"))
-        self.assertIn("all 28 talent nodes",check(self.root)["failures"])
+        self.assertIn("all legacy talent nodes mapped",check(self.root)["failures"])
 
 if __name__=="__main__":unittest.main()

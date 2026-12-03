@@ -304,7 +304,7 @@ func fog_fields() -> void:
 		observe(g.id,"passive_slow_target_ticks",mini(6,candidates.size()))
 		if candidates.size()>=3 and g.skill_in==0:
 			g.skill_in=160
-			for e in candidates.slice(0,4):e.s5_slows.append({"slow":.4,"until":b.tick+40})
+			for e in candidates.slice(0,4):e.s5_slows.append({"slow":.4,"until":b.tick+40+m.growth_bonus("mist_ticks")})
 			observe(g.id,"pulse_slow_targets",mini(4,candidates.size()))
 			m.pose(g,"aura",12);skill_event(g,"thick_mist")
 
@@ -483,7 +483,7 @@ func bells() -> void:
 			if calm:grant_shield(other,4,"calm")
 			else:
 				other.buff_multiplier=minf(other.buff_multiplier if other.buff_until>b.tick else 1.0,d.interval_multiplier)
-				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks)
+				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks+m.growth_bonus("bell_ticks"))
 			targets.append(other.id)
 			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
 		observe(g.id,"buff_applications",targets.size())
@@ -513,12 +513,12 @@ func guardians(attacks: Array,heals: Array) -> void:
 		g.cooldown=recovery_interval(g,m.effective_interval(g))
 		if g.actor=="healer":
 			var amount=d.heal
-			if g.triage_in==0 and target.hp<m.stats(target.actor).hp*.35:amount+=3;g.triage_in=100;skill_event(g,"triage")
+			if g.triage_in==0 and target.hp<m.stats(target.actor).hp*.35:amount+=3+m.growth_bonus("triage_heal");g.triage_in=100;skill_event(g,"triage")
 			heals.append({"from":g.id,"to":target.id,"amount":amount,"snail":false});m.pose(g,"heal",13)
 		else:
 			g.attack_count+=1
 			var power_shot: bool = g.actor == "longneck" and g.attack_count % int(d.skill.every_attacks) == 0
-			var raw: int = d.damage + (int(d.skill.bonus_damage) if power_shot else 0)
+			var raw: int = d.damage + (int(d.skill.bonus_damage) + m.growth_bonus("power_bonus") if power_shot else 0)
 			m.pose(g,"attack",7)
 			if g.buff_until>b.tick:m.metric("buffed_attacks",1)
 			var targets=[target]
@@ -529,7 +529,7 @@ func guardians(attacks: Array,heals: Array) -> void:
 				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y]})
 				if b.form=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
 			for e in targets:
-				var amount=raw if e.id==target.id else roundi(d.damage*.7)
+				var amount=raw if e.id==target.id else roundi(d.damage * .7) + m.growth_bonus("splash_damage")
 				var attack=action(g.id,e.id,amount,g.actor,"normal",d.damage_type)
 				if power_shot:attack.visual="power_shot"
 				attack.primary=e.id==target.id;attack.x=pos(target).x;attack.y=pos(target).y;attacks.append(attack)
@@ -633,9 +633,12 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		var resistance: int=d.get(attack.damage_type+"_resist_pct",0)
 		if attack.damage_type=="physical" and not entity.has("pad"):resistance=m.enemy_armor(entity)
 		var amount=Balance.damage(attack.amount,resistance,attack.get("penetration",0))
+		if not entity.has("pad") and attack.actor == "longneck" and attack.kind == "normal" and resistance >= 30:
+			amount += m.growth_bonus("longneck_armor_damage")
 		var before=maxi(0,entity.hp)
 		if entity.has("pad"):
-			if entity.actor=="bigmouth" and entity.brace_until>b.tick:amount=maxi(1,roundi(amount*.7))
+			if entity.actor=="bigmouth" and entity.brace_until>b.tick:
+				amount=maxi(1, roundi(amount * (70 - m.growth_bonus("brace_pct")) / 100.0))
 			var absorb=mini(entity.shield,amount);var remaining=absorb
 			var keys=entity.shield_pools.keys();keys.sort()
 			for key in keys:
@@ -680,8 +683,8 @@ func facilities(attacks: Array) -> void:
 		if nearby.is_empty():continue
 		f.state="used";f.trigger_event=b.id+"_w%d_f%d" % [b.wave,f.slot_id]
 		for e in nearby.slice(0,d.get("max_targets",8)):
-			if f.facility_id=="root_trap":e.trap_slow=d.slow;e.trap_until=b.tick+d.duration_ticks
-			else:attacks.append(action(-2-f.slot_id,e.id,18,"pod_trap","facility"))
+			if f.facility_id=="root_trap":e.trap_slow=d.slow;e.trap_until=b.tick+d.duration_ticks+m.growth_bonus("trap_ticks")
+			else:attacks.append(action(-2-f.slot_id,e.id,18+m.growth_bonus("pod_damage"),"pod_trap","facility"))
 		m.events.append({"kind":"facility","facility":f.facility_id,"slot":f.slot_id,"event_id":f.trigger_event,"targets":nearby.map(func(e):return e.id),"position":[point.x,point.y]})
 
 func departures() -> void:

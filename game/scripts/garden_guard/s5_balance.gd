@@ -286,8 +286,15 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 			"radius","splash_radius","max_targets":d[upgrade.stat]+=upgrade.amount
 			"block":d.block+=1
 	d.damage=roundi(base_damage*(1.0+damage_pct/100.0))
+	if b.has("growth_ranks"):
+		d.hp += m.growth_bonus(actor + "_hp")
+		d.damage += m.growth_bonus(actor + "_damage")
+		if actor in ["longneck", "mushroom", "deepseek", "claude"]:
+			d.damage += m.growth_bonus("ranged_damage")
+		if actor == "healer":
+			d.heal += m.growth_bonus("healer_heal")
 	d.interval_multiplier_applied=maxf(.7,multiplier)
-	d.push=0 if form=="deepseek_pool" else mini(80,(32 if form=="deepseek_fan" else 48)+(16 if "tidal_push" in upgrades else 0))
+	d.push=0 if form=="deepseek_pool" else mini(80,(32 if form=="deepseek_fan" else 48)+(16 if "tidal_push" in upgrades else 0)+(m.growth_bonus("tidal_pixels") if actor=="deepseek" else 0))
 	if actor=="bigmouth":
 		if form=="bigmouth_bastion":d.block+=1;d.damage=maxi(1,d.damage-2)
 		if form=="bigmouth_counter":d.block=1;d.hp+=8
@@ -296,7 +303,7 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 		if form=="mushroom_chain":d.damage=maxi(1,d.damage-1)
 		if form=="mushroom_mycelium":d.damage=maxi(1,d.damage-2)
 	if actor=="bell" and form=="bell_resonance":d.interval_multiplier=.7;d.buff_ticks=40;d.max_targets=2+(1 if "s3_bell_group" in upgrades else 0)
-	d.seal_shield=mini(10,(7 if form=="claude_fold" else 5)+(1 if "paper_shield" in upgrades else 0)+(1 if "paper_guard" in tree else 0))
+	d.seal_shield=mini(10,(7 if form=="claude_fold" else 5)+(1 if "paper_shield" in upgrades else 0)+(1 if "paper_guard" in tree else 0)+(m.growth_bonus("seal_shield") if actor=="claude" else 0))
 	if d.damage > 0:
 		d.damage += RouteUpgrades.attack_bonus(form, actor)
 	if actor == "healer" and form == "route_heal":

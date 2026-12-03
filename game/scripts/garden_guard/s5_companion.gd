@@ -5,6 +5,7 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Levels=preload("res://scripts/garden_guard/s5_procedural_levels.gd")
 const MarbleLevels=preload("res://scripts/garden_guard/s5_marble_levels.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
+const Growth=preload("res://scripts/garden_guard/s7_growth.gd")
 const SkyProgress = preload("res://scripts/garden_guard/sky_progress.gd")
 var sky_run: RefCounted
 const Economy := preload("res://scripts/garden_guard/economy/rules.gd")
@@ -39,6 +40,7 @@ const REACTIONS = {
 		"photo": {"title": "萝卜还是纸巾", "clip": "play", "frame": 3, "text": "萝卜猫的爪子伸向纸巾盒，尾巴已经把萝卜勾回了身边。", "x": 157}},
 }
 var animation_revision := 0
+var auto_retry_after: Dictionary = {}
 var reaction_food := ""
 var affection_pose := ""
 var pending_affection := ""
@@ -239,10 +241,18 @@ func meal_total() -> int:
 	var n=0
 	for v in m.state.camp.meals.values():n+=v
 	return n
-func farm(crop_id: String = "daikon", gift: bool = false) -> String:
+func farm(crop_id: String = "daikon", gift: bool = false, automatic: bool = false) -> String:
 	var camp: Dictionary = m.state.camp
-	if not camp.crop or gift:
-		return super.farm(crop_id, gift)
+	if not camp.crop:
+		var result := super.farm(crop_id, gift)
+		if camp.crop:
+			camp.remaining = production_seconds(crop_id)
+		return result
+	if gift:
+		var result := super.farm(crop_id, gift)
+		if not camp.crop:
+			reset_reserve(camp)
+		return result
 	var name: String = m.crop_name(camp.crop_id)
 	if camp.remaining > 0:
 		return name + "正在慢慢长大"
@@ -250,6 +260,10 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 		return "已经收下这一株"
 
 	var before: Dictionary = m.state.duplicate(true)
+	var units := harvest_units(camp)
+	if not consume_automation(camp, units, automatic):
+		return "已成熟 · 等待托管额度"
+	reset_reserve(camp)
 	camp.crop = false
 	camp.harvested.append(camp.cycle)
 	if camp.harvested.size() > 128:
@@ -258,20 +272,28 @@ func farm(crop_id: String = "daikon", gift: bool = false) -> String:
 	var stock: int = camp.materials.get(material, 0)
 	var message := "已收获" + name
 	if stock < Garden.CAPACITY:
-		camp.materials[material] = stock + 1
-		message = name + " +1"
+		camp.materials[material] = mini(Garden.CAPACITY, stock + units)
+		message = name + " +%d" % (camp.materials[material] - stock)
 	if m.state.profile.supply < 3:
-		m.state.profile.supply += 1
-		message += " · 补给 +1"
+		var supply := mini(units, 3 - int(m.state.profile.supply))
+		m.state.profile.supply += supply
+		message += " · 补给 +%d" % supply
 	var earned := Wallet.credit(m.state.profile,
-		Economy.harvest(int(m.crop(camp.crop_id).desktop_seconds)), "garden",
+		production_coins(camp.crop_id) * units, "garden",
 		"garden/1/%d" % camp.cycle, "garden/1", int(camp.cycle))
 	if not earned.ok:
-		m.state.assign(before)
+		m.rollback_economy(before)
 		return "已经收下这一株"
-	m.state.profile.garden_harvests += 1
+	m.state.profile.garden_harvests += units
 	m.update_achievements()
+	if automatic:
+		camp.crop = true
+		camp.crop_id = auto_seed()
+		camp.remaining = production_seconds(camp.crop_id)
+		camp.watered = false
+		camp.cycle += 1
 	if not m.commit_economy(before):
+		if automatic:auto_retry_after[-1] = m.state.camp.online + 5.0
 		return m.last_error
 	return message + " · 获得金币 +" + Economy.format(earned.applied)
 
@@ -650,6 +672,73 @@ func auto_seed() -> String:
 func production_plots() -> Array:
 	return m.state.camp.production_plots
 
+func construction_effect(id: String, key: String) -> int:
+	var level := Growth.rank(m.state.profile, id)
+	return level * int(Growth.level(id, 1).effects[key]) if level > 0 else 0
+
+func production_seconds(crop_id: String) -> int:
+	return maxi(60, int(m.crop(crop_id).desktop_seconds) - construction_effect("irrigation", "seconds"))
+
+func production_coins(crop_id: String) -> int:
+	return Economy.harvest(int(m.crop(crop_id).desktop_seconds)) + construction_effect("cultivation", "coins")
+
+func apply_irrigation(seconds: int) -> void:
+	var camp: Dictionary = m.state.camp
+	for bed in [camp] + production_plots():
+		bed.remaining = maxf(0, float(bed.remaining) - seconds)
+		# Re-evaluate partial cycles against the shorter period on next update.
+		if bed.has("reserve_elapsed"):
+			bed.reserve_elapsed = minf(bed.reserve_elapsed, production_seconds(bed.crop_id))
+
+func harvest_units(bed: Dictionary) -> int:
+	return 1 + int(bed.get("reserve_ripe", 0))
+
+func reset_reserve(bed: Dictionary) -> void:
+	bed.erase("reserve_ripe")
+	bed.erase("reserve_elapsed")
+
+func advance_bed(bed: Dictionary, dt: float, capacity: int) -> void:
+	var ripe_time := maxf(0, dt - float(bed.remaining))
+	bed.remaining = maxf(0, float(bed.remaining) - dt)
+	var stored: int = int(bed.get("reserve_ripe", 0))
+	if ripe_time <= 0 or stored >= capacity:
+		return
+	var period := production_seconds(bed.crop_id)
+	var elapsed: float = bed.get("reserve_elapsed", 0.0) + ripe_time
+	var extra := mini(capacity - stored, floori(elapsed / period))
+	bed.reserve_ripe = stored + extra
+	bed.reserve_elapsed = elapsed - extra * period if bed.reserve_ripe < capacity else 0.0
+
+func migrate_plot_automation(camp: Dictionary) -> void:
+	if camp.auto_care:
+		camp.legacy_automation = true
+		camp.auto_credit = 1.0
+	for bed in camp.production_plots:
+		if bed.auto:
+			bed.legacy_automation = true
+			bed.auto_credit = 1.0
+
+func start_automation() -> void:
+	for bed in [m.state.camp] + production_plots():
+		bed.auto_credit = maxf(bed.get("auto_credit", 0.0), 1.0)
+
+func automation_rate(bed: Dictionary) -> int:
+	return maxi(construction_effect("caretaker", "auto"), 2 if bed.get("legacy_automation", false) else 0)
+
+func consume_automation(bed: Dictionary, units: int, automatic: bool) -> bool:
+	if not automatic:
+		return true
+	var credit: float = bed.get("auto_credit", 0.0)
+	if credit < units:
+		return false
+	bed.auto_credit = credit - units
+	return true
+
+func accrue_automation(bed: Dictionary, dt: float) -> void:
+	var rate := automation_rate(bed)
+	if rate > 0:
+		bed.auto_credit = minf(rate + 4.0, float(bed.get("auto_credit", 0.0)) + dt * rate / 3600.0)
+
 func plot_price() -> int:
 	var index := production_plots().size()
 	var prices: Array = Economy.config().plots
@@ -664,10 +753,11 @@ func buy_plot() -> bool:
 	if not Wallet.spend(m.state.profile, price, "garden_plot", "garden_plot/%d" % number).ok:
 		return false
 	production_plots().append({"crop_id": "", "remaining": 0.0, "watered": false,
-		"cycle": 0, "harvested": 0, "auto": false})
+		"cycle": 0, "harvested": 0, "auto": false,
+		"auto_credit": 1.0 if construction_effect("caretaker", "auto") > 0 else 0.0})
 	return m.commit_economy(before)
 
-func tend_plot(index: int, crop_id: String = "") -> String:
+func tend_plot(index: int, crop_id: String = "", automatic: bool = false) -> String:
 	var plot: Dictionary = production_plots()[index]
 	if plot.crop_id.is_empty():
 		if crop_id.is_empty():
@@ -675,7 +765,7 @@ func tend_plot(index: int, crop_id: String = "") -> String:
 		if crop_id not in m.state.profile.crops:
 			return "这种种子还未解锁"
 		plot.crop_id = crop_id
-		plot.remaining = float(m.crop(crop_id).desktop_seconds)
+		plot.remaining = production_seconds(crop_id)
 		plot.watered = false
 		plot.cycle += 1
 		return "播种了"+m.crop_name(crop_id)
@@ -689,28 +779,42 @@ func tend_plot(index: int, crop_id: String = "") -> String:
 	if plot.harvested >= plot.cycle:
 		return "已经收下这一株"
 	var before: Dictionary = m.state.duplicate(true)
+	var units := harvest_units(plot)
+	if not consume_automation(plot, units, automatic):
+		return "已成熟 · 等待托管额度"
 	var material := Garden.material(plot.crop_id)
-	var amount := Economy.harvest(int(m.crop(plot.crop_id).desktop_seconds))
+	var amount := production_coins(plot.crop_id) * units
 	var channel := "garden/%d" % (index + 2)
 	var earned := Wallet.credit(m.state.profile, amount, "garden",
 		channel+"/%d" % plot.cycle, channel, int(plot.cycle))
 	if not earned.ok:
+		m.rollback_economy(before)
 		return "已经收下这一株"
 	plot.harvested = plot.cycle
 	plot.crop_id = ""
+	reset_reserve(plot)
 	var camp: Dictionary = m.state.camp
-	camp.materials[material] = mini(Garden.CAPACITY, int(camp.materials.get(material, 0)) + 1)
-	m.state.profile.supply = mini(3, m.state.profile.supply + 1)
-	m.state.profile.garden_harvests += 1
+	camp.materials[material] = mini(Garden.CAPACITY, int(camp.materials.get(material, 0)) + units)
+	m.state.profile.supply = mini(3, m.state.profile.supply + units)
+	m.state.profile.garden_harvests += units
 	m.update_achievements()
-	return "已收获 · 获得金币 +" + Economy.format(earned.applied) if m.commit_economy(before) else m.last_error
+	if automatic:
+		plot.crop_id = auto_seed()
+		plot.remaining = production_seconds(plot.crop_id)
+		plot.watered = false
+		plot.cycle += 1
+	if not m.commit_economy(before):
+		if automatic:auto_retry_after[index] = m.state.camp.online + 5.0
+		return m.last_error
+	return "已收获 · 获得金币 +" + Economy.format(earned.applied)
 
 func advance_garden(dt: float) -> void:
 	var camp: Dictionary = m.state.camp
+	var capacity := construction_effect("storage", "reserve")
 	camp.online += dt
 	camp.care_in = maxf(0.0, camp.care_in - dt)
 	if camp.crop:
-		camp.remaining = maxf(0.0, camp.remaining - dt)
+		advance_bed(camp, dt, capacity)
 	if not camp.visitor.is_empty():
 		camp.raid_elapsed = minf(8.0, camp.raid_elapsed + dt)
 	else:
@@ -720,12 +824,22 @@ func advance_garden(dt: float) -> void:
 			camp.visitor_counter += 1
 			camp.raid_id += 1
 			camp.raid_elapsed = 0.0
-	camp.auto_status = auto_plant() if camp.auto_care else "自动种植已关闭"
+	if camp.auto_care:
+		accrue_automation(camp, dt)
+		camp.auto_status = auto_plant()
+	else:
+		camp.auto_status = "自动种植已关闭"
 	for index in production_plots().size():
 		var plot: Dictionary = production_plots()[index]
-		plot.remaining = maxf(0.0, float(plot.remaining) - dt)
-		if plot.auto and (plot.crop_id.is_empty() or not plot.watered or plot.remaining == 0.0):
+		if not plot.crop_id.is_empty():
+			advance_bed(plot, dt, capacity)
+		if not plot.auto:
+			continue
+		accrue_automation(plot, dt)
+		if plot.crop_id.is_empty() or (plot.remaining > 0 and not plot.watered):
 			tend_plot(index)
+		elif plot.remaining == 0.0 and plot.get("auto_credit", 0.0) >= harvest_units(plot) and camp.online >= auto_retry_after.get(index, 0.0):
+			tend_plot(index, "", true)
 
 func auto_plant() -> String:
 	var camp: Dictionary = m.state.camp
@@ -736,7 +850,11 @@ func auto_plant() -> String:
 			if not camp.watered and water():
 				return "已自动浇水"
 			return m.crop_name(camp.crop_id) + "正在生长"
-		return farm(camp.crop_id)
+		if camp.get("auto_credit", 0.0) < harvest_units(camp):
+			return "已成熟 · 等待托管额度" if automation_rate(camp) > 0 else "已成熟 · 可手动收获"
+		if camp.online < auto_retry_after.get(-1, 0.0):
+			return "已成熟 · 等待保存重试"
+		return farm(camp.crop_id, false, true)
 	return farm(auto_seed())
 
 func tick(dt: float, visible: bool = true) -> void:

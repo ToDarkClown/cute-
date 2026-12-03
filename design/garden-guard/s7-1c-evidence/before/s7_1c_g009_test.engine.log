@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: 最终结算写入有效护盾快照
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] run (res://tests/s7_1c_g009_test.gd:41)
+ERROR: 收尾保留伤势并终止各来源护盾
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] run (res://tests/s7_1c_g009_test.gd:42)
+ERROR: 首通仅支付一次
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] run (res://tests/s7_1c_g009_test.gd:43)
+ERROR: 磁盘恢复最终战斗和到账
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_campaign_test.gd:10)
+       [1] run (res://tests/s7_1c_g009_test.gd:45)
+WARNING: 39 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 17 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+

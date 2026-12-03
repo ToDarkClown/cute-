@@ -48,6 +48,6 @@ def main():
         level.update(balance_revision="S5-2",schedule_revision="authored_v2")
         level["waves"] = row["waves"]
         path.write_text(json.dumps(level,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Installed S5-2: 8 guardians, 8 enemy forms, 28 talents, 100 levels / 516 waves. No art or frozen data changed.")
+    print(f"Installed S5-2: 8 guardians, 8 enemy forms, {len(spec['talent_mapping'])} legacy talents, 100 levels / 516 waves.")
 
 if __name__ == "__main__":main()

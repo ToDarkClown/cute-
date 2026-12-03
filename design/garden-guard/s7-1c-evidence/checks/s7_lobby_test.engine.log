@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+S7 lobby: 74 assertions, 0 failures
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: Parameter "t" is null.
+   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)
+   GDScript backtrace (most recent call first):
+       [0] poll_arcade_covers (res://scripts/garden_guard/s5_app.gd:1440)
+       [1] open_arcade_hub (res://scripts/garden_guard/s5_app.gd:1460)
+       [2] run (res://tests/s7_lobby_test.gd:49)
+       [3] frames (res://tests/s7_lobby_test.gd:25)
+

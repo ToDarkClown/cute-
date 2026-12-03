@@ -218,14 +218,16 @@ func _ready() -> void:
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
+	model.allow_campaign_defeat_rewards = not (preview or "--test-user" in args)
 	var campaign_options := {}
 	for arg in args:
 		var key: String = arg.get_slice("=", 0)
-		if key in ["--campaign-level", "--campaign-sample", "--campaign-recruits", "--campaign-talents"]:
+		if key in ["--campaign-level", "--campaign-sample", "--campaign-recruits", "--campaign-talents", "--campaign-growth"]:
 			campaign_options[key] = arg.trim_prefix(key + "=") if arg.contains("=") else ""
 	var campaign_id: String = campaign_options.get("--campaign-level", campaign_options.get("--campaign-sample", "")).to_upper()
 	var campaign_recruits: String = campaign_options.get("--campaign-recruits", "natural")
 	var campaign_talents: String = campaign_options.get("--campaign-talents", "zero")
+	var campaign_growth: String = campaign_options.get("--campaign-growth", "")
 	if not campaign_options.is_empty():
 		if not preview or "--test-user" not in args:
 			push_error("主线试玩需要 --preview 与 --test-user")
@@ -233,6 +235,10 @@ func _ready() -> void:
 			return
 		if campaign_id.is_empty() or campaign_recruits not in ["natural", "all"] or campaign_talents not in ["zero", "full"]:
 			push_error("主线试玩关卡、守卫解锁或天赋选项无效")
+			get_tree().quit(2)
+			return
+		if not campaign_growth.is_empty() and not campaign_growth in preload("res://scripts/garden_guard/s7_growth_profiles.gd").PROFILES:
+			push_error("未知主线成长档案 " + campaign_growth)
 			get_tree().quit(2)
 			return
 	if "--economy-dev" in args and OS.has_feature("editor"):
@@ -271,7 +277,7 @@ func _ready() -> void:
 	if preview and "--pet" in args:model.state.mode="pet"
 	if model.state.camp.activity.is_empty() and not model.state.camp.sleep and model.state.camp.life_clip in ["walk", "play", "drowsy", "held"]:
 		model.camp_goals.animate("idle")
-	if not campaign_id.is_empty() and not model.start_campaign_preview(campaign_id, campaign_recruits == "all", campaign_talents == "full"):
+	if not campaign_id.is_empty() and not model.start_campaign_preview(campaign_id, campaign_recruits == "all", campaign_talents == "full", campaign_growth):
 		push_error("无法进入主线试玩关 " + campaign_id)
 		get_tree().quit(2)
 		return
@@ -590,6 +596,7 @@ func request_interface(path: String) -> Script:
 func commit(message: String = "", sound_name: String = "click", refresh_ui: bool = true) -> bool:
 	remember_window()
 	if not preview:
+		if model.terminal_payment_pending:save_failure=true
 		if store.blocked or save_failure:paused=true;if_storage_error();return false
 		request_save()
 	if not message.is_empty():notify(message)
@@ -722,6 +729,9 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 func persist_economy() -> bool:
 	if preview or not editor_test_backup.is_empty():
 		return true
+	if model.terminal_payment_pending and not model.state.battle.get("report_saved", false) \
+			and not model.state.battle.id in model.state.profile.settled:
+		return false
 	if store.blocked or not flush_save():
 		return false
 	if store.save(model.state):
@@ -731,6 +741,11 @@ func persist_economy() -> bool:
 
 func request_save() -> void:
 	if preview or not editor_test_backup.is_empty():return
+	if model.terminal_payment_pending:
+		save_failure=true
+		paused=true
+		if_storage_error()
+		return
 	pending_save=model.state.duplicate(true)
 	poll_save()
 func poll_save() -> void:
@@ -1182,6 +1197,9 @@ func subscribe_fullscreen() -> void:
 		boss_key.command(command)
 		fullscreen_subscription = command
 func quit_game() -> void:
+	if model.terminal_payment_pending:
+		show_storage_problem()
+		return
 	var run: RefCounted = model.camp_goals.sky_run
 	if run != null and run.phase in ["death", "won", "lost"] and model.state.camp.activity.get("phase") == "flight":
 		if not model.camp_goals.SkyProgress.settle(model,run.phase != "lost",run.score,run.loadout(),
@@ -1202,12 +1220,34 @@ func show_storage_problem() -> void:
 	var body=s4_menu.page("存档需要处理",false,false)
 	var issue=s4_menu.info_card(body,"保存遇到问题",store.error,art.texture("settings_button"))
 	s4_menu.choice(issue,"重试保存",func():
-		if not store.blocked and store.save(model.state):save_failure=false;autosave_error=false;close_modal();notify("保存成功")
-		else:show_storage_problem())
+		if store.blocked:
+			show_storage_problem()
+			return
+		var battle: Dictionary = model.state.battle
+		save_failure = false
+		var ok := false
+		if battle.get("phase") == "victory" and battle.id not in model.state.profile.settled:
+			ok = model.settle()
+		elif battle.get("phase") == "defeat" and not battle.get("report_saved", false):
+			model.archive_report()
+			ok = battle.get("report_saved", false) and store.save(model.state)
+		else:
+			ok = store.save(model.state)
+		if ok:
+			autosave_error=false
+			close_modal()
+			notify("保存成功")
+			if battle.get("phase") in ["victory", "defeat"]:show_result()
+		else:
+			save_failure = true
+			show_storage_problem())
 	var recovery=s4_menu.info_card(body,"使用独立新档","保留原存档文件，另开一份全新进度。")
 	s4_menu.choice(recovery,"保留原档，使用独立新档",func():
 		var recovery_path: String = "user://garden_guard_recovery" if economy_dev == null else economy_dev.folder + "/recovery"
-		store.folder="%s_%d" % [recovery_path, int(Time.get_unix_time_from_system())];store.blocked=false;store.lock_profile();save_failure=false;autosave_error=false;pending_save={};model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
+		store.folder="%s_%d" % [recovery_path, int(Time.get_unix_time_from_system())];store.blocked=false;store.lock_profile();save_failure=false;autosave_error=false;pending_save={}
+		model.terminal_payment_pending = false
+		model.camp_goals.auto_retry_after.clear()
+		model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
 func notify(message: String) -> void:
@@ -1536,6 +1576,9 @@ func minimize_window(window: Window) -> void:
 		window.mode = Window.MODE_MINIMIZED
 
 func switch_mode(mode: String, opening_position: Variant = null) -> void:
+	if model.terminal_payment_pending:
+		if_storage_error()
+		return
 	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
 		return
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
@@ -1986,6 +2029,10 @@ func _process(dt: float) -> void:
 			for entry in model.Progress.ACHIEVEMENTS:
 				if entry[0]==id:notify("成就达成 · "+entry[1]);break
 			request_save()
+		elif not small_mode() and not store.blocked and not save_failure:
+			var growth_notice: String = model.take_growth_notices()
+			if not growth_notice.is_empty():
+				notify(growth_notice)
 	window_check_timer+=dt
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
@@ -2010,6 +2057,14 @@ func combat_step() -> bool:
 			economy_dev.bucket("campaign").failed_rounds += 1
 		if model.state.battle.phase == "victory" and model.state.battle.id not in model.state.profile.settled:
 			paused=true
+			if model.terminal_payment_pending:
+				save_failure = true
+				if_storage_error()
+			return false
+		if model.terminal_payment_pending:
+			paused = true
+			save_failure = true
+			if_storage_error()
 			return false
 		if not commit("" if terminal else model.state.battle.get("feedback","守住了这一波"), "" if terminal else "order"):return false
 		if not small_mode():
@@ -2627,13 +2682,16 @@ func result_coins(battle: Dictionary) -> int:
 	return original if battle.get("economy_version") == model.Economy.VERSION else original * int(model.Economy.config().legacy_multiplier)
 
 func show_result() -> void:
-	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("守护胜利" if won else "守护失败 · "+defeat_reason(b),false,false,650)
+	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("守护胜利" if won else "守护未完成 · "+defeat_reason(b),false,false,650)
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
 	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
 	if model.is_s5():s4_menu.text(summary,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
 	var feedback: String=b.get("feedback","")
-	var coins := result_coins(b) if won else 0
+	var coins := result_coins(b)
+	if not won:
+		s4_menu.text(summary, "完成 %d / %d 波 · 击败 %d 位来客" % [b.grown_waves.size(), model.level().waves.size(), b.kills])
+		s4_menu.text(summary, "本次获得 %s 金币" % model.Economy.format(coins), 21).add_theme_color_override("font_color", UiKit.COIN_INK)
 	if won and b.id in model.state.profile.settled:
 		var quote: Dictionary = b.get("economy_quote", {"base":coins, "chapter":0, "replay":0})
 		var planned: int = quote.base + quote.chapter + quote.replay
@@ -2665,6 +2723,9 @@ func show_result() -> void:
 	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""
 	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
+	if not won:
+		s4_menu.menu_button(modal_actions,"查看成长",s4_menu.talents.bind(show_result, "返回战报"))
+		s4_menu.menu_button(modal_actions,"返回营地",switch_mode.bind("garden"))
 	if not next.is_empty():
 		s4_menu.menu_button(modal_actions,"下一关",mission_prompt.bind(next))
 	else:

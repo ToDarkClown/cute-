@@ -175,17 +175,31 @@ func valid_serial(value: Variant) -> bool:
 			return reject("小院托管配置无效")
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
-			if key in ["economy_version", "economy", "production_plots", "campaign_recruits"]:continue
+			if key in ["economy_version", "economy", "production_plots", "campaign_recruits", "growth_ranks", "growth_seen", "growth_notices"]:continue
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
 	if not p.last_coin_mission is String or (not p.last_coin_mission.is_empty() and not p.last_coin_mission in p.settled):return reject("金币结算记录无效")
-	if not unique(p.tree,progress_rules.NODES.keys()):return reject("天赋树节点无效")
+	var growth := Model5.Growth
+	var items: Dictionary = growth.items()
+	var talent_ids := items.keys().filter(func(id): return items[id].kind == "talents")
+	if not unique(p.tree,talent_ids):return reject("天赋树节点无效")
+	if not growth.valid_ranks(p.get("growth_ranks", {}), p.tree):return reject("永久成长等级无效")
+	for key in ["growth_seen", "growth_notices"]:
+		var marks: Variant = p.get(key, [])
+		if not marks is Array or marks.size() > 2048 or marks.any(func(id): return not id is String or id.length() > 80):
+			return reject("成长通知记录无效")
+	for bed in [c] + plots:
+		if not number(bed.get("reserve_ripe", 0), 0, growth.rank(p, "storage"), true) or not number(bed.get("reserve_elapsed", 0), 0, 240):
+			return reject("小院储藏进度无效")
+		if not bed.get("legacy_automation", false) is bool or not number(bed.get("auto_credit", 0), 0, 10):
+			return reject("小院托管额度无效")
 	for key in ["coins","garden_harvests","arcade_completed"]:
 		if not number(p[key],0,1000000000,true):return reject("金币或进度数值无效")
 	for id in p.tree:
-		var node: Dictionary=progress_rules.NODES[id]
+		var node: Dictionary=items[id]
 		if not node.parent.is_empty() and not node.parent in p.tree:return reject("天赋树前置缺失")
-		if node.has("actor") and (not p.get("unlocked") is Array or not node.actor in p.unlocked):return reject("天赋守卫缺失")
-		if node.has("tool") and (not p.get("tools") is Array or not node.tool in p.tools):return reject("天赋技能缺失")
+		if not node.legacy and not p.get("growth_ranks", {}).has(id):return reject("新天赋缺少等级")
+		if node.legacy and node.has("actor") and (not p.get("unlocked") is Array or not node.actor in p.unlocked):return reject("天赋守卫缺失")
+		if node.legacy and node.has("tool") and (not p.get("tools") is Array or not node.tool in p.tools):return reject("天赋技能缺失")
 	var achievement_ids=progress_rules.ACHIEVEMENTS.map(func(entry):return entry[0])
 	if not unique(p.achievements,achievement_ids) or not unique(p.achievement_tips,p.achievements):return reject("成就记录无效")
 	for key in ["materials","wishes","friendship","decor_slots","meals","cooking","activity"]:
@@ -395,6 +409,14 @@ func valid_serial(value: Variant) -> bool:
 	var b=s.battle
 	if b.is_empty() or b.get("ruleset")!="S5":return true
 	if b.has("tree") and not unique(b.tree,p.tree):return reject("出征天赋快照无效")
+	if b.has("growth_ranks"):
+		if not b.has("tree") or not growth.valid_ranks(b.growth_ranks, b.tree, true):return reject("出征成长快照无效")
+		for id in b.growth_ranks:
+			if b.growth_ranks[id] > growth.rank(p, id):return reject("出征成长等级超出已购等级")
+	if not b.get("growth_preview", false) is bool:return reject("出征预览标记无效")
+	if b.has("defeat_reward") and (b.phase != "defeat" or not number(b.defeat_reward, 1, Wallet.MAX_BALANCE, true) \
+			or b.get("coins_earned", -1) > b.defeat_reward or not b.has("coins_earned") or b.id in p.settled or not b.get("report_saved", false)):
+		return reject("战败结算快照无效")
 	if b.has("coins_earned"):
 		var maximum: int = Wallet.MAX_BALANCE if b.get("economy_version") == Wallet.Rules.VERSION else progress_rules.CLEAR_COINS
 		if not number(b.coins_earned, 0, maximum, true):return reject("出征金币无效")

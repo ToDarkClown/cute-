@@ -32,7 +32,7 @@ def check(root=ROOT):
                     elif key=="skill":value={**value,"name":labels["skill_name"]}
                 expect(row.get(key)==value,kind+" "+design["id"]+" "+key)
     nodes=set(re.findall(r'^\t"([a-z_]+)":\s*\{',(root/"game/scripts/garden_guard/s5_progress.gd").read_text(encoding="utf-8"),re.M))
-    expect(set(runtime["talent_mapping"])==nodes and len(nodes)==28,"all 28 talent nodes")
+    expect(bool(nodes) and set(runtime["talent_mapping"])==nodes,"all legacy talent nodes mapped")
     for row in runtime["guardians"]:
         expect(row["interval_ticks"]>0 and row["cost"]>=2 and row["hp"]>0,"positive guardian values "+row["id"])
     expect(all(0<=e["physical_resist_pct"]<=60 and 0<=e["arcane_resist_pct"]<=60 for e in runtime["enemies"]),"resistance caps")

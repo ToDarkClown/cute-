@@ -1,0 +1,29 @@
+{
+  "assertions": 150,
+  "captures": [
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_storefront.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_try_on.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_claude_skin.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_claude_coco.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_shell_slime_fieldwear.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/garden_storefront.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/main_large_text.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/field_default_battle.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/field_default_garden.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_exchange_help.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_shop.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_seed_picker.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_battle.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_cart_damaged.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_baskets.png",
+    "D:\\code\\rabbit new art\\cute-\\tmp\\s7-1c-final-compat/shop_screenshots/scene_models_small_shop.png"
+  ],
+  "failures": [
+    "guardians sort by ascending recruitment food with stable ties",
+    "same guardian try-on preserves the current action and phase",
+    "quick bar switches directly to desktop pet mode",
+    "pet context menu exposes the compact cosmetic entry",
+    "shortage help receives the mouse hover",
+    "place equipped guardian in battle"
+  ]
+}

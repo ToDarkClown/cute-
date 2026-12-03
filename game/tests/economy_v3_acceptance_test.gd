@@ -62,9 +62,11 @@ func test_plots() -> void:
 	var tracker := Dev.new()
 	model.economy_dev = tracker
 	model.state.mode = "garden"
-	model.add_coins(136000)
+	model.add_coins(146000)
 	for _i in range(3):
 		check(model.camp_goals.buy_plot(), "production slot unlock")
+	model.state.profile.cleared.append("G042")
+	check(model.buy_growth("caretaker", 1), "G042 automatic harvest is purchased for the four plots")
 	var camp: Dictionary = model.state.camp
 	camp.auto_care = true
 	var lower: float = camp.online
@@ -199,6 +201,9 @@ func verify_caps_and_animation(app: Node) -> void:
 func verify_parallel_payout(app: Node) -> void:
 	app.switch_mode("garden")
 	var camp: Dictionary = app.model.state.camp
+	if not "G042" in app.model.state.profile.cleared:app.model.state.profile.cleared.append("G042")
+	app.model.add_coins(9800)
+	check(app.model.buy_growth("caretaker", 1), "purchase automatic harvest for the simultaneous payout fixture")
 	camp.auto_care = true
 	camp.remaining = 0.0
 	check(app.model.camp_goals.start_activity("play_pea"), "start seed finish fixture")

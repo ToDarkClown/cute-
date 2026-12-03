@@ -1,0 +1,17 @@
+{
+	"assertions": 235,
+	"evidence": {
+		"bubble_simulated_seconds": 1800.99999999869,
+		"continuous_physics": {
+			"breakout": 1801.00000000913,
+			"breakout_level": 62,
+			"marble": 1806.00000000919,
+			"marble_test_clears": 129,
+			"pinball": 1801.00000000913,
+			"pinball_test_rescues": 995,
+			"sky": 1801.00000000913
+		}
+	},
+	"failures": [],
+	"seconds": 82.003651
+}

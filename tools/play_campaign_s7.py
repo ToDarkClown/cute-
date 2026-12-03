@@ -34,9 +34,13 @@ def main():
                         help="按关卡正常进度开放守卫，或开放全部守卫（默认 natural）")
     parser.add_argument("--talents", choices=("zero", "full"), default="zero",
                         help="零天赋或完整天赋树（默认 zero）")
+    parser.add_argument("--growth", choices=("A", "B", "C", "C-guard", "C-field", "C-tools", "D", "E", "F", "G"),
+                        help="S7-1C 隔离成长档案；与旧版 --recruits / --talents 选项分开使用")
     args = parser.parse_args()
     if args.level not in campaign_ids():
         parser.error("关卡编号未登记：" + args.level)
+    if args.growth and (args.recruits != "natural" or args.talents != "zero"):
+        parser.error("S7-1C 成长档案自带守卫和天赋预算")
 
     try:
         with preview_lock():
@@ -53,10 +57,12 @@ def main():
                     destination = Path(folder) / key
                     destination.mkdir()
                     env[key] = str(destination)
+                growth = ["--campaign-growth=" + args.growth] if args.growth else []
                 return subprocess.run([
                     GODOT, "--path", str(ROOT / "game"), "--accessibility", "disabled", "--",
                     "--preview", "--test-user", "--campaign-level=" + args.level,
                     "--campaign-recruits=" + args.recruits, "--campaign-talents=" + args.talents,
+                    *growth,
                 ], env=env).returncode
     except RuntimeError as error:
         parser.exit(2, "已有工作台试玩占用前台，请结束后再启动。\n" + str(error) + "\n")
