@@ -1,12 +1,44 @@
 extends Control
-## 接种子「丰收果园」的静态田园背景。只在阶段切换时重绘一次，
-## 之后由 s5_seed_view 把它渲染成一张纹理逐帧复用，避免几百次绘制调用压在每帧上。
+## 接种子「丰收果园」的静态田园背景。整幅画布 480x400 一次画完，之后由 s5_seed_view
+## 烘焙成一张纹理逐帧复用；只有阶段切换才重画。
 ##
-## 局部坐标左上角为 (0,0)，尺寸与场地一致（456x284）。
+## 构图（由远到近）：天空/云/太阳 → 远山与树线 → 远处果园 → 农舍 → 木栅栏 →
+## 中景果树与灌木 → 草坡与土径 → 野花与草丛 → 前景草叶。中央下落带刻意留空。
 
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
-const FIELD := Rect2(0, 0, 456, 284)
-const HORIZON := 96.0
+
+const W := 480.0
+const H := 400.0
+const HORIZON := 148.0
+
+const SKY_TOP := Color("8ac9e2")
+const SKY_MID := Color("b7e0ee")
+const SKY_LOW := Color("dcefe2")
+const SUN := Color("fff6d2")
+const CLOUD := Color("fffdf6")
+const CLOUD_SHADE := Color("dbeaf0")
+
+const HILL_FAR := Color("a9c78d")
+const HILL_NEAR := Color("8bb26f")
+const TREELINE := Color("7ba35c")
+
+const LEAF := Color("6f9f4b")
+const LEAF_LIGHT := Color("97c367")
+const LEAF_DARK := Color("4a7231")
+const LEAF_DEEP := Color("345325")
+const TRUNK := Color("96653c")
+const TRUNK_DARK := Color("6b4525")
+
+const FENCE := Color("c08a52")
+const FENCE_LIGHT := Color("d9ab74")
+const FENCE_DARK := Color("8a6136")
+
+const GRASS_FAR := Color("8bb85c")
+const GRASS := Color("7cab4c")
+const GRASS_LIGHT := Color("9bc86a")
+const GRASS_DARK := Color("5f8c38")
+const GRASS_DEEP := Color("46702a")
+const PATH := Color("c9ab79")
 
 var stage := 1
 
@@ -18,365 +50,445 @@ func setup(stage_index: int) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	_draw_sky()
-	_draw_hills()
-	_draw_orchard()
-	_draw_grass()
-	_draw_fence()
-	_draw_flowers()
-	_draw_fence_contact()
+	_sky()
+	_hills()
+	_far_orchard()
+	_farmhouse()
+	_fence()
+	_mid_trees()
+	_meadow()
+	_path()
+	_flowers()
+	_foreground()
+	_sunlight()
+	_foreground_band()
+	_vignette()
 
-# ---------------------------------------------------------------- sky
+# ---------------------------------------------------------------- 天空
 
-func _draw_sky() -> void:
-	var top := Color("fff8e6")
-	var mid := Color("f6f4da")
-	var low := Color("e8f0d2")
-	if stage >= 3:
-		top = Color("fff4d8")
-		mid = Color("f7eecc")
-		low = Color("e6edca")
-	for i in range(18):
-		var t := float(i) / 17.0
-		var tint := top.lerp(mid, minf(1.0, t * 2.2)) if t < 0.45 else mid.lerp(low, (t - 0.45) * 1.8)
-		draw_rect(Rect2(0.0, t * HORIZON, FIELD.size.x, 7.0), tint)
-	# 云：三团低透明度的软块，只在上半天空
-	for i in range(3):
-		var cx := 48.0 + float(i) * 148.0 + _hash(i * 19) * 26.0
-		var cy := 23.0 + _hash(i * 23) * 14.0
-		for k in range(4):
-			draw_circle(Vector2(cx + float(k) * 13.0 - 20.0, cy + float(k % 2) * 3.0),
-				12.0 - float(k % 2) * 2.0, Color(1, 0.99, 0.94, 0.42), true, -1.0, true)
-	# 太阳与光晕
-	var sun := Vector2(380, 35)
-	# 光晕：由内到外逐层变淡
+func _sky() -> void:
+	# 竖向渐变用窄带铺，带间留 1px 重叠，避免出现条带。
+	var bands := 30
+	for i in range(bands):
+		var t := float(i) / float(bands - 1)
+		var tint := SKY_TOP.lerp(SKY_MID, minf(1.0, t * 1.9)) if t < 0.52 \
+			else SKY_MID.lerp(SKY_LOW, (t - 0.52) / 0.48)
+		var y0 := HORIZON * float(i) / float(bands)
+		var y1 := HORIZON * float(i + 1) / float(bands) + 1.0
+		draw_rect(Rect2(0, y0, W, y1 - y0), tint)
+	# 太阳：左上，和篮子/种子的受光方向一致。
+	var sun := Vector2(78, 44)
 	for i in range(9):
-		draw_circle(sun, 18.0 + float(i) * 6.0,
-			Color(1.0, 0.94, 0.72, 0.045 - float(i) * 0.0045), true, -1.0, true)
-	# 太阳本体：从外到内逐层变亮（单调递增，才不会出现一圈环）
-	var ramp := [Color("ffe7b6"), Color("ffedc6"), Color("fff3d6"), Color("fff9e8"), Color("fffdf6")]
-	var radii := [17.0, 14.0, 11.0, 8.0, 5.0]
-	for i in range(5):
-		draw_circle(sun, float(radii[i]), ramp[i], true, -1.0, true)
-
-# ---------------------------------------------------------------- hills
-
-func _draw_hills() -> void:
-	var far := Color("d3ddb6") if stage < 3 else Color("d5dfb9")
-	var near := Color("c0d29f") if stage < 3 else Color("c6d6a3")
-	draw_colored_polygon(_hill(69.0, 22.0, 0.0), far)
-	draw_polyline(_hill_ridge(69.0, 22.0, 0.0), Color(0.72, 0.79, 0.60, 0.55), 1.6, true)
-	draw_colored_polygon(_hill(91.0, 16.0, 2.1), near)
-	# 远处树篱：一整条起伏的矮树带，压住地平线
-	var hedge := PackedVector2Array()
-	hedge.append(Vector2(0.0, 113.0))
-	var top := _hedge_top()
-	hedge.append_array(top)
-	hedge.append(Vector2(FIELD.size.x, 113.0))
-	draw_colored_polygon(hedge, Color(0.66, 0.75, 0.55))
-	draw_polyline(top, Color(0.56, 0.66, 0.46, 0.7), 1.4, true)
-
-func _hill(base_y: float, amplitude: float, phase: float) -> PackedVector2Array:
-	var result := PackedVector2Array()
-	result.append(Vector2(0.0, base_y + amplitude * 1.2))
-	result.append_array(_hill_ridge(base_y, amplitude, phase))
-	result.append(Vector2(FIELD.size.x, base_y + amplitude * 1.2))
-	result.append(Vector2(FIELD.size.x, FIELD.size.y))
-	result.append(Vector2(0.0, FIELD.size.y))
-	return result
-
-func _hill_ridge(base_y: float, amplitude: float, phase: float) -> PackedVector2Array:
-	var result := PackedVector2Array()
-	var points := 26
-	for i in range(points + 1):
-		var t := float(i) / float(points)
-		var x := t * FIELD.size.x
-		var wave := sin(t * PI * 1.5 + phase) * amplitude * 0.62 \
-			+ sin(t * PI * 3.4 + phase * 1.7) * amplitude * 0.26 \
-			+ sin(t * PI * 6.1 + phase * 0.6) * amplitude * 0.12
-		var edge := minf(1.0, minf(t, 1.0 - t) * 6.0)
-		result.append(Vector2(x, base_y - wave * (0.4 + 0.6 * edge)))
-	return result
-
-func _hedge_top() -> PackedVector2Array:
-	var result := PackedVector2Array()
-	var points := 30
-	for i in range(points + 1):
-		var t := float(i) / float(points)
-		var x := t * FIELD.size.x
-		var y := 95.0 - sin(t * 14.0) * 3.4 - sin(t * 31.0 + 1.2) * 1.8
-		result.append(Vector2(x, y))
-	return result
-
-# ---------------------------------------------------------------- orchard
-
-func _draw_orchard() -> void:
-	var back := [30.0, 108.0, 190.0, 276.0, 358.0, 442.0]
-	for i in range(back.size()):
-		_tree(Vector2(float(back[i]) + (_hash(i * 13) - 0.5) * 18.0, 123.0 + _hash(i * 3) * 6.0),
-			0.72 + _hash(i * 17) * 0.22, i + 40, true)
-	var front := [6.0, 118.0, 226.0, 336.0, 452.0]
-	for i in range(front.size()):
-		_tree(Vector2(float(front[i]) + (_hash(i * 23) - 0.5) * 24.0, 145.0 + _hash(i * 29) * 8.0),
-			1.05 + _hash(i * 31) * 0.52, i + 7, false)
-	for i in range(5):
-		var bx := 52.0 + float(i) * 96.0 + _hash(i * 41) * 20.0
-		_bush(Vector2(bx, 153.0), 0.9 + _hash(i * 43) * 0.4, i)
-
-func _tree(at: Vector2, size: float, variant: int, far: bool) -> void:
-	var trunk := Color("a9774e") if not far else Color("b98d68")
-	var trunk_dark := Color("7d5334") if not far else Color("9a7353")
-	var leaf := Color("8fb066") if not far else Color("a8c184")
-	var leaf_light := Color("adcb80") if not far else Color("c0d594")
-	var leaf_dark := Color("6f8f4f") if not far else Color("8fac6e")
-	var outline := Color("5f7a44") if not far else Color("78935c")
-	if stage >= 3 and not far:
-		leaf = Color("89a95f")
-		leaf_light = Color("a6c279")
-	if not far and variant % 4 == 1:
-		leaf = leaf.lerp(Color("9cb461"), 0.55)
-		leaf_light = leaf_light.lerp(Color("b8cd82"), 0.5)
-	elif not far and variant % 4 == 3:
-		leaf = leaf.lerp(Color("7fa35a"), 0.45)
-	var bend := (_hash(variant * 7) - 0.5) * 8.0 * size
-	var height := 34.0 * size
-	if not far:
-		draw_set_transform(Vector2(at.x + bend * 0.4, at.y - 2.0), 0.0, Vector2(1.0, 0.26))
-		draw_circle(Vector2.ZERO, 22.0 * size, Color(0.34, 0.42, 0.22, 0.16), true, -1.0, true)
-		draw_set_transform(Vector2.ZERO)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(at.x - 5.0 * size, at.y), Vector2(at.x + 5.0 * size, at.y),
-		Vector2(at.x + 2.6 * size + bend, at.y - height), Vector2(at.x - 2.6 * size + bend, at.y - height)]),
-		outline)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(at.x - 3.6 * size, at.y), Vector2(at.x + 1.6 * size, at.y),
-		Vector2(at.x + 0.8 * size + bend, at.y - height), Vector2(at.x - 1.9 * size + bend, at.y - height)]),
-		trunk)
-	draw_line(Vector2(at.x - 1.6 * size, at.y), Vector2(at.x - 0.6 * size + bend, at.y - height),
-		trunk_dark, 1.3 * size, true)
-	var branch_y := at.y - height * 0.80
-	draw_line(Vector2(at.x + bend * 0.5, branch_y), Vector2(at.x + 11.0 * size, branch_y - 9.0 * size),
-		outline, 3.4 * size, true)
-	draw_line(Vector2(at.x + bend * 0.5, branch_y), Vector2(at.x + 11.0 * size, branch_y - 9.0 * size),
-		trunk, 2.2 * size, true)
-	var center := Vector2(at.x + bend * 0.8, at.y - height - 7.0 * size)
-	var radius := 23.0 * size
-	var crown := _canopy(center, radius, variant)
-	draw_colored_polygon(_offset_poly(crown, 2.2), outline)
-	draw_colored_polygon(crown, leaf)
-	draw_colored_polygon(_canopy(center + Vector2(-0.26, -0.30) * radius, radius * 0.44, variant + 3), leaf_light)
-	draw_colored_polygon(_canopy(center + Vector2(0.04, -0.48) * radius, radius * 0.24, variant + 5), leaf_light)
-	# 顶部受光边：沿树冠上缘一条细高光，比整块亮斑更像"有光"
-	var rim := PackedVector2Array()
-	for i in range(11):
-		var a0 := PI * 1.16 + float(i) * 0.075
-		rim.append(center + Vector2(cos(a0) * 1.06, sin(a0) * 0.82) * radius * 0.98)
-	draw_polyline(rim, Color(leaf_light.lightened(0.18), 0.55), 2.2, true)
+		draw_circle(sun, 16.0 + float(i) * 7.5, Color(1.0, 0.95, 0.72, 0.052 - float(i) * 0.0048),
+			true, -1.0, true)
+	draw_circle(sun, 15.5, Color(1.0, 0.96, 0.80, 0.85), true, -1.0, true)
+	draw_circle(sun, 11.5, SUN, true, -1.0, true)
+	# 三束很淡的光，斜向右下
+	for i in range(3):
+		var a := 0.62 + float(i) * 0.16
+		var spread := 0.028
+		draw_colored_polygon(PackedVector2Array([
+			sun + Vector2.from_angle(a - spread) * 22.0,
+			sun + Vector2.from_angle(a - spread) * 210.0,
+			sun + Vector2.from_angle(a + spread) * 210.0,
+			sun + Vector2.from_angle(a + spread) * 22.0]), Color(1.0, 0.97, 0.80, 0.045))
+	_cloud(Vector2(196, 34), 1.0)
+	_cloud(Vector2(352, 56), 0.78)
+	_cloud(Vector2(452, 26), 0.62)
+	_cloud(Vector2(96, 84), 0.52)
+	# 远处几只鸟：两个小折线，不抢视线
 	for i in range(2):
-		var a0 := 0.34 + float(i) * 0.42
-		draw_arc(center, radius * (0.74 - float(i) * 0.10), a0, a0 + 0.44, 10,
-			Color(leaf_dark, 0.42), 4.4 - float(i) * 1.2, true)
-	for i in range(4):
-		var a1 := 3.3 + float(i) * 0.52 + _hash(variant * 3 + i) * 0.3
-		draw_arc(center, radius * (0.90 + float(i % 2) * 0.03), a1, a1 + 0.34, 6,
-			Color(leaf_dark, 0.34), 1.4, true)
-	if not far and variant % 3 == 0:
-		for i in range(2):
-			var fx := center.x + (_hash(variant * 5 + i) - 0.5) * radius * 1.0
-			var fy := center.y + (_hash(variant * 3 + i) - 0.5) * radius * 0.6 + radius * 0.18
-			draw_circle(Vector2(fx, fy), 1.9 * size, Color("dd7358"), true, -1.0, true)
-			draw_circle(Vector2(fx - 0.5, fy - 0.7), 0.7 * size, Color(1, 0.92, 0.86, 0.7), true, -1.0, true)
+		var at := Vector2(300.0 + float(i) * 16.0, 70.0 + float(i) * 7.0)
+		draw_polyline(PackedVector2Array([at + Vector2(-3, 1), at + Vector2(-1.2, -0.6), at, at + Vector2(1.2, -0.6), at + Vector2(3, 1)]),
+			Color(0.36, 0.44, 0.40, 0.35), 0.9, true)
 
-func _canopy(center: Vector2, radius: float, variant: int) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	var count := 26
-	for i in range(count):
-		var a := TAU * float(i) / float(count)
-		var wob := 1.0 + 0.11 * sin(a * 3.0 + float(variant) * 1.7) \
-			+ 0.06 * sin(a * 5.0 + float(variant) * 2.9) \
-			+ 0.035 * sin(a * 8.0 + float(variant) * 0.7)
-		points.append(center + Vector2(cos(a) * 1.06, sin(a) * 0.82) * radius * wob)
-	return points
+## 云：一簇大小不一的圆 + 底面一道冷色阴影，边缘用低透明度圆散开。
+func _cloud(at: Vector2, size: float) -> void:
+	var puffs := [
+		Vector2(-26, 2), Vector2(-12, -6), Vector2(4, -9), Vector2(20, -5), Vector2(31, 2), Vector2(0, 3)
+	]
+	for puff in puffs:
+		draw_circle(at + puff * size, (11.0 + 3.0 * float(absf(puff.x) < 8.0)) * size,
+			Color(CLOUD_SHADE, 0.55), true, -1.0, true)
+	for puff in puffs:
+		draw_circle(at + puff * size - Vector2(0, 2.6), (10.0 + 3.0 * float(absf(puff.x) < 8.0)) * size,
+			Color(CLOUD, 0.92), true, -1.0, true)
+	# 顶部受光
+	for puff in puffs:
+		draw_circle(at + puff * size - Vector2(1.2, 4.6), 5.4 * size, Color(1, 1, 1, 0.35), true, -1.0, true)
+
+# ---------------------------------------------------------------- 远山
+
+func _hills() -> void:
+	# 远山：两条脊线，越远越淡、越低对比
+	_ridge(126.0, 14.0, 0.0, HILL_FAR, 0.55)
+	_ridge(136.0, 11.0, 2.1, HILL_NEAR, 0.75)
+	# 树线：远山脚下一条起伏的深色带，把山和果园分开
+	var top := PackedVector2Array()
+	for i in range(41):
+		var t := float(i) / 40.0
+		top.append(Vector2(t * W, 141.0 - sin(t * 17.0) * 2.4 - sin(t * 31.0 + 1.1) * 1.2))
+	var band := top.duplicate()
+	band.append(Vector2(W, 152.0))
+	band.append(Vector2(0, 152.0))
+	draw_colored_polygon(band, Color(TREELINE, 0.85))
+	draw_polyline(top, Color(0.45, 0.56, 0.34, 0.35), 1.2, true)
+
+func _ridge(base_y: float, amplitude: float, phase: float, tint: Color, alpha: float) -> void:
+	var top := PackedVector2Array()
+	var points := 34
+	for i in range(points + 1):
+		var t := float(i) / float(points)
+		var wave := sin(t * PI * 1.3 + phase) * amplitude * 0.62 \
+			+ sin(t * PI * 2.9 + phase * 1.7) * amplitude * 0.26 \
+			+ sin(t * PI * 5.3 + phase * 0.6) * amplitude * 0.12
+		top.append(Vector2(t * W, base_y - wave))
+	var poly := top.duplicate()
+	poly.append(Vector2(W, HORIZON + 6.0))
+	poly.append(Vector2(0, HORIZON + 6.0))
+	draw_colored_polygon(poly, Color(tint, alpha))
+	draw_polyline(top, Color(tint.darkened(0.16), alpha * 0.55), 1.3, true)
+
+# ---------------------------------------------------------------- 果树
+
+## 一棵果树：树干 + 分叉 + 由 13 团叶簇组成的树冠 + 果实。
+## far=true 时整体降饱和、减少细节，用来做空气透视。
+func _tree(at: Vector2, size: float, variant: int, far: bool) -> void:
+	var trunk := TRUNK if not far else Color("b08a63")
+	var trunk_dark := TRUNK_DARK if not far else Color("96714e")
+	var leaf := LEAF if not far else Color("a2c07f")
+	var leaf_light := LEAF_LIGHT if not far else Color("c0d79c")
+	var leaf_dark := LEAF_DARK if not far else Color("8bab6b")
+	if far:
+		leaf = leaf.lerp(SKY_LOW, 0.13)
+		leaf_light = leaf_light.lerp(SKY_LOW, 0.15)
+		leaf_dark = leaf_dark.lerp(SKY_LOW, 0.10)
+	var height := 30.0 * size
+	var crown := at + Vector2(0, -height)
+	var radius := 20.0 * size
+	# 地面投影
+	draw_set_transform(Vector2(at.x, at.y + 1.0), 0.0, Vector2(1.0, 0.24))
+	draw_circle(Vector2.ZERO, radius * 1.05, Color(0.30, 0.40, 0.20, 0.16), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
+	# 树干：上窄下宽，带一道暗边和受光边
+	var bend := (float(variant % 5) - 2.0) * 1.6
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(at.x - 4.2 * size, at.y + 1.0), Vector2(at.x + 4.2 * size, at.y + 1.0),
+		Vector2(at.x + 2.2 * size + bend, at.y - height), Vector2(at.x - 2.2 * size + bend, at.y - height)]),
+		trunk_dark)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(at.x - 3.2 * size, at.y), Vector2(at.x + 1.4 * size, at.y),
+		Vector2(at.x + 0.6 * size + bend, at.y - height), Vector2(at.x - 1.6 * size + bend, at.y - height)]),
+		trunk)
+	# 分叉
+	draw_line(Vector2(at.x + bend * 0.4, at.y - height * 0.72),
+		Vector2(at.x + bend + 9.0 * size, at.y - height * 0.92), trunk_dark, 3.0 * size, true)
+	draw_line(Vector2(at.x + bend * 0.4, at.y - height * 0.72),
+		Vector2(at.x + bend + 9.0 * size, at.y - height * 0.92), trunk, 1.8 * size, true)
+	# 树冠：底层暗、上层亮，每团叶簇都是一个软圆
+	var puffs := 13
+	var base_radius := radius * 0.62
+	for i in range(puffs):
+		var a := TAU * float(i) / float(puffs) + float(variant) * 0.7
+		var ring := 0.52 + 0.34 * float(i % 3) / 2.0
+		var p := crown + Vector2(cos(a) * radius * ring, sin(a) * radius * ring * 0.72)
+		var r := base_radius * (0.72 + 0.34 * float(i % 4) / 3.0)
+		draw_circle(p, r, leaf_dark, true, -1.0, true)
+	for i in range(puffs):
+		var a := TAU * float(i) / float(puffs) + float(variant) * 0.7
+		var ring := 0.52 + 0.34 * float(i % 3) / 2.0
+		var p := crown + Vector2(cos(a) * radius * ring, sin(a) * radius * ring * 0.72) - Vector2(0, 2.0 * size)
+		var r := base_radius * (0.62 + 0.30 * float(i % 4) / 3.0)
+		draw_circle(p, r, leaf, true, -1.0, true)
+	# 左上受光：只给朝光的一侧加亮团
+	for i in range(6):
+		var a := PI * 1.02 + float(i) * 0.30
+		var p := crown + Vector2(cos(a), sin(a) * 0.72) * radius * (0.42 + 0.08 * float(i % 3)) \
+			- Vector2(0, 2.0 * size)
+		draw_circle(p, base_radius * 0.48, leaf_light, true, -1.0, true)
+	# 冠底暗部：让树冠压在树干上
+	for i in range(3):
+		var a := PI * 0.12 + float(i) * 0.30
+		var p := crown + Vector2(cos(a), sin(a) * 0.6) * radius * 0.72
+		draw_circle(p, base_radius * 0.42, Color(leaf_dark, 0.55), true, -1.0, true)
+	# 果实：少量、成对，不做满树点
+	if not far:
+		for i in range(3):
+			var a := 0.6 + float(i) * 1.9 + float(variant) * 0.4
+			var p := crown + Vector2(cos(a), sin(a) * 0.7) * radius * 0.66
+			draw_circle(p, 2.6 * size, Color("d8614c"), true, -1.0, true)
+			draw_circle(p - Vector2(0.7, 0.9), 1.1 * size, Color(1.0, 0.80, 0.66, 0.85), true, -1.0, true)
+
+func _far_orchard() -> void:
+	var xs := [18.0, 66.0, 118.0, 176.0, 236.0, 296.0, 352.0, 404.0, 458.0]
+	for i in range(xs.size()):
+		var jitter: float = fmod(float(i) * 0.37 + 0.11, 1.0)
+		_tree(Vector2(float(xs[i]) + (jitter - 0.5) * 10.0, 164.0 + jitter * 3.0),
+			0.62 + jitter * 0.16, i + 3, true)
+
+func _mid_trees() -> void:
+	# 中景只在左右两侧放树：中央下落带必须干净。
+	_tree(Vector2(30, 200), 1.30, 7, false)
+	_tree(Vector2(452, 198), 1.18, 11, false)
+	_bush(Vector2(74, 206), 1.0, 3)
+	_bush(Vector2(404, 208), 0.9, 6)
+	_bush(Vector2(146, 204), 0.72, 9)
 
 func _bush(at: Vector2, size: float, variant: int) -> void:
-	var leaf := Color("7f9f58")
-	var light := Color("96b46c")
-	var outline := Color("5a7442")
-	var crown := _canopy(at + Vector2(0, -6.0 * size), 13.0 * size, variant + 21)
-	draw_colored_polygon(_offset_poly(crown, 2.0), outline)
-	draw_colored_polygon(crown, leaf)
-	draw_colored_polygon(_canopy(at + Vector2(-4.0, -10.0) * size, 6.0 * size, variant + 4), light)
-
-# ---------------------------------------------------------------- fence
-
-func _draw_fence() -> void:
-	var wood := Color("bf8d5f") if stage < 3 else Color("b8865a")
-	var light := Color("d6a878") if stage < 3 else Color("cfa272")
-	var dark := Color("8d6238")
-	draw_rect(Rect2(0.0, 169.0, FIELD.size.x, 12.0), Color(0.45, 0.52, 0.30, 0.12))
-	var x := 18.0
-	var index := 0
-	while x < FIELD.size.x + 14.0:
-		var height := 24.0 + _hash(index * 17) * 7.0
-		var top := 181.0 - height
-		draw_rect(Rect2(x - 3.8 + 1.4, top + 1.6, 7.6, height + 8.0), Color(0.36, 0.28, 0.18, 0.16))
-		draw_rect(Rect2(x - 3.8, top, 7.6, height + 8.0), dark)
-		draw_rect(Rect2(x - 3.0, top + 1.0, 6.0, height + 6.0), wood)
-		draw_rect(Rect2(x - 2.2, top + 2.0, 2.2, height), light)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x - 3.0, top + 0.4), Vector2(x + 3.0, top + 0.4), Vector2(x, top - 4.0)]), wood)
-		draw_line(Vector2(x + 0.6, top + 6.0), Vector2(x + 0.6, top + height + 2.0),
-			Color(0.42, 0.30, 0.18, 0.22), 1.0, true)
-		x += 31.0 + _hash(index * 5) * 11.0
-		index += 1
-	for row in range(2):
-		var y := 159.0 + float(row) * 10.0
-		draw_line(Vector2(0.0, y + 2.4), Vector2(FIELD.size.x, y + 2.4), Color(0.34, 0.24, 0.14, 0.18), 4.6, true)
-		draw_line(Vector2(0.0, y), Vector2(FIELD.size.x, y), dark, 4.6, true)
-		draw_line(Vector2(0.0, y - 1.0), Vector2(FIELD.size.x, y - 1.0), wood, 3.4, true)
-		draw_line(Vector2(0.0, y - 1.8), Vector2(FIELD.size.x, y - 1.8), Color(1, 0.96, 0.86, 0.45), 1.0, true)
-		for i in range(9):
-			var kx := 24.0 + float(i) * 50.0 + _hash(i * 7 + row * 3) * 14.0
-			draw_line(Vector2(kx, y - 0.6), Vector2(kx + 10.0, y - 0.6), Color(0.55, 0.40, 0.24, 0.35), 1.0, true)
-	# 立柱根部压一丛草，栅栏不是浮在草地上
-	for i in range(30):
-		var gx := 20.0 + float(i) * 15.0 + _hash(i * 9) * 8.0
-		var gh := 5.0 + _hash(i * 11) * 5.0
-		for k in range(3):
-			var side := (float(k) - 1.0) * 2.2
-			draw_line(Vector2(gx + side, 183.0), Vector2(gx + side + (float(k) - 1.0) * 1.6, 183.0 - gh),
-				Color("82a054", 0.85), 1.5, true)
-
-func _draw_fence_contact() -> void:
-	for i in range(3):
-		draw_rect(Rect2(0.0, 177.0 + float(i) * 3.0, FIELD.size.x, 4.0),
-			Color(0.40, 0.48, 0.26, 0.07 - float(i) * 0.018))
-
-# ---------------------------------------------------------------- grass
-
-func _draw_grass() -> void:
-	var base := Color("aac47c")
-	var band := Color("b6cd8a")
-	var band2 := Color("a2bd72")
-	var deep := Color("94b068")
-	if stage >= 3:
-		base = Color("a8c176")
-		band = Color("b4cb84")
-		band2 = Color("9eba6d")
-	var crest := _band_top(149.0, 7.0, 12, 3)
-	draw_colored_polygon(_band_complete(crest), base)
-	draw_polyline(crest, Color(0.55, 0.66, 0.36, 0.45), 1.6, true)
-	# 坡顶的落影：紧贴山脊的一条暗带，让远近两层草地分开
-	for i in range(3):
-		var shadow := PackedVector2Array()
-		for p in crest:
-			shadow.append(Vector2(p.x, p.y + 3.0 + float(i) * 4.0))
-		draw_polyline(shadow, Color(0.42, 0.52, 0.26, 0.16 - float(i) * 0.04), 5.0, true)
-	for i in range(34):
-		var t := (float(i) + 0.5) / 34.0
-		var cx := t * FIELD.size.x
-		var cy := 149.0 + sin(t * 6.2 + 3.0) * 7.0 + sin(t * 13.0 + 1.8) * 3.15
-		var blade := 4.0 + _hash(i * 5) * 4.0
-		draw_line(Vector2(cx, cy + 1.0), Vector2(cx + (_hash(i * 7) - 0.5) * 3.0, cy - blade),
-			Color("93ac66", 0.55), 1.3, true)
-	draw_colored_polygon(_band(187.0, 6.0, 10, 41), band)
-	draw_colored_polygon(_band(231.0, 5.0, 9, 77), band2)
-	draw_colored_polygon(_band(265.0, 3.5, 7, 23), deep)
-	for i in range(8):
-		var x := 34.0 + _hash(i * 37) * 410.0
-		var y := 177.0 + _hash(i * 41) * 96.0
-		draw_circle(Vector2(x, y), 18.0 + _hash(i * 43) * 26.0, Color(1.0, 0.97, 0.76, 0.09), true, -1.0, true)
-	# 接取带：一条被踩出来的浅色土路
+	draw_set_transform(Vector2(at.x, at.y + 1.0), 0.0, Vector2(1.0, 0.3))
+	draw_circle(Vector2.ZERO, 13.0 * size, Color(0.30, 0.40, 0.20, 0.14), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
 	for i in range(5):
-		var t := float(i) / 4.0
-		draw_rect(Rect2(0.0, 239.0 + t * 34.0, FIELD.size.x, 8.0),
-			Color(0.96, 0.91, 0.70, 0.26 * (1.0 - t * 0.5)))
-	draw_line(Vector2(0.0, 241.0), Vector2(FIELD.size.x, 241.0), Color(1, 0.98, 0.88, 0.4), 1.4, true)
-	for i in range(58):
-		var x := 5.0 + _hash(i * 7 + 3) * (FIELD.size.x - 10.0)
-		var y := 161.0 + _hash(i * 13 + 5) * 120.0
-		if y > 233.0 and y < 279.0 and i % 3 == 0:
-			continue
-		var near := y > 261.0
-		var lean := (_hash(i * 3 + 1) - 0.5) * 5.0
-		var tall := (5.0 + _hash(i * 11) * 5.0) * (1.5 if near else 1.0)
-		var tint := Color("7f9b52", 0.9) if i % 3 else Color("93ac66", 0.85)
-		if near:
-			tint = Color("6d8a48", 0.95)
+		var a := TAU * float(i) / 5.0 + float(variant)
+		var p := at + Vector2(cos(a) * 8.0, -5.0 + sin(a) * 4.0) * size
+		draw_circle(p, 7.0 * size, LEAF_DARK, true, -1.0, true)
+	for i in range(5):
+		var a := TAU * float(i) / 5.0 + float(variant)
+		var p := at + Vector2(cos(a) * 7.0, -6.4 + sin(a) * 3.4) * size
+		draw_circle(p, 6.0 * size, LEAF, true, -1.0, true)
+	draw_circle(at + Vector2(-3, -9) * size, 4.2 * size, LEAF_LIGHT, true, -1.0, true)
+
+# ---------------------------------------------------------------- 农舍
+
+func _farmhouse() -> void:
+	var at := Vector2(58, 186)
+	var wall := Rect2(at.x - 24, at.y - 22, 48, 22)
+	# 影子
+	draw_set_transform(Vector2(at.x, at.y + 1.0), 0.0, Vector2(1.0, 0.22))
+	draw_circle(Vector2.ZERO, 28.0, Color(0.30, 0.40, 0.20, 0.16), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
+	draw_rect(wall, Color("f0e2c2"))
+	draw_rect(Rect2(wall.position.x, wall.position.y, wall.size.x, 3.0), Color("fbf1d8"))
+	draw_rect(Rect2(wall.position.x, wall.end.y - 3.0, wall.size.x, 3.0), Color("d8c49c"))
+	# 屋顶：红瓦，两侧各出檐
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(at.x - 30, at.y - 21), Vector2(at.x, at.y - 34), Vector2(at.x + 30, at.y - 21)]),
+		Color("b4543c"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(at.x - 28, at.y - 21), Vector2(at.x, at.y - 32), Vector2(at.x + 28, at.y - 21),
+		Vector2(at.x + 26, at.y - 18), Vector2(at.x, at.y - 29), Vector2(at.x - 26, at.y - 18)]),
+		Color("cc6a4c"))
+	draw_line(Vector2(at.x - 26, at.y - 19), Vector2(at.x + 26, at.y - 19), Color("8f3f2c", 0.55), 1.2, true)
+	# 门窗
+	draw_rect(Rect2(at.x - 4, at.y - 13, 9, 13), Color("8a5a34"))
+	draw_rect(Rect2(at.x - 4, at.y - 13, 9, 2.0), Color("a97445"))
+	draw_rect(Rect2(at.x - 17, at.y - 15, 7, 6), Color("f7dfa4"))
+	draw_rect(Rect2(at.x - 17, at.y - 15, 7, 6), Color("9a7244"), false, 0.8)
+	# 烟囱
+	draw_rect(Rect2(at.x + 12, at.y - 36, 6, 12), Color("c9a682"))
+	draw_rect(Rect2(at.x + 11, at.y - 37, 8, 3), Color("a8835f"))
+
+# ---------------------------------------------------------------- 栅栏
+
+func _fence() -> void:
+	var y := 206.0
+	# 栏板下的投影
+	draw_rect(Rect2(0, y + 4.0, W, 10.0), Color(0.32, 0.40, 0.20, 0.10))
+	var x := 10.0
+	var index := 0
+	while x < W + 12.0:
+		var tall := 26.0 + (float(index * 7 % 5) - 2.0) * 1.8
+		var top := y - tall
+		var lean := (float(index * 3 % 3) - 1.0) * 0.5
+		# 柱子：暗边 + 亮面 + 尖端
+		draw_rect(Rect2(x - 3.4 + 1.2, top + 2.0, 6.8, tall + 9.0), Color(0.32, 0.22, 0.12, 0.22))
+		draw_rect(Rect2(x - 3.4, top, 6.8, tall + 9.0), FENCE_DARK)
+		draw_rect(Rect2(x - 2.6, top + 1.0, 4.4, tall + 7.0), FENCE)
+		draw_rect(Rect2(x - 2.0, top + 1.4, 1.6, tall + 6.0), FENCE_LIGHT)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 3.4, top + 0.6), Vector2(x + 3.4, top + 0.6), Vector2(x + lean, top - 4.2)]),
+			FENCE_DARK)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 2.6, top + 0.6), Vector2(x + 2.6, top + 0.6), Vector2(x + lean, top - 3.0)]),
+			FENCE)
+		x += 34.0 + float(index * 11 % 7) * 1.6
+		index += 1
+	# 两道横杆：上沿受光、下沿落影
+	for row in range(2):
+		var ry := y - 19.0 + float(row) * 11.0
+		draw_rect(Rect2(0, ry + 2.2, W, 4.4), Color(0.32, 0.22, 0.12, 0.18))
+		draw_rect(Rect2(0, ry, W, 4.4), FENCE_DARK)
+		draw_rect(Rect2(0, ry - 0.6, W, 3.0), FENCE)
+		draw_rect(Rect2(0, ry - 1.0, W, 1.0), Color(1.0, 0.95, 0.84, 0.55))
+		for i in range(12):
+			var kx := 22.0 + float(i) * 40.0 + float((i * 13) % 9) * 1.2
+			draw_line(Vector2(kx, ry + 0.4), Vector2(kx + 9.0, ry + 0.4), Color(0.52, 0.36, 0.20, 0.30), 0.9, true)
+	# 栏根草丛：栅栏不是插在空气里
+	for i in range(46):
+		var gx := 8.0 + float(i) * 10.6 + float((i * 7) % 5) * 1.4
+		var gh := 4.0 + float((i * 11) % 6) * 0.9
 		for k in range(3):
-			var side := (float(k) - 1.0) * 2.6
-			draw_line(Vector2(x + side, y), Vector2(x + side + lean + float(k) * 0.8, y - tall + absf(float(k) - 1.0) * 2.0),
-				tint, 1.6, true)
+			var side := (float(k) - 1.0) * 2.0
+			draw_line(Vector2(gx + side, y + 10.0),
+				Vector2(gx + side + (float(k) - 1.0) * 1.8, y + 10.0 - gh),
+				Color(GRASS_DEEP, 0.75), 1.3, true)
 
-func _band_top(y: float, amplitude: float, points: int, seed_offset: int) -> PackedVector2Array:
-	var result := PackedVector2Array()
-	for i in range(points + 1):
-		var t := float(i) / float(points)
-		var x := t * FIELD.size.x
-		var wave := sin(t * 6.2 + float(seed_offset)) * amplitude \
-			+ sin(t * 13.0 + float(seed_offset) * 0.6) * amplitude * 0.45
-		result.append(Vector2(x, y + wave))
-	return result
+# ---------------------------------------------------------------- 草地
 
-func _band_complete(top: PackedVector2Array) -> PackedVector2Array:
-	var result := top.duplicate()
-	result.append(Vector2(FIELD.size.x, FIELD.size.y))
-	result.append(Vector2(0.0, FIELD.size.y))
-	return result
-
-func _band(y: float, amplitude: float, points: int, seed_offset: int) -> PackedVector2Array:
-	return _band_complete(_band_top(y, amplitude, points, seed_offset))
-
-func _draw_flowers() -> void:
-	for i in range(11):
-		var x := 28.0 + _hash(i * 31 + 7) * 424.0
-		var y := 167.0 + _hash(i * 17 + 11) * 100.0
-		if y > 235.0 and y < 277.0:
-			y -= 44.0
-		var tint := Color("f8ecc4") if i % 3 else Color("f0c6cf")
-		if i % 7 == 0:
-			tint = Color("e8d6f0")
-		var petal := 2.1 if i % 2 == 0 else 1.8
-		draw_line(Vector2(x, y), Vector2(x + 1.0, y + 8.0), Color("82a05a", 0.75), 1.3, true)
-		for k in range(5):
-			draw_circle(Vector2(x, y) + Vector2.from_angle(TAU * float(k) / 5.0 + 0.4) * petal * 1.35,
-				petal, tint, true, -1.0, true)
-		draw_circle(Vector2(x, y), petal * 0.7, Color("e8b45f"), true, -1.0, true)
-	for i in range(7):
-		var x := 36.0 + _hash(i * 23 + 13) * 408.0
-		var y := 209.0 + _hash(i * 29 + 3) * 62.0
-		draw_circle(Vector2(x, y), 2.4 + _hash(i * 19) * 1.4, Color("b9c096"), true, -1.0, true)
-		draw_circle(Vector2(x - 0.8, y - 0.8), 1.0, Color(1, 1, 0.95, 0.5), true, -1.0, true)
-	# 裸土斑：草地上几块被踩秃的浅土色，打散大片纯绿
-	for i in range(4):
-		var x := 60.0 + _hash(i * 61 + 5) * 340.0
-		var y := 196.0 + _hash(i * 67 + 9) * 66.0
-		draw_set_transform(Vector2(x, y), _hash(i * 71) * 1.4, Vector2(1.0, 0.42))
-		draw_circle(Vector2.ZERO, 11.0 + _hash(i * 73) * 7.0, Color(0.86, 0.80, 0.58, 0.35), true, -1.0, true)
-		draw_circle(Vector2(-2.0, -1.0), 6.0, Color(0.90, 0.84, 0.62, 0.30), true, -1.0, true)
+func _meadow() -> void:
+	# 远草坡：一条柔和的上缘，压住栅栏根部
+	var top := PackedVector2Array()
+	for i in range(41):
+		var t := float(i) / 40.0
+		top.append(Vector2(t * W, 214.0 + sin(t * 5.6 + 0.8) * 3.0 + sin(t * 11.0) * 1.4))
+	var far := top.duplicate()
+	far.append(Vector2(W, H))
+	far.append(Vector2(0, H))
+	draw_colored_polygon(far, GRASS_FAR)
+	draw_polyline(top, Color(0.42, 0.52, 0.28, 0.35), 1.4, true)
+	# 三条色带：靠上偏冷、靠下偏暖，制造纵深
+	_band(246.0, 6.0, GRASS, 0.55)
+	_band(292.0, 5.0, GRASS_LIGHT, 0.42)
+	_band(330.0, 4.0, GRASS_DARK, 0.30)
+	# 树影：从左右两棵中景树往右下拖一道长影，草地立刻有了空间关系
+	for i in range(3):
+		draw_set_transform(Vector2(96.0 + float(i) * 14.0, 236.0 + float(i) * 6.0), -0.30,
+			Vector2(1.0, 0.24))
+		draw_circle(Vector2.ZERO, 66.0 - float(i) * 10.0, Color(0.22, 0.34, 0.14, 0.055), true, -1.0, true)
 		draw_set_transform(Vector2.ZERO)
-	# 三叶草丛：几组贴地的深色小叶，草地才有"长东西"
-	for i in range(9):
-		var x := 34.0 + _hash(i * 83 + 3) * 396.0
-		var y := 176.0 + _hash(i * 89 + 7) * 96.0
+	for i in range(3):
+		draw_set_transform(Vector2(392.0 - float(i) * 12.0, 238.0 + float(i) * 6.0), -0.34,
+			Vector2(1.0, 0.22))
+		draw_circle(Vector2.ZERO, 58.0 - float(i) * 10.0, Color(0.22, 0.34, 0.14, 0.05), true, -1.0, true)
+		draw_set_transform(Vector2.ZERO)
+	# 栅栏在草上的一道横影
+	for i in range(3):
+		draw_rect(Rect2(0, 219.0 + float(i) * 4.0, W, 5.0), Color(0.20, 0.30, 0.12, 0.045 - float(i) * 0.012))
+	# 阳光池：两块被云缝照亮的草地，明暗交替才像画出来的
+	draw_set_transform(Vector2(206, 268), 0.0, Vector2(1.0, 0.34))
+	draw_circle(Vector2.ZERO, 118.0, Color(1.0, 0.97, 0.72, 0.055), true, -1.0, true)
+	draw_circle(Vector2.ZERO, 74.0, Color(1.0, 0.98, 0.78, 0.06), true, -1.0, true)
+	draw_set_transform(Vector2(360, 300), 0.0, Vector2(1.0, 0.3))
+	draw_circle(Vector2.ZERO, 62.0, Color(1.0, 0.97, 0.72, 0.045), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
+	# 阳光斑：篮子和落点附近的一块暖光，把主体托出来
+	for i in range(4):
+		draw_set_transform(Vector2(240, 300), 0.0, Vector2(1.0, 0.42))
+		draw_circle(Vector2(0, float(i) * 3.0), 150.0 - float(i) * 26.0,
+			Color(1.0, 0.97, 0.74, 0.055), true, -1.0, true)
+		draw_set_transform(Vector2.ZERO)
+	# 草的排线：远景细、近景粗，密度跟着透视走
+	for i in range(170):
+		var t := float(i) / 170.0
+		var y := 218.0 + pow(t, 0.8) * 176.0
+		var x := (float((i * 61) % 479)) + 0.5
+		var near := clampf((y - 218.0) / 176.0, 0.0, 1.0)
+		var tall := (3.0 + float((i * 7) % 5) * 1.1) * (0.7 + near * 1.5)
+		var lean := (float((i * 13) % 7) - 3.0) * 0.8
+		var tint := Color(GRASS_DARK, 0.62) if i % 3 else Color(GRASS_DEEP, 0.58)
+		for k in range(2):
+			var side := (float(k) - 0.5) * 2.4 * (0.6 + near)
+			draw_line(Vector2(x + side, y), Vector2(x + side + lean, y - tall), tint, 0.9 + near * 0.6, true)
+	# 三叶草与裸土斑
+	for i in range(16):
+		var x := 12.0 + float((i * 83) % 456)
+		var y := 226.0 + float((i * 47) % 150)
 		for k in range(3):
-			var at := Vector2(x, y) + Vector2.from_angle(TAU * float(k) / 3.0 + 0.6) * 2.6
-			draw_circle(at, 2.6, Color("7d9a52", 0.85), true, -1.0, true)
-		draw_circle(Vector2(x, y), 1.2, Color("688444", 0.9), true, -1.0, true)
+			var p := Vector2(x, y) + Vector2.from_angle(TAU * float(k) / 3.0 + 0.5) * 2.2
+			draw_circle(p, 2.2, Color(GRASS_DEEP, 0.55), true, -1.0, true)
+	for i in range(5):
+		var x := 40.0 + float((i * 97) % 400)
+		var y := 250.0 + float((i * 53) % 110)
+		draw_set_transform(Vector2(x, y), 0.0, Vector2(1.0, 0.4))
+		draw_circle(Vector2.ZERO, 13.0, Color(0.86, 0.78, 0.56, 0.30), true, -1.0, true)
+		draw_set_transform(Vector2.ZERO)
 
-# ---------------------------------------------------------------- helpers
+func _band(y: float, amplitude: float, tint: Color, alpha: float) -> void:
+	var top := PackedVector2Array()
+	for i in range(29):
+		var t := float(i) / 28.0
+		top.append(Vector2(t * W, y + sin(t * 5.2 + y) * amplitude + sin(t * 9.0) * amplitude * 0.4))
+	var poly := top.duplicate()
+	poly.append(Vector2(W, H))
+	poly.append(Vector2(0, H))
+	draw_colored_polygon(poly, Color(tint, alpha))
 
-func _offset_poly(poly: PackedVector2Array, amount: float) -> PackedVector2Array:
-	var center := Vector2.ZERO
-	for p in poly:
-		center += Vector2(p)
-	center /= float(maxi(1, poly.size()))
-	var result := PackedVector2Array()
-	for p in poly:
-		var dir := (Vector2(p) - center).normalized()
-		result.append(Vector2(p) + dir * amount)
-	return result
+## 篮子脚下的一小块土径：椭圆 + 边缘散开的草，避免"悬在草地上"。
+func _path() -> void:
+	draw_set_transform(Vector2(240, 316), 0.0, Vector2(1.0, 0.30))
+	draw_circle(Vector2.ZERO, 92.0, Color(0.80, 0.78, 0.48, 0.16), true, -1.0, true)
+	draw_circle(Vector2.ZERO, 68.0, Color(0.84, 0.80, 0.52, 0.20), true, -1.0, true)
+	draw_set_transform(Vector2.ZERO)
+	# 踩秃的草：一圈更短的草叶，不是一块土色
+	for i in range(26):
+		var a := TAU * float(i) / 26.0 + 0.2
+		var p := Vector2(240 + cos(a) * (58.0 + float((i * 13) % 14)), 314 + sin(a) * 18.0)
+		draw_line(p, p + Vector2(0.6, -3.4), Color(GRASS_DEEP, 0.45), 1.1, true)
+	# 土径上的小石子与断草，打散色块
+	for i in range(9):
+		var a := TAU * float(i) / 9.0 + 0.4
+		var p := Vector2(240 + cos(a) * (52.0 + float((i * 17) % 12)), 314 + sin(a) * 15.0)
+		draw_circle(p, 1.4, Color(0.72, 0.62, 0.44, 0.5), true, -1.0, true)
 
-func _hash(value: int) -> float:
-	var x := sin(float(value) * 12.9898 + 4.1414) * 43758.5453
-	return x - floor(x)
+func _flowers() -> void:
+	var spots := [
+		Vector2(96, 236), Vector2(140, 262), Vector2(330, 240), Vector2(376, 268),
+		Vector2(62, 280), Vector2(410, 300), Vector2(180, 330), Vector2(300, 336),
+		Vector2(48, 322), Vector2(430, 250), Vector2(210, 246), Vector2(268, 258),
+	]
+	for i in range(spots.size()):
+		var at: Vector2 = spots[i]
+		var size := 0.8 + float(i % 3) * 0.18
+		var tint := Color("fff8e6") if i % 4 else Color("ffd9e2")
+		draw_line(at, at + Vector2(0.8, 7.0 * size), Color(GRASS_DEEP, 0.8), 1.1, true)
+		for k in range(5):
+			var p := at + Vector2.from_angle(TAU * float(k) / 5.0 + 0.5) * 2.2 * size
+			draw_circle(p, 1.8 * size, tint, true, -1.0, true)
+		draw_circle(at, 1.2 * size, Color("e8b45f"), true, -1.0, true)
+	# 零散的黄色小花
+	for i in range(7):
+		var at := Vector2(30.0 + float((i * 67) % 420), 250.0 + float((i * 39) % 90))
+		draw_circle(at, 1.3, Color("ffdf8a"), true, -1.0, true)
+
+func _foreground() -> void:
+	# 前景草叶：只压在左右下角，中央留给篮子和掉落
+	for side in range(2):
+		var base_x := 8.0 if side == 0 else W - 8.0
+		var dir := 1.0 if side == 0 else -1.0
+		for i in range(9):
+			var x := base_x + dir * float(i) * 4.2
+			var tall := 26.0 + float((i * 7) % 5) * 7.0
+			var lean := dir * (4.0 + float(i % 3) * 3.0)
+			var p0 := Vector2(x, H - 30.0 + float(i % 4) * 4.0)
+			var p1 := p0 + Vector2(lean * 0.4, -tall * 0.55)
+			var p2 := p0 + Vector2(lean, -tall)
+			draw_colored_polygon(PackedVector2Array([
+				p0 + Vector2(-3.2, 0), p1 + Vector2(-2.4, 0), p2,
+				p1 + Vector2(2.4, 0), p0 + Vector2(3.2, 0)]),
+				Color(GRASS_DEEP, 0.95) if i % 2 == 0 else Color("7fa054", 0.95))
+			draw_polyline(PackedVector2Array([p0 + Vector2(-0.6, 0), p1, p2]),
+				Color(0.42, 0.56, 0.28, 0.45), 0.9, true)
+	# 两片大叶，把画面收进一个自然的画框
+	for side in range(2):
+		var at := Vector2(-6.0 if side == 0 else W + 6.0, H - 6.0)
+		var flip := 1.0 if side == 0 else -1.0
+		draw_colored_polygon(PackedVector2Array([
+			at, at + Vector2(30.0 * flip, -46.0), at + Vector2(54.0 * flip, -30.0),
+			at + Vector2(38.0 * flip, -4.0)]), Color("6d9146", 0.9))
+		draw_polyline(PackedVector2Array([at, at + Vector2(32.0 * flip, -40.0)]),
+			Color(0.40, 0.54, 0.26, 0.5), 1.0, true)
+
+## 阳光：从左上打过来的一层暖光，右下压一层冷影，整幅画的明暗关系就统一了。
+func _sunlight() -> void:
+	for i in range(4):
+		var r := 380.0 - float(i) * 60.0
+		draw_circle(Vector2(60, 40), r, Color(1.0, 0.94, 0.70, 0.012), true, -1.0, true)
+	for i in range(3):
+		var r := 280.0 - float(i) * 60.0
+		draw_circle(Vector2(470, 380), r, Color(0.26, 0.34, 0.28, 0.014), true, -1.0, true)
+
+## 前景压暗：画面下缘一层更深的草色，把操作台和篮子从背景里托出来。
+func _foreground_band() -> void:
+	for i in range(10):
+		var y := 316.0 + float(i) * 8.4
+		draw_rect(Rect2(0, y, W, 9.0), Color(0.20, 0.30, 0.12, 0.030 + float(i) * 0.012))
+
+## 四角压暗：让视线落在中央，也让 HUD 文字更清楚。
+func _vignette() -> void:
+	for i in range(6):
+		var inset := float(i) * 5.0
+		var a := 0.050 - float(i) * 0.007
+		draw_rect(Rect2(inset, inset, W - inset * 2.0, 5.0), Color(0.16, 0.20, 0.10, a))
+		draw_rect(Rect2(inset, H - inset - 5.0, W - inset * 2.0, 5.0), Color(0.16, 0.20, 0.10, a))
+		draw_rect(Rect2(inset, inset, 5.0, H - inset * 2.0), Color(0.16, 0.20, 0.10, a))
+		draw_rect(Rect2(W - inset - 5.0, inset, 5.0, H - inset * 2.0), Color(0.16, 0.20, 0.10, a))

@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "c3a554aa3f6449f5844a42c6b263f90b8d9f1bbc1ac4182a9eaca6de624e07d6",
-  "provenance": "Original scene artwork drawn in tools/build_s5_scene_models.py",
+  "provenance": "Original scene artwork drawn in tools/build_s5_scene_models.py；seed_orchard_backdrop.png 为 S7 接种子美术重构新增的田园背景板，由本机 ImageGen 生成后裁切缩放（提示词与处理步骤见 design/garden-guard/S7-接种子美术重构.md）",
   "license": "Original artwork for Garden Guard",
   "images": {
     "assets/garden_guard_s5_scene_models/field_default.svg": "72280f71414893a78862a5cbebbedd71727a6911080eadb1ee00e10ba0a5a6f4",
@@ -45,6 +45,7 @@
     "assets/garden_guard_s5_scene_models/scene_basket_crock.svg": "e1e04cc7d51f9ab8b58190bd1cc0b23ea9137635e5956a5fbcbe7c1b664a980f",
     "assets/garden_guard_s5_scene_models/scene_basket_trug.svg": "462638f5cf68f7091b45750c5a8de77193ce817e8f0f0c5341f235fe3ff65c44",
     "assets/garden_guard_s5_scene_models/scene_basket_hamper.svg": "44b4795f9ec9be16db80d9fb586eee5e15b697d6dad230c11aa7a1865f5a5bb2",
-    "assets/garden_guard_s5_scene_models/scene_basket_leafwrap.svg": "3c820b8cde267b578ada63418ce8539e97cb15ba027306982ff73e31f0ca24e5"
+    "assets/garden_guard_s5_scene_models/scene_basket_leafwrap.svg": "3c820b8cde267b578ada63418ce8539e97cb15ba027306982ff73e31f0ca24e5",
+    "assets/garden_guard_s5_scene_models/seed_orchard_backdrop.png": "28c9b9ae329ab5cee1d74dce05698589909abfaa08ab47bb026238a73c881793"
   }
 }
