@@ -1,0 +1,131 @@
+{
+  "id": "G1004",
+  "name": "铁壳护送",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "sample_after": 25,
+  "difficulty": {
+    "profile": "advanced",
+    "budget": 21.9
+  },
+  "design_intent": "几只重甲前后遮护两组药果，冲撞先吸引拦截，检验术式、截疗与阵地续航。",
+  "chapter": 1,
+  "chapter_name": "S7-1 样板验证",
+  "map": "M02",
+  "initial_food": 12,
+  "team_cap": 6,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "goal": "survive",
+  "unlock_after": null,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G1004_map"
+  ],
+  "recipe": {
+    "id": "G1004_map",
+    "name": "铁壳护送",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [0, 2],
+            [4, 2],
+            [4, 1],
+            [8, 1],
+            [8, 3],
+            [14, 3]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [3, 1],
+      [4, 3],
+      [6, 2],
+      [7, 2],
+      [9, 2],
+      [9, 4],
+      [11, 2],
+      [11, 4],
+      [13, 2],
+      [13, 4]
+    ],
+    "highground_pad": 0,
+    "wetland_cells": [],
+    "fertile_plot": 1,
+    "facility_cells": [
+      [8, 2]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "壳甲入场",
+      "threat_budget": 5.9,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 51},
+        {"enemy": "slime", "lane": 0, "at_tick": 102},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 153}
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "错开重甲",
+      "threat_budget": 9.8,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 29},
+        {"enemy": "slime", "lane": 0, "at_tick": 58},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 87},
+        {"enemy": "slime", "lane": 0, "at_tick": 116},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 145}
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "护送药果",
+      "threat_budget": 18.3,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 13},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 26},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 39},
+        {"enemy": "burrow_mole", "lane": 0, "at_tick": 98},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 121},
+        {"enemy": "slime", "lane": 0, "at_tick": 144},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 167},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 190},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 213}
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "两段护送",
+      "threat_budget": 21.9,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 16},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 32},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 48},
+        {"enemy": "roller", "lane": 0, "at_tick": 120},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 144},
+        {"enemy": "slime", "lane": 0, "at_tick": 168},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 192},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 242},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 258},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 274}
+      ]
+    }
+  ]
+}

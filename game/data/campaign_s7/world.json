@@ -1,0 +1,1492 @@
+{
+  "version": 1,
+  "id": "garden-guard",
+  "regions": [
+    {
+      "id": "region-01",
+      "name": "萝卜田",
+      "version": 2,
+      "chapters": [
+        {
+          "id": "chapter-01",
+          "number": 1,
+          "name": "小院起步",
+          "levels": [
+            {
+              "id": "G001",
+              "path": "res://data/campaign_s7/s7_1b/g001.json",
+              "revision": 3,
+              "unlock_after": null,
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g001.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g001.json"
+                }
+              ]
+            },
+            {
+              "id": "G002",
+              "path": "res://data/campaign_s7/s7_1b/g002.json",
+              "revision": 2,
+              "unlock_after": "G001",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g002.json"
+                }
+              ]
+            },
+            {
+              "id": "G003",
+              "path": "res://data/campaign_s7/s7_1b/g003.json",
+              "revision": 2,
+              "unlock_after": "G002",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g003.json"
+                }
+              ]
+            },
+            {
+              "id": "G004",
+              "path": "res://data/campaign_s7/s7_1b/g004.json",
+              "revision": 3,
+              "unlock_after": "G003",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g004.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g004.json"
+                }
+              ]
+            },
+            {
+              "id": "G005",
+              "path": "res://data/campaign_s7/s7_1b/g005.json",
+              "revision": 3,
+              "unlock_after": "G004",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g005.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g005.json"
+                }
+              ],
+              "theme": "M02"
+            },
+            {
+              "id": "G006",
+              "path": "res://data/campaign_s7/s7_1b/g006.json",
+              "revision": 2,
+              "unlock_after": "G005",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g006.json"
+                }
+              ]
+            },
+            {
+              "id": "G007",
+              "path": "res://data/campaign_s7/s7_1b/g007.json",
+              "revision": 2,
+              "unlock_after": "G006",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g007.json"
+                }
+              ]
+            },
+            {
+              "id": "G008",
+              "path": "res://data/campaign_s7/s7_1b/g008.json",
+              "revision": 3,
+              "unlock_after": "G007",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g008.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g008.json"
+                }
+              ]
+            },
+            {
+              "id": "G009",
+              "path": "res://data/campaign_s7/s7_1b/g009.json",
+              "revision": 3,
+              "unlock_after": "G008",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g009.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g009.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G010",
+              "path": "res://data/campaign_s7/s7_1b/g010.json",
+              "revision": 2,
+              "unlock_after": "G009",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g010.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chapter-02",
+          "number": 2,
+          "name": "竹间转角",
+          "levels": [
+            {
+              "id": "G011",
+              "path": "res://data/campaign_s7/s7_1b/g011.json",
+              "revision": 3,
+              "unlock_after": "G010",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g011.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g011.json"
+                }
+              ]
+            },
+            {
+              "id": "G012",
+              "path": "res://data/campaign_s7/s7_1b/g012.json",
+              "revision": 3,
+              "unlock_after": "G011",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g012.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign_s7/levels/g012.json"
+                }
+              ]
+            },
+            {
+              "id": "G013",
+              "path": "res://data/campaign_s7/s7_1b/g013.json",
+              "revision": 2,
+              "unlock_after": "G012",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g013.json"
+                }
+              ]
+            },
+            {
+              "id": "G014",
+              "path": "res://data/campaign_s7/s7_1b/g014.json",
+              "revision": 2,
+              "unlock_after": "G013",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g014.json"
+                }
+              ]
+            },
+            {
+              "id": "G015",
+              "path": "res://data/campaign_s7/s7_1b/g015.json",
+              "revision": 3,
+              "unlock_after": "G014",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g015.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g015.json"
+                }
+              ],
+              "theme": "M02"
+            },
+            {
+              "id": "G016",
+              "path": "res://data/campaign_s7/s7_1b/g016.json",
+              "revision": 2,
+              "unlock_after": "G015",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g016.json"
+                }
+              ]
+            },
+            {
+              "id": "G017",
+              "path": "res://data/campaign_s7/s7_1b/g017.json",
+              "revision": 2,
+              "unlock_after": "G016",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g017.json"
+                }
+              ]
+            },
+            {
+              "id": "G018",
+              "path": "res://data/campaign_s7/s7_1b/g018.json",
+              "revision": 2,
+              "unlock_after": "G017",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g018.json"
+                }
+              ]
+            },
+            {
+              "id": "G019",
+              "path": "res://data/campaign_s7/s7_1b/g019.json",
+              "revision": 3,
+              "unlock_after": "G018",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g019.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g019.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G020",
+              "path": "res://data/campaign_s7/s7_1b/g020.json",
+              "revision": 2,
+              "unlock_after": "G019",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g020.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chapter-03",
+          "number": 3,
+          "name": "田埂交汇",
+          "levels": [
+            {
+              "id": "G021",
+              "path": "res://data/campaign_s7/s7_1b/g021.json",
+              "revision": 2,
+              "unlock_after": "G020",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g021.json"
+                }
+              ]
+            },
+            {
+              "id": "G022",
+              "path": "res://data/campaign_s7/s7_1b/g022.json",
+              "revision": 2,
+              "unlock_after": "G021",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g022.json"
+                }
+              ]
+            },
+            {
+              "id": "G023",
+              "path": "res://data/campaign_s7/s7_1b/g023.json",
+              "revision": 2,
+              "unlock_after": "G022",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g023.json"
+                }
+              ]
+            },
+            {
+              "id": "G024",
+              "path": "res://data/campaign_s7/s7_1b/g024.json",
+              "revision": 2,
+              "unlock_after": "G023",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g024.json"
+                }
+              ]
+            },
+            {
+              "id": "G025",
+              "path": "res://data/campaign_s7/s7_1b/g025.json",
+              "revision": 3,
+              "unlock_after": "G024",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g025.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g025.json"
+                }
+              ],
+              "theme": "M02"
+            },
+            {
+              "id": "G026",
+              "path": "res://data/campaign_s7/s7_1b/g026.json",
+              "revision": 2,
+              "unlock_after": "G025",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g026.json"
+                }
+              ]
+            },
+            {
+              "id": "G027",
+              "path": "res://data/campaign_s7/s7_1b/g027.json",
+              "revision": 2,
+              "unlock_after": "G026",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g027.json"
+                }
+              ]
+            },
+            {
+              "id": "G028",
+              "path": "res://data/campaign_s7/s7_1b/g028.json",
+              "revision": 2,
+              "unlock_after": "G027",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g028.json"
+                }
+              ]
+            },
+            {
+              "id": "G029",
+              "path": "res://data/campaign_s7/s7_1b/g029.json",
+              "revision": 3,
+              "unlock_after": "G028",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g029.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g029.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G030",
+              "path": "res://data/campaign_s7/s7_1b/g030.json",
+              "revision": 2,
+              "unlock_after": "G029",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g030.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chapter-04",
+          "number": 4,
+          "name": "回折菜园",
+          "levels": [
+            {
+              "id": "G031",
+              "path": "res://data/campaign_s7/s7_1b/g031.json",
+              "revision": 2,
+              "unlock_after": "G030",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g031.json"
+                }
+              ]
+            },
+            {
+              "id": "G032",
+              "path": "res://data/campaign_s7/s7_1b/g032.json",
+              "revision": 2,
+              "unlock_after": "G031",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g032.json"
+                }
+              ]
+            },
+            {
+              "id": "G033",
+              "path": "res://data/campaign_s7/s7_1b/g033.json",
+              "revision": 2,
+              "unlock_after": "G032",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g033.json"
+                }
+              ]
+            },
+            {
+              "id": "G034",
+              "path": "res://data/campaign_s7/s7_1b/g034.json",
+              "revision": 2,
+              "unlock_after": "G033",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g034.json"
+                }
+              ]
+            },
+            {
+              "id": "G035",
+              "path": "res://data/campaign_s7/s7_1b/g035.json",
+              "revision": 3,
+              "unlock_after": "G034",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g035.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g035.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G036",
+              "path": "res://data/campaign_s7/s7_1b/g036.json",
+              "revision": 2,
+              "unlock_after": "G035",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g036.json"
+                }
+              ]
+            },
+            {
+              "id": "G037",
+              "path": "res://data/campaign_s7/s7_1b/g037.json",
+              "revision": 2,
+              "unlock_after": "G036",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g037.json"
+                }
+              ]
+            },
+            {
+              "id": "G038",
+              "path": "res://data/campaign_s7/s7_1b/g038.json",
+              "revision": 2,
+              "unlock_after": "G037",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g038.json"
+                }
+              ]
+            },
+            {
+              "id": "G039",
+              "path": "res://data/campaign_s7/s7_1b/g039.json",
+              "revision": 3,
+              "unlock_after": "G038",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g039.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g039.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G040",
+              "path": "res://data/campaign_s7/s7_1b/g040.json",
+              "revision": 2,
+              "unlock_after": "G039",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g040.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chapter-05",
+          "number": 5,
+          "name": "三路来客",
+          "levels": [
+            {
+              "id": "G041",
+              "path": "res://data/campaign_s7/s7_1b/g041.json",
+              "revision": 2,
+              "unlock_after": "G040",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g041.json"
+                }
+              ]
+            },
+            {
+              "id": "G042",
+              "path": "res://data/campaign_s7/s7_1b/g042.json",
+              "revision": 2,
+              "unlock_after": "G041",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g042.json"
+                }
+              ]
+            },
+            {
+              "id": "G043",
+              "path": "res://data/campaign_s7/s7_1b/g043.json",
+              "revision": 2,
+              "unlock_after": "G042",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g043.json"
+                }
+              ]
+            },
+            {
+              "id": "G044",
+              "path": "res://data/campaign_s7/s7_1b/g044.json",
+              "revision": 2,
+              "unlock_after": "G043",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g044.json"
+                }
+              ]
+            },
+            {
+              "id": "G045",
+              "path": "res://data/campaign_s7/s7_1b/g045.json",
+              "revision": 3,
+              "unlock_after": "G044",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g045.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g045.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G046",
+              "path": "res://data/campaign_s7/s7_1b/g046.json",
+              "revision": 2,
+              "unlock_after": "G045",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g046.json"
+                }
+              ]
+            },
+            {
+              "id": "G047",
+              "path": "res://data/campaign_s7/s7_1b/g047.json",
+              "revision": 2,
+              "unlock_after": "G046",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g047.json"
+                }
+              ]
+            },
+            {
+              "id": "G048",
+              "path": "res://data/campaign_s7/s7_1b/g048.json",
+              "revision": 2,
+              "unlock_after": "G047",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g048.json"
+                }
+              ]
+            },
+            {
+              "id": "G049",
+              "path": "res://data/campaign_s7/s7_1b/g049.json",
+              "revision": 3,
+              "unlock_after": "G048",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g049.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g049.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G050",
+              "path": "res://data/campaign_s7/s7_1b/g050.json",
+              "revision": 2,
+              "unlock_after": "G049",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g050.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "region-02",
+      "name": "田野深处",
+      "version": 2,
+      "chapters": [
+        {
+          "id": "chapter-06",
+          "number": 6,
+          "name": "桥头分防",
+          "levels": [
+            {
+              "id": "G051",
+              "path": "res://data/campaign_s7/s7_1b/g051.json",
+              "revision": 2,
+              "unlock_after": "G050",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g051.json"
+                }
+              ]
+            },
+            {
+              "id": "G052",
+              "path": "res://data/campaign_s7/s7_1b/g052.json",
+              "revision": 2,
+              "unlock_after": "G051",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g052.json"
+                }
+              ]
+            },
+            {
+              "id": "G053",
+              "path": "res://data/campaign_s7/s7_1b/g053.json",
+              "revision": 2,
+              "unlock_after": "G052",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g053.json"
+                }
+              ]
+            },
+            {
+              "id": "G054",
+              "path": "res://data/campaign_s7/s7_1b/g054.json",
+              "revision": 2,
+              "unlock_after": "G053",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g054.json"
+                }
+              ]
+            },
+            {
+              "id": "G055",
+              "path": "res://data/campaign_s7/s7_1b/g055.json",
+              "revision": 3,
+              "unlock_after": "G054",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g055.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g055.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G056",
+              "path": "res://data/campaign_s7/s7_1b/g056.json",
+              "revision": 2,
+              "unlock_after": "G055",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g056.json"
+                }
+              ]
+            },
+            {
+              "id": "G057",
+              "path": "res://data/campaign_s7/s7_1b/g057.json",
+              "revision": 2,
+              "unlock_after": "G056",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g057.json"
+                }
+              ]
+            },
+            {
+              "id": "G058",
+              "path": "res://data/campaign_s7/s7_1b/g058.json",
+              "revision": 2,
+              "unlock_after": "G057",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g058.json"
+                }
+              ]
+            },
+            {
+              "id": "G059",
+              "path": "res://data/campaign_s7/s7_1b/g059.json",
+              "revision": 3,
+              "unlock_after": "G058",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g059.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g059.json"
+                }
+              ],
+              "theme": "M03"
+            },
+            {
+              "id": "G060",
+              "path": "res://data/campaign_s7/s7_1b/g060.json",
+              "revision": 2,
+              "unlock_after": "G059",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g060.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chapter-07",
+          "number": 7,
+          "name": "环田纵深",
+          "levels": [
+            {
+              "id": "G061",
+              "path": "res://data/campaign_s7/s7_1b/g061.json",
+              "revision": 2,
+              "unlock_after": "G060",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g061.json"
+                }
+              ]
+            },
+            {
+              "id": "G062",
+              "path": "res://data/campaign_s7/s7_1b/g062.json",
+              "revision": 2,
+              "unlock_after": "G061",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g062.json"
+                }
+              ]
+            },
+            {
+              "id": "G063",
+              "path": "res://data/campaign_s7/s7_1b/g063.json",
+              "revision": 2,
+              "unlock_after": "G062",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g063.json"
+                }
+              ]
+            },
+            {
+              "id": "G064",
+              "path": "res://data/campaign_s7/s7_1b/g064.json",
+              "revision": 3,
+              "unlock_after": "G063",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g064.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g064.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G065",
+              "path": "res://data/campaign_s7/s7_1b/g065.json",
+              "revision": 2,
+              "unlock_after": "G064",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g065.json"
+                }
+              ]
+            },
+            {
+              "id": "G066",
+              "path": "res://data/campaign_s7/s7_1b/g066.json",
+              "revision": 2,
+              "unlock_after": "G065",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g066.json"
+                }
+              ]
+            },
+            {
+              "id": "G067",
+              "path": "res://data/campaign_s7/s7_1b/g067.json",
+              "revision": 2,
+              "unlock_after": "G066",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g067.json"
+                }
+              ]
+            },
+            {
+              "id": "G068",
+              "path": "res://data/campaign_s7/s7_1b/g068.json",
+              "revision": 2,
+              "unlock_after": "G067",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g068.json"
+                }
+              ]
+            },
+            {
+              "id": "G069",
+              "path": "res://data/campaign_s7/s7_1b/g069.json",
+              "revision": 2,
+              "unlock_after": "G068",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g069.json"
+                }
+              ]
+            },
+            {
+              "id": "G070",
+              "path": "res://data/campaign_s7/s7_1b/g070.json",
+              "revision": 3,
+              "unlock_after": "G069",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g070.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g070.json"
+                }
+              ],
+              "theme": "M02"
+            }
+          ]
+        },
+        {
+          "id": "chapter-08",
+          "number": 8,
+          "name": "四口守望",
+          "levels": [
+            {
+              "id": "G071",
+              "path": "res://data/campaign_s7/s7_1b/g071.json",
+              "revision": 2,
+              "unlock_after": "G070",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g071.json"
+                }
+              ]
+            },
+            {
+              "id": "G072",
+              "path": "res://data/campaign_s7/s7_1b/g072.json",
+              "revision": 2,
+              "unlock_after": "G071",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g072.json"
+                }
+              ]
+            },
+            {
+              "id": "G073",
+              "path": "res://data/campaign_s7/s7_1b/g073.json",
+              "revision": 2,
+              "unlock_after": "G072",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g073.json"
+                }
+              ]
+            },
+            {
+              "id": "G074",
+              "path": "res://data/campaign_s7/s7_1b/g074.json",
+              "revision": 2,
+              "unlock_after": "G073",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g074.json"
+                }
+              ]
+            },
+            {
+              "id": "G075",
+              "path": "res://data/campaign_s7/s7_1b/g075.json",
+              "revision": 3,
+              "unlock_after": "G074",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g075.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g075.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G076",
+              "path": "res://data/campaign_s7/s7_1b/g076.json",
+              "revision": 2,
+              "unlock_after": "G075",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g076.json"
+                }
+              ]
+            },
+            {
+              "id": "G077",
+              "path": "res://data/campaign_s7/s7_1b/g077.json",
+              "revision": 2,
+              "unlock_after": "G076",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g077.json"
+                }
+              ]
+            },
+            {
+              "id": "G078",
+              "path": "res://data/campaign_s7/s7_1b/g078.json",
+              "revision": 2,
+              "unlock_after": "G077",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g078.json"
+                }
+              ]
+            },
+            {
+              "id": "G079",
+              "path": "res://data/campaign_s7/s7_1b/g079.json",
+              "revision": 2,
+              "unlock_after": "G078",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g079.json"
+                }
+              ]
+            },
+            {
+              "id": "G080",
+              "path": "res://data/campaign_s7/s7_1b/g080.json",
+              "revision": 3,
+              "unlock_after": "G079",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g080.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g080.json"
+                }
+              ],
+              "theme": "M02"
+            }
+          ]
+        },
+        {
+          "id": "chapter-09",
+          "number": 9,
+          "name": "交叉火线",
+          "levels": [
+            {
+              "id": "G081",
+              "path": "res://data/campaign_s7/s7_1b/g081.json",
+              "revision": 2,
+              "unlock_after": "G080",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g081.json"
+                }
+              ]
+            },
+            {
+              "id": "G082",
+              "path": "res://data/campaign_s7/s7_1b/g082.json",
+              "revision": 2,
+              "unlock_after": "G081",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g082.json"
+                }
+              ]
+            },
+            {
+              "id": "G083",
+              "path": "res://data/campaign_s7/s7_1b/g083.json",
+              "revision": 2,
+              "unlock_after": "G082",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g083.json"
+                }
+              ]
+            },
+            {
+              "id": "G084",
+              "path": "res://data/campaign_s7/s7_1b/g084.json",
+              "revision": 2,
+              "unlock_after": "G083",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g084.json"
+                }
+              ]
+            },
+            {
+              "id": "G085",
+              "path": "res://data/campaign_s7/s7_1b/g085.json",
+              "revision": 3,
+              "unlock_after": "G084",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g085.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g085.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G086",
+              "path": "res://data/campaign_s7/s7_1b/g086.json",
+              "revision": 2,
+              "unlock_after": "G085",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g086.json"
+                }
+              ]
+            },
+            {
+              "id": "G087",
+              "path": "res://data/campaign_s7/s7_1b/g087.json",
+              "revision": 2,
+              "unlock_after": "G086",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g087.json"
+                }
+              ]
+            },
+            {
+              "id": "G088",
+              "path": "res://data/campaign_s7/s7_1b/g088.json",
+              "revision": 2,
+              "unlock_after": "G087",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g088.json"
+                }
+              ]
+            },
+            {
+              "id": "G089",
+              "path": "res://data/campaign_s7/s7_1b/g089.json",
+              "revision": 2,
+              "unlock_after": "G088",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g089.json"
+                }
+              ]
+            },
+            {
+              "id": "G090",
+              "path": "res://data/campaign_s7/s7_1b/g090.json",
+              "revision": 3,
+              "unlock_after": "G089",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g090.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g090.json"
+                }
+              ],
+              "theme": "M02"
+            }
+          ]
+        },
+        {
+          "id": "chapter-10",
+          "number": 10,
+          "name": "百夜萝卜田",
+          "levels": [
+            {
+              "id": "G091",
+              "path": "res://data/campaign_s7/s7_1b/g091.json",
+              "revision": 2,
+              "unlock_after": "G090",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g091.json"
+                }
+              ]
+            },
+            {
+              "id": "G092",
+              "path": "res://data/campaign_s7/s7_1b/g092.json",
+              "revision": 2,
+              "unlock_after": "G091",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g092.json"
+                }
+              ]
+            },
+            {
+              "id": "G093",
+              "path": "res://data/campaign_s7/s7_1b/g093.json",
+              "revision": 2,
+              "unlock_after": "G092",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g093.json"
+                }
+              ]
+            },
+            {
+              "id": "G094",
+              "path": "res://data/campaign_s7/s7_1b/g094.json",
+              "revision": 2,
+              "unlock_after": "G093",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g094.json"
+                }
+              ]
+            },
+            {
+              "id": "G095",
+              "path": "res://data/campaign_s7/s7_1b/g095.json",
+              "revision": 3,
+              "unlock_after": "G094",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g095.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g095.json"
+                }
+              ],
+              "theme": "M01"
+            },
+            {
+              "id": "G096",
+              "path": "res://data/campaign_s7/s7_1b/g096.json",
+              "revision": 2,
+              "unlock_after": "G095",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g096.json"
+                }
+              ]
+            },
+            {
+              "id": "G097",
+              "path": "res://data/campaign_s7/s7_1b/g097.json",
+              "revision": 2,
+              "unlock_after": "G096",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g097.json"
+                }
+              ]
+            },
+            {
+              "id": "G098",
+              "path": "res://data/campaign_s7/s7_1b/g098.json",
+              "revision": 2,
+              "unlock_after": "G097",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g098.json"
+                }
+              ]
+            },
+            {
+              "id": "G099",
+              "path": "res://data/campaign_s7/s7_1b/g099.json",
+              "revision": 3,
+              "unlock_after": "G098",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g099.json"
+                },
+                {
+                  "revision": 2,
+                  "path": "res://data/campaign100/g099.json"
+                }
+              ],
+              "theme": "M02"
+            },
+            {
+              "id": "G100",
+              "path": "res://data/campaign_s7/s7_1b/g100.json",
+              "revision": 2,
+              "unlock_after": "G099",
+              "history": [
+                {
+                  "revision": 1,
+                  "path": "res://data/campaign100/g100.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sample_revisions": {
+    "G1001": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1001.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1001.json",
+      "revision": 2
+    },
+    "G1002": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1002.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1002.json",
+      "revision": 2
+    },
+    "G1003": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1003.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1003.json",
+      "revision": 2
+    },
+    "G1004": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1004.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1004.json",
+      "revision": 2
+    },
+    "G1005": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1005.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1005.json",
+      "revision": 2
+    },
+    "G1006": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1006.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1006.json",
+      "revision": 2
+    },
+    "G1007": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1007.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1007.json",
+      "revision": 2
+    },
+    "G1008": {
+      "history": [
+        {
+          "revision": 1,
+          "path": "res://data/campaign_s7/samples/g1008.json"
+        }
+      ],
+      "path": "res://data/campaign_s7/s7_1b/g1008.json",
+      "revision": 2
+    }
+  }
+}

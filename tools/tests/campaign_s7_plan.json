@@ -1,0 +1,33 @@
+{
+  "id": "G301",
+  "content_revision": 1,
+  "name": "田埂防守候选",
+  "chapter": 31,
+  "chapter_name": "试验章节",
+  "unlock_after": "G100",
+  "goal": "survive",
+  "map": "M02",
+  "map_template": "single_straight",
+  "initial_food": 9,
+  "team_cap": 4,
+  "difficulty": {"profile": "standard", "budget": 6},
+  "available_recruits": ["bigmouth", "healer", "fog", "mushroom", "longneck"],
+  "waves": [
+    {
+      "name": "探路",
+      "budget": 4,
+      "groups": [{"formation": "scout", "cadence": "paired", "lane": 0, "start_tick": 0}]
+    },
+    {
+      "name": "密集分裂",
+      "budget": 6,
+      "groups": [{"formation": "clump", "cadence": "tight", "lane": 0, "start_tick": 0}]
+    },
+    {
+      "name": "护送压力",
+      "budget": 6,
+      "groups": [{"formation": ["armored_escort", "ranged_cover"], "cadence": "guarded",
+                  "lane": 0, "start_tick": 0}]
+    }
+  ]
+}

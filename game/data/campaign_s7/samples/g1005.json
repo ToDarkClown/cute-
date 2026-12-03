@@ -1,0 +1,136 @@
+{
+  "id": "G1005",
+  "name": "后排照应",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "sample_after": 18,
+  "difficulty": {
+    "profile": "standard",
+    "budget": 14.6
+  },
+  "design_intent": "投筐怪从分路压近，长颈有远程点杀空间，医师可缓解伤势。",
+  "chapter": 1,
+  "chapter_name": "S7-1 样板验证",
+  "map": "M01",
+  "initial_food": 11,
+  "team_cap": 6,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "goal": "survive",
+  "unlock_after": null,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G1005_map"
+  ],
+  "recipe": {
+    "id": "G1005_map",
+    "name": "后排照应",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [0, 2],
+            [8, 2],
+            [8, 3],
+            [14, 3]
+          ],
+          [
+            [0, 5],
+            [10, 5],
+            [10, 3],
+            [14, 3]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [3, 1],
+      [4, 4],
+      [5, 3],
+      [6, 6],
+      [7, 3],
+      [9, 4],
+      [10, 2],
+      [12, 2],
+      [12, 4],
+      [13, 4]
+    ],
+    "highground_pad": 0,
+    "wetland_cells": [],
+    "fertile_plot": 1,
+    "facility_cells": [
+      [6, 2],
+      [8, 5]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "散队与投筐",
+      "threat_budget": 6.4,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "shell_thrower", "lane": 0, "at_tick": 64, "throw_damage": 10},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 128},
+        {"enemy": "slime", "lane": 1, "at_tick": 135},
+        {"enemy": "slime", "lane": 1, "at_tick": 182}
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "上下交替",
+      "threat_budget": 9.2,
+      "spawns": [
+        {"enemy": "armadillo", "lane": 1, "at_tick": 0},
+        {"enemy": "slime", "lane": 1, "at_tick": 53},
+        {"enemy": "shell_thrower", "lane": 1, "at_tick": 106, "throw_damage": 10},
+        {"enemy": "slime", "lane": 0, "at_tick": 150},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 159},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 210},
+        {"enemy": "slime", "lane": 0, "at_tick": 270}
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "护送后排",
+      "threat_budget": 13.6,
+      "spawns": [
+        {"enemy": "armadillo", "lane": 0, "at_tick": 0},
+        {"enemy": "shell_thrower", "lane": 0, "at_tick": 32, "throw_damage": 10},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 64},
+        {"enemy": "slime", "lane": 0, "at_tick": 96},
+        {"enemy": "shell_thrower", "lane": 1, "at_tick": 120, "throw_damage": 10},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 128},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 168},
+        {"enemy": "slime", "lane": 1, "at_tick": 216},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 264}
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "双路狙击",
+      "threat_budget": 14.6,
+      "spawns": [
+        {"enemy": "shell_thrower", "lane": 1, "at_tick": 0, "throw_damage": 10},
+        {"enemy": "shell_thrower", "lane": 1, "at_tick": 35, "throw_damage": 10},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 70},
+        {"enemy": "slime", "lane": 0, "at_tick": 105},
+        {"enemy": "slime", "lane": 1, "at_tick": 105},
+        {"enemy": "shell_thrower", "lane": 0, "at_tick": 139, "throw_damage": 10},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 140},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 173},
+        {"enemy": "slime", "lane": 0, "at_tick": 207},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 241}
+      ]
+    }
+  ]
+}

@@ -16,6 +16,14 @@ const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
+const S7_1B_CROPS := {
+	"leafy": {"main_food": 1, "fertile_food": 0},
+	"daikon": {"main_food": 4, "fertile_food": 1},
+	"edamame": {"main_food": 7, "fertile_food": 1},
+	"carrot": {"main_food": 1, "fertile_food": 1},
+	"tomato": {"main_food": 3, "fertile_food": 2},
+	"pumpkin": {"main_food": 6, "fertile_food": 2},
+}
 var cosmetic_shop = Cosmetics.new()
 const Economy = preload("res://scripts/garden_guard/economy/rules.gd")
 const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
@@ -75,11 +83,16 @@ func fresh() -> Dictionary:
 	Progress.install(s)
 	Cosmetics.install(s.profile)
 	Wallet.initialize(s.profile, true)
+	s.profile.campaign_recruits = campaign.progression.initial.duplicate() if campaign != null else ["bigmouth", "healer"]
 	return s
 func crop(id: String) -> Dictionary:
 	if not state.battle.is_empty() and not is_s5() and not Garden.NEW_CROPS.has(id):
 		return lookup(active_data().crops, id)
-	return super.crop(id)
+	var spec := super.crop(id)
+	if is_s5() and state.battle.get("campaign_snapshot", {}).get("level", {}).get("farm_revision") == Balance.CAMPAIGN_S7_1B and S7_1B_CROPS.has(id):
+		spec = spec.duplicate()
+		spec.merge(S7_1B_CROPS[id], true)
+	return spec
 func crop_name(id: String) -> String:
 	return Garden.crop_name(id)
 func is_s5() -> bool:return state.battle.get("ruleset","")=="S5"
@@ -126,7 +139,8 @@ func map_data() -> Dictionary:
 		# per-enemy movement, targeting, or range previews.
 		if not is_same(geometry_route,state.battle.route):
 			geometry_route=state.battle.route
-			geometry_map=lookup(data.maps,state.battle.map).duplicate(true)
+			var map_spec := lookup(data.maps, state.battle.map)
+			geometry_map = (lookup(data.maps, "M01") if map_spec.is_empty() else map_spec).duplicate(true)
 			geometry_map.paths=geometry_route.lanes;geometry_map.pads=geometry_route.pads;geometry_map.facility_path_fraction=[.4,.6]
 			lane_lengths=[]
 			for path in geometry_map.paths:
@@ -187,6 +201,8 @@ func migrate(old: Dictionary) -> Dictionary:
 			activity.duration = 0
 		Companion.Arcade.Slots.migrate_fruit(current.camp)
 		activity = current.camp.activity
+		preserve_campaign_permissions(current.profile)
+		install_campaign_recruits(current.profile)
 		# Modal pauses are transient across application restarts.
 		if not activity.is_empty():
 			activity.paused = false
@@ -197,6 +213,8 @@ func migrate(old: Dictionary) -> Dictionary:
 	if not s.battle.is_empty() and not s.battle.has("ruleset"):s.battle.ruleset="S4"
 	var previous=state;state=s;grant_s5();Progress.install(s);Cosmetics.install(s.profile);state=previous
 	Wallet.initialize(s.profile, false)
+	preserve_campaign_permissions(s.profile)
+	install_campaign_recruits(s.profile)
 	return s
 func migrate_settings(settings: Dictionary) -> void:
 	# The retired rig stored its own selection. The current picker persists
@@ -277,7 +295,46 @@ func talent_price(id: String) -> int:
 func talent_gate(id: String) -> String:
 	return Economy.talent_gate(id, Progress.NODES)
 
+func preserve_campaign_permissions(profile: Dictionary) -> void:
+	if profile.has("campaign_recruits"):
+		return
+	profile.campaign_legacy_systems = {
+		"tools": profile.tools.duplicate(),
+		"crops": profile.crops.duplicate(),
+		"third_plot": profile.third_plot,
+	}
+
+func install_campaign_recruits(profile: Dictionary) -> void:
+	if not profile.has("campaign_recruits"):
+		profile.campaign_recruits = profile.unlocked.duplicate()
+	if campaign == null:
+		return
+	for actor in campaign.progression.recruit_after:
+		if campaign.progression.recruit_after[actor] not in profile.cleared:
+			continue
+		if actor not in profile.campaign_recruits:
+			profile.campaign_recruits.append(actor)
+		if actor not in profile.unlocked:
+			profile.unlocked.append(actor)
+
+func can_recruit(actor: String) -> bool:
+	return actor in state.battle.get("campaign_recruits", state.profile.unlocked)
+
+func placement_error(actor: String, pad: int, moving_id: int = -1) -> String:
+	if not can_recruit(actor):
+		return "守卫尚未解锁 · " + guard_unlock_hint(actor)
+	return super.placement_error(actor, pad, moving_id)
+
+func escort_lane() -> int:
+	return mini(1, map_data().paths.size() - 1)
+
 func guard_unlock_hint(actor: String) -> String:
+	if campaign != null and campaign.is_campaign(state.battle.get("level", "")):
+		var gate: String = campaign.progression.recruit_after.get(actor, "")
+		return "通关 " + gate + " 解锁" if not gate.is_empty() else "初始开放"
+	return companion_unlock_hint(actor)
+
+func companion_unlock_hint(actor: String) -> String:
 	if actor in ["deepseek","claude"]:return "天赋树解锁"
 	return "通关 "+unlock_requirement(actor)+" 解锁"
 
@@ -298,15 +355,19 @@ func buy_tree_talent(id: String) -> bool:
 	if not last_error.is_empty():
 		report_economy_rejection("purchase_blocked")
 		return false
-	var node: Dictionary=Progress.NODES[id]
 	var p: Dictionary=state.profile
 	var before := state.duplicate(true)
 	if not Wallet.spend(p, talent_price(id), "talent", "talent/"+id).ok:return false
+	grant_tree_node(id)
+	update_achievements()
+	return commit_economy(before)
+
+func grant_tree_node(id: String) -> void:
+	var node: Dictionary = Progress.NODES[id]
+	var p: Dictionary = state.profile
 	p.tree.append(id)
 	if node.has("actor") and not node.actor in p.unlocked:p.unlocked.append(node.actor)
 	if node.has("tool") and not node.tool in p.tools:p.tools.append(node.tool)
-	update_achievements()
-	return commit_economy(before)
 
 func talent(id: String) -> bool:
 	if state.battle.has("tree"):return false
@@ -323,7 +384,7 @@ func achievement_progress() -> Dictionary:
 		if score>=Companion.Arcade.GOALS[kind][1]:arcade_high+=1
 	return {
 		"wins":p.settled.size(),
-		"campaign":p.cleared.filter(func(id):return id.begins_with("G")).size(),
+		"campaign":p.cleared.filter(func(id):return campaign.positions.has(id)).size(),
 		"harvests":p.garden_harvests,
 		"games":p.arcade_completed,
 		"talents":p.tree.size(),
@@ -335,7 +396,10 @@ func update_achievements() -> void:
 	var p: Dictionary=state.profile
 	var progress=achievement_progress()
 	for entry in Progress.ACHIEVEMENTS:
-		if entry[0] in p.achievements or progress[entry[3]]<entry[4]:continue
+		if entry[0] in p.achievements:continue
+		if entry[0] == "campaign":
+			if not campaign.original_ids.all(func(id): return id in p.cleared):continue
+		elif progress[entry[3]] < entry[4]:continue
 		p.achievements.append(entry[0])
 		p.achievement_tips.append(entry[0])
 
@@ -345,6 +409,9 @@ func unlock_clear(id: String) -> void:
 		var milestone=campaign.level(id).get("legacy_milestone","")
 		if not milestone.is_empty() and not milestone in state.profile.cleared:state.profile.cleared.append(milestone);super.unlock_clear(milestone)
 	grant_s5()
+	if campaign != null:
+		install_campaign_recruits(state.profile)
+
 func start_mission(assist: bool = false, level_id: String = "L01", modifier: String = "", elite: bool = false, retry: bool = false) -> bool:
 	var previous=state.battle.duplicate(true)
 	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
@@ -353,6 +420,11 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.armor_revision=1
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:b.seed=previous.seed
 	var custom=campaign.is_campaign(level_id)
+	if custom and not retry:
+		install_campaign_recruits(state.profile)
+		b.campaign_recruits = state.profile.campaign_recruits.duplicate()
+	elif custom and previous.has("campaign_recruits"):
+		b.campaign_recruits = previous.campaign_recruits.duplicate()
 	var recipe=level().get("recipe",{}) if custom else {}
 	var recipe_id=recipe.id if custom else Routes.select(s5,level_id,b.seed,state.profile.route_history,level_id in state.profile.cleared)
 	var variant="A"
@@ -366,6 +438,19 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.talents=[]
 	b.lane_rules="simultaneous_v1"
 	b.tools=["whistle_focus","radish_aid"]
+	if custom and (not retry or previous.has("campaign_systems")):
+		var grandfathered: Dictionary = state.profile.get("campaign_legacy_systems", {})
+		b.campaign_systems = previous.campaign_systems.duplicate(true) if retry and previous.has("campaign_systems") else {
+			"facilities": not grandfathered.is_empty() or campaign.progression.facilities_after in state.profile.cleared,
+			"third_plot": grandfathered.get("third_plot", false) or campaign.progression.third_plot_after in state.profile.cleared,
+			"locked_crops": campaign.progression.crops_after.keys().filter(
+				func(id): return campaign.progression.crops_after[id] not in state.profile.cleared and id not in grandfathered.get("crops", [])),
+			"locked_tools": campaign.progression.tools_after.keys().filter(
+				func(id): return campaign.progression.tools_after[id] not in state.profile.cleared and id not in grandfathered.get("tools", [])),
+		}
+	if not b.get("campaign_systems", {}).get("third_plot", true) and b.plots.size() == 3:
+		b.plots.resize(2)
+		b.plot_crops.resize(2)
 	b.tool_capacity=3 if "commands" in b.tree else 2
 	b.commands_left=b.tool_capacity
 	b.food+=starting_food_bonus(b.tree)
@@ -377,6 +462,42 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	Balance.install(self,previous,retry)
 	starting_snapshot={}
 	return true
+
+func start_campaign_sample(id: String) -> bool:
+	if id not in campaign.sample_ids():
+		return false
+	return start_campaign_preview(id)
+
+func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: bool = false) -> bool:
+	var prior_clears: Array
+	if campaign.entries.has(id):
+		prior_clears = campaign.predecessors(id)
+	else:
+		if id not in campaign.sample_ids():
+			return false
+		campaign.enable_samples()
+		campaign.install(self)
+		var sample: Dictionary = campaign.level(id)
+		if not Campaign.validate(sample).is_empty():
+			return false
+		prior_clears = campaign.ids().slice(0, sample.get("sample_after", 0))
+	state = fresh()
+	for cleared_id in prior_clears:
+		state.profile.cleared.append(cleared_id)
+		unlock_clear(cleared_id)
+	if all_recruits:
+		grant_campaign_preview_recruits()
+	if full_tree:
+		for talent_id in Progress.NODES:
+			grant_tree_node(talent_id)
+	return start_mission(false, id)
+
+func grant_campaign_preview_recruits() -> void:
+	var profile: Dictionary = state.profile
+	profile.campaign_recruits = campaign.progression.initial + campaign.progression.recruit_after.keys()
+	for actor in profile.campaign_recruits:
+		if actor not in profile.unlocked:
+			profile.unlocked.append(actor)
 
 func starting_food_bonus(tree: Array) -> int:
 	return (2 if "nurture" in tree else 0)+(1 if "pantry" in tree else 0)
@@ -438,7 +559,16 @@ func facility_position(slot: int) -> Vector2:
 		var point := Routes.point(cells[slot])
 		return Vector2(point[0], point[1])
 	return enemy_position({"lane":slot,"distance":path_length(slot)*(.4 if slot%2==0 else .6)})
+func facilities_open() -> bool:
+	return state.battle.get("campaign_systems", {}).get("facilities", true)
+
+func tool_open(id: String) -> bool:
+	return id not in state.battle.get("campaign_systems", {}).get("locked_tools", [])
+
 func equip_facility(slot: int,id: String) -> bool:
+	if not facilities_open():
+		last_error = "首通 " + campaign.progression.facilities_after + " 后开放路线设施"
+		return false
 	if not is_s5():return super.equip_facility(slot,id)
 	var b=state.battle
 	if b.phase!="prep":last_error="准备期才能布设设施";return false
@@ -464,7 +594,9 @@ func facility_cost(id: String) -> int:
 func stats(actor: String) -> Dictionary:
 	if state.battle.is_empty() or is_balance_v2():
 		var b=state.battle
-		var key=str(b.get("id",""))+"/"+b.get("form","")+"/"+str(b.get("tree",[]).hash())+"/"+str(b.get("upgrades",[]).hash())
+		var snapshot: Dictionary = b.get("balance_snapshot", {})
+		var revision: String = snapshot.get("stat_revision", snapshot.get("tuning_revision", ""))
+		var key=str(b.get("id",""))+"/"+revision+"/"+b.get("form","")+"/"+str(b.get("tree",[]).hash())+"/"+str(b.get("upgrades",[]).hash())
 		if key!=balance_stats_key:balance_stats_key=key;balance_stats_cache.clear()
 		if not balance_stats_cache.has(actor):balance_stats_cache[actor]=Balance.stats(self,actor)
 		return balance_stats_cache[actor].duplicate()
@@ -509,6 +641,14 @@ func effective_interval(g: Dictionary) -> int:
 	if g.buff_until>state.battle.tick:multiplier*=g.buff_multiplier
 	if "highground" in level().enabled_terrain and g.pad==state.battle.route.highground_pad and g.actor in ["longneck","mushroom","deepseek","claude"]:multiplier*=1.1
 	return maxi(1,int(round(base*multiplier)))
+func apply_preset(slot: int, fill: bool = false) -> bool:
+	if state.battle.has("campaign_recruits") and slot >= 0 and slot < state.profile.presets.size():
+		for unit in state.profile.presets[slot].get("units", []):
+			if not can_recruit(unit.actor):
+				last_error = "布阵草案包含尚未开放主线招募的守卫"
+				return false
+	return super.apply_preset(slot, fill)
+
 func place(actor: String, pad: int, moving_id: int = -1) -> bool:
 	if is_s5() and moving_id>=0:return false
 	if not super.place(actor,pad,moving_id):return false
@@ -558,7 +698,7 @@ func start_wave() -> bool:
 	for g in b.guardians:
 		g.skill_in=0;g.seal_shield_pool=0
 		if is_balance_v2():combat.prepare_guardian(g)
-	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(1)*.15
+	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(escort_lane())*.15
 	return true
 func is_fertile_plot(index: int) -> bool:
 	return is_s5() and "fertile" in level().enabled_terrain and index == state.battle.route.fertile_plot
@@ -579,6 +719,9 @@ func plot_harvest_food(index: int) -> int:
 	amount += int(is_s5() and "harvest_yield" in battle.get("tree", []))
 	return amount
 
+func battle_crop_open(id: String) -> bool:
+	return id in state.profile.crops and id not in state.battle.get("campaign_systems", {}).get("locked_crops", [])
+
 func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String:
 	if not is_s5():
 		if Garden.NEW_CROPS.has(crop_id):return "新作物可在后续塔防主线种植"
@@ -588,7 +731,11 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 	var handling=b.phase=="goal";var old_phase=b.phase
 	if handling and not mature(index):return "目标处理只允许收获成熟作物"
 	if handling:b.phase="prep"
-	var ripe=mature(index);var before=b.plots[index];var result=super.farm(index,clear,crop_id)
+	var ripe = mature(index)
+	if b.plots[index] == -1 and not clear and not battle_crop_open(crop_id):
+		if handling:b.phase = old_phase
+		return "这类种子尚未在主线开放"
+	var before=b.plots[index];var result=super.farm(index,clear,crop_id)
 	if handling:b.phase=old_phase
 	if ripe and before>=0 and b.plots[index]==-1:
 		b.harvest_count+=1;b.report.harvest=b.harvest_count
@@ -619,7 +766,7 @@ func repair(basket: int = -1) -> bool:
 func tool_preview(id: String, p: Vector2, target_id: int = -1) -> Array:
 	if is_balance_v2():return combat.tool_preview(id,p,target_id)
 	var b=state.battle;var tool=lookup(s5.tools,id);var targets=[]
-	if not is_s5() or b.phase!="battle" or not id in b.tools or b.commands_left<=0 or b.food<ACTIVE_SKILL_FOOD_COST:return []
+	if not is_s5() or b.phase!="battle" or not id in b.tools or not tool_open(id) or b.commands_left<=0 or b.food<ACTIVE_SKILL_FOOD_COST:return []
 	if tool.is_empty():return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<stats(g.actor).hp)
@@ -742,7 +889,7 @@ func reward_candidates() -> Array:
 	var b=state.battle;var pool=[]
 	for u in data.upgrades:
 		if u.id in b.upgrades:continue
-		if u.target in s5.companions and not u.target in state.profile.unlocked:continue
+		if u.target in s5.companions and not can_recruit(u.target):continue
 		if u.id=="double_block" and stats("bigmouth").block>=(3 if is_balance_v2() else 2):continue
 		if u.id=="tidal_push" and b.form=="deepseek_pool":continue
 		if u.id=="paper_shield" and b.form=="claude_trap":continue
@@ -768,7 +915,7 @@ func offer(source: String, kind: String = "ordinary") -> void:
 		options = RouteUpgrades.candidates(self, survivors, rng)
 		b.reward_rng = rng[0]
 	elif kind=="form":
-		var rng=[b.reward_rng];var actors=["bigmouth","mushroom","bell","deepseek","claude"].filter(func(id):return id in state.profile.unlocked)
+		var rng=[b.reward_rng];var actors=["bigmouth","mushroom","bell","deepseek","claude"].filter(func(id):return can_recruit(id))
 		while not actors.is_empty() and options.size()<3:
 			var i=Routes.uniform(rng,actors.size());var actor=actors.pop_at(i);var forms=rules.forms.filter(func(f):return f.actor==actor);options.append(forms[Routes.uniform(rng,forms.size())].id)
 		b.reward_rng=rng[0]
@@ -800,7 +947,7 @@ func finish_wave() -> void:
 		wave_end_survivors = b.guardians.filter(func(g): return g.hp > 0)
 	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
 	if b.wave+1==level().waves.size():
-		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(1)
+		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(escort_lane())
 		if b.goal.kind=="harvest" and b.harvest_count<2:
 			b.goal.result="needs_harvest"
 			# Parent must not settle a premature victory; defer the final transition.
@@ -823,9 +970,12 @@ func settle() -> bool:
 	if battle.id in state.profile.settled:
 		if economy_dev != null:economy_dev.reject("duplicate")
 		return false
+	if campaign.sample_entries.has(battle.level):
+		battle.coins_earned = 0
+		return false
 	var before := state.duplicate(true)
 	if not super.settle():return false
-	var quote := Economy.battle_quote(battle.level, battle.first_clear)
+	var quote := Economy.battle_quote(battle.level, battle.first_clear, level().get("economy", {}))
 	if battle.get("economy_version", 0) != Economy.VERSION:
 		quote = {"base": Progress.CLEAR_COINS * int(Economy.config().legacy_multiplier), "chapter": 0, "replay": 0}
 	var earned := Wallet.credit(state.profile, int(quote.base + quote.chapter + quote.replay),
@@ -840,6 +990,7 @@ func settle() -> bool:
 	update_achievements()
 	return commit_economy(before)
 func archive_report() -> void:
+	if campaign.sample_entries.has(state.battle.get("level", "")):return
 	if is_s5() and state.battle.get("goal_deferred",false) and state.battle.phase!="defeat":return
 	if is_s5():state.battle.report.goal=state.battle.goal.duplicate(true)
 	super.archive_report()

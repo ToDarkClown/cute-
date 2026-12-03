@@ -7,7 +7,9 @@ func profile_for(m: RefCounted, level_id: String) -> void:
 	super.profile_for(m,level_id)
 	var args:=OS.get_cmdline_user_args()
 	if "--before-support" in args or "--before-tuning" in args:
-		var old_level: Dictionary=m.campaign.base_level(level_id)
+		var old_level: Dictionary = m.Campaign.read_json("res://data/campaign100/" + level_id.to_lower() + ".json")
+		old_level.team_cap = mini(old_level.recipe.pad_cells.size(), m.Balance.campaign_team_cap(m.Balance.campaign_number(level_id)))
+		old_level.initial_food += 3 * maxi(0, old_level.team_cap - 6)
 		if "--before-tuning" in args:m.Balance.install_support_enemies(old_level)
 		m.campaign.overrides[level_id]=old_level
 	if "--full-economy-tree" in args:
@@ -32,19 +34,19 @@ func spend(m: RefCounted,strategy: int) -> void:
 	var b=m.state.battle
 	for index in range(b.plots.size()):
 		if m.mature(index):m.farm(index)
-		if b.plots[index]==-1:m.farm(index,false,"leafy" if "leafy" in m.state.profile.crops else "daikon")
+		if b.plots[index]==-1:m.farm(index,false,"leafy" if m.battle_crop_open("leafy") else "daikon")
 	for g in b.guardians.duplicate():
 		if g.hp<=0:m.recall(g.id)
 	var roster=["bigmouth","longneck","healer","mushroom","longneck","mushroom","fog","longneck"] if strategy==0 else ["longneck","mushroom","longneck","fog","mushroom","longneck","bell","longneck"]
 	if strategy==2:roster=["longneck","healer","longneck","mushroom","fog","healer","mushroom","longneck","bigmouth","longneck","mushroom","longneck"]
 	if strategy==3:roster=["longneck","mushroom","healer","fog","fog","longneck","mushroom","longneck","healer","mushroom","longneck","longneck"]
-	if not "longneck" in m.state.profile.unlocked:roster=["bigmouth","bigmouth","healer","bigmouth"]
+	if not m.can_recruit("longneck"):roster=["bigmouth","bigmouth","mushroom","fog","healer"]
 	var remaining={}
 	for existing in b.guardians:remaining[existing.actor]=remaining.get(existing.actor,0)+1
 	var missing=[]
 	for index in range(m.team_cap()):
 		var wanted=roster[index%roster.size()]
-		if not wanted in m.state.profile.unlocked:wanted="longneck" if "longneck" in m.state.profile.unlocked else "bigmouth"
+		if not m.can_recruit(wanted):wanted="longneck" if m.can_recruit("longneck") else "bigmouth"
 		if remaining.get(wanted,0)>0:remaining[wanted]-=1
 		else:missing.append(wanted)
 	for actor in missing:

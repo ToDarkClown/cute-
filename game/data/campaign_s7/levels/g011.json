@@ -1,0 +1,345 @@
+{
+  "id": "G011",
+  "name": "011 · 双弯萝卜田",
+  "stage": "S5",
+  "map": "M01",
+  "initial_food": 10,
+  "granary_hp": 10,
+  "waves": [
+    {
+      "wave": 1,
+      "name": "重甲压线",
+      "profile": "armor",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 80
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 136
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "侧路快攻",
+      "profile": "rush",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 24
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 48
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 72
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 80
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 104
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 128
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 152
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 72
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 80
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 144
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 152
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 80
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 112
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 136
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 168
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 192
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 224
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 248
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 304
+        }
+      ]
+    }
+  ],
+  "unlock_after": "G010",
+  "first_clear_unlocks": [],
+  "hp_multiplier": 1.0,
+  "team_cap": 5,
+  "elite_offer": true,
+  "seedling_objective": true,
+  "route_pool": [
+    "G011_map"
+  ],
+  "goal": "survive",
+  "teach": [],
+  "note": "两路较早合流。在弯道旁布置射程较大的守卫，可以覆盖来路和合流段。",
+  "enabled_terrain": [
+    "highground"
+  ],
+  "allow_gate_switch": false,
+  "chapter": 2,
+  "chapter_name": "竹间转角",
+  "recipe": {
+    "id": "G011_map",
+    "name": "前沿合守",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "highground_pad": 2,
+    "wetland_cells": [
+      [
+        7,
+        4
+      ]
+    ],
+    "facility_cells": [
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "fertile_plot": 2
+  },
+  "legacy_milestone": "",
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "campaign_rules": 2,
+  "content_revision": 2,
+  "difficulty": "standard"
+}

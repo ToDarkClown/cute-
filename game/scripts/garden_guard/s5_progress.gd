@@ -11,8 +11,8 @@ const PROFILE_KEYS := ["coins","last_coin_mission","tree","achievements","achiev
 const NODES := {
 	"roots": {"name":"扎根", "parent":"", "cost":6, "at":Vector2(345,755), "icon":"sprout_icon", "effect":"所有守卫的作用范围 +8。"},
 	"watch": {"name":"守望", "parent":"roots", "cost":12, "at":Vector2(108,651), "icon":"heart_icon", "effect":"大嘴基础普通伤害 +15%，医师每次治疗 +1。"},
-	"orbit": {"name":"球场来客", "parent":"watch", "cost":24, "at":Vector2(67,536), "actor":"deepseek", "effect":"解锁篮球鸡，可在出征时招募，也可邀请至小院。"},
-	"paper": {"name":"萝卜来客", "parent":"watch", "cost":24, "at":Vector2(214,566), "actor":"claude", "effect":"解锁萝卜猫，可在出征时招募，也可邀请至小院。"},
+	"orbit": {"name":"球场来客", "parent":"watch", "cost":24, "at":Vector2(67,536), "actor":"deepseek", "effect":"解锁篮球鸡的营地伙伴资格。主线招募条件见守卫列表。"},
+	"paper": {"name":"萝卜来客", "parent":"watch", "cost":24, "at":Vector2(214,566), "actor":"claude", "effect":"解锁萝卜猫的营地伙伴资格。主线招募条件见守卫列表。"},
 	"reach": {"name":"高枝", "parent":"roots", "cost":12, "at":Vector2(346,647), "icon":"crop_edamame", "effect":"长颈、菇灵、篮球鸡和萝卜猫的攻击范围再 +12。"},
 	"strike": {"name":"强韧枝芽", "parent":"reach", "cost":20, "at":Vector2(371,544), "icon":"leaf_projectile", "effect":"长颈、菇灵、篮球鸡和萝卜猫的基础普通伤害 +15%。"},
 	"nurture": {"name":"厚土", "parent":"strike", "cost":30, "at":Vector2(328,442), "icon":"crop_daikon", "effect":"每次出征的初始粮食 +2。"},
@@ -43,7 +43,7 @@ const NODES := {
 const ACHIEVEMENTS := [
 	["first_clear","第一夜","通关任意一场塔防", "wins",1],
 	["ten_clears","守夜人","累计通关 10 场塔防","wins",10],
-	["campaign","百田巡守","通关全部 100 个主线关卡","campaign",100],
+	["campaign","百田巡守","通关首批 100 个主线关卡","campaign",100],
 	["first_crop","第一篮收成","在小院收获 1 次","harvests",1],
 	["twenty_crops","满篱菜香","在小院累计收获 20 次","harvests",20],
 	["first_arcade","小院开场","结算 1 局小游戏","games",1],

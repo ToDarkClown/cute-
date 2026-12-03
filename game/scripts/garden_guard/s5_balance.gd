@@ -26,7 +26,37 @@ static var thrower_data: Dictionary={}
 static var support_data: Dictionary={}
 static var tuning_data: Dictionary={}
 static var tuned_values: Dictionary={}
+const AUTHORED_STATS := "campaign_s7_1_r2"
+const AUTHORED_STATS_EARLIER := "campaign_s7_1"
+const CAMPAIGN_S7_1B := "campaign_s7_1b"
+# Used for comparisons that freeze an original mainline queue as authored data.
+const AUTHORED_TUNED_CONTROL := "campaign_support_control"
+static var authored_values: Dictionary = {}
 static var pre_refresh_values: Dictionary={}
+
+static func authored_config(revision: String = AUTHORED_STATS) -> Dictionary:
+	if not revision in [AUTHORED_STATS_EARLIER, AUTHORED_STATS, CAMPAIGN_S7_1B, AUTHORED_TUNED_CONTROL]:
+		return {}
+	if not authored_values.has(revision):
+		var values := tuned_config().duplicate(true)
+		values.stat_revision = revision
+		for guardian in values.guardians:
+			if guardian.id == "longneck":
+				if revision != AUTHORED_TUNED_CONTROL:
+					guardian.cost += 1
+				if revision in [AUTHORED_STATS, CAMPAIGN_S7_1B]:
+					guardian.interval_ticks = 22
+				if revision == CAMPAIGN_S7_1B:
+					guardian.radius = 184
+					guardian.skill.bonus_damage = 3
+					guardian.skill.trigger = "每第4次有效普通攻击附加3点物理伤害。跨波保留计数。"
+		if revision == CAMPAIGN_S7_1B:
+			for enemy in values.enemies:
+				if enemy.id == "shell_slime":
+					enemy.physical_resist_pct = 58
+					enemy.skill = "58%物理抗性，受到完整术式伤害。"
+		authored_values[revision] = values
+	return authored_values[revision]
 
 static func support() -> Dictionary:
 	if support_data.is_empty():
@@ -99,6 +129,9 @@ static func valid_throw_spawn(level: Dictionary, wave: int, spawn: Dictionary) -
 	var level_id: String=level.id
 	var number:=campaign_number(level_id)
 	var damage=spawn.get("throw_damage")
+	if level.get("campaign_rules", 1) == 2:
+		var armor = spawn.get("throw_armor", 0)
+		return spawn.enemy == SHELL_THROWER and not spawn.get("elite", false) 			and damage is int and damage >= 1 and damage <= 40 and armor is int and armor >= 0 and armor <= 50
 	if level.get("tuning_revision")==TUNING_REVISION:
 		if spawn.enemy!=SHELL_THROWER or spawn.get("elite",false):return false
 		var rank: int=tuning().classic.get(level_id,{}).get("rank",number)
@@ -299,14 +332,14 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 			b.balance_level=previous.balance_level.duplicate(true);b.hp_multiplier=b.balance_level.hp_multiplier
 			if not b.level.begins_with("G"):
 				b.food+=b.balance_level.initial_food-m.level(b.level).initial_food
-			if not b.balance_level.has("tuning_revision"):
+			if not b.balance_level.has("tuning_revision") and b.balance_level.get("campaign_rules", 1) == 1:
 				if b.has("campaign_snapshot"):
-					var shipped: Dictionary=m.campaign.base_level(b.level)
+					var shipped: Dictionary=m.campaign.base_level(b.level, b.campaign_snapshot.level.get("content_revision", 1))
 					var saved_level: Dictionary=b.campaign_snapshot.level
 					var updated:=saved_level.duplicate()
 					updated.team_cap=shipped.team_cap
 					updated.initial_food=shipped.initial_food
-					if updated==shipped:
+					if not shipped.is_empty() and updated==shipped:
 						b.campaign_snapshot.level=updated
 						b.balance_level.team_cap=updated.team_cap
 						b.balance_level.initial_food=updated.initial_food
@@ -320,18 +353,21 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	# expeditions enter v2. Conversion is an explicit editor operation.
 	if b.level.begins_with("G") and m.level().get("balance_revision","")!=REVISION:return
 	b.balance_level=m.level(b.level).duplicate(true)
+	var authored: bool = b.balance_level.get("campaign_rules", 1) == 2
 	var tuned: bool=b.balance_level.get("tuning_revision")==TUNING_REVISION
-	b.balance_revision=REVISION;b.balance_snapshot=(tuned_config() if tuned else config()).duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
+	b.balance_revision=REVISION;b.balance_snapshot=(authored_config(b.balance_level.get("stat_revision", AUTHORED_STATS)) if authored else tuned_config() if tuned else config()).duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
 	b.hp_multiplier=b.balance_level.hp_multiplier
+	if authored and b.modifier != "rich" and not b.elite:
+		return
 	# Freeze modifier/elite additions once, without the v1 first-spawn rewrite.
 	for index in range(b.balance_level.waves.size()):
 		var queue=b.balance_level.waves[index].spawns
 		var end=0
 		for spawn in queue:end=maxi(end,spawn.at_tick)
-		if b.modifier=="rich":queue.append({"enemy":"slime","lane":0,"at_tick":end+40});queue.append({"enemy":"slime","lane":1,"at_tick":end+80})
+		if b.modifier=="rich":queue.append({"enemy":"slime","lane":0,"at_tick":end+40});queue.append({"enemy":"slime","lane":m.escort_lane(),"at_tick":end+80})
 		if b.elite and index==1 and not queue.any(func(s):return s.get("elite",false)):queue.append({"enemy":"armadillo","lane":0,"at_tick":end+100,"elite":true})
 		queue.sort_custom(func(a,c):return a.at_tick<c.at_tick if a.at_tick!=c.at_tick else a.lane<c.lane)
-	if not tuned:install_campaign_throws(b.balance_level)
+	if not tuned and not authored:install_campaign_throws(b.balance_level)
 
 static func damage(raw: int,resistance: int,penetration: int = 0) -> int:
 	return maxi(1,roundi(raw*(100-clampi(resistance-penetration,0,60))/100.0))

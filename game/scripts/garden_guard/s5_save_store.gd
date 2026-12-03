@@ -175,7 +175,7 @@ func valid_serial(value: Variant) -> bool:
 			return reject("小院托管配置无效")
 	for section in ["profile","camp","settings"]:
 		for key in defaults[section]:
-			if key in ["economy_version", "economy", "production_plots"]:continue
+			if key in ["economy_version", "economy", "production_plots", "campaign_recruits"]:continue
 			if not s[section].has(key):return reject("缺少字段"+section+"/"+key)
 	if not p.last_coin_mission is String or (not p.last_coin_mission.is_empty() and not p.last_coin_mission in p.settled):return reject("金币结算记录无效")
 	if not unique(p.tree,progress_rules.NODES.keys()):return reject("天赋树节点无效")
@@ -215,6 +215,12 @@ func valid_serial(value: Variant) -> bool:
 		if preset.has("crops") and (not preset.crops is Array or preset.crops.any(func(id): return not id in crop_ids)):
 			return reject("草案种子无效")
 	if not unique(p.unlocked,ids(model.data.guardians)) or not unique(p.tools,ids(model.s5.tools)):return reject("未知伙伴或工具")
+	if p.has("campaign_recruits") and not unique(p.campaign_recruits, p.unlocked):
+		return reject("主线招募进度无效")
+	if p.has("campaign_legacy_systems"):
+		var prior = p.campaign_legacy_systems
+		if not prior is Dictionary or not prior.get("third_plot") is bool or not unique(prior.get("tools"), p.tools) or not unique(prior.get("crops"), p.crops):
+			return reject("旧档主线系统权限无效")
 	if not c.selected_companion_id in p.unlocked or c.guardian!=c.selected_companion_id:return reject("生活伙伴不同步")
 	if not c.meals is Dictionary or c.meals.size()!=4 or not c.tastes is Array:return reject("料理记录无效")
 	var total=0;var taste_ids=[]
@@ -399,6 +405,16 @@ func valid_serial(value: Variant) -> bool:
 		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
 		var problem=model.Campaign.validate(b.campaign_snapshot.get("level"))
 		if not problem.is_empty():return reject("关卡快照："+problem)
+	if b.has("campaign_recruits") and not unique(b.campaign_recruits, p.get("campaign_recruits", p.unlocked)):
+		return reject("战斗招募快照无效")
+	if b.has("campaign_systems"):
+		var systems = b.campaign_systems
+		if not systems is Dictionary or not systems.get("facilities") is bool or not unique(systems.get("locked_tools"), model.campaign.progression.tools_after.keys()):
+			return reject("战斗开放系统快照无效")
+		if systems.has("third_plot") and not systems.third_plot is bool:
+			return reject("战斗田格开放快照无效")
+		if systems.has("locked_crops") and not unique(systems.locked_crops, model.campaign.progression.crops_after.keys()):
+			return reject("战斗种子开放快照无效")
 	var balance_v2=b.get("balance_revision")=="S5-2"
 	if balance_v2:
 		var balance_issue=BalanceSave.validate(model,b)
@@ -438,7 +454,7 @@ func valid_serial(value: Variant) -> bool:
 	if b.guardians.size()>model.team_cap() or b.enemies.size()>100 or b.pending.size()>100 or b.seals.size()>model.team_cap():return reject("实体容量越界")
 	var entity_ids=[];var pads=[]
 	for g in b.guardians:
-		if not g is Dictionary or not g.get("actor") in p.unlocked or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,10 if balance_v2 else 6,true):return reject("守卫状态无效")
+		if not g is Dictionary or not model.can_recruit(g.get("actor", "")) or not number(g.get("pad"),0,b.route.pads.size()-1,true) or g.pad in pads or not number(g.get("hp"),0,model.stats(g.actor).hp) or not number(g.get("shield"),0,10 if balance_v2 else 6,true):return reject("守卫状态无效")
 		pads.append(g.pad)
 		if g.has("paid"):
 			var base_cost: int = model.Balance.definition(model,g.actor).cost if balance_v2 else model.definition(g.actor).cost
@@ -460,7 +476,7 @@ func valid_serial(value: Variant) -> bool:
 		if not b.goal.get("hp") is Array or b.goal.hp.size()!=2:return reject("双筐缺失")
 		for hp in b.goal.hp:
 			if not number(hp,0,6,true):return reject("粮筐生命越界")
-	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(1)):return reject("运菜车无效")
+	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(model.escort_lane())):return reject("运菜车无效")
 	for reward in b.reward_queue:
 		if not reward is Dictionary or not reward.get("source") is String or not reward.get("kind") in ["form","ordinary"] or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
 		var allowed: Array = route_ids if reward.kind == "form" else ["field_rations"] + ids(model.data.upgrades)
@@ -498,7 +514,7 @@ func load_serial() -> Variant:
 func persist_migration(state: Dictionary) -> bool:
 	var notice: String = error
 	var disk: Variant = read_file(folder+"/save.json")
-	if disk is Dictionary and valid(disk) and disk.profile.has("economy_version"):
+	if disk is Dictionary and valid(disk) and disk.profile.has("economy_version") and disk.profile.has("campaign_recruits"):
 		error = notice
 		return true
 	if not save(state):
@@ -533,6 +549,10 @@ func save_serial(s: Dictionary) -> bool:
 			if (original_valid or valid(candidate)) and not candidate.profile.has("economy_version"):
 				if DirAccess.copy_absolute(candidate_path, original) != OK:
 					return reject("保留经济迁移原档失败")
+	if original_valid and s.profile.has("campaign_recruits") and not old.profile.has("campaign_recruits"):
+		var backup: String = folder + "/save.campaign-original.json"
+		if not FileAccess.file_exists(backup) and DirAccess.copy_absolute(dest, backup) != OK:
+			return reject("主线进度迁移备份失败，原档保留")
 	if original_valid and number(old.get("schema_version"),1,4,true):
 		for stage in [3,4]:
 			var backup=folder+"/save.s%d-original.json" % stage

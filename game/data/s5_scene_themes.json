@@ -9,12 +9,12 @@
     "tile": "s5_scene_grass_02",
     "tile_alpha": 0.16,
     "wash": [
-     "#e9eecb",
-     "#cfdcae",
+     "#e6edc0",
+     "#c6dca0",
      "#f2ebc9"
     ],
     "wash_alpha": 0.46,
-    "tint": "#ffffff",
+    "tint": "#efffeb",
     "soil_patch": "s5_scene_patch_soil",
     "moss_patch": "s5_scene_patch_moss",
     "grass_patch": "s5_scene_patch_grass",
@@ -87,19 +87,35 @@
     },
     "ground": {
      "items": [
-      "s5_scene_grass_tuft",
       "s5_scene_flower_patch",
-      "s5_scene_fern"
+      "s5_scene_flower_patch",
+      "s5_scene_grass_tuft"
      ],
      "count": 18,
      "scale": [
-      0.24,
-      0.36
+      0.3,
+      0.44
      ]
     }
    },
    "granary": "s5_scene_bld_granary",
-   "entry": "forest"
+   "entry": "forest",
+   "detail": {
+    "style": "clover",
+    "count": 14
+   },
+   "composition": {
+    "groves": 3,
+    "edge_clumps": 3,
+    "props": 2,
+    "ground_drifts": 4
+   },
+   "pad": {
+    "soil": "#9c8f62",
+    "soil_light": "#b9aa7c",
+    "tuft": "s5_scene_grass_tuft",
+    "flower": "s5_scene_flower_patch"
+   }
   },
   "M02": {
    "id": "golden_wheat",
@@ -107,30 +123,31 @@
    "ground": {
     "base": "s5_scene_base_wheat",
     "tile": "s5_scene_wheat",
-    "tile_alpha": 0.12,
+    "tile_alpha": 0.19,
     "wash": [
-     "#f6e7b4",
-     "#e9cf8b",
-     "#f7efd0"
+     "#ffe5a5",
+     "#e5c77d",
+     "#ffedbf"
     ],
-    "wash_alpha": 0.3,
-    "tint": "#fffaf0",
+    "wash_alpha": 0.55,
+    "tint": "#fff9e5",
     "soil_patch": "s5_scene_patch_soil",
     "moss_patch": "s5_scene_patch_moss",
     "grass_patch": "s5_scene_patch_grass",
-    "patch_alpha": 0.4,
+    "patch_alpha": 0.26,
     "vignette": "#7a5c2f",
-    "vignette_alpha": 0.18
+    "vignette_alpha": 0.18,
+    "patch_tint": "#f6cd90"
    },
    "road": {
     "texture": "s5_scene_dirt",
-    "tint": "#efe3cd",
-    "shoulder": "#57442a",
-    "rut": "#7d5c33",
+    "tint": "#f9d7a0",
+    "shoulder": "#806035",
+    "rut": "#8b6134",
     "gravel": "s5_scene_prop_stones",
     "fringe": [
      "s5_scene_grass_tuft",
-     "s5_scene_bush_dark"
+     "s5_scene_prop_haystack"
     ],
     "fringe_density": 1.6
    },
@@ -162,6 +179,7 @@
      "items": [
       "s5_scene_prop_haystack",
       "s5_scene_prop_signpost",
+      "s5_scene_prop_haystack",
       "s5_scene_prop_crate"
      ],
      "count": 4,
@@ -179,6 +197,12 @@
      "scale": [
       0.7,
       0.9
+     ],
+     "yard": [
+      "s5_scene_prop_haystack",
+      "s5_scene_prop_crate",
+      "s5_scene_prop_barrel",
+      "s5_scene_prop_haystack"
      ]
     },
     "ground": {
@@ -194,7 +218,24 @@
     }
    },
    "granary": "s5_scene_bld_granary",
-   "entry": "field"
+   "entry": "field",
+   "detail": {
+    "style": "stubble",
+    "count": 26
+   },
+   "composition": {
+    "groves": 1,
+    "edge_clumps": 2,
+    "props": 5,
+    "ground_drifts": 3
+   },
+   "granary_tint": "#ffebbd",
+   "pad": {
+    "soil": "#ab7e4d",
+    "soil_light": "#d4a468",
+    "tuft": "s5_scene_grass_tuft",
+    "flower": ""
+   }
   },
   "M03": {
    "id": "forest_wetland",
@@ -202,31 +243,32 @@
    "ground": {
     "base": "s5_scene_base_wetland",
     "tile": "s5_scene_moss",
-    "tile_alpha": 0.22,
+    "tile_alpha": 0.15,
     "wash": [
-     "#c3d2b2",
-     "#a9bfa4",
-     "#d7e2c8"
+     "#a8ceba",
+     "#83bcb2",
+     "#c1dac7"
     ],
-    "wash_alpha": 0.46,
-    "tint": "#f2fff4",
+    "wash_alpha": 0.7,
+    "tint": "#b5fffb",
     "soil_patch": "s5_scene_patch_soil",
     "moss_patch": "s5_scene_patch_moss",
     "grass_patch": "s5_scene_patch_grass",
-    "patch_alpha": 0.6,
-    "vignette": "#2f4438",
-    "vignette_alpha": 0.2
+    "patch_alpha": 0.56,
+    "vignette": "#244e49",
+    "vignette_alpha": 0.2,
+    "patch_tint": "#9cd6be"
    },
    "road": {
     "texture": "s5_scene_dirt",
-    "tint": "#efe3cd",
-    "shoulder": "#5f6448",
-    "rut": "#54452f",
+    "tint": "#cfdbc2",
+    "shoulder": "#496e63",
+    "rut": "#46544b",
     "gravel": "s5_scene_prop_stones",
     "fringe": [
      "s5_scene_fern",
      "s5_scene_wet_marsh",
-     "s5_scene_bush_dark"
+     "s5_scene_wet_reeds"
     ],
     "fringe_density": 1.6
    },
@@ -278,23 +320,46 @@
      "scale": [
       0.5,
       0.62
+     ],
+     "yard": [
+      "s5_scene_wet_log",
+      "s5_scene_prop_barrel",
+      "s5_scene_wet_reeds",
+      "s5_scene_wet_mushroom"
      ]
     },
     "ground": {
      "items": [
       "s5_scene_wet_marsh",
-      "s5_scene_fern",
-      "s5_scene_grass_tuft"
+      "s5_scene_wet_reeds",
+      "s5_scene_fern"
      ],
      "count": 16,
      "scale": [
-      0.24,
-      0.38
+      0.32,
+      0.47
      ]
     }
    },
    "granary": "s5_scene_bld_granary",
-   "entry": "forest"
+   "entry": "forest",
+   "detail": {
+    "style": "rushes",
+    "count": 24
+   },
+   "composition": {
+    "groves": 4,
+    "edge_clumps": 4,
+    "props": 4,
+    "ground_drifts": 5
+   },
+   "granary_tint": "#d8ece3",
+   "pad": {
+    "soil": "#778d70",
+    "soil_light": "#a0ad88",
+    "tuft": "s5_scene_fern",
+    "flower": "s5_scene_wet_mushroom"
+   }
   }
  }
 }

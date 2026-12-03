@@ -1,0 +1,107 @@
+{
+  "id": "G1001",
+  "name": "一道田埂",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "sample_after": 0,
+  "difficulty": {
+    "profile": "relaxed",
+    "budget": 5.4
+  },
+  "design_intent": "单路拦截和治疗，末波测试快慢交替。",
+  "chapter": 1,
+  "chapter_name": "S7-1 样板验证",
+  "map": "M01",
+  "initial_food": 7,
+  "team_cap": 4,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "goal": "survive",
+  "unlock_after": null,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [],
+  "route_pool": [
+    "G1001_map"
+  ],
+  "recipe": {
+    "id": "G1001_map",
+    "name": "一道田埂",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [0, 3],
+            [6, 3],
+            [6, 4],
+            [14, 4]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [2, 2],
+      [5, 2],
+      [5, 4],
+      [7, 5],
+      [9, 3],
+      [10, 5],
+      [12, 3],
+      [13, 5]
+    ],
+    "highground_pad": 0,
+    "wetland_cells": [],
+    "fertile_plot": 1,
+    "facility_cells": [
+      [7, 4]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "上路练习",
+      "threat_budget": 2,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "slime", "lane": 0, "at_tick": 46}
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "接力拦截",
+      "threat_budget": 3,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "slime", "lane": 0, "at_tick": 50},
+        {"enemy": "slime", "lane": 0, "at_tick": 100}
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "轮到快怪",
+      "threat_budget": 3.4,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 39},
+        {"enemy": "slime", "lane": 0, "at_tick": 78}
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "两个时段",
+      "threat_budget": 5.4,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 36},
+        {"enemy": "slime", "lane": 0, "at_tick": 72},
+        {"enemy": "slime", "lane": 0, "at_tick": 160},
+        {"enemy": "slime", "lane": 0, "at_tick": 195}
+      ]
+    }
+  ]
+}

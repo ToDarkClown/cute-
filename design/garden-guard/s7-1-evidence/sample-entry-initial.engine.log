@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/garden_guard/s5_app.gd".
+   at: GDScript::reload (res://scripts/garden_guard/app.gd:1)
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/garden_guard/s5_app.gd".
+   at: GDScript::reload (res://scripts/garden_guard/app.gd:1)
+ERROR: Failed to load script "res://scripts/garden_guard/app.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid access to property or key 'model' on a base object of type 'Node'.
+   at: run (res://tests/s7_campaign_sample_entry_test.gd:17)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_campaign_sample_entry_test.gd:17)

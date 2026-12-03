@@ -10,11 +10,19 @@ func _initialize() -> void:call_deferred("run")
 func run() -> void:
 	var m=Model.new();var store=Store.new();var seen=[]
 	var last_cap:=0
-	check(m.campaign.cached_levels.is_empty() and m.campaign.ids().size()==100,"startup loads only the campaign index")
-	check(m.level("G055").id=="G055" and m.campaign.cached_levels.size()==1,"looking up one map loads only that map")
-	check(m.campaign.levels.size()==100,"100 authored levels")
-	for id in m.campaign.levels:
-		var l=m.campaign.levels[id];var issue=m.Campaign.validate(l)
+	# This historical regression checks the original 100 authored files.
+	# The S7 core suite exercises the current production manifest instead.
+	for id in m.campaign.original_ids:
+		var entry: Dictionary = m.campaign.entries[id]
+		entry.path = "res://data/campaign100/" + id.to_lower() + ".json"
+		entry.revision = 1
+		entry.erase("theme")
+	check(m.campaign.shipped.is_empty() and m.campaign.ids().size()==100,"startup loads only the campaign index")
+	check(m.level("G055").id=="G055" and m.campaign.shipped.size()==1,"looking up one map loads only that map")
+	var original_levels: Dictionary = m.campaign.levels
+	check(original_levels.size()==100,"100 authored levels")
+	for id in original_levels:
+		var l=original_levels[id];var issue=m.Campaign.validate(l)
 		check(issue.is_empty(),id+" "+issue)
 		var key=JSON.stringify(l.recipe.variants[0].paths);check(not key in seen,"distinct geometry "+id);seen.append(key)
 		if l.unlock_after!=null and not l.unlock_after in m.state.profile.cleared:m.state.profile.cleared.append(l.unlock_after);m.unlock_clear(l.unlock_after)
@@ -60,21 +68,21 @@ func run() -> void:
 	check(store.valid(m.state),"custom wave may use a single entrance")
 	check(m.wave_queue().all(func(spawn):return spawn.lane==1),"planned single entrance matches production spawn queue")
 	for invalid in [123,null,{},[],"camp_decor_unknown","camp_decor_09",""]:
-		var malformed: Dictionary=m.campaign.levels.G001.duplicate(true)
+		var malformed: Dictionary=original_levels.G001.duplicate(true)
 		malformed.first_clear_unlocks=[invalid]
 		check(m.Campaign.validate(malformed)=="未知首通奖励","invalid reward rejects cleanly: "+str(invalid))
 		var bad: Dictionary=m.state.duplicate(true)
 		bad.battle.campaign_snapshot.level=malformed
 		check(not store.valid(bad),"malformed snapshot reward cannot enter save: "+str(invalid))
 	for valid_unlock in m.Campaign.CLEAR_UNLOCKS:
-		var edited: Dictionary=m.campaign.levels.G001.duplicate(true)
+		var edited: Dictionary=original_levels.G001.duplicate(true)
 		edited.first_clear_unlocks=[valid_unlock]
 		check(m.Campaign.validate(edited).is_empty(),"supported reward remains editable: "+valid_unlock)
 	for invalid_name in [null,123,{},[],""," ","路".repeat(49)]:
-		var malformed: Dictionary=m.campaign.levels.G001.duplicate(true)
+		var malformed: Dictionary=original_levels.G001.duplicate(true)
 		malformed.recipe.name=invalid_name
 		check(m.Campaign.validate(malformed)=="道路名称需要1至48个字符","invalid road name rejects before menus use it")
-	var missing_name: Dictionary=m.campaign.levels.G001.duplicate(true)
+	var missing_name: Dictionary=original_levels.G001.duplicate(true)
 	missing_name.recipe.erase("name")
 	check(not m.Campaign.validate(missing_name).is_empty(),"missing road name is rejected")
 	var report={"assertions":assertions,"failures":failures}

@@ -3,7 +3,6 @@ extends RefCounted
 ## from the same meadow material as the ground so they sit in the terrain
 ## instead of floating on it; selection and hover stay separate from the art.
 
-const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const ENTRY_CHEVRON_SIZE := Vector2(20,24)
 const PAD_SIZE := Vector2(76, 60)
@@ -12,7 +11,6 @@ static var art: RefCounted
 static var entry_chevron: Texture2D
 static var facility_glow: GradientTexture2D
 static var pad_cache: Texture2D
-static var granary_cache: Texture2D
 static var stone_cache: Texture2D
 
 static func tex(alias: String) -> Texture2D:
@@ -36,13 +34,13 @@ static func spot_noise(p: Vector2, index: int) -> float:
 ## Trodden ground where a guardian can stand. Built from overlapping soft discs
 ## instead of one textured circle: the round patch edge was the reason a pad
 ## read as a mud pit sitting on the meadow.
-static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool) -> void:
+static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool, material: Dictionary = {}) -> void:
 	var soft := Anchor.soft_shadow()
 	var contact := Anchor.contact_shadow()
 	# Contact shade first: a broken ring of dry soil, then the compacted centre.
 	_soft_disc(canvas, p + Vector2(1, 5), Vector2(46, 29), Color("585a36"), .26, soft)
-	_soft_disc(canvas, p + Vector2(0, 1), Vector2(36, 22), Color("9c8f62"), .52, contact)
-	_soft_disc(canvas, p + Vector2(-3, -3), Vector2(25, 15), Color("b9aa7c"), .40, contact)
+	_soft_disc(canvas, p + Vector2(0, 1), Vector2(36, 22), Color(material.get("soil", "#9c8f62")), .52, contact)
+	_soft_disc(canvas, p + Vector2(-3, -3), Vector2(25, 15), Color(material.get("soil_light", "#b9aa7c")), .40, contact)
 	# A thin dark rim seats the trodden patch in the meadow. Without it the soft
 	# discs have no edge and the pad reads as a fog blob instead of ground.
 	canvas.draw_set_transform(p + Vector2(0, 1), 0.0, Vector2(1, .62))
@@ -65,7 +63,7 @@ static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool) -> void:
 				Color(1.0, .98, .92, .52 + spot_noise(p, i + 3) * .18))
 	# Grass and the odd flower grow over the rim, breaking the silhouette so the
 	# pad merges with the field instead of ending on a clean ellipse.
-	var tuft := tex("s5_scene_grass_tuft")
+	var tuft := tex(material.get("tuft", "s5_scene_grass_tuft"))
 	if tuft:
 		for i in range(5 if not raised else 3):
 			var angle2 := TAU * (float(i) + .55) / (5.0 if not raised else 3.0) + spot_noise(p, i + 21) * .9
@@ -73,7 +71,7 @@ static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool) -> void:
 			var height := (14.0 if not raised else 12.0) * (.82 + spot_noise(p, i + 29) * .5)
 			canvas.draw_texture_rect(tuft, Rect2(at2 - Vector2(height * .5, height * .80), Vector2(height, height)),
 				false, Color(1, 1, 1, .72))
-	var flowers := tex("s5_scene_flower_patch")
+	var flowers := tex(material.get("flower", "s5_scene_flower_patch"))
 	if flowers and not raised:
 		for i in range(2):
 			if spot_noise(p, i + 41) < .46:
@@ -211,17 +209,14 @@ static func route_entry(canvas: CanvasItem, point: Vector2, direction: Vector2, 
 	canvas.draw_set_transform(Vector2.ZERO)
 
 static func granary(canvas: CanvasItem, point: Vector2, scale: float,
-		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0) -> void:
-	var texture := granary_cache
-	if texture == null:
-		granary_cache = tex("s5_scene_bld_granary")
-		texture = granary_cache
+		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0, scene: Dictionary = {}) -> void:
+	var texture := tex(scene.get("granary", "s5_scene_bld_granary"))
 	var size := Vector2(384, 384) * scale * .38
 	# A worn earth apron and a soft contact shadow seat the building. Both are
 	# measured from the drawn footprint, not from an arbitrary multiplier: the
 	# old shadow was wider than the stone foundation, so the light under the
 	# walls read as a gap and the barn looked like it was hovering.
-	var soil := tex("s5_scene_patch_soil")
+	var soil := tex(scene.get("ground", {}).get("soil_patch", "s5_scene_patch_soil"))
 	if soil:
 		var apron := Vector2(size.x * 1.30, size.x * .40)
 		canvas.draw_texture_rect(soil, Rect2(point - Vector2(apron.x * .5, apron.y * .30), apron), false, Color(1, 1, 1, .62))
@@ -245,7 +240,7 @@ static func granary(canvas: CanvasItem, point: Vector2, scale: float,
 	var rect := Rect2(point + shake - Vector2(size.x * .5, size.y * .95), size)
 	# Damage is read at a glance from a dusty tint as well as the cracks; the
 	# building itself never changes shape, so its silhouette stays familiar.
-	var tint := Color(1, 1, 1).lerp(Color(.72, .68, .66), clampf(damage, 0.0, 1.0) * .62)
+	var tint := Color(scene.get("granary_tint", "#ffffff")).lerp(Color(.72, .68, .66), clampf(damage, 0.0, 1.0) * .62)
 	canvas.draw_texture_rect(texture, rect, false, tint)
 	if damage > 0.02:
 		granary_damage(canvas, rect, damage)

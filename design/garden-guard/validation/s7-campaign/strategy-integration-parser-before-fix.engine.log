@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Could not resolve class "res://scripts/garden_guard/s5_save_store.gd".
+   at: GDScript::reload (res://scripts/garden_guard/save_store.gd:1)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/s5_campaign_test.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://tests/campaign_s7_strategy_test.gd:0)
+ERROR: Failed to load script "res://tests/campaign_s7_strategy_test.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: simulate (res://tests/campaign_s7_strategy_test.gd:218)
+   GDScript backtrace (most recent call first):
+       [0] simulate (res://tests/campaign_s7_strategy_test.gd:218)
+       [1] run (res://tests/campaign_s7_strategy_test.gd:274)
+SCRIPT ERROR: Invalid access to property or key 'outcome' on a base object of type 'Dictionary'.
+   at: run (res://tests/campaign_s7_strategy_test.gd:276)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/campaign_s7_strategy_test.gd:276)

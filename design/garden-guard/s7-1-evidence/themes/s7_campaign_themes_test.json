@@ -1,0 +1,309 @@
+{
+	"assertions": 57,
+	"captures": [
+		"campaign_M01.png",
+		"campaign_M02.png",
+		"campaign_M03.png",
+		"retry_M03.png",
+		"skin_M03.png",
+		"reload_M03.png"
+	],
+	"failures": [],
+	"headless": false,
+	"observations": [
+		{
+			"base": "s5_scene_base_meadow",
+			"base_path": "res://assets/garden_guard_s5_scene/base_meadow.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_round",
+				"s5_scene_tree_fruit",
+				"s5_scene_tree_tall",
+				"s5_scene_tree_fruit",
+				"s5_scene_bush_dark",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_dark",
+				"s5_scene_bush_flower",
+				"s5_scene_bush_flower",
+				"s5_scene_bush_flower",
+				"s5_scene_prop_branch",
+				"s5_scene_flower_patch",
+				"s5_scene_flower_patch",
+				"s5_scene_flower_patch",
+				"s5_scene_flower_patch",
+				"s5_scene_prop_barrel",
+				"s5_scene_prop_bucket"
+			],
+			"detail_style": "clover",
+			"level": "G001",
+			"map": "M01",
+			"road": {
+				"fringe": [
+					"s5_scene_grass_tuft",
+					"s5_scene_bush_round"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#6d5638",
+				"shoulder": "#7a6b47",
+				"texture": "s5_scene_dirt",
+				"tint": "#efe3cd"
+			},
+			"scene_key": "G001_map|A|1|M01",
+			"theme": "meadow_spring",
+			"transition": "enter_M01",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s5_scene_base_wheat",
+			"base_path": "res://assets/garden_guard_s5_scene/base_wheat.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_tall",
+				"s5_scene_tree_tall",
+				"s5_scene_prop_signpost",
+				"s5_scene_prop_haystack",
+				"s5_scene_prop_crate",
+				"s5_scene_grass_tuft",
+				"s5_scene_grass_tuft",
+				"s5_scene_prop_barrel"
+			],
+			"detail_style": "stubble",
+			"level": "G031",
+			"map": "M02",
+			"road": {
+				"fringe": [
+					"s5_scene_grass_tuft",
+					"s5_scene_prop_haystack"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#8b6134",
+				"shoulder": "#806035",
+				"texture": "s5_scene_dirt",
+				"tint": "#f9d7a0"
+			},
+			"scene_key": "G031_map|A|2|M02",
+			"theme": "golden_wheat",
+			"transition": "enter_M02",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s5_scene_base_wetland",
+			"base_path": "res://assets/garden_guard_s5_scene/base_wetland.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_old",
+				"s5_scene_tree_old",
+				"s5_scene_tree_round",
+				"s5_scene_tree_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_dark",
+				"s5_scene_wet_lily",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_reeds",
+				"s5_scene_fern",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds"
+			],
+			"detail_style": "rushes",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"fringe": [
+					"s5_scene_fern",
+					"s5_scene_wet_marsh",
+					"s5_scene_wet_reeds"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#46544b",
+				"shoulder": "#496e63",
+				"texture": "s5_scene_dirt",
+				"tint": "#cfdbc2"
+			},
+			"scene_key": "G066_map|A|3|M03",
+			"theme": "forest_wetland",
+			"transition": "enter_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s5_scene_base_wetland",
+			"base_path": "res://assets/garden_guard_s5_scene/base_wetland.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_old",
+				"s5_scene_tree_old",
+				"s5_scene_tree_round",
+				"s5_scene_tree_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_dark",
+				"s5_scene_wet_lily",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_reeds",
+				"s5_scene_fern",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds"
+			],
+			"detail_style": "rushes",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"fringe": [
+					"s5_scene_fern",
+					"s5_scene_wet_marsh",
+					"s5_scene_wet_reeds"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#46544b",
+				"shoulder": "#496e63",
+				"texture": "s5_scene_dirt",
+				"tint": "#cfdbc2"
+			},
+			"scene_key": "G066_map|A|3|M03",
+			"theme": "forest_wetland",
+			"transition": "retry_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s5_scene_base_wetland",
+			"base_path": "res://assets/garden_guard_s5_scene/base_wetland.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_old",
+				"s5_scene_tree_old",
+				"s5_scene_tree_round",
+				"s5_scene_tree_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_dark",
+				"s5_scene_wet_lily",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_reeds",
+				"s5_scene_fern",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds"
+			],
+			"detail_style": "rushes",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"fringe": [
+					"s5_scene_fern",
+					"s5_scene_wet_marsh",
+					"s5_scene_wet_reeds"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#46544b",
+				"shoulder": "#496e63",
+				"texture": "s5_scene_dirt",
+				"tint": "#cfdbc2"
+			},
+			"scene_key": "G066_map|A|3|M03",
+			"theme": "forest_wetland",
+			"transition": "skin_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s5_scene_base_wetland",
+			"base_path": "res://assets/garden_guard_s5_scene/base_wetland.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s5_scene_tree_old",
+				"s5_scene_tree_old",
+				"s5_scene_tree_round",
+				"s5_scene_tree_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_round",
+				"s5_scene_bush_dark",
+				"s5_scene_wet_lily",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_reeds",
+				"s5_scene_fern",
+				"s5_scene_wet_reeds",
+				"s5_scene_wet_log",
+				"s5_scene_wet_reeds"
+			],
+			"detail_style": "rushes",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"fringe": [
+					"s5_scene_fern",
+					"s5_scene_wet_marsh",
+					"s5_scene_wet_reeds"
+				],
+				"fringe_density": 1.6,
+				"gravel": "s5_scene_prop_stones",
+				"rut": "#46544b",
+				"shoulder": "#496e63",
+				"texture": "s5_scene_dirt",
+				"tint": "#cfdbc2"
+			},
+			"scene_key": "G066_map|A|3|M03",
+			"theme": "forest_wetland",
+			"transition": "reload_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		}
+	]
+}

@@ -11,16 +11,26 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 	var level=b.balance_level
 	var tuned: bool=level.get("tuning_revision")==Balance.TUNING_REVISION
 	if level.has("tuning_revision") and not tuned:return "v2数值版本不支持"
-	if not b.get("balance_snapshot") is Dictionary or not Balance.valid_snapshot(b.balance_snapshot,tuned):return "v2属性快照缺失、损坏或版本不支持"
+	if not b.get("balance_snapshot") is Dictionary:return "v2属性快照缺失"
+	if level.get("campaign_rules", 1) == 2:
+		var stat_revision: Variant = b.balance_snapshot.get("stat_revision")
+		if not stat_revision is String or b.balance_snapshot != Balance.authored_config(stat_revision):
+			return "新版关卡属性快照不支持"
+		if level.has("stat_revision") and level.stat_revision != stat_revision:
+			return "新版关卡属性版本与关卡快照不符"
+	elif not Balance.valid_snapshot(b.balance_snapshot,tuned):return "v2属性快照损坏或版本不支持"
 	if level.get("id")!=b.get("level") or level.get("map")!=b.get("map") or not level.get("waves") is Array:return "v2关卡快照不符"
 	if not number(level.get("hp_multiplier"),.6,3,false) or b.get("hp_multiplier")!=level.hp_multiplier:return "v2生命倍率无效"
 	if b.level.begins_with("G"):
 		var issue=m.Campaign.validate(level)
 		if not issue.is_empty():return "v2快照："+issue
 		if not b.get("campaign_snapshot") is Dictionary or not b.campaign_snapshot.get("level") is Dictionary or level.recipe!=b.campaign_snapshot.level.recipe:return "v2道路快照不同步"
+		for revision in ["stat_revision", "farm_revision"]:
+			if level.get(revision) != b.campaign_snapshot.level.get(revision):
+				return "关卡与战斗规则快照不同步"
 	if level.waves.size()<3 or level.waves.size()>8:return "v2波次数越界"
 	var enemy_ids=Balance.config().enemies.map(func(e):return e.id)+Balance.SUPPORT_ENEMIES
-	if tuned or Balance.campaign_number(b.level)>=5:enemy_ids.append(Balance.SHELL_THROWER)
+	if tuned or level.get("campaign_rules", 1) == 2 or Balance.campaign_number(b.level)>=5:enemy_ids.append(Balance.SHELL_THROWER)
 	for wave in level.waves:
 		if not wave is Dictionary or not wave.get("spawns") is Array or wave.spawns.is_empty() or wave.spawns.size()>80:return "v2出场队列无效"
 		var previous=-1

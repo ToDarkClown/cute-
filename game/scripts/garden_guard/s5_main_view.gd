@@ -299,7 +299,7 @@ func warm_recruit_art() -> void:
 	var paths: Array = []
 	for button in guard_buttons:
 		var actor: String = button.actor_id
-		if actor not in app.model.state.profile.unlocked:
+		if not app.model.can_recruit(actor):
 			continue
 		paths.append_array(app.art.battle_paths(actor))
 		if app.cosmetic_visuals != null:
@@ -313,11 +313,14 @@ func warm_scene_art(map_id: String, priority: bool = false) -> void:
 	var scene := SceneTheme.theme(map_id)
 	var ground: Dictionary = scene.get("ground", {})
 	var road: Dictionary = scene.get("road", {})
-	var aliases := [ground.get("base", ""), ground.get("tile", ""), road.get("texture", ""),
-		road.get("gravel", ""), scene.get("granary", "")]
+	var pad: Dictionary = scene.get("pad", {})
+	var aliases := [ground.get("base", ""), ground.get("tile", ""), ground.get("soil_patch", ""),
+		ground.get("moss_patch", ""), ground.get("grass_patch", ""), road.get("texture", ""),
+		road.get("gravel", ""), scene.get("granary", ""), pad.get("tuft", ""), pad.get("flower", "")]
 	aliases.append_array(road.get("fringe", []))
 	for pool in scene.get("decor", {}).values():
 		aliases.append_array(pool.get("items", []))
+		aliases.append_array(pool.get("yard", []))
 	var paths: Array = []
 	for alias in aliases:
 		paths.append(app.art.config.textures.get(alias, ""))
@@ -794,7 +797,7 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 		match actor:
 			"bigmouth":effect="阻挡最多%d名地上敌人，溢出者继续前进。接战且生命低于60%%时减伤30%%、持续2秒，冷却8秒。" % stats.block
 			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于35%生命时额外回复3，急救冷却5秒。无伤员不耗冷却，不复活。"
-			"longneck":effect="优先点杀预计最早抵达出口的敌人；每第4次有效攻击额外4伤害，本次%d→%d，跨波保留计数。" % [stats.damage,stats.damage+4]
+			"longneck":effect="优先点杀预计最早抵达出口的敌人。每第%d次有效攻击额外%d伤害，本次%d→%d，跨波保留计数。" % [stats.skill.every_attacks,stats.skill.bonus_damage,stats.damage,stats.damage+stats.skill.bonus_damage]
 			"fog":effect="范围内最多6名地上敌人常驻减速%d%%；至少3名时触发浓雾，使最多4名减速40%%、持续2秒，冷却8秒。减速取最强值。" % roundi(stats.slow*100)
 			"mushroom":effect="主目标%d物理伤害；爆心%d内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7)]
 			"bell":effect="每3秒给最多%d名其他伙伴普通攻击／治疗间隔缩短%d%%，持续%.1f秒；至少2名可受益伙伴才触发，不加速技能。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
@@ -854,7 +857,7 @@ func nearest_pad(p: Vector2) -> int:
 	return result
 func facility_socket_at(point: Vector2) -> int:
 	var m=app.model
-	if not m.is_s5():return -1
+	if not m.is_s5() or not m.facilities_open():return -1
 	var slot := -1
 	var best := 23.0 * 23.0
 	for lane in range(m.map_data().paths.size()):
@@ -1024,7 +1027,7 @@ func build_sidebar() -> void:
 		var g = m.lookup(m.data.guardians, actor)
 		var current_definition = m.definition(g.id)
 		var display_stats = m.stats(g.id) if not current_definition.is_empty() else g
-		var locked=not g.id in m.state.profile.unlocked;var unavailable=current_definition.is_empty()
+		var locked=not m.can_recruit(g.id);var unavailable=current_definition.is_empty()
 		var cost_text := "%d粮" % current_definition.get("cost", g.cost)
 		var output_type: String = GUARD_OUTPUT_TYPES[g.id]
 		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self
@@ -1255,7 +1258,7 @@ func defeat_focus() -> Vector2:
 			var plot: Button = plot_buttons[0]
 			return get_global_transform().affine_inverse() * plot.get_global_rect().get_center()
 		"cart_lost":
-			return board.position + model.enemy_position({"lane": 1, "distance": goal.cart.distance}) - Vector2(0, 15)
+			return board.position + model.enemy_position({"lane": model.escort_lane(), "distance": goal.cart.distance}) - Vector2(0, 15)
 		"basket_lost":
 			var lane := 0 if goal.hp[0] <= 0 else 1
 			return board.position + model.enemy_position({"lane": lane, "distance": model.path_length(lane)}) - Vector2(0, 15)
@@ -1308,7 +1311,13 @@ func refresh() -> void:
 	refresh_skills(b)
 	refresh_recruit_cards(b)
 	refresh_phase_tag(b)
-	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\nQ/W 快速施放 · 空格暂停"
+	var skill_keys := PackedStringArray()
+	var equipped_tools: Array = b.get("tools", ["whistle_focus", "radish_aid"])
+	for i in range(equipped_tools.size()):
+		if m.tool_open(equipped_tools[i]):
+			skill_keys.append("Q" if i == 0 else "W")
+	var shortcut := "/".join(skill_keys) + " 快速施放 · " if not skill_keys.is_empty() else ""
+	hint.text="左键施放 · 右键取消\n瞄准时战斗继续" if not app.aim_tool.is_empty() else "已暂停 · 空格或「继续守护」恢复\n右键守卫查看属性" if b.phase=="battle" and app.paused else "右键守卫查看属性 / 移除\n" + shortcut + "空格暂停"
 	if not selected.is_empty() and selected_guard_id<0 and app.aim_tool.is_empty():hint.text="点草垫放置 "+m.definition(selected).name+"\n右键取消"
 	var inspected: Array=b.guardians.filter(func(g):return g.id==selected_guard_id and g.hp>0)
 	guard_info.visible=not inspected.is_empty() and not editor_return.visible
@@ -1380,16 +1389,12 @@ func refresh_level_sign() -> void:
 		if level.has("chapter"):
 			chapter_data.number=int(level.get("chapter",1))
 			chapter_data.name=str(level.get("chapter_name","主线"))
-		if m.campaign.is_campaign(id):
-			var cleared: Array=m.state.profile.cleared
-			var total := 0
-			var done := 0
-			for other in m.campaign.ids():
-				if m.campaign.chapter_number(other)==chapter_data.number:
-					total+=1
-					if other in cleared:done+=1
-			chapter_data.total=total
-			chapter_data.cleared=done
+		if m.campaign.positions.has(id) and not m.campaign.sample_entries.has(id):
+			var entries: Array = m.campaign.chapter_rows[m.campaign.chapter_index(id)].levels
+			chapter_data.total = entries.size()
+			for entry in entries:
+				if entry.id in m.state.profile.cleared:
+					chapter_data.cleared += 1
 	level_chapter.text="第 %d 章 · %s" % [chapter_data.number, chapter_data.name]
 	var label_name: String = str(level.get("name",""))
 	level_name.text=label_name if not label_name.is_empty() else "主线战场"
@@ -1462,11 +1467,15 @@ func refresh_skills(battle: Dictionary) -> void:
 		var cost: int=m.ACTIVE_SKILL_FOOD_COST if m.is_s5() else 0
 		var aiming: bool=app.aim_tool==id
 		var enough: bool=not m.is_s5() or battle.food>=cost
-		var usable: bool=battle.phase=="battle" and left>0 and enough
+		var unlocked: bool=not m.is_s5() or m.tool_open(id)
 		var state := "ready"
 		var caption := "剩 %d 次" % left
 		var color := Kit.LEAF_DARK
-		if aiming:
+		if not unlocked:
+			state="off"
+			caption="首通 %s 后开放" % m.campaign.progression.tools_after.get(id, "")
+			color=Kit.INK_MUTED
+		elif aiming:
 			state="aim"
 			caption="选择目标 · 右键取消"
 			color=Kit.CLAY_DARK
@@ -1488,8 +1497,8 @@ func refresh_skills(battle: Dictionary) -> void:
 		skill_states[i].add_theme_color_override("font_color",color)
 		skill_names[i].add_theme_color_override("font_color",Kit.INK if state in ["ready","aim"] else Kit.INK_MUTED)
 		skill_icons[i].modulate=Color(1,1,1,1) if state in ["ready","aim"] else Color(.78,.75,.70,.8)
-		tool_buttons[i].disabled=battle.phase!="battle" or left<=0 or not enough
-		tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,cost]
+		tool_buttons[i].disabled=not unlocked or battle.phase!="battle" or left<=0 or not enough
+		tool_buttons[i].tooltip_text=m.tool_effect(id)+"\n"+("按 %s 立即施放，消耗 %d 粮和 1 次共享次数。" % [key,cost] if unlocked else caption)
 		tool_buttons[i].accessibility_name=display_name+"，"+caption
 		if tool_buttons[i].get_meta("visual_state","")==state:continue
 		tool_buttons[i].set_meta("visual_state",state)
@@ -1523,7 +1532,7 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 	roster_tag.tooltip_text="准备阶段可招募和调整守位。" if prep else "本波结束后进入准备阶段才能再次布阵；点击场上伙伴可查看范围。"
 	for btn in guard_buttons:
 		var actor: String=btn.actor_id
-		var locked: bool=not actor in m.state.profile.unlocked
+		var locked: bool=not m.can_recruit(actor)
 		var unavailable: bool=m.definition(actor).is_empty()
 		var cost: int=m.definition(actor).cost
 		var locked_now: bool=locked or unavailable
@@ -2356,8 +2365,8 @@ func build_scene_decor() -> void:
 	clear_decor()
 	var m=app.model
 	var b: Dictionary=m.state.battle
-	var theme: Dictionary=SceneTheme.theme(b.map)
-	var rng := [m.Routes.stream(733,b.route.recipe_id+"|"+str(b.route.lanes.size()),"decor")]
+	var theme: Dictionary=route_surface.theme
+	var rng := [m.Routes.stream(733,b.route.recipe_id+"|"+str(theme.get("id",b.map))+"|"+str(b.route.lanes.size()),"decor")]
 	var pool := _scene_candidates(rng)
 	var placed: Array[Dictionary] = []
 	var pads: Array = m.map_data().pads
@@ -2369,6 +2378,7 @@ func build_scene_decor() -> void:
 	for lane in range(b.route.lanes.size()):
 		entries.append(Vector2(float(b.route.lanes[lane][0][0]),float(b.route.lanes[lane][0][1])))
 	var decor: Dictionary=theme.get("decor",{})
+	var layout: Dictionary=theme.get("composition",{})
 	var trees := _decor_pool(decor,"trees")
 	var bushes := _decor_pool(decor,"bushes")
 	var props := _decor_pool(decor,"props")
@@ -2378,7 +2388,7 @@ func build_scene_decor() -> void:
 	# the field look seeded at random instead of planted.
 	var context := {"rng":rng,"pads":pads,"goals":goal_points,"entries":entries,"placed":placed}
 	# 1. Small woodlands: two groves of three to four trunks each.
-	var groves := _grove_anchors(pool,context,3,62.0)
+	var groves := _grove_anchors(pool,context,int(layout.get("groves",3)),62.0)
 	for grove in groves:
 		var trunks := 3 + int(Routes.uniform(rng,2))
 		for index in range(trunks):
@@ -2393,17 +2403,17 @@ func build_scene_decor() -> void:
 			var angle := TAU*(float(index)/float(clumps)+.18)
 			var point := grove+Vector2.from_angle(angle)*Vector2(52.0+float(Routes.uniform(rng,26)),38.0+float(Routes.uniform(rng,18)))
 			_place_group_member("bushes",_pick_decor(bushes,rng),point,_decor_scale(decor,"bushes",rng),context)
-	_edge_clumps(pool,context,bushes,decor,3)
+	_edge_clumps(pool,context,bushes,decor,int(layout.get("edge_clumps",3)))
 	# 3. Props only where a farmhand would leave them: the yard, a grove edge,
 	#    and one signpost at a lane mouth.
-	for point in _prop_spots(pool,context,groves,2):
+	for point in _prop_spots(pool,context,groves,int(layout.get("props",2))):
 		_place_group_member("props",_pick_decor(props,rng),point,_decor_scale(decor,"props",rng),context)
 	# 4. Loose ground plants sit in thin drifts, not an even sprinkle.
-	_ground_drifts(pool,context,plants,decor)
+	_ground_drifts(pool,context,plants,decor,int(layout.get("ground_drifts",4)))
 	if goal_points.size()==1:
 		_add_granary_setting(goal_points[0],decor,context)
 	for lane in range(entries.size()):
-		_add_entry_setting(entries[lane],lane,decor,placed)
+		_add_entry_setting(entries[lane],lane,SceneTheme.detail_style(theme))
 	queue_redraw()
 
 func _decor_pool(decor: Dictionary, category: String) -> Array:
@@ -2499,12 +2509,12 @@ func _prop_spots(pool: Array[Dictionary], context: Dictionary, groves: Array[Vec
 
 ## Ground plants in loose drifts of three to five, only along the road shoulder
 ## and the grove floor. This replaces the evenly repeated round weed patches.
-func _ground_drifts(pool: Array[Dictionary], context: Dictionary, plants: Array, decor: Dictionary) -> void:
+func _ground_drifts(pool: Array[Dictionary], context: Dictionary, plants: Array, decor: Dictionary, limit: int) -> void:
 	if plants.is_empty():return
 	var rng: Array=context.rng
 	var drifts := 0
 	for candidate in pool:
-		if drifts>=4:break
+		if drifts>=limit:break
 		var point: Vector2=candidate.p
 		if candidate.road<30.0:continue
 		if not _open_ground(point,context,12.0):continue
@@ -2715,6 +2725,7 @@ func _add_granary_setting(anchor: Vector2, decor: Dictionary, context: Dictionar
 	var fence := "s5_scene_prop_fence"
 	for alias in _decor_pool(decor,"farm"):
 		if "fence" in alias:fence=String(alias);break
+	var items: Array = decor.get("farm", {}).get("yard", [])
 	var yard := [
 		[fence,Vector2(-116,18),.60],
 		[fence,Vector2(108,22),.60],
@@ -2724,8 +2735,11 @@ func _add_granary_setting(anchor: Vector2, decor: Dictionary, context: Dictionar
 		["s5_scene_prop_haystack",Vector2(98,58),.44],
 	]
 	var placed: Array[Dictionary]=context.placed
-	for row in yard:
+	for index in range(yard.size()):
+		var row: Array = yard[index]
 		var alias: String=row[0]
+		if index >= 2 and index - 2 < items.size():
+			alias = String(items[index - 2])
 		var point: Vector2=anchor+row[1]
 		var scale: float=row[2]
 		if point.x<26.0 or point.x>934.0 or point.y<20.0 or point.y>522.0:continue
@@ -2745,16 +2759,12 @@ func _add_granary_setting(anchor: Vector2, decor: Dictionary, context: Dictionar
 ## Every lane entrance gets a matching frame so the road reads as an opening
 ## in the countryside instead of a strip that starts at the canvas edge. The
 ## pieces are the theme's own props, so no new style enters the map.
-func _add_entry_setting(entry: Vector2, lane: int, decor: Dictionary, placed: Array[Dictionary]) -> void:
+func _add_entry_setting(entry: Vector2, lane: int, kind: float) -> void:
 	var m=app.model
-	var b: Dictionary=m.state.battle
 	var ahead: Vector2=m.enemy_position({"lane":lane,"distance":26.0})
 	var direction := (ahead-entry)
 	if direction.length() < 1.0: direction = Vector2.RIGHT
 	direction = direction.normalized()
-	var side := Vector2(-direction.y,direction.x)
-	var theme_id := String(SceneTheme.theme(b.map).get("id","meadow_spring"))
-	var kind := 0.0 if theme_id=="meadow_spring" else 1.0 if theme_id=="golden_wheat" else 2.0
 	# The mouth is dressed on the ground layer: small stones, grass and reeds
 	# along the shoulder. A prop standing here would sit on the roadway, hide
 	# the direction chevrons or be clipped by the map edge, so the opening
@@ -2775,9 +2785,9 @@ func build_ground_details() -> void:
 	ground_details.clear()
 	var m=app.model
 	var b: Dictionary=m.state.battle
-	var theme_id := String(SceneTheme.theme(b.map).get("id","meadow_spring"))
-	var kind := 0.0 if theme_id=="meadow_spring" else 1.0 if theme_id=="golden_wheat" else 2.0
-	var target := 14 if kind == 0.0 else 22
+	var detail: Dictionary=route_surface.theme.get("detail",{})
+	var kind := SceneTheme.detail_style(route_surface.theme)
+	var target := int(detail.get("count",14))
 	var rng := [m.Routes.stream(977, b.route.recipe_id+"|"+str(b.map)+"|detail","ground_detail")]
 	var pads: Array = m.map_data().pads
 	var made := 0
@@ -2839,7 +2849,8 @@ func cache_route_directions() -> void:
 	var m=app.model
 	var sockets: Array[Vector2]=[]
 	var lane_count: int=m.map_data().paths.size()
-	for lane in range(lane_count):sockets.append(m.facility_position(lane))
+	if m.facilities_open():
+		for lane in range(lane_count):sockets.append(m.facility_position(lane))
 	for lane in range(lane_count):
 		var marks := PackedVector3Array()
 		for fraction in [.2,.45,.7]:
@@ -2883,7 +2894,7 @@ func sync_goal_health() -> void:
 
 ## A purchased scene skin sits on the map with the same ground rules as the
 ## built-in art: its base rests on the anchor, it gets a contact shadow, and it
-## is graded onto the meadow key instead of keeping the flat shop palette.
+## shares the road grain of the surrounding theme.
 func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool) -> void:
 	var id: String = app.cosmetic_visuals.scene_equipped(profile, target)
 	var image: Texture2D = app.cosmetic_visuals.scene_texture(target, id, "damaged" if damaged else "default")
@@ -2897,7 +2908,7 @@ func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: 
 	draw_texture_rect(image, seat, false, app.cosmetic_visuals.scene_tint(id, damaged))
 	# A whisper of the map's own grain over the flat vector art: without it the
 	# shop skins read as stickers laid on top of a painting.
-	var grain: Texture2D = app.art.texture("s5_scene_dirt")
+	var grain: Texture2D = app.art.texture(route_surface.theme.get("road", {}).get("texture", "s5_scene_dirt"))
 	if grain != null:
 		draw_texture_rect(grain, seat, true, Color(1, 1, 1, .10))
 	if damaged and not id.is_empty():
@@ -2919,8 +2930,9 @@ func draw_ground_markers() -> void:
 	if not m.is_s5():
 		return
 	draw_decor_shadows(ground_markers)
+	var material: Dictionary = route_surface.theme.get("pad", {})
 	for index in range(m.map_data().pads.size()):
-		GroundArt.pad_ground(ground_markers, MAP_ORIGIN + m.pad_position(index), is_raised_pad(index))
+		GroundArt.pad_ground(ground_markers, MAP_ORIGIN + m.pad_position(index), is_raised_pad(index), material)
 
 func _draw() -> void:
 	if route_surface==null:return
@@ -2957,7 +2969,7 @@ func _draw() -> void:
 		if not m.is_s5():
 			GroundArt.pad_ground(self, p, is_raised_pad(i))
 		GroundArt.pad_hint(self,p,i==selected_pad,hover if can_show else 0.0,pulse if can_show else -1.0,not deployable,can_show)
-	if m.is_s5():
+	if m.is_s5() and m.facilities_open():
 		var reduced: bool=m.state.settings.reduced_motion
 		var highlight_slot := hovered_facility if reduced else facility_highlight_slot
 		if app.modal_open or not app.aim_tool.is_empty():highlight_slot=-1
@@ -2989,7 +3001,7 @@ func _draw() -> void:
 		for s in b.seals:draw_arc(origin+Vector2(s.x,s.y),64,0,TAU,48,Color("c5ae79"),2,true)
 		for zone in b.zones:draw_circle(origin+Vector2(zone.x,zone.y),zone.radius,Color(.5,.7,.7,.2))
 		if b.goal.kind=="escort" and b.goal.cart.spawned:
-			var p=m.enemy_position({"lane":1,"distance":b.goal.cart.distance})+origin
+			var p=m.enemy_position({"lane":m.escort_lane(),"distance":b.goal.cart.distance})+origin
 			draw_scene_item(m.state.profile,"scene_cart",Rect2(p-Vector2(30,60),Vector2(60,60)),b.goal.cart.hp<=0)
 		if b.goal.kind=="dual":
 			for lane in range(2):
@@ -3004,7 +3016,7 @@ func _draw() -> void:
 				if granary_shake > 0.0 and not m.state.settings.reduced_motion:
 					var strength: float = 3.4 * (granary_shake / .30)
 					wobble = Vector2(sin(granary_shake * 96.0) * strength, cos(granary_shake * 71.0) * strength * .34)
-				GroundArt.granary(self, structure_anchor, GRANARY_SCALE, damage, wobble, granary_cheer)
+				GroundArt.granary(self, structure_anchor, GRANARY_SCALE, damage, wobble, granary_cheer, route_surface.theme)
 			else:
 				draw_scene_item(m.state.profile,"scene_home",Rect2(structure_anchor-Vector2(100,150),Vector2(200,150)),b.hp<=3)
 			# The plate rides just above the roof when the barn sits low enough;

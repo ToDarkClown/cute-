@@ -46,12 +46,12 @@ func block_enemies() -> void:
 	b.enemies=enemies
 	var cart=b.goal.cart
 	if b.goal.kind=="escort" and cart.spawned and not cart.arrived:
-		cart.distance=minf(m.path_length(1),cart.distance+24*m.STEP)
-		if cart.distance>=m.path_length(1):cart.arrived=true
+		cart.distance=minf(m.path_length(m.escort_lane()),cart.distance+24*m.STEP)
+		if cart.distance>=m.path_length(m.escort_lane()):cart.arrived=true
 		if not cart.arrived:
 			var order=b.enemies.duplicate();order.sort_custom(func(a,c):return a.id<c.id)
 			for e in order:
-				if e.hp>0 and e.lane==1 and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
+				if e.hp>0 and e.lane==m.escort_lane() and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
 					e.cart_contact=true;cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
 					if cart.hp==0:b.goal.result="cart_lost";b.hp=0;break
 func guardians(attacks: Array, heals: Array) -> void:

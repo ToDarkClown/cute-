@@ -1,0 +1,24 @@
+{
+  "initial": [
+    "bigmouth",
+    "healer"
+  ],
+  "recruit_after": {
+    "fog": "G004",
+    "mushroom": "G008",
+    "longneck": "G012",
+    "bell": "G018",
+    "deepseek": "G025",
+    "claude": "G035"
+  },
+  "tools_after": {
+    "whistle_focus": "G002",
+    "radish_aid": "G003"
+  },
+  "facilities_after": "G005",
+  "third_plot_after": "G006",
+  "crops_after": {
+    "leafy": "G003",
+    "edamame": "G007"
+  }
+}

@@ -11,8 +11,7 @@ func check(ok: bool, message: String) -> void:
 func _initialize() -> void:call_deferred("run")
 func profile_for(m: RefCounted, level_id: String) -> void:
 	if level_id.begins_with("G"):
-		for number in range(1,level_id.substr(1).to_int()):
-			var id="G%03d" % number
+		for id in m.campaign.predecessors(level_id):
 			if not id in m.state.profile.cleared:m.state.profile.cleared.append(id);m.unlock_clear(id)
 		m.state.profile.supply=0;m.state.profile.talent_equipped=[];return
 	var number=10 if level_id.begins_with("C") else int(level_id.substr(1))
@@ -47,16 +46,16 @@ func spend(m: RefCounted, strategy: int) -> void:
 	var b=m.state.battle
 	for i in range(b.plots.size()):
 		if m.mature(i):m.farm(i)
-		if b.plots[i]==-1:m.farm(i,false,"leafy" if "leafy" in m.state.profile.crops else "daikon")
+		if b.plots[i]==-1:m.farm(i,false,"leafy" if m.battle_crop_open("leafy") else "daikon")
 	var roster=["longneck","longneck","mushroom","deepseek","longneck"]
 	if strategy==1:roster=["longneck","mushroom","longneck","fog","bell"]
 	if strategy==2:roster=["longneck","longneck","claude","mushroom","deepseek"]
 	if strategy==3:roster=["bigmouth","bigmouth","healer","mushroom","longneck"]
-	if not "longneck" in m.state.profile.unlocked:roster=["bigmouth","bigmouth","healer","bigmouth"]
+	if not m.can_recruit("longneck"):roster=["bigmouth","bigmouth","mushroom","fog","healer"]
 	for index in range(m.team_cap()):
 		if index<b.guardians.size():continue
 		var actor=roster[index%roster.size()]
-		if not actor in m.state.profile.unlocked:actor="longneck" if "longneck" in m.state.profile.unlocked else "bigmouth"
+		if not m.can_recruit(actor):actor="longneck" if m.can_recruit("longneck") else "bigmouth"
 		var pads=[]
 		for i in range(m.map_data().pads.size()):
 			if b.guardians.filter(func(g):return g.pad==i).is_empty():pads.append({"pad":i,"score":score_pad(m,actor,i)})
@@ -78,6 +77,7 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 	if not m.start_mission(false,level_id,modifier,elite):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":"mission entry rejected"}
 	var b=m.state.battle;b.route=Routes.resolve(m.level().recipe if level_id.begins_with("G") else m.lookup(m.s5.routes,recipe_id),variant,m.level().goal=="dual");b.report.route=recipe_id;b.report.variant=variant
 	var samples=[];var visited=[];spend(m,strategy)
+	var store=Store.new()
 	while b.phase=="prep":
 		if b.wave in visited:return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":"preparation wave repeated"}
 		visited.append(b.wave)
@@ -87,8 +87,7 @@ func play(level_id: String, recipe_id: String, variant: String, strategy: int = 
 			deploy_skill(m, strategy)
 			m.tick()
 			ticks+=1
-		var v=Store.new()
-		if not v.valid(m.state):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":v.error}
+		if not store.valid(m.state):return {"level":level_id,"route":recipe_id,"variant":variant,"outcome":"invalid","error":store.error}
 		samples.append({"wave":b.wave,"ticks":ticks,"hp":b.hp,"food":b.food,"leaks":b.leaks,"guardians":b.guardians.map(func(g):return {"actor":g.actor,"pad":g.pad,"hp":g.hp,"max_hp":m.stats(g.actor).hp}),"goal":b.goal.duplicate(true),"damage":b.report.damage,"heal":b.report.heal,"snail_heal":b.report.snail_heal,"shield_absorbed":b.report.shield_absorbed,"skills":b.report.get("skills",{}).duplicate(true)})
 		var reward_count=0
 		while b.phase=="reward":

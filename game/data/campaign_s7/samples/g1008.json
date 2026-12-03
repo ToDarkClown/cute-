@@ -1,0 +1,147 @@
+{
+  "id": "G1008",
+  "name": "两仓守夜",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "sample_after": 40,
+  "difficulty": {
+    "profile": "advanced",
+    "budget": 26.6
+  },
+  "design_intent": "双仓轮流遇到重甲护送、干扰与地道突袭，考验前排、术式和设施。",
+  "chapter": 1,
+  "chapter_name": "S7-1 样板验证",
+  "map": "M03",
+  "initial_food": 15,
+  "team_cap": 7,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "goal": "dual",
+  "unlock_after": null,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G1008_map"
+  ],
+  "recipe": {
+    "id": "G1008_map",
+    "name": "两仓守夜",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [0, 2],
+            [14, 2]
+          ],
+          [
+            [0, 5],
+            [14, 5]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [3, 1],
+      [4, 3],
+      [5, 4],
+      [5, 6],
+      [7, 3],
+      [7, 4],
+      [9, 1],
+      [9, 6],
+      [11, 3],
+      [11, 4],
+      [13, 1],
+      [13, 6]
+    ],
+    "highground_pad": 0,
+    "wetland_cells": [],
+    "fertile_plot": 1,
+    "facility_cells": [
+      [6, 2],
+      [8, 5]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "辨明两仓",
+      "threat_budget": 12.1,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 39},
+        {"enemy": "slime", "lane": 0, "at_tick": 78},
+        {"enemy": "slime", "lane": 1, "at_tick": 112},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 117},
+        {"enemy": "sprout_slime", "lane": 1, "at_tick": 141},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 170},
+        {"enemy": "slime", "lane": 1, "at_tick": 199}
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "上仓有护送",
+      "threat_budget": 18.3,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 27},
+        {"enemy": "shell_thrower", "lane": 0, "at_tick": 54, "throw_damage": 10},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 81},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 108},
+        {"enemy": "wind_hare", "lane": 1, "at_tick": 130},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 146},
+        {"enemy": "sprout_slime", "lane": 1, "at_tick": 162},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 178},
+        {"enemy": "slime", "lane": 1, "at_tick": 194}
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "下仓干扰",
+      "threat_budget": 20,
+      "spawns": [
+        {"enemy": "brass_beetle", "lane": 1, "at_tick": 0},
+        {"enemy": "shell_slime", "lane": 1, "at_tick": 27},
+        {"enemy": "burrow_mole", "lane": 1, "at_tick": 54},
+        {"enemy": "roller", "lane": 1, "at_tick": 81},
+        {"enemy": "shell_slime", "lane": 1, "at_tick": 108},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 115},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 135},
+        {"enemy": "slime", "lane": 0, "at_tick": 145},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 162},
+        {"enemy": "slime", "lane": 0, "at_tick": 175},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 205},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 235}
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "综合守夜",
+      "threat_budget": 26.6,
+      "spawns": [
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "clover_medic", "lane": 0, "at_tick": 22},
+        {"enemy": "brass_beetle", "lane": 0, "at_tick": 44},
+        {"enemy": "shell_slime", "lane": 0, "at_tick": 66},
+        {"enemy": "shell_thrower", "lane": 0, "at_tick": 88, "throw_damage": 10},
+        {"enemy": "frost_moth", "lane": 0, "at_tick": 110},
+        {"enemy": "wind_hare", "lane": 1, "at_tick": 127},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 132},
+        {"enemy": "burrow_mole", "lane": 1, "at_tick": 146},
+        {"enemy": "sprout_slime", "lane": 1, "at_tick": 165},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 184},
+        {"enemy": "shell_slime", "lane": 1, "at_tick": 203},
+        {"enemy": "roller", "lane": 1, "at_tick": 222},
+        {"enemy": "armadillo", "lane": 1, "at_tick": 241}
+      ]
+    }
+  ]
+}

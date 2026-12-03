@@ -12,17 +12,23 @@ var app: Node
 var chapter=0
 func _init(controller: Node) -> void:app=controller
 func show_levels() -> void:
-	if app.model.state.battle.get("level","").begins_with("G"):chapter=int((app.model.state.battle.level.substr(1).to_int()-1)/10)
+	chapter = app.model.campaign.chapter_index(app.model.state.battle.get("level", ""))
 	show_chapter(chapter)
 func show_chapter(index: int) -> void:
-	chapter=clampi(index,0,9);var body=app.s4_menu.page("百夜守田 · 100关",false,false,1120);var m=app.model
+	var m = app.model
+	var chapters: Array = m.campaign.chapter_rows
+	if chapters.is_empty(): return
+	chapter = clampi(index, 0, chapters.size() - 1)
+	var body = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ids().size(), false, false, 1120)
 	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN;body.add_child(selector)
-	for i in range(10):selector.add_item("第%d章 · %s · %03d–%03d" % [i+1,m.campaign.level("G%03d" % (i*10+1)).chapter_name,i*10+1,i*10+10])
+	for section in chapters:
+		selector.add_item("%s · 第%d章 · %s" % [section.region_name, section.number, section.name])
 	selector.select(chapter);selector.item_selected.connect(show_chapter)
 	var grid=app.s4_menu.card_grid(body,5)
 	var maps := {}
-	for number in range(chapter*10+1,chapter*10+11):
-		var id="G%03d" % number;var l=m.campaign.level(id);var available=m.available_level(id);var won=id in m.state.profile.cleared
+	var chapter_levels: Array = chapters[chapter].levels
+	for entry in chapter_levels:
+		var id=entry.id;var l=m.campaign.level(id);var available=m.available_level(id);var won=id in m.state.profile.cleared
 		if available:
 			maps[l.map] = true
 		var card=Button.new();card.custom_minimum_size=Vector2(204,204);card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.disabled=not available;grid.add_child(card)
@@ -36,8 +42,8 @@ func show_chapter(index: int) -> void:
 	for map_id in maps:
 		app.main_view.warm_scene_art(map_id, true)
 	app.s4_menu.menu_button(app.modal_actions,"上一章",func():show_chapter(chapter-1)).disabled=chapter==0
-	app.s4_menu.menu_button(app.modal_actions,"下一章",func():show_chapter(chapter+1)).disabled=chapter==9
-	app.s4_menu.menu_button(app.modal_actions,"地图编辑器",func():app.open_editor("G%03d" % (chapter*10+1)))
+	app.s4_menu.menu_button(app.modal_actions,"下一章",func():show_chapter(chapter+1)).disabled=chapter==chapters.size()-1
+	app.s4_menu.menu_button(app.modal_actions,"地图编辑器",func():app.open_editor(chapter_levels[0].id)).disabled=chapter_levels.is_empty()
 	app.s4_menu.menu_button(app.modal_actions,"重玩本关",app.retry_current_mission)
 	app.s4_menu.menu_button(app.modal_actions,"高级出征",func():app.s4_menu.mission(m.state.battle.level))
 	app.s4_menu.menu_button(app.modal_actions,"返回战场",app.close_modal)
@@ -46,8 +52,8 @@ func enter(id: String) -> void:
 	app.main_view.warm_scene_art(app.model.level(id).get("map", "M01"), true)
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
-		if current.get("recipe",{})!=app.model.campaign.level(id).recipe:
-			app.confirm("当前守护使用旧地图。结束这场守护，用新版地图重新布阵？",func():app.new_mission(false,id))
+		if current.get("recipe",{})!=app.model.campaign.level(id).recipe or current.get("content_revision", 1) != app.model.campaign.level(id).get("content_revision", 1):
+			app.confirm("当前守护使用旧关卡版本。结束这场守护，按新版关卡重新布阵？",func():app.new_mission(false,id))
 		else:app.close_modal()
 		return
 	if b.phase in ["battle","reward","goal"] or (b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty())):

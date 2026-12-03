@@ -2,10 +2,23 @@ extends RefCounted
 ## Editable authored maps, validation and atomic local overrides; no art registration changes.
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+const WORLD := "res://data/campaign_s7/world.json"
+const ORIGINAL_INDEX := "res://data/campaign100/index.json"
+const PROGRESSION := "res://data/campaign_s7/progression.json"
+const SAMPLE_DIR := "res://data/campaign_s7/samples/"
+const SceneTheme := preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const CACHE_LIMIT := 24
 const OVERRIDES="user://garden_guard_campaign/maps.json"
 const ENEMIES=["slime","armadillo","shell_slime","roller","sprout_slime","herb_snail","burrow_mole"]
 const CLEAR_UNLOCKS=["longneck","fog","leafy","edamame","third_plot","camp_decor_01","camp_decor_02","camp_decor_03","camp_decor_04","camp_decor_05","camp_decor_06","camp_decor_07","camp_decor_08"]
 var shipped: Dictionary={}
+var chapter_rows: Array = []
+var entries: Dictionary = {}
+var positions: Dictionary = {}
+var sample_entries: Dictionary = {}
+var sample_revisions: Dictionary = {}
+var progression: Dictionary = {}
+var original_ids: Array = []
 var ordered_ids: Array=[]
 var cached_levels: Dictionary={}
 var overrides: Dictionary={}
@@ -17,6 +30,9 @@ var levels: Dictionary:
 var error=""
 
 func _init() -> void:
+	load_index()
+	progression = read_json(PROGRESSION)
+	original_ids = read_json(ORIGINAL_INDEX).get("ids", [])
 	if FileAccess.file_exists(OVERRIDES):
 		var saved=norm(JSON.parse_string(FileAccess.get_file_as_string(OVERRIDES)))
 		if saved is Dictionary and saved.get("version")==1 and saved.get("maps") is Dictionary:
@@ -24,41 +40,135 @@ func _init() -> void:
 				if is_campaign(id) and saved.maps[id] is Dictionary and saved.maps[id].get("id")==id and validate(saved.maps[id]).is_empty():
 					overrides[id]=saved.maps[id]
 				else:error="部分自定义关卡无效，已使用对应内置关卡。原文件保留，可在编辑器重新导入修正。"
-		else:error="自定义关卡文件无法读取，已使用内置100关，原文件保留。"
+		else:error="自定义关卡文件无法读取，已使用内置关卡，原文件保留。"
+
+func load_index() -> void:
+	var world = read_json(WORLD)
+	if world.get("version") != 1:
+		push_error("主线关卡目录版本无效")
+		return
+	sample_revisions = world.get("sample_revisions", {})
+	for region in world.regions:
+		for chapter in region.chapters:
+			var chapter_index := chapter_rows.size()
+			chapter_rows.append({"id":chapter.id, "number":chapter.number, "name":chapter.name,
+				"region":region.id, "region_name":region.name, "pack_version":region.version, "levels":[]})
+			for entry in chapter.levels:
+				if not valid_id(entry.id) or entries.has(entry.id) or (entry.unlock_after != null and not entries.has(entry.unlock_after)):
+					push_error("主线目录编号或前置无效：" + str(entry.id))
+					continue
+				positions[entry.id] = ordered_ids.size()
+				ordered_ids.append(entry.id)
+				entries[entry.id] = entry
+				chapter_rows[chapter_index].levels.append(entry)
+				entries[entry.id]["chapter_index"] = chapter_index
+
+static func read_json(path: String) -> Dictionary:
+	var value = norm(JSON.parse_string(FileAccess.get_file_as_string(path)))
+	return value if value is Dictionary else {}
 
 func ids() -> Array:
-	if ordered_ids.is_empty():
-		var index=JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign100/index.json"))
-		ordered_ids=index.ids
-	return ordered_ids
+	return ordered_ids.duplicate()
 
-func is_campaign(id: String) -> bool:return id in ids()
+func next_id(id: String) -> String:
+	var index: int = -1 if sample_entries.has(id) else positions.get(id, -1)
+	return ordered_ids[index + 1] if index >= 0 and index + 1 < ordered_ids.size() else ""
+
+func predecessors(id: String) -> Array:
+	var result := []
+	var gate = entries.get(id, {}).get("unlock_after")
+	while gate != null:
+		result.push_front(gate)
+		gate = entries[gate].unlock_after
+	return result
+
+func is_campaign(id: String) -> bool:
+	return entries.has(id) or sample_entries.has(id)
+
+func sample_ids() -> Array:
+	var result := []
+	for path in DirAccess.get_files_at(SAMPLE_DIR):
+		var id := path.get_basename().to_upper()
+		if path.ends_with(".json") and valid_id(id):
+			result.append(id)
+	result.sort()
+	return result
+
+func enable_samples() -> void:
+	for id in sample_ids():
+		sample_entries[id] = sample_revisions.get(id, {"path":SAMPLE_DIR + id.to_lower() + ".json", "revision":1})
+		shipped.erase(id)
 
 func shipped_level(id: String) -> Dictionary:
 	if not shipped.has(id):
-		var item:=base_level(id)
-		Balance.WaveTuning.apply(item,Balance.tuning())
-		shipped[id]=item
+		var item := base_level(id)
+		if item.is_empty():
+			return item
+		if item.get("campaign_rules", 1) == 1:
+			Balance.WaveTuning.apply(item, Balance.tuning())
+		if shipped.size() >= CACHE_LIMIT:
+			shipped.erase(shipped.keys().front())
+		shipped[id] = item
 	return shipped[id]
 
-func base_level(id: String) -> Dictionary:
-	var item: Dictionary=norm(JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign100/"+id.to_lower()+".json")))
-	item.team_cap=mini(item.recipe.pad_cells.size(),Balance.campaign_team_cap(Balance.campaign_number(id)))
-	item.initial_food+=3*maxi(0,item.team_cap-6)
+func base_level(id: String, revision: int = -1) -> Dictionary:
+	var entry: Dictionary = sample_entries.get(id, entries.get(id, {}))
+	if entry.is_empty():
+		return {}
+	var source := entry
+	if revision > 0 and revision != entry.revision:
+		var history: Array = entry.get("history", [])
+		var match_index := history.find_custom(func(old): return old.revision == revision)
+		if match_index < 0:
+			return {}
+		source = history[match_index]
+	var item := read_json(source.path)
+	if item.get("id") != id:
+		push_error("无法读取主线关卡：" + id)
+		return {}
+	if not id in original_ids and item.get("campaign_rules", 1) != 2:
+		push_error("新增关卡需要明确的新版战斗规则：" + id)
+		return {}
+	if source.revision > 1 or item.has("content_revision"):
+		item.content_revision = source.revision
+	if entries.has(id) and not sample_entries.has(id):
+		item.unlock_after = entry.unlock_after
+		item.chapter = chapter_rows[entry.chapter_index].number
+		item.chapter_name = chapter_rows[entry.chapter_index].name
+		item.map = entry.get("theme", item.map)
+	if item.get("campaign_rules", 1) == 1:
+		item.team_cap = mini(item.recipe.pad_cells.size(), Balance.campaign_team_cap(Balance.campaign_number(id)))
+		item.initial_food += 3 * maxi(0, item.team_cap - 6)
 	return item
 
 func level(id: String) -> Dictionary:
-	if not cached_levels.has(id):
-		cached_levels[id]=overrides[id] if overrides.has(id) else shipped_level(id)
-	return cached_levels[id]
+	if cached_levels.has(id):
+		return cached_levels[id]
+	if overrides.has(id) and not sample_entries.has(id):
+		return overrides[id]
+	return shipped_level(id)
+
+func chapter_index(id: String) -> int:
+	return entries.get(id, {}).get("chapter_index", 0)
 
 func chapter_number(id: String) -> int:
-	if overrides.has(id):return overrides[id].chapter
-	return ceili(id.substr(1).to_int()/10.0)
+	if overrides.has(id):
+		return overrides[id].chapter
+	return chapter_rows[chapter_index(id)].number
 
 func install(m: RefCounted) -> void:
-	m.data.levels=m.data.levels.filter(func(l):return not l.id.begins_with("G"))
-	for id in ids():m.data.levels.append({"id":id})
+	m.data.levels = m.data.levels.filter(func(l): return not l.id.begins_with("G"))
+	for id in ordered_ids:
+		m.data.levels.append({"id":id})
+	for id in sample_entries:
+		if not entries.has(id):
+			m.data.levels.append({"id":id})
+
+static func valid_id(id: Variant) -> bool:
+	if not id is String or not id.begins_with("G"):
+		return false
+	var digits: String = id.substr(1)
+	return digits.is_valid_int() and digits.to_int() > 0 and id == "G%03d" % digits.to_int()
 
 static func norm(value: Variant) -> Variant:
 	if value is float and is_finite(value) and value==floor(value):return int(value)
@@ -77,15 +187,26 @@ static func validate(l: Variant) -> String:
 	if l.has("balance_revision") or l.has("schedule_revision"):
 		if l.get("balance_revision")!="S5-2" or l.get("schedule_revision")!="authored_v2":return "未知战斗或出怪版本"
 	if l.has("tuning_revision") and (l.tuning_revision!=Balance.TUNING_REVISION or l.get("balance_revision")!=Balance.REVISION):return "未知数值版本"
-	if not l.get("id") is String or not l.id.begins_with("G") or not integer(l.id.substr(1).to_int(),1,100) or l.id!="G%03d" % l.id.substr(1).to_int():return "关卡编号须为G001至G100"
+	if not valid_id(l.get("id")):return "关卡编号须为G加至少三位正整数"
+	if not l.get("campaign_rules", 1) in [1, 2] or not integer(l.get("content_revision", 1), 1, 1e9):return "关卡版本无效"
+	if l.get("campaign_rules", 1) == 2 and (l.get("balance_revision") != Balance.REVISION or l.has("tuning_revision")):return "新版关卡需要独立的编队快照"
+	if l.has("stat_revision") and (l.get("campaign_rules", 1) != 2 or not l.stat_revision is String or Balance.authored_config(l.stat_revision).is_empty()):return "未知关卡属性版本"
+	if l.has("farm_revision") and (l.get("campaign_rules", 1) != 2 or l.farm_revision != Balance.CAMPAIGN_S7_1B):return "未知关卡田地版本"
 	if not l.get("name") is String or l.name.strip_edges().is_empty() or l.name.length()>48:return "关卡名需要1至48个字符"
-	if not l.get("map") in ["M01","M02","M03"] or not l.get("goal") in ["survive","harvest","escort","dual"]:return "场景或目标无效"
+	if not SceneTheme.registered(l.get("map")) or not l.get("goal") in ["survive","harvest","escort","dual"]:return "场景或目标无效"
 	if not integer(l.get("initial_food"),4,40) or not integer(l.get("team_cap"),4,12) or l.get("granary_hp")!=10:return "初粮须4至40、人数4至12、仓库生命10"
 	if not (l.get("hp_multiplier") is int or l.get("hp_multiplier") is float) or not is_finite(l.hp_multiplier) or l.hp_multiplier<.6 or l.hp_multiplier>3:return "生命倍率须0.6至3"
-	if not integer(l.get("chapter"),1,10) or not l.get("chapter_name") is String:return "章节信息无效"
-	if l.get("unlock_after")!=(null if l.id=="G001" else "G%03d" % (l.id.substr(1).to_int()-1)):return "前置关卡须为上一关"
+	if not integer(l.get("chapter"),1,1e9) or not l.get("chapter_name") is String:return "章节信息无效"
+	if not l.has("unlock_after") or (l.unlock_after != null and (not valid_id(l.unlock_after) or l.unlock_after == l.id)):
+		return "前置关卡编号无效"
+	if l.has("economy"):
+		if not l.economy is Dictionary: return "首通经济配置无效"
+		for key in ["first", "chapter_end", "replay"]:
+			if not integer(l.economy.get(key, 0), 0, 1e9): return "首通经济配置无效"
+		if l.economy.get("first", 0) + l.economy.get("chapter_end", 0) > 1e9:
+			return "合计首通奖励超过钱包上限"
 	var number=l.id.substr(1).to_int()
-	if l.get("legacy_milestone")!=("L%02d" % number if number<=9 else ""):return "首通里程碑与关卡编号不符"
+	if l.get("legacy_milestone","")!=("L%02d" % number if number<=9 else ""):return "首通里程碑与关卡编号不符"
 	if not l.get("enabled_terrain") is Array:return "地形列表无效"
 	for terrain in l.enabled_terrain:
 		if not terrain in ["highground","wetland","fertile"]:return "未知地形"
@@ -97,7 +218,8 @@ static func validate(l: Variant) -> String:
 	if r.get("id")!=l.id+"_map" or r.get("campaign")!=true or l.get("route_pool")!=[r.id]:return "地图编号不匹配"
 	if not r.get("variants") is Array or r.variants.size()!=1 or not r.variants[0] is Dictionary or r.variants[0].get("id")!="A":return "每关只保留一个固定路网"
 	var paths=r.variants[0].get("paths")
-	if not paths is Array or paths.size()<2 or paths.size()>4:return "需要2至4条路线"
+	if not paths is Array or paths.is_empty() or paths.size()>4:return "需要1至4条路线"
+	if l.goal == "dual" and paths.size() < 2:return "双筐至少需要两条路线"
 	var entries=[]
 	for lane in range(paths.size()):
 		var path=paths[lane]
@@ -110,7 +232,7 @@ static func validate(l: Variant) -> String:
 		entries.append(path[0])
 		if l.goal=="dual" and path[-1]!=[14,2 if lane%2==0 else 5]:return "双筐路线须交替通向右侧第3/6行粮筐"
 		if l.goal!="dual" and path[-1]!=paths[0][-1]:return "同仓路线须到达同一个基地"
-	if not r.get("pad_cells") is Array or r.pad_cells.size()<8 or r.pad_cells.size()>16:return "需要8至16个守位"
+	if not r.get("pad_cells") is Array or r.pad_cells.size()<4 or r.pad_cells.size()>16:return "需要4至16个守位"
 	if l.team_cap>r.pad_cells.size():return "上场人数不能超过实际守位"
 	var pads=[]
 	for p in r.pad_cells:
@@ -151,6 +273,9 @@ static func validate(l: Variant) -> String:
 func save_override(level: Dictionary) -> bool:
 	error=validate(level)
 	if not error.is_empty():return false
+	if not entries.has(level.id) or level.get("unlock_after") != entries[level.id].unlock_after:
+		error = "自定义关卡需要使用正式目录中的编号和前置关卡"
+		return false
 	var maps={}
 	for id in cached_levels:
 		if cached_levels[id]!=shipped_level(id):maps[id]=cached_levels[id]
@@ -167,8 +292,8 @@ func save_override(level: Dictionary) -> bool:
 		if DirAccess.copy_absolute(OVERRIDES,OVERRIDES+".bak")!=OK:error="备份失败，原文件保留";return false
 	if DirAccess.rename_absolute(temporary,OVERRIDES)!=OK:error="替换失败，原文件保留";return false
 	overrides=maps
-	cached_levels[level.id]=level.duplicate(true)
-	overrides[level.id]=cached_levels[level.id]
+	cached_levels.erase(level.id)
+	overrides[level.id]=level.duplicate(true)
 	return true
 
 static func convert_balance_v2(level: Dictionary) -> Dictionary:

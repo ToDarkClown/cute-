@@ -2,6 +2,16 @@ extends "res://scripts/garden_guard/s5_combat_v1.gd"
 ## Fixed 20 Hz confirmed actions. Unversioned S5 saves use the exact v1 resolver.
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 var guardian_values: Dictionary={}
+# Diagnostic counters exist only while a balance test subscribes. They are never saved.
+var observation: Variant = null
+
+func observe(source: int, metric_name: String, amount: int) -> void:
+	if observation == null or source < 0 or amount <= 0:
+		return
+	if not observation.has(source):
+		observation[source] = {}
+	var unit: Dictionary = observation[source]
+	unit[metric_name] = unit.get(metric_name, 0) + amount
 
 func init_guardian(g: Dictionary) -> void:
 	g.attack_count=0;g.skill_in=0;g.triage_in=0;g.brace_until=0;g.shield_pools={};g.shield=0
@@ -65,7 +75,8 @@ func urgent(a: Dictionary,c: Dictionary) -> bool:
 
 func valid_enemies(g: Dictionary) -> Array:
 	var d=values(g)
-	var result=m.state.battle.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(pad(g))<=d.radius)
+	var center := pad(g)
+	var result=m.state.battle.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(center)<=d.radius)
 	var b=m.state.battle
 	result.sort_custom(func(a,c):
 		if (a.target==g.id)!=(c.target==g.id):return a.target==g.id
@@ -255,17 +266,22 @@ func process_followups(attacks: Array) -> void:
 func block_enemies() -> void:
 	if not m.is_balance_v2():super.block_enemies();return
 	var b=m.state.battle;var occupied={};var order=b.enemies.filter(func(e):return e.hp>0)
-	order.sort_custom(func(a,c):
-		var x=(m.path_length(a.lane)-a.distance)/maxf(1.0,speed(a))
-		var y=(m.path_length(c.lane)-c.distance)/maxf(1.0,speed(c))
-		return x<y if x!=y else a.id<c.id)
+	if order.size() > 1:
+		var arrival := {}
+		for enemy in order:
+			arrival[enemy.id] = (m.path_length(enemy.lane) - enemy.distance) / maxf(1.0, speed(enemy))
+		order.sort_custom(func(a,c):
+			var x: float = arrival[a.id]
+			var y: float = arrival[c.id]
+			return x<y if x!=y else a.id<c.id)
+	var blockers: Array = b.guardians.filter(func(guard): return guard.hp > 0 and guard.actor == "bigmouth")
 	for e in order:
 		var prior=e.target;e.target=-1
 		if e.burrow_state in ["underground","emerging"]:e.last_blocker=-1;continue
 		var candidates=[]
-		for g in b.guardians:
-			if g.hp<=0 or g.actor!="bigmouth":continue
-			var d=values(g);var distance=pos(e).distance_to(pad(g))
+		var point := pos(e) if not blockers.is_empty() else Vector2.ZERO
+		for g in blockers:
+			var d=values(g);var distance=point.distance_to(pad(g))
 			if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
 		candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
 		if not candidates.is_empty():
@@ -273,7 +289,9 @@ func block_enemies() -> void:
 			if not e.first_contact:e.cooldown=maxi(e.cooldown,m.definition(e.actor,false).interval_ticks);e.first_contact=true
 			if e.charged and not e.impact_done:e.collision_pending=6;e.impact_done=true
 			e.free_ticks=0;e.charged=false;e.charge_warning=0;e.charge_spent=true
-			if prior!=e.target:m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
+			if prior!=e.target:
+				m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
+				observe(e.target,"intercepts",1)
 		e.last_blocker=e.target
 
 func fog_fields() -> void:
@@ -283,9 +301,11 @@ func fog_fields() -> void:
 		if g.hp<=0 or g.actor!="fog" or Balance.frozen(g,b.tick):continue
 		var candidates=valid_enemies(g);var d=values(g)
 		for e in candidates.slice(0,6):e.s5_slows.append({"slow":d.slow,"until":b.tick+1})
+		observe(g.id,"passive_slow_target_ticks",mini(6,candidates.size()))
 		if candidates.size()>=3 and g.skill_in==0:
 			g.skill_in=160
 			for e in candidates.slice(0,4):e.s5_slows.append({"slow":.4,"until":b.tick+40})
+			observe(g.id,"pulse_slow_targets",mini(4,candidates.size()))
 			m.pose(g,"aura",12);skill_event(g,"thick_mist")
 
 func move_enemies() -> void:
@@ -347,10 +367,11 @@ func objectives() -> void:
 			if e.burrow_state!="underground":b.objective.hp=maxi(0,b.objective.hp-1);m.events.append({"kind":"objective","from":e.id,"amount":1})
 	var cart=b.goal.cart
 	if b.goal.kind=="escort" and cart.spawned and not cart.arrived:
-		cart.distance=minf(m.path_length(1),cart.distance+24*m.STEP)
-		if cart.distance>=m.path_length(1):cart.arrived=true
+		var lane: int=m.escort_lane()
+		cart.distance=minf(m.path_length(lane),cart.distance+24*m.STEP)
+		if cart.distance>=m.path_length(lane):cart.arrived=true
 		for e in b.enemies:
-			if e.hp>0 and e.lane==1 and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
+			if e.hp>0 and e.lane==lane and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
 				e.cart_contact=true;cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
 				if cart.hp==0:b.goal.result="cart_lost";b.hp=0
 
@@ -465,6 +486,7 @@ func bells() -> void:
 				other.buff_until=maxi(other.buff_until,b.tick+d.buff_ticks)
 			targets.append(other.id)
 			if not other.id in b.report.buff_coverage:b.report.buff_coverage.append(other.id)
+		observe(g.id,"buff_applications",targets.size())
 		g.cooldown=recovery_interval(g,roundi((80 if calm else 60)*Balance.attack_slow(m,g,b.tick)));m.pose(g,"attack",8);m.events.append({"kind":"bell_pulse","from":g.id,"targets":targets,"effect":"shield" if calm else "attack_up","position":[pad(g).x,pad(g).y]})
 
 func guardians(attacks: Array,heals: Array) -> void:
@@ -495,8 +517,8 @@ func guardians(attacks: Array,heals: Array) -> void:
 			heals.append({"from":g.id,"to":target.id,"amount":amount,"snail":false});m.pose(g,"heal",13)
 		else:
 			g.attack_count+=1
-			var power_shot: bool=g.actor=="longneck" and g.attack_count%4==0
-			var raw=d.damage+(4 if power_shot else 0)
+			var power_shot: bool = g.actor == "longneck" and g.attack_count % int(d.skill.every_attacks) == 0
+			var raw: int = d.damage + (int(d.skill.bonus_damage) if power_shot else 0)
 			m.pose(g,"attack",7)
 			if g.buff_until>b.tick:m.metric("buffed_attacks",1)
 			var targets=[target]
@@ -527,6 +549,7 @@ func tidal(g: Dictionary) -> void:
 			reserve_control(e,true)
 			var distance=values(g).push
 			e.push_at=b.tick+1;e.push_distance=distance*.5 if e.elite else float(distance)
+			observe(g.id,"push_targets",1)
 	g.skill_in=140;m.pose(g,"skill",15);m.events.append({"kind":"s5_tide","position":[point.x,point.y]});skill_event(g,"tidal")
 
 func paper(g: Dictionary) -> void:
@@ -557,11 +580,13 @@ func paper(g: Dictionary) -> void:
 	if enemies.is_empty():return
 	enemies.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
 	for e in enemies.slice(0,4 if trap else 3):e.s5_slows.append({"slow":.4 if trap else .3,"until":b.tick+(60 if trap else 40)})
+	observe(g.id,"seal_slow_targets",mini(4 if trap else 3,enemies.size()))
 	if not trap:
 		var friends=b.guardians.filter(func(f):return f.hp>0 and pad(f).distance_to(point)<=(128 if fold else 112))
 		friends.sort_custom(func(a,c):return pad(a).distance_to(point)<pad(c).distance_to(point) if pad(a).distance_to(point)!=pad(c).distance_to(point) else a.id<c.id)
 		for friend in friends.slice(0,1 if fold else 2):
 			var granted=grant_shield(friend,values(g).seal_shield,"seal");b.report.seal_shield+=granted
+			observe(g.id,"shield_granted",granted)
 	if seal_index>=0:b.seals.remove_at(seal_index)
 	g.skill_in=120;m.pose(g,"skill",15);m.events.append({"kind":"s5_seal","radius":radius,"position":[point.x,point.y]});skill_event(g,"seal")
 
@@ -596,6 +621,7 @@ func settle_heals(heals: Array) -> void:
 			var amount=mini(h.amount,(target.max_hp if h.snail else m.stats(target.actor).hp)-target.hp)
 			if amount<=0:break
 			target.hp+=amount;m.metric("snail_heal" if h.snail else "heal",amount,"" if h.snail else "healer")
+			if not h.snail:observe(h.from,"healing",amount)
 			m.events.append({"kind":"heal","from":h.from,"to":h.to,"amount":amount,"snail":h.snail})
 			break
 
@@ -619,7 +645,13 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 			entity.hp=maxi(0,entity.hp-amount)
 			if before>entity.hp and entity.actor=="bigmouth" and b.form=="bigmouth_counter" and attack.kind=="enemy" and entity.counter_until<=b.tick:entity.counter_until=b.tick+20;b.followups.append({"kind":"counter","at_tick":b.tick+1,"source":entity.id,"target":attack.from})
 		else:
-			entity.hp=maxi(0,entity.hp-amount);m.metric("damage",before-entity.hp,attack.actor)
+			entity.hp=maxi(0,entity.hp-amount)
+			var effective: int=before-entity.hp
+			m.metric("damage",effective,attack.actor)
+			if observation != null:
+				observe(attack.from,"damage",effective)
+				observe(attack.from,"overkill",amount-effective)
+				observe(attack.from, str(attack.damage_type) + "_damage", effective)
 			if before>0 and entity.hp==0 and attack.actor=="mushroom" and attack.kind=="normal" and attack.get("primary",false) and b.form=="mushroom_chain" and not chain_sources.has(attack.from):chain_sources[attack.from]=true;b.followups.append({"kind":"chain","at_tick":b.tick+1,"source":attack.from,"x":attack.x,"y":attack.y})
 		m.events.append({"kind":"hit","from":attack.from,"to":attack.to,"amount":amount})
 		var effect: String=attack.get("visual","")
@@ -694,7 +726,7 @@ func reserve_control(e: Dictionary,push: bool) -> void:
 
 func tool_preview(id: String,point: Vector2,target_id: int) -> Array:
 	var b=m.state.battle
-	if b.phase!="battle" or not id in b.tools or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return []
+	if b.phase!="battle" or not id in b.tools or not m.tool_open(id) or b.commands_left<=0 or b.food<m.ACTIVE_SKILL_FOOD_COST:return []
 	if id=="whistle_focus":return b.enemies.filter(func(e):return e.id==target_id and m.targetable(e))
 	if id=="radish_aid":return b.guardians.filter(func(g):return g.id==target_id and g.hp>0 and g.hp<m.stats(g.actor).hp)
 	if not point.is_finite() or point.x<0 or point.y<0 or point.x>960 or point.y>540:return []

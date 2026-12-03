@@ -148,7 +148,7 @@ func setup(route: Dictionary, map_id: String, library: RefCounted) -> void:
 
 
 func _build_scene() -> void:
-	var rng := [Routes.stream(913, surface_id + "|" + str(lanes.size()), "ground")]
+	var rng := [Routes.stream(913, str(theme.get("id", surface_id)) + "|" + str(lanes.size()), "ground")]
 	road_mesh = _build_ribbon_mesh(ROAD_HALF, false)
 	road_detail_mesh = _build_ribbon_mesh(ROAD_HALF - 3.0, false, 410.0, .16)
 	shoulder_mesh = _build_ribbon_mesh(ROAD_HALF + 15.0, true)
@@ -418,13 +418,14 @@ func _draw() -> void:
 	for wash in washes:
 		_draw_wash(wash)
 	for patch in patches:
-		var alias := "s5_scene_patch_" + String(patch.kind)
+		var alias := String(ground.get(String(patch.kind) + "_patch", "s5_scene_patch_" + String(patch.kind)))
 		var texture: Texture2D = art.texture(alias)
 		if texture == null:
 			continue
 		var size := Vector2(420, 300) * float(patch.scale) * (0.62 if patch.kind == "soil" else 1.0)
 		draw_set_transform(patch.at, patch.rot, Vector2.ONE)
-		draw_texture_rect(texture, Rect2(-size.x * .5, -size.y * .5, size.x, size.y), false, Color(1, 1, 1, patch.alpha * ground.get("patch_alpha", .55)))
+		var tint := Color(ground.get("patch_tint", "#ffffff"), patch.alpha * ground.get("patch_alpha", .55))
+		draw_texture_rect(texture, Rect2(-size.x * .5, -size.y * .5, size.x, size.y), false, tint)
 	draw_set_transform(Vector2.ZERO)
 	_draw_wetland()
 	if shoulder_mesh:

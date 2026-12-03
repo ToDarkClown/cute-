@@ -42,7 +42,7 @@ static func resolve(recipe: Dictionary, variant: String, dual: bool = false) -> 
 			masks[key]=mask
 	return {"version":2 if recipe.get("campaign",false) else 1,"recipe_id":recipe.id,"variant":variant,"dual":dual,"paths":paths,"lanes":paths.map(func(p):return p.map(point)),"cells":all_cells,"pads":recipe.pad_cells.map(point),"masks":masks,"highground_pad":recipe.highground_pad,"wetland_cells":recipe.wetland_cells.duplicate(true),"fertile_plot":recipe.fertile_plot}
 static func validate(route: Dictionary) -> String:
-	if route.get("paths",[]).size()<2 or route.paths.size()>(4 if route.get("version",1)==2 else 2):return "路线数量无效"
+	if route.get("paths",[]).size()<(1 if route.get("version",1)==2 and not route.get("dual",false) else 2) or route.paths.size()>(4 if route.get("version",1)==2 else 2):return "路线数量无效"
 	var roads=[]
 	for path in route.paths:
 		var cells=expand(path)

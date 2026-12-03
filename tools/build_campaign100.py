@@ -282,8 +282,8 @@ def defense_note(chapter, goal):
     return DEFENSE_NOTES[chapter]
 
 
-def redesign():
-    """Update the existing route and terrain only, preserving authored waves."""
+def redesign(output):
+    """Copy the archived route redesign into a separate review folder."""
     updates = {}
     seen = set()
     for path in sorted(TARGET.glob("g[0-9][0-9][0-9].json")):
@@ -295,20 +295,25 @@ def redesign():
             raise ValueError(f"duplicate road network: {path}")
         seen.add(fingerprint)
         level["note"] = defense_note((number-1)//10, level["goal"])
-        updates[path] = json.dumps(level, ensure_ascii=False, indent=2)+"\n"
+        updates[path.name] = json.dumps(level, ensure_ascii=False, indent=2)+"\n"
     if len(updates) != 100:
         raise ValueError("expected 100 existing campaign maps")
-    for path, payload in updates.items():
-        path.write_text(payload, "utf8")
-    print("Updated routes, guard pads and facility slots for all 100 maps.")
+    output.mkdir(parents=True, exist_ok=False)
+    for name, payload in updates.items():
+        (output / name).write_text(payload, "utf8")
+    print(f"Copied 100 route revisions for review into {output}.")
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--redesign", action="store_true", help="replace the shipped 100 route layouts, preserving waves")
-    if parser.parse_args().redesign:
-        redesign()
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use campaign_s7.py for new mainline content.")
+    parser.add_argument("--redesign", type=Path, metavar="REVIEW_FOLDER",
+                        help="write legacy route redesign copies into a new folder, preserving waves")
+    options = parser.parse_args()
+    if options.redesign:
+        redesign(options.redesign)
         return
+    if TARGET.exists() and any(TARGET.iterdir()):
+        parser.error("Refusing to overwrite authored campaign100 files. Use --redesign REVIEW_FOLDER for copies.")
     backup = ROOT / 'backup/pre-campaign100-20261117-source.zip'
     if not backup.exists():
         backup.parent.mkdir(exist_ok=True)
@@ -321,9 +326,10 @@ def main():
     levels = generate()
     for level in levels:
         path = TARGET / (level['id'].lower()+'.json')
-        assert not path.exists(), 'Refuse to overwrite authored maps: '+str(path)
-        path.write_text(json.dumps(level, ensure_ascii=False, indent=2)+'\n', 'utf8')
-    (TARGET / 'index.json').write_text(json.dumps({'version': 1, 'ids': [l['id'] for l in levels]}, indent=2)+'\n', 'utf8')
+        with path.open("x", encoding="utf8") as stream:
+            stream.write(json.dumps(level, ensure_ascii=False, indent=2)+'\n')
+    with (TARGET / 'index.json').open("x", encoding="utf8") as stream:
+        stream.write(json.dumps({'version': 1, 'ids': [l['id'] for l in levels]}, indent=2)+'\n')
     print('Created 100 distinct editable maps; preserved approved content and source backup.')
 
 

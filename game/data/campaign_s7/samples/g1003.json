@@ -1,0 +1,136 @@
+{
+  "id": "G1003",
+  "name": "孢子赶集",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "sample_after": 12,
+  "difficulty": {
+    "profile": "standard",
+    "budget": 22.6
+  },
+  "design_intent": "分裂团受后到快怪追上，形成交叠密度峰。疏散波保留单点输出优势。",
+  "chapter": 1,
+  "chapter_name": "S7-1 样板验证",
+  "map": "M03",
+  "initial_food": 10,
+  "team_cap": 5,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "goal": "survive",
+  "unlock_after": null,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G1003_map"
+  ],
+  "recipe": {
+    "id": "G1003_map",
+    "name": "孢子赶集",
+    "campaign": true,
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [0, 4],
+            [5, 4],
+            [5, 3],
+            [9, 3],
+            [9, 4],
+            [14, 4]
+          ]
+        ]
+      }
+    ],
+    "pad_cells": [
+      [3, 3],
+      [4, 5],
+      [6, 2],
+      [6, 4],
+      [8, 2],
+      [8, 4],
+      [11, 3],
+      [11, 5],
+      [13, 3],
+      [13, 5]
+    ],
+    "highground_pad": 0,
+    "wetland_cells": [],
+    "fertile_plot": 1,
+    "facility_cells": [
+      [7, 3]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "走散的小队",
+      "threat_budget": 4.8,
+      "spawns": [
+        {"enemy": "slime", "lane": 0, "at_tick": 0},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 58},
+        {"enemy": "slime", "lane": 0, "at_tick": 116},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 174}
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "大小团相撞",
+      "threat_budget": 15.4,
+      "spawns": [
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 16},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 32},
+        {"enemy": "slime", "lane": 0, "at_tick": 48},
+        {"enemy": "slime", "lane": 0, "at_tick": 64},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 105},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 116},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 127},
+        {"enemy": "slime", "lane": 0, "at_tick": 138},
+        {"enemy": "slime", "lane": 0, "at_tick": 149}
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "快慢交替",
+      "threat_budget": 12,
+      "spawns": [
+        {"enemy": "armadillo", "lane": 0, "at_tick": 0},
+        {"enemy": "slime", "lane": 0, "at_tick": 23},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 46},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 69},
+        {"enemy": "slime", "lane": 0, "at_tick": 92},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 180},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 207},
+        {"enemy": "slime", "lane": 0, "at_tick": 234}
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "孢子时刻",
+      "threat_budget": 22.6,
+      "spawns": [
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 0},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 9},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 18},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 27},
+        {"enemy": "sprout_slime", "lane": 0, "at_tick": 36},
+        {"enemy": "slime", "lane": 0, "at_tick": 45},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 105},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 115},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 125},
+        {"enemy": "armadillo", "lane": 0, "at_tick": 135},
+        {"enemy": "slime", "lane": 0, "at_tick": 145},
+        {"enemy": "slime", "lane": 0, "at_tick": 155},
+        {"enemy": "slime", "lane": 0, "at_tick": 165},
+        {"enemy": "slime", "lane": 0, "at_tick": 175}
+      ]
+    }
+  ]
+}
