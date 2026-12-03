@@ -33,7 +33,7 @@ func run() -> void:
 			var levels := {}
 			for id in catalog.ids():
 				levels[id] = catalog.shipped_level(id)
-			finish({"levels":levels})
+			finish({"ids":catalog.ids(),"levels":levels})
 		"save":
 			verify_save()
 		"fixture":
@@ -62,6 +62,7 @@ func setup_game(model: RefCounted, id: String) -> bool:
 		profile_for(model, id)
 	if options.get("unlock") == "all":
 		model.state.profile.unlocked = model.s5.companions.duplicate()
+		model.state.profile.campaign_recruits = model.s5.companions.duplicate()
 		model.state.profile.crops = ["daikon", "leafy", "edamame"]
 		model.state.profile.third_plot = true
 		for entry in model.data.levels:
@@ -74,6 +75,8 @@ func setup_game(model: RefCounted, id: String) -> bool:
 				return false
 			if not actor in model.state.profile.unlocked:
 				model.state.profile.unlocked.append(actor)
+			if not actor in model.state.profile.campaign_recruits:
+				model.state.profile.campaign_recruits.append(actor)
 	if not model.start_mission(false, id):
 		return false
 	var b: Dictionary = model.state.battle

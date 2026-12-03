@@ -14,6 +14,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from check_assets import engine_errors
+from campaign_s7 import catalog_entries
 from run_s5_runtime import DEFAULT_GODOT, ROOT
 from workbench_jobs import process_memory, sha256, source_identity
 from workbench_pages import Pages, atomic_json
@@ -24,7 +25,7 @@ GAME = ROOT / "game"
 WORK = ROOT / "tmp/workbench"
 PROFILE = WORK / "profile"
 PRESETS_FILE = WORK / "presets.json"
-CATALOG = GAME / "data/campaign100"
+WORLD = GAME / "data/campaign_s7/world.json"
 OVERRIDES = PROFILE / "appdata/GardenGuardS1/garden_guard_campaign/maps.json"
 MODES = ("主战场", "小院", "桌宠")
 SIZES = ("1600×900", "1280×720", "1440×900", "1920×1080")
@@ -37,7 +38,8 @@ PRESETS = {
 }
 CHECKS = {
     "素材与 Godot 启动": "asset",
-    "百关与出怪": "s5_campaign100_test",
+    "S7 主线与兼容": "s7_campaign_core_test",
+    "S5 百关历史基线": "s5_campaign100_test",
     "存档兼容": "s5_compatibility_test",
     "原生窗口与大字号": "s5_app_test",
     "Windows 启动恢复": "startup",
@@ -89,7 +91,7 @@ def previewable_level(level, level_id):
             and level["goal"] in GOALS and isinstance(level["waves"], list)
             and bool(level["waves"]) and isinstance(level["chapter"], int)
             and isinstance(level["enabled_terrain"], list)
-            and 2 <= len(paths) <= 4
+            and (2 if level["goal"] == "dual" else 1) <= len(paths) <= 4
             and all(len(path) >= 2 and all(map(valid_cell, path)) for path in paths)
             and all(map(valid_cell, recipe["pad_cells"]))
             and all(map(valid_cell, recipe.get("wetland_cells", [])))
@@ -115,14 +117,21 @@ def runtime_campaign():
     with tempfile.TemporaryDirectory(prefix="garden_guard_catalog_") as temporary:
         report, request = (Path(temporary) / name for name in ("catalog.json", "request.json"))
         write_json(request, {"action": "catalog"})
-        command = [find_godot(), "--headless", "--path", str(GAME), "--script",
-                   str(TOOLS / "workbench_runtime.gd"), "--", str(report), str(request)]
+        command = [find_godot(), "--headless", "--accessibility", "disabled", "--path", str(GAME),
+                   "--script", str(TOOLS / "workbench_runtime.gd"), "--",
+                   str(report), str(request), "--test-user"]
+        env = os.environ.copy()
+        for key in ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP"):
+            folder = Path(temporary) / key.lower()
+            folder.mkdir()
+            env[key] = str(folder)
         result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
-                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=10)
+                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=30, env=env)
         fatal, _ = engine_errors(result.stdout + result.stderr)
         if result.returncode or fatal:
             raise OSError("Godot 无法读取当前关卡队列")
-        return read_json(report)["levels"]
+        result = read_json(report)
+        return {level_id: result["levels"][level_id] for level_id in result["ids"]}
 
 
 def check_command(check, godot):
@@ -139,6 +148,11 @@ def check_command(check, godot):
             sys.executable, "-X", "utf8", "-c",
             "from run_s5_runtime import run; "
             "run('s5_app_test', visible=True, extra=['--preview'], timeout=180)",
+        ]
+    if check == "s7_campaign_core_test":
+        return [
+            sys.executable, "-X", "utf8", "-c",
+            "from run_s5_runtime import run; run('s7_campaign_core_test', extra=['--test-user'])",
         ]
     return [sys.executable, "-X", "utf8", str(TOOLS / "run_s5_runtime.py"), check]
 
@@ -246,7 +260,7 @@ class Workbench:
 
     def build_campaign(self, tabs):
         page = ttk.Frame(tabs, padding=18)
-        tabs.add(page, text="百关")
+        tabs.add(page, text="主线")
         left = ttk.Frame(page)
         left.pack(side="left", fill="y")
         ttk.Label(left, text="搜索关卡编号或名称").pack(anchor="w", pady=(0, 5))
@@ -263,8 +277,8 @@ class Workbench:
         self.search.trace_add("write", lambda *_: self.filter_levels())
         self.filters = []
         for label, values in [
-            ("章节", ["全部", *map(str, range(1, 11))]),
-            ("路数", ["全部", "2", "3", "4"]),
+            ("章节", ["全部"]),
+            ("路数", ["全部", "1", "2", "3", "4"]),
             ("目标", ["全部", *GOALS.values()]),
             ("地形", ["全部", "高台", "湿地", "沃土"]),
         ]:
@@ -272,7 +286,10 @@ class Workbench:
             group.pack(fill="x", pady=(5, 0))
             ttk.Label(group, text=label, width=5).pack(side="left")
             value = tk.StringVar(value="全部")
-            ttk.Combobox(group, values=values, textvariable=value, width=18, state="readonly").pack(side="left")
+            combo = ttk.Combobox(group, values=values, textvariable=value, width=18, state="readonly")
+            combo.pack(side="left")
+            if label == "章节":
+                self.chapter_filter = combo
             value.trace_add("write", lambda *_: self.filter_levels())
             self.filters.append(value)
         right = ttk.Frame(page, padding=(18, 0, 0, 0))
@@ -364,13 +381,24 @@ class Workbench:
 
     def reload_campaign(self):
         try:
+            entries = [(row, path) for _, _, row, path in catalog_entries(WORLD, GAME)]
+            self.catalog_paths = {row["id"]: path for row, path in entries}
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            self.status.set(f"读取主线目录失败 · {error}")
+            return
+        try:
+            if self.process is not None and self.process.poll() is None:
+                raise OSError("工作台已有 Godot 正在运行")
             self.levels = runtime_campaign()
             self.builtin_origin = "内置关卡"
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
             self.builtin_origin = "内置地图底稿"
             try:
-                ids = read_json(CATALOG / "index.json")["ids"]
-                self.levels = {level: read_json(CATALOG / f"{level.lower()}.json") for level in ids}
+                self.levels = {
+                    row["id"]: {**read_json(path), "content_revision": row["revision"],
+                                "unlock_after": row.get("unlock_after"), **({"map": row["theme"]} if "theme" in row else {})}
+                    for row, path in entries
+                }
             except (OSError, ValueError, KeyError) as error:
                 self.status.set(f"读取关卡失败 · {error}")
         try:
@@ -384,6 +412,10 @@ class Workbench:
         except (OSError, ValueError, KeyError, TypeError) as error:
             self.status.set(f"读取关卡失败 · {error}")
         self.level_pick.configure(values=tuple(self.levels))
+        chapters = sorted({level["chapter"] for level in self.levels.values()})
+        self.chapter_filter.configure(values=("全部", *map(str, chapters)))
+        if self.filters[0].get() not in self.chapter_filter["values"]:
+            self.filters[0].set("全部")
         self.filter_levels()
 
     def filter_levels(self):
@@ -504,7 +536,7 @@ class Workbench:
 
     def show_map_validation(self, report):
         popup = tk.Toplevel(self.window)
-        popup.title("百关地图校验")
+        popup.title("主线地图校验")
         popup.geometry("720x420")
         issues = report.get("issues", {})
         ttk.Label(popup, text=f"共检查 {report['levels']} 关 · {len(issues)} 个问题", padding=10).pack(anchor="w")
@@ -552,7 +584,7 @@ class Workbench:
 
     def launch_preview(self, mode, level, size, large_text, editor=False, *, starting_coins=None):
         if mode == "主战场" and level not in self.levels:
-            self.status.set("请选择有效的百关编号。")
+            self.status.set("请选择有效的主线关卡编号。")
             return
         title = f"地图编辑器 · {level}" if editor else f"{mode} · {level}" if mode == "主战场" else mode
         self.launch_runtime(title, {
@@ -710,8 +742,8 @@ class Workbench:
             map_snapshot = run / "maps_snapshot.json"
             if map_snapshot.is_file():
                 self.record["map_sha256"] = sha256(map_snapshot)
-            elif runtime and runtime.get("level") in self.levels:
-                self.record["map_sha256"] = sha256(CATALOG / f"{runtime['level'].lower()}.json")
+            elif runtime and runtime.get("level") in self.catalog_paths:
+                self.record["map_sha256"] = sha256(self.catalog_paths[runtime["level"]])
             atomic_json(run / "run.json", self.record)
             with log.open("wb") as output:
                 output.write(f"{started}  {title}\n{subprocess.list2cmdline(command)}\n\n".encode("utf-8"))

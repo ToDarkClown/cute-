@@ -16,10 +16,9 @@ static func valid_configuration(value: Variant) -> bool:
 		return false
 	if value.get("opening", -1) < 0 or value.get("legacy_multiplier", 0) <= 0:
 		return false
-	if not value.campaign is Dictionary or value.campaign.size() != 100 or not value.talents is Dictionary or value.talents.size() != 28:
+	if not value.campaign is Dictionary or value.campaign.is_empty() or not value.talents is Dictionary or value.talents.size() != 28:
 		return false
-	for index in range(1, 101):
-		var row: Variant = value.campaign.get("G%03d" % index)
+	for row in value.campaign.values():
 		if not row is Dictionary or not positive_integer(row.get("first")) or not positive_integer(row.get("replay")):
 			return false
 		if not positive_integer(row.get("chapter_end"), true) or not positive_integer(row.get("schedule_ticks"), true):
@@ -164,8 +163,8 @@ static func shop_price(base: int, category: String = "") -> int:
 static func harvest(seconds: int) -> int:
 	return int(config().harvest.get(str(seconds), 0))
 
-static func battle_quote(id: String, first: bool) -> Dictionary:
-	var row: Dictionary = config().campaign.get(id, {})
+static func battle_quote(id: String, first: bool, authored: Dictionary = {}) -> Dictionary:
+	var row: Dictionary = config().campaign.get(id, authored)
 	return {
 		"base": int(row.get("first", 0)) if first else 0,
 		"chapter": int(row.get("chapter_end", 0)) if first else 0,

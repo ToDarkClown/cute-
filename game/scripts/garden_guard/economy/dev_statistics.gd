@@ -41,12 +41,12 @@ static func from_args(args: PackedStringArray) -> RefCounted:
 
 
 func seed(model: RefCounted) -> void:
-	for level in range(1, int(PROFILES[profile_id]) + 1):
-		var id := "G%03d" % level
+	var ids: Array = model.campaign.ids()
+	for id in ids.slice(0, int(PROFILES[profile_id])):
 		model.state.profile.cleared.append(id)
 		model.unlock_clear(id)
-	var next := mini(100, int(PROFILES[profile_id]) + 1)
-	model.start_mission(false, "G%03d" % next)
+	if not ids.is_empty():
+		model.start_mission(false, ids[mini(ids.size() - 1, int(PROFILES[profile_id]))])
 	if profile_id == "E":
 		var expansion_cost := 0
 		for price in model.Economy.config().plots:

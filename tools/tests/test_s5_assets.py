@@ -44,7 +44,7 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1119)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1127)
   self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':5,'reference_images':85})
  def test_cabinet_art_tampering(self):
   path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'
@@ -52,7 +52,7 @@ class S5ProfileTests(unittest.TestCase):
   checker=S5Checker(self.root);checker.check_cabinet_art({})
   self.assertEqual({e['code'] for e in checker.errors},{'cabinet_art_hash'})
  def test_s6_typing_part_tampering(self):
-  path=self.root/'game/assets/garden_guard_s6_typing/fog_puff.png'
+  path=self.root/'game/assets/garden_guard_s6_typing/fog_body.svg'
   path.write_bytes(path.read_bytes()+b'changed')
   checker=S5Checker(self.root)
   checker.check_s6_typing_art({})

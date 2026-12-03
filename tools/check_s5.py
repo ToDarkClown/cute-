@@ -77,6 +77,7 @@ class S5Checker(S4Checker):
   sky_images=self.check_sky_art(approved)
   scene_images=self.check_scene_art(approved)
   arcade_covers=self.check_arcade_covers(approved)
+  self.check_s7_lobby_art(approved)
   battle_polish=self.check_battle_polish(approved)
   png=sum(path.endswith('.png') for path in approved)
   clips=[clip for row in support['resources'] for clip in row['clips']]
@@ -135,6 +136,31 @@ class S5Checker(S4Checker):
    self.require(row['canvas']==[506,209],'arcade_covers_canvas',path)
    approved[path]=digest
   return len(rows)
+
+ def check_s7_lobby_art(self, approved):
+  policy=self.load('tools/policy_garden_guard_s7_lobby.json')
+  self.require(policy.get('id')=='s7_lobby' and bool(policy.get('provenance')),
+               's7_lobby_provenance','S7 lobby source record')
+  layout=self.load('game/data/s7_arcade_lobby.json')
+  expected={look['cover'] for look in layout['art'].values()}
+  expected.update(companion['texture'] for companion in layout['companions'].values())
+  rows=policy['images']
+  self.require(len(rows)==11 and {row['id'] for row in rows}==expected,
+               's7_lobby_inventory','Nine cover masters and two companion poses')
+  for row in rows:
+   path=row['target'][6:]
+   self.require(path.startswith('assets/garden_guard_s7_lobby/') and path not in approved,
+                's7_lobby_path',path)
+   raw=exact_file(self.root/'game',path).read_bytes()
+   self.require(sha(raw)==row['sha256'] and image_metadata(raw)==(*row['canvas'],1),
+                's7_lobby_image',path)
+   self.require(bool(row['sources']) and bool(row['method']) and bool(row['release_review']),
+                's7_lobby_provenance',path)
+   for source in row['sources']:
+    self.require(sha(exact_file(self.root,source['path']).read_bytes())==source['sha256'],
+                 's7_lobby_source',source['path'])
+   approved[path]=row['sha256']
+  self.stages['s7_lobby_art']={'status':'checked','images':len(rows)}
 
  def check_scene_art(self, approved):
   """Independent approval for the S5 main-map ground and environment art."""
@@ -380,10 +406,12 @@ class S5Checker(S4Checker):
  def check_s6_typing_art(self, approved):
   policy=self.s6_typing_art()
   roster=self.load('game/data/s6_typing_actors.json')
+  # The typing rig draws the limbs itself, so the roster only binds body
+  # layers; the six-frame walk still belongs to the companionship chicken.
   parts={entry['alias'] for actor in ('fog','deepseek')
-         for entry in [*roster[actor]['layers'].values(), *roster[actor]['hands']]}
+         for entry in roster[actor]['layers'].values()}
   rows=policy['images']
-  self.require(len(rows)==9 and {row['id'] for row in rows}==parts|{'s6_pet_chicken_walk'},
+  self.require(len(rows)==len(parts)+1 and {row['id'] for row in rows}==parts|{'s6_pet_chicken_walk'},
                's6_typing_binding','Typing parts and the six-frame chicken walk')
   for path,digest in policy['sources'].items():
    self.require(sha(exact_file(self.root,path).read_bytes())==digest,'s6_typing_source',path)
@@ -709,6 +737,7 @@ class S5Checker(S4Checker):
   aliases.update({'s5_pet_'+row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_pet_v21.json')['images']})
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_scene_art.json')['images']})
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_arcade_covers.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s7_lobby.json')['images']})
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_battle_polish.json')['images']})
   typing=self.typing_art()
   aliases.update({row['id']:row['target'] for row in typing['slender']['images']})

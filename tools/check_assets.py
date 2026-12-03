@@ -78,6 +78,13 @@ def image_metadata(data):
         if not ended or size is None or min(*size, frames) < 1:
             raise ValueError("Invalid PNG header")
         return (*size, frames)
+    if data.lstrip()[:4] == b"<svg" or b"<svg" in data[:400]:
+        head = data[:600].decode("utf8", "replace")
+        width = re.search(r'<svg[^>]*?\swidth="([0-9.]+)', head)
+        height = re.search(r'<svg[^>]*?\sheight="([0-9.]+)', head)
+        if not width or not height:
+            raise ValueError("Invalid SVG header")
+        return (int(float(width.group(1))), int(float(height.group(1))), 1)
     if data[:6] in (b"GIF87a", b"GIF89a"):
         width, height, packed = struct.unpack_from("<HHB", data, 6)
         offset = 13 + (3 * 2 ** ((packed & 7) + 1) if packed & 128 else 0)

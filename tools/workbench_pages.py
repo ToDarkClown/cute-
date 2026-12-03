@@ -252,7 +252,7 @@ class Pages:
         self.lab_direct = tk.BooleanVar(value=True)
         ttk.Checkbutton(row, text="波次直达", variable=self.lab_direct).pack(side="left", padx=4)
         row = self.row(page)
-        self.lab_scope, _ = self.combo(row, "模拟范围", ["单关", "本章", "百关"], width=7)
+        self.lab_scope, _ = self.combo(row, "模拟范围", ["单关", "本章", "全主线"], width=7)
         self.lab_strategy, _ = self.combo(row, "策略", ["0", "1", "2", "3"], width=4)
         self.lab_duration = self.entry(row, "性能采样秒数", "15", 6)
         self.buttons(row, ("进入现场", self.start_scene), ("保存场景参数", self.save_scene),
@@ -275,13 +275,13 @@ class Pages:
         ttk.Label(row, text="涵盖超级大奖、开火车、大三元、小三元。1 为原概率，10000 每轮必出其中一种。").pack(side="left", padx=6)
         ttk.Label(page, text="尺寸例如 1600x900。小院和桌宠按宽度保持比例。截图为游戏画面，原生边框见窗口专项。").pack(anchor="w")
         self.lab_report = detail_panel(page)
-        show(self.lab_report, "单关支持 G001–G100 和经典关编号。模拟使用正式模型，按所选策略布阵。\n"
+        show(self.lab_report, "单关支持内容目录中的主线关和经典关编号。模拟使用正式模型，按所选策略布阵。\n"
              "桌宠程序控制可在工作台触发。战斗继续运行时可切回游戏窗口。")
 
     def scene_options(self):
         mode = self.lab_mode.get()
         level = self.lab_level.get().strip().upper()
-        if not re.fullmatch(r"(?:G\d{3}|[LC]\d{2})", level):
+        if not (level in self.app.levels or re.fullmatch(r"[LC][0-9]{2}", level)):
             raise ValueError("请输入关卡编号，例如 G071 或 L01。")
         phase = PHASES[self.lab_phase.get()]
         wave = int(self.lab_wave.get())
@@ -334,12 +334,12 @@ class Pages:
         level = opts["level"]
         scope = self.lab_scope.get()
         levels = [level]
-        if scope == "百关":
+        if scope == "全主线":
             levels = list(self.app.levels)
         elif scope == "本章":
             chapter = self.app.levels.get(level, {}).get("chapter")
             if chapter is None:
-                raise ValueError("章节模拟需要 G001–G100。")
+                raise ValueError("章节模拟需要内容目录中的主线关。")
             levels = [key for key, value in self.app.levels.items() if value["chapter"] == chapter]
         self.app.launch_runtime("战斗模拟 · " + scope, {**opts, "action":"simulate", "levels":levels})
 
