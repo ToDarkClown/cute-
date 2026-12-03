@@ -1,0 +1,237 @@
+{
+  "id": "s7_lobby",
+  "provenance": "S7 stage two. Generation briefs and rights scope are recorded in licenses/S7-lobby-art-sources.md. Regenerate deliverables with tools/build_s7_lobby_art.py.",
+  "images": [
+    {
+      "id": "s7_lobby_greeter",
+      "target": "res://assets/garden_guard_s7_lobby/greeter.png",
+      "canvas": [
+        380,
+        416
+      ],
+      "sha256": "52570fe6d2beac42a1c8ee021d7fa853f4a8cf485d1b50f4fc427a0169847655",
+      "method": "Project re-composition",
+      "sources": [
+        {
+          "path": "game/assets/garden_guard_s5/life_hd/deepseek/idle.png",
+          "sha256": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_peek",
+      "target": "res://assets/garden_guard_s7_lobby/peek.png",
+      "canvas": [
+        294,
+        320
+      ],
+      "sha256": "cebc476e24a27937d6ae3c1632c61b07eb0a15334c265f6d8863ebcd2c698a55",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/peek.png",
+          "sha256": "44d69e4f5a05da27f82b4b1f906f96990e7ee865ab01a457e1d7ca90906b79f3"
+        },
+        {
+          "path": "game/assets/garden_guard_s5/life_hd/claude/idle.png",
+          "sha256": "947aa8950f923fff3839161d0df06ce7e5ab9575bbb2a3adaed10ff457881f15"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_ball",
+      "target": "res://assets/garden_guard_s7_lobby/play_ball.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "e9257f7e9d4b245c2142b2a9782e4afaf2745682e1110a20120e9012e38cd0ff",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_ball.png",
+          "sha256": "32a9ba0c9907b0411f787a8b8be632cf2c123d99a5b0b7d368f8b6c1d56bad29"
+        },
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_ball.png",
+          "sha256": "f90256faf93b4f611e7d6ef5f3b3df945d803bf612b6f5c9c0380d5bc49255e2"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_bubble",
+      "target": "res://assets/garden_guard_s7_lobby/play_bubble.png",
+      "canvas": [
+        1240,
+        588
+      ],
+      "sha256": "32f279c3fffd1812ab39899c61855690ef9128de5280922d031771412e7b86a2",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_bubble.png",
+          "sha256": "2f52d9e22fe15d26ec60aa6fa154e2516ee6caf178e4b7d444218fa72d6f5cab"
+        },
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_bubble.png",
+          "sha256": "c908799597463a47c16f906d6edd458ef7c45eb41321e531fd3844f1528bc627"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_fruit",
+      "target": "res://assets/garden_guard_s7_lobby/play_fruit.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "b417a9fccc8333e9eee8392c3849427a46d89a71d65a635c9f43046edafd23d8",
+      "method": "Project re-composition",
+      "sources": [
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_fruit.png",
+          "sha256": "13c2103175369f5d3d08542ae960c331273cea196215027099554ca31bbc3fb2"
+        },
+        {
+          "path": "game/assets/garden_guard/s5_fruit_kit/result_blank.png",
+          "sha256": "f8ad057495f792bdb61315f4b2cd887b055feb075a50fd28e7ed9646dcddc682"
+        }
+      ],
+      "release_review": "pending_derivative_approval"
+    },
+    {
+      "id": "s7_lobby_play_marble",
+      "target": "res://assets/garden_guard_s7_lobby/play_marble.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "af3325904d8a543a8da46880fbe2c38b9bbf8ccd11d83284230a17a0bad0403b",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_marble.png",
+          "sha256": "0a92eea0e1d4968f06cdc67ede892e9a94048d0872c399115e4d10f947a8779a"
+        },
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_marble.png",
+          "sha256": "33cc6fb613bb212eac78429685f27288dd1e9a40eb376b0ae204d86c37357f86"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_pack",
+      "target": "res://assets/garden_guard_s7_lobby/play_pack.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "46c04ddc127447a3e59548240c5a016433d423ad1104bfefd38eefad6660eb11",
+      "method": "Project re-composition",
+      "sources": [
+        {
+          "path": "game/assets/garden_guard_s5/card_pack/card_back.png",
+          "sha256": "b8e6026641baf2a70374c25645cb20d7b65ae8615698b2ccaa09ca39b6035c04"
+        },
+        {
+          "path": "game/assets/garden_guard_s5/card_pack/pack_normal.png",
+          "sha256": "e5653ba82e258dec72bb0aee94679dce06a1a0802826f47a62591959e1e0cca7"
+        },
+        {
+          "path": "game/assets/garden_guard_s5/card_pack/pack_deluxe.png",
+          "sha256": "aa2dfbbb59a3a6f080ec653eb19f495f38b6eaccda5a7ad827a4b81e3d4b628f"
+        },
+        {
+          "path": "game/assets/garden_guard_s5/card_pack/pack_premium.png",
+          "sha256": "82f8871b35dcab7a4579a19ebcb48f19e1325645587751e2a4aec6c99e70f244"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_pea",
+      "target": "res://assets/garden_guard_s7_lobby/play_pea.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "f7904c336ed0d6785a10f778e735c7ab3a5d64e0dfdcb4e13a56a479d969b11f",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_pea.png",
+          "sha256": "138610905da6157ddcfbebca5658e950b8aaa4fb7f5e3d480e37d5fc39779542"
+        },
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_pea.png",
+          "sha256": "255382e8e023482e6dd72a13f813b353f98aa36a1a490c438b3b1e7e689dcb0c"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_pinball",
+      "target": "res://assets/garden_guard_s7_lobby/play_pinball.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "a4ae78804f76545cefc6ea9f2f986210d77dde3d513f0e46d5eb3296c2e8b3c7",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_pinball.png",
+          "sha256": "ee46d4e52850b033a5f0df5718200a9ca94d3db33e54b0cb3ebadccd690ecaeb"
+        },
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_pinball.png",
+          "sha256": "9a0d536bd69c5bdc924dab8681d2bb5f6a1fd93daff890983f6b572442600e70"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_sky",
+      "target": "res://assets/garden_guard_s7_lobby/play_sky.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "e2ad1638960be8dcff3bd25a9ff9b0f2cfbd7b9ca5a6f176eec1eef99ca9fb0e",
+      "method": "OpenAI ImageGen and production crop",
+      "sources": [
+        {
+          "path": "research/garden-guard/s7-lobby/play_sky.png",
+          "sha256": "9411c0b69431ca47d25bfef4cc1238c9a75612a82bcd80ad40161836c8e8c7d0"
+        },
+        {
+          "path": "game/assets/garden_guard_s5_sky/ship_00.png",
+          "sha256": "22fc147b5ed8e548e6e80006db96e9b413b5875b892633b60fd6eb64cb47af47"
+        }
+      ],
+      "release_review": "pending_release_review"
+    },
+    {
+      "id": "s7_lobby_play_slots",
+      "target": "res://assets/garden_guard_s7_lobby/play_slots.png",
+      "canvas": [
+        1240,
+        560
+      ],
+      "sha256": "9483ea9ae29c2cdac6c7a90bf449f70309fceb43a6edd9b5ea33eb3a0f939ea4",
+      "method": "Project re-composition",
+      "sources": [
+        {
+          "path": "design/garden-guard/s7-lobby-final/reference/play_slots.png",
+          "sha256": "fd9b5e0e087fd943df56ecd081746c2858ee731f1d7828e582cd1279704902db"
+        }
+      ],
+      "release_review": "pending_derivative_approval"
+    }
+  ]
+}

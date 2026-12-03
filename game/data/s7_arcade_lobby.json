@@ -1,0 +1,206 @@
+{
+  "version": 2,
+  "featured": [
+    {
+      "id": "play_bubble",
+      "slot": "hero"
+    },
+    {
+      "id": "play_fruit",
+      "slot": "side"
+    },
+    {
+      "id": "play_sky",
+      "slot": "side"
+    }
+  ],
+  "tiles": [
+    {
+      "id": "play_slots"
+    },
+    {
+      "id": "play_pack"
+    },
+    {
+      "id": "play_pea"
+    },
+    {
+      "id": "play_marble"
+    },
+    {
+      "id": "play_ball"
+    },
+    {
+      "id": "play_pinball"
+    }
+  ],
+  "companions": {
+    "greeter": {
+      "actor": "deepseek",
+      "texture": "s7_lobby_greeter"
+    },
+    "peek": {
+      "actor": "claude",
+      "texture": "s7_lobby_peek"
+    }
+  },
+  "art": {
+    "play_bubble": {
+      "kicker": "游乐园精选",
+      "blurb": "晶体三消 · 悬空掉落连锁",
+      "accent": "#4ea3b8",
+      "accent_deep": "#0f3d4c",
+      "motif": "bubbles",
+      "cover": "s7_lobby_play_bubble",
+      "focus": [
+        0.6,
+        0.515
+      ],
+      "effect_anchor": [
+        0.64,
+        0.38
+      ],
+      "scrim": 0.82,
+      "note": "晶体三消 · 悬空掉落连锁"
+    },
+    "play_fruit": {
+      "kicker": "机台热场",
+      "blurb": "跑灯停格 · 环形灯盘",
+      "accent": "#3f8b68",
+      "accent_deep": "#12382a",
+      "motif": "bulbs",
+      "cover": "s7_lobby_play_fruit",
+      "focus": [
+        0.56,
+        0.47
+      ],
+      "effect_anchor": [
+        0.172,
+        0.205
+      ],
+      "scrim": 0.88,
+      "note": "跑灯停格 · 环形灯盘"
+    },
+    "play_sky": {
+      "kicker": "高空航线",
+      "blurb": "驾驶萝卜战机 · 击毁航线首领",
+      "accent": "#86c3e6",
+      "accent_deep": "#2a5f7e",
+      "motif": "cloud",
+      "panel": "light",
+      "cover": "s7_lobby_play_sky",
+      "focus": [
+        0.6,
+        0.445
+      ],
+      "effect_anchor": [
+        0.56,
+        0.63
+      ],
+      "scrim": 0.74,
+      "note": "驾驶萝卜战机 · 击毁航线首领"
+    },
+    "play_slots": {
+      "note": "三轴 · 摇杆 · 8 条线",
+      "accent": "#c08a52",
+      "accent_deep": "#3a1c18",
+      "motif": "reels",
+      "cover": "s7_lobby_play_slots",
+      "focus": [
+        0.5,
+        0.48
+      ],
+      "effect_anchor": [
+        0.4,
+        0.43
+      ],
+      "scrim": 0.89,
+      "blurb": "三轴 · 摇杆 · 8 条线"
+    },
+    "play_pack": {
+      "note": "五张闪卡 · 星级折算",
+      "accent": "#a98ad6",
+      "accent_deep": "#33234a",
+      "motif": "fan",
+      "cover": "s7_lobby_play_pack",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "effect_anchor": [
+        0.61,
+        0.45
+      ],
+      "scrim": 0.77,
+      "blurb": "五张闪卡 · 星级折算"
+    },
+    "play_pea": {
+      "note": "120 秒 · 竹篮接种子",
+      "accent": "#9dc45f",
+      "accent_deep": "#2b431f",
+      "motif": "seeds",
+      "cover": "s7_lobby_play_pea",
+      "focus": [
+        0.56,
+        0.49
+      ],
+      "effect_anchor": [
+        0.6,
+        0.5
+      ],
+      "scrim": 0.83,
+      "blurb": "120 秒 · 竹篮接种子"
+    },
+    "play_marble": {
+      "note": "珠链三消 · 蜿蜒小径",
+      "accent": "#7fae7a",
+      "accent_deep": "#213a2a",
+      "motif": "marble",
+      "cover": "s7_lobby_play_marble",
+      "focus": [
+        0.5,
+        0.46
+      ],
+      "effect_anchor": [
+        0.55,
+        0.2
+      ],
+      "scrim": 0.81,
+      "blurb": "珠链三消 · 蜿蜒小径"
+    },
+    "play_ball": {
+      "note": "反弹破砖 · 关卡",
+      "accent": "#e08a4e",
+      "accent_deep": "#4a2415",
+      "motif": "ball",
+      "cover": "s7_lobby_play_ball",
+      "focus": [
+        0.5,
+        0.59
+      ],
+      "effect_anchor": [
+        0.55,
+        0.43
+      ],
+      "scrim": 0.76,
+      "blurb": "反弹破砖 · 关卡"
+    },
+    "play_pinball": {
+      "note": "花灯倍率 · 弹珠台",
+      "accent": "#63b3a6",
+      "accent_deep": "#1d3f3c",
+      "motif": "pinball",
+      "cover": "s7_lobby_play_pinball",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "effect_anchor": [
+        0.59,
+        0.66
+      ],
+      "scrim": 0.86,
+      "blurb": "花灯倍率 · 弹珠台"
+    }
+  }
+}

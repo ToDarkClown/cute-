@@ -99,39 +99,39 @@ func hub_test() -> void:
 	check(stalls.size() == 9, "one card per arcade entry")
 	var aid: Button = stalls.play_pack.action
 	var bindings := aid.pressed.get_connections().size()
-	hub.select_filter(hub.CARDS)
-	check(stalls.play_pack.visible and not stalls.play_pea.visible, "category controls card visibility")
+	check(hub.grid.get_child_count() == 6 and hub.hero_row.get_child_count() == 3, "1+2+6 layout keeps every entry")
 	for i in range(30):
 		hub.select_filter(hub.TAB_ORDER[i % hub.TAB_ORDER.size()])
 	hub.select_filter(hub.ALL)
-	check(hub.stalls == stalls and aid.pressed.get_connections().size() == bindings, "category changes retain identities and signal count")
+	check(hub.stalls == stalls and aid.pressed.get_connections().size() == bindings,
+		"layout refreshes retain identities and signal count")
 	app.close_arcade_hub()
 	app.model.state.settings.large_text = true
 	app.model.state.settings.reduced_motion = true
 	app.refresh_text_size()
 	app.open_arcade_hub()
 	check(hub.stalls == stalls, "main and hub re-entry do not rebuild cards")
-	check(stalls.play_pack.title_label.get_theme_font_size("font_size") == 17, "large text refreshes cached cards")
+	check(stalls.play_pack.title_label.get_theme_font_size("font_size") == 20, "large text refreshes cached cards")
 	stalls.play_pea.action.grab_focus()
 	hub._set_hover(stalls.play_pea)
-	check(stalls.play_pea.hovered_now and stalls.play_pea.hover_tween == null and stalls.play_pea.scale == Vector2.ONE, "reduced motion keeps focus treatment without motion")
-	hub.select_filter(hub.CARDS)
-	check(not stalls.play_pea.hovered_now and stalls.play_pea.hover_tween == null, "hidden cards release highlight")
-	hub.select_filter(hub.ALL)
+	check(stalls.play_pea.hovered_now and stalls.play_pea.hover_tween == null
+		and stalls.play_pea.scale == Vector2.ONE, "reduced motion keeps focus treatment without motion")
 	app.model.state.camp.breakout_checkpoint = 3
 	app.model.state.profile.card_pack_pending = {"ui_fixture": true}
-	hub.select_filter(hub.ALL)
-	check(stalls.play_ball.resume_button.visible and stalls.play_ball.resume_button.text.contains("3"), "checkpoint refreshed in the same card")
+	hub._refresh_cards()
+	check(stalls.play_ball.resume_button.visible and stalls.play_ball.resume_button.text.contains("3"),
+		"checkpoint refreshed in the same card")
 	check(stalls.play_pack.state_text == "待开卡包", "pending purchase refreshed in the same card")
 	app.model.state.camp.erase("breakout_checkpoint")
 	app.model.state.profile.card_pack_pending.clear()
-	hub.select_filter(hub.ALL)
-	check(not stalls.play_ball.resume_button.visible and stalls.play_pack.state_text.is_empty(), "cleared dynamic state is removed from the cached cards")
+	hub._refresh_cards()
+	check(not stalls.play_ball.resume_button.visible and stalls.play_pack.state_text.is_empty(),
+		"cleared dynamic state is removed from the cached cards")
 	await frames()
 	if capture:
 		await screenshot("hub_large", root)
 	app.close_arcade_hub()
-
+	check(not stalls.play_pea.hovered_now and stalls.play_pea.hover == 0.0, "leaving the hub releases highlight")
 func popup_test() -> void:
 	var owner := Button.new()
 	app.root.add_child(owner)

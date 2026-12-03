@@ -1,0 +1,10 @@
+{
+	"assertions": 5,
+	"captures": [
+		"native_entry_failure"
+	],
+	"failures": [
+		"move: Point (1187, 133) is covered by '关卡扩展方案 - Google Chrome' (PID 17436)",
+		"click: Point (1187, 133) is covered by '关卡扩展方案 - Google Chrome' (PID 17436)"
+	]
+}

@@ -141,21 +141,20 @@ func run() -> void:
 			await shot("11b_hub_hover")
 			hit.mouse_exited.emit()
 			await create_timer(.2).timeout
-	for label in ["闯关挑战", "分数挑战", "金币娱乐", "卡片收藏", "最近游玩"]:
-		var button := tab(label)
-		if button == null:
-			failures.append("missing tab " + label)
+	await shot("12_hub_featured")
+	for id in ["play_slots", "play_pack", "play_pea", "play_marble"]:
+		var hit := app.arcade_hub.find_child("Arcade_" + id, true, false) as Button
+		if hit == null:
+			failures.append("missing card " + id)
 			continue
-		button.pressed.emit()
-		await frames(8)
-		await shot("12_hub_filter_" + label)
-	var all_tab := tab("全部游戏")
-	if all_tab != null:
-		all_tab.pressed.emit()
-	await frames(6)
-	app.arcade_hub.scroll.scroll_vertical = 300
+		var motion := InputEventMouseMotion.new()
+		motion.position = hit.get_global_rect().get_center()
+		root.push_input(motion, true)
+		await create_timer(.4).timeout
+		await shot("12_hub_hover_" + id)
+	app.arcade_hub.scroll.scroll_vertical = 0
 	await frames(4)
-	await shot("13_hub_scrolled")
+	await shot("13_hub_settled")
 	app.close_arcade_hub()
 	await frames(4)
 

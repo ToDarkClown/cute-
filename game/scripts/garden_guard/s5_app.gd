@@ -11,6 +11,7 @@ var mode_warm_paths: Array[String] = []
 var mode_warm_path := ""
 var warmed_mode_assets: Array[Resource] = []
 var arcade_cover_requests: Dictionary = {}
+const ArcadeLobby = preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
 var cosmetic_visuals: RefCounted
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const ArcadeHub=preload("res://scripts/garden_guard/s5_arcade_hub.gd")
@@ -217,6 +218,23 @@ func _ready() -> void:
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
 	if "--test-user" in args:store.folder="user://test_garden_guard_s5"
+	var campaign_options := {}
+	for arg in args:
+		var key: String = arg.get_slice("=", 0)
+		if key in ["--campaign-level", "--campaign-sample", "--campaign-recruits", "--campaign-talents"]:
+			campaign_options[key] = arg.trim_prefix(key + "=") if arg.contains("=") else ""
+	var campaign_id: String = campaign_options.get("--campaign-level", campaign_options.get("--campaign-sample", "")).to_upper()
+	var campaign_recruits: String = campaign_options.get("--campaign-recruits", "natural")
+	var campaign_talents: String = campaign_options.get("--campaign-talents", "zero")
+	if not campaign_options.is_empty():
+		if not preview or "--test-user" not in args:
+			push_error("主线试玩需要 --preview 与 --test-user")
+			get_tree().quit(2)
+			return
+		if campaign_id.is_empty() or campaign_recruits not in ["natural", "all"] or campaign_talents not in ["zero", "full"]:
+			push_error("主线试玩关卡、守卫解锁或天赋选项无效")
+			get_tree().quit(2)
+			return
 	if "--economy-dev" in args and OS.has_feature("editor"):
 		economy_dev = EconomyDev.from_args(args)
 		if economy_dev == null or preview:
@@ -253,7 +271,11 @@ func _ready() -> void:
 	if preview and "--pet" in args:model.state.mode="pet"
 	if model.state.camp.activity.is_empty() and not model.state.camp.sleep and model.state.camp.life_clip in ["walk", "play", "drowsy", "held"]:
 		model.camp_goals.animate("idle")
-	if model.state.battle.is_empty():model.start_mission(false,"G001")
+	if not campaign_id.is_empty() and not model.start_campaign_preview(campaign_id, campaign_recruits == "all", campaign_talents == "full"):
+		push_error("无法进入主线试玩关 " + campaign_id)
+		get_tree().quit(2)
+		return
+	if model.state.battle.is_empty():model.start_mission(false, model.campaign.ids().front())
 	model.update_achievements()
 	paused=model.state.battle.phase=="battle"
 	ui_theme=Theme.new();ui_theme.default_font=load("res://assets/fonts/noto_sans_cjk_sc_regular.otf");ui_theme.default_font_size=20 if model.state.settings.large_text else 18
@@ -435,6 +457,8 @@ func finish_startup() -> void:
 		queue_interface(path)
 	if DisplayServer.get_name() != "headless":
 		queue_mode_art()
+		# Queue decoding only after the initial window has rendered.
+		prewarm_arcade_covers()
 
 func queue_mode_art() -> void:
 	# The first alternative mode can reuse imported textures; its scene tree is built only on entry.
@@ -1356,7 +1380,7 @@ func notice_around_modal(footer: Rect2, canvas: Vector2, font_size: int, padding
 	return Rect2(Vector2(footer.position.x,8),footer.size)
 func prewarm_arcade_covers() -> void:
 	for id in ArcadeRegistry.GAMES:
-		var alias := "s5_arcade_cover_" + str(id)
+		var alias := ArcadeLobby.cover_alias(str(id))
 		var path: String = art.config.textures.get(alias, "")
 		if path.is_empty() or arcade_cover_requests.has(id) or art.textures.has(alias):
 			continue
@@ -1366,19 +1390,19 @@ func prewarm_arcade_covers() -> void:
 		elif ResourceLoader.load_threaded_request(path) == OK:
 			arcade_cover_requests[id] = path
 
-func poll_arcade_covers() -> void:
+func poll_arcade_covers(require_ready: bool = false) -> void:
 	for id in arcade_cover_requests.keys():
 		var path: String = arcade_cover_requests[id]
 		var status := ResourceLoader.load_threaded_get_status(path)
-		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS and not require_ready:
 			continue
 		arcade_cover_requests.erase(id)
 		var texture := ResourceLoader.load_threaded_get(path) as Texture2D
 		if texture != null:
-			art.textures["s5_arcade_cover_" + str(id)] = texture
+			art.textures[ArcadeLobby.cover_alias(str(id))] = texture
 		else:
 			# Let the existing art library retry once if a background request failed.
-			texture = ArcadeRegistry.cover(ArcadeRegistry.game(id), art)
+			texture = ArcadeLobby.cover(str(id), art)
 		arcade_hub.cover_ready(id, texture)
 
 func open_arcade_hub() -> void:
@@ -1393,8 +1417,7 @@ func open_arcade_hub() -> void:
 	arcade_hub_open = true
 	main_view.hide()
 	prewarm_arcade_covers()
-	poll_arcade_covers()
-	arcade_hub.pending_covers = arcade_cover_requests
+	poll_arcade_covers(true)
 	arcade_hub.enter(model, art)
 
 func close_arcade_hub() -> void:
@@ -2624,6 +2647,21 @@ func show_result() -> void:
 			model.Economy.format(model.state.profile.coins), " · 余额封顶" if coins < planned else ""],21)
 		coin_summary.add_theme_color_override("font_color", UiKit.COIN_INK)
 	if not feedback.is_empty():s4_menu.text(summary,feedback)
+	if won and b.get("first_clear", false) and model.campaign.positions.has(b.level):
+		var unlocks: Array[String] = []
+		var progression: Dictionary = model.campaign.progression
+		for actor in progression.recruit_after:
+			if progression.recruit_after[actor] == b.level and actor not in b.get("campaign_recruits", []):
+				unlocks.append(model.lookup(model.data.guardians, actor).name)
+		for tool in progression.tools_after:
+			if progression.tools_after[tool] == b.level:
+				unlocks.append(model.lookup(model.s5.tools, tool).name)
+		for crop_id in progression.crops_after:
+			if progression.crops_after[crop_id] == b.level:
+				unlocks.append(model.crop_name(crop_id))
+		if progression.facilities_after == b.level:unlocks.append("路线设施")
+		if progression.third_plot_after == b.level:unlocks.append("第三块菜地")
+		if not unlocks.is_empty():s4_menu.text(summary, "下次主线出征开放 · " + "、".join(unlocks))
 	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""
 	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
@@ -2764,7 +2802,7 @@ func open_settings(scroll_offset: int = 0) -> void:
 	var management=s4_menu.card_section(body,"帮助与游戏管理")
 	var help=s4_menu.info_card(management,"操作说明与工具","")
 	s4_menu.choice(help,"重看生活引导",s4_menu.guide)
-	if not small_mode():s4_menu.choice(help,"地图编辑器 · 100关",func():open_editor())
+	if not small_mode():s4_menu.choice(help,"地图编辑器",func():open_editor())
 	var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
 	s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
 	s4_menu.choice(session,"退出并保存",quit_game)
@@ -2783,7 +2821,7 @@ func show_codex() -> void:
 		var role=definition.get("role",g.get("role",""))
 		if state_v2_codex():
 			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else definition.skill.trigger)
-		if not g.id in model.state.profile.unlocked:role+=" · "+model.guard_unlock_hint(g.id)
+		if not model.can_recruit(g.id):role+=" · "+model.guard_unlock_hint(g.id)
 		s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id))
 	var enemy_cards=s4_menu.card_grid(s4_menu.card_section(body,"来客"),2)
 	for original in model.data.enemies:
@@ -2854,6 +2892,7 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 	s4_menu.info_card(body,"选择作物","点卡片内的按钮立即播种；之后左键空田会沿用所选种子。"+("小院可见在线时才会生长。" if desktop else "每守住一波推进生长。"),art.texture("sprout_icon"))
 	var seeds=s4_menu.card_grid(body,3)
 	for id in model.state.profile.crops:
+		if not desktop and not model.battle_crop_open(id):continue
 		if not desktop and not model.is_s5() and model.Garden.NEW_CROPS.has(id):
 			continue
 		var crop_id=id;var spec=model.crop(id)
@@ -2876,15 +2915,17 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 			close_modal();commit(result,"sow"))
 func next_level_id() -> String:
 	var id=model.state.battle.get("level","")
-	if id.begins_with("G"):
-		var next="G%03d" % (id.substr(1).to_int()+1)
-		return next if model.campaign.is_campaign(next) and model.available_level(next) else ""
+	if model.campaign.is_campaign(id):
+		var next: String = model.campaign.next_id(id)
+		return next if not next.is_empty() and model.available_level(next) else ""
 	return super.next_level_id()
 func mission_prompt(level_id: String="") -> void:
 	if level_id.is_empty():level_id=model.state.battle.level
 	if not model.available_level(level_id):notify("先守住上一关");return
 	campaign_view.enter(level_id)
-func open_editor(id: String="G001") -> void:
+func open_editor(id: String="") -> void:
+	if id.is_empty():
+		id = model.campaign.ids().front()
 	if arcade_hub_open or not arcade_source.is_empty() or card_cabinet_loading:
 		return
 	var script: Script = await request_interface(MAP_EDITOR)
@@ -2904,15 +2945,15 @@ func close_editor() -> void:
 func start_editor_test(draft: Dictionary) -> void:
 	var issue=model.Campaign.validate(draft)
 	if not issue.is_empty():notify(issue);return
+	if not model.campaign.positions.has(draft.id):notify("请先在目录中登记关卡");return
 	if not flush_save():show_storage_problem();return
 	editor_test_backup=model.state.duplicate(true);editor_current_id=draft.id
-	var old=model.campaign.level(draft.id);model.campaign.cached_levels[draft.id]=draft.duplicate(true)
+	model.campaign.cached_levels[draft.id]=draft.duplicate(true)
 	model.state=model.state.duplicate(true)
-	for number in range(1,draft.id.substr(1).to_int()):
-		var id="G%03d" % number
+	for id in model.campaign.predecessors(draft.id):
 		if not id in model.state.profile.cleared:model.state.profile.cleared.append(id);model.unlock_clear(id)
 	var ok=model.start_mission(false,draft.id)
-	model.campaign.cached_levels[draft.id]=old
+	model.campaign.cached_levels.erase(draft.id)
 	if not ok:model.state=editor_test_backup;editor_test_backup={};notify("无法开始验证");return
 	editor_layer.hide();close_modal();main_view.show();main_view.rebuild();paused=false;notify("关卡验证 · 不写入玩家进度，底部可返回编辑器")
 ## 滚动条以前是引擎默认的深灰，和纸质界面完全不是一套语言。

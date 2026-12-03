@@ -60,11 +60,16 @@ func run() -> void:
 	app.open_arcade_hub()
 	await frames(10)
 	await shoot("01_hub_full", "hub")
-	app.arcade_hub.select_filter("闯关挑战")
-	await frames(6)
-	await shoot("02_hub_filter_levels", "hub")
-	app.arcade_hub.select_filter("全部游戏")
-	await frames(6)
+	var feature_hit := app.arcade_hub.find_child("Arcade_play_bubble", true, false) as Button
+	if feature_hit != null:
+		var motion := InputEventMouseMotion.new()
+		motion.position = feature_hit.get_global_rect().get_center()
+		root.push_input(motion, true)
+		await create_timer(.35).timeout
+		await shoot("02_hub_featured_hover", "hub")
+		motion.position = Vector2(4, 4)
+		root.push_input(motion, true)
+		await frames(6)
 	var hover_card := app.arcade_hub.find_child("ArcadeCard_play_bubble", true, false) as Control
 	if hover_card != null:
 		var hit := hover_card.find_child("Arcade_play_bubble", true, false) as Button

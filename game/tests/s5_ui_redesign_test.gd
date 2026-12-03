@@ -175,55 +175,48 @@ func run() -> void:
 	var hub: Control = app.arcade_hub
 	check(app.arcade_hub_open and hub.visible and not app.small_mode(), "大厅占满主窗口")
 	check(hub.back.has_focus(), "进入大厅后返回按钮接住键盘焦点")
-	check(hub.find_child("ArcadeTabs", true, false).get_child_count() == 6, "六个分类入口")
-	check(hub.hero_row == null and hub.find_child("ArcadeHero", true, false) == null, "大厅不再保留主推大区")
-	check(hub.grid != null and hub.grid.get_child_count() == Registry.entries().size(), "全部游戏按注册表生成")
+	check(hub.find_child("ArcadeTabs", true, false) == null, "分类页签已合并，首屏直接选游戏")
+	check(hub.hero_row != null and hub.find_child("ArcadeHero", true, false) != null, "保留主推大区")
+	var hero: Control = hub.stalls["play_bubble"]
+	var side: Control = hub.stalls["play_fruit"]
+	var tile: Control = hub.stalls["play_slots"]
+	check(hub.stalls.size() == Registry.entries().size(), "九款游戏都有卡片")
+	check(hero.size.x * hero.size.y > side.size.x * side.size.y * 1.8 and hero.size.y > side.size.y * 1.8,
+		"主推荐面积明显大于次推荐")
+	check(side.size.y < tile.size.y and side.size.x > tile.size.x, "次推荐与普通位尺寸不同")
+	check(absf(tile.size.x / tile.size.y - 2.82) < .06, "普通位是紧凑横卡")
+	check(hub.grid != null and hub.grid.get_child_count() == 6, "更多游乐项目固定六个")
+	check(hub.grid.get_child_count() + hub.hero_row.get_child_count() == Registry.entries().size(),
+		"九个入口无重复无遗漏")
 	for entry in Registry.entries():
 		var hit: Button = hub.find_child("Arcade_" + str(entry.id), true, false)
 		check(hit != null and not hit.disabled, "每款游戏可直接进入: " + str(entry.id))
-	for child in hub.grid.get_children():
-		check(absf(child.size.x / maxf(1.0, child.size.y) - 2.51) < .06, "摊位封面统一为宽幅招牌")
-	check(hub.find_child("Arcade_play_slots", true, false).get_parent().find_child("CardMeta", true, false).text.contains("可续玩"),
-		"已保存轮次可恢复的金币机台显示续玩标签")
-	check(hub.find_child("Arcade_play_pea", true, false).get_parent().find_child("CardMeta", true, false).text.find("可续玩") >= 0,
-		"可恢复的活动显示续玩标签")
+	for id in hub.stalls:
+		var card = hub.stalls[id]
+		if card.kind == "tile":
+			check(not card.meta_text.contains("可续玩"), "普通位不再重复续玩标签: " + str(id))
 	app.model.state.camp.breakout_checkpoint = 4
-	hub.select_filter("全部游戏")
-	await frames(4)
+	hub._refresh_cards()
+	await frames(2)
 	var ball_card: Control = hub.find_child("ArcadeCard_play_ball", true, false)
 	var resume_hits: Array = ball_card.find_children("*", "Button", true, false).filter(func(button): return "续玩" in button.text)
 	check(resume_hits.size() == 1, "有真实检查点时提供续玩入口")
 	app.model.state.camp.erase("breakout_checkpoint")
-
-	for label in ["闯关挑战", "分数挑战", "金币娱乐", "卡片收藏"]:
-		var tab := hub_tab(label)
-		check(tab != null, "分类入口存在: " + label)
-		if tab != null:
-			tab.pressed.emit()
-			await frames(4)
-			check(hub.filter == label and hub.grid != null and hub.grid.get_child_count() == expected_count(label),
-				"分类数量与注册信息一致: " + label)
-	var recent_tab := hub_tab("最近游玩")
-	recent_tab.pressed.emit()
-	await frames(4)
-	check(hub.grid == null and find_text(hub, "还没有游玩记录") != null, "最近游玩为空时给出真实空状态")
 	hub._remember("play_pea")
-	hub.select_filter("最近游玩")
-	await frames(4)
-	check(hub.grid != null and hub.grid.get_child_count() == 1, "本次会话游玩后出现最近记录")
-	hub.select_filter("全部游戏")
-	await frames(4)
+	hub._update_recent()
+	check(hub.recent_chip.visible and hub.recent_name.text == str(Registry.game("play_pea").title),
+		"最近游玩收进顶栏，不占内容区")
 
 	# 悬停与减少动态
-	var hover_card: Control = hub.find_child("ArcadeCard_play_bubble", true, false)
-	var hover_hit: Button = hover_card.find_child("Arcade_play_bubble", true, false)
+	var hover_card: Control = hub.stalls["play_bubble"]
+	var hover_hit: Button = hover_card.action
 	hover_hit.mouse_entered.emit()
-	await create_timer(.22).timeout
-	check(hover_card.scale.x > 1.001, "悬停有轻微提升")
+	await create_timer(.24).timeout
+	check(hover_card.hovered_now and hover_card.hover > .5, "悬停有边缘高亮与局部反馈")
 	app.model.state.settings.reduced_motion = true
 	hover_hit.mouse_exited.emit()
 	await frames(2)
-	check(hover_card.scale == Vector2.ONE, "减少动态时悬停即时复位")
+	check(not hover_card.hovered_now and hover_card.hover == 0.0, "减少动态时悬停即时复位")
 	app.model.state.settings.reduced_motion = false
 
 	# 主窗口缩放与大厅逻辑尺寸

@@ -1,0 +1,349 @@
+{
+	"adapter": "NVIDIA GeForce RTX 2070 SUPER",
+	"dpi": 96,
+	"failures": [],
+	"steady_ms": [
+		6.514,
+		6.934,
+		6.942,
+		6.92,
+		6.95,
+		6.949,
+		6.97,
+		6.929,
+		7.119,
+		6.778,
+		6.949,
+		6.92,
+		6.955,
+		6.952,
+		6.911,
+		6.991,
+		6.919,
+		6.959,
+		6.93,
+		6.925,
+		6.964,
+		6.933,
+		6.943,
+		6.965,
+		6.924,
+		7.005,
+		6.893,
+		6.932,
+		6.956,
+		6.949,
+		6.962,
+		6.9,
+		6.94,
+		6.983,
+		6.908,
+		6.954,
+		6.946,
+		6.932,
+		7.0,
+		6.91,
+		6.919,
+		6.98,
+		6.932,
+		6.935,
+		6.981,
+		6.93,
+		6.923,
+		6.941,
+		6.95,
+		6.943,
+		6.967,
+		7.036,
+		6.851,
+		6.938,
+		6.927,
+		6.996,
+		6.955,
+		6.879,
+		6.998,
+		6.912
+	],
+	"visits": [
+		{
+			"call_ms": 14.87,
+			"covers": 9,
+			"first_draw_ms": 47.4,
+			"memory": 144279845,
+			"nodes": 283,
+			"objects": 2964.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.925,
+			"covers": 9,
+			"first_draw_ms": 7.859,
+			"memory": 133254488,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 1.028,
+			"covers": 9,
+			"first_draw_ms": 7.847,
+			"memory": 133255340,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.933,
+			"covers": 9,
+			"first_draw_ms": 7.998,
+			"memory": 133256216,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.902,
+			"covers": 9,
+			"first_draw_ms": 7.351,
+			"memory": 133257116,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 1.141,
+			"covers": 9,
+			"first_draw_ms": 8.019,
+			"memory": 133257968,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.843,
+			"covers": 9,
+			"first_draw_ms": 7.304,
+			"memory": 133258892,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.884,
+			"covers": 9,
+			"first_draw_ms": 8.391,
+			"memory": 133259744,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.843,
+			"covers": 9,
+			"first_draw_ms": 8.021,
+			"memory": 133260596,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.872,
+			"covers": 9,
+			"first_draw_ms": 7.658,
+			"memory": 133261544,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 1.015,
+			"covers": 9,
+			"first_draw_ms": 7.989,
+			"memory": 133262396,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.942,
+			"covers": 9,
+			"first_draw_ms": 8.217,
+			"memory": 133263248,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.86,
+			"covers": 9,
+			"first_draw_ms": 8.134,
+			"memory": 133264100,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.875,
+			"covers": 9,
+			"first_draw_ms": 7.898,
+			"memory": 133265096,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.813,
+			"covers": 9,
+			"first_draw_ms": 7.189,
+			"memory": 133265948,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.902,
+			"covers": 9,
+			"first_draw_ms": 7.893,
+			"memory": 133266800,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.978,
+			"covers": 9,
+			"first_draw_ms": 7.703,
+			"memory": 133267652,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.877,
+			"covers": 9,
+			"first_draw_ms": 7.746,
+			"memory": 133268504,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.964,
+			"covers": 9,
+			"first_draw_ms": 8.05,
+			"memory": 133269356,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.893,
+			"covers": 9,
+			"first_draw_ms": 7.725,
+			"memory": 133270424,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.899,
+			"covers": 9,
+			"first_draw_ms": 7.967,
+			"memory": 133271276,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.868,
+			"covers": 9,
+			"first_draw_ms": 8.001,
+			"memory": 133272128,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 1.017,
+			"covers": 9,
+			"first_draw_ms": 8.555,
+			"memory": 133272980,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.873,
+			"covers": 9,
+			"first_draw_ms": 8.391,
+			"memory": 133273832,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.859,
+			"covers": 9,
+			"first_draw_ms": 8.034,
+			"memory": 133274684,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.885,
+			"covers": 9,
+			"first_draw_ms": 8.282,
+			"memory": 133275536,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.888,
+			"covers": 9,
+			"first_draw_ms": 7.658,
+			"memory": 133276388,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.928,
+			"covers": 9,
+			"first_draw_ms": 7.965,
+			"memory": 133277240,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.937,
+			"covers": 9,
+			"first_draw_ms": 7.442,
+			"memory": 133278428,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 0.972,
+			"covers": 9,
+			"first_draw_ms": 7.612,
+			"memory": 133279280,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		},
+		{
+			"call_ms": 1.018,
+			"covers": 9,
+			"first_draw_ms": 8.193,
+			"memory": 133280132,
+			"nodes": 283,
+			"objects": 3060.0,
+			"tweens": 3
+		}
+	],
+	"window": "(1600, 900)"
+}
