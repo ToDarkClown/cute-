@@ -410,7 +410,7 @@ func run() -> void:
 			var balance_before: int = app.model.state.profile.coins
 			app._process(.01)
 			app.desktop_view.refresh()
-			var wallet: Label = app.desktop_view.get_node("ArcadeCoinBalance")
+			var wallet: Label = app.desktop_view.find_child("ArcadeCoinBalance", true, false)
 			check(wallet.text == "余额 " + Model.Economy.format(balance_before), "结算余额从派彩前开始滚动")
 			await create_timer(.16).timeout
 			check(app.model.state.profile.coins == balance_before + payout and payout > 0 and payout < 50
@@ -514,9 +514,11 @@ func run() -> void:
 			app._process(.01)
 			app.desktop_view.refresh()
 			await create_timer(.5).timeout
-			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
+			var coin := app.desktop_view.find_child("ArcadeCoinResult", true, false) as Label
 			var result: Dictionary = app.model.state.camp.activity_result
-			check(coin != null and coin.text == "+%d" % result.coins, kind + " 结算突出实收金币")
+			# 结算页的本局金币：正数带 +，零金币只写 0（不做成奖励的样子）。
+			var expected := ("+" + Model.Economy.format(result.coins)) if result.coins > 0 else "0"
+			check(coin != null and coin.text == expected, kind + " 结算突出实收金币")
 			await shot(kind + "_result")
 		if kind == "play_pinball":
 			active.score = 151
@@ -533,7 +535,7 @@ func run() -> void:
 			app._process(.01)
 			app.desktop_view.refresh()
 			await frames()
-			var coin := app.desktop_view.get_node("ArcadeCoinResult") as Label
+			var coin := app.desktop_view.find_child("ArcadeCoinResult", true, false) as Label
 			await create_timer(.95).timeout
 			check(coin.position.y < 120 and coin.text == "+" + Model.Economy.format(already_paid + payout)
 				and app.model.state.profile.coins == balance_before + payout

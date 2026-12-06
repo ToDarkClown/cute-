@@ -27,7 +27,7 @@ const TIPS = {
 	"play_marble": "左键发射 · X 换珠\n同色三连消 · 收拢连锁",
 	"play_pea": "鼠标移动 · 左键换色 · 同色才接得住",
 	"play_ball": "鼠标 / A D 移动 · 左键 / Enter 发球",
-	"play_pinball": "长按蓄力\n松手发球\n点击台面\n也可击球"
+	"play_pinball": "长按蓄力\n松手发球\n点台面击球"
 }
 const ORIGIN = Vector2(240, 330)
 const CONTROL_ROW := Vector2(342, 29)
@@ -36,6 +36,7 @@ var app: Node
 var owner_view: Control
 var bound_activity: Dictionary
 var status: Label
+var title_label: Label
 var score_label: Label
 var detail: Label
 var guide: Label
@@ -128,7 +129,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		style.set_border_width_all(2)
 		style.border_color = Color("b28d6d")
 		styles[key] = style
-	app.label(self, Arcade.NAMES[a.kind], Vector2(17, 8), 19)
+	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(17, 8), 19)
 	status = app.label(self, "", Vector2(17, 33), 12)
 	score_label = app.label(self, "", Vector2(251, 9), 19)
 	score_label.size.x = 211
@@ -136,9 +137,13 @@ func setup(controller: Node, parent_view: Control) -> void:
 	detail = app.label(self, "", Vector2(251, 34), 12)
 	detail.size.x = 211
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if a.kind == "play_pinball":
+		# 弹珠台的分数、球数、倍率与最高分都做在机台的仪表面板上，不再叠一行文字。
+		for node in [title_label, status, score_label, detail]:
+			node.visible = false
 	var row := BUBBLE_CONTROL_ROW if a.kind == "play_bubble" else CONTROL_ROW
 	if a.kind == "play_pinball":
-		row = Vector2(348, 26)
+		row = Vector2(358, 26)
 		var left := button("左挡 A", 12, 84, func(): pass, row)
 		var right := button("右挡 D", 101, 84, func(): pass, row)
 		left.name = "LeftFlipper"
@@ -152,12 +157,18 @@ func setup(controller: Node, parent_view: Control) -> void:
 		action.tooltip_text = "按住按钮或 Enter，松手发球"
 		action.button_down.connect(charge_start.bind("button"))
 		action.button_up.connect(charge_release.bind("button"))
+		for key in [left, right, action]:
+			dress_key(key, key == action)
 	elif a.kind == "play_ball":
 		action = button("发球 Enter", 12, 113, activate)
 	elif a.kind in ["play_bubble", "play_marble"]:
 		button("换色 X", 12, 92, swap_color, row)
 		button("发射 Enter", 111, 113, activate, row)
-	owner_view.add_arcade_toolbar(self, 440 if a.kind == "play_bubble" else 468, row.x, row.y)
+	# 弹珠台的右下角要让给缩放手柄：功能键组整体左移，与手柄留出明确间距。
+	var toolbar_right := 432.0 if a.kind == "play_pinball" else (440.0 if a.kind == "play_bubble" else 468.0)
+	owner_view.add_arcade_toolbar(self, toolbar_right, row.x, row.y)
+	if a.kind == "play_pinball":
+		dress_toolbar()
 	get_window().focus_exited.connect(func():
 		left_held = false
 		right_held = false
@@ -174,13 +185,14 @@ func setup(controller: Node, parent_view: Control) -> void:
 		bubble_feedback.add_theme_font_size_override("font_size", 14 if app.model.state.settings.large_text else 12)
 		add_child(bubble_feedback)
 	elif a.kind == "play_pinball":
-		setup_guide(Rect2(389, 192, 77, 96))
+		setup_guide(Rect2(389, 232, 78, 60))
 	else:
 		setup_guide(Rect2(148, 5, 173, 47))
 	refresh_hud(a)
 
 func setup_marble(a: Dictionary) -> void:
 	marble_view = MarbleView.new()
+	marble_view.app_ref = app
 	marble_view.configure(a, app.ui_theme.default_font, marble_quote(a))
 	add_child(marble_view)
 	marble_view.exit_cb = func(): owner_view.exit_activity()
@@ -225,37 +237,62 @@ func setup_garden_bubble(a: Dictionary) -> void:
 	garden_bubble_view.configure(a, app.ui_theme.default_font, bubble_quote(a))
 	garden_bubble_view.symbols = owner_view.get("bubble_symbols") == true
 	garden_bubble_view.light_fx = owner_view.get("bubble_light_fx") == true
+	garden_bubble_view.text_scale = 1.15 if app.model.state.settings.large_text else 1.0
 	add_child(garden_bubble_view)
 	garden_bubble_audio = GardenBubbleAudio.new()
 	garden_bubble_audio.service = app.audio
 	add_child(garden_bubble_audio)
-	var row := Vector2(358, 30)
-	action = button("发射 · 空格", 24, 118, activate, row)
-	dress_button(action, true, 14)
-	var swap_entry := button("换色 · X", 148, 92, swap_color, row)
-	dress_button(swap_entry, false, 12)
-	swap_entry.tooltip_text = "交换当前与下一颗泡泡（X 键 / 右键）"
-	settings_button = button("⚙ 设置", 246, 76, toggle_settings, row)
-	dress_button(settings_button, false, 12)
-	settings_button.tooltip_text = "色弱符号 · 轻量特效"
+	# 底部不再有任何按钮栏：设置与窗口控制统一放在顶栏右侧。
+	# 发射、换色、暂停等原有操作全部保留在鼠标与键盘输入里。
+	owner_view.add_arcade_toolbar(self, 470, 9, 26,
+		[["Settings", "小游戏设置（色弱符号 · 轻量特效）", toggle_settings]])
+	dress_bubble_toolbar()
+	var volume_button: Button = get_node_or_null("ArcadeToolbar/Volume")
+	if volume_button != null:
+		volume_button.pressed.connect(close_settings)
 	var hit: Rect2 = GardenBubbleView.NEXT_HIT
 	bubble_swap = button("", hit.position.x, hit.size.x, swap_color, Vector2(hit.position.y, hit.size.y))
+	bubble_swap.name = "BubbleNextSwap"
 	bubble_swap.flat = true
 	bubble_swap.tooltip_text = "交换当前和下一颗泡泡（X）"
 	bubble_swap.accessibility_name = "交换泡泡"
 	bubble_swap.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	bubble_swap.mouse_entered.connect(func(): garden_bubble_view.hover_next = true)
 	bubble_swap.mouse_exited.connect(func(): garden_bubble_view.hover_next = false)
-	action.tooltip_text = "空格 / Enter / Z 发射，方向键移动瞄准"
 	build_settings_panel()
-	owner_view.add_arcade_toolbar(self, 452, row.x, row.y)
 	get_window().focus_exited.connect(close_settings)
+
+## 泡泡龙的窗口控制键：浅木底 + 细边，按下时厚度换到上沿。
+func dress_bubble_toolbar() -> void:
+	var row := get_node_or_null("ArcadeToolbar")
+	if row == null:
+		return
+	for child in row.get_children():
+		if not child is Button:
+			continue
+		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = Color("f6ecd6")
+			if kind == "hover":
+				style.bg_color = Color("fffaf0")
+			elif kind == "pressed":
+				style.bg_color = Color("e2d2b0")
+			elif kind == "disabled":
+				style.bg_color = Color("e8dcc4")
+			style.border_color = Color("9a7b52")
+			style.set_border_width_all(1)
+			style.border_width_bottom = 2 if kind != "pressed" else 1
+			style.border_width_top = 1 if kind != "pressed" else 2
+			style.set_corner_radius_all(6)
+			style.content_margin_left = 4
+			style.content_margin_right = 4
+			child.add_theme_stylebox_override(kind, style)
 
 ## Accessibility and comfort live behind one small gear, never removed.
 func build_settings_panel() -> void:
 	settings_panel = Control.new()
 	settings_panel.name = "BubbleSettings"
-	settings_panel.position = Vector2(40, 186)
+	settings_panel.position = Vector2(264, 48)
 	settings_panel.size = Vector2(206, 96)
 	settings_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	settings_panel.visible = false
@@ -317,6 +354,10 @@ func paint_toggle(control: Button, on: bool) -> void:
 
 func toggle_settings() -> void:
 	settings_open = not settings_open
+	if settings_open:
+		var volume: Control = get_node_or_null("ArcadeVolumeSettings")
+		if volume != null:
+			volume.visible = false
 	if settings_panel != null:
 		settings_panel.visible = settings_open
 	if garden_bubble_view != null and not settings_open:
@@ -355,11 +396,86 @@ func dress_button(control: Button, primary: bool, font_size: int) -> void:
 			"font_hover_pressed_color"]:
 		control.add_theme_color_override(kind, ink)
 
+func dress_key(control: Button, primary: bool) -> void:
+	# 象牙键帽：一圈细铜边，下沿厚一点当厚度，按下去厚度换到上沿。
+	var fill := Color("e2c287") if primary else Color("ddd0b4")
+	var edge := Color("5b431c")
+	for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var style := StyleBoxFlat.new()
+		var shade := fill
+		if kind == "hover":
+			shade = fill.lightened(.10)
+		elif kind == "pressed":
+			shade = fill.darkened(.14)
+		elif kind == "disabled":
+			shade = Color("b3a68c")
+		style.bg_color = shade
+		style.border_color = edge
+		style.set_border_width_all(1)
+		style.border_width_bottom = 3 if kind != "pressed" else 1
+		style.border_width_top = 1 if kind != "pressed" else 3
+		style.set_corner_radius_all(6)
+		style.content_margin_left = 5
+		style.content_margin_right = 5
+		style.content_margin_top = 1 if kind != "pressed" else 3
+		style.content_margin_bottom = 2
+		control.add_theme_stylebox_override(kind, style)
+	for kind in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
+			"font_hover_pressed_color"]:
+		control.add_theme_color_override(kind, Color("3a2712"))
+	control.add_theme_color_override("font_disabled_color", Color("6f6250"))
+	control.add_theme_color_override("font_outline_color", Color("f3e7cc"))
+	control.add_theme_constant_override("outline_size", 0)
+
+func dress_toolbar() -> void:
+	# 公共功能键沿用公共图标，只换成本机台同一套象牙键帽（与下方三枚主键同材质）。
+	var row := get_node_or_null("ArcadeToolbar")
+	if row == null:
+		return
+	for child in row.get_children():
+		if not child is Button:
+			continue
+		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = Color("ded1b6")
+			if kind == "hover":
+				style.bg_color = Color("eadfc6")
+			elif kind == "pressed":
+				style.bg_color = Color("c3b494")
+			elif kind == "disabled":
+				style.bg_color = Color("b3a68c")
+			style.border_color = Color("5b431c")
+			style.set_border_width_all(1)
+			style.border_width_bottom = 2 if kind != "pressed" else 1
+			style.border_width_top = 1 if kind != "pressed" else 2
+			style.set_corner_radius_all(5)
+			child.add_theme_stylebox_override(kind, style)
+		for entry in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			child.add_theme_color_override(entry, Color("3b2a13"))
+
+func pinball_guide(target: Label, message: String, loud: bool) -> void:
+	# 说明文字直接印在机台控制面板的凹槽里：底板由机台画，这里只给字色。
+	if target.text == message and target.get_meta("loud", not loud) == loud:
+		return
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0)
+	style.set_corner_radius_all(0)
+	style.set_border_width_all(0)
+	style.content_margin_left = 4
+	style.content_margin_right = 4
+	style.content_margin_top = 6
+	style.content_margin_bottom = 4
+	target.add_theme_stylebox_override("normal", style)
+	target.add_theme_color_override("font_color", Color("ffe6b4") if loud else Color("e6d6b4"))
+	target.set_meta("loud", loud)
+	target.text = message
+
 func setup_guide(bounds: Rect2) -> void:
 	guide = app.label(self, "", bounds.position, 11)
 	guide.name = "ArcadeGuide"
 	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	guide.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	guide.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	guide.size = bounds.size
 
 func button(title: String, x: float, width: float, handler: Callable, row: Vector2 = CONTROL_ROW) -> Button:
@@ -609,8 +725,8 @@ func _process(dt: float) -> void:
 	if garden_bubble_view != null:
 		garden_bubble_audio.set_muted(a.paused or app.modal_open or not app.small_mode() or app.minimized_to_tray or not is_visible_in_tree())
 		garden_bubble_view.frame(a, dt, reduced, bubble_quote(a), garden_bubble_audio)
-		action.disabled = not GardenBubble.can_play(a)
-		bubble_swap.disabled = action.disabled
+		if bubble_swap != null:
+			bubble_swap.disabled = not GardenBubble.can_play(a)
 		return
 	if breakout_view != null:
 		breakout_view.refresh(dt, a, reduced, breakout_quote(a), breakout_audio)
@@ -723,6 +839,8 @@ func refresh_hud(a: Dictionary) -> void:
 	var tier: Array = Arcade.GOALS[a.kind]
 	var best: int = app.model.state.camp.get("arcade_best", {}).get(a.kind, 0)
 	if pinball_view != null:
+		pinball_view.best = best
+		pinball_view.text_scale = 1.15 if app.model.state.settings.large_text else 1.0
 		status.text = "余 %d 球     ×%d" % [a.lives, a.multiplier]
 		score_label.text = "%d 分" % roundi(shown_score)
 		detail.text = "最高 %d" % best
@@ -735,7 +853,7 @@ func refresh_hud(a: Dictionary) -> void:
 			message = a.feedback
 		elif a.ready_for > 0:
 			message = "准备发球"
-		NoticeStyle.arcade_guide(guide, a.kind, message, a.feedback_for > 0 and not a.ended)
+		pinball_guide(guide, message, a.feedback_for > 0 and not a.ended)
 		action.disabled = not a.await_launch or a.ready_for > 0 or a.paused or a.ended
 		return
 	status.text = "第%d关" % a.stage
