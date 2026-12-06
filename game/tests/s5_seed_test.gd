@@ -42,6 +42,7 @@ func pump(a: Dictionary, seconds: float) -> void:
 
 func run() -> void:
 	basics()
+	edge_catch()
 	energy_and_harvest()
 	thorn_and_gold()
 	stages()
@@ -77,6 +78,24 @@ func basics() -> void:
 	Rules.input(a, Vector2(200, 300), true)
 	check(a.color == 1 - color and a.pet_x == 200.0, "左键立即换色并移动接取点")
 	check(Rules.valid(a), "普通回合状态合法")
+
+## 篮口边缘：视觉开口半宽 40 必须与判定一致，+40 接住、+40.5 漏掉。
+func edge_catch() -> void:
+	var a := fresh()
+	a.color = 0
+	a.pet_x = 240.0
+	drop(a, C.Kind.RED, 280.0)
+	check(a.catches == 1, "篮口右缘 +40 能接住")
+	a.seeds.clear()
+	drop(a, C.Kind.RED, 281.0)
+	check(a.catches == 1, "超过 +40 不再接住")
+	a.seeds.clear()
+	drop(a, C.Kind.RED, 200.0)
+	check(a.catches == 2, "篮口左缘 -40 能接住")
+	a.seeds.clear()
+	drop(a, C.Kind.RED, 199.0)
+	check(a.catches == 2, "超过 -40 不再接住")
+	check(Rules.valid(a), "边缘判定回合状态合法")
 
 func energy_and_harvest() -> void:
 	var a := fresh()

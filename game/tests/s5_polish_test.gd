@@ -223,7 +223,9 @@ func companion_pilot() -> void:
 	goals.finish_activity()
 	app.resize_companion()
 	await frames()
-	check(find_text(view, "团子摇铃回应"), "zero-score completion receives a pilot reply")
+	# 零金币结算不再报喜：伙伴只给一句轻量的安慰，不播庆祝文案。
+	check(find_text(view, "团子轻轻摇了下铃"), "zero-score completion receives a calm pilot reply")
+	check(not find_text(view, "团子摇铃回应"), "zero-score completion does not celebrate")
 	var coins: int = m.state.profile.coins
 	view.exit_activity()
 	check(c.life_clip == "play" and m.state.profile.coins == coins, "return plays the pilot pose without another settlement")

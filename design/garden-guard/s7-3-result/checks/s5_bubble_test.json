@@ -1,0 +1,35 @@
+{
+	"assertions": 1050,
+	"economy": {},
+	"failures": [],
+	"performance": {
+		"full": {
+			"logic_p95_ms": 0.567,
+			"p50_ms": 12.648,
+			"p95_ms": 14.394
+		},
+		"high_stage_transition_ms": 17.27,
+		"light": {
+			"logic_p95_ms": 0.597,
+			"p50_ms": 10.609,
+			"p95_ms": 13.018
+		},
+		"renderer": "NVIDIA GeForce RTX 2070 SUPER",
+		"reopen": {
+			"cycles": 4,
+			"nodes_after": 258,
+			"nodes_before": 258,
+			"tracked_memory_after": 162500752,
+			"tracked_memory_before": 168339812
+		},
+		"special": {
+			"logic_p95_ms": 0.818,
+			"p50_ms": 12.93,
+			"p95_ms": 15.248
+		},
+		"window": [
+			720,
+			600
+		]
+	}
+}

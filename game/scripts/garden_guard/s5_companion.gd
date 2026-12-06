@@ -22,24 +22,32 @@ const TOYS = {
 	"music_box": {"name": "音乐盒", "price": 60, "description": "打开盒盖，陪伙伴听一段旋律。"},
 }
 const REACTIONS = {
-	"bigmouth": {"close": "celebrate", "reply": "大嘴高兴地蹦了一下", "neighbor": "healer",
+	"bigmouth": {"close": "celebrate", "reply": "大嘴高兴地蹦了一下", "comfort": "大嘴把脑袋靠过来，等你再来一局", "neighbor": "healer",
 		"photo": {"title": "挨在一起", "clip": "pet_end", "frame": 2, "text": "大嘴把脸凑过来，和团子兔挤在镜头前。", "x": 149}},
-	"healer": {"close": "pet_end", "reply": "医师朝你轻轻点头", "neighbor": "bigmouth",
+	"healer": {"close": "pet_end", "reply": "医师朝你轻轻点头", "comfort": "医师收好叶帽，说下次稳一点", "neighbor": "bigmouth",
 		"photo": {"title": "叶帽和小兔", "clip": "celebrate", "frame": 2, "text": "叶帽医师举起叶帽，团子兔在旁边抬头看。", "x": 169}},
-	"longneck": {"close": "pet_end", "reply": "长颈探头来看分数", "neighbor": "fog", "trim": "rapid_icon",
+	"longneck": {"close": "pet_end", "reply": "长颈探头来看分数", "comfort": "长颈把脖子放低，安静陪你坐一会儿", "neighbor": "fog", "trim": "rapid_icon",
 		"photo": {"title": "把头凑低一点", "clip": "pet_start", "frame": 1, "text": "长颈把头放低，等团子兔也凑进镜头。", "x": 145}},
-	"fog": {"close": "play", "reply": "雾团轻轻晃了两下", "neighbor": "longneck", "trim": "slow_icon",
+	"fog": {"close": "play", "reply": "雾团轻轻晃了两下", "comfort": "雾团靠在你手边，慢慢散开又聚起来", "neighbor": "longneck", "trim": "slow_icon",
 		"photo": {"title": "雾里挨着坐", "clip": "play", "frame": 2, "text": "雾团贴在团子兔旁边，一起朝镜头看。", "x": 148}},
-	"mushroom": {"close": "celebrate", "reply": "蘑菇抖了抖伞帽", "neighbor": "bell", "trim": "flower_decoration",
+	"mushroom": {"close": "celebrate", "reply": "蘑菇抖了抖伞帽", "comfort": "蘑菇把伞帽压低，替你挡了挡风", "neighbor": "bell", "trim": "flower_decoration",
 		"photo": {"title": "伞帽下的合照", "clip": "celebrate", "frame": 2, "text": "蘑菇投手摆好伞帽，团子兔在旁边等快门。", "x": 154}},
-	"bell": {"close": "play", "reply": "团子摇铃回应", "neighbor": "healer",
+	"bell": {"close": "play", "reply": "团子摇铃回应", "comfort": "团子轻轻摇了下铃，没有多说什么", "neighbor": "healer",
 		"photo": {"title": "铃声里的合照", "clip": "play", "frame": 2, "text": "铃铛响了一声，团子兔正好转过头来。", "x": 175}},
-	"deepseek": {"close": "play", "reply": "篮球鸡得意地拍了两下球", "neighbor": "claude", "trim": "s5_hanging_deepseek",
+	"deepseek": {"close": "play", "reply": "篮球鸡得意地拍了两下球", "comfort": "篮球鸡把球抱在怀里，等你下次投", "neighbor": "claude", "trim": "s5_hanging_deepseek",
 		"photo": {"title": "小院里的投篮", "clip": "play", "frame": 3, "text": "篮球鸡拍了拍球，团子兔在旁边等着接。", "x": 158}},
-	"claude": {"close": "play", "reply": "萝卜猫碰了碰纸巾，尾巴悄悄往回勾", "neighbor": "deepseek", "trim": "s5_hanging_claude",
+	"claude": {"close": "play", "reply": "萝卜猫碰了碰纸巾，尾巴悄悄往回勾", "comfort": "萝卜猫把纸巾推过来，尾巴盖住爪子", "neighbor": "deepseek", "trim": "s5_hanging_claude",
 		"photo": {"title": "萝卜还是纸巾", "clip": "play", "frame": 3, "text": "萝卜猫的爪子伸向纸巾盒，尾巴已经把萝卜勾回了身边。", "x": 157}},
 }
 var animation_revision := 0
+## 结算页的伙伴一句话：cheer 报喜，comfort 只做轻量鼓励（失败、零金币时用）。
+static func reaction_line(actor: String, mood: String = "cheer") -> String:
+	var entry: Dictionary = REACTIONS.get(actor, {})
+	if entry.is_empty():
+		return ""
+	if mood == "comfort":
+		return str(entry.get("comfort", entry.get("reply", "")))
+	return str(entry.get("reply", ""))
 var auto_retry_after: Dictionary = {}
 var reaction_food := ""
 var affection_pose := ""

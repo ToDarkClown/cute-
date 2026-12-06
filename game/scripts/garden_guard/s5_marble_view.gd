@@ -1,6 +1,5 @@
 extends Control
-const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
-const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
+const ResultPanel = preload("res://scripts/garden_guard/s5_arcade_result_panel.gd")
 ## Presentation for 连珠小径. The activity owns every rule; this view only plays
 ## back numbered events and draws the garden the chain travels through.
 
@@ -88,13 +87,16 @@ var effect_index := 0
 var particle_index := 0
 var coin_index := 0
 var panels := {}
-## Level result layer: drawn above everything, with real buttons under it.
-var overlay := Node2D.new()
+## 关卡结束层：公共结算组件（popup）+ 真实按钮。
 var result_buttons: Array[Button] = []
 var next_button: Button
 var retry_button: Button
 var exit_button: Button
 var exit_cb: Callable = Callable()
+## 局内结算换成了公共结算组件（popup 模式），关卡结束层不再单独画一套卡片。
+var result_panel: Control
+var result_key := ""
+var app_ref: Node
 var level_seen := -1
 var combos_done := 0
 var pop_total := 0
@@ -146,9 +148,6 @@ func _ready() -> void:
 			"delay": 0.0})
 	for i in range(COINS):
 		coins.append({"age": 0.0, "life": 0.0, "delay": 0.0, "from": Vector2.ZERO})
-	add_child(overlay)
-	overlay.draw.connect(draw_overlay)
-	overlay.visible = false
 	build_result_buttons()
 	backdrop.queue_redraw()
 	front.queue_redraw()
@@ -157,9 +156,9 @@ func _ready() -> void:
 ## The three decisions a finished level offers. They are real buttons so the
 ## cabinet's own pointer routing keeps working; the card itself is painted.
 func build_result_buttons() -> void:
-	next_button = result_button("下一关", Rect2(84, 286, 146, 36), func(): _advance(), true)
-	retry_button = result_button("重试本关", Rect2(84, 286, 146, 36), func(): _retry(), true)
-	exit_button = result_button("返回小院", Rect2(250, 286, 146, 36), func(): _exit(), false)
+	next_button = result_button("下一关", Rect2(84, 272, 146, 36), func(): _advance(), true)
+	retry_button = result_button("重试本关", Rect2(84, 272, 146, 36), func(): _retry(), true)
+	exit_button = result_button("返回小院", Rect2(250, 272, 146, 36), func(): _exit(), false)
 
 func result_button(text: String, rect: Rect2, action: Callable, primary: bool) -> Button:
 	var node := Button.new()
@@ -167,25 +166,9 @@ func result_button(text: String, rect: Rect2, action: Callable, primary: bool) -
 	node.position = rect.position
 	node.size = rect.size
 	node.focus_mode = Control.FOCUS_NONE
-	node.add_theme_font_size_override("font_size", 15)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("e4eacb") if primary else Color("f6e7c6")
-	style.border_color = Color("818e56") if primary else Color("a8793c")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(9)
-	style.shadow_color = Color(0.24, 0.17, 0.09, 0.22)
-	style.shadow_size = 3
-	style.shadow_offset = Vector2(0, 2)
-	node.add_theme_stylebox_override("normal", style)
-	var hover := style.duplicate()
-	hover.bg_color = Color("d5e0b4") if primary else Color("ffefd2")
-	hover.border_color = Color("68763e") if primary else Color("8a5a24")
-	node.add_theme_stylebox_override("hover", hover)
-	var pressed := style.duplicate()
-	pressed.bg_color = Color("c8d39c") if primary else Color("e8d3a9")
-	node.add_theme_stylebox_override("pressed", pressed)
-	node.add_theme_color_override("font_color", Color("4a3118"))
-	node.add_theme_color_override("font_hover_color", Color("3a2410"))
+	node.add_theme_font_size_override("font_size", 14)
+	# 和整页结算同一套按钮材质，只去掉描边之外的装饰。
+	ResultPanel.style_action(node, ResultPanel.THEMES["play_marble"], primary)
 	node.pressed.connect(action)
 	node.visible = false
 	add_child(node)
@@ -1394,37 +1377,51 @@ func draw_level_chip(canvas: CanvasItem) -> void:
 		else:
 			canvas.draw_arc(at, 4.0, 0, TAU, 12, Color("8a6a3c", 0.55), 1.3, true)
 
-## Result card. Everything on it is read from the round state, so reopening it
-## can never change a number or pay a coin twice.
-func draw_overlay() -> void:
-	if activity.is_empty():
+## 关卡结算：交给公共结算组件（popup 模式）。所有数字都从本局状态读，
+## 重开或重复打开不会改数、也不会再发一次金币。
+func _sync_result_panel(a: Dictionary, show_result: bool, done: bool) -> void:
+	if result_panel != null and is_instance_valid(result_panel):
+		result_panel.visible = show_result
+	if not show_result:
+		result_key = ""
 		return
-	var done: bool = activity.get("level_done", false)
-	var failed: bool = activity.ended and not bool(activity.get("won", false))
-	if not done and not failed:
+	var key := "%d/%s/%d" % [int(a.get("id", 0)), done, int(a.get("level", 1))]
+	if key == result_key:
 		return
-	var c := overlay
-	panel(c, Rect2(3, 3, 474, 394), Color(0.12, 0.10, 0.06, 0.42), Color.TRANSPARENT, 16)
-	panel(c, Rect2(56, 57, 368, 281), Color("fdf4dd"), Color("c9a97f"), 14, 9)
-	var level := int(activity.get("level", 1))
-	var title := "第 %d 关 · 通关" % level if done else "第 %d 关 · 失守" % level
-	copy(c, title, Vector2(78, 89), 22, INK)
-	copy(c, "珠链已清空" if done else "珠链到达树洞", Vector2(306, 88), 13,
-		Color("5f733d") if done else Color("954b38"))
-	panel(c, Rect2(76, 105, 184, 94), Color("fbeac0"), Color("dbb771"), 11)
-	copy(c, "预计金币", Vector2(91, 126), 12, MUTED)
-	draw_coin(c, Vector2(109, 160), 13, 1.0)
-	copy(c, "+" + CoinFormat.format(roundi(shown_coin)), Vector2(130, 173), 35, Kit.COIN_INK)
-	copy(c, "离开小游戏时结算", Vector2(91, 189), 11, MUTED)
-	panel(c, Rect2(269, 105, 135, 94), Color("f8efd9"), Color("dcc59a"), 11)
-	copy(c, "总得分", Vector2(285, 127), 12, MUTED)
-	copy(c, "%d 分" % int(activity.score), Vector2(285, 169), 21, INK)
-	panel(c, Rect2(76, 209, 328, 56), Color("f9f1de"), Color("ddc8a7"), 9)
-	c.draw_line(Vector2(239, 221), Vector2(239, 253), Color("dfcdb1"), 1)
-	copy(c, "最高连击", Vector2(158, 230), 11, MUTED, true)
-	copy(c, "×%d" % int(activity.get("best_combo", 0)), Vector2(158, 253), 16, INK, true)
-	copy(c, "消除珠子", Vector2(322, 230), 11, MUTED, true)
-	copy(c, "%d 颗" % pop_total, Vector2(322, 253), 16, INK, true)
+	result_key = key
+	if is_instance_valid(result_panel):
+		result_panel.queue_free()
+	result_panel = ResultPanel.new()
+	result_panel.name = "MarbleResultPopup"
+	add_child(result_panel)
+	# 面板压在珠盘之上、按钮之下。
+	for node in result_buttons:
+		if is_instance_valid(node):
+			move_child(result_panel, node.get_index())
+			break
+	if app_ref != null and app_ref.has_method("dismiss_resource_floats"):
+		app_ref.dismiss_resource_floats()
+	result_panel.setup(app_ref, popup_payload(a, done))
+
+func popup_payload(a: Dictionary, done: bool) -> Dictionary:
+	var level := int(a.get("level", 1))
+	var quote_now := int(round(shown_coin))
+	return {
+		"kind": "play_marble",
+		"mode": "popup",
+		"rect": Rect2(56, 58, 368, 258),
+		"title": "第 %d 关" % level,
+		"status": "珠链已清空" if done else "珠链到达树洞",
+		"chip": {"label": "通关", "tone": "clear"} if done else {"label": "失守", "tone": "failed"},
+		"coins": maxi(0, quote_now),
+		"coins_paid": false,
+		"coin_from": 0,
+		"balance": -1,
+		"coin_note": "离开小游戏时结算 · 尚未入账",
+		"stats": [["总得分", "%d 分" % int(a.get("score", 0))],
+			["最高连击", "×%d" % int(a.get("best_combo", 0))],
+			["消除珠子", "%d 颗" % pop_total]],
+	}
 
 func draw_banner(canvas: CanvasItem) -> void:
 	if banner_time <= 0.0 or banner.is_empty():
@@ -1468,12 +1465,10 @@ func frame(a: Dictionary, dt: float, quiet_motion: bool, reward: int, audio: Nod
 	var done: bool = a.get("level_done", false)
 	var failed: bool = a.ended and not bool(a.get("won", false))
 	var show_result := not a.is_empty() and (done or failed)
-	overlay.visible = show_result
 	next_button.visible = show_result and done
 	retry_button.visible = show_result and failed
 	exit_button.visible = show_result
-	if show_result:
-		overlay.queue_redraw()
+	_sync_result_panel(a, show_result, done)
 	if not a.paused:
 		for event in a.events:
 			if event.seq > seen:

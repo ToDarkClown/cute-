@@ -1,0 +1,43 @@
+{
+	"assertions": 50,
+	"failures": [],
+	"simulation": {
+		"elapsed_ms": 6968.471,
+		"events": {
+			"bounce": 779,
+			"bridge": 47,
+			"bridge_exit": 47,
+			"bumper": 819,
+			"cave": 105,
+			"chain_bonus": 442,
+			"crop": 53,
+			"eject": 104,
+			"finish": 3,
+			"flipper": 506,
+			"harvest": 17,
+			"hurt": 9,
+			"launch": 12,
+			"mission": 73,
+			"multiball": 10,
+			"precision": 4,
+			"score": 4084,
+			"seed_lamp": 57,
+			"single_ball": 7,
+			"sling": 512,
+			"splash": 539,
+			"stage": 6,
+			"turn": 1061,
+			"unstick": 29,
+			"water": 180,
+			"wind": 175
+		},
+		"scores": [
+			8577,
+			1929,
+			6480,
+			1411,
+			5262,
+			2027
+		]
+	}
+}

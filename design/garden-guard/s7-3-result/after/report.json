@@ -1,0 +1,115 @@
+{
+  "failures": [],
+  "rows": [
+    {
+      "coins": 1340,
+      "full": false,
+      "kind": "play_pea",
+      "label": "01-pea-normal",
+      "reward": 2,
+      "score": 268,
+      "token": false
+    },
+    {
+      "coins": 0,
+      "full": false,
+      "kind": "play_pea",
+      "label": "02-pea-zero",
+      "reward": 0,
+      "score": 0,
+      "token": false
+    },
+    {
+      "coins": 1801,
+      "full": false,
+      "kind": "play_pea",
+      "label": "03-pea-record",
+      "reward": 2,
+      "score": 720,
+      "token": false
+    },
+    {
+      "coins": 360,
+      "full": false,
+      "kind": "play_bubble",
+      "label": "04-bubble-normal",
+      "reward": 1,
+      "score": 240,
+      "token": false
+    },
+    {
+      "coins": 0,
+      "full": false,
+      "kind": "play_bubble",
+      "label": "05-bubble-zero",
+      "reward": 0,
+      "score": 0,
+      "token": false
+    },
+    {
+      "coins": 1140,
+      "full": false,
+      "kind": "play_ball",
+      "label": "06-ball-normal",
+      "reward": 2,
+      "score": 380,
+      "token": true
+    },
+    {
+      "coins": 2550,
+      "full": false,
+      "kind": "play_ball",
+      "label": "07-ball-record",
+      "reward": 2,
+      "score": 920,
+      "token": true
+    },
+    {
+      "coins": 1680,
+      "full": false,
+      "kind": "play_pinball",
+      "label": "08-pinball-normal",
+      "reward": 2,
+      "score": 210,
+      "token": true
+    },
+    {
+      "coins": 0,
+      "full": false,
+      "kind": "play_pinball",
+      "label": "09-pinball-zero",
+      "reward": 0,
+      "score": 0,
+      "token": false
+    },
+    {
+      "coins": 780,
+      "full": false,
+      "kind": "play_marble",
+      "label": "10-marble-page",
+      "reward": 2,
+      "score": 460,
+      "token": false
+    },
+    {
+      "coins": 1802,
+      "full": false,
+      "kind": "play_pea",
+      "label": "13-pea-long",
+      "reward": 2,
+      "score": 9980,
+      "token": false
+    },
+    {
+      "coins": 1680,
+      "full": false,
+      "kind": "play_pinball",
+      "label": "16-pinball-large-text",
+      "reward": 2,
+      "score": 210,
+      "token": true
+    }
+  ],
+  "shots": 29,
+  "tag": "run"
+}

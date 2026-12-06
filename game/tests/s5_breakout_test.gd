@@ -378,7 +378,7 @@ func visible_run() -> void:
 	app._process(.01)
 	app.desktop_view.refresh()
 	await create_timer(1.0).timeout
-	var receipt: Label = app.desktop_view.get_node("ArcadeCoinResult")
+	var receipt: Label = app.desktop_view.find_child("ArcadeCoinResult", true, false)
 	check(payout > paid_before and receipt.text == "+" + app.model.Economy.format(payout)
 		and app.model.state.profile.coins == balance + payout - paid_before,
 		"Visible result foregrounds actual V3 deposits")

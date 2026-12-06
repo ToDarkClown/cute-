@@ -1,0 +1,29 @@
+{
+	"assertions": 287,
+	"failures": [
+		"play_pea_small leaves arcade corner clear at (2, 2)",
+		"play_pea_small leaves arcade corner clear at (381, 2)",
+		"play_pea_small leaves arcade corner clear at (2, 317)",
+		"play_pea_small leaves arcade corner clear at (381, 317)",
+		"play_pea_large leaves arcade corner clear at (2, 2)",
+		"play_pea_large leaves arcade corner clear at (530, 2)",
+		"play_pea_large leaves arcade corner clear at (2, 441)",
+		"play_pea_large leaves arcade corner clear at (530, 441)",
+		"play_pea leaves arcade corner clear at (2, 2)",
+		"play_pea leaves arcade corner clear at (717, 2)",
+		"play_pea leaves arcade corner clear at (2, 597)",
+		"play_pea leaves arcade corner clear at (717, 597)",
+		"play_fruit restores legacy wide sizes using the cabinet aspect ratio"
+	],
+	"pinball_frame_ms": {
+		"p50": 11.99,
+		"p95": 15.052
+	},
+	"scores": {
+		"play_ball": 738,
+		"play_bubble": 220,
+		"play_marble": 180,
+		"play_pea": 545,
+		"play_pinball": 511
+	}
+}
