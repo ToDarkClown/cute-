@@ -1,0 +1,29 @@
+[  7.00] FOCUS companion=true main=false
+[  7.00] WINDOW pos=(2720, 792) size=(720, 600) factor=1.500
+[  7.00] EXIT rect=[P: (396.0, 358.0), S: (36.0, 26.0)] screen_center=(3341.0, 1348.5)
+[  7.00] EXIT top_left=(3314.0, 1329.0) size=(54.0, 39.0)
+[  7.00] VOLUME rect=[P: (354.0, 358.0), S: (36.0, 26.0)]
+[  7.00] GRIP rect=[P: (442.0, 358.0), S: (26.0, 26.0)] screen_center=(3402.5, 1348.5)
+[  7.00] GAP rect=[P: (433.0, 358.0), S: (9.0, 26.0)] screen_center=(3376.75, 1348.5)
+[  7.00] CACHED cabinet=true
+[  7.00] READY
+[  7.02] BEAT mouse=(3375, 1348) size=(720, 600) grip=(3403, 1349) exit=(3341, 1349) open=true
+[  7.42] BEAT mouse=(3375, 1348) size=(720, 600) grip=(3403, 1349) exit=(3341, 1349) open=true
+[  7.83] BEAT mouse=(3375, 1348) size=(720, 600) grip=(3403, 1349) exit=(3341, 1349) open=true
+[  8.14] EVENT mouse_button 1 pressed=true pos=(454.6667, 370.6667)
+[  8.27] SIZE (720, 600) -> (712, 593)
+[  8.27] BEAT mouse=(3384, 1335) size=(712, 593) grip=(3395, 1342) exit=(3334, 1342) open=true
+[  8.32] SIZE (712, 593) -> (694, 578)
+[  8.36] SIZE (694, 578) -> (685, 571)
+[  8.41] SIZE (685, 571) -> (668, 556)
+[  8.46] SIZE (668, 556) -> (650, 542)
+[  8.59] EVENT mouse_button 1 pressed=false pos=(448.2462, 371.9557)
+[  8.67] BEAT mouse=(3327, 1296) size=(650, 542) grip=(3336, 1294) exit=(3281, 1294) open=true
+[  9.08] BEAT mouse=(3327, 1296) size=(650, 542) grip=(3336, 1294) exit=(3281, 1294) open=true
+[  9.48] BEAT mouse=(3327, 1296) size=(650, 542) grip=(3336, 1294) exit=(3281, 1294) open=true
+[  9.49] EVENT mouse_jump pos=(414.2769, 370.4797)
+[  9.55] EVENT mouse_button 1 pressed=true pos=(414.2769, 370.4797)
+[  9.63] EVENT mouse_button 1 pressed=false pos=(414.2769, 370.4797)
+[  9.85] SIZE (650, 542) -> (472, 400)
+[  9.85] EXIT_FIRED after 9.85s
+[  9.95] DONE closed=true

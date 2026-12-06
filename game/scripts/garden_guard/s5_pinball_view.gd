@@ -1,18 +1,28 @@
 extends Node2D
+## 花园弹珠台的表现层。物理、任务与计分全在 s5_pinball.gd 里跑，这里只读状态。
+##
+## 渲染：静态机台按「实际输出像素」烘焙（窗口 1.0~2.5 倍各用自己的分辨率），
+## 动态层与全部文字直接画在画布上，由引擎按当前缩放光栅化，所以任何窗口尺寸下都是清晰的。
+## 烘焙只在窗口缩放停止后重建一次，拖动过程中沿用旧纹理。
+
 const Cabinet = preload("res://scripts/garden_guard/s5_pinball_cabinet.gd")
+const Art = preload("res://scripts/garden_guard/s5_pinball_art.gd")
 const Pinball = preload("res://scripts/garden_guard/s5_pinball.gd")
 const Layout = Pinball.Layout
-const BRASS := Cabinet.BRASS
-const INK := Color("513629")
-const GOLD := Color("ffe49b")
+const INK := Color("22150c")
+const GOLD := Color("ffdf9d")
 const FLOWER_NAMES := ["杏桃花", "紫藤花", "金盏花"]
-const PETALS := [Color("e2947c"), Color("bf94c6"), Color("ecc763")]
-const CROP_COLORS := [Color("e88b56"), Color("e9c7ae"), Color("c28bc2")]
-const MISSION_HINTS := ["点亮种灯", "击打水车", "", "击落菜靶", "转满两圈", "从左侧上桥"]
-const MISSION_PANEL_X := 5.0
+const PETALS := [Color("c4705f"), Color("9d7fb4"), Color("d9a94e")]
+const CROP_COLORS := [Color("d8794f"), Color("d8b195"), Color("b57bab")]
+const MISSION_HINTS := ["点亮种灯", "击打水车", "选定花朵", "击落菜靶", "转满两圈", "从左侧上桥"]
+const MISSION_LAMPS := [Color("ffd489"), Color("8fc6c0"), Color("f0a7bd"), Color("f0b06a"),
+	Color("cbd493"), Color("e7c98a")]
+const BAKE_SETTLE := .20
 
 var table: Dictionary
+var activity: Dictionary
 var font: Font
+var text_scale := 1.0
 var effects: Array = []
 var trails: Dictionary = {}
 var reduced := false
@@ -20,34 +30,129 @@ var clock := 0.0
 var steel: GradientTexture2D
 var marble_mesh := PackedVector2Array()
 var marble_uv := PackedVector2Array()
+var shown_score := 0.0
+var best := 0
+var cabinet: Node2D
+var overlay: Node2D
+var overlay_key := ""
+var bake_layer: SubViewport
+var bake_ms := 0.0
+var draw_cost_usec := 0
+var baked_px := 0.0
+var scale_wait := 0.0
+var baking := false
+
+## 仪表与侧板上的文字只在数值变化时重画：平时是缓存好的画布，不参与每帧重绘。
+class Overlay extends Node2D:
+	var painter: Node = null
+
+	func _draw() -> void:
+		if painter != null:
+			painter.paint_overlay(self)
 
 func _ready() -> void:
-	var cabinet := Cabinet.new()
-	cabinet.show_behind_parent = true
+	cabinet = Cabinet.new()
+	cabinet.set("font", font)
 	add_child(cabinet)
+	overlay = Overlay.new()
+	overlay.set("painter", self)
+	add_child(overlay)
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, .22, .42, .63, .84, 1.0])
-	gradient.colors = PackedColorArray([Color("fffef3"), Color("e3f2e4"), Color("aac8c0"),
-		Color("6c8e89"), Color("374f50"), Color("a4b9a8")])
+	gradient.offsets = PackedFloat32Array([0.0, .18, .38, .58, .78, .93, 1.0])
+	gradient.colors = PackedColorArray([Color("ffffff"), Color("eaf4ef"), Color("b9cbc7"),
+		Color("7d918f"), Color("48595a"), Color("2c3a3c"), Color("6d807e")])
 	steel = GradientTexture2D.new()
-	steel.width = 32
-	steel.height = 32
+	steel.width = 64
+	steel.height = 64
 	steel.fill = GradientTexture2D.FILL_RADIAL
-	steel.fill_from = Vector2(.34, .27)
-	steel.fill_to = Vector2(.93, .84)
+	steel.fill_from = Vector2(.33, .26)
+	steel.fill_to = Vector2(.94, .86)
 	steel.gradient = gradient
-	for i in range(24):
-		var axis := Vector2.from_angle(i * TAU / 24)
+	for i in range(28):
+		var axis := Vector2.from_angle(i * TAU / 28)
 		marble_mesh.append(axis)
 		marble_uv.append(Vector2(.5, .5) + axis * .5)
+	bake_cabinet.call_deferred()
+
+# ---------------------------------------------------------------- 设备分辨率烘焙
+
+## 当前画布到实际屏幕的缩放：1.0 / 1.5 / 2.0 / 2.5 倍窗口下分别是 1 / 1.5 / 2 / 2.5。
+func device_scale() -> float:
+	var screen := get_viewport().get_screen_transform() * get_global_transform()
+	var factor := maxf(screen.get_scale().x, screen.get_scale().y)
+	if factor < .2:
+		factor = maxf(1.0, float(get_window().size.x) / 480.0)
+	return clampf(factor, .6, 4.0)
+
+## 窗口缩放停止后重建一次静态纹理；拖动过程中沿用上一张，不每帧重建。
+func _watch_scale(dt: float) -> void:
+	var factor := device_scale()
+	if baking:
+		return
+	if absf(factor - baked_px) <= .02 and bake_layer != null:
+		scale_wait = 0.0
+		return
+	scale_wait += dt
+	if scale_wait >= BAKE_SETTLE:
+		scale_wait = 0.0
+		bake_cabinet.call_deferred()
+
+func bake_cabinet() -> void:
+	if DisplayServer.get_name() == "headless" or baking:
+		return
+	var factor := device_scale()
+	var size := Vector2i(roundi(480.0 * factor), roundi(400.0 * factor))
+	if size.x < 200 or size.y < 160:
+		return
+	baking = true
+	var started := Time.get_ticks_usec()
+	var scale_px := float(size.x) / 480.0
+	var bake := SubViewport.new()
+	bake.size = size
+	bake.transparent_bg = true
+	bake.disable_3d = true
+	bake.msaa_2d = Viewport.MSAA_DISABLED
+	bake.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(bake)
+	# 另起一份机柜画进视口，画面上的那份一直留着，避免烘焙期间闪空。
+	var painter := Cabinet.new()
+	painter.set("font", font)
+	painter.scale = Vector2(scale_px, scale_px)
+	bake.add_child(painter)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var sprite := Sprite2D.new()
+	sprite.name = "CabinetBaked"
+	sprite.texture = bake.get_texture()
+	sprite.centered = false
+	sprite.scale = Vector2.ONE / scale_px
+	sprite.show_behind_parent = true
+	add_child(sprite)
+	# 视口留着（停止更新）：ViewportTexture 由它持有，纹理不能随节点一起释放。
+	bake.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var previous := bake_layer
+	var previous_sprite := cabinet
+	bake_layer = bake
+	cabinet = sprite
+	baked_px = factor
+	if previous_sprite != null and previous_sprite != sprite:
+		previous_sprite.queue_free()
+	if previous != null and previous != bake:
+		previous.queue_free()
+	baking = false
+	# 只记机柜自己的绘制耗时：两个等帧不算在烘焙成本里。
+	bake_ms = painter.draw_ms if painter.draw_ms > 0.0 else snappedf((Time.get_ticks_usec() - started) / 1000.0, .01)
+
+# ---------------------------------------------------------------- 每帧状态
 
 func refresh(a: Dictionary, dt: float, low_motion: bool) -> void:
+	activity = a
 	table = a.pinball
 	reduced = low_motion
 	if not a.paused:
 		clock += dt
-		var next_trails := {}
 		if not reduced:
+			var next_trails := {}
 			for item in table.balls:
 				var tail: Array = trails.get(item.id, [])
 				var p := Vector2(item.x, item.y)
@@ -57,10 +162,18 @@ func refresh(a: Dictionary, dt: float, low_motion: bool) -> void:
 				if tail.size() > 6:
 					tail.pop_front()
 				next_trails[item.id] = tail
-		trails = next_trails
+			trails = next_trails
 		for e in effects:
 			e.age += dt
 		effects = effects.filter(func(e): return e.age < e.life)
+	shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(52.0, (a.score - shown_score) * 10))
+	_watch_scale(dt)
+	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f" % [a.lives, a.multiplier,
+		table.mission, table.progress, table.completed, table.balls.size(), int(table.multiball),
+		int(table.save_for > 0.0), best, text_scale]
+	if key != overlay_key:
+		overlay_key = key
+		overlay.queue_redraw()
 	queue_redraw()
 
 func event(e: Dictionary) -> void:
@@ -78,6 +191,9 @@ func event(e: Dictionary) -> void:
 func _draw() -> void:
 	if table.is_empty() or steel == null:
 		return
+	var started := Time.get_ticks_usec()
+	# 分数是每帧滚动的，放在动画层；侧板与球数只在状态变化时重画。
+	score_window(self)
 	for i in range(Layout.SEEDS.size()):
 		seed_lamp(Layout.SEEDS[i], int(table.seeds) & (1 << i) != 0, table.mission == 0)
 	for i in range(Layout.FLOWERS.size()):
@@ -87,9 +203,8 @@ func _draw() -> void:
 	wheel(Layout.WIND, table.wind_angle, false)
 	wheel(Layout.WATER, table.water_angle, true)
 	cave()
+	slings()
 	for side in range(2):
-		var path: Array = Layout.SLINGS[side]
-		draw_polyline(PackedVector2Array([path[0], path[1]]), Color("ffe0a0") if table.cd[3 + side] > .10 else Color("994b3b"), 4, true)
 		flipper(side)
 	bridge_lights()
 	plunger()
@@ -100,120 +215,337 @@ func _draw() -> void:
 	for item in table.balls:
 		if item.mode != "bridge":
 			draw_ball(item)
+	# 桥上的球最后画：它在抬高的一层。
 	for item in table.balls:
 		if item.mode == "bridge":
 			draw_ball(item)
-	draw_side_panels()
+	drain_lip()
+	draw_cost_usec = Time.get_ticks_usec() - started
+
+func paint_overlay(canvas: CanvasItem) -> void:
+	if table.is_empty():
+		return
+	backglass_text(canvas)
+	mission_panel(canvas)
+	progress_panel(canvas)
+
+func fs(size: float) -> int:
+	return maxi(6, roundi(size * text_scale))
+
+# ---------------------------------------------------------------- 顶部仪表
+
+func score_window(canvas: CanvasItem) -> void:
+	var digits := "%d" % roundi(shown_score)
+	var right := Cabinet.SCORE_WINDOW.position.x + Cabinet.SCORE_WINDOW.size.x - 10
+	var baseline := Cabinet.SCORE_WINDOW.position.y + 33
+	var size := 25 if digits.length() <= 7 else 18
+	var width := Art.text_width(font, digits, size)
+	# 玻璃里的暖色数字：本体 + 一层更暗的倒影，读起来像背光数码管。
+	canvas.draw_string(font, Vector2(right - width - 1, baseline + 1.4), digits,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("7a4f14", .85))
+	canvas.draw_string(font, Vector2(right - width, baseline), digits,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("ffdf9d"))
+	if not reduced and shown_score < activity.score:
+		canvas.draw_rect(Rect2(Cabinet.SCORE_WINDOW.position + Vector2(4, 4),
+			Cabinet.SCORE_WINDOW.size - Vector2(8, 8)), Color(Art.LAMP, .05))
+
+func backglass_text(canvas: CanvasItem) -> void:
+	# 铭牌：奶油珐琅上的深绿刻字。
+	var plate := Cabinet.NAME_PLATE
+	# 标题的字号按铭牌宽度收：大字号时宁可缩一点，也不能压到右边的编号。
+	var title_size := fs(18)
+	for candidate in [fs(18), fs(16), fs(15), fs(14)]:
+		title_size = candidate
+		if Art.text_width(font, "花园弹珠台", candidate) <= 100.0:
+			break
+	canvas.draw_string(font, Vector2(plate.position.x + 12, plate.position.y + 25), "花园弹珠台",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, Color("31422a"))
+	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 15), "G-07",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(7.5), Color("6d5b36", .85))
+	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 27), "田园机械系列",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(6.5), Color("6d5b36", .55))
+	# 得分。
+	canvas.draw_string(font, Cabinet.SCORE_WINDOW.position + Vector2(8, 15), "得分",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(8), Color(Art.CREAM_DIM, .70))
+	# 剩余钢珠。
+	var balls := Cabinet.BALLS_WINDOW
+	Art.centered(canvas, font, balls.get_center().x, balls.position.y + 14, "本局", fs(8),
+		Color(Art.CREAM_DIM, .70))
+	var lives: int = activity.lives
+	var start: float = balls.get_center().x - 5 * 11.2 * .5 + 5.6
+	for i in range(5):
+		var p := Vector2(start + i * 11.2, balls.position.y + 29)
+		canvas.draw_circle(p, 4.0, Color("0d1712"), true, -1, true)
+		canvas.draw_arc(p, 4.0, 0, TAU, 14, Color(Art.BRASS, .40), .8, true)
+		if i < lives:
+			Art.steel_ball(canvas, p, 3.5)
+	if lives > 5:
+		Art.centered(canvas, font, balls.position.x + 12, balls.position.y + 32, "×%d" % lives,
+			fs(9), Art.CREAM)
+	# 倍率。
+	var mult := Cabinet.MULT_WINDOW
+	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 13, "倍率", fs(8),
+		Color(Art.CREAM_DIM, .70))
+	var value := "×%d" % activity.multiplier
+	var lit: Color = Color("ffdf9d") if activity.multiplier > 1 else Color("9c8a63")
+	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 34, value, fs(18), lit)
+	if activity.multiplier > 1:
+		canvas.draw_circle(Vector2(mult.position.x + 9, mult.position.y + 32), 6.0,
+			Color(Art.LAMP, .18), true, -1, true)
+		canvas.draw_circle(Vector2(mult.position.x + 9, mult.position.y + 32), 2.4,
+			Color("fff3c6"), true, -1, true)
+
+# ---------------------------------------------------------------- 台面装置
 
 func seed_lamp(p: Vector2, on: bool, objective: bool) -> void:
-	draw_circle(p + Vector2(1, 2), 9, Color("414f30"), true, -1, true)
-	draw_circle(p, 8, BRASS if objective or on else Color("9d9863"), true, -1, true)
-	draw_circle(p, 6.5, Color("ffe39a") if on else Color("5d7545"), true, -1, true)
-	draw_colored_polygon(PackedVector2Array([p + Vector2(-4, 2), p + Vector2(-1, -4),
-		p + Vector2(4, -3), p + Vector2(3, 1), p + Vector2(-1, 4)]), Color("fcf6be") if on else Color("acc079"))
-	if objective and not on:
-		draw_arc(p, 10.5, 0, TAU, 18, Color("ffef9f"), 1, true)
+	var pop := 0.0
+	for e in effects:
+		if e.kind == "seed_lamp" and e.p.distance_squared_to(p) < 9.0:
+			pop = maxf(pop, 1.0 - e.age / e.life)
+	# 灯座已经烘在机台上，这里只画玻璃与光。
+	if on:
+		draw_circle(p, 10.4 + pop * 1.6, Color(Art.LAMP, .12 + pop * .10), true, -1, true)
+		draw_circle(p, 5.8, Color("ffe0a0"), true, -1, true)
+		draw_circle(p - Vector2(1.2, 1.7), 3.1, Color("fff8dd"), true, -1, true)
+		# 灯芯：一对小叶子。
+		draw_line(p + Vector2(0, 2.6), p + Vector2(0, .2), Color("6d7a34"), .9, true)
+		draw_colored_polygon(PackedVector2Array([p + Vector2(0, .6), p + Vector2(-2.0, -.5),
+			p + Vector2(-.2, -1.0)]), Color("8b9a44"))
+		draw_colored_polygon(PackedVector2Array([p + Vector2(0, -.2), p + Vector2(1.8, -1.3),
+			p + Vector2(.3, -1.7)]), Color("a8b45c"))
+	else:
+		draw_circle(p, 5.8, Color("2b3d2f"), true, -1, true)
+		draw_circle(p - Vector2(1.2, 1.6), 2.6, Color("3d5340"), true, -1, true)
+		draw_line(p + Vector2(0, 2.8), p + Vector2(0, -.6), Color("4a6142"), 1.0, true)
+		draw_arc(p, 5.8, 3.4, 5.6, 12, Color(Art.CREAM, .14), .9, true)
+	if objective:
+		var alpha := .85 if reduced else .55 + .3 * sin(clock * 4.6)
+		draw_arc(p, 10.6, 0, TAU, 24, Color(Art.LAMP, alpha), 1.3, true)
+		for i in range(4):
+			var n := Vector2.from_angle(clock * 1.6 + i * TAU / 4.0)
+			draw_circle(p + n * 11.4, 1.1, Color(Art.LAMP, alpha * .8), true, -1, true)
 
 func flower(i: int) -> void:
 	var p: Vector2 = Layout.FLOWERS[i]
 	var active: float = table.cd[i]
 	var tint: Color = PETALS[i]
-	draw_circle(p + Vector2(2, 4), 17, Color("#3e302e82"), true, -1, true)
-	draw_circle(p + Vector2(0, 2), 15, Color("634533"), true, -1, true)
-	draw_circle(p, 15, Color("b28158"), true, -1, true)
-	var spread := 9.5 - 2.6 * smoothstep(.11, .23, active)
+	var squash := smoothstep(.10, .24, active)
+	var outer := 12.4 - 1.9 * squash
+	var inner := 4.6
+	# 铜环与橡胶圈烘在机台上；这里只画会随撞击收紧的瓣裙。
+	draw_circle(p + Vector2(.8, 1.4), outer + 1.0, Color(Art.INK, .24), true, -1, true)
+	# 八片花瓣连成一圈：外缘是八段圆弧，一次成形，再补受光边。
+	var skirt := PackedVector2Array()
 	for petal in range(8):
-		var angle := TAU * petal / 8.0
-		var axis := Vector2.from_angle(angle)
-		var q := p + axis * spread
-		draw_set_transform(q + Vector2(0, .8), angle, Vector2(1, .69))
-		draw_circle(Vector2.ZERO, 7.2, tint.darkened(.37), true, -1, true)
-		draw_circle(Vector2(-.5, -1.0), 6.7, tint.lightened(active), true, -1, true)
-		draw_line(Vector2(1, 1), Vector2(4, -1), tint.lightened(.36), .85, true)
-	draw_set_transform(Vector2.ZERO)
-	draw_circle(p, 6.4, Color("9b5933"), true, -1, true)
-	draw_circle(p - Vector2.ONE, 5.6, Color("fff4ba") if active > .11 else Color("e0ab5e"), true, -1, true)
+		var axis := TAU * petal / 8.0 + PI / 8.0
+		var half := .34
+		for k in range(5):
+			var t := float(k) / 4.0
+			var d := lerpf(inner, outer, t)
+			var w := half * pow(sin(PI * clampf(t * .92 + .04, 0.0, 1.0)), .55)
+			skirt.append(p + Vector2.from_angle(axis - w) * d)
+		for k in range(1, 3):
+			skirt.append(p + Vector2.from_angle(axis - half * .30 + half * .60 * k / 3.0) * outer)
+		for k in range(4, -1, -1):
+			var t := float(k) / 4.0
+			var d := lerpf(inner, outer, t)
+			var w := half * pow(sin(PI * clampf(t * .92 + .04, 0.0, 1.0)), .55)
+			skirt.append(p + Vector2.from_angle(axis + w) * d)
+	Art.shape(self, skirt, tint.darkened(.06), false)
+	draw_polyline(Art.open(skirt), Color(Art.INK, .32), .9, true)
+	# 受光与暗部：整圈上一道，下一道，说明这圈花瓣是立体的。
+	draw_arc(p, outer - 2.4, 3.42, 4.92, 22, tint.lightened(.36 + squash * .14), 1.5, true)
+	draw_arc(p, outer - 2.4, .22, 1.82, 20, Color(Art.INK, .22), 1.4, true)
+	# 花心：铜座 + 珐琅芯 + 花蕊，命中时点亮。
+	draw_circle(p, 6.0, Color(Art.INK, .36), true, -1, true)
+	draw_circle(p, 5.5, Art.BRASS_DARK, true, -1, true)
+	draw_circle(p, 4.9, Art.BRASS, true, -1, true)
+	var lit_core := active > .11
+	draw_circle(p, 4.1, Color("fff3c4") if lit_core else tint.lightened(.45), true, -1, true)
+	if lit_core:
+		draw_circle(p, 8.8, Color(Art.LAMP, .22), true, -1, true)
+		draw_circle(p - Vector2(.9, 1.1), 1.6, Color("fffef7"), true, -1, true)
 	for n in range(5):
-		draw_circle(p + Vector2.from_angle(n * TAU / 5.0) * 2.7, .7, Color("955936"), true, -1, true)
+		draw_circle(p + Vector2.from_angle(n * TAU / 5.0 + .3) * 1.9, .62, Color("6b4526"), true, -1, true)
 	if table.mission == 2 and table.flower_goal == i:
-		ring(p, 21.0)
+		objective_ring(p, 18.4)
 
 func crop(i: int) -> void:
 	var p: Vector2 = Layout.CROPS[i]
 	var down: bool = int(table.crops) & (1 << i) != 0
 	var shift := 0.0
 	if down:
-		shift = 5.0
+		shift = 6.0
 		for e in effects:
 			if e.kind == "crop" and e.index == i:
-				shift = 5 * smoothstep(0.0, .16, e.age)
-	var slot := Rect2(p - Vector2(10, 4), Vector2(20, 9))
-	draw_rect(slot.grow(1), Color("b5885c"))
-	draw_rect(slot, Color("4e3c2e"))
-	if shift < 4.95:
-		var q := p + Vector2(0, shift)
-		draw_line(q + Vector2(-7, 2), q + Vector2(7, 2), Color("885c37"), 5, true)
-		var vegetable := PackedVector2Array([q + Vector2(-7, -4), q + Vector2(-4, -8),
-			q + Vector2(5, -8), q + Vector2(8, -4), q + Vector2(1, 4)])
-		draw_colored_polygon(vegetable, CROP_COLORS[i])
-		draw_line(q + Vector2(-4, -5), q + Vector2(3, -5), CROP_COLORS[i].lightened(.47), 1, true)
-		draw_line(q + Vector2(0, -7), q + Vector2(-4, -11), Color("6d9a43"), 2, true)
-		draw_line(q + Vector2(0, -7), q + Vector2(4, -11), Color("9fba68"), 2, true)
-		if table.mission == 3:
-			draw_line(p + Vector2(-8, 7), p + Vector2(8, 7), GOLD, 1.5, true)
+				shift = 6 * smoothstep(0.0, .16, e.age)
+	if shift >= 5.9:
+		return
+	var q := p + Vector2(0, shift)
+	var fade := 1.0 - shift / 6.0 * .30
+	var tint: Color = CROP_COLORS[i]
+	# 靶子挂在钩上：一块投影、一枚铜环、一颗带叶的菜。
+	draw_circle(q + Vector2(1.4, 3.4), 9.4, Color(Art.INK, .34 * fade), true, -1, true)
+	draw_arc(q + Vector2(0, -7.0), 3.2, 0, TAU, 12, Color(Art.BRASS, .95), 1.3, true)
+	draw_line(q + Vector2(0, -9.0), q + Vector2(0, -5.2), Color(Art.BRASS, .95), 1.3, true)
+	# 菜身：外圈暗、内圈亮、左上高光。
+	draw_circle(q, 9.0, tint.darkened(.42), true, -1, true)
+	draw_circle(q - Vector2(.3, .5), 8.2, tint, true, -1, true)
+	draw_circle(q - Vector2(2.6, 2.4), 4.2, tint.lightened(.30), true, -1, true)
+	draw_arc(q, 8.2, 3.5, 5.4, 14, Color(Art.CREAM, .35), 1.1, true)
+	# 叶球的分瓣：两道内弧，说明这是一颗包心菜。
+	for n in range(2):
+		var axis := Vector2.from_angle(n * PI + .9)
+		draw_arc(q + axis * 2.6, 4.6, axis.angle() - .9, axis.angle() + .9, 8,
+			Color(Art.INK, .22), 1.0, true)
+	# 叶子：两片从顶部翻出来。
+	for side in [-1.0, 1.0]:
+		var leaf := Art.leaf_shape(q + Vector2(side * 1.6, -5.4),
+			q + Vector2(side * 8.4, -11.4), 2.5, 6)
+		Art.shape(self, leaf, Color("4f7a34") if side < 0 else Color("6b9748"), false)
+		draw_polyline(Art.open(leaf), Color(Art.CREAM, .22), .8, true)
+	if table.mission == 3:
+		draw_arc(q + Vector2(0, -1), 11.6, 3.4, 5.9, 14,
+			Color(Art.LAMP, .5 + .2 * sin(clock * 5.0)), 1.3, true)
 
 func wheel(p: Vector2, angle: float, water: bool) -> void:
-	var radius := 12.5 if water else 10.0
-	draw_circle(p + Vector2(2, 4), radius + 2.0, Color("#352d236f"), true, -1, true)
-	draw_circle(p, radius, Color("5b4332") if water else Color("9d6649"), true, -1, true)
-	draw_circle(p, radius - 2.0, Color("577e71") if water else Color("dbc68d"), true, -1, true)
+	var radius := 12.6 if water else 12.0
 	var blades := 8 if water else 4
 	for i in range(blades):
 		draw_set_transform(p, angle + i * TAU / blades)
 		if water:
-			draw_line(Vector2(1, 0), Vector2(11, 0), Color("ae784a"), 2.4, true)
-			draw_line(Vector2(9, -2.4), Vector2(9, 2.4), BRASS, 1.8, true)
+			# 水车：木桨 + 铜箍，桨叶朝向水流。
+			draw_line(Vector2(2, 0), Vector2(radius - 1.2, 0), Color("7a5530"), 2.0, true)
+			draw_colored_polygon(PackedVector2Array([Vector2(radius - 5.6, -2.8), Vector2(radius - .4, -2.8),
+				Vector2(radius - .4, 2.8), Vector2(radius - 5.6, 2.8)]), Color("c3a374"))
+			draw_line(Vector2(radius - 5.2, -2.4), Vector2(radius - 5.2, 2.4), Color(Art.BRASS, .9), 1.0, true)
+			draw_line(Vector2(radius - 5.2, -1.4), Vector2(radius - .8, -1.4), Color(Art.CREAM, .22), .9, true)
 		else:
-			draw_colored_polygon(PackedVector2Array([Vector2.ZERO, Vector2(6, -1),
-				Vector2(14, 1), Vector2(12, 6), Vector2(5, 3)]), Color("fff1c5"))
-			draw_line(Vector2.ZERO, Vector2(13, 1), Color("967454"), 1, true)
+			# 风车：木框 + 帆布，叶片略窄，转起来不糊。
+			var frame := PackedVector2Array([Vector2(1.8, -1.4), Vector2(radius + 5.2, -3.0),
+				Vector2(radius + 5.2, 2.8), Vector2(1.8, 2.0)])
+			draw_colored_polygon(frame, Color("efe0bd"))
+			draw_polyline(Art.open(frame), Color("6f4d2b"), 1.0, true)
+			draw_line(Vector2(2.6, -.6), Vector2(radius + 4.2, -1.4), Color(Art.CREAM, .60), 1.1, true)
+			draw_line(Vector2(3.4, 1.2), Vector2(radius + 2.0, .6), Color("d3bb8e"), 1.0, true)
+			draw_line(Vector2(2.2, -1.2), Vector2(2.2, 1.9), Color("6f4d2b"), 1.1, true)
 	draw_set_transform(Vector2.ZERO)
-	draw_circle(p, 3.3, INK, true, -1, true)
-	draw_circle(p - Vector2(.6, .7), 2.2, BRASS, true, -1, true)
+	# 轮轴：铜帽 + 一字螺口。
+	draw_circle(p + Vector2(.8, 1.4), 4.4, Color(Art.INK, .40), true, -1, true)
+	draw_circle(p, 3.9, Art.BRASS_DARK, true, -1, true)
+	draw_circle(p, 3.2, Art.BRASS, true, -1, true)
+	draw_circle(p - Vector2(.6, .8), 1.5, Color(Art.BRASS_LIGHT, .9), true, -1, true)
+	draw_line(p + Vector2(-1.8, .5), p + Vector2(1.8, -.5), Color("3f2c11"), .9, true)
+	if water and table.water_speed > 1.0:
+		for i in range(3):
+			var n := Vector2.from_angle(angle + i * TAU / 3.0) * (radius + 4)
+			draw_circle(p + n + Vector2(0, 3), 1.2, Color("cbe7d6", .40), true, -1, true)
 	if table.mission == (1 if water else 4):
-		ring(p, radius + 6.0)
+		objective_ring(p, radius + 5.6)
 
 func cave() -> void:
 	var p := Layout.CAVE
-	draw_circle(p + Vector2(2, 5), 18, Color("#362d2599"), true, -1, true)
-	draw_circle(p, 16, Color("806554"), true, -1, true)
-	for i in range(9):
-		var axis := Vector2.from_angle(i * TAU / 9)
-		draw_circle(p + axis * 13, 4.3, Color("bd9d79").darkened((i % 3) * .08), true, -1, true)
-	draw_circle(p, 11.2, Color("262828"), true, -1, true)
 	var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
-	if table.cd[7] > 2.04:
-		draw_arc(p, 9.0, 0, TAU * energy + .1, 24, Color("f4bd69"), 1.6, true)
-	draw_arc(p, 10.8, 3.3, 6.1, 18, Color("e0c293"), 1, true)
+	if table.cd[7] > 2.02:
+		var alpha := .35 + .3 * energy
+		draw_circle(p, 8.6, Color(Art.LAMP, alpha * .35), true, -1, true)
+		draw_arc(p, 8.6, 0, TAU * energy + .1, 24, Color("ffc46d"), 1.8, true)
+	# 洞口的铜唇。
+	draw_arc(p, 10.4, 3.3, 6.1, 18, Color("d9b071"), 1.1, true)
+	draw_arc(p, 11.4, 3.3, 6.1, 18, Color(Art.BRASS_DARK, .70), .9, true)
 
+func slings() -> void:
+	for side in range(2):
+		if table.cd[3 + side] <= .10:
+			continue
+		var path: Array = Layout.SLINGS[side]
+		var glow := smoothstep(.10, .02, float(table.cd[3 + side]))
+		var a: Vector2 = path[0]
+		var b: Vector2 = path[1]
+		var apex: Vector2 = path[2]
+		var n := (b - a).normalized().orthogonal()
+		if n.dot(apex - a) > 0:
+			n = -n
+		draw_line(a - n * 1.2, b - n * 1.2, Color(Art.LAMP, .55 * glow), 4.2, true)
+		draw_line(a - n * 1.2, b - n * 1.2, Color("fffdf2", .75 * glow), 1.5, true)
+
+## 挡板：一整件机械，橡胶包边 + 木质板身 + 铜轴。
 func flipper(side: int) -> void:
 	var p: Vector2 = Layout.PIVOTS[side]
 	var tip := Layout.tip(side, table.angles[side])
-	var along := (tip - p).normalized()
-	var n := Vector2(-along.y, along.x)
-	var body := PackedVector2Array([p - along * 6 + n * 6, tip + along * 2 + n * 4,
-		tip + along * 5, tip + along * 2 - n * 4, p - along * 6 - n * 6])
+	var dir := (tip - p).normalized()
+	var length := p.distance_to(tip)
+	var body := _bat(p, tip, 6.2, 5.2)
+	# 影子贴着台面，整体右下偏移。
 	var shadow := PackedVector2Array()
-	for point in body:
-		shadow.append(point + Vector2(1, 3))
-	draw_colored_polygon(shadow, Color("38332a"))
-	draw_colored_polygon(body, Color("b77d44"))
-	draw_line(p, tip, Color("e3b87d"), 6, true)
-	draw_line(p - n * 4, tip - n * 3, Color("7a4331"), 2.2, true)
-	draw_circle(p, 8.0, Color("684536"), true, -1, true)
-	draw_circle(p, 6.0, BRASS, true, -1, true)
-	draw_circle(p, 3.0, Color("725745"), true, -1, true)
-	draw_line(p - Vector2(1.5, .7), p + Vector2(1.5, .7), GOLD, .85, true)
+	for vertex in body:
+		shadow.append(vertex + Vector2(2.2, 3.4))
+	draw_colored_polygon(shadow, Color(Art.INK, .30))
+	# 橡胶：整根的外轮廓就是真正的接触面。
+	Art.shape(self, body, Art.RUBBER, false)
+	# 上沿受光：沿轮廓靠上的一侧描一条，橡胶的圆边才看得出来。
+	var top_edge := PackedVector2Array()
+	for i in range(9):
+		var t := i / 8.0
+		top_edge.append(p + dir * (length * t) + Vector2(-dir.y, dir.x) * lerpf(5.4, 4.4, t))
+	draw_polyline(top_edge, Color(Art.RUBBER_LIGHT, .90), 1.6, true)
+	var low_edge := PackedVector2Array()
+	for i in range(9):
+		var t := i / 8.0
+		low_edge.append(p + dir * (length * t) - Vector2(-dir.y, dir.x) * lerpf(5.4, 4.4, t))
+	draw_polyline(low_edge, Color(Art.INK, .45), 1.2, true)
+	# 木芯：比橡胶窄一档，两端收圆，压在上面。
+	var inner := _bat(p, tip, 4.3, 3.4)
+	Art.shape(self, inner, Color("7b4f2b"), false)
+	draw_polyline(Art.open(inner), Color(Art.INK, .45), .9, true)
+	var lit := PackedVector2Array()
+	for i in range(9):
+		var t := i / 8.0
+		lit.append(p + dir * (length * t) + Vector2(-dir.y, dir.x) * lerpf(3.4, 2.8, t))
+	draw_polyline(lit, Color("b98450"), 1.5, true)
+	# 木芯的上沿再补一条亮边：让挡板看起来是打磨过的木料。
+	var sheen := PackedVector2Array()
+	for i in range(9):
+		var t := i / 8.0
+		sheen.append(p + dir * (length * t) + Vector2(-dir.y, dir.x) * lerpf(3.9, 3.1, t))
+	draw_polyline(sheen, Color("d8b184", .50), .9, true)
+	# 板尖铜帽。
+	draw_circle(tip, 2.5, Color(Art.INK, .35), true, -1, true)
+	draw_circle(tip - dir * .4, 2.1, Art.BRASS, true, -1, true)
+	draw_circle(tip - dir * .8, 1.0, Color(Art.BRASS_LIGHT, .75), true, -1, true)
+	var shade := PackedVector2Array()
+	for i in range(9):
+		var t := i / 8.0
+		shade.append(p + dir * (length * t) - Vector2(-dir.y, dir.x) * lerpf(3.4, 2.8, t))
+	draw_polyline(shade, Color("4d2f16", .55), 1.1, true)
+	# 轴座：铜衬套 + 一字螺口。
+	draw_circle(p + Vector2(1.4, 2.2), 8.0, Color(Art.INK, .34), true, -1, true)
+	draw_circle(p, 7.0, Art.BRASS_DARK, true, -1, true)
+	draw_circle(p, 6.0, Art.BRASS, true, -1, true)
+	draw_arc(p, 6.0, 3.4, 5.5, 14, Color(Art.BRASS_LIGHT, .85), 1.0, true)
+	draw_circle(p, 3.8, Color("5f441e"), true, -1, true)
+	draw_circle(p - Vector2(.7, .9), 2.0, Color(Art.BRASS_LIGHT, .55), true, -1, true)
+	draw_line(p + Vector2(-2.4, .7), p + Vector2(2.4, -.7), Color("20140a"), 1.0, true)
+
+## 挡板轮廓：两端带半圆的锥形胶囊。
+func _bat(p: Vector2, tip: Vector2, base_radius: float, tip_radius: float) -> PackedVector2Array:
+	var dir := (tip - p).normalized()
+	var normal := Vector2(-dir.y, dir.x)
+	var out := PackedVector2Array()
+	var steps := 8
+	for i in range(steps + 1):
+		var t := float(i) / steps
+		out.append(p + dir * (p.distance_to(tip) * t) + normal * lerpf(base_radius, tip_radius, t))
+	for i in range(7):
+		var a := -PI * .5 + PI * i / 6.0
+		out.append(tip + normal * cos(a) * tip_radius + dir * sin(a) * tip_radius)
+	for i in range(steps, -1, -1):
+		var t := float(i) / steps
+		out.append(p + dir * (p.distance_to(tip) * t) - normal * lerpf(base_radius, tip_radius, t))
+	for i in range(7):
+		var a := PI * .5 + PI * i / 6.0
+		out.append(p + normal * cos(a) * base_radius + dir * sin(a) * base_radius)
+	return out
 
 func bridge_lights() -> void:
 	var has_ball := false
@@ -222,43 +554,77 @@ func bridge_lights() -> void:
 		if item.mode == "bridge":
 			has_ball = true
 			head = item.t / .82
-	for i in range(15):
-		var t := i / 14.0
+	for i in range(12):
+		var t := i / 11.0
 		var p := Layout.bridge_point(t)
 		var active := has_ball and head + .12 >= t and head - .25 <= t
 		var special: bool = table.multiball and (reduced or posmod(int(clock * 14) - i, 15) < 4)
-		var tint := Color("fff6bb") if active else Color("e0b55d") if special or table.mission == 5 else Color("8b623c")
-		draw_circle(p, 2.1 if active else 1.35, tint, true, -1, true)
+		if active:
+			draw_circle(p, 3.2, Color(Art.LAMP, .30), true, -1, true)
+			draw_circle(p, 1.8, Color("fffbe9"), true, -1, true)
+		else:
+			var lit: bool = special or table.mission == 5
+			draw_circle(p, 1.5, Color(Art.LAMP, .85) if lit else Color("42341e"), true, -1, true)
+			if lit:
+				draw_circle(p, 2.8, Color(Art.LAMP, .16), true, -1, true)
 	if table.mission == 5:
-		ring(Layout.BRIDGE_MOUTH, 10)
+		objective_ring(Layout.BRIDGE_MOUTH, 10.6)
 
 func plunger() -> void:
-	var p := Layout.SHOOTER + Vector2(0, 5 + table.charge * 8)
-	draw_rect(Rect2(p - Vector2(6, 3), Vector2(12, 4)), Color("d5a165"))
+	var charge: float = table.charge
+	var head := Layout.SHOOTER + Vector2(0, 7 + charge * 8)
+	var seat := 346.0
+	# 弹簧：俯视看是一圈圈叠起来的钢丝，压得越狠越紧。
+	var top := head.y + 1.2
+	var span := maxf(1.6, seat - top)
+	draw_line(Vector2(head.x, head.y + 2), Vector2(head.x, seat), Color("2c3431"), 2.6, true)
+	draw_line(Vector2(head.x - .8, head.y + 3), Vector2(head.x - .8, seat), Color(Art.STEEL_LIGHT, .35), .8, true)
 	for i in range(4):
-		draw_line(p + Vector2(-5, i * 1.8), p + Vector2(5, i * 1.8 + 1), Color("eacf99"), 1.4, true)
-	draw_rect(Rect2(362, 254, 7, 55), Color("3c2a25"))
-	draw_rect(Rect2(363, 306 - 49 * Pinball.PRECISE_MAX, 5, 49 * (Pinball.PRECISE_MAX - Pinball.PRECISE_MIN)), Color("80b66f"))
-	draw_rect(Rect2(364, 306 - 49 * table.charge, 3, 49 * table.charge), GOLD)
+		var y := top + span * (i + .5) / 4.0
+		var half := 7.6 - charge * .9
+		draw_set_transform(Vector2(head.x, y), 0.0, Vector2(1.0, .30))
+		draw_arc(Vector2.ZERO, half, 0, TAU, 16, Color("1f2724"), 3.4, true)
+		draw_arc(Vector2.ZERO, half - .5, 3.2, 6.1, 14, Color(Art.STEEL, .95), 1.6, true)
+		draw_arc(Vector2.ZERO, half - 1.6, 3.6, 5.8, 12, Color(Art.STEEL_LIGHT, .55), .8, true)
+		draw_set_transform(Vector2.ZERO)
+	# 推杆头：从上看是一枚铜旋钮。
+	var knob := head
+	draw_circle(knob + Vector2(1.0, 1.6), 7.0, Color(Art.INK, .40), true, -1, true)
+	draw_circle(knob, 6.6, Art.BRASS_DARK, true, -1, true)
+	draw_circle(knob, 5.7, Art.BRASS, true, -1, true)
+	draw_arc(knob, 5.7, 3.4, 5.6, 18, Color(Art.BRASS_LIGHT, .85), 1.0, true)
+	draw_circle(knob, 3.0, Color("6a4c20"), true, -1, true)
+	draw_circle(knob - Vector2(.7, .9), 1.6, Color(Art.BRASS_LIGHT, .55), true, -1, true)
+	for i in range(10):
+		var n := Vector2.from_angle(i * TAU / 10.0)
+		draw_line(knob + n * 3.5, knob + n * 5.3, Color(Art.INK, .28), .8, true)
+	# 指针：在槽壁右侧的窄窗里读数。
+	var y := 308.0 - 56.0 * charge
+	# 指针：一小段黄铜横尺压在刻度窗上，不伸进钢珠跑道。
+	draw_rect(Rect2(363.0, y - 1.2, 8.2, 2.4), Color(Art.INK, .55))
+	draw_rect(Rect2(363.2, y - 1.0, 7.8, 2.0), Color("ffe0a4"))
+	draw_rect(Rect2(363.2, y - 1.0, 7.8, .7), Color("fff6dd"))
 
 func draw_ball(item: Dictionary) -> void:
 	var p := Vector2(item.x, item.y)
 	var tail: Array = trails.get(item.id, [])
 	if Vector2(item.vx, item.vy).length_squared() > 240 * 240 or item.mode in ["bridge", "launch"]:
 		for i in range(tail.size() - 1):
-			var opacity := (i + 1.0) / tail.size() * .35
-			draw_line(tail[i], tail[i + 1], Color(GOLD if table.multiball else Color("e8f5b9"), opacity), 1 + i * .65, true)
+			var opacity := (i + 1.0) / tail.size() * .26
+			draw_line(tail[i], tail[i + 1], Color(GOLD if table.multiball else Color("e8f5b9"), opacity),
+				1 + i * .6, true)
 	var scale_factor := 1.0 - .74 * smoothstep(.02, .32, float(item.t)) if item.mode == "cave" else 1.0
 	marble(p, scale_factor, item.mode == "bridge")
 
 func marble(p: Vector2, size_factor: float, raised: bool) -> void:
 	var r := Layout.RADIUS * size_factor
-	draw_circle(p + Vector2(3, 8) * size_factor if raised else p + Vector2(1.5, 2.4) * size_factor,
-		r, Color("#25292380"), true, -1, true)
+	var offset := Vector2(3.0, 8.4) if raised else Vector2(1.6, 2.8)
+	draw_circle(p + offset * size_factor, r * (1.08 if raised else 1.0), Color("#1d2421b0"), true, -1, true)
 	if table.multiball:
-		draw_circle(p, r + 2, Color("#ffce627a"), true, -1, true)
-	draw_circle(p, r + .7, Color("293839"), true, -1, true)
-	draw_circle(p, r, Color("91a9a1"), true, -1, true)
+		draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
+	# 冷钢：暗边 + 镜面渐变 + 一圈环境光。
+	draw_circle(p, r + .8, Color("232e2c"), true, -1, true)
+	draw_circle(p, r, Color("7f908b"), true, -1, true)
 	var creek := 1.0 - smoothstep(14.0, 70.0, p.distance_to(Layout.WATER))
 	var light := Color("fff2d7").lerp(Color("c8f2ff"), creek)
 	if raised:
@@ -266,20 +632,43 @@ func marble(p: Vector2, size_factor: float, raised: bool) -> void:
 	draw_set_transform(p, 0.0, Vector2.ONE * r)
 	draw_polygon(marble_mesh, PackedColorArray([light]), marble_uv, steel)
 	draw_set_transform(Vector2.ZERO)
-	draw_arc(p, r - .55, 3.5, 4.9, 8, Color("fffdef"), .85, true)
+	# 高光：一点硬、一点环境反射。
+	draw_arc(p, r - .6, 3.4, 4.9, 10, Color("fffdef", .95), .85, true)
+	draw_circle(p + Vector2(-r * .34, -r * .38), r * .25, Color("ffffff", .80), true, -1, true)
+	draw_arc(p, r - 1.4, 1.9, 2.9, 8, Color("dff1ee", .35), .6, true)
 
-func ring(p: Vector2, radius: float) -> void:
-	var alpha := .78 if reduced else .62 + .27 * sin(clock * 5.0)
-	draw_arc(p, radius, 0, TAU, 28, Color(GOLD, alpha), 1.45, true)
+func drain_lip() -> void:
+	# 球落进回收槽时，从下沿一点点吃掉它，而不是突然消失。
+	var mouth := Rect2(198, 329, 48, 21)
+	var sink := 0.0
+	for item in table.balls:
+		if item.mode != "free":
+			continue
+		if absf(item.x - 222.0) > 27.0 or item.y < 332.0:
+			continue
+		sink = maxf(sink, smoothstep(332.0, 350.0, float(item.y)))
+	if sink <= .01:
+		return
+	# 三层圆角，越靠下越实：读起来像球沉进槽里。
+	for i in range(3):
+		var grow := -i * 2.2
+		Art.plate(self, mouth.grow(grow), 6 - i, Color("0b0806", sink * (.42 + i * .28)))
+
+func objective_ring(p: Vector2, radius: float) -> void:
+	var alpha := .85 if reduced else .55 + .28 * sin(clock * 5.0)
+	draw_arc(p, radius, 0, TAU, 30, Color(Art.LAMP, alpha), 1.4, true)
+	draw_arc(p, radius + 2.0, 0, TAU, 30, Color(Art.BRASS_DARK, alpha * .45), 1.0, true)
 
 func draw_effect(e: Dictionary) -> void:
 	var t: float = e.age / e.life
 	var p: Vector2 = e.p
 	if e.kind == "score":
 		var fade := 1.0 - smoothstep(.46, 1.0, t)
-		var q := p + Vector2(3, -13 - (0.0 if reduced else t * 13))
-		text_at("+%d" % e.value, q + Vector2(0, 1), 12, Color(INK, fade))
-		text_at("+%d" % e.value, q, 12, Color(GOLD, fade))
+		var q := _float_spot(p) + Vector2(0, 0.0 if reduced else -t * 16)
+		var text := "+%d" % e.value
+		label(text, q + Vector2(0, 1.4), 11, Color(Art.INK, fade * .65))
+		label(text, q + Vector2(-.5, -.5), 11, Color(Art.INK, fade * .35))
+		label(text, q, 11, Color(GOLD, fade))
 		return
 	if e.kind in ["mission", "harvest", "multiball"]:
 		for i in range(17):
@@ -287,8 +676,8 @@ func draw_effect(e: Dictionary) -> void:
 			var distance := absf(t * 1.3 - i / 17.0)
 			var alpha := .95 * (1.0 - smoothstep(0, .23, distance))
 			if alpha > .05 and (not reduced or i % 3 == 0):
-				for x in [94.0, 378.0]:
-					draw_circle(Vector2(x, y), 2.4, Color(GOLD, alpha), true, -1, true)
+				for x in [12.0, 470.0]:
+					draw_circle(Vector2(x, y), 2.0, Color(GOLD, alpha), true, -1, true)
 		return
 	if reduced:
 		return
@@ -302,28 +691,168 @@ func draw_effect(e: Dictionary) -> void:
 		var q := p + n * (12.0 + 16.0 * t) + Vector2(0, 6 * t * t)
 		draw_line(q, q + n * (4 * (1 - t)), Color(tint, 1 - t), 2.1, true)
 
-func draw_side_panels() -> void:
-	for x in [MISSION_PANEL_X, 389.0]:
-		draw_rect(Rect2(x, 74, 77, 104), Color("e6cfaa"))
-		draw_rect(Rect2(x + 1, 75, 75, 101), Color("fae9c7"))
-		draw_line(Vector2(x + 6, 102), Vector2(x + 70, 102), Color("d3b489"), 1, true)
-	var mission: int = table.mission
-	text_at("当前任务", Vector2(MISSION_PANEL_X + 8, 95), 11, Color("845b41"))
-	text_at(Pinball.MISSION_NAMES[mission], Vector2(MISSION_PANEL_X + 8, 121), 14)
-	var hint: String = FLOWER_NAMES[table.flower_goal] if mission == 2 else MISSION_HINTS[mission]
-	text_at(hint, Vector2(MISSION_PANEL_X + 8, 143), 11)
-	for i in range(Pinball.MISSION_TARGETS[mission]):
-		var fill := i < int(table.progress)
-		var lamp := Vector2(MISSION_PANEL_X + 11 + i * 11, 160)
-		draw_circle(lamp, 3.6, Color("ab8657"), true, -1, true)
-		draw_circle(lamp + Vector2(0, -.4), 2.6, Color("e8ab4f") if fill else Color("fff0c9"), true, -1, true)
-	text_at("本局进度", Vector2(397, 95), 11, Color("845b41"))
-	text_at("任务 %d" % table.completed, Vector2(397, 122), 14)
-	text_at("场上 %d 球" % table.balls.size(), Vector2(397, 143), 12)
-	if table.multiball:
-		text_at("丰收多球", Vector2(397, 165), 13, Color("a05731"))
-	elif table.save_for > 0:
-		text_at("发球保护", Vector2(397, 165), 12, Color("557149"))
+## 得分浮字不许压住种灯、花朵、弹珠与回收口：就近找一个空位。
+func _float_spot(p: Vector2) -> Vector2:
+	var busy: Array = []
+	busy.append_array(Layout.SEEDS)
+	busy.append_array(Layout.FLOWERS)
+	busy.append(Layout.CAVE)
+	busy.append(Layout.WIND)
+	busy.append(Layout.WATER)
+	for item in table.balls:
+		busy.append(Vector2(item.x, item.y))
+	var candidates := [Vector2(0, -16), Vector2(0, -26), Vector2(-20, -14), Vector2(20, -14),
+		Vector2(-22, -26), Vector2(22, -26), Vector2(0, -38)]
+	for offset in candidates:
+		var spot: Vector2 = p + offset
+		var clear := true
+		for other in busy:
+			if spot.distance_to(other) < 17.0:
+				clear = false
+				break
+		if clear:
+			return spot
+	return p + Vector2(0, -38)
 
-func text_at(value: String, p: Vector2, point_size: int, tint: Color = INK) -> void:
-	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, point_size, tint)
+# ---------------------------------------------------------------- 侧面板
+
+func mission_panel(canvas: CanvasItem) -> void:
+	var x := Cabinet.LEFT_PANEL.position.x
+	var center := x + Cabinet.LEFT_PANEL.size.x * .5
+	var mission: int = table.mission
+	canvas.draw_string(font, Vector2(x + 7, Cabinet.LEFT_PANEL.position.y + 24), "当前任务",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), Color(Art.CREAM, .88))
+	# 任务徽章：珐琅圆章 + 细铜圈。
+	var icon_p := Vector2(center, 112)
+	canvas.draw_circle(icon_p + Vector2(1.2, 2.0), 19.4, Color(Art.INK, .38), true, -1, true)
+	canvas.draw_circle(icon_p, 18.8, Art.BRASS_DARK, true, -1, true)
+	canvas.draw_circle(icon_p, 17.6, Art.BRASS, true, -1, true)
+	canvas.draw_circle(icon_p, 15.8, Color("2b3d2e"), true, -1, true)
+	canvas.draw_arc(icon_p, 15.8, 3.4, 5.6, 18, Color(Art.CREAM, .16), 1.0, true)
+	mission_icon(canvas, mission, icon_p, MISSION_LAMPS[mission])
+	# 任务名与提示。
+	var tint: Color = MISSION_LAMPS[mission]
+	Art.centered(canvas, font, center, 152, Pinball.MISSION_NAMES[mission], fs(13), tint.lightened(.30))
+	var hint: String = FLOWER_NAMES[table.flower_goal] if mission == 2 else MISSION_HINTS[mission]
+	if not hint.is_empty():
+		Art.centered(canvas, font, center, 167, hint, fs(9), Color(Art.CREAM, .62))
+	var target: int = Pinball.MISSION_TARGETS[mission]
+	var done: int = mini(int(table.progress), target)
+	Art.centered(canvas, font, center, 181, "%d / %d" % [done, target], fs(8), Color(Art.CREAM_DIM, .80))
+	# 进度灯：一排玻璃泡，亮着的才算完成。
+	var gap := 12.6
+	var start := center - gap * (target - 1) * .5
+	for i in range(target):
+		var p := Vector2(start + i * gap, 196)
+		var on := i < done
+		canvas.draw_circle(p + Vector2(.7, 1.2), 4.2, Color(Art.INK, .35), true, -1, true)
+		canvas.draw_circle(p, 3.9, Art.BRASS_DARK, true, -1, true)
+		canvas.draw_circle(p, 2.9, tint if on else Color("35452f"), true, -1, true)
+		if on:
+			canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
+	# 分隔。
+	canvas.draw_line(Vector2(x + 7, 212), Vector2(x + 70, 212), Color(Art.BRASS_DARK, .85), 1.0, true)
+	canvas.draw_line(Vector2(x + 7, 213), Vector2(x + 70, 213), Color(Art.CREAM, .07), 1.0, true)
+	# 六个任务顺序：做完的压暗打勾，当前的点亮。
+	for i in range(Pinball.MISSION_NAMES.size()):
+		var y := 226.0 + i * 18.6
+		var current := i == mission
+		var passed := i < mission
+		var tint_i: Color = MISSION_LAMPS[i]
+		if current:
+			canvas.draw_rect(Rect2(x + 4, y - 2, 64, 16), Color(Art.BRASS, .18))
+			canvas.draw_line(Vector2(x + 4, y - 2), Vector2(x + 4, y + 14), tint_i, 2.0, true)
+		canvas.draw_circle(Vector2(x + 11, y + 6), 2.4, tint_i if current else
+			(Color(Art.BRASS, .50) if passed else Color("44503c")), true, -1, true)
+		if passed:
+			canvas.draw_line(Vector2(x + 9, y + 6), Vector2(x + 10.2, y + 7.4), Color("241c10"), 1.0, true)
+		var ink := Color(Art.CREAM, .92) if current else (Color(Art.CREAM, .46) if not passed else Color(Art.CREAM, .30))
+		text_on(canvas, Pinball.MISSION_NAMES[i], Vector2(x + 18, y + 9.4), fs(9), ink)
+
+func mission_icon(canvas: CanvasItem, kind: int, p: Vector2, tint: Color) -> void:
+	match kind:
+		0:  # 播种：三粒种子落进土里
+			for i in range(3):
+				var q := p + Vector2(-6 + i * 6, -3 + absf(i - 1) * 2.0)
+				canvas.draw_colored_polygon(PackedVector2Array([q + Vector2(0, -3.2), q + Vector2(2.5, 0),
+					q + Vector2(0, 2.9), q + Vector2(-2.5, 0)]), tint.darkened(.10))
+			canvas.draw_line(p + Vector2(-9, 7), p + Vector2(9, 7), Color(Art.CREAM, .45), 1.2, true)
+		1:  # 灌溉：水滴 + 水波
+			canvas.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -9), p + Vector2(5.8, 1),
+				p + Vector2(0, 7.6), p + Vector2(-5.8, 1)]), tint)
+			canvas.draw_circle(p + Vector2(-1.5, 1.4), 1.7, Color("ffffff", .45), true, -1, true)
+			for i in range(2):
+				canvas.draw_arc(p + Vector2(0, 9), 5.6 + i * 2.8, 3.4, 6.0, 8, Color(Art.CREAM, .35), 1.0, true)
+		2:  # 开花：五瓣
+			for i in range(5):
+				var n := Vector2.from_angle(i * TAU / 5.0 - PI / 2.0)
+				canvas.draw_circle(p + n * 5.0, 3.6, tint, true, -1, true)
+				canvas.draw_circle(p + n * 5.0 - Vector2(.7, .9), 2.0, tint.lightened(.30), true, -1, true)
+			canvas.draw_circle(p, 3.2, Color("f2d27f"), true, -1, true)
+		3:  # 丰收：篮子
+			canvas.draw_colored_polygon(PackedVector2Array([p + Vector2(-7.6, -1), p + Vector2(7.6, -1),
+				p + Vector2(4.8, 7.6), p + Vector2(-4.8, 7.6)]), tint.darkened(.15))
+			canvas.draw_line(p + Vector2(-6.6, 1.4), p + Vector2(6.6, 1.4), Color(Art.WALNUT_DARK, .55), 1.0, true)
+			for i in range(3):
+				canvas.draw_circle(p + Vector2(-4 + i * 4, -3.2), 2.4, Color("d98a5a") if i != 1 else Color("b9c87e"),
+					true, -1, true)
+			canvas.draw_arc(p + Vector2(0, -1), 6.0, PI + .3, TAU - .3, 10, Color(Art.CREAM, .50), 1.2, true)
+		4:  # 风车：四叶
+			canvas.draw_line(p + Vector2(0, 8), p + Vector2(0, -2), Color(Art.CREAM, .55), 1.4, true)
+			for i in range(4):
+				var n := Vector2.from_angle(i * TAU / 4.0 + PI / 4.0)
+				canvas.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -1), p + n * 8.8,
+					p + n * 8.8 + Vector2(-n.y, n.x) * 2.8]), tint)
+			canvas.draw_circle(p + Vector2(0, -1), 1.9, Art.BRASS_LIGHT, true, -1, true)
+		_:  # 轨道：拱桥
+			canvas.draw_arc(p + Vector2(0, 2), 8.6, PI, TAU, 16, tint, 1.8, true)
+			canvas.draw_line(p + Vector2(-8.6, 2), p + Vector2(-8.6, 6), Color(Art.CREAM, .45), 1.3, true)
+			canvas.draw_line(p + Vector2(8.6, 2), p + Vector2(8.6, 6), Color(Art.CREAM, .45), 1.3, true)
+			for i in range(3):
+				var dx := -4.4 + i * 4.4
+				canvas.draw_circle(p + Vector2(dx, 2 - sqrt(maxf(0.0, 74.0 - dx * dx))), 1.1,
+					Color("fff6cf"), true, -1, true)
+
+func progress_panel(canvas: CanvasItem) -> void:
+	var x := Cabinet.RIGHT_PANEL.position.x
+	canvas.draw_string(font, Vector2(x + 8, Cabinet.RIGHT_PANEL.position.y + 24), "本局进度",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), Color(Art.CREAM, .88))
+	# 任务计数窗。
+	var window := Rect2(391, 88, 76, 32)
+	text_on(canvas, "完成", window.position + Vector2(7, 13), fs(8), Color(Art.CREAM_DIM, .72))
+	var count := "%d" % int(table.completed)
+	var count_width := Art.text_width(font, count, fs(19))
+	text_on(canvas, count, Vector2(window.position.x + 30, window.position.y + 27), fs(19), Color("ffd98d"))
+	text_on(canvas, "项", Vector2(window.position.x + 33 + count_width, window.position.y + 26), fs(8),
+		Color(Art.CREAM_DIM, .75))
+	# 场上球数 / 最高分。
+	var balls: int = table.balls.size()
+	text_on(canvas, "场上", Vector2(x + 10, 137), fs(8), Color(Art.CREAM_DIM, .68))
+	text_on(canvas, "%d 球" % balls, Vector2(x + 34, 138), fs(11), Color(Art.CREAM, .90))
+	text_on(canvas, "最高", Vector2(x + 10, 156), fs(8), Color(Art.CREAM_DIM, .68))
+	text_on(canvas, "%d" % best, Vector2(x + 34, 157), fs(10), Color(Art.CREAM, .72))
+	# 状态灯：多球 / 发球保护。
+	var badge := ""
+	var tint := Color("6f8f5a")
+	if table.multiball:
+		badge = "丰收多球"
+		tint = Color("e8b45e")
+	elif table.save_for > 0.0:
+		badge = "发球保护"
+		tint = Color("8fc0a8")
+	elif table.crops == 7:
+		badge = "菜靶全倒"
+		tint = Color("d8a06a")
+	if not badge.is_empty():
+		canvas.draw_circle(Vector2(x + 13, 181), 3.2, tint, true, -1, true)
+		canvas.draw_circle(Vector2(x + 13, 181), 5.8, Color(tint, .20), true, -1, true)
+		text_on(canvas, badge, Vector2(x + 20, 184.5), fs(9), tint.lightened(.32))
+	else:
+		canvas.draw_circle(Vector2(x + 13, 181), 2.8, Color("4b4234"), true, -1, true)
+		text_on(canvas, "待命中", Vector2(x + 20, 184.5), fs(9), Color(Art.CREAM, .38))
+
+func label(value: String, p: Vector2, size: int, tint: Color) -> void:
+	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)
+
+func text_on(canvas: CanvasItem, value: String, p: Vector2, size: int, tint: Color) -> void:
+	canvas.draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)
