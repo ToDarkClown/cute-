@@ -1,6 +1,7 @@
 extends "res://tests/s5_campaign_test.gd"
 
 const Art = preload("res://scripts/garden_guard/art_library.gd")
+const TrialSetup = preload("res://scripts/garden_guard/s7_trial_setup.gd")
 var options: Dictionary
 var output: String
 var command_path: String
@@ -12,6 +13,8 @@ var began := 0
 var observations: Array = []
 var last_state := {}
 var completed_cycles := 0
+var trial_report := {}
+var trial_report_updated := 0
 
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -24,6 +27,8 @@ func run() -> void:
 	match options.action:
 		"preview", "performance":
 			await preview()
+		"campaign_trial":
+			await campaign_trial()
 		"simulate":
 			simulate()
 		"validate":
@@ -33,7 +38,11 @@ func run() -> void:
 			var levels := {}
 			for id in catalog.ids():
 				levels[id] = catalog.shipped_level(id)
-			finish({"ids":catalog.ids(),"levels":levels})
+			var growth := {}
+			for id in Model.Growth.items():
+				var item: Dictionary = Model.Growth.items()[id]
+				growth[id] = {"name":item.name, "kind":item.kind, "maximum":item.levels.size()}
+			finish({"ids":catalog.ids(),"levels":levels,"growth":growth})
 		"save":
 			verify_save()
 		"fixture":
@@ -244,6 +253,160 @@ func make_fixture() -> void:
 	sample.close()
 	finish({"fixture":destination,"kind":kind})
 
+func campaign_trial() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not ("--preview" in args and "--test-user" in args):
+		finish({"error":"主线机制试炼需要 --preview 与 --test-user"}, 2)
+		return
+	var issue := TrialSetup.validate(options)
+	if not issue.is_empty():
+		finish({"error":issue}, 2)
+		return
+	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	await process_frame
+	if app.get("main_view") == null or app.get("desktop_view") == null:
+		finish({"error":"游戏视图初始化失败，请检查本次引擎日志"}, 1)
+		return
+	var id: String = options.level
+	var growth: String = options.get("growth", "C")
+	var started: bool
+	if options.has("candidate_manifest"):
+		started = start_campaign_candidate(app.model, id, growth)
+	else:
+		started = app.model.start_campaign_preview(id, options.get("recruits", "natural") == "all",
+			options.get("legacy_full", false), growth, options)
+	if not started:
+		finish({"error":"无法打开试炼关 %s · %s" % [id, app.model.last_error]}, 2)
+		return
+	if options.get("target", "battle") == "battle":
+		for placement in options.get("opening", []):
+			if not app.model.place(placement.actor, placement.pad):
+				finish({"error":"开场布阵无法放置 %s（草垫 %d）" % [placement.actor, placement.pad]}, 2)
+				return
+	app.paused = false
+	app.main_view.rebuild()
+	app.apply_mode()
+	var target: String = options.get("target", "battle")
+	match target:
+		"main":
+			app.campaign_view.show_levels()
+		"talents":
+			app.s4_menu.talents(app.new_mission.bind(false, id), "带当前成长重新出征")
+		"partners":
+			app.s4_menu.partner_growth(app.new_mission.bind(false, id), "带当前成长重新出征")
+		"garden":
+			app.s4_menu.open_growth_garden()
+		"editor":
+			if not growth.is_empty():
+				app.editor_growth_profile = growth
+			app.open_editor(id)
+		"battle":
+			if app.model.state.battle.get("mechanics", {}).get("version") == 1:
+				app.campaign_view.show_mechanics(app.model.level(), app.close_modal, "进入布阵", false)
+	trial_report = {"ready":true, "conditions":options, "latest_completed":{}}
+	write_trial_report()
+	root.close_requested.connect(write_trial_report)
+	process_frame.connect(observe_trial)
+
+func start_campaign_candidate(model: RefCounted, id: String, growth: String) -> bool:
+	const Ledger := preload("res://scripts/garden_guard/s7_3_growth_ledger.gd")
+	if not Model.Campaign.valid_id(id) or options.get("target", "battle") != "battle":
+		return false
+	var manifest_path: String = options.candidate_manifest
+	var manifest: Dictionary = Model.Campaign.read_json(manifest_path)
+	if not (manifest.get("status") == "candidate" and manifest.get("levels") is Array
+			and manifest.get("progression_payouts") is Array):
+		return false
+	var entry_index: int = manifest.levels.find_custom(func(row): return row is Dictionary and row.get("id") == id)
+	if entry_index < 0:
+		return false
+	var relative_path: String = manifest.levels[entry_index].get("path", id.to_lower() + ".json")
+	if relative_path.is_absolute_path() or ".." in relative_path.split("/"):
+		return false
+	var level: Dictionary = Model.Campaign.read_json(manifest_path.get_base_dir().path_join(relative_path))
+	if level.get("id") != id or not Model.Campaign.validate(level).is_empty():
+		return false
+	var after: int = id.trim_prefix("G").to_int() - 1
+	if options.get("progress_after") != null:
+		after = options.progress_after
+	if after >= manifest.progression_payouts.size():
+		return false
+	model.state = model.fresh()
+	var omit: Array = []
+	if options.get("talent_ranks") != null or options.get("max_talents", false):
+		omit.append("talents")
+	if options.get("partner_ranks") != null or options.get("partner_stars") != null:
+		omit.append("partners")
+	var clear_order: Array = manifest.levels.map(func(row): return row.id)
+	# The early representative manifest contains only samples, so it keeps
+	# its original budget recipe. Full directories can replay each real gate.
+	if clear_order.size() != manifest.progression_payouts.size():
+		clear_order = []
+		for prior in model.campaign.ids().slice(0, after):
+			model.state.profile.cleared.append(prior)
+			model.unlock_clear(prior)
+	Ledger.apply(model, "A" if growth.is_empty() else growth, manifest.progression_payouts, after, omit, clear_order)
+	if options.get("recruits", "natural") == "all":
+		model.grant_campaign_preview_recruits()
+	if options.get("legacy_full", false):
+		for talent in model.Progress.NODES:
+			model.grant_tree_node(talent)
+	model.preview_growth_after = after
+	TrialSetup.apply_growth(model, options)
+	if not model.campaign.entries.has(id):
+		model.campaign.sample_entries[id] = {}
+		model.campaign.install(model)
+	model.trial_level = id
+	model.trial_block_rules = options.get("block_rules", "")
+	model.campaign.cached_levels[id] = level
+	if manifest.get("review_revision", "") in ["S7-3A", "S7-3B"]:
+		model.state.mission_counter = after
+	return model.start_mission(false, id)
+
+func write_trial_report() -> void:
+	var model = app.model
+	var b: Dictionary = model.state.battle
+	var profile: Dictionary = model.state.profile
+	var summary := snapshot(model)
+	summary["title"] = model.level().name
+	summary["tree"] = profile.tree.duplicate()
+	summary["owned_growth"] = profile.growth_ranks.duplicate()
+	summary["battle_growth"] = b.get("growth_ranks", {}).duplicate()
+	summary["block_rules"] = model.Balance.block_rules_revision(model)
+	summary["bigmouth_capacity"] = model.stats("bigmouth").block
+	summary["formation"] = b.get("guardians", []).map(func(guard):
+		return {"actor": guard.actor, "pad": guard.pad})
+	summary["battle_recruits"] = b.get("campaign_recruits", []).duplicate()
+	summary["goal"] = b.get("goal", {}).duplicate(true)
+	summary["mechanics"] = b.get("mechanics", {}).duplicate(true)
+	summary["growth_gate_after"] = model.preview_growth_after
+	summary["mode"] = model.state.mode
+	summary["economy_totals"] = profile.economy.totals.duplicate(true)
+	trial_report["actual"] = summary
+	if b.phase in ["victory", "defeat"]:
+		trial_report["latest_completed"] = summary
+	write_report(trial_report)
+
+func observe_trial() -> void:
+	var now := Time.get_ticks_msec()
+	if now - trial_report_updated >= 500:
+		trial_report_updated = now
+		write_trial_report()
+	if not FileAccess.file_exists(command_path):
+		return
+	var command = JSON.parse_string(FileAccess.get_file_as_string(command_path))
+	if not command is Dictionary or command.get("id") == command_id:
+		return
+	command_id = command.id
+	match command.action:
+		"capture":
+			screenshot(app.manage_window if app.manage_open() else null)
+		"close":
+			write_trial_report()
+			app.quit_game()
+
 func preview() -> void:
 	var starting_coins: Variant = options.get("starting_coins")
 	if options.has("starting_coins") and (not starting_coins is int or starting_coins < 0 or starting_coins > Model.Wallet.MAX_BALANCE):
@@ -310,7 +473,11 @@ func preview() -> void:
 		app.model.camp_goals.animate(clip)
 	if starting_coins != null:
 		app.model.state.profile.coins = starting_coins
-	app.model.camp_goals.fruit_special_multiplier = fruit_special_multiplier
+	if fruit_special_multiplier != 1:
+		if not "fruit_special_multiplier" in app.model.camp_goals:
+			finish({"error":"当前水果机版本不支持预览概率倍率"}, 1)
+			return
+		app.model.camp_goals.set("fruit_special_multiplier", fruit_special_multiplier)
 	if options.get("activity", "") != "" and options.has("seed"):
 		seed(int(options.seed))
 		app.model.state.camp.activity_counter = int(options.seed) & 0x7ffffffe
@@ -351,12 +518,12 @@ func preview() -> void:
 	if options.get("capture", false):
 		await screenshot()
 
-func screenshot() -> void:
+func screenshot(target: Window = null) -> void:
 	if capture_pending or DisplayServer.get_name() == "headless":
 		return
 	capture_pending = true
 	await RenderingServer.frame_post_draw
-	var win: Window = app.current_window()
+	var win: Window = app.current_window() if target == null else target
 	win.get_texture().get_image().save_png(output.get_base_dir().path_join("scene_%d.png" % Time.get_ticks_msec()))
 	capture_pending = false
 

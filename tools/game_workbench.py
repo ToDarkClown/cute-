@@ -10,14 +10,17 @@ import sys
 import tempfile
 import time
 import tkinter as tk
+from contextlib import ExitStack
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from check_assets import engine_errors
 from campaign_s7 import catalog_entries
+from play_campaign_s7 import game_slot, isolated_trial_environment, trial_command
 from run_s5_runtime import DEFAULT_GODOT, ROOT
 from workbench_jobs import process_memory, sha256, source_identity
 from workbench_pages import Pages, atomic_json
+from workbench_trials import CampaignTrials
 
 
 TOOLS = ROOT / "tools"
@@ -117,7 +120,8 @@ def runtime_campaign():
     with tempfile.TemporaryDirectory(prefix="garden_guard_catalog_") as temporary:
         report, request = (Path(temporary) / name for name in ("catalog.json", "request.json"))
         write_json(request, {"action": "catalog"})
-        command = [find_godot(), "--headless", "--accessibility", "disabled", "--path", str(GAME),
+        godot = find_godot()
+        command = [godot, "--headless", "--accessibility", "disabled", "--path", str(GAME),
                    "--script", str(TOOLS / "workbench_runtime.gd"), "--",
                    str(report), str(request), "--test-user"]
         env = os.environ.copy()
@@ -125,13 +129,14 @@ def runtime_campaign():
             folder = Path(temporary) / key.lower()
             folder.mkdir()
             env[key] = str(folder)
-        result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
-                                creationflags=subprocess.CREATE_NO_WINDOW, timeout=30, env=env)
+        with game_slot(godot):
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace",
+                                    creationflags=subprocess.CREATE_NO_WINDOW, timeout=30, env=env)
         fatal, _ = engine_errors(result.stdout + result.stderr)
         if result.returncode or fatal:
             raise OSError("Godot 无法读取当前关卡队列")
         result = read_json(report)
-        return {level_id: result["levels"][level_id] for level_id in result["ids"]}
+        return {level_id: result["levels"][level_id] for level_id in result["ids"]}, result.get("growth", {})
 
 
 def check_command(check, godot):
@@ -168,12 +173,14 @@ class Workbench:
         ttk.Style().configure("Title.TLabel", font=("Microsoft YaHei UI", 19, "bold"))
         ttk.Style().configure("TButton", padding=(12, 7))
         self.process = None
+        self.process_slot = ExitStack()
         self.log = None
         self.display_suite = False
         self.overrides_path = OVERRIDES
         self.favorites_path = WORK / "favorites.json"
         self.favorites = read_json(self.favorites_path) if self.favorites_path.is_file() else []
         self.levels = {}
+        self.growth_items = {}
         self.overrides = {}
         self.custom = read_json(PRESETS_FILE) if PRESETS_FILE.exists() else {}
 
@@ -191,6 +198,7 @@ class Workbench:
         ttk.Label(footer, textvariable=self.status).pack(side="left", fill="x", expand=True)
         ttk.Button(footer, text="打开运行记录", command=lambda: self.open_path(WORK / "runs")).pack(side="right")
         self.reload_campaign()
+        self.trials = CampaignTrials(self, tabs, WORK)
         self.pages = Pages(self, tabs, ROOT, WORK, GAME, find_godot)
         tabs.select(self.pages.home)
 
@@ -389,9 +397,9 @@ class Workbench:
         try:
             if self.process is not None and self.process.poll() is None:
                 raise OSError("工作台已有 Godot 正在运行")
-            self.levels = runtime_campaign()
+            self.levels, self.growth_items = runtime_campaign()
             self.builtin_origin = "内置关卡"
-        except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+        except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError):
             self.builtin_origin = "内置地图底稿"
             try:
                 self.levels = {
@@ -626,6 +634,10 @@ class Workbench:
 
     def launch_runtime(self, title, options, source_run=None):
         action = options["action"]
+        if action == "campaign_trial":
+            self.start(title, lambda godot, run: trial_command(godot, run, options),
+                       action, runtime=options, source_run=source_run)
+            return
         if action not in {"preview", "performance", "simulate", "validate", "save", "fixture"}:
             raise ValueError("未知工作台任务。")
         if action == "save":
@@ -680,15 +692,17 @@ class Workbench:
             atomic_json(target, {"version":1, "maps":maps})
 
     def send_command(self, action, value=None):
-        if self.process is None or self.record.get("runtime", {}).get("action") not in {"preview", "performance"}:
+        if self.process is None or self.record.get("runtime", {}).get("action") not in {"preview", "performance", "campaign_trial"}:
             self.status.set("请先打开精确预览场景。")
             return
         atomic_json(self.log.parent / "command.json", {"id":str(time.time_ns()), "action":action, "value":value})
+        if action == "close" and self.record["runtime"].get("action") == "campaign_trial":
+            self.trial_close_requested = time.monotonic()
 
     def cancel_run(self):
         if self.process is None:
             return
-        if self.record.get("runtime", {}).get("action") == "preview":
+        if self.record.get("runtime", {}).get("action") in {"preview", "campaign_trial"}:
             self.send_command("close")
             return
         if messagebox.askyesno("取消运行", "取消当前任务及其子进程？", parent=self.window):
@@ -708,6 +722,7 @@ class Workbench:
         run = None
         try:
             godot = "" if artifact else find_godot()
+            self.process_slot.enter_context(game_slot(artifact["exe"] if artifact else godot))
             run = WORK / "runs" / f"{time.time_ns()}_{check or 'preview'}"
             run.mkdir(parents=True)
             command = build_command(godot, run) if runtime or suite else build_command(godot)
@@ -716,7 +731,9 @@ class Workbench:
             log = run / "run.log"
             env = {**os.environ, "GODOT_BIN": godot, "PYTHONIOENCODING": "utf-8"}
             env["GARDEN_GUARD_REPORT_DIR"] = str(run)
-            if runtime or artifact:
+            if runtime and runtime["action"] == "campaign_trial":
+                env.update(isolated_trial_environment(run))
+            elif runtime or artifact:
                 profile = PROFILE
                 if artifact or source_run is not None or runtime["action"] == "save":
                     profile = run / "profile"
@@ -753,7 +770,8 @@ class Workbench:
                     stdout=output, stderr=subprocess.STDOUT,
                     creationflags=subprocess.CREATE_NO_WINDOW,
                 )
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+            self.process_slot.close()
             if run is not None and (run / "run.json").is_file():
                 self.record.update(state="失败", error=str(error))
                 atomic_json(run / "run.json", self.record)
@@ -764,6 +782,7 @@ class Workbench:
         self.display_suite = check == "suite"
         self.started_monotonic = time.monotonic()
         self.stop_reason = ""
+        self.trial_close_requested = None
         self.memory_samples = []
         self.status.set(f"运行中 · {title}")
         self.window.after(250, self.poll, title, started)
@@ -771,11 +790,17 @@ class Workbench:
     def poll(self, title, started):
         code = self.process.poll()
         if code is None:
+            if self.active_check == "campaign_trial" and not self.stop_reason:
+                now = time.monotonic()
+                if self.trial_close_requested is not None and now - self.trial_close_requested > 5:
+                    self.stop_process("试炼未响应退出")
+                elif not (self.log.parent / "report.json").is_file() and now - self.started_monotonic > 30:
+                    self.stop_process("试炼启动超时")
             if self.record["runtime"].get("action") == "performance":
                 counters = process_memory(self.process.pid)
                 if counters:
                     self.memory_samples.append({"seconds":round(time.monotonic() - self.started_monotonic, 2), **counters})
-            if self.active_check not in {"art", "suite", "archive"} and self.record["runtime"].get("action") != "preview":
+            if self.active_check not in {"art", "suite", "archive", "campaign_trial"} and self.record["runtime"].get("action") != "preview":
                 seconds = time.monotonic() - self.started_monotonic
                 limit = max(1300, self.record["runtime"].get("seconds", 0) + 45)
                 if seconds > limit and not self.stop_reason:
@@ -786,8 +811,9 @@ class Workbench:
             return
         check = self.active_check
         self.process = None
+        self.process_slot.close()
         action = self.record["runtime"].get("action")
-        fatal, _ = engine_errors(self.log.read_text(encoding="utf-8", errors="replace")) if check in {"runtime", "art"} else ([], [])
+        fatal, _ = engine_errors(self.log.read_text(encoding="utf-8", errors="replace")) if check in {"runtime", "art", "campaign_trial"} else ([], [])
         if action == "preview":
             self.reload_campaign()
         report_path = self.log.parent / "report.json"

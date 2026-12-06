@@ -86,9 +86,43 @@ class S5Checker(S4Checker):
   self.stages['arcade_covers']={'status':'checked','images':arcade_covers}
   self.stages['battle_polish']={'status':'checked','images':battle_polish}
   self.stages['garden_guard_profile']={'status':'checked','images':len(approved),'baseline_images':400,'hd_images':28,'shop_images':len(approved)-430-typing-card_pack-garden_art-1-thrower-support_images-len(furniture)-sky_images,'sky_images':sky_images,'pet_furniture_images':len(furniture),'typing_images':typing,'card_pack_images':card_pack,'garden_crop_images':garden_art,'revised_meal_images':1,'thrower_images':thrower,'radish_cat_idle_images':2,'battle_support_images':support_images,'png':png,'svg':len(approved)-png,'resources':51+len(support['resources']),'animations':331+len(clips),'frames':1199+sum(clip['frames'] for clip in clips)}
+  self.check_seed_v2(approved)
+  self.check_s7_2b_art(approved)
   self.check_cabinet_art(approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=sum(path.endswith('.png') for path in approved))
   return approved
+
+ def check_s7_2b_art(self, approved):
+  path='tools/policy_garden_guard_s7_2b.json'
+  policy=self.load(path)
+  self.require(policy['id']=='s7_2b' and bool(policy['provenance']),'s7_2b_provenance',path)
+  for image in policy['images']:
+   relative=image['target'][6:]
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   source=exact_file(self.root,image['source']).read_bytes()
+   self.require(sha(source)==image['source_sha256'],'s7_2b_source',image['source'])
+   self.require(sha(raw)==image['sha256'],'s7_2b_hash',relative)
+   self.require(image_metadata(raw)==(*image['canvas'],1),'s7_2b_canvas',relative)
+   approved[relative]=image['sha256']
+  self.stages['s7_2b_art']={'status':'checked','images':len(policy['images'])}
+
+
+ def check_seed_v2(self, approved):
+  '接种子第二轮美术：AI 生成原画 + 本地管路加工出的分层素材。'
+  path='tools/policy_garden_guard_s5_seed_v2.json'
+  policy=self.load(path)
+  self.require(bool(policy.get('provenance')) and bool(policy.get('generator')) and bool(policy.get('build')),'seed_v2_provenance',path)
+  folder='assets/garden_guard_s5_seed_v2/'
+  directory=self.root/'game'/folder
+  self.require(directory.is_dir(),'seed_v2_folder',folder)
+  disk={p.name for p in directory.iterdir() if p.suffix.lower()=='.png'}
+  self.require(disk==set(policy['images']),'seed_v2_images',path)
+  for name,digest in policy['images'].items():
+   relative=folder+name
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==digest,'seed_v2_image',relative)
+   approved[relative]=digest
+  self.stages['seed_v2']={'status':'checked','images':len(policy['images'])}
 
  def check_cabinet_art(self, approved):
   policy=self.load('tools/policy_garden_guard_s5_cabinet_art.json')
@@ -507,6 +541,10 @@ class S5Checker(S4Checker):
                 'scene_shop_path',path)
    raw=exact_file(self.root/'game',path).read_bytes()
    self.require(sha(raw)==digest,'scene_shop_image',path)
+   if not path.endswith('.svg'):
+    # 场景模型里允许放 PNG（如接种子背景板），只校验哈希，不做 SVG 画布断言。
+    approved[path]=digest
+    continue
    svg=ET.fromstring(raw)
    self.require(not any(element.tag.endswith('text') for element in svg.iter())
                 and 72<=int(svg.attrib['height'])<=120 and 112<=int(svg.attrib['width'])<=160,
