@@ -512,7 +512,7 @@ static func _break_combo(a: Dictionary) -> void:
 static func valid(a: Dictionary) -> bool:
 	if a.get("version") != 4 or a.get("kind") != "play_pea":
 		return false
-	if not _finite(a.get("pet_x"), C.PET_MIN, C.PET_MAX):
+	if not _finite(a.get("pet_x"), C.SAVE_PET_MIN, C.SAVE_PET_MAX):
 		return false
 	if not int(a.get("color", -1)) in [0, 1]:
 		return false

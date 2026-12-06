@@ -1,0 +1,61 @@
+{
+ "policy_version": 1,
+ "note": "接种子小游戏第三轮美术封版：AI 生成原画，经 tools/build_seed_art_v2.py 抠图、分层、裁切得到的分层素材。第三轮重做藤编筐（饱满深筐、粗藤条、哑光蜂蜜色）与布料内衬（褶皱 + 前翻边），精修彩虹/荆棘种子。",
+ "generator": "WorkBuddy ImageGen（提示词与生成时间见 design/garden-guard/S7-接种子V2.1最终精修与封版报告.md §三）",
+ "build": "tools/build_seed_art_v2.py",
+ "provenance": "篮子、布料、五颗种子全部由本项目用生成模型出图后本地加工，未使用第三方游戏素材；同一光向（左上）、同一套描边密度。篮子按同一张原画切成前后两层，布料在同源篮口椭圆内生成，透视一致。",
+ "images": {
+  "backdrop.png": "a0705749de30e10dd6da26e9e6692133a51c515a90ddce2088e0c42e63357caf",
+  "basket_back.png": "b38e14b465a6e3802a615331111c5eb1d46d74689b67093a686d575b353d3025",
+  "basket_front.png": "16c25a8a10834fa00860e748c0f3f3c0b104ab89d62c76b9c4d94636075c9f24",
+  "cloth_drape_gold.png": "aa352400c0fb8df9ad3dca87759a79a55a35ab2d5725ee65bd5f7ac593a9e485",
+  "cloth_drape_green.png": "fbd585f2cca03fac9c08ddb3a86185cb54c98746fa40508cc132a537b70a74e9",
+  "cloth_drape_red.png": "d64fd12fdbcc3d7a31217244f38a1e2b8020171285acf43596a9140f45c7208a",
+  "cloth_drape_shadow.png": "e32323f4297e9104d5febe8941f7ba16c25f4ac4dd7afe7047a946ad35cbf545",
+  "cloth_well_gold.png": "06e457b8ebd9ee109c0f9f35dbbb2e1d30718363ddfc6c0820dc0729593c5706",
+  "cloth_well_green.png": "586f2ef48ab3f537137fc4cdbe2933277c36281d8487fb220bea3c845f7fb84f",
+  "cloth_well_red.png": "dd9205461f70e06a81d9ba614a835bb9638cd68ee5646e5c72c5aad5fb9e62d4",
+  "fx_dot.png": "43a293092852d3d442c3b677779d75c9e934b102a1209e38470ea621bba72fa7",
+  "fx_glow.png": "9de1777b705e14fbdd03150fc6a5bcb2b8bfd20267d353331087b628b4b18ff6",
+  "fx_petal.png": "86f758441978dd14d1c4fc45ec6a776befb247fb6b0e35a8ea288f9255fefb58",
+  "fx_shadow.png": "0ab4c549f92f77acf9d1ecad22dab6f9c42f678ae6d92f58eb6c3c5907dd14a2",
+  "seed_gold.png": "6825e06e1b49a397cf33eda6b43bad4df88ee8bf03974ead22c37f019add5522",
+  "seed_green.png": "580faba954de708e0a0e0fab16222df708b0b95acb1653475dacc651bd3a7fff",
+  "seed_rainbow.png": "783a00c1d8acfe8e45cb7967a8053f2d6ef0c0b17ec03da601cc1ddfb35224c0",
+  "seed_red.png": "8df9791b1bbef889c777bff3cb8cef7e679fd0628881571220c91c41f1b44961",
+  "seed_thorn.png": "465d2158fd9c9adb85ad389ad9ded8f40329db95e00835640dd7ccd6d7e5bb5b"
+ },
+ "sets": {
+  "backdrop": [
+   "backdrop.png"
+  ],
+  "basket_layers": [
+   "basket_back.png",
+   "basket_front.png"
+  ],
+  "cloth": [
+   "cloth_well_red.png",
+   "cloth_well_green.png",
+   "cloth_well_gold.png"
+  ],
+  "cloth_drape": [
+   "cloth_drape_red.png",
+   "cloth_drape_green.png",
+   "cloth_drape_gold.png",
+   "cloth_drape_shadow.png"
+  ],
+  "seeds": [
+   "seed_red.png",
+   "seed_green.png",
+   "seed_gold.png",
+   "seed_rainbow.png",
+   "seed_thorn.png"
+  ],
+  "fx": [
+   "fx_dot.png",
+   "fx_glow.png",
+   "fx_petal.png",
+   "fx_shadow.png"
+  ]
+ }
+}

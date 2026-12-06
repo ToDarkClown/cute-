@@ -67,7 +67,7 @@ func _run() -> void:
 			elif float(seed.y) < 320.0 and (lowest.is_empty() or float(seed.y) > float(lowest.y)):
 				lowest = seed
 		if thorn:
-			target = clampf(float(live.pet_x) + (90.0 if live.pet_x < 240.0 else -90.0), 54.0, 426.0)
+			target = clampf(float(live.pet_x) + (90.0 if live.pet_x < 240.0 else -90.0), C.PET_MIN, C.PET_MAX)
 		elif not lowest.is_empty():
 			target = float(lowest.x)
 			var need := C.required_color(int(lowest.kind))
@@ -121,10 +121,15 @@ func _run() -> void:
 	check(not app.model.state.camp.activity_result.is_empty(), "结算记录生成")
 	check(app.model.state.profile.coins >= coins_before, "结算发放金币")
 	await _shot("seed_app_result")
+	# 结算页的拖动热区不应再弹气泡提示，否则会压住评价徽标。
+	var drag: Control = app.desktop_view.find_child("WindowDragHandle", true, false)
+	check(drag != null and drag.tooltip_text == "", "接种子结算页不显示拖动提示气泡")
 	# 退出并重进，确认没有残留
+	# 公共小游戏工具栏的正式行为是「最小化 / 音量 / 退出」三枚按钮，
+	# 与其他机台一致；此前断言「只保留退出」与公共组件约定不符。
 	var bar: Control = app.desktop_view.find_child("ArcadeToolbar", true, false)
-	check(bar != null and bar.get_children().map(func(b): return str(b.name)) == ["Exit"],
-		"小游戏只保留退出按钮")
+	check(bar != null and bar.get_children().map(func(b): return str(b.name)) == ["Minimize", "Volume", "Exit"],
+		"小游戏工具栏保留最小化 / 音量 / 退出三枚按钮")
 	if bar != null:
 		var btn: Button = bar.get_node("Exit")
 		var point := btn.get_global_rect().get_center()

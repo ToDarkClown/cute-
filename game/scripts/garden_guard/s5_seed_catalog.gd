@@ -59,8 +59,13 @@ const EASY_HALF := 7.0
 const BASKET_Y := 306.0
 const SPAWN_Y := 76.0
 const MISS_Y := 346.0
-const PET_MIN := 54.0
-const PET_MAX := 426.0
+## 篮子横移范围。第三轮筐子外宽 115.1、丰收放大 1.04 后半宽约 60，
+## 留出 8px 画框与 2px 余量，左右各收到 70 / 410；接取范围仍覆盖全部落点（44..436）。
+const PET_MIN := 70.0
+const PET_MAX := 410.0
+## 旧存档（第二版筐子）里的 pet_x 可能落在 54..426，读档校验沿用旧边界，避免丢进度。
+const SAVE_PET_MIN := 54.0
+const SAVE_PET_MAX := 426.0
 
 ## 丰收时刻。能量按「颗」计：满格 108 = 恰好 9 次正确接取（黄金更快），
 ## 之后每一轮门槛再抬一档，避免连续触发把特殊时刻贬值。

@@ -19,6 +19,95 @@ var activity: Dictionary
 func _initialize() -> void:
 	call_deferred("_run")
 
+
+
+## 五种种子的阵型 + 高连击，用于交付验收。
+func showcase_shots() -> void:
+	await build(11, 3)
+	activity.stage = 3
+	activity.color = 0
+	inject(0, 118.0, 96.0, 0.0)
+	inject(1, 190.0, 150.0, 0.0)
+	inject(2, 262.0, 108.0, 0.0)
+	inject(3, 330.0, 158.0, 0.0)
+	inject(4, 396.0, 118.0, 0.0)
+	activity.combo = 32
+	activity.best_combo = 32
+	for i in range(3):
+		view.frame(activity, 1.0 / 60.0, false, 4, audio)
+		activity.combo = 32
+	view.set("combo_title", "手速惊人")
+	view.set("combo_title_time", 1.3)
+	view.set("combo_scale", 1.06)
+	for i in range(2):
+		view.frame(activity, 1.0 / 60.0, false, 4, audio)
+		activity.combo = 32
+	await shot("seed_mixed")
+## 篮口边缘：篮子推到最左/最右，种子落在判定边缘，检查视觉开口与判定是否一致。
+func edge_shots() -> void:
+	await build(17)
+	activity.pet_x = C.PET_MIN
+	view.set("body_x", C.PET_MIN)
+	view.set("last_color", activity.color)
+	inject(0, C.PET_MIN + C.CATCH_HALF - 0.5, C.CATCH_TOP + 1.0, 0.0)
+	view.frame(activity, 1.0 / 60.0, false, 4, audio)
+	await shot("seed_edge_left")
+	var before: int = int(activity.catches)
+	Rules.tick(activity, 1.0 / 120.0)
+	view.frame(activity, 1.0 / 120.0, false, 4, audio)
+	print("edge_left catch=", int(activity.catches) - before)
+	await zoom("seed_edge_left_zoom", Rect2i(0, 235, 190, 115))
+	await build(17)
+	activity.pet_x = C.PET_MAX
+	view.set("body_x", C.PET_MAX)
+	view.set("last_color", activity.color)
+	inject(0, C.PET_MAX - C.CATCH_HALF + 0.5, C.CATCH_TOP + 1.0, 0.0)
+	view.frame(activity, 1.0 / 60.0, false, 4, audio)
+	await shot("seed_edge_right")
+	var before_r: int = int(activity.catches)
+	Rules.tick(activity, 1.0 / 120.0)
+	view.frame(activity, 1.0 / 120.0, false, 4, audio)
+	print("edge_right catch=", int(activity.catches) - before_r)
+	await zoom("seed_edge_right_zoom", Rect2i(290, 235, 190, 115))
+
+
+## 素材总览：五颗种子在真实绘制管线下的大图与实际尺寸对照。
+class Gallery extends Control:
+	const P = preload("res://scripts/garden_guard/s5_seed_paint.gd")
+	var face: Font
+	var bold: Font
+	func _draw() -> void:
+		draw_rect(Rect2(0, 0, 480, 400), Color("f7f1e1"))
+		draw_rect(Rect2(0, 0, 480, 44), Color("fdf7e8"))
+		draw_string(bold, Vector2(20, 29), "五种种子 · 素材总览", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("3b3026"))
+		var names := ["红种子", "绿种子", "黄金种子", "彩虹种子", "荆棘种子"]
+		for i in range(5):
+			var x := 52.0 + float(i) * 94.0
+			P.seed_at(self, Vector2(x, 132), i, -0.06, 2.5, 1.0)
+			draw_string(face, Vector2(x - 24.0, 196), names[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("5a4a3a"))
+			draw_string(face, Vector2(x - 24.0, 210), "4 倍", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("8a7663"))
+			# 实际游戏尺寸
+			P.seed_at(self, Vector2(x, 262), i, -0.06, 1.0, 1.0)
+			draw_string(face, Vector2(x - 24.0, 292), "实际尺寸", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("8a7663"))
+		# 落地时的 0.3 倍
+		for i in range(5):
+			P.seed_at(self, Vector2(64.0 + float(i) * 88.0, 330), i, 0.2, 0.32, 1.0)
+		draw_string(face, Vector2(20, 356), "篮内尺寸", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("8a7663"))
+		draw_string(face, Vector2(20, 384), "同一光源（左上）、同一套描边与体积处理；黄金最亮、荆棘最暗，靠轮廓区分。",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("8a7663"))
+
+func gallery_shot() -> void:
+	var holder := Control.new()
+	holder.size = Vector2(480, 400)
+	root.add_child(holder)
+	var g := Gallery.new()
+	g.size = Vector2(480, 400)
+	g.face = font
+	g.bold = load("res://scripts/garden_guard/s5_ui_kit.gd").font(font, 0.55)
+	holder.add_child(g)
+	await shot("seed_gallery")
+	holder.queue_free()
+	await process_frame
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	for i in range(args.size()):
@@ -41,6 +130,9 @@ func _run() -> void:
 	await pattern_shots()
 	await harvest_shots()
 	await finale_shots()
+	await showcase_shots()
+	await gallery_shot()
+	await edge_shots()
 	quit(0)
 
 func build(seed_value: int = 11, stage: int = 1) -> void:

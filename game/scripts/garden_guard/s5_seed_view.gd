@@ -1,30 +1,24 @@
 extends Control
 ## 接种子「丰收果园」表现层。规则全部在 s5_seed_rules.gd，这里只画场景、
-## 回放事件、处理手感。所有图层都是即时绘制 + 固定容量对象池，不创建新节点。
+## 回放事件、处理手感。
 ##
-## 画面分层（由远到近）：天空 → 远山 → 果树林 → 木栅栏 → 草坡 → 竹篮影子 →
-## 提手 → 下落的种子 → 篮口布料内衬 → 篮内种子 → 竹篮前壁 → 颜色吊牌 → 特效 → HUD。
+## 美术全部来自烘焙好的位图（见 tools/build_seed_art_v2.py）：
+##   背景一张插画；篮子拆成「后半 / 内衬布 / 前壁 / 布唇」四层，种子落在两层之间；
+##   五颗种子各一张贴图。程序只负责摆位、状态色、光影和 UI 排版。
 ##
-## 玩家操作主体只有竹篮：没有角色。位移、倾斜、接取回弹、阴影全部由篮子自己承担，
-## 颜色状态用「内衬布料 + 口沿发光 + 前侧布带 + 吊牌图标」四重冗余表达。
+## 画面分层（由远到近）：插画背景 → 丰收环境光 → 篮子投影 → 篮身后半 → 内衬布 →
+## 下落的种子 → 篮内种子 → 飞入篮口的种子 → 篮身前壁 → 布唇 → 特效 → HUD → 状态条。
 
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const Rules = preload("res://scripts/garden_guard/s5_seed_rules.gd")
-const Backdrop = preload("res://scripts/garden_guard/s5_seed_backdrop.gd")
 const Paint = preload("res://scripts/garden_guard/s5_seed_paint.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 
-## 整幅画布铺满：HUD 浮在天空上，操作台是一块压在前景草地上的木板。
 const FIELD := Rect2(0, 0, 480, 400)
-const INK := Color("4a3221")
-const INK_SOFT := Color("75563a")
-const MUTED := Color("8a6f52")
-const CREAM := Color("fff8e8")
-const EDGE := Color("c9a97f")
-const WOOD := Color("c79a63")
-const WOOD_LIGHT := Color("dcb37c")
-const WOOD_DARK := Color("8d6337")
-const WOOD_DEEP := Color("6a4726")
+const INK := Paint.INK
+const INK_SOFT := Paint.INK_SOFT
+const MUTED := Paint.INK_MUTED
+const CREAM := Paint.CREAM
 
 ## 篮口位置：判定带 CATCH_TOP..CATCH_BOTTOM 就落在这条口沿内侧。
 const RIM_Y := 292.0
@@ -35,10 +29,10 @@ const MAX_SPARKS := 10
 const MAX_FLIERS := 12
 const MAX_COINS := 8
 const SPARK_SHEET := "res://assets/garden_guard_s5/fx/catch_spark.png"
-## 背景替换接口：放一张同名 PNG 就会顶掉程序绘制的背景（见交付文档的规格）。
-## Split so the asset checker does not treat an optional override as a hard
-## reference: the file is allowed to be absent and the drawn backdrop is used.
-const BACKDROP_OVERRIDE := "res://assets/garden_guard_s5_scene_models/" + "seed_orchard_backdrop.png"
+
+## 背景插画：一张完整的田园空地图，960x800（逻辑画布的 2 倍），
+## 由 tools/build_seed_art_v2.py 从原画裁切、调色后输出。
+const BACKDROP := "res://assets/garden_guard_s5_seed_v2/backdrop.png"
 
 static var _spark_frames: Texture2D = null
 static var _backdrop_texture: Texture2D = null
@@ -46,6 +40,7 @@ static var _backdrop_checked := false
 
 var activity: Dictionary = {}
 var font: Font
+var bold_font: Font
 var quote := 0
 var audio_ref: Node
 
@@ -71,7 +66,7 @@ var hurt_tint := 0.0
 var glow_ring := 0.0
 var catch_flash := 0.0
 
-## 竹篮状态
+## 篮子状态
 var body_x := 240.0
 var lean := 0.0
 var bob := 0.0
@@ -97,6 +92,8 @@ var banner_time := 0.0
 var banner_life := 1.0
 var banner_kind := ""
 var banner_punch := 0.0
+var combo_title := ""
+var combo_title_time := 0.0
 
 var last_color := -1
 var energy_shown := 0.0
@@ -105,79 +102,8 @@ var tier := 0
 var stage_seen := 0
 var sprint_seen := false
 var best := 0
-var backdrop_layer: SubViewport
-var backdrop_painter: Control
-var backdrop_ready := false
-var backdrop_warmup := 0
-
-## 篮子每帧的绘制参数（复用同一个字典，避免每帧新建）。
-var basket_state := {"cloth": Paint.CLOTH_RED, "cloth_lit": Paint.CLOTH_RED_LIT,
-	"cloth_dark": Paint.CLOTH_RED_DARK, "pulse": 0.0, "flash": 0.0, "clock": 0.0}
-var bold_font: Font
 var toolbar_dressed := false
 var toolbar_tries := 0
-## 操作台的木料/凹槽/仪表外框是静态的，烘焙成一张纹理，每帧只贴一次。
-var tray_layer: SubViewport
-var tray_texture: Texture2D
-var tray_ready := false
-## 五种种子是静态图形：每种烘焙一张 2 倍纹理，下落时只做一次贴图。
-var seed_textures := {}
-var seed_layer: SubViewport
-var seed_ready := false
-
-## 单颗种子：烘焙用，固定朝上、满不透明。
-class SeedSprite extends Control:
-	const P = preload("res://scripts/garden_guard/s5_seed_paint.gd")
-	var kind := 0
-	func _draw() -> void:
-		P.seed_at(self, Vector2(48, 48), kind, 0.0, 1.0, 1.0)
-
-## 静态操作台：阴影、木板、黄铜角、凹槽、仪表框、刻度、麦穗、种子牌底盘。
-class TrayChrome extends Control:
-	const P = preload("res://scripts/garden_guard/s5_seed_paint.gd")
-	func _draw() -> void:
-		# 烘焙纹理只覆盖 y 338..400，这里把绝对坐标平移进去。
-		draw_set_transform(Vector2(0, -338))
-		var board := Rect2(8, 346, 464, 48)
-		P.soft_shadow(self, Vector2(240, 396), 214, 8, Color(0.18, 0.24, 0.10, 0.26), 3)
-		P.wood(self, board, 15, Color("dcb37c"), Color("a1733f"))
-		for side in range(2):
-			var x := 9.0 if side == 0 else 456.0
-			P.rivet(self, Vector2(x + 7.0, 352.0), 2.0)
-			P.rivet(self, Vector2(x + 7.0, 388.0), 2.0)
-		# 分隔槽
-		draw_line(Vector2(136, 355), Vector2(136, 385), Color(0.38, 0.25, 0.12, 0.28), 1.6, true)
-		draw_line(Vector2(137.4, 355), Vector2(137.4, 385), Color(1.0, 0.94, 0.82, 0.22), 1.0, true)
-		# 仪表：黄铜框 + 深槽 + 刻度
-		var frame := Rect2(148, 361, 168, 15)
-		P.brass(self, frame, 5)
-		var trough := Rect2(151.5, 364.0, 161.0, 9.0)
-		P.recess(self, trough, 3, Color(0.34, 0.24, 0.13, 0.85))
-		for i in range(1, 9):
-			var tx := trough.position.x + trough.size.x * float(i) / 9.0
-			draw_line(Vector2(tx, trough.position.y + 1.0), Vector2(tx, trough.end.y - 1.0),
-				Color(0.16, 0.10, 0.04, 0.28), 1.0, true)
-		# 麦穗徽记
-		var at := Vector2(327, 368)
-		draw_line(at + Vector2(0, 12), at + Vector2(0, -10), Color(0.55, 0.40, 0.18, 0.85), 1.2, true)
-		for i in range(5):
-			var y := -8.0 + float(i) * 4.2
-			draw_colored_polygon(PackedVector2Array([
-				at + Vector2(0, y), at + Vector2(-3.0, y - 2.4), at + Vector2(-1.2, y + 1.4)]),
-				Color(0.86, 0.66, 0.30, 0.95))
-			draw_colored_polygon(PackedVector2Array([
-				at + Vector2(0, y), at + Vector2(3.0, y - 2.4), at + Vector2(1.2, y + 1.4)]),
-				Color(0.80, 0.58, 0.24, 0.95))
-		# 三个功能凹槽
-		for i in range(3):
-			P.recess(self, Rect2(348.0 + float(i) * 42.0, 350.0, 36.0, 32.0), 9,
-				Color(0.94, 0.87, 0.72, 0.55))
-		# 种子牌底盘
-		var center := Vector2(36, 370)
-		P.soft_shadow(self, center + Vector2(0, 3), 15, 6, Color(0.24, 0.16, 0.08, 0.20), 2)
-		draw_colored_polygon(P.shift(P.ellipse(14.0, 14.0, 22), center), Color(0.99, 0.96, 0.87, 0.98))
-		draw_arc(center, 13.4, 0, TAU, 26, P.BRASS_MID, 2.4, true)
-		draw_arc(center, 13.4, PI * 1.05, PI * 1.7, 12, Color(1.0, 0.96, 0.82, 0.75), 1.0, true)
 
 func set_best(value: int) -> void:
 	best = maxi(0, value)
@@ -185,7 +111,7 @@ func set_best(value: int) -> void:
 func configure(a: Dictionary, face_font: Font, reward: int) -> void:
 	activity = a
 	font = face_font
-	bold_font = Kit.font(face_font, 0.45)
+	bold_font = Kit.font(face_font, 0.55)
 	quote = reward
 	seen = int(a.event_seq)
 	score_shown = float(a.score)
@@ -208,12 +134,9 @@ func _ready() -> void:
 		sparks.append({"age": 0.0, "life": 0.0, "at": Vector2.ZERO, "scale": 1.0})
 	for i in range(MAX_FLIERS):
 		fliers.append({"age": 0.0, "life": 0.0, "from": Vector2.ZERO, "to": Vector2.ZERO,
-			"kind": 0, "spin": 0.0, "done": false})
+			"kind": 0, "spin": 0.0, "done": false, "heavy": false, "points": 1})
 	for i in range(MAX_COINS):
 		coins.append({"age": 0.0, "life": 0.0, "from": Vector2.ZERO, "delay": 0.0})
-	_build_backdrop_layer()
-	_build_tray_layer()
-	_build_seed_layers()
 
 # ---------------------------------------------------------------- frame loop
 
@@ -223,7 +146,7 @@ func frame(a: Dictionary, dt: float, is_reduced: bool, reward: int, audio: Node)
 	reduced = is_reduced
 	quote = reward
 	if a.paused:
-		_redraw_all()
+		queue_redraw()
 		return
 	clock += dt
 	if reduced:
@@ -239,13 +162,11 @@ func frame(a: Dictionary, dt: float, is_reduced: bool, reward: int, audio: Node)
 	var hunting: bool = phase == 1 or phase == 2
 	warm_target = 1.0 if hunting else (0.3 if phase == 3 else 0.0)
 	warm = move_toward(warm, warm_target, dt * (2.4 if reduced else 1.6))
-	var scale_target := 1.08 if hunting else 1.0
-	basket_scale = move_toward(basket_scale, scale_target, dt * (18.0 if reduced else 5.0))
+	var scale_target := 1.04 if hunting else 1.0
+	basket_scale = move_toward(basket_scale, scale_target, dt * (18.0 if reduced else 6.0))
 	energy_shown = move_toward(energy_shown, float(a.energy), dt * (900.0 if reduced else 150.0))
 	score_shown = move_toward(score_shown, float(a.score), dt * maxf(60.0, absf(float(a.score) - score_shown) * 7.0))
-	if int(a.stage) != stage_seen:
-		stage_seen = int(a.stage)
-		_refresh_backdrop()
+	stage_seen = int(a.stage)
 	if int(a.color) != last_color:
 		last_color = int(a.color)
 		swap_pulse = 1.0
@@ -264,23 +185,21 @@ func frame(a: Dictionary, dt: float, is_reduced: bool, reward: int, audio: Node)
 	shake = maxf(0.0, shake - dt * 5.5)
 	flash = maxf(0.0, flash - dt * 4.0)
 	banner_time = maxf(0.0, banner_time - dt)
+	combo_title_time = maxf(0.0, combo_title_time - dt)
 	banner_punch = move_toward(banner_punch, 0.0, dt * 3.2)
 	glow_pulse += dt
-	var sprint: bool = float(a.duration) - float(a.elapsed) <= 12.0 and not a.ended
-	if sprint != sprint_seen:
-		sprint_seen = sprint
+	sprint_seen = float(a.duration) - float(a.elapsed) <= 12.0 and not a.ended
 	var rank := _rank(a)
 	if rank > tier:
 		_fly_coins(rank - tier)
 	tier = rank
 	_dress_toolbar()
-	_sync_basket_state(a)
-	_redraw_all()
+	queue_redraw()
 
-## 底部三个功能按钮由外层工具栏创建，这里把它们换成透明底，露出操作台上的凹槽。
-## 只在本局生效，不碰公共 Theme，也不影响其他小游戏。
+## 底部三个功能按钮由外层工具栏创建，这里把它们换成奶油白圆钮，和状态条同一套材质。
+## 只在本局生效，不碰公共 Theme。
 func _dress_toolbar() -> void:
-	if toolbar_dressed or toolbar_tries > 180:
+	if toolbar_dressed or toolbar_tries > 240:
 		return
 	toolbar_tries += 1
 	var parent := get_parent()
@@ -290,39 +209,25 @@ func _dress_toolbar() -> void:
 	if bar == null:
 		return
 	toolbar_dressed = true
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1.0, 0.99, 0.95, 0.90)
+	normal.set_corner_radius_all(15)
+	normal.border_color = Color(0.86, 0.79, 0.66, 0.75)
+	normal.set_border_width_all(1)
+	normal.anti_aliasing = true
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1.0, 0.99, 0.95, 1.0)
+	hover.border_color = Color(0.72, 0.62, 0.44, 0.95)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(0.94, 0.88, 0.76, 1.0)
 	var empty := StyleBoxEmpty.new()
-	var hover := StyleBoxFlat.new()
-	hover.bg_color = Color(1.0, 0.96, 0.84, 0.16)
-	hover.set_corner_radius_all(9)
-	var pressed := StyleBoxFlat.new()
-	pressed.bg_color = Color(0.30, 0.20, 0.10, 0.16)
-	pressed.set_corner_radius_all(9)
 	for child in bar.get_children():
 		if child is Button:
 			var button: Button = child
-			button.add_theme_stylebox_override("normal", empty)
+			button.add_theme_stylebox_override("normal", normal)
 			button.add_theme_stylebox_override("hover", hover)
 			button.add_theme_stylebox_override("pressed", pressed)
 			button.add_theme_stylebox_override("focus", empty)
-
-func _sync_basket_state(a: Dictionary) -> void:
-	var cloth := Paint.CLOTH_RED
-	var lit := Paint.CLOTH_RED_LIT
-	var dark := Paint.CLOTH_RED_DARK
-	if Rules.harvest_active(a):
-		cloth = Paint.CLOTH_GOLD
-		lit = Paint.CLOTH_GOLD_LIT
-		dark = Paint.CLOTH_GOLD_DARK
-	elif int(a.color) == 1:
-		cloth = Paint.CLOTH_GREEN
-		lit = Paint.CLOTH_GREEN_LIT
-		dark = Paint.CLOTH_GREEN_DARK
-	basket_state.cloth = cloth
-	basket_state.cloth_lit = lit
-	basket_state.cloth_dark = dark
-	basket_state.pulse = swap_pulse
-	basket_state.flash = catch_flash
-	basket_state.clock = clock
 
 func _tick_body(a: Dictionary, dt: float) -> void:
 	var x := float(a.pet_x)
@@ -334,12 +239,12 @@ func _tick_body(a: Dictionary, dt: float) -> void:
 	# 横向速度带来轻微侧倾：篮子像被提着走，而不是整体平移的贴纸。
 	var want_lean := 0.0 if reduced else clampf(-velocity * 0.00016, -0.055, 0.055)
 	lean = lerpf(lean, want_lean, minf(1.0, dt * 10.0))
-	bob = 0.0 if reduced else sin(clock * 2.0) * 0.7
-	# 阻尼弹簧：接取下沉、落地压缩、连击弹跳都是冲量 + 弹簧，天然可叠加。
+	bob = 0.0 if reduced else sin(clock * 1.9) * 0.6
+	# 阻尼弹簧：接取下沉、连击弹跳都是冲量 + 弹簧，天然可叠加。
 	hop_v += (-hop * 240.0 - hop_v * 19.0) * dt
 	hop = clampf(hop + hop_v * dt, -3.0, 6.0)
 	squash_v += (-(squash - 1.0) * 300.0 - squash_v * 21.0) * dt
-	squash = clampf(squash + squash_v * dt, 0.86, 1.14)
+	squash = clampf(squash + squash_v * dt, 0.88, 1.12)
 	sink_v += (-sink * 210.0 - sink_v * 17.0) * dt
 	sink = clampf(sink + sink_v * dt, -3.0, 9.0)
 	combo_scale_v += (-(combo_scale - 1.0) * 220.0 - combo_scale_v * 18.0) * dt
@@ -347,28 +252,23 @@ func _tick_body(a: Dictionary, dt: float) -> void:
 	glow_ring = maxf(0.0, glow_ring - dt * 1.1)
 	combo_flash = maxf(0.0, combo_flash - dt * 2.0)
 
-func _redraw_all() -> void:
-	queue_redraw()
-
 func _draw() -> void:
 	if activity.is_empty():
 		return
 	draw_backdrop()
-	_draw_wind()
+	_draw_field_light()
 	_draw_basket_shadow()
-	_draw_basket_handle()
+	_draw_basket_back()
 	_draw_seeds()
-	_draw_basket_interior()
 	_draw_caught()
-	# 落篮的种子画在前壁之前：被近侧篮沿挡住，才像"掉进去了"。
 	_draw_fliers(_shake_offset())
 	_draw_basket_front()
-	_draw_color_tag()
 	_draw_front_fx()
+	Paint.game_frame(self, warm, clock, reduced)
 	_draw_combo()
 	_draw_banner()
 	_draw_hud()
-	_draw_tray()
+	_draw_bar()
 	_draw_curtain()
 
 func _rank(a: Dictionary) -> int:
@@ -376,6 +276,11 @@ func _rank(a: Dictionary) -> int:
 	for threshold in C.COIN_GOALS:
 		rank += int(int(a.score) >= int(threshold))
 	return rank
+
+func _cloth_color(a: Dictionary) -> int:
+	if Rules.harvest_active(a):
+		return 2
+	return 1 if int(a.color) == 1 else 0
 
 # ---------------------------------------------------------------- events
 
@@ -385,26 +290,24 @@ func _play(event: Dictionary) -> void:
 	var level := int(activity.combo)
 	match str(event.kind):
 		"catch":
-			var target := _rim_point(event)
-			_launch_flier(at, target, kind, float(event.get("spin", 0.0)), false, int(event.value))
-			_burst(at, _seed_color(kind), 6 + mini(6, level / 4), 0)
+			_launch_flier(at, _rim_point(event), kind, float(event.get("spin", 0.0)), false, int(event.value))
+			_burst(at, Paint.seed_color(kind), 5 + mini(5, level / 5), 0)
 			_audio("catch", level)
 			_flash_combo()
 		"gold":
-			var target := _rim_point(event)
-			_launch_flier(at, target, kind, float(event.get("spin", 0.0)), true, int(event.value))
+			_launch_flier(at, _rim_point(event), kind, float(event.get("spin", 0.0)), true, int(event.value))
 			_spark(at, 1.2)
-			_ring(at, Color("ffd873"), 1.0)
-			_burst(at, Color("ffd873"), 14, 1)
-			_popup("+%d" % int(event.value), at + Vector2(0, -6), 21, Color("c8891f"), true)
+			_ring(at, Paint.GOLD, 1.0)
+			_burst(at, Paint.GOLD, 12, 0)
+			_popup("+%d" % int(event.value), at + Vector2(0, -6), 20, Paint.GOLD_DEEP, true)
 			_audio("gold", level)
 			_celebrate()
 			_flash_combo()
 		"hurt":
 			hurt_tint = 1.0
 			shake = 0.55 if kind != C.Kind.THORN else 0.8
-			_popup("%d" % int(event.value), at + Vector2(0, -4), 17, Color("b2452f"), true)
-			_burst(at, Color("b06a52"), 6, 2)
+			_popup("%d" % int(event.value), at + Vector2(0, -4), 17, Paint.RED_DEEP, true)
+			_burst(at, Color("8d5b63"), 6, 2)
 			_audio("thorn" if kind == C.Kind.THORN else "wrong", 0)
 			_despair()
 		"miss":
@@ -413,24 +316,26 @@ func _play(event: Dictionary) -> void:
 		"combo":
 			if int(event.value) == 0:
 				combo_flash = 1.0
-			elif int(event.value) >= 10:
-				_banner("%d 连击" % int(event.value), _combo_title(int(event.value)), 0.8, "combo")
+			elif int(event.value) >= 5:
+				combo_title = _combo_title(int(event.value))
+				combo_title_time = 1.3
 				_audio("combo", int(event.value))
 		"harvest":
 			_banner("丰收时刻", "任意颜色都能接 · 种子变密", 1.9, "harvest")
 			flash = 1.0
 			glow_ring = 1.0
-			_ring(Vector2(activity.pet_x, RIM_Y), Color("ffd873"), 2.2)
-			_burst(Vector2(activity.pet_x, RIM_Y), Color("ffdf8d"), 20, 1)
-			_leaf_burst(Vector2(activity.pet_x, RIM_Y), 4)
+			_ring(Vector2(activity.pet_x, RIM_Y), Paint.GOLD, 2.2)
+			_burst(Vector2(activity.pet_x, RIM_Y), Color("ffe3a2"), 18, 0)
+			_leaf_burst(Vector2(activity.pet_x, RIM_Y), 5)
 			_audio("harvest", 0)
 			_celebrate()
 		"finale":
 			_banner("终局丰收", "最后 10 秒 · 全部种子都算分", 2.4, "finale")
 			flash = 1.0
 			glow_ring = 1.0
-			_ring(Vector2(activity.pet_x, RIM_Y), Color("ffcf6b"), 2.6)
-			_burst(Vector2(activity.pet_x, RIM_Y), Color("ffe0a0"), 24, 1)
+			_ring(Vector2(activity.pet_x, RIM_Y), Paint.GOLD, 2.6)
+			_burst(Vector2(activity.pet_x, RIM_Y), Color("ffe8b4"), 22, 0)
+			_leaf_burst(Vector2(activity.pet_x, RIM_Y), 4)
 			_audio("finale", 0)
 			_celebrate()
 		"harvest_warn":
@@ -439,7 +344,7 @@ func _play(event: Dictionary) -> void:
 		"harvest_end":
 			var extra := int(activity.get("harvest", {}).get("extra", 0))
 			_banner("丰收收获", "接住 %d 颗 · 额外 +%d 分" % [int(event.value), extra], 1.6, "reward")
-			_popup("+%d" % extra, Vector2(activity.pet_x, RIM_Y - 14), 22, Color("c8891f"), true)
+			_popup("+%d" % extra, Vector2(activity.pet_x, RIM_Y - 16), 21, Paint.GOLD_DEEP, true)
 			_audio("harvest_end", 0)
 		"stage":
 			var info := C.stage(int(event.value))
@@ -450,11 +355,11 @@ func _play(event: Dictionary) -> void:
 				_audio("energy", 0)
 		"finish":
 			_audio("finish", 0)
-			_burst(Vector2(240, 210), Color("f4dc9a"), 14, 1)
+			_burst(Vector2(240, 210), Color("f4dc9a"), 12, 0)
 
 func _rim_point(event: Dictionary) -> Vector2:
-	var x := clampf(float(event.x), float(activity.pet_x) - 26.0, float(activity.pet_x) + 26.0)
-	return Vector2(x, RIM_Y + 6.0)
+	var x := clampf(float(event.x), float(activity.pet_x) - 27.0, float(activity.pet_x) + 27.0)
+	return Vector2(x, RIM_Y + 3.0)
 
 func _combo_title(value: int) -> String:
 	if value >= 50:
@@ -477,16 +382,16 @@ func _banner(title: String, sub: String, life: float, kind: String) -> void:
 	banner_kind = kind
 	banner_punch = 1.0
 
-## 接住好东西：篮子向上一顶 + 压缩回弹，没有角色也能读出"接得漂亮"。
+## 接住好东西：篮子向上一顶 + 压缩回弹。
 func _celebrate() -> void:
-	hop_v += 24.0
+	hop_v += 22.0
 	squash_v -= 6.0
 
-## 接错：向下沉、压扁，再轻微晃一下，不靠角色表情。
+## 接错：向下沉、压扁，再轻微晃一下。
 func _despair() -> void:
-	hop_v -= 10.0
-	squash_v += 16.0
-	sink_v += 16.0
+	hop_v -= 9.0
+	squash_v += 14.0
+	sink_v += 15.0
 
 func _flash_combo() -> void:
 	combo_flash = maxf(combo_flash, 0.55)
@@ -516,12 +421,12 @@ func _burst(at: Vector2, tint: Color, count: int, kind: int) -> void:
 		var angle := TAU * float(spawned) / float(maxi(1, count)) + float(spawned) * 0.8
 		particle.kind = kind
 		particle.age = 0.0
-		particle.life = 0.38 + 0.2 * float(spawned % 3)
+		particle.life = 0.34 + 0.18 * float(spawned % 3)
 		particle.at = at
-		particle.velocity = Vector2.from_angle(angle) * (30.0 + 20.0 * float((spawned * 7) % 5))
+		particle.velocity = Vector2.from_angle(angle) * (26.0 + 22.0 * float((spawned * 7) % 5))
 		particle.spin = float(spawned % 5) - 2.0
 		particle.turn = 0.0
-		particle.psize = 1.7 + float(spawned % 3) * 0.7
+		particle.psize = 1.8 + float(spawned % 3) * 0.7
 		particle.tint = tint
 		spawned += 1
 
@@ -534,7 +439,7 @@ func _leaf_burst(at: Vector2, count: int) -> void:
 			particle.age = 0.0
 			particle.life = 0.9 + 0.3 * float(i % 3)
 			particle.at = at + Vector2((float(i) - 1.5) * 6.0, 0)
-			particle.velocity = Vector2((float(i) - 1.5) * 22.0, -54.0 - 10.0 * float(i % 3))
+			particle.velocity = Vector2((float(i) - 1.5) * 20.0, -50.0 - 10.0 * float(i % 3))
 			particle.spin = 0.0
 			particle.turn = 5.0 + float(i)
 			particle.psize = 3.0
@@ -547,7 +452,7 @@ func _ring(at: Vector2, tint: Color, strength: float) -> void:
 			continue
 		particle.kind = 4
 		particle.age = 0.0
-		particle.life = 0.6
+		particle.life = 0.55
 		particle.at = at
 		particle.velocity = Vector2(strength, 0)
 		particle.tint = tint
@@ -562,7 +467,7 @@ func _popup(text: String, at: Vector2, fsize: int, tint: Color, heavy: bool) -> 
 			break
 	var stacked := 0
 	for popup in pops:
-		if float(popup.life) > 0.0 and Vector2(popup.at).distance_to(at) < 28.0:
+		if float(popup.life) > 0.0 and Vector2(popup.at).distance_to(at) < 26.0:
 			stacked += 1
 	slot.text = text
 	slot.age = 0.0
@@ -570,7 +475,7 @@ func _popup(text: String, at: Vector2, fsize: int, tint: Color, heavy: bool) -> 
 	slot.at = at + Vector2(0, -8.0 * float(stacked))
 	slot.fsize = fsize
 	slot.tint = tint
-	slot.rise = 36.0 if heavy else 28.0
+	slot.rise = 34.0 if heavy else 26.0
 	slot.heavy = heavy
 
 func _launch_flier(from: Vector2, to: Vector2, kind: int, spin: float, heavy: bool, points: int) -> void:
@@ -580,7 +485,7 @@ func _launch_flier(from: Vector2, to: Vector2, kind: int, spin: float, heavy: bo
 			slot = flier
 			break
 	slot.age = 0.0
-	slot.life = 0.13 if not heavy else 0.15
+	slot.life = 0.16 if heavy else 0.14
 	slot.from = from
 	slot.to = to
 	slot.kind = kind
@@ -613,7 +518,7 @@ func _tick_effects(dt: float) -> void:
 		if float(particle.age) >= float(particle.life):
 			particle.life = 0.0
 			continue
-		var pull := 150.0 if int(particle.kind) in [0, 1] else (70.0 if int(particle.kind) == 5 else 0.0)
+		var pull := 120.0 if int(particle.kind) == 0 else (60.0 if int(particle.kind) == 5 else 0.0)
 		particle.velocity = Vector2(particle.velocity) - Vector2(0, pull) * dt
 		particle.at = Vector2(particle.at) + Vector2(particle.velocity) * dt
 		particle.turn = float(particle.turn) + float(particle.spin) * dt
@@ -640,17 +545,17 @@ func _tick_effects(dt: float) -> void:
 
 ## 种子落进篮子的瞬间：下沉冲量 + 粒子 + 分数弹出。多个接取会自然叠加。
 func _land(at: Vector2, kind: int, heavy: bool, points: int) -> void:
-	sink_v += 46.0 if heavy else 28.0
-	squash_v += 5.0 if heavy else 2.4
-	hop_v += 7.0 if heavy else 3.0
+	sink_v += 44.0 if heavy else 26.0
+	squash_v += 5.0 if heavy else 2.2
+	hop_v += 6.0 if heavy else 2.5
 	catch_flash = maxf(catch_flash, 0.7 if not heavy else 1.0)
-	_burst(Vector2(at.x, at.y - 2.0), _seed_color(kind).lightened(0.1), 5, 0)
-	_leaf_burst(Vector2(at.x, at.y - 4.0), 2 if not heavy else 3)
+	_burst(Vector2(at.x, at.y - 2.0), Paint.seed_color(kind).lightened(0.12), 4, 0)
+	_leaf_burst(Vector2(at.x, at.y - 4.0), 1 if not heavy else 2)
 	if not heavy and points > 0:
-		var tint := _seed_color(kind).darkened(0.12)
+		var tint: Color = Paint.seed_color(kind).darkened(0.18)
 		if kind == C.Kind.RAINBOW:
 			tint = Color("8a5f14")
-		_popup("+%d" % points, Vector2(at.x, at.y - 20.0), 16, tint, false)
+		_popup("+%d" % points, Vector2(at.x, at.y - 20.0), 15, tint, false)
 	caught.append({"kind": kind, "age": 0.0})
 	if heavy:
 		_spark(at, 1.0)
@@ -661,224 +566,93 @@ func _override_texture() -> Texture2D:
 	if _backdrop_checked:
 		return _backdrop_texture
 	_backdrop_checked = true
-	if ResourceLoader.exists(BACKDROP_OVERRIDE):
-		_backdrop_texture = load(BACKDROP_OVERRIDE)
+	if ResourceLoader.exists(BACKDROP):
+		_backdrop_texture = load(BACKDROP)
 	return _backdrop_texture
 
-## 静态背景烘焙：整幅田园只画一次，之后每帧只贴一张纹理。
-## 无头模式没有真实渲染器，退回铺底色，保证测试不断言画面。
-func _build_backdrop_layer() -> void:
-	# 有手绘背景板时不再烘焙程序背景，省掉一个 SubViewport。
-	if DisplayServer.get_name() == "headless" or _override_texture() != null:
-		return
-	backdrop_layer = SubViewport.new()
-	backdrop_layer.size = Vector2i(int(FIELD.size.x), int(FIELD.size.y))
-	backdrop_layer.transparent_bg = true
-	backdrop_layer.disable_3d = true
-	backdrop_layer.render_target_update_mode = SubViewport.UPDATE_ONCE
-	add_child(backdrop_layer)
-	backdrop_painter = Backdrop.new()
-	backdrop_painter.size = Vector2(FIELD.size.x, FIELD.size.y)
-	backdrop_layer.add_child(backdrop_painter)
-
-## 操作台静态层：只画一次，之后每帧贴一张纹理。2 倍分辨率烘焙，缩放时边缘更干净。
-func _build_tray_layer() -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	tray_layer = SubViewport.new()
-	tray_layer.size = Vector2i(960, 124)
-	tray_layer.transparent_bg = true
-	tray_layer.disable_3d = true
-	tray_layer.render_target_update_mode = SubViewport.UPDATE_ONCE
-	add_child(tray_layer)
-	var painter := TrayChrome.new()
-	painter.position = Vector2.ZERO
-	painter.size = Vector2(480, 62)
-	painter.scale = Vector2(2, 2)
-	painter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tray_layer.add_child(painter)
-
-## 种子纹理：五种各烘一张，之后下落只画一次贴图。
-func _build_seed_layers() -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	for kind in range(5):
-		var vp := SubViewport.new()
-		vp.size = Vector2i(192, 192)
-		vp.transparent_bg = true
-		vp.disable_3d = true
-		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-		add_child(vp)
-		var painter := SeedSprite.new()
-		painter.kind = kind
-		painter.size = Vector2(96, 96)
-		painter.scale = Vector2(2, 2)
-		painter.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vp.add_child(painter)
-		seed_textures[kind] = vp
-
-func _refresh_backdrop() -> void:
-	if backdrop_layer == null or backdrop_painter == null:
-		return
-	backdrop_painter.setup(int(activity.get("stage", 1)))
-	backdrop_layer.render_target_update_mode = SubViewport.UPDATE_ONCE
-
 func draw_backdrop() -> void:
-	var a := activity
-	if a.is_empty():
+	var art := _override_texture()
+	if art == null:
+		# 无头模式或素材缺失：铺两块底色，测试不断言画面。
+		draw_rect(Rect2(0, 0, 480, 210), Color("cfe3d2"))
+		draw_rect(Rect2(0, 210, 480, 190), Color("a8c07a"))
 		return
-	var override_art := _override_texture()
-	if override_art != null:
-		# 四个阶段只做极轻的色温偏移：太阳角度不变，光色一点点转暖。
-		var tint := Color(1.0, 1.0, 1.0)
-		match int(a.stage):
-			2:
-				tint = Color(1.03, 1.0, 0.96)
-			3:
-				tint = Color(1.06, 1.0, 0.91)
-			4:
-				tint = Color(1.09, 0.985, 0.87)
-		draw_texture_rect(override_art, FIELD, false, tint)
-		_draw_field_light(a)
-		return
-	if backdrop_layer != null:
-		# 先铺同色底，再盖烘焙纹理：纹理还没出来时看到的是底色，出来就被整块盖住。
-		draw_rect(FIELD, Color("a9ca7c"))
-		if backdrop_warmup < 3:
-			backdrop_warmup += 1
-			backdrop_layer.render_target_update_mode = SubViewport.UPDATE_ONCE
-		var texture := backdrop_layer.get_texture()
-		if texture != null:
-			draw_texture_rect(texture, FIELD, false)
-		_draw_field_light(a)
-		return
-	_draw_procedural_backdrop()
-
-## 无头模式（测试）没有渲染器，背景只铺底色：不实例化任何节点，也不逐帧分配。
-func _draw_procedural_backdrop() -> void:
-	draw_rect(Rect2(0, 0, FIELD.size.x, 148.0), Color("c9e8ee"))
-	draw_rect(Rect2(0, 148.0, FIELD.size.x, FIELD.size.y - 148.0), Color("a9ca7c"))
-	_draw_field_light(activity)
-
-## 风：贴着画面前缘的草叶摆动 + 高空浮尘。低频、小幅度，不干扰判读。
-func _draw_wind() -> void:
-	if reduced:
-		return
-	var gust := sin(clock * 0.9) * 0.6 + sin(clock * 1.7 + 1.2) * 0.4
-	for i in range(10):
-		var x := 6.0 + float(i) * 9.0
-		var tall := 20.0 + float((i * 5) % 4) * 6.0
-		var sway := sin(clock * 1.4 + float(i) * 0.7) * (2.2 + gust * 1.6)
-		var base := Vector2(x, 366.0 + float(i % 3) * 5.0)
-		draw_line(base, base + Vector2(sway, -tall), Color(0.34, 0.48, 0.22, 0.55), 1.4, true)
-	for i in range(6):
-		var x := 470.0 - float(i) * 9.0
-		var tall := 18.0 + float((i * 7) % 4) * 6.0
-		var sway := sin(clock * 1.3 + float(i) * 0.9) * (2.0 + gust * 1.4)
-		var base := Vector2(x, 368.0 + float(i % 3) * 4.0)
-		draw_line(base, base + Vector2(sway, -tall), Color(0.34, 0.48, 0.22, 0.55), 1.4, true)
-	# 浮尘：确定性伪随机，不占粒子池
-	for i in range(10):
-		var seed := float(i) * 0.618
-		var drift := sin(clock * 0.4 + float(i) * 1.9) * 12.0
-		var x := 20.0 + fmod(seed * 431.0 + drift + clock * (4.0 + seed * 5.0), 440.0)
-		var y := 120.0 + fmod(seed * 260.0 + clock * 6.0, 210.0)
-		var fade := 0.5 + 0.5 * sin(clock * 0.8 + float(i))
-		draw_circle(Vector2(x, y), 1.0 + seed * 0.9, Color(1.0, 0.98, 0.86, 0.16 * fade), true, -1.0, true)
-
-
-func _draw_field_light(a: Dictionary) -> void:
-	var sprint: bool = float(a.duration) - float(a.elapsed) <= 12.0 and not a.ended
+	# 四个阶段只做极轻的色温偏移：太阳角度不变，光色一点点转暖。
+	var tint := Color(1.0, 1.0, 1.0)
+	match int(activity.get("stage", 1)):
+		2:
+			tint = Color(1.02, 1.0, 0.97)
+		3:
+			tint = Color(1.04, 1.0, 0.94)
+		4:
+			tint = Color(1.06, 0.99, 0.90)
+	# 丰收 / 终局：整幅画转成暖金色的夕照调子（是给画本身调色，不是叠一层黄罩）。
 	if warm > 0.01:
-		# 暖光：从左上太阳方向压下来的一层，越往下越淡，不做整屏黄色遮罩。
-		for i in range(8):
-			var t := float(i) / 7.0
-			draw_rect(Rect2(0, 0, FIELD.size.x, 52.0 + t * 24.0),
-				Color(1.0, 0.84, 0.48, (0.048 - t * 0.004) * warm))
-		# 漂浮光尘
-		for i in range(16):
-			var seed := float(i) * 0.618
-			var drift_x := sin(clock * 0.5 + float(i) * 1.7) * 9.0
-			var x := 8.0 + fmod(seed * 451.0 + drift_x, FIELD.size.x - 16.0)
-			var rise := fmod(clock * (16.0 + seed * 14.0) + seed * 260.0, 262.0)
-			var y := FIELD.end.y - 20.0 - rise
-			var fade := clampf(rise / 40.0, 0.0, 1.0) * clampf((262.0 - rise) / 90.0, 0.0, 1.0)
-			draw_circle(Vector2(x, y), 1.1 + seed * 1.3,
-				Color(1.0, 0.92, 0.62, 0.30 * warm * fade), true, -1.0, true)
-		var origin := Vector2(float(a.pet_x), RIM_Y - 6.0)
+		tint = tint.lerp(Color(1.11, 0.925, 0.73), warm * 0.86)
+	draw_texture_rect(art, FIELD, false, tint)
+
+func _draw_field_light() -> void:
+	var a := activity
+	if warm > 0.01:
+		# 丰收：从篮子向上散开的暖光 + 光尘，不做整屏黄色遮罩。
+		var origin := Vector2(float(a.pet_x), RIM_Y - 4.0)
+		var r := 250.0
+		draw_texture_rect(Paint.TEX_GLOW, Rect2(origin.x - r, origin.y - r * 0.9, r * 2, r * 1.8), false,
+			Color(1.0, 0.94, 0.74, 0.46 * warm))
+
+		# 飘落的花瓣：丰收时环境里一直有东西在动，但数量克制
 		for i in range(7):
-			var angle := TAU * float(i) / 7.0 + glow_pulse * 0.10
-			var spread := 0.13
+			var sp := float(i) * 0.37 + 0.11
+			var px := 40.0 + fmod(sp * 397.0 + sin(clock * 0.6 + float(i)) * 26.0, 400.0)
+			var fall := fmod(clock * (18.0 + sp * 16.0) + sp * 320.0, 360.0)
+			var py := -10.0 + fall
+			var sway := sin(clock * 1.2 + float(i) * 1.4) * 0.7
+			var alpha_p := 0.55 * warm * clampf(fall / 40.0, 0.0, 1.0) * clampf((360.0 - fall) / 60.0, 0.0, 1.0)
+			draw_set_transform(Vector2(px, py), sway, Vector2(1.0, 1.0))
+			draw_texture_rect(Paint.TEX_PETAL, Rect2(-7, -10, 14, 20), false,
+				Color(1.0, 0.90, 0.58, alpha_p * 1.25))
+			draw_set_transform(Vector2.ZERO)
+		for i in range(7):
+			var angle := TAU * float(i) / 7.0 + glow_pulse * 0.08
+			var spread := 0.10
 			draw_colored_polygon(PackedVector2Array([
-				origin + Vector2.from_angle(angle - spread) * 24.0,
-				origin + Vector2.from_angle(angle - spread) * 236.0,
-				origin + Vector2.from_angle(angle + spread) * 236.0,
-				origin + Vector2.from_angle(angle + spread) * 24.0]),
-				Color(1.0, 0.90, 0.55, 0.065 * warm))
+				origin + Vector2.from_angle(angle - spread) * 26.0,
+				origin + Vector2.from_angle(angle - spread) * 230.0,
+				origin + Vector2.from_angle(angle + spread) * 230.0,
+				origin + Vector2.from_angle(angle + spread) * 26.0]),
+				Color(1.0, 0.92, 0.62, 0.075 * warm))
+		# 光尘：从下往上飘，靠近篮子最亮
+		for i in range(18):
+			var seed := float(i) * 0.618
+			var drift_x := sin(clock * 0.5 + float(i) * 1.7) * 10.0
+			var x := 20.0 + fmod(seed * 451.0 + drift_x, 440.0)
+			var rise := fmod(clock * (14.0 + seed * 12.0) + seed * 260.0, 250.0)
+			var y := 330.0 - rise
+			var fade := clampf(rise / 40.0, 0.0, 1.0) * clampf((250.0 - rise) / 90.0, 0.0, 1.0)
+			var dot := 3.4 + seed * 3.0
+			draw_texture_rect(Paint.TEX_DOT, Rect2(x - dot, y - dot, dot * 2, dot * 2), false,
+				Color(1.0, 0.95, 0.72, 0.85 * warm * fade))
+		# 画面边缘的暖光圈：四条软边，像夕照从画面外渗进来
+		var edge := 26.0
+		for i in range(3):
+			var inset := edge * float(i)
+			var alpha_edge := (0.17 - 0.045 * float(i)) * warm
+			draw_texture_rect(Paint.TEX_GLOW, Rect2(inset, inset - 40, 480 - inset * 2, 80), false,
+				Color(1.0, 0.84, 0.50, alpha_edge))
+			draw_texture_rect(Paint.TEX_GLOW, Rect2(inset, 400 - inset - 40, 480 - inset * 2, 80), false,
+				Color(1.0, 0.86, 0.54, alpha_edge))
+			draw_texture_rect(Paint.TEX_GLOW, Rect2(inset - 40, inset, 80, 400 - inset * 2), false,
+				Color(1.0, 0.84, 0.50, alpha_edge))
+			draw_texture_rect(Paint.TEX_GLOW, Rect2(480 - inset - 40, inset, 80, 400 - inset * 2), false,
+				Color(1.0, 0.84, 0.50, alpha_edge))
 		if glow_ring > 0.0:
 			var k := 1.0 - glow_ring
-			draw_arc(origin, 20.0 + k * 210.0, 0, TAU, 44,
-				Color(1.0, 0.86, 0.52, 0.42 * glow_ring), 3.0 + 5.0 * glow_ring, true)
-		# 画面四周的暖光：四条很宽的软边，像夕照从边缘渗进来。
-		var band := 34.0
-		for i in range(4):
-			var inset := band * float(i) * 0.6
-			var alpha_edge := (0.055 - 0.012 * float(i)) * warm
-			draw_rect(Rect2(inset, inset, FIELD.size.x - inset * 2.0, 6.0),
-				Color(1.0, 0.82, 0.46, alpha_edge))
-			draw_rect(Rect2(inset, FIELD.end.y - inset - 6.0, FIELD.size.x - inset * 2.0, 6.0),
-				Color(1.0, 0.86, 0.54, alpha_edge))
-			draw_rect(Rect2(inset, inset, 6.0, FIELD.size.y - inset * 2.0),
-				Color(1.0, 0.84, 0.50, alpha_edge))
-			draw_rect(Rect2(FIELD.end.x - inset - 6.0, inset, 6.0, FIELD.size.y - inset * 2.0),
-				Color(1.0, 0.84, 0.50, alpha_edge))
-
-	if sprint:
+			draw_arc(origin, 24.0 + k * 200.0, 0, TAU, 40,
+				Color(1.0, 0.88, 0.54, 0.34 * glow_ring), 2.0 + 4.0 * glow_ring, true)
+	if sprint_seen and not bool(a.ended):
 		# 冲刺只提示在顶部一条窄光带上，频率压到 0.7Hz，不闪。
 		var pulse := 0.5 + 0.5 * sin(clock * 4.4)
-		for i in range(3):
-			draw_rect(Rect2(0, float(i) * 2.0, FIELD.size.x, 2.0),
-				Color(0.88, 0.44, 0.28, (0.10 - float(i) * 0.028) * (0.55 + 0.45 * pulse)))
-
-
-# ---------------------------------------------------------------- 种子
-
-func _draw_seeds() -> void:
-	var a := activity
-	var offset := _shake_offset() * 0.4
-	for seed in a.seeds:
-		var at := Vector2(seed.x, seed.y) + offset
-		var alpha := clampf(float(seed.t) / 0.16, 0.0, 1.0)
-		if float(seed.y) > C.CATCH_BOTTOM:
-			alpha *= clampf((C.MISS_Y - float(seed.y)) / 14.0, 0.0, 1.0)
-		var sway := 0.0 if reduced else sin(float(seed.t) * 1.7 + float(seed.phase)) * 0.14
-		var angle := float(seed.spin) * float(seed.t) * 0.42 + sway
-		_draw_seed_trail(at, int(seed.kind), angle, alpha)
-		_draw_seed(at, int(seed.kind), angle, 1.0, alpha)
-
-## 拖尾：只在种子后面留两团很淡的同色残影，不改变轮廓判读。
-func _draw_seed_trail(at: Vector2, kind: int, angle: float, alpha: float) -> void:
-	if reduced or alpha < 0.55:
-		return
-	var tint := _seed_color(kind)
-	for i in range(2):
-		var offset := Vector2(-angle * 6.0 * float(i + 1), -11.0 * float(i + 1) - 3.0)
-		draw_colored_polygon(Paint.shift(Paint.ellipse(4.6 - float(i) * 1.5, 6.0 - float(i) * 1.6, 12),
-			at + offset), Color(tint, (0.10 - float(i) * 0.035) * alpha))
-
-func _draw_seed(at: Vector2, kind: int, angle: float, scale: float, alpha: float) -> void:
-	if alpha <= 0.004 or scale <= 0.001:
-		return
-	var visual := 1.18 if kind == C.Kind.GOLD else (1.06 if kind == C.Kind.RAINBOW else 1.0)
-	var layer: SubViewport = seed_textures.get(kind)
-	if layer != null and seed_ready:
-		var texture := layer.get_texture()
-		if texture != null:
-			draw_set_transform(at, angle, Vector2(scale * visual, scale * visual))
-			draw_texture_rect(texture, Rect2(-48, -48, 96, 96), false, Color(1, 1, 1, alpha))
-			draw_set_transform(Vector2.ZERO)
-			return
-	Paint.seed_at(self, at, kind, angle, scale, alpha)
+		draw_rect(Rect2(0, 0, 480, 3), Color(0.90, 0.44, 0.26, 0.16 * (0.55 + 0.45 * pulse)))
 
 # ---------------------------------------------------------------- 篮子
 
@@ -889,14 +663,11 @@ func _draw_basket_shadow() -> void:
 	var lift := maxf(0.0, hop) + maxf(0.0, sink) * 0.4
 	Paint.basket_shadow(self, _basket_origin(), basket_scale, lift)
 
-func _draw_basket_handle() -> void:
-	# 提手随移动方向轻摆：幅度很小，只让篮子看起来是被"提着"的。
-	var sway := 0.0 if reduced else sin(clock * 1.7) * 0.012 + lean * 0.6
-	Paint.basket_handle(self, _basket_origin(), basket_scale, lean, sway)
-
-func _draw_basket_interior() -> void:
-	Paint.basket_interior(self, _basket_origin(), basket_scale * (1.0 + swap_pulse * 0.03),
-		lean, basket_state)
+func _draw_basket_back() -> void:
+	var at := _basket_origin()
+	var state := _cloth_color(activity)
+	Paint.basket_back(self, at, basket_scale * (1.0 + swap_pulse * 0.02), lean)
+	Paint.cloth_well(self, at, basket_scale * (1.0 + swap_pulse * 0.02), lean, state)
 
 ## 篮里的种子：越靠后越小、越暗，形成堆叠的深度。
 func _draw_caught() -> void:
@@ -910,18 +681,61 @@ func _draw_caught() -> void:
 		var fade := clampf((2.6 - age) / 0.6, 0.0, 1.0)
 		var settle := clampf(age / 0.18, 0.0, 1.0)
 		var slot := i - float(caught.size() - 1) * 0.5
-		var back := 1.0 - clampf(absf(slot) / 2.0, 0.0, 1.0) * 0.16
-		var pos := at + Vector2(slot * 10.5 * scale, (2.6 - (1.0 - settle) * 10.0) * scale)
-		_draw_seed(pos, int(entry.kind), slot * 0.35, scale * (0.30 + 0.05 * settle) * back, fade)
+		var back := 1.0 - clampf(absf(slot) / 2.0, 0.0, 1.0) * 0.18
+		var pos := at + Vector2(slot * 10.0 * scale, (1.0 - (1.0 - settle) * 9.0) * scale)
+		Paint.seed_at(self, pos, int(entry.kind), slot * 0.35, scale * (0.30 + 0.05 * settle) * back, fade)
 
 func _draw_basket_front() -> void:
-	Paint.basket_body(self, _basket_origin(), basket_scale, lean, basket_state)
+	var at := _basket_origin()
+	var state := _cloth_color(activity)
+	Paint.basket_front(self, at, basket_scale, lean)
+	Paint.cloth_drape(self, at, basket_scale, lean, state)
+	# 颜色状态：口沿上一圈柔和的状态光，红/绿/金各一种，快速移动时也能读出来。
+	var tint: Color = Paint.RED if state == 0 else (Paint.GREEN if state == 1 else Paint.GOLD)
+	var strength := 0.22 + swap_pulse * 1.8 + catch_flash * 0.5 + (0.55 if state == 2 else 0.0)
+	Paint.rim_light(self, at, basket_scale, tint, strength)
 
-## 第三重识别：篮子边上的种子吊牌。跟着篮子走，永远在操作主体旁边。
-func _draw_color_tag() -> void:
-	var kind := C.Kind.RAINBOW if Rules.harvest_active(activity) else \
-		(C.Kind.RED if int(activity.color) == 0 else C.Kind.GREEN)
-	Paint.basket_badge(self, _basket_origin(), basket_scale, kind, swap_pulse)
+# ---------------------------------------------------------------- 种子
+
+func _draw_seeds() -> void:
+	var a := activity
+	var offset := _shake_offset() * 0.4
+	for seed in a.seeds:
+		var at := Vector2(seed.x, seed.y) + offset
+		var alpha := clampf(float(seed.t) / 0.16, 0.0, 1.0)
+		if float(seed.y) > C.CATCH_BOTTOM:
+			alpha *= clampf((C.MISS_Y - float(seed.y)) / 14.0, 0.0, 1.0)
+		var sway := 0.0 if reduced else sin(float(seed.t) * 1.7 + float(seed.phase)) * 0.12
+		var angle := float(seed.spin) * float(seed.t) * 0.38 + sway
+		var kind := int(seed.kind)
+		if kind == C.Kind.RAINBOW and not reduced:
+			_draw_rainbow_trail(at, angle, alpha)
+		Paint.seed_glow(self, at, kind, 1.0, alpha * 0.9)
+		Paint.seed_at(self, at, kind, angle, 1.0, alpha)
+
+## 彩虹种子的拖尾：几片很淡的彩光跟在后面，不改变轮廓判读。
+func _draw_rainbow_trail(at: Vector2, angle: float, alpha: float) -> void:
+	if alpha < 0.5:
+		return
+	for i in range(3):
+		var off := Vector2(-angle * 5.0 * float(i + 1), -10.0 * float(i + 1) - 2.0)
+		var r := 9.0 - float(i) * 2.2
+		var tint: Color = [Color(1.0, 0.72, 0.78), Color(0.72, 0.92, 0.78), Color(0.78, 0.80, 1.0)][i]
+		draw_texture_rect(Paint.TEX_DOT, Rect2(at.x + off.x - r, at.y + off.y - r, r * 2, r * 2), false,
+			Color(tint, (0.26 - float(i) * 0.07) * alpha))
+
+func _draw_fliers(offset: Vector2) -> void:
+	for flier in fliers:
+		if float(flier.life) <= 0.0:
+			continue
+		var t := clampf(float(flier.age) / maxf(0.001, float(flier.life)), 0.0, 1.0)
+		var from: Vector2 = flier.from
+		var to: Vector2 = flier.to
+		var ctrl := from + Vector2((to.x - from.x) * 0.25, -5.0)
+		var pos := from.lerp(ctrl, t).lerp(ctrl.lerp(to, t), t) + offset
+		var scale := lerpf(1.0, 0.62, ease(t, 0.5))
+		var alpha := lerpf(1.0, 0.0, maxf(0.0, (t - 0.68) / 0.32))
+		Paint.seed_at(self, pos, int(flier.kind), float(flier.spin) + t * 1.6, scale, alpha)
 
 # ---------------------------------------------------------------- front fx
 
@@ -936,9 +750,9 @@ func _draw_front_fx() -> void:
 	_draw_particles(offset)
 	_draw_pops(offset)
 	if hurt_tint > 0.0:
-		draw_rect(FIELD, Color(0.85, 0.28, 0.22, 0.09 * hurt_tint))
+		draw_rect(FIELD, Color(0.72, 0.24, 0.20, 0.08 * hurt_tint))
 	if flash > 0.0:
-		draw_rect(FIELD, Color(1.0, 0.94, 0.72, 0.12 * flash))
+		draw_rect(FIELD, Color(1.0, 0.94, 0.74, 0.10 * flash))
 
 func _draw_sparks(offset: Vector2) -> void:
 	if _spark_frames == null and ResourceLoader.exists(SPARK_SHEET):
@@ -950,27 +764,11 @@ func _draw_sparks(offset: Vector2) -> void:
 			continue
 		var t := float(sprite.age) / maxf(0.001, float(sprite.life))
 		var frame := clampi(int(t * 4.0), 0, 3)
-		var extent := 30.0 * float(sprite.scale) * lerpf(0.7, 1.0, minf(1.0, t * 3.0))
+		var extent := 28.0 * float(sprite.scale) * lerpf(0.7, 1.0, minf(1.0, t * 3.0))
 		var alpha := 1.0 - maxf(0.0, (t - 0.6) / 0.4)
 		draw_texture_rect_region(_spark_frames,
 			Rect2(Vector2(sprite.at) + offset - Vector2(extent, extent) * 0.5, Vector2(extent, extent)),
 			Rect2(frame * 128, 0, 128, 128), Color(1, 1, 1, alpha * 0.9))
-
-## 接取第一段：种子带着原来的旋转继续飞进篮口（0–130ms）。
-func _draw_fliers(offset: Vector2) -> void:
-	for flier in fliers:
-		if float(flier.life) <= 0.0:
-			continue
-		var t := clampf(float(flier.age) / maxf(0.001, float(flier.life)), 0.0, 1.0)
-		var from: Vector2 = flier.from
-		var to: Vector2 = flier.to
-		# 抓到的种子已经在篮口内侧了，弧线只做一个很小的前抛，不再往上弹。
-		var ctrl := from + Vector2((to.x - from.x) * 0.25, -4.0)
-		var pos := from.lerp(ctrl, t).lerp(ctrl.lerp(to, t), t) + offset
-		var scale := lerpf(1.0, 0.66, ease(t, 0.5))
-		var alpha := lerpf(1.0, 0.0, maxf(0.0, (t - 0.72) / 0.28))
-		draw_set_transform(Vector2.ZERO)
-		_draw_seed(pos, int(flier.kind), float(flier.spin) + t * 1.6, scale, alpha)
 
 func _draw_particles(offset: Vector2) -> void:
 	for particle in particles:
@@ -983,23 +781,26 @@ func _draw_particles(offset: Vector2) -> void:
 		match int(particle.kind):
 			4:
 				var radius := 12.0 + 34.0 * t * float(particle.velocity.x)
-				draw_arc(at, radius, 0, TAU, 26, Color(tint, (1.0 - t) * .8), 2.4, true)
+				draw_arc(at, radius, 0, TAU, 28, Color(tint, (1.0 - t) * 0.7), 2.2, true)
 			1:
-				draw_circle(at, float(particle.psize) * 1.9, Color(tint, alpha), true, -1.0, true)
-				draw_circle(at, float(particle.psize) * 0.85, Color(1, 1, 0.95, alpha * .9), true, -1.0, true)
+				var r := float(particle.psize) * 2.6
+				draw_texture_rect(Paint.TEX_DOT, Rect2(at.x - r, at.y - r, r * 2, r * 2), false,
+					Color(tint, alpha))
 			2:
 				draw_line(at, at + Vector2(particle.velocity).normalized() * 4.0, Color(tint, alpha), 1.6, true)
 			5:
-				# 叶片：小梭形，边转边飘
+				# 叶片：小梭形贴图，边转边飘
 				var dir := Vector2(particle.velocity).normalized()
-				var side := dir.orthogonal() * cos(float(particle.turn))
-				draw_colored_polygon(PackedVector2Array([at + dir * 4.6, at + side * 2.6,
-					at - dir * 3.6, at - side * 2.6]), Color(tint, alpha * .95))
+				var extent := 7.0
+				draw_set_transform(at, atan2(dir.y, dir.x) + PI * 0.5, Vector2(1.0, 1.0))
+				draw_texture_rect(Paint.TEX_PETAL, Rect2(-extent * 0.4, -extent * 0.6, extent * 0.8, extent * 1.2),
+					false, Color(tint, alpha * 0.95))
+				draw_set_transform(Vector2.ZERO)
 			_:
-				var dir := Vector2(particle.velocity).normalized()
-				var side := dir.orthogonal()
-				draw_colored_polygon(PackedVector2Array([at + dir * 4.2, at + side * 2.0,
-					at - dir * 4.2, at - side * 2.0]), Color(tint, alpha * .9))
+				# 碎屑：一点柔光，不用多边形
+				var r2 := float(particle.psize) * 1.6
+				draw_texture_rect(Paint.TEX_DOT, Rect2(at.x - r2, at.y - r2, r2 * 2, r2 * 2), false,
+					Color(tint, alpha * 0.9))
 	for coin in coins:
 		if float(coin.life) <= 0.0 or float(coin.age) < float(coin.delay):
 			continue
@@ -1019,13 +820,12 @@ func _draw_pops(offset: Vector2) -> void:
 		var alpha := 1.0 - smoothstep(0.55, 1.0, t)
 		var fsize := int(popup.fsize)
 		if t < 0.16:
-			fsize = int(round(float(popup.fsize) * (1.28 - 0.28 * (t / 0.16))))
-		_outlined(str(popup.text), at, fsize, Color(popup.tint, alpha), Color(1.0, 0.98, 0.92, alpha * 0.9), 1.4)
+			fsize = int(round(float(popup.fsize) * (1.24 - 0.24 * (t / 0.16))))
+		_outlined(str(popup.text), at, fsize, Color(popup.tint, alpha), Color(1.0, 0.99, 0.93, alpha * 0.95), 1.5)
 
-## 连击：无底板，靠字号、描边和颜色分级表达层级。
 # ---------------------------------------------------------------- 连击与提示
 
-## 连击：贴在右侧，避开中央下落带。字号、颜色、麦穗装饰随段位递进。
+## 连击：贴在右侧，避开中央下落带。字号、颜色、叶片装饰随段位递进。
 func _draw_combo() -> void:
 	if combo_alpha <= 0.02:
 		return
@@ -1038,248 +838,234 @@ func _draw_combo() -> void:
 	for step in C.COMBO_STEPS:
 		if value >= step:
 			tier_index += 1
-	var sizes := [26.0, 29.0, 33.0, 37.0, 41.0]
-	var tints := [Color("4a3221"), Color("6b451c"), Color("8a5312"), Color("a86a12"), Color("c07a10")]
+	var sizes := [25.0, 28.0, 32.0, 36.0, 40.0]
+	var tints := [Color("3b3026"), Color("6b451c"), Color("8a5312"), Color("a86a12"), Color("b8721a")]
 	var fsize := int(round(sizes[clampi(tier_index, 0, 4)] * combo_scale))
 	var tint: Color = tints[clampi(tier_index, 0, 4)]
 	var alpha := combo_alpha
-	var right := 440.0
-	var baseline := 244.0 + offset.y
-	# 段位 3 起加两侧麦穗，段位 4 再加一圈很淡的金环
+	var right := 462.0
+	var baseline := 176.0 + offset.y
+	alpha = clampf(alpha * 1.6, 0.0, 1.0)
+	# 奶油柔光底：保证数字压在任何背景上都读得清，但不做成卡片
+	var gw := 54.0 + float(fsize) * 0.5
+	draw_texture_rect(Paint.TEX_GLOW, Rect2(right - gw, baseline - fsize * 0.8 - gw * 0.3,
+		gw * 2.0, gw * 1.4), false, Color(1.0, 0.98, 0.90, 0.42 * alpha))
 	if tier_index >= 3:
 		var glow := 0.5 + 0.5 * sin(clock * 4.2)
-		draw_arc(Vector2(right - 20.0, baseline - fsize * 0.34), float(fsize) * 0.78, 0, TAU, 26,
-			Color(1.0, 0.82, 0.40, 0.16 * alpha * (0.6 + 0.4 * glow)), 2.0, true)
-	_wheat(Vector2(right - _text_width(str(value), fsize) - 12.0, baseline - fsize * 0.36),
-		1.0 + float(tier_index - 3) * 0.12, alpha)
-	_wheat(Vector2(right + 8.0, baseline - fsize * 0.36),
-		1.0 + float(tier_index - 3) * 0.12, alpha)
+		var r := float(fsize) * 1.2
+		draw_texture_rect(Paint.TEX_GLOW, Rect2(right - r, baseline - fsize * 0.7 - r * 0.5,
+			r * 2.0, r * 1.6), false, Color(1.0, 0.82, 0.40, 0.20 * alpha * (0.6 + 0.4 * glow)))
+		_left_leaf(Vector2(right - _text_width(str(value), fsize, true) - 9.0, baseline - fsize * 0.34),
+			1.0 + float(tier_index - 3) * 0.12, alpha)
+	_outlined("连击", Vector2(right, baseline - fsize - 4.0), 9.0,
+		Color(0.32, 0.23, 0.13, alpha), Color(1.0, 0.985, 0.93, alpha * 0.95), 1.1, true)
 	_outlined(str(value), Vector2(right, baseline), fsize, Color(tint, alpha),
-		Color(1.0, 0.98, 0.92, alpha * 0.92), 1.8, true)
-	_outlined("连击", Vector2(right - 2.0, baseline - fsize * 0.92), 11,
-		Color(0.36, 0.25, 0.14, alpha * 0.95), Color(1.0, 0.98, 0.90, alpha * 0.7), 1.0, true)
+		Color(1.0, 0.985, 0.93, alpha * 0.98), 1.4, true)
+	if combo_title_time > 0.0 and not combo_title.is_empty():
+		var ta := minf(1.0, combo_title_time * 2.0) * alpha
+		_outlined(combo_title, Vector2(right, baseline + 15.0), 9.5,
+			Color(0.42, 0.28, 0.12, ta), Color(1.0, 0.98, 0.90, ta * 0.9), 1.0, true)
 
-## 一小枝麦穗：茎 + 五对麦粒，用作连击和操作台的装饰母题。
-func _wheat(at: Vector2, scale: float, alpha: float) -> void:
-	draw_line(at + Vector2(0, 12) * scale, at + Vector2(0, -10) * scale,
-		Color(0.55, 0.40, 0.18, alpha * 0.85), 1.2, true)
-	for i in range(5):
-		var y := -8.0 + float(i) * 4.2
-		var spread := 3.0 * scale
-		draw_colored_polygon(PackedVector2Array([
-			at + Vector2(0, y) * scale,
-			at + Vector2(-spread, y - 2.4) * scale,
-			at + Vector2(-spread * 0.4, y + 1.4) * scale]), Color(0.86, 0.66, 0.30, alpha * 0.95))
-		draw_colored_polygon(PackedVector2Array([
-			at + Vector2(0, y) * scale,
-			at + Vector2(spread, y - 2.4) * scale,
-			at + Vector2(spread * 0.4, y + 1.4) * scale]), Color(0.80, 0.58, 0.24, alpha * 0.95))
+## 一片小叶子：连击段位装饰，也用作状态条的图标。
+func _left_leaf(at: Vector2, scale: float, alpha: float) -> void:
+	draw_set_transform(at, -0.6, Vector2(scale, scale))
+	draw_texture_rect(Paint.TEX_PETAL, Rect2(-4.0, -9.0, 8.0, 18.0), false, Color(0.42, 0.62, 0.30, alpha * 0.95))
+	draw_set_transform(Vector2.ZERO)
 
 ## 提示：放在 HUD 下方、种子出生点之上，永远不挡掉落。
 func _draw_banner() -> void:
 	if banner_time <= 0.0 or banner.is_empty():
 		return
 	var alpha := minf(1.0, banner_time * 2.4) * minf(1.0, (banner_life - banner_time) * 8.0 + 0.2)
-	var punch := 1.0 + banner_punch * 0.12
-	var at := Vector2(240, 66)
-	var tint := Color("4a3221")
-	var glow := Color(1.0, 0.94, 0.72, 0.0)
+	var punch := 1.0 + banner_punch * 0.10
+	var at := Vector2(240, 82)
+	var tint := INK
 	match banner_kind:
 		"harvest":
 			tint = Color("8a4b10")
-			glow = Color(1.0, 0.82, 0.40, 0.55)
 		"finale":
-			tint = Color("9a3f0e")
-			glow = Color(1.0, 0.72, 0.34, 0.62)
+			tint = Color("93400e")
 		"reward":
 			tint = Color("7a5a18")
-			glow = Color(1.0, 0.88, 0.52, 0.40)
 		"warn":
 			tint = Color("7a3c26")
-			glow = Color(1.0, 0.76, 0.52, 0.35)
 		"combo":
 			tint = Color("7a5218")
-			glow = Color(1.0, 0.86, 0.48, 0.35)
-		"stage":
-			tint = Color("4a3221")
-			glow = Color(1.0, 0.92, 0.66, 0.32)
-	var fsize := int(round(21.0 * punch))
+	var fsize := int(round(18.0 * punch))
 	if banner_kind in ["harvest", "finale"]:
-		fsize = int(round(24.0 * punch))
-	if glow.a > 0.0:
-		var halo := 1.0 + 0.03 * sin(clock * 3.0)
-		draw_circle(at + Vector2(0, -fsize * 0.32), float(fsize) * 1.15 * halo,
-			Color(1.0, 0.98, 0.90, 0.10 * alpha), true, -1.0, true)
-	_outlined(banner, at, fsize, Color(tint, alpha), Color(1.0, 0.99, 0.94, alpha * 0.95), 2.0)
+		fsize = int(round(21.0 * punch))
+	# 两层奶油光：丰收/终局在金色背景上也要压得住
+	var r := float(fsize) * 2.0
+	draw_texture_rect(Paint.TEX_GLOW, Rect2(at.x - r, at.y - fsize * 0.9 - r * 0.5, r * 2, r * 1.0),
+		false, Color(1.0, 0.99, 0.92, 0.34 * alpha))
+	draw_texture_rect(Paint.TEX_GLOW, Rect2(at.x - r * 0.7, at.y - fsize * 0.7 - r * 0.3, r * 1.4, r * 0.7),
+		false, Color(1.0, 0.99, 0.94, 0.26 * alpha))
+	_outlined(banner, at, fsize, Color(tint, alpha), Color(1.0, 0.99, 0.95, alpha * 0.98), 2.0)
 	if not banner_sub.is_empty():
-		_outlined(banner_sub, at + Vector2(0, fsize * 0.86), 10.5,
-			Color(0.30, 0.21, 0.13, alpha * 0.95), Color(1.0, 0.99, 0.94, alpha * 0.85), 1.1)
+		_outlined(banner_sub, at + Vector2(0, fsize * 0.94), 10.5,
+			Color(0.28, 0.20, 0.13, alpha * 0.98), Color(1.0, 0.99, 0.95, alpha * 0.95), 1.3)
 
 # ---------------------------------------------------------------- HUD
 
 func _draw_hud() -> void:
 	var a := activity
-	# 顶部薄雾：像清晨的水汽，同时给 HUD 一层稳定底色，不靠加面板解决可读性。
-	for i in range(10):
-		draw_rect(Rect2(0, float(i) * 5.0, 480, 6.0),
-			Color(1.0, 0.99, 0.94, 0.062 - float(i) * 0.0062))
-	_stage_plaque(a)
-	_goal_trough(a)
-	_timer(a)
-	_score(a)
+	_stage_card(a)
+	_timer_dial(a)
+	_score_card(a)
 
-## 左侧：一块小木牌。阶段号和阶段名，右上角四个点表示第几段。
-func _stage_plaque(a: Dictionary) -> void:
-	var rect := Rect2(10, 7, 108, 34)
-	Paint.soft_shadow(self, Vector2(64, 43), 54, 6, Color(0.22, 0.18, 0.10, 0.22), 3)
-	Paint.wood(self, rect, 8, Paint.WOOD_LIGHT, Paint.WOOD_DARK)
-	Paint.rivet(self, Vector2(17.0, 12.0), 1.8)
-	Paint.rivet(self, Vector2(111.0, 12.0), 1.8)
+## 左上：阶段与阶段进度。一块奶油白小卡，四个点表示走到第几段。
+func _stage_card(a: Dictionary) -> void:
+	var rect := Rect2(10, 8, 132, 38)
+	Paint.card(self, rect, 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
 	var stage_no := C.stage_of(int(a.stage))
-	copy("第 %d 阶段" % stage_no, Vector2(21, 21), 9, Color(0.34, 0.23, 0.12, 0.92))
+	copy("阶段 %d / %d" % [stage_no, C.STAGE_COUNT], Vector2(21, 21), 8.5, MUTED)
 	var info := C.stage(stage_no)
-	draw_string(bold_font if bold_font != null else font, Vector2(21, 35), str(info.name),
+	draw_string(_bold(), Vector2(21, 37), str(info.name),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
-	# 阶段点放在木牌右上角，不压阶段名
 	for i in range(C.STAGE_COUNT):
-		var at := Vector2(87.0 + float(i) * 6.4, 15.0)
+		var at := Vector2(104.0 + float(i) * 8.4, 17.0)
 		var done := stage_no > i
-		draw_circle(at, 1.9, Color(0.32, 0.20, 0.09, 0.40), true, -1.0, true)
+		var current := stage_no == i + 1
 		if done:
-			draw_circle(at, 1.9, Color("e8b954"), true, -1.0, true)
-			draw_circle(at + Vector2(-0.5, -0.5), 0.7, Color(1, 0.96, 0.82, 0.85), true, -1.0, true)
+			draw_circle(at, 2.5, Color(0.86, 0.74, 0.50, 0.9), true, -1.0, true)
+		elif current:
+			draw_circle(at, 3.2, Paint.GOLD, true, -1.0, true)
+			draw_circle(at + Vector2(-0.7, -0.8), 1.1, Color(1, 0.99, 0.92, 0.95), true, -1.0, true)
+		else:
+			draw_circle(at, 2.2, Color(0.78, 0.73, 0.63, 0.5), true, -1.0, true)
 
-## 中间：补给目标。一条浅木槽 + 金色种子填充，不做成进度条。
-func _goal_trough(a: Dictionary) -> void:
+## 中央：剩余时间。一枚奶油白圆盘，外圈是一条随时长收缩的细环。
+func _timer_dial(a: Dictionary) -> void:
+	var hunting := Rules.harvest_active(a)
+	var center := Vector2(240, 29)
+	var radius := 23.0
+	Paint.soft_shadow(self, center + Vector2(0, 2), 24, 22, Color(0.24, 0.20, 0.12, 0.18), 2)
+	draw_circle(center, radius, Color(1.0, 0.995, 0.97, 0.95), true, -1.0, true)
+	draw_arc(center, radius - 0.6, 0, TAU, 44, Color(Paint.BORDER, 0.95), 1.2, true)
+	var left := maxf(0.0, float(a.duration) - float(a.elapsed))
+	var ratio := clampf(left / maxf(1.0, float(a.duration)), 0.0, 1.0)
+	var ring: Color = Paint.LEAF if left > 12.0 else Paint.RED
+	var label := "剩余"
+	var text := "%d" % int(ceil(left))
+	if hunting:
+		ring = Paint.GOLD
+		label = "丰收"
+		text = "%.1f" % Rules.harvest_left(a)
+	elif left <= 12.0:
+		ring = Paint.RED
+		var pulse := 0.5 + 0.5 * sin(clock * 2.6)
+		draw_arc(center, radius + 2.0, 0, TAU, 40, Color(Paint.RED, 0.10 + 0.14 * pulse), 2.0, true)
+	draw_arc(center, radius - 3.4, -PI * 0.5, -PI * 0.5 + TAU * ratio, 40, Color(ring, 0.9), 2.4, true)
+	copy_centered(label, Vector2(center.x, 21), 7.0, Color(0.40, 0.34, 0.25, 0.85))
+	var size := 15 if hunting else 16
+	draw_string(_bold(), Vector2(center.x - _text_width(text, size, true) * 0.5, 38), text,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)
+
+## 右上：得分 + 补给目标进度。目标进度用一条极细的金线压在卡片下沿。
+func _score_card(a: Dictionary) -> void:
+	var rect := Rect2(338, 8, 132, 38)
+	Paint.card(self, rect, 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
 	var low: int = int(C.COIN_GOALS[0])
 	var high: int = int(C.COIN_GOALS[C.COIN_GOALS.size() - 1])
-	var top_score: int = maxi(int(a.score), best)
-	var label := "补给目标 %d 分" % low
-	var progress := float(a.score) / float(low)
-	var done := false
-	if int(a.score) >= high:
-		label = "目标达成 · 纪录 %d" % top_score
-		progress = clampf(float(a.score) / float(maxi(1, top_score)), 0.0, 1.0)
-		done = true
-	elif int(a.score) >= low:
-		label = "补给目标 %d 分" % high
-		progress = float(a.score) / float(high)
-	copy(label, Vector2(128, 17), 9, Color(0.22, 0.15, 0.07, 0.92))
-	var bar := Rect2(128, 23, 156, 8)
-	# 木槽：外浅内深，槽底再压一条亮边
-	Paint.fill_round(self, bar, 4, Color(0.94, 0.88, 0.72, 0.95), Color(0.78, 0.68, 0.50, 0.95), 6, 3)
-	Paint.outline_round(self, bar, 4, Color(0.42, 0.30, 0.16, 0.45), 1.0, 3)
-	var inner := bar.grow(-1.6)
-	Paint.fill_round(self, inner, 3, Color(0.58, 0.47, 0.31, 0.55), Color(0.70, 0.58, 0.40, 0.45), 4, 2)
-	var fill_w := maxf(0.0, inner.size.x) * clampf(progress, 0.0, 1.0)
-	if fill_w > 1.0:
-		var fill := Rect2(inner.position.x, inner.position.y, fill_w, inner.size.y)
-		Paint.fill_round(self, fill, 3, Color("f4cf72"), Color("d9a53a"), 5, 2)
-		draw_rect(Rect2(fill.position.x, fill.position.y, fill.size.x, 1.0), Color(1.0, 0.97, 0.86, 0.65))
-	if not done and int(a.score) >= low:
-		var mark := inner.position.x + inner.size.x * float(low) / float(high)
-		draw_line(Vector2(mark, bar.position.y - 1.0), Vector2(mark, bar.end.y + 1.0),
-			Color(0.48, 0.32, 0.12, 0.60), 1.2, true)
-	if done:
-		_wheat(Vector2(bar.end.x + 9.0, bar.position.y + 4.0), 0.60, 0.95)
-
-## 右侧：剩余时间。最后 12 秒变暖红并加一圈很慢的呼吸环，不闪。
-func _timer(a: Dictionary) -> void:
-	var hunting := Rules.harvest_active(a)
-	var left := maxf(0.0, float(a.duration) - float(a.elapsed))
-	var text := "%d" % int(ceil(left))
-	var tint := INK
-	copy("丰收剩" if hunting else "剩余", Vector2(298, 17), 9, Color(0.24, 0.16, 0.08, 0.88))
-	if hunting:
-		text = "%.1f" % Rules.harvest_left(a)
-		tint = Color("a8661a")
-	elif left <= 12.0:
-		tint = Color("b2452f")
-		var pulse := 0.5 + 0.5 * sin(clock * 2.6)
-		draw_circle(Vector2(310, 34), 15.0, Color(0.82, 0.34, 0.22, 0.05 + 0.05 * pulse), true, -1.0, true)
-	draw_string(bold_font if bold_font != null else font, Vector2(298, 39), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 20, tint)
-	var width := _text_width(text, 20, true)
-	copy("秒", Vector2(298 + width + 2.0, 39), 9, Color(0.28, 0.19, 0.10, 0.85))
-
-## 最右：得分是主视觉。和左侧阶段牌对称的一块小木牌，压在果树上也不会糊。
-func _score(a: Dictionary) -> void:
-	var rect := Rect2(360, 7, 110, 34)
-	Paint.soft_shadow(self, Vector2(415, 43), 54, 6, Color(0.22, 0.18, 0.10, 0.22), 3)
-	Paint.wood(self, rect, 8, Paint.WOOD_LIGHT, Paint.WOOD_DARK)
-	Paint.rivet(self, Vector2(367.0, 12.0), 1.8)
-	Paint.rivet(self, Vector2(463.0, 12.0), 1.8)
-	copy("得分", Vector2(371, 20), 9, Color(0.34, 0.23, 0.12, 0.92))
+	var score := int(a.score)
+	var target := low
+	var progress := clampf(float(score) / float(maxi(1, low)), 0.0, 1.0)
+	if score >= high:
+		target = high
+		progress = 1.0
+	elif score >= low:
+		target = high
+		progress = clampf(float(score - low) / float(maxi(1, high - low)), 0.0, 1.0)
+	copy("得分", Vector2(349, 23), 8.5, MUTED)
 	var shown := int(round(score_shown))
 	var text := str(shown)
 	var tint := INK
-	if int(a.score) < shown:
-		tint = Color("b2452f")
-	var width := _text_width(text, 22, true)
-	draw_string(bold_font if bold_font != null else font, Vector2(462 - width, 38), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 22, tint)
+	if score < shown:
+		tint = Paint.RED
+	var w := _text_width(text, 20, true)
+	draw_string(_bold(), Vector2(459 - w, 33), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, tint)
+	copy("目标 %d" % target, Vector2(349, 42), 7.5, Color(0.44, 0.36, 0.26, 0.8))
+	var bar := Rect2(392, 38.5, 66, 3)
+	draw_rect(bar, Color(0.87, 0.82, 0.71, 0.9))
+	if progress > 0.01:
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress, bar.size.y)), Paint.GOLD)
 
+# ---------------------------------------------------------------- 状态条
 
-# ---------------------------------------------------------------- 操作台
-
-## 底部：一整块压在前景草地上的木操作台。静态木料/凹槽/仪表框已经烘焙成纹理，
-## 这里只贴一次，再画随状态变化的种子图标、文字和能量填充。
-func _draw_tray() -> void:
+## 底部：一条轻盈的奶油白状态条 —— 当前颜色 / 丰收能量 / 功能按钮。
+func _draw_bar() -> void:
 	var a := activity
-	if not seed_ready and not seed_textures.is_empty():
-		seed_ready = true
-		for key in seed_textures:
-			var vp: SubViewport = seed_textures[key]
-			vp.render_target_update_mode = SubViewport.UPDATE_ONCE
-	if tray_layer != null:
-		if not tray_ready:
-			tray_ready = true
-			tray_layer.render_target_update_mode = SubViewport.UPDATE_ONCE
-		tray_texture = tray_layer.get_texture()
-	if tray_texture != null:
-		draw_texture_rect(tray_texture, Rect2(0, 338, 480, 62), false)
 	var hunting := Rules.harvest_active(a)
-	var kind := C.Kind.RAINBOW if hunting else (C.Kind.RED if int(a.color) == 0 else C.Kind.GREEN)
-	# 左侧：种子图标（底盘已烘焙）
-	_draw_seed(Vector2(36, 371), kind, 0.06, 0.62, 1.0)
-	var title := "红色种子" if int(a.color) == 0 else "绿色种子"
+	var rect := Rect2(12, 348, 456, 44)
+	Paint.card(self, rect, 16, Color(1.0, 0.99, 0.96, 0.93), Paint.BORDER, 6)
+	# 左：当前颜色。整块色块是主视觉，种子图标压在中间。
+	var state := _cloth_color(a)
+	var tint: Color = Paint.RED if state == 0 else (Paint.GREEN if state == 1 else Paint.GOLD)
+	var chip := Rect2(24, 355, 34, 30)
+	Paint.card(self, chip, 11, tint, tint.darkened(0.22), 0, 1)
+	var gloss := Rect2(chip.position.x + 2.0, chip.position.y + 1.6, chip.size.x - 4.0, 11.0)
+	Paint.card(self, gloss, 9, Color(1, 1, 1, 0.16), Color.TRANSPARENT, 0, 0)
+	var icon_kind := C.Kind.RAINBOW if hunting else (C.Kind.RED if state == 0 else C.Kind.GREEN)
+	draw_texture_rect(Paint.TEX_GLOW, Rect2(chip.position.x + 3.0, chip.position.y + 2.0,
+		chip.size.x - 6.0, chip.size.y - 4.0), false, Color(1.0, 0.98, 0.90, 0.22))
+	Paint.seed_at(self, chip.get_center() + Vector2(0, 1), icon_kind, -0.06, 0.98, 1.0)
+	var title := "红色种子" if state == 0 else "绿色种子"
 	if hunting:
 		title = "任意颜色"
-	draw_string(bold_font if bold_font != null else font, Vector2(56, 369), title,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, INK)
-	copy("丰收中" if hunting else "左键换色", Vector2(56, 383), 9, Color(0.30, 0.21, 0.12, 0.85))
-	_energy_gauge(a, hunting)
+	elif state == 1:
+		title = "绿色种子"
+	draw_string(_bold(), Vector2(66, 370), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 12.5, INK)
+	copy("左键换色" if not hunting else "丰收中", Vector2(66, 383), 8.5, Color(0.40, 0.33, 0.24, 0.85))
+	_energy_meter(a, hunting)
 
-## 丰收仪表：静态的黄铜框/槽/刻度在烘焙层里，这里只画能量填充、呼吸光和文字。
-func _energy_gauge(a: Dictionary, hunting: bool) -> void:
-	copy("丰收能量", Vector2(148, 357), 9, Color(0.26, 0.18, 0.09, 0.86))
-	var trough := Rect2(151.5, 364.0, 161.0, 9.0)
+## 丰收能量：一条藤蔓，九枚芽苞。满格时整条亮起来，丰收中则当作倒计时消耗。
+func _energy_meter(a: Dictionary, hunting: bool) -> void:
 	var need := C.energy_need(int(a.harvests))
 	var ratio := clampf(energy_shown / maxf(1.0, need), 0.0, 1.0)
 	if hunting:
 		ratio = clampf(Rules.harvest_left(a) / maxf(0.1, Rules.harvest_duration(a)), 0.0, 1.0)
-	var fill_w := maxf(0.0, trough.size.x - 2.0) * ratio
-	if fill_w > 0.8:
-		var fill := Rect2(trough.position.x + 1.0, trough.position.y + 1.0, fill_w, trough.size.y - 2.0)
-		var warm := Color("e8b445") if not hunting else Color("f3c65c")
-		if hunting and Rules.harvest_left(a) <= C.HARVEST_WARN:
-			warm = Color("df9a3a")
-		Paint.fill_round(self, fill, 2.0, warm.lightened(0.26), warm.darkened(0.18), 4, 2)
-		for i in range(6):
-			var x := fill.position.x + 6.0 + float(i) * 12.0
-			if x > fill.end.x - 2.0:
-				break
-			draw_line(Vector2(x, fill.position.y + 1.0), Vector2(x + 2.0, fill.end.y - 1.0),
-				Color(1.0, 0.94, 0.74, 0.22), 1.0, true)
-	if ratio >= 0.995 and not hunting:
-		var pulse := 0.5 + 0.5 * sin(clock * 3.4)
-		draw_rect(Rect2(148, 361, 168, 15).grow(1.5), Color(1.0, 0.86, 0.44, 0.20 + 0.28 * pulse), false, 1.4)
-	var hint := "还需 %d 颗 · 左键换色" % C.catches_left(energy_shown, int(a.harvests))
+	var x0 := 150.0
+	var x1 := 330.0
+	var y := 374.0
+	copy("丰收能量" if not hunting else "丰收倒计时", Vector2(x0, 361), 8.5, Color(0.40, 0.33, 0.24, 0.85))
+	var hint := "还需 %d 颗" % C.catches_left(energy_shown, int(a.harvests))
 	if hunting:
-		hint = "丰收中 · 已接 %d 颗" % int(a.harvest.count)
+		hint = "已接 %d 颗" % int(a.harvest.count)
 	elif Rules.harvest_final(a):
 		hint = "终局丰收即将开始"
-	copy(hint, Vector2(148, 389), 9, Color(0.28, 0.19, 0.10, 0.88))
+	var hw := _text_width(hint, 8.5)
+	copy(hint, Vector2(x1 - hw, 361), 8.5, Color(0.44, 0.36, 0.26, 0.8))
+	# 藤：一条带轻微起伏的枝，芽苞挂在上面
+	var cells := C.ENERGY_CELLS
+	var span := x1 - x0
+	var stem := PackedVector2Array()
+	for i in range(13):
+		var t := float(i) / 12.0
+		stem.append(Vector2(x0 + span * t, y + sin(t * PI * 2.0) * 0.9))
+	draw_polyline(stem, Color(0.62, 0.56, 0.42, 0.55), 2.4, true)
+	draw_polyline(stem, Color(0.93, 0.90, 0.80, 0.55), 1.0, true)
+	for i in range(cells):
+		var t := float(i) / float(maxi(1, cells - 1))
+		var at := Vector2(x0 + span * t, y + sin(t * PI * 2.0) * 0.9)
+		var fill := clampf(ratio * float(cells) - float(i), 0.0, 1.0)
+		draw_circle(at, 5.2, Color(0.52, 0.45, 0.33, 0.30), true, -1.0, true)
+		draw_circle(at, 4.6, Color(0.99, 0.97, 0.91, 0.98), true, -1.0, true)
+		draw_arc(at, 4.6, 0, TAU, 16, Color(0.72, 0.65, 0.51, 0.55), 1.0, true)
+		if fill > 0.02:
+			var bud: Color = Paint.GOLD.lerp(Paint.GOLD_DEEP, 0.30 * (1.0 - fill))
+			draw_circle(at, 4.0 * (0.75 + 0.25 * fill), bud, true, -1.0, true)
+			draw_circle(at + Vector2(-1.2, -1.3), 1.5, Color(1.0, 0.98, 0.88, 0.9 * fill), true, -1.0, true)
+	if ratio >= 0.995:
+		var pulse := 0.5 + 0.5 * sin(clock * 3.4)
+		draw_texture_rect(Paint.TEX_GLOW, Rect2(x0 - 22, y - 20, x1 - x0 + 44, 40), false,
+			Color(1.0, 0.86, 0.44, 0.10 + 0.12 * pulse))
+		# 最后一枚芽苞开花：满格时给一个明确"可以丰收了"的信号
+		var at := Vector2(x1, y)
+		for i in range(5):
+			var a2 := TAU * float(i) / 5.0 - PI * 0.5
+			draw_texture_rect(Paint.TEX_PETAL, Rect2(at.x + cos(a2) * 4.2 - 2.4, at.y + sin(a2) * 4.2 - 3.6, 4.8, 7.2),
+				false, Color(1.0, 0.92, 0.62, 0.95))
+		draw_circle(at, 2.0, Color(1.0, 0.97, 0.86, 0.95), true, -1.0, true)
 
 ## 开局倒计时：压暗 + 标题 + 大字，不用面板。
 func _draw_curtain() -> void:
@@ -1287,29 +1073,37 @@ func _draw_curtain() -> void:
 	var ready := float(a.ready_for)
 	if ready <= 0.0:
 		return
-	draw_rect(FIELD, Color(0.18, 0.16, 0.10, 0.30))
-	_outlined("丰收果园", Vector2(240, 148), 26, Color(CREAM), Color(0.26, 0.18, 0.10, 0.75), 1.8)
-	_outlined("接住和篮子同色的种子 · 连击蓄满丰收能量", Vector2(240, 172), 11.5,
-		Color(1.0, 0.98, 0.92, 0.98), Color(0.26, 0.19, 0.11, 0.62), 1.1)
-	_outlined("鼠标移动 · 左键切换红 / 绿", Vector2(240, 191), 10.5,
-		Color(1.0, 0.96, 0.88, 0.92), Color(0.26, 0.19, 0.11, 0.5), 1.0)
+	draw_rect(FIELD, Color(0.16, 0.16, 0.10, 0.34))
+	_outlined("丰收果园", Vector2(240, 150), 27, Color(Paint.CREAM), Color(0.22, 0.17, 0.10, 0.72), 2.0)
+	_outlined("接住和篮子同色的种子 · 连击蓄满丰收能量", Vector2(240, 174), 10.5,
+		Color(1.0, 0.99, 0.94, 0.98), Color(0.24, 0.18, 0.11, 0.6), 1.1)
+	_outlined("鼠标移动 · 左键切换红 / 绿", Vector2(240, 192), 9.5,
+		Color(1.0, 0.97, 0.90, 0.92), Color(0.24, 0.18, 0.11, 0.5), 1.0)
 	var count := int(ceil(ready))
 	var pulse := 1.0
 	if not reduced:
-		pulse = 1.0 + 0.08 * sin(clock * 8.0)
-	_outlined(str(count), Vector2(240, 250), int(42 * pulse), Color("8a5312"),
-		Color(1.0, 0.98, 0.92, 0.95), 2.2)
+		pulse = 1.0 + 0.06 * sin(clock * 8.0)
+	_outlined(str(count), Vector2(240, 252), int(42 * pulse), Color("8a5312"),
+		Color(1.0, 0.99, 0.94, 0.95), 2.2)
 
 # ---------------------------------------------------------------- text
 
-func copy(text: String, at: Vector2, fsize: int, tint: Color = INK, align_right: bool = false) -> void:
+func _bold() -> Font:
+	return bold_font if bold_font != null else font
+
+func copy(text: String, at: Vector2, fsize: int, tint: Color = INK) -> void:
 	if font == null:
 		return
-	var x := at.x - _text_width(text, fsize) if align_right else at.x
-	draw_string(font, Vector2(x, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, tint)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, tint)
+
+func copy_centered(text: String, at: Vector2, fsize: int, tint: Color) -> void:
+	if font == null:
+		return
+	var w := _text_width(text, fsize)
+	draw_string(font, Vector2(at.x - w * 0.5, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, tint)
 
 func _text_width(text: String, fsize: int, bold: bool = false) -> float:
-	var face: Font = bold_font if (bold and bold_font != null) else font
+	var face: Font = _bold() if bold else font
 	if face == null:
 		return float(text.length()) * float(fsize) * 0.6
 	return face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
@@ -1319,7 +1113,7 @@ func _outlined(text: String, at: Vector2, fsize: int, fill: Color, outline: Colo
 		width: float = 1.4, align_right: bool = false) -> void:
 	if font == null:
 		return
-	var face: Font = bold_font if bold_font != null else font
+	var face: Font = _bold()
 	var w: float = face.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
 	var base := Vector2(at.x - w, at.y) if align_right else Vector2(at.x - w * 0.5, at.y)
 	var offsets := [Vector2(-width, 0), Vector2(width, 0), Vector2(0, -width), Vector2(0, width),
@@ -1327,17 +1121,3 @@ func _outlined(text: String, at: Vector2, fsize: int, fill: Color, outline: Colo
 	for dir in offsets:
 		draw_string(face, base + dir, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, outline)
 	draw_string(face, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, fill)
-
-func _seed_color(kind: int) -> Color:
-	match kind:
-		C.Kind.RED:
-			return Paint.SEED_RED
-		C.Kind.GREEN:
-			return Paint.SEED_GREEN
-		C.Kind.GOLD:
-			return Paint.SEED_GOLD
-		C.Kind.RAINBOW:
-			return Color("f0d79c")
-		_:
-			return Paint.THORN_BODY
-

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-04",
+  "machine": "NVIDIA GeForce RTX 2070 SUPER / Godot 4.7.2 / OpenGL Compatibility",
+  "test": "tests/seed_perf.gd, 12 seeds + harvest, 480x400, 300 frames after 600 warmup",
+  "with_frame_optimized": [
+    {"p50_ms": 6.94, "p95_ms": 7.41, "max_ms": 13.93},
+    {"p50_ms": 6.94, "p95_ms": 7.72, "max_ms": 13.96},
+    {"p50_ms": 6.94, "p95_ms": 7.73, "max_ms": 13.81}
+  ],
+  "without_frame_control": [
+    {"p50_ms": 6.95, "p95_ms": 7.04, "max_ms": 13.98},
+    {"p50_ms": 6.94, "p95_ms": 7.03, "max_ms": 13.85}
+  ],
+  "frame_without_harvest_glow": [
+    {"p50_ms": 6.94, "p95_ms": 7.54, "max_ms": 13.94},
+    {"p50_ms": 6.94, "p95_ms": 7.14, "max_ms": 13.88}
+  ],
+  "previous_round": {"p50_ms": 6.95, "p95_ms": 7.00, "max_ms": 7.11},
+  "note": "边框 p95 约 +0.4~0.7ms（其中丰收流光约 0.2ms，已把宽折线换成贴图光带 + 单条 32 点金线）；13~14ms 的偶发尖峰在关闭边框的对照组同样出现，属于环境毛刺。"
+}
