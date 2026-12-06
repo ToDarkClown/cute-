@@ -494,18 +494,32 @@ func visual() -> void:
 	expect([a.color, a.next] == [pressed[1], pressed[0]] and a.shots == 0, "clicking next swaps only")
 	key(window, KEY_X)
 	expect([a.color, a.next] == pressed and a.shots == 0, "X swaps only")
-	# Comfort settings moved behind one gear; the toggles must never fire.
-	click(window, Vector2(304, 373))
+	# Comfort settings moved behind one gear in the top bar; the toggles must never fire.
+	var gear: Control = arena.get_node("ArcadeToolbar/Settings")
+	click(window, gear.get_global_rect().get_center())
 	await frames()
 	expect(arena.settings_open, "gear opens the settings panel")
-	click(window, Vector2(143, 222))
+	var symbol_at: Vector2 = arena.symbol_toggle.get_global_rect().get_center()
+	var light_at: Vector2 = arena.light_toggle.get_global_rect().get_center()
+	click(window, symbol_at)
 	expect(cabinet.symbols and a.shots == 0, "symbol control cannot fire")
-	click(window, Vector2(143, 248))
+	click(window, light_at)
 	expect(cabinet.light_fx and a.shots == 0, "light effect control cannot fire")
 	await capture(window, "symbols")
 	click(window, Vector2(241, 150))
 	await frames()
 	expect(not arena.settings_open and a.shots == 0, "field click closes settings without firing")
+	# Top bar window controls must never fire a shot either.
+	var volume_button: Control = arena.get_node("ArcadeToolbar/Volume")
+	var volume_panel: Control = arena.get_node("ArcadeVolumeSettings")
+	click(window, volume_button.get_global_rect().get_center())
+	await frames()
+	expect(volume_panel.visible and a.shots == 0, "volume control opens its panel without firing")
+	click(window, volume_button.get_global_rect().get_center())
+	await frames()
+	expect(not volume_panel.visible and a.shots == 0, "volume control closes again without firing")
+	var minimize_button: Control = arena.get_node("ArcadeToolbar/Minimize")
+	expect(minimize_button.get_global_rect().get_center().x < volume_button.get_global_rect().get_center().x, "window controls keep their order")
 	click(window, Vector2(25, 38))
 	expect(a.shots == 0, "header click cannot fire")
 	key(window, KEY_SPACE)
@@ -561,7 +575,7 @@ func visual() -> void:
 	await frames(16)
 	var result: Dictionary = app.model.state.camp.activity_result
 	expect(result.get("coins", 0) == payout and app.model.state.profile.coins == coins + payout, "visible round settles once")
-	expect(app.desktop_view.get_node_or_null("ArcadeCoinResult") != null, "settlement foregrounds coin count")
+	expect(app.desktop_view.find_child("ArcadeCoinResult", true, false) != null, "settlement foregrounds coin count")
 	await capture(window, "result")
 	click(window, Vector2(98, 356))
 	click(window, Vector2(98, 356))
@@ -611,7 +625,7 @@ func visual() -> void:
 	expect(high_result.get("stage") == 10001 and high_result.get("score") == 123456789
 		and high_result.get("coins", 0) >= 10000000, "large score and actual wallet payout survive settlement")
 	await create_timer(.88).timeout
-	var receipt := app.desktop_view.get_node_or_null("ArcadeCoinResult") as Label
+	var receipt := app.desktop_view.find_child("ArcadeCoinResult", true, false) as Label
 	expect(receipt != null and receipt.text == "+" + app.model.Economy.format(high_result.get("coins", 0)),
 		"compact result finishes at the actual payout")
 	await capture(window, "high_level_result")

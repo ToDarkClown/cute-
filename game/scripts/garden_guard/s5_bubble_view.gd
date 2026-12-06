@@ -3,19 +3,28 @@ const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CoinFormat = preload("res://scripts/garden_guard/economy/rules.gd")
 ## Presentation for the garden bubble shooter. The activity owns every rule;
 ## this view only plays back numbered events with a shared bubble material.
+##
+## 渲染：静态木框按「实际输出像素」烘焙（窗口 0.6~2.5 倍各用自己的分辨率），
+## 泡泡、瞄准线、仪表与全部文字直接画在画布上，由引擎按当前缩放光栅化，
+## 所以任何窗口尺寸下都是清晰的。烘焙只在窗口缩放停止后重建一次。
 
 const Rules = preload("res://scripts/garden_guard/s5_bubble_rules.gd")
 const Grid = Rules.Grid
+const Cabinet = preload("res://scripts/garden_guard/s5_bubble_cabinet.gd")
 const Glass = preload("res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader")
 const Special = preload("res://scripts/garden_guard/shaders/s5_bubble_special.gdshader")
-const FIELD := Rect2(38, 53, 404, 250)
-const NEXT := Vector2(366, 320)
-const NEXT_HIT := Rect2(336, 302, 64, 46)
-const GAUGE := Rect2(44, 308, 156, 40)
-const INK := Color("33443a")
-const MUTED := Color("5f7059")
+## 鼠标可操作的台面范围，必须与 Cabinet.RECESS 一致。
+const FIELD := Rect2(38, 52, 404, 262)
+## 下一颗泡泡的储珠杯中心与可点击范围。
+const NEXT := Vector2(322, 356)
+const NEXT_HIT := Rect2(296, 326, 138, 60)
+const HEADER_CENTER := 212.0
+const HEADER_WIDTH := 172.0
+const INK := Color("4a3826")
+const MUTED := Color("7a6448")
 const GOLD := Color("f7c359")
-const ALERT := Color("d0684a")
+const ALERT := Color("c8603f")
+const READY := Color("8a5aa0")
 const COLORS := [Color("f56c76"), Color("83d16a"), Color("55bcf2"),
 	Color("b28af2"), Color("f7ce5b"), Color("f0863f")]
 const BOMB_BODY := Color("4a525e")
@@ -26,12 +35,14 @@ const FX_LIMIT := 96
 const COIN_LIMIT := 8
 const END_SECONDS := 1.12
 const SWAP_TIME := 0.17
+const BAKE_SETTLE := .20
 
 var font: Font
 var activity: Dictionary
 var reduced := false
 var symbols := false
 var light_fx := false
+var text_scale := 1.0
 var route := {}
 var last_aim := Vector2.INF
 var revision := -1
@@ -45,6 +56,7 @@ var coin_origin := Vector2.INF
 var coin_pulse := 0.0
 var coin_flight := 0.0
 var coin_delta := 0
+var coin_home := Vector2(HEADER_CENTER - 40.0, 33.0)
 var recoil := 0.0
 var swap_time := 0.0
 var reload_time := 0.0
@@ -80,7 +92,7 @@ var particle_index := 0
 var coin_index := 0
 var drop_pitch := 0
 var audio_ref: Node
-var backdrop := Node2D.new()
+var backdrop: Node2D
 var moving_layer := Node2D.new()
 var glass_layer := Node2D.new()
 var bomb_layer: Node2D
@@ -89,6 +101,12 @@ var gold_layer: Node2D
 var foreground := Node2D.new()
 var white: ImageTexture
 var panels := {}
+var bake_layer: SubViewport
+var bake_sprite: Sprite2D
+var bake_ms := 0.0
+var baked_px := 0.0
+var scale_wait := 0.0
+var baking := false
 
 func configure(a: Dictionary, face: Font, reward: int) -> void:
 	activity = a
@@ -104,8 +122,9 @@ func configure(a: Dictionary, face: Font, reward: int) -> void:
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
+	backdrop = Cabinet.new()
+	backdrop.name = "CabinetLive"
 	add_child(backdrop)
-	backdrop.draw.connect(draw_cabinet)
 	add_child(moving_layer)
 	moving_layer.draw.connect(draw_aim_and_launcher)
 	add_child(glass_layer)
@@ -130,6 +149,7 @@ func _ready() -> void:
 			"velocity": Vector2.ZERO, "spin": 0.0, "size": 0.0, "tint": Color.WHITE})
 	for i in range(COIN_LIMIT):
 		coins.append({"age": 0.0, "life": 0.0, "delay": 0.0, "from": Vector2.ZERO})
+	bake_cabinet.call_deferred()
 
 func bubble_material(source: Shader) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
@@ -143,6 +163,85 @@ func special_layer(kind: int) -> Node2D:
 	node.material = material
 	add_child(node)
 	return node
+
+# ---------------------------------------------------------------- 设备分辨率烘焙
+
+## 当前画布到实际屏幕的缩放：1.0 / 1.5 / 2.0 / 2.5 倍窗口下分别是 1 / 1.5 / 2 / 2.5。
+func device_scale() -> float:
+	var screen := get_viewport().get_screen_transform() * get_global_transform()
+	var factor := maxf(screen.get_scale().x, screen.get_scale().y)
+	if factor < .2:
+		factor = maxf(1.0, float(get_window().size.x) / 480.0)
+	return clampf(factor, .6, 4.0)
+
+## 窗口缩放停止后重建一次静态纹理；拖动过程中沿用上一张，不每帧重建。
+func _watch_scale(dt: float) -> void:
+	var factor := device_scale()
+	if baking:
+		return
+	if absf(factor - baked_px) <= .02 and bake_layer != null:
+		scale_wait = 0.0
+		return
+	scale_wait += dt
+	if scale_wait >= BAKE_SETTLE:
+		scale_wait = 0.0
+		bake_cabinet.call_deferred()
+
+func bake_cabinet() -> void:
+	if DisplayServer.get_name() == "headless" or baking or not is_inside_tree():
+		return
+	var factor := device_scale()
+	var size := Vector2i(roundi(480.0 * factor), roundi(400.0 * factor))
+	if size.x < 200 or size.y < 160:
+		return
+	baking = true
+	var started := Time.get_ticks_usec()
+	var scale_px := float(size.x) / 480.0
+	var bake := SubViewport.new()
+	bake.size = size
+	bake.transparent_bg = true
+	bake.disable_3d = true
+	bake.msaa_2d = Viewport.MSAA_DISABLED
+	bake.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(bake)
+	# 另起一份机柜画进视口，画面上的那份一直留着，避免烘焙期间闪空。
+	var painter := Cabinet.new()
+	painter.scale = Vector2(scale_px, scale_px)
+	bake.add_child(painter)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree() or is_queued_for_deletion():
+		baking = false
+		return
+	var sprite := Sprite2D.new()
+	sprite.name = "CabinetBaked"
+	sprite.texture = bake.get_texture()
+	sprite.centered = false
+	sprite.scale = Vector2.ONE / scale_px
+	sprite.show_behind_parent = true
+	# 纹理按设备像素对齐，避免非整数倍窗口下二次插值发虚。
+	var screen := get_viewport().get_screen_transform() * get_global_transform()
+	var grid := maxf(.01, screen.get_scale().x)
+	sprite.position = (Vector2(roundf(screen.origin.x), roundf(screen.origin.y)) - screen.origin) / grid
+	add_child(sprite)
+	# 视口留着（停止更新）：ViewportTexture 由它持有，纹理不能随节点一起释放。
+	bake.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var previous := bake_layer
+	var previous_sprite := bake_sprite
+	bake_layer = bake
+	bake_sprite = sprite
+	baked_px = factor
+	if backdrop != null:
+		backdrop.visible = false
+	if previous_sprite != null and previous_sprite != sprite:
+		previous_sprite.queue_free()
+	if previous != null and previous != bake:
+		previous.queue_free()
+	baking = false
+	# 只记机柜自己的绘制耗时：两个等帧不算在烘焙成本里。
+	bake_ms = painter.draw_ms if painter.draw_ms > 0.0 else snappedf((Time.get_ticks_usec() - started) / 1000.0, .01)
+
+# ---------------------------------------------------------------- 颜色与文字
 
 func tint(color: int) -> Color:
 	match color:
@@ -176,9 +275,22 @@ func panel(canvas: CanvasItem, rect: Rect2, fill: Color, border: Color, radius: 
 		panels[key] = style
 	canvas.draw_style_box(style, rect)
 
-func copy(canvas: CanvasItem, message: String, at: Vector2, px: int, color: Color, center: bool = false) -> void:
-	var text_x := at.x - (font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * .5 if center else 0.0)
-	canvas.draw_string(font, Vector2(text_x, at.y), message, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
+func px(size: int) -> int:
+	return maxi(8, roundi(float(size) * text_scale))
+
+func width_of(message: String, size: int) -> float:
+	return font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+
+func copy(canvas: CanvasItem, message: String, at: Vector2, size: int, color: Color, center: bool = false) -> void:
+	var text_x := at.x - (width_of(message, size) * .5 if center else 0.0)
+	canvas.draw_string(font, Vector2(text_x, at.y), message, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+
+## 字号自动收窄到给定宽度：数值增长不会挤压旁边的按钮。
+func fit(message: String, size: int, room: float, floor_size: int = 8) -> int:
+	var current := size
+	while current > floor_size and width_of(message, current) > room:
+		current -= 1
+	return current
 
 func ellipse(canvas: CanvasItem, center: Vector2, rx: float, ry: float, color: Color) -> void:
 	var points := PackedVector2Array()
@@ -186,43 +298,6 @@ func ellipse(canvas: CanvasItem, center: Vector2, rx: float, ry: float, color: C
 		var angle := TAU * i / 20.0
 		points.append(center + Vector2(cos(angle) * rx, sin(angle) * ry))
 	canvas.draw_colored_polygon(points, color)
-
-func draw_cabinet() -> void:
-	# Paper card and wooden cabinet, deliberately calmer than the play field.
-	panel(backdrop, Rect2(2, 2, 476, 396), Color("f7efdb"), Color("bb9265"), 17, 2)
-	panel(backdrop, Rect2(32, 49, 416, 300), Color("ab8355"), Color("7f5f3d"), 15, 3)
-	panel(backdrop, Rect2(35, 50, 410, 295), Color("f0d5a6"), Color("ffeeaf"), 12)
-	panel(backdrop, Rect2(41, 55, 398, 251), Color("eaeddf"), Color("7f8d63"), 9)
-	backdrop.draw_rect(Rect2(42, 56, 396, 249), Color("e6e9d8"))
-	# Three quiet rule lines instead of a full grid.
-	for i in range(3):
-		var y := 92.0 + i * 62.0
-		backdrop.draw_line(Vector2(46, y), Vector2(434, y), Color("dfe4d0"), 1)
-	# Inner shadow that seats the field inside the frame.
-	for i in range(4):
-		var shade := Color("6d7a55", .16 - i * .035)
-		backdrop.draw_line(Vector2(44, 57 + i), Vector2(436, 57 + i), shade, 1)
-		backdrop.draw_line(Vector2(44, 303 - i), Vector2(436, 303 - i), shade, 1)
-	for i in range(3):
-		var shade := Color("6d7a55", .13 - i * .04)
-		backdrop.draw_line(Vector2(43 + i, 59), Vector2(43 + i, 301), shade, 1)
-		backdrop.draw_line(Vector2(437 - i, 59), Vector2(437 - i, 301), shade, 1)
-	# Wood grain on the frame rails.
-	for i in range(5):
-		var y := 75.0 + 45 * i
-		backdrop.draw_line(Vector2(37, y), Vector2(38, y + 23), Color("c09565"), 1, true)
-		backdrop.draw_line(Vector2(442, y + 12), Vector2(443, y + 32), Color("c09565"), 1, true)
-	for x in [16.0, 464.0]:
-		var sign_x := 1.0 if x < 100 else -1.0
-		var vine := PackedVector2Array()
-		for i in range(12):
-			vine.append(Vector2(x + sin(i * .55) * 5.0, 232 + i * 9))
-		backdrop.draw_polyline(vine, Color("96a173"), 1.5, true)
-		for i in range(5):
-			var p := vine[i * 2 + 1]
-			var side := sign_x * (1 if i % 2 == 0 else -1)
-			backdrop.draw_colored_polygon(PackedVector2Array([p, p + Vector2(6 * side, -10),
-				p + Vector2(11 * side, -12), p + Vector2(8 * side, -4)]), Color("aabf8d"))
 
 func draw_coin(canvas: CanvasItem, at: Vector2, radius: float, opacity: float = 1.0, tilt: float = 1.0) -> void:
 	canvas.draw_circle(at + Vector2(0, radius * .12), radius, Color("9a621d", opacity), true, -1, true)
@@ -245,6 +320,7 @@ func press_offset() -> float:
 func frame(a: Dictionary, dt: float, quiet_motion: bool, quote: int, audio: Node) -> void:
 	reduced = quiet_motion
 	audio_ref = audio
+	_watch_scale(dt)
 	var step := 0.0 if a.paused else dt
 	var second := floori(a.elapsed)
 	var modes := int(symbols) + 2 * int(light_fx) + 4 * int(reduced) + 8 * int(a.paused)
@@ -464,6 +540,8 @@ func aim_marks(canvas: CanvasItem) -> void:
 		canvas.draw_line(p - Vector2(4, 4), p + Vector2(4, 4), Color("a35a4a"), 2, true)
 		canvas.draw_line(p - Vector2(4, -4), p + Vector2(4, -4), Color("a35a4a"), 2, true)
 
+## 发射器：坐在口袋里的转盘上，两根木叉夹住当前泡泡，尖端指向瞄准方向。
+## 旋转中心、炮口视觉位置与逻辑发射点 Grid.ORIGIN 完全一致。
 func launcher(canvas: CanvasItem) -> void:
 	var direction := Grid.direction(Vector2(activity.aim[0], activity.aim[1]))
 	if not activity.shot.is_empty():
@@ -471,32 +549,31 @@ func launcher(canvas: CanvasItem) -> void:
 		direction = (Vector2(target[0], target[1]) - Grid.ORIGIN).normalized()
 	var force := 0.0 if reduced else sin(PI * recoil / .24) * 6.0
 	var pivot := Grid.ORIGIN - direction * force
-	# Carriage: a weighted wooden block with a brass seat and two screws.
-	ellipse(canvas, Vector2(240, 356), 44, 6, Color("6c5334", .16))
-	panel(canvas, Rect2(203, 334, 74, 21), Color("8b6135"), Color("5d3d1e"), 8, 2)
-	panel(canvas, Rect2(207, 331, 66, 17), Color("cd9d63"), Color("956a3c"), 6)
-	canvas.draw_line(Vector2(212, 334), Vector2(268, 334), Color("ecc79a", .85), 1, true)
-	canvas.draw_line(Vector2(212, 345), Vector2(268, 345), Color("704a25", .5), 1, true)
-	for x in [214.0, 266.0]:
-		canvas.draw_circle(Vector2(x, 341), 2.6, Color("6d4a26"), true, -1, true)
-		canvas.draw_circle(Vector2(x, 340.6), 1.5, Color("e7c085"), true, -1, true)
 	canvas.draw_set_transform(pivot, direction.angle() + PI * .5)
-	# Neck below the muzzle; the ball hides its top edge completely.
-	canvas.draw_colored_polygon(PackedVector2Array([Vector2(-10.5, 7), Vector2(10.5, 7),
-		Vector2(8.5, 22), Vector2(-8.5, 22)]), Color("6b451f"))
-	canvas.draw_colored_polygon(PackedVector2Array([Vector2(-8.6, 8.5), Vector2(8.6, 8.5),
-		Vector2(6.8, 21), Vector2(-6.8, 21)]), Color("b07c3d"))
-	canvas.draw_colored_polygon(PackedVector2Array([Vector2(-8.6, 8.5), Vector2(-3.4, 8.5),
-		Vector2(-2.8, 21), Vector2(-6.8, 21)]), Color("c89856"))
-	canvas.draw_line(Vector2(1.2, 10), Vector2(.8, 20), Color("8b5f2e", .55), 1.0, true)
-	# Brass muzzle ring: the ball seats into it, leaving a clear crescent.
-	ellipse(canvas, Vector2(0, 6.4), 17.6, 7.0, Color("5f4020"))
-	ellipse(canvas, Vector2(0, 5.6), 16.8, 6.3, Color("b6892f"))
-	ellipse(canvas, Vector2(0, 5.2), 16.0, 5.7, Color("e6bd6a"))
-	ellipse(canvas, Vector2(0, 5.4), 14.4, 4.6, Color("f6dc9d"))
-	ellipse(canvas, Vector2(0, 5.8), 11.4, 3.4, Color("3d2c1a"))
+	# 后座：木托本体，泡泡坐在它前面。
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-13.5, 4), Vector2(13.5, 4), Vector2(11.5, 23), Vector2(-11.5, 23)]), Color("8f6f48"))
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-11.8, 5.2), Vector2(11.8, 5.2), Vector2(10.0, 21.6), Vector2(-10.0, 21.6)]), Color("c9a878"))
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-11.8, 5.2), Vector2(-5.0, 5.2), Vector2(-4.2, 21.6), Vector2(-10.0, 21.6)]), Color("dcc096"))
+	canvas.draw_line(Vector2(1.6, 7), Vector2(1.2, 20), Color("a5855a", .55), 1.0, true)
+	# 两根木叉：夹在泡泡两侧，向前伸出，尖端收圆。
+	for side: float in [-1.0, 1.0]:
+		var x := side * 18.5
+		canvas.draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 3.6, 14), Vector2(x + 3.6, 14), Vector2(x + 2.6, -14),
+			Vector2(x, -19), Vector2(x - 2.6, -14)]), Color("8f6f48"))
+		canvas.draw_colored_polygon(PackedVector2Array([
+			Vector2(x - 2.5, 13), Vector2(x + 2.5, 13), Vector2(x + 1.6, -13.4),
+			Vector2(x, -16.6), Vector2(x - 1.6, -13.4)]), Color("d2b284"))
+		canvas.draw_line(Vector2(x - 1.4, 12), Vector2(x - 1.0, -13), Color("efe0bf", .75), 1.0, true)
+	# 准星：一颗小象牙钉，标出真实出射方向。
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-2.6, -17.5), Vector2(2.6, -17.5), Vector2(0, -24.0)]), Color("8f6f48"))
+	canvas.draw_colored_polygon(PackedVector2Array([
+		Vector2(-1.6, -18.2), Vector2(1.6, -18.2), Vector2(0, -22.6)]), Color("f6ecd6"))
 	canvas.draw_set_transform(Vector2.ZERO)
-	panel(canvas, NEXT_HIT, Color("e6c795"), Color("b18650"), 12)
 
 func family_of(color: int) -> int:
 	return color if color >= Rules.BOMB else -1
@@ -583,7 +660,7 @@ func draw_bubbles(layer: Node2D, family: int) -> void:
 		shade_ball_to(layer, piece_position(item), shade, Grid.RADIUS, opacity * fade, stretch)
 	var ammo := ammo_positions()
 	if family_of(activity.next) == family:
-		draw_ball_to(layer, ammo[1], activity.next, 12.5)
+		draw_ball_to(layer, ammo[1], activity.next, 13.0)
 	if activity.shot.is_empty():
 		if family_of(activity.color) == family:
 			draw_ball_to(layer, ammo[0], activity.color, 14.0)
@@ -950,9 +1027,9 @@ func draw_foreground() -> void:
 	if Rules.can_play(a) and not route.is_empty() and route.cell != Grid.INVALID:
 		draw_ghost(Grid.position(route.cell, a.bubble.parity), a.color)
 	if hover_next and Rules.can_play(a) and not reduced:
-		foreground.draw_circle(ammo[1], 19.0, Color("fff3d6", .55), true, -1, true)
-		foreground.draw_arc(ammo[1], 17.0, 0, TAU, 28, Color("c99a52", .85), 1.6, true)
-	mark(foreground, ammo[1], a.next, 12.5)
+		foreground.draw_arc(ammo[1], Cabinet.SLOT_CUP_RADIUS + .5, 0, TAU, 32, Color("fff6dc", .85), 2.0, true)
+		foreground.draw_arc(ammo[1], Cabinet.SLOT_CUP_RADIUS + 2.2, 0, TAU, 32, Color("c99a52", .75), 1.2, true)
+	mark(foreground, ammo[1], a.next, 13.0)
 	if a.shot.is_empty():
 		mark(foreground, ammo[0], a.color, 14)
 	else:
@@ -1013,13 +1090,16 @@ func end_message() -> String:
 			return "没有可用落点"
 	return "泡泡触及警戒线"
 
+func danger_y() -> float:
+	return Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT
+
 func draw_end_fx() -> void:
 	if end_age < 0.0:
 		return
-	var line_y: float = Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT
+	var line_y := danger_y()
 	var flash := 1.0 - smoothstep(.05, .44, end_age)
 	if flash > .01:
-		foreground.draw_dashed_line(Vector2(43, line_y), Vector2(437, line_y),
+		foreground.draw_dashed_line(Vector2(FIELD.position.x + 5, line_y), Vector2(FIELD.end.x - 5, line_y),
 			Color(ALERT, .9 * flash), 2.0, 6.0, true, true)
 		for item in activity.grid:
 			if item.row >= Grid.DANGER_ROW - 1:
@@ -1031,16 +1111,17 @@ func draw_end_fx() -> void:
 		field_ring(end_point, 8.0 + 90.0 * ease(k, .3),
 			Color(ALERT.lightened(.20), (1.0 - k) * .5), 2.6 - 1.4 * k)
 	if end_age > .44:
-		foreground.draw_rect(Rect2(42, 56, 396, 249),
+		foreground.draw_rect(Rect2(FIELD.position.x + 4, FIELD.position.y + 4, FIELD.size.x - 8, FIELD.size.y - 8),
 			Color("f6ecd8", smoothstep(.44, .95, end_age) * .18))
 	if end_age > .56:
 		var alpha := smoothstep(.56, .80, end_age)
 		var message := end_message()
-		var width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 22
+		var size := px(13)
+		var width := width_of(message, size) + 22
 		var at := Vector2(240 - width * .5, 248)
 		panel(foreground, Rect2(at.x, at.y, width, 21), Color("fbeec8", alpha),
 			Color(ALERT.darkened(.12), alpha), 8)
-		copy(foreground, message, at + Vector2(11, 15), 13, Color(INK, alpha))
+		copy(foreground, message, at + Vector2(11, 15), size, Color(INK, alpha))
 
 func draw_ghost(at: Vector2, color: int) -> void:
 	var shade := aim_shade(color)
@@ -1133,15 +1214,15 @@ func draw_effect(e: Dictionary) -> void:
 			# Reserve the label's own size so tier text never leaves the field,
 			# then spend the remaining headroom on the rise. A label that starts
 			# near the ceiling simply rises less instead of being clipped.
-			var px := tier_px(e.tier)
-			var width := font.get_string_size(e.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			var size := tier_px(e.tier)
+			var width := width_of(e.text, size)
 			var margin: float = width * .5 + 6.0
 			var left := FIELD.position.x + 6.0 + margin
 			var right := FIELD.end.x - 6.0 - margin
 			if left > right:
 				left = FIELD.get_center().x
 				right = FIELD.get_center().x
-			var roof: float = FIELD.position.y + 8.0 + px * 0.72
+			var roof: float = FIELD.position.y + 8.0 + size * 0.72
 			var y := clampf(at.y, roof, 296.0)
 			y -= rise * clampf((y - roof) / 30.0, 0.0, 1.0)
 			var pos := Vector2(clampf(at.x, left, right), y)
@@ -1171,7 +1252,7 @@ func field_ring(center: Vector2, radius: float, color: Color, thickness: float) 
 func draw_reward_text(message: String, at: Vector2, text_tier: int, alpha: float, pop: float) -> void:
 	if message.is_empty() or alpha <= 0.01:
 		return
-	var px := tier_px(text_tier)
+	var size := tier_px(text_tier)
 	var fill := Color("3f5844")
 	var line := 2
 	var line_color := Color("fff6df")
@@ -1196,19 +1277,19 @@ func draw_reward_text(message: String, at: Vector2, text_tier: int, alpha: float
 			line = 6
 			line_color = Color("4a2a08")
 			shadow = 3
-	var width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var width := width_of(message, size)
 	foreground.draw_set_transform(at, 0.0, Vector2(pop, pop))
 	var pos := Vector2(-width * .5, 0)
 	if shadow > 0:
 		foreground.draw_string(font, pos + Vector2(0, shadow + 1), message, HORIZONTAL_ALIGNMENT_LEFT, -1,
-			px, Color(0.16, 0.10, 0.05, alpha * .32))
+			size, Color(0.16, 0.10, 0.05, alpha * .32))
 	if line > 0:
-		foreground.draw_string_outline(font, pos, message, HORIZONTAL_ALIGNMENT_LEFT, -1, px, line,
+		foreground.draw_string_outline(font, pos, message, HORIZONTAL_ALIGNMENT_LEFT, -1, size, line,
 			Color(line_color, alpha * .92))
 	if text_tier >= 2:
-		foreground.draw_string(font, pos - Vector2(0, 1), message, HORIZONTAL_ALIGNMENT_LEFT, -1, px,
+		foreground.draw_string(font, pos - Vector2(0, 1), message, HORIZONTAL_ALIGNMENT_LEFT, -1, size,
 			Color(fill.lightened(.35), alpha * .55))
-	foreground.draw_string(font, pos, message, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(fill, alpha))
+	foreground.draw_string(font, pos, message, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(fill, alpha))
 	if text_tier >= 3:
 		# A few static star accents keep the top tiers apart from a plain number.
 		for i in range(4):
@@ -1230,139 +1311,204 @@ func draw_coins() -> void:
 			continue
 		var k: float = clampf(t / maxf(.01, coin.life - coin.delay), 0.0, 1.0)
 		var eased := ease(k, .55)
-		var target := Vector2(341, 25)
+		var target := coin_home
 		var control := Vector2((coin.from.x + target.x) * .5, minf(coin.from.y, target.y) - 46)
 		var p: Vector2 = coin.from.lerp(control, eased).lerp(control.lerp(target, eased), eased)
 		var fade := 1.0 - smoothstep(.82, 1.0, k)
 		draw_coin(foreground, p, 8.0 - 2.0 * k, fade, 1.0)
 
-func draw_hud() -> void:
-	var a := activity
-	# Coin purse in the top right, always showing what the run is worth right now.
-	var purse := Rect2(325, 6, 138, 37)
-	panel(foreground, purse, Color("f8e9c2"), Color("cba85f"), 12)
-	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
-	draw_coin(foreground, Vector2(343, 24.5), 9.5 * bump, 1.0)
-	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
+# ---------------------------------------------------------------- 顶部信息条
 
-	# While coins fly in, the purse itself reports the gain.
-	if coin_flight > 0.0 and coin_delta > 0:
-		purse_text = "获得 +%s" % CoinFormat.format(coin_delta)
-	var purse_px := 14
-	if purse_text.length() > 12:
-		while purse_px > 8 and font.get_string_size(purse_text, HORIZONTAL_ALIGNMENT_LEFT, -1, purse_px).x > 98.0:
-			purse_px -= 1
-	copy(foreground, purse_text, Vector2(359, 24), purse_px, Kit.COIN_INK)
-	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
-		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
-	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)
-	foreground.draw_rect(Rect2(359, 31, 96, 3), Color("e2cda0"))
-	foreground.draw_rect(Rect2(359, 31, 96 * progress, 3), Color("d09b3d") if maxed() else Color("b3873d"))
-	copy(foreground, "田园泡泡龙", Vector2(20, 25), 22, INK)
+## 顶栏：左侧名称与关卡，中间得分与预计金币，右侧留给窗口控制按钮。
+## 三块各自有固定宽度，数值变长只收字号，不会挤到按钮。
+func draw_header(a: Dictionary) -> void:
+	var title_size := fit("田园泡泡龙", px(15), 96.0)
+	copy(foreground, "田园泡泡龙", Vector2(14, 22), title_size, INK)
 	var stage_text := "第 %d 关" % int(a.stage)
-	copy(foreground, stage_text, Vector2(21, 43), 12, MUTED)
+	copy(foreground, stage_text, Vector2(15, 37), fit(stage_text, px(11), 96.0), MUTED)
+
 	var in_flight := 0
 	for effect in effects:
 		if effect.kind == "text" and effect.life > 0.0 and effect.age < effect.delay and effect.tier == 3:
 			in_flight += int(effect.value)
 	var score_text := "%d 分" % maxi(0, int(a.score) - in_flight)
-	var point_size := 16 if score_text.length() > 8 else 19
-	var score_width := font.get_string_size(score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, point_size).x
-	copy(foreground, score_text, Vector2(314 - score_width, 27), point_size, INK)
+	var score_size := fit(score_text, px(19), HEADER_WIDTH, 10)
+	copy(foreground, score_text, Vector2(HEADER_CENTER, 23), score_size, INK, true)
+
+	var purse_text := "预计 %s 金币" % CoinFormat.format(roundi(shown_reward))
+	# While coins fly in, the purse itself reports the gain.
+	if coin_flight > 0.0 and coin_delta > 0:
+		purse_text = "获得 +%s" % CoinFormat.format(coin_delta)
+	var purse_size := fit(purse_text, px(11), HEADER_WIDTH - 20.0, 8)
+	var purse_width := width_of(purse_text, purse_size)
+	var icon_x := HEADER_CENTER - (purse_width + 16.0) * .5 + 6.0
+	var bump := 1.0 + .30 * sin(clampf(coin_pulse / .52, 0.0, 1.0) * PI)
+	coin_home = Vector2(icon_x, 34.0)
+	draw_coin(foreground, coin_home, 6.5 * bump, 1.0)
+	copy(foreground, purse_text, Vector2(icon_x + 10.0, 38), purse_size, Kit.COIN_INK)
+	var goal: int = Rules.COIN_GOALS[Rules.rank(a.bubble.credit)] \
+		if Rules.rank(a.bubble.credit) < Rules.COIN_GOALS.size() else Rules.COIN_GOALS[-1]
+	var progress := 1.0 if maxed() else clampf(float(a.bubble.credit) / goal, 0.0, 1.0)
+	var bar := Rect2(HEADER_CENTER - HEADER_WIDTH * .5, 41.5, HEADER_WIDTH, 2.0)
+	foreground.draw_rect(bar, Color("d9bf92"))
+	foreground.draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress, bar.size.y)),
+		Color("c98f2f") if maxed() else Color("b3873d"))
+
+# ---------------------------------------------------------------- 底栏三区
+
+func draw_hud() -> void:
+	var a := activity
+	draw_header(a)
 	var warning: bool = a.misses >= Rules.MISSES_TO_PRESS - 1
 	var line_tint := Color("b3705a") if warning else Color("a9915f")
 	if end_age >= 0.0 and end_age < .6:
 		line_tint = ALERT.lerp(Color("a9915f"), smoothstep(.1, .6, end_age))
-	foreground.draw_dashed_line(Vector2(43, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT),
-		Vector2(437, Grid.CEILING + Grid.DANGER_ROW * Grid.ROW_HEIGHT), line_tint, 1.2, 6.0, true, true)
+	foreground.draw_dashed_line(Vector2(FIELD.position.x + 5, danger_y()),
+		Vector2(FIELD.end.x - 5, danger_y()), line_tint, 1.2, 6.0, true, true)
 	draw_gauges(a, warning)
-	copy(foreground, "点击交换", Vector2(346, 346), 10, Color("8a6a33") if hover_next else MUTED)
-	if hover_next:
-		foreground.draw_line(Vector2(346, 349), Vector2(390, 349), Color("c99a52", .7), 1.0)
-	if quoted_notice() != "":
-		draw_notice()
+	draw_slot(a)
+	draw_plate(a)
+	if big_notice():
+		draw_banner()
 
-## Press count and special energy sit together on one rail, left of the launcher.
+## 下压与能量：下压是离散木块，能量是连续进度条，两者形状与配色都不同。
 func draw_gauges(a: Dictionary, warning: bool) -> void:
-	panel(foreground, GAUGE, Color("e7c795"), Color("bd955f"), 8)
-	copy(foreground, "下压", Vector2(50, 322), 10, MUTED)
+	var tray := Cabinet.GAUGE_PANEL
+	var left := tray.position.x + 10.0
+	var row_a := tray.position.y + 22.0
+	var row_b := tray.position.y + 53.0
+	copy(foreground, "下压", Vector2(left, row_a), fit("下压", px(11), 26.0), MUTED)
+	var pip_x := left + 30.0
 	for i in range(Rules.MISSES_TO_PRESS):
-		var pip := Rect2(78 + i * 11.0, 316, 9, 6)
-		foreground.draw_rect(pip, Color("c9ab77"))
+		var pip := Rect2(pip_x + i * 19.0, row_a - 10.0, 15.0, 11.0)
+		panel_draw(pip, 3, Color("d8c8a6"), Color("bfa980"))
 		if i < a.misses:
-			foreground.draw_rect(pip, Color("c1684c") if warning else Color("7c9455"))
+			panel_draw(pip, 3, Color("c96a48") if warning else Color("86a05c"), Color("9c4a2e") if warning else Color("5f7a3c"))
+			foreground.draw_line(pip.position + Vector2(3, 2.0), Vector2(pip.end.x - 3, pip.position.y + 2.0),
+				Color(1, 1, 1, .35), 1.0, true)
 	if press_alert > 0.0:
 		# One short highlight as the next miss would press, never a long flash.
 		var k: float = press_alert / .55
-		foreground.draw_rect(Rect2(76, 314, 60, 10), Color(1, .93, .74, .5 * k))
-	copy(foreground, "剩 %d 次" % maxi(0, Rules.MISSES_TO_PRESS - int(a.misses)), Vector2(136, 322), 10,
-		Color("a9643c") if warning else MUTED)
-	copy(foreground, "能量", Vector2(50, 340), 10, MUTED)
-	var track := Rect2(78, 333, 86, 6)
-	foreground.draw_rect(track, Color("c9ab77"))
-	# A short eased growth rather than a jump, plus one highlight on the new part.
+		foreground.draw_rect(Rect2(pip_x - 2.0, row_a - 12.0, 99.0, 15.0), Color(1, .93, .74, .45 * k))
+	var left_text := "剩 %d 次" % maxi(0, Rules.MISSES_TO_PRESS - int(a.misses))
+	copy(foreground, left_text, Vector2(pip_x + 97.0, row_a), fit(left_text, px(10), 40.0, 8),
+		Color("a9522e") if warning else MUTED)
+
+	copy(foreground, "能量", Vector2(left, row_b), fit("能量", px(11), 26.0), MUTED)
+	var track := Rect2(pip_x, row_b - 10.0, 93.0, 11.0)
+	panel_draw(track, 5, Color("d8c8a6"), Color("bfa980"))
 	var grow: float = 1.0 if reduced or energy_glow <= 0.0 else ease(1.0 - energy_glow / .45, .45)
 	var to_ratio := clampf(a.bubble.energy / float(Rules.ENERGY_TARGET), 0.0, 1.0)
 	var from_ratio := clampf(energy_from / float(Rules.ENERGY_TARGET), 0.0, to_ratio)
-	var filled: float = 86.0 * lerpf(from_ratio, to_ratio, grow)
-	foreground.draw_rect(Rect2(78, 333, filled, 6), Color("9a79ab"))
-	if energy_glow > 0.0 and filled > 86.0 * from_ratio:
-		foreground.draw_rect(Rect2(78 + 86.0 * from_ratio, 333, minf(filled - 86.0 * from_ratio, 24.0), 6),
+	var filled: float = (track.size.x - 4.0) * lerpf(from_ratio, to_ratio, grow)
+	if filled > 1.0:
+		var ready_now: bool = a.bubble.energy >= Rules.ENERGY_TARGET
+		panel_draw(Rect2(track.position + Vector2(2, 2), Vector2(filled, track.size.y - 4.0)), 4,
+			Color("a877c0") if ready_now else Color("9a79ab"), Color("7d4d95"))
+		foreground.draw_line(track.position + Vector2(4, 4.0), Vector2(track.position.x + 2.0 + filled - 2.0, track.position.y + 4.0),
+			Color(1, 1, 1, .35), 1.0, true)
+	if energy_glow > 0.0 and filled > (track.size.x - 4.0) * from_ratio:
+		foreground.draw_rect(Rect2(track.position.x + 2.0 + (track.size.x - 4.0) * from_ratio, track.position.y + 2.0,
+			minf(filled - (track.size.x - 4.0) * from_ratio, 24.0), track.size.y - 4.0),
 			Color(1, .96, .86, .62 * energy_glow / .45))
 	for i in range(1, Rules.ENERGY_TARGET):
-		var x := 78 + 86.0 * i / Rules.ENERGY_TARGET
-		foreground.draw_line(Vector2(x, 333), Vector2(x, 339), Color("e7c795"), 1)
+		var x := track.position.x + 2.0 + (track.size.x - 4.0) * i / Rules.ENERGY_TARGET
+		foreground.draw_line(Vector2(x, track.position.y + 2.0), Vector2(x, track.end.y - 2.0),
+			Color("f6ecd6", .75), 1.0, true)
+	var lamp := Vector2(pip_x + 103.0, row_b - 5.0)
 	if a.bubble.energy >= Rules.ENERGY_TARGET:
 		var beat: float = 1.0 if reduced else 1.0 + .18 * sin(minf(1.0, ready_pulse / .8) * PI)
-		var ready_at := Vector2(170, 340)
-		foreground.draw_circle(ready_at + Vector2(-4, -3), 3.4 * beat, Color("8a5aa0"), true, -1, true)
-		copy(foreground, "就绪", Vector2(178, 340), 10, Color("7d4d95"))
+		foreground.draw_circle(lamp, 4.2 * beat, Color("7d4d95"), true, -1, true)
+		foreground.draw_circle(lamp - Vector2(1.0, 1.2), 2.2 * beat, Color("d9b8ec"), true, -1, true)
+		copy(foreground, "就绪", Vector2(lamp.x + 7.0, row_b), fit("就绪", px(10), 28.0, 8), Color("7d4d95"))
 		if ready_pulse > 0.0:
-			foreground.draw_arc(ready_at + Vector2(-4, -3), 7.0 + 5.0 * (1.0 - ready_pulse / .8),
-			0, TAU, 18, Color(1, 1, 1, .55 * ready_pulse / .8), 1.4, true)
+			foreground.draw_arc(lamp, 7.0 + 5.0 * (1.0 - ready_pulse / .8),
+				0, TAU, 18, Color(1, 1, 1, .55 * ready_pulse / .8), 1.4, true)
+	else:
+		foreground.draw_circle(lamp, 4.2, Color("cdbb98"), true, -1, true)
+		foreground.draw_circle(lamp - Vector2(1.0, 1.2), 2.2, Color("e6d9bb"), true, -1, true)
 
-func quoted_notice() -> String:
-	if activity.ended:
+func panel_draw(rect: Rect2, radius: int, fill: Color, border: Color) -> void:
+	panel(foreground, rect, fill, border, radius)
+
+## 储珠槽：杯里是下一颗，右侧是「下一颗」与换色提示。
+func draw_slot(a: Dictionary) -> void:
+	var tray := Cabinet.SLOT_PANEL
+	var text_x := tray.position.x + 58.0
+	copy(foreground, "下一颗", Vector2(text_x, tray.position.y + 28.0), fit("下一颗", px(12), 80.0), INK)
+	var hint := "点击 / X 换色"
+	var hint_size := fit(hint, px(10), 82.0, 8)
+	copy(foreground, hint, Vector2(text_x, tray.position.y + 48.0), hint_size,
+		Color("8a6a33") if hover_next else MUTED)
+	if hover_next:
+		foreground.draw_line(Vector2(text_x, tray.position.y + 51.0),
+			Vector2(text_x + width_of(hint, hint_size), tray.position.y + 51.0), Color("c99a52", .7), 1.0)
+	if not Rules.can_play(a):
+		foreground.draw_arc(NEXT, Cabinet.SLOT_CUP_RADIUS + .5, 0, TAU, 32, Color(INK, .10), 1.2, true)
+
+## 状态铭牌：常驻文字只出现在这里，不压台面、不压警戒线。
+func plate_text() -> String:
+	if activity.is_empty() or activity.ended or activity.stage_wait > 0.0:
 		return ""
-	if activity.stage_wait > 0.0:
-		return "清场！下一关"
-	if activity.bubble.press > Rules.PRESS_TIME:
-		return banner if notice_kind == "warn" else "花藤即将下压"
+	if activity.bubble.press > Rules.PRESS_TIME or (notice_kind == "warn" and banner_time > 0.0):
+		return "即将下压"
+	if notice_kind == "ready" and banner_time > 0.0:
+		return "炸弹就绪" if banner.contains("炸弹") else "彩虹就绪"
 	if activity.ready_for > 0.0:
 		return "准备发射"
-	if banner_time > 0.0:
-		return banner
+	if not activity.shot.is_empty():
+		return "飞行中"
+	if Rules.can_play(activity):
+		return "待发射"
 	return ""
 
-func draw_notice() -> void:
-	var message := quoted_notice()
+func draw_plate(a: Dictionary) -> void:
+	var message := plate_text()
 	if message.is_empty():
 		return
-	var big: bool = activity.ended or activity.stage_wait > 0.0 or notice_kind == "clear" or notice_kind == "stage"
-	if big:
-		# A short title line, never a card parked over the board.
-		var px := 20 if activity.ended else 23
-		var alpha := 1.0
-		if notice_kind != "clear" and not activity.ended:
-			alpha = clampf(banner_time / .2, 0.0, 1.0)
-		var width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-		foreground.draw_string_outline(font, Vector2(240 - width * .5, 182), message,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, px, 5, Color("33261a", alpha * .75))
-		foreground.draw_string(font, Vector2(240 - width * .5, 182), message,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color("fff6dd", alpha))
-		if notice_kind == "stage" and int(activity.bubble.get("new_best", 0)) == int(activity.stage):
-			# A short static spark line: no loop, no extra card, no payout.
-			var sparkle := Color(1.0, .94, .70, alpha * .9)
-			for i in range(2):
-				var side := -1.0 if i == 0 else 1.0
-				var at := Vector2(240 + side * (width * .5 + 16), 182 - px * .6)
-				foreground.draw_line(at - Vector2(5, 0), at + Vector2(5, 0), sparkle, 1.2, true)
-				foreground.draw_line(at - Vector2(0, 5), at + Vector2(0, 5), sparkle, 1.2, true)
+	var rect := Cabinet.PLATE
+	var warn: bool = message == "即将下压"
+	var ready: bool = message.ends_with("就绪")
+	var ink := MUTED
+	if warn:
+		ink = Color("a9522e")
+		panel_draw(rect.grow(-1.0), 4, Color("f7d8c6"), Color("b56b48"))
+	elif ready:
+		ink = Color("7d4d95")
+		panel_draw(rect.grow(-1.0), 4, Color("efe0f4"), Color("a877c0"))
+	var size := fit(message, px(10), rect.size.x - 20.0, 8)
+	copy(foreground, message, Vector2(rect.get_center().x, rect.position.y + 12.0), size, ink, true)
+
+## 清场、换关这类短时大标题仍然压在台面中央，出现完就消失。
+## 失败提示由 draw_end_fx 自己负责，这里不重复。
+func big_notice() -> bool:
+	if activity.is_empty() or activity.ended:
+		return false
+	return activity.stage_wait > 0.0 or notice_kind == "clear" or notice_kind == "stage"
+
+func banner_text() -> String:
+	if activity.stage_wait > 0.0:
+		return "清场！下一关"
+	return banner
+
+func draw_banner() -> void:
+	var message := banner_text()
+	if message.is_empty():
 		return
-	# Status chips live next to the gauges, never over the bubbles.
-	var chip_width := font.get_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 16
-	var at := Vector2(240 - chip_width * .5, 279)
-	var fill := Color("fbeec8") if notice_kind != "warn" else Color("f7d8c6")
-	var border := Color("be9a5f") if notice_kind != "warn" else Color("b56b48")
-	panel(foreground, Rect2(at.x, at.y, chip_width, 18), fill, border, 7)
-	copy(foreground, message, at + Vector2(8, 13), 12, INK)
+	var size := px(23)
+	var alpha := 1.0
+	if notice_kind != "clear":
+		alpha = clampf(banner_time / .2, 0.0, 1.0)
+	var width := width_of(message, size)
+	foreground.draw_string_outline(font, Vector2(240 - width * .5, 182), message,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, 5, Color("33261a", alpha * .75))
+	foreground.draw_string(font, Vector2(240 - width * .5, 182), message,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color("fff6dd", alpha))
+	if notice_kind == "stage" and int(activity.bubble.get("new_best", 0)) == int(activity.stage):
+		# A short static spark line: no loop, no extra card, no payout.
+		var sparkle := Color(1.0, .94, .70, alpha * .9)
+		for i in range(2):
+			var side := -1.0 if i == 0 else 1.0
+			var at := Vector2(240 + side * (width * .5 + 16), 182 - size * .6)
+			foreground.draw_line(at - Vector2(5, 0), at + Vector2(5, 0), sparkle, 1.2, true)
+			foreground.draw_line(at - Vector2(0, 5), at + Vector2(0, 5), sparkle, 1.2, true)

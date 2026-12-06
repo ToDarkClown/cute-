@@ -1,0 +1,188 @@
+{
+	"failures": [
+		"corner: Exit overlaps grip at 0.6x",
+		"corner: Exit overlaps grip at 2.5x",
+		"corner: Exit overlaps grip at 1.5x"
+	],
+	"manifest": [
+		{
+			"file": "01_idle.png",
+			"note": "正常尺寸 · 待发射",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "02_aim_bounce.png",
+			"note": "瞄准线与墙面反弹",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "03_press_warn.png",
+			"note": "临近下压提示",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "04_pressing.png",
+			"note": "下压滑动过程",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "05_special_ready.png",
+			"note": "能量满 · 炸弹与彩虹",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "06_energy_mid.png",
+			"note": "能量条中间值",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "07_settings.png",
+			"note": "设置面板",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "08_small.png",
+			"note": "最小支持窗口 0.6×",
+			"size": [
+				288,
+				240
+			]
+		},
+		{
+			"file": "09_large.png",
+			"note": "最大窗口 2.5×",
+			"size": [
+				1200,
+				1000
+			]
+		},
+		{
+			"file": "10_medium.png",
+			"note": "2.0× 窗口",
+			"size": [
+				960,
+				800
+			]
+		},
+		{
+			"file": "11_shot_flight.png",
+			"note": "实际发射飞行中",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "12_pop.png",
+			"note": "消除瞬间",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "13_drop.png",
+			"note": "悬空掉落",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "14_failure_line.png",
+			"note": "触及警戒线",
+			"size": [
+				720,
+				600
+			]
+		}
+	],
+	"performance": {
+		"full": {
+			"max_ms": 19.439,
+			"p50_ms": 15.051,
+			"p95_ms": 18.48
+		},
+		"light": {
+			"max_ms": 15.031,
+			"p50_ms": 11.901,
+			"p95_ms": 14.134
+		},
+		"renderer": "NVIDIA GeForce RTX 2070 SUPER",
+		"special": {
+			"max_ms": 22.433,
+			"p50_ms": 16.229,
+			"p95_ms": 20.179
+		},
+		"window": [
+			720,
+			600
+		]
+	},
+	"shots": 14,
+	"sizes": {
+		"default": [
+			720,
+			600
+		],
+		"grip_rect_0.6": [
+			446.0,
+			370.0,
+			24.0,
+			22.0
+		],
+		"grip_rect_1.5": [
+			446.0,
+			370.0,
+			24.0,
+			22.0
+		],
+		"grip_rect_2.5": [
+			446.0,
+			370.0,
+			24.0,
+			22.0
+		],
+		"large": [
+			1200,
+			1000
+		],
+		"logical": [
+			480,
+			400
+		],
+		"medium": [
+			960,
+			800
+		],
+		"restored": [
+			720,
+			600
+		],
+		"small": [
+			288,
+			240
+		]
+	}
+}

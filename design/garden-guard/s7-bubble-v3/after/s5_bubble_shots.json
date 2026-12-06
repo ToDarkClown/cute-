@@ -1,0 +1,205 @@
+{
+	"failures": [],
+	"manifest": [
+		{
+			"file": "01_idle.png",
+			"note": "正常尺寸 · 待发射",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "02_aim_bounce.png",
+			"note": "瞄准线与墙面反弹",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "03_press_warn.png",
+			"note": "临近下压提示",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "04_pressing.png",
+			"note": "下压滑动过程",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "05_special_ready.png",
+			"note": "能量满 · 炸弹与彩虹",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "06_energy_mid.png",
+			"note": "能量条中间值",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "07_settings.png",
+			"note": "设置面板",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "08_small.png",
+			"note": "最小支持窗口 0.6×",
+			"size": [
+				288,
+				240
+			]
+		},
+		{
+			"file": "09_large.png",
+			"note": "最大窗口 2.5×",
+			"size": [
+				1200,
+				1000
+			]
+		},
+		{
+			"file": "10_medium.png",
+			"note": "2.0× 窗口",
+			"size": [
+				960,
+				800
+			]
+		},
+		{
+			"file": "11_shot_flight.png",
+			"note": "实际发射飞行中",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "12_pop.png",
+			"note": "消除瞬间",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "13_drop.png",
+			"note": "悬空掉落",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "14_failure_line.png",
+			"note": "触及警戒线",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "15_aim_limit_left.png",
+			"note": "左极限角度瞄准",
+			"size": [
+				720,
+				600
+			]
+		},
+		{
+			"file": "16_aim_limit_right.png",
+			"note": "右极限角度瞄准",
+			"size": [
+				720,
+				600
+			]
+		}
+	],
+	"performance": {
+		"bake_ms": 4.94,
+		"full": {
+			"max_ms": 19.725,
+			"p50_ms": 15.065,
+			"p95_ms": 17.941
+		},
+		"light": {
+			"max_ms": 13.63,
+			"p50_ms": 11.398,
+			"p95_ms": 13.208
+		},
+		"renderer": "NVIDIA GeForce RTX 2070 SUPER",
+		"special": {
+			"max_ms": 27.346,
+			"p50_ms": 15.825,
+			"p95_ms": 19.778
+		},
+		"window": [
+			720,
+			600
+		]
+	},
+	"shots": 16,
+	"sizes": {
+		"bake_texture": [
+			720,
+			600
+		],
+		"default": [
+			720,
+			600
+		],
+		"grip_rect_0.6": [
+			444.0,
+			366.0,
+			26.0,
+			26.0
+		],
+		"grip_rect_1.5": [
+			444.0,
+			366.0,
+			26.0,
+			26.0
+		],
+		"grip_rect_2.5": [
+			444.0,
+			366.0,
+			26.0,
+			26.0
+		],
+		"large": [
+			1200,
+			1000
+		],
+		"logical": [
+			480,
+			400
+		],
+		"medium": [
+			960,
+			800
+		],
+		"restored": [
+			720,
+			600
+		],
+		"small": [
+			288,
+			240
+		]
+	}
+}

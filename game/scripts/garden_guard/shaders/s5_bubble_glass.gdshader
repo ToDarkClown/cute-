@@ -27,11 +27,11 @@ void fragment() {
 
 	vec3 body = base * (body_light + body_gain * wrap);
 	// Contact shade along the lower half, kept inside the hue family.
-	body *= mix(1.0, 0.64, smoothstep(-0.10, 0.92, p.y) * 0.95);
+	body *= mix(1.0, 0.60, smoothstep(-0.10, 0.92, p.y) * 0.95);
 
 	// Thin inner glass rim: lightens the colour, never greys it.
 	float inner = smoothstep(1.0 - px * 3.0, 1.0 - px * 1.8, radius);
-	body = mix(body, base * 1.26 + vec3(0.03), inner * 0.30);
+	body = mix(body, base * 1.26 + vec3(0.03), inner * 0.36);
 
 	// Main highlight: a hard-centred, tilted ellipse over the upper left.
 	vec2 hq = p - vec2(-0.35, -0.39);
@@ -41,19 +41,23 @@ void fragment() {
 	float hd = length(hq / vec2(0.172, 0.100));
 	float hl = 1.0 - smoothstep(0.80, 0.99, hd);
 	float core = 1.0 - smoothstep(0.12, 0.78, hd);
+	// A wide, very soft halo around the highlight: reads as a curved
+	// reflection instead of a sticker, and stays under the hard core.
+	float halo = 1.0 - smoothstep(0.75, 1.85, hd);
+	body = mix(body, vec3(1.0, 0.985, 0.95), halo * 0.13 * gloss);
 
 	// Two small secondary glints, clearly weaker than the main highlight.
 	float glint_a = 1.0 - smoothstep(0.034, 0.082, length(p - vec2(0.42, 0.12)));
 	float glint_b = 1.0 - smoothstep(0.020, 0.050, length(p - vec2(-0.50, 0.24)));
 
-	// Short bounce arc hugging the lower rim. Kept narrow and quiet on purpose:
-	// a wide bright band under every bubble reads as a row of smiling mouths.
+	// Short bounce arc hugging the lower rim, shifted off-centre so it reads as
+	// a reflection from the surface below rather than a row of smiling mouths.
 	float arc = smoothstep(0.648, 0.706, radius) * (1.0 - smoothstep(0.792, 0.846, radius));
-	arc *= (1.0 - smoothstep(0.18, 0.52, abs(p.x))) * smoothstep(0.16, 0.42, p.y);
+	arc *= (1.0 - smoothstep(0.10, 0.48, abs(p.x - 0.13))) * smoothstep(0.16, 0.42, p.y);
 
 	body = mix(body, vec3(1.0, 0.985, 0.95), hl * (0.80 + 0.16 * core) * gloss);
 	body = mix(body, vec3(1.0), (glint_a * 0.62 + glint_b * 0.44) * gloss);
-	body = mix(body, mix(base, vec3(1.0), 0.46), arc * 0.74);
+	body = mix(body, mix(base, vec3(1.0), 0.46), arc * 0.58);
 
 	// Outline: a darkened copy of the hue, about one pixel wide.
 	float outline = smoothstep(1.0 - px * 2.35, 1.0 - px * 1.05, radius);
