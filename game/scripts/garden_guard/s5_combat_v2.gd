@@ -1,6 +1,8 @@
 extends "res://scripts/garden_guard/s5_combat_v1.gd"
 ## Fixed 20 Hz confirmed actions. Unversioned S5 saves use the exact v1 resolver.
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
+const CART_REACH := 23.0
 var guardian_values: Dictionary={}
 # Diagnostic counters exist only while a balance test subscribes. They are never saved.
 var observation: Variant = null
@@ -50,6 +52,21 @@ func spawn(s: Dictionary) -> void:
 	e.last_blocker=-1;e.first_contact=false;e.charge_warning=0;e.charge_spent=false;e.impact_done=false;e.collision_pending=0
 	e.control_history=[];e.hard_ready=0;e.push_ready=0;e.push_at=-1;e.push_distance=0.0
 	e.cart_contact=s.get("cart_contact",false)
+	if s.get("cart_hunter", false):
+		e.cart_hunter = true
+		e.cooldown = 16
+		if s.has("ambush_progress"):
+			e.distance = s.ambush_progress * m.path_length(e.lane)
+			Mechanics.record(b, {"kind": "ambush_spawn", "enemy": e.actor, "lane": e.lane, "progress": s.ambush_progress})
+	if s.get("boss", false):
+		var config: Dictionary = b.mechanics.boss
+		var spec := Mechanics.boss_spec(config)
+		e.hp = config.hp
+		e.max_hp = config.hp
+		e.charge_spent = true
+		e.boss = {"id": config.id, "skill": spec.skill, "phase": 1, "ready": b.tick + spec.get("first_ready", 32),
+			"warning_until": -1, "active_until": -1, "summoned": 0}
+		Mechanics.record(b, {"kind": "boss_enter", "boss": config.id, "hp": e.hp})
 	if e.actor in Balance.SUPPORT_ENEMIES:
 		e.cast_ready=b.tick+12
 		e.cast_at=-1
@@ -64,6 +81,10 @@ func spawn(s: Dictionary) -> void:
 func speed(e: Dictionary) -> float:
 	var d=m.definition(e.actor,false)
 	var haste:=1.22 if e.get("move_up_until",0)>m.state.battle.tick else 1.0
+	var boss: Dictionary = e.get("boss", {})
+	if boss.get("skill") == "charge" and boss.active_until > m.state.battle.tick:
+		var spec := Mechanics.boss_spec(m.state.battle.mechanics.boss)
+		return d.speed * spec.speed * (1.0 - e.get("slow", 0.0)) * haste
 	return (d.get("charge_speed",d.speed) if e.charged else d.speed)*(1.0-e.get("slow",0.0))*haste
 
 func eta(e: Dictionary) -> float:
@@ -89,8 +110,11 @@ func tick() -> void:
 	var b=m.state.battle
 	if b.phase!="battle":return
 	m.events=[];rebuild_values()
-	var key=b.id+"_"+str(b.wave)+"_v2"
+	var key=b.id+"_"+b.level+"_"+str(b.wave)+"_v2"
 	if queue_key!=key:queue_key=key;queue_cache=m.wave_queue()
+	var mechanics: Dictionary = b.get("mechanics", {})
+	if mechanics.has("escort"):
+		warn_ambushes(b)
 	while b.spawn_cursor<queue_cache.size() and queue_cache[b.spawn_cursor].at_tick<=b.tick:
 		spawn(queue_cache[b.spawn_cursor]);b.spawn_cursor+=1
 	for pending in b.pending.duplicate():
@@ -112,6 +136,8 @@ func tick() -> void:
 	b.zones=b.zones.filter(func(z):return z.until>b.tick)
 	if b.focus_until<=b.tick:b.focus_id=-1
 	block_enemies()
+	if mechanics.has("boss"):
+		tick_bosses(b, attacks)
 	lock_throws()
 	support_casts(heals)
 	fog_fields();move_enemies();block_enemies();objectives()
@@ -119,27 +145,178 @@ func tick() -> void:
 	for e in b.enemies:
 		if e.hp<=0 or e.target==-1 or Balance.frozen(e,b.tick) or e.pose in ["support_windup","support_cast"]:continue
 		if e.actor==Balance.SHELL_THROWER:continue
-		if e.collision_pending>0:attacks.append(action(e.id,e.target,e.collision_pending,e.actor,"enemy"));e.collision_pending=0
+		if e.collision_pending > 0:
+			var impact := action(e.id, e.target, e.collision_pending, e.actor, "enemy")
+			impact.boss_impact = e.get("boss_impact_pending", false)
+			if impact.boss_impact and e.boss.get("skill_phase", e.boss.phase) == 2:
+				impact.freeze_ticks = Mechanics.boss_spec(mechanics.boss).get("frost_ticks", 0)
+			attacks.append(impact)
+			e.collision_pending = 0
+			e.erase("boss_impact_pending")
 		if e.cooldown==0:
 			var d=m.definition(e.actor,false)
 			e.cooldown=d.interval_ticks
-			attacks.append(action(e.id,e.target,ceili(d.damage*(1.2 if e.elite else 1.0)),e.actor,"enemy"));m.pose(e,"attack",12)
+			var amount := ceili(d.damage * (1.2 if e.elite else 1.0))
+			if e.has("boss"):
+				amount += Mechanics.boss_spec(mechanics.boss).get("attack_bonus", [0, 0])[e.boss.phase - 1]
+			attacks.append(action(e.id, e.target, amount, e.actor, "enemy"))
+			m.pose(e, "attack", 12)
 	settle_heals(heals)
 	attacks.sort_custom(func(a,c):return a.from<c.from if a.from!=c.from else a.to<c.to)
 	var chain_sources={}
 	for attack in attacks:apply_attack(attack,chain_sources)
 	settle_throws(chain_sources)
 	settle_seed_projectiles(chain_sources)
+	if mechanics.has("escort"):
+		tick_cart(b, mechanics.escort)
 	departures()
 	var live={}
 	for entity in b.enemies+b.guardians:
 		if entity.hp>0:live[entity.id]=true
 	for entity in b.enemies+b.guardians:
+		if entity.has("collision_pending") and entity.target >= 0 and not live.has(entity.target) and Balance.single_block(m):
+			entity.collision_pending = 0
+			entity.erase("boss_impact_pending")
 		if not live.has(entity.target):entity.target=-1
 	if not live.has(b.focus_id):b.focus_id=-1
 	b.tick+=1
 	if b.hp<=0:b.phase="defeat";m.archive_report();m.events.append({"kind":"defeat"})
-	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty() and b.get("seed_projectiles",[]).is_empty():m.finish_wave()
+	elif b.spawn_cursor==queue_cache.size() and b.enemies.is_empty() and b.pending.is_empty() and b.get("seed_projectiles",[]).is_empty() \
+			and escort_wave_complete(b, mechanics):
+		if mechanics.has("boss") and b.wave + 1 == m.level().waves.size() and not b.goal.boss_defeated:
+			b.goal.result = "boss_escaped"
+			b.phase = "defeat"
+			m.archive_report()
+			m.events.append({"kind": "defeat"})
+		else:
+			m.finish_wave()
+
+func escort_wave_complete(b: Dictionary, mechanics: Dictionary) -> bool:
+	if b.goal.kind != "escort":
+		return true
+	if mechanics.has("escort"):
+		return b.goal.cart.segment_done
+	return b.wave + 1 < m.level().waves.size() or b.goal.cart.arrived
+
+func notice(b: Dictionary, message: String, event: Dictionary) -> void:
+	Mechanics.record(b, event)
+	m.events.append({"kind": "s7_mechanic_notice", "mechanic": event.kind, "text": message})
+
+func warn_ambushes(b: Dictionary) -> void:
+	for index in range(b.spawn_cursor, queue_cache.size()):
+		var spawn_row: Dictionary = queue_cache[index]
+		if spawn_row.at_tick > b.tick + 60:
+			break
+		if spawn_row.at_tick == b.tick + 60 and spawn_row.has("ambush_progress"):
+			notice(b, "伏击预警 · 留意运输路线上的标记", {"kind": "ambush_warning", "lane": spawn_row.lane,
+				"progress": spawn_row.ambush_progress, "enemy": spawn_row.enemy})
+
+func tick_cart(b: Dictionary, config: Dictionary) -> void:
+	var cart: Dictionary = b.goal.cart
+	if cart.arrived or cart.hp <= 0:
+		return
+	# Dead, controlled and blocked attackers cannot hit. Check damage before arrival on this tick.
+	for enemy in b.enemies:
+		if not cart_engaged(enemy, cart, b.tick) or enemy.cooldown > 0:
+			continue
+		var definition: Dictionary = m.definition(enemy.actor, false)
+		enemy.cooldown = maxi(20, definition.interval_ticks)
+		var damage := mini(cart.hp, 2 if enemy.actor in ["armadillo", "shell_slime"] else 1)
+		cart.hp -= damage
+		m.pose(enemy, "attack", 12)
+		b.report.contacts.append({"enemy": enemy.id, "wave": b.wave, "tick": b.tick, "damage": damage})
+		notice(b, "运菜车受到攻击", {"kind": "cart_hit", "enemy": enemy.actor, "damage": damage, "hp": cart.hp})
+		if cart.hp == 0:
+			b.goal.result = "cart_lost"
+			b.hp = 0
+			return
+	if cart.segment_done:
+		return
+	var stop: Dictionary = config.stops[cart.stop_index]
+	var destination: float = m.path_length(config.lane) * stop.progress
+	if cart.wait_left < 0:
+		cart.distance = minf(destination, cart.distance + config.speed * m.STEP)
+		if cart.distance >= destination:
+			cart.wait_left = stop.wait_ticks
+			notice(b, "到站 · " + stop.name, {"kind": "cart_stop", "station": stop.name, "progress": stop.progress})
+		return
+	cart.wait_left -= 1
+	if cart.wait_left == 0:
+		cart.stop_index += 1
+		cart.segment_done = true
+		if cart.stop_index == config.stops.size():
+			m.mark_escort_delivered(b.tick + 1)
+		notice(b, ("运输完成 · 清理剩余来敌" if cart.arrived else "装卸完成 · 继续守住路线"),
+			{"kind": "cart_delivery" if cart.arrived else "cart_stage", "station": stop.name, "hp": cart.hp})
+
+func cart_engaged(enemy: Dictionary, cart: Dictionary, tick_index: int) -> bool:
+	return enemy.get("cart_hunter", false) and enemy.hp > 0 and enemy.target == -1 \
+		and enemy.burrow_state == "ground" and not Balance.frozen(enemy, tick_index) \
+		and enemy.control_until <= tick_index and not cart.arrived and absf(enemy.distance - cart.distance) <= CART_REACH
+
+func tick_bosses(b: Dictionary, attacks: Array) -> void:
+	var spec := Mechanics.boss_spec(b.mechanics.boss)
+	for enemy in b.enemies.duplicate():
+		if not enemy.has("boss") or enemy.hp <= 0:
+			continue
+		var state: Dictionary = enemy.boss
+		if state.phase == 1 and enemy.hp * 100 <= enemy.max_hp * spec.threshold:
+			state.phase = 2
+			notice(b, spec.name + " · 第二阶段", {"kind": "boss_phase", "boss": state.id, "phase": 2, "hp": enemy.hp})
+		if state.skill == "charge" and charge_disabled(enemy, b.tick):
+			if state.warning_until >= 0 or state.active_until > b.tick:
+				state.warning_until = -1
+				state.active_until = -1
+				state.ready = b.tick + 85
+				notice(b, "冲锋已被打断", {"kind": "boss_interrupt", "boss": state.id})
+			continue
+		if state.warning_until >= 0:
+			if state.warning_until <= b.tick:
+				cast_boss(b, enemy, spec, attacks)
+			continue
+		if b.tick < state.ready or b.tick < state.active_until or state.summoned >= spec.get("budget", 100):
+			continue
+		state.warning_until = b.tick + spec.windup
+		if b.mechanics.boss.has("tactics_revision"):
+			state.skill_phase = state.phase
+		var telegraph: String = {"shell": "即将张壳", "charge": "准备冲锋", "summon": "正在召集支援"}[state.skill]
+		if state.phase == 2 and spec.has("shell_burst"):
+			telegraph = "蓄力术式反击"
+		elif state.phase == 2 and spec.has("frost_ticks"):
+			telegraph = "准备霜冻冲锋"
+		notice(b, spec.name + " · " + telegraph, {"kind": "boss_warning", "boss": state.id, "skill": state.skill})
+
+func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Array) -> void:
+	var state: Dictionary = enemy.boss
+	var phase: int = state.get("skill_phase", state.phase)
+	state.warning_until = -1
+	state.ready = b.tick + spec.interval - (spec.get("phase_interval_cut", 30) if phase == 2 and state.skill != "shell" else 0)
+	Mechanics.record(b, {"kind": "boss_cast", "boss": state.id, "skill": state.skill, "phase": phase})
+	match state.skill:
+		"shell":
+			state.active_until = b.tick + spec.exposure[phase - 1]
+			if phase == 2 and spec.has("shell_burst") and enemy.target >= 0:
+				if enemy.control_until > b.tick or Balance.frozen(enemy, b.tick) or enemy.push_at == b.tick:
+					notice(b, "术式反击已打断", {"kind": "boss_interrupt", "boss": state.id})
+				else:
+					var burst := action(enemy.id, enemy.target, spec.shell_burst, enemy.actor, "enemy", "arcane")
+					burst.boss_impact = true
+					attacks.append(burst)
+					Mechanics.record(b, {"kind": "boss_shell_burst", "boss": state.id, "guard": enemy.target})
+		"charge":
+			state.active_until = b.tick + spec.duration
+		"summon":
+			var batch: Array = spec.batches[phase - 1]
+			var spaced: bool = m.level().get("formation_revision", 0) == 1
+			for i in range(batch.size()):
+				if state.summoned >= spec.budget:
+					break
+				state.summoned += 1
+				var distance := Mechanics.reinforcement_distance(enemy.distance, i, batch.size(), spaced)
+				spawn({"enemy": batch[i], "lane": enemy.lane, "distance": distance})
+				if observation != null:
+					b.enemies.back().summoned_by = enemy.id
+				Mechanics.record(b, {"kind": "boss_summon", "boss": state.id, "enemy": batch[i], "count": state.summoned})
 
 func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
 	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}
@@ -266,6 +443,7 @@ func process_followups(attacks: Array) -> void:
 func block_enemies() -> void:
 	if not m.is_balance_v2():super.block_enemies();return
 	var b=m.state.battle;var occupied={};var order=b.enemies.filter(func(e):return e.hp>0)
+	var single := Balance.single_block(m)
 	if order.size() > 1:
 		var arrival := {}
 		for enemy in order:
@@ -275,24 +453,79 @@ func block_enemies() -> void:
 			var y: float = arrival[c.id]
 			return x<y if x!=y else a.id<c.id)
 	var blockers: Array = b.guardians.filter(func(guard): return guard.hp > 0 and guard.actor == "bigmouth")
+	var reservations := {}
+	if single:
+		for e in order:
+			if e.target < 0 or e.burrow_state in ["underground", "emerging"]:
+				continue
+			for g in blockers:
+				if g.id == e.target and not occupied.has(g.id) and pos(e).distance_to(pad(g)) <= values(g).radius:
+					reservations[e.id] = g.id
+					occupied[g.id] = 1
+					break
 	for e in order:
-		var prior=e.target;e.target=-1
+		var prior=e.target;e.target=reservations.get(e.id,-1)
+		if single and e.target != prior:
+			e.collision_pending = 0
+			e.erase("boss_impact_pending")
 		if e.burrow_state in ["underground","emerging"]:e.last_blocker=-1;continue
-		var candidates=[]
-		var point := pos(e) if not blockers.is_empty() else Vector2.ZERO
-		for g in blockers:
-			var d=values(g);var distance=point.distance_to(pad(g))
-			if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
-		candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
-		if not candidates.is_empty():
-			e.target=candidates[0].g.id;occupied[e.target]=occupied.get(e.target,0)+1
+		if e.target == -1 and not blockers.is_empty():
+			var candidates=[]
+			var point := pos(e)
+			for g in blockers:
+				var d=values(g);var distance=point.distance_to(pad(g))
+				if occupied.get(g.id,0)<d.block and distance<=d.radius:candidates.append({"g":g,"distance":distance})
+			candidates.sort_custom(func(a,c):return a.distance<c.distance if a.distance!=c.distance else a.g.id<c.g.id)
+			if not candidates.is_empty():
+				e.target=candidates[0].g.id;occupied[e.target]=occupied.get(e.target,0)+1
+		if e.target != -1:
 			if not e.first_contact:e.cooldown=maxi(e.cooldown,m.definition(e.actor,false).interval_ticks);e.first_contact=true
 			if e.charged and not e.impact_done:e.collision_pending=6;e.impact_done=true
+			var boss: Dictionary = e.get("boss", {})
+			if boss.get("skill") == "charge" and boss.active_until > b.tick and (not single or not charge_disabled(e, b.tick)):
+				var spec := Mechanics.boss_spec(b.mechanics.boss)
+				var phase: int = boss.get("skill_phase", boss.phase)
+				e.collision_pending = spec.damage + (spec.get("phase_impact_bonus", 0) if phase == 2 else 0)
+				if observation != null or spec.has("frost_ticks"):
+					e.boss_impact_pending = true
+				boss.active_until = -1
+				Mechanics.record(b, {"kind": "boss_intercepted", "boss": boss.id, "guard": e.target})
 			e.free_ticks=0;e.charged=false;e.charge_warning=0;e.charge_spent=true
 			if prior!=e.target:
 				m.events.append({"kind":"s5_block","from":e.target,"to":e.id})
 				observe(e.target,"intercepts",1)
 		e.last_blocker=e.target
+	if observation != null:
+		observe_blocks(blockers, order, occupied)
+
+func charge_disabled(enemy: Dictionary, tick_index: int) -> bool:
+	return enemy.control_until > tick_index or Balance.frozen(enemy, tick_index) or enemy.push_at == tick_index
+
+func observe_blocks(blockers: Array, enemies: Array, occupied: Dictionary) -> void:
+	if not observation.has("blocking"):
+		observation.blocking = {}
+	for guard in blockers:
+		if not observation.blocking.has(guard.id):
+			observation.blocking[guard.id] = {"max_blocked": 0, "overflow": {}, "pickups_after_release": 0,
+				"held": [], "vacated": false}
+		var trace: Dictionary = observation.blocking[guard.id]
+		trace.max_blocked = maxi(trace.max_blocked, occupied.get(guard.id, 0))
+		var held := []
+		var point := pad(guard)
+		var data := values(guard)
+		for enemy in enemies:
+			if enemy.target == guard.id:
+				held.append(enemy.id)
+			elif occupied.get(guard.id, 0) >= data.block and enemy.target == -1 \
+					and enemy.burrow_state not in ["underground", "emerging"] and pos(enemy).distance_to(point) <= data.radius:
+				trace.overflow[enemy.id] = {"actor": enemy.actor, "elite": enemy.elite,
+					"boss": enemy.has("boss")}
+		if trace.held.any(func(id): return not id in held):
+			trace.vacated = true
+		if trace.vacated and held.any(func(id): return not id in trace.held):
+			trace.pickups_after_release += 1
+			trace.vacated = false
+		trace.held = held
 
 func fog_fields() -> void:
 	var b=m.state.battle
@@ -311,6 +544,9 @@ func fog_fields() -> void:
 func move_enemies() -> void:
 	if not m.is_balance_v2():super.move_enemies();return
 	var b=m.state.battle
+	var mechanics: Dictionary = b.get("mechanics", {})
+	var wetland_slow := 0.35 if "rain_channels" in mechanics.get("rules", []) else 0.15
+	var convoy: bool = "quick_convoy" in mechanics.get("rules", [])
 	for e in b.enemies:
 		if e.hp<=0:continue
 		e.slow=0.0
@@ -321,7 +557,7 @@ func move_enemies() -> void:
 				if pos(e).distance_to(Vector2(zone.x,zone.y))<=zone.radius:e.slow=maxf(e.slow,zone.slow)
 			if "wetland" in m.level().enabled_terrain:
 				for cell in b.route.wetland_cells:
-					if pos(e).distance_to(Vector2(60+56*cell[0],88+56*cell[1]))<=29:e.slow=maxf(e.slow,.15)
+					if pos(e).distance_to(Vector2(60+56*cell[0],88+56*cell[1]))<=29:e.slow=maxf(e.slow,wetland_slow)
 			e.slow=minf(.35 if e.elite else .5,e.slow)
 		if e.slow>0 and not e.id in b.report.slow_targets:b.report.slow_targets.append(e.id)
 		if e.push_at==b.tick:
@@ -330,6 +566,13 @@ func move_enemies() -> void:
 		if e.target!=-1 or e.control_until>b.tick or Balance.frozen(e,b.tick):continue
 		if e.pose in ["support_windup","support_cast","support_interrupt"]:continue
 		if e.actor==Balance.SHELL_THROWER and e.pose_until>b.tick and e.pose in ["windup","interrupt"]:continue
+		if e.get("boss", {}).get("skill") == "charge" and e.boss.warning_until >= 0:
+			continue
+		if e.get("cart_hunter", false) and not b.goal.cart.arrived and not b.goal.cart.get("segment_done", false):
+			var offset: float = b.goal.cart.distance - e.distance
+			if absf(offset) > CART_REACH:
+				e.distance = move_toward(e.distance, b.goal.cart.distance - signf(offset) * CART_REACH, speed(e) * m.STEP)
+			continue
 		if e.actor=="burrow_mole" and move_mole(e):continue
 		if e.actor=="roller" and not e.charge_spent:
 			if e.charge_warning>0:
@@ -337,7 +580,10 @@ func move_enemies() -> void:
 				if e.charge_warning==0:e.charged=true;e.charge_spent=true
 			else:
 				e.free_ticks+=1
-				if e.free_ticks>=60:e.charge_warning=15;m.pose(e,"curl",15);m.events.append({"kind":"s5_charge_warning","id":e.id})
+				if e.free_ticks >= (28 if convoy else 60):
+					e.charge_warning = 28 if convoy else 15
+					m.pose(e, "curl", e.charge_warning)
+					m.events.append({"kind": "s5_charge_warning", "id": e.id})
 		e.distance=minf(m.path_length(e.lane),e.distance+speed(e)*m.STEP)
 
 func move_mole(e: Dictionary) -> bool:
@@ -366,14 +612,18 @@ func objectives() -> void:
 			e.crossed=true
 			if e.burrow_state!="underground":b.objective.hp=maxi(0,b.objective.hp-1);m.events.append({"kind":"objective","from":e.id,"amount":1})
 	var cart=b.goal.cart
-	if b.goal.kind=="escort" and cart.spawned and not cart.arrived:
+	if b.goal.kind=="escort" and cart.spawned and not cart.arrived and not b.get("mechanics", {}).has("escort"):
 		var lane: int=m.escort_lane()
 		cart.distance=minf(m.path_length(lane),cart.distance+24*m.STEP)
-		if cart.distance>=m.path_length(lane):cart.arrived=true
 		for e in b.enemies:
 			if e.hp>0 and e.lane==lane and e.target==-1 and e.burrow_state!="underground" and not e.cart_contact and absf(e.distance-cart.distance)<=28:
 				e.cart_contact=true;cart.hp=maxi(0,cart.hp-1);b.report.contacts.append({"enemy":e.id,"wave":b.wave,"tick":b.tick})
-				if cart.hp==0:b.goal.result="cart_lost";b.hp=0
+				if cart.hp == 0:
+					b.goal.result = "cart_lost"
+					b.hp = 0
+					return
+		if cart.distance >= m.path_length(lane):
+			m.mark_escort_delivered(b.tick + 1)
 
 func snails(heals: Array) -> void:
 	var b=m.state.battle
@@ -526,6 +776,9 @@ func guardians(attacks: Array,heals: Array) -> void:
 				var others=b.enemies.filter(func(e):return e.id!=target.id and m.targetable(e) and pos(e).distance_to(pos(target))<=d.splash_radius)
 				others.sort_custom(func(a,c):return pos(a).distance_to(pos(target))<pos(c).distance_to(pos(target)) if pos(a).distance_to(pos(target))!=pos(c).distance_to(pos(target)) else a.id<c.id)
 				targets+=others.slice(0,d.max_targets-1)
+				if observation != null:
+					observe(g.id,"mushroom_attacks",1)
+					observe(g.id,"splash_targets",targets.size()-1)
 				m.events.append({"kind":"mushroom_attack","from":g.id,"position":[pos(target).x,pos(target).y]})
 				if b.form=="mushroom_mycelium":b.zones=b.zones.filter(func(z):return z.owner!=g.id);b.zones.append({"owner":g.id,"x":pos(target).x,"y":pos(target).y,"radius":60,"slow":.2,"until":b.tick+40,"kind":"mycelium"})
 			for e in targets:
@@ -631,8 +884,18 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		if entity.id!=attack.to:continue
 		var d=m.stats(entity.actor) if entity.has("pad") else m.definition(entity.actor,false)
 		var resistance: int=d.get(attack.damage_type+"_resist_pct",0)
-		if attack.damage_type=="physical" and not entity.has("pad"):resistance=m.enemy_armor(entity)
-		var amount=Balance.damage(attack.amount,resistance,attack.get("penetration",0))
+		var raw: int = attack.amount
+		if attack.damage_type=="physical" and not entity.has("pad"):
+			resistance=m.enemy_armor(entity)
+			var boss: Dictionary = entity.get("boss", {})
+			if boss.get("skill") == "shell":
+				resistance = maxi(0, resistance - 30) if boss.active_until > b.tick else mini(75, resistance + Mechanics.boss_spec(b.mechanics.boss).armor)
+			if "low_fog" in b.get("mechanics", {}).get("rules", []):
+				for guard in b.guardians:
+					if guard.id == attack.from and pad(guard).distance_squared_to(pos(entity)) > 128.0 * 128.0:
+						raw = maxi(1, roundi(raw * 0.7))
+						break
+		var amount=Balance.damage(raw,resistance,attack.get("penetration",0))
 		if not entity.has("pad") and attack.actor == "longneck" and attack.kind == "normal" and resistance >= 30:
 			amount += m.growth_bonus("longneck_armor_damage")
 		var before=maxi(0,entity.hp)
@@ -646,6 +909,13 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 				if key=="seal":b.report.seal_absorbed=b.report.get("seal_absorbed",0)+consumed
 			entity.shield-=absorb;amount-=absorb;m.metric("shield_absorbed",absorb,entity.actor)
 			entity.hp=maxi(0,entity.hp-amount)
+			if entity.hp > 0 and attack.get("freeze_ticks", 0) > 0 and entity.get("freeze_ready", 0) <= b.tick:
+				entity.freeze_until = b.tick + attack.freeze_ticks
+				entity.freeze_ready = entity.freeze_until + 40
+				Mechanics.record(b, {"kind": "boss_frost_hit", "boss": b.mechanics.boss.id, "guard": entity.id, "duration": attack.freeze_ticks})
+			if observation != null:
+				observe(entity.id,"hp_damage_taken",before-entity.hp)
+				observe(entity.id,"shield_absorbed",absorb)
 			if before>entity.hp and entity.actor=="bigmouth" and b.form=="bigmouth_counter" and attack.kind=="enemy" and entity.counter_until<=b.tick:entity.counter_until=b.tick+20;b.followups.append({"kind":"counter","at_tick":b.tick+1,"source":entity.id,"target":attack.from})
 		else:
 			entity.hp=maxi(0,entity.hp-amount)
@@ -655,7 +925,28 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 				observe(attack.from,"damage",effective)
 				observe(attack.from,"overkill",amount-effective)
 				observe(attack.from, str(attack.damage_type) + "_damage", effective)
+				if attack.actor == "mushroom" and attack.kind == "normal":
+					var target_type: String = entity.actor
+					if entity.has("boss"):
+						target_type = entity.boss.id + "_phase_" + str(entity.boss.phase)
+					observe(attack.from,"hits_" + target_type,1)
+					observe(attack.from,"effective_" + target_type,effective)
+					if not attack.get("primary", false):
+						observe(attack.from,"splash_damage",effective)
 			if before>0 and entity.hp==0 and attack.actor=="mushroom" and attack.kind=="normal" and attack.get("primary",false) and b.form=="mushroom_chain" and not chain_sources.has(attack.from):chain_sources[attack.from]=true;b.followups.append({"kind":"chain","at_tick":b.tick+1,"source":attack.from,"x":attack.x,"y":attack.y})
+		if observation != null and entity.has("pad") and b.get("mechanics", {}).has("boss"):
+			for source in b.enemies:
+				if source.id != attack.from:
+					continue
+				if source.has("boss"):
+					var category := "boss_impact" if attack.get("boss_impact", false) else "boss_normal"
+					observe(source.id, category + "_hp", before - entity.hp)
+					observe(source.id, category + "_hits", 1)
+				elif source.has("summoned_by"):
+					var pressure: Dictionary = observation.get_or_add("reinforcements", {})
+					pressure.hp_damage = pressure.get("hp_damage", 0) + before - entity.hp
+					pressure.hits = pressure.get("hits", 0) + 1
+				break
 		m.events.append({"kind":"hit","from":attack.from,"to":attack.to,"amount":amount})
 		var effect: String=attack.get("visual","")
 		if effect.is_empty() and attack.kind in ["chain","counter"]:effect=attack.kind
@@ -675,17 +966,25 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 func facilities(attacks: Array) -> void:
 	if not m.is_balance_v2():super.facilities(attacks);return
 	var b=m.state.battle
+	var persistent: bool = m.persistent_facilities()
 	for f in b.facilities:
 		if f.state!="armed":continue
 		var d=m.lookup(m.data.facilities,f.facility_id);var point=m.facility_position(f.slot_id)
-		var nearby=b.enemies.filter(func(e):return m.targetable(e) and pos(e).distance_to(point)<=d.radius)
+		var is_root: bool = f.facility_id == "root_trap"
+		var nearby: Array = b.enemies.filter(func(e):
+			return m.targetable(e) and pos(e).distance_to(point) <= d.radius and (
+				not persistent or (e.lane == f.slot_id and (not is_root or e.trap_until <= b.tick))))
 		nearby.sort_custom(func(a,c):return pos(a).distance_to(point)<pos(c).distance_to(point) if pos(a).distance_to(point)!=pos(c).distance_to(point) else a.id<c.id)
 		if nearby.is_empty():continue
 		f.state="used";f.trigger_event=b.id+"_w%d_f%d" % [b.wave,f.slot_id]
-		for e in nearby.slice(0,d.get("max_targets",8)):
-			if f.facility_id=="root_trap":e.trap_slow=d.slow;e.trap_until=b.tick+d.duration_ticks+m.growth_bonus("trap_ticks")
+		var targets := nearby.slice(0, m.facility_targets(f.facility_id))
+		for e in targets:
+			if is_root:e.trap_slow=d.slow;e.trap_until=b.tick+d.duration_ticks+m.growth_bonus("trap_ticks")
 			else:attacks.append(action(-2-f.slot_id,e.id,18+m.growth_bonus("pod_damage"),"pod_trap","facility"))
-		m.events.append({"kind":"facility","facility":f.facility_id,"slot":f.slot_id,"event_id":f.trigger_event,"targets":nearby.map(func(e):return e.id),"position":[point.x,point.y]})
+		var ids := targets.map(func(e): return e.id)
+		m.events.append({"kind":"facility","facility":f.facility_id,"slot":f.slot_id,"event_id":f.trigger_event,"targets":ids,"position":[point.x,point.y]})
+		if persistent:
+			b.report.facility_events.append({"wave": b.wave + 1, "facility": f.facility_id, "slot": f.slot_id, "targets": ids})
 
 func departures() -> void:
 	if not m.is_balance_v2():super.departures();return
@@ -697,12 +996,25 @@ func departures() -> void:
 		var e=b.enemies[i];var point=pos(e)
 		if e.hp<=0:
 			b.kills+=1
+			if e.has("boss"):
+				b.goal.boss_defeated = true
+				notice(b, "首领已击败", {"kind": "boss_defeated", "boss": e.boss.id})
 			if e.elite:b.elite_killed=true
 			if e.actor=="sprout_slime":
-				for child in range(2):b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":maxf(0,e.distance-8),"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
+				var start := maxf(0.0, e.distance - 8.0)
+				var spread: float = 16.0 if m.level().get("formation_revision", 0) == 1 else 0.0
+				start = clampf(start - spread * 0.5, 0.0, m.path_length(e.lane) - spread)
+				for child in range(2):
+					b.pending.append({"enemy":"slimelet","lane":e.lane,"distance":start + child * spread,"crossed":e.crossed,"at_tick":b.tick+1,"resolved_factor":e.resolved_factor,"cart_contact":e.cart_contact})
 				m.events.append({"kind":"split","position":[point.x,point.y]})
 			m.events.append({"kind":"retreat","id":e.id,"actor":e.actor,"elite":e.elite,"position":[point.x,point.y]});b.enemies.remove_at(i)
 		elif e.distance>=m.path_length(e.lane):
+			if e.has("boss"):
+				b.goal.result = "boss_escaped"
+				b.hp = 0
+				notice(b, "首领突破防线", {"kind": "boss_escaped", "boss": e.boss.id})
+				b.enemies.remove_at(i)
+				continue
 			var amount=m.definition(e.actor,false).leak+(1 if e.elite else 0);var absorbed=mini(amount,b.shield);b.shield-=absorbed;var lost=amount-absorbed
 			if b.goal.kind=="dual":
 				var basket=int(e.lane)%2;lost=mini(b.goal.hp[basket],lost);b.goal.hp[basket]-=lost

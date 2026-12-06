@@ -88,10 +88,13 @@ class CampaignPipelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "前置关卡"):
                 list(catalog_entries(world, game))
 
-    def test_formal_world_audits_without_geometry_or_play_duplicates(self):
+    def test_formal_world_allows_authored_templates_without_play_duplicates(self):
         audit = audit_catalog(WORLD)
         self.assertGreater(audit["levels"], 0)
-        self.assertEqual(audit["repeated_geometry"], [])
+        levels = {row["id"]: read(path) for _, _, row, path in catalog_entries(WORLD)}
+        for group in audit["repeated_geometry"]:
+            with self.subTest(shared_geometry=group):
+                self.assertTrue(all(levels[level_id].get("map_template") for level_id in group))
         self.assertEqual(audit["repeated_play"], [])
 
 

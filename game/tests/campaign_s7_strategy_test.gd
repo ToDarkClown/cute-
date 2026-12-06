@@ -52,7 +52,8 @@ func roster_for(m: RefCounted, id: String, policy: String) -> Array:
 	return result
 
 func log_action(b: Dictionary, history: Array, name: String, data: Dictionary, food_before: int) -> void:
-	history.append({"action": name, "wave": b.wave + 1, "tick": b.tick, "food": b.food - food_before, "detail": data})
+	history.append({"action": name, "wave": b.wave + 1, "tick": b.tick, "food": b.food - food_before,
+		"food_after": b.food, "detail": data})
 
 func road_samples(m: RefCounted) -> Array:
 	var samples := []

@@ -1,0 +1,573 @@
+{
+  "id": "S7M07",
+  "name": "潮口双筐",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "dual",
+  "sample_after": 79,
+  "chapter": 8,
+  "chapter_name": "S7-2 隔离样板",
+  "initial_food": 16,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.08,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": null,
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "route_pool": [
+    "S7M07_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 4,
+    "id": "S7M07_map",
+    "name": "潮口双筐",
+    "pad_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        6
+      ]
+    ]
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "北侧重甲来得早，南侧过湿地后才会合流。先留南侧群攻守位，北路靠近高地处理重甲；补粮和修复预算两侧共用。",
+    "rules": [],
+    "dual": {
+      "names": [
+        "高埂筐",
+        "潮口筐"
+      ],
+      "pressure": [
+        "潮口两路试探",
+        "高埂甲队率先抱团",
+        "潮口密群与滚滚",
+        "高埂重甲、蛾和医队错峰",
+        "高埂先压，潮口随即并发"
+      ]
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "南侧分流",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 40,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 61,
+          "lane": 3,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 80,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 104,
+          "lane": 3,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 120,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 129,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 147,
+          "lane": 3,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 168,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 177,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 216,
+          "lane": 2,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "北路结团",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 39,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 44,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 78,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 86,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 120,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 128,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 154,
+          "lane": 3,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 166,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 198,
+          "lane": 3,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "南合流回防",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 3,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 25,
+          "lane": 3,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 34,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 50,
+          "lane": 3,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 68,
+          "lane": 1,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 75,
+          "lane": 3,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 102,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 126,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 136,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 168,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 174,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 216,
+          "lane": 2,
+          "enemy": "armadillo"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "北线错峰",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 30,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 60,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 70,
+          "lane": 2,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 90,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 103,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 136,
+          "lane": 2,
+          "enemy": "frost_moth"
+        },
+        {
+          "at_tick": 139,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 169,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 174,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 177,
+          "lane": 3,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 209,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 218,
+          "lane": 3,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "name": "两线并收",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 34,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 48,
+          "lane": 2,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 68,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 72,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 86,
+          "lane": 2,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 102,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 110,
+          "lane": 3,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 124,
+          "lane": 2,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 132,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 134,
+          "lane": 3,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 158,
+          "lane": 3,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 162,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 182,
+          "lane": 3,
+          "enemy": "roller"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+	"assertions": 29,
+	"complete": true,
+	"failures": [],
+	"fixtures": [
+		{
+			"actual_damage": [
+				8,
+				6,
+				6,
+				6
+			],
+			"base_stats": {
+				"actor": "mushroom",
+				"arcane_resist_pct": 0,
+				"armor": 0,
+				"attack_rate": 1.0,
+				"block": 0,
+				"cost": 5,
+				"damage": 8,
+				"damage_type": "physical",
+				"hp": 40,
+				"id": "mushroom",
+				"interval_multiplier_applied": 1.0,
+				"interval_ticks": 40,
+				"max_targets": 4,
+				"name": "蘑菇投手",
+				"physical_resist_pct": 0,
+				"push": 48,
+				"radius": 208,
+				"role": "密集清群",
+				"seal_shield": 5,
+				"secondary_damage_pct": 70,
+				"skill": {
+					"id": "spore_burst",
+					"name": "爆散孢子",
+					"trigger": "基础普通攻击对主目标造成8点物理伤害，爆心84内最近3名次目标各受6点伤害。"
+				},
+				"splash_radius": 84,
+				"strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+				"weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+			},
+			"level": "G100",
+			"primary_and_secondary_targets": 4,
+			"specialization": 0,
+			"wallet_spent": 0
+		},
+		{
+			"actual_damage": [
+				8,
+				7,
+				7,
+				7
+			],
+			"base_stats": {
+				"actor": "mushroom",
+				"arcane_resist_pct": 0,
+				"armor": 0,
+				"attack_rate": 1.0,
+				"block": 0,
+				"cost": 5,
+				"damage": 8,
+				"damage_type": "physical",
+				"hp": 40,
+				"id": "mushroom",
+				"interval_multiplier_applied": 1.0,
+				"interval_ticks": 40,
+				"max_targets": 4,
+				"name": "蘑菇投手",
+				"physical_resist_pct": 0,
+				"push": 48,
+				"radius": 208,
+				"role": "密集清群",
+				"seal_shield": 5,
+				"secondary_damage_pct": 70,
+				"skill": {
+					"id": "spore_burst",
+					"name": "爆散孢子",
+					"trigger": "基础普通攻击对主目标造成8点物理伤害，爆心84内最近3名次目标各受6点伤害。"
+				},
+				"splash_radius": 84,
+				"strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+				"weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+			},
+			"level": "G100",
+			"primary_and_secondary_targets": 4,
+			"specialization": 1,
+			"wallet_spent": 15000
+		},
+		{
+			"actual_damage": [
+				8,
+				8,
+				8,
+				8
+			],
+			"base_stats": {
+				"actor": "mushroom",
+				"arcane_resist_pct": 0,
+				"armor": 0,
+				"attack_rate": 1.0,
+				"block": 0,
+				"cost": 5,
+				"damage": 8,
+				"damage_type": "physical",
+				"hp": 40,
+				"id": "mushroom",
+				"interval_multiplier_applied": 1.0,
+				"interval_ticks": 40,
+				"max_targets": 4,
+				"name": "蘑菇投手",
+				"physical_resist_pct": 0,
+				"push": 48,
+				"radius": 208,
+				"role": "密集清群",
+				"seal_shield": 5,
+				"secondary_damage_pct": 70,
+				"skill": {
+					"id": "spore_burst",
+					"name": "爆散孢子",
+					"trigger": "基础普通攻击对主目标造成8点物理伤害，爆心84内最近3名次目标各受6点伤害。"
+				},
+				"splash_radius": 84,
+				"strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+				"weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+			},
+			"level": "G100",
+			"primary_and_secondary_targets": 4,
+			"specialization": 2,
+			"wallet_spent": 41000
+		},
+		{
+			"actual_damage": [
+				8,
+				9,
+				9,
+				9
+			],
+			"base_stats": {
+				"actor": "mushroom",
+				"arcane_resist_pct": 0,
+				"armor": 0,
+				"attack_rate": 1.0,
+				"block": 0,
+				"cost": 5,
+				"damage": 8,
+				"damage_type": "physical",
+				"hp": 40,
+				"id": "mushroom",
+				"interval_multiplier_applied": 1.0,
+				"interval_ticks": 40,
+				"max_targets": 4,
+				"name": "蘑菇投手",
+				"physical_resist_pct": 0,
+				"push": 48,
+				"radius": 208,
+				"role": "密集清群",
+				"seal_shield": 5,
+				"secondary_damage_pct": 70,
+				"skill": {
+					"id": "spore_burst",
+					"name": "爆散孢子",
+					"trigger": "基础普通攻击对主目标造成8点物理伤害，爆心84内最近3名次目标各受6点伤害。"
+				},
+				"splash_radius": 84,
+				"strength": "四目标合计15.5 HP/秒；克制密集团和分裂子体。",
+				"weakness": "单目标仅5 HP/秒，抗甲和四路分散效率差。"
+			},
+			"level": "G100",
+			"primary_and_secondary_targets": 4,
+			"specialization": 3,
+			"wallet_spent": 91000
+		}
+	],
+	"stage": "S7-2B guards",
+	"traces": []
+}

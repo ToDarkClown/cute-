@@ -1,0 +1,48 @@
+{
+  "title": "主线机制试炼 · S7M12 · 对照或自定义档 · 单列比较",
+  "state": "通过",
+  "started": "2026-12-04 19:35:59",
+  "check": "campaign_trial",
+  "suite": null,
+  "runtime": {
+    "growth": "C",
+    "recruits": "natural",
+    "target": "partners",
+    "max_talents": false,
+    "progress_after": 250,
+    "starting_coins": null,
+    "partner_stars": 3,
+    "partner_ranks": null,
+    "talent_ranks": null,
+    "action": "campaign_trial",
+    "level": "S7M12",
+    "natural_after": 265,
+    "classification": "对照或自定义档 · 单列比较",
+    "headless": true
+  },
+  "engine": "E:\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+  "command": [
+    "E:\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+    "--path",
+    "E:\\game code\\new game by art\\game",
+    "--accessibility",
+    "disabled",
+    "--script",
+    "E:\\game code\\new game by art\\tools\\workbench_runtime.gd",
+    "--headless",
+    "--",
+    "E:\\game code\\new game by art\\tmp\\workbench\\runs\\1796384159298285300_campaign_trial\\report.json",
+    "E:\\game code\\new game by art\\tmp\\workbench\\runs\\1796384159298285300_campaign_trial\\options.json",
+    "--preview",
+    "--test-user"
+  ],
+  "source": {
+    "branch": "main",
+    "revision": "eff50979045f0f57dbfabc9094773d8c512c4d15",
+    "changes": "M AGENTS.md\n M \"design/garden-guard/S7-\\350\\220\\235\\345\\215\\234\\346\\270\\270\\344\\271\\220\\345\\233\\255\\347\\254\\254\\344\\272\\214\\351\\230\\266\\346\\256\\265\\347\\276\\216\\346\\234\\257\\347\\262\\276\\344\\277\\256\\344\\270\\216\\345\\260\\201\\347\\211\\210\\346\\212\\245\\345\\221\\212.md\"\n D game/assets/garden_guard_s5_scene_models/seed_orchard_backdrop.png\n D game/assets/garden_guard_s5_scene_models/seed_orchard_backdrop.png.import\n M game/scripts/garden_guard/s5_app.gd\n M game/scripts/garden_guard/s5_arcade_view.gd\n M game/scripts/garden_guard/s5_balance.gd\n M game/scripts/garden_guard/s5_balance_save.gd\n M game/scripts/garden_guard/s5_campaign_catalog.gd\n M game/scripts/garden_guard/s5_campaign_view.gd\n M game/scripts/garden_guard/s5_combat_v2.gd\n M game/scripts/garden_guard/s5_companion.gd\n M game/scripts/garden_guard/s5_companion_view.gd\n M game/scripts/garden_guard/s5_main_view.gd\n M game/scripts/garden_guard/s5_map_editor.gd\n M game/scripts/garden_guard/s5_marble_view.gd\n M game/scripts/garden_guard/s5_menus.gd\n M game/scripts/garden_guard/s5_model.gd\n M game/scripts/garden_guard/s5_progress.gd\n M game/scripts/garden_guard/s5_save_store.gd\n M game/scripts/garden_guard/s5_seed_catalog.gd\n M game/scripts/garden_guard/s5_seed_paint.gd\n D game/scripts/garden_guard/s5_seed_result.gd\n D game/scripts/garden_guard/s5_seed_result.gd.uid\n M game/scripts/garden_guard/s5_seed_rules.gd\n M game/scripts/garden_guard/s5_seed_view.gd\n M game/scripts/garden_guard/s5_talent_tree.gd\n M game/scripts/garden_guard/s6_manage_pages.gd\n M game/scripts/garden_guard/s7_growth.gd\n M game/scripts/garden_guard/s7_growth_profiles.gd\n M game/tests/s5_arcade_deluxe_test.gd\n M game/tests/s5_breakout_test.gd\n M game/tests/s5_bubble_test.gd\n M game/tests/s5_garden_test.gd\n M game/tests/s5_polish_test.gd\n M game/tests/s5_seed_test.gd\n M game/tests/s5_shop_test.gd\n M game/tests/s7_1c_growth_ui_test.gd\n M game/tests/s7_campaign_core_test.gd\n M game/tests/seed_app_probe.gd\n M game/tests/seed_shot.gd\n M tools/check_s5.py\n M tools/game_workbench.py\n M tools/play_campaign_s7.py\n M tools/policy_garden_guard_s5_scene_models.json\n M tools/workbench_runtime.gd\n?? \"design/garden-guard/S7-2-\\344\\275\\234\\347\\211\\251\\346\\224\\266\\347\\233\\212\\344\\270\\216\\346\\210\\220\\351\\225\\277\\345\\257\\271\\347\\205\\247\\346\\225\\260\\346\\215\\256.json\"\n?? \"design/garden-guard/S7-2-\\345\\205\\263\\345\\215\\241\\346\\234\\272\\345\\210\\266\\344\\270\\216BOSS\\347\\263\\273\\347\\273\\237\\345\\256\\236\\346\\226\\275\\346\\212\\245\\345\\221\\212.md\"\n?? \"design/garden-guard/S7-2-\\345\\205\\263\\345\\215\\241\\346\\234\\272\\345\\210\\266\\344\\270\\216BOSS\\347\\263\\273\\347\\273\\237\\345\\256\\241\\351\\230\\205.html\"\n?? \"design/garden-guard/S7-2-\\345\\214\\272\\345\\237\\237BOSS\\344\\270\\216\\351\\246\\226\\351\\242\\206\\351\\205\\215\\347\\275\\256\\350\\247\\204\\350\\214\\203.md\"\n?? \"design/garden-guard/S7-2-\\346\\212\\244\\351\\200\\201\\346\\224\\266\\350\\216\\267\\345\\217\\214\\347\\255\\220\\346\\234\\272\\345\\210\\266\\350\\256\\276\\350\\256\\241.md\"\n?? \"design/garden-guard/S7-2-\\346\\226\\260\\347\\211\\210\\345\\205\\263\\345\\215\\241\\350\\247\\204\\345\\210\\231\\344\\270\\216\\345\\206\\205\\345\\256\\271\\351\\205\\215\\347\\275\\256\\350\\247\\204\\350\\214\\203.md\"\n?? \"design/garden-guard/S7-2-\\346\\240\\267\\346\\235\\277\\345\\205\\263\\344\\272\\272\\345\\267\\245\\350\\257\\225\\347\\216\\251\\350\\257\\264\\346\\230\\216.md\"\n?? \"design/garden-guard/S7-2B-\\345\\256\\210\\345\\215\\253\\350\\256\\276\\346\\226\\275\\344\\270\\216\\344\\275\\234\\347\\211\\251\\345\\271\\263\\350\\241\\241\\345\\257\\271\\347\\205\\247.json\"\n?? \"design/garden-guard/S7-2B-\\346\\210\\230\\346\\234\\257\\347\\216\\251\\346\\263\\225\\344\\270\\216\\344\\272\\272\\345\\267\\245\\344\\275\\223\\351\\252\\214\\346\\225\\264\\346\\224\\271\\346\\212\\245\\345\\221\\212.md\"\n?? \"design/garden-guard/S7-2B-\\346\\234\\272\\345\\210\\266\\350\\257\\225\\347\\202\\274\\344\\272\\272\\345\\267\\245\\351\\252\\214\\346\\224\\266\\350\\257\\264\\346\\230\\216.md\"\n?? \"design/garden-guard/S7-2B-\\347\\273\\274\\345\\220\\210\\345\\256\\241\\351\\230\\205.html\"\n?? \"design/garden-guard/S7-3-\\345\\260\\217\\346\\270\\270\\346\\210\\217\\345\\205\\254\\345\\205\\261\\347\\273\\223\\347\\256\\227\\347\\273\\204\\344\\273\\266\\344\\270\\216\\347\\272\\270\\351\\235\\242\\347\\276\\216\\346\\234\\257\\346\\212\\245\\345\\221\\212.md\"\n?? \"design/garden-guard/S7-3-\\346\\255\\243\\345\\274\\217300\\345\\205\\263\\347\\274\\226\\346\\216\\222\\344\\270\\216\\351\\232\\276\\345\\272\\246\\346\\240\\241\\345\\207\\206\\344\\272\\244\\346\\216\\245.md\"\n?? \"design/garden-guard/S7-\\346\\216\\245\\347\\247\\215\\345\\255\\220V2.1\\346\\234\\200\\347\\273\\210\\347\\262\\276\\344\\277\\256\\344\\270\\216\\345\\260\\201\\347\\211\\210\\346\\212\\245\\345\\221\\212.md\"\n?? \"design/garden-guard/S7-\\346\\216\\245\\347\\247\\215\\345\\255\\220\\347\\254\\254\\344\\272\\214\\350\\275\\256\\347\\276\\216\\346\\234\\257\\351\\207\\215\\346\\236\\204\\346\\212\\245\\345\\221\\212.md\"\n?? design/garden-guard/s7-2-evidence/\n?? design/garden-guard/s7-2b-evidence/\n?? design/garden-guard/s7-3-result/\n?? design/garden-guard/s7-seed-final/\n?? design/garden-guard/s7-seed-v2/\n?? \"design/garden-guard/\\345\\217\\221\\350\\241\\214\\345\\211\\215\\347\\273\\237\\344\\270\\200\\351\\252\\214\\346\\224\\266\\346\\270\\205\\345\\215\\225.md\"\n?? \"design/garden-guard/\\346\\250\\241\\345\\235\\227\\345\\260\\201\\347\\211\\210\\347\\212\\266\\346\\200\\201.md\"\n?? game/assets/garden_guard/s7_2b/\n?? game/assets/garden_guard_s5_seed_v2/\n?? game/data/campaign_s7/s7_2/\n?? game/scripts/garden_guard/s5_arcade_result_panel.gd\n?? game/scripts/garden_guard/s5_arcade_result_panel.gd.uid\n?? game/scripts/garden_guard/s7_2_battle_ui.gd\n?? game/scripts/garden_guard/s7_2_battle_ui.gd.uid\n?? game/scripts/garden_guard/s7_2_escort_cart.gd\n?? game/scripts/garden_guard/s7_2_escort_cart.gd.uid\n?? game/scripts/garden_guard/s7_2_escort_wheel.gdshader\n?? game/scripts/garden_guard/s7_2_escort_wheel.gdshader.uid\n?? game/scripts/garden_guard/s7_2_mechanics.gd\n?? game/scripts/garden_guard/s7_2_mechanics.gd.uid\n?? game/scripts/garden_guard/s7_2_objective_hud.gd\n?? game/scripts/garden_guard/s7_2_objective_hud.gd.uid\n?? game/scripts/garden_guard/s7_trial_setup.gd\n?? game/scripts/garden_guard/s7_trial_setup.gd.uid\n?? game/tests/s7_2_crop_strategy_test.gd\n?? game/tests/s7_2_crop_strategy_test.gd.uid\n?? game/tests/s7_2_mechanics_test.gd\n?? game/tests/s7_2_mechanics_test.gd.uid\n?? game/tests/s7_2_strategy_test.gd\n?? game/tests/s7_2_strategy_test.gd.uid\n?? game/tests/s7_2_ui_test.gd\n?? game/tests/s7_2_ui_test.gd.uid\n?? game/tests/s7_2b_battle_capture.gd\n?? game/tests/s7_2b_battle_capture.gd.uid\n?? game/tests/s7_2b_crop_strategy_test.gd\n?? game/tests/s7_2b_crop_strategy_test.gd.uid\n?? game/tests/s7_2b_facility_strategy_test.gd\n?? game/tests/s7_2b_facility_strategy_test.gd.uid\n?? game/tests/s7_2b_facility_test.gd\n?? game/tests/s7_2b_facility_test.gd.uid\n?? game/tests/s7_2b_guard_strategy_test.gd\n?? game/tests/s7_2b_guard_strategy_test.gd.uid\n?? game/tests/s7_2b_trial_growth_test.gd\n?? game/tests/s7_2b_trial_growth_test.gd.uid\n?? game/tests/s7_3_result_panel_test.gd\n?? game/tests/s7_3_result_panel_test.gd.uid\n?? game/tests/s7_3_result_perf.gd\n?? game/tests/s7_3_result_perf.gd.uid\n?? game/tests/s7_3_result_shot.gd\n?? game/tests/s7_3_result_shot.gd.uid\n?? game/tests/seed_frame_shot.gd\n?? game/tests/seed_frame_shot.gd.uid\n?? game/tests/seed_window_shot.gd\n?? game/tests/seed_window_shot.gd.uid\n?? tools/build_seed_art_v2.py\n?? tools/policy_garden_guard_s5_seed_v2.json\n?? tools/policy_garden_guard_s7_2b.json\n?? tools/preview_seed_art_v2.py\n?? tools/workbench_trials.py\n?? tools/write_s7_2_crop_report.py",
+    "tracked_diff_sha256": "d38844910a444545422f5bc3f9331735624e4a5397ae4157c9aba73a1508d009"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "exit": 0,
+  "seconds": 6.4
+}

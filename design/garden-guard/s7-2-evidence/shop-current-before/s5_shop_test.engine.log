@@ -1,0 +1,90 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.56 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+
+Shop UI: 169 assertions; ["guardians sort by ascending recruitment food with stable ties", "place equipped guardian in battle"]
+ERROR: guardians sort by ascending recruitment food with stable ties
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_shop_test.gd:12)
+       [1] run (res://tests/s5_shop_test.gd:91)
+       [2] capture (res://tests/s5_shop_test.gd:54)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: path_length (res://scripts/garden_guard/s5_model.gd:162)
+   GDScript backtrace (most recent call first):
+       [0] path_length (res://scripts/garden_guard/s5_model.gd:162)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+SCRIPT ERROR: Invalid access of index '1' on a base object of type: 'Array'.
+   at: enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+   GDScript backtrace (most recent call first):
+       [0] enemy_position (res://scripts/garden_guard/s2_frozen/model.gd:116)
+       [1] _draw (res://scripts/garden_guard/s5_main_view.gd:3008)
+ERROR: place equipped guardian in battle
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s5_shop_test.gd:12)
+       [1] verify_disguise_equipment (res://tests/s5_shop_test.gd:381)
+       [2] click (res://tests/s5_shop_test.gd:29)
+       [3] settle (res://tests/s5_shop_test.gd:14)
+ERROR: Can't take value from empty array.
+   at: back (core/variant/array.cpp:360)
+   GDScript backtrace (most recent call first):
+       [0] verify_disguise_equipment (res://tests/s5_shop_test.gd:383)
+       [1] click (res://tests/s5_shop_test.gd:29)
+       [2] settle (res://tests/s5_shop_test.gd:14)
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Dictionary'.
+   at: verify_disguise_equipment (res://tests/s5_shop_test.gd:383)
+   GDScript backtrace (most recent call first):
+       [0] verify_disguise_equipment (res://tests/s5_shop_test.gd:383)
+       [1] click (res://tests/s5_shop_test.gd:29)
+       [2] settle (res://tests/s5_shop_test.gd:14)
+

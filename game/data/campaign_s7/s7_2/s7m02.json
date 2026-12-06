@@ -1,0 +1,242 @@
+{
+  "id": "S7M02",
+  "name": "青畦接货",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "escort",
+  "sample_after": 23,
+  "chapter": 3,
+  "chapter_name": "S7-2 隔离样板",
+  "initial_food": 10,
+  "team_cap": 6,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": null,
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "S7M02_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        7,
+        3
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "S7M02_map",
+    "name": "青畦接货",
+    "pad_cells": [
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              9,
+              3
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": []
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "运菜车必须到棚下并卸货。伏击有标记，先在弯道和卸货点旁布阵，再安排后方阻挡。",
+    "rules": [],
+    "escort": {
+      "lane": 0,
+      "hp": 11,
+      "speed": 61,
+      "stops": [
+        {
+          "progress": 0.35,
+          "wait_ticks": 42,
+          "name": "装篮站"
+        },
+        {
+          "progress": 0.68,
+          "wait_ticks": 54,
+          "name": "木桥站"
+        },
+        {
+          "progress": 1.0,
+          "wait_ticks": 62,
+          "name": "卸货棚"
+        }
+      ]
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "装篮",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 62,
+          "lane": 0,
+          "enemy": "armadillo",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 102,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.36
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "桥边中转",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 58,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 76,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.64
+        },
+        {
+          "at_tick": 132,
+          "lane": 0,
+          "enemy": "armadillo",
+          "cart_hunter": true,
+          "ambush_progress": 0.72
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "棚下卸货",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 52,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 88,
+          "lane": 0,
+          "enemy": "armadillo",
+          "cart_hunter": true,
+          "ambush_progress": 0.87
+        },
+        {
+          "at_tick": 104,
+          "lane": 0,
+          "enemy": "armadillo",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 146,
+          "lane": 0,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.91
+        }
+      ]
+    }
+  ]
+}

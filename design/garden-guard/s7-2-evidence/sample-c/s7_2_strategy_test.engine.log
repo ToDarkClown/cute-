@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+S7M01/mixed wave 1: prep after 349 ticks
+S7M01/mixed wave 2: prep after 475 ticks
+S7M01/mixed wave 3: prep after 433 ticks
+S7M01/mixed wave 4: prep after 459 ticks
+S7M01/mixed wave 5: victory after 389 ticks
+S7M01/C/mixed -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success" }
+S7M02/mixed wave 1: prep after 173 ticks
+S7M02/mixed wave 2: prep after 265 ticks
+S7M02/mixed wave 3: victory after 213 ticks
+S7M02/C/mixed -> victory { "kind": "escort", "hp": [], "cart": { "spawned": true, "hp": 6, "distance": 896.0, "arrived": true, "max_hp": 11, "stop_index": 3, "wait_left": 0, "segment_done": true }, "result": "success" }
+S7M03/mixed wave 1: prep after 445 ticks
+S7M03/mixed wave 2: prep after 593 ticks
+S7M03/mixed wave 3: prep after 624 ticks
+S7M03/mixed wave 4: victory after 535 ticks
+S7M03/C/mixed -> victory { "kind": "escort", "hp": [], "cart": { "spawned": true, "hp": 8, "distance": 1176.0, "arrived": true, "max_hp": 12, "stop_index": 4, "wait_left": 0, "segment_done": true }, "result": "success" }
+S7M04/mixed wave 1: prep after 250 ticks
+S7M04/mixed wave 2: prep after 300 ticks
+S7M04/mixed wave 3: prep after 350 ticks
+S7M04/mixed wave 4: victory after 433 ticks
+S7M04/C/mixed -> victory { "kind": "harvest", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"shipped": { "daikon": 2 } }
+S7M05/mixed wave 1: prep after 417 ticks
+S7M05/mixed wave 2: prep after 527 ticks
+S7M05/mixed wave 3: prep after 592 ticks
+S7M05/mixed wave 4: prep after 525 ticks
+S7M05/mixed wave 5: victory after 637 ticks
+S7M05/C/mixed -> victory { "kind": "harvest", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"shipped": { "daikon": 1, "edamame": 2, "leafy": 2 } }
+S7M06/mixed_lanes wave 1: prep after 617 ticks
+S7M06/mixed_lanes wave 2: prep after 725 ticks
+S7M06/mixed_lanes wave 3: prep after 688 ticks
+S7M06/mixed_lanes wave 4: victory after 706 ticks
+S7M06/C/mixed_lanes -> victory { "kind": "dual", "hp": [6, 6], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success" }
+S7M07/mixed_lanes wave 1: prep after 445 ticks
+S7M07/mixed_lanes wave 2: prep after 538 ticks
+S7M07/mixed_lanes wave 3: prep after 600 ticks
+S7M07/mixed_lanes wave 4: prep after 580 ticks
+S7M07/mixed_lanes wave 5: victory after 477 ticks
+S7M07/C/mixed_lanes -> victory { "kind": "dual", "hp": [6, 6], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success" }
+S7M08/mixed wave 1: prep after 397 ticks
+S7M08/mixed wave 2: prep after 436 ticks
+S7M08/mixed wave 3: prep after 531 ticks
+S7M08/mixed wave 4: victory after 419 ticks
+S7M08/C/mixed -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success" }
+S7M09/mixed wave 1: prep after 315 ticks
+S7M09/mixed wave 2: prep after 362 ticks
+S7M09/mixed wave 3: prep after 243 ticks
+S7M09/mixed wave 4: victory after 262 ticks
+S7M09/C/mixed -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success" }
+S7M10/mixed wave 1: prep after 481 ticks
+S7M10/mixed wave 2: prep after 679 ticks
+S7M10/mixed wave 3: prep after 1053 ticks
+S7M10/mixed wave 4: victory after 434 ticks
+S7M10/C/mixed -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"boss_defeated": true }
+S7M11/mixed wave 1: prep after 325 ticks
+S7M11/mixed wave 2: prep after 448 ticks
+S7M11/mixed wave 3: defeat after 960 ticks
+S7M11/C/mixed -> defeat { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "boss_escaped", &"boss_defeated": false }
+S7M12/mixed wave 1: prep after 532 ticks
+S7M12/mixed wave 2: prep after 499 ticks
+S7M12/mixed wave 3: prep after 377 ticks
+S7M12/mixed wave 4: prep after 989 ticks
+S7M12/mixed wave 5: victory after 430 ticks
+S7M12/C/mixed -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"boss_defeated": true }
+

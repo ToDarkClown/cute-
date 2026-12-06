@@ -49,7 +49,7 @@ func check_model() -> void:
 	model.state.profile.campaign_legacy_systems = {"crops": harvests.keys(), "tools": [], "third_plot": false}
 	check(model.start_mission(false, "G022") and model.is_fertile_plot(PLOT), "campaign has a fertile second plot")
 	var fertile_battle: Dictionary = model.state.battle
-	const S7_FERTILE := {"leafy": 1, "carrot": 2, "daikon": 5, "tomato": 5, "edamame": 8, "pumpkin": 8}
+	const S7_FERTILE := {"leafy": 2, "carrot": 2, "daikon": 5, "tomato": 5, "edamame": 8, "pumpkin": 8}
 	for id in harvests:
 		model.farm(PLOT, false, id)
 		fertile_battle.plots[PLOT] = harvests[id][0]

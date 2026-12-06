@@ -4,6 +4,7 @@ const Catalog=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 class MapBoard extends Control:
 	var editor: Control
 	var moving_point=-1
@@ -35,6 +36,7 @@ class MapBoard extends Control:
 				draw_polyline(points,color,10 if lane==editor.lane else 5,true)
 				var direction := points[0].direction_to(points[1])
 				GroundArt.route_entry(self, points[0]+direction*18.0, direction, .8 if lane==editor.lane else .4, .74)
+				draw_mechanics(lane, points)
 			for i in range(points.size()):draw_circle(points[i],5 if lane==editor.lane else 3,color)
 		for i in range(r.pad_cells.size()):
 			var p=r.pad_cells[i];var point=Vector2(60+56*p[0],88+56*p[1])*factor
@@ -51,6 +53,26 @@ class MapBoard extends Control:
 			draw_arc(point,9,0,TAU,24,tint,1.5,true)
 			draw_line(point-Vector2(4,0),point+Vector2(4,0),tint,1.5,true)
 			draw_line(point-Vector2(0,4),point+Vector2(0,4),tint,1.5,true)
+	func draw_mechanics(lane: int, points: PackedVector2Array) -> void:
+		var config: Dictionary = editor.draft.get("mechanics", {})
+		if not MechanismUI.active(config):
+			return
+		var font: Font = editor.app.ui_theme.default_font
+		var escort: Variant = config.get("escort")
+		if escort is Dictionary and escort.get("lane") == lane and escort.get("stops") is Array:
+			for index in escort.stops.size():
+				var stop: Variant = escort.stops[index]
+				if stop is Dictionary and (stop.get("progress") is int or stop.get("progress") is float):
+					var at := MechanismUI.route_fraction(points, float(stop.progress))
+					MechanismUI.draw_station(self, at, font, str(index + 1), false, index == editor.wave)
+		for spawn in editor.draft.waves[editor.wave].spawns:
+			if spawn.lane != lane:
+				continue
+			if spawn.has("ambush_progress"):
+				var at := MechanismUI.route_fraction(points, spawn.ambush_progress)
+				MechanismUI.draw_station(self, at, font, "伏", false, true)
+			if spawn.get("boss", false):
+				MechanismUI.draw_station(self, points[0] + Vector2(10, -18), font, "首", false, true)
 var app: Node
 var draft: Dictionary={}
 var original: Dictionary={}
@@ -81,8 +103,12 @@ func rebuild() -> void:
 	app.button(self,"返回关卡",Rect2(20,16,130,44),request_close)
 	selector=OptionButton.new();selector.position=Vector2(165,16);selector.size=Vector2(185,44);add_child(selector)
 	selector.get_popup().max_size=Vector2i(420,480)
-	var ids: Array=app.model.campaign.ids()
-	for id in ids:selector.add_item(id+" · 第%d章" % app.model.campaign.chapter_number(id))
+	var ids: Array=app.model.campaign.ids().duplicate()
+	if app.preview:
+		ids.append_array(app.model.campaign.sample_entries.keys().filter(func(id): return Catalog.valid_sample_id(id)))
+	for id in ids:
+		var suffix: String = "隔离样板" if Catalog.valid_sample_id(id) else "第%d章" % app.model.campaign.chapter_number(id)
+		selector.add_item(id+" · "+suffix)
 	selector.select(ids.find(draft.id))
 	selector.item_selected.connect(func(index):
 		var id: String=ids[index]
@@ -90,16 +116,23 @@ func rebuild() -> void:
 		else:load_level(id);rebuild())
 	name_field=LineEdit.new();name_field.position=Vector2(365,16);name_field.size=Vector2(335,44);name_field.text=draft.name;name_field.max_length=48;add_child(name_field)
 	name_field.text_changed.connect(func(value):draft.name=value;changed())
-	app.button(self,"保存关卡",Rect2(720,16,160,44),save_map)
+	var save: Button = app.button(self,"保存关卡",Rect2(720,16,160,44),save_map)
+	if Catalog.valid_sample_id(draft.id):
+		save.disabled = true
+		save.tooltip_text = "隔离样板使用「导入 / 导出」导出草稿"
 	app.button(self,"验证游玩",Rect2(892,16,160,44),func():
 		var issue=Catalog.validate(draft)
 		if not issue.is_empty():feedback("无法开始："+issue);return
-		app.start_editor_test(draft))
+		if MechanismUI.active(draft.get("mechanics", {})):
+			app.campaign_view.show_mechanics(draft, app.start_editor_test.bind(draft), "验证布阵")
+		else:
+			app.start_editor_test(draft))
 	app.button(self,"导入 / 导出",Rect2(1064,16,196,44),file_menu)
 	board=MapBoard.new();board.editor=self;board.position=Vector2(20,90);board.size=Vector2(800,450);board.mouse_default_cursor_shape=Control.CURSOR_CROSS;add_child(board)
 	var tabs=TabContainer.new();tabs.position=Vector2(840,80);tabs.size=Vector2(420,550);add_child(tabs)
 	panel_body=scroll_tab(tabs,"地图与参数");build_properties()
 	wave_body=scroll_tab(tabs,"波次");build_waves()
+	build_mechanics_editor(scroll_tab(tabs, "新版机制"))
 	var help=scroll_tab(tabs,"使用说明")
 	app.s4_menu.text(help,"地图：支持1至4条路线。拖动折点会带动相邻线段。添加斜向折点会自动补一个直角。入口在左边界，基地在右边界。\n\n守位和湿地：切换工具后点击网格增删。设施槽：选中路线，再点该路线内的道路，为每条路线指定一个相隔足够远的设施槽。\n\n波次：按入口指定敌人和出场帧，20帧=1秒。每波至少一名来敌在0帧出场，其余入口可错开或留空。减少路线后，移除入口的来敌移至最后一个保留入口。\n\n保存只写入本机自定义关卡，正在进行的战斗保留快照。验证游玩不写入玩家进度。",16)
 	var overview := "编辑 %s · 内容版本 %s · %d 路 / %d 波。保存前可随时撤销本次改动。" % [draft.id,draft.get("content_revision",1),draft.recipe.variants[0].paths.size(),draft.waves.size()]
@@ -120,6 +153,39 @@ func option(body: VBoxContainer,title: String,names: Array,current: int,action: 
 func number(body: VBoxContainer,title: String,value: float,low: float,high: float,step: float,action: Callable) -> SpinBox:
 	var row=HBoxContainer.new();body.add_child(row);var label=Label.new();label.text=title;label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;row.add_child(label)
 	var spin=SpinBox.new();spin.min_value=low;spin.max_value=high;spin.step=step;spin.value=value;spin.custom_minimum_size=Vector2(140,36);row.add_child(spin);spin.value_changed.connect(action);return spin
+
+func build_mechanics_editor(body: VBoxContainer) -> void:
+	app.s4_menu.text(body, "关卡机制配置", 18)
+	app.s4_menu.text(body, "编辑 mechanics 对象后应用到当前草稿。站点与伏击将标在地图上。到「波次」可编辑追车、伏击和首领来敌。", 15)
+	var rules: PackedStringArray = []
+	for id in MechanismUI.Mechanics.RULES:
+		rules.append("%s  %s" % [id, MechanismUI.Mechanics.rule_name(id)])
+	app.s4_menu.text(body, "可用规则\n" + "\n".join(rules), 14)
+	var source := TextEdit.new()
+	source.name = "MechanicsConfig"
+	source.custom_minimum_size.y = 182
+	source.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	source.text = JSON.stringify(draft.get("mechanics", {}), "  ")
+	source.placeholder_text = "{\"version\": 1, \"briefing\": \"出征说明\", \"rules\": []}"
+	body.add_child(source)
+	var apply: Button = app.s4_menu.choice(body, "应用配置", apply_mechanics_json.bind(source))
+	apply.name = "ApplyMechanicsConfig"
+	app.s4_menu.text(body, "空对象移除机制。应用后使用「检查当前关卡」校验组合，或「验证游玩」查看出征简报并进入实战。", 14)
+
+func apply_mechanics_json(source: TextEdit) -> void:
+	var parser := JSON.new()
+	if parser.parse(source.text) != OK:
+		feedback("机制 JSON 第 %d 行：%s" % [parser.get_error_line(), parser.get_error_message()], true)
+		return
+	if not parser.data is Dictionary:
+		feedback("机制配置须为 JSON 对象。", true)
+		return
+	if parser.data.is_empty():
+		draft.erase("mechanics")
+	else:
+		draft.mechanics = Catalog.norm(parser.data)
+	changed()
+	build_waves()
 func build_properties() -> void:
 	var is_v2=draft.get("balance_revision","")=="S5-2"
 	var authored: bool=draft.get("campaign_rules",1)==2
@@ -232,7 +298,7 @@ func build_waves() -> void:
 	var names=[]
 	for i in range(draft.waves.size()):names.append("第%d波" % (i+1))
 	wave=mini(wave,draft.waves.size()-1)
-	option(wave_body,"编辑波次",names,wave,func(i):wave=i;build_waves())
+	option(wave_body,"编辑波次",names,wave,func(i):wave=i;board.queue_redraw();build_waves())
 	app.s4_menu.choice(wave_body,"复制当前波到末尾",func():
 		if draft.waves.size()>=8:feedback("每关最多8波。",true);return
 		var copy=draft.waves[wave].duplicate(true);copy.wave=draft.waves.size()+1;draft.waves.append(copy);changed();build_waves())
@@ -242,6 +308,13 @@ func build_waves() -> void:
 		for i in range(draft.waves.size()):draft.waves[i].wave=i+1
 		changed();build_waves())
 	var spawns=draft.waves[wave].spawns
+	if draft.get("formation_revision") == 1:
+		var formation_labels: Dictionary = Catalog.Mechanics.FORMATIONS
+		var formations: Array = formation_labels.keys()
+		var selected: int = formations.find(draft.waves[wave].get("formation"))
+		option(wave_body, "编队类型 · 出场间距按下方队列编辑", formation_labels.values(), selected, func(index):
+			draft.waves[wave].formation = formations[index]
+			changed())
 	var v2: bool=draft.get("balance_revision","")==Catalog.Balance.REVISION
 	var enemy_ids: Array=Catalog.ENEMIES+Catalog.Balance.SUPPORT_ENEMIES if v2 else Catalog.ENEMIES
 	var ranked: int=Catalog.Balance.campaign_number(draft.id)
@@ -274,6 +347,7 @@ func build_waves() -> void:
 			number(wave_body,"远投护甲",spawn.get("throw_armor",0),0,50,1,func(value):spawn.throw_armor=int(value);changed())
 		number(wave_body,"入口",spawn.lane+1,1,draft.recipe.variants[0].paths.size(),1,func(value):spawn.lane=int(value)-1;changed())
 		number(wave_body,"出场秒数 · 精确到0.05秒",spawn.at_tick*.05,0,180,.05,func(value):spawn.at_tick=roundi(value*20);changed())
+		add_mechanism_spawn_controls(spawn)
 		if draft.get("balance_revision","")=="S5-2":
 			var elite=CheckBox.new();elite.text="精英 · 生命×1.6／漏怪+1";elite.button_pressed=spawn.get("elite",false);wave_body.add_child(elite)
 			elite.disabled=spawn.enemy in ["herb_snail","burrow_mole",Catalog.Balance.SHELL_THROWER]+Catalog.Balance.SUPPORT_ENEMIES
@@ -282,6 +356,53 @@ func build_waves() -> void:
 	app.s4_menu.choice(wave_body,"添加来敌",func():
 		if spawns.size()>=80:feedback("每波最多80名来敌。",true);return
 		spawns.append({"enemy":"slime","lane":0,"at_tick":0 if spawns.is_empty() else spawns[-1].at_tick+60});changed();build_waves())
+
+func add_mechanism_spawn_controls(spawn: Dictionary) -> void:
+	var config: Dictionary = draft.get("mechanics", {})
+	if config.has("boss") or spawn.has("boss"):
+		var boss := CheckBox.new()
+		boss.text = "首领出场"
+		boss.button_pressed = spawn.get("boss", false)
+		wave_body.add_child(boss)
+		boss.toggled.connect(func(on):
+			if on:
+				spawn.boss = true
+				spawn.erase("elite")
+			else:
+				spawn.erase("boss")
+			changed()
+			build_waves())
+	if not config.has("escort") and not spawn.has("cart_hunter"):
+		return
+	var hunter := CheckBox.new()
+	hunter.text = "追击运菜车"
+	hunter.button_pressed = spawn.get("cart_hunter", false)
+	wave_body.add_child(hunter)
+	hunter.toggled.connect(func(on):
+		if on:
+			spawn.cart_hunter = true
+		else:
+			spawn.erase("cart_hunter")
+			spawn.erase("ambush_progress")
+		changed()
+		build_waves())
+	if not hunter.button_pressed:
+		return
+	var ambush := CheckBox.new()
+	ambush.text = "沿途伏击 · 提前 3 秒预警"
+	ambush.button_pressed = spawn.has("ambush_progress")
+	wave_body.add_child(ambush)
+	ambush.toggled.connect(func(on):
+		if on:
+			spawn.ambush_progress = .5
+		else:
+			spawn.erase("ambush_progress")
+		changed()
+		build_waves())
+	if ambush.button_pressed:
+		number(wave_body, "伏击道路位置 (%)", float(spawn.ambush_progress) * 100, 10, 92, 1, func(value):
+			spawn.ambush_progress = value / 100.0
+			changed())
 func changed() -> void:
 	# Derived design annotations cannot outlive edits to their actual flat queue.
 	for index in range(draft.waves.size()):
@@ -302,6 +423,9 @@ func redo() -> void:
 func feedback(message: String,_failure: bool=false) -> void:
 	app.notify(message)
 func save_map() -> bool:
+	if Catalog.valid_sample_id(draft.id):
+		feedback("隔离样板可通过导出保存草稿。",true)
+		return false
 	for w in draft.waves:Catalog.sort_spawns(w.spawns)
 	if not app.model.campaign.save_override(draft):feedback("未保存："+app.model.campaign.error,true);return false
 	app.model.campaign.install(app.model);original=draft.duplicate(true);dirty=false
@@ -328,7 +452,12 @@ func choose_file(mode: String) -> void:
 func import_file(path: String) -> bool:
 	var value=Catalog.norm(JSON.parse_string(FileAccess.get_file_as_string(path)));var issue=Catalog.validate(value)
 	if not issue.is_empty():feedback("导入失败："+issue,true);return false
-	draft=value;original=app.model.campaign.level(draft.id).duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=true;rebuild();feedback("已导入 "+draft.id+"，检查通过。点保存后才应用。")
+	var sample: bool = Catalog.valid_sample_id(value.id)
+	if sample and not app.model.campaign.sample_entries.has(value.id):
+		feedback("请在隔离样板试玩中导入样板草稿。", true)
+		return false
+	draft=value;original=app.model.campaign.level(draft.id).duplicate(true);checkpoint=draft.duplicate(true);undo_stack=[];redo_stack=[];lane=0;wave=0;dirty=true;rebuild()
+	feedback("已导入 "+draft.id+"，检查通过。"+("可验证游玩或导出草稿。" if sample else "点保存后才应用。"))
 	return true
 func export_one(path: String) -> bool:
 	var file=FileAccess.open(path,FileAccess.WRITE)

@@ -388,6 +388,7 @@ func valid_serial(value: Variant) -> bool:
 	if s.settings.has("typing_companion_id") and (not s.settings.typing_companion_id is String or s.settings.typing_companion_id.length() > 64):
 		return reject("打字伙伴设置无效")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
+	if s.settings.has("order_intro_seen") and not s.settings.order_intro_seen is bool:return reject("订单引导设置无效")
 	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide"]:
 		if s.settings.has(key) and not s.settings[key] is bool:
 			return reject("桌宠设置无效")
@@ -398,6 +399,12 @@ func valid_serial(value: Variant) -> bool:
 			return reject("桌宠窗口设置无效")
 	if s.settings.has("boss_key") and not BossKey.valid(s.settings.boss_key):return reject("老板键设置无效")
 	if s.settings.has("arcade_scale") and not number(s.settings.arcade_scale,.6,2.5):return reject("小游戏窗口缩放越界")
+	for key in ["garden_volume", "pet_volume", "typing_volume"]:
+		if s.settings.has(key) and not number(s.settings[key], 0.0, 1.0):
+			return reject("窗口音量越界")
+	for key in ["pet_mute", "typing_mute", "global_mute"]:
+		if s.settings.has(key) and not s.settings[key] is bool:
+			return reject("静音设置无效")
 	if s.settings.has("arcade_volumes"):
 		if not s.settings.arcade_volumes is Dictionary:
 			return reject("小游戏音量设置无效")
@@ -414,6 +421,11 @@ func valid_serial(value: Variant) -> bool:
 		for id in b.growth_ranks:
 			if b.growth_ranks[id] > growth.rank(p, id):return reject("出征成长等级超出已购等级")
 	if not b.get("growth_preview", false) is bool:return reject("出征预览标记无效")
+	if not b.get("editor_preview", false) is bool:return reject("编辑器试玩标记无效")
+	if not number(b.get("tactics_revision", 0), 0, 1, true) or not number(b.get("leafy_bonus_remainder", 0), 0, 1, true):
+		return reject("战术规则或叶菜收获累计无效")
+	if b.get("tactics_revision", 0) == 1 and (not b.get("report") is Dictionary or not b.report.get("facility_events") is Array):
+		return reject("缺少路线设施战报")
 	if b.has("defeat_reward") and (b.phase != "defeat" or not number(b.defeat_reward, 1, Wallet.MAX_BALANCE, true) \
 			or b.get("coins_earned", -1) > b.defeat_reward or not b.has("coins_earned") or b.id in p.settled or not b.get("report_saved", false)):
 		return reject("战败结算快照无效")
@@ -423,7 +435,7 @@ func valid_serial(value: Variant) -> bool:
 	if not b.get("level") is String:return reject("关卡编号类型错误")
 	for key in ["food","hp","shield","wave","tick","spawn_cursor","next_id","kills","leaks","commands_left","focus_until","harvest_count"]:
 		if not number(b.get(key),0,1e12,true):return reject("战斗计数无效"+key)
-	if b.get("level","").begins_with("G"):
+	if b.level.begins_with("G") or model.Campaign.valid_sample_id(b.level):
 		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
 		var problem=model.Campaign.validate(b.campaign_snapshot.get("level"))
 		if not problem.is_empty():return reject("关卡快照："+problem)
@@ -447,7 +459,7 @@ func valid_serial(value: Variant) -> bool:
 	if not b.get("route") is Dictionary:return reject("缺少路网")
 	if not b.route.get("recipe_id") is String or not b.route.get("variant") in ["A","B"]:return reject("路网ID类型错误")
 	var recipe=model.lookup(model.s5.routes,b.route.get("recipe_id",""))
-	if b.level.begins_with("G"):
+	if b.level.begins_with("G") or model.Campaign.valid_sample_id(b.level):
 		if not b.get("campaign_snapshot") is Dictionary:return reject("缺少关卡快照")
 		var issue=model.Campaign.validate(b.campaign_snapshot.get("level"))
 		if not issue.is_empty():return reject("关卡快照："+issue)
@@ -472,6 +484,11 @@ func valid_serial(value: Variant) -> bool:
 	var facility_slots=[]
 	for f in b.facilities:
 		if not f is Dictionary or not number(f.get("slot_id"),0,b.route.paths.size()-1,true) or f.slot_id in facility_slots or model.lookup(model.data.facilities,f.get("facility_id","")).is_empty() or not number(f.get("paid"),0,20,true) or not f.get("state") in ["armed","used"]:return reject("设施位置或状态无效")
+		if b.get("tactics_revision", 0) == 1:
+			if not number(f.get("installed_wave"), 0, b.wave, true) or f.get("wave_id") != b.wave or not f.get("trigger_event") is String:
+				return reject("路线设施波次无效")
+			if (f.state == "used") == f.trigger_event.is_empty():
+				return reject("路线设施触发记录无效")
 		facility_slots.append(f.slot_id)
 	if b.guardians.size()>model.team_cap() or b.enemies.size()>100 or b.pending.size()>100 or b.seals.size()>model.team_cap():return reject("实体容量越界")
 	var entity_ids=[];var pads=[]
@@ -498,7 +515,41 @@ func valid_serial(value: Variant) -> bool:
 		if not b.goal.get("hp") is Array or b.goal.hp.size()!=2:return reject("双筐缺失")
 		for hp in b.goal.hp:
 			if not number(hp,0,6,true):return reject("粮筐生命越界")
-	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,6,true) or not number(b.goal.cart.get("distance"),0,model.path_length(model.escort_lane())):return reject("运菜车无效")
+	var mechanics: Dictionary = b.get("mechanics", {}) if balance_v2 else {}
+	var escort: Dictionary = mechanics.get("escort", {})
+	if not b.goal.get("cart") is Dictionary or not number(b.goal.cart.get("hp"),0,escort.get("hp", 6),true) \
+			or not number(b.goal.cart.get("distance"),0,model.path_length(model.escort_lane())):return reject("运菜车无效")
+	if b.goal.cart.has("arrival_tick") or b.goal.cart.has("arrival_wave"):
+		var arrival: Dictionary = b.goal.cart
+		if b.goal.kind != "escort" or arrival.get("arrived") != true or arrival.hp <= 0 \
+				or not number(arrival.get("arrival_wave"), 0, b.wave, true) \
+				or not number(arrival.get("arrival_tick"), 0, 1e12, true) \
+				or (arrival.arrival_wave == b.wave and arrival.arrival_tick > b.tick):
+			return reject("运菜车入仓记录无效")
+	if not mechanics.is_empty() and (not b.get("report") is Dictionary or not b.report.get("mechanics") is Array):
+		return reject("关卡机制战报缺失")
+	if not escort.is_empty():
+		var cart: Dictionary = b.goal.cart
+		if cart.get("max_hp") != escort.hp or not cart.get("spawned") is bool or not cart.get("arrived") is bool \
+				or not cart.get("segment_done") is bool or not number(cart.get("stop_index"),0,escort.stops.size(),true) \
+				or not number(cart.get("wait_left"),-1,200,true):
+			return reject("运菜车站点状态无效")
+		if cart.arrived != (cart.stop_index == escort.stops.size()) or (cart.arrived and not cart.segment_done):
+			return reject("运菜车抵达状态不同步")
+		if b.phase == "battle" and (not cart.spawned or cart.stop_index != b.wave + int(cart.segment_done)):
+			return reject("护送波次和站点不同步")
+		if b.phase == "victory" and (not cart.arrived or cart.hp <= 0):
+			return reject("护送胜利需要存活并抵达")
+	if mechanics.has("orders"):
+		if not b.goal.get("shipped") is Dictionary:
+			return reject("订单状态缺失")
+		for crop_id in b.goal.shipped:
+			if not mechanics.orders.has(crop_id) or not number(b.goal.shipped[crop_id],1,mechanics.orders[crop_id],true):
+				return reject("订单交货数量无效")
+		if b.phase == "victory" and b.goal.shipped != mechanics.orders:
+			return reject("订单胜利需要交齐货物")
+	if mechanics.has("boss") and (not b.goal.get("boss_defeated") is bool or (b.phase == "victory" and not b.goal.boss_defeated)):
+		return reject("首领结果无效")
 	for reward in b.reward_queue:
 		if not reward is Dictionary or not reward.get("source") is String or not reward.get("kind") in ["form","ordinary"] or not reward.get("candidates") is Array or reward.candidates.size()!=3:return reject("候选无效")
 		var allowed: Array = route_ids if reward.kind == "form" else ["field_rations"] + ids(model.data.upgrades)

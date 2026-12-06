@@ -15,6 +15,7 @@ const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
 const RouteUpgrades=preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
 const Growth=preload("res://scripts/garden_guard/s7_growth.gd")
+const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const Cosmetics=preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const S7_1B_CROPS := {
@@ -31,6 +32,7 @@ const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
 var economy_persist: Callable
 var economy_dev: RefCounted
 const Campaign=preload("res://scripts/garden_guard/s5_campaign_catalog.gd")
+const TrialSetup=preload("res://scripts/garden_guard/s7_trial_setup.gd")
 var campaign: RefCounted
 var classic_levels: Dictionary={}
 var starting_snapshot: Dictionary={}
@@ -49,6 +51,9 @@ var terminal_payment_pending := false
 var allow_campaign_defeat_rewards := true
 var growth_context: Dictionary = {}
 var growth_values: Dictionary = {}
+var preview_growth_after := 0
+var trial_level := ""
+var trial_block_rules := ""
 
 func _init() -> void:
 	super()
@@ -100,6 +105,8 @@ func crop(id: String) -> Dictionary:
 	if is_s5() and state.battle.get("campaign_snapshot", {}).get("level", {}).get("farm_revision") == Balance.CAMPAIGN_S7_1B and S7_1B_CROPS.has(id):
 		spec = spec.duplicate()
 		spec.merge(S7_1B_CROPS[id], true)
+		if id == "leafy" and half_leafy_bonus(id):
+			spec.main_food = 2
 	return spec
 func crop_name(id: String) -> String:
 	return Garden.crop_name(id)
@@ -137,7 +144,7 @@ func level(id: String = "") -> Dictionary:
 	return lookup(data.levels if not id.is_empty() else active_data().levels,target)
 func lookup(items: Array, id: String) -> Dictionary:
 	# The inherited mission setup also looks up S5 maps through data.levels.
-	if id.begins_with("G") and campaign!=null and is_same(items,data.levels) and campaign.is_campaign(id):
+	if campaign!=null and is_same(items,data.levels) and campaign.is_campaign(id):
 		return campaign.level(id)
 	return super.lookup(items,id)
 
@@ -230,6 +237,15 @@ func migrate(old: Dictionary) -> Dictionary:
 	install_campaign_recruits(s.profile)
 	return s
 func migrate_settings(settings: Dictionary) -> void:
+	for key in ["garden_volume", "pet_volume", "typing_volume"]:
+		if not settings.has(key):
+			settings[key] = settings.volume
+	if not settings.has("pet_mute"):
+		settings.pet_mute = settings.camp_mute
+	if not settings.has("typing_mute"):
+		settings.typing_mute = true
+	if not settings.has("global_mute"):
+		settings.global_mute = false
 	# The retired rig stored its own selection. The current picker persists
 	# typing_companion_id independently of that migration and the camp actor.
 	settings.erase("typing_actor")
@@ -336,10 +352,30 @@ func can_recruit(actor: String) -> bool:
 func placement_error(actor: String, pad: int, moving_id: int = -1) -> String:
 	if not can_recruit(actor):
 		return "守卫尚未解锁 · " + guard_unlock_hint(actor)
-	return super.placement_error(actor, pad, moving_id)
+	var fallen := fallen_guard_on_pad(pad) if moving_id < 0 else {}
+	# Replacing a fallen guard reuses its roster slot and still costs food.
+	var error := super.placement_error(actor, pad, moving_id if fallen.is_empty() else fallen.id)
+	if error.begins_with("已满员"):
+		return guard_capacity_error()
+	if error == "这个守位已有伙伴":
+		return "部署位置已占用"
+	if error.begins_with("筹备粮不足") or (error.is_empty() and not fallen.is_empty()):
+		var shortfall: int = definition(actor).cost - state.battle.food
+		return "粮食不足，还需%d粮" % shortfall if shortfall > 0 else ""
+	return error
+
+func guard_capacity_error() -> String:
+	return "守卫数量已满 %d/%d" % [state.battle.guardians.size(), team_cap()]
+
+func fallen_guard_on_pad(pad: int) -> Dictionary:
+	if is_balance_v2() and state.battle.phase == "prep":
+		for guard in state.battle.guardians:
+			if guard.pad == pad and guard.hp <= 0:
+				return guard
+	return {}
 
 func escort_lane() -> int:
-	return mini(1, map_data().paths.size() - 1)
+	return state.battle.get("mechanics", {}).get("escort", {}).get("lane", mini(1, map_data().paths.size() - 1))
 
 func guard_unlock_hint(actor: String) -> String:
 	if campaign != null and campaign.is_campaign(state.battle.get("level", "")):
@@ -352,7 +388,10 @@ func companion_unlock_hint(actor: String) -> String:
 	return "通关 "+unlock_requirement(actor)+" 解锁"
 
 func talent_tree_status(id: String) -> String:
-	return Growth.offer(state.profile, id).get("reason", "未知天赋")
+	return growth_offer(id).get("reason", "未知天赋")
+
+func growth_offer(id: String) -> Dictionary:
+	return Growth.offer(state.profile, id, preview_growth_after)
 
 func buy_tree_talent(id: String) -> bool:
 	if Growth.items().get(id, {}).get("kind") != "talents":
@@ -361,7 +400,7 @@ func buy_tree_talent(id: String) -> bool:
 
 func buy_growth(id: String, target: int) -> bool:
 	var p: Dictionary = state.profile
-	var offer := Growth.offer(p, id)
+	var offer := growth_offer(id)
 	last_error = offer.get("reason", "未知成长项目")
 	if offer.is_empty() or not offer.ready or target != offer.rank + 1:
 		if last_error.is_empty():
@@ -446,17 +485,26 @@ func unlock_clear(id: String) -> void:
 	if campaign != null:
 		install_campaign_recruits(state.profile)
 
+func available_level(id: String) -> bool:
+	if not trial_level.is_empty() and id == trial_level:
+		return not level(id).is_empty()
+	return super.available_level(id)
+
 func start_mission(assist: bool = false, level_id: String = "L01", modifier: String = "", elite: bool = false, retry: bool = false) -> bool:
 	if terminal_payment_pending:
 		last_error = "请先保存本局结算"
 		return false
 	var previous=state.battle.duplicate(true)
+	var legacy_balance_retry: bool = retry and previous.get("level") == level_id \
+		and previous.get("balance_revision") == Balance.REVISION \
+		and not previous.get("balance_snapshot", {}).has("single_block_rules")
 	starting_snapshot=previous.get("campaign_snapshot",{}) if retry and previous.get("level")==level_id else {}
 	if not super.start_mission(assist,level_id,modifier,elite,retry):starting_snapshot={};return false
 	var b=state.battle;b.ruleset="S5";b.economy_version=Economy.VERSION;b.balance_revision="S5-1";b.seed=((state.mission_counter*2654435761)^0x53a7b19d)&0xffffffff
 	b.armor_revision=1
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==level_id:b.seed=previous.seed
-	if retry and previous.get("growth_preview", false):b.growth_preview=true
+	if not trial_level.is_empty() or (retry and previous.get("growth_preview", false)):b.growth_preview=true
+	if retry and previous.get("editor_preview", false):b.editor_preview=true
 	var custom=campaign.is_campaign(level_id)
 	if custom and not retry:
 		install_campaign_recruits(state.profile)
@@ -472,7 +520,7 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	var problem=Routes.validate(b.route)
 	if not problem.is_empty():state.battle=previous;last_error=problem;starting_snapshot={};return false
 	state.profile.route_history.append(recipe_id);state.profile.route_history=state.profile.route_history.slice(-24)
-	b.tree=state.profile.tree.duplicate()
+	b.tree=previous.tree.duplicate() if legacy_balance_retry else state.profile.tree.duplicate()
 	b.talents=[]
 	b.lane_rules="simultaneous_v1"
 	b.tools=["whistle_focus","radish_aid"]
@@ -494,29 +542,48 @@ func start_mission(assist: bool = false, level_id: String = "L01", modifier: Str
 	b.food+=starting_food_bonus(b.tree)
 	b.harvest_count=0;b.goal={"kind":level().goal,"hp":[6,6] if level().goal=="dual" else [],"cart":{"spawned":false,"hp":6,"distance":0.0,"arrived":false},"result":"pending"}
 	b.seals=[];b.tool_events=[];b.reward_rng=Routes.stream(b.seed,b.level,"reward");b.report.route=recipe_id;b.report.variant=variant;b.report.tool_hits=0;b.report.push_distance=0.0;b.report.seal_shield=0;b.report.contacts=[];b.report.harvest=0;b.report.basket_damage=[];b.last_basket_used=false
+	if level().has("mechanics"):
+		b.mechanics = level().mechanics.duplicate(true)
+		b.report.mechanics = []
+		if b.mechanics.has("escort"):
+			var hp: int = b.mechanics.escort.hp
+			b.goal.cart.merge({"hp": hp, "max_hp": hp, "stop_index": 0, "wait_left": -1, "segment_done": false}, true)
+		if b.mechanics.has("orders"):
+			b.goal.shipped = {}
+		if b.mechanics.has("boss"):
+			b.goal.boss_defeated = false
 	if custom:
 		b.campaign_snapshot={"level":level().duplicate(true)}
 		b.team_cap=b.campaign_snapshot.level.team_cap
 	Balance.install(self,previous,retry)
 	if custom and is_balance_v2():
+		b.tactics_revision = int(previous.get("tactics_revision", 0)) if retry and previous.get("level") == level_id else 1
+		if b.tactics_revision == 1:
+			b.report.facility_events = []
 		if campaign.positions.has(level_id):b.defeat_policy = 1
-		var ranks := Growth.battle_ranks(state.profile)
+		var ranks: Dictionary = previous.get("growth_ranks", {}).duplicate() if legacy_balance_retry else Growth.battle_ranks(state.profile)
 		if not ranks.is_empty():
 			b.growth_ranks = ranks
 	starting_snapshot={}
 	return true
 
 func start_campaign_sample(id: String) -> bool:
-	if id not in campaign.sample_ids():
+	if id not in campaign.sample_ids() and id not in campaign.s7_2_sample_ids():
 		return false
 	return start_campaign_preview(id)
 
-func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: bool = false, growth_profile: String = "") -> bool:
+func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: bool = false, growth_profile: String = "", trial: Dictionary = {}) -> bool:
+	if not trial.is_empty():
+		last_error = TrialSetup.validate(trial)
+		if not last_error.is_empty():
+			return false
 	var prior_clears: Array
+	var future_after := 0
 	if campaign.entries.has(id):
 		prior_clears = campaign.predecessors(id)
+		future_after = prior_clears.size()
 	else:
-		if id not in campaign.sample_ids():
+		if id not in campaign.sample_ids() and id not in campaign.s7_2_sample_ids():
 			return false
 		campaign.enable_samples()
 		campaign.install(self)
@@ -524,6 +591,14 @@ func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: b
 		if not Campaign.validate(sample).is_empty():
 			return false
 		prior_clears = campaign.ids().slice(0, sample.get("sample_after", 0))
+		if Campaign.valid_sample_id(id):
+			future_after = int(sample.sample_after)
+	if not trial.is_empty():
+		trial_level = id
+		trial_block_rules = trial.get("block_rules", "")
+		if trial.get("progress_after") != null:
+			future_after = trial.progress_after
+			prior_clears = campaign.ids().slice(0, future_after)
 	state = fresh()
 	for cleared_id in prior_clears:
 		state.profile.cleared.append(cleared_id)
@@ -534,7 +609,15 @@ func start_campaign_preview(id: String, all_recruits: bool = false, full_tree: b
 		for talent_id in Progress.NODES:
 			grant_tree_node(talent_id)
 	if not growth_profile.is_empty():
-		preload("res://scripts/garden_guard/s7_growth_profiles.gd").install(self, growth_profile)
+		var omit: Array = []
+		if trial.get("talent_ranks") != null or trial.get("max_talents", false):
+			omit.append("talents")
+		if trial.get("partner_ranks") != null or trial.get("partner_stars") != null:
+			omit.append("partners")
+		preload("res://scripts/garden_guard/s7_growth_profiles.gd").install(self, growth_profile, future_after, omit)
+	if not trial.is_empty():
+		preview_growth_after = future_after
+		TrialSetup.apply_growth(self, trial)
 	var started := start_mission(false, id)
 	if started:
 		state.battle.growth_preview = true
@@ -610,6 +693,12 @@ func facility_position(slot: int) -> Vector2:
 func facilities_open() -> bool:
 	return state.battle.get("campaign_systems", {}).get("facilities", true)
 
+func persistent_facilities() -> bool:
+	return state.battle.get("tactics_revision", 0) == 1
+
+func facility_targets(id: String) -> int:
+	return 4 if persistent_facilities() else int(lookup(data.facilities, id).get("max_targets", 8))
+
 func tool_open(id: String) -> bool:
 	return id not in state.battle.get("campaign_systems", {}).get("locked_tools", [])
 
@@ -623,28 +712,47 @@ func equip_facility(slot: int,id: String) -> bool:
 	if slot<0 or slot>=b.route.paths.size():last_error="这条路线不存在";return false
 	var proposed=b.facilities.duplicate(true);var existing={};var total=b.food
 	for f in proposed:
-		total+=f.paid
+		if not persistent_facilities() or f.installed_wave == b.wave:
+			total+=f.paid
 		if f.slot_id==slot:existing=f
-	if not existing.is_empty() and existing.facility_id==id:last_error="这条路已经布设该设施";return false
+	if not existing.is_empty() and existing.facility_id==id:last_error="设施数量已达上限 · 本路 1/1";return false
 	if existing.is_empty() and id.is_empty():last_error="这条路没有设施可撤下";return false
 	if not existing.is_empty():proposed.erase(existing)
 	if not id.is_empty():
 		if lookup(data.facilities,id).is_empty():last_error="未知设施";return false
-		proposed.append({"slot_id":slot,"facility_id":id,"wave_id":b.wave,"state":"armed","trigger_event":"","paid":0})
+		var facility := {"slot_id":slot,"facility_id":id,"wave_id":b.wave,"state":"armed","trigger_event":"","paid":0}
+		if persistent_facilities():
+			facility.installed_wave = b.wave
+		proposed.append(facility)
 	proposed.sort_custom(func(a,c):return a.slot_id<c.slot_id)
 	var discount=talent("discount") and not b.talent_used.has("discount")
-	for f in proposed:f.paid=maxi(1,facility_cost(f.facility_id)-(1 if discount else 0));discount=false;total-=f.paid
-	if total<0:last_error="粮不足，设施未改变";return false
+	for f in proposed:
+		if persistent_facilities() and f.installed_wave != b.wave:
+			continue
+		f.paid=maxi(1,facility_cost(f.facility_id)-(1 if discount else 0));discount=false;total-=f.paid
+	if total<0:last_error="粮食不足，还需%d粮" % -total;return false
 	b.food=total;b.facilities=proposed;last_error="";return true
 func facility_cost(id: String) -> int:
 	var cost: int = lookup(data.facilities,id).cost
+	if persistent_facilities() and id == "pod_trap":
+		cost = 2
 	return maxi(1,cost - int(state.battle.get("form","") == "route_facility"))
+
+func facility_quote(slot: int, id: String) -> int:
+	var cost := facility_cost(id)
+	var b = state.battle
+	if not talent("discount") or b.talent_used.has("discount"):
+		return cost
+	for facility in b.facilities:
+		if facility.slot_id < slot and (not persistent_facilities() or facility.installed_wave == b.wave):
+			return cost
+	return maxi(1, cost - 1)
 func stats(actor: String) -> Dictionary:
 	if state.battle.is_empty() or is_balance_v2():
 		var b=state.battle
 		var snapshot: Dictionary = b.get("balance_snapshot", {})
 		var revision: String = snapshot.get("stat_revision", snapshot.get("tuning_revision", ""))
-		var key=str(b.get("id",""))+"/"+revision+"/"+b.get("form","")+"/"+str(b.get("tree",[]).hash())+"/"+str(b.get("upgrades",[]).hash())
+		var key=str(b.get("id",""))+"/"+revision+"/"+Balance.block_rules_revision(self)+"/"+str(b.get("tactics_revision",0))+"/"+b.get("form","")+"/"+str(b.get("tree",[]).hash())+"/"+str(b.get("upgrades",[]).hash())
 		if key!=balance_stats_key or (b.has("growth_ranks") and not is_same(b.growth_ranks, balance_stats_ranks)) or (not b.has("growth_ranks") and not balance_stats_ranks.is_empty()):
 			balance_stats_key=key
 			balance_stats_ranks=b.get("growth_ranks", {})
@@ -702,7 +810,10 @@ func apply_preset(slot: int, fill: bool = false) -> bool:
 
 func place(actor: String, pad: int, moving_id: int = -1) -> bool:
 	if is_s5() and moving_id>=0:return false
+	var fallen := fallen_guard_on_pad(pad)
 	if not super.place(actor,pad,moving_id):return false
+	if not fallen.is_empty():
+		state.battle.guardians.erase(fallen)
 	if is_s5():
 		for g in state.battle.guardians:
 			if not g.has("skill_in"):
@@ -749,7 +860,11 @@ func start_wave() -> bool:
 	for g in b.guardians:
 		g.skill_in=0;g.seal_shield_pool=0
 		if is_balance_v2():combat.prepare_guardian(g)
-	if b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(escort_lane())*.15
+	if b.get("mechanics", {}).has("escort"):
+		b.goal.cart.spawned = true
+		b.goal.cart.segment_done = false
+		b.goal.cart.wait_left = -1
+	elif b.goal.kind=="escort" and b.wave==1 and not b.goal.cart.spawned:b.goal.cart.spawned=true;b.goal.cart.distance=path_length(escort_lane())*.15
 	return true
 func is_fertile_plot(index: int) -> bool:
 	return is_s5() and "fertile" in level().enabled_terrain and index == state.battle.route.fertile_plot
@@ -759,15 +874,23 @@ func crop_terrain_bonus(index: int, crop_id: String) -> int:
 		return 0
 	return crop(crop_id).get("fertile_food", s5.terrain.fertile.food_per_harvest_add)
 
+func half_leafy_bonus(crop_id: String) -> bool:
+	var battle: Dictionary = state.battle
+	return crop_id == "leafy" and battle.get("tactics_revision", 0) == 1 \
+		and battle.get("campaign_snapshot", {}).get("level", {}).get("farm_revision") == Balance.CAMPAIGN_S7_1B
+
+func recurring_harvest_bonus() -> int:
+	return int("harvest_bonus" in state.battle.upgrades) + int(is_s5() and "harvest_yield" in state.battle.get("tree", []))
+
 func plot_harvest_food(index: int) -> int:
 	var battle: Dictionary = state.battle
 	var crop_id: String = battle.plot_crops[index]
 	var amount: int = crop(crop_id).main_food
-	amount += int("harvest_bonus" in battle.upgrades)
+	var recurring := recurring_harvest_bonus()
+	amount += floori((recurring + int(battle.get("leafy_bonus_remainder", 0))) / 2.0) if half_leafy_bonus(crop_id) else recurring
 	amount += int(talent("first_harvest") and not battle.get("talent_used", []).has("first_harvest"))
 	amount += int(talent("rotation") and battle.get("harvest_history", {}).get(str(index), crop_id) != crop_id)
 	amount += crop_terrain_bonus(index, crop_id)
-	amount += int(is_s5() and "harvest_yield" in battle.get("tree", []))
 	return amount
 
 func battle_crop_open(id: String) -> bool:
@@ -786,6 +909,9 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 	if b.plots[index] == -1 and not clear and not battle_crop_open(crop_id):
 		if handling:b.phase = old_phase
 		return "这类种子尚未在主线开放"
+	var half_bonus := ripe and half_leafy_bonus(b.plot_crops[index])
+	var food_before: int = b.food
+	var expected := plot_harvest_food(index) if half_bonus else 0
 	var before=b.plots[index];var result=super.farm(index,clear,crop_id)
 	if handling:b.phase=old_phase
 	if ripe and before>=0 and b.plots[index]==-1:
@@ -798,6 +924,14 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 		if "harvest_yield" in tree:
 			b.food+=1
 			result+=" · 实穗 +1粮"
+		if half_bonus:
+			# The base farm handler grants the legacy full bonus. Reconcile against
+			# the same preview used by the field button, then carry any half credit.
+			b.food = food_before + expected
+			b.leafy_bonus_remainder = (int(b.get("leafy_bonus_remainder", 0)) + recurring_harvest_bonus()) % 2
+			result = "+%d 筹备粮" % expected
+			if b.leafy_bonus_remainder == 1:
+				result += " · 已保留半点额外收益"
 		if b.harvest_count==1 and "harvest_shield" in tree:
 			for guard in b.guardians:
 				if guard.hp>0:add_shield(guard,2)
@@ -810,6 +944,52 @@ func farm(index: int, clear: bool = false, crop_id: String = "daikon") -> String
 					else:g.cooldown=maxi(0,g.cooldown-10)
 		if handling:complete_goal()
 	return result
+
+func order_remaining(crop_id: String) -> int:
+	var b: Dictionary = state.battle
+	var orders: Dictionary = b.get("mechanics", {}).get("orders", {})
+	return maxi(0, int(orders.get(crop_id, 0)) - int(b.get("goal", {}).get("shipped", {}).get(crop_id, 0)))
+
+func crop_maturity_error(index: int) -> String:
+	var b: Dictionary = state.battle
+	var remaining: int = crop(b.plot_crops[index]).main_waves - b.plots[index]
+	return "作物未成熟，还需%d回合" % remaining
+
+func ship_order_error(index: int) -> String:
+	var b: Dictionary = state.battle
+	if index < 0 or index >= b.plots.size() or b.plots[index] < 0 or order_remaining(b.plot_crops[index]) == 0:
+		return "当前作物不属于未完成订单"
+	if not mature(index):
+		return crop_maturity_error(index)
+	return "" if b.phase in ["prep", "reward", "goal"] else "本波结束后可以交货"
+
+func can_ship_order(index: int) -> bool:
+	return ship_order_error(index).is_empty()
+
+func ship_order(index: int) -> String:
+	var error := ship_order_error(index)
+	if not error.is_empty():
+		return error
+	var b: Dictionary = state.battle
+	var crop_id: String = b.plot_crops[index]
+	b.plots[index] = -1
+	b.goal.shipped[crop_id] = b.goal.shipped.get(crop_id, 0) + 1
+	Mechanics.record(b, {"kind": "order_shipped", "crop": crop_id, "plot": index})
+	complete_goal()
+	return "已交货 · " + crop_name(crop_id)
+
+func orders_complete() -> bool:
+	var b: Dictionary = state.battle
+	return b.mechanics.orders.keys().all(func(id): return b.goal.shipped.get(id, 0) >= b.mechanics.orders[id])
+
+func orders_can_finish() -> bool:
+	var b: Dictionary = state.battle
+	var available: Dictionary = b.goal.shipped.duplicate()
+	for i in range(b.plots.size()):
+		if mature(i):
+			var crop_id: String = b.plot_crops[i]
+			available[crop_id] = available.get(crop_id, 0) + 1
+	return b.mechanics.orders.keys().all(func(id): return available.get(id, 0) >= b.mechanics.orders[id])
 func repair(basket: int = -1) -> bool:
 	if not is_s5() or state.battle.goal.kind!="dual":return super.repair()
 	var b=state.battle
@@ -942,7 +1122,7 @@ func reward_candidates() -> Array:
 	for u in data.upgrades:
 		if u.id in b.upgrades:continue
 		if u.target in s5.companions and not can_recruit(u.target):continue
-		if u.id=="double_block" and stats("bigmouth").block>=(3 if is_balance_v2() else 2):continue
+		if u.id=="double_block" and (not Balance.upgrade_allowed(self, u.id) or stats("bigmouth").block>=(3 if is_balance_v2() else 2)):continue
 		if u.id=="tidal_push" and b.form=="deepseek_pool":continue
 		if u.id=="paper_shield" and b.form=="claude_trap":continue
 		if u.id=="repair" and (b.goal.hp.min()>=6 if b.goal.kind=="dual" else b.hp>=10):continue
@@ -989,27 +1169,59 @@ func choose_upgrade(id: String, source: String = "") -> bool:
 		var target=0 if b.goal.hp[0]<=b.goal.hp[1] else 1;b.goal.hp[target]=mini(6,b.goal.hp[target]+2)
 	if is_s5() and b.phase=="goal":complete_goal()
 	return true
+func mark_escort_delivered(tick_index: int) -> void:
+	var cart: Dictionary = state.battle.goal.cart
+	if not cart.arrived and cart.hp > 0:
+		cart.arrived = true
+		cart.arrival_tick = tick_index
+		cart.arrival_wave = state.battle.wave
+
 func finish_wave() -> void:
 	if not is_s5():super.finish_wave();return
 	var b=state.battle
 	if b.phase!="battle" or b.wave in b.grown_waves:return
+	var mechanics: Dictionary = b.get("mechanics", {})
+	if mechanics.has("escort") and (not b.goal.cart.segment_done or b.goal.cart.hp <= 0):
+		return
 	var wounds={}
 	if is_balance_v2():
 		for g in b.guardians:wounds[g.id]=g.hp
 		wave_end_survivors = b.guardians.filter(func(g): return g.hp > 0)
 	b.commands_left=mini(b.tool_capacity,b.commands_left+1);b.seals=[]
 	if b.wave+1==level().waves.size():
-		if b.goal.kind=="escort" and b.goal.cart.hp>0:b.goal.cart.arrived=true;b.goal.cart.distance=path_length(escort_lane())
-		if b.goal.kind=="harvest" and b.harvest_count<2:
+		if b.goal.kind == "escort" and not is_balance_v2() and not b.goal.cart.arrived and b.goal.cart.hp > 0:
+			# Keep the original S5-1 clear condition for legacy battle snapshots.
+			b.goal.cart.distance = path_length(escort_lane())
+			mark_escort_delivered(b.tick)
+		if b.goal.kind=="harvest" and (not orders_complete() if mechanics.has("orders") else b.harvest_count<2):
 			b.goal.result="needs_harvest"
 			# Parent must not settle a premature victory; defer the final transition.
 			b.goal_deferred=true
 		else:b.goal.result="success"
+	elif "market_crates" in mechanics.get("rules", []):
+		var crops := {}
+		for i in range(b.plots.size()):
+			if b.plots[i] >= 0:
+				crops[b.plot_crops[i]] = true
+		if crops.size() >= 2:
+			b.food += 2
+			Mechanics.record(b, {"kind": "market_crates", "food": 2})
 	# The inherited transition temporarily resets each guardian's HP and shield.
 	# Do not publish the terminal snapshot until V2 wounds and pools agree.
+	var persistent: Array = []
+	if persistent_facilities():
+		persistent = b.facilities
+		# The inherited unused-facility rebate applies only to the purchase wave.
+		b.facilities = persistent.filter(func(f): return f.installed_wave == b.wave)
 	finishing_wave = true
 	super.finish_wave()
 	finishing_wave = false
+	if persistent_facilities() and b.wave < level().waves.size():
+		for facility in persistent:
+			facility.wave_id = b.wave
+			facility.state = "armed"
+			facility.trigger_event = ""
+		b.facilities = persistent
 	wave_end_survivors = null
 	if is_balance_v2():
 		for g in b.guardians:g.hp=wounds[g.id];g.shield_pools={};g.shield=0
@@ -1030,7 +1242,7 @@ func settle() -> bool:
 	if battle.id in state.profile.settled or battle.has("defeat_reward"):
 		if economy_dev != null:economy_dev.reject("duplicate")
 		return false
-	if campaign.sample_entries.has(battle.level):
+	if battle.get("editor_preview", false) or campaign.sample_entries.has(battle.level) or Campaign.valid_sample_id(battle.level):
 		battle.coins_earned = 0
 		return false
 	var before := state.duplicate(true)
@@ -1080,8 +1292,19 @@ func defeat_quote(battle: Dictionary) -> int:
 	for wave in waves:
 		for spawn in wave.spawns:
 			total += 3 if spawn.enemy == "sprout_slime" else 1
+	var boss: Dictionary = battle.get("mechanics", {}).get("boss", {})
+	if not boss.is_empty():
+		total += Mechanics.boss_spec(boss).get("budget", 0)
 	var policy: Dictionary = Growth.config().defeat
 	var completed := clampf(float(battle.grown_waves.size()) / maxi(1, waves.size()), 0, 1)
+	var orders: Dictionary = battle.get("mechanics", {}).get("orders", {})
+	if not orders.is_empty():
+		var required := 0
+		var shipped := 0
+		for crop_id in orders:
+			required += int(orders[crop_id])
+			shipped += mini(int(orders[crop_id]), int(battle.goal.shipped.get(crop_id, 0)))
+		completed = minf(completed, float(shipped) / required)
 	var contribution := clampf(float(battle.kills) / maxi(1, total), 0, 1)
 	var progress := (completed * int(policy.completed_weight) + contribution * int(policy.kills_weight)) / 100.0
 	var replay: int = Economy.battle_quote(battle.level, false, stage.get("economy", {})).replay
@@ -1089,7 +1312,7 @@ func defeat_quote(battle: Dictionary) -> int:
 
 func settle_defeat() -> bool:
 	var b: Dictionary = state.battle
-	if b.phase != "defeat" or b.get("growth_preview", false) or b.get("report_saved", false) or b.id in state.profile.settled or b.has("defeat_reward"):
+	if b.phase != "defeat" or b.get("growth_preview", false) or b.get("editor_preview", false) or b.get("report_saved", false) or b.id in state.profile.settled or b.has("defeat_reward"):
 		return false
 	if not allow_campaign_defeat_rewards or b.get("defeat_policy", 0) != 1 or not campaign.positions.has(b.level) or not is_balance_v2():
 		return false
@@ -1110,7 +1333,7 @@ func settle_defeat() -> bool:
 func archive_report() -> void:
 	if finishing_wave:return
 	var b: Dictionary = state.battle
-	if campaign.sample_entries.has(b.get("level", "")):return
+	if b.get("editor_preview", false) or campaign.sample_entries.has(b.get("level", "")) or Campaign.valid_sample_id(b.get("level", "")):return
 	if is_s5() and b.get("goal_deferred",false) and b.phase!="defeat":return
 	if b.phase == "victory" and b.id not in state.profile.settled:return
 	if b.phase == "defeat" and not b.get("report_saved", false):
@@ -1126,6 +1349,18 @@ func write_battle_report() -> void:
 func complete_goal() -> void:
 	var b=state.battle
 	if b.phase!="goal":return
+	if b.get("mechanics", {}).has("orders"):
+		if orders_complete():
+			b.goal_deferred = false
+			b.goal.result = "success"
+			b.phase = "victory"
+			settle()
+			archive_report()
+		elif not orders_can_finish():
+			b.goal.result = "failed_harvest"
+			b.phase = "defeat"
+			archive_report()
+		return
 	if b.harvest_count>=2:b.goal_deferred=false;b.goal.result="success";b.phase="victory";settle();archive_report();return
 	var mature_count=0
 	for i in range(b.plots.size()):
@@ -1159,10 +1394,11 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 	if not source.is_empty() and source!=b.reward_queue[0].source:return false
 	var is_form=b.reward_kind=="form"
 	if is_form:
+		if not Balance.form_allowed(self, id):return false
 		if not b.form.is_empty() or (id!="field_rations" and not RouteUpgrades.CARDS.has(id) and lookup(rules.forms,id).is_empty()):return false
 	elif id!="field_rations":
 		if id in b.upgrades or lookup(data.upgrades,id).is_empty():return false
-		if id=="double_block" and stats("bigmouth").block>=3:return false
+		if id=="double_block" and (not Balance.upgrade_allowed(self, id) or stats("bigmouth").block>=3):return false
 	var before={}
 	for g in b.guardians:before[g.id]={"hp":g.hp,"max":stats(g.actor).hp}
 	if is_form:b.form=id
@@ -1178,12 +1414,27 @@ func choose_balance_upgrade(id: String,source: String) -> bool:
 	b.reward_queue.pop_front()
 	for reward in b.reward_queue:
 		if reward.kind!="ordinary":continue
-		reward.candidates=reward.candidates.filter(func(candidate):return not candidate in b.upgrades and not (candidate=="double_block" and stats("bigmouth").block>=3) and not (candidate=="paper_shield" and b.form=="claude_trap") and not (candidate=="tidal_push" and b.form=="deepseek_pool"))
+		reward.candidates=reward.candidates.filter(func(candidate):return not candidate in b.upgrades and Balance.upgrade_allowed(self, candidate) and not (candidate=="double_block" and stats("bigmouth").block>=3) and not (candidate=="paper_shield" and b.form=="claude_trap") and not (candidate=="tidal_push" and b.form=="deepseek_pool"))
 		while reward.candidates.size()<3:reward.candidates.append("field_rations")
-	next_reward()
-	if b.phase=="victory":settle();archive_report()
-	if b.phase=="goal":complete_goal()
+	continue_after_balance_reward()
 	return true
+
+func decline_balance_reward(source: String) -> bool:
+	var battle: Dictionary = state.battle
+	if not is_balance_v2() or battle.phase != "reward" or battle.reward_queue.is_empty() \
+			or battle.reward_queue[0].source != source:
+		return false
+	battle.reward_queue.pop_front()
+	continue_after_balance_reward()
+	return true
+
+func continue_after_balance_reward() -> void:
+	next_reward()
+	if state.battle.phase == "victory":
+		settle()
+		archive_report()
+	elif state.battle.phase == "goal":
+		complete_goal()
 
 
 func recall_refund(g: Dictionary) -> int:

@@ -1,0 +1,2088 @@
+{
+	"assertions": 537,
+	"evidence": {
+		"catalog": [
+			{
+				"id": "roots",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 1500,
+						"effects": {},
+						"gate": "",
+						"text": "所有守卫的作用范围 +8。"
+					}
+				],
+				"name": "扎根",
+				"parent": ""
+			},
+			{
+				"id": "watch",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 3000,
+						"effects": {},
+						"gate": "",
+						"text": "大嘴基础普通伤害 +15%，医师每次治疗 +1。"
+					},
+					{
+						"cost": 9000.0,
+						"effects": {
+							"bigmouth_damage": 1.0,
+							"healer_heal": 1.0
+						},
+						"gate": "G065",
+						"text": "大嘴普通伤害 +1，医师每次治疗 +1"
+					},
+					{
+						"cost": 25000.0,
+						"effects": {
+							"bigmouth_damage": 1.0,
+							"healer_heal": 1.0
+						},
+						"gate": "G130",
+						"text": "大嘴普通伤害 +1，医师每次治疗 +1"
+					}
+				],
+				"name": "守望",
+				"parent": "roots"
+			},
+			{
+				"id": "orbit",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 4500,
+						"effects": {},
+						"gate": "",
+						"text": "解锁篮球鸡的营地伙伴资格。主线招募条件见守卫列表。"
+					}
+				],
+				"name": "球场来客",
+				"parent": "watch"
+			},
+			{
+				"id": "paper",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 4500,
+						"effects": {},
+						"gate": "",
+						"text": "解锁萝卜猫的营地伙伴资格。主线招募条件见守卫列表。"
+					}
+				],
+				"name": "萝卜来客",
+				"parent": "watch"
+			},
+			{
+				"id": "reach",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 5400,
+						"effects": {},
+						"gate": "",
+						"text": "长颈、菇灵、篮球鸡和萝卜猫的攻击范围再 +12。"
+					}
+				],
+				"name": "高枝",
+				"parent": "roots"
+			},
+			{
+				"id": "strike",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 9000,
+						"effects": {},
+						"gate": "",
+						"text": "长颈、菇灵、篮球鸡和萝卜猫的基础普通伤害 +15%。"
+					},
+					{
+						"cost": 16000.0,
+						"effects": {
+							"ranged_damage": 1.0
+						},
+						"gate": "G065",
+						"text": "长颈、蘑菇、篮球鸡和萝卜猫普通伤害 +1"
+					},
+					{
+						"cost": 40000.0,
+						"effects": {
+							"ranged_damage": 1.0
+						},
+						"gate": "G130",
+						"text": "长颈、蘑菇、篮球鸡和萝卜猫普通伤害 +1"
+					}
+				],
+				"name": "强韧枝芽",
+				"parent": "reach"
+			},
+			{
+				"id": "nurture",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 13500,
+						"effects": {},
+						"gate": "G010",
+						"text": "每次出征的初始粮食 +2。"
+					}
+				],
+				"name": "厚土",
+				"parent": "strike"
+			},
+			{
+				"id": "commands",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 5400,
+						"effects": {},
+						"gate": "",
+						"text": "主动技能共享次数上限 +1，出征时补满。"
+					}
+				],
+				"name": "默契口令",
+				"parent": "roots"
+			},
+			{
+				"id": "bomb",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 9000,
+						"effects": {},
+						"gate": "",
+						"text": "解锁爆豆荚，可在「主动技能」中装备。"
+					}
+				],
+				"name": "豆弹配方",
+				"parent": "commands"
+			},
+			{
+				"id": "hedge",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 9000,
+						"effects": {},
+						"gate": "",
+						"text": "解锁临时草篱，可在「主动技能」中装备。"
+					}
+				],
+				"name": "叶篱配方",
+				"parent": "commands"
+			},
+			{
+				"id": "signal",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 13500,
+						"effects": {},
+						"gate": "G010",
+						"text": "哨声突击的直接伤害 +4。"
+					},
+					{
+						"cost": 18000.0,
+						"effects": {
+							"whistle_damage": 4.0
+						},
+						"gate": "G070",
+						"text": "哨声直接伤害 +4"
+					},
+					{
+						"cost": 42000.0,
+						"effects": {
+							"whistle_damage": 4.0
+						},
+						"gate": "G150",
+						"text": "哨声直接伤害 +4"
+					}
+				],
+				"name": "长鸣哨",
+				"parent": "hedge"
+			},
+			{
+				"id": "tide_reach",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 8100,
+						"effects": {},
+						"gate": "G010",
+						"text": "篮球鸡的作用范围 +12。"
+					}
+				],
+				"name": "远投",
+				"parent": "orbit"
+			},
+			{
+				"id": "paper_reach",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 8100,
+						"effects": {},
+						"gate": "G010",
+						"text": "萝卜猫的攻击与布置结界范围 +12。"
+					}
+				],
+				"name": "展纸",
+				"parent": "paper"
+			},
+			{
+				"id": "bomb_force",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 8100,
+						"effects": {},
+						"gate": "G010",
+						"text": "豆弹物理伤害 +3，按目标物抗结算。"
+					},
+					{
+						"cost": 14000.0,
+						"effects": {
+							"bomb_damage": 3.0
+						},
+						"gate": "G060",
+						"text": "爆豆荚物理伤害 +3"
+					},
+					{
+						"cost": 38000.0,
+						"effects": {
+							"bomb_damage": 3.0
+						},
+						"gate": "G140",
+						"text": "爆豆荚物理伤害 +3"
+					}
+				],
+				"name": "饱豆",
+				"parent": "bomb"
+			},
+			{
+				"id": "tide_damage",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 10800,
+						"effects": {},
+						"gate": "G025",
+						"text": "篮球鸡的基础普通伤害 +15%。"
+					},
+					{
+						"cost": 15000.0,
+						"effects": {
+							"deepseek_damage": 1.0
+						},
+						"gate": "G070",
+						"text": "篮球鸡普通伤害 +1"
+					},
+					{
+						"cost": 42000.0,
+						"effects": {
+							"deepseek_damage": 1.0
+						},
+						"gate": "G145",
+						"text": "篮球鸡普通伤害 +1"
+					}
+				],
+				"name": "跳投",
+				"parent": "tide_reach"
+			},
+			{
+				"id": "paper_guard",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 10800,
+						"effects": {},
+						"gate": "G025",
+						"text": "结界每次为受益守卫多提供 1 点护盾，总盾上限10，同名盾取较高值、6秒失效。"
+					}
+				],
+				"name": "叠叶",
+				"parent": "paper_reach"
+			},
+			{
+				"id": "pantry",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 10800,
+						"effects": {},
+						"gate": "G025",
+						"text": "每次出征的初始粮食再 +1。"
+					}
+				],
+				"name": "备仓",
+				"parent": "nurture"
+			},
+			{
+				"id": "bomb_reach",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 10800,
+						"effects": {},
+						"gate": "G025",
+						"text": "豆弹爆炸半径 +12。"
+					}
+				],
+				"name": "广撒",
+				"parent": "bomb_force"
+			},
+			{
+				"id": "whistle_force",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 10800,
+						"effects": {},
+						"gate": "G025",
+						"text": "哨声突击的直接伤害再 +2。"
+					}
+				],
+				"name": "响哨",
+				"parent": "signal"
+			},
+			{
+				"id": "tide_health",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 12600,
+						"effects": {},
+						"gate": "G040",
+						"text": "篮球鸡的生命上限 +8。"
+					},
+					{
+						"cost": 16000.0,
+						"effects": {
+							"deepseek_hp": 8.0
+						},
+						"gate": "G075",
+						"text": "篮球鸡生命上限 +8"
+					},
+					{
+						"cost": 43000.0,
+						"effects": {
+							"deepseek_hp": 8.0
+						},
+						"gate": "G155",
+						"text": "篮球鸡生命上限 +8"
+					}
+				],
+				"name": "稳脚",
+				"parent": "tide_damage"
+			},
+			{
+				"id": "paper_damage",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 12600,
+						"effects": {},
+						"gate": "G040",
+						"text": "萝卜猫的基础普通伤害 +15%。"
+					},
+					{
+						"cost": 16000.0,
+						"effects": {
+							"claude_damage": 1.0
+						},
+						"gate": "G085",
+						"text": "萝卜猫普通伤害 +1"
+					},
+					{
+						"cost": 44000.0,
+						"effects": {
+							"claude_damage": 1.0
+						},
+						"gate": "G160",
+						"text": "萝卜猫普通伤害 +1"
+					}
+				],
+				"name": "纸刃",
+				"parent": "paper_guard"
+			},
+			{
+				"id": "harvest_yield",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 12600,
+						"effects": {},
+						"gate": "G040",
+						"text": "主战场每次收获额外获得 1 粮。新版主线的叶菜按半粮累计，凑满 1 粮时发放。"
+					}
+				],
+				"name": "实穗",
+				"parent": "pantry"
+			},
+			{
+				"id": "bomb_finish",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 12600,
+						"effects": {},
+						"gate": "G040",
+						"text": "豆弹物理伤害再 +3，按目标物抗结算。"
+					},
+					{
+						"cost": 18000.0,
+						"effects": {
+							"bomb_damage": 3.0
+						},
+						"gate": "G085",
+						"text": "爆豆荚物理伤害 +3"
+					},
+					{
+						"cost": 48000.0,
+						"effects": {
+							"bomb_damage": 3.0
+						},
+						"gate": "G175",
+						"text": "爆豆荚物理伤害 +3"
+					}
+				],
+				"name": "熟豆",
+				"parent": "bomb_reach"
+			},
+			{
+				"id": "whistle_duration",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 12600,
+						"effects": {},
+						"gate": "G040",
+						"text": "哨声突击的集火时间延长 1 秒。"
+					}
+				],
+				"name": "余音",
+				"parent": "whistle_force"
+			},
+			{
+				"id": "tide_speed",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 15300,
+						"effects": {},
+						"gate": "G060",
+						"text": "篮球鸡的普通攻击间隔 ×0.9；叠加后的间隔最低为基础70%。"
+					}
+				],
+				"name": "快攻",
+				"parent": "tide_health"
+			},
+			{
+				"id": "paper_health",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 15300,
+						"effects": {},
+						"gate": "G060",
+						"text": "萝卜猫的生命上限 +8。"
+					},
+					{
+						"cost": 17500.0,
+						"effects": {
+							"claude_hp": 8.0
+						},
+						"gate": "G090",
+						"text": "萝卜猫生命上限 +8"
+					},
+					{
+						"cost": 46000.0,
+						"effects": {
+							"claude_hp": 8.0
+						},
+						"gate": "G170",
+						"text": "萝卜猫生命上限 +8"
+					}
+				],
+				"name": "韧纸",
+				"parent": "paper_damage"
+			},
+			{
+				"id": "front_guard",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 15300,
+						"effects": {},
+						"gate": "G060",
+						"text": "大嘴守卫的生命上限 +12。"
+					},
+					{
+						"cost": 18000.0,
+						"effects": {
+							"bigmouth_hp": 10.0
+						},
+						"gate": "G085",
+						"text": "大嘴生命上限 +10"
+					},
+					{
+						"cost": 48000.0,
+						"effects": {
+							"bigmouth_hp": 10.0
+						},
+						"gate": "G165",
+						"text": "大嘴生命上限 +10"
+					}
+				],
+				"name": "壮身",
+				"parent": "harvest_yield"
+			},
+			{
+				"id": "harvest_shield",
+				"kind": "talents",
+				"legacy": true,
+				"levels": [
+					{
+						"cost": 18900,
+						"effects": {},
+						"gate": "G075",
+						"text": "本场首次在主战场收获时，所有在场且存活的守卫各获 2 点护盾。"
+					}
+				],
+				"name": "丰收护阵",
+				"parent": "front_guard"
+			},
+			{
+				"id": "bark",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 4200.0,
+						"effects": {
+							"bigmouth_hp": 4.0
+						},
+						"gate": "G006",
+						"text": "大嘴生命上限 +4"
+					},
+					{
+						"cost": 7500.0,
+						"effects": {
+							"bigmouth_hp": 4.0
+						},
+						"gate": "G050",
+						"text": "大嘴生命上限 +4"
+					},
+					{
+						"cost": 18000.0,
+						"effects": {
+							"bigmouth_hp": 4.0
+						},
+						"gate": "G105",
+						"text": "大嘴生命上限 +4"
+					},
+					{
+						"cost": 38000.0,
+						"effects": {
+							"bigmouth_hp": 4.0
+						},
+						"gate": "G180",
+						"text": "大嘴生命上限 +4"
+					},
+					{
+						"cost": 72000.0,
+						"effects": {
+							"bigmouth_hp": 4.0
+						},
+						"gate": "G250",
+						"text": "大嘴生命上限 +4"
+					}
+				],
+				"name": "硬皮",
+				"parent": "watch"
+			},
+			{
+				"id": "herbs",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 4800.0,
+						"effects": {
+							"healer_heal": 1.0
+						},
+						"gate": "G008",
+						"text": "医师每次治疗 +1"
+					},
+					{
+						"cost": 8500.0,
+						"effects": {
+							"healer_heal": 1.0
+						},
+						"gate": "G050",
+						"text": "医师每次治疗 +1"
+					},
+					{
+						"cost": 19000.0,
+						"effects": {
+							"healer_heal": 1.0
+						},
+						"gate": "G105",
+						"text": "医师每次治疗 +1"
+					},
+					{
+						"cost": 39500.0,
+						"effects": {
+							"healer_heal": 1.0
+						},
+						"gate": "G180",
+						"text": "医师每次治疗 +1"
+					},
+					{
+						"cost": 74000.0,
+						"effects": {
+							"healer_heal": 1.0
+						},
+						"gate": "G250",
+						"text": "医师每次治疗 +1"
+					}
+				],
+				"name": "常备药",
+				"parent": "watch"
+			},
+			{
+				"id": "fog_body",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 6000.0,
+						"effects": {
+							"fog_hp": 8.0
+						},
+						"gate": "G015",
+						"text": "雾团生命上限 +8"
+					},
+					{
+						"cost": 10500.0,
+						"effects": {
+							"fog_hp": 8.0
+						},
+						"gate": "G065",
+						"text": "雾团生命上限 +8"
+					},
+					{
+						"cost": 24500.0,
+						"effects": {
+							"fog_hp": 8.0
+						},
+						"gate": "G130",
+						"text": "雾团生命上限 +8"
+					}
+				],
+				"name": "凝雾",
+				"parent": "watch"
+			},
+			{
+				"id": "spore",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 6500.0,
+						"effects": {
+							"mushroom_damage": 1.0
+						},
+						"gate": "G015",
+						"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+					},
+					{
+						"cost": 10500.0,
+						"effects": {
+							"mushroom_damage": 1.0
+						},
+						"gate": "G050",
+						"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+					},
+					{
+						"cost": 24000.0,
+						"effects": {
+							"mushroom_damage": 1.0
+						},
+						"gate": "G105",
+						"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+					},
+					{
+						"cost": 45000.0,
+						"effects": {
+							"mushroom_damage": 1.0
+						},
+						"gate": "G180",
+						"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+					},
+					{
+						"cost": 78000.0,
+						"effects": {
+							"mushroom_damage": 1.0
+						},
+						"gate": "G250",
+						"text": "蘑菇首个目标普通伤害 +1（次级目标按系数结算）"
+					}
+				],
+				"name": "饱孢",
+				"parent": "reach"
+			},
+			{
+				"id": "sentinel",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 7400.0,
+						"effects": {
+							"longneck_armor_damage": 1.0
+						},
+						"gate": "G018",
+						"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+					},
+					{
+						"cost": 12000.0,
+						"effects": {
+							"longneck_armor_damage": 1.0
+						},
+						"gate": "G055",
+						"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+					},
+					{
+						"cost": 32500.0,
+						"effects": {
+							"longneck_armor_damage": 1.0
+						},
+						"gate": "G140",
+						"text": "长颈攻击物抗至少 30% 的敌人时，物抗结算后伤害 +1"
+					}
+				],
+				"name": "叶刃打磨",
+				"parent": "reach"
+			},
+			{
+				"id": "chime",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 7200.0,
+						"effects": {
+							"bell_hp": 8.0
+						},
+						"gate": "G022",
+						"text": "铃铛生命上限 +8"
+					},
+					{
+						"cost": 12000.0,
+						"effects": {
+							"bell_hp": 8.0
+						},
+						"gate": "G065",
+						"text": "铃铛生命上限 +8"
+					},
+					{
+						"cost": 28000.0,
+						"effects": {
+							"bell_hp": 8.0
+						},
+						"gate": "G130",
+						"text": "铃铛生命上限 +8"
+					}
+				],
+				"name": "稳铃",
+				"parent": "watch"
+			},
+			{
+				"id": "aid",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 5600.0,
+						"effects": {
+							"aid_heal": 4.0
+						},
+						"gate": "G012",
+						"text": "萝卜急救治疗 +4"
+					},
+					{
+						"cost": 10000.0,
+						"effects": {
+							"aid_heal": 4.0
+						},
+						"gate": "G050",
+						"text": "萝卜急救治疗 +4"
+					},
+					{
+						"cost": 22500.0,
+						"effects": {
+							"aid_heal": 4.0
+						},
+						"gate": "G105",
+						"text": "萝卜急救治疗 +4"
+					},
+					{
+						"cost": 42000.0,
+						"effects": {
+							"aid_heal": 4.0
+						},
+						"gate": "G180",
+						"text": "萝卜急救治疗 +4"
+					},
+					{
+						"cost": 77000.0,
+						"effects": {
+							"aid_heal": 4.0
+						},
+						"gate": "G250",
+						"text": "萝卜急救治疗 +4"
+					}
+				],
+				"name": "药囊加量",
+				"parent": "commands"
+			},
+			{
+				"id": "pod",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 6500.0,
+						"effects": {
+							"pod_damage": 3.0
+						},
+						"gate": "G020",
+						"text": "路线爆荚伤害 +3"
+					},
+					{
+						"cost": 12000.0,
+						"effects": {
+							"pod_damage": 3.0
+						},
+						"gate": "G060",
+						"text": "路线爆荚伤害 +3"
+					},
+					{
+						"cost": 30000.0,
+						"effects": {
+							"pod_damage": 3.0
+						},
+						"gate": "G150",
+						"text": "路线爆荚伤害 +3"
+					}
+				],
+				"name": "爆荚加料",
+				"parent": "commands"
+			},
+			{
+				"id": "trap",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 8000.0,
+						"effects": {
+							"trap_ticks": 4.0
+						},
+						"gate": "G028",
+						"text": "藤根陷阱减速延长 0.2 秒"
+					},
+					{
+						"cost": 14000.0,
+						"effects": {
+							"trap_ticks": 4.0
+						},
+						"gate": "G075",
+						"text": "藤根陷阱减速延长 0.2 秒"
+					},
+					{
+						"cost": 36000.0,
+						"effects": {
+							"trap_ticks": 4.0
+						},
+						"gate": "G165",
+						"text": "藤根陷阱减速延长 0.2 秒"
+					}
+				],
+				"name": "粗根绳",
+				"parent": "hedge"
+			},
+			{
+				"id": "care",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 10000.0,
+						"effects": {
+							"harvest_recovery": 2.0
+						},
+						"gate": "G035",
+						"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+					},
+					{
+						"cost": 16000.0,
+						"effects": {
+							"harvest_recovery": 2.0
+						},
+						"gate": "G075",
+						"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+					},
+					{
+						"cost": 39000.0,
+						"effects": {
+							"harvest_recovery": 2.0
+						},
+						"gate": "G155",
+						"text": "备战收获后，缩短下一次普通行动冷却 0.1 秒"
+					}
+				],
+				"name": "田间整备",
+				"parent": "nurture"
+			},
+			{
+				"id": "fog_stable",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 9800.0,
+						"effects": {
+							"fog_hp": 6.0
+						},
+						"gate": "G042",
+						"text": "雾团生命上限 +6"
+					},
+					{
+						"cost": 16500.0,
+						"effects": {
+							"fog_hp": 6.0
+						},
+						"gate": "G090",
+						"text": "雾团生命上限 +6"
+					},
+					{
+						"cost": 42500.0,
+						"effects": {
+							"fog_hp": 6.0
+						},
+						"gate": "G180",
+						"text": "雾团生命上限 +6"
+					}
+				],
+				"name": "护雾",
+				"parent": "fog_body"
+			},
+			{
+				"id": "chime_stable",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 10500.0,
+						"effects": {
+							"bell_hp": 6.0
+						},
+						"gate": "G047",
+						"text": "铃铛生命上限 +6"
+					},
+					{
+						"cost": 17000.0,
+						"effects": {
+							"bell_hp": 6.0
+						},
+						"gate": "G095",
+						"text": "铃铛生命上限 +6"
+					},
+					{
+						"cost": 44000.0,
+						"effects": {
+							"bell_hp": 6.0
+						},
+						"gate": "G185",
+						"text": "铃铛生命上限 +6"
+					}
+				],
+				"name": "铃绳",
+				"parent": "chime"
+			},
+			{
+				"id": "healer_body",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 8500.0,
+						"effects": {
+							"healer_hp": 6.0
+						},
+						"gate": "G031",
+						"text": "医师生命上限 +6"
+					},
+					{
+						"cost": 14500.0,
+						"effects": {
+							"healer_hp": 6.0
+						},
+						"gate": "G080",
+						"text": "医师生命上限 +6"
+					},
+					{
+						"cost": 35000.0,
+						"effects": {
+							"healer_hp": 6.0
+						},
+						"gate": "G165",
+						"text": "医师生命上限 +6"
+					}
+				],
+				"name": "药圃步法",
+				"parent": "herbs"
+			},
+			{
+				"id": "claude_body",
+				"kind": "talents",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 9400.0,
+						"effects": {
+							"claude_hp": 6.0
+						},
+						"gate": "G040",
+						"text": "萝卜猫生命上限 +6"
+					},
+					{
+						"cost": 16000.0,
+						"effects": {
+							"claude_hp": 6.0
+						},
+						"gate": "G085",
+						"text": "萝卜猫生命上限 +6"
+					},
+					{
+						"cost": 38500.0,
+						"effects": {
+							"claude_hp": 6.0
+						},
+						"gate": "G170",
+						"text": "萝卜猫生命上限 +6"
+					}
+				],
+				"name": "厚纸背衬",
+				"parent": "paper"
+			},
+			{
+				"id": "spec_bigmouth",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"brace_pct": 4.0
+						},
+						"gate": "G100",
+						"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"brace_pct": 4.0
+						},
+						"gate": "G150",
+						"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"brace_pct": 4.0
+						},
+						"gate": "G250",
+						"text": "低生命架势期间，所受伤害额外减少 4 个百分点（保留原触发和冷却）"
+					}
+				],
+				"name": "大嘴守卫 · 屹立",
+				"parent": ""
+			},
+			{
+				"id": "spec_healer",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"triage_heal": 2.0
+						},
+						"gate": "G100",
+						"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"triage_heal": 2.0
+						},
+						"gate": "G150",
+						"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"triage_heal": 2.0
+						},
+						"gate": "G250",
+						"text": "对低于 35% 生命的急救目标，额外治疗 +2（每名医师原有 5 秒冷却）"
+					}
+				],
+				"name": "叶帽医师 · 紧急救护",
+				"parent": ""
+			},
+			{
+				"id": "spec_fog",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"mist_ticks": 4.0
+						},
+						"gate": "G100",
+						"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"mist_ticks": 4.0
+						},
+						"gate": "G150",
+						"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"mist_ticks": 4.0
+						},
+						"gate": "G250",
+						"text": "浓雾脉冲减速延长 0.2 秒（8 秒冷却，减速取最大值）"
+					}
+				],
+				"name": "雾团守护 · 浓雾延留",
+				"parent": ""
+			},
+			{
+				"id": "spec_mushroom",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"splash_damage": 1.0
+						},
+						"gate": "G100",
+						"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"splash_damage": 1.0
+						},
+						"gate": "G150",
+						"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"splash_damage": 1.0
+						},
+						"gate": "G250",
+						"text": "孢子对每个次级目标的伤害 +1（满级 +3，目标上限沿用原规则）"
+					}
+				],
+				"name": "蘑菇投手 · 孢群",
+				"parent": ""
+			},
+			{
+				"id": "spec_longneck",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"power_bonus": 2.0
+						},
+						"gate": "G100",
+						"text": "每第四次普攻的定心叶刃附伤 +2"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"power_bonus": 2.0
+						},
+						"gate": "G150",
+						"text": "每第四次普攻的定心叶刃附伤 +2"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"power_bonus": 2.0
+						},
+						"gate": "G250",
+						"text": "每第四次普攻的定心叶刃附伤 +2"
+					}
+				],
+				"name": "长颈哨兵 · 定心",
+				"parent": ""
+			},
+			{
+				"id": "spec_bell",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"bell_ticks": 4.0
+						},
+						"gate": "G100",
+						"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"bell_ticks": 4.0
+						},
+						"gate": "G150",
+						"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"bell_ticks": 4.0
+						},
+						"gate": "G250",
+						"text": "团队攻速增益延长 0.2 秒（3 秒冷却，同类取最强，宁静形态护盾沿用原规则）"
+					}
+				],
+				"name": "铃铛团子 · 合奏余音",
+				"parent": ""
+			},
+			{
+				"id": "spec_deepseek",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"tidal_pixels": 6.0
+						},
+						"gate": "G100",
+						"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"tidal_pixels": 6.0
+						},
+						"gate": "G150",
+						"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"tidal_pixels": 6.0
+						},
+						"gate": "G250",
+						"text": "同路推退距离 +6（上限 80，精英减半，水域形态沿用区域减速）"
+					}
+				],
+				"name": "篮球鸡 · 后撤一步",
+				"parent": ""
+			},
+			{
+				"id": "spec_claude",
+				"kind": "partners",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 15000.0,
+						"effects": {
+							"seal_shield": 1.0
+						},
+						"gate": "G100",
+						"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"seal_shield": 1.0
+						},
+						"gate": "G150",
+						"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+					},
+					{
+						"cost": 50000.0,
+						"effects": {
+							"seal_shield": 1.0
+						},
+						"gate": "G250",
+						"text": "保护结界的同名护盾 +1（总盾上限 10，同名取较高值，6 秒失效）"
+					}
+				],
+				"name": "萝卜猫 · 覆纸结界",
+				"parent": ""
+			},
+			{
+				"id": "irrigation",
+				"kind": "garden",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 4500.0,
+						"effects": {
+							"seconds": 6.0
+						},
+						"gate": "G010",
+						"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+					},
+					{
+						"cost": 8200.0,
+						"effects": {
+							"seconds": 6.0
+						},
+						"gate": "G030",
+						"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+					},
+					{
+						"cost": 14500.0,
+						"effects": {
+							"seconds": 6.0
+						},
+						"gate": "G055",
+						"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+					},
+					{
+						"cost": 26000.0,
+						"effects": {
+							"seconds": 6.0
+						},
+						"gate": "G085",
+						"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+					},
+					{
+						"cost": 43000.0,
+						"effects": {
+							"seconds": 6.0
+						},
+						"gate": "G120",
+						"text": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）"
+					}
+				],
+				"name": "滴灌",
+				"parent": ""
+			},
+			{
+				"id": "cultivation",
+				"kind": "garden",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 5200.0,
+						"effects": {
+							"coins": 10.0
+						},
+						"gate": "G015",
+						"text": "每株收获 +10 永久金币"
+					},
+					{
+						"cost": 9400.0,
+						"effects": {
+							"coins": 10.0
+						},
+						"gate": "G038",
+						"text": "每株收获 +10 永久金币"
+					},
+					{
+						"cost": 17000.0,
+						"effects": {
+							"coins": 10.0
+						},
+						"gate": "G065",
+						"text": "每株收获 +10 永久金币"
+					},
+					{
+						"cost": 28500.0,
+						"effects": {
+							"coins": 10.0
+						},
+						"gate": "G095",
+						"text": "每株收获 +10 永久金币"
+					},
+					{
+						"cost": 48000.0,
+						"effects": {
+							"coins": 10.0
+						},
+						"gate": "G135",
+						"text": "每株收获 +10 永久金币"
+					}
+				],
+				"name": "丰收培育",
+				"parent": ""
+			},
+			{
+				"id": "storage",
+				"kind": "garden",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 6400.0,
+						"effects": {
+							"reserve": 1.0
+						},
+						"gate": "G025",
+						"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+					},
+					{
+						"cost": 13200.0,
+						"effects": {
+							"reserve": 1.0
+						},
+						"gate": "G060",
+						"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+					},
+					{
+						"cost": 25500.0,
+						"effects": {
+							"reserve": 1.0
+						},
+						"gate": "G105",
+						"text": "每块田可多积累 1 株成熟作物，持续按本田品种生长"
+					}
+				],
+				"name": "成熟作物储藏",
+				"parent": ""
+			},
+			{
+				"id": "caretaker",
+				"kind": "garden",
+				"legacy": false,
+				"levels": [
+					{
+						"cost": 9800.0,
+						"effects": {
+							"auto": 2.0
+						},
+						"gate": "G042",
+						"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+					},
+					{
+						"cost": 19800.0,
+						"effects": {
+							"auto": 2.0
+						},
+						"gate": "G080",
+						"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+					},
+					{
+						"cost": 36000.0,
+						"effects": {
+							"auto": 2.0
+						},
+						"gate": "G125",
+						"text": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制"
+					}
+				],
+				"name": "自动收种",
+				"parent": ""
+			}
+		],
+		"crops": [
+			{
+				"coins": 100,
+				"id": "leafy",
+				"name": "叶菜",
+				"seconds": 120
+			},
+			{
+				"coins": 160,
+				"id": "daikon",
+				"name": "白萝卜",
+				"seconds": 180
+			},
+			{
+				"coins": 210,
+				"id": "edamame",
+				"name": "毛豆",
+				"seconds": 240
+			},
+			{
+				"coins": 100,
+				"id": "carrot",
+				"name": "胡萝卜",
+				"seconds": 120
+			},
+			{
+				"coins": 160,
+				"id": "tomato",
+				"name": "番茄",
+				"seconds": 180
+			},
+			{
+				"coins": 210,
+				"id": "pumpkin",
+				"name": "南瓜",
+				"seconds": 240
+			}
+		],
+		"defeat": {
+			"early": 3,
+			"late": 430,
+			"repeat_win": 1050,
+			"zero": 0
+		},
+		"garden": {
+			"base_seconds": 180,
+			"plots": 4,
+			"upgraded_gold": 170
+		},
+		"milestones": [
+			{
+				"details": "使用金币培养守卫、工具与战场种植。",
+				"gate": "",
+				"id": "talents",
+				"name": "战斗天赋",
+				"preview": "talents"
+			},
+			{
+				"details": "小院管理中心可扩建到四块生产田。",
+				"gate": "",
+				"id": "garden_plots",
+				"name": "小院开垦",
+				"preview": "garden"
+			},
+			{
+				"details": "可单独试玩分段护送、作物交货、双筐、特殊规则和三种首领。正式主线的区域首领排期仍在规划。",
+				"gate": "",
+				"id": "new_boss",
+				"name": "S7-2 隔离样板",
+				"preview": ""
+			},
+			{
+				"details": "开放主线技能。",
+				"gate": "G002",
+				"id": "tool/whistle_focus",
+				"name": "哨声突击",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线播种。",
+				"gate": "G003",
+				"id": "crop/leafy",
+				"name": "叶菜",
+				"preview": ""
+			},
+			{
+				"details": "开放主线技能。",
+				"gate": "G003",
+				"id": "tool/radish_aid",
+				"name": "救急萝卜",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G004",
+				"id": "guard/fog",
+				"name": "雾团守护",
+				"preview": "partners"
+			},
+			{
+				"details": "可在道路上布置设施。",
+				"gate": "G005",
+				"id": "facilities",
+				"name": "路线设施",
+				"preview": "talents"
+			},
+			{
+				"details": "硬皮 Lv.1",
+				"gate": "G006",
+				"id": "talents/G006",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "出征时可用第三块粮田。",
+				"gate": "G006",
+				"id": "battle_plot",
+				"name": "主线第三块田",
+				"preview": ""
+			},
+			{
+				"details": "开放主线播种。",
+				"gate": "G007",
+				"id": "crop/edamame",
+				"name": "毛豆",
+				"preview": ""
+			},
+			{
+				"details": "常备药 Lv.1",
+				"gate": "G008",
+				"id": "talents/G008",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G008",
+				"id": "guard/mushroom",
+				"name": "蘑菇投手",
+				"preview": "partners"
+			},
+			{
+				"details": "厚土 Lv.1、长鸣哨 Lv.1、远投 Lv.1、展纸 Lv.1、饱豆 Lv.1",
+				"gate": "G010",
+				"id": "talents/G010",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "每株生长时间 −6 秒（最低 60 秒，现有作物同步调整）",
+				"gate": "G010",
+				"id": "garden/irrigation",
+				"name": "滴灌",
+				"preview": "garden"
+			},
+			{
+				"details": "药囊加量 Lv.1",
+				"gate": "G012",
+				"id": "talents/G012",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G012",
+				"id": "guard/longneck",
+				"name": "长颈哨兵",
+				"preview": "partners"
+			},
+			{
+				"details": "凝雾 Lv.1、饱孢 Lv.1",
+				"gate": "G015",
+				"id": "talents/G015",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "每株收获 +10 永久金币",
+				"gate": "G015",
+				"id": "garden/cultivation",
+				"name": "丰收培育",
+				"preview": "garden"
+			},
+			{
+				"details": "叶刃打磨 Lv.1",
+				"gate": "G018",
+				"id": "talents/G018",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G018",
+				"id": "guard/bell",
+				"name": "铃铛团子",
+				"preview": "partners"
+			},
+			{
+				"details": "爆荚加料 Lv.1",
+				"gate": "G020",
+				"id": "talents/G020",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "稳铃 Lv.1",
+				"gate": "G022",
+				"id": "talents/G022",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "跳投 Lv.1、叠叶 Lv.1、备仓 Lv.1、广撒 Lv.1、响哨 Lv.1",
+				"gate": "G025",
+				"id": "talents/G025",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G025",
+				"id": "guard/deepseek",
+				"name": "篮球鸡",
+				"preview": "partners"
+			},
+			{
+				"details": "每块田可多积累 1 株成熟作物，持续按本田品种生长",
+				"gate": "G025",
+				"id": "garden/storage",
+				"name": "成熟作物储藏",
+				"preview": "garden"
+			},
+			{
+				"details": "粗根绳 Lv.1",
+				"gate": "G028",
+				"id": "talents/G028",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "药圃步法 Lv.1",
+				"gate": "G031",
+				"id": "talents/G031",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "开放主线招募。",
+				"gate": "G035",
+				"id": "guard/claude",
+				"name": "萝卜猫",
+				"preview": "partners"
+			},
+			{
+				"details": "田间整备 Lv.1",
+				"gate": "G035",
+				"id": "talents/G035",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "稳脚 Lv.1、纸刃 Lv.1、实穗 Lv.1、熟豆 Lv.1、余音 Lv.1、厚纸背衬 Lv.1",
+				"gate": "G040",
+				"id": "talents/G040",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "每块启用托管的田，每经过 1 小时小院运行可补充 2 次自动收种额度；累计额度受等级限制",
+				"gate": "G042",
+				"id": "garden/caretaker",
+				"name": "自动收种",
+				"preview": "garden"
+			},
+			{
+				"details": "护雾 Lv.1",
+				"gate": "G042",
+				"id": "talents/G042",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "铃绳 Lv.1",
+				"gate": "G047",
+				"id": "talents/G047",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "硬皮 Lv.2、常备药 Lv.2、饱孢 Lv.2、药囊加量 Lv.2",
+				"gate": "G050",
+				"id": "talents/G050",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "更多多级天赋陆续开放。",
+				"gate": "G050",
+				"id": "advanced",
+				"name": "进阶天赋",
+				"preview": "talents"
+			},
+			{
+				"details": "叶刃打磨 Lv.2",
+				"gate": "G055",
+				"id": "talents/G055",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "饱豆 Lv.2、快攻 Lv.1、韧纸 Lv.1、壮身 Lv.1、爆荚加料 Lv.2",
+				"gate": "G060",
+				"id": "talents/G060",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "守望 Lv.2、强韧枝芽 Lv.2、凝雾 Lv.2、稳铃 Lv.2",
+				"gate": "G065",
+				"id": "talents/G065",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "长鸣哨 Lv.2、跳投 Lv.2",
+				"gate": "G070",
+				"id": "talents/G070",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "稳脚 Lv.2、丰收护阵 Lv.1、粗根绳 Lv.2、田间整备 Lv.2",
+				"gate": "G075",
+				"id": "talents/G075",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "药圃步法 Lv.2",
+				"gate": "G080",
+				"id": "talents/G080",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "纸刃 Lv.2、熟豆 Lv.2、壮身 Lv.2、厚纸背衬 Lv.2",
+				"gate": "G085",
+				"id": "talents/G085",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "韧纸 Lv.2、护雾 Lv.2",
+				"gate": "G090",
+				"id": "talents/G090",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "铃绳 Lv.2",
+				"gate": "G095",
+				"id": "talents/G095",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "八名守卫的专属机制开始成长。",
+				"gate": "G100",
+				"id": "specialization",
+				"name": "伙伴专精 ★",
+				"preview": "partners"
+			},
+			{
+				"details": "硬皮 Lv.3、常备药 Lv.3、饱孢 Lv.3、药囊加量 Lv.3",
+				"gate": "G105",
+				"id": "talents/G105",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "守望 Lv.3、强韧枝芽 Lv.3、凝雾 Lv.3、稳铃 Lv.3",
+				"gate": "G130",
+				"id": "talents/G130",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "饱豆 Lv.3、叶刃打磨 Lv.3",
+				"gate": "G140",
+				"id": "talents/G140",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "跳投 Lv.3",
+				"gate": "G145",
+				"id": "talents/G145",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "长鸣哨 Lv.3、爆荚加料 Lv.3",
+				"gate": "G150",
+				"id": "talents/G150",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "八名守卫的第二级专精。",
+				"gate": "G150",
+				"id": "specialization_2",
+				"name": "伙伴专精 ★★",
+				"preview": "partners"
+			},
+			{
+				"details": "稳脚 Lv.3、田间整备 Lv.3",
+				"gate": "G155",
+				"id": "talents/G155",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "纸刃 Lv.3",
+				"gate": "G160",
+				"id": "talents/G160",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "壮身 Lv.3、粗根绳 Lv.3、药圃步法 Lv.3",
+				"gate": "G165",
+				"id": "talents/G165",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "韧纸 Lv.3、厚纸背衬 Lv.3",
+				"gate": "G170",
+				"id": "talents/G170",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "熟豆 Lv.3",
+				"gate": "G175",
+				"id": "talents/G175",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "硬皮 Lv.4、常备药 Lv.4、饱孢 Lv.4、药囊加量 Lv.4、护雾 Lv.3",
+				"gate": "G180",
+				"id": "talents/G180",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "铃绳 Lv.3",
+				"gate": "G185",
+				"id": "talents/G185",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "八名守卫的最终一级专精。",
+				"gate": "G250",
+				"id": "specialization_3",
+				"name": "伙伴专精 ★★★",
+				"preview": "partners"
+			},
+			{
+				"details": "硬皮 Lv.5、常备药 Lv.5、饱孢 Lv.5、药囊加量 Lv.5",
+				"gate": "G250",
+				"id": "talents/G250",
+				"name": "战斗天赋开放",
+				"preview": "talents"
+			},
+			{
+				"details": "未来主线区域与新挑战。",
+				"gate": "G100",
+				"id": "region_3",
+				"name": "第三大区域",
+				"planned": true,
+				"preview": ""
+			},
+			{
+				"details": "未来机制挑战与高级成长。",
+				"gate": "G150",
+				"id": "region_4",
+				"name": "第四大区域",
+				"planned": true,
+				"preview": ""
+			},
+			{
+				"details": "未来综合资源规划关卡。",
+				"gate": "G200",
+				"id": "region_5",
+				"name": "第五大区域",
+				"planned": true,
+				"preview": ""
+			},
+			{
+				"details": "未来阶段终局挑战。",
+				"gate": "G250",
+				"id": "region_6",
+				"name": "第六大区域",
+				"planned": true,
+				"preview": ""
+			}
+		],
+		"shop_examples": [
+			{
+				"name": "迷你草帽",
+				"price": 5400
+			},
+			{
+				"name": "小睡帽",
+				"price": 5400
+			},
+			{
+				"name": "叶片小帽",
+				"price": 5400
+			},
+			{
+				"name": "叶芽发夹",
+				"price": 5400
+			},
+			{
+				"name": "纸叶蝴蝶结",
+				"price": 5400
+			}
+		],
+		"skill_game": {
+			"coins": 500,
+			"credit": 100,
+			"kind": "play_pea",
+			"name": "接种子",
+			"seconds": 120
+		},
+		"totals": {
+			"garden": 315000,
+			"partners": 728000,
+			"talents": 2038300
+		}
+	},
+	"failures": []
+}

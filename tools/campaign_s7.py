@@ -109,7 +109,8 @@ def signatures(level):
     # Replace lane indices with physical paths so swapping lane numbers does not evade comparison.
     waves = [
         sorted((spawn["at_tick"], geometry[spawn["lane"]], spawn["enemy"], spawn.get("elite", False),
-                spawn.get("throw_damage", 0), spawn.get("throw_armor", 0))
+                spawn.get("throw_damage", 0), spawn.get("throw_armor", 0), spawn.get("boss", False),
+                spawn.get("cart_hunter", False), spawn.get("ambush_progress", -1))
                for spawn in wave["spawns"])
         for wave in level["waves"]
     ]
@@ -123,6 +124,7 @@ def signatures(level):
         "difficulty_values": [level.get(key) for key in ("hp_multiplier", "initial_food", "team_cap")],
         "rules": level.get("special_rules", []),
         "boss": level.get("boss"),
+        "mechanics": {key: value for key, value in level.get("mechanics", {}).items() if key != "briefing"},
         "waves": waves,
     })
     return map_signature, play_signature

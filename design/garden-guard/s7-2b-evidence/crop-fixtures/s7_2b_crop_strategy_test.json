@@ -1,0 +1,1122 @@
+{
+	"assertions": 253,
+	"complete": true,
+	"failures": [],
+	"fixtures": [
+		{
+			"crop_case": "A",
+			"food_after_recruitment": 1,
+			"food_before_recruitment": 1,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 1,
+			"immediate_replacement": false,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "A",
+			"food_after_recruitment": 1,
+			"food_before_recruitment": 1,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 1,
+			"immediate_replacement": false,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "A",
+			"food_after_recruitment": 1,
+			"food_before_recruitment": 1,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 1,
+			"immediate_replacement": false,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "A",
+			"food_after_recruitment": 1,
+			"food_before_recruitment": 1,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 1,
+			"immediate_replacement": false,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "A",
+			"fixed_bonuses": [],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 1
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 1
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 1
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 1
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "A",
+			"fixed_bonuses": [
+				"harvest_yield"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "A",
+			"fixed_bonuses": [
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "A",
+			"fixed_bonuses": [
+				"harvest_yield",
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "B",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "B",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "B",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "B",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "B",
+			"fixed_bonuses": [],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "B",
+			"fixed_bonuses": [
+				"harvest_yield"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "B",
+			"fixed_bonuses": [
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "B",
+			"fixed_bonuses": [
+				"harvest_yield",
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 4
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 4
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 4
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 4
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "C",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "C",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G067",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "C",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 2
+		},
+		{
+			"crop_case": "C",
+			"food_after_recruitment": 0,
+			"food_before_recruitment": 2,
+			"food_open": 0,
+			"growing": [
+				"daikon",
+				"edamame"
+			],
+			"growth": "A",
+			"guard": "bigmouth",
+			"guard_cost": 2,
+			"harvest_food": 2,
+			"immediate_replacement": true,
+			"level": "G099",
+			"opening_state": "controlled: one ready leafy plot, other plots still growing, 2 food short after front loss",
+			"upcoming_wave": 4
+		},
+		{
+			"crop_case": "C",
+			"fixed_bonuses": [],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 5
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 8
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 2
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "C",
+			"fixed_bonuses": [
+				"harvest_yield"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 1,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 1,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "C",
+			"fixed_bonuses": [
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 6
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 9
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 1,
+						"yield": 2
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 1,
+						"yield": 2
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		},
+		{
+			"crop_case": "C",
+			"fixed_bonuses": [
+				"harvest_yield",
+				"harvest_bonus"
+			],
+			"level": "G099",
+			"payouts": {
+				"daikon": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 7
+					}
+				],
+				"edamame": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 10
+					}
+				],
+				"leafy": [
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": false,
+						"remaining_half": 0,
+						"yield": 3
+					},
+					{
+						"fertile": true,
+						"remaining_half": 0,
+						"yield": 3
+					}
+				]
+			}
+		}
+	],
+	"stage": "S7-2B crops",
+	"traces": []
+}

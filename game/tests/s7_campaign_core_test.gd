@@ -14,11 +14,47 @@ func check(condition: bool, message: String) -> void:
 		failures.append(message)
 		push_error(message)
 
+func check_guard_replacement() -> void:
+	var m := Model.new()
+	if not (m.start_mission(false, "G001") and m.place("bigmouth", 0) and m.start_wave()):
+		check(false, "阵亡补部署测试能够开波")
+		return
+	var b: Dictionary = m.state.battle
+	var fallen: Dictionary = b.guardians[0]
+	m.combat.apply_attack(m.combat.action(-1, fallen.id, 1000, "slime", "enemy"), {})
+	check(fallen.hp == 0 and not m.place("bigmouth", 0), "守卫阵亡，但战斗中不能补部署")
+	b.spawn_cursor = m.wave_queue().size()
+	m.tick()
+	while b.phase == "reward":
+		if not m.choose_upgrade(b.candidates[0], b.reward_queue[0].source):
+			break
+	check(b.phase == "prep", "阵亡后进入下一波准备期")
+	var store := Store.new()
+	store.folder = "user://test_garden_guard_s7_replacement"
+	check(store.save(m.state), "阵亡守卫所在的旧格式准备期可存档 " + store.error)
+	var restored = store.load_state()
+	if not restored is Dictionary:
+		check(false, "可读回含阵亡守卫的准备期存档 " + store.error)
+		return
+	m.state = restored
+	b = m.state.battle
+	var cost: int = m.definition("bigmouth").cost
+	b.food = cost - 1
+	check(not m.place("bigmouth", 0) and b.food == cost - 1 and b.guardians[0].id == fallen.id,
+		"筹备粮不足时补部署失败，守位和筹备粮保持原状")
+	b.food = cost * 2
+	check(m.placement_error("bigmouth", 0).is_empty() and m.place("bigmouth", 0), "读档后可直接在阵亡守卫原位部署")
+	check(b.guardians.size() == 1 and b.guardians[0].id != fallen.id and b.guardians[0].hp > 0 and b.food == cost,
+		"补部署仅占一个守位并扣除一份筹备粮")
+	check(not m.place("bigmouth", 0) and b.food == cost, "仍然禁止在存活守卫的守位重复部署")
+	check(store.save(m.state) and store.load_state() is Dictionary, "补部署后的战斗可保存并读回 " + store.error)
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty() or "--test-user" not in args:
 		quit(2)
 		return
+	check_guard_replacement()
 	var started := Time.get_ticks_usec()
 	var m := Model.new()
 	var index_usec := Time.get_ticks_usec() - started

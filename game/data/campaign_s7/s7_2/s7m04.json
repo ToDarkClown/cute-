@@ -1,0 +1,281 @@
+{
+  "id": "S7M04",
+  "name": "两捆白萝卜",
+  "map": "M01",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "harvest",
+  "sample_after": 31,
+  "chapter": 4,
+  "chapter_name": "S7-2 隔离样板",
+  "initial_food": 12,
+  "team_cap": 7,
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": null,
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "S7M04_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        6,
+        2
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "S7M04_map",
+    "name": "两捆白萝卜",
+    "pad_cells": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": []
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "交付两颗白萝卜。开局成熟萝卜可以换粮招人；把后续田位留给订单，备用田错峰补粮。",
+    "rules": [],
+    "orders": {
+      "daikon": 2
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "白萝卜起垄",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 46,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 88,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 92,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 137,
+          "lane": 1,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "下埂补位",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 32,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 64,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 96,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 125,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 166,
+          "lane": 0,
+          "enemy": "armadillo"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "萝卜入筐",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 44,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 88,
+          "lane": 0,
+          "enemy": "herb_snail"
+        },
+        {
+          "at_tick": 130,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 171,
+          "lane": 1,
+          "enemy": "armadillo"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "尾单守仓",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 33,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 66,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 72,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 99,
+          "lane": 1,
+          "enemy": "herb_snail"
+        },
+        {
+          "at_tick": 107,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 142,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ]
+    }
+  ]
+}

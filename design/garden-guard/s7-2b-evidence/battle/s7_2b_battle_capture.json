@@ -1,0 +1,282 @@
+{
+	"assertions": 37,
+	"failures": [],
+	"frames": [
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 0.0,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": false,
+					"stop_index": 0,
+					"wait_left": -1
+				}
+			},
+			"image": "01-escort-ready.png",
+			"level": "S7M02",
+			"tick": 0,
+			"wave": 1
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 128.1,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": true,
+					"stop_index": 0,
+					"wait_left": -1
+				},
+				"warning": {
+					"text": "伏击预警 · 3.0 秒",
+					"urgent": true
+				}
+			},
+			"image": "02-escort-ambush.png",
+			"level": "S7M02",
+			"tick": 42,
+			"wave": 1
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 313.6,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": true,
+					"stop_index": 0,
+					"wait_left": 42
+				}
+			},
+			"image": "03-escort-load.png",
+			"level": "S7M02",
+			"tick": 103,
+			"wave": 1
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 313.6,
+					"hp": 10,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": true,
+					"stop_index": 0,
+					"wait_left": 27
+				}
+			},
+			"image": "04-escort-hit.png",
+			"level": "S7M02",
+			"tick": 118,
+			"wave": 1
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 896.0,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": true,
+					"stop_index": 2,
+					"wait_left": 62
+				},
+				"fixture": "从前一站完成后的状态进入末波"
+			},
+			"image": "06-escort-unload.png",
+			"level": "S7M02",
+			"tick": 95,
+			"wave": 3
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": true,
+					"distance": 896.0,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": true,
+					"spawned": true,
+					"stop_index": 3,
+					"wait_left": 0
+				},
+				"fixture": "从前一站完成后的状态进入末波"
+			},
+			"image": "07-escort-delivery.png",
+			"level": "S7M02",
+			"tick": 157,
+			"wave": 3
+		},
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 200.4,
+					"hp": 6,
+					"spawned": true
+				}
+			},
+			"image": "05-escort-legacy-g067.png",
+			"level": "G067",
+			"tick": 20,
+			"wave": 2
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "iron_shell",
+					"phase": 1,
+					"ready": 127,
+					"skill": "shell",
+					"summoned": 0,
+					"warning_until": 167
+				},
+				"hp": 347
+			},
+			"image": "s7m10-boss-warning.png",
+			"level": "S7M10",
+			"tick": 128,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": 232,
+					"id": "iron_shell",
+					"phase": 1,
+					"ready": 287,
+					"skill": "shell",
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 344
+			},
+			"image": "s7m10-boss-skill.png",
+			"level": "S7M10",
+			"tick": 168,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": 552,
+					"id": "iron_shell",
+					"phase": 2,
+					"ready": 607,
+					"skill": "shell",
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 173
+			},
+			"image": "s7m10-boss-phase2.png",
+			"level": "S7M10",
+			"tick": 522,
+			"wave": 3
+		},
+		{
+			"details": {
+				"fixture": "首领剩 1 点生命后由守卫造成实际末击",
+				"goal": {
+					"boss_defeated": true,
+					"cart": {
+						"arrived": false,
+						"distance": 0.0,
+						"hp": 6,
+						"spawned": false
+					},
+					"hp": [],
+					"kind": "survive",
+					"result": "pending"
+				}
+			},
+			"image": "s7m10-boss-defeated.png",
+			"level": "S7M10",
+			"tick": 523,
+			"wave": 4
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "furrow_ram",
+					"phase": 1,
+					"ready": 114,
+					"skill": "charge",
+					"summoned": 0,
+					"warning_until": 158
+				},
+				"hp": 660
+			},
+			"image": "s7m11-boss-warning.png",
+			"level": "S7M11",
+			"tick": 115,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": 202,
+					"id": "furrow_ram",
+					"phase": 1,
+					"ready": 298,
+					"skill": "charge",
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 649
+			},
+			"image": "s7m11-boss-skill.png",
+			"level": "S7M11",
+			"tick": 159,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "bramble_caller",
+					"phase": 1,
+					"ready": 102,
+					"skill": "summon",
+					"summoned": 0,
+					"warning_until": 144
+				},
+				"hp": 1071
+			},
+			"image": "s7m12-boss-warning.png",
+			"level": "S7M12",
+			"tick": 103,
+			"wave": 4
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "bramble_caller",
+					"phase": 1,
+					"ready": 274,
+					"skill": "summon",
+					"summoned": 2,
+					"warning_until": -1
+				},
+				"hp": 1051
+			},
+			"image": "s7m12-boss-skill.png",
+			"level": "S7M12",
+			"tick": 145,
+			"wave": 4
+		}
+	],
+	"screenshots": []
+}

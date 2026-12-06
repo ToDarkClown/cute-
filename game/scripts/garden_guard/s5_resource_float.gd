@@ -15,6 +15,7 @@ var sparkle := 0.0
 var text_extent := Vector2.ZERO
 var accent := Color.WHITE
 var stack_tween: Tween
+var anchor_ratio := Vector2(.5,.5)
 
 func setup(base_font: Font, currency: String, amount: int, compact: bool, large_text: bool, reduced_motion: bool, cabinet_stake: bool = false) -> void:
 	name="ResourceFloat"
@@ -53,20 +54,13 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 		settings.font_size = 30 + (2 if large_text else 0)
 		if value.text.length() > 9:
 			settings.font_size = 26 + (2 if large_text else 0)
-	value.label_settings=settings
-	value.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	value.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	add_child(value)
-	text_extent=value.get_minimum_size()
-	value.size=text_extent
-	value.position=-text_extent*.5
+	add_value(value, settings)
 	line_stride=text_extent.y+18
 	accent=Color("fff2bd") if amount>0 else Color("f7d5c6")
 	sparkle=1.0 if amount>0 and not reduced_motion else 0.0
 	modulate.a=0.0
 	scale=Vector2.ONE if reduced_motion else Vector2.ONE*.86
-	position=get_parent_control().size*.5
+	position=get_parent_control().size*anchor_ratio
 	if cabinet_stake:
 		# 短的独立时间轴：0.06 出现 + 0.10 停留 + 0.24 淡出 = 0.40 s。
 		var brief := create_tween()
@@ -81,6 +75,47 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 			settle.tween_property(self,"scale",Vector2.ONE*1.02,.10).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			settle.tween_property(self,"scale",Vector2.ONE,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		return
+	animate_float(-38.0 if compact else -84.0, reduced_motion)
+
+func setup_battle_failure(base_font: Font, message: String, large_text: bool, reduced_motion: bool) -> void:
+	name = "BattleFailureFloat"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	z_index = 40
+	# Leave room for balance numbers, which start at the center and rise.
+	anchor_ratio = Vector2(.5, .67)
+	var settings := LabelSettings.new()
+	settings.font = Kit.font(base_font, .65)
+	settings.font_size = 28 if large_text else 24
+	settings.font_color = Color("ffe4ce")
+	settings.outline_color = Color("59372c")
+	settings.outline_size = 7
+	settings.shadow_color = Color(.24, .13, .08, .45)
+	settings.shadow_size = 5
+	settings.shadow_offset = Vector2(0, 3)
+	var value := Label.new()
+	value.name = "Value"
+	value.text = message
+	var max_width := get_parent_control().size.x * .75
+	if settings.font.get_multiline_string_size(message, HORIZONTAL_ALIGNMENT_LEFT, -1, settings.font_size).x > max_width:
+		value.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		value.size.x = max_width
+	add_value(value, settings)
+	modulate.a = 0.0
+	scale = Vector2.ONE if reduced_motion else Vector2.ONE * .94
+	position = get_parent_control().size * anchor_ratio
+	animate_float(-30.0, reduced_motion)
+
+func add_value(value: Label, settings: LabelSettings) -> void:
+	value.label_settings = settings
+	value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	add_child(value)
+	text_extent = value.size.max(value.get_minimum_size())
+	value.size = text_extent
+	value.position = -text_extent * .5
+
+func animate_float(travel: float, reduced_motion: bool) -> void:
 	var visibility := create_tween()
 	visibility.tween_property(self,"modulate:a",1.0,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	visibility.tween_interval(1.36)
@@ -88,13 +123,13 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	visibility.tween_callback(queue_free)
 	if not reduced_motion:
 		var lift := create_tween()
-		var travel := -38.0 if compact else -84.0
 		lift.tween_property(self,"rise",travel,LIFETIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		var pop := create_tween()
 		pop.tween_property(self,"scale",Vector2.ONE*1.045,.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		pop.tween_property(self,"scale",Vector2.ONE,.20).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		var glint := create_tween()
-		glint.tween_property(self,"sparkle",0.0,.55).set_delay(.12)
+		if sparkle > 0.0:
+			var glint := create_tween()
+			glint.tween_property(self,"sparkle",0.0,.55).set_delay(.12)
 
 func lift_for_next(reduced_motion: bool) -> void:
 	stack_target-=line_stride
@@ -104,7 +139,7 @@ func lift_for_next(reduced_motion: bool) -> void:
 
 func _process(_dt: float) -> void:
 	# Follow the active viewport even when the companion window is resized.
-	position=get_parent_control().size*.5+Vector2(0,rise+stack_offset)
+	position=get_parent_control().size*anchor_ratio+Vector2(0,rise+stack_offset)
 	queue_redraw()
 
 func _draw() -> void:

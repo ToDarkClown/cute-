@@ -1,4 +1,6 @@
 extends RefCounted
+const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
+
 class Thumbnail extends Control:
 	var level: Dictionary
 	func _draw() -> void:
@@ -61,16 +63,39 @@ func show_chapter(index: int) -> void:
 	app.s4_menu.menu_button(app.modal_actions,"返回战场",app.close_modal)
 func enter(id: String) -> void:
 	var b=app.model.state.battle
-	app.main_view.warm_scene_art(app.model.level(id).get("map", "M01"), true)
+	var level: Dictionary = app.model.level(id)
+	app.main_view.warm_scene_art(level.get("map", "M01"), true)
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
 		if current.get("recipe",{})!=app.model.campaign.level(id).recipe or current.get("content_revision", 1) != app.model.campaign.level(id).get("content_revision", 1):
 			app.confirm("当前守护使用旧关卡版本。结束这场守护，按新版关卡重新布阵？",func():app.new_mission(false,id))
 		else:app.close_modal()
 		return
-	if b.phase in ["battle","reward","goal"] or (b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty())):
-		app.confirm("当前未完成的守护会结束。进入新关卡布阵？",func():app.new_mission(false,id))
-	else:app.new_mission(false,id)
+	var begin := func():
+		if b.phase in ["battle","reward","goal"] or (b.phase=="prep" and (b.get("started",false) or not b.guardians.is_empty())):
+			app.confirm("当前未完成的守护会结束。进入新关卡布阵？",func():app.new_mission(false,id))
+		else:
+			app.new_mission(false,id)
+	if level.goal != "survive" or MechanismUI.active(level.get("mechanics", {})):
+		show_mechanics(level, begin)
+	else:
+		begin.call()
+
+func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text: String = "进入布阵", can_return: bool = true) -> void:
+	var body: VBoxContainer = app.s4_menu.page("出征简报", false, not begin.is_valid(), 820)
+	MechanismUI.add_deployment_briefing(app.s4_menu, body, app.model, level)
+	if begin.is_valid():
+		app.modal_actions.alignment = BoxContainer.ALIGNMENT_END
+		if can_return:
+			var back: Button = app.s4_menu.menu_button(app.modal_actions, "返回", app.close_modal)
+			back.size_flags_horizontal = Control.SIZE_SHRINK_END
+			back.custom_minimum_size = Vector2(108, 46)
+		var button: Button = app.s4_menu.menu_button(app.modal_actions, action_text, begin)
+		button.name = "S72BeginDeployment"
+		button.theme_type_variation = "PrimaryAction"
+		button.remove_theme_font_size_override("font_size")
+		button.size_flags_horizontal = Control.SIZE_SHRINK_END
+		button.custom_minimum_size = Vector2(184, 46)
 func legacy_levels() -> void:
 	var m=app.model;var body=app.s4_menu.page("经典12关 · 保留原有目标与进度",false,true,900)
 	var grid=app.s4_menu.card_grid(body,3)

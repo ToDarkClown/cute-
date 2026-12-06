@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "name": "escort",
+      "level": "S7M02",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "briefing",
+        "escort",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "orders",
+      "level": "S7M04",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "briefing",
+        "orders",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "dual",
+      "level": "S7M06",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "briefing",
+        "dual",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "boss-shell",
+      "level": "S7M10",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "boss",
+        "briefing",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "boss-charge",
+      "level": "S7M11",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "boss",
+        "briefing",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "boss-summon",
+      "level": "S7M12",
+      "target": "battle",
+      "mode": "main",
+      "classification": "正常养成",
+      "mechanics": [
+        "boss",
+        "briefing",
+        "rules",
+        "version"
+      ],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    },
+    {
+      "name": "g100-zero",
+      "level": "G100",
+      "target": "battle",
+      "mode": "main",
+      "classification": "对照或自定义档 · 单列比较",
+      "mechanics": [],
+      "duplicate_launch_rejected": true,
+      "process_exited": true
+    }
+  ],
+  "formal_files_compared": 0,
+  "formal_files_unchanged": true
+}

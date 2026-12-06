@@ -6,6 +6,8 @@ const WORLD := "res://data/campaign_s7/world.json"
 const ORIGINAL_INDEX := "res://data/campaign100/index.json"
 const PROGRESSION := "res://data/campaign_s7/progression.json"
 const SAMPLE_DIR := "res://data/campaign_s7/samples/"
+const S7_2_SAMPLE_DIR := "res://data/campaign_s7/s7_2/"
+const Mechanics := preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const SceneTheme := preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const CACHE_LIMIT := 24
 const OVERRIDES="user://garden_guard_campaign/maps.json"
@@ -98,6 +100,18 @@ func enable_samples() -> void:
 	for id in sample_ids():
 		sample_entries[id] = sample_revisions.get(id, {"path":SAMPLE_DIR + id.to_lower() + ".json", "revision":1})
 		shipped.erase(id)
+	for id in s7_2_sample_ids():
+		sample_entries[id] = {"path": S7_2_SAMPLE_DIR + id.to_lower() + ".json", "revision": 1}
+		shipped.erase(id)
+
+func s7_2_sample_ids() -> Array:
+	var result := []
+	for path in DirAccess.get_files_at(S7_2_SAMPLE_DIR):
+		var id := path.get_basename().to_upper()
+		if path.ends_with(".json") and valid_sample_id(id):
+			result.append(id)
+	result.sort()
+	return result
 
 func shipped_level(id: String) -> Dictionary:
 	if not shipped.has(id):
@@ -157,7 +171,7 @@ func chapter_number(id: String) -> int:
 	return chapter_rows[chapter_index(id)].number
 
 func install(m: RefCounted) -> void:
-	m.data.levels = m.data.levels.filter(func(l): return not l.id.begins_with("G"))
+	m.data.levels = m.data.levels.filter(func(l): return not l.id.begins_with("G") and not valid_sample_id(l.id))
 	for id in ordered_ids:
 		m.data.levels.append({"id":id})
 	for id in sample_entries:
@@ -169,6 +183,10 @@ static func valid_id(id: Variant) -> bool:
 		return false
 	var digits: String = id.substr(1)
 	return digits.is_valid_int() and digits.to_int() > 0 and id == "G%03d" % digits.to_int()
+
+static func valid_sample_id(id: Variant) -> bool:
+	return id is String and id.begins_with("S7M") and id.substr(3).is_valid_int() \
+		and id.substr(3).to_int() in range(1, 100) and id == "S7M%02d" % id.substr(3).to_int()
 
 static func norm(value: Variant) -> Variant:
 	if value is float and is_finite(value) and value==floor(value):return int(value)
@@ -187,9 +205,13 @@ static func validate(l: Variant) -> String:
 	if l.has("balance_revision") or l.has("schedule_revision"):
 		if l.get("balance_revision")!="S5-2" or l.get("schedule_revision")!="authored_v2":return "未知战斗或出怪版本"
 	if l.has("tuning_revision") and (l.tuning_revision!=Balance.TUNING_REVISION or l.get("balance_revision")!=Balance.REVISION):return "未知数值版本"
-	if not valid_id(l.get("id")):return "关卡编号须为G加至少三位正整数"
+	if not valid_id(l.get("id")) and not valid_sample_id(l.get("id")):return "关卡编号须为正式 G 编号或隔离 S7M 编号"
+	if valid_sample_id(l.id) and (not integer(l.get("sample_after"), 0, 299) or not l.has("mechanics") \
+			or l.get("unlock_after") != null or l.get("economy", {}) != {} or l.get("first_clear_unlocks") != []):
+		return "S7M 样板需要隔离成长进度，不能设置正式奖励或前置"
 	if not l.get("campaign_rules", 1) in [1, 2] or not integer(l.get("content_revision", 1), 1, 1e9):return "关卡版本无效"
 	if l.get("campaign_rules", 1) == 2 and (l.get("balance_revision") != Balance.REVISION or l.has("tuning_revision")):return "新版关卡需要独立的编队快照"
+	if l.has("formation_revision") and (l.formation_revision != 1 or l.get("campaign_rules") != 2):return "未知编队版本"
 	if l.has("stat_revision") and (l.get("campaign_rules", 1) != 2 or not l.stat_revision is String or Balance.authored_config(l.stat_revision).is_empty()):return "未知关卡属性版本"
 	if l.has("farm_revision") and (l.get("campaign_rules", 1) != 2 or l.farm_revision != Balance.CAMPAIGN_S7_1B):return "未知关卡田地版本"
 	if not l.get("name") is String or l.name.strip_edges().is_empty() or l.name.length()>48:return "关卡名需要1至48个字符"
@@ -205,8 +227,8 @@ static func validate(l: Variant) -> String:
 			if not integer(l.economy.get(key, 0), 0, 1e9): return "首通经济配置无效"
 		if l.economy.get("first", 0) + l.economy.get("chapter_end", 0) > 1e9:
 			return "合计首通奖励超过钱包上限"
-	var number=l.id.substr(1).to_int()
-	if l.get("legacy_milestone","")!=("L%02d" % number if number<=9 else ""):return "首通里程碑与关卡编号不符"
+	var number=l.id.substr(1).to_int() if valid_id(l.id) else 0
+	if l.get("legacy_milestone","")!=("L%02d" % number if number in range(1,10) else ""):return "首通里程碑与关卡编号不符"
 	if not l.get("enabled_terrain") is Array:return "地形列表无效"
 	for terrain in l.enabled_terrain:
 		if not terrain in ["highground","wetland","fertile"]:return "未知地形"
@@ -256,6 +278,7 @@ static func validate(l: Variant) -> String:
 	for w in range(l.waves.size()):
 		var wave=l.waves[w]
 		if not wave is Dictionary or wave.get("wave")!=w+1 or not wave.get("spawns") is Array or wave.spawns.is_empty() or wave.spawns.size()>80:return "波次或来敌数量无效"
+		if l.has("formation_revision") and not Mechanics.FORMATIONS.has(wave.get("formation")):return "波次缺少有效编队类型"
 		var previous=-1
 		for s in wave.spawns:
 			if not s is Dictionary or not s.get("enemy") in ENEMIES+[Balance.SHELL_THROWER]+Balance.SUPPORT_ENEMIES or not integer(s.get("lane"),0,paths.size()-1) or not integer(s.get("at_tick"),0,3600):return "来敌类型、路线或出场时间无效"
@@ -269,7 +292,7 @@ static func validate(l: Variant) -> String:
 		if l.get("balance_revision","")=="S5-2":
 			if wave.spawns.size()+2*wave.spawns.filter(func(s):return s.enemy=="sprout_slime").size()>56:return "含分裂子体的潜在实体超过56，请分散为多个波次"
 			if wave.spawns.filter(func(s):return s.get("elite",false)).size()>1:return "每波最多一名精英"
-	return ""
+	return Mechanics.validate(l)
 func save_override(level: Dictionary) -> bool:
 	error=validate(level)
 	if not error.is_empty():return false

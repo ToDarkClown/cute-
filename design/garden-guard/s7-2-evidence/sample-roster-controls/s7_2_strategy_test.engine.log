@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+S7M05/longneck wave 1: prep after 440 ticks
+S7M05/longneck wave 2: prep after 446 ticks
+S7M05/longneck wave 3: prep after 527 ticks
+S7M05/longneck wave 4: prep after 290 ticks
+S7M05/longneck wave 5: defeat after 411 ticks
+S7M05/C/longneck -> defeat { "kind": "harvest", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "failed_harvest", &"shipped": {  } }
+S7M10/longneck wave 1: prep after 353 ticks
+S7M10/longneck wave 2: prep after 489 ticks
+S7M10/longneck wave 3: prep after 770 ticks
+S7M10/longneck wave 4: victory after 330 ticks
+S7M10/C/longneck -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"boss_defeated": true }
+S7M11/longneck wave 1: prep after 371 ticks
+S7M11/longneck wave 2: prep after 390 ticks
+S7M11/longneck wave 3: defeat after 540 ticks
+S7M11/C/longneck -> defeat { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "boss_escaped", &"boss_defeated": false }
+S7M12/longneck wave 1: prep after 482 ticks
+S7M12/longneck wave 2: prep after 446 ticks
+S7M12/longneck wave 3: prep after 369 ticks
+S7M12/longneck wave 4: prep after 826 ticks
+S7M12/longneck wave 5: victory after 366 ticks
+S7M12/C/longneck -> victory { "kind": "survive", "hp": [], "cart": { "spawned": false, "hp": 6, "distance": 0.0, "arrived": false }, "result": "success", &"boss_defeated": true }
+

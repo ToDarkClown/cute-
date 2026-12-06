@@ -10,6 +10,9 @@ const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
 const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
+const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
+const ObjectiveHUD = preload("res://scripts/garden_guard/s7_2_objective_hud.gd")
+const EscortCart = preload("res://scripts/garden_guard/s7_2_escort_cart.gd")
 const MAP_ORIGIN=Vector2(12,90)
 const SIDEBAR_WIDTH := 266
 const SIDEBAR_GAP := 8
@@ -53,11 +56,11 @@ class RecruitButton extends Button:
 class Board extends Control:
 	var owner_view: Control
 	func _get_tooltip(point: Vector2) -> String:
-		var status: String=owner_view.status_tooltip(point)
-		if not status.is_empty():return status
-		return "路线设施" if owner_view.facility_target_at(point)>=0 else ""
-	func _can_drop_data(p: Vector2, data: Variant) -> bool:
-		return data is Dictionary and data.has("actor") and owner_view.selected==data.actor and owner_view.selected_guard_id<0 and owner_view.nearest_pad(p)>=0 and owner_view.app.model.placement_error(data.actor,owner_view.nearest_pad(p)).is_empty()
+		if owner_view.facility_target_at(point)>=0:return "路线设施"
+		return owner_view.status_tooltip(point)
+	func _can_drop_data(_point: Vector2, data: Variant) -> bool:
+		# Let drop_actor validate the placement and explain a rejected drop.
+		return data is Dictionary and data.has("actor") and owner_view.selected==data.actor and owner_view.selected_guard_id<0 and not owner_view.app.modal_open
 	func _drop_data(p: Vector2, data: Variant) -> void:owner_view.drop_actor(data.actor,owner_view.nearest_pad(p))
 class LevelProgress extends Control:
 	const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
@@ -107,6 +110,9 @@ var app: Node
 var nodes={}
 var board: Control
 var actor_layer: Node2D
+var mechanism_cues: Node2D
+var objective_hud: Control
+var escort_cart: Node2D
 var battle_fx: Node2D
 var mist_field
 var mist_signature := ""
@@ -147,6 +153,9 @@ var route_key=""
 var controls: Control
 var plot_buttons=[]
 var farm_progress: Label
+var farm_order_title: Label
+var farm_order_counts: Dictionary = {}
+var farm_order_intro_battle := ""
 var plot_styles: Dictionary
 var tool_buttons=[]
 var elapsed=0.0
@@ -166,6 +175,9 @@ var granary_shake := 0.0
 var granary_cheer := 0.0
 var granary_motes: Array[Dictionary] = []
 var throw_preview: Button
+var route_upgrade_icon: Panel
+var shown_route_form := ""
+var shown_upgrades: Array = []
 var throw_spawns: Array[Dictionary]=[]
 var goal_health: Dictionary={}
 var health_battle: Dictionary={}
@@ -578,6 +590,19 @@ func build_battlefield() -> void:
 	actor_layer=Node2D.new()
 	actor_layer.y_sort_enabled=true
 	board.add_child(actor_layer)
+	escort_cart = null
+	if app.model.state.battle.get("goal", {}).get("kind", "") == "escort":
+		escort_cart = EscortCart.new()
+		escort_cart.name = "EscortCart"
+		actor_layer.add_child(escort_cart)
+		escort_cart.setup(app, _granary_anchor())
+	mechanism_cues = null
+	if MechanismUI.active(app.model.state.battle.get("mechanics", {})):
+		mechanism_cues = Node2D.new()
+		mechanism_cues.name = "MechanismCues"
+		mechanism_cues.z_index = 3
+		mechanism_cues.draw.connect(draw_mechanism_cues)
+		board.add_child(mechanism_cues)
 
 	battle_fx=BattleFX.new()
 	battle_fx.z_index=2
@@ -586,13 +611,55 @@ func build_battlefield() -> void:
 	entry_cues.hide()
 	entry_cues.draw.connect(draw_entry_cues)
 	board.add_child(entry_cues)
-	throw_preview=app.button(board,"远投预告",Rect2(12,10,200,34),func():entry_cues.queue_redraw())
+	var escort: bool = app.model.state.battle.get("goal", {}).get("kind", "") == "escort"
+	throw_preview=app.button(board,"远投预告",Rect2(398 if escort else 56,10,200,34),func():entry_cues.queue_redraw())
 	throw_preview.toggle_mode=true
 	throw_preview.tooltip_text="显示或隐藏远投怪能瞄准的守位"
 	throw_preview.hide()
+	route_upgrade_icon = Panel.new()
+	route_upgrade_icon.name = "RouteUpgradeIcon"
+	route_upgrade_icon.position = Vector2(12, 10)
+	route_upgrade_icon.size = Vector2(36, 36)
+	route_upgrade_icon.z_index = 4
+	route_upgrade_icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	route_upgrade_icon.accessibility_name = "本局路线改造"
+	route_upgrade_icon.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 9))
+	route_upgrade_icon.modulate.a = 0.72
+	board.add_child(route_upgrade_icon)
+	app.picture(route_upgrade_icon, "sprout_icon", Rect2(5, 5, 26, 26))
+	route_upgrade_icon.mouse_entered.connect(func(): route_upgrade_icon.modulate.a = 1.0)
+	route_upgrade_icon.mouse_exited.connect(func(): route_upgrade_icon.modulate.a = 0.72)
+	shown_route_form = ""
+	shown_upgrades.clear()
+	route_upgrade_icon.tooltip_text = "本局路线改造\n尚未选择改造或守护奖励。"
 	stage=board
 	build_scene_tag()
+
+func refresh_route_upgrades(battle: Dictionary) -> void:
+	var form: String = battle.get("form", "")
+	var upgrades: Array = battle.get("upgrades", [])
+	if form == shown_route_form and upgrades == shown_upgrades:
+		return
+	shown_route_form = form
+	shown_upgrades = upgrades.duplicate()
+	var lines := PackedStringArray(["本局路线改造"])
+	if not form.is_empty():
+		lines.append(app.s4_menu.selected_reward_summary(form, "form"))
+	for id: String in upgrades:
+		lines.append(app.s4_menu.selected_reward_summary(id, "ordinary"))
+	if lines.size() == 1:
+		lines.append("尚未选择改造或守护奖励。")
+	route_upgrade_icon.tooltip_text = "\n".join(lines)
+
 func build_scene_tag() -> void:
+	objective_hud = null
+	var battle: Dictionary = app.model.state.battle
+	if battle.get("goal", {}).get("kind", "") == "escort":
+		objective_hud = ObjectiveHUD.new()
+		objective_hud.position = MAP_ORIGIN + Vector2(56, 10)
+		objective_hud.z_index = 4
+		add_child(objective_hud)
+		objective_hud.setup(app.model, app.ui_theme.default_font)
 	var tag := Panel.new()
 	tag.name="SceneStatusTag"
 	tag.position=SCENE_TAG_RECT.position
@@ -733,11 +800,17 @@ func build_battle_controls() -> void:
 	start.pressed.connect(app.start_or_resume)
 	controls.add_child(start)
 func select_recruit(actor: String) -> bool:
-	if app.model.state.battle.guardians.size() >= app.model.team_cap():
-		app.notify("守卫已满 · 上限 %d 位" % app.model.team_cap())
+	var m: RefCounted = app.model
+	var battle: Dictionary = m.state.battle
+	if battle.phase != "prep":
+		app.notify_battle_failure("准备期才能部署守卫")
 		return false
-	if app.model.state.battle.phase!="prep":
-		app.notify("战斗中点击场上伙伴查看范围；过波后可布阵")
+	if battle.guardians.size() >= m.team_cap() and not battle.guardians.any(func(guard): return guard.hp <= 0 and m.is_balance_v2()):
+		app.notify_battle_failure(m.guard_capacity_error())
+		return false
+	var shortfall: int = m.definition(actor).cost - battle.food
+	if shortfall > 0:
+		app.notify_battle_failure("粮食不足，还需%d粮" % shortfall)
 		return false
 	selected=actor;selected_guard_id=-1;selected_pad=-1
 	update_recruit_preview()
@@ -799,11 +872,14 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 			"healer":effect="治疗范围内生命比例最低的伙伴；目标低于35%生命时额外回复3，急救冷却5秒。无伤员不耗冷却，不复活。"
 			"longneck":effect="优先点杀预计最早抵达出口的敌人。每第%d次有效攻击额外%d伤害，本次%d→%d，跨波保留计数。" % [stats.skill.every_attacks,stats.skill.bonus_damage,stats.damage,stats.damage+stats.skill.bonus_damage]
 			"fog":effect="范围内最多6名地上敌人常驻减速%d%%；至少3名时触发浓雾，使最多4名减速40%%、持续2秒，冷却8秒。减速取最强值。" % roundi(stats.slow*100)
-			"mushroom":effect="主目标%d物理伤害；爆心%d内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7)]
+			"mushroom":effect="主目标%d物理伤害；爆心%d内最近%d名次目标各%d伤害。主目标始终受击。" % [stats.damage,stats.splash_radius,stats.max_targets-1,roundi(stats.damage*.7) + m.growth_bonus("splash_damage")]
 			"bell":effect="每3秒给最多%d名其他伙伴普通攻击／治疗间隔缩短%d%%，持续%.1f秒；至少2名可受益伙伴才触发，不加速技能。" % [stats.max_targets,roundi((1.0-stats.interval_multiplier)*100),stats.buff_ticks*.05]
 			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d，精英减半；优先救急出口前的目标。" % stats.push
 		var form_spec=m.lookup(m.rules.forms,form)
-		if form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
+		if actor=="bigmouth" and m.Balance.single_block(m):
+			effect=m.Balance.block_config(m).block_rule + " 其余敌人继续行动。接战且生命低于60%时减伤30%、持续2秒，冷却8秒。"
+			if form=="bigmouth_counter":effect+="\n"+m.Balance.effect(m,form)
+		elif form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
 		if actor=="claude":effect=paper_seal_description(stats.seal_shield,effect)
 		return ("治疗%d / 次" % stats.heal if actor=="healer" else "无直接攻击" if actor=="bell" else "%s伤害%d / 次" % ["物理" if stats.damage_type=="physical" else "术式",stats.damage])+"\n"+effect
 	var description=""
@@ -869,8 +945,7 @@ func facility_socket_at(point: Vector2) -> int:
 
 func facility_target_at(point: Vector2) -> int:
 	if app.modal_open or not app.aim_tool.is_empty():return -1
-	var slot := facility_socket_at(point)
-	return slot if slot>=0 and guard_at(point).is_empty() else -1
+	return facility_socket_at(point)
 
 func set_facility_hover(slot: int) -> void:
 	if hovered_facility==slot:return
@@ -884,13 +959,13 @@ func set_facility_hover(slot: int) -> void:
 func drop_actor(actor: String, pad: int) -> void:
 	if selected_guard_id>=0:
 		if app.model.swap_guardian(selected_guard_id,pad):cancel_drag();app.commit("守位已调整 · 保留伤势与技能计数")
-		else:app.notify("准备期可调整守位；战斗中守位固定")
+		else:app.notify_battle_failure("准备期可调整守位；战斗中守位固定")
 		return
 	if app.model.place(actor,pad):
 		var guard_id: int=app.model.state.battle.guardians.back().id
 		cancel_drag();app.commit()
 		play_recruit_landing(guard_id)
-	else:app.notify(app.model.placement_error(actor,pad))
+	else:app.notify_battle_failure(app.model.placement_error(actor,pad))
 
 func play_recruit_landing(guard_id: int) -> void:
 	sync_actors()
@@ -939,6 +1014,20 @@ func board_input(event: InputEvent) -> void:
 				var q=m.pad_position(entity.pad) if entity.has("pad") else m.enemy_position(entity);var d=p.distance_to(q)
 				if d<radius:radius=d;target=entity.id
 			app.confirm_aim(p,target);return
+		var pad := nearest_pad(p)
+		if pad >= 0 and not selected.is_empty() and selected_guard_id < 0:
+			drop_actor(selected, pad)
+			return
+		var facility_slot := facility_target_at(p)
+		if facility_slot>=0:
+			cancel_drag()
+			set_facility_hover(-1)
+			app.s4_menu.facilities(facility_slot)
+			board.accept_event()
+			return
+		if not selected.is_empty() and selected_guard_id < 0:
+			drop_actor(selected, pad)
+			return
 		var guard=guard_at(p)
 		if not guard.is_empty():
 			if selected_guard_id>=0 and selected_guard_id!=guard.id and m.is_balance_v2() and m.state.battle.phase=="prep":drop_actor(selected,guard.pad);return
@@ -946,14 +1035,6 @@ func board_input(event: InputEvent) -> void:
 			refresh()
 			return
 		if selected_guard_id>=0 and (not m.is_balance_v2() or m.state.battle.phase!="prep"):cancel_drag()
-		var facility_slot := facility_socket_at(p)
-		if facility_slot>=0:
-			cancel_drag()
-			set_facility_hover(-1)
-			app.s4_menu.facilities(facility_slot)
-			board.accept_event()
-			return
-		var pad=nearest_pad(p)
 		if pad>=0 and not selected.is_empty():
 			drop_actor(selected,pad)
 			return
@@ -970,6 +1051,7 @@ func build_sidebar() -> void:
 	controls.add_child(sidebar)
 
 	var m = app.model
+	var first_order := show_order_intro()
 	forecast = Button.new()
 	forecast.name="WaveForecast"
 	forecast.text=""
@@ -1031,7 +1113,7 @@ func build_sidebar() -> void:
 		var cost_text := "%d粮" % current_definition.get("cost", g.cost)
 		var output_type: String = GUARD_OUTPUT_TYPES[g.id]
 		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self
-		btn.custom_minimum_size.y=62
+		btn.custom_minimum_size.y=54 if first_order else 62
 		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		btn.size_flags_vertical=Control.SIZE_EXPAND_FILL
 		btn.clip_contents=true
@@ -1046,7 +1128,8 @@ func build_sidebar() -> void:
 		recruits.add_child(btn);guard_buttons.append(btn)
 		var frame:=Panel.new()
 		frame.position=Vector2(5,5)
-		frame.size=Vector2(40,40)
+		var portrait_size := 34 if first_order else 40
+		frame.size=Vector2(portrait_size, portrait_size)
 		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		frame.clip_contents=true
 		frame.add_theme_stylebox_override("panel",Kit.paper(Color("f5e9d2"),Color("e0cbaa"),9,1))
@@ -1056,7 +1139,7 @@ func build_sidebar() -> void:
 		portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		portrait.texture=app.art.portrait(g.id)
 		portrait.position=Vector2(2,2)
-		portrait.size=Vector2(36,36)
+		portrait.size=Vector2(portrait_size - 4, portrait_size - 4)
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		frame.add_child(portrait)
 		var glyph:=StateGlyph.new()
@@ -1084,7 +1167,7 @@ func build_sidebar() -> void:
 		cost.clip_text=true
 		if btn.disabled:
 			detail.text=m.guard_unlock_hint(g.id)
-			detail.position=Vector2(5,46)
+			detail.position=Vector2(5, portrait_size + 6)
 			detail.size=Vector2(112,14)
 			detail.add_theme_font_size_override("font_size",9+(2 if m.state.settings.large_text else 0))
 			cost.hide()
@@ -1096,7 +1179,7 @@ func build_sidebar() -> void:
 	var actions := sidebar_grid(sidebar, "BattleShortcuts")
 	actions.columns=4
 	actions.custom_minimum_size.y=28
-	for entry in [["关卡", app.show_levels, "战役关卡与章节进度"], ["战报", app.s4_menu.reports, "本局与历史战报"],
+	for entry in [["关卡", app.show_levels, "战役关卡与章节进度"], ["战报", app.s4_menu.reports, "本局、关卡机制与历史战报"],
 			["设施", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
 		var button := Button.new()
 		button.text=entry[0]
@@ -1124,10 +1207,21 @@ func sidebar_grid(parent: Container, node_name: String) -> GridContainer:
 	parent.add_child(grid)
 	return grid
 
+func show_order_intro() -> bool:
+	var battle: Dictionary = app.model.state.battle
+	return battle.get("mechanics", {}).has("orders") and (
+		farm_order_intro_battle == battle.id or not app.model.state.settings.get("order_intro_seen", false))
+
 func build_farm(parent: Container, plot_count: int) -> void:
+	var m: RefCounted = app.model
+	var battle: Dictionary = m.state.battle
+	var orders: Dictionary = battle.get("mechanics", {}).get("orders", {})
+	var with_orders := not orders.is_empty()
+	farm_order_counts.clear()
+	var show_intro := show_order_intro()
 	var farm := Panel.new()
 	farm.name = "MainFarm"
-	farm.custom_minimum_size.y = 140
+	farm.custom_minimum_size.y = 177 if show_intro else 140
 	farm.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	farm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	farm.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 12, 1, 2))
@@ -1139,6 +1233,45 @@ func build_farm(parent: Container, plot_count: int) -> void:
 	farm_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	farm_progress.clip_text=true
 	farm_progress.add_theme_color_override("font_color",Kit.INK_MUTED)
+	farm_order_title = null
+	if with_orders:
+		farm_order_title = farm_progress
+		farm_order_title.name = "FarmOrderStatus"
+		farm_order_title.add_theme_font_size_override("font_size", 12 + (2 if m.state.settings.large_text else 0))
+		farm_order_title.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
+		var offset := 10.0
+		var chip_width := floorf((246.0 - (orders.size() - 1) * 4) / orders.size())
+		for crop_id in orders:
+			var chip := Panel.new()
+			chip.position = Vector2(offset, 25)
+			chip.size = Vector2(chip_width, 25)
+			chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			chip.add_theme_stylebox_override("panel", Kit.pill(Color("f2e1b8"), Color("d4b87c"), 7))
+			farm.add_child(chip)
+			var icon: TextureRect = app.picture(chip, "crop_" + crop_id, Rect2(3, 3, 18, 18))
+			icon.tooltip_text = m.crop_name(crop_id)
+			if orders.size() > 2:
+				var crop_name: Label = app.label(chip, m.crop_name(crop_id), Vector2(24, -1), 9)
+				crop_name.add_theme_color_override("font_color", Kit.INK_MUTED)
+			var count: Label = app.label(chip, "", Vector2(24, 9 if orders.size() > 2 else 3), 10)
+			count.size = Vector2(chip_width - 26, 15)
+			count.clip_text = true
+			farm_order_counts[crop_id] = count
+			offset += chip_width + 4
+		if show_intro:
+			farm_order_intro_battle = battle.id
+			if not m.state.settings.get("order_intro_seen", false) and not battle.get("editor_preview", false):
+				m.state.settings.order_intro_seen = true
+				app.request_save()
+			var intro: Label = app.label(farm, "成熟作物可以收粮，也可以交货。\n完成本关订单后才能获胜。", Vector2(10, 139), 11)
+			intro.name = "FarmOrderIntro"
+			var dismiss: Button = app.button(farm, "×", Rect2(230, 143, 25, 25), func():
+				farm_order_intro_battle = ""
+				intro.hide()
+				farm.get_node("DismissOrderIntro").hide()
+				farm.custom_minimum_size.y = 140)
+			dismiss.name = "DismissOrderIntro"
+			dismiss.accessibility_name = "关闭订单引导"
 	plot_styles = {
 		"empty": farm_plot_styles(Color("f8f1e4"), Color("d9c4a8")),
 		"growing": farm_plot_styles(Color("eef3e0"), Color("b3c294")),
@@ -1146,7 +1279,7 @@ func build_farm(parent: Container, plot_count: int) -> void:
 	}
 	var plot_width := floorf((246.0 - (plot_count - 1) * 6) / plot_count)
 	for index in range(plot_count):
-		var plot: Button = app.button(farm, "", Rect2(10 + index * (plot_width + 6), 30, plot_width, 100), plot_action.bind(index))
+		var plot: Button = app.button(farm, "", Rect2(10 + index * (plot_width + 6), 54 if with_orders else 30, plot_width, 80 if with_orders else 100), plot_action.bind(index))
 		plot.name = "Plot%d" % (index + 1)
 		plot_buttons.append(plot)
 		plot.gui_input.connect(func(event):
@@ -1159,21 +1292,33 @@ func build_farm(parent: Container, plot_count: int) -> void:
 		title_label.size.x = plot_width
 		title_label.clip_text=true
 		title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var field: TextureRect = app.picture(plot, "planter", Rect2(4, 17, plot_width - 8, 34))
+		var field: TextureRect = app.picture(plot, "planter", Rect2(4, 17, plot_width - 8, 26 if with_orders else 34))
 		field.name = "ScenePlotSkin"
-		var crop: TextureRect = app.picture(plot, "sprout_icon", Rect2((plot_width - 34) / 2, 18, 34, 34))
+		var crop_size := 27 if with_orders else 34
+		var crop: TextureRect = app.picture(plot, "sprout_icon", Rect2((plot_width - crop_size) / 2.0, 17, crop_size, crop_size))
 		crop.name = "CropArt"
-		var action: Label = app.label(plot, "", Vector2(0, 55), 11)
+		var action: Label = app.label(plot, "", Vector2(0, 43 if with_orders else 55), 11)
 		action.name = "PlotAction"
 		action.size.x = plot_width
 		action.clip_text=true
 		action.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var seed_hint: Label = app.label(plot, "右键换种", Vector2(0, 75), 9)
+		var seed_hint: Label = app.label(plot, "右键换种", Vector2(0, 62 if with_orders else 75), 9)
 		seed_hint.name = "SeedHint"
 		seed_hint.size.x = plot_width
 		seed_hint.clip_text=true
 		seed_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		seed_hint.add_theme_color_override("font_color",Kit.INK_MUTED)
+		if with_orders:
+			var shipment: Button = app.button(plot, "交货", Rect2(4, 59, plot_width - 8, 20), ship_plot.bind(index))
+			shipment.name = "ShipCrop"
+			shipment.add_theme_font_size_override("font_size", 11 + (2 if app.model.state.settings.large_text else 0))
+			for tone in [["normal", "f9e7ae"], ["hover", "fff2c8"], ["pressed", "e8cb7e"]]:
+				var style := Kit.paper(Color(tone[1]), Color("ad7e44"), 6, 1)
+				style.set_content_margin_all(1)
+				shipment.add_theme_stylebox_override(tone[0], style)
+			shipment.size = Vector2(plot_width - 8, 20)
+			shipment.tooltip_text = "把这株作物交给订单，消耗作物且不增加筹备粮"
+			shipment.hide()
 
 func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
 	var styles := {
@@ -1189,7 +1334,24 @@ func farm_plot_styles(fill: Color, border: Color) -> Dictionary:
 func refresh_farm(battle: Dictionary) -> void:
 	var model = app.model
 	var goal: Dictionary = battle.get("goal", {})
-	farm_progress.text = "已收获 %d / 2 株" % battle.get("harvest_count", 0) if goal.get("kind") == "harvest" else ""
+	var orders: Dictionary = battle.get("mechanics", {}).get("orders", {})
+	var order_pending: bool = not orders.is_empty() and not model.orders_complete()
+	if farm_order_title != null:
+		var urgent: bool = battle.phase == "goal" and order_pending
+		var failed: bool = goal.get("result", "") == "failed_harvest"
+		farm_order_title.text = "订单未交齐" if failed else "末波已清 · 请补交" if urgent else "本关订单" if order_pending else "订单已完成 ✓"
+		farm_order_title.add_theme_color_override("font_color", Kit.DANGER if failed or urgent else Kit.CLAY_DARK if order_pending else Kit.LEAF_DARK)
+		for crop_id in farm_order_counts:
+			var count: Label = farm_order_counts[crop_id]
+			var remaining: int = model.order_remaining(crop_id)
+			var shipped: int = goal.shipped.get(crop_id, 0)
+			count.text = "%d/%d  缺%d" % [shipped, orders[crop_id], remaining] if remaining > 0 else "%d/%d  ✓" % [shipped, orders[crop_id]]
+			if orders.size() <= 2:
+				count.text = model.crop_name(crop_id) + " " + count.text
+			count.add_theme_color_override("font_color", Kit.LEAF_DARK if remaining == 0 else Kit.DANGER if urgent or failed else Kit.INK)
+			count.accessibility_name = "%s · %d/%d，剩余 %d 株" % [model.crop_name(crop_id), shipped, orders[crop_id], remaining]
+	else:
+		farm_progress.text = "已收获 %d / 2 株" % battle.get("harvest_count", 0) if goal.get("kind") == "harvest" else ""
 	var can_plant: bool = battle.phase == "prep"
 	var can_harvest: bool = can_plant or battle.phase == "goal"
 	var profile: Dictionary = model.state.profile
@@ -1231,14 +1393,26 @@ func refresh_farm(battle: Dictionary) -> void:
 			action = "还 %d 波" % (model.crop(crop_id).main_waves - battle.plots[index])
 		plot.get_node("PlotAction").text = action
 		plot.get_node("SeedHint").visible = empty and can_plant
-		plot.disabled = not ((empty and can_plant) or (ripe and can_harvest))
+		plot.disabled = not ((empty and can_plant) or (not empty and (can_harvest or not ripe and battle.phase == "battle")))
 		plot.accessibility_name = title + "，" + action
 		plot.tooltip_text = "左键播种%s，右键换种" % model.crop_name(crop_id) if empty and can_plant else title + " · " + action
+		if model.half_leafy_bonus(crop_id):
+			plot.tooltip_text += "\n「实穗」与「多装一点」各计半粮，凑满 1 粮时发放。"
+			if battle.get("leafy_bonus_remainder", 0) == 1:
+				plot.tooltip_text += "已保留半粮。"
+		var shipment := plot.get_node_or_null("ShipCrop") as Button
+		if shipment != null:
+			shipment.visible = order_pending and not empty and battle.phase in ["prep", "goal"]
+			shipment.text = "补交" if battle.phase == "goal" and model.can_ship_order(index) else "交货"
+			shipment.accessibility_name = "交货 · " + title
 
 func plot_action(index: int) -> void:
 	if selected_guard_id>=0:cancel_drag()
 	var m=app.model
 	var was_goal: bool = m.state.battle.phase == "goal"
+	if m.state.battle.plots[index] >= 0 and not m.mature(index):
+		app.notify_battle_failure(m.crop_maturity_error(index))
+		return
 	if m.state.battle.plots[index]==-1:app.commit(m.farm(index,false,m.state.battle.plot_crops[index]),"sow")
 	else:
 		var sound := "harvest" if m.state.battle.plots[index]>=m.crop(m.state.battle.plot_crops[index]).main_waves else "click"
@@ -1249,12 +1423,25 @@ func plot_action(index: int) -> void:
 		if app.commit(message, sound) and was_goal and m.state.battle.phase in ["victory", "defeat"]:
 			app.play_battle_result()
 
+func ship_plot(index: int) -> void:
+	var m: RefCounted = app.model
+	var error: String = m.ship_order_error(index)
+	if not error.is_empty():
+		app.notify_battle_failure(error)
+		return
+	if selected_guard_id >= 0:
+		cancel_drag()
+	var was_goal: bool = m.state.battle.phase == "goal"
+	var message: String = m.ship_order(index)
+	if app.commit(message, "harvest") and was_goal and m.state.battle.phase in ["victory", "defeat"]:
+		app.play_battle_result()
+
 func defeat_focus() -> Vector2:
 	var model = app.model
 	var battle: Dictionary = model.state.battle
 	var goal: Dictionary = battle.get("goal", {})
 	match goal.get("result", ""):
-		"failed_harvest":
+		"failed_harvest", "failed_orders":
 			var plot: Button = plot_buttons[0]
 			return get_global_transform().affine_inverse() * plot.get_global_rect().get_center()
 		"cart_lost":
@@ -1267,6 +1454,7 @@ func defeat_focus() -> Vector2:
 func refresh() -> void:
 	if app==null or hud==null:return
 	var m=app.model;var b=m.state.battle
+	refresh_route_upgrades(b)
 	sync_goal_health()
 	if recruit_form != b.get("form", ""):
 		recruit_form = b.get("form", "")
@@ -1305,6 +1493,10 @@ func refresh() -> void:
 			if spawn.at_tick>=lower and spawn.at_tick<=lower+160:upcoming.append("第%d路 %.2f秒 %s%s" % [spawn.lane+1,(spawn.at_tick-lower)*.05,m.definition(spawn.enemy,false).name," · 精英" if spawn.get("elite",false) else ""])
 		forecast.tooltip_text="未来8秒入口预告\n"+"\n".join(upcoming)
 		forecast.set_meta(&"tooltip_summary", "未来 8 秒有 %d 条入场预告 · 点击查看完整波次和来客属性" % upcoming.size())
+	var pressure: Array = b.get("mechanics", {}).get("dual", {}).get("pressure", [])
+	if b.wave < pressure.size() and not forecast.disabled:
+		forecast.tooltip_text = str(pressure[b.wave]) + "\n" + forecast.tooltip_text
+		forecast.set_meta(&"tooltip_summary", str(pressure[b.wave]))
 	if speed_note!=null:speed_note.text=str(app.speed)+"×"
 	refresh_start(b)
 	refresh_farm(b)
@@ -1342,6 +1534,9 @@ func refresh_start(battle: Dictionary) -> void:
 	start.text={"prep":"开始守护","battle":"继续守护" if app.paused else "暂停","reward":"待领奖 · 选卡","victory":"下一关 / 结算","defeat":"重试 / 结算","goal":"收获成熟作物"}.get(battle.phase,"继续")
 	var key: String = "%s:%s" % [battle.phase, str(app.paused and battle.phase == "battle")]
 	start.tooltip_text={"prep":"开始本波守护 · 空格","battle":"恢复守护 · 空格" if app.paused else "暂停守护 · 空格","reward":"选择一张改良卡继续","victory":"继续下一关或结算","defeat":"重试本关或结算","goal":"收获成熟作物推进目标"}.get(battle.phase,"继续守护")
+	if battle.phase == "goal" and battle.get("mechanics", {}).has("orders"):
+		start.text = "交付剩余订单"
+		start.tooltip_text = "在右侧菜地点击已成熟作物的「交货」"
 	if key==start_style_key:return
 	start_style_key=key
 	var fill := Kit.LEAF
@@ -1396,6 +1591,8 @@ func refresh_level_sign() -> void:
 				if entry.id in m.state.profile.cleared:
 					chapter_data.cleared += 1
 	level_chapter.text="第 %d 章 · %s" % [chapter_data.number, chapter_data.name]
+	if m.campaign.sample_entries.has(id) and MechanismUI.active(level.get("mechanics", {})):
+		level_chapter.text = "隔离样板 · " + id
 	var label_name: String = str(level.get("name",""))
 	level_name.text=label_name if not label_name.is_empty() else "主线战场"
 	var ratio := 0.0
@@ -1411,6 +1608,8 @@ func refresh_level_sign() -> void:
 
 func refresh_phase_tag(battle: Dictionary) -> void:
 	if phase_title==null:return
+	if is_instance_valid(objective_hud):
+		objective_hud.refresh()
 	var waves: int=app.model.level().waves.size()
 	var title := "准备阶段"
 	var goal := "目标 · " + str(GOAL_TEXT.get(battle.get("goal",{}).get("kind",""),"守住萝卜田"))
@@ -1447,7 +1646,9 @@ func refresh_phase_tag(battle: Dictionary) -> void:
 			goal="查看战报，再来一次"
 			tone=Kit.DANGER
 	phase_title.text=title
-	phase_goal.text=goal
+	var progress := MechanismUI.progress_text(app.model, battle)
+	phase_goal.text=progress if not progress.is_empty() else goal
+	phase_goal.tooltip_text=MechanismUI.progress_text(app.model, battle, false) if not progress.is_empty() else ""
 	phase_title.add_theme_color_override("font_color",tone.darkened(.25))
 	phase_dot.kind=glyph
 	phase_dot.ink=tone.darkened(.25)
@@ -1543,7 +1744,7 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 			var cost_node: Label=btn.get_node_or_null("RecruitCost") as Label
 			if detail_node!=null:
 				detail_node.text=m.guard_unlock_hint(actor) if locked_now else "新出征可用" if unavailable else GUARD_OUTPUT_TYPES[actor]
-				detail_node.position=Vector2(5,46) if locked_now else Vector2(50,19)
+				detail_node.position=Vector2(5,40 if btn.custom_minimum_size.y < 60 else 46) if locked_now else Vector2(50,19)
 				detail_node.size=Vector2(112,14) if locked_now else Vector2(66,14)
 				detail_node.add_theme_font_size_override("font_size",(9 if locked_now else 10)+(2 if m.state.settings.large_text else 0))
 			if cost_node!=null:
@@ -1681,8 +1882,9 @@ func sync_actors() -> void:
 		var guardian: bool = e.has("pad")
 		var first_frame: bool=not nodes.has(e.id)
 		if first_frame:
-			var view=Actor.new();actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),.68,guardian);nodes[e.id]=view
+			var view=Actor.new();actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),1.02 if e.has("boss") else .68,guardian);nodes[e.id]=view
 			view.grounded=m.is_s5() and guardian
+			view.show_bar = not e.has("boss")
 			if view.grounded:
 				view.enable_guard_animation()
 		var view=nodes[e.id]
@@ -2124,6 +2326,10 @@ func _process(dt: float) -> void:
 	if awake:
 		battle_fx.advance(dt * app.speed)
 	if app.small_mode():return
+	if is_instance_valid(escort_cart):
+		escort_cart.update_cart(dt * app.speed, awake)
+	if is_instance_valid(mechanism_cues):
+		mechanism_cues.queue_redraw()
 	update_entry_light(dt)
 	entry_cues.visible=app.model.is_s5() and (not entry_lanes.is_empty() or not throw_spawns.is_empty())
 	if entry_cues.visible:entry_cues.queue_redraw()
@@ -2556,7 +2762,8 @@ func _goal_points() -> Array[Vector2]:
 
 func _granary_anchor() -> Vector2:
 	var model = app.model
-	var end: Vector2 = model.enemy_position({"lane": 0, "distance": model.path_length(0)})
+	var lane: int = model.escort_lane() if model.state.battle.get("goal", {}).get("kind") == "escort" else 0
+	var end: Vector2 = model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
 	# Let the road run beneath the building before reaching its front edge.
 	var front_depth := GRANARY_FRONT_DEPTH if model.is_s5() else 0.0
 	return Vector2(end.x, maxf(end.y + front_depth, 106.0))
@@ -2923,7 +3130,42 @@ func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) ->
 	var has_shield: bool=app.model.state.battle.shield>0
 	var icon: Texture2D=app.art.texture("shield_icon" if has_shield else "heart_icon")
 	var title: String=("上筐" if index==0 else "下筐") if maximum==6 else "仓库"
+	var dual: Dictionary = app.model.state.battle.get("mechanics", {}).get("dual", {})
+	if not dual.is_empty():
+		title = dual.names[index]
 	goal_health[index].draw_bar(self,center,app.ui_theme.default_font,icon,title,app.model.state.settings.large_text)
+
+func draw_mechanism_cues() -> void:
+	var model: RefCounted = app.model
+	var battle: Dictionary = model.state.battle
+	var config: Dictionary = battle.get("mechanics", {})
+	var font: Font = app.ui_theme.default_font
+	if config.has("escort"):
+		var escort: Dictionary = config.escort
+		var reached: int = battle.goal.cart.get("stop_index", 0)
+		var length: float = model.path_length(escort.lane)
+		for index in escort.stops.size():
+			var point: Vector2 = model.enemy_position({"lane": escort.lane, "distance": length * escort.stops[index].progress})
+			var label_at := point + (Vector2(67, -18) if index == escort.stops.size() - 1 else Vector2(8, -15))
+			mechanism_cues.draw_line(point, label_at, Color("6c6448"), 2.0, true)
+			MechanismUI.draw_station(mechanism_cues, label_at, font, str(index + 1), index < reached, index == reached)
+		if not battle.goal.cart.arrived and battle.phase in ["prep", "battle"] and battle.wave < model.level().waves.size():
+			for spawn in model.level().waves[battle.wave].spawns:
+				if not spawn.has("ambush_progress"):
+					continue
+				var point: Vector2 = model.enemy_position({"lane": spawn.lane, "distance": model.path_length(spawn.lane) * spawn.ambush_progress})
+				if battle.phase == "prep":
+					MechanismUI.draw_station(mechanism_cues, point + Vector2(-8, 15), font, "伏", false, true)
+				elif battle.tick >= spawn.at_tick - 60 and battle.tick < spawn.at_tick:
+					MechanismUI.draw_warning(mechanism_cues, point, font, "伏击 %.1f 秒" % ((spawn.at_tick - battle.tick) * .05), 22)
+	if not config.has("boss"):
+		return
+	var enemy := MechanismUI.lived_boss(battle)
+	if not enemy.is_empty():
+		var actor_view: Actor = nodes.get(enemy.id)
+		var point: Vector2 = actor_view.position if is_instance_valid(actor_view) else model.enemy_position(enemy)
+		var head := actor_view.head_anchor() if is_instance_valid(actor_view) else point - Vector2(0, 96)
+		MechanismUI.draw_boss(mechanism_cues, font, point, head, board.size, model, battle, enemy)
 
 func draw_ground_markers() -> void:
 	var m = app.model
@@ -3000,9 +3242,6 @@ func _draw() -> void:
 			if bridge:draw_texture_rect(bridge,Rect2(p-Vector2(28,28),Vector2(56,56)),false)
 		for s in b.seals:draw_arc(origin+Vector2(s.x,s.y),64,0,TAU,48,Color("c5ae79"),2,true)
 		for zone in b.zones:draw_circle(origin+Vector2(zone.x,zone.y),zone.radius,Color(.5,.7,.7,.2))
-		if b.goal.kind=="escort" and b.goal.cart.spawned:
-			var p=m.enemy_position({"lane":m.escort_lane(),"distance":b.goal.cart.distance})+origin
-			draw_scene_item(m.state.profile,"scene_cart",Rect2(p-Vector2(30,60),Vector2(60,60)),b.goal.cart.hp<=0)
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin

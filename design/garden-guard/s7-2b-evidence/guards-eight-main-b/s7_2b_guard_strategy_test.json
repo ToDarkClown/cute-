@@ -1,0 +1,2122 @@
+{
+	"assertions": 5,
+	"complete": true,
+	"failures": [],
+	"fixtures": [],
+	"stage": "S7-2B guards",
+	"traces": [
+		{
+			"alive": 5,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"boss_config": {},
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 4259.477,
+			"damage_case": "C",
+			"deaths": {},
+			"end_food": 12,
+			"error": "",
+			"facilities": [],
+			"final_upgrade_ids": [
+				"leaf_edge"
+			],
+			"food_sources": {
+				"harvest": 23,
+				"initial": 7,
+				"net_farming": 23,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 2,
+				"wave": 0
+			},
+			"food_spending": {
+				"place": 16,
+				"tool": 4
+			},
+			"goal": {
+				"cart": {
+					"arrived": false,
+					"distance": 0.0,
+					"hp": 6,
+					"spawned": false
+				},
+				"hp": [],
+				"kind": "survive",
+				"result": "success"
+			},
+			"goal_result": "success",
+			"growth": {
+				"aid": 1,
+				"bark": 1,
+				"commands": 1,
+				"herbs": 1,
+				"reach": 1,
+				"roots": 1,
+				"strike": 1,
+				"watch": 1
+			},
+			"growth_wallet_spent": 38900,
+			"hp": 10,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G036",
+			"mushroom": {
+				"base_cost": 5,
+				"base_damage": 8,
+				"base_interval_ticks": 40,
+				"base_max_targets": 4,
+				"base_range": 208,
+				"base_secondary_damage": 6,
+				"enemy_base_damage": {
+					"armadillo": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					},
+					"roller": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"shell_slime": {
+						"physical_resist_pct": 58,
+						"primary": 3,
+						"secondary": 3
+					},
+					"shell_thrower": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"slime": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"sprout_slime": {
+						"physical_resist_pct": 15,
+						"primary": 7,
+						"secondary": 5
+					},
+					"wind_hare": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					}
+				},
+				"final_damage": 9,
+				"final_max_targets": 4,
+				"form": "field_rations",
+				"splash_radius": 84
+			},
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 2,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 1,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 42,
+						"enemy": "shell_thrower",
+						"lane": 1,
+						"throw_damage": 9
+					},
+					{
+						"at_tick": 84,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 126,
+						"enemy": "armadillo",
+						"lane": 1
+					},
+					{
+						"at_tick": 168,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 270,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 312,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 354,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 396,
+						"enemy": "slime",
+						"lane": 0
+					}
+				],
+				"goal": "survive",
+				"lanes": 2,
+				"level": "G036",
+				"level_initial_food": 7,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 5,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 7,
+				"raw_team_cap": 5,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 7,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g036.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 0,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B guards",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 5,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid"
+				],
+				"tuning_revision": "",
+				"wave_count": 5
+			},
+			"opening_count": 4,
+			"opening_recruit_cost": 12,
+			"operations": 33,
+			"outcome": "victory",
+			"policy": "mixed_main_deepseek",
+			"profile": "C",
+			"roster": [
+				"bigmouth",
+				"deepseek",
+				"deepseek",
+				"deepseek",
+				"healer",
+				"deepseek",
+				"longneck",
+				"deepseek"
+			],
+			"seconds": 188.7,
+			"seed": 3448817708,
+			"stage": "S7-2B guards",
+			"start_food": 7,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1"
+			],
+			"unit_totals": {
+				"bigmouth": {
+					"damage": 83,
+					"effective_damage_per_food": 41.5,
+					"food": 2,
+					"hp_damage_taken": 34,
+					"hp_damage_taken_per_food": 17.0,
+					"intercepts": 33,
+					"overkill": 19,
+					"physical_damage": 83,
+					"placed": 1,
+					"ready_no_target_ticks": 3467
+				},
+				"deepseek": {
+					"arcane_damage": 1699,
+					"damage": 1699,
+					"effective_damage_per_food": 141.583333333333,
+					"food": 12,
+					"hp_damage_taken": 18,
+					"hp_damage_taken_per_food": 1.5,
+					"overkill": 413,
+					"placed": 3,
+					"push_targets": 98,
+					"ready_no_target_ticks": 3017
+				},
+				"healer": {
+					"effective_damage_per_food": 0.0,
+					"food": 2,
+					"healing": 34,
+					"hp_damage_taken_per_food": 0.0,
+					"placed": 1,
+					"ready_no_target_ticks": 0
+				}
+			},
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 280,
+					"food_end": 2,
+					"food_open": 7,
+					"food_start": 0,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 8,
+					"peak_late_hp": 0.0,
+					"seconds": 36.9,
+					"ticks": 738,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 404,
+					"food_end": 4,
+					"food_open": 2,
+					"food_start": 4,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 17,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 11,
+					"peak_late_hp": 0.0,
+					"seconds": 41.95,
+					"ticks": 839,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 184,
+					"food_end": 5,
+					"food_open": 4,
+					"food_start": 5,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 2,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 7,
+					"peak_late_hp": 0.0,
+					"seconds": 30.15,
+					"ticks": 603,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 444,
+					"food_end": 9,
+					"food_open": 5,
+					"food_start": 13,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 15,
+					"peak_late_hp": 0.0,
+					"seconds": 33.8,
+					"ticks": 676,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 500,
+					"food_end": 12,
+					"food_open": 9,
+					"food_start": 12,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 15,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"seconds": 45.9,
+					"ticks": 918,
+					"wave": 5,
+					"wave_food": 0
+				}
+			]
+		},
+		{
+			"alive": 5,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"boss_config": {},
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 4904.306,
+			"damage_case": "C",
+			"deaths": {},
+			"end_food": 10,
+			"error": "",
+			"facilities": [],
+			"final_upgrade_ids": [
+				"leaf_edge"
+			],
+			"food_sources": {
+				"harvest": 23,
+				"initial": 7,
+				"net_farming": 23,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 2,
+				"wave": 0
+			},
+			"food_spending": {
+				"place": 16,
+				"tool": 6
+			},
+			"goal": {
+				"cart": {
+					"arrived": false,
+					"distance": 0.0,
+					"hp": 6,
+					"spawned": false
+				},
+				"hp": [],
+				"kind": "survive",
+				"result": "success"
+			},
+			"goal_result": "success",
+			"growth": {
+				"aid": 1,
+				"bark": 1,
+				"commands": 1,
+				"herbs": 1,
+				"reach": 1,
+				"roots": 1,
+				"strike": 1,
+				"watch": 1
+			},
+			"growth_wallet_spent": 38900,
+			"hp": 10,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G036",
+			"mushroom": {
+				"base_cost": 5,
+				"base_damage": 8,
+				"base_interval_ticks": 40,
+				"base_max_targets": 4,
+				"base_range": 208,
+				"base_secondary_damage": 6,
+				"enemy_base_damage": {
+					"armadillo": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					},
+					"roller": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"shell_slime": {
+						"physical_resist_pct": 58,
+						"primary": 3,
+						"secondary": 3
+					},
+					"shell_thrower": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"slime": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"sprout_slime": {
+						"physical_resist_pct": 15,
+						"primary": 7,
+						"secondary": 5
+					},
+					"wind_hare": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					}
+				},
+				"final_damage": 9,
+				"final_max_targets": 4,
+				"form": "field_rations",
+				"splash_radius": 84
+			},
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 2,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 1,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 42,
+						"enemy": "shell_thrower",
+						"lane": 1,
+						"throw_damage": 9
+					},
+					{
+						"at_tick": 84,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 126,
+						"enemy": "armadillo",
+						"lane": 1
+					},
+					{
+						"at_tick": 168,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 270,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 312,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 354,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 396,
+						"enemy": "slime",
+						"lane": 0
+					}
+				],
+				"goal": "survive",
+				"lanes": 2,
+				"level": "G036",
+				"level_initial_food": 7,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 5,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 7,
+				"raw_team_cap": 5,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 7,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g036.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 0,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B guards",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 5,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid"
+				],
+				"tuning_revision": "",
+				"wave_count": 5
+			},
+			"opening_count": 4,
+			"opening_recruit_cost": 12,
+			"operations": 34,
+			"outcome": "victory",
+			"policy": "mixed_main_claude",
+			"profile": "C",
+			"roster": [
+				"bigmouth",
+				"claude",
+				"claude",
+				"deepseek",
+				"healer",
+				"claude",
+				"longneck",
+				"claude"
+			],
+			"seconds": 201.9,
+			"seed": 3448817708,
+			"stage": "S7-2B guards",
+			"start_food": 7,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1",
+				"mission_1_tool_2"
+			],
+			"unit_totals": {
+				"bigmouth": {
+					"damage": 205,
+					"effective_damage_per_food": 102.5,
+					"food": 2,
+					"hp_damage_taken": 87,
+					"hp_damage_taken_per_food": 43.5,
+					"intercepts": 79,
+					"overkill": 27,
+					"physical_damage": 205,
+					"placed": 1,
+					"ready_no_target_ticks": 3404,
+					"shield_absorbed": 5
+				},
+				"claude": {
+					"arcane_damage": 1286,
+					"damage": 1286,
+					"effective_damage_per_food": 160.75,
+					"food": 8,
+					"hp_damage_taken": 40,
+					"hp_damage_taken_per_food": 5.0,
+					"overkill": 135,
+					"placed": 2,
+					"ready_no_target_ticks": 2519,
+					"seal_slow_targets": 102,
+					"shield_absorbed": 5,
+					"shield_granted": 135
+				},
+				"deepseek": {
+					"arcane_damage": 289,
+					"damage": 289,
+					"effective_damage_per_food": 72.25,
+					"food": 4,
+					"hp_damage_taken_per_food": 0.0,
+					"overkill": 39,
+					"placed": 1,
+					"push_targets": 17,
+					"ready_no_target_ticks": 671
+				},
+				"healer": {
+					"effective_damage_per_food": 0.0,
+					"food": 2,
+					"healing": 87,
+					"hp_damage_taken_per_food": 0.0,
+					"placed": 1,
+					"ready_no_target_ticks": 0
+				}
+			},
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 280,
+					"food_end": 2,
+					"food_open": 7,
+					"food_start": 0,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 8,
+					"peak_late_hp": 0.0,
+					"seconds": 42.35,
+					"ticks": 847,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 404,
+					"food_end": 2,
+					"food_open": 2,
+					"food_start": 4,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 87,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 11,
+					"peak_late_hp": 2.23,
+					"seconds": 46.65,
+					"ticks": 933,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 184,
+					"food_end": 3,
+					"food_open": 2,
+					"food_start": 3,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 2,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 7,
+					"peak_late_hp": 0.0,
+					"seconds": 32.55,
+					"ticks": 651,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 444,
+					"food_end": 7,
+					"food_open": 3,
+					"food_start": 11,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 9,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 15,
+					"peak_late_hp": 0.0,
+					"seconds": 35.0,
+					"ticks": 700,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 500,
+					"food_end": 10,
+					"food_open": 7,
+					"food_start": 10,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 25,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"seconds": 45.35,
+					"ticks": 907,
+					"wave": 5,
+					"wave_food": 0
+				}
+			]
+		},
+		{
+			"alive": 5,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"boss_config": {},
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 3394.861,
+			"damage_case": "C",
+			"deaths": {},
+			"end_food": 10,
+			"error": "",
+			"facilities": [],
+			"final_upgrade_ids": [
+				"leaf_edge"
+			],
+			"food_sources": {
+				"harvest": 23,
+				"initial": 7,
+				"net_farming": 23,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 2,
+				"wave": 0
+			},
+			"food_spending": {
+				"place": 18,
+				"tool": 4
+			},
+			"goal": {
+				"cart": {
+					"arrived": false,
+					"distance": 0.0,
+					"hp": 6,
+					"spawned": false
+				},
+				"hp": [],
+				"kind": "survive",
+				"result": "success"
+			},
+			"goal_result": "success",
+			"growth": {
+				"aid": 1,
+				"bark": 1,
+				"commands": 1,
+				"herbs": 1,
+				"reach": 1,
+				"roots": 1,
+				"strike": 1,
+				"watch": 1
+			},
+			"growth_wallet_spent": 38900,
+			"hp": 10,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G036",
+			"mushroom": {
+				"base_cost": 5,
+				"base_damage": 8,
+				"base_interval_ticks": 40,
+				"base_max_targets": 4,
+				"base_range": 208,
+				"base_secondary_damage": 6,
+				"enemy_base_damage": {
+					"armadillo": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					},
+					"roller": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"shell_slime": {
+						"physical_resist_pct": 58,
+						"primary": 3,
+						"secondary": 3
+					},
+					"shell_thrower": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"slime": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"sprout_slime": {
+						"physical_resist_pct": 15,
+						"primary": 7,
+						"secondary": 5
+					},
+					"wind_hare": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					}
+				},
+				"final_damage": 9,
+				"final_max_targets": 4,
+				"form": "field_rations",
+				"splash_radius": 84
+			},
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 2,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 1,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 42,
+						"enemy": "shell_thrower",
+						"lane": 1,
+						"throw_damage": 9
+					},
+					{
+						"at_tick": 84,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 126,
+						"enemy": "armadillo",
+						"lane": 1
+					},
+					{
+						"at_tick": 168,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 270,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 312,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 354,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 396,
+						"enemy": "slime",
+						"lane": 0
+					}
+				],
+				"goal": "survive",
+				"lanes": 2,
+				"level": "G036",
+				"level_initial_food": 7,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 5,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 7,
+				"raw_team_cap": 5,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 7,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g036.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 0,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B guards",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 5,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid"
+				],
+				"tuning_revision": "",
+				"wave_count": 5
+			},
+			"opening_count": 3,
+			"opening_recruit_cost": 12,
+			"operations": 33,
+			"outcome": "victory",
+			"policy": "mixed_main_longneck",
+			"profile": "C",
+			"roster": [
+				"bigmouth",
+				"longneck",
+				"longneck",
+				"deepseek",
+				"healer",
+				"longneck",
+				"longneck",
+				"longneck"
+			],
+			"seconds": 168.95,
+			"seed": 3448817708,
+			"stage": "S7-2B guards",
+			"start_food": 7,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1"
+			],
+			"unit_totals": {
+				"bigmouth": {
+					"damage": 55,
+					"effective_damage_per_food": 27.5,
+					"food": 2,
+					"hp_damage_taken": 13,
+					"hp_damage_taken_per_food": 6.5,
+					"intercepts": 8,
+					"overkill": 15,
+					"physical_damage": 55,
+					"placed": 1,
+					"ready_no_target_ticks": 3211
+				},
+				"deepseek": {
+					"arcane_damage": 221,
+					"damage": 221,
+					"effective_damage_per_food": 55.25,
+					"food": 4,
+					"hp_damage_taken_per_food": 0.0,
+					"overkill": 27,
+					"placed": 1,
+					"push_targets": 13,
+					"ready_no_target_ticks": 705
+				},
+				"healer": {
+					"effective_damage_per_food": 0.0,
+					"food": 2,
+					"healing": 13,
+					"hp_damage_taken_per_food": 0.0,
+					"placed": 1,
+					"ready_no_target_ticks": 0
+				},
+				"longneck": {
+					"damage": 1500,
+					"effective_damage_per_food": 150.0,
+					"food": 10,
+					"hp_damage_taken": 18,
+					"hp_damage_taken_per_food": 1.8,
+					"overkill": 311,
+					"physical_damage": 1500,
+					"placed": 2,
+					"ready_no_target_ticks": 2728
+				}
+			},
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 280,
+					"food_end": 2,
+					"food_open": 7,
+					"food_start": 0,
+					"guardians_end": 3,
+					"guardians_start": 3,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 7,
+					"peak_late_hp": 0.0,
+					"seconds": 34.0,
+					"ticks": 680,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 404,
+					"food_end": 2,
+					"food_open": 2,
+					"food_start": 2,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 6,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 11,
+					"peak_late_hp": 0.0,
+					"seconds": 37.0,
+					"ticks": 740,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 184,
+					"food_end": 3,
+					"food_open": 2,
+					"food_start": 3,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 2,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 7,
+					"peak_late_hp": 0.0,
+					"seconds": 26.95,
+					"ticks": 539,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 444,
+					"food_end": 7,
+					"food_open": 3,
+					"food_start": 11,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 15,
+					"peak_late_hp": 0.0,
+					"seconds": 28.2,
+					"ticks": 564,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 500,
+					"food_end": 10,
+					"food_open": 7,
+					"food_start": 10,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 5,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"seconds": 42.8,
+					"ticks": 856,
+					"wave": 5,
+					"wave_food": 0
+				}
+			]
+		},
+		{
+			"alive": 5,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"boss_config": {},
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 3537.878,
+			"damage_case": "C",
+			"deaths": {},
+			"end_food": 10,
+			"error": "",
+			"facilities": [],
+			"final_upgrade_ids": [
+				"leaf_edge"
+			],
+			"food_sources": {
+				"harvest": 23,
+				"initial": 7,
+				"net_farming": 23,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 2,
+				"wave": 0
+			},
+			"food_spending": {
+				"place": 18,
+				"tool": 4
+			},
+			"goal": {
+				"cart": {
+					"arrived": false,
+					"distance": 0.0,
+					"hp": 6,
+					"spawned": false
+				},
+				"hp": [],
+				"kind": "survive",
+				"result": "success"
+			},
+			"goal_result": "success",
+			"growth": {
+				"aid": 1,
+				"bark": 1,
+				"commands": 1,
+				"herbs": 1,
+				"reach": 1,
+				"roots": 1,
+				"strike": 1,
+				"watch": 1
+			},
+			"growth_wallet_spent": 38900,
+			"hp": 10,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G036",
+			"mushroom": {
+				"base_cost": 5,
+				"base_damage": 8,
+				"base_interval_ticks": 40,
+				"base_max_targets": 4,
+				"base_range": 208,
+				"base_secondary_damage": 6,
+				"enemy_base_damage": {
+					"armadillo": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					},
+					"roller": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"shell_slime": {
+						"physical_resist_pct": 58,
+						"primary": 3,
+						"secondary": 3
+					},
+					"shell_thrower": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"slime": {
+						"physical_resist_pct": 0,
+						"primary": 8,
+						"secondary": 6
+					},
+					"sprout_slime": {
+						"physical_resist_pct": 15,
+						"primary": 7,
+						"secondary": 5
+					},
+					"wind_hare": {
+						"physical_resist_pct": 10,
+						"primary": 7,
+						"secondary": 5
+					}
+				},
+				"final_damage": 9,
+				"final_max_targets": 4,
+				"form": "field_rations",
+				"splash_radius": 84
+			},
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 2,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 1,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 42,
+						"enemy": "shell_thrower",
+						"lane": 1,
+						"throw_damage": 9
+					},
+					{
+						"at_tick": 84,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 126,
+						"enemy": "armadillo",
+						"lane": 1
+					},
+					{
+						"at_tick": 168,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 270,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 312,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 354,
+						"enemy": "slime",
+						"lane": 0
+					},
+					{
+						"at_tick": 396,
+						"enemy": "slime",
+						"lane": 0
+					}
+				],
+				"goal": "survive",
+				"lanes": 2,
+				"level": "G036",
+				"level_initial_food": 7,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 5,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 7,
+				"raw_team_cap": 5,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 7,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g036.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 0,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B guards",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 5,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid"
+				],
+				"tuning_revision": "",
+				"wave_count": 5
+			},
+			"opening_count": 3,
+			"opening_recruit_cost": 12,
+			"operations": 33,
+			"outcome": "victory",
+			"policy": "mixed_main_mushroom",
+			"profile": "C",
+			"roster": [
+				"bigmouth",
+				"mushroom",
+				"mushroom",
+				"deepseek",
+				"healer",
+				"mushroom",
+				"longneck",
+				"mushroom"
+			],
+			"seconds": 171.45,
+			"seed": 3448817708,
+			"stage": "S7-2B guards",
+			"start_food": 7,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1"
+			],
+			"unit_totals": {
+				"bigmouth": {
+					"damage": 5,
+					"effective_damage_per_food": 2.5,
+					"food": 2,
+					"hp_damage_taken_per_food": 0.0,
+					"intercepts": 3,
+					"overkill": 13,
+					"physical_damage": 5,
+					"placed": 1,
+					"ready_no_target_ticks": 3399
+				},
+				"deepseek": {
+					"arcane_damage": 186,
+					"damage": 186,
+					"effective_damage_per_food": 46.5,
+					"food": 4,
+					"hp_damage_taken_per_food": 0.0,
+					"overkill": 86,
+					"placed": 1,
+					"push_targets": 14,
+					"ready_no_target_ticks": 640
+				},
+				"healer": {
+					"effective_damage_per_food": 0.0,
+					"food": 2,
+					"hp_damage_taken_per_food": 0.0,
+					"placed": 1,
+					"ready_no_target_ticks": 0
+				},
+				"mushroom": {
+					"damage": 1590,
+					"effective_armadillo": 170,
+					"effective_damage_per_food": 159.0,
+					"effective_roller": 96,
+					"effective_shell_slime": 73,
+					"effective_shell_thrower": 61,
+					"effective_slime": 836,
+					"effective_slimelet": 123,
+					"effective_sprout_slime": 163,
+					"effective_wind_hare": 68,
+					"food": 10,
+					"hits_armadillo": 26,
+					"hits_roller": 12,
+					"hits_shell_slime": 23,
+					"hits_shell_thrower": 10,
+					"hits_slime": 142,
+					"hits_slimelet": 20,
+					"hits_sprout_slime": 31,
+					"hits_wind_hare": 11,
+					"hp_damage_taken": 18,
+					"hp_damage_taken_per_food": 1.8,
+					"mushroom_attacks": 125,
+					"overkill": 288,
+					"physical_damage": 1590,
+					"placed": 2,
+					"ready_no_target_ticks": 2163,
+					"secondaries_per_attack": 1.2,
+					"splash_damage": 781,
+					"splash_targets": 150
+				}
+			},
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 280,
+					"food_end": 2,
+					"food_open": 7,
+					"food_start": 0,
+					"guardians_end": 3,
+					"guardians_start": 3,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 8,
+					"peak_late_hp": 0.0,
+					"seconds": 37.3,
+					"ticks": 746,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 404,
+					"food_end": 2,
+					"food_open": 2,
+					"food_start": 2,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 11,
+					"peak_late_hp": 0.0,
+					"seconds": 34.2,
+					"ticks": 684,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 184,
+					"food_end": 3,
+					"food_open": 2,
+					"food_start": 3,
+					"guardians_end": 4,
+					"guardians_start": 4,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 7,
+					"peak_late_hp": 0.0,
+					"seconds": 29.3,
+					"ticks": 586,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 444,
+					"food_end": 7,
+					"food_open": 3,
+					"food_start": 11,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 15,
+					"peak_late_hp": 0.0,
+					"seconds": 29.7,
+					"ticks": 594,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 500,
+					"food_end": 10,
+					"food_open": 7,
+					"food_start": 10,
+					"guardians_end": 5,
+					"guardians_start": 5,
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"seconds": 40.95,
+					"ticks": 819,
+					"wave": 5,
+					"wave_food": 0
+				}
+			]
+		}
+	]
+}

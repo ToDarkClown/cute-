@@ -1,0 +1,38 @@
+{
+	"assertions": 24,
+	"evidence": {
+		"garden": {
+			"cost": 4500,
+			"seconds_after": 174,
+			"seconds_before": 180
+		},
+		"preview": true,
+		"save_folder": "user://test_garden_guard_s5",
+		"specializations": [
+			{
+				"cost": 15000,
+				"gate": 100,
+				"rank": 1,
+				"splash_bonus": 1
+			},
+			{
+				"cost": 26000,
+				"gate": 150,
+				"rank": 2,
+				"splash_bonus": 2
+			},
+			{
+				"cost": 50000,
+				"gate": 250,
+				"rank": 3,
+				"splash_bonus": 3
+			}
+		],
+		"talent": {
+			"cost": 1500,
+			"radius_after": 104,
+			"radius_before": 96
+		}
+	},
+	"failures": []
+}

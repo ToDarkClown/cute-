@@ -1,5 +1,6 @@
 extends "res://scripts/garden_guard/s4_menus.gd"
 const TalentTree=preload("res://scripts/garden_guard/s5_talent_tree.gd")
+const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const Registry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const CardCollection=preload("res://scripts/garden_guard/s5_card_collection.gd")
@@ -50,6 +51,28 @@ func card_section(body: VBoxContainer, title: String) -> VBoxContainer:
 	section.add_child(HSeparator.new())
 	return section
 
+func foldable_section(body: VBoxContainer, title: String) -> FoldableContainer:
+	var fold := FoldableContainer.new()
+	fold.title = title
+	fold.add_theme_font_size_override("font_size", 16 + (2 if app.model.state.settings.large_text else 0))
+	var panel := Kit.paper(Color("fff9eb"), Color("d8b895"), 10, 1)
+	panel.set_content_margin_all(10)
+	var hover := panel.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("f7e8cb")
+	for style_name in ["panel", "title_panel", "title_collapsed_panel"]:
+		fold.add_theme_stylebox_override(style_name, panel)
+	for style_name in ["title_hover_panel", "title_collapsed_hover_panel"]:
+		fold.add_theme_stylebox_override(style_name, hover)
+	fold.add_theme_stylebox_override("focus", app.ui_theme.get_stylebox("focus", "Button"))
+	for color_name in ["font_color", "collapsed_font_color", "hover_font_color"]:
+		fold.add_theme_color_override(color_name, Color("493126"))
+	fold.add_theme_constant_override("h_separation", 6)
+	fold.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	body.add_child(fold)
+	if not app.small_mode():
+		fold.folding_changed.connect(func(_folded: bool): app.fit_content_modal.call_deferred())
+	return fold
+
 func info_card(parent: Container, title: String, description: String, icon: Texture2D = null, tint: Color = Color("fff9eb"), vertical_padding: int = 12, detail_ink: Color = Color("665447")) -> VBoxContainer:
 	var surface=PanelContainer.new()
 	surface.set_meta("menu_card",true)
@@ -90,6 +113,8 @@ func wave_details() -> void:
 	var m=app.model
 	var queue: Array=m.wave_queue()
 	if queue.is_empty():return
+	var boss_config: Dictionary = m.state.battle.get("mechanics", {}).get("boss", {})
+	var boss: Dictionary = MechanismUI.Mechanics.boss_spec(boss_config)
 	var lane_count: int=m.map_data().paths.size()
 	var lanes: Array[Dictionary]=[]
 	for i in range(lane_count):lanes.append({})
@@ -97,10 +122,12 @@ func wave_details() -> void:
 		var elite: bool=spawn.get("elite",false)
 		var bonus: int=spawn.get("armor_bonus",0)
 		var key: String=spawn.enemy+("|elite" if elite else "")+"|armor%d" % bonus
+		if spawn.get("boss", false):key+="|boss"
+		if spawn.get("cart_hunter", false):key+="|hunter"
 		var throw_armor: int=spawn.get("throw_armor",0)
 		if spawn.has("throw_damage"):key+="|throw%d:%d" % [spawn.throw_damage,throw_armor]
 		var groups: Dictionary=lanes[spawn.lane]
-		if not groups.has(key):groups[key]={"enemy":spawn.enemy,"elite":elite,"count":0,"armor_bonus":bonus,"throw_damage":spawn.get("throw_damage",0),"throw_armor":throw_armor}
+		if not groups.has(key):groups[key]={"enemy":spawn.enemy,"elite":elite,"count":0,"armor_bonus":bonus,"throw_damage":spawn.get("throw_damage",0),"throw_armor":throw_armor,"boss":spawn.get("boss", false),"cart_hunter":spawn.get("cart_hunter", false)}
 		groups[key].count+=1
 	var body=page("第 %d/%d 波 · %d 只" % [m.state.battle.wave+1,m.level().waves.size(),queue.size()],false,true,1080 if lane_count>3 else 940 if lane_count==3 else 750)
 	# The timeline and enemy labels impose a minimum column width at large sizes.
@@ -117,12 +144,20 @@ func wave_details() -> void:
 		var first=INF;var times=[];var children=0
 		for spawn in queue:
 			if spawn.lane==lane:
-				first=minf(first,spawn.at_tick*.05);times.append("%.2fs %s%s" % [spawn.at_tick*.05,m.definition(spawn.enemy,false).name,throw_label(spawn.get("throw_damage",0)) if spawn.has("throw_damage") else " · 精英" if spawn.get("elite",false) else ""])
+				first=minf(first,spawn.at_tick*.05)
+				var enemy_name: String = boss.name if spawn.get("boss", false) else m.definition(spawn.enemy,false).name
+				var subtype: String = throw_label(spawn.get("throw_damage",0)) if spawn.has("throw_damage") else " · 精英" if spawn.get("elite",false) else ""
+				if spawn.has("ambush_progress"):subtype+=" · 道路 %d%% 伏击" % roundi(spawn.ambush_progress*100)
+				elif spawn.get("cart_hunter",false):subtype+=" · 追车"
+				times.append("%.2fs %s%s" % [spawn.at_tick*.05, enemy_name, subtype])
 				if spawn.enemy=="sprout_slime":children+=2
 		var hint="首怪 %.2f秒 · 分裂后额外最多%d只\n%s" % [first,children,"\n".join(times)] if total>0 else "本波无来客"
 		info_card(section,title+"　%d 只" % total,hint if m.is_balance_v2() else "",null,Color("e9ecd5"))
 		for group in lanes[lane].values():
 			var enemy: Dictionary=m.definition(group.enemy,false).duplicate(true)
+			if group.boss:
+				info_card(section, boss.name, "生命 %d\n%s" % [boss_config.hp, boss.description], app.art.portrait(enemy.actor), Color("f7e7cc"))
+				continue
 			enemy.armor=int(enemy.get("armor",0))+group.armor_bonus
 			if group.throw_armor>0:enemy.physical_resist_pct+=group.throw_armor
 			var name: String=enemy.name+(" · 披甲" if group.armor_bonus>0 or group.throw_armor>0 else "")+(" · 精英" if group.elite else "")+throw_label(group.throw_damage)
@@ -135,6 +170,8 @@ func wave_details() -> void:
 			count.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 			count.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 			wave_stats(card,enemy,group.elite)
+			if group.cart_hunter:
+				text(card,"会攻击近处的运菜车，先用沿路守卫阻挡。",14)
 			if group.enemy==m.Balance.SHELL_THROWER:
 				app.s4_menu.text(card,"蓄力 1.2 秒 · 飞行 0.5 秒 · 投出后走动冷却 2 秒",14)
 			elif group.throw_damage>0:
@@ -242,10 +279,14 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	var recipes: Array=[level.recipe.name] if campaign else level.route_pool.map(func(id):return m.lookup(m.s5.routes,id).name)
 	var lanes: int=level.recipe.variants[0].paths.size() if campaign else 2
 	var goal: String={"survive":"守住仓库","harvest":"收获2株并守住末波","escort":"护送6血运菜车","dual":"守住两个6血粮筐"}[level.goal]
+	if MechanismUI.active(level.get("mechanics", {})):
+		goal="出征配置"
 	var modifier: Dictionary=m.lookup(m.rules.modifiers,pending_modifier)
 	var food: int=level.initial_food+modifier.get("initial_food_delta",0)+m.starting_food_bonus(m.state.profile.tree)
 	var entrances := "%d个入口 · 分段错峰" % lanes
 	info_card(body,goal,"%s · %d波 · 最多%d位守卫 · 开局%d粮 · 出征补给 %d/3（1份换1点基地护盾）\n路线：%s。确认出征后记录路线，同种子重试保留布局。" % [entrances,level.waves.size(),level.team_cap,food,m.state.profile.supply,"、".join(recipes)],app.art.texture("play_button"),FEATURE_TINT)
+	if MechanismUI.active(level.get("mechanics", {})):
+		MechanismUI.add_briefing(self, body, m, level)
 
 	var cleared: bool=level_id in m.state.profile.cleared
 	var modifiers=card_grid(card_section(body,"出征词条" if cleared else "出征词条 · 通关本关后可选"),3)
@@ -292,7 +333,7 @@ func preview(id: String, kind: String) -> Dictionary:
 		if before.has(stat) and after.get(stat)!=before[stat]:changes.append("%s %s → %s" % [names[stat],str(before[stat]),str(after[stat])])
 	if id=="repair":changes=["立即修补2点生命 · 最多10" if not m.is_s5() or b.goal.kind!="dual" else "最低血量粮筐 +2 · 最多6"]
 	if id=="food_bonus":changes=["筹备粮 %d → %d" % [b.food,b.food+2]]
-	if id=="harvest_bonus":changes=["每次主田收获 +1粮"]
+	if id=="harvest_bonus":changes=["每次主田收获 +1粮；叶菜按半粮累计" if m.half_leafy_bonus("leafy") else "每次主田收获 +1粮"]
 	if id=="paper_shield":changes=["结界授盾 %d → %d" % [4 if b.form=="claude_fold" else 3,5 if b.form=="claude_fold" else 4]]
 	if id=="harvest_guard":changes=["收获时普通冷却 −10帧"]
 	if id=="last_basket":changes=["每波首次仓库损血 → 全体3盾"]
@@ -322,6 +363,30 @@ func preview(id: String, kind: String) -> Dictionary:
 		actor_tip += " · 在场" if b.guardians.any(func(g):return g.actor==actor and g.hp>0) else " · 当前无存活守卫"
 	var change: String = "\n".join(changes) if not changes.is_empty() else limit
 	return {"title":spec.name,"change":change,"limit":"" if change==limit else limit,"tip":actor_tip,"actor":actor if actor in m.s5.companions else "","icon":icon}
+
+func selected_reward_summary(id: String, kind: String) -> String:
+	var m = app.model
+	if kind == "form" and m.RouteUpgrades.CARDS.has(id):
+		var card: Dictionary = m.RouteUpgrades.CARDS[id]
+		return "%s · %s" % [card.title, card.change]
+	if id == "field_rations":
+		return "田间口粮 · 已获得 2 粮。"
+	var spec: Dictionary = m.lookup(m.rules.forms if kind == "form" else m.active_data().upgrades, id)
+	var effect: String = m.Balance.effect(m, id) if m.is_balance_v2() else ""
+	if effect.is_empty():
+		effect = spec.get("effect", reward_description(id, kind))
+		match id:
+			"repair":
+				if m.state.battle.get("goal", {}).get("kind", "") == "dual":
+					effect = "修补血量最低的粮筐 2 点生命，最多恢复至 6 点。"
+			"harvest_bonus":
+				if m.half_leafy_bonus("leafy"):
+					effect = "每次主田收获 +1 粮，叶菜按半粮累计。"
+	var actor: String = spec.get("actor", spec.get("target", ""))
+	var title: String = spec.get("name", id)
+	if actor in m.s5.companions:
+		title += "（%s）" % m.definition(actor).name
+	return "%s · %s" % [title, effect]
 
 func add_route_rainbow_border(card: Button) -> void:
 	var border := ColorRect.new()
@@ -378,16 +443,22 @@ func reward() -> void:
 		card.pressed.connect(func():select_reward(id,source))
 	text(body,"1 / 2 / 3 选卡 · 方向键与 Enter 也可操作")
 	menu_button(app.modal_actions,"稍后选择 · Esc",app.close_modal)
+	if m.is_balance_v2():
+		menu_button(app.modal_actions, "跳过本次改良", select_reward.bind("", source))
 	app.request_save()
 func select_reward(id: String, source: String) -> void:
 	if Time.get_ticks_msec()<app.reward_ready_at:return
 	var b=app.model.state.battle
 	if b.phase!="reward" or (not b.get("reward_queue",[]).is_empty() and b.reward_queue[0].source!=source):return
-	if not app.model.choose_upgrade(id,source):return
-	app.main_view.emit_battle_feedback({"kind":"upgrade_selected", "upgrade":id, "source":source})
+	if id.is_empty():
+		if not app.model.decline_balance_reward(source):return
+	else:
+		if not app.model.choose_upgrade(id,source):return
+		app.main_view.emit_battle_feedback({"kind":"upgrade_selected", "upgrade":id, "source":source})
 	for card in app.reward_buttons:card.disabled=true
 	var terminal: bool = b.phase in ["victory", "defeat"]
-	if not app.commit("" if terminal else "改良已收下", "" if terminal else "order"):return
+	var feedback := "已跳过改良" if id.is_empty() else "改良已收下"
+	if not app.commit("" if terminal else feedback, "" if terminal else "order"):return
 	app.close_modal()
 	if b.phase=="reward":reward()
 	elif terminal:app.play_battle_result()
@@ -395,7 +466,12 @@ func reward_key(event: InputEventKey) -> void:
 	if app.reward_buttons.is_empty():return
 	if event.keycode in [KEY_1,KEY_2,KEY_3]:var i=event.keycode-KEY_1;if i<app.reward_buttons.size():app.reward_buttons[i].pressed.emit()
 	elif event.keycode in [KEY_LEFT,KEY_RIGHT]:app.reward_focus=posmod(app.reward_focus+(-1 if event.keycode==KEY_LEFT else 1),app.reward_buttons.size());app.reward_buttons[app.reward_focus].grab_focus()
-	elif event.keycode==KEY_ENTER:app.reward_buttons[app.reward_focus].pressed.emit()
+	elif event.keycode == KEY_ENTER:
+		var focused := app.current_window().gui_get_focus_owner() as Button
+		if focused != null and not focused.disabled and focused.get_parent() == app.modal_actions:
+			focused.pressed.emit()
+		else:
+			app.reward_buttons[app.reward_focus].pressed.emit()
 func tools() -> void:
 	var m=app.model
 	var b=m.state.battle
@@ -458,21 +534,33 @@ func facilities(selected_slot: int=-1) -> void:
 		var current=b.get("facilities",[]).filter(func(f):return f.slot_id==slot)
 		var current_id="" if current.is_empty() else current[0].facility_id
 		var current_name="空置" if current_id.is_empty() else m.lookup(m.data.facilities,current_id).name
+		var recurring: bool = m.persistent_facilities()
+		if recurring and not current.is_empty():
+			current_name += " · 1/1 可触发" if current[0].state == "armed" else " · 0/1 本波已耗尽"
 		var card=card_section(body,"路线 %d · %s" % [slot+1,current_name])
 		var options=card_grid(card,2)
 		for f in m.data.facilities:
-			var cost: int = m.facility_cost(f.id)
-			var detail="%d粮 · 最多4敌减速35%%，持续3秒" % cost if f.id=="root_trap" else "%d粮 · 对范围内最多8敌造成%d物理伤害" % [cost,18 if m.is_balance_v2() else 8]
+			var cost: int = int(current[0].paid) if current_id == f.id else m.facility_quote(slot, f.id)
+			var targets: int = m.facility_targets(f.id)
+			var seconds: float = (60.0 + m.growth_bonus("trap_ticks")) / 20.0
+			var damage: int = 18 + m.growth_bonus("pod_damage") if m.is_balance_v2() else 8
+			var detail := "%d粮 · 最多%d敌减速35%%，持续%.1f秒" % [cost, targets, seconds] if f.id=="root_trap" else "%d粮 · 对范围内最多%d敌造成%d物理伤害" % [cost, targets, damage]
+			if recurring:
+				detail += "\n仅作用本路线 · 每波1次 · 下波免费恢复"
 			var facility=info_card(options,f.name,detail,app.art.texture("s3_root_ready" if f.id=="root_trap" else "s3_pod_ready"))
-			choice(facility,"已布设" if current_id==f.id else "布设",func():
+			choice(facility,"再次布设" if current_id==f.id else "布设",func():
 				if m.equip_facility(slot,f.id):
 					app.commit("已布设"+f.name)
 					app.close_modal()
-				else:app.notify(m.last_error if not m.last_error.is_empty() else "检查筹备粮与现有设施"),"",not editable or current_id==f.id)
-		if not current_id.is_empty():choice(card,"撤下设施",func():
-			if m.equip_facility(slot,""):
-				app.commit()
-				facilities(selected_slot),"",not editable)
+				else:app.notify_battle_failure(m.last_error if not m.last_error.is_empty() else "检查筹备粮与现有设施"),"",not editable)
+		if not current_id.is_empty():
+			var removal := "撤下设施"
+			if recurring:
+				removal = "撤下并退回%d粮" % int(current[0].paid) if current[0].installed_wave == b.wave else "撤下设施（已部署，不退款）"
+			choice(card,removal,func():
+				if m.equip_facility(slot,""):
+					app.commit()
+					facilities(selected_slot),"",not editable)
 
 func guardian(g: Dictionary) -> void:
 	var m = app.model
@@ -511,27 +599,7 @@ func guardian(g: Dictionary) -> void:
 	if not status.is_empty():
 		text(card, "  ·  ".join(status), 15)
 
-	var fold := FoldableContainer.new()
-	fold.title = "技能与战斗细节"
-	fold.add_theme_font_size_override("font_size", 16 + (2 if m.state.settings.large_text else 0))
-	var detail_style := StyleBoxFlat.new()
-	detail_style.bg_color = Color("fff9eb")
-	detail_style.border_color = Color("d8b895")
-	detail_style.set_border_width_all(1)
-	detail_style.set_corner_radius_all(10)
-	detail_style.set_content_margin_all(10)
-	var hover_style := detail_style.duplicate() as StyleBoxFlat
-	hover_style.bg_color = Color("f7e8cb")
-	for style_name in ["panel", "title_panel", "title_collapsed_panel"]:
-		fold.add_theme_stylebox_override(style_name, detail_style)
-	for style_name in ["title_hover_panel", "title_collapsed_hover_panel"]:
-		fold.add_theme_stylebox_override(style_name, hover_style)
-	fold.add_theme_stylebox_override("focus", app.ui_theme.get_stylebox("focus", "Button"))
-	for color_name in ["font_color", "collapsed_font_color", "hover_font_color"]:
-		fold.add_theme_color_override(color_name, Color("493126"))
-	fold.add_theme_constant_override("h_separation", 6)
-	fold.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	body.add_child(fold)
+	var fold := foldable_section(body, "技能与战斗细节")
 	var detail := VBoxContainer.new()
 	fold.add_child(detail)
 	text(detail, app.main_view.guard_combat_description(g.actor, d).get_slice("\n", 1), 15)
@@ -542,8 +610,6 @@ func guardian(g: Dictionary) -> void:
 	if m.is_balance_v2():
 		text(detail, "物抗 %d%% · 术抗 %d%%\n波间保留伤势。首波开始后，准备期移除时扣 1 粮整备费。" % [d.physical_resist_pct, d.arcane_resist_pct], 15)
 	fold.folded = true
-	if not app.small_mode():
-		fold.folding_changed.connect(func(_folded: bool): app.fit_content_modal.call_deferred())
 
 	var remove_button := menu_button(app.modal_actions,"移除守卫 · 返%d粮" % m.recall_refund(g),func():
 		if m.recall(g.id):app.main_view.cancel_drag();app.close_modal();app.commit("守卫已移除 · 返粮已入库")
@@ -558,45 +624,13 @@ func guardian_metric(parent: GridContainer, caption: String, value: String) -> v
 	text(cell, caption, 14).add_theme_color_override("font_color", Color("765b47"))
 	text(cell, value, 22)
 
-func talents(back: Callable = Callable(), back_label: String = "返回高级出征") -> void:
-	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1080, 620)
-	var tree=TalentTree.new()
+func talents(back: Callable = Callable(), back_label: String = "返回高级出征", initial: String = "") -> void:
+	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1192, 660)
+	var tree := TalentTree.new()
 	body.add_child(tree)
-	tree.setup(app,"roots")
-	menu_button(app.modal_actions, "伙伴专精", partner_growth.bind(talents.bind(back, back_label)))
+	tree.setup(app, initial)
 	menu_button(app.modal_actions, "成长旅程", growth_journey.bind(talents.bind(back, back_label)))
 	if back.is_valid():menu_button(app.modal_actions,back_label,back)
-
-func partner_growth(back: Callable) -> void:
-	var m = app.model
-	var profile: Dictionary = m.state.profile
-	var body := page("伙伴专精", false, true, 940)
-	text(body, "主线出征生效 · 余额 %s 金币" % m.Economy.format(profile.coins), 17)
-	var grid := card_grid(body, 2)
-	for id in m.Growth.config().partners:
-		var item: Dictionary = m.Growth.items()[id]
-		var data: Dictionary = m.Growth.offer(profile, id)
-		var actor_name: String = m.lookup(m.data.guardians, item.actor).name
-		var card := info_card(grid, "%s · %s" % [actor_name, item.name],
-			"专精 %d / %d 星" % [data.rank, data.maximum], app.art.portrait(item.actor), FEATURE_TINT if data.active else Color("fff9eb"))
-		if data.active:
-			text(card, "已获得 · " + m.Growth.active_text(id, data.rank), 14)
-		if not data.maxed:
-			text(card, "每星增量 · " + data.next.text, 14)
-		for rank_index in range(data.rank + 1, data.maximum + 1):
-			var next: Dictionary = m.Growth.level(id, rank_index)
-			text(card, "%d 星 · %s · %s 金币" % [rank_index, m.Growth.gate_label(next.gate), m.Economy.format(int(next.cost))], 14)
-		var label: String = "升至 %d 星" % (data.rank + 1) if data.ready else data.reason
-		var button := choice(card, label, purchase_specialty.bind(id, data.rank + 1, back), "", not data.ready)
-		button.name = "Specialty_" + str(item.actor)
-	if back.is_valid():menu_button(app.modal_actions, "返回", back)
-
-func purchase_specialty(id: String, target: int, back: Callable) -> void:
-	if app.model.buy_growth(id, target):
-		app.commit("下次主线出征生效")
-		partner_growth(back)
-	else:
-		app.notify(app.model.last_error)
 
 func growth_journey(back: Callable) -> void:
 	var m = app.model
@@ -609,7 +643,7 @@ func growth_journey(back: Callable) -> void:
 		var card := info_card(active, item.name, status + "\n" + item.details, null, FEATURE_TINT if open else Color("fff9eb"))
 		match item.preview:
 			"talents": choice(card, "查看天赋", talents.bind(growth_journey.bind(back), "返回成长旅程"))
-			"partners": choice(card, "查看伙伴专精", partner_growth.bind(growth_journey.bind(back)))
+			"partners": choice(card, "查看伙伴专精", talents.bind(growth_journey.bind(back), "返回成长旅程", "spec_bigmouth"))
 			"garden": choice(card, "前往小院建设", open_growth_garden)
 	if back.is_valid():menu_button(app.modal_actions, "返回", back)
 
@@ -1214,9 +1248,19 @@ func guide() -> void:
 	info_card(body,"小游戏","主战场和小院点「小游戏」，桌宠右键打开菜单。从主战场开始的小游戏，退出后会返回战场。",app.art.texture("s5_camp_ball"))
 	app.model.state.camp.intro_seen=true
 func reports() -> void:
-	var body=page("最近三场战报",false,true,720)
-	var battle: Dictionary=app.model.state.battle
-	var history: Array=app.model.state.profile.reports.duplicate()
+	var body=page("战报",false,true,720)
+	var model=app.model
+	var battle: Dictionary=model.state.battle
+	if MechanismUI.active(battle.get("mechanics", {})):
+		var level: Dictionary=model.level()
+		var fold := foldable_section(body, "关卡机制 · " + level.name)
+		fold.name = "ReportMechanics"
+		var briefing := VBoxContainer.new()
+		briefing.add_theme_constant_override("separation", 8)
+		fold.add_child(briefing)
+		MechanismUI.add_briefing(self, briefing, model, level, battle.get("goal", {}).get("shipped", {}))
+		fold.folded = true
+	var history: Array=model.state.profile.reports.duplicate()
 	var has_live: bool=battle.has("report") and not battle.get("report_saved",false)
 	if has_live:history.push_front(battle.report)
 	if history.is_empty():
@@ -1270,9 +1314,14 @@ func report_detail(report: Dictionary, live: bool) -> void:
 	if goal.get("kind")=="harvest":
 		text(header,"已收获 %d / 2 株" % report.get("harvest",0),16)
 	elif goal.get("kind")=="escort" and goal.has("cart"):
-		text(header,"运菜车耐久 %d / 6" % goal.cart.hp,16)
+		text(header,"运菜车耐久 %d / %d" % [goal.cart.hp, goal.cart.get("max_hp", 6)],16)
 	elif goal.get("kind")=="dual" and goal.get("hp",[]).size()==2:
 		text(header,"上路粮筐 %d / 6　·　下路粮筐 %d / 6" % [goal.hp[0],goal.hp[1]],16)
+	for event in report.get("mechanics", []):
+		if event.kind == "boss_defeated":
+			var boss: Dictionary = MechanismUI.Mechanics.boss_definition(event.boss)
+			text(header, "%s已击败 · 第 %d 波" % [boss.get("name", "区域首领"), event.wave], 16)
+			break
 	var grid=card_grid(body,1 if app.small_mode() else 2)
 	var guard_stats=info_card(grid,"守卫表现","",null,Color("f4f1da"))
 	text(guard_stats,"有效伤害　%d\n实际治疗　%d\n护盾吸收伤害　%d" % [report.get("damage",0),report.get("heal",0),report.get("shield_absorbed",0)])

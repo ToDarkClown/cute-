@@ -1,0 +1,441 @@
+{
+  "id": "S7M06",
+  "name": "北壳南蹄",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "dual",
+  "sample_after": 69,
+  "chapter": 7,
+  "chapter_name": "S7-2 隔离样板",
+  "initial_food": 15,
+  "team_cap": 8,
+  "granary_hp": 10,
+  "hp_multiplier": 1.03,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": null,
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "route_pool": [
+    "S7M06_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "S7M06_map",
+    "name": "北壳南蹄",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        1
+      ]
+    ]
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "保住北粮筐和南粮筐。北仓汇两路重甲，需要术式和点杀敌医；南仓独立路更适合阻挡、控制和防突袭设施。",
+    "rules": [],
+    "dual": {
+      "names": [
+        "北粮筐",
+        "南粮筐"
+      ],
+      "pressure": [
+        "南路快脚先冲，北路缓入",
+        "北路重甲和医队合流",
+        "南路滚滚连发，北侧后压",
+        "北侧重壳先到，南侧再突袭"
+      ]
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "南来快脚",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 34,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 68,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 70,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 102,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 125,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 125,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 136,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 180,
+          "lane": 2,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "北侧重壳",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 40,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 52,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 80,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 92,
+          "lane": 2,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 120,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 132,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 182,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 222,
+          "lane": 1,
+          "enemy": "wind_hare"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "南侧先响",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 28,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 56,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 84,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 112,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 117,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 133,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 140,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 160,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 184,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 203,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "北重南急",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 29,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 58,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 71,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 87,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 110,
+          "lane": 2,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 116,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 149,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 154,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 181,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 208,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 235,
+          "lane": 1,
+          "enemy": "wind_hare"
+        }
+      ]
+    }
+  ]
+}

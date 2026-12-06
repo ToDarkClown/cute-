@@ -1,0 +1,5823 @@
+{
+	"assertions": 4,
+	"complete": false,
+	"failures": [],
+	"fixtures": [],
+	"stage": "S7-2B crops",
+	"traces": [
+		{
+			"actions": [
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 0
+					},
+					"food": 6,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "edamame",
+						"plot": 2
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "bigmouth",
+						"id": 1,
+						"pad": 5,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "fog",
+						"id": 2,
+						"pad": 6,
+						"second_choice": false
+					},
+					"food": -3,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "mushroom",
+						"id": 3,
+						"pad": 9,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "deepseek",
+						"id": 4,
+						"pad": 10,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "healer",
+						"id": 5,
+						"pad": 2,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "deepseek",
+						"id": 6,
+						"pad": 4,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "field_rations"
+					},
+					"food": 2,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 2,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "healer",
+						"id": 33,
+						"pad": 7,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 2
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 35,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 72,
+					"wave": 2
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 2,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 5,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "longneck",
+						"id": 61,
+						"pad": 11,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "wide_fog"
+					},
+					"food": 0,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 2,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "edamame",
+						"plot": 2
+					},
+					"food": 8,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 2
+					},
+					"food": 0,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "mushroom",
+						"id": 79,
+						"pad": 1,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "claude",
+						"id": 80,
+						"pad": 8,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 742,
+					"wave": 4
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "brass_beetle",
+						"target": 92,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 228,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 2,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 5,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "bigmouth",
+						"id": 123,
+						"pad": 0,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "fog",
+						"id": 124,
+						"pad": 3,
+						"second_choice": false
+					},
+					"food": -3,
+					"tick": 855,
+					"wave": 5
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 5
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "clover_medic",
+						"target": 141,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 324,
+					"wave": 5
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "food_bonus"
+					},
+					"food": 2,
+					"tick": 710,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 2,
+					"tick": 710,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 1
+					},
+					"food": 2,
+					"tick": 710,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 2
+					},
+					"food": 5,
+					"tick": 710,
+					"wave": 6
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 156,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 60,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 156,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 84,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 156,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 108,
+					"wave": 6
+				}
+			],
+			"alive": 12,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 15866.788,
+			"crop_case": "A",
+			"crop_food": {
+				"daikon": 21,
+				"edamame": 8,
+				"leafy": 12
+			},
+			"crop_plan": "staggered",
+			"deaths": {},
+			"end_food": 6,
+			"error": "",
+			"facilities": [],
+			"facility_uses": 0,
+			"first_post_opening_harvest_wave": 2,
+			"fixture_loss_wave": 0,
+			"food_sources": {
+				"harvest": 41,
+				"initial": 14,
+				"net_farming": 41,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 4,
+				"wave": 0
+			},
+			"food_spending": {
+				"place": 41,
+				"tool": 12
+			},
+			"goal_result": "success",
+			"growth": {
+				"budget": 170768,
+				"future_income": 0,
+				"future_stages": 0,
+				"historical_income": 322400,
+				"id": "C",
+				"label": "自然正常养成 · 均衡",
+				"opening": 6000,
+				"purchases": [
+					{
+						"cost": 1500,
+						"gate": "",
+						"id": "roots",
+						"rank": 1
+					},
+					{
+						"cost": 3000,
+						"gate": "",
+						"id": "watch",
+						"rank": 1
+					},
+					{
+						"cost": 4200,
+						"gate": "G006",
+						"id": "bark",
+						"rank": 1
+					},
+					{
+						"cost": 4800,
+						"gate": "G008",
+						"id": "herbs",
+						"rank": 1
+					},
+					{
+						"cost": 5400,
+						"gate": "",
+						"id": "reach",
+						"rank": 1
+					},
+					{
+						"cost": 9000,
+						"gate": "",
+						"id": "strike",
+						"rank": 1
+					},
+					{
+						"cost": 5400,
+						"gate": "",
+						"id": "commands",
+						"rank": 1
+					},
+					{
+						"cost": 5600,
+						"gate": "G012",
+						"id": "aid",
+						"rank": 1
+					},
+					{
+						"cost": 6500,
+						"gate": "G015",
+						"id": "spore",
+						"rank": 1
+					},
+					{
+						"cost": 13500,
+						"gate": "G010",
+						"id": "nurture",
+						"rank": 1
+					},
+					{
+						"cost": 4500,
+						"gate": "",
+						"id": "paper",
+						"rank": 1
+					},
+					{
+						"cost": 4500,
+						"gate": "",
+						"id": "orbit",
+						"rank": 1
+					},
+					{
+						"cost": 10800,
+						"gate": "G025",
+						"id": "pantry",
+						"rank": 1
+					},
+					{
+						"cost": 12600,
+						"gate": "G040",
+						"id": "harvest_yield",
+						"rank": 1
+					},
+					{
+						"cost": 7400,
+						"gate": "G018",
+						"id": "sentinel",
+						"rank": 1
+					},
+					{
+						"cost": 15300,
+						"gate": "G060",
+						"id": "front_guard",
+						"rank": 1
+					},
+					{
+						"cost": 18900,
+						"gate": "G075",
+						"id": "harvest_shield",
+						"rank": 1
+					},
+					{
+						"cost": 9000,
+						"gate": "G065",
+						"id": "watch",
+						"rank": 2
+					},
+					{
+						"cost": 7500,
+						"gate": "G050",
+						"id": "bark",
+						"rank": 2
+					},
+					{
+						"cost": 8500,
+						"gate": "G050",
+						"id": "herbs",
+						"rank": 2
+					},
+					{
+						"cost": 10000,
+						"gate": "G050",
+						"id": "aid",
+						"rank": 2
+					}
+				],
+				"ranks": {
+					"aid": 2,
+					"bark": 2,
+					"commands": 1,
+					"front_guard": 1,
+					"harvest_shield": 1,
+					"harvest_yield": 1,
+					"herbs": 2,
+					"nurture": 1,
+					"orbit": 1,
+					"pantry": 1,
+					"paper": 1,
+					"reach": 1,
+					"roots": 1,
+					"sentinel": 1,
+					"spore": 1,
+					"strike": 1,
+					"watch": 2
+				},
+				"remaining": 160500,
+				"simulated_after": 0,
+				"spent": 167900,
+				"style": "balanced",
+				"uses_random_game_income": false
+			},
+			"guard_contribution": {
+				"1": {
+					"actor": "bigmouth",
+					"damage": 41,
+					"hp_damage_taken": 4,
+					"intercepts": 4,
+					"overkill": 9,
+					"physical_damage": 41,
+					"ready_no_target_ticks": 5387
+				},
+				"2": {
+					"actor": "fog",
+					"arcane_damage": 262,
+					"damage": 262,
+					"hp_damage_taken": 10,
+					"passive_slow_target_ticks": 16416,
+					"pulse_slow_targets": 82,
+					"ready_no_target_ticks": 1598
+				},
+				"3": {
+					"actor": "mushroom",
+					"damage": 496,
+					"effective_armadillo": 60,
+					"effective_shell_slime": 51,
+					"effective_shell_thrower": 5,
+					"effective_slime": 213,
+					"effective_slimelet": 59,
+					"effective_sprout_slime": 108,
+					"hits_armadillo": 10,
+					"hits_shell_slime": 16,
+					"hits_shell_thrower": 1,
+					"hits_slime": 28,
+					"hits_slimelet": 9,
+					"hits_sprout_slime": 16,
+					"mushroom_attacks": 27,
+					"overkill": 40,
+					"physical_damage": 496,
+					"ready_no_target_ticks": 4458,
+					"splash_damage": 302,
+					"splash_targets": 53
+				},
+				"4": {
+					"actor": "deepseek",
+					"arcane_damage": 1374,
+					"damage": 1374,
+					"hp_damage_taken": 50,
+					"overkill": 187,
+					"push_targets": 79,
+					"ready_no_target_ticks": 858
+				},
+				"5": {
+					"actor": "healer",
+					"healing": 120,
+					"hp_damage_taken": 60,
+					"ready_no_target_ticks": 0
+				},
+				"6": {
+					"actor": "deepseek",
+					"arcane_damage": 1059,
+					"damage": 1059,
+					"hp_damage_taken": 10,
+					"overkill": 123,
+					"push_targets": 66,
+					"ready_no_target_ticks": 1701
+				},
+				"33": {
+					"actor": "healer",
+					"healing": 247,
+					"ready_no_target_ticks": 0
+				},
+				"61": {
+					"actor": "longneck",
+					"damage": 528,
+					"overkill": 114,
+					"physical_damage": 528,
+					"ready_no_target_ticks": 1452
+				},
+				"79": {
+					"actor": "mushroom",
+					"damage": 1057,
+					"effective_armadillo": 165,
+					"effective_brass_beetle": 42,
+					"effective_burrow_mole": 57,
+					"effective_clover_medic": 13,
+					"effective_roller": 17,
+					"effective_shell_slime": 47,
+					"effective_slime": 604,
+					"effective_slimelet": 19,
+					"effective_sprout_slime": 72,
+					"effective_wind_hare": 21,
+					"hits_armadillo": 21,
+					"hits_brass_beetle": 6,
+					"hits_burrow_mole": 9,
+					"hits_clover_medic": 2,
+					"hits_roller": 2,
+					"hits_shell_slime": 14,
+					"hits_slime": 81,
+					"hits_slimelet": 3,
+					"hits_sprout_slime": 11,
+					"hits_wind_hare": 3,
+					"mushroom_attacks": 51,
+					"overkill": 44,
+					"physical_damage": 1057,
+					"ready_no_target_ticks": 308,
+					"splash_damage": 628,
+					"splash_targets": 101
+				},
+				"80": {
+					"actor": "claude",
+					"arcane_damage": 449,
+					"damage": 449,
+					"overkill": 36,
+					"ready_no_target_ticks": 356,
+					"seal_slow_targets": 47,
+					"shield_granted": 150
+				},
+				"123": {
+					"actor": "bigmouth",
+					"damage": 397,
+					"hp_damage_taken": 247,
+					"intercepts": 89,
+					"overkill": 68,
+					"physical_damage": 397,
+					"ready_no_target_ticks": 343
+				},
+				"124": {
+					"actor": "fog",
+					"arcane_damage": 86,
+					"damage": 86,
+					"overkill": 2,
+					"passive_slow_target_ticks": 5797,
+					"pulse_slow_targets": 25,
+					"ready_no_target_ticks": 171
+				}
+			},
+			"has_harvest_boost": true,
+			"hp": 10,
+			"kills": 175,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G099",
+			"minimum_recorded_food": 0,
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 3,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 1,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 38,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 76,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 114,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 152,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 190,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 252,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 290,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 328,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 366,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 404,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 442,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 480,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 504,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 542,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 580,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 618,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 656,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 694,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 724,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 762,
+						"enemy": "frost_moth",
+						"lane": 1
+					},
+					{
+						"at_tick": 800,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 838,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 876,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 914,
+						"enemy": "slime",
+						"lane": 1
+					}
+				],
+				"goal": "survive",
+				"lanes": 4,
+				"level": "G099",
+				"level_initial_food": 11,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 6,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 11,
+				"raw_team_cap": 12,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 14,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g099.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 3,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B crops",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 10,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 10,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 12,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid",
+					"spore",
+					"nurture",
+					"paper",
+					"orbit",
+					"pantry",
+					"harvest_yield",
+					"sentinel",
+					"front_guard",
+					"harvest_shield"
+				],
+				"tuning_revision": "",
+				"wave_count": 6
+			},
+			"opening_count": 6,
+			"opening_recruit_cost": 20,
+			"operations": 48,
+			"outcome": "victory",
+			"policy": "mixed_crops",
+			"profile": "C",
+			"recovery": [],
+			"report": {
+				"actors": {
+					"bigmouth": {
+						"damage": 438,
+						"heal": 0,
+						"shield_absorbed": 0
+					},
+					"claude": {
+						"damage": 449,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 45
+					},
+					"deepseek": {
+						"damage": 2433,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 15
+					},
+					"fog": {
+						"damage": 348,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 15
+					},
+					"healer": {
+						"damage": 0,
+						"heal": 367,
+						"shield_absorbed": 0,
+						"shield_granted": 45
+					},
+					"longneck": {
+						"damage": 528,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 25
+					},
+					"mushroom": {
+						"damage": 1553,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 5
+					},
+					"tool": {
+						"damage": 123,
+						"heal": 0,
+						"shield_absorbed": 0
+					}
+				},
+				"basket_damage": [],
+				"buff_coverage": [],
+				"buffed_attacks": 0,
+				"commands": [
+					{
+						"event_id": "mission_1_tool_0",
+						"id": "whistle_focus",
+						"targets": [
+							35
+						],
+						"tick": 72,
+						"wave": 1
+					},
+					{
+						"event_id": "mission_1_tool_1",
+						"id": "whistle_focus",
+						"targets": [
+							92
+						],
+						"tick": 228,
+						"wave": 3
+					},
+					{
+						"event_id": "mission_1_tool_2",
+						"id": "whistle_focus",
+						"targets": [
+							141
+						],
+						"tick": 324,
+						"wave": 4
+					},
+					{
+						"event_id": "mission_1_tool_3",
+						"id": "whistle_focus",
+						"targets": [
+							156
+						],
+						"tick": 60,
+						"wave": 5
+					},
+					{
+						"event_id": "mission_1_tool_4",
+						"id": "whistle_focus",
+						"targets": [
+							156
+						],
+						"tick": 84,
+						"wave": 5
+					},
+					{
+						"event_id": "mission_1_tool_5",
+						"id": "whistle_focus",
+						"targets": [
+							156
+						],
+						"tick": 108,
+						"wave": 5
+					}
+				],
+				"contacts": [],
+				"damage": 5872,
+				"elite": false,
+				"facility_events": [],
+				"goal": {
+					"cart": {
+						"arrived": false,
+						"distance": 0.0,
+						"hp": 6,
+						"spawned": false
+					},
+					"hp": [],
+					"kind": "survive",
+					"result": "success"
+				},
+				"harvest": 11,
+				"heal": 367,
+				"leaks": [],
+				"level": "G099",
+				"mission": "mission_1",
+				"modifier": "",
+				"objective": {
+					"active": false,
+					"done": false,
+					"hp": 3
+				},
+				"outcome": "victory",
+				"push_distance": 6903.6,
+				"retry": false,
+				"route": "G099_map",
+				"seal_shield": 150,
+				"seed": 220141599,
+				"shield_absorbed": 0,
+				"shield_granted": 150,
+				"skills": {
+					"seal": 18,
+					"thick_mist": 29,
+					"tidal": 67
+				},
+				"slow_targets": [
+					11,
+					12,
+					14,
+					15,
+					21,
+					13,
+					16,
+					22,
+					23,
+					17,
+					24,
+					19,
+					18,
+					25,
+					20,
+					26,
+					27,
+					28,
+					29,
+					30,
+					31,
+					32,
+					38,
+					41,
+					36,
+					47,
+					44,
+					46,
+					40,
+					43,
+					39,
+					50,
+					37,
+					34,
+					49,
+					45,
+					42,
+					35,
+					52,
+					53,
+					48,
+					51,
+					57,
+					58,
+					59,
+					60,
+					62,
+					64,
+					63,
+					67,
+					70,
+					69,
+					66,
+					72,
+					71,
+					81,
+					82,
+					84,
+					86,
+					85,
+					90,
+					83,
+					91,
+					88,
+					87,
+					93,
+					96,
+					89,
+					92,
+					94,
+					97,
+					99,
+					102,
+					100,
+					103,
+					105,
+					95,
+					107,
+					109,
+					111,
+					110,
+					112,
+					104,
+					113,
+					114,
+					115,
+					116,
+					117,
+					118,
+					119,
+					120,
+					121,
+					122,
+					125,
+					126,
+					127,
+					128,
+					129,
+					131,
+					132,
+					134,
+					135,
+					137,
+					138,
+					140,
+					142,
+					145,
+					141,
+					144,
+					149,
+					147,
+					136,
+					150,
+					146,
+					151,
+					152,
+					153,
+					156,
+					158,
+					160,
+					162,
+					163,
+					165,
+					167,
+					168,
+					171,
+					172,
+					169,
+					170,
+					175,
+					173,
+					176,
+					174,
+					177,
+					178,
+					179,
+					180,
+					181,
+					184,
+					183,
+					185,
+					186,
+					187
+				],
+				"snail_heal": 8,
+				"tool_hits": 6,
+				"variant": "A",
+				"waves": [
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 0,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 1
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 0,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 2
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 2,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 3
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 1,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 4
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 1,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 5
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 6,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 6
+					}
+				]
+			},
+			"roster": [
+				"bigmouth",
+				"fog",
+				"mushroom",
+				"deepseek",
+				"healer",
+				"longneck",
+				"mushroom",
+				"deepseek",
+				"claude",
+				"healer"
+			],
+			"seconds": 274.6,
+			"seed": 3448817708,
+			"shipped": {},
+			"stage": "S7-2B crops",
+			"start_food": 14,
+			"tool_uses": 6,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1",
+				"mission_1_tool_2",
+				"mission_1_tool_3",
+				"mission_1_tool_4",
+				"mission_1_tool_5"
+			],
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 848,
+					"food_end": 2,
+					"food_open": 14,
+					"food_start": 0,
+					"guardians_end": 6,
+					"guardians_start": 6,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						}
+					],
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "daikon",
+							"fertile": true,
+							"growth": 2,
+							"harvest_food": 6,
+							"index": 0,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 66.8,
+					"ticks": 1336,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 943,
+					"food_end": 0,
+					"food_open": 2,
+					"food_start": 2,
+					"guardians_end": 7,
+					"guardians_start": 7,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						}
+					],
+					"healing": 120,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 19,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 54.9,
+					"ticks": 1098,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 540,
+					"food_end": 2,
+					"food_open": 0,
+					"food_start": 2,
+					"guardians_end": 8,
+					"guardians_start": 8,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						}
+					],
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						2
+					],
+					"peak_enemies": 13,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 3,
+							"harvest_food": 8,
+							"index": 2,
+							"mature": true,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 37.1,
+					"ticks": 742,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1220,
+					"food_end": 1,
+					"food_open": 2,
+					"food_start": 3,
+					"guardians_end": 10,
+					"guardians_start": 10,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						}
+					],
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 22,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 3,
+							"harvest_food": 8,
+							"index": 2,
+							"mature": true,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 42.75,
+					"ticks": 855,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1093,
+					"food_end": 3,
+					"food_open": 1,
+					"food_start": 3,
+					"guardians_end": 12,
+					"guardians_start": 12,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 85,
+							"id": 123,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 123,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"healing": 130,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 18,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 1,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 2,
+							"mature": true,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 35.5,
+					"ticks": 710,
+					"wave": 5,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1228,
+					"food_end": 6,
+					"food_open": 3,
+					"food_start": 12,
+					"guardians_end": 12,
+					"guardians_start": 12,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 123,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 79,
+							"pad": 1
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 85,
+							"id": 123,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"healing": 117,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 15,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "",
+							"fertile": true,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 2,
+							"index": 1,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 2,
+							"mature": true,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "",
+							"fertile": true,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 37.55,
+					"ticks": 751,
+					"wave": 6,
+					"wave_food": 0
+				}
+			]
+		},
+		{
+			"actions": [
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 0
+					},
+					"food": 6,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "edamame",
+						"plot": 2
+					},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "bigmouth",
+						"id": 1,
+						"pad": 5,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "fog",
+						"id": 2,
+						"pad": 6,
+						"second_choice": false
+					},
+					"food": -3,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "mushroom",
+						"id": 3,
+						"pad": 9,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "deepseek",
+						"id": 4,
+						"pad": 10,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "healer",
+						"id": 5,
+						"pad": 2,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "deepseek",
+						"id": 6,
+						"pad": 4,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 1
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "field_rations"
+					},
+					"food": 2,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 3,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "healer",
+						"id": 33,
+						"pad": 7,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 1336,
+					"wave": 2
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 2
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 35,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 72,
+					"wave": 2
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 3,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 5,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "longneck",
+						"id": 61,
+						"pad": 11,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "bigmouth",
+						"id": 62,
+						"pad": 1,
+						"second_choice": false
+					},
+					"food": -2,
+					"tick": 1098,
+					"wave": 3
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "wide_fog"
+					},
+					"food": 0,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 3,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "edamame",
+						"plot": 2
+					},
+					"food": 8,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "daikon",
+						"plot": 2
+					},
+					"food": 0,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "mushroom",
+						"id": 80,
+						"pad": 8,
+						"second_choice": false
+					},
+					"food": -5,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "claude",
+						"id": 81,
+						"pad": 0,
+						"second_choice": false
+					},
+					"food": -4,
+					"tick": 704,
+					"wave": 4
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "brass_beetle",
+						"target": 93,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 228,
+					"wave": 4
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 3,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 1
+					},
+					"food": 5,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 0,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "plant",
+					"detail": {
+						"crop": "leafy",
+						"plot": 1
+					},
+					"food": 0,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "place",
+					"detail": {
+						"actor": "fog",
+						"id": 124,
+						"pad": 3,
+						"second_choice": false
+					},
+					"food": -3,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "facility",
+					"detail": {
+						"facility": "root_trap",
+						"lane": 0
+					},
+					"food": -2,
+					"tick": 778,
+					"wave": 5
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 5
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "clover_medic",
+						"target": 141,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 384,
+					"wave": 5
+				},
+				{
+					"action": "upgrade",
+					"detail": {
+						"upgrade": "food_bonus"
+					},
+					"food": 2,
+					"tick": 790,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 0
+					},
+					"food": 3,
+					"tick": 790,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "leafy",
+						"plot": 1
+					},
+					"food": 3,
+					"tick": 790,
+					"wave": 6
+				},
+				{
+					"action": "harvest",
+					"detail": {
+						"crop": "daikon",
+						"plot": 2
+					},
+					"food": 5,
+					"tick": 790,
+					"wave": 6
+				},
+				{
+					"action": "start_wave",
+					"detail": {},
+					"food": 0,
+					"tick": 0,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 156,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 60,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "shell_thrower",
+						"target": 156,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 84,
+					"wave": 6
+				},
+				{
+					"action": "tool",
+					"detail": {
+						"enemy": "brass_beetle",
+						"target": 169,
+						"tool": "whistle_focus"
+					},
+					"food": -2,
+					"tick": 336,
+					"wave": 6
+				}
+			],
+			"alive": 12,
+			"allow": {
+				"facility": true,
+				"harvest": true,
+				"move": false,
+				"recruit_after_opening": true,
+				"repair": true,
+				"skill": true,
+				"sow": true
+			},
+			"basket_hp": [],
+			"cart": {
+				"arrived": false,
+				"distance": 0.0,
+				"hp": 6,
+				"spawned": false
+			},
+			"compute_ms": 15271.771,
+			"crop_case": "B",
+			"crop_plan": "staggered",
+			"deaths": {},
+			"end_food": 10,
+			"error": "",
+			"facilities": [
+				{
+					"facility": "root_trap",
+					"lane": 0,
+					"targets": [
+						143
+					],
+					"tick": 404,
+					"wave": 5
+				},
+				{
+					"facility": "root_trap",
+					"lane": 0,
+					"targets": [
+						155
+					],
+					"tick": 226,
+					"wave": 6
+				}
+			],
+			"fixture_loss_wave": 0,
+			"food_sources": {
+				"harvest": 47,
+				"initial": 14,
+				"net_farming": 47,
+				"other": 0,
+				"refunds": 0,
+				"upgrades": 4,
+				"wave": 0
+			},
+			"food_spending": {
+				"facility": 2,
+				"place": 41,
+				"tool": 12
+			},
+			"goal_result": "success",
+			"growth": {
+				"budget": 170768,
+				"future_income": 0,
+				"future_stages": 0,
+				"historical_income": 322400,
+				"id": "C",
+				"label": "自然正常养成 · 均衡",
+				"opening": 6000,
+				"purchases": [
+					{
+						"cost": 1500,
+						"gate": "",
+						"id": "roots",
+						"rank": 1
+					},
+					{
+						"cost": 3000,
+						"gate": "",
+						"id": "watch",
+						"rank": 1
+					},
+					{
+						"cost": 4200,
+						"gate": "G006",
+						"id": "bark",
+						"rank": 1
+					},
+					{
+						"cost": 4800,
+						"gate": "G008",
+						"id": "herbs",
+						"rank": 1
+					},
+					{
+						"cost": 5400,
+						"gate": "",
+						"id": "reach",
+						"rank": 1
+					},
+					{
+						"cost": 9000,
+						"gate": "",
+						"id": "strike",
+						"rank": 1
+					},
+					{
+						"cost": 5400,
+						"gate": "",
+						"id": "commands",
+						"rank": 1
+					},
+					{
+						"cost": 5600,
+						"gate": "G012",
+						"id": "aid",
+						"rank": 1
+					},
+					{
+						"cost": 6500,
+						"gate": "G015",
+						"id": "spore",
+						"rank": 1
+					},
+					{
+						"cost": 13500,
+						"gate": "G010",
+						"id": "nurture",
+						"rank": 1
+					},
+					{
+						"cost": 4500,
+						"gate": "",
+						"id": "paper",
+						"rank": 1
+					},
+					{
+						"cost": 4500,
+						"gate": "",
+						"id": "orbit",
+						"rank": 1
+					},
+					{
+						"cost": 10800,
+						"gate": "G025",
+						"id": "pantry",
+						"rank": 1
+					},
+					{
+						"cost": 12600,
+						"gate": "G040",
+						"id": "harvest_yield",
+						"rank": 1
+					},
+					{
+						"cost": 7400,
+						"gate": "G018",
+						"id": "sentinel",
+						"rank": 1
+					},
+					{
+						"cost": 15300,
+						"gate": "G060",
+						"id": "front_guard",
+						"rank": 1
+					},
+					{
+						"cost": 18900,
+						"gate": "G075",
+						"id": "harvest_shield",
+						"rank": 1
+					},
+					{
+						"cost": 9000,
+						"gate": "G065",
+						"id": "watch",
+						"rank": 2
+					},
+					{
+						"cost": 7500,
+						"gate": "G050",
+						"id": "bark",
+						"rank": 2
+					},
+					{
+						"cost": 8500,
+						"gate": "G050",
+						"id": "herbs",
+						"rank": 2
+					},
+					{
+						"cost": 10000,
+						"gate": "G050",
+						"id": "aid",
+						"rank": 2
+					}
+				],
+				"ranks": {
+					"aid": 2,
+					"bark": 2,
+					"commands": 1,
+					"front_guard": 1,
+					"harvest_shield": 1,
+					"harvest_yield": 1,
+					"herbs": 2,
+					"nurture": 1,
+					"orbit": 1,
+					"pantry": 1,
+					"paper": 1,
+					"reach": 1,
+					"roots": 1,
+					"sentinel": 1,
+					"spore": 1,
+					"strike": 1,
+					"watch": 2
+				},
+				"remaining": 160500,
+				"simulated_after": 0,
+				"spent": 167900,
+				"style": "balanced",
+				"uses_random_game_income": false
+			},
+			"guard_contribution": {
+				"1": {
+					"actor": "bigmouth",
+					"damage": 41,
+					"hp_damage_taken": 4,
+					"intercepts": 4,
+					"overkill": 9,
+					"physical_damage": 41,
+					"ready_no_target_ticks": 5372
+				},
+				"2": {
+					"actor": "fog",
+					"arcane_damage": 255,
+					"damage": 255,
+					"hp_damage_taken": 10,
+					"overkill": 1,
+					"passive_slow_target_ticks": 15075,
+					"pulse_slow_targets": 79,
+					"ready_no_target_ticks": 1659
+				},
+				"3": {
+					"actor": "mushroom",
+					"damage": 448,
+					"effective_armadillo": 60,
+					"effective_shell_slime": 51,
+					"effective_shell_thrower": 5,
+					"effective_slime": 221,
+					"effective_slimelet": 38,
+					"effective_sprout_slime": 73,
+					"hits_armadillo": 10,
+					"hits_shell_slime": 16,
+					"hits_shell_thrower": 1,
+					"hits_slime": 29,
+					"hits_slimelet": 6,
+					"hits_sprout_slime": 12,
+					"mushroom_attacks": 24,
+					"overkill": 41,
+					"physical_damage": 448,
+					"ready_no_target_ticks": 4557,
+					"splash_damage": 285,
+					"splash_targets": 50
+				},
+				"4": {
+					"actor": "deepseek",
+					"arcane_damage": 1345,
+					"damage": 1345,
+					"hp_damage_taken": 50,
+					"overkill": 151,
+					"push_targets": 76,
+					"ready_no_target_ticks": 1038
+				},
+				"5": {
+					"actor": "healer",
+					"healing": 577,
+					"hp_damage_taken": 60,
+					"ready_no_target_ticks": 0
+				},
+				"6": {
+					"actor": "deepseek",
+					"arcane_damage": 1093,
+					"damage": 1093,
+					"hp_damage_taken": 10,
+					"overkill": 132,
+					"push_targets": 67,
+					"ready_no_target_ticks": 1550
+				},
+				"33": {
+					"actor": "healer",
+					"healing": 84,
+					"ready_no_target_ticks": 0
+				},
+				"61": {
+					"actor": "longneck",
+					"damage": 302,
+					"overkill": 68,
+					"physical_damage": 302,
+					"ready_no_target_ticks": 2057
+				},
+				"62": {
+					"actor": "bigmouth",
+					"damage": 841,
+					"hp_damage_taken": 544,
+					"intercepts": 506,
+					"overkill": 54,
+					"physical_damage": 841,
+					"ready_no_target_ticks": 1006,
+					"shield_absorbed": 20
+				},
+				"80": {
+					"actor": "mushroom",
+					"damage": 827,
+					"effective_armadillo": 51,
+					"effective_brass_beetle": 18,
+					"effective_burrow_mole": 131,
+					"effective_roller": 49,
+					"effective_shell_slime": 91,
+					"effective_shell_thrower": 3,
+					"effective_slime": 338,
+					"effective_slimelet": 37,
+					"effective_sprout_slime": 109,
+					"hits_armadillo": 6,
+					"hits_brass_beetle": 3,
+					"hits_burrow_mole": 20,
+					"hits_roller": 6,
+					"hits_shell_slime": 28,
+					"hits_shell_thrower": 1,
+					"hits_slime": 47,
+					"hits_slimelet": 4,
+					"hits_sprout_slime": 18,
+					"mushroom_attacks": 48,
+					"overkill": 68,
+					"physical_damage": 827,
+					"ready_no_target_ticks": 425,
+					"splash_damage": 478,
+					"splash_targets": 85
+				},
+				"81": {
+					"actor": "claude",
+					"arcane_damage": 491,
+					"damage": 491,
+					"overkill": 34,
+					"ready_no_target_ticks": 224,
+					"seal_slow_targets": 41,
+					"shield_granted": 115
+				},
+				"124": {
+					"actor": "fog",
+					"arcane_damage": 83,
+					"damage": 83,
+					"overkill": 3,
+					"passive_slow_target_ticks": 5683,
+					"pulse_slow_targets": 25,
+					"ready_no_target_ticks": 281
+				}
+			},
+			"has_harvest_boost": true,
+			"hp": 10,
+			"kills": 175,
+			"leak_damage": 0,
+			"leaks": 0,
+			"level": "G099",
+			"opening": {
+				"assist_used": false,
+				"balance_revision": "S5-2",
+				"campaign_rules": 2,
+				"content_revision": 3,
+				"coverage": [],
+				"crops": {
+					"daikon": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 4,
+						"waves": 2
+					},
+					"edamame": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 1,
+						"food": 7,
+						"waves": 3
+					},
+					"leafy": {
+						"available": true,
+						"cost": 0,
+						"fertile_bonus": 0,
+						"food": 2,
+						"waves": 1
+					}
+				},
+				"first_wave": [
+					{
+						"at_tick": 0,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 38,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 76,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 114,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 152,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 190,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 228,
+						"enemy": "slime",
+						"lane": 2
+					},
+					{
+						"at_tick": 252,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 290,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 328,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 366,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 404,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 442,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 480,
+						"enemy": "slime",
+						"lane": 3
+					},
+					{
+						"at_tick": 504,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 542,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 580,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 618,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 656,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 694,
+						"enemy": "armadillo",
+						"lane": 0
+					},
+					{
+						"at_tick": 724,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 762,
+						"enemy": "frost_moth",
+						"lane": 1
+					},
+					{
+						"at_tick": 800,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 838,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 876,
+						"enemy": "slime",
+						"lane": 1
+					},
+					{
+						"at_tick": 914,
+						"enemy": "slime",
+						"lane": 1
+					}
+				],
+				"goal": "survive",
+				"lanes": 4,
+				"level": "G099",
+				"level_initial_food": 11,
+				"plots": [
+					{
+						"crop": "daikon",
+						"fertile": true,
+						"growth": 2,
+						"harvest_food": 6,
+						"index": 0,
+						"mature": true,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 1,
+						"mature": false,
+						"maturity": 2
+					},
+					{
+						"crop": "",
+						"fertile": false,
+						"growth": -1,
+						"harvest_food": 0,
+						"index": 2,
+						"mature": false,
+						"maturity": 2
+					}
+				],
+				"prices": {
+					"bell": 3,
+					"bigmouth": 2,
+					"claude": 4,
+					"deepseek": 4,
+					"fog": 3,
+					"healer": 2,
+					"longneck": 5,
+					"mushroom": 5
+				},
+				"profile": "progression",
+				"raw_initial_food": 11,
+				"raw_team_cap": 12,
+				"recruits": [
+					"bigmouth",
+					"healer",
+					"fog",
+					"mushroom",
+					"longneck",
+					"bell",
+					"deepseek",
+					"claude"
+				],
+				"runtime_initial_food": 14,
+				"shell_armor": 58,
+				"source_path": "res://data/campaign_s7/s7_1b/g099.json",
+				"sources": {
+					"cap": 0,
+					"external": 0,
+					"residual": 0,
+					"talents": 3,
+					"wave_tuning": 0
+				},
+				"stage": "S7-2B crops",
+				"stat_revision": "campaign_s7_1b",
+				"stats": {
+					"bell": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 60,
+						"radius": 202
+					},
+					"bigmouth": {
+						"damage": 10,
+						"damage_type": "physical",
+						"interval_ticks": 21,
+						"radius": 104
+					},
+					"claude": {
+						"damage": 7,
+						"damage_type": "arcane",
+						"interval_ticks": 28,
+						"radius": 220
+					},
+					"deepseek": {
+						"damage": 8,
+						"damage_type": "arcane",
+						"interval_ticks": 24,
+						"radius": 228
+					},
+					"fog": {
+						"damage": 2,
+						"damage_type": "arcane",
+						"interval_ticks": 30,
+						"radius": 180
+					},
+					"healer": {
+						"damage": 0,
+						"damage_type": "none",
+						"interval_ticks": 32,
+						"radius": 204
+					},
+					"longneck": {
+						"damage": 9,
+						"damage_type": "physical",
+						"interval_ticks": 22,
+						"radius": 204
+					},
+					"mushroom": {
+						"damage": 10,
+						"damage_type": "physical",
+						"interval_ticks": 40,
+						"radius": 228
+					}
+				},
+				"team_cap": 12,
+				"tree": [
+					"roots",
+					"watch",
+					"bark",
+					"herbs",
+					"reach",
+					"strike",
+					"commands",
+					"aid",
+					"spore",
+					"nurture",
+					"paper",
+					"orbit",
+					"pantry",
+					"harvest_yield",
+					"sentinel",
+					"front_guard",
+					"harvest_shield"
+				],
+				"tuning_revision": "",
+				"wave_count": 6
+			},
+			"opening_count": 6,
+			"opening_recruit_cost": 20,
+			"operations": 49,
+			"outcome": "victory",
+			"policy": "mixed_crops",
+			"profile": "C",
+			"report": {
+				"actors": {
+					"bigmouth": {
+						"damage": 882,
+						"heal": 0,
+						"shield_absorbed": 20,
+						"shield_granted": 20
+					},
+					"claude": {
+						"damage": 491,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 40
+					},
+					"deepseek": {
+						"damage": 2438,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 20
+					},
+					"fog": {
+						"damage": 338,
+						"heal": 0,
+						"shield_absorbed": 0,
+						"shield_granted": 25
+					},
+					"healer": {
+						"damage": 0,
+						"heal": 661,
+						"shield_absorbed": 0,
+						"shield_granted": 10
+					},
+					"longneck": {
+						"damage": 302,
+						"heal": 0,
+						"shield_absorbed": 0
+					},
+					"mushroom": {
+						"damage": 1275,
+						"heal": 0,
+						"shield_absorbed": 0
+					},
+					"tool": {
+						"damage": 138,
+						"heal": 0,
+						"shield_absorbed": 0
+					}
+				},
+				"basket_damage": [],
+				"buff_coverage": [],
+				"buffed_attacks": 0,
+				"commands": [
+					{
+						"event_id": "mission_1_tool_0",
+						"id": "whistle_focus",
+						"targets": [
+							35
+						],
+						"tick": 72,
+						"wave": 1
+					},
+					{
+						"event_id": "mission_1_tool_1",
+						"id": "whistle_focus",
+						"targets": [
+							93
+						],
+						"tick": 228,
+						"wave": 3
+					},
+					{
+						"event_id": "mission_1_tool_2",
+						"id": "whistle_focus",
+						"targets": [
+							141
+						],
+						"tick": 384,
+						"wave": 4
+					},
+					{
+						"event_id": "mission_1_tool_3",
+						"id": "whistle_focus",
+						"targets": [
+							156
+						],
+						"tick": 60,
+						"wave": 5
+					},
+					{
+						"event_id": "mission_1_tool_4",
+						"id": "whistle_focus",
+						"targets": [
+							156
+						],
+						"tick": 84,
+						"wave": 5
+					},
+					{
+						"event_id": "mission_1_tool_5",
+						"id": "whistle_focus",
+						"targets": [
+							169
+						],
+						"tick": 336,
+						"wave": 5
+					}
+				],
+				"contacts": [],
+				"damage": 5864,
+				"elite": false,
+				"facility_events": [
+					{
+						"facility": "root_trap",
+						"slot": 0,
+						"targets": [
+							143
+						],
+						"wave": 5
+					},
+					{
+						"facility": "root_trap",
+						"slot": 0,
+						"targets": [
+							155
+						],
+						"wave": 6
+					}
+				],
+				"goal": {
+					"cart": {
+						"arrived": false,
+						"distance": 0.0,
+						"hp": 6,
+						"spawned": false
+					},
+					"hp": [],
+					"kind": "survive",
+					"result": "success"
+				},
+				"harvest": 11,
+				"heal": 661,
+				"leaks": [],
+				"level": "G099",
+				"mission": "mission_1",
+				"modifier": "",
+				"objective": {
+					"active": false,
+					"done": false,
+					"hp": 3
+				},
+				"outcome": "victory",
+				"push_distance": 6759.6,
+				"retry": false,
+				"route": "G099_map",
+				"seal_absorbed": 20,
+				"seal_shield": 115,
+				"seed": 220141599,
+				"shield_absorbed": 20,
+				"shield_granted": 115,
+				"skills": {
+					"seal": 19,
+					"thick_mist": 29,
+					"tidal": 66
+				},
+				"slow_targets": [
+					11,
+					12,
+					14,
+					15,
+					21,
+					13,
+					16,
+					22,
+					23,
+					17,
+					24,
+					19,
+					18,
+					25,
+					20,
+					26,
+					27,
+					28,
+					29,
+					30,
+					31,
+					32,
+					38,
+					41,
+					36,
+					47,
+					44,
+					46,
+					40,
+					43,
+					39,
+					50,
+					37,
+					34,
+					49,
+					45,
+					42,
+					35,
+					52,
+					53,
+					48,
+					51,
+					57,
+					58,
+					59,
+					60,
+					63,
+					64,
+					67,
+					70,
+					73,
+					72,
+					82,
+					84,
+					86,
+					88,
+					85,
+					87,
+					89,
+					101,
+					104,
+					95,
+					94,
+					97,
+					100,
+					103,
+					106,
+					110,
+					111,
+					112,
+					108,
+					96,
+					113,
+					114,
+					115,
+					116,
+					117,
+					118,
+					119,
+					120,
+					121,
+					122,
+					123,
+					125,
+					126,
+					127,
+					128,
+					129,
+					130,
+					131,
+					132,
+					134,
+					135,
+					138,
+					140,
+					137,
+					142,
+					133,
+					136,
+					145,
+					139,
+					141,
+					143,
+					147,
+					148,
+					146,
+					144,
+					150,
+					151,
+					153,
+					154,
+					156,
+					158,
+					160,
+					162,
+					155,
+					157,
+					163,
+					165,
+					167,
+					159,
+					161,
+					164,
+					166,
+					168,
+					170,
+					171,
+					175,
+					176,
+					177,
+					178,
+					179,
+					180,
+					181,
+					174,
+					182,
+					184,
+					185,
+					183,
+					186,
+					187
+				],
+				"snail_heal": 0,
+				"tool_hits": 6,
+				"variant": "A",
+				"waves": [
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 0,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 1
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 1,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 2
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 2,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 3
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 2,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 4
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 3,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 5
+					},
+					{
+						"feedback": "这一波无人漏菜 · 可调整后排覆盖",
+						"food": 10,
+						"hp": 10,
+						"leaks": 0,
+						"wave": 6
+					}
+				]
+			},
+			"roster": [
+				"bigmouth",
+				"fog",
+				"mushroom",
+				"deepseek",
+				"healer",
+				"longneck",
+				"mushroom",
+				"deepseek",
+				"claude",
+				"healer"
+			],
+			"seconds": 273.85,
+			"seed": 3448817708,
+			"stage": "S7-2B crops",
+			"start_food": 14,
+			"tools": [
+				"mission_1_tool_0",
+				"mission_1_tool_1",
+				"mission_1_tool_2",
+				"mission_1_tool_3",
+				"mission_1_tool_4",
+				"mission_1_tool_5"
+			],
+			"waves": [
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 848,
+					"food_end": 2,
+					"food_open": 14,
+					"food_start": 0,
+					"guardians_end": 6,
+					"guardians_start": 6,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						}
+					],
+					"healing": 0,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0
+					],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "daikon",
+							"fertile": true,
+							"growth": 2,
+							"harvest_food": 6,
+							"index": 0,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 66.8,
+					"ticks": 1336,
+					"wave": 1,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 943,
+					"food_end": 1,
+					"food_open": 2,
+					"food_start": 3,
+					"guardians_end": 7,
+					"guardians_start": 7,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						}
+					],
+					"healing": 120,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 19,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 54.9,
+					"ticks": 1098,
+					"wave": 2,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 540,
+					"food_end": 2,
+					"food_open": 1,
+					"food_start": 2,
+					"guardians_end": 9,
+					"guardians_start": 9,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						}
+					],
+					"healing": 122,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						2
+					],
+					"peak_enemies": 9,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 3,
+							"harvest_food": 8,
+							"index": 2,
+							"mature": true,
+							"maturity": 3
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 3
+						}
+					],
+					"seconds": 35.2,
+					"ticks": 704,
+					"wave": 3,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1220,
+					"food_end": 2,
+					"food_open": 2,
+					"food_start": 4,
+					"guardians_end": 11,
+					"guardians_start": 11,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						}
+					],
+					"healing": 98,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1
+					],
+					"peak_enemies": 22,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "edamame",
+							"fertile": false,
+							"growth": 3,
+							"harvest_food": 8,
+							"index": 2,
+							"mature": true,
+							"maturity": 3
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 38.9,
+					"ticks": 778,
+					"wave": 4,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1085,
+					"food_end": 5,
+					"food_open": 2,
+					"food_start": 5,
+					"guardians_end": 12,
+					"guardians_start": 12,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"healing": 188,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [
+						0,
+						1,
+						2
+					],
+					"peak_enemies": 17,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 1,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 2,
+							"mature": true,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 1,
+							"mature": true,
+							"maturity": 2
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 0,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 39.5,
+					"ticks": 790,
+					"wave": 5,
+					"wave_food": 0
+				},
+				{
+					"basket_hp_end": [],
+					"basket_hp_start": [],
+					"effective_damage": 1228,
+					"food_end": 10,
+					"food_open": 5,
+					"food_start": 16,
+					"guardians_end": 12,
+					"guardians_start": 12,
+					"guards_end": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 95,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"guards_start": [
+						{
+							"actor": "bigmouth",
+							"hp": 94,
+							"id": 1,
+							"pad": 5
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 2,
+							"pad": 6
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 3,
+							"pad": 9
+						},
+						{
+							"actor": "deepseek",
+							"hp": 46,
+							"id": 4,
+							"pad": 10
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 5,
+							"pad": 2
+						},
+						{
+							"actor": "deepseek",
+							"hp": 36,
+							"id": 6,
+							"pad": 4
+						},
+						{
+							"actor": "healer",
+							"hp": 44,
+							"id": 33,
+							"pad": 7
+						},
+						{
+							"actor": "longneck",
+							"hp": 44,
+							"id": 61,
+							"pad": 11
+						},
+						{
+							"actor": "bigmouth",
+							"hp": 98,
+							"id": 62,
+							"pad": 1
+						},
+						{
+							"actor": "mushroom",
+							"hp": 40,
+							"id": 80,
+							"pad": 8
+						},
+						{
+							"actor": "claude",
+							"hp": 46,
+							"id": 81,
+							"pad": 0
+						},
+						{
+							"actor": "fog",
+							"hp": 40,
+							"id": 124,
+							"pad": 3
+						}
+					],
+					"healing": 133,
+					"hp_end": 10,
+					"hp_start": 10,
+					"leak_damage": 0,
+					"leak_events": [],
+					"leaks": 0,
+					"matured": [],
+					"peak_enemies": 14,
+					"peak_late_hp": 0.0,
+					"plots_end": [
+						{
+							"crop": "",
+							"fertile": true,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"plots_open": [
+						{
+							"crop": "leafy",
+							"fertile": true,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 0,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "leafy",
+							"fertile": false,
+							"growth": 1,
+							"harvest_food": 3,
+							"index": 1,
+							"mature": true,
+							"maturity": 1
+						},
+						{
+							"crop": "daikon",
+							"fertile": false,
+							"growth": 2,
+							"harvest_food": 5,
+							"index": 2,
+							"mature": true,
+							"maturity": 2
+						}
+					],
+					"plots_start": [
+						{
+							"crop": "",
+							"fertile": true,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 0,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 1,
+							"mature": false,
+							"maturity": 1
+						},
+						{
+							"crop": "",
+							"fertile": false,
+							"growth": -1,
+							"harvest_food": 0,
+							"index": 2,
+							"mature": false,
+							"maturity": 2
+						}
+					],
+					"seconds": 38.55,
+					"ticks": 771,
+					"wave": 6,
+					"wave_food": 0
+				}
+			]
+		}
+	]
+}
