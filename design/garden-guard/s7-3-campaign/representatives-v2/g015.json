@@ -1,0 +1,392 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "chapter": 2,
+  "chapter_name": "春芽萝卜田 · 2",
+  "content_revision": 4,
+  "elite_offer": true,
+  "enabled_terrain": [
+    "highground"
+  ],
+  "first_clear_unlocks": [],
+  "goal": "harvest",
+  "granary_hp": 10,
+  "hp_multiplier": 0.991,
+  "id": "G015",
+  "initial_food": 6,
+  "legacy_milestone": "",
+  "map": "M02",
+  "name": "015 · 双畦收获课",
+  "note": "留下成熟作物交单，另一块田用于补粮。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        2
+      ],
+      [
+        7,
+        5
+      ]
+    ],
+    "fertile_plot": 0,
+    "highground_pad": 2,
+    "id": "G015_map",
+    "name": "前沿合守",
+    "pad_cells": [
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        7,
+        4
+      ]
+    ]
+  },
+  "route_pool": [
+    "G015_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 5,
+  "unlock_after": "G014",
+  "campaign_rules": 2,
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "侧路快攻",
+      "profile": "rush",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 24,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 48,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 80,
+          "enemy": "wind_hare",
+          "lane": 1
+        },
+        {
+          "at_tick": 104,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 128,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 7.3,
+      "formation": "rush"
+    },
+    {
+      "name": "密集团",
+      "profile": "swarm",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 39,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 8
+        },
+        {
+          "at_tick": 75,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 77,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 114,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 116,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 153,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 155,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 191,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 12.0,
+      "formation": "swarm"
+    },
+    {
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 76,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 80,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 152,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 156,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 232,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 7.2,
+      "formation": "patrol"
+    },
+    {
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 49,
+          "enemy": "shell_thrower",
+          "lane": 1,
+          "throw_damage": 8
+        },
+        {
+          "at_tick": 75,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 99,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 124,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 148,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 174,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 197,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 223,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 272,
+          "enemy": "armadillo",
+          "lane": 0
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 13.8,
+      "formation": "concentrated"
+    }
+  ],
+  "region_id": "region-01",
+  "chapter_id": "chapter-02",
+  "map_template": "g015",
+  "difficulty": "standard",
+  "strategy_hint": "留下成熟作物交单，另一块田用于补粮。",
+  "economy": {},
+  "mechanics": {
+    "version": 1,
+    "rules": [],
+    "orders": {
+      "leafy": 2,
+      "daikon": 1
+    },
+    "briefing": "留下成熟作物交单，另一块田用于补粮。"
+  },
+  "formation_revision": 1
+}

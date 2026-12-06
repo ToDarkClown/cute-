@@ -1,0 +1,431 @@
+{
+  "id": "G075",
+  "name": "075 · 溪谷集货",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 5,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "harvest",
+  "chapter": 8,
+  "chapter_name": "盛夏溪谷 · 8",
+  "initial_food": 10,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.1,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": "G074",
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "route_pool": [
+    "G075_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        0
+      ],
+      [
+        7,
+        4
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 2,
+    "id": "G075_map",
+    "name": "田间三味单",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        7,
+        3
+      ]
+    ]
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "订单和招募争用同一批成熟作物。",
+    "rules": [],
+    "orders": {
+      "leafy": 2,
+      "daikon": 1,
+      "edamame": 2
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "先种慢茬",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 48,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 94,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 96,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 136,
+          "lane": 1,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 144,
+          "lane": 0,
+          "enemy": "wind_hare"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 2,
+      "name": "快脚收田",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 35,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 70,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 80,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 105,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 122,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 140,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 164,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 3,
+      "name": "上埂重壳",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 37,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 68,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 102,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 102,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 136,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 140,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 178,
+          "lane": 1,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 4,
+      "name": "投单窗口",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 46,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 85,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 92,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 127,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 138,
+          "lane": 1,
+          "enemy": "herb_snail"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 5,
+      "name": "货与粮两用",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 37,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 48,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 60,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 85,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 90,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 120,
+          "lane": 0,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 122,
+          "lane": 1,
+          "enemy": "herb_snail"
+        },
+        {
+          "at_tick": 159,
+          "lane": 1,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 196,
+          "lane": 1,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "patrol"
+    }
+  ],
+  "note": "订单和招募争用同一批成熟作物。",
+  "region_id": "region-02",
+  "chapter_id": "chapter-08",
+  "map_template": "s7m05",
+  "difficulty": "advanced",
+  "strategy_hint": "订单和招募争用同一批成熟作物。",
+  "economy": {},
+  "formation_revision": 1
+}

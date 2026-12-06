@@ -1,0 +1,27 @@
+{
+  "engine_inputs_sha256": "4788bdfb14bc94a8c6f4a4345eca33af75f082bec58c6b6ce3752d14129b8db7",
+  "catalog": "review-catalog",
+  "files": {
+    "G125": "a392b00d1ea00787a72f723612c10a10fcef25ef75a880b61faf8ed31c61480b",
+    "G150": "311cd83502ccf637374b95ab94b4f5faf6744f00a752a8e8f6300f6cdc798aef"
+  },
+  "ids": [
+    "G125",
+    "G150"
+  ],
+  "profiles": [
+    "A",
+    "B",
+    "C-field",
+    "C-guard",
+    "C-tools",
+    "D",
+    "E",
+    "F"
+  ],
+  "policies": [
+    "mixed_story"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

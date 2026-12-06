@@ -1,0 +1,8572 @@
+{
+  "assertions": 387,
+  "failures": [],
+  "payout_by_clear": [
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    3600,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    4400,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    5200,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    6000,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    6800,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    7600,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    8400,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    9200,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    10000,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    10800,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    11150,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    11150,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    11150,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    11150,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    4350,
+    12750,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    5700,
+    4950,
+    4950,
+    4950,
+    12450,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    12450,
+    4950,
+    4950,
+    4950,
+    4950,
+    5450,
+    4950,
+    4950,
+    4950,
+    4950,
+    12450,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    12450,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    4950,
+    14050,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    13850,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    13850,
+    5550,
+    5550,
+    5550,
+    5550,
+    6050,
+    5550,
+    5550,
+    5550,
+    5550,
+    13850,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    13850,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    5550,
+    15450,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    15100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6850,
+    6100,
+    6100,
+    6100,
+    15100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6600,
+    6100,
+    6100,
+    6100,
+    6100,
+    15100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    14750,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    6100,
+    16700
+  ],
+  "profiles": {
+    "A": {
+      "budget": 0,
+      "id": "A",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然零天赋",
+      "opening": 6000,
+      "purchases": [],
+      "ranks": {},
+      "remaining": 1558050,
+      "simulated_after": 300,
+      "spent": 0,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "B": {
+      "budget": 280449,
+      "id": "B",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然低养成",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 2,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 11,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 22,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 32,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 41,
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "after": 50,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 58,
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "after": 66,
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "after": 73,
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "after": 82,
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "after": 90,
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "after": 100,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 110,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 120,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 129,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 140,
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "after": 150,
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "after": 162,
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "after": 176,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "after": 186,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "after": 199,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "after": 211,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 225,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 238,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 250,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "after": 262,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "after": 275,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 290,
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        }
+      ],
+      "ranks": {
+        "aid": 2,
+        "bark": 2,
+        "commands": 1,
+        "front_guard": 1,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "herbs": 2,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 2,
+        "spec_bigmouth": 1,
+        "spec_claude": 1,
+        "spec_healer": 1,
+        "spec_mushroom": 1,
+        "spore": 2,
+        "strike": 2,
+        "watch": 2
+      },
+      "remaining": 1291650,
+      "simulated_after": 300,
+      "spent": 266400,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "C": {
+      "budget": 810186,
+      "id": "C",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然正常养成 · 均衡",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 2,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 7,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 11,
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "after": 16,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 20,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 24,
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "after": 29,
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "after": 32,
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "after": 37,
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "after": 41,
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "after": 48,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 51,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 57,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 61,
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "after": 66,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 71,
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "after": 77,
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "after": 82,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "after": 88,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "after": 92,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "after": 99,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "after": 104,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 110,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 116,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 121,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "after": 128,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 134,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "front_guard",
+          "rank": 2
+        },
+        {
+          "after": 141,
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        },
+        {
+          "after": 149,
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "after": 155,
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "after": 162,
+          "cost": 22500,
+          "gate": "G105",
+          "id": "aid",
+          "rank": 3
+        },
+        {
+          "after": 170,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "after": 180,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "after": 188,
+          "cost": 24000,
+          "gate": "G105",
+          "id": "spore",
+          "rank": 3
+        },
+        {
+          "after": 197,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "after": 204,
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "after": 214,
+          "cost": 32500,
+          "gate": "G140",
+          "id": "sentinel",
+          "rank": 3
+        },
+        {
+          "after": 222,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_claude",
+          "rank": 2
+        },
+        {
+          "after": 233,
+          "cost": 38000,
+          "gate": "G180",
+          "id": "bark",
+          "rank": 4
+        },
+        {
+          "after": 245,
+          "cost": 39500,
+          "gate": "G180",
+          "id": "herbs",
+          "rank": 4
+        },
+        {
+          "after": 257,
+          "cost": 40000,
+          "gate": "G130",
+          "id": "strike",
+          "rank": 3
+        },
+        {
+          "after": 268,
+          "cost": 42000,
+          "gate": "G180",
+          "id": "aid",
+          "rank": 4
+        },
+        {
+          "after": 280,
+          "cost": 45000,
+          "gate": "G180",
+          "id": "spore",
+          "rank": 4
+        },
+        {
+          "after": 293,
+          "cost": 48000,
+          "gate": "G165",
+          "id": "front_guard",
+          "rank": 3
+        }
+      ],
+      "ranks": {
+        "aid": 4,
+        "bark": 4,
+        "commands": 1,
+        "front_guard": 3,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "herbs": 4,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "spec_bigmouth": 2,
+        "spec_claude": 2,
+        "spec_healer": 2,
+        "spec_mushroom": 2,
+        "spore": 4,
+        "strike": 3,
+        "watch": 3
+      },
+      "remaining": 776150,
+      "simulated_after": 300,
+      "spent": 781900,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "C-field": {
+      "budget": 810186,
+      "id": "C-field",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然正常养成 · 种植",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 2,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 7,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 12,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 17,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 24,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 34,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "after": 40,
+          "cost": 10000,
+          "gate": "G035",
+          "id": "care",
+          "rank": 1
+        },
+        {
+          "after": 48,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "after": 51,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 57,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 63,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "after": 68,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 75,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "after": 82,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 89,
+          "cost": 16000,
+          "gate": "G075",
+          "id": "care",
+          "rank": 2
+        },
+        {
+          "after": 96,
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        },
+        {
+          "after": 102,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 108,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 113,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_longneck",
+          "rank": 1
+        },
+        {
+          "after": 120,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 126,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "front_guard",
+          "rank": 2
+        },
+        {
+          "after": 133,
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "after": 140,
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "after": 150,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "after": 159,
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "after": 167,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "after": 180,
+          "cost": 40000,
+          "gate": "G130",
+          "id": "strike",
+          "rank": 3
+        },
+        {
+          "after": 191,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_longneck",
+          "rank": 2
+        },
+        {
+          "after": 201,
+          "cost": 38000,
+          "gate": "G180",
+          "id": "bark",
+          "rank": 4
+        },
+        {
+          "after": 213,
+          "cost": 39000,
+          "gate": "G155",
+          "id": "care",
+          "rank": 3
+        },
+        {
+          "after": 221,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "after": 233,
+          "cost": 39500,
+          "gate": "G180",
+          "id": "herbs",
+          "rank": 4
+        },
+        {
+          "after": 248,
+          "cost": 48000,
+          "gate": "G165",
+          "id": "front_guard",
+          "rank": 3
+        },
+        {
+          "after": 262,
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_bigmouth",
+          "rank": 3
+        },
+        {
+          "after": 280,
+          "cost": 72000,
+          "gate": "G250",
+          "id": "bark",
+          "rank": 5
+        }
+      ],
+      "ranks": {
+        "bark": 5,
+        "care": 3,
+        "front_guard": 3,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "herbs": 4,
+        "nurture": 1,
+        "pantry": 1,
+        "reach": 1,
+        "roots": 1,
+        "spec_bigmouth": 3,
+        "spec_healer": 2,
+        "spec_longneck": 2,
+        "spec_mushroom": 2,
+        "strike": 3,
+        "watch": 3
+      },
+      "remaining": 821550,
+      "simulated_after": 300,
+      "spent": 736500,
+      "style": "field",
+      "uses_random_game_income": false
+    },
+    "C-guard": {
+      "budget": 810186,
+      "id": "C-guard",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然正常养成 · 守卫",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 2,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 7,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 11,
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "after": 16,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 20,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 24,
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "after": 30,
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "after": 34,
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "after": 40,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 50,
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "after": 51,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 56,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 62,
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "after": 67,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 74,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 100,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "after": 100,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_longneck",
+          "rank": 1
+        },
+        {
+          "after": 100,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_deepseek",
+          "rank": 1
+        },
+        {
+          "after": 104,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 107,
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "after": 113,
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "after": 122,
+          "cost": 24000,
+          "gate": "G105",
+          "id": "spore",
+          "rank": 3
+        },
+        {
+          "after": 132,
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "after": 145,
+          "cost": 32500,
+          "gate": "G140",
+          "id": "sentinel",
+          "rank": 3
+        },
+        {
+          "after": 154,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_claude",
+          "rank": 2
+        },
+        {
+          "after": 164,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_longneck",
+          "rank": 2
+        },
+        {
+          "after": 176,
+          "cost": 40000,
+          "gate": "G130",
+          "id": "strike",
+          "rank": 3
+        },
+        {
+          "after": 189,
+          "cost": 38000,
+          "gate": "G180",
+          "id": "bark",
+          "rank": 4
+        },
+        {
+          "after": 198,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_deepseek",
+          "rank": 2
+        },
+        {
+          "after": 210,
+          "cost": 39500,
+          "gate": "G180",
+          "id": "herbs",
+          "rank": 4
+        },
+        {
+          "after": 218,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "after": 230,
+          "cost": 45000,
+          "gate": "G180",
+          "id": "spore",
+          "rank": 4
+        },
+        {
+          "after": 252,
+          "cost": 72000,
+          "gate": "G250",
+          "id": "bark",
+          "rank": 5
+        },
+        {
+          "after": 266,
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_claude",
+          "rank": 3
+        },
+        {
+          "after": 286,
+          "cost": 74000,
+          "gate": "G250",
+          "id": "herbs",
+          "rank": 5
+        }
+      ],
+      "ranks": {
+        "bark": 5,
+        "herbs": 5,
+        "orbit": 1,
+        "paper": 1,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "spec_bigmouth": 2,
+        "spec_claude": 3,
+        "spec_deepseek": 2,
+        "spec_longneck": 2,
+        "spore": 4,
+        "strike": 3,
+        "watch": 3
+      },
+      "remaining": 802750,
+      "simulated_after": 300,
+      "spent": 755300,
+      "style": "guard",
+      "uses_random_game_income": false
+    },
+    "C-tools": {
+      "budget": 810186,
+      "id": "C-tools",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然正常养成 · 技能设施",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 5,
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "after": 12,
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "after": 20,
+          "cost": 9000,
+          "gate": "",
+          "id": "bomb",
+          "rank": 1
+        },
+        {
+          "after": 24,
+          "cost": 6500,
+          "gate": "G020",
+          "id": "pod",
+          "rank": 1
+        },
+        {
+          "after": 30,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "bomb_force",
+          "rank": 1
+        },
+        {
+          "after": 37,
+          "cost": 9000,
+          "gate": "",
+          "id": "hedge",
+          "rank": 1
+        },
+        {
+          "after": 42,
+          "cost": 8000,
+          "gate": "G028",
+          "id": "trap",
+          "rank": 1
+        },
+        {
+          "after": 49,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "bomb_reach",
+          "rank": 1
+        },
+        {
+          "after": 54,
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "after": 60,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "bomb_finish",
+          "rank": 1
+        },
+        {
+          "after": 67,
+          "cost": 12000,
+          "gate": "G060",
+          "id": "pod",
+          "rank": 2
+        },
+        {
+          "after": 73,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "signal",
+          "rank": 1
+        },
+        {
+          "after": 79,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "whistle_force",
+          "rank": 1
+        },
+        {
+          "after": 84,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "whistle_duration",
+          "rank": 1
+        },
+        {
+          "after": 90,
+          "cost": 14000,
+          "gate": "G060",
+          "id": "bomb_force",
+          "rank": 2
+        },
+        {
+          "after": 95,
+          "cost": 14000,
+          "gate": "G075",
+          "id": "trap",
+          "rank": 2
+        },
+        {
+          "after": 100,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_fog",
+          "rank": 1
+        },
+        {
+          "after": 107,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bell",
+          "rank": 1
+        },
+        {
+          "after": 112,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 119,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 125,
+          "cost": 18000,
+          "gate": "G070",
+          "id": "signal",
+          "rank": 2
+        },
+        {
+          "after": 132,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "bomb_finish",
+          "rank": 2
+        },
+        {
+          "after": 140,
+          "cost": 22500,
+          "gate": "G105",
+          "id": "aid",
+          "rank": 3
+        },
+        {
+          "after": 150,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_fog",
+          "rank": 2
+        },
+        {
+          "after": 160,
+          "cost": 30000,
+          "gate": "G150",
+          "id": "pod",
+          "rank": 3
+        },
+        {
+          "after": 170,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bell",
+          "rank": 2
+        },
+        {
+          "after": 181,
+          "cost": 38000,
+          "gate": "G140",
+          "id": "bomb_force",
+          "rank": 3
+        },
+        {
+          "after": 191,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "after": 202,
+          "cost": 36000,
+          "gate": "G165",
+          "id": "trap",
+          "rank": 3
+        },
+        {
+          "after": 215,
+          "cost": 42000,
+          "gate": "G150",
+          "id": "signal",
+          "rank": 3
+        },
+        {
+          "after": 222,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "after": 235,
+          "cost": 42000,
+          "gate": "G180",
+          "id": "aid",
+          "rank": 4
+        },
+        {
+          "after": 250,
+          "cost": 48000,
+          "gate": "G175",
+          "id": "bomb_finish",
+          "rank": 3
+        },
+        {
+          "after": 263,
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_fog",
+          "rank": 3
+        },
+        {
+          "after": 284,
+          "cost": 77000,
+          "gate": "G250",
+          "id": "aid",
+          "rank": 5
+        }
+      ],
+      "ranks": {
+        "aid": 5,
+        "bomb": 1,
+        "bomb_finish": 3,
+        "bomb_force": 3,
+        "bomb_reach": 1,
+        "commands": 1,
+        "hedge": 1,
+        "pod": 3,
+        "roots": 1,
+        "signal": 3,
+        "spec_bell": 2,
+        "spec_fog": 3,
+        "spec_healer": 2,
+        "spec_mushroom": 2,
+        "trap": 3,
+        "whistle_duration": 1,
+        "whistle_force": 1
+      },
+      "remaining": 809150,
+      "simulated_after": 300,
+      "spent": 748900,
+      "style": "tools",
+      "uses_random_game_income": false
+    },
+    "D": {
+      "budget": 1246440,
+      "id": "D",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "自然高养成",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 0,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 4,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 8,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 10,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 13,
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "after": 16,
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "after": 20,
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "after": 22,
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "after": 25,
+          "cost": 6000,
+          "gate": "G015",
+          "id": "fog_body",
+          "rank": 1
+        },
+        {
+          "after": 29,
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "after": 31,
+          "cost": 6500,
+          "gate": "G020",
+          "id": "pod",
+          "rank": 1
+        },
+        {
+          "after": 35,
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "after": 39,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 42,
+          "cost": 9000,
+          "gate": "",
+          "id": "bomb",
+          "rank": 1
+        },
+        {
+          "after": 46,
+          "cost": 9000,
+          "gate": "",
+          "id": "hedge",
+          "rank": 1
+        },
+        {
+          "after": 50,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "tide_reach",
+          "rank": 1
+        },
+        {
+          "after": 52,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "paper_reach",
+          "rank": 1
+        },
+        {
+          "after": 55,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "bomb_force",
+          "rank": 1
+        },
+        {
+          "after": 58,
+          "cost": 7200,
+          "gate": "G022",
+          "id": "chime",
+          "rank": 1
+        },
+        {
+          "after": 60,
+          "cost": 8000,
+          "gate": "G028",
+          "id": "trap",
+          "rank": 1
+        },
+        {
+          "after": 63,
+          "cost": 8500,
+          "gate": "G031",
+          "id": "healer_body",
+          "rank": 1
+        },
+        {
+          "after": 66,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 69,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 71,
+          "cost": 9800,
+          "gate": "G042",
+          "id": "fog_stable",
+          "rank": 1
+        },
+        {
+          "after": 74,
+          "cost": 9400,
+          "gate": "G040",
+          "id": "claude_body",
+          "rank": 1
+        },
+        {
+          "after": 77,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 80,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "after": 83,
+          "cost": 10000,
+          "gate": "G035",
+          "id": "care",
+          "rank": 1
+        },
+        {
+          "after": 87,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "after": 90,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "after": 92,
+          "cost": 10500,
+          "gate": "G047",
+          "id": "chime_stable",
+          "rank": 1
+        },
+        {
+          "after": 95,
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "after": 98,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "tide_damage",
+          "rank": 1
+        },
+        {
+          "after": 100,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "paper_guard",
+          "rank": 1
+        },
+        {
+          "after": 103,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "bomb_reach",
+          "rank": 1
+        },
+        {
+          "after": 106,
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "after": 109,
+          "cost": 10500,
+          "gate": "G065",
+          "id": "fog_body",
+          "rank": 2
+        },
+        {
+          "after": 111,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "tide_health",
+          "rank": 1
+        },
+        {
+          "after": 115,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "signal",
+          "rank": 1
+        },
+        {
+          "after": 118,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "whistle_force",
+          "rank": 1
+        },
+        {
+          "after": 120,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "paper_damage",
+          "rank": 1
+        },
+        {
+          "after": 124,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "bomb_finish",
+          "rank": 1
+        },
+        {
+          "after": 127,
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "after": 130,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 134,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 138,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "whistle_duration",
+          "rank": 1
+        },
+        {
+          "after": 140,
+          "cost": 12000,
+          "gate": "G065",
+          "id": "chime",
+          "rank": 2
+        },
+        {
+          "after": 143,
+          "cost": 12000,
+          "gate": "G060",
+          "id": "pod",
+          "rank": 2
+        },
+        {
+          "after": 147,
+          "cost": 14000,
+          "gate": "G060",
+          "id": "bomb_force",
+          "rank": 2
+        },
+        {
+          "after": 150,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 153,
+          "cost": 14000,
+          "gate": "G075",
+          "id": "trap",
+          "rank": 2
+        },
+        {
+          "after": 157,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "after": 160,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_fog",
+          "rank": 1
+        },
+        {
+          "after": 163,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_longneck",
+          "rank": 1
+        },
+        {
+          "after": 167,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bell",
+          "rank": 1
+        },
+        {
+          "after": 170,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_deepseek",
+          "rank": 1
+        },
+        {
+          "after": 173,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "after": 177,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "tide_speed",
+          "rank": 1
+        },
+        {
+          "after": 180,
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        },
+        {
+          "after": 184,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "paper_health",
+          "rank": 1
+        },
+        {
+          "after": 188,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 190,
+          "cost": 15000,
+          "gate": "G070",
+          "id": "tide_damage",
+          "rank": 2
+        },
+        {
+          "after": 194,
+          "cost": 16000,
+          "gate": "G075",
+          "id": "tide_health",
+          "rank": 2
+        },
+        {
+          "after": 198,
+          "cost": 16000,
+          "gate": "G085",
+          "id": "paper_damage",
+          "rank": 2
+        },
+        {
+          "after": 200,
+          "cost": 14500,
+          "gate": "G080",
+          "id": "healer_body",
+          "rank": 2
+        },
+        {
+          "after": 204,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "front_guard",
+          "rank": 2
+        },
+        {
+          "after": 208,
+          "cost": 18000,
+          "gate": "G070",
+          "id": "signal",
+          "rank": 2
+        },
+        {
+          "after": 210,
+          "cost": 16000,
+          "gate": "G075",
+          "id": "care",
+          "rank": 2
+        },
+        {
+          "after": 214,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "bomb_finish",
+          "rank": 2
+        },
+        {
+          "after": 218,
+          "cost": 17500,
+          "gate": "G090",
+          "id": "paper_health",
+          "rank": 2
+        },
+        {
+          "after": 221,
+          "cost": 16500,
+          "gate": "G090",
+          "id": "fog_stable",
+          "rank": 2
+        },
+        {
+          "after": 224,
+          "cost": 17000,
+          "gate": "G095",
+          "id": "chime_stable",
+          "rank": 2
+        },
+        {
+          "after": 228,
+          "cost": 16000,
+          "gate": "G085",
+          "id": "claude_body",
+          "rank": 2
+        },
+        {
+          "after": 231,
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "after": 235,
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "after": 240,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "after": 244,
+          "cost": 22500,
+          "gate": "G105",
+          "id": "aid",
+          "rank": 3
+        },
+        {
+          "after": 250,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "after": 253,
+          "cost": 24000,
+          "gate": "G105",
+          "id": "spore",
+          "rank": 3
+        },
+        {
+          "after": 258,
+          "cost": 24500,
+          "gate": "G130",
+          "id": "fog_body",
+          "rank": 3
+        },
+        {
+          "after": 262,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "after": 267,
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "after": 271,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_claude",
+          "rank": 2
+        },
+        {
+          "after": 276,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_fog",
+          "rank": 2
+        },
+        {
+          "after": 280,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_longneck",
+          "rank": 2
+        },
+        {
+          "after": 286,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bell",
+          "rank": 2
+        },
+        {
+          "after": 290,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_deepseek",
+          "rank": 2
+        },
+        {
+          "after": 295,
+          "cost": 28000,
+          "gate": "G130",
+          "id": "chime",
+          "rank": 3
+        },
+        {
+          "after": 300,
+          "cost": 32500,
+          "gate": "G140",
+          "id": "sentinel",
+          "rank": 3
+        }
+      ],
+      "ranks": {
+        "aid": 3,
+        "bark": 3,
+        "bomb": 1,
+        "bomb_finish": 2,
+        "bomb_force": 2,
+        "bomb_reach": 1,
+        "care": 2,
+        "chime": 3,
+        "chime_stable": 2,
+        "claude_body": 2,
+        "commands": 1,
+        "fog_body": 3,
+        "fog_stable": 2,
+        "front_guard": 2,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "healer_body": 2,
+        "hedge": 1,
+        "herbs": 3,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "paper_damage": 2,
+        "paper_guard": 1,
+        "paper_health": 2,
+        "paper_reach": 1,
+        "pod": 2,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "signal": 2,
+        "spec_bell": 2,
+        "spec_bigmouth": 2,
+        "spec_claude": 2,
+        "spec_deepseek": 2,
+        "spec_fog": 2,
+        "spec_healer": 2,
+        "spec_longneck": 2,
+        "spec_mushroom": 2,
+        "spore": 3,
+        "strike": 2,
+        "tide_damage": 2,
+        "tide_health": 2,
+        "tide_reach": 1,
+        "tide_speed": 1,
+        "trap": 2,
+        "watch": 3,
+        "whistle_duration": 1,
+        "whistle_force": 1
+      },
+      "remaining": 313250,
+      "simulated_after": 300,
+      "spent": 1244800,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "E": {
+      "budget": 1558050,
+      "id": "E",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "当前进度预算上限",
+      "opening": 6000,
+      "purchases": [
+        {
+          "after": 0,
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "after": 0,
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "after": 2,
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "after": 5,
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "after": 8,
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "after": 10,
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "after": 13,
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "after": 15,
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "after": 18,
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "after": 20,
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "after": 23,
+          "cost": 6000,
+          "gate": "G015",
+          "id": "fog_body",
+          "rank": 1
+        },
+        {
+          "after": 26,
+          "cost": 7200,
+          "gate": "G022",
+          "id": "chime",
+          "rank": 1
+        },
+        {
+          "after": 29,
+          "cost": 6500,
+          "gate": "G020",
+          "id": "pod",
+          "rank": 1
+        },
+        {
+          "after": 31,
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "after": 35,
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "after": 38,
+          "cost": 9000,
+          "gate": "",
+          "id": "bomb",
+          "rank": 1
+        },
+        {
+          "after": 40,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "tide_reach",
+          "rank": 1
+        },
+        {
+          "after": 43,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "paper_reach",
+          "rank": 1
+        },
+        {
+          "after": 46,
+          "cost": 9000,
+          "gate": "",
+          "id": "hedge",
+          "rank": 1
+        },
+        {
+          "after": 49,
+          "cost": 8100,
+          "gate": "G010",
+          "id": "bomb_force",
+          "rank": 1
+        },
+        {
+          "after": 51,
+          "cost": 8000,
+          "gate": "G028",
+          "id": "trap",
+          "rank": 1
+        },
+        {
+          "after": 53,
+          "cost": 8500,
+          "gate": "G031",
+          "id": "healer_body",
+          "rank": 1
+        },
+        {
+          "after": 56,
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "after": 59,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "tide_damage",
+          "rank": 1
+        },
+        {
+          "after": 61,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "paper_guard",
+          "rank": 1
+        },
+        {
+          "after": 64,
+          "cost": 9800,
+          "gate": "G042",
+          "id": "fog_stable",
+          "rank": 1
+        },
+        {
+          "after": 67,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "bomb_reach",
+          "rank": 1
+        },
+        {
+          "after": 70,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "after": 72,
+          "cost": 9400,
+          "gate": "G040",
+          "id": "claude_body",
+          "rank": 1
+        },
+        {
+          "after": 75,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "after": 78,
+          "cost": 10000,
+          "gate": "G035",
+          "id": "care",
+          "rank": 1
+        },
+        {
+          "after": 80,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "after": 82,
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "after": 84,
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "after": 87,
+          "cost": 10500,
+          "gate": "G047",
+          "id": "chime_stable",
+          "rank": 1
+        },
+        {
+          "after": 90,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "after": 92,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "tide_health",
+          "rank": 1
+        },
+        {
+          "after": 95,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "paper_damage",
+          "rank": 1
+        },
+        {
+          "after": 98,
+          "cost": 13500,
+          "gate": "G010",
+          "id": "signal",
+          "rank": 1
+        },
+        {
+          "after": 100,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "after": 103,
+          "cost": 10800,
+          "gate": "G025",
+          "id": "whistle_force",
+          "rank": 1
+        },
+        {
+          "after": 105,
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "after": 108,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "bomb_finish",
+          "rank": 1
+        },
+        {
+          "after": 110,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "after": 112,
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "after": 115,
+          "cost": 12600,
+          "gate": "G040",
+          "id": "whistle_duration",
+          "rank": 1
+        },
+        {
+          "after": 118,
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "after": 120,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "after": 122,
+          "cost": 10500,
+          "gate": "G065",
+          "id": "fog_body",
+          "rank": 2
+        },
+        {
+          "after": 125,
+          "cost": 12000,
+          "gate": "G065",
+          "id": "chime",
+          "rank": 2
+        },
+        {
+          "after": 128,
+          "cost": 14000,
+          "gate": "G060",
+          "id": "bomb_force",
+          "rank": 2
+        },
+        {
+          "after": 130,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "after": 133,
+          "cost": 12000,
+          "gate": "G060",
+          "id": "pod",
+          "rank": 2
+        },
+        {
+          "after": 136,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_fog",
+          "rank": 1
+        },
+        {
+          "after": 140,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_longneck",
+          "rank": 1
+        },
+        {
+          "after": 142,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bell",
+          "rank": 1
+        },
+        {
+          "after": 145,
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_deepseek",
+          "rank": 1
+        },
+        {
+          "after": 148,
+          "cost": 14000,
+          "gate": "G075",
+          "id": "trap",
+          "rank": 2
+        },
+        {
+          "after": 150,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "tide_speed",
+          "rank": 1
+        },
+        {
+          "after": 153,
+          "cost": 15300,
+          "gate": "G060",
+          "id": "paper_health",
+          "rank": 1
+        },
+        {
+          "after": 156,
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "after": 159,
+          "cost": 15000,
+          "gate": "G070",
+          "id": "tide_damage",
+          "rank": 2
+        },
+        {
+          "after": 161,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "front_guard",
+          "rank": 2
+        },
+        {
+          "after": 164,
+          "cost": 14500,
+          "gate": "G080",
+          "id": "healer_body",
+          "rank": 2
+        },
+        {
+          "after": 168,
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        },
+        {
+          "after": 170,
+          "cost": 18000,
+          "gate": "G070",
+          "id": "signal",
+          "rank": 2
+        },
+        {
+          "after": 174,
+          "cost": 16000,
+          "gate": "G075",
+          "id": "tide_health",
+          "rank": 2
+        },
+        {
+          "after": 177,
+          "cost": 16000,
+          "gate": "G085",
+          "id": "paper_damage",
+          "rank": 2
+        },
+        {
+          "after": 180,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "after": 184,
+          "cost": 18000,
+          "gate": "G085",
+          "id": "bomb_finish",
+          "rank": 2
+        },
+        {
+          "after": 187,
+          "cost": 16000,
+          "gate": "G075",
+          "id": "care",
+          "rank": 2
+        },
+        {
+          "after": 190,
+          "cost": 17500,
+          "gate": "G090",
+          "id": "paper_health",
+          "rank": 2
+        },
+        {
+          "after": 193,
+          "cost": 16500,
+          "gate": "G090",
+          "id": "fog_stable",
+          "rank": 2
+        },
+        {
+          "after": 196,
+          "cost": 17000,
+          "gate": "G095",
+          "id": "chime_stable",
+          "rank": 2
+        },
+        {
+          "after": 199,
+          "cost": 16000,
+          "gate": "G085",
+          "id": "claude_body",
+          "rank": 2
+        },
+        {
+          "after": 201,
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "after": 204,
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "after": 208,
+          "cost": 22500,
+          "gate": "G105",
+          "id": "aid",
+          "rank": 3
+        },
+        {
+          "after": 211,
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "after": 216,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "after": 220,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "after": 224,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_claude",
+          "rank": 2
+        },
+        {
+          "after": 228,
+          "cost": 24000,
+          "gate": "G105",
+          "id": "spore",
+          "rank": 3
+        },
+        {
+          "after": 231,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_fog",
+          "rank": 2
+        },
+        {
+          "after": 236,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_longneck",
+          "rank": 2
+        },
+        {
+          "after": 240,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bell",
+          "rank": 2
+        },
+        {
+          "after": 244,
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_deepseek",
+          "rank": 2
+        },
+        {
+          "after": 248,
+          "cost": 24500,
+          "gate": "G130",
+          "id": "fog_body",
+          "rank": 3
+        },
+        {
+          "after": 252,
+          "cost": 32500,
+          "gate": "G140",
+          "id": "sentinel",
+          "rank": 3
+        },
+        {
+          "after": 257,
+          "cost": 28000,
+          "gate": "G130",
+          "id": "chime",
+          "rank": 3
+        },
+        {
+          "after": 260,
+          "cost": 30000,
+          "gate": "G150",
+          "id": "pod",
+          "rank": 3
+        },
+        {
+          "after": 266,
+          "cost": 38000,
+          "gate": "G140",
+          "id": "bomb_force",
+          "rank": 3
+        },
+        {
+          "after": 271,
+          "cost": 36000,
+          "gate": "G165",
+          "id": "trap",
+          "rank": 3
+        },
+        {
+          "after": 277,
+          "cost": 40000,
+          "gate": "G130",
+          "id": "strike",
+          "rank": 3
+        },
+        {
+          "after": 282,
+          "cost": 39000,
+          "gate": "G155",
+          "id": "care",
+          "rank": 3
+        },
+        {
+          "after": 288,
+          "cost": 35000,
+          "gate": "G165",
+          "id": "healer_body",
+          "rank": 3
+        },
+        {
+          "after": 293,
+          "cost": 38500,
+          "gate": "G170",
+          "id": "claude_body",
+          "rank": 3
+        },
+        {
+          "after": 299,
+          "cost": 38000,
+          "gate": "G180",
+          "id": "bark",
+          "rank": 4
+        }
+      ],
+      "ranks": {
+        "aid": 3,
+        "bark": 4,
+        "bomb": 1,
+        "bomb_finish": 2,
+        "bomb_force": 3,
+        "bomb_reach": 1,
+        "care": 3,
+        "chime": 3,
+        "chime_stable": 2,
+        "claude_body": 3,
+        "commands": 1,
+        "fog_body": 3,
+        "fog_stable": 2,
+        "front_guard": 2,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "healer_body": 3,
+        "hedge": 1,
+        "herbs": 3,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "paper_damage": 2,
+        "paper_guard": 1,
+        "paper_health": 2,
+        "paper_reach": 1,
+        "pod": 3,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "signal": 2,
+        "spec_bell": 2,
+        "spec_bigmouth": 2,
+        "spec_claude": 2,
+        "spec_deepseek": 2,
+        "spec_fog": 2,
+        "spec_healer": 2,
+        "spec_longneck": 2,
+        "spec_mushroom": 2,
+        "spore": 3,
+        "strike": 3,
+        "tide_damage": 2,
+        "tide_health": 2,
+        "tide_reach": 1,
+        "tide_speed": 1,
+        "trap": 3,
+        "watch": 3,
+        "whistle_duration": 1,
+        "whistle_force": 1
+      },
+      "remaining": 18750,
+      "simulated_after": 300,
+      "spent": 1539300,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "F": {
+      "budget": 0,
+      "id": "F",
+      "income": 1552050,
+      "income_source": "sequential_candidate_reward_budget",
+      "label": "全守卫零天赋",
+      "opening": 6000,
+      "purchases": [],
+      "ranks": {},
+      "remaining": 1558050,
+      "simulated_after": 300,
+      "spent": 0,
+      "style": "balanced",
+      "uses_random_game_income": false
+    },
+    "G": {
+      "budget": 8000000,
+      "future_income": 0,
+      "future_stages": 200,
+      "historical_income": 337500,
+      "id": "G",
+      "income_source": "candidate_reward_budget",
+      "label": "全成长越级压力",
+      "opening": 6000,
+      "purchases": [
+        {
+          "cost": 1500,
+          "gate": "",
+          "id": "roots",
+          "rank": 1
+        },
+        {
+          "cost": 3000,
+          "gate": "",
+          "id": "watch",
+          "rank": 1
+        },
+        {
+          "cost": 4200,
+          "gate": "G006",
+          "id": "bark",
+          "rank": 1
+        },
+        {
+          "cost": 4800,
+          "gate": "G008",
+          "id": "herbs",
+          "rank": 1
+        },
+        {
+          "cost": 5400,
+          "gate": "",
+          "id": "reach",
+          "rank": 1
+        },
+        {
+          "cost": 9000,
+          "gate": "",
+          "id": "strike",
+          "rank": 1
+        },
+        {
+          "cost": 5400,
+          "gate": "",
+          "id": "commands",
+          "rank": 1
+        },
+        {
+          "cost": 5600,
+          "gate": "G012",
+          "id": "aid",
+          "rank": 1
+        },
+        {
+          "cost": 6500,
+          "gate": "G015",
+          "id": "spore",
+          "rank": 1
+        },
+        {
+          "cost": 13500,
+          "gate": "G010",
+          "id": "nurture",
+          "rank": 1
+        },
+        {
+          "cost": 4500,
+          "gate": "",
+          "id": "paper",
+          "rank": 1
+        },
+        {
+          "cost": 4500,
+          "gate": "",
+          "id": "orbit",
+          "rank": 1
+        },
+        {
+          "cost": 10800,
+          "gate": "G025",
+          "id": "pantry",
+          "rank": 1
+        },
+        {
+          "cost": 12600,
+          "gate": "G040",
+          "id": "harvest_yield",
+          "rank": 1
+        },
+        {
+          "cost": 7400,
+          "gate": "G018",
+          "id": "sentinel",
+          "rank": 1
+        },
+        {
+          "cost": 15300,
+          "gate": "G060",
+          "id": "front_guard",
+          "rank": 1
+        },
+        {
+          "cost": 18900,
+          "gate": "G075",
+          "id": "harvest_shield",
+          "rank": 1
+        },
+        {
+          "cost": 9000,
+          "gate": "",
+          "id": "bomb",
+          "rank": 1
+        },
+        {
+          "cost": 9000,
+          "gate": "",
+          "id": "hedge",
+          "rank": 1
+        },
+        {
+          "cost": 13500,
+          "gate": "G010",
+          "id": "signal",
+          "rank": 1
+        },
+        {
+          "cost": 8100,
+          "gate": "G010",
+          "id": "tide_reach",
+          "rank": 1
+        },
+        {
+          "cost": 8100,
+          "gate": "G010",
+          "id": "paper_reach",
+          "rank": 1
+        },
+        {
+          "cost": 8100,
+          "gate": "G010",
+          "id": "bomb_force",
+          "rank": 1
+        },
+        {
+          "cost": 10800,
+          "gate": "G025",
+          "id": "tide_damage",
+          "rank": 1
+        },
+        {
+          "cost": 10800,
+          "gate": "G025",
+          "id": "paper_guard",
+          "rank": 1
+        },
+        {
+          "cost": 10800,
+          "gate": "G025",
+          "id": "bomb_reach",
+          "rank": 1
+        },
+        {
+          "cost": 10800,
+          "gate": "G025",
+          "id": "whistle_force",
+          "rank": 1
+        },
+        {
+          "cost": 12600,
+          "gate": "G040",
+          "id": "tide_health",
+          "rank": 1
+        },
+        {
+          "cost": 12600,
+          "gate": "G040",
+          "id": "paper_damage",
+          "rank": 1
+        },
+        {
+          "cost": 12600,
+          "gate": "G040",
+          "id": "bomb_finish",
+          "rank": 1
+        },
+        {
+          "cost": 12600,
+          "gate": "G040",
+          "id": "whistle_duration",
+          "rank": 1
+        },
+        {
+          "cost": 15300,
+          "gate": "G060",
+          "id": "tide_speed",
+          "rank": 1
+        },
+        {
+          "cost": 15300,
+          "gate": "G060",
+          "id": "paper_health",
+          "rank": 1
+        },
+        {
+          "cost": 6000,
+          "gate": "G015",
+          "id": "fog_body",
+          "rank": 1
+        },
+        {
+          "cost": 7200,
+          "gate": "G022",
+          "id": "chime",
+          "rank": 1
+        },
+        {
+          "cost": 6500,
+          "gate": "G020",
+          "id": "pod",
+          "rank": 1
+        },
+        {
+          "cost": 8000,
+          "gate": "G028",
+          "id": "trap",
+          "rank": 1
+        },
+        {
+          "cost": 10000,
+          "gate": "G035",
+          "id": "care",
+          "rank": 1
+        },
+        {
+          "cost": 9800,
+          "gate": "G042",
+          "id": "fog_stable",
+          "rank": 1
+        },
+        {
+          "cost": 10500,
+          "gate": "G047",
+          "id": "chime_stable",
+          "rank": 1
+        },
+        {
+          "cost": 8500,
+          "gate": "G031",
+          "id": "healer_body",
+          "rank": 1
+        },
+        {
+          "cost": 9400,
+          "gate": "G040",
+          "id": "claude_body",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bigmouth",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_healer",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_fog",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_mushroom",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_longneck",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_bell",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_deepseek",
+          "rank": 1
+        },
+        {
+          "cost": 15000,
+          "gate": "G100",
+          "id": "spec_claude",
+          "rank": 1
+        },
+        {
+          "cost": 4500,
+          "gate": "G010",
+          "id": "irrigation",
+          "rank": 1
+        },
+        {
+          "cost": 5200,
+          "gate": "G015",
+          "id": "cultivation",
+          "rank": 1
+        },
+        {
+          "cost": 6400,
+          "gate": "G025",
+          "id": "storage",
+          "rank": 1
+        },
+        {
+          "cost": 9800,
+          "gate": "G042",
+          "id": "caretaker",
+          "rank": 1
+        },
+        {
+          "cost": 9000,
+          "gate": "G065",
+          "id": "watch",
+          "rank": 2
+        },
+        {
+          "cost": 7500,
+          "gate": "G050",
+          "id": "bark",
+          "rank": 2
+        },
+        {
+          "cost": 8500,
+          "gate": "G050",
+          "id": "herbs",
+          "rank": 2
+        },
+        {
+          "cost": 16000,
+          "gate": "G065",
+          "id": "strike",
+          "rank": 2
+        },
+        {
+          "cost": 10000,
+          "gate": "G050",
+          "id": "aid",
+          "rank": 2
+        },
+        {
+          "cost": 10500,
+          "gate": "G050",
+          "id": "spore",
+          "rank": 2
+        },
+        {
+          "cost": 12000,
+          "gate": "G055",
+          "id": "sentinel",
+          "rank": 2
+        },
+        {
+          "cost": 18000,
+          "gate": "G085",
+          "id": "front_guard",
+          "rank": 2
+        },
+        {
+          "cost": 18000,
+          "gate": "G070",
+          "id": "signal",
+          "rank": 2
+        },
+        {
+          "cost": 14000,
+          "gate": "G060",
+          "id": "bomb_force",
+          "rank": 2
+        },
+        {
+          "cost": 15000,
+          "gate": "G070",
+          "id": "tide_damage",
+          "rank": 2
+        },
+        {
+          "cost": 16000,
+          "gate": "G075",
+          "id": "tide_health",
+          "rank": 2
+        },
+        {
+          "cost": 16000,
+          "gate": "G085",
+          "id": "paper_damage",
+          "rank": 2
+        },
+        {
+          "cost": 18000,
+          "gate": "G085",
+          "id": "bomb_finish",
+          "rank": 2
+        },
+        {
+          "cost": 17500,
+          "gate": "G090",
+          "id": "paper_health",
+          "rank": 2
+        },
+        {
+          "cost": 10500,
+          "gate": "G065",
+          "id": "fog_body",
+          "rank": 2
+        },
+        {
+          "cost": 12000,
+          "gate": "G065",
+          "id": "chime",
+          "rank": 2
+        },
+        {
+          "cost": 12000,
+          "gate": "G060",
+          "id": "pod",
+          "rank": 2
+        },
+        {
+          "cost": 14000,
+          "gate": "G075",
+          "id": "trap",
+          "rank": 2
+        },
+        {
+          "cost": 16000,
+          "gate": "G075",
+          "id": "care",
+          "rank": 2
+        },
+        {
+          "cost": 16500,
+          "gate": "G090",
+          "id": "fog_stable",
+          "rank": 2
+        },
+        {
+          "cost": 17000,
+          "gate": "G095",
+          "id": "chime_stable",
+          "rank": 2
+        },
+        {
+          "cost": 14500,
+          "gate": "G080",
+          "id": "healer_body",
+          "rank": 2
+        },
+        {
+          "cost": 16000,
+          "gate": "G085",
+          "id": "claude_body",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bigmouth",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_healer",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_fog",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_mushroom",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_longneck",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_bell",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_deepseek",
+          "rank": 2
+        },
+        {
+          "cost": 26000,
+          "gate": "G150",
+          "id": "spec_claude",
+          "rank": 2
+        },
+        {
+          "cost": 8200,
+          "gate": "G030",
+          "id": "irrigation",
+          "rank": 2
+        },
+        {
+          "cost": 9400,
+          "gate": "G038",
+          "id": "cultivation",
+          "rank": 2
+        },
+        {
+          "cost": 13200,
+          "gate": "G060",
+          "id": "storage",
+          "rank": 2
+        },
+        {
+          "cost": 19800,
+          "gate": "G080",
+          "id": "caretaker",
+          "rank": 2
+        },
+        {
+          "cost": 25000,
+          "gate": "G130",
+          "id": "watch",
+          "rank": 3
+        },
+        {
+          "cost": 18000,
+          "gate": "G105",
+          "id": "bark",
+          "rank": 3
+        },
+        {
+          "cost": 19000,
+          "gate": "G105",
+          "id": "herbs",
+          "rank": 3
+        },
+        {
+          "cost": 40000,
+          "gate": "G130",
+          "id": "strike",
+          "rank": 3
+        },
+        {
+          "cost": 22500,
+          "gate": "G105",
+          "id": "aid",
+          "rank": 3
+        },
+        {
+          "cost": 24000,
+          "gate": "G105",
+          "id": "spore",
+          "rank": 3
+        },
+        {
+          "cost": 32500,
+          "gate": "G140",
+          "id": "sentinel",
+          "rank": 3
+        },
+        {
+          "cost": 48000,
+          "gate": "G165",
+          "id": "front_guard",
+          "rank": 3
+        },
+        {
+          "cost": 42000,
+          "gate": "G150",
+          "id": "signal",
+          "rank": 3
+        },
+        {
+          "cost": 38000,
+          "gate": "G140",
+          "id": "bomb_force",
+          "rank": 3
+        },
+        {
+          "cost": 42000,
+          "gate": "G145",
+          "id": "tide_damage",
+          "rank": 3
+        },
+        {
+          "cost": 43000,
+          "gate": "G155",
+          "id": "tide_health",
+          "rank": 3
+        },
+        {
+          "cost": 44000,
+          "gate": "G160",
+          "id": "paper_damage",
+          "rank": 3
+        },
+        {
+          "cost": 48000,
+          "gate": "G175",
+          "id": "bomb_finish",
+          "rank": 3
+        },
+        {
+          "cost": 46000,
+          "gate": "G170",
+          "id": "paper_health",
+          "rank": 3
+        },
+        {
+          "cost": 24500,
+          "gate": "G130",
+          "id": "fog_body",
+          "rank": 3
+        },
+        {
+          "cost": 28000,
+          "gate": "G130",
+          "id": "chime",
+          "rank": 3
+        },
+        {
+          "cost": 30000,
+          "gate": "G150",
+          "id": "pod",
+          "rank": 3
+        },
+        {
+          "cost": 36000,
+          "gate": "G165",
+          "id": "trap",
+          "rank": 3
+        },
+        {
+          "cost": 39000,
+          "gate": "G155",
+          "id": "care",
+          "rank": 3
+        },
+        {
+          "cost": 42500,
+          "gate": "G180",
+          "id": "fog_stable",
+          "rank": 3
+        },
+        {
+          "cost": 44000,
+          "gate": "G185",
+          "id": "chime_stable",
+          "rank": 3
+        },
+        {
+          "cost": 35000,
+          "gate": "G165",
+          "id": "healer_body",
+          "rank": 3
+        },
+        {
+          "cost": 38500,
+          "gate": "G170",
+          "id": "claude_body",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_bigmouth",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_healer",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_fog",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_mushroom",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_longneck",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_bell",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_deepseek",
+          "rank": 3
+        },
+        {
+          "cost": 50000,
+          "gate": "G250",
+          "id": "spec_claude",
+          "rank": 3
+        },
+        {
+          "cost": 14500,
+          "gate": "G055",
+          "id": "irrigation",
+          "rank": 3
+        },
+        {
+          "cost": 17000,
+          "gate": "G065",
+          "id": "cultivation",
+          "rank": 3
+        },
+        {
+          "cost": 25500,
+          "gate": "G105",
+          "id": "storage",
+          "rank": 3
+        },
+        {
+          "cost": 36000,
+          "gate": "G125",
+          "id": "caretaker",
+          "rank": 3
+        },
+        {
+          "cost": 38000,
+          "gate": "G180",
+          "id": "bark",
+          "rank": 4
+        },
+        {
+          "cost": 39500,
+          "gate": "G180",
+          "id": "herbs",
+          "rank": 4
+        },
+        {
+          "cost": 42000,
+          "gate": "G180",
+          "id": "aid",
+          "rank": 4
+        },
+        {
+          "cost": 45000,
+          "gate": "G180",
+          "id": "spore",
+          "rank": 4
+        },
+        {
+          "cost": 26000,
+          "gate": "G085",
+          "id": "irrigation",
+          "rank": 4
+        },
+        {
+          "cost": 28500,
+          "gate": "G095",
+          "id": "cultivation",
+          "rank": 4
+        },
+        {
+          "cost": 72000,
+          "gate": "G250",
+          "id": "bark",
+          "rank": 5
+        },
+        {
+          "cost": 74000,
+          "gate": "G250",
+          "id": "herbs",
+          "rank": 5
+        },
+        {
+          "cost": 77000,
+          "gate": "G250",
+          "id": "aid",
+          "rank": 5
+        },
+        {
+          "cost": 78000,
+          "gate": "G250",
+          "id": "spore",
+          "rank": 5
+        },
+        {
+          "cost": 43000,
+          "gate": "G120",
+          "id": "irrigation",
+          "rank": 5
+        },
+        {
+          "cost": 48000,
+          "gate": "G135",
+          "id": "cultivation",
+          "rank": 5
+        }
+      ],
+      "ranks": {
+        "aid": 5,
+        "bark": 5,
+        "bomb": 1,
+        "bomb_finish": 3,
+        "bomb_force": 3,
+        "bomb_reach": 1,
+        "care": 3,
+        "caretaker": 3,
+        "chime": 3,
+        "chime_stable": 3,
+        "claude_body": 3,
+        "commands": 1,
+        "cultivation": 5,
+        "fog_body": 3,
+        "fog_stable": 3,
+        "front_guard": 3,
+        "harvest_shield": 1,
+        "harvest_yield": 1,
+        "healer_body": 3,
+        "hedge": 1,
+        "herbs": 5,
+        "irrigation": 5,
+        "nurture": 1,
+        "orbit": 1,
+        "pantry": 1,
+        "paper": 1,
+        "paper_damage": 3,
+        "paper_guard": 1,
+        "paper_health": 3,
+        "paper_reach": 1,
+        "pod": 3,
+        "reach": 1,
+        "roots": 1,
+        "sentinel": 3,
+        "signal": 3,
+        "spec_bell": 3,
+        "spec_bigmouth": 3,
+        "spec_claude": 3,
+        "spec_deepseek": 3,
+        "spec_fog": 3,
+        "spec_healer": 3,
+        "spec_longneck": 3,
+        "spec_mushroom": 3,
+        "spore": 5,
+        "storage": 3,
+        "strike": 3,
+        "tide_damage": 3,
+        "tide_health": 3,
+        "tide_reach": 1,
+        "tide_speed": 1,
+        "trap": 3,
+        "watch": 3,
+        "whistle_duration": 1,
+        "whistle_force": 1
+      },
+      "remaining": 5262200,
+      "simulated_after": 300,
+      "spent": 3081300,
+      "style": "balanced",
+      "uses_random_game_income": false
+    }
+  },
+  "status": "candidate",
+  "formal_levels_available_at_capture": 100,
+  "review_catalog_payout_by_clear": [
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    3600,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    1900,
+    4400,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    2200,
+    5200,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    2500,
+    6000,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    2800,
+    6800,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    3100,
+    7600,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    3400,
+    8400,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    3700,
+    9200,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    4000,
+    10000,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    4300,
+    10800,
+    4000,
+    4350,
+    4850,
+    4350,
+    4350,
+    4850,
+    4000,
+    4850,
+    4350,
+    11900,
+    4000,
+    4350,
+    4350,
+    4850,
+    4350,
+    4000,
+    4350,
+    4850,
+    4350,
+    11900,
+    4350,
+    4350,
+    4000,
+    4350,
+    4350,
+    4350,
+    4850,
+    4350,
+    4000,
+    11900,
+    4000,
+    4350,
+    4850,
+    4350,
+    4350,
+    4850,
+    4000,
+    4850,
+    4350,
+    11900,
+    4000,
+    4350,
+    4350,
+    4850,
+    4350,
+    4000,
+    4350,
+    4850,
+    4350,
+    12750,
+    4950,
+    4950,
+    4600,
+    4950,
+    5450,
+    5700,
+    5450,
+    4950,
+    4600,
+    13200,
+    4600,
+    4950,
+    5450,
+    4950,
+    4950,
+    5450,
+    4600,
+    5450,
+    4950,
+    13200,
+    4600,
+    4950,
+    4950,
+    5450,
+    5450,
+    4600,
+    4950,
+    5450,
+    4950,
+    13200,
+    4950,
+    4950,
+    4600,
+    4950,
+    5450,
+    4950,
+    5450,
+    4950,
+    4600,
+    13200,
+    4600,
+    4950,
+    5450,
+    4950,
+    4950,
+    5450,
+    4600,
+    5450,
+    4950,
+    14050,
+    5200,
+    5550,
+    5550,
+    6050,
+    5550,
+    5200,
+    5550,
+    6050,
+    5550,
+    14600,
+    5550,
+    5550,
+    5200,
+    5550,
+    6050,
+    5550,
+    6050,
+    5550,
+    5200,
+    14600,
+    5200,
+    5550,
+    6050,
+    5550,
+    6050,
+    6050,
+    5200,
+    6050,
+    5550,
+    14600,
+    5200,
+    5550,
+    5550,
+    6050,
+    5550,
+    5200,
+    5550,
+    6050,
+    5550,
+    14600,
+    5550,
+    5550,
+    5200,
+    5550,
+    6050,
+    5550,
+    6050,
+    5550,
+    5200,
+    15450,
+    5750,
+    6100,
+    6600,
+    6100,
+    6100,
+    6600,
+    5750,
+    6600,
+    6100,
+    15850,
+    5750,
+    6100,
+    6100,
+    6600,
+    6100,
+    6850,
+    6100,
+    6600,
+    6100,
+    15850,
+    6100,
+    6100,
+    5750,
+    6100,
+    6600,
+    6100,
+    6600,
+    6100,
+    5750,
+    15850,
+    5750,
+    6100,
+    6600,
+    6100,
+    6100,
+    6600,
+    5750,
+    6600,
+    6100,
+    14750,
+    5750,
+    6100,
+    6100,
+    6600,
+    6100,
+    5750,
+    6100,
+    6600,
+    6100,
+    16700
+  ],
+  "review_catalog_profiles": {
+    "assertions": 388,
+    "failures": [],
+    "payout_by_clear": [
+      1600,
+      1600,
+      1600,
+      1600,
+      1600,
+      1600,
+      1600,
+      1600,
+      1600,
+      3600,
+      1900,
+      1900,
+      1900,
+      1900,
+      1900,
+      1900,
+      1900,
+      1900,
+      1900,
+      4400,
+      2200,
+      2200,
+      2200,
+      2200,
+      2200,
+      2200,
+      2200,
+      2200,
+      2200,
+      5200,
+      2500,
+      2500,
+      2500,
+      2500,
+      2500,
+      2500,
+      2500,
+      2500,
+      2500,
+      6000,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      6800,
+      3100,
+      3100,
+      3100,
+      3100,
+      3100,
+      3100,
+      3100,
+      3100,
+      3100,
+      7600,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      8400,
+      3700,
+      3700,
+      3700,
+      3700,
+      3700,
+      3700,
+      3700,
+      3700,
+      3700,
+      9200,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      4000,
+      10000,
+      4300,
+      4300,
+      4300,
+      4300,
+      4300,
+      4300,
+      4300,
+      4300,
+      4300,
+      10800,
+      4000,
+      4350,
+      4850,
+      4350,
+      4350,
+      4850,
+      4000,
+      4850,
+      4350,
+      11900,
+      4000,
+      4350,
+      4350,
+      4850,
+      4350,
+      4000,
+      4350,
+      4850,
+      4350,
+      11900,
+      4350,
+      4350,
+      4000,
+      4350,
+      4350,
+      4350,
+      4850,
+      4350,
+      4000,
+      11900,
+      4000,
+      4350,
+      4850,
+      4350,
+      4350,
+      4850,
+      4000,
+      4850,
+      4350,
+      11900,
+      4000,
+      4350,
+      4350,
+      4850,
+      4350,
+      4000,
+      4350,
+      4850,
+      4350,
+      12750,
+      4950,
+      4950,
+      4600,
+      4950,
+      5450,
+      5700,
+      5450,
+      4950,
+      4600,
+      13200,
+      4600,
+      4950,
+      5450,
+      4950,
+      4950,
+      5450,
+      4600,
+      5450,
+      4950,
+      13200,
+      4600,
+      4950,
+      4950,
+      5450,
+      5450,
+      4600,
+      4950,
+      5450,
+      4950,
+      13200,
+      4950,
+      4950,
+      4600,
+      4950,
+      5450,
+      4950,
+      5450,
+      4950,
+      4600,
+      13200,
+      4600,
+      4950,
+      5450,
+      4950,
+      4950,
+      5450,
+      4600,
+      5450,
+      4950,
+      14050,
+      5200,
+      5550,
+      5550,
+      6050,
+      5550,
+      5200,
+      5550,
+      6050,
+      5550,
+      14600,
+      5550,
+      5550,
+      5200,
+      5550,
+      6050,
+      5550,
+      6050,
+      5550,
+      5200,
+      14600,
+      5200,
+      5550,
+      6050,
+      5550,
+      6050,
+      6050,
+      5200,
+      6050,
+      5550,
+      14600,
+      5200,
+      5550,
+      5550,
+      6050,
+      5550,
+      5200,
+      5550,
+      6050,
+      5550,
+      14600,
+      5550,
+      5550,
+      5200,
+      5550,
+      6050,
+      5550,
+      6050,
+      5550,
+      5200,
+      15450,
+      5750,
+      6100,
+      6600,
+      6100,
+      6100,
+      6600,
+      5750,
+      6600,
+      6100,
+      15850,
+      5750,
+      6100,
+      6100,
+      6600,
+      6100,
+      6850,
+      6100,
+      6600,
+      6100,
+      15850,
+      6100,
+      6100,
+      5750,
+      6100,
+      6600,
+      6100,
+      6600,
+      6100,
+      5750,
+      15850,
+      5750,
+      6100,
+      6600,
+      6100,
+      6100,
+      6600,
+      5750,
+      6600,
+      6100,
+      14750,
+      5750,
+      6100,
+      6100,
+      6600,
+      6100,
+      5750,
+      6100,
+      6600,
+      6100,
+      16700
+    ],
+    "profiles": {
+      "A": {
+        "budget": 0,
+        "id": "A",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然零天赋",
+        "opening": 6000,
+        "purchases": [],
+        "ranks": {},
+        "remaining": 1578150,
+        "simulated_after": 300,
+        "spent": 0,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "B": {
+        "budget": 284067,
+        "id": "B",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然低养成",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 2,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 11,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 22,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 32,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 41,
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "after": 50,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 58,
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "after": 66,
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "after": 73,
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "after": 82,
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "after": 90,
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "after": 100,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 110,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 120,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 129,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 140,
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "after": 150,
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "after": 161,
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "after": 174,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "after": 185,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "after": 197,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "after": 210,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 222,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 235,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 249,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "after": 260,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "after": 272,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 287,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          }
+        ],
+        "ranks": {
+          "aid": 2,
+          "bark": 2,
+          "commands": 1,
+          "front_guard": 2,
+          "harvest_yield": 1,
+          "herbs": 2,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 2,
+          "spec_bigmouth": 1,
+          "spec_claude": 1,
+          "spec_healer": 1,
+          "spec_mushroom": 1,
+          "spore": 2,
+          "strike": 2,
+          "watch": 2
+        },
+        "remaining": 1312650,
+        "simulated_after": 300,
+        "spent": 265500,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "C": {
+        "budget": 820638,
+        "id": "C",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然正常养成 · 均衡",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 2,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 7,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 11,
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "after": 16,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 20,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 24,
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "after": 29,
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "after": 32,
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "after": 37,
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "after": 41,
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "after": 48,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 51,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 57,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 61,
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "after": 66,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 71,
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "after": 77,
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "after": 82,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "after": 88,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "after": 92,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "after": 99,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "after": 104,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 110,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 115,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 120,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "after": 127,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 133,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          },
+          {
+            "after": 140,
+            "cost": 18900,
+            "gate": "G075",
+            "id": "harvest_shield",
+            "rank": 1
+          },
+          {
+            "after": 148,
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "after": 154,
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "after": 161,
+            "cost": 22500,
+            "gate": "G105",
+            "id": "aid",
+            "rank": 3
+          },
+          {
+            "after": 170,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "after": 178,
+            "cost": 24000,
+            "gate": "G105",
+            "id": "spore",
+            "rank": 3
+          },
+          {
+            "after": 186,
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "after": 195,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "after": 202,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "after": 212,
+            "cost": 32500,
+            "gate": "G140",
+            "id": "sentinel",
+            "rank": 3
+          },
+          {
+            "after": 220,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_claude",
+            "rank": 2
+          },
+          {
+            "after": 231,
+            "cost": 40000,
+            "gate": "G130",
+            "id": "strike",
+            "rank": 3
+          },
+          {
+            "after": 243,
+            "cost": 38000,
+            "gate": "G180",
+            "id": "bark",
+            "rank": 4
+          },
+          {
+            "after": 254,
+            "cost": 39500,
+            "gate": "G180",
+            "id": "herbs",
+            "rank": 4
+          },
+          {
+            "after": 266,
+            "cost": 42000,
+            "gate": "G180",
+            "id": "aid",
+            "rank": 4
+          },
+          {
+            "after": 278,
+            "cost": 45000,
+            "gate": "G180",
+            "id": "spore",
+            "rank": 4
+          },
+          {
+            "after": 290,
+            "cost": 48000,
+            "gate": "G165",
+            "id": "front_guard",
+            "rank": 3
+          }
+        ],
+        "ranks": {
+          "aid": 4,
+          "bark": 4,
+          "commands": 1,
+          "front_guard": 3,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "herbs": 4,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 3,
+          "spec_bigmouth": 2,
+          "spec_claude": 2,
+          "spec_healer": 2,
+          "spec_mushroom": 2,
+          "spore": 4,
+          "strike": 3,
+          "watch": 3
+        },
+        "remaining": 796250,
+        "simulated_after": 300,
+        "spent": 781900,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "C-field": {
+        "budget": 820638,
+        "id": "C-field",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然正常养成 · 种植",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 2,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 7,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 12,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 17,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 24,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 34,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "after": 40,
+            "cost": 10000,
+            "gate": "G035",
+            "id": "care",
+            "rank": 1
+          },
+          {
+            "after": 48,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "after": 51,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 57,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 63,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "after": 68,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 75,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "after": 82,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 89,
+            "cost": 16000,
+            "gate": "G075",
+            "id": "care",
+            "rank": 2
+          },
+          {
+            "after": 96,
+            "cost": 18900,
+            "gate": "G075",
+            "id": "harvest_shield",
+            "rank": 1
+          },
+          {
+            "after": 102,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 108,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 113,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_longneck",
+            "rank": 1
+          },
+          {
+            "after": 119,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 126,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          },
+          {
+            "after": 132,
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "after": 140,
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "after": 149,
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "after": 158,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "after": 166,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "after": 179,
+            "cost": 39000,
+            "gate": "G155",
+            "id": "care",
+            "rank": 3
+          },
+          {
+            "after": 190,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_longneck",
+            "rank": 2
+          },
+          {
+            "after": 200,
+            "cost": 40000,
+            "gate": "G130",
+            "id": "strike",
+            "rank": 3
+          },
+          {
+            "after": 211,
+            "cost": 38000,
+            "gate": "G180",
+            "id": "bark",
+            "rank": 4
+          },
+          {
+            "after": 220,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "after": 230,
+            "cost": 39500,
+            "gate": "G180",
+            "id": "herbs",
+            "rank": 4
+          },
+          {
+            "after": 245,
+            "cost": 48000,
+            "gate": "G165",
+            "id": "front_guard",
+            "rank": 3
+          },
+          {
+            "after": 260,
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_bigmouth",
+            "rank": 3
+          },
+          {
+            "after": 279,
+            "cost": 72000,
+            "gate": "G250",
+            "id": "bark",
+            "rank": 5
+          },
+          {
+            "after": 299,
+            "cost": 74000,
+            "gate": "G250",
+            "id": "herbs",
+            "rank": 5
+          }
+        ],
+        "ranks": {
+          "bark": 5,
+          "care": 3,
+          "front_guard": 3,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "herbs": 5,
+          "nurture": 1,
+          "pantry": 1,
+          "reach": 1,
+          "roots": 1,
+          "spec_bigmouth": 3,
+          "spec_healer": 2,
+          "spec_longneck": 2,
+          "spec_mushroom": 2,
+          "strike": 3,
+          "watch": 3
+        },
+        "remaining": 767650,
+        "simulated_after": 300,
+        "spent": 810500,
+        "style": "field",
+        "uses_random_game_income": false
+      },
+      "C-guard": {
+        "budget": 820638,
+        "id": "C-guard",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然正常养成 · 守卫",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 2,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 7,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 11,
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "after": 16,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 20,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 24,
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "after": 30,
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "after": 34,
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "after": 40,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 50,
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "after": 51,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 56,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 62,
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "after": 67,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 74,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 100,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "after": 100,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_longneck",
+            "rank": 1
+          },
+          {
+            "after": 100,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_deepseek",
+            "rank": 1
+          },
+          {
+            "after": 104,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 106,
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "after": 113,
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "after": 122,
+            "cost": 24000,
+            "gate": "G105",
+            "id": "spore",
+            "rank": 3
+          },
+          {
+            "after": 131,
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "after": 144,
+            "cost": 32500,
+            "gate": "G140",
+            "id": "sentinel",
+            "rank": 3
+          },
+          {
+            "after": 153,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_claude",
+            "rank": 2
+          },
+          {
+            "after": 163,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_longneck",
+            "rank": 2
+          },
+          {
+            "after": 175,
+            "cost": 40000,
+            "gate": "G130",
+            "id": "strike",
+            "rank": 3
+          },
+          {
+            "after": 188,
+            "cost": 38000,
+            "gate": "G180",
+            "id": "bark",
+            "rank": 4
+          },
+          {
+            "after": 196,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_deepseek",
+            "rank": 2
+          },
+          {
+            "after": 208,
+            "cost": 39500,
+            "gate": "G180",
+            "id": "herbs",
+            "rank": 4
+          },
+          {
+            "after": 216,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "after": 229,
+            "cost": 45000,
+            "gate": "G180",
+            "id": "spore",
+            "rank": 4
+          },
+          {
+            "after": 250,
+            "cost": 72000,
+            "gate": "G250",
+            "id": "bark",
+            "rank": 5
+          },
+          {
+            "after": 263,
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_claude",
+            "rank": 3
+          },
+          {
+            "after": 283,
+            "cost": 74000,
+            "gate": "G250",
+            "id": "herbs",
+            "rank": 5
+          }
+        ],
+        "ranks": {
+          "bark": 5,
+          "herbs": 5,
+          "orbit": 1,
+          "paper": 1,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 3,
+          "spec_bigmouth": 2,
+          "spec_claude": 3,
+          "spec_deepseek": 2,
+          "spec_longneck": 2,
+          "spore": 4,
+          "strike": 3,
+          "watch": 3
+        },
+        "remaining": 822850,
+        "simulated_after": 300,
+        "spent": 755300,
+        "style": "guard",
+        "uses_random_game_income": false
+      },
+      "C-tools": {
+        "budget": 820638,
+        "id": "C-tools",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然正常养成 · 技能设施",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 5,
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "after": 12,
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "after": 20,
+            "cost": 9000,
+            "gate": "",
+            "id": "bomb",
+            "rank": 1
+          },
+          {
+            "after": 24,
+            "cost": 6500,
+            "gate": "G020",
+            "id": "pod",
+            "rank": 1
+          },
+          {
+            "after": 30,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "bomb_force",
+            "rank": 1
+          },
+          {
+            "after": 37,
+            "cost": 9000,
+            "gate": "",
+            "id": "hedge",
+            "rank": 1
+          },
+          {
+            "after": 42,
+            "cost": 8000,
+            "gate": "G028",
+            "id": "trap",
+            "rank": 1
+          },
+          {
+            "after": 49,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "bomb_reach",
+            "rank": 1
+          },
+          {
+            "after": 54,
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "after": 60,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "bomb_finish",
+            "rank": 1
+          },
+          {
+            "after": 67,
+            "cost": 12000,
+            "gate": "G060",
+            "id": "pod",
+            "rank": 2
+          },
+          {
+            "after": 73,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "signal",
+            "rank": 1
+          },
+          {
+            "after": 79,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "whistle_force",
+            "rank": 1
+          },
+          {
+            "after": 84,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "whistle_duration",
+            "rank": 1
+          },
+          {
+            "after": 90,
+            "cost": 14000,
+            "gate": "G060",
+            "id": "bomb_force",
+            "rank": 2
+          },
+          {
+            "after": 95,
+            "cost": 14000,
+            "gate": "G075",
+            "id": "trap",
+            "rank": 2
+          },
+          {
+            "after": 100,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_fog",
+            "rank": 1
+          },
+          {
+            "after": 107,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bell",
+            "rank": 1
+          },
+          {
+            "after": 112,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 118,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 125,
+            "cost": 18000,
+            "gate": "G070",
+            "id": "signal",
+            "rank": 2
+          },
+          {
+            "after": 131,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "bomb_finish",
+            "rank": 2
+          },
+          {
+            "after": 140,
+            "cost": 22500,
+            "gate": "G105",
+            "id": "aid",
+            "rank": 3
+          },
+          {
+            "after": 150,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_fog",
+            "rank": 2
+          },
+          {
+            "after": 160,
+            "cost": 30000,
+            "gate": "G150",
+            "id": "pod",
+            "rank": 3
+          },
+          {
+            "after": 168,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bell",
+            "rank": 2
+          },
+          {
+            "after": 180,
+            "cost": 38000,
+            "gate": "G140",
+            "id": "bomb_force",
+            "rank": 3
+          },
+          {
+            "after": 190,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "after": 200,
+            "cost": 36000,
+            "gate": "G165",
+            "id": "trap",
+            "rank": 3
+          },
+          {
+            "after": 213,
+            "cost": 42000,
+            "gate": "G150",
+            "id": "signal",
+            "rank": 3
+          },
+          {
+            "after": 220,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "after": 233,
+            "cost": 42000,
+            "gate": "G180",
+            "id": "aid",
+            "rank": 4
+          },
+          {
+            "after": 248,
+            "cost": 48000,
+            "gate": "G175",
+            "id": "bomb_finish",
+            "rank": 3
+          },
+          {
+            "after": 260,
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_fog",
+            "rank": 3
+          },
+          {
+            "after": 281,
+            "cost": 77000,
+            "gate": "G250",
+            "id": "aid",
+            "rank": 5
+          }
+        ],
+        "ranks": {
+          "aid": 5,
+          "bomb": 1,
+          "bomb_finish": 3,
+          "bomb_force": 3,
+          "bomb_reach": 1,
+          "commands": 1,
+          "hedge": 1,
+          "pod": 3,
+          "roots": 1,
+          "signal": 3,
+          "spec_bell": 2,
+          "spec_fog": 3,
+          "spec_healer": 2,
+          "spec_mushroom": 2,
+          "trap": 3,
+          "whistle_duration": 1,
+          "whistle_force": 1
+        },
+        "remaining": 829250,
+        "simulated_after": 300,
+        "spent": 748900,
+        "style": "tools",
+        "uses_random_game_income": false
+      },
+      "D": {
+        "budget": 1262520,
+        "id": "D",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "自然高养成",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 0,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 4,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 8,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 10,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 13,
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "after": 16,
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "after": 20,
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "after": 22,
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "after": 25,
+            "cost": 6000,
+            "gate": "G015",
+            "id": "fog_body",
+            "rank": 1
+          },
+          {
+            "after": 29,
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "after": 31,
+            "cost": 6500,
+            "gate": "G020",
+            "id": "pod",
+            "rank": 1
+          },
+          {
+            "after": 35,
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "after": 39,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 42,
+            "cost": 9000,
+            "gate": "",
+            "id": "bomb",
+            "rank": 1
+          },
+          {
+            "after": 46,
+            "cost": 9000,
+            "gate": "",
+            "id": "hedge",
+            "rank": 1
+          },
+          {
+            "after": 50,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "tide_reach",
+            "rank": 1
+          },
+          {
+            "after": 52,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "paper_reach",
+            "rank": 1
+          },
+          {
+            "after": 55,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "bomb_force",
+            "rank": 1
+          },
+          {
+            "after": 58,
+            "cost": 7200,
+            "gate": "G022",
+            "id": "chime",
+            "rank": 1
+          },
+          {
+            "after": 60,
+            "cost": 8000,
+            "gate": "G028",
+            "id": "trap",
+            "rank": 1
+          },
+          {
+            "after": 63,
+            "cost": 8500,
+            "gate": "G031",
+            "id": "healer_body",
+            "rank": 1
+          },
+          {
+            "after": 66,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 69,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 71,
+            "cost": 9800,
+            "gate": "G042",
+            "id": "fog_stable",
+            "rank": 1
+          },
+          {
+            "after": 74,
+            "cost": 9400,
+            "gate": "G040",
+            "id": "claude_body",
+            "rank": 1
+          },
+          {
+            "after": 77,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 80,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "after": 83,
+            "cost": 10000,
+            "gate": "G035",
+            "id": "care",
+            "rank": 1
+          },
+          {
+            "after": 87,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "after": 90,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "after": 92,
+            "cost": 10500,
+            "gate": "G047",
+            "id": "chime_stable",
+            "rank": 1
+          },
+          {
+            "after": 95,
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "after": 98,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "tide_damage",
+            "rank": 1
+          },
+          {
+            "after": 100,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "paper_guard",
+            "rank": 1
+          },
+          {
+            "after": 103,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "bomb_reach",
+            "rank": 1
+          },
+          {
+            "after": 106,
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "after": 109,
+            "cost": 10500,
+            "gate": "G065",
+            "id": "fog_body",
+            "rank": 2
+          },
+          {
+            "after": 111,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "signal",
+            "rank": 1
+          },
+          {
+            "after": 114,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "whistle_force",
+            "rank": 1
+          },
+          {
+            "after": 118,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "tide_health",
+            "rank": 1
+          },
+          {
+            "after": 120,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 124,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "paper_damage",
+            "rank": 1
+          },
+          {
+            "after": 127,
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "after": 130,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 134,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 138,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "bomb_finish",
+            "rank": 1
+          },
+          {
+            "after": 140,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "after": 144,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "whistle_duration",
+            "rank": 1
+          },
+          {
+            "after": 148,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_fog",
+            "rank": 1
+          },
+          {
+            "after": 150,
+            "cost": 14000,
+            "gate": "G060",
+            "id": "bomb_force",
+            "rank": 2
+          },
+          {
+            "after": 154,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_longneck",
+            "rank": 1
+          },
+          {
+            "after": 157,
+            "cost": 12000,
+            "gate": "G065",
+            "id": "chime",
+            "rank": 2
+          },
+          {
+            "after": 160,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bell",
+            "rank": 1
+          },
+          {
+            "after": 162,
+            "cost": 12000,
+            "gate": "G060",
+            "id": "pod",
+            "rank": 2
+          },
+          {
+            "after": 166,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_deepseek",
+            "rank": 1
+          },
+          {
+            "after": 169,
+            "cost": 14000,
+            "gate": "G075",
+            "id": "trap",
+            "rank": 2
+          },
+          {
+            "after": 171,
+            "cost": 14500,
+            "gate": "G080",
+            "id": "healer_body",
+            "rank": 2
+          },
+          {
+            "after": 175,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "after": 179,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "tide_speed",
+            "rank": 1
+          },
+          {
+            "after": 181,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "paper_health",
+            "rank": 1
+          },
+          {
+            "after": 185,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 189,
+            "cost": 15000,
+            "gate": "G070",
+            "id": "tide_damage",
+            "rank": 2
+          },
+          {
+            "after": 191,
+            "cost": 16000,
+            "gate": "G075",
+            "id": "tide_health",
+            "rank": 2
+          },
+          {
+            "after": 195,
+            "cost": 16000,
+            "gate": "G085",
+            "id": "paper_damage",
+            "rank": 2
+          },
+          {
+            "after": 199,
+            "cost": 16000,
+            "gate": "G075",
+            "id": "care",
+            "rank": 2
+          },
+          {
+            "after": 201,
+            "cost": 16500,
+            "gate": "G090",
+            "id": "fog_stable",
+            "rank": 2
+          },
+          {
+            "after": 205,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          },
+          {
+            "after": 209,
+            "cost": 18000,
+            "gate": "G070",
+            "id": "signal",
+            "rank": 2
+          },
+          {
+            "after": 211,
+            "cost": 16000,
+            "gate": "G085",
+            "id": "claude_body",
+            "rank": 2
+          },
+          {
+            "after": 215,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "bomb_finish",
+            "rank": 2
+          },
+          {
+            "after": 219,
+            "cost": 17500,
+            "gate": "G090",
+            "id": "paper_health",
+            "rank": 2
+          },
+          {
+            "after": 222,
+            "cost": 18900,
+            "gate": "G075",
+            "id": "harvest_shield",
+            "rank": 1
+          },
+          {
+            "after": 226,
+            "cost": 17000,
+            "gate": "G095",
+            "id": "chime_stable",
+            "rank": 2
+          },
+          {
+            "after": 230,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "after": 234,
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "after": 238,
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "after": 242,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "after": 247,
+            "cost": 22500,
+            "gate": "G105",
+            "id": "aid",
+            "rank": 3
+          },
+          {
+            "after": 251,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "after": 256,
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "after": 260,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_claude",
+            "rank": 2
+          },
+          {
+            "after": 265,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_fog",
+            "rank": 2
+          },
+          {
+            "after": 270,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_longneck",
+            "rank": 2
+          },
+          {
+            "after": 274,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bell",
+            "rank": 2
+          },
+          {
+            "after": 279,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_deepseek",
+            "rank": 2
+          },
+          {
+            "after": 283,
+            "cost": 24000,
+            "gate": "G105",
+            "id": "spore",
+            "rank": 3
+          },
+          {
+            "after": 288,
+            "cost": 24500,
+            "gate": "G130",
+            "id": "fog_body",
+            "rank": 3
+          },
+          {
+            "after": 292,
+            "cost": 28000,
+            "gate": "G130",
+            "id": "chime",
+            "rank": 3
+          },
+          {
+            "after": 298,
+            "cost": 30000,
+            "gate": "G150",
+            "id": "pod",
+            "rank": 3
+          }
+        ],
+        "ranks": {
+          "aid": 3,
+          "bark": 3,
+          "bomb": 1,
+          "bomb_finish": 2,
+          "bomb_force": 2,
+          "bomb_reach": 1,
+          "care": 2,
+          "chime": 3,
+          "chime_stable": 2,
+          "claude_body": 2,
+          "commands": 1,
+          "fog_body": 3,
+          "fog_stable": 2,
+          "front_guard": 2,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "healer_body": 2,
+          "hedge": 1,
+          "herbs": 3,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "paper_damage": 2,
+          "paper_guard": 1,
+          "paper_health": 2,
+          "paper_reach": 1,
+          "pod": 3,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 2,
+          "signal": 2,
+          "spec_bell": 2,
+          "spec_bigmouth": 2,
+          "spec_claude": 2,
+          "spec_deepseek": 2,
+          "spec_fog": 2,
+          "spec_healer": 2,
+          "spec_longneck": 2,
+          "spec_mushroom": 2,
+          "spore": 3,
+          "strike": 2,
+          "tide_damage": 2,
+          "tide_health": 2,
+          "tide_reach": 1,
+          "tide_speed": 1,
+          "trap": 2,
+          "watch": 3,
+          "whistle_duration": 1,
+          "whistle_force": 1
+        },
+        "remaining": 335850,
+        "simulated_after": 300,
+        "spent": 1242300,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "E": {
+        "budget": 1578150,
+        "id": "E",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "当前进度预算上限",
+        "opening": 6000,
+        "purchases": [
+          {
+            "after": 0,
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "after": 0,
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "after": 2,
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "after": 5,
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "after": 8,
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "after": 10,
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "after": 13,
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "after": 15,
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "after": 18,
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "after": 20,
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "after": 23,
+            "cost": 6000,
+            "gate": "G015",
+            "id": "fog_body",
+            "rank": 1
+          },
+          {
+            "after": 26,
+            "cost": 7200,
+            "gate": "G022",
+            "id": "chime",
+            "rank": 1
+          },
+          {
+            "after": 29,
+            "cost": 6500,
+            "gate": "G020",
+            "id": "pod",
+            "rank": 1
+          },
+          {
+            "after": 31,
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "after": 35,
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "after": 38,
+            "cost": 9000,
+            "gate": "",
+            "id": "bomb",
+            "rank": 1
+          },
+          {
+            "after": 40,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "tide_reach",
+            "rank": 1
+          },
+          {
+            "after": 43,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "paper_reach",
+            "rank": 1
+          },
+          {
+            "after": 46,
+            "cost": 9000,
+            "gate": "",
+            "id": "hedge",
+            "rank": 1
+          },
+          {
+            "after": 49,
+            "cost": 8100,
+            "gate": "G010",
+            "id": "bomb_force",
+            "rank": 1
+          },
+          {
+            "after": 51,
+            "cost": 8000,
+            "gate": "G028",
+            "id": "trap",
+            "rank": 1
+          },
+          {
+            "after": 53,
+            "cost": 8500,
+            "gate": "G031",
+            "id": "healer_body",
+            "rank": 1
+          },
+          {
+            "after": 56,
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "after": 59,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "tide_damage",
+            "rank": 1
+          },
+          {
+            "after": 61,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "paper_guard",
+            "rank": 1
+          },
+          {
+            "after": 64,
+            "cost": 9800,
+            "gate": "G042",
+            "id": "fog_stable",
+            "rank": 1
+          },
+          {
+            "after": 67,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "bomb_reach",
+            "rank": 1
+          },
+          {
+            "after": 70,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "after": 72,
+            "cost": 9400,
+            "gate": "G040",
+            "id": "claude_body",
+            "rank": 1
+          },
+          {
+            "after": 75,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "after": 78,
+            "cost": 10000,
+            "gate": "G035",
+            "id": "care",
+            "rank": 1
+          },
+          {
+            "after": 80,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "after": 82,
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "after": 84,
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "after": 87,
+            "cost": 10500,
+            "gate": "G047",
+            "id": "chime_stable",
+            "rank": 1
+          },
+          {
+            "after": 90,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "after": 92,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "tide_health",
+            "rank": 1
+          },
+          {
+            "after": 95,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "paper_damage",
+            "rank": 1
+          },
+          {
+            "after": 98,
+            "cost": 13500,
+            "gate": "G010",
+            "id": "signal",
+            "rank": 1
+          },
+          {
+            "after": 100,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "after": 103,
+            "cost": 10800,
+            "gate": "G025",
+            "id": "whistle_force",
+            "rank": 1
+          },
+          {
+            "after": 105,
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "after": 108,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "after": 110,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "after": 113,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "bomb_finish",
+            "rank": 1
+          },
+          {
+            "after": 115,
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "after": 118,
+            "cost": 12600,
+            "gate": "G040",
+            "id": "whistle_duration",
+            "rank": 1
+          },
+          {
+            "after": 120,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "after": 122,
+            "cost": 10500,
+            "gate": "G065",
+            "id": "fog_body",
+            "rank": 2
+          },
+          {
+            "after": 125,
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "after": 128,
+            "cost": 14000,
+            "gate": "G060",
+            "id": "bomb_force",
+            "rank": 2
+          },
+          {
+            "after": 130,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_fog",
+            "rank": 1
+          },
+          {
+            "after": 133,
+            "cost": 12000,
+            "gate": "G065",
+            "id": "chime",
+            "rank": 2
+          },
+          {
+            "after": 136,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_longneck",
+            "rank": 1
+          },
+          {
+            "after": 139,
+            "cost": 12000,
+            "gate": "G060",
+            "id": "pod",
+            "rank": 2
+          },
+          {
+            "after": 140,
+            "cost": 14000,
+            "gate": "G075",
+            "id": "trap",
+            "rank": 2
+          },
+          {
+            "after": 144,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bell",
+            "rank": 1
+          },
+          {
+            "after": 147,
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_deepseek",
+            "rank": 1
+          },
+          {
+            "after": 150,
+            "cost": 18900,
+            "gate": "G075",
+            "id": "harvest_shield",
+            "rank": 1
+          },
+          {
+            "after": 153,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "tide_speed",
+            "rank": 1
+          },
+          {
+            "after": 156,
+            "cost": 15300,
+            "gate": "G060",
+            "id": "paper_health",
+            "rank": 1
+          },
+          {
+            "after": 159,
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "after": 160,
+            "cost": 15000,
+            "gate": "G070",
+            "id": "tide_damage",
+            "rank": 2
+          },
+          {
+            "after": 163,
+            "cost": 14500,
+            "gate": "G080",
+            "id": "healer_body",
+            "rank": 2
+          },
+          {
+            "after": 166,
+            "cost": 16000,
+            "gate": "G075",
+            "id": "tide_health",
+            "rank": 2
+          },
+          {
+            "after": 170,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "after": 173,
+            "cost": 16000,
+            "gate": "G085",
+            "id": "paper_damage",
+            "rank": 2
+          },
+          {
+            "after": 176,
+            "cost": 16000,
+            "gate": "G075",
+            "id": "care",
+            "rank": 2
+          },
+          {
+            "after": 179,
+            "cost": 16000,
+            "gate": "G085",
+            "id": "claude_body",
+            "rank": 2
+          },
+          {
+            "after": 181,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          },
+          {
+            "after": 185,
+            "cost": 18000,
+            "gate": "G070",
+            "id": "signal",
+            "rank": 2
+          },
+          {
+            "after": 188,
+            "cost": 16500,
+            "gate": "G090",
+            "id": "fog_stable",
+            "rank": 2
+          },
+          {
+            "after": 190,
+            "cost": 18000,
+            "gate": "G085",
+            "id": "bomb_finish",
+            "rank": 2
+          },
+          {
+            "after": 194,
+            "cost": 17500,
+            "gate": "G090",
+            "id": "paper_health",
+            "rank": 2
+          },
+          {
+            "after": 197,
+            "cost": 17000,
+            "gate": "G095",
+            "id": "chime_stable",
+            "rank": 2
+          },
+          {
+            "after": 200,
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "after": 204,
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "after": 207,
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "after": 210,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "after": 214,
+            "cost": 22500,
+            "gate": "G105",
+            "id": "aid",
+            "rank": 3
+          },
+          {
+            "after": 218,
+            "cost": 24000,
+            "gate": "G105",
+            "id": "spore",
+            "rank": 3
+          },
+          {
+            "after": 221,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "after": 226,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_claude",
+            "rank": 2
+          },
+          {
+            "after": 230,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_fog",
+            "rank": 2
+          },
+          {
+            "after": 233,
+            "cost": 24500,
+            "gate": "G130",
+            "id": "fog_body",
+            "rank": 3
+          },
+          {
+            "after": 238,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_longneck",
+            "rank": 2
+          },
+          {
+            "after": 241,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bell",
+            "rank": 2
+          },
+          {
+            "after": 246,
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_deepseek",
+            "rank": 2
+          },
+          {
+            "after": 250,
+            "cost": 32500,
+            "gate": "G140",
+            "id": "sentinel",
+            "rank": 3
+          },
+          {
+            "after": 254,
+            "cost": 28000,
+            "gate": "G130",
+            "id": "chime",
+            "rank": 3
+          },
+          {
+            "after": 259,
+            "cost": 30000,
+            "gate": "G150",
+            "id": "pod",
+            "rank": 3
+          },
+          {
+            "after": 263,
+            "cost": 35000,
+            "gate": "G165",
+            "id": "healer_body",
+            "rank": 3
+          },
+          {
+            "after": 269,
+            "cost": 38000,
+            "gate": "G140",
+            "id": "bomb_force",
+            "rank": 3
+          },
+          {
+            "after": 274,
+            "cost": 40000,
+            "gate": "G130",
+            "id": "strike",
+            "rank": 3
+          },
+          {
+            "after": 280,
+            "cost": 48000,
+            "gate": "G165",
+            "id": "front_guard",
+            "rank": 3
+          },
+          {
+            "after": 286,
+            "cost": 36000,
+            "gate": "G165",
+            "id": "trap",
+            "rank": 3
+          },
+          {
+            "after": 291,
+            "cost": 39000,
+            "gate": "G155",
+            "id": "care",
+            "rank": 3
+          },
+          {
+            "after": 298,
+            "cost": 42000,
+            "gate": "G150",
+            "id": "signal",
+            "rank": 3
+          }
+        ],
+        "ranks": {
+          "aid": 3,
+          "bark": 3,
+          "bomb": 1,
+          "bomb_finish": 2,
+          "bomb_force": 3,
+          "bomb_reach": 1,
+          "care": 3,
+          "chime": 3,
+          "chime_stable": 2,
+          "claude_body": 2,
+          "commands": 1,
+          "fog_body": 3,
+          "fog_stable": 2,
+          "front_guard": 3,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "healer_body": 3,
+          "hedge": 1,
+          "herbs": 3,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "paper_damage": 2,
+          "paper_guard": 1,
+          "paper_health": 2,
+          "paper_reach": 1,
+          "pod": 3,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 3,
+          "signal": 3,
+          "spec_bell": 2,
+          "spec_bigmouth": 2,
+          "spec_claude": 2,
+          "spec_deepseek": 2,
+          "spec_fog": 2,
+          "spec_healer": 2,
+          "spec_longneck": 2,
+          "spec_mushroom": 2,
+          "spore": 3,
+          "strike": 3,
+          "tide_damage": 2,
+          "tide_health": 2,
+          "tide_reach": 1,
+          "tide_speed": 1,
+          "trap": 3,
+          "watch": 3,
+          "whistle_duration": 1,
+          "whistle_force": 1
+        },
+        "remaining": 25350,
+        "simulated_after": 300,
+        "spent": 1552800,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "F": {
+        "budget": 0,
+        "id": "F",
+        "income": 1572150,
+        "income_source": "sequential_candidate_reward_budget",
+        "label": "全守卫零天赋",
+        "opening": 6000,
+        "purchases": [],
+        "ranks": {},
+        "remaining": 1578150,
+        "simulated_after": 300,
+        "spent": 0,
+        "style": "balanced",
+        "uses_random_game_income": false
+      },
+      "G": {
+        "budget": 8000000,
+        "future_income": 0,
+        "future_stages": 200,
+        "historical_income": 337500,
+        "id": "G",
+        "income_source": "candidate_reward_budget",
+        "label": "全成长越级压力",
+        "opening": 6000,
+        "purchases": [
+          {
+            "cost": 1500,
+            "gate": "",
+            "id": "roots",
+            "rank": 1
+          },
+          {
+            "cost": 3000,
+            "gate": "",
+            "id": "watch",
+            "rank": 1
+          },
+          {
+            "cost": 4200,
+            "gate": "G006",
+            "id": "bark",
+            "rank": 1
+          },
+          {
+            "cost": 4800,
+            "gate": "G008",
+            "id": "herbs",
+            "rank": 1
+          },
+          {
+            "cost": 5400,
+            "gate": "",
+            "id": "reach",
+            "rank": 1
+          },
+          {
+            "cost": 9000,
+            "gate": "",
+            "id": "strike",
+            "rank": 1
+          },
+          {
+            "cost": 5400,
+            "gate": "",
+            "id": "commands",
+            "rank": 1
+          },
+          {
+            "cost": 5600,
+            "gate": "G012",
+            "id": "aid",
+            "rank": 1
+          },
+          {
+            "cost": 6500,
+            "gate": "G015",
+            "id": "spore",
+            "rank": 1
+          },
+          {
+            "cost": 13500,
+            "gate": "G010",
+            "id": "nurture",
+            "rank": 1
+          },
+          {
+            "cost": 4500,
+            "gate": "",
+            "id": "paper",
+            "rank": 1
+          },
+          {
+            "cost": 4500,
+            "gate": "",
+            "id": "orbit",
+            "rank": 1
+          },
+          {
+            "cost": 10800,
+            "gate": "G025",
+            "id": "pantry",
+            "rank": 1
+          },
+          {
+            "cost": 12600,
+            "gate": "G040",
+            "id": "harvest_yield",
+            "rank": 1
+          },
+          {
+            "cost": 7400,
+            "gate": "G018",
+            "id": "sentinel",
+            "rank": 1
+          },
+          {
+            "cost": 15300,
+            "gate": "G060",
+            "id": "front_guard",
+            "rank": 1
+          },
+          {
+            "cost": 18900,
+            "gate": "G075",
+            "id": "harvest_shield",
+            "rank": 1
+          },
+          {
+            "cost": 9000,
+            "gate": "",
+            "id": "bomb",
+            "rank": 1
+          },
+          {
+            "cost": 9000,
+            "gate": "",
+            "id": "hedge",
+            "rank": 1
+          },
+          {
+            "cost": 13500,
+            "gate": "G010",
+            "id": "signal",
+            "rank": 1
+          },
+          {
+            "cost": 8100,
+            "gate": "G010",
+            "id": "tide_reach",
+            "rank": 1
+          },
+          {
+            "cost": 8100,
+            "gate": "G010",
+            "id": "paper_reach",
+            "rank": 1
+          },
+          {
+            "cost": 8100,
+            "gate": "G010",
+            "id": "bomb_force",
+            "rank": 1
+          },
+          {
+            "cost": 10800,
+            "gate": "G025",
+            "id": "tide_damage",
+            "rank": 1
+          },
+          {
+            "cost": 10800,
+            "gate": "G025",
+            "id": "paper_guard",
+            "rank": 1
+          },
+          {
+            "cost": 10800,
+            "gate": "G025",
+            "id": "bomb_reach",
+            "rank": 1
+          },
+          {
+            "cost": 10800,
+            "gate": "G025",
+            "id": "whistle_force",
+            "rank": 1
+          },
+          {
+            "cost": 12600,
+            "gate": "G040",
+            "id": "tide_health",
+            "rank": 1
+          },
+          {
+            "cost": 12600,
+            "gate": "G040",
+            "id": "paper_damage",
+            "rank": 1
+          },
+          {
+            "cost": 12600,
+            "gate": "G040",
+            "id": "bomb_finish",
+            "rank": 1
+          },
+          {
+            "cost": 12600,
+            "gate": "G040",
+            "id": "whistle_duration",
+            "rank": 1
+          },
+          {
+            "cost": 15300,
+            "gate": "G060",
+            "id": "tide_speed",
+            "rank": 1
+          },
+          {
+            "cost": 15300,
+            "gate": "G060",
+            "id": "paper_health",
+            "rank": 1
+          },
+          {
+            "cost": 6000,
+            "gate": "G015",
+            "id": "fog_body",
+            "rank": 1
+          },
+          {
+            "cost": 7200,
+            "gate": "G022",
+            "id": "chime",
+            "rank": 1
+          },
+          {
+            "cost": 6500,
+            "gate": "G020",
+            "id": "pod",
+            "rank": 1
+          },
+          {
+            "cost": 8000,
+            "gate": "G028",
+            "id": "trap",
+            "rank": 1
+          },
+          {
+            "cost": 10000,
+            "gate": "G035",
+            "id": "care",
+            "rank": 1
+          },
+          {
+            "cost": 9800,
+            "gate": "G042",
+            "id": "fog_stable",
+            "rank": 1
+          },
+          {
+            "cost": 10500,
+            "gate": "G047",
+            "id": "chime_stable",
+            "rank": 1
+          },
+          {
+            "cost": 8500,
+            "gate": "G031",
+            "id": "healer_body",
+            "rank": 1
+          },
+          {
+            "cost": 9400,
+            "gate": "G040",
+            "id": "claude_body",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bigmouth",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_healer",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_fog",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_mushroom",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_longneck",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_bell",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_deepseek",
+            "rank": 1
+          },
+          {
+            "cost": 15000,
+            "gate": "G100",
+            "id": "spec_claude",
+            "rank": 1
+          },
+          {
+            "cost": 4500,
+            "gate": "G010",
+            "id": "irrigation",
+            "rank": 1
+          },
+          {
+            "cost": 5200,
+            "gate": "G015",
+            "id": "cultivation",
+            "rank": 1
+          },
+          {
+            "cost": 6400,
+            "gate": "G025",
+            "id": "storage",
+            "rank": 1
+          },
+          {
+            "cost": 9800,
+            "gate": "G042",
+            "id": "caretaker",
+            "rank": 1
+          },
+          {
+            "cost": 9000,
+            "gate": "G065",
+            "id": "watch",
+            "rank": 2
+          },
+          {
+            "cost": 7500,
+            "gate": "G050",
+            "id": "bark",
+            "rank": 2
+          },
+          {
+            "cost": 8500,
+            "gate": "G050",
+            "id": "herbs",
+            "rank": 2
+          },
+          {
+            "cost": 16000,
+            "gate": "G065",
+            "id": "strike",
+            "rank": 2
+          },
+          {
+            "cost": 10000,
+            "gate": "G050",
+            "id": "aid",
+            "rank": 2
+          },
+          {
+            "cost": 10500,
+            "gate": "G050",
+            "id": "spore",
+            "rank": 2
+          },
+          {
+            "cost": 12000,
+            "gate": "G055",
+            "id": "sentinel",
+            "rank": 2
+          },
+          {
+            "cost": 18000,
+            "gate": "G085",
+            "id": "front_guard",
+            "rank": 2
+          },
+          {
+            "cost": 18000,
+            "gate": "G070",
+            "id": "signal",
+            "rank": 2
+          },
+          {
+            "cost": 14000,
+            "gate": "G060",
+            "id": "bomb_force",
+            "rank": 2
+          },
+          {
+            "cost": 15000,
+            "gate": "G070",
+            "id": "tide_damage",
+            "rank": 2
+          },
+          {
+            "cost": 16000,
+            "gate": "G075",
+            "id": "tide_health",
+            "rank": 2
+          },
+          {
+            "cost": 16000,
+            "gate": "G085",
+            "id": "paper_damage",
+            "rank": 2
+          },
+          {
+            "cost": 18000,
+            "gate": "G085",
+            "id": "bomb_finish",
+            "rank": 2
+          },
+          {
+            "cost": 17500,
+            "gate": "G090",
+            "id": "paper_health",
+            "rank": 2
+          },
+          {
+            "cost": 10500,
+            "gate": "G065",
+            "id": "fog_body",
+            "rank": 2
+          },
+          {
+            "cost": 12000,
+            "gate": "G065",
+            "id": "chime",
+            "rank": 2
+          },
+          {
+            "cost": 12000,
+            "gate": "G060",
+            "id": "pod",
+            "rank": 2
+          },
+          {
+            "cost": 14000,
+            "gate": "G075",
+            "id": "trap",
+            "rank": 2
+          },
+          {
+            "cost": 16000,
+            "gate": "G075",
+            "id": "care",
+            "rank": 2
+          },
+          {
+            "cost": 16500,
+            "gate": "G090",
+            "id": "fog_stable",
+            "rank": 2
+          },
+          {
+            "cost": 17000,
+            "gate": "G095",
+            "id": "chime_stable",
+            "rank": 2
+          },
+          {
+            "cost": 14500,
+            "gate": "G080",
+            "id": "healer_body",
+            "rank": 2
+          },
+          {
+            "cost": 16000,
+            "gate": "G085",
+            "id": "claude_body",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bigmouth",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_healer",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_fog",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_mushroom",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_longneck",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_bell",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_deepseek",
+            "rank": 2
+          },
+          {
+            "cost": 26000,
+            "gate": "G150",
+            "id": "spec_claude",
+            "rank": 2
+          },
+          {
+            "cost": 8200,
+            "gate": "G030",
+            "id": "irrigation",
+            "rank": 2
+          },
+          {
+            "cost": 9400,
+            "gate": "G038",
+            "id": "cultivation",
+            "rank": 2
+          },
+          {
+            "cost": 13200,
+            "gate": "G060",
+            "id": "storage",
+            "rank": 2
+          },
+          {
+            "cost": 19800,
+            "gate": "G080",
+            "id": "caretaker",
+            "rank": 2
+          },
+          {
+            "cost": 25000,
+            "gate": "G130",
+            "id": "watch",
+            "rank": 3
+          },
+          {
+            "cost": 18000,
+            "gate": "G105",
+            "id": "bark",
+            "rank": 3
+          },
+          {
+            "cost": 19000,
+            "gate": "G105",
+            "id": "herbs",
+            "rank": 3
+          },
+          {
+            "cost": 40000,
+            "gate": "G130",
+            "id": "strike",
+            "rank": 3
+          },
+          {
+            "cost": 22500,
+            "gate": "G105",
+            "id": "aid",
+            "rank": 3
+          },
+          {
+            "cost": 24000,
+            "gate": "G105",
+            "id": "spore",
+            "rank": 3
+          },
+          {
+            "cost": 32500,
+            "gate": "G140",
+            "id": "sentinel",
+            "rank": 3
+          },
+          {
+            "cost": 48000,
+            "gate": "G165",
+            "id": "front_guard",
+            "rank": 3
+          },
+          {
+            "cost": 42000,
+            "gate": "G150",
+            "id": "signal",
+            "rank": 3
+          },
+          {
+            "cost": 38000,
+            "gate": "G140",
+            "id": "bomb_force",
+            "rank": 3
+          },
+          {
+            "cost": 42000,
+            "gate": "G145",
+            "id": "tide_damage",
+            "rank": 3
+          },
+          {
+            "cost": 43000,
+            "gate": "G155",
+            "id": "tide_health",
+            "rank": 3
+          },
+          {
+            "cost": 44000,
+            "gate": "G160",
+            "id": "paper_damage",
+            "rank": 3
+          },
+          {
+            "cost": 48000,
+            "gate": "G175",
+            "id": "bomb_finish",
+            "rank": 3
+          },
+          {
+            "cost": 46000,
+            "gate": "G170",
+            "id": "paper_health",
+            "rank": 3
+          },
+          {
+            "cost": 24500,
+            "gate": "G130",
+            "id": "fog_body",
+            "rank": 3
+          },
+          {
+            "cost": 28000,
+            "gate": "G130",
+            "id": "chime",
+            "rank": 3
+          },
+          {
+            "cost": 30000,
+            "gate": "G150",
+            "id": "pod",
+            "rank": 3
+          },
+          {
+            "cost": 36000,
+            "gate": "G165",
+            "id": "trap",
+            "rank": 3
+          },
+          {
+            "cost": 39000,
+            "gate": "G155",
+            "id": "care",
+            "rank": 3
+          },
+          {
+            "cost": 42500,
+            "gate": "G180",
+            "id": "fog_stable",
+            "rank": 3
+          },
+          {
+            "cost": 44000,
+            "gate": "G185",
+            "id": "chime_stable",
+            "rank": 3
+          },
+          {
+            "cost": 35000,
+            "gate": "G165",
+            "id": "healer_body",
+            "rank": 3
+          },
+          {
+            "cost": 38500,
+            "gate": "G170",
+            "id": "claude_body",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_bigmouth",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_healer",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_fog",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_mushroom",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_longneck",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_bell",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_deepseek",
+            "rank": 3
+          },
+          {
+            "cost": 50000,
+            "gate": "G250",
+            "id": "spec_claude",
+            "rank": 3
+          },
+          {
+            "cost": 14500,
+            "gate": "G055",
+            "id": "irrigation",
+            "rank": 3
+          },
+          {
+            "cost": 17000,
+            "gate": "G065",
+            "id": "cultivation",
+            "rank": 3
+          },
+          {
+            "cost": 25500,
+            "gate": "G105",
+            "id": "storage",
+            "rank": 3
+          },
+          {
+            "cost": 36000,
+            "gate": "G125",
+            "id": "caretaker",
+            "rank": 3
+          },
+          {
+            "cost": 38000,
+            "gate": "G180",
+            "id": "bark",
+            "rank": 4
+          },
+          {
+            "cost": 39500,
+            "gate": "G180",
+            "id": "herbs",
+            "rank": 4
+          },
+          {
+            "cost": 42000,
+            "gate": "G180",
+            "id": "aid",
+            "rank": 4
+          },
+          {
+            "cost": 45000,
+            "gate": "G180",
+            "id": "spore",
+            "rank": 4
+          },
+          {
+            "cost": 26000,
+            "gate": "G085",
+            "id": "irrigation",
+            "rank": 4
+          },
+          {
+            "cost": 28500,
+            "gate": "G095",
+            "id": "cultivation",
+            "rank": 4
+          },
+          {
+            "cost": 72000,
+            "gate": "G250",
+            "id": "bark",
+            "rank": 5
+          },
+          {
+            "cost": 74000,
+            "gate": "G250",
+            "id": "herbs",
+            "rank": 5
+          },
+          {
+            "cost": 77000,
+            "gate": "G250",
+            "id": "aid",
+            "rank": 5
+          },
+          {
+            "cost": 78000,
+            "gate": "G250",
+            "id": "spore",
+            "rank": 5
+          },
+          {
+            "cost": 43000,
+            "gate": "G120",
+            "id": "irrigation",
+            "rank": 5
+          },
+          {
+            "cost": 48000,
+            "gate": "G135",
+            "id": "cultivation",
+            "rank": 5
+          }
+        ],
+        "ranks": {
+          "aid": 5,
+          "bark": 5,
+          "bomb": 1,
+          "bomb_finish": 3,
+          "bomb_force": 3,
+          "bomb_reach": 1,
+          "care": 3,
+          "caretaker": 3,
+          "chime": 3,
+          "chime_stable": 3,
+          "claude_body": 3,
+          "commands": 1,
+          "cultivation": 5,
+          "fog_body": 3,
+          "fog_stable": 3,
+          "front_guard": 3,
+          "harvest_shield": 1,
+          "harvest_yield": 1,
+          "healer_body": 3,
+          "hedge": 1,
+          "herbs": 5,
+          "irrigation": 5,
+          "nurture": 1,
+          "orbit": 1,
+          "pantry": 1,
+          "paper": 1,
+          "paper_damage": 3,
+          "paper_guard": 1,
+          "paper_health": 3,
+          "paper_reach": 1,
+          "pod": 3,
+          "reach": 1,
+          "roots": 1,
+          "sentinel": 3,
+          "signal": 3,
+          "spec_bell": 3,
+          "spec_bigmouth": 3,
+          "spec_claude": 3,
+          "spec_deepseek": 3,
+          "spec_fog": 3,
+          "spec_healer": 3,
+          "spec_longneck": 3,
+          "spec_mushroom": 3,
+          "spore": 5,
+          "storage": 3,
+          "strike": 3,
+          "tide_damage": 3,
+          "tide_health": 3,
+          "tide_reach": 1,
+          "tide_speed": 1,
+          "trap": 3,
+          "watch": 3,
+          "whistle_duration": 1,
+          "whistle_force": 1
+        },
+        "remaining": 5262200,
+        "simulated_after": 300,
+        "spent": 3081300,
+        "style": "balanced",
+        "uses_random_game_income": false
+      }
+    },
+    "status": "candidate"
+  },
+  "representative_payout_note": "阶段档案使用代表关预算。评审目录的逐关报价和对应连续账号档案另列。"
+}

@@ -1,0 +1,57 @@
+{
+  "engine_inputs_sha256": "fcb524613f7059b9cef26d222a9c10577939504541eb4a1616521e84a0ccbf57",
+  "catalog": "review-catalog",
+  "files": {
+    "G166": "d99875a921c956880d9e5049e2f3f691f55b06d59da1b26a31b05cca4ffcfe28",
+    "G167": "2174bed623253ce839725c5ed16360a7660d715da56bd56e4d12c9bcd8bf47e7",
+    "G168": "b57868b4806ed1e703303dce5b8eff63e848cc3cb029eae39c0093c034fd1bb3",
+    "G169": "3f6570f5a17b46dc67c56c3882a54783d76fa76ca9b6cb6bf0faeca1a71f2a71",
+    "G170": "da53faa437413dee7c7dd8dd9415205c23a8e4dfcff05a6f2723b6412442385b",
+    "G171": "8e5e8bc97be57154b75e3d6cee3dd196dff7058ab29d0d1c94d54f7901696322",
+    "G172": "01ce95df915826281e85dc63f6f8ceeff8ca5d46ab73a7f73d48c823defda313",
+    "G173": "a29ce62b170ee5245733fc05121231eef41667ab3f37bb4aabacfb888c048d21",
+    "G174": "55b8d51e430acae23aa778af0a16f4529cc73e8c8d1ad72688bd5e8e8dbe1e2e",
+    "G175": "0eb2af34350a77f7ab0e14106e787eced1e5116f109b14b161e821e1c2f335a9",
+    "G176": "cb8b8df9f4e2b23cc5eebf96f4d5dd55b7382445c21b7b4e4f2a8afec8a05ab3",
+    "G177": "471dc56d492f97b15fd4555dc5b14bb3f7efbfcac66a3a0eeae8fd68375b5b72",
+    "G178": "c923c8e5fbd44b5f6838d26f04d2d1377fb1f34259772a25edeee23b248aead0",
+    "G179": "e8cc2b47bdace8ff4f8a8fcbe9234870ce751ca4cbe3960518ad22e0b6422d49",
+    "G180": "4d543d6cd6122839981e2c4f65da48fe58439a52f31583248c27e1e0d70054ed"
+  },
+  "ids": [
+    "G166",
+    "G167",
+    "G168",
+    "G169",
+    "G170",
+    "G171",
+    "G172",
+    "G173",
+    "G174",
+    "G175",
+    "G176",
+    "G177",
+    "G178",
+    "G179",
+    "G180"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_story",
+    "mixed_front_support",
+    "mixed_focus_control",
+    "mixed_boss",
+    "mixed_rebalance",
+    "mixed_move",
+    "mixed_ranged",
+    "mixed_healing",
+    "mixed_rotation"
+  ],
+  "natural_seed": true,
+  "first_win": true,
+  "multi_block": false,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "378c6af03b6af5d4c1c696a577e0336513250f0495a78c2ef19166083235097a"
+}

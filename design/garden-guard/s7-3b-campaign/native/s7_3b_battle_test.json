@@ -1,0 +1,305 @@
+{
+	"assertions": 89,
+	"failures": [],
+	"frames": [
+		{
+			"details": {
+				"orders": {
+					"daikon": 1,
+					"leafy": 2
+				},
+				"shipped": {}
+			},
+			"image": "g035-orders.png",
+			"level": "G035",
+			"tick": 0,
+			"wave": 1
+		},
+		{
+			"details": {
+				"capacity": "5/5",
+				"food": 30
+			},
+			"image": "guard-capacity.png",
+			"level": "G035",
+			"tick": 0,
+			"wave": 1
+		},
+		{
+			"details": {
+				"pending": "白萝卜 1 株"
+			},
+			"image": "g035-final-delivery.png",
+			"level": "G035",
+			"tick": 0,
+			"wave": 6
+		},
+		{
+			"details": {
+				"bar": "[P: (32.0, 81.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "iron_shell",
+					"phase": 1,
+					"ready": 141,
+					"skill": "shell",
+					"summoned": 0,
+					"warning_until": 181
+				},
+				"hp": 310,
+				"status": "即将张壳 · 2.0 秒",
+				"threshold": 50
+			},
+			"image": "g050-warning.png",
+			"level": "G050",
+			"tick": 142,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": 566,
+					"id": "iron_shell",
+					"phase": 2,
+					"ready": 621,
+					"skill": "shell",
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 150,
+				"threshold": 50
+			},
+			"image": "g050-phase2.png",
+			"level": "G050",
+			"tick": 557,
+			"wave": 3
+		},
+		{
+			"details": {
+				"bar": "[P: (56.0, 304.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "furrow_ram",
+					"phase": 1,
+					"ready": 114,
+					"skill": "charge",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 158
+				},
+				"hp": 560,
+				"status": "冲锋蓄力 · 2.1 秒",
+				"threshold": 50
+			},
+			"image": "g100-warning.png",
+			"level": "G100",
+			"tick": 115,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "furrow_ram",
+					"phase": 2,
+					"ready": 666,
+					"skill": "charge",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 273,
+				"threshold": 50
+			},
+			"image": "g100-phase2.png",
+			"level": "G100",
+			"tick": 650,
+			"wave": 3
+		},
+		{
+			"details": {
+				"bar": "[P: (48.0, 193.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "bramble_caller",
+					"phase": 1,
+					"ready": 102,
+					"skill": "summon",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 144
+				},
+				"hp": 778,
+				"status": "召集援兵 · 2.1 秒",
+				"threshold": 50
+			},
+			"image": "g150-warning.png",
+			"level": "G150",
+			"tick": 103,
+			"wave": 4
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "bramble_caller",
+					"phase": 2,
+					"ready": 730,
+					"skill": "summon",
+					"skill_phase": 1,
+					"summoned": 8,
+					"warning_until": 772
+				},
+				"hp": 392,
+				"threshold": 50
+			},
+			"image": "g150-phase2.png",
+			"level": "G150",
+			"tick": 732,
+			"wave": 4
+		},
+		{
+			"details": {
+				"bar": "[P: (58.0, 81.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "lantern_warden",
+					"phase": 1,
+					"ready": 161,
+					"skill": "shell",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 193
+				},
+				"hp": 587,
+				"status": "即将张壳 · 1.6 秒",
+				"threshold": 60
+			},
+			"image": "g200-warning.png",
+			"level": "G200",
+			"tick": 162,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": 603,
+					"id": "lantern_warden",
+					"phase": 2,
+					"ready": 713,
+					"skill": "shell",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": -1
+				},
+				"hp": 346,
+				"threshold": 60
+			},
+			"image": "g200-phase2.png",
+			"level": "G200",
+			"tick": 623,
+			"wave": 3
+		},
+		{
+			"details": {
+				"bar": "[P: (56.0, 304.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "frost_ram",
+					"phase": 1,
+					"ready": 114,
+					"skill": "charge",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 176
+				},
+				"hp": 810,
+				"status": "冲锋蓄力 · 3.1 秒",
+				"threshold": 35
+			},
+			"image": "g250-warning.png",
+			"level": "G250",
+			"tick": 115,
+			"wave": 3
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "frost_ram",
+					"phase": 2,
+					"ready": 804,
+					"skill": "charge",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 866
+				},
+				"hp": 280,
+				"threshold": 35
+			},
+			"image": "g250-phase2.png",
+			"level": "G250",
+			"tick": 845,
+			"wave": 3
+		},
+		{
+			"details": {
+				"bar": "[P: (48.0, 193.0), S: (142.0, 48.0)]",
+				"boss": {
+					"active_until": -1,
+					"id": "root_caller",
+					"phase": 1,
+					"ready": 102,
+					"skill": "summon",
+					"skill_phase": 1,
+					"summoned": 0,
+					"warning_until": 152
+				},
+				"hp": 1036,
+				"status": "召集援兵 · 2.5 秒",
+				"threshold": 66
+			},
+			"image": "g300-warning.png",
+			"level": "G300",
+			"tick": 103,
+			"wave": 4
+		},
+		{
+			"details": {
+				"boss": {
+					"active_until": -1,
+					"id": "root_caller",
+					"phase": 2,
+					"ready": 621,
+					"skill": "summon",
+					"skill_phase": 1,
+					"summoned": 6,
+					"warning_until": -1
+				},
+				"hp": 691,
+				"threshold": 66
+			},
+			"image": "g300-phase2.png",
+			"level": "G300",
+			"tick": 608,
+			"wave": 4
+		}
+	],
+	"screenshots": [
+		"g035-orders.png",
+		"guard-capacity.png",
+		"g035-final-delivery.png",
+		"g050-warning.png",
+		"g050-phase2.png",
+		"g100-warning.png",
+		"g100-phase2.png",
+		"g150-warning.png",
+		"g150-phase2.png",
+		"g200-warning.png",
+		"g200-phase2.png",
+		"g250-warning.png",
+		"g250-phase2.png",
+		"g300-warning.png",
+		"g300-phase2.png"
+	]
+}

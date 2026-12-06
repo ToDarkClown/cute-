@@ -1,0 +1,25 @@
+{
+  "engine_inputs_sha256": "4788bdfb14bc94a8c6f4a4345eca33af75f082bec58c6b6ce3752d14129b8db7",
+  "catalog": "review-catalog",
+  "files": {
+    "G102": "6195675c4220d3ced5bcafecedd6c4bb7b7ba5f4c3af3851f93422f7c9f01734",
+    "G200": "6c7c07d8e5da7a228dc12b6adf0ab57edfba47c52f17b1f7c650a4030921859f"
+  },
+  "ids": [
+    "G102",
+    "G200"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_low",
+    "mushroom",
+    "longneck",
+    "frontline",
+    "mixed_ranged",
+    "mixed_healing"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

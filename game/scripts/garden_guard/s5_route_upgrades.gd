@@ -49,7 +49,7 @@ static func candidates(m: RefCounted, survivors: Array, rng: Array) -> Array:
 	var guards := survivors.filter(func(guard): return guard.actor in m.state.profile.unlocked)
 	var actors := guards.map(func(guard): return guard.actor)
 	var forms: Array = m.rules.forms.filter(func(form):
-		if not form.actor in actors:
+		if not form.actor in actors or not m.Balance.form_allowed(m, form.id):
 			return false
 		if form.actor != "bell":
 			return true

@@ -1,0 +1,38 @@
+{
+  "engine_inputs_sha256": "029433ef55c9de1077896689c8a4ee22c8d461cc46448e413c51af35ae51ceea",
+  "catalog": "review-catalog",
+  "files": {
+    "G050": "6758ca2b0ba6ef034c1beda1853dd166575af7231236db85fc0c3e8ccb8c7c99",
+    "G100": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "G150": "555a9eafaf688c753d94017dbee6ddee551ea42b59da3b3a14705b27e2867d29",
+    "G158": "8ae3ea5a7593e19dfa8e0c8559f7f8f7d1c48d039ed1bc3bf23452fcb1064805",
+    "G200": "942f57175a85ccfa727c08a5ac530f59d7f911d085f9af0963b7b91276e094d5",
+    "G211": "669eb75d23c4694f84ba9d85a46536197550c0fb17c0ac8a3d33829e082a72bc",
+    "G250": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G050",
+    "G100",
+    "G150",
+    "G158",
+    "G200",
+    "G211",
+    "G250",
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_story",
+    "mixed_front_support",
+    "mixed_focus_control",
+    "mixed_boss",
+    "mixed_rebalance",
+    "mixed_ranged",
+    "mixed_move"
+  ],
+  "natural_seed": true,
+  "first_win": true
+}

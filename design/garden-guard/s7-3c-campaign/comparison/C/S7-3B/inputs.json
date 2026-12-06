@@ -1,0 +1,36 @@
+{
+  "engine_inputs_sha256": "fcb524613f7059b9cef26d222a9c10577939504541eb4a1616521e84a0ccbf57",
+  "catalog": "review-catalog",
+  "files": {
+    "G001": "7c132c6c125f740cad397bec87ad8cbc0c6c3cf163e5ae38cc26fb75b64dcd21",
+    "G004": "ac4f24d66fbc6bb4d172340329f06744993423671bdb6c3ad9d8a697eb200fef",
+    "G008": "85c72587834a3e0a222701b3bcb74b672f4b2f910f8c6fd101a504ed3fd19ee6",
+    "G012": "8f0913a339788f4c8b87d92ab1ed98e8005ff7c4d531b29b3773ec80fcdd3afd",
+    "G050": "6758ca2b0ba6ef034c1beda1853dd166575af7231236db85fc0c3e8ccb8c7c99",
+    "G150": "555a9eafaf688c753d94017dbee6ddee551ea42b59da3b3a14705b27e2867d29",
+    "G250": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G001",
+    "G004",
+    "G008",
+    "G012",
+    "G050",
+    "G150",
+    "G250",
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "frontline",
+    "mixed_front_support"
+  ],
+  "natural_seed": true,
+  "first_win": false,
+  "multi_block": true,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "378c6af03b6af5d4c1c696a577e0336513250f0495a78c2ef19166083235097a"
+}

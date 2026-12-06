@@ -1,0 +1,524 @@
+{
+  "id": "G225",
+  "name": "225 · 雪坡转运",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 2,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "escort",
+  "chapter": 23,
+  "chapter_name": "冬雪山谷 · 23",
+  "initial_food": 12,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.06,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": "G224",
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "route_pool": [
+    "G225_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        10,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        11,
+        6
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "G225_map",
+    "name": "雨棚夜送",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        6
+      ]
+    ]
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "让前哨护住转运点，并保留后段补位。",
+    "rules": [],
+    "escort": {
+      "lane": 1,
+      "hp": 12,
+      "speed": 71,
+      "stops": [
+        {
+          "progress": 0.23,
+          "wait_ticks": 35,
+          "name": "装载站"
+        },
+        {
+          "progress": 0.47,
+          "wait_ticks": 50,
+          "name": "转弯站"
+        },
+        {
+          "progress": 0.72,
+          "wait_ticks": 65,
+          "name": "合流站"
+        },
+        {
+          "progress": 1.0,
+          "wait_ticks": 65,
+          "name": "雨棚"
+        }
+      ]
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "下埂装载",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 42,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 64,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 84,
+          "lane": 1,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 98,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 108,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.28
+        },
+        {
+          "at_tick": 128,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 133,
+          "lane": 2,
+          "enemy": "armadillo"
+        }
+      ],
+      "formation": "escort"
+    },
+    {
+      "wave": 2,
+      "name": "转弯换筐",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 40,
+          "lane": 1,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 43,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 80,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 86,
+          "lane": 0,
+          "enemy": "herb_snail"
+        },
+        {
+          "at_tick": 90,
+          "lane": 1,
+          "enemy": "armadillo",
+          "cart_hunter": true,
+          "ambush_progress": 0.49
+        },
+        {
+          "at_tick": 109,
+          "lane": 2,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 129,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 159,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        }
+      ],
+      "formation": "escort"
+    },
+    {
+      "wave": 3,
+      "name": "合流停泊",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 0,
+          "lane": 2,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 38,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 42,
+          "lane": 1,
+          "enemy": "armadillo",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 76,
+          "lane": 2,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 83,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.66
+        },
+        {
+          "at_tick": 84,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 114,
+          "lane": 2,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 115,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 143,
+          "lane": 1,
+          "enemy": "armadillo",
+          "cart_hunter": true,
+          "ambush_progress": 0.76
+        },
+        {
+          "at_tick": 152,
+          "lane": 0,
+          "enemy": "wind_hare"
+        }
+      ],
+      "formation": "escort"
+    },
+    {
+      "wave": 4,
+      "name": "夜车进棚",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "wind_hare",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 38,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 43,
+          "lane": 1,
+          "enemy": "roller",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 66,
+          "lane": 2,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 76,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 81,
+          "lane": 1,
+          "enemy": "armadillo",
+          "cart_hunter": true,
+          "ambush_progress": 0.87
+        },
+        {
+          "at_tick": 86,
+          "lane": 1,
+          "enemy": "armadillo",
+          "cart_hunter": true
+        },
+        {
+          "at_tick": 113,
+          "lane": 2,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 114,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 124,
+          "lane": 1,
+          "enemy": "slime",
+          "cart_hunter": true,
+          "ambush_progress": 0.91
+        },
+        {
+          "at_tick": 160,
+          "lane": 2,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "escort"
+    }
+  ],
+  "note": "让前哨护住转运点，并保留后段补位。",
+  "region_id": "region-05",
+  "chapter_id": "chapter-23",
+  "map_template": "s7m03",
+  "difficulty": "advanced",
+  "strategy_hint": "让前哨护住转运点，并保留后段补位。",
+  "economy": {
+    "first": 6050,
+    "replay": 1350,
+    "chapter_end": 0
+  },
+  "formation_revision": 1
+}

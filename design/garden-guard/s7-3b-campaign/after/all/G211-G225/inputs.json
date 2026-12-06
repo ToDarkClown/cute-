@@ -1,0 +1,56 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G211": "b41dc2500c40478ca8c818957509bf9b023483a1b2a1564595841efc84f9e1ca",
+    "G212": "064cc9ff290d6772695e9d788a9bd3c05e7a14063969818954c433686fe0cd68",
+    "G213": "77aa4e714d42c36664fd0b2dddb9c84db1140289e8365a895ae24908e95064ef",
+    "G214": "a328450b2bfd810352a302aeacb85d0d80d041d744ba0845ea27081f67d13954",
+    "G215": "13e9b94fb6364f703f60c636c272cd73da48dcd58c15f78db352833fe36e8562",
+    "G216": "dea3c63ae6107d25c58fbf619e5b941907d4f834e35b435396c53e525db73480",
+    "G217": "264bf9c5facf8c476d8a7f7c210c7b909263395e972859451cc94027832e143a",
+    "G218": "bb3ca86db413f2cc5c156a25cd520995efb0e323902674281e0de4115ff1fa15",
+    "G219": "253b75ca52038c0e3e465c8f30f749c3476414e24dfe487146e3d377bd927c55",
+    "G220": "2dea21e94675099390698f60acee9fd8bef9a9e0f290a1fd703cc908a2f2dc0a",
+    "G221": "32a216b9424be6ec4dfc53bbf4bf5dfc298fbc34d1a1d772a82419c93d0a84ed",
+    "G222": "16b366e35ac19dd00ea522a7ab8ceba904dec1f908e8faec33725ac09bc1c04e",
+    "G223": "952ecc5bd55314884c7ab27f3876e4caf013ebdcee44093bde8603332aa1bffe",
+    "G224": "04b2ac2bd395d635a9f7415c2e70ad5180f7097ade5a9c3263d4950fb28908b4",
+    "G225": "043ab80197ecf64b75b2b42348c17a3cca95cc4a01fe81e9b6477798befa571d"
+  },
+  "ids": [
+    "G211",
+    "G212",
+    "G213",
+    "G214",
+    "G215",
+    "G216",
+    "G217",
+    "G218",
+    "G219",
+    "G220",
+    "G221",
+    "G222",
+    "G223",
+    "G224",
+    "G225"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_story",
+    "mixed_front_support",
+    "mixed_focus_control",
+    "mixed_boss",
+    "mixed_rebalance",
+    "mixed_move",
+    "mixed_ranged",
+    "mixed_healing",
+    "mixed_rotation"
+  ],
+  "natural_seed": true,
+  "first_win": true,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "378c6af03b6af5d4c1c696a577e0336513250f0495a78c2ef19166083235097a"
+}

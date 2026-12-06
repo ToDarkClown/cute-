@@ -1,0 +1,358 @@
+{
+  "id": "G175",
+  "name": "175 · 雾里水渠",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "chapter": 18,
+  "chapter_name": "萤火幽林 · 18",
+  "initial_food": 16,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.09,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": "G174",
+  "enabled_terrain": [
+    "fertile",
+    "wetland"
+  ],
+  "route_pool": [
+    "G175_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        6
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "G175_map",
+    "name": "霁雨低雾",
+    "pad_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ]
+    ]
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "把近战与术式布在湿地附近。",
+    "rules": [
+      "low_fog",
+      "rain_channels"
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "试水路",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 44,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 80,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 88,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 116,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 152,
+          "lane": 1,
+          "enemy": "armadillo"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 2,
+      "name": "湿地停滞",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 30,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 56,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 60,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 85,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 90,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 114,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 143,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 3,
+      "name": "干埂快队",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 25,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 50,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 75,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 112,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 149,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 181,
+          "lane": 0,
+          "enemy": "herb_snail"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 4,
+      "name": "合流守雾",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 29,
+          "lane": 0,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 56,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 58,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 87,
+          "lane": 0,
+          "enemy": "frost_moth"
+        },
+        {
+          "at_tick": 91,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 116,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 126,
+          "lane": 1,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 161,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 196,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        }
+      ],
+      "formation": "patrol"
+    }
+  ],
+  "note": "把近战与术式布在湿地附近。",
+  "region_id": "region-04",
+  "chapter_id": "chapter-18",
+  "map_template": "s7m08",
+  "difficulty": "advanced",
+  "strategy_hint": "把近战与术式布在湿地附近。",
+  "economy": {
+    "first": 5450,
+    "replay": 1250,
+    "chapter_end": 0
+  },
+  "formation_revision": 1
+}

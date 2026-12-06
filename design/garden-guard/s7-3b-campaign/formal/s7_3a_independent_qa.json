@@ -1,0 +1,46 @@
+{
+	"assertions": 667,
+	"failures": [],
+	"payout_by_chapter": {
+		"11": 51850,
+		"12": 51350,
+		"13": 50850,
+		"14": 51850,
+		"15": 52200,
+		"16": 58800,
+		"17": 58550,
+		"18": 58550,
+		"19": 58050,
+		"20": 59400,
+		"21": 64850,
+		"22": 64850,
+		"23": 65850,
+		"24": 64850,
+		"25": 65700,
+		"26": 71550,
+		"27": 72150,
+		"28": 71050,
+		"29": 70450,
+		"30": 71900
+	},
+	"scope": "Candidate loaded through the formal directory in an isolated project. Wallet checks use terminal transaction fixtures.",
+	"special": {
+		"editor": {
+			"id": "G225",
+			"rows": 300
+		},
+		"snapshot": {
+			"current_revision": 4,
+			"current_sha256": "6cb15c76705d8a512e224ea6ad852942732c4298229a739278a25a1d29ac4543",
+			"id": "G067",
+			"old_revision": 2
+		},
+		"wallet": {
+			"defeat_reward": 167,
+			"final_wallet": 1260537,
+			"first_victories": 200,
+			"recorded_last_id": "G300"
+		}
+	},
+	"world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c"
+}

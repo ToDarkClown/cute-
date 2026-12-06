@@ -1,0 +1,36 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G070": "d31964482867973d0296a8e13dcde02cca71fe6b12031f92dac1efaec83f3459",
+    "G075": "b09ea09bca6b84b20667acd6c82c1a3305f1cc041d24d9c10632ed78fa635120",
+    "G080": "e73c035d80db4362b6314a46c82109046b9c265e11a8974959f6d5a5d296bc5d",
+    "G089": "3f442977e6272ccf377df4b57e5475147db863d07a05d232010a45f516522c65",
+    "G099": "3c57207df80f7d342d5d024f38aa7e7fe886df1d5e70a463671d9c77d5311e1b",
+    "G100": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "G102": "6195675c4220d3ced5bcafecedd6c4bb7b7ba5f4c3af3851f93422f7c9f01734",
+    "G104": "d13280ee084acb712984973cf9a5cb02d527b97e02e8b49dd53669c0c93fda4c",
+    "G107": "0c0c659c97dcff32a84401feacd1a35efc32821a3acc92a65fa463216b85effe",
+    "G110": "d0a2d31550eae0af76f6f66537a5516d0ea4655299ea5ff16b1ccea23c82ca9a"
+  },
+  "ids": [
+    "G070",
+    "G075",
+    "G080",
+    "G089",
+    "G099",
+    "G100",
+    "G102",
+    "G104",
+    "G107",
+    "G110"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_strict_fixed"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

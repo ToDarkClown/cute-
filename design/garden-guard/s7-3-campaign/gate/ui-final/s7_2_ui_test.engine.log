@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "balls" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/garden_guard/s5_pinball_view.gd:599)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/garden_guard/s5_arcade_view.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/garden_guard/s5_companion_view.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/garden_guard/s5_app.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/garden_guard/app.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)
+ERROR: Failed to load script "res://scripts/garden_guard/app.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/s7_2_ui_test.gd:45)

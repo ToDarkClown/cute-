@@ -1,0 +1,68 @@
+{
+	"assertions": 59,
+	"failures": [],
+	"frames": [
+		{
+			"details": {
+				"cart": {
+					"arrived": false,
+					"distance": 896.0,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": false,
+					"spawned": true,
+					"stop_index": 2,
+					"wait_left": 1
+				},
+				"fixture": "最终站卸货倒计时最后一帧"
+			},
+			"image": "01-doorstep.png",
+			"level": "S7M02",
+			"tick": 0,
+			"wave": 3
+		},
+		{
+			"details": {
+				"cart": {
+					"arrival_tick": 1,
+					"arrival_wave": 2,
+					"arrived": true,
+					"distance": 896,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": true,
+					"spawned": true,
+					"stop_index": 3,
+					"wait_left": 0
+				},
+				"progress_seconds": 0.35
+			},
+			"image": "02-through-door.png",
+			"level": "S7M02",
+			"tick": 8,
+			"wave": 3
+		},
+		{
+			"details": {
+				"cart": {
+					"arrival_tick": 1,
+					"arrival_wave": 2,
+					"arrived": true,
+					"distance": 896,
+					"hp": 11,
+					"max_hp": 11,
+					"segment_done": true,
+					"spawned": true,
+					"stop_index": 3,
+					"wait_left": 0
+				},
+				"visible": false
+			},
+			"image": "03-inside.png",
+			"level": "S7M02",
+			"tick": 28,
+			"wave": 3
+		}
+	],
+	"screenshots": []
+}

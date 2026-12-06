@@ -1,0 +1,478 @@
+{
+  "id": "G178",
+  "name": "178 · 木桥换车 · 守仓",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 2,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "region_id": "region-04",
+  "chapter": 18,
+  "chapter_id": "chapter-18",
+  "chapter_name": "木桥换车",
+  "map_template": "s7m12",
+  "difficulty": "advanced",
+  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "initial_food": 10,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.12,
+  "unlock_after": "G177",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground",
+    "wetland"
+  ],
+  "route_pool": [
+    "G178_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        8,
+        0
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "G178_map",
+    "name": "木桥换车 · 守仓",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        4
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 78
+        }
+      ],
+      "resolved_threat": 8.8
+    },
+    {
+      "wave": 2,
+      "name": "快速冲线",
+      "formation": "rush",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 56
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 84
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 84
+        }
+      ],
+      "resolved_threat": 16.1
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 9
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 18
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 30
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 44
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 47
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 57
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 61
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 87
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 2,
+          "at_tick": 96
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 126
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 135
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 156
+        }
+      ],
+      "resolved_threat": 25.8
+    },
+    {
+      "wave": 4,
+      "name": "快速冲线",
+      "formation": "rush",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 84
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 84
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 84
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 112
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 112
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 112
+        }
+      ],
+      "resolved_threat": 22.0
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "rules": [
+      "quick_convoy"
+    ]
+  },
+  "economy": {
+    "first": 5450,
+    "replay": 1250,
+    "chapter_end": 0
+  },
+  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    8.8,
+    16.1,
+    25.8,
+    22.0
+  ]
+}

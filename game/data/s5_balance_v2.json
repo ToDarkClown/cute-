@@ -1,5 +1,13 @@
 {
   "version": "S5-BALANCE-DESIGN-2.0",
+  "single_block_rules": {
+    "revision": "S7-3C",
+    "bigmouth_capacity": 1,
+    "excluded_upgrades": ["double_block"],
+    "excluded_forms": ["bigmouth_bastion"],
+    "block_rule": "每只大嘴同时阻挡一名地上敌人，普通怪、精英和首领共用名额。目标离开阻挡范围、失去资格或被击倒后，才会接住下一名敌人。",
+    "counter_effect": "阻挡上限仍为1，生命上限 +8。受到真实生命伤害后反击5点物理伤害，每秒最多一次。"
+  },
   "date": "2026-11-19",
   "status": "runtime_v2",
   "scope": "S5现有8守卫、7种可编队怪物及分裂子体、现有100关；研究及可审阅设计，不代表已经接入游戏或通过实战平衡验收。",

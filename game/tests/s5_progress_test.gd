@@ -3,6 +3,7 @@ extends SceneTree
 const Model=preload("res://scripts/garden_guard/model.gd")
 const Store=preload("res://scripts/garden_guard/save_store.gd")
 const Rules=preload("res://scripts/garden_guard/s5_arcade_deluxe.gd")
+const TalentInput := preload("res://tests/s7_talent_input.gd")
 var assertions := 0
 var failures: Array[String]=[]
 var app: Node
@@ -209,40 +210,35 @@ func screen_checks() -> void:
 	check(resource_change_count("金币+72")==1,"coin grant shows positive badge")
 	app.s4_menu.talents()
 	await frames()
-	var purchase := app.modal.find_child("BuyTalent",true,false) as Button
-	check(purchase!=null and not purchase.disabled,"root purchase visible")
-	purchase.pressed.emit()
-	check(purchase.disabled and "roots" in app.model.state.profile.tree,"root purchase UI commits")
-	check(resource_change_count("金币-6")==1,"talent purchase shows negative badge")
+	var talent_tree = app.modal.find_child("TalentTree", true, false)
+	var root_talent: Button = talent_tree.buttons.roots
+	var price: int = app.model.growth_offer("roots").price
+	check(talent_tree.map.get_global_rect().encloses(root_talent.get_global_rect()), "root is visible in the full map")
+	TalentInput.click(root_talent, true)
+	check("roots" in app.model.state.profile.tree, "root purchase UI commits")
+	check(resource_change_count("%s 金币" % app.model.Economy.format(-price)) == 1, "talent purchase shows negative badge")
 	await frames()
-	var tree_scroll := app.modal.find_child("TalentBranches",true,false) as ScrollContainer
-	check(tree_scroll.scroll_vertical>0,"talent tree opens scrolled to its root")
-	var root_talent := tree_scroll.find_child("Talent_roots",true,false) as Button
-	check(root_talent.get_global_rect().end.y+22<=tree_scroll.get_global_rect().end.y,"the root node caption fits")
+	check(talent_tree.map.get_global_rect().encloses(talent_tree.tip.get_global_rect()), "the root tooltip fits inside the map")
 	check(app.active_box.get_global_rect().encloses(app.modal_actions.get_global_rect()),"achievement tip leaves modal actions inside")
 	await capture("tree")
 	app.close_modal()
 	app.model.state.settings.large_text=true
 	app.s4_menu.talents()
 	await frames()
-	tree_scroll=app.modal.find_child("TalentBranches",true,false) as ScrollContainer
-	var talent_tree := tree_scroll.get_parent()
+	talent_tree = app.modal.find_child("TalentTree", true, false)
 	var tree_bounds: Rect2 = app.active_box.get_rect()
-	for entry in [["watch","守卫伙伴"],["reach","阵地强化"],["commands","战斗工具"]]:
-		var branch_button := tree_scroll.find_child("Talent_"+entry[0],true,false) as Button
-		branch_button.pressed.emit()
-		check(talent_tree.detail_title.text.begins_with(entry[1]),"branch detail identifies "+entry[1])
+	for entry in [["watch", "守卫强化"], ["nurture", "战前补给"], ["commands", "主动技能"], ["trap", "路线设施"]]:
+		TalentInput.click(talent_tree.buttons[entry[0]])
+		check(talent_tree.tip.title.text.begins_with(entry[1]), "branch tooltip identifies " + entry[1])
 		await frames()
 		check(app.active_box.get_rect() == tree_bounds,"talent details preserve the modal bounds")
-	talent_tree.select("orbit")
+	TalentInput.click(talent_tree.buttons.orbit)
 	await frames()
-	check(talent_tree.buy.disabled and app.active_box.get_rect() == tree_bounds,"locked talent details preserve the same modal bounds")
+	check("未达成" in talent_tree.tip.prerequisite.text and app.active_box.get_rect() == tree_bounds, "locked talent tooltip preserves the same modal bounds")
 	app.notify("天赋树提示")
 	await frames()
 	check(app.active_box.get_rect() == tree_bounds, "talent notifications preserve the modal bounds")
-	check(app.content_scroll.get_global_rect().encloses(talent_tree.detail_status.get_global_rect()), "the requirement stays visible below long details")
-	check(app.content_scroll.get_global_rect().encloses(talent_tree.buy.get_global_rect()), "the purchase button remains visible below long details")
-	tree_scroll.scroll_vertical=0
+	check(talent_tree.map.get_global_rect().encloses(talent_tree.tip.get_global_rect()), "the long tooltip stays inside the map")
 	await frames()
 	await capture("tree_large_tips")
 	check(app.active_box.get_global_rect().encloses(app.modal_actions.get_global_rect()),"large tree leaves modal actions visible")

@@ -1,0 +1,247 @@
+{
+  "id": "G273",
+  "name": "273 · 树根双守 · 交货",
+  "map": "M01",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "harvest",
+  "region_id": "region-06",
+  "chapter": 28,
+  "chapter_id": "chapter-28",
+  "chapter_name": "树根双守",
+  "map_template": "g1007",
+  "difficulty": "easy",
+  "strategy_hint": "预留一块田交货，其他作物用来补粮。",
+  "initial_food": 16,
+  "team_cap": 8,
+  "granary_hp": 10,
+  "hp_multiplier": 1.24,
+  "unlock_after": "G272",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground"
+  ],
+  "route_pool": [
+    "G273_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        8,
+        3
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "G273_map",
+    "name": "树根双守 · 交货",
+    "pad_cells": [
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": []
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 117
+        }
+      ],
+      "resolved_threat": 4.6
+    },
+    {
+      "wave": 2,
+      "name": "重甲前卫",
+      "formation": "armor",
+      "spawns": [
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 156
+        }
+      ],
+      "resolved_threat": 9.2
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 0,
+          "at_tick": 156
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 195
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 234
+        }
+      ],
+      "resolved_threat": 12.0
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "预留一块田交货，其他作物用来补粮。",
+    "rules": [
+      "low_fog"
+    ],
+    "orders": {
+      "leafy": 2,
+      "daikon": 1
+    }
+  },
+  "economy": {
+    "first": 5750,
+    "replay": 1365,
+    "chapter_end": 0
+  },
+  "note": "预留一块田交货，其他作物用来补粮。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    4.6,
+    9.2,
+    12.0
+  ]
+}

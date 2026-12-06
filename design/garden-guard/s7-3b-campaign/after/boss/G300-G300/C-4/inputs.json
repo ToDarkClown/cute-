@@ -1,0 +1,21 @@
+{
+  "engine_inputs_sha256": "0bb610cb71bece50452bdf566f6ebb31673718057fddff605d6b08927f38bdb1",
+  "catalog": "review-catalog",
+  "files": {
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mushroom",
+    "longneck",
+    "mixed_story",
+    "mixed_strict_fixed"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

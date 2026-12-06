@@ -1,0 +1,518 @@
+{
+  "id": "G152",
+  "name": "152 · 萤灯守夜 · 守仓",
+  "map": "M03",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "region_id": "region-04",
+  "chapter": 16,
+  "chapter_id": "chapter-16",
+  "chapter_name": "萤灯守夜",
+  "map_template": "g086",
+  "difficulty": "standard",
+  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "initial_food": 10,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.12,
+  "unlock_after": "G151",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground",
+    "wetland"
+  ],
+  "route_pool": [
+    "G152_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        10,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        4,
+        7
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 4,
+    "id": "G152_map",
+    "name": "萤灯守夜 · 守仓",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        7,
+        4
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        7
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 39
+        }
+      ],
+      "resolved_threat": 9.8
+    },
+    {
+      "wave": 2,
+      "name": "成群来客",
+      "formation": "swarm",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 3,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 56
+        }
+      ],
+      "resolved_threat": 12.4
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 9
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 18
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 27
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 48
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 57
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 66
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 87
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 96
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 105
+        }
+      ],
+      "resolved_threat": 20.4
+    },
+    {
+      "wave": 4,
+      "name": "成群来客",
+      "formation": "swarm",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "sprout_slime",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 84
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 84
+        }
+      ],
+      "resolved_threat": 17.6
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "rules": []
+  },
+  "economy": {
+    "first": 4950,
+    "replay": 1200,
+    "chapter_end": 0
+  },
+  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    9.8,
+    12.4,
+    20.4,
+    17.6
+  ]
+}

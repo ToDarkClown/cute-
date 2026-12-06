@@ -1,0 +1,349 @@
+{
+  "id": "G156",
+  "name": "156 · 林道翻垄试炼",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "chapter": 16,
+  "chapter_name": "萤灯守夜",
+  "initial_food": 17,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.12,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": "G155",
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G156_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "G156_map",
+    "name": "赤背翻垄王",
+    "pad_cells": [
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": []
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "复核冲锋打断及错路补救。",
+    "rules": [],
+    "boss": {
+      "id": "furrow_ram",
+      "hp": 660
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "快脚探势",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 33,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 66,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 92,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 99,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 123,
+          "lane": 1,
+          "enemy": "armadillo"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 2,
+      "name": "下侧练冲",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 30,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 60,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 90,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 113,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 120,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 154,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 195,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 3,
+      "name": "冲锋首领",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 1,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 38,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 82,
+          "lane": 1,
+          "enemy": "roller",
+          "boss": true
+        },
+        {
+          "at_tick": 91,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 126,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 161,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 168,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 196,
+          "lane": 0,
+          "enemy": "armadillo"
+        },
+        {
+          "at_tick": 210,
+          "lane": 1,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "patrol"
+    },
+    {
+      "wave": 4,
+      "name": "双侧补位",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 36,
+          "lane": 0,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 38,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 68,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 69,
+          "lane": 1,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 100,
+          "lane": 1,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 102,
+          "lane": 0,
+          "enemy": "frost_moth"
+        },
+        {
+          "at_tick": 131,
+          "lane": 1,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 162,
+          "lane": 1,
+          "enemy": "sprout_slime"
+        }
+      ],
+      "formation": "boss"
+    }
+  ],
+  "note": "复核冲锋打断及错路补救。",
+  "region_id": "region-04",
+  "chapter_id": "chapter-16",
+  "map_template": "s7m11",
+  "difficulty": "elite",
+  "strategy_hint": "复核冲锋打断及错路补救。",
+  "economy": {
+    "first": 5700,
+    "replay": 1275,
+    "chapter_end": 0
+  },
+  "formation_revision": 1,
+  "threat_budget": [
+    6,
+    8,
+    9,
+    9
+  ]
+}

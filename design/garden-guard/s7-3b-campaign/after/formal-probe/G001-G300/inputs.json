@@ -1,0 +1,32 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G001": "7c132c6c125f740cad397bec87ad8cbc0c6c3cf163e5ae38cc26fb75b64dcd21",
+    "G035": "bc67ca51bb022905850336294356fde016fd077047d1e145d49a8ec95920fffb",
+    "G100": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "G101": "ac6e4370c7793c299fa2e170cd45bc609ea4af4f12484b816589541881238457",
+    "G158": "8ae3ea5a7593e19dfa8e0c8559f7f8f7d1c48d039ed1bc3bf23452fcb1064805",
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G001",
+    "G035",
+    "G100",
+    "G101",
+    "G158",
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_story",
+    "mixed_front_support",
+    "mixed_rebalance"
+  ],
+  "natural_seed": true,
+  "first_win": true,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "378c6af03b6af5d4c1c696a577e0336513250f0495a78c2ef19166083235097a"
+}

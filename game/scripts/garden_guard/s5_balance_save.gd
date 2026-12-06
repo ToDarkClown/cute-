@@ -1,6 +1,7 @@
 extends RefCounted
 ## Validate the complete v2 snapshot and clocks before publishing loaded state.
 const Balance=preload("res://scripts/garden_guard/s5_balance.gd")
+const Mechanics=preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 static func number(value: Variant,lo: float,hi: float,integer: bool = true) -> bool:
 	return (value is int or value is float) and is_finite(value) and value>=lo and value<=hi and (not integer or value==floor(value))
 
@@ -12,23 +13,34 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 	var tuned: bool=level.get("tuning_revision")==Balance.TUNING_REVISION
 	if level.has("tuning_revision") and not tuned:return "v2数值版本不支持"
 	if not b.get("balance_snapshot") is Dictionary:return "v2属性快照缺失"
+	var snapshot: Dictionary = b.balance_snapshot.duplicate()
+	if snapshot.has("single_block_rules"):
+		if snapshot.single_block_rules != Balance.single_block_config():
+			return "阻挡规则快照无效"
+		snapshot.erase("single_block_rules")
 	if level.get("campaign_rules", 1) == 2:
-		var stat_revision: Variant = b.balance_snapshot.get("stat_revision")
-		if not stat_revision is String or b.balance_snapshot != Balance.authored_config(stat_revision):
+		var stat_revision: Variant = snapshot.get("stat_revision")
+		if not stat_revision is String or snapshot != Balance.authored_config(stat_revision):
 			return "新版关卡属性快照不支持"
 		if level.has("stat_revision") and level.stat_revision != stat_revision:
 			return "新版关卡属性版本与关卡快照不符"
-	elif not Balance.valid_snapshot(b.balance_snapshot,tuned):return "v2属性快照损坏或版本不支持"
+	elif not Balance.valid_snapshot(snapshot,tuned):return "v2属性快照损坏或版本不支持"
 	if level.get("id")!=b.get("level") or level.get("map")!=b.get("map") or not level.get("waves") is Array:return "v2关卡快照不符"
 	if not number(level.get("hp_multiplier"),.6,3,false) or b.get("hp_multiplier")!=level.hp_multiplier:return "v2生命倍率无效"
-	if b.level.begins_with("G"):
+	if b.level.begins_with("G") or m.Campaign.valid_sample_id(b.level):
 		var issue=m.Campaign.validate(level)
 		if not issue.is_empty():return "v2快照："+issue
 		if not b.get("campaign_snapshot") is Dictionary or not b.campaign_snapshot.get("level") is Dictionary or level.recipe!=b.campaign_snapshot.level.recipe:return "v2道路快照不同步"
-		for revision in ["stat_revision", "farm_revision"]:
+		for revision in ["stat_revision", "farm_revision", "formation_revision", "mechanics"]:
 			if level.get(revision) != b.campaign_snapshot.level.get(revision):
 				return "关卡与战斗规则快照不同步"
 	if level.waves.size()<3 or level.waves.size()>8:return "v2波次数越界"
+	if not level.get("mechanics", {}) is Dictionary:
+		return "新版机制快照无效"
+	var mechanics: Dictionary = level.get("mechanics", {})
+	if b.get("mechanics", {}) != mechanics:
+		return "新版机制与关卡快照不同步"
+	var max_warning := 28 if "quick_convoy" in mechanics.get("rules", []) else 15
 	var enemy_ids=Balance.config().enemies.map(func(e):return e.id)+Balance.SUPPORT_ENEMIES
 	if tuned or level.get("campaign_rules", 1) == 2 or Balance.campaign_number(b.level)>=5:enemy_ids.append(Balance.SHELL_THROWER)
 	for wave in level.waves:
@@ -59,6 +71,7 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 			if not pool is Dictionary or not number(pool.get("amount"),0,10) or not number(pool.get("until"),0,1e12):return "v2护盾数值无效"
 			sum_shield+=pool.amount
 		if sum_shield>10 or sum_shield!=g.get("shield"):return "v2护盾池不同步"
+	var active_bosses := 0
 	for e in b.enemies:
 		if not e is Dictionary:return "v2怪物无效"
 		if e.has("throw_damage") or e.has("throw_armor") or e.has("throw_target") or e.has("throw_at") or e.get("actor")==Balance.SHELL_THROWER:
@@ -72,10 +85,28 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 			if not e.get(key) is bool:return "v2怪物标志无效"
 		for key in ["hard_ready","push_ready","heal_in","heal_warning","charge_warning","collision_pending"]:
 			if not number(e.get(key),0,1e12):return "v2怪物技能时钟无效"
-		if e.heal_in>60 or e.heal_warning>20 or e.charge_warning>15 or not number(e.get("push_at"),-1,1e12):return "v2怪物预警或后推时钟无效"
+		if e.heal_in>60 or e.heal_warning>20 or e.charge_warning>max_warning or not number(e.get("push_at"),-1,1e12):return "v2怪物预警或后推时钟无效"
 		if not number(e.get("resolved_factor"),.6,4.8,false):return "v2怪物倍率无效"
 		var d=m.definition(e.get("actor",""),false)
-		if d.is_empty() or e.get("max_hp")!=ceili(d.hp*e.resolved_factor):return "v2怪物生命快照不同步"
+		if d.is_empty():return "v2怪物类型无效"
+		if e.has("boss"):
+			active_bosses += 1
+			var config: Dictionary = mechanics.get("boss", {})
+			var spec := Mechanics.boss_spec(config)
+			var state: Variant = e.boss
+			if spec.is_empty() or active_bosses > 1 or e.get("max_hp") != config.hp or not state is Dictionary \
+					or state.get("id") != config.id or state.get("skill") != spec.skill or not number(state.get("phase"),1,2):
+				return "首领状态或生命无效"
+			if not number(state.get("ready"),0,b.tick + maxi(spec.interval, spec.get("first_ready", 32))) or not number(state.get("warning_until"),-1,b.tick+spec.windup) \
+					or not number(state.get("active_until"),-1,b.tick+120) or not number(state.get("summoned"),0,spec.get("budget",0)):
+				return "首领技能时钟或召唤预算无效"
+			if e.has("boss_impact_pending") and (not e.boss_impact_pending is bool or e.collision_pending <= 0 or spec.skill != "charge"):
+				return "首领待结算冲撞无效"
+			if state.has("skill_phase") and (not config.has("tactics_revision") or not number(state.skill_phase, 1, state.phase)):
+				return "首领蓄力阶段无效"
+		elif e.get("max_hp")!=ceili(d.hp*e.resolved_factor):return "v2怪物生命快照不同步"
+		if e.has("cart_hunter") and (not e.cart_hunter is bool or not mechanics.has("escort") or e.get("lane")!=mechanics.escort.lane):
+			return "运输车追击标志无效"
 		if not number(e.get("move_up_until",0),0,b.tick+44):return "怪物加速时钟无效"
 		if not number(e.get("freeze_until",0),0,b.tick+24):return "怪物冻结时钟无效"
 		if e.actor in Balance.SUPPORT_ENEMIES:

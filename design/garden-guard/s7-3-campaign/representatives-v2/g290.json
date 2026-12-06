@@ -1,0 +1,279 @@
+{
+  "id": "G290",
+  "name": "290 · 终章前的集市",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "chapter": 29,
+  "chapter_name": "远古萝卜之森 · 29",
+  "initial_food": 18,
+  "team_cap": 8,
+  "granary_hp": 10,
+  "hp_multiplier": 1.13,
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "unlock_after": "G289",
+  "enabled_terrain": [
+    "fertile"
+  ],
+  "route_pool": [
+    "G290_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        8,
+        3
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 0,
+    "id": "G290_map",
+    "name": "赶集抢种",
+    "pad_cells": [
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        4
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": []
+  },
+  "mechanics": {
+    "version": 1,
+    "briefing": "两种作物即可加粮，提前拦截卷球来客。",
+    "rules": [
+      "market_crates",
+      "quick_convoy"
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "开市铺田",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 39,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 78,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 117,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 156,
+          "lane": 0,
+          "enemy": "armadillo"
+        }
+      ],
+      "formation": "rush"
+    },
+    {
+      "wave": 2,
+      "name": "第二辆早车",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 28,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 56,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 84,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 112,
+          "lane": 0,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 140,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "rush"
+    },
+    {
+      "wave": 3,
+      "name": "慢田回本",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "shell_slime"
+        },
+        {
+          "at_tick": 41,
+          "lane": 0,
+          "enemy": "brass_beetle"
+        },
+        {
+          "at_tick": 82,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 123,
+          "lane": 0,
+          "enemy": "slime"
+        },
+        {
+          "at_tick": 164,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "rush"
+    },
+    {
+      "wave": 4,
+      "name": "末班车",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 24,
+          "lane": 0,
+          "enemy": "wind_hare"
+        },
+        {
+          "at_tick": 48,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 72,
+          "lane": 0,
+          "enemy": "sprout_slime"
+        },
+        {
+          "at_tick": 96,
+          "lane": 0,
+          "enemy": "clover_medic"
+        },
+        {
+          "at_tick": 120,
+          "lane": 0,
+          "enemy": "roller"
+        },
+        {
+          "at_tick": 144,
+          "lane": 0,
+          "enemy": "frost_moth"
+        },
+        {
+          "at_tick": 168,
+          "lane": 0,
+          "enemy": "slime"
+        }
+      ],
+      "formation": "rush"
+    }
+  ],
+  "note": "两种作物即可加粮，提前拦截卷球来客。",
+  "region_id": "region-06",
+  "chapter_id": "chapter-29",
+  "map_template": "s7m09",
+  "difficulty": "easy",
+  "strategy_hint": "两种作物即可加粮，提前拦截卷球来客。",
+  "economy": {
+    "first": 5750,
+    "replay": 1365,
+    "chapter_end": 9000
+  },
+  "formation_revision": 1
+}

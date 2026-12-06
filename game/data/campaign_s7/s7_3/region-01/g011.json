@@ -1,0 +1,366 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "campaign_rules": 2,
+  "chapter": 2,
+  "chapter_name": "竹间转角",
+  "content_revision": 4,
+  "difficulty": "easy",
+  "elite_offer": true,
+  "enabled_terrain": [
+    "highground"
+  ],
+  "first_clear_unlocks": [],
+  "goal": "survive",
+  "granary_hp": 10,
+  "hp_multiplier": 1,
+  "id": "G011",
+  "initial_food": 6,
+  "legacy_milestone": "",
+  "map": "M01",
+  "name": "011 · 双弯萝卜田",
+  "note": "两路较早合流。在弯道旁布置射程较大的守卫，可以覆盖来路和合流段。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 2,
+    "id": "G011_map",
+    "name": "前沿合守",
+    "pad_cells": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        7,
+        4
+      ]
+    ]
+  },
+  "route_pool": [
+    "G011_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 5,
+  "unlock_after": "G010",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "重甲压线",
+      "profile": "armor",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 56,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 80,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 136,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 4.6,
+      "formation": "armor"
+    },
+    {
+      "name": "侧路快攻",
+      "profile": "rush",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 24,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 48,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 72,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 80,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 104,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 128,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 152,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 8.6,
+      "formation": "rush"
+    },
+    {
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 72,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 80,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 144,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 152,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 6.2,
+      "formation": "patrol"
+    },
+    {
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 56,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 80,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 112,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 136,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 168,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 192,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 224,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 248,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 304,
+          "enemy": "armadillo",
+          "lane": 0
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 12.1,
+      "formation": "concentrated"
+    }
+  ],
+  "map_template": "g011",
+  "strategy_hint": "两路较早合流。在弯道旁布置射程较大的守卫，可以覆盖来路和合流段。",
+  "formation_revision": 1,
+  "region_id": "region-01",
+  "chapter_id": "chapter-02",
+  "threat_budget": [
+    4.6,
+    8.6,
+    6.2,
+    12.1
+  ]
+}

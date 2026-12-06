@@ -17,6 +17,9 @@ func check(ok: bool, message: String) -> void:
 
 func setup(m: RefCounted) -> void:
 	m.state.profile.unlocked = m.s5.companions.duplicate()
+	m.state.profile.campaign_recruits = m.s5.companions.duplicate()
+	if not m.campaign.progression.facilities_after in m.state.profile.cleared:
+		m.state.profile.cleared.append(m.campaign.progression.facilities_after)
 	m.start_mission(false, "G001")
 	m.state.battle.food = 40
 	m.place("longneck", 0)
@@ -95,6 +98,73 @@ func check_settlement(m: RefCounted) -> void:
 		restored = store.load_state()
 		check(restored != null and restored.battle.form == id, "chosen route restores " + id)
 
+func check_route_summary() -> void:
+	var app := preload("res://scenes/garden_guard/app.tscn").instantiate()
+	root.add_child(app)
+	await process_frame
+	setup(app.model)
+	app.main_view.rebuild()
+	var icon: Panel = app.main_view.route_upgrade_icon
+	var picture := icon.get_child(0) as TextureRect
+	check(picture.texture != null and icon.modulate.a < 1.0, "map shows a translucent talent icon")
+	check(icon.position == Vector2(12, 10) and not icon.get_global_rect().intersects(app.main_view.throw_preview.get_global_rect()), "talent icon stays at top left clear of throw preview")
+	check("尚未选择" in icon.tooltip_text, "new battle explains empty selection")
+
+	offer_fixture(app.model, ["route_ranged", "bigmouth_counter", "field_rations"])
+	app.commit()
+	check("尚未选择" in icon.tooltip_text, "unclaimed candidates do not appear in the summary")
+	app.s4_menu.select_reward("route_ranged", "qa_route")
+	var battle: Dictionary = app.model.state.battle
+	battle.reward_queue = [{"source":"qa_ordinary", "kind":"ordinary", "candidates":["bite", "thick_hide", "repair"]}]
+	app.model.next_reward()
+	app.s4_menu.select_reward("bite", "qa_ordinary")
+	check("远程火力" in icon.tooltip_text and "+3" in icon.tooltip_text, "route summary updates after the normal reward action")
+	check("锋利小牙" in icon.tooltip_text and "+15%" in icon.tooltip_text, "route and ordinary rewards are both listed")
+	await process_frame
+	var motion := InputEventMouseMotion.new()
+	motion.position = icon.get_global_transform_with_canvas() * (icon.size * 0.5)
+	root.push_input(motion, true)
+	check(root.gui_get_hovered_control() == icon and is_equal_approx(icon.modulate.a, 1.0), "mouse motion reaches and highlights the talent icon")
+	if DisplayServer.get_name() != "headless":
+		var deadline := Time.get_ticks_msec() + 2400
+		var popup: PopupPanel
+		while Time.get_ticks_msec() < deadline:
+			var entry: Dictionary = app.tooltip_style._active.get(root.get_instance_id(), {})
+			popup = entry.get("panel") as PopupPanel
+			if is_instance_valid(popup) and popup.visible:
+				break
+			await process_frame
+		check(is_instance_valid(popup) and popup.visible and "锋利小牙" in popup.get_child(0).text, "hover opens the real tooltip with the selected effects")
+	motion.position = icon.get_global_transform_with_canvas() * Vector2(10, 60)
+	root.push_input(motion, true)
+	check(root.gui_get_hovered_control() != icon and is_equal_approx(icon.modulate.a, 0.72), "leaving the icon restores translucency")
+
+	while app.save_thread != null or not app.pending_save.is_empty():
+		await process_frame
+		app.poll_save()
+	var restored: Variant = app.store.load_state()
+	check(restored != null and restored.battle.form == "route_ranged" and restored.battle.upgrades == ["bite"], "reward selections are present in the saved battle: " + app.store.error)
+	if restored != null:
+		app.model.state = restored
+		app.main_view.rebuild()
+		icon = app.main_view.route_upgrade_icon
+		check("远程火力" in icon.tooltip_text and "锋利小牙" in icon.tooltip_text, "rebuild from saved battle restores all summary entries")
+	setup(app.model)
+	app.main_view.refresh()
+	check("尚未选择" in icon.tooltip_text and not "远程火力" in icon.tooltip_text, "another battle clears the previous summary")
+	offer_fixture(app.model, ["field_rations"])
+	app.s4_menu.select_reward("field_rations", "qa_route")
+	check("田间口粮 · 已获得 2 粮" in icon.tooltip_text, "selected route rations are described as already received")
+	app.model.state.settings.large_text = true
+	check(app.model.start_campaign_preview("S7M02", false, false, "C"), "open an escort map with large text")
+	app.main_view.rebuild()
+	icon = app.main_view.route_upgrade_icon
+	var escort: Control = app.main_view.objective_hud
+	check(escort != null and not escort.get_global_rect().intersects(icon.get_global_rect()) and not escort.get_global_rect().intersects(app.main_view.throw_preview.get_global_rect()), "escort HUD, talent icon and throw preview have separate space")
+	app.audio.stop_all()
+	app.queue_free()
+	await process_frame
+
 func check_cards(report: String) -> void:
 	var app := preload("res://scenes/garden_guard/app.tscn").instantiate()
 	app.store.folder = "user://route_ui_test"
@@ -137,6 +207,7 @@ func run() -> void:
 	setup(m)
 	check_draws(m)
 	check_settlement(m)
+	await check_route_summary()
 	if DisplayServer.get_name() != "headless":
 		await check_cards(report)
 	var result := JSON.stringify({"assertions":assertions,"failures":failures})

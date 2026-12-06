@@ -1,0 +1,21 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G158": "fc44d8bb21ca90d8a147def625d18a0d3ae8162401d274d90ce2418586b604fb",
+    "G211": "b41dc2500c40478ca8c818957509bf9b023483a1b2a1564595841efc84f9e1ca"
+  },
+  "ids": [
+    "G158",
+    "G211"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_strict_fixed",
+    "mixed_story"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

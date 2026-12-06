@@ -1,0 +1,164 @@
+{
+  "actual": {
+    "battle_growth": {},
+    "battle_recruits": [
+      "bigmouth",
+      "healer"
+    ],
+    "bigmouth_capacity": 1,
+    "block_rules": "S7-3C",
+    "coins": 6300,
+    "economy_totals": {
+      "legacy": {
+        "active_ms": 0,
+        "count": 1,
+        "income": 4800,
+        "net": 4800,
+        "refund": 0,
+        "spend": 0
+      },
+      "opening": {
+        "active_ms": 0,
+        "count": 1,
+        "income": 6000,
+        "net": 6000,
+        "refund": 0,
+        "spend": 0
+      },
+      "talent": {
+        "active_ms": 0,
+        "count": 2,
+        "income": 0,
+        "net": -4500,
+        "refund": 0,
+        "spend": 4500
+      }
+    },
+    "food": 0,
+    "formation": [
+      {
+        "actor": "bigmouth",
+        "pad": 3
+      },
+      {
+        "actor": "bigmouth",
+        "pad": 9
+      },
+      {
+        "actor": "healer",
+        "pad": 7
+      }
+    ],
+    "goal": {
+      "cart": {
+        "arrived": false,
+        "distance": 0.0,
+        "hp": 6,
+        "spawned": false
+      },
+      "hp": [],
+      "kind": "survive",
+      "result": "pending"
+    },
+    "growth_gate_after": 3,
+    "hp": 10,
+    "level": "G004",
+    "mechanics": {},
+    "mode": "main",
+    "owned_growth": {
+      "roots": 1,
+      "watch": 1
+    },
+    "phase": "prep",
+    "progress": [
+      "G001",
+      "L01",
+      "G002",
+      "L02",
+      "G003",
+      "L03"
+    ],
+    "report": {
+      "actors": {},
+      "basket_damage": [],
+      "buff_coverage": [],
+      "buffed_attacks": 0,
+      "commands": [],
+      "contacts": [],
+      "damage": 0,
+      "elite": false,
+      "facility_events": [],
+      "harvest": 0,
+      "heal": 0,
+      "leaks": [],
+      "level": "G004",
+      "mission": "mission_1",
+      "modifier": "",
+      "push_distance": 0.0,
+      "retry": false,
+      "route": "G004_map",
+      "seal_shield": 0,
+      "seed": 220131633,
+      "shield_absorbed": 0,
+      "shield_granted": 0,
+      "slow_targets": [],
+      "snail_heal": 0,
+      "tool_hits": 0,
+      "variant": "A",
+      "waves": []
+    },
+    "rewards": [],
+    "settings": {
+      "auto_aim_pause": false,
+      "camp_mute": true,
+      "companion_window": {},
+      "compatibility": false,
+      "desktop_scale": 1.0,
+      "easy_play": false,
+      "large_text": false,
+      "main_speed_index": 0,
+      "pet_large": false,
+      "reduced_motion": false,
+      "s5_tutorials": [],
+      "seen_enemies": [],
+      "topmost": true,
+      "tutorial": true,
+      "typing_key_feedback": true,
+      "volume": 0.65
+    },
+    "tick": 0,
+    "title": "004 · 合流萝卜田",
+    "tree": [
+      "roots",
+      "watch"
+    ],
+    "wave": 0
+  },
+  "conditions": {
+    "action": "campaign_trial",
+    "block_rules": "S7-3C",
+    "classification": "自然成长 C · S7-3C 单挡",
+    "growth": "C",
+    "headless": true,
+    "level": "G004",
+    "natural_after": 3,
+    "opening": [
+      {
+        "actor": "bigmouth",
+        "pad": 3
+      },
+      {
+        "actor": "bigmouth",
+        "pad": 9
+      },
+      {
+        "actor": "healer",
+        "pad": 7
+      }
+    ],
+    "recruits": "natural",
+    "target": "battle"
+  },
+  "latest_completed": {},
+  "ready": true
+}

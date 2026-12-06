@@ -1,0 +1,69 @@
+{
+  "G100": {
+    "previous_revision": 3,
+    "revision": 4,
+    "before_sha256": "f64b532dbfda57036a671e766e5ae0178b462fdaa862f94ee0d0f6120f169f78",
+    "after_sha256": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "changes": [
+      "首领战术配置 v1"
+    ]
+  },
+  "G150": {
+    "previous_revision": 1,
+    "revision": 2,
+    "before_sha256": "311cd83502ccf637374b95ab94b4f5faf6744f00a752a8e8f6300f6cdc798aef",
+    "after_sha256": "555a9eafaf688c753d94017dbee6ddee551ea42b59da3b3a14705b27e2867d29",
+    "changes": [
+      "首领战术配置 v1"
+    ]
+  },
+  "G158": {
+    "previous_revision": 4,
+    "revision": 5,
+    "before_sha256": "55a92c18da4ae75aa34210525ad59ddbf69bf0fe69b46d2bb4e69cf08461ac56",
+    "after_sha256": "fc44d8bb21ca90d8a147def625d18a0d3ae8162401d274d90ce2418586b604fb",
+    "changes": [
+      "follow_up_wave_4",
+      "shell_thrower/roller",
+      "开局粮 6 → 4"
+    ]
+  },
+  "G200": {
+    "previous_revision": 3,
+    "revision": 4,
+    "before_sha256": "6c7c07d8e5da7a228dc12b6adf0ab57edfba47c52f17b1f7c650a4030921859f",
+    "after_sha256": "942f57175a85ccfa727c08a5ac530f59d7f911d085f9af0963b7b91276e094d5",
+    "changes": [
+      "首领战术配置 v1"
+    ]
+  },
+  "G211": {
+    "previous_revision": 3,
+    "revision": 4,
+    "before_sha256": "638e77f011e1fd3276156a1e4912fcc47cb6c43c71378ae3eccf59fae52e13ca",
+    "after_sha256": "b41dc2500c40478ca8c818957509bf9b023483a1b2a1564595841efc84f9e1ca",
+    "changes": [
+      "follow_up_wave_4",
+      "brass_beetle/burrow_mole",
+      "开局粮 7 → 5"
+    ]
+  },
+  "G250": {
+    "previous_revision": 1,
+    "revision": 2,
+    "before_sha256": "5ac6866e5cd1ebeb85a8d7765ef9068b853cf56c6ed5d3da8f49dea9853678e6",
+    "after_sha256": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "changes": [
+      "首领战术配置 v1"
+    ]
+  },
+  "G300": {
+    "previous_revision": 1,
+    "revision": 2,
+    "before_sha256": "94d45f7370d028643b150c1c36fc17e6a4878cfbd48f6e3b72911002ebef11f2",
+    "after_sha256": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e",
+    "changes": [
+      "首领战术配置 v1"
+    ]
+  }
+}

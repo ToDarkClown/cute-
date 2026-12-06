@@ -1,0 +1,506 @@
+{
+  "id": "G122",
+  "name": "122 · 满车赶集 · 转运",
+  "map": "M01",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "escort",
+  "region_id": "region-03",
+  "chapter": 13,
+  "chapter_id": "chapter-13",
+  "chapter_name": "满车赶集",
+  "map_template": "s7m03",
+  "difficulty": "standard",
+  "strategy_hint": "观察下一站，从站点两侧保护运菜车。",
+  "initial_food": 10,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.04,
+  "unlock_after": "G121",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground"
+  ],
+  "route_pool": [
+    "G122_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        10,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        11,
+        6
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 3,
+    "id": "G122_map",
+    "name": "满车赶集 · 转运",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        6
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "escort",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 78
+        }
+      ],
+      "resolved_threat": 8.8
+    },
+    {
+      "wave": 2,
+      "name": "快速冲线",
+      "formation": "escort",
+      "spawns": [
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 56
+        }
+      ],
+      "resolved_threat": 13.4
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "escort",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 2,
+          "at_tick": 9,
+          "cart_hunter": true
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 18
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 48,
+          "cart_hunter": true
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 57
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 87,
+          "cart_hunter": true
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 96
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 117
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 126,
+          "cart_hunter": true
+        }
+      ],
+      "resolved_threat": 18.4
+    },
+    {
+      "wave": 4,
+      "name": "快速冲线",
+      "formation": "escort",
+      "spawns": [
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 28
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 28
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 28
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 56
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 56
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 56
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 84
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 84
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 84
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 112
+        }
+      ],
+      "resolved_threat": 19.3
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "观察下一站，从站点两侧保护运菜车。",
+    "rules": [],
+    "escort": {
+      "lane": 2,
+      "hp": 14,
+      "speed": 66,
+      "stops": [
+        {
+          "progress": 0.25,
+          "wait_ticks": 30,
+          "name": "装载站"
+        },
+        {
+          "progress": 0.5,
+          "wait_ticks": 38,
+          "name": "中转站 1"
+        },
+        {
+          "progress": 0.75,
+          "wait_ticks": 30,
+          "name": "中转站 2"
+        },
+        {
+          "progress": 1.0,
+          "wait_ticks": 38,
+          "name": "终点卸货"
+        }
+      ]
+    }
+  },
+  "economy": {
+    "first": 4350,
+    "replay": 1100,
+    "chapter_end": 0
+  },
+  "note": "观察下一站，从站点两侧保护运菜车。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    8.8,
+    13.4,
+    18.4,
+    19.3
+  ]
+}

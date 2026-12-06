@@ -1,4 +1,5 @@
 extends SceneTree
+const TalentInput := preload("res://tests/s7_talent_input.gd")
 var assertions=0
 var failures=[]
 var app: Node
@@ -48,8 +49,9 @@ func run() -> void:
 	app.model.add_coins(root_price-1-int(app.model.state.profile.coins))
 	check(app.model.talent_tree_status("roots").begins_with("还差") and not app.model.buy_tree_talent("roots"),"root talent rejects an explicitly insufficient balance")
 	app.s4_menu.talents();await frames()
-	var purchase=app.modal.find_child("BuyTalent",true,false)
-	check(purchase is Button and purchase.disabled and app.model.state.profile.tree.is_empty(),"unaffordable talent cannot be purchased")
+	var talent: Button = app.modal.find_child("Talent_roots", true, false)
+	TalentInput.click(talent, true)
+	check(app.model.state.profile.coins == root_price - 1 and app.model.state.profile.tree.is_empty(), "unaffordable talent cannot be purchased by double click")
 	app.close_modal();app.model.state.battle.food=0;var food=app.model.state.battle.food
 	check(not app.model.equip_facility(0,"root_trap") and app.model.state.battle.food==food,"failed facility is atomic")
 	app.model.state.battle.food=20;app.model.state.profile.tools=app.model.s5.tools.map(func(t):return t.id);app.s4_menu.tool_slot_selected=0;app.s4_menu.tools();await frames()

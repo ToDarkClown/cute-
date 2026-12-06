@@ -1,0 +1,27 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G100": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "G150": "555a9eafaf688c753d94017dbee6ddee551ea42b59da3b3a14705b27e2867d29",
+    "G200": "942f57175a85ccfa727c08a5ac530f59d7f911d085f9af0963b7b91276e094d5",
+    "G250": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G100",
+    "G150",
+    "G200",
+    "G250",
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_focus_control",
+    "mixed_lane_response"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

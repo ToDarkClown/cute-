@@ -1,0 +1,604 @@
+{
+  "id": "G295",
+  "name": "295 · 森林仓门 · 护筐",
+  "map": "M01",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "dual",
+  "region_id": "region-06",
+  "chapter": 30,
+  "chapter_id": "chapter-30",
+  "chapter_name": "森林仓门",
+  "map_template": "s7m07",
+  "difficulty": "standard",
+  "strategy_hint": "分开保护两筐，按受损一侧调配守卫。",
+  "initial_food": 10,
+  "team_cap": 8,
+  "granary_hp": 10,
+  "hp_multiplier": 1.24,
+  "unlock_after": "G294",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground",
+    "wetland"
+  ],
+  "route_pool": [
+    "G295_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "fertile_plot": 2,
+    "highground_pad": 4,
+    "id": "G295_map",
+    "name": "森林仓门 · 护筐",
+    "pad_cells": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              14,
+              5
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        6
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        }
+      ],
+      "resolved_threat": 9.8
+    },
+    {
+      "wave": 2,
+      "name": "换路压线",
+      "formation": "concentrated",
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 29
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 45
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 57
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 68
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 78
+        }
+      ],
+      "resolved_threat": 18.0
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 9
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 18
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 27
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 48
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 57
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 66
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 2,
+          "at_tick": 87
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 3,
+          "at_tick": 96
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 105
+        }
+      ],
+      "resolved_threat": 20.4
+    },
+    {
+      "wave": 4,
+      "name": "换路压线",
+      "formation": "concentrated",
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 29
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 45
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 57
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 68
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "roller",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 94
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 112
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 117
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 146
+        }
+      ],
+      "resolved_threat": 24.9
+    },
+    {
+      "wave": 5,
+      "name": "换路压线",
+      "formation": "concentrated",
+      "spawns": [
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 29
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 45
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 1,
+          "at_tick": 57
+        },
+        {
+          "enemy": "roller",
+          "lane": 0,
+          "at_tick": 68
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "roller",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 94
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 2,
+          "at_tick": 112
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 3,
+          "at_tick": 117
+        },
+        {
+          "enemy": "wind_hare",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "roller",
+          "lane": 3,
+          "at_tick": 146
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 162
+        }
+      ],
+      "resolved_threat": 27.6
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "分开保护两筐，按受损一侧调配守卫。",
+    "rules": [],
+    "dual": {
+      "names": [
+        "上方粮筐",
+        "下方粮筐"
+      ],
+      "pressure": [
+        "两侧来敌相近",
+        "上方粮筐压力较高",
+        "两侧来敌相近",
+        "上方粮筐压力较高",
+        "下方粮筐压力较高"
+      ]
+    }
+  },
+  "economy": {
+    "first": 6100,
+    "replay": 1400,
+    "chapter_end": 0
+  },
+  "note": "分开保护两筐，按受损一侧调配守卫。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    9.8,
+    18.0,
+    20.4,
+    24.9,
+    27.6
+  ]
+}

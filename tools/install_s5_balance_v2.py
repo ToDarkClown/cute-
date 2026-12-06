@@ -40,7 +40,12 @@ def main():
         "tide_speed":{"deepseek_interval_multiplier":.9},"paper_health":{"claude_hp":8},
         "front_guard":{"bigmouth_hp":12},"harvest_shield":{"first_harvest_shield":2}
     }
-    (ROOT / "game/data/s5_balance_v2.json").write_text(json.dumps(spec,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    runtime_path = ROOT / "game/data/s5_balance_v2.json"
+    if runtime_path.is_file():
+        current = json.loads(runtime_path.read_text(encoding="utf-8"))
+        if "single_block_rules" in current:
+            spec["single_block_rules"] = current["single_block_rules"]
+    runtime_path.write_text(json.dumps(spec,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     for row in proposal["levels"]:
         path = ROOT / f"game/data/campaign100/{row['id'].lower()}.json"
         level = json.loads(path.read_text(encoding="utf-8"))

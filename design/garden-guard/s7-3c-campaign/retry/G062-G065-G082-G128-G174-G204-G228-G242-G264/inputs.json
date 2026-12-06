@@ -1,0 +1,40 @@
+{
+  "engine_inputs_sha256": "fcb524613f7059b9cef26d222a9c10577939504541eb4a1616521e84a0ccbf57",
+  "catalog": "review-catalog",
+  "files": {
+    "G062": "b6fea1823b3c7441189e83a0c3bc522648884955d3cd742360210ee8f69f4404",
+    "G065": "c59c612f318e310f96fd01afe651e952237708fe0607813b20a9bb0e03edf179",
+    "G082": "c6459db3431988ec5b61d5313ded23f900b6322bfde5209e8eea247ebf5d4e25",
+    "G128": "5ea3fcfb362337507acc488efbf470823908d3384b993b56afff9ca2120a3c24",
+    "G174": "55b8d51e430acae23aa778af0a16f4529cc73e8c8d1ad72688bd5e8e8dbe1e2e",
+    "G204": "0c4b3fc8d9e640f3a7422d7442ef175395d3995ac772f4939c814e8c472d0ff0",
+    "G228": "efd9aefd7bf097e08d4ff175aee45d2c129e38cb02e98155a9e0fb93706ca74d",
+    "G242": "8d096fc38380b180be19c19283d4611547b1f71dd8bb1f16e62cb9ffb7ae2654",
+    "G264": "846e3fa859d343cd06986d17c3b800903004a035ee33c4d02418f5029e8be74a"
+  },
+  "ids": [
+    "G062",
+    "G065",
+    "G082",
+    "G128",
+    "G174",
+    "G204",
+    "G228",
+    "G242",
+    "G264"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_focus_control",
+    "mixed_front_support",
+    "mixed_healing",
+    "mixed_rotation"
+  ],
+  "natural_seed": true,
+  "first_win": true,
+  "multi_block": false,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "378c6af03b6af5d4c1c696a577e0336513250f0495a78c2ef19166083235097a"
+}

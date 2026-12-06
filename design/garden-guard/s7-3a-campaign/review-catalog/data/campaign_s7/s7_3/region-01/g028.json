@@ -1,0 +1,482 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "chapter": 3,
+  "chapter_name": "田埂交汇",
+  "elite_offer": true,
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "first_clear_unlocks": [],
+  "goal": "survive",
+  "granary_hp": 10,
+  "hp_multiplier": 1.019,
+  "id": "G028",
+  "initial_food": 7,
+  "legacy_milestone": "",
+  "map": "M01",
+  "name": "028 · 穿田萝卜田",
+  "note": "一条路线更快接近仓库。先拦短路，长路可以留给合流守卫处理。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "fertile_plot": 1,
+    "highground_pad": 2,
+    "id": "G028_map",
+    "name": "长短分路",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        9,
+        1
+      ]
+    ]
+  },
+  "route_pool": [
+    "G028_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 5,
+  "unlock_after": "G027",
+  "content_revision": 3,
+  "campaign_rules": 2,
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "逐路试探",
+      "profile": "probe",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "wind_hare",
+          "lane": 1
+        },
+        {
+          "at_tick": 48,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 96,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 144,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 192,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 252,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 300,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 348,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 396,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 10.9,
+      "formation": "patrol"
+    },
+    {
+      "name": "重甲压线",
+      "profile": "armor",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 44,
+          "enemy": "shell_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 66,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 86,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 109,
+          "enemy": "brass_beetle",
+          "lane": 1
+        },
+        {
+          "at_tick": 130,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 152,
+          "enemy": "shell_slime",
+          "lane": 1
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 13.2,
+      "formation": "armor"
+    },
+    {
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 68,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 70,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 138,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 200,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 206,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 6.6,
+      "formation": "patrol"
+    },
+    {
+      "name": "密集团",
+      "profile": "swarm",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 37,
+          "enemy": "sprout_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 66,
+          "enemy": "wind_hare",
+          "lane": 1
+        },
+        {
+          "at_tick": 74,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 103,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 111,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 140,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 148,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 177,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 185,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 214,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 222,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 251,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 259,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 288,
+          "enemy": "armadillo",
+          "lane": 1
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 18.2,
+      "formation": "swarm"
+    },
+    {
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 48,
+          "enemy": "brass_beetle",
+          "lane": 1
+        },
+        {
+          "at_tick": 66,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 95,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 113,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 143,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 161,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 190,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 208,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 238,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 256,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 285,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 303,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 351,
+          "enemy": "slime",
+          "lane": 0
+        }
+      ],
+      "wave": 5,
+      "resolved_threat": 19.3,
+      "formation": "concentrated"
+    }
+  ],
+  "map_template": "g028",
+  "difficulty": "advanced",
+  "strategy_hint": "一条路线更快接近仓库。先拦短路，长路可以留给合流守卫处理。",
+  "formation_revision": 1,
+  "region_id": "region-01",
+  "chapter_id": "chapter-03",
+  "threat_budget": [
+    10.9,
+    13.2,
+    6.6,
+    18.2,
+    19.3
+  ]
+}

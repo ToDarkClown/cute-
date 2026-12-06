@@ -1,0 +1,28 @@
+{
+  "engine_inputs_sha256": "4788bdfb14bc94a8c6f4a4345eca33af75f082bec58c6b6ce3752d14129b8db7",
+  "catalog": "review-catalog",
+  "files": {
+    "G040": "97814cf7b1047b2cc0194b5723693b73b4f0e9209dfea99155fdb17eb303912d",
+    "G070": "d31964482867973d0296a8e13dcde02cca71fe6b12031f92dac1efaec83f3459",
+    "G110": "d0a2d31550eae0af76f6f66537a5516d0ea4655299ea5ff16b1ccea23c82ca9a",
+    "G156": "6f9830e6b0a066ba7605077aef5ed60b2e4b2f5646c46e7d150c7a41b8b3884e",
+    "G210": "eed930163e00af9535cf05de82461880d73cf0c9dee74f19ec61212d8b4294ab",
+    "G266": "aa7af942bceacbfafb8e0094143ce1af63a481a7aea91f4c1c662170e2e8df86"
+  },
+  "ids": [
+    "G040",
+    "G070",
+    "G110",
+    "G156",
+    "G210",
+    "G266"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_strict_fixed"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

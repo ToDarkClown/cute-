@@ -1,0 +1,929 @@
+{
+  "allow_gate_switch": false,
+  "balance_revision": "S5-2",
+  "chapter": 9,
+  "chapter_name": "交叉火线",
+  "elite_offer": true,
+  "enabled_terrain": [
+    "highground",
+    "wetland",
+    "fertile"
+  ],
+  "first_clear_unlocks": [],
+  "goal": "escort",
+  "granary_hp": 10,
+  "hp_multiplier": 1.192,
+  "id": "G087",
+  "initial_food": 12,
+  "legacy_milestone": "",
+  "map": "M03",
+  "name": "087 · 交汇萝卜田",
+  "note": "两股来路的防区相距较远，先看哪一侧更缺火力。",
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        10,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "fertile_plot": 0,
+    "highground_pad": 4,
+    "id": "G087_map",
+    "name": "错位火力",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        7
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              12,
+              6
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        6
+      ]
+    ]
+  },
+  "route_pool": [
+    "G087_map"
+  ],
+  "schedule_revision": "authored_v2",
+  "seedling_objective": true,
+  "stage": "S5",
+  "teach": [],
+  "team_cap": 10,
+  "unlock_after": "G086",
+  "content_revision": 3,
+  "campaign_rules": 2,
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "waves": [
+    {
+      "name": "逐路试探",
+      "profile": "probe",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 40,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 80,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 120,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 160,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 200,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 230,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 270,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 310,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 350,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 390,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 430,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 460,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 494,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 528,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 562,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 596,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 656,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 690,
+          "enemy": "brass_beetle",
+          "lane": 1
+        },
+        {
+          "at_tick": 724,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 758,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 792,
+          "enemy": "slime",
+          "lane": 1
+        }
+      ],
+      "wave": 1,
+      "resolved_threat": 26.1,
+      "formation": "patrol"
+    },
+    {
+      "name": "前后穿插",
+      "profile": "burrow",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "clover_medic",
+          "lane": 3
+        },
+        {
+          "at_tick": 31,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 55,
+          "enemy": "burrow_mole",
+          "lane": 0
+        },
+        {
+          "at_tick": 64,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 86,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 92,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 110,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 116,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 122,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 141,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 147,
+          "enemy": "burrow_mole",
+          "lane": 0
+        },
+        {
+          "at_tick": 167,
+          "enemy": "armadillo",
+          "lane": 2
+        },
+        {
+          "at_tick": 172,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 178,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 197,
+          "enemy": "burrow_mole",
+          "lane": 2
+        },
+        {
+          "at_tick": 205,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 228,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 233,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 258,
+          "enemy": "armadillo",
+          "lane": 2
+        }
+      ],
+      "wave": 2,
+      "resolved_threat": 28.7,
+      "formation": "offset"
+    },
+    {
+      "name": "低压恢复",
+      "profile": "recovery",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 104,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 115,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 130,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 158,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 169,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 184,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 212,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 223,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 260,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 277,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 288,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 364,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 418,
+          "enemy": "slime",
+          "lane": 3
+        }
+      ],
+      "wave": 3,
+      "resolved_threat": 15.2,
+      "formation": "patrol"
+    },
+    {
+      "name": "分路交叉施压",
+      "profile": "converge",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 33,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 55,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 62,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 86,
+          "enemy": "roller",
+          "lane": 2
+        },
+        {
+          "at_tick": 94,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 110,
+          "enemy": "sprout_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 118,
+          "enemy": "sprout_slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 125,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 137,
+          "enemy": "shell_thrower",
+          "lane": 3,
+          "throw_damage": 10
+        },
+        {
+          "at_tick": 149,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 156,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 164,
+          "enemy": "armadillo",
+          "lane": 3
+        },
+        {
+          "at_tick": 180,
+          "enemy": "armadillo",
+          "lane": 2
+        },
+        {
+          "at_tick": 190,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 196,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 211,
+          "enemy": "shell_slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 222,
+          "enemy": "shell_slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 223,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 255,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 275,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 302,
+          "enemy": "roller",
+          "lane": 0
+        }
+      ],
+      "wave": 4,
+      "resolved_threat": 36.6,
+      "formation": "offset"
+    },
+    {
+      "name": "重甲护送",
+      "profile": "support",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 36,
+          "enemy": "brass_beetle",
+          "lane": 2
+        },
+        {
+          "at_tick": 55,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 72,
+          "enemy": "shell_slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 91,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 108,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 110,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 127,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 144,
+          "enemy": "shell_slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 146,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 163,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 180,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 182,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 196,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 199,
+          "enemy": "slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 218,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 227,
+          "enemy": "clover_medic",
+          "lane": 1
+        },
+        {
+          "at_tick": 235,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 254,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 286,
+          "enemy": "armadillo",
+          "lane": 1
+        },
+        {
+          "at_tick": 290,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 307,
+          "enemy": "slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 329,
+          "enemy": "armadillo",
+          "lane": 1
+        }
+      ],
+      "wave": 5,
+      "resolved_threat": 36.8,
+      "formation": "support"
+    },
+    {
+      "name": "分段总攻",
+      "profile": "finale",
+      "spawns": [
+        {
+          "at_tick": 0,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 11,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 38,
+          "enemy": "clover_medic",
+          "lane": 0
+        },
+        {
+          "at_tick": 54,
+          "enemy": "shell_thrower",
+          "lane": 3,
+          "throw_damage": 10
+        },
+        {
+          "at_tick": 64,
+          "enemy": "armadillo",
+          "lane": 0
+        },
+        {
+          "at_tick": 75,
+          "enemy": "roller",
+          "lane": 3
+        },
+        {
+          "at_tick": 90,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 93,
+          "enemy": "burrow_mole",
+          "lane": 3
+        },
+        {
+          "at_tick": 112,
+          "enemy": "sprout_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 116,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 136,
+          "enemy": "shell_slime",
+          "lane": 3
+        },
+        {
+          "at_tick": 142,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 165,
+          "enemy": "roller",
+          "lane": 3
+        },
+        {
+          "at_tick": 169,
+          "enemy": "slime",
+          "lane": 0
+        },
+        {
+          "at_tick": 200,
+          "enemy": "shell_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 254,
+          "enemy": "frost_moth",
+          "lane": 1
+        },
+        {
+          "at_tick": 273,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 293,
+          "enemy": "roller",
+          "lane": 1
+        },
+        {
+          "at_tick": 313,
+          "enemy": "burrow_mole",
+          "lane": 1
+        },
+        {
+          "at_tick": 332,
+          "enemy": "sprout_slime",
+          "lane": 1
+        },
+        {
+          "at_tick": 377,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 403,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 430,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 455,
+          "enemy": "slime",
+          "lane": 2
+        },
+        {
+          "at_tick": 482,
+          "enemy": "armadillo",
+          "lane": 2
+        },
+        {
+          "at_tick": 508,
+          "enemy": "slime",
+          "lane": 2
+        }
+      ],
+      "wave": 6,
+      "resolved_threat": 42.1,
+      "formation": "concentrated"
+    }
+  ],
+  "map_template": "g087",
+  "difficulty": "standard",
+  "strategy_hint": "两股来路的防区相距较远，先看哪一侧更缺火力。",
+  "formation_revision": 1,
+  "region_id": "region-02",
+  "chapter_id": "chapter-09",
+  "threat_budget": [
+    26.1,
+    28.7,
+    15.2,
+    36.6,
+    36.8,
+    42.1
+  ]
+}

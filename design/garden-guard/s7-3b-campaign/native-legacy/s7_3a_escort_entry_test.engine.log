@@ -1,0 +1,654 @@
+WorkerThreadPool: 16 threads, 4 max low-priority.
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+TextServer: Added interface "Dummy"
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)"
+Native OpenGL API detected: 3.3: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+NVAPI: Init OK!
+NVAPI: Profile not found, creating...
+NVAPI: Application not found in profile, creating...
+NVAPI: Error creating application: NVAPI_EXECUTABLE_ALREADY_IN_USE(code -167)
+SDL: Init OK!
+Using "winink" pen tablet driver...
+Shader 'CanvasSdfShaderGLES3' SHA256: 7061d25e9ccbea35866bb2d8b6b59d5bf85ebeb8c00074478fdaeda68ca1efac
+Shader 'SkeletonShaderGLES3' SHA256: 4d72cf8067bf886743a54f6e5c4cae912b748850f578efb3c9387c39c07b74df
+Shader 'ParticlesShaderGLES3' SHA256: a21b076e1aa90f67ee6deda9e3f28a5c6fd655144be22a701a6fe2c3b7cd9f78
+Shader 'ParticlesCopyShaderGLES3' SHA256: 122791894b9500bb96074cd1a31ab2e7ec5f0ef80d86bb0fb8bbcfbf692d55cf
+Shader 'CopyShaderGLES3' SHA256: bdeb0bb8663380e2218262803496ddad934827fe37a3160e531548212604c550
+Shader 'CubemapFilterShaderGLES3' SHA256: 900918d0fdef523131cdc62bfce1d0d05255b68cb42ae5f1f197eeafa4fbd963
+Shader 'GlowShaderGLES3' SHA256: f9bb9d52485e3822e9c67a74bbaa3fdc8cdd7b79867259f583196ae974b07bd9
+Shader 'PostShaderGLES3' SHA256: 2505c12fd2d8659502946d584e33c246097c1c410158f791bdf78cab117d7751
+Shader 'FeedShaderGLES3' SHA256: 414cfccd7bc8200432ea075918525c8ff6183cce55e9799b2a3dcaf5b3234b47
+Shader 'CanvasShaderGLES3' SHA256: bc477712e7874e7bdd9ebc776d75731550762efd12a9b12ebfd215a24d3d0413
+Shader 'CanvasOcclusionShaderGLES3' SHA256: 6df278f9cab9b98a8107a98f6e486fc475b71d15b46b59816a91b0d10ee24b3a
+Shader 'SceneShaderGLES3' SHA256: 910dd4510ef9a0bf5375bd021870ded2889f25c2b59f8a6056bd2629ac3c0157
+Shader 'SkyShaderGLES3' SHA256: 8aaf3789ad48018325e64539cdc9b7c71661a4ccb928e67dd241172cf6a9431b
+Shader 'TexBlitShaderGLES3' SHA256: 2b9ffef8a01b1ebf4269e630290648660d233b010483bddbea8b95cbe3213261
+OpenGL API 3.3.0 NVIDIA 616.56 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2070 SUPER
+WASAPI: Activated output_device using IAudioClient3 interface
+WASAPI: wFormatTag = 65534
+WASAPI: nChannels = 2
+WASAPI: nSamplesPerSec = 48000
+WASAPI: nAvgBytesPerSec = 384000
+WASAPI: nBlockAlign = 8
+WASAPI: wBitsPerSample = 32
+WASAPI: cbSize = 22
+WASAPI: mix_rate = 48000
+WASAPI: fundamental_period_frames = 480
+WASAPI: min_period_frames = 480
+WASAPI: max_period_frames = 480
+WASAPI: selected a period frame size of 480
+WASAPI: detected 2 channels
+WASAPI: audio buffer frames: 480 calculated latency: 10ms
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)".
+CORE API HASH: 2004498165
+EDITOR API HASH: 1696660745
+Loading resource: res://tests/s7_3a_escort_entry_test.gd remapped: res://tests/s7_3a_escort_entry_test.gd
+Loading resource: res://scripts/garden_guard/s7_2_escort_wheel.gdshader remapped: res://scripts/garden_guard/s7_2_escort_wheel.gdshader
+Completed load for: 'res://scripts/garden_guard/s7_2_escort_wheel.gdshader' remapped 'res://scripts/garden_guard/s7_2_escort_wheel.gdshader' at thread -1
+Completed load for: 'res://tests/s7_3a_escort_entry_test.gd' remapped 'res://tests/s7_3a_escort_entry_test.gd' at thread -1
+SceneTreeFTI: traversal method DEFAULT
+MbedTLS: Some X509 certificates could not be parsed (2 certificates skipped).
+Loaded system CA certificates
+Loading resource: res://scenes/garden_guard/app.tscn remapped: res://scenes/garden_guard/app.tscn
+Loading resource: res://scripts/garden_guard/app.gd remapped: res://scripts/garden_guard/app.gd
+Loading resource: res://assets/audio/click.wav remapped: res://assets/audio/click.wav
+Loading resource: res://.godot/imported/click.wav-726094e36c7052fadb6392aaf7409595.sample remapped: res://.godot/imported/click.wav-726094e36c7052fadb6392aaf7409595.sample
+Completed load for: 'res://assets/audio/click.wav' remapped 'res://assets/audio/click.wav' at thread -1
+Loading resource: res://assets/audio/night.wav remapped: res://assets/audio/night.wav
+Loading resource: res://.godot/imported/night.wav-515e56f117c74b063fb7ace7e49233b9.sample remapped: res://.godot/imported/night.wav-515e56f117c74b063fb7ace7e49233b9.sample
+Completed load for: 'res://assets/audio/night.wav' remapped 'res://assets/audio/night.wav' at thread -1
+Loading resource: res://assets/audio/order.wav remapped: res://assets/audio/order.wav
+Loading resource: res://.godot/imported/order.wav-b072dbcadaff706d899a1f201b15913e.sample remapped: res://.godot/imported/order.wav-b072dbcadaff706d899a1f201b15913e.sample
+Completed load for: 'res://assets/audio/order.wav' remapped 'res://assets/audio/order.wav' at thread -1
+Loading resource: res://assets/audio/s4/wish_complete.wav remapped: res://assets/audio/s4/wish_complete.wav
+Loading resource: res://.godot/imported/wish_complete.wav-ef9cb0e970652c4489bbc5f4d0a5632c.sample remapped: res://.godot/imported/wish_complete.wav-ef9cb0e970652c4489bbc5f4d0a5632c.sample
+Completed load for: 'res://assets/audio/s4/wish_complete.wav' remapped 'res://assets/audio/s4/wish_complete.wav' at thread -1
+Loading resource: res://assets/audio/raid.wav remapped: res://assets/audio/raid.wav
+Loading resource: res://.godot/imported/raid.wav-06e9d55fec85bc33491a1e9097eece36.sample remapped: res://.godot/imported/raid.wav-06e9d55fec85bc33491a1e9097eece36.sample
+Completed load for: 'res://assets/audio/raid.wav' remapped 'res://assets/audio/raid.wav' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/slot_symbol_dim.gdshader remapped: res://scripts/garden_guard/shaders/slot_symbol_dim.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/slot_symbol_dim.gdshader' remapped 'res://scripts/garden_guard/shaders/slot_symbol_dim.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader remapped: res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader' remapped 'res://scripts/garden_guard/shaders/rounded_panel_clip.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/slot_celebration_rim.gdshader remapped: res://scripts/garden_guard/shaders/slot_celebration_rim.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/slot_celebration_rim.gdshader' remapped 'res://scripts/garden_guard/shaders/slot_celebration_rim.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/fruit_window_frame.gdshader remapped: res://scripts/garden_guard/shaders/fruit_window_frame.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/fruit_window_frame.gdshader' remapped 'res://scripts/garden_guard/shaders/fruit_window_frame.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/reel_aperture.gdshader remapped: res://scripts/garden_guard/shaders/reel_aperture.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/reel_aperture.gdshader' remapped 'res://scripts/garden_guard/shaders/reel_aperture.gdshader' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav remapped: res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav
+Loading resource: res://.godot/imported/05_win_jingle.wav-9db4a11f460375ff0c490894f6450499.sample remapped: res://.godot/imported/05_win_jingle.wav-9db4a11f460375ff0c490894f6450499.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/05_win_jingle.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/01_spin_accelerate_decelerate.wav remapped: res://assets/audio/s5/fruit_machine_v3/01_spin_accelerate_decelerate.wav
+Loading resource: res://.godot/imported/01_spin_accelerate_decelerate.wav-c88c50591e7ce9bdfeeb03f6e55d566a.sample remapped: res://.godot/imported/01_spin_accelerate_decelerate.wav-c88c50591e7ce9bdfeeb03f6e55d566a.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/01_spin_accelerate_decelerate.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/01_spin_accelerate_decelerate.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/02_bonus_hit_flash.wav remapped: res://assets/audio/s5/fruit_machine_v3/02_bonus_hit_flash.wav
+Loading resource: res://.godot/imported/02_bonus_hit_flash.wav-bf61a7422fba94ebcff3d58148b276ad.sample remapped: res://.godot/imported/02_bonus_hit_flash.wav-bf61a7422fba94ebcff3d58148b276ad.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/02_bonus_hit_flash.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/02_bonus_hit_flash.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/03a_bonus_1_spawn.wav remapped: res://assets/audio/s5/fruit_machine_v3/03a_bonus_1_spawn.wav
+Loading resource: res://.godot/imported/03a_bonus_1_spawn.wav-286ae3711432a8f66a77e7bd7537b056.sample remapped: res://.godot/imported/03a_bonus_1_spawn.wav-286ae3711432a8f66a77e7bd7537b056.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/03a_bonus_1_spawn.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/03a_bonus_1_spawn.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/03b_bonus_1_travel.wav remapped: res://assets/audio/s5/fruit_machine_v3/03b_bonus_1_travel.wav
+Loading resource: res://.godot/imported/03b_bonus_1_travel.wav-f9814e6179121d60b48e7075c1e50fd1.sample remapped: res://.godot/imported/03b_bonus_1_travel.wav-f9814e6179121d60b48e7075c1e50fd1.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/03b_bonus_1_travel.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/03b_bonus_1_travel.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/03c_bonus_1_hit.wav remapped: res://assets/audio/s5/fruit_machine_v3/03c_bonus_1_hit.wav
+Loading resource: res://.godot/imported/03c_bonus_1_hit.wav-0ebee3a01bd56f8fed33f83f41fc4a66.sample remapped: res://.godot/imported/03c_bonus_1_hit.wav-0ebee3a01bd56f8fed33f83f41fc4a66.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/03c_bonus_1_hit.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/03c_bonus_1_hit.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav remapped: res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav
+Loading resource: res://.godot/imported/04a_bonus_2_spawn.wav-e7dd2e2198180f4d6d74cbda0ef5e264.sample remapped: res://.godot/imported/04a_bonus_2_spawn.wav-e7dd2e2198180f4d6d74cbda0ef5e264.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/04a_bonus_2_spawn.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/04b_bonus_2_travel.wav remapped: res://assets/audio/s5/fruit_machine_v3/04b_bonus_2_travel.wav
+Loading resource: res://.godot/imported/04b_bonus_2_travel.wav-37359ebec08a45f5008907686e41890a.sample remapped: res://.godot/imported/04b_bonus_2_travel.wav-37359ebec08a45f5008907686e41890a.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/04b_bonus_2_travel.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/04b_bonus_2_travel.wav' at thread -1
+Loading resource: res://assets/audio/s5/fruit_machine_v3/04c_bonus_2_hit.wav remapped: res://assets/audio/s5/fruit_machine_v3/04c_bonus_2_hit.wav
+Loading resource: res://.godot/imported/04c_bonus_2_hit.wav-fb7423116ff775d0b0e8fbb6b9454a74.sample remapped: res://.godot/imported/04c_bonus_2_hit.wav-fb7423116ff775d0b0e8fbb6b9454a74.sample
+Completed load for: 'res://assets/audio/s5/fruit_machine_v3/04c_bonus_2_hit.wav' remapped 'res://assets/audio/s5/fruit_machine_v3/04c_bonus_2_hit.wav' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/slot_win_type.gdshader remapped: res://scripts/garden_guard/shaders/slot_win_type.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/slot_win_type.gdshader' remapped 'res://scripts/garden_guard/shaders/slot_win_type.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/result_paper_clip.gdshader remapped: res://scripts/garden_guard/shaders/result_paper_clip.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/result_paper_clip.gdshader' remapped 'res://scripts/garden_guard/shaders/result_paper_clip.gdshader' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/basket_back.png remapped: res://assets/garden_guard_s5_seed_v2/basket_back.png
+Loading resource: res://.godot/imported/basket_back.png-bc7c0f91a9610cdeeba218dfdbf87d70.ctex remapped: res://.godot/imported/basket_back.png-bc7c0f91a9610cdeeba218dfdbf87d70.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/basket_back.png' remapped 'res://assets/garden_guard_s5_seed_v2/basket_back.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/basket_front.png remapped: res://assets/garden_guard_s5_seed_v2/basket_front.png
+Loading resource: res://.godot/imported/basket_front.png-32926272605198eabf895f5ff7f30239.ctex remapped: res://.godot/imported/basket_front.png-32926272605198eabf895f5ff7f30239.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/basket_front.png' remapped 'res://assets/garden_guard_s5_seed_v2/basket_front.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_well_red.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_well_red.png
+Loading resource: res://.godot/imported/cloth_well_red.png-548d003c43aa8418239eef4e2671c45b.ctex remapped: res://.godot/imported/cloth_well_red.png-548d003c43aa8418239eef4e2671c45b.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_well_red.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_well_red.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_well_green.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_well_green.png
+Loading resource: res://.godot/imported/cloth_well_green.png-d7284d6e986303477945bf561fde82dc.ctex remapped: res://.godot/imported/cloth_well_green.png-d7284d6e986303477945bf561fde82dc.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_well_green.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_well_green.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_well_gold.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_well_gold.png
+Loading resource: res://.godot/imported/cloth_well_gold.png-2933ce30c3374c7e5368d5c1ccdd8880.ctex remapped: res://.godot/imported/cloth_well_gold.png-2933ce30c3374c7e5368d5c1ccdd8880.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_well_gold.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_well_gold.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_drape_red.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_drape_red.png
+Loading resource: res://.godot/imported/cloth_drape_red.png-8e1eea60a3db80d6f8230cdf28d704ab.ctex remapped: res://.godot/imported/cloth_drape_red.png-8e1eea60a3db80d6f8230cdf28d704ab.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_drape_red.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_drape_red.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_drape_green.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_drape_green.png
+Loading resource: res://.godot/imported/cloth_drape_green.png-0150fb6b3510551d13c1d81c427cbd64.ctex remapped: res://.godot/imported/cloth_drape_green.png-0150fb6b3510551d13c1d81c427cbd64.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_drape_green.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_drape_green.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_drape_gold.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_drape_gold.png
+Loading resource: res://.godot/imported/cloth_drape_gold.png-c63a20a0c5b3e9180d18eb4150f34e75.ctex remapped: res://.godot/imported/cloth_drape_gold.png-c63a20a0c5b3e9180d18eb4150f34e75.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_drape_gold.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_drape_gold.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/cloth_drape_shadow.png remapped: res://assets/garden_guard_s5_seed_v2/cloth_drape_shadow.png
+Loading resource: res://.godot/imported/cloth_drape_shadow.png-b73009b958d09f7c15dc80ffba262fc6.ctex remapped: res://.godot/imported/cloth_drape_shadow.png-b73009b958d09f7c15dc80ffba262fc6.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/cloth_drape_shadow.png' remapped 'res://assets/garden_guard_s5_seed_v2/cloth_drape_shadow.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/seed_red.png remapped: res://assets/garden_guard_s5_seed_v2/seed_red.png
+Loading resource: res://.godot/imported/seed_red.png-5bc59c490b87d9b89bcfc0ecde42a2b8.ctex remapped: res://.godot/imported/seed_red.png-5bc59c490b87d9b89bcfc0ecde42a2b8.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/seed_red.png' remapped 'res://assets/garden_guard_s5_seed_v2/seed_red.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/seed_green.png remapped: res://assets/garden_guard_s5_seed_v2/seed_green.png
+Loading resource: res://.godot/imported/seed_green.png-76e6ea953b900d9d1e1ec8aa917c72a2.ctex remapped: res://.godot/imported/seed_green.png-76e6ea953b900d9d1e1ec8aa917c72a2.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/seed_green.png' remapped 'res://assets/garden_guard_s5_seed_v2/seed_green.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/seed_gold.png remapped: res://assets/garden_guard_s5_seed_v2/seed_gold.png
+Loading resource: res://.godot/imported/seed_gold.png-3bc08ea7d93129446cd5b6ba74755afd.ctex remapped: res://.godot/imported/seed_gold.png-3bc08ea7d93129446cd5b6ba74755afd.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/seed_gold.png' remapped 'res://assets/garden_guard_s5_seed_v2/seed_gold.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/seed_rainbow.png remapped: res://assets/garden_guard_s5_seed_v2/seed_rainbow.png
+Loading resource: res://.godot/imported/seed_rainbow.png-6733c478811bb0cc63d7297964463376.ctex remapped: res://.godot/imported/seed_rainbow.png-6733c478811bb0cc63d7297964463376.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/seed_rainbow.png' remapped 'res://assets/garden_guard_s5_seed_v2/seed_rainbow.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/seed_thorn.png remapped: res://assets/garden_guard_s5_seed_v2/seed_thorn.png
+Loading resource: res://.godot/imported/seed_thorn.png-3ff39f18fbccc1a7cc4b4f3a44dbc604.ctex remapped: res://.godot/imported/seed_thorn.png-3ff39f18fbccc1a7cc4b4f3a44dbc604.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/seed_thorn.png' remapped 'res://assets/garden_guard_s5_seed_v2/seed_thorn.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/fx_dot.png remapped: res://assets/garden_guard_s5_seed_v2/fx_dot.png
+Loading resource: res://.godot/imported/fx_dot.png-f52d708ce17e379484728713f946af45.ctex remapped: res://.godot/imported/fx_dot.png-f52d708ce17e379484728713f946af45.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/fx_dot.png' remapped 'res://assets/garden_guard_s5_seed_v2/fx_dot.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/fx_petal.png remapped: res://assets/garden_guard_s5_seed_v2/fx_petal.png
+Loading resource: res://.godot/imported/fx_petal.png-b4d18641725469ca6b38dda9ea5259fd.ctex remapped: res://.godot/imported/fx_petal.png-b4d18641725469ca6b38dda9ea5259fd.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/fx_petal.png' remapped 'res://assets/garden_guard_s5_seed_v2/fx_petal.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/fx_glow.png remapped: res://assets/garden_guard_s5_seed_v2/fx_glow.png
+Loading resource: res://.godot/imported/fx_glow.png-db033f83233c8338be4349c1976bfaad.ctex remapped: res://.godot/imported/fx_glow.png-db033f83233c8338be4349c1976bfaad.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/fx_glow.png' remapped 'res://assets/garden_guard_s5_seed_v2/fx_glow.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_seed_v2/fx_shadow.png remapped: res://assets/garden_guard_s5_seed_v2/fx_shadow.png
+Loading resource: res://.godot/imported/fx_shadow.png-c5d068f743650c9f8bc1767a221b7222.ctex remapped: res://.godot/imported/fx_shadow.png-c5d068f743650c9f8bc1767a221b7222.ctex
+Completed load for: 'res://assets/garden_guard_s5_seed_v2/fx_shadow.png' remapped 'res://assets/garden_guard_s5_seed_v2/fx_shadow.png' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader remapped: res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader' remapped 'res://scripts/garden_guard/shaders/s5_bubble_glass.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/s5_bubble_special.gdshader remapped: res://scripts/garden_guard/shaders/s5_bubble_special.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/s5_bubble_special.gdshader' remapped 'res://scripts/garden_guard/shaders/s5_bubble_special.gdshader' at thread -1
+Loading resource: res://assets/audio/s3/pod_snap.wav remapped: res://assets/audio/s3/pod_snap.wav
+Loading resource: res://.godot/imported/pod_snap.wav-a2a160fc95f9de7905d2771219cab42d.sample remapped: res://.godot/imported/pod_snap.wav-a2a160fc95f9de7905d2771219cab42d.sample
+Completed load for: 'res://assets/audio/s3/pod_snap.wav' remapped 'res://assets/audio/s3/pod_snap.wav' at thread -1
+Loading resource: res://assets/audio/s4/split_soft.wav remapped: res://assets/audio/s4/split_soft.wav
+Loading resource: res://.godot/imported/split_soft.wav-e3d31942bfb80e4f049aa4ce043cab5f.sample remapped: res://.godot/imported/split_soft.wav-e3d31942bfb80e4f049aa4ce043cab5f.sample
+Completed load for: 'res://assets/audio/s4/split_soft.wav' remapped 'res://assets/audio/s4/split_soft.wav' at thread -1
+Loading resource: res://assets/audio/s4/aid_pop.wav remapped: res://assets/audio/s4/aid_pop.wav
+Loading resource: res://.godot/imported/aid_pop.wav-1199c4d8d30787f0cfb2d3be9be0af4f.sample remapped: res://.godot/imported/aid_pop.wav-1199c4d8d30787f0cfb2d3be9be0af4f.sample
+Completed load for: 'res://assets/audio/s4/aid_pop.wav' remapped 'res://assets/audio/s4/aid_pop.wav' at thread -1
+Loading resource: res://assets/audio/s3/root_rustle.wav remapped: res://assets/audio/s3/root_rustle.wav
+Loading resource: res://.godot/imported/root_rustle.wav-44278ae074bd4669459bf69eb8837f02.sample remapped: res://.godot/imported/root_rustle.wav-44278ae074bd4669459bf69eb8837f02.sample
+Completed load for: 'res://assets/audio/s3/root_rustle.wav' remapped 'res://assets/audio/s3/root_rustle.wav' at thread -1
+Loading resource: res://assets/audio/s3/spore_pop.wav remapped: res://assets/audio/s3/spore_pop.wav
+Loading resource: res://.godot/imported/spore_pop.wav-2b4474d04dbf5105ceb6f78d121258ab.sample remapped: res://.godot/imported/spore_pop.wav-2b4474d04dbf5105ceb6f78d121258ab.sample
+Completed load for: 'res://assets/audio/s3/spore_pop.wav' remapped 'res://assets/audio/s3/spore_pop.wav' at thread -1
+Loading resource: res://assets/audio/s3/bell_chime.wav remapped: res://assets/audio/s3/bell_chime.wav
+Loading resource: res://.godot/imported/bell_chime.wav-a6604d20d2bf5f98000d97d34c5a2ce2.sample remapped: res://.godot/imported/bell_chime.wav-a6604d20d2bf5f98000d97d34c5a2ce2.sample
+Completed load for: 'res://assets/audio/s3/bell_chime.wav' remapped 'res://assets/audio/s3/bell_chime.wav' at thread -1
+Loading resource: res://assets/audio/s4/focus_whistle.wav remapped: res://assets/audio/s4/focus_whistle.wav
+Loading resource: res://.godot/imported/focus_whistle.wav-138d547230a3c26f9a693715e02b1080.sample remapped: res://.godot/imported/focus_whistle.wav-138d547230a3c26f9a693715e02b1080.sample
+Completed load for: 'res://assets/audio/s4/focus_whistle.wav' remapped 'res://assets/audio/s4/focus_whistle.wav' at thread -1
+Loading resource: res://assets/audio/s4/dig_soft.wav remapped: res://assets/audio/s4/dig_soft.wav
+Loading resource: res://.godot/imported/dig_soft.wav-4273505250fa7886aaa78de0f747370a.sample remapped: res://.godot/imported/dig_soft.wav-4273505250fa7886aaa78de0f747370a.sample
+Completed load for: 'res://assets/audio/s4/dig_soft.wav' remapped 'res://assets/audio/s4/dig_soft.wav' at thread -1
+Loading resource: res://assets/audio/s4/visitor_note.wav remapped: res://assets/audio/s4/visitor_note.wav
+Loading resource: res://.godot/imported/visitor_note.wav-70169e431c1df2134e775aef7c8bf90f.sample remapped: res://.godot/imported/visitor_note.wav-70169e431c1df2134e775aef7c8bf90f.sample
+Completed load for: 'res://assets/audio/s4/visitor_note.wav' remapped 'res://assets/audio/s4/visitor_note.wav' at thread -1
+Loading resource: res://assets/audio/s4/heal_blossom.wav remapped: res://assets/audio/s4/heal_blossom.wav
+Loading resource: res://.godot/imported/heal_blossom.wav-bf9a45c20b65ba50ea0430d1dd75b4d5.sample remapped: res://.godot/imported/heal_blossom.wav-bf9a45c20b65ba50ea0430d1dd75b4d5.sample
+Completed load for: 'res://assets/audio/s4/heal_blossom.wav' remapped 'res://assets/audio/s4/heal_blossom.wav' at thread -1
+Loading resource: res://assets/audio/s5/route_gate.wav remapped: res://assets/audio/s5/route_gate.wav
+Loading resource: res://.godot/imported/route_gate.wav-df5666fe0e6255b6f9c3f77890e11e72.sample remapped: res://.godot/imported/route_gate.wav-df5666fe0e6255b6f9c3f77890e11e72.sample
+Completed load for: 'res://assets/audio/s5/route_gate.wav' remapped 'res://assets/audio/s5/route_gate.wav' at thread -1
+Loading resource: res://assets/audio/harvest.wav remapped: res://assets/audio/harvest.wav
+Loading resource: res://.godot/imported/harvest.wav-ed5e9237249004aba6aa7ecc7c501e25.sample remapped: res://.godot/imported/harvest.wav-ed5e9237249004aba6aa7ecc7c501e25.sample
+Completed load for: 'res://assets/audio/harvest.wav' remapped 'res://assets/audio/harvest.wav' at thread -1
+Loading resource: res://scripts/garden_guard/s5_typing_gaze.gdshader remapped: res://scripts/garden_guard/s5_typing_gaze.gdshader
+Completed load for: 'res://scripts/garden_guard/s5_typing_gaze.gdshader' remapped 'res://scripts/garden_guard/s5_typing_gaze.gdshader' at thread -1
+Loading resource: res://scripts/garden_guard/shaders/route_rainbow_border.gdshader remapped: res://scripts/garden_guard/shaders/route_rainbow_border.gdshader
+Completed load for: 'res://scripts/garden_guard/shaders/route_rainbow_border.gdshader' remapped 'res://scripts/garden_guard/shaders/route_rainbow_border.gdshader' at thread -1
+Loading resource: res://assets/fonts/noto_sans_cjk_sc_regular.otf remapped: res://assets/fonts/noto_sans_cjk_sc_regular.otf
+Loading resource: res://.godot/imported/noto_sans_cjk_sc_regular.otf-97acc729c9e83e29380f51376321645d.fontdata remapped: res://.godot/imported/noto_sans_cjk_sc_regular.otf-97acc729c9e83e29380f51376321645d.fontdata
+Completed load for: 'res://assets/fonts/noto_sans_cjk_sc_regular.otf' remapped 'res://assets/fonts/noto_sans_cjk_sc_regular.otf' at thread -1
+Loading resource: res://scripts/card_pack/shaders/perspective.gdshader remapped: res://scripts/card_pack/shaders/perspective.gdshader
+Completed load for: 'res://scripts/card_pack/shaders/perspective.gdshader' remapped 'res://scripts/card_pack/shaders/perspective.gdshader' at thread -1
+Loading resource: res://scripts/card_pack/shaders/holographic_foil.gdshader remapped: res://scripts/card_pack/shaders/holographic_foil.gdshader
+Completed load for: 'res://scripts/card_pack/shaders/holographic_foil.gdshader' remapped 'res://scripts/card_pack/shaders/holographic_foil.gdshader' at thread -1
+Loading resource: res://scripts/card_pack/shaders/rays.gdshader remapped: res://scripts/card_pack/shaders/rays.gdshader
+Completed load for: 'res://scripts/card_pack/shaders/rays.gdshader' remapped 'res://scripts/card_pack/shaders/rays.gdshader' at thread -1
+Completed load for: 'res://scripts/garden_guard/app.gd' remapped 'res://scripts/garden_guard/app.gd' at thread -1
+Completed load for: 'res://scenes/garden_guard/app.tscn' remapped 'res://scenes/garden_guard/app.tscn' at thread -1
+Loading resource: res://assets/audio/garden_loop.wav remapped: res://assets/audio/garden_loop.wav
+Loading resource: res://.godot/imported/garden_loop.wav-921db5e6ecd2e93b37b8c0c1c753e44e.sample remapped: res://.godot/imported/garden_loop.wav-921db5e6ecd2e93b37b8c0c1c753e44e.sample
+Completed load for: 'res://assets/audio/garden_loop.wav' remapped 'res://assets/audio/garden_loop.wav' at thread -1
+Loading resource: res://assets/audio/battle_loop.wav remapped: res://assets/audio/battle_loop.wav
+Loading resource: res://.godot/imported/battle_loop.wav-a22ee5186c337575347d79f90e3df32c.sample remapped: res://.godot/imported/battle_loop.wav-a22ee5186c337575347d79f90e3df32c.sample
+Completed load for: 'res://assets/audio/battle_loop.wav' remapped 'res://assets/audio/battle_loop.wav' at thread -1
+Loading resource: res://assets/audio/music/sweet_shade_in_summer_noon.mp3 remapped: res://assets/audio/music/sweet_shade_in_summer_noon.mp3
+Loading resource: res://.godot/imported/sweet_shade_in_summer_noon.mp3-3ccd7b9b80e739d4a7228a898c6e0f0c.mp3str remapped: res://.godot/imported/sweet_shade_in_summer_noon.mp3-3ccd7b9b80e739d4a7228a898c6e0f0c.mp3str
+Completed load for: 'res://assets/audio/music/sweet_shade_in_summer_noon.mp3' remapped 'res://assets/audio/music/sweet_shade_in_summer_noon.mp3' at thread -1
+Loading resource: res://assets/garden_guard/supply_satchel.svg remapped: res://assets/garden_guard/supply_satchel.svg
+Loading resource: res://.godot/imported/supply_satchel.svg-0f75fa39a4ec7a8a8ea36b7117462807.ctex remapped: res://.godot/imported/supply_satchel.svg-0f75fa39a4ec7a8a8ea36b7117462807.ctex
+Completed load for: 'res://assets/garden_guard/supply_satchel.svg' remapped 'res://assets/garden_guard/supply_satchel.svg' at thread -1
+Loading resource: res://assets/brown_bunny/UI/UI_RoundButton (2).png remapped: res://assets/brown_bunny/UI/UI_RoundButton (2).png
+Loading resource: res://.godot/imported/UI_RoundButton (2).png-e19dbacb76409b9133076d5106bd8db8.ctex remapped: res://.godot/imported/UI_RoundButton (2).png-e19dbacb76409b9133076d5106bd8db8.ctex
+Completed load for: 'res://assets/brown_bunny/UI/UI_RoundButton (2).png' remapped 'res://assets/brown_bunny/UI/UI_RoundButton (2).png' at thread -1
+Loading resource: res://assets/garden_guard_s5_battle/mist_1.png remapped: res://assets/garden_guard_s5_battle/mist_1.png
+Loading resource: res://.godot/imported/mist_1.png-53380566306a6f622b948fe87c99dc1e.ctex remapped: res://.godot/imported/mist_1.png-53380566306a6f622b948fe87c99dc1e.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle/mist_1.png' remapped 'res://assets/garden_guard_s5_battle/mist_1.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_battle/mist_2.png remapped: res://assets/garden_guard_s5_battle/mist_2.png
+Loading resource: res://.godot/imported/mist_2.png-caa6a11c288bf3c0a4722bd0c92c6879.ctex remapped: res://.godot/imported/mist_2.png-caa6a11c288bf3c0a4722bd0c92c6879.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle/mist_2.png' remapped 'res://assets/garden_guard_s5_battle/mist_2.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_battle/mist_3.png remapped: res://assets/garden_guard_s5_battle/mist_3.png
+Loading resource: res://.godot/imported/mist_3.png-b929aa8b020d8aad00e4e0e1e695c76a.ctex remapped: res://.godot/imported/mist_3.png-b929aa8b020d8aad00e4e0e1e695c76a.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle/mist_3.png' remapped 'res://assets/garden_guard_s5_battle/mist_3.png' at thread -1
+Loading resource: res://assets/garden_guard_s5/objectives/goal_flag.svg remapped: res://assets/garden_guard_s5/objectives/goal_flag.svg
+Loading resource: res://.godot/imported/goal_flag.svg-bca7ac34b6de6bdbfe8e6a9cb5ea7941.ctex remapped: res://.godot/imported/goal_flag.svg-bca7ac34b6de6bdbfe8e6a9cb5ea7941.ctex
+Completed load for: 'res://assets/garden_guard_s5/objectives/goal_flag.svg' remapped 'res://assets/garden_guard_s5/objectives/goal_flag.svg' at thread -1
+Loading resource: res://assets/animations/garden_guard/bigmouth.tres remapped: res://assets/animations/garden_guard/bigmouth.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png
+Loading resource: res://.godot/imported/BigMouth_idle.png-d9d309e46525eeb117c82b00b5eb4d75.ctex remapped: res://.godot/imported/BigMouth_idle.png-d9d309e46525eeb117c82b00b5eb4d75.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_idle.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png remapped: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png
+Loading resource: res://.godot/imported/BigMouth_move.png-05f91985b521150afdbdb20966d19d2f.ctex remapped: res://.godot/imported/BigMouth_move.png-05f91985b521150afdbdb20966d19d2f.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png' remapped 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_move.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png remapped: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png
+Loading resource: res://.godot/imported/BigMouth_atk.png-bb01b5e2c5aef7f3e98a5e4fab5c3d98.ctex remapped: res://.godot/imported/BigMouth_atk.png-bb01b5e2c5aef7f3e98a5e4fab5c3d98.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_atk.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png
+Loading resource: res://.godot/imported/BigMouth_hurt.png-a31122a6ae72c0c1ffbdd59adceca6c8.ctex remapped: res://.godot/imported/BigMouth_hurt.png-a31122a6ae72c0c1ffbdd59adceca6c8.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Big Mouth/BigMouth_hurt.png' at thread -1
+Completed load for: 'res://assets/animations/garden_guard/bigmouth.tres' remapped 'res://assets/animations/garden_guard/bigmouth.tres' at thread -1
+Loading resource: res://assets/animations/garden_guard/healer.tres remapped: res://assets/animations/garden_guard/healer.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png remapped: res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png
+Loading resource: res://.godot/imported/Healer_Idle.png-aa7d00672b8cfbe339954cf7c18d44d3.ctex remapped: res://.godot/imported/Healer_Idle.png-aa7d00672b8cfbe339954cf7c18d44d3.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_Idle.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png remapped: res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png
+Loading resource: res://.godot/imported/Healer_move.png-a892f214545aceec2008997633ddb26a.ctex remapped: res://.godot/imported/Healer_move.png-a892f214545aceec2008997633ddb26a.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png' remapped 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_move.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png remapped: res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png
+Loading resource: res://.godot/imported/Healer_Atk.png-3903f8ce7b144616e602cf1f56c70def.ctex remapped: res://.godot/imported/Healer_Atk.png-3903f8ce7b144616e602cf1f56c70def.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_Atk.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png
+Loading resource: res://.godot/imported/Healer_hurt.png-24b33c497810bd2da86f8a47940cf92b.ctex remapped: res://.godot/imported/Healer_hurt.png-24b33c497810bd2da86f8a47940cf92b.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_hurt.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png remapped: res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png
+Loading resource: res://.godot/imported/Healer_special.png-d518084aca872e55b3431f16f11b2ad2.ctex remapped: res://.godot/imported/Healer_special.png-d518084aca872e55b3431f16f11b2ad2.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png' remapped 'res://assets/brown_bunny/Creatures Animated/Healer/Healer_special.png' at thread -1
+Completed load for: 'res://assets/animations/garden_guard/healer.tres' remapped 'res://assets/animations/garden_guard/healer.tres' at thread -1
+Loading resource: res://assets/animations/garden_guard/fog.tres remapped: res://assets/animations/garden_guard/fog.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png
+Loading resource: res://.godot/imported/Fog_idle.png-1248ecee9ee7189b9c76a394128b8d71.ctex remapped: res://.godot/imported/Fog_idle.png-1248ecee9ee7189b9c76a394128b8d71.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_idle.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Fog/Fog_atk.png remapped: res://assets/brown_bunny/Creatures Animated/Fog/Fog_atk.png
+Loading resource: res://.godot/imported/Fog_atk.png-a539e3093f2753dab038209469c2c3ac.ctex remapped: res://.godot/imported/Fog_atk.png-a539e3093f2753dab038209469c2c3ac.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_atk.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Fog/Fog_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Fog/Fog_hurt.png
+Loading resource: res://.godot/imported/Fog_hurt.png-a72fe954ffb91c3fd14e4975c353e73b.ctex remapped: res://.godot/imported/Fog_hurt.png-a72fe954ffb91c3fd14e4975c353e73b.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_hurt.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Fog/Fog_special.png remapped: res://assets/brown_bunny/Creatures Animated/Fog/Fog_special.png
+Loading resource: res://.godot/imported/Fog_special.png-2a9e19f6d9b3197de61344eb8d8a84fa.ctex remapped: res://.godot/imported/Fog_special.png-2a9e19f6d9b3197de61344eb8d8a84fa.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_special.png' remapped 'res://assets/brown_bunny/Creatures Animated/Fog/Fog_special.png' at thread -1
+Completed load for: 'res://assets/animations/garden_guard/fog.tres' remapped 'res://assets/animations/garden_guard/fog.tres' at thread -1
+Loading resource: res://assets/garden_guard_s3/actors/bell/portrait.png remapped: res://assets/garden_guard_s3/actors/bell/portrait.png
+Loading resource: res://.godot/imported/portrait.png-efc734859645d7b5a8ee026520bbbabf.ctex remapped: res://.godot/imported/portrait.png-efc734859645d7b5a8ee026520bbbabf.ctex
+Completed load for: 'res://assets/garden_guard_s3/actors/bell/portrait.png' remapped 'res://assets/garden_guard_s3/actors/bell/portrait.png' at thread -1
+Loading resource: res://assets/garden_guard_s5/portraits/deepseek.png remapped: res://assets/garden_guard_s5/portraits/deepseek.png
+Loading resource: res://.godot/imported/deepseek.png-4a2b6d477032d15605eced0b362d59d5.ctex remapped: res://.godot/imported/deepseek.png-4a2b6d477032d15605eced0b362d59d5.ctex
+Completed load for: 'res://assets/garden_guard_s5/portraits/deepseek.png' remapped 'res://assets/garden_guard_s5/portraits/deepseek.png' at thread -1
+Loading resource: res://assets/garden_guard_s5/portraits/claude.png remapped: res://assets/garden_guard_s5/portraits/claude.png
+Loading resource: res://.godot/imported/claude.png-72beb3cb8d1c5c068e24708d5047e8ef.ctex remapped: res://.godot/imported/claude.png-72beb3cb8d1c5c068e24708d5047e8ef.ctex
+Completed load for: 'res://assets/garden_guard_s5/portraits/claude.png' remapped 'res://assets/garden_guard_s5/portraits/claude.png' at thread -1
+Loading resource: res://assets/animations/garden_guard/longneck.tres remapped: res://assets/animations/garden_guard/longneck.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png
+Loading resource: res://.godot/imported/LongNeck_idle.png-595606dfd6ff586b94562defa07abdc0.ctex remapped: res://.godot/imported/LongNeck_idle.png-595606dfd6ff586b94562defa07abdc0.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_idle.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_move.png remapped: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_move.png
+Loading resource: res://.godot/imported/LongNeck_move.png-ed6f9d758389aa27b4e059875ee51b99.ctex remapped: res://.godot/imported/LongNeck_move.png-ed6f9d758389aa27b4e059875ee51b99.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_move.png' remapped 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_move.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png remapped: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png
+Loading resource: res://.godot/imported/LongNeck_atk.png-e189eed6d01461a3ac4ed8b3842f822c.ctex remapped: res://.godot/imported/LongNeck_atk.png-e189eed6d01461a3ac4ed8b3842f822c.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_atk.png' at thread -1
+Loading resource: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_hurt.png
+Loading resource: res://.godot/imported/LongNeck_hurt.png-68d0690b989d7a4077fa33a26a8371a3.ctex remapped: res://.godot/imported/LongNeck_hurt.png-68d0690b989d7a4077fa33a26a8371a3.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Long neck/LongNeck_hurt.png' at thread -1
+Completed load for: 'res://assets/animations/garden_guard/longneck.tres' remapped 'res://assets/animations/garden_guard/longneck.tres' at thread -1
+Loading resource: res://assets/garden_guard_s3/actors/mushroom/portrait.png remapped: res://assets/garden_guard_s3/actors/mushroom/portrait.png
+Loading resource: res://.godot/imported/portrait.png-442b6f960f3fedf5e7a3ed859fa9fcd0.ctex remapped: res://.godot/imported/portrait.png-442b6f960f3fedf5e7a3ed859fa9fcd0.ctex
+Completed load for: 'res://assets/garden_guard_s3/actors/mushroom/portrait.png' remapped 'res://assets/garden_guard_s3/actors/mushroom/portrait.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene_models/field_default.svg remapped: res://assets/garden_guard_s5_scene_models/field_default.svg
+Loading resource: res://.godot/imported/field_default.svg-729424066ef526056529ae6fb906acff.ctex remapped: res://.godot/imported/field_default.svg-729424066ef526056529ae6fb906acff.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene_models/field_default.svg' remapped 'res://assets/garden_guard_s5_scene_models/field_default.svg' at thread -1
+Loading resource: res://assets/brown_bunny/UI/UI_Icon0.png remapped: res://assets/brown_bunny/UI/UI_Icon0.png
+Loading resource: res://.godot/imported/UI_Icon0.png-4bbc3dfbc955ffdb2eb997835a0f4a08.ctex remapped: res://.godot/imported/UI_Icon0.png-4bbc3dfbc955ffdb2eb997835a0f4a08.ctex
+Completed load for: 'res://assets/brown_bunny/UI/UI_Icon0.png' remapped 'res://assets/brown_bunny/UI/UI_Icon0.png' at thread -1
+Loading resource: res://assets/garden_guard_s4/ui/command_focus.svg remapped: res://assets/garden_guard_s4/ui/command_focus.svg
+Loading resource: res://.godot/imported/command_focus.svg-175c5b422a3b3fc4d6a002b8cdf30a15.ctex remapped: res://.godot/imported/command_focus.svg-175c5b422a3b3fc4d6a002b8cdf30a15.ctex
+Completed load for: 'res://assets/garden_guard_s4/ui/command_focus.svg' remapped 'res://assets/garden_guard_s4/ui/command_focus.svg' at thread -1
+Loading resource: res://assets/garden_guard/leaf_projectile.svg remapped: res://assets/garden_guard/leaf_projectile.svg
+Loading resource: res://.godot/imported/leaf_projectile.svg-40316c4d401294d8f28a5f069b38bd00.ctex remapped: res://.godot/imported/leaf_projectile.svg-40316c4d401294d8f28a5f069b38bd00.ctex
+Completed load for: 'res://assets/garden_guard/leaf_projectile.svg' remapped 'res://assets/garden_guard/leaf_projectile.svg' at thread -1
+Loading resource: res://assets/brown_bunny/Farming/daikon.png remapped: res://assets/brown_bunny/Farming/daikon.png
+Loading resource: res://.godot/imported/daikon.png-fa8f50912e92de4bfa7f92318d5e6b63.ctex remapped: res://.godot/imported/daikon.png-fa8f50912e92de4bfa7f92318d5e6b63.ctex
+Completed load for: 'res://assets/brown_bunny/Farming/daikon.png' remapped 'res://assets/brown_bunny/Farming/daikon.png' at thread -1
+Loading resource: res://assets/garden_guard_s4/ui/talent_early_sprout.svg remapped: res://assets/garden_guard_s4/ui/talent_early_sprout.svg
+Loading resource: res://.godot/imported/talent_early_sprout.svg-546301c49fba81094c0373dc7d9cd604.ctex remapped: res://.godot/imported/talent_early_sprout.svg-546301c49fba81094c0373dc7d9cd604.ctex
+Completed load for: 'res://assets/garden_guard_s4/ui/talent_early_sprout.svg' remapped 'res://assets/garden_guard_s4/ui/talent_early_sprout.svg' at thread -1
+Loading resource: res://assets/garden_guard_s4/ui/command_aid.svg remapped: res://assets/garden_guard_s4/ui/command_aid.svg
+Loading resource: res://.godot/imported/command_aid.svg-0ce2f817fd8874d6adffcdf1aabca959.ctex remapped: res://.godot/imported/command_aid.svg-0ce2f817fd8874d6adffcdf1aabca959.ctex
+Completed load for: 'res://assets/garden_guard_s4/ui/command_aid.svg' remapped 'res://assets/garden_guard_s4/ui/command_aid.svg' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/tree_tall.png remapped: res://assets/garden_guard_s5_scene/tree_tall.png
+Loading resource: res://.godot/imported/tree_tall.png-aa861c01089356821bda5cc65f77561e.ctex remapped: res://.godot/imported/tree_tall.png-aa861c01089356821bda5cc65f77561e.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/tree_tall.png' remapped 'res://assets/garden_guard_s5_scene/tree_tall.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/tree_round.png remapped: res://assets/garden_guard_s5_scene/tree_round.png
+Loading resource: res://.godot/imported/tree_round.png-e8a48f3eb18c073a08962dfc0ec7a50e.ctex remapped: res://.godot/imported/tree_round.png-e8a48f3eb18c073a08962dfc0ec7a50e.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/tree_round.png' remapped 'res://assets/garden_guard_s5_scene/tree_round.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/tree_fruit.png remapped: res://assets/garden_guard_s5_scene/tree_fruit.png
+Loading resource: res://.godot/imported/tree_fruit.png-41e96814217bca58b947761b04d27326.ctex remapped: res://.godot/imported/tree_fruit.png-41e96814217bca58b947761b04d27326.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/tree_fruit.png' remapped 'res://assets/garden_guard_s5_scene/tree_fruit.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/tree_old.png remapped: res://assets/garden_guard_s5_scene/tree_old.png
+Loading resource: res://.godot/imported/tree_old.png-5007434a2de5f6bdf710f64773590d24.ctex remapped: res://.godot/imported/tree_old.png-5007434a2de5f6bdf710f64773590d24.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/tree_old.png' remapped 'res://assets/garden_guard_s5_scene/tree_old.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/bush_flower.png remapped: res://assets/garden_guard_s5_scene/bush_flower.png
+Loading resource: res://.godot/imported/bush_flower.png-08d0e702b30ce6a47ffcec885c7d7b60.ctex remapped: res://.godot/imported/bush_flower.png-08d0e702b30ce6a47ffcec885c7d7b60.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/bush_flower.png' remapped 'res://assets/garden_guard_s5_scene/bush_flower.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/bush_dark.png remapped: res://assets/garden_guard_s5_scene/bush_dark.png
+Loading resource: res://.godot/imported/bush_dark.png-ae28664bddf1beb6e473560a7efa12bf.ctex remapped: res://.godot/imported/bush_dark.png-ae28664bddf1beb6e473560a7efa12bf.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/bush_dark.png' remapped 'res://assets/garden_guard_s5_scene/bush_dark.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/bush_round.png remapped: res://assets/garden_guard_s5_scene/bush_round.png
+Loading resource: res://.godot/imported/bush_round.png-330c1d8f2b94bb84450746b7c4991338.ctex remapped: res://.godot/imported/bush_round.png-330c1d8f2b94bb84450746b7c4991338.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/bush_round.png' remapped 'res://assets/garden_guard_s5_scene/bush_round.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_branch.png remapped: res://assets/garden_guard_s5_scene/prop_branch.png
+Loading resource: res://.godot/imported/prop_branch.png-3aa24cd201a771d4a2193a8f7cd3c208.ctex remapped: res://.godot/imported/prop_branch.png-3aa24cd201a771d4a2193a8f7cd3c208.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_branch.png' remapped 'res://assets/garden_guard_s5_scene/prop_branch.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/flower_patch.png remapped: res://assets/garden_guard_s5_scene/flower_patch.png
+Loading resource: res://.godot/imported/flower_patch.png-7081e8468141c98b96a240a1d54936d2.ctex remapped: res://.godot/imported/flower_patch.png-7081e8468141c98b96a240a1d54936d2.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/flower_patch.png' remapped 'res://assets/garden_guard_s5_scene/flower_patch.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/grass_tuft.png remapped: res://assets/garden_guard_s5_scene/grass_tuft.png
+Loading resource: res://.godot/imported/grass_tuft.png-19fab166dd63c8f76f233cad5d8e32d1.ctex remapped: res://.godot/imported/grass_tuft.png-19fab166dd63c8f76f233cad5d8e32d1.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/grass_tuft.png' remapped 'res://assets/garden_guard_s5_scene/grass_tuft.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_fence.png remapped: res://assets/garden_guard_s5_scene/prop_fence.png
+Loading resource: res://.godot/imported/prop_fence.png-c853a9cdd5979657821b51cc740cf52e.ctex remapped: res://.godot/imported/prop_fence.png-c853a9cdd5979657821b51cc740cf52e.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_fence.png' remapped 'res://assets/garden_guard_s5_scene/prop_fence.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_crate.png remapped: res://assets/garden_guard_s5_scene/prop_crate.png
+Loading resource: res://.godot/imported/prop_crate.png-a8cd1c3c6bea8380f470523afd795ad1.ctex remapped: res://.godot/imported/prop_crate.png-a8cd1c3c6bea8380f470523afd795ad1.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_crate.png' remapped 'res://assets/garden_guard_s5_scene/prop_crate.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_barrel.png remapped: res://assets/garden_guard_s5_scene/prop_barrel.png
+Loading resource: res://.godot/imported/prop_barrel.png-fe5d9dcab4a245dfb3705dc7ccab819a.ctex remapped: res://.godot/imported/prop_barrel.png-fe5d9dcab4a245dfb3705dc7ccab819a.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_barrel.png' remapped 'res://assets/garden_guard_s5_scene/prop_barrel.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_bucket.png remapped: res://assets/garden_guard_s5_scene/prop_bucket.png
+Loading resource: res://.godot/imported/prop_bucket.png-0d9b7e3677609d36349d6dcb1c60175d.ctex remapped: res://.godot/imported/prop_bucket.png-0d9b7e3677609d36349d6dcb1c60175d.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_bucket.png' remapped 'res://assets/garden_guard_s5_scene/prop_bucket.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/bld_granary.png remapped: res://assets/garden_guard_s5_scene/bld_granary.png
+Loading resource: res://.godot/imported/bld_granary.png-afdbc51c7a7642c11fe4b20573657742.ctex remapped: res://.godot/imported/bld_granary.png-afdbc51c7a7642c11fe4b20573657742.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/bld_granary.png' remapped 'res://assets/garden_guard_s5_scene/bld_granary.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/patch_soil.png remapped: res://assets/garden_guard_s5_scene/patch_soil.png
+Loading resource: res://.godot/imported/patch_soil.png-ba7e37eb95f0ac8f976f781c8398e163.ctex remapped: res://.godot/imported/patch_soil.png-ba7e37eb95f0ac8f976f781c8398e163.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/patch_soil.png' remapped 'res://assets/garden_guard_s5_scene/patch_soil.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/prop_stones.png remapped: res://assets/garden_guard_s5_scene/prop_stones.png
+Loading resource: res://.godot/imported/prop_stones.png-4d51fa012854ebaea53fec0587b7d8d7.ctex remapped: res://.godot/imported/prop_stones.png-4d51fa012854ebaea53fec0587b7d8d7.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_stones.png' remapped 'res://assets/garden_guard_s5_scene/prop_stones.png' at thread -1
+Loading resource: res://assets/garden_guard/heart_icon.svg remapped: res://assets/garden_guard/heart_icon.svg
+Loading resource: res://.godot/imported/heart_icon.svg-f64734955dc51ec872c924bbe45030f6.ctex remapped: res://.godot/imported/heart_icon.svg-f64734955dc51ec872c924bbe45030f6.ctex
+Completed load for: 'res://assets/garden_guard/heart_icon.svg' remapped 'res://assets/garden_guard/heart_icon.svg' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/base_meadow.png remapped: res://assets/garden_guard_s5_scene/base_meadow.png
+Loading resource: res://.godot/imported/base_meadow.png-6b23b977f3d4ab646821be22e4887197.ctex remapped: res://.godot/imported/base_meadow.png-6b23b977f3d4ab646821be22e4887197.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/base_meadow.png' remapped 'res://assets/garden_guard_s5_scene/base_meadow.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/grass_02.png remapped: res://assets/garden_guard_s5_scene/grass_02.png
+Loading resource: res://.godot/imported/grass_02.png-2a8b91131429218fb11f75dbe961db33.ctex remapped: res://.godot/imported/grass_02.png-2a8b91131429218fb11f75dbe961db33.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/grass_02.png' remapped 'res://assets/garden_guard_s5_scene/grass_02.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/patch_moss.png remapped: res://assets/garden_guard_s5_scene/patch_moss.png
+Loading resource: res://.godot/imported/patch_moss.png-e9335a5e6e5d84f0c97f6e8d23650021.ctex remapped: res://.godot/imported/patch_moss.png-e9335a5e6e5d84f0c97f6e8d23650021.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/patch_moss.png' remapped 'res://assets/garden_guard_s5_scene/patch_moss.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/patch_grass.png remapped: res://assets/garden_guard_s5_scene/patch_grass.png
+Loading resource: res://.godot/imported/patch_grass.png-77d7817181bf0eeea395e5ce995f01d1.ctex remapped: res://.godot/imported/patch_grass.png-77d7817181bf0eeea395e5ce995f01d1.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/patch_grass.png' remapped 'res://assets/garden_guard_s5_scene/patch_grass.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/dirt.png remapped: res://assets/garden_guard_s5_scene/dirt.png
+Loading resource: res://.godot/imported/dirt.png-454705f9510e1b0af282b4cd07848eb7.ctex remapped: res://.godot/imported/dirt.png-454705f9510e1b0af282b4cd07848eb7.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/dirt.png' remapped 'res://assets/garden_guard_s5_scene/dirt.png' at thread -1
+Loading resource: res://assets/animations/garden_guard/slime.tres remapped: res://assets/animations/garden_guard/slime.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png
+Loading resource: res://.godot/imported/slime_idle.png-75e948b8dad3ced3bac191c1355332be.ctex remapped: res://.godot/imported/slime_idle.png-75e948b8dad3ced3bac191c1355332be.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Slime/slime_idle.png' at thread 0
+Loading resource: res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png remapped: res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png
+Loading resource: res://.godot/imported/slime_move.png-8a568306c1a429251d964172543c61dd.ctex remapped: res://.godot/imported/slime_move.png-8a568306c1a429251d964172543c61dd.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png' remapped 'res://assets/brown_bunny/Creatures Animated/Slime/slime_move.png' at thread 0
+Loading resource: res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png remapped: res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png
+Loading resource: res://.godot/imported/slime_atk.png-db4e80eed719079adfb3d466d7123bdb.ctex remapped: res://.godot/imported/slime_atk.png-db4e80eed719079adfb3d466d7123bdb.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Slime/slime_atk.png' at thread 0
+Loading resource: res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png
+Loading resource: res://.godot/imported/slime_hurt.png-8f68fc48a2a1768e392d61342020425f.ctex remapped: res://.godot/imported/slime_hurt.png-8f68fc48a2a1768e392d61342020425f.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Slime/slime_hurt.png' at thread 0
+Completed load for: 'res://assets/animations/garden_guard/slime.tres' remapped 'res://assets/animations/garden_guard/slime.tres' at thread 0
+Loading resource: res://assets/garden_guard_s7_lobby/play_fruit.png remapped: res://assets/garden_guard_s7_lobby/play_fruit.png
+Loading resource: res://assets/garden_guard_s7_lobby/play_slots.png remapped: res://assets/garden_guard_s7_lobby/play_slots.png
+Loading resource: res://assets/garden_guard_s7_lobby/play_pea.png remapped: res://assets/garden_guard_s7_lobby/play_pea.png
+Loading resource: res://assets/garden_guard_s7_lobby/play_pack.png remapped: res://assets/garden_guard_s7_lobby/play_pack.png
+Loading resource: res://scripts/garden_guard/s5_shop_view.gd remapped: res://scripts/garden_guard/s5_shop_view.gd
+Loading resource: res://.godot/imported/play_fruit.png-9a6c43b0376bdace2198fd4504b81310.s3tc.ctex remapped: res://.godot/imported/play_fruit.png-9a6c43b0376bdace2198fd4504b81310.s3tc.ctex
+Loading resource: res://.godot/imported/play_pack.png-12123e97215ea8d797dd1658f552d065.s3tc.ctex remapped: res://.godot/imported/play_pack.png-12123e97215ea8d797dd1658f552d065.s3tc.ctex
+Loading resource: res://.godot/imported/play_pea.png-7e87cceccd429a2f06569f558d18367c.s3tc.ctex remapped: res://.godot/imported/play_pea.png-7e87cceccd429a2f06569f558d18367c.s3tc.ctex
+Loading resource: res://.godot/imported/play_slots.png-c57571e25cdec1be92f026ac96e99316.s3tc.ctex remapped: res://.godot/imported/play_slots.png-c57571e25cdec1be92f026ac96e99316.s3tc.ctex
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_fruit.png' remapped 'res://assets/garden_guard_s7_lobby/play_fruit.png' at thread 2
+Loading resource: res://assets/garden_guard_s7_lobby/play_bubble.png remapped: res://assets/garden_guard_s7_lobby/play_bubble.png
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_pack.png' remapped 'res://assets/garden_guard_s7_lobby/play_pack.png' at thread 3
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_pea.png' remapped 'res://assets/garden_guard_s7_lobby/play_pea.png' at thread 4
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_slots.png' remapped 'res://assets/garden_guard_s7_lobby/play_slots.png' at thread 1
+Loading resource: res://assets/garden_guard_s7_lobby/play_marble.png remapped: res://assets/garden_guard_s7_lobby/play_marble.png
+Loading resource: res://assets/garden_guard_s7_lobby/play_ball.png remapped: res://assets/garden_guard_s7_lobby/play_ball.png
+Loading resource: res://assets/garden_guard_s7_lobby/play_pinball.png remapped: res://assets/garden_guard_s7_lobby/play_pinball.png
+Loading resource: res://.godot/imported/play_bubble.png-84392d1171115d160f558eb826f01042.s3tc.ctex remapped: res://.godot/imported/play_bubble.png-84392d1171115d160f558eb826f01042.s3tc.ctex
+Loading resource: res://.godot/imported/play_ball.png-534cfc56d02be8f6ab0329b91fe8d0bc.s3tc.ctex remapped: res://.godot/imported/play_ball.png-534cfc56d02be8f6ab0329b91fe8d0bc.s3tc.ctex
+Loading resource: res://.godot/imported/play_pinball.png-cc05d07ccf339e0279a9d671c1bdebf2.s3tc.ctex remapped: res://.godot/imported/play_pinball.png-cc05d07ccf339e0279a9d671c1bdebf2.s3tc.ctex
+Loading resource: res://.godot/imported/play_marble.png-b1f255869d2d46340091c0d5b566e044.s3tc.ctex remapped: res://.godot/imported/play_marble.png-b1f255869d2d46340091c0d5b566e044.s3tc.ctex
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_bubble.png' remapped 'res://assets/garden_guard_s7_lobby/play_bubble.png' at thread 2
+Loading resource: res://assets/garden_guard_s7_lobby/play_sky.png remapped: res://assets/garden_guard_s7_lobby/play_sky.png
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_ball.png' remapped 'res://assets/garden_guard_s7_lobby/play_ball.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle/bigmouth_attack.png remapped: res://assets/garden_guard_s5_battle/bigmouth_attack.png
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_marble.png' remapped 'res://assets/garden_guard_s7_lobby/play_marble.png' at thread 3
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_pinball.png' remapped 'res://assets/garden_guard_s7_lobby/play_pinball.png' at thread 1
+Loading resource: res://.godot/imported/play_sky.png-feae106ee43a57f966dbebf4abf59beb.s3tc.ctex remapped: res://.godot/imported/play_sky.png-feae106ee43a57f966dbebf4abf59beb.s3tc.ctex
+Loading resource: res://.godot/imported/bigmouth_attack.png-85308ff01170e547b8171dcb57b19fe4.ctex remapped: res://.godot/imported/bigmouth_attack.png-85308ff01170e547b8171dcb57b19fe4.ctex
+Completed load for: 'res://assets/garden_guard_s7_lobby/play_sky.png' remapped 'res://assets/garden_guard_s7_lobby/play_sky.png' at thread 2
+Completed load for: 'res://assets/garden_guard_s5_battle/bigmouth_attack.png' remapped 'res://assets/garden_guard_s5_battle/bigmouth_attack.png' at thread 4
+Loading resource: res://assets/animations/garden_guard/s5/life/bigmouth.tres remapped: res://assets/animations/garden_guard/s5/life/bigmouth.tres
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/idle.png remapped: res://assets/garden_guard_s5/life/bigmouth/idle.png
+Loading resource: res://.godot/imported/idle.png-e85455dc0e75f82755def7f2e2d40b63.ctex remapped: res://.godot/imported/idle.png-e85455dc0e75f82755def7f2e2d40b63.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/idle.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/idle.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/walk.png remapped: res://assets/garden_guard_s5/life/bigmouth/walk.png
+Loading resource: res://.godot/imported/walk.png-01b158170168e6165e32df9ca44d1c80.ctex remapped: res://.godot/imported/walk.png-01b158170168e6165e32df9ca44d1c80.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/walk.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/walk.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/pet_start.png remapped: res://assets/garden_guard_s5/life/bigmouth/pet_start.png
+Loading resource: res://.godot/imported/pet_start.png-c12d5dee03e38d37565550b8dcbc4442.ctex remapped: res://.godot/imported/pet_start.png-c12d5dee03e38d37565550b8dcbc4442.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/pet_start.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/pet_start.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/pet_loop.png remapped: res://assets/garden_guard_s5/life/bigmouth/pet_loop.png
+Loading resource: res://.godot/imported/pet_loop.png-def42b12db8c26790566c16d9946b20f.ctex remapped: res://.godot/imported/pet_loop.png-def42b12db8c26790566c16d9946b20f.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/pet_loop.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/pet_loop.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/pet_end.png remapped: res://assets/garden_guard_s5/life/bigmouth/pet_end.png
+Loading resource: res://.godot/imported/pet_end.png-ad18adc98f3073220bb3bf8e0bffb17e.ctex remapped: res://.godot/imported/pet_end.png-ad18adc98f3073220bb3bf8e0bffb17e.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/pet_end.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/pet_end.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/eat.png remapped: res://assets/garden_guard_s5/life/bigmouth/eat.png
+Loading resource: res://.godot/imported/eat.png-410c90669f70ae7a5482f91c2c11a5fc.ctex remapped: res://.godot/imported/eat.png-410c90669f70ae7a5482f91c2c11a5fc.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/eat.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/eat.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/play.png remapped: res://assets/garden_guard_s5/life/bigmouth/play.png
+Loading resource: res://.godot/imported/play.png-1c0b6d71918fa3089493ec24566a2f13.ctex remapped: res://.godot/imported/play.png-1c0b6d71918fa3089493ec24566a2f13.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/play.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/play.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/held.png remapped: res://assets/garden_guard_s5/life/bigmouth/held.png
+Loading resource: res://.godot/imported/held.png-1ee2d5f907d68c762d830fe7713231d6.ctex remapped: res://.godot/imported/held.png-1ee2d5f907d68c762d830fe7713231d6.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/held.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/held.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/land.png remapped: res://assets/garden_guard_s5/life/bigmouth/land.png
+Loading resource: res://.godot/imported/land.png-671d29311f77584f4e6e52ae5b826482.ctex remapped: res://.godot/imported/land.png-671d29311f77584f4e6e52ae5b826482.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/land.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/land.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/drowsy.png remapped: res://assets/garden_guard_s5/life/bigmouth/drowsy.png
+Loading resource: res://.godot/imported/drowsy.png-444cc68bee4d097be4a457ec0c702f79.ctex remapped: res://.godot/imported/drowsy.png-444cc68bee4d097be4a457ec0c702f79.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/drowsy.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/drowsy.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/sleep_start.png remapped: res://assets/garden_guard_s5/life/bigmouth/sleep_start.png
+Loading resource: res://.godot/imported/sleep_start.png-faa6ad45c4c96b12c083ed4ca8f4b6d9.ctex remapped: res://.godot/imported/sleep_start.png-faa6ad45c4c96b12c083ed4ca8f4b6d9.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/sleep_start.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/sleep_start.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png remapped: res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png
+Loading resource: res://.godot/imported/sleep_loop.png-6d9b5a573bd559d82d84d6c753ca9ba8.ctex remapped: res://.godot/imported/sleep_loop.png-6d9b5a573bd559d82d84d6c753ca9ba8.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/sleep_loop.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/wake.png remapped: res://assets/garden_guard_s5/life/bigmouth/wake.png
+Loading resource: res://.godot/imported/wake.png-1406763b1fbef305d0c8ee45884f2dba.ctex remapped: res://.godot/imported/wake.png-1406763b1fbef305d0c8ee45884f2dba.ctex
+Completed load for: 'res://scripts/garden_guard/s5_shop_view.gd' remapped 'res://scripts/garden_guard/s5_shop_view.gd' at thread -1
+Loading resource: res://scripts/garden_guard/s5_map_editor.gd remapped: res://scripts/garden_guard/s5_map_editor.gd
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/wake.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/wake.png' at thread 5
+Loading resource: res://assets/garden_guard_s5/life/bigmouth/celebrate.png remapped: res://assets/garden_guard_s5/life/bigmouth/celebrate.png
+Loading resource: res://.godot/imported/celebrate.png-05d7b7a020d8ad256f28e2322c4045d4.ctex remapped: res://.godot/imported/celebrate.png-05d7b7a020d8ad256f28e2322c4045d4.ctex
+Completed load for: 'res://assets/garden_guard_s5/life/bigmouth/celebrate.png' remapped 'res://assets/garden_guard_s5/life/bigmouth/celebrate.png' at thread 5
+Completed load for: 'res://assets/animations/garden_guard/s5/life/bigmouth.tres' remapped 'res://assets/animations/garden_guard/s5/life/bigmouth.tres' at thread 5
+Loading resource: res://assets/garden_guard_s5_scene/base_wheat.png remapped: res://assets/garden_guard_s5_scene/base_wheat.png
+Loading resource: res://.godot/imported/base_wheat.png-d6b241b7863c24edea5f2129471b0d4c.ctex remapped: res://.godot/imported/base_wheat.png-d6b241b7863c24edea5f2129471b0d4c.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/base_wheat.png' remapped 'res://assets/garden_guard_s5_scene/base_wheat.png' at thread 6
+Loading resource: res://assets/garden_guard_s5_scene/wheat.png remapped: res://assets/garden_guard_s5_scene/wheat.png
+Loading resource: res://.godot/imported/wheat.png-f7415d2e012ede7ca7660c776f2a7a6e.ctex remapped: res://.godot/imported/wheat.png-f7415d2e012ede7ca7660c776f2a7a6e.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wheat.png' remapped 'res://assets/garden_guard_s5_scene/wheat.png' at thread 7
+Loading resource: res://assets/garden_guard_s5_scene/prop_haystack.png remapped: res://assets/garden_guard_s5_scene/prop_haystack.png
+Loading resource: res://.godot/imported/prop_haystack.png-d9fc27fc9766dd7e7088501bde2e62e3.ctex remapped: res://.godot/imported/prop_haystack.png-d9fc27fc9766dd7e7088501bde2e62e3.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_haystack.png' remapped 'res://assets/garden_guard_s5_scene/prop_haystack.png' at thread 8
+Loading resource: res://assets/garden_guard_s5_scene/prop_signpost.png remapped: res://assets/garden_guard_s5_scene/prop_signpost.png
+Loading resource: res://.godot/imported/prop_signpost.png-06615e1a5d88ea3d562bb528ad01f24c.ctex remapped: res://.godot/imported/prop_signpost.png-06615e1a5d88ea3d562bb528ad01f24c.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_signpost.png' remapped 'res://assets/garden_guard_s5_scene/prop_signpost.png' at thread 9
+Loading resource: res://assets/garden_guard_s5_scene/base_wetland.png remapped: res://assets/garden_guard_s5_scene/base_wetland.png
+Loading resource: res://.godot/imported/base_wetland.png-9223337aa118669f27a2f62ea0be4223.ctex remapped: res://.godot/imported/base_wetland.png-9223337aa118669f27a2f62ea0be4223.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/base_wetland.png' remapped 'res://assets/garden_guard_s5_scene/base_wetland.png' at thread 10
+Loading resource: res://assets/garden_guard_s5_scene/moss.png remapped: res://assets/garden_guard_s5_scene/moss.png
+Loading resource: res://.godot/imported/moss.png-58c550c43b0e26e516d86b3dcbd25f0f.ctex remapped: res://.godot/imported/moss.png-58c550c43b0e26e516d86b3dcbd25f0f.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/moss.png' remapped 'res://assets/garden_guard_s5_scene/moss.png' at thread 11
+Loading resource: res://assets/garden_guard_s5_scene/fern.png remapped: res://assets/garden_guard_s5_scene/fern.png
+Loading resource: res://.godot/imported/fern.png-d5188af1922951ea916167521bfebf02.ctex remapped: res://.godot/imported/fern.png-d5188af1922951ea916167521bfebf02.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/fern.png' remapped 'res://assets/garden_guard_s5_scene/fern.png' at thread 12
+Loading resource: res://assets/garden_guard_s5_scene/wet_mushroom.png remapped: res://assets/garden_guard_s5_scene/wet_mushroom.png
+Loading resource: res://.godot/imported/wet_mushroom.png-82b366ce7b191d06ae76784fc68332b3.ctex remapped: res://.godot/imported/wet_mushroom.png-82b366ce7b191d06ae76784fc68332b3.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_mushroom.png' remapped 'res://assets/garden_guard_s5_scene/wet_mushroom.png' at thread 13
+Completed load for: 'res://scripts/garden_guard/s5_map_editor.gd' remapped 'res://scripts/garden_guard/s5_map_editor.gd' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/wet_marsh.png remapped: res://assets/garden_guard_s5_scene/wet_marsh.png
+Loading resource: res://scripts/card_pack/card_pack_opening.gd remapped: res://scripts/card_pack/card_pack_opening.gd
+Loading resource: res://.godot/imported/wet_marsh.png-101bc3141f1c6315b32b97f1e12da7a4.ctex remapped: res://.godot/imported/wet_marsh.png-101bc3141f1c6315b32b97f1e12da7a4.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_marsh.png' remapped 'res://assets/garden_guard_s5_scene/wet_marsh.png' at thread 14
+Loading resource: res://assets/garden_guard_s5_scene/wet_reeds.png remapped: res://assets/garden_guard_s5_scene/wet_reeds.png
+Loading resource: res://.godot/imported/wet_reeds.png-e41548a674d665da3137239a8e5259bd.ctex remapped: res://.godot/imported/wet_reeds.png-e41548a674d665da3137239a8e5259bd.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_reeds.png' remapped 'res://assets/garden_guard_s5_scene/wet_reeds.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_scene/wet_log.png remapped: res://assets/garden_guard_s5_scene/wet_log.png
+Loading resource: res://.godot/imported/wet_log.png-260548330060af2626c21de31a23bd91.ctex remapped: res://.godot/imported/wet_log.png-260548330060af2626c21de31a23bd91.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_log.png' remapped 'res://assets/garden_guard_s5_scene/wet_log.png' at thread 0
+Loading resource: res://assets/garden_guard_s5_scene/wet_stone.png remapped: res://assets/garden_guard_s5_scene/wet_stone.png
+Loading resource: res://.godot/imported/wet_stone.png-40b96a0b258a5fc5babaa1e2b4d7dfad.ctex remapped: res://.godot/imported/wet_stone.png-40b96a0b258a5fc5babaa1e2b4d7dfad.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_stone.png' remapped 'res://assets/garden_guard_s5_scene/wet_stone.png' at thread 1
+Loading resource: res://assets/garden_guard_s5_scene/prop_boulder.png remapped: res://assets/garden_guard_s5_scene/prop_boulder.png
+Loading resource: res://.godot/imported/prop_boulder.png-2bc52a44d3e6c9042ab7343740065ed7.ctex remapped: res://.godot/imported/prop_boulder.png-2bc52a44d3e6c9042ab7343740065ed7.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/prop_boulder.png' remapped 'res://assets/garden_guard_s5_scene/prop_boulder.png' at thread 2
+Loading resource: res://scripts/card_pack/shaders/pack_shine.gdshader remapped: res://scripts/card_pack/shaders/pack_shine.gdshader
+Completed load for: 'res://scripts/card_pack/shaders/pack_shine.gdshader' remapped 'res://scripts/card_pack/shaders/pack_shine.gdshader' at thread -1
+Completed load for: 'res://scripts/card_pack/card_pack_opening.gd' remapped 'res://scripts/card_pack/card_pack_opening.gd' at thread -1
+Loading resource: res://assets/garden_guard/s7_2b/escort_cart.png remapped: res://assets/garden_guard/s7_2b/escort_cart.png
+Loading resource: res://.godot/imported/escort_cart.png-42b0369518d7964d2b53bb97d8d6bcab.ctex remapped: res://.godot/imported/escort_cart.png-42b0369518d7964d2b53bb97d8d6bcab.ctex
+Completed load for: 'res://assets/garden_guard/s7_2b/escort_cart.png' remapped 'res://assets/garden_guard/s7_2b/escort_cart.png' at thread -1
+Loading resource: res://assets/garden_guard_s5_scene/wet_lily.png remapped: res://assets/garden_guard_s5_scene/wet_lily.png
+Loading resource: res://.godot/imported/wet_lily.png-d8e037db1408ac23c30b5b7379f9e2ca.ctex remapped: res://.godot/imported/wet_lily.png-d8e037db1408ac23c30b5b7379f9e2ca.ctex
+Completed load for: 'res://assets/garden_guard_s5_scene/wet_lily.png' remapped 'res://assets/garden_guard_s5_scene/wet_lily.png' at thread -1
+Loading resource: res://assets/animations/garden_guard/armadillo.tres remapped: res://assets/animations/garden_guard/armadillo.tres
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png
+Loading resource: res://.godot/imported/Armadillo_idle.png-a1bf05469c0695cf459663f007c0c0ba.ctex remapped: res://.godot/imported/Armadillo_idle.png-a1bf05469c0695cf459663f007c0c0ba.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_idle.png' at thread 3
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png
+Loading resource: res://.godot/imported/Armadillo_move.png-0ced2123702ff099f903f60d7c0f3709.ctex remapped: res://.godot/imported/Armadillo_move.png-0ced2123702ff099f903f60d7c0f3709.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_move.png' at thread 3
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png
+Loading resource: res://.godot/imported/Armadillo_atk.png-2a2fd299034fddae0347c67fb74f0afb.ctex remapped: res://.godot/imported/Armadillo_atk.png-2a2fd299034fddae0347c67fb74f0afb.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_atk.png' at thread 3
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png
+Loading resource: res://.godot/imported/Armadillo_hurt.png-15248cbbb1de33215b9f7cdc7ed8a10b.ctex remapped: res://.godot/imported/Armadillo_hurt.png-15248cbbb1de33215b9f7cdc7ed8a10b.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_hurt.png' at thread 3
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png
+Loading resource: res://.godot/imported/Armadillo_Special.png-bb5d847031aad12770c48f9c957d6ddd.ctex remapped: res://.godot/imported/Armadillo_Special.png-bb5d847031aad12770c48f9c957d6ddd.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadillo_Special.png' at thread 3
+Loading resource: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png remapped: res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png
+Loading resource: res://.godot/imported/Armadilloed_idle.png-1704b29e325ab0dfe556c3cac3b94fa9.ctex remapped: res://.godot/imported/Armadilloed_idle.png-1704b29e325ab0dfe556c3cac3b94fa9.ctex
+Completed load for: 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png' remapped 'res://assets/brown_bunny/Creatures Animated/Armadillo/Armadilloed_idle.png' at thread 3
+Completed load for: 'res://assets/animations/garden_guard/armadillo.tres' remapped 'res://assets/animations/garden_guard/armadillo.tres' at thread 3
+Loading resource: res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres remapped: res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_idle.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_idle.png
+Loading resource: res://.godot/imported/wind_hare_idle.png-a4f16f6d3bc5c0baface0fe9c5b8f74d.ctex remapped: res://.godot/imported/wind_hare_idle.png-a4f16f6d3bc5c0baface0fe9c5b8f74d.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_idle.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_idle.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_move.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_move.png
+Loading resource: res://.godot/imported/wind_hare_move.png-51463463277843fedb64b03c122fbd68.ctex remapped: res://.godot/imported/wind_hare_move.png-51463463277843fedb64b03c122fbd68.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_move.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_move.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_attack.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_attack.png
+Loading resource: res://.godot/imported/wind_hare_attack.png-8e7317bf07ba137ed10474a96f108222.ctex remapped: res://.godot/imported/wind_hare_attack.png-8e7317bf07ba137ed10474a96f108222.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_attack.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_attack.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_hurt.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_hurt.png
+Loading resource: res://.godot/imported/wind_hare_hurt.png-d6b3ebd25c1b43112b2d811a40fc927a.ctex remapped: res://.godot/imported/wind_hare_hurt.png-d6b3ebd25c1b43112b2d811a40fc927a.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_hurt.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_hurt.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_support_windup.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_support_windup.png
+Loading resource: res://.godot/imported/wind_hare_support_windup.png-848f0f30fa8f32385d4b1867f990ecac.ctex remapped: res://.godot/imported/wind_hare_support_windup.png-848f0f30fa8f32385d4b1867f990ecac.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_support_windup.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_support_windup.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_support_cast.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_support_cast.png
+Loading resource: res://.godot/imported/wind_hare_support_cast.png-9e86f8f34771784851bae1d5dc120db3.ctex remapped: res://.godot/imported/wind_hare_support_cast.png-9e86f8f34771784851bae1d5dc120db3.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_support_cast.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_support_cast.png' at thread 4
+Loading resource: res://assets/garden_guard_s5_battle_support/wind_hare_support_interrupt.png remapped: res://assets/garden_guard_s5_battle_support/wind_hare_support_interrupt.png
+Loading resource: res://.godot/imported/wind_hare_support_interrupt.png-99b698d39cc7ecde8ecf2bdea3d4d7aa.ctex remapped: res://.godot/imported/wind_hare_support_interrupt.png-99b698d39cc7ecde8ecf2bdea3d4d7aa.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/wind_hare_support_interrupt.png' remapped 'res://assets/garden_guard_s5_battle_support/wind_hare_support_interrupt.png' at thread 4
+Completed load for: 'res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres' remapped 'res://assets/animations/garden_guard/s5/battle_support/wind_hare.tres' at thread 4
+Loading resource: res://assets/garden_guard/desktop_island.svg remapped: res://assets/garden_guard/desktop_island.svg
+Loading resource: res://.godot/imported/desktop_island.svg-e98eb248e549207b7d238cfaff0a0267.ctex remapped: res://.godot/imported/desktop_island.svg-e98eb248e549207b7d238cfaff0a0267.ctex
+Completed load for: 'res://assets/garden_guard/desktop_island.svg' remapped 'res://assets/garden_guard/desktop_island.svg' at thread 5
+Loading resource: res://assets/garden_guard_s5/ui/mode_pet.svg remapped: res://assets/garden_guard_s5/ui/mode_pet.svg
+Loading resource: res://.godot/imported/mode_pet.svg-fc47ea8c5368b2f001cf557886eb2cad.ctex remapped: res://.godot/imported/mode_pet.svg-fc47ea8c5368b2f001cf557886eb2cad.ctex
+Completed load for: 'res://assets/garden_guard_s5/ui/mode_pet.svg' remapped 'res://assets/garden_guard_s5/ui/mode_pet.svg' at thread 6
+Loading resource: res://assets/garden_guard_s5_typing/slender_head.png remapped: res://assets/garden_guard_s5_typing/slender_head.png
+Loading resource: res://.godot/imported/slender_head.png-f25a7c82d887a55abf938425b71d015a.ctex remapped: res://.godot/imported/slender_head.png-f25a7c82d887a55abf938425b71d015a.ctex
+Completed load for: 'res://assets/garden_guard_s5_typing/slender_head.png' remapped 'res://assets/garden_guard_s5_typing/slender_head.png' at thread 7
+Loading resource: res://assets/garden_guard_s5_typing/slender_blink.png remapped: res://assets/garden_guard_s5_typing/slender_blink.png
+Loading resource: res://.godot/imported/slender_blink.png-e0de1672c9e02782d63e463be6c63bf8.ctex remapped: res://.godot/imported/slender_blink.png-e0de1672c9e02782d63e463be6c63bf8.ctex
+Completed load for: 'res://assets/garden_guard_s5_typing/slender_blink.png' remapped 'res://assets/garden_guard_s5_typing/slender_blink.png' at thread 8
+Loading resource: res://assets/garden_guard_s5_typing/slender_body.png remapped: res://assets/garden_guard_s5_typing/slender_body.png
+Loading resource: res://.godot/imported/slender_body.png-4ad9d11cf0e9cefe9a8abd83e0993207.ctex remapped: res://.godot/imported/slender_body.png-4ad9d11cf0e9cefe9a8abd83e0993207.ctex
+Completed load for: 'res://assets/garden_guard_s5_typing/slender_body.png' remapped 'res://assets/garden_guard_s5_typing/slender_body.png' at thread 9
+Loading resource: res://assets/garden_guard_s5_typing/slender_tail.png remapped: res://assets/garden_guard_s5_typing/slender_tail.png
+Loading resource: res://.godot/imported/slender_tail.png-31194bcf455342fbd93eb870cff599c8.ctex remapped: res://.godot/imported/slender_tail.png-31194bcf455342fbd93eb870cff599c8.ctex
+Completed load for: 'res://assets/garden_guard_s5_typing/slender_tail.png' remapped 'res://assets/garden_guard_s5_typing/slender_tail.png' at thread 10
+Loading resource: res://assets/garden_guard_s5_typing/slender_sleep.png remapped: res://assets/garden_guard_s5_typing/slender_sleep.png
+Loading resource: res://.godot/imported/slender_sleep.png-6a87f6c8c160656a1b126c70cf4e4723.ctex remapped: res://.godot/imported/slender_sleep.png-6a87f6c8c160656a1b126c70cf4e4723.ctex
+Completed load for: 'res://assets/garden_guard_s5_typing/slender_sleep.png' remapped 'res://assets/garden_guard_s5_typing/slender_sleep.png' at thread 11
+Loading resource: res://assets/garden_guard_s5_shop/items/straw_hat.svg remapped: res://assets/garden_guard_s5_shop/items/straw_hat.svg
+Loading resource: res://.godot/imported/straw_hat.svg-b8fac007726eb5438195cf9966d138c8.ctex remapped: res://.godot/imported/straw_hat.svg-b8fac007726eb5438195cf9966d138c8.ctex
+Completed load for: 'res://assets/garden_guard_s5_shop/items/straw_hat.svg' remapped 'res://assets/garden_guard_s5_shop/items/straw_hat.svg' at thread 12
+Loading resource: res://assets/garden_guard_s5_shop/items/night_cap.svg remapped: res://assets/garden_guard_s5_shop/items/night_cap.svg
+Loading resource: res://.godot/imported/night_cap.svg-b7119e6ef55873edc6655d8713dac0a0.ctex remapped: res://.godot/imported/night_cap.svg-b7119e6ef55873edc6655d8713dac0a0.ctex
+Completed load for: 'res://assets/garden_guard_s5_shop/items/night_cap.svg' remapped 'res://assets/garden_guard_s5_shop/items/night_cap.svg' at thread 13
+Loading resource: res://assets/garden_guard_s5_shop/items/sprout_clip.svg remapped: res://assets/garden_guard_s5_shop/items/sprout_clip.svg
+Loading resource: res://.godot/imported/sprout_clip.svg-b5243cb604cd5b118ca54c5f878d6868.ctex remapped: res://.godot/imported/sprout_clip.svg-b5243cb604cd5b118ca54c5f878d6868.ctex
+Completed load for: 'res://assets/garden_guard_s5_shop/items/sprout_clip.svg' remapped 'res://assets/garden_guard_s5_shop/items/sprout_clip.svg' at thread 14
+Loading resource: res://assets/audio/s5/card_flip.wav remapped: res://assets/audio/s5/card_flip.wav
+Loading resource: res://.godot/imported/card_flip.wav-f9e1a76d889a39d0f6378cc4f75b2fbc.sample remapped: res://.godot/imported/card_flip.wav-f9e1a76d889a39d0f6378cc4f75b2fbc.sample
+Completed load for: 'res://assets/audio/s5/card_flip.wav' remapped 'res://assets/audio/s5/card_flip.wav' at thread -1
+Loading resource: res://assets/garden_guard_s3/facilities/pod_ready.svg remapped: res://assets/garden_guard_s3/facilities/pod_ready.svg
+Loading resource: res://.godot/imported/pod_ready.svg-79268f243515b5a41d88d3aacd527723.ctex remapped: res://.godot/imported/pod_ready.svg-79268f243515b5a41d88d3aacd527723.ctex
+Completed load for: 'res://assets/garden_guard_s3/facilities/pod_ready.svg' remapped 'res://assets/garden_guard_s3/facilities/pod_ready.svg' at thread -1
+Loading resource: res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres remapped: res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png
+Loading resource: res://.godot/imported/brass_beetle_idle.png-878a1c12a58f654d9f479fc2169bc5e7.ctex remapped: res://.godot/imported/brass_beetle_idle.png-878a1c12a58f654d9f479fc2169bc5e7.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_idle.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_move.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_move.png
+Loading resource: res://.godot/imported/brass_beetle_move.png-464b31ddcf158e646fdadfb18932adf6.ctex remapped: res://.godot/imported/brass_beetle_move.png-464b31ddcf158e646fdadfb18932adf6.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_move.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_move.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_attack.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_attack.png
+Loading resource: res://.godot/imported/brass_beetle_attack.png-9ab4e36efca332ac47f4d551ca132e5b.ctex remapped: res://.godot/imported/brass_beetle_attack.png-9ab4e36efca332ac47f4d551ca132e5b.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_attack.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_attack.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_hurt.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_hurt.png
+Loading resource: res://.godot/imported/brass_beetle_hurt.png-51b83a72334aff9c2e49a37267291c12.ctex remapped: res://.godot/imported/brass_beetle_hurt.png-51b83a72334aff9c2e49a37267291c12.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_hurt.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_hurt.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_support_windup.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_support_windup.png
+Loading resource: res://.godot/imported/brass_beetle_support_windup.png-7aaad51314f8348848b8e748e7c934bd.ctex remapped: res://.godot/imported/brass_beetle_support_windup.png-7aaad51314f8348848b8e748e7c934bd.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_windup.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_windup.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_support_cast.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_support_cast.png
+Loading resource: res://.godot/imported/brass_beetle_support_cast.png-88ef5705bb1b46ce3696f7fd808772b6.ctex remapped: res://.godot/imported/brass_beetle_support_cast.png-88ef5705bb1b46ce3696f7fd808772b6.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_cast.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_cast.png' at thread 15
+Loading resource: res://assets/garden_guard_s5_battle_support/brass_beetle_support_interrupt.png remapped: res://assets/garden_guard_s5_battle_support/brass_beetle_support_interrupt.png
+Loading resource: res://.godot/imported/brass_beetle_support_interrupt.png-a0a038848e80d3cf7fc389b2d028ad0f.ctex remapped: res://.godot/imported/brass_beetle_support_interrupt.png-a0a038848e80d3cf7fc389b2d028ad0f.ctex
+Completed load for: 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_interrupt.png' remapped 'res://assets/garden_guard_s5_battle_support/brass_beetle_support_interrupt.png' at thread 15
+Completed load for: 'res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres' remapped 'res://assets/animations/garden_guard/s5/battle_support/brass_beetle.tres' at thread 15
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+

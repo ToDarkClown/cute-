@@ -20,6 +20,14 @@ def check(root=ROOT):
         assertions+=1
         if not ok:failures.append(label)
     expect(runtime.get("revision")=="S5-2" and runtime.get("status")=="runtime_v2","version")
+    blocking = runtime.get("single_block_rules")
+    expect(isinstance(blocking, dict), "S7-3C blocking snapshot")
+    if isinstance(blocking, dict):
+        expect(blocking.get("revision") == "S7-3C", "blocking revision")
+        cap = blocking.get("bigmouth_capacity")
+        expect(type(cap) is int and cap == 1, "single-target Bigmouth capacity")
+        expect(blocking.get("excluded_upgrades") == ["double_block"], "obsolete blocking upgrade")
+        expect(blocking.get("excluded_forms") == ["bigmouth_bastion"], "obsolete blocking form")
     for kind in ["guardians","enemies"]:
         expect(len(runtime[kind])==8,kind+" count")
         indexed={row["id"]:row for row in runtime[kind]}

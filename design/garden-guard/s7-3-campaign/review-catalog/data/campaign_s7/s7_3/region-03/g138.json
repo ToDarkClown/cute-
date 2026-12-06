@@ -1,0 +1,531 @@
+{
+  "id": "G138",
+  "name": "138 · 坡地秤盘 · 守仓",
+  "map": "M02",
+  "stage": "S5",
+  "campaign_rules": 2,
+  "content_revision": 1,
+  "balance_revision": "S5-2",
+  "schedule_revision": "authored_v2",
+  "stat_revision": "campaign_s7_1b",
+  "farm_revision": "campaign_s7_1b",
+  "goal": "survive",
+  "region_id": "region-03",
+  "chapter": 14,
+  "chapter_id": "chapter-14",
+  "chapter_name": "坡地秤盘",
+  "map_template": "g081",
+  "difficulty": "advanced",
+  "strategy_hint": "用前排拖住来敌，留下第二道输出防线。",
+  "initial_food": 10,
+  "team_cap": 9,
+  "granary_hp": 10,
+  "hp_multiplier": 1.04,
+  "unlock_after": "G137",
+  "legacy_milestone": "",
+  "first_clear_unlocks": [],
+  "enabled_terrain": [
+    "fertile",
+    "highground"
+  ],
+  "route_pool": [
+    "G138_map"
+  ],
+  "recipe": {
+    "campaign": true,
+    "facility_cells": [
+      [
+        9,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "fertile_plot": 0,
+    "highground_pad": 4,
+    "id": "G138_map",
+    "name": "坡地秤盘 · 守仓",
+    "pad_cells": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "variants": [
+      {
+        "id": "A",
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              7,
+              6
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ]
+        ]
+      }
+    ],
+    "wetland_cells": [
+      [
+        10,
+        6
+      ]
+    ]
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "侦察前队",
+      "formation": "patrol",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        }
+      ],
+      "resolved_threat": 9.8
+    },
+    {
+      "wave": 2,
+      "name": "重甲前卫",
+      "formation": "armor",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 44
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 78
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 2,
+          "at_tick": 88
+        }
+      ],
+      "resolved_threat": 22.8
+    },
+    {
+      "wave": 3,
+      "name": "错时分路",
+      "formation": "offset",
+      "spawns": [
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 9
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 18
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 27
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 48
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 57
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 66
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 87
+        },
+        {
+          "enemy": "burrow_mole",
+          "lane": 2,
+          "at_tick": 96
+        },
+        {
+          "enemy": "slime",
+          "lane": 3,
+          "at_tick": 105
+        },
+        {
+          "enemy": "frost_moth",
+          "lane": 0,
+          "at_tick": 117
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 1,
+          "at_tick": 126
+        }
+      ],
+      "resolved_threat": 24.2
+    },
+    {
+      "wave": 4,
+      "name": "重甲前卫",
+      "formation": "armor",
+      "spawns": [
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 0
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 2,
+          "at_tick": 0
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 0
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 0
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 39
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 2,
+          "at_tick": 39
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 39
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 44
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 78
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 2,
+          "at_tick": 78
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 78
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 88
+        },
+        {
+          "enemy": "slime",
+          "lane": 1,
+          "at_tick": 117
+        },
+        {
+          "enemy": "brass_beetle",
+          "lane": 2,
+          "at_tick": 117
+        },
+        {
+          "enemy": "armadillo",
+          "lane": 3,
+          "at_tick": 117
+        },
+        {
+          "enemy": "shell_slime",
+          "lane": 0,
+          "at_tick": 132
+        }
+      ],
+      "resolved_threat": 30.4
+    }
+  ],
+  "mechanics": {
+    "version": 1,
+    "briefing": "用前排拖住来敌，留下第二道输出防线。",
+    "rules": []
+  },
+  "economy": {
+    "first": 4850,
+    "replay": 1150,
+    "chapter_end": 0
+  },
+  "note": "用前排拖住来敌，留下第二道输出防线。",
+  "allow_gate_switch": false,
+  "elite_offer": false,
+  "seedling_objective": true,
+  "formation_revision": 1,
+  "threat_budget": [
+    9.8,
+    22.8,
+    24.2,
+    30.4
+  ]
+}

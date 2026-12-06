@@ -1,0 +1,27 @@
+{
+  "engine_inputs_sha256": "4788bdfb14bc94a8c6f4a4345eca33af75f082bec58c6b6ce3752d14129b8db7",
+  "catalog": "review-catalog",
+  "files": {
+    "G035": "bc67ca51bb022905850336294356fde016fd077047d1e145d49a8ec95920fffb",
+    "G099": "3c57207df80f7d342d5d024f38aa7e7fe886df1d5e70a463671d9c77d5311e1b"
+  },
+  "ids": [
+    "G035",
+    "G099"
+  ],
+  "profiles": [
+    "A",
+    "B",
+    "C-field",
+    "C-guard",
+    "C-tools",
+    "D",
+    "E",
+    "F"
+  ],
+  "policies": [
+    "mixed_story"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

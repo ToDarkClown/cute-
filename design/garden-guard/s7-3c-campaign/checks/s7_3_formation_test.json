@@ -1,0 +1,656 @@
+{
+	"assertions": 23,
+	"baseline": {
+		"births": [
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": null,
+				"tick": 0
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 38
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 76
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 114
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 152
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 190
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 228
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 173.47,
+				"tick": 252
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 290
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 328
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 366
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 404
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 442
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 480
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 394.29,
+				"tick": 504
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 542
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 580
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 618
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 656
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 694
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 133.88,
+				"tick": 724
+			},
+			{
+				"actor": "frost_moth",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 762
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 800
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 838
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 876
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 914
+			}
+		],
+		"closer_than_32_px": 0,
+		"reloaded": false,
+		"speed": 1
+	},
+	"double": {
+		"births": [
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": null,
+				"tick": 0
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 38
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 76
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 114
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 152
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 190
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 228
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 173.47,
+				"tick": 252
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 290
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 328
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 366
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 404
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 442
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 480
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 394.29,
+				"tick": 504
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 542
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 580
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 618
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 656
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 694
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 133.88,
+				"tick": 724
+			},
+			{
+				"actor": "frost_moth",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 762
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 800
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 838
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 876
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 914
+			}
+		],
+		"closer_than_32_px": 0,
+		"reloaded": false,
+		"speed": 2
+	},
+	"failures": [],
+	"normal": {
+		"births": [
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": null,
+				"tick": 0
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 38
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 76
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 114
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 152
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 190
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 228
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 173.47,
+				"tick": 252
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 290
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 328
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 366
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 404
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 442
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 480
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 394.29,
+				"tick": 504
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 542
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 580
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 618
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 656
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 694
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 133.88,
+				"tick": 724
+			},
+			{
+				"actor": "frost_moth",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 762
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 800
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 838
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 876
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 914
+			}
+		],
+		"closer_than_32_px": 0,
+		"reloaded": false,
+		"speed": 1
+	},
+	"triple": {
+		"births": [
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": null,
+				"tick": 0
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 38
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 76
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 114
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 152
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 190
+			},
+			{
+				"actor": "slime",
+				"lane": 2,
+				"nearest_px": 68.4,
+				"tick": 228
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 173.47,
+				"tick": 252
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 290
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 328
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 366
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 404
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 442
+			},
+			{
+				"actor": "slime",
+				"lane": 3,
+				"nearest_px": 68.4,
+				"tick": 480
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 394.29,
+				"tick": 504
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 542
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 580
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 618
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 656
+			},
+			{
+				"actor": "armadillo",
+				"lane": 0,
+				"nearest_px": 98.8,
+				"tick": 694
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 133.88,
+				"tick": 724
+			},
+			{
+				"actor": "frost_moth",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 762
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 800
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 838
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 876
+			},
+			{
+				"actor": "slime",
+				"lane": 1,
+				"nearest_px": 68.4,
+				"tick": 914
+			}
+		],
+		"closer_than_32_px": 0,
+		"reloaded": true,
+		"speed": 3
+	}
+}

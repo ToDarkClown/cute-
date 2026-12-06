@@ -31,7 +31,7 @@ const NODES := {
 	"whistle_force": {"name":"响哨", "parent":"signal", "cost":24, "at":Vector2(619,332), "icon":"shield_icon", "effect":"哨声突击的直接伤害再 +2。"},
 	"tide_health": {"name":"稳脚", "parent":"tide_damage", "cost":28, "at":Vector2(111,244), "icon":"heart_icon", "effect":"篮球鸡的生命上限 +8。"},
 	"paper_damage": {"name":"纸刃", "parent":"paper_guard", "cost":28, "at":Vector2(183,260), "icon":"leaf_projectile", "effect":"萝卜猫的基础普通伤害 +15%。"},
-	"harvest_yield": {"name":"实穗", "parent":"pantry", "cost":28, "at":Vector2(312,247), "icon":"crop_daikon", "effect":"主战场每次收获额外获得 1 粮。"},
+	"harvest_yield": {"name":"实穗", "parent":"pantry", "cost":28, "at":Vector2(312,247), "icon":"crop_daikon", "effect":"主战场每次收获额外获得 1 粮。新版主线的叶菜按半粮累计，凑满 1 粮时发放。"},
 	"bomb_finish": {"name":"熟豆", "parent":"bomb_reach", "cost":28, "at":Vector2(503,256), "icon":"s5_tool_bomb", "effect":"豆弹物理伤害再 +3，按目标物抗结算。"},
 	"whistle_duration": {"name":"余音", "parent":"whistle_force", "cost":28, "at":Vector2(586,230), "icon":"shield_icon", "effect":"哨声突击的集火时间延长 1 秒。"},
 	"tide_speed": {"name":"快攻", "parent":"tide_health", "cost":34, "at":Vector2(74,140), "icon":"rapid_icon", "effect":"篮球鸡的普通攻击间隔 ×0.9；叠加后的间隔最低为基础70%。"},

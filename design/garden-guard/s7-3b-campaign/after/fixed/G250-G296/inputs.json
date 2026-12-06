@@ -1,0 +1,36 @@
+{
+  "engine_inputs_sha256": "0de7f346393342570b2467042dbaa9f1c2cffd7d5208ea5d3ae2cac5809b614c",
+  "catalog": "review-catalog",
+  "files": {
+    "G250": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "G252": "a36a2496a5fd04dce07000046349be788b23b7468447c502cc8b1e811f9c71da",
+    "G254": "b2962e2c6b6c37c2fa884e5181cb98eac381ecc0988578963a32ad02e087c174",
+    "G261": "198364c9273faf93effe40c989aa43e1fae32fd318e72fbb9f36f1fbc2f5c8f5",
+    "G266": "aa7af942bceacbfafb8e0094143ce1af63a481a7aea91f4c1c662170e2e8df86",
+    "G269": "3cdab96a095dd1c80988ef8c041f9691c3162ee2ad29ec4ccd57ff4b0a013aba",
+    "G275": "7c22306b06b1ad3db459f5bd084c1a79d59c25700e78ac01cf34585e2610358c",
+    "G285": "8734ac63abce53f1c455dd0a295c256afbb88216bc3635610522e4de3f9eb8f3",
+    "G290": "b6b624eead8dba8233fdefb51f6da4ebb5f0d04231d6cb597cf0df949ed92e10",
+    "G296": "a79c440a2e8bba7e8324716d376ed78de76a30e1e691ee212a1978398c190cde"
+  },
+  "ids": [
+    "G250",
+    "G252",
+    "G254",
+    "G261",
+    "G266",
+    "G269",
+    "G275",
+    "G285",
+    "G290",
+    "G296"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_strict_fixed"
+  ],
+  "natural_seed": true,
+  "first_win": false
+}

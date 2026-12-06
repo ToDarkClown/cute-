@@ -2,6 +2,8 @@ extends RefCounted
 const RouteUpgrades = preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 ## Versioned combat values. Old S5 battles never enter these methods.
 const REVISION="S5-2"
+const SINGLE_BLOCK := "S7-3C"
+const MULTI_BLOCK := "S7-3B"
 const SCHEDULE="authored_v2"
 const WaveTuning=preload("res://scripts/garden_guard/s5_wave_tuning.gd")
 const TUNING_REVISION="support_20261125"
@@ -22,6 +24,7 @@ const GUARDIAN_DISPLAY_NAMES={"deepseek":"篮球鸡","claude":"萝卜猫"}
 const SUPPORT_ENEMIES=["clover_medic","wind_hare","brass_beetle","frost_moth"]
 const SUPPORT_WAVE_LIMITS={"G082":6,"G090":1,"G092":6}
 static var latest: Dictionary={}
+static var single_block_values: Dictionary={}
 static var thrower_data: Dictionary={}
 static var support_data: Dictionary={}
 static var tuning_data: Dictionary={}
@@ -180,8 +183,15 @@ static func install_campaign_throws(level: Dictionary) -> void:
 			if armor>0:spawn.throw_armor=armor
 
 static func config() -> Dictionary:
-	if latest.is_empty():latest=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_balance_v2.json")))
+	if latest.is_empty():
+		latest=canonical(JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_balance_v2.json")))
+		single_block_values = latest.single_block_rules
+		latest.erase("single_block_rules")
 	return latest
+
+static func single_block_config() -> Dictionary:
+	config()
+	return single_block_values
 
 static func tuning() -> Dictionary:
 	if tuning_data.is_empty():tuning_data=canonical(JSON.parse_string(FileAccess.get_file_as_string(WaveTuning.PATH)))
@@ -247,6 +257,21 @@ static func guardian_ids_by_food(costs: Dictionary = {}) -> Array:
 static func spec(m: RefCounted) -> Dictionary:
 	return m.state.battle.get("balance_snapshot",tuned_config())
 
+static func single_block(m: RefCounted) -> bool:
+	return m.state.battle.is_empty() or spec(m).has("single_block_rules")
+
+static func block_config(m: RefCounted) -> Dictionary:
+	return spec(m).get("single_block_rules", single_block_config())
+
+static func block_rules_revision(m: RefCounted) -> String:
+	return block_config(m).revision if single_block(m) else MULTI_BLOCK
+
+static func upgrade_allowed(m: RefCounted, id: String) -> bool:
+	return not single_block(m) or not id in block_config(m).excluded_upgrades
+
+static func form_allowed(m: RefCounted, id: String) -> bool:
+	return not single_block(m) or not id in block_config(m).excluded_forms
+
 static func definition(m: RefCounted, actor: String, guardian: bool = true) -> Dictionary:
 	var values:=spec(m)
 	if not guardian:
@@ -254,10 +279,18 @@ static func definition(m: RefCounted, actor: String, guardian: bool = true) -> D
 		if actor==SHELL_THROWER:return shell_thrower().enemy
 		if actor in SUPPORT_ENEMIES:return support().enemies[actor]
 	var entry: Dictionary=m.lookup(values.guardians if guardian else values.enemies,actor)
+	if guardian and actor == "bigmouth" and single_block(m):
+		entry = entry.duplicate()
+		entry.block = block_config(m).bigmouth_capacity
 	# A saved battle can carry the original display names in its balance snapshot.
 	if guardian and not entry.is_empty() and GUARDIAN_DISPLAY_NAMES.has(actor):
 		entry=entry.duplicate()
 		entry.name=GUARDIAN_DISPLAY_NAMES[actor]
+	if guardian and actor == "mushroom" and m.state.battle.get("tactics_revision", 0) == 1:
+		entry = entry.duplicate(true)
+		entry.damage -= 2
+		var secondary := roundi(entry.damage * entry.secondary_damage_pct / 100.0)
+		entry.skill.trigger = "基础普通攻击对主目标造成%d点物理伤害，爆心%d内最近%d名次目标各受%d点伤害。" % [entry.damage, entry.splash_radius, entry.max_targets - 1, secondary]
 	return entry
 
 static func stats(m: RefCounted, actor: String) -> Dictionary:
@@ -296,9 +329,9 @@ static func stats(m: RefCounted, actor: String) -> Dictionary:
 	d.interval_multiplier_applied=maxf(.7,multiplier)
 	d.push=0 if form=="deepseek_pool" else mini(80,(32 if form=="deepseek_fan" else 48)+(16 if "tidal_push" in upgrades else 0)+(m.growth_bonus("tidal_pixels") if actor=="deepseek" else 0))
 	if actor=="bigmouth":
-		if form=="bigmouth_bastion":d.block+=1;d.damage=maxi(1,d.damage-2)
+		if form=="bigmouth_bastion" and not single_block(m):d.block+=1;d.damage=maxi(1,d.damage-2)
 		if form=="bigmouth_counter":d.block=1;d.hp+=8
-		d.block=mini(3,d.block)
+		d.block=mini(block_config(m).bigmouth_capacity if single_block(m) else 3,d.block)
 	if actor=="mushroom":
 		if form=="mushroom_chain":d.damage=maxi(1,d.damage-1)
 		if form=="mushroom_mycelium":d.damage=maxi(1,d.damage-2)
@@ -336,6 +369,9 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	if retry and previous.get("ruleset")=="S5" and previous.get("level")==b.level:
 		if previous.get("balance_revision")==REVISION:
 			b.balance_revision=REVISION;b.balance_snapshot=previous.balance_snapshot.duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
+			if not single_block(m):
+				b.upgrades = previous.upgrades.duplicate()
+				b.form = previous.form
 			b.balance_level=previous.balance_level.duplicate(true);b.hp_multiplier=b.balance_level.hp_multiplier
 			if not b.level.begins_with("G"):
 				b.food+=b.balance_level.initial_food-m.level(b.level).initial_food
@@ -363,6 +399,8 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	var authored: bool = b.balance_level.get("campaign_rules", 1) == 2
 	var tuned: bool=b.balance_level.get("tuning_revision")==TUNING_REVISION
 	b.balance_revision=REVISION;b.balance_snapshot=(authored_config(b.balance_level.get("stat_revision", AUTHORED_STATS)) if authored else tuned_config() if tuned else config()).duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
+	if m.trial_block_rules != MULTI_BLOCK:
+		b.balance_snapshot.single_block_rules = single_block_config().duplicate(true)
 	b.hp_multiplier=b.balance_level.hp_multiplier
 	if authored and b.modifier != "rich" and not b.elite:
 		return
@@ -395,6 +433,10 @@ static func shield(g: Dictionary, amount: int, tick: int, source: String) -> int
 
 static func effect(m: RefCounted,id: String) -> String:
 	if id=="harvest_guard":return "准备期收获后，每名存活伙伴下一次普通行动后的冷却缩短0.5秒；不叠加，不加速独立技能。"
+	if single_block(m):
+		match id:
+			"bigmouth_counter":return block_config(m).counter_effect
+			"bigmouth_bastion", "double_block":return "旧战局专用。单目标阻挡规则下不会出现。"
 	for form in spec(m).forms:
 		if form.id==id:return form.effect
 	var upgrade=m.lookup(m.data.upgrades,id)

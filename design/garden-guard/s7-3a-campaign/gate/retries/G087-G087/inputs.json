@@ -1,0 +1,23 @@
+{
+  "engine_inputs_sha256": "4788bdfb14bc94a8c6f4a4345eca33af75f082bec58c6b6ce3752d14129b8db7",
+  "catalog": "review-catalog",
+  "files": {
+    "G087": "92e0d013e25798bdfc29c6572462d0371545e4300a9037e8684019df0446601b"
+  },
+  "ids": [
+    "G087"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_rebalance",
+    "mixed_move",
+    "mixed_ranged",
+    "mixed_healing",
+    "mixed_boss",
+    "mixed_rotation"
+  ],
+  "natural_seed": true,
+  "first_win": true
+}
