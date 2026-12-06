@@ -278,6 +278,12 @@ func support_phase(m: RefCounted, history: Array, facility: bool) -> void:
 		if m.equip_facility(0, "root_trap"):
 			log_action(b, history, "facility", {"lane": 0, "facility": "root_trap"}, before)
 
+func observe_tick(_model: RefCounted, _before: Dictionary) -> void:
+	pass
+
+func observe_before_tick(_model: RefCounted) -> Dictionary:
+	return {}
+
 func simulate_policy(id: String, policy: String) -> Dictionary:
 	var started := Time.get_ticks_usec()
 	var profile := "progression"
@@ -304,13 +310,14 @@ func simulate_policy(id: String, policy: String) -> Dictionary:
 	var actions := []
 	var waves := []
 	var deaths := {}
+	var first_wounds := {}
 	var facility_triggers := []
 	var observation := {}
 	var idle := {}
 	m.combat.observation = observation
 	var fixed := policy.ends_with("_fixed")
 	var farm := not fixed and not policy.ends_with("_no_farm") and policy != "longneck_recruit"
-	var initial_harvest := farm or policy == "longneck_recruit"
+	var initial_harvest := farm or policy in ["longneck_recruit", "mixed_harvest_strict_fixed"]
 	var skills := policy.begins_with("mixed") and not fixed and not policy.contains("_no_skill")
 	var facility := policy.begins_with("mixed") and not fixed
 	var error := ""
@@ -349,11 +356,15 @@ func simulate_policy(id: String, policy: String) -> Dictionary:
 		while b.phase == "battle" and tick < 4000:
 			if skills:
 				cast_if_useful(m, actions)
+			var before_tick := observe_before_tick(m)
 			m.tick()
+			observe_tick(m, before_tick)
 			tick += 1
 			peak = maxf(peak, pressure_score(lengths, b.enemies))
 			peak_enemies = maxi(peak_enemies, b.enemies.size())
 			for guard in b.guardians:
+				if not first_wounds.has(guard.id) and guard.hp < m.combat.values(guard).hp:
+					first_wounds[guard.id] = {"actor": guard.actor, "wave": wave, "tick": tick, "hp": guard.hp}
 				if guard.hp <= 0 and not deaths.has(guard.id):
 					deaths[guard.id] = {"actor": guard.actor, "wave": wave, "tick": tick}
 				elif guard.hp > 0 and guard.actor not in ["healer", "bell"] and guard.cooldown == 0 and guard.target == -1:
@@ -389,6 +400,12 @@ func simulate_policy(id: String, policy: String) -> Dictionary:
 		for _selection in range(8):
 			if b.phase != "reward":
 				break
+			if policy.ends_with("_strict_fixed"):
+				var source: String = b.reward_queue[0].source
+				if not m.decline_balance_reward(source):
+					break
+				log_action(b, actions, "decline_upgrade", {"source": source}, b.food)
+				continue
 			var choice: String = b.candidates[0] if fixed else upgrade(m)
 			var before: int = b.food
 			if not m.choose_upgrade(choice, b.reward_queue[0].source):
@@ -437,7 +454,7 @@ func simulate_policy(id: String, policy: String) -> Dictionary:
 		"start_food": opening.runtime_initial_food, "end_food": b.food, "food_sources": sources,
 		"food_spending": spending, "opening_count": waves[0].guardians_start if not waves.is_empty() else 0,
 		"opening_recruit_cost": actions.filter(func(a): return a.wave == 1 and a.action == "place").reduce(func(sum, a): return sum - a.food, 0),
-		"alive": guards_of(m).size(), "deaths": deaths, "actions": actions, "operations": actions.size(),
+		"alive": guards_of(m).size(), "deaths": deaths, "first_wounds": first_wounds, "actions": actions, "operations": actions.size(),
 		"waves": waves, "guard_contribution": unit_stats, "facilities": facility_triggers, "tools": b.tool_events,
 		"report": b.report, "seconds": waves.reduce(func(sum, w): return sum + w.seconds, 0),
 		"compute_ms": (Time.get_ticks_usec() - started) / 1000.0}, true)

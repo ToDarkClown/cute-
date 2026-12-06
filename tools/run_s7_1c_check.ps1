@@ -5,7 +5,8 @@ param(
     [string]$Godot = $env:GODOT_BIN,
     [string[]]$Extra = @(),
     [int]$TimeoutSeconds = 100,
-    [switch]$Visible
+    [switch]$Visible,
+    [switch]$EngineVerbose
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,6 +31,7 @@ $reportPath = Join-Path $reportDir ($Test + '.json')
 if (Test-Path -LiteralPath $reportPath) { Remove-Item -LiteralPath $reportPath }
 $arguments = @('--path', (Resolve-Path $Project).Path, '--accessibility', 'disabled')
 if (-not $Visible) { $arguments += '--headless' }
+if ($EngineVerbose) { $arguments += '--verbose' }
 $arguments += @('--script', "res://tests/$Test.gd", '--', $reportPath, '--test-user') + $Extra
 foreach ($arg in $arguments) { $start.ArgumentList.Add($arg) }
 $process = [Diagnostics.Process]::Start($start)

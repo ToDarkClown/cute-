@@ -1,258 +1,489 @@
-extends HBoxContainer
+extends VBoxContainer
 
-# The Bézier links and selection/details interaction are adapted from Skill Tree Kit.
+# The original vine treatment was adapted from Skill Tree Kit.
 # https://github.com/BennyTheHeal/godot-skill-tree-kit/blob/ad47763d73f6c4f0e71caa2c6bd40c5e33a8c3a2/addons/skill_tree_kit/ui/tree_view.gd
 # MIT license in SKILL-TREE-KIT-LICENSE.txt.
-const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
-const Progress=preload("res://scripts/garden_guard/s5_progress.gd")
-const Growth=preload("res://scripts/garden_guard/s7_growth.gd")
-const PAPER=Color("fcf4df")
-const GREEN=Color("4b694c")
-const BRANCHES := {
-	"watch": {"name":"守卫伙伴", "shoot":Color("95aa73"), "bark":Color("57734f")},
-	"reach": {"name":"阵地强化", "shoot":Color("beaa73"), "bark":Color("856638")},
-	"commands": {"name":"战斗工具", "shoot":Color("90afa4"), "bark":Color("486f63")},
+const Kit := preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Growth := preload("res://scripts/garden_guard/s7_growth.gd")
+const Tip := preload("res://scripts/garden_guard/s5_talent_tip.gd")
+const MAP_SIZE := Vector2(1910, 1070)
+const MAP_FILL := Color("e9edd0")
+const INACTIVE_FILL := Color("e0dfc8")
+const ACTIVE_FILL := Color("fffaf0")
+const INACTIVE_EDGE := Color("9c906d")
+const ACTIVE_EDGE := Color("337244")
+const MAXED_EDGE := Color("a96519")
+const FOCUS_EDGE := Color("615248")
+const CAPTION_INK := Color("574633")
+const DRAG_THRESHOLD := 5.0
+
+const POSITIONS := {
+	"roots": Vector2(1000, 630),
+	"watch": Vector2(720, 590), "reach": Vector2(1016, 383), "commands": Vector2(1290, 650),
+	"paper": Vector2(554, 418), "paper_reach": Vector2(418, 320), "paper_guard": Vector2(299, 237),
+	"paper_damage": Vector2(171, 195), "paper_health": Vector2(73, 104), "claude_body": Vector2(463, 181),
+	"spec_claude": Vector2(191, 333),
+	"orbit": Vector2(515, 602), "tide_reach": Vector2(377, 571), "tide_damage": Vector2(249, 520),
+	"tide_health": Vector2(114, 447), "tide_speed": Vector2(74, 586), "spec_deepseek": Vector2(231, 674),
+	"bark": Vector2(776, 409), "spec_bigmouth": Vector2(687, 288),
+	"herbs": Vector2(882, 766), "healer_body": Vector2(1008, 883), "spec_healer": Vector2(860, 932),
+	"fog_body": Vector2(595, 753), "fog_stable": Vector2(462, 820), "spec_fog": Vector2(318, 859),
+	"chime": Vector2(746, 794), "chime_stable": Vector2(626, 903), "spec_bell": Vector2(741, 989),
+	"spore": Vector2(927, 253), "spec_mushroom": Vector2(823, 142),
+	"sentinel": Vector2(1083, 237), "spec_longneck": Vector2(1118, 104),
+	"strike": Vector2(1171, 330), "nurture": Vector2(1331, 235), "pantry": Vector2(1322, 112),
+	"harvest_yield": Vector2(1450, 70), "front_guard": Vector2(1580, 91), "harvest_shield": Vector2(1701, 164),
+	"care": Vector2(1475, 266),
+	"bomb": Vector2(1421, 525), "bomb_force": Vector2(1550, 417), "bomb_reach": Vector2(1690, 364),
+	"bomb_finish": Vector2(1810, 263), "hedge": Vector2(1408, 786), "signal": Vector2(1501, 894),
+	"whistle_force": Vector2(1635, 959), "whistle_duration": Vector2(1780, 927),
+	"aid": Vector2(1261, 850), "pod": Vector2(1740, 590), "trap": Vector2(1661, 759),
 }
+const SPECIALTY_ANCHORS := {
+	"spec_bigmouth": "bark", "spec_healer": "herbs", "spec_fog": "fog_stable", "spec_mushroom": "spore",
+	"spec_longneck": "sentinel", "spec_bell": "chime_stable", "spec_deepseek": "tide_damage", "spec_claude": "paper_guard",
+}
+const GROUP_LABELS := {
+	"守卫强化": Vector2(608, 353), "战前补给": Vector2(1372, 351),
+	"主动技能": Vector2(1267, 555), "路线设施": Vector2(1710, 688),
+}
+const SUPPLY := ["nurture", "pantry", "harvest_yield", "care", "harvest_shield"]
+const TOOLS := ["commands", "bomb", "bomb_force", "bomb_reach", "bomb_finish", "hedge", "signal",
+	"whistle_force", "whistle_duration", "aid"]
 
 class Branches extends Control:
 	var model: RefCounted
-	var family := {}
-	var positions := {}
+	var inspected := ""
+	var links := {}
+	var associations := {}
 
 	func _draw() -> void:
-		for id in positions:
-			var node: Dictionary=Growth.items()[id]
-			if node.parent.is_empty():continue
-			var center: Vector2 = positions[id]
-			var parent_visible := positions.has(node.parent)
-			var upward: bool = parent_visible and positions[node.parent].y > center.y
-			var from: Vector2 = positions.get(node.parent, center - Vector2(0, 62)) + Vector2(0, -27 if upward else 27)
-			var to := center + Vector2(0, 27 if upward else -27)
-			var points := link_points(from,to)
-			var open: bool=Growth.rank(model.state.profile, node.parent) > 0
-			var active: bool=open and Growth.rank(model.state.profile, id) > 0
-			var palette: Dictionary=BRANCHES[family[id]]
-			var shoot: Color=palette.shoot
-			var bark: Color=palette.bark
-			draw_polyline(points,Color("8eb669") if active else shoot.lerp(Color("cdc9ad"),.67),8.0 if active else 5.0,true)
-			draw_polyline(points,GREEN if active else bark.lerp(Color("b0ab8b"),.56),2.0,true)
-			for index in [8,16]:
-				var at := points[index]
-				var flank := Vector2(12 if index==8 else -12, -12)
-				draw_colored_polygon(PackedVector2Array([at,at+flank*.78+Vector2(0,5),at+flank,at+flank*.3+Vector2(3,-5)]),shoot if open else shoot.lerp(Color("c9c9a4"),.6))
+		for id in links:
+			var parent: String = Growth.items()[id].parent
+			var active := Growth.rank(model.state.profile, id) > 0 and Growth.rank(model.state.profile, parent) > 0
+			var emphasized: bool = id == inspected
+			var ink := ACTIVE_EDGE if active else FOCUS_EDGE if emphasized else Color("ada88a")
+			var points: PackedVector2Array = links[id]
+			draw_polyline(points, ink, 6.0 if active or emphasized else 4.5, true)
+			draw_polyline(points, MAP_FILL, 1.5, true)
+			for index in [8, 17]:
+				var direction := points[index].direction_to(points[index + 1])
+				var tip := -direction * 15.0 + direction.orthogonal() * (11.0 if index == 8 else -11.0)
+				var at: Vector2 = points[index]
+				draw_colored_polygon(PackedVector2Array([at, at + tip, at + tip * 0.77 + direction * 7.0]), ink)
+		for id in associations:
+			var emphasized: bool = id == inspected or SPECIALTY_ANCHORS[id] == inspected
+			var points: PackedVector2Array = associations[id]
+			var ink := ACTIVE_EDGE if emphasized else Color("a8a487")
+			for index in range(0, points.size() - 2, 4):
+				draw_polyline(points.slice(index, index + 3), ink, 4.0 if emphasized else 3.0, true)
 
-	func link_points(from: Vector2, to: Vector2) -> PackedVector2Array:
-		var bend := maxf(absf(to.y - from.y) * 0.5, 24.0)
-		if to.y > from.y:
-			bend = -bend
-		var c1 := from - Vector2(0, bend)
-		var c2 := to + Vector2(0, bend)
-		var points := PackedVector2Array()
-		for i in range(25):
-			var t := i / 24.0
-			var u := 1.0 - t
-			points.append(from * u * u * u + c1 * 3.0 * u * u * t + c2 * 3.0 * u * t * t + to * t * t * t)
-		return points
+static func link_points(from: Vector2, to: Vector2) -> PackedVector2Array:
+	var delta := to - from
+	var bend := minf(38.0, delta.length() * 0.16) * (1.0 if delta.y < 0.0 else -1.0)
+	var middle := from.lerp(to, 0.5) + delta.normalized().orthogonal() * bend
+	var points := PackedVector2Array()
+	for index in range(25):
+		var t := index / 24.0
+		points.append(from.lerp(middle, t).lerp(middle.lerp(to, t), t))
+	return points
 
 var app: Node
+var map: Control
 var garden: Branches
+var tip: Tip
 var balance: Label
-var detail_title: Label
-var detail_effect: Label
-var detail_status: Label
-var buy: Button
+var zoom_label: Label
 var buttons := {}
 var captions := {}
-var selected := "roots"
-var scroll: ScrollContainer
-var page_index := 0
-var tab_buttons: Array[Button] = []
+var rank_labels := {}
+var group_labels: Array[Label] = []
+var normal_styles := {}
+var inspected := ""
+var selected := ""
+var hovered := ""
+var zoom := 0.0
+var press_position := Vector2.ZERO
+var original_pan := Vector2.ZERO
+var pressed_node := ""
+var previous_click := ""
+var pressing := false
+var dragging := false
+var double_press := false
+var tip_layout_queued := false
+var overview := true
 
-func setup(controller: Node, initial: String) -> void:
-	app=controller
-	selected=initial
+func setup(controller: Node, initial: String = "") -> void:
+	app = controller
+	name = "TalentTree"
 	size_flags_vertical = SIZE_EXPAND_FILL
-	add_theme_constant_override("separation",16)
-	var left := VBoxContainer.new()
-	left.custom_minimum_size.x = 700
-	add_child(left)
-	var tabs := HBoxContainer.new()
-	left.add_child(tabs)
-	for index in 2:
-		var tab: Button = app.s4_menu.menu_button(tabs, ["基础天赋", "扩展天赋"][index], show_branch.bind(index))
-		tab.toggle_mode = true
-		tab_buttons.append(tab)
-	scroll = ScrollContainer.new()
-	scroll.name="TalentBranches"
-	scroll.custom_minimum_size=Vector2(700,340)
-	scroll.size_flags_vertical = SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus=true
-	left.add_child(scroll)
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal=SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",surface(PAPER,Color("c8ad85"),18,16))
-	add_child(panel)
-	var detail_layout := VBoxContainer.new()
-	detail_layout.add_theme_constant_override("separation", 8)
-	panel.add_child(detail_layout)
-	var detail_scroll := ScrollContainer.new()
-	detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	detail_scroll.size_flags_vertical = SIZE_EXPAND_FILL
-	detail_layout.add_child(detail_scroll)
-	var detail := VBoxContainer.new()
-	detail.add_theme_constant_override("separation",8)
-	detail.size_flags_horizontal = SIZE_EXPAND_FILL
-	detail_scroll.add_child(detail)
-	balance=app.s4_menu.text(detail,"",24)
-	balance.add_theme_color_override("font_color", Kit.COIN_INK)
-	detail.add_child(HSeparator.new())
-	detail_title=app.s4_menu.text(detail,"",24)
-	detail_effect=app.s4_menu.text(detail,"",17)
-	detail_status=app.s4_menu.text(detail_layout,"",15)
-	buy=app.s4_menu.choice(detail_layout,"",purchase)
-	buy.name="BuyTalent"
-	app.s4_menu.text(detail_layout,"战斗加成从下次出征生效。",14)
-	show_branch(0, initial)
-
-func show_branch(index: int, initial: String = "") -> void:
-	page_index = index
-	for tab in tab_buttons.size():
-		tab_buttons[tab].set_pressed_no_signal(tab == page_index)
-	if is_instance_valid(garden):
-		scroll.remove_child(garden)
-		garden.queue_free()
-	buttons.clear()
-	captions.clear()
+	size_flags_horizontal = SIZE_EXPAND_FILL
+	add_theme_constant_override("separation", 7)
+	map = Control.new()
+	map.name = "TalentBranches"
+	map.custom_minimum_size.y = 330 if app.small_mode() else 360
+	map.size_flags_vertical = SIZE_EXPAND_FILL
+	map.clip_contents = true
+	map.mouse_force_pass_scroll_events = false
+	add_child(map)
+	map.gui_input.connect(map_input)
+	map.mouse_exited.connect(set_hovered.bind(""))
+	map.resized.connect(map_resized)
+	var background := Panel.new()
+	background.mouse_filter = MOUSE_FILTER_IGNORE
+	background.add_theme_stylebox_override("panel", Kit.paper(MAP_FILL, Color("a7aa82"), 15))
+	map.add_child(background)
+	background.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	garden = Branches.new()
 	garden.model = app.model
-	garden.custom_minimum_size = Vector2(680, 842)
-	garden.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	scroll.add_child(garden)
-	var backdrop := Panel.new()
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	backdrop.show_behind_parent = true
-	backdrop.add_theme_stylebox_override("panel", surface(Color("e9edd0"), Color("a7aa82"), 22))
-	garden.add_child(backdrop)
-	if index == 0:
-		for id in Progress.NODES:
-			garden.positions[id] = Progress.NODES[id].at
-	else:
-		var columns := [0, 0, 0]
-		for id in Growth.items():
-			var item: Dictionary = Growth.items()[id]
-			if item.kind != "talents" or item.legacy:
-				continue
-			var family := branch_of(id)
-			var column := maxi(0, BRANCHES.keys().find(family))
-			garden.positions[id] = Vector2(115 + 225 * column, 56 + 100 * columns[column])
-			columns[column] += 1
-		garden.custom_minimum_size.y = 100 * columns.max() + 54
-	backdrop.size = garden.custom_minimum_size
-	for id in garden.positions:
-		var node: Dictionary = Growth.items()[id]
-		var branch := branch_of(id)
-		if branch in BRANCHES:
-			garden.family[id] = branch
+	garden.mouse_filter = MOUSE_FILTER_IGNORE
+	map.add_child(garden)
+	garden.size = MAP_SIZE
+	build_map()
+
+	var controls := HBoxContainer.new()
+	controls.add_theme_constant_override("separation", 6)
+	add_child(controls)
+	var full: Button = app.s4_menu.menu_button(controls, "全图", reset_view)
+	var minus: Button = app.s4_menu.menu_button(controls, "−", zoom_center.bind(1.0 / 1.18))
+	var plus: Button = app.s4_menu.menu_button(controls, "+", zoom_center.bind(1.18))
+	for control in [full, minus, plus]:
+		control.size_flags_horizontal = SIZE_SHRINK_BEGIN
+		control.custom_minimum_size = Vector2(56 if control == full else 34, 32)
+		control.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	minus.accessibility_name = "缩小地图"
+	plus.accessibility_name = "放大地图"
+	zoom_label = app.label(controls, "", Vector2.ZERO, 14)
+	zoom_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	balance = app.label(controls, "", Vector2.ZERO, 15)
+	balance.size_flags_horizontal = SIZE_EXPAND_FILL
+	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	balance.add_theme_color_override("font_color", Kit.COIN_INK)
+	var guide := "悬停查看 · 双击激活 · 左键拖动 · 滚轮缩放"
+	var legend := "实线表示前置，虚线表示专精关联"
+	var hint: Label = app.s4_menu.text(self, guide + ("\n" if app.small_mode() else "     ") + legend, 14)
+	hint.add_theme_color_override("font_color", CAPTION_INK)
+	hint.mouse_filter = MOUSE_FILTER_IGNORE
+
+	tip = Tip.new()
+	tip.name = "TalentTip"
+	tip.hide()
+	map.add_child(tip)
+	tip.setup(app)
+	tip.minimum_size_changed.connect(queue_tip_layout)
+	refresh_nodes()
+	fit_map()
+	if not initial.is_empty():
+		focus_node.call_deferred(initial)
+
+func build_map() -> void:
+	var items := Growth.items()
+	for id in POSITIONS:
+		var item: Dictionary = items[id]
+		var center: Vector2 = POSITIONS[id]
+		if not item.parent.is_empty():
+			garden.links[id] = link_points(POSITIONS[item.parent], center)
+		if id in SPECIALTY_ANCHORS:
+			garden.associations[id] = link_points(POSITIONS[SPECIALTY_ANCHORS[id]], center)
+
 		var button := Button.new()
 		button.name = "Talent_" + id
-		button.position = garden.positions[id] - Vector2(29, 28)
-		button.size = Vector2(58,56)
-		button.icon = app.art.portrait(node.actor) if node.has("actor") else app.art.texture(node.icon)
+		button.mouse_filter = MOUSE_FILTER_IGNORE
+		button.icon = app.art.portrait(item.actor) if item.has("actor") else app.art.texture(item.icon)
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.add_theme_constant_override("icon_max_width", 38)
 		garden.add_child(button)
+		button.size = Vector2(62, 58) if id == "roots" else Vector2(52, 52)
+		button.position = center - button.size * 0.5
+		button.pressed.connect(focus_node.bind(id))
+		button.gui_input.connect(node_key_input.bind(id))
 		buttons[id] = button
-		var caption: Label = app.label(garden, node.name, button.position + Vector2(-31, 55), 13)
-		caption.size.x = 120
-		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		captions[id] = caption
-		button.pressed.connect(select.bind(id))
-		button.focus_entered.connect(select.bind(id))
-	var start: String = initial if buttons.has(initial) else garden.positions.keys()[0]
-	select(start)
-	# The inner scroll range depends on the outer modal's deferred layout.
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if page_index != index or selected != start:return
-	if selected=="roots":
-		scroll.scroll_vertical=ceili(scroll.get_v_scroll_bar().max_value)
-	else:
-		scroll.ensure_control_visible(buttons[selected])
 
-func branch_of(id: String) -> String:
-	while not id in BRANCHES and not Growth.items()[id].parent.is_empty():
-		id = Growth.items()[id].parent
-	return id
+		captions[id] = map_label(item.name, center + Vector2(0, button.size.y * 0.5 + 3.0), 16, 118)
+		rank_labels[id] = map_label("", center + Vector2(0, button.size.y * 0.5 + 26.0), 13, 120)
+	for title in GROUP_LABELS:
+		group_labels.append(map_label(title, GROUP_LABELS[title], 22, 168))
 
-func surface(fill: Color, outline: Color, radius: int, padding: int = 0) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color=fill
-	style.border_color=outline
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(radius)
-	style.set_content_margin_all(padding)
-	return style
+func map_label(value: String, center: Vector2, size_px: int, width: float) -> Label:
+	var label: Label = app.label(garden, value, center - Vector2(width * 0.5, 0), size_px)
+	label.size.x = width
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_color_override("font_color", CAPTION_INK)
+	label.add_theme_color_override("font_outline_color", MAP_FILL)
+	label.add_theme_constant_override("outline_size", 5)
+	return label
 
-func select(id: String) -> void:
-	selected = id
-	var node: Dictionary = Growth.items()[id]
-	var profile: Dictionary = app.model.state.profile
-	var offer := Growth.offer(profile, id)
-	for key in buttons:
-		var button: Button = buttons[key]
-		var state := Growth.offer(profile, key)
-		var caption: Label = captions[key]
-		var background := Color("d9e6b8") if state.active else PAPER if state.ready else Color("e0dfc8")
-		var edge := Color("967026") if state.maxed else GREEN if state.active else Color("9c906d")
-		var normal := surface(background, edge, 20)
-		var hover := surface(background.lightened(.07), edge, 20)
-		var selected_frame := surface(Color.TRANSPARENT, Color("615248"), 23)
-		selected_frame.set_expand_margin_all(4)
-		if key == id:
-			normal = outline_selection(normal, selected_frame)
-			hover = outline_selection(hover, selected_frame)
-		button.add_theme_stylebox_override("normal", normal)
-		button.add_theme_stylebox_override("hover", hover)
-		button.add_theme_stylebox_override("pressed", hover)
-		button.add_theme_stylebox_override("focus", selected_frame)
-		button.set_meta("growth_active", state.active)
-		button.set_meta("growth_selected", key == id)
-		var status := "满级" if state.maxed else "可升级" if state.ready and state.active else "可解锁" if state.ready else "锁定" if not state.active else "已激活"
-		caption.text = "%s\n%d/%d · %s" % [Growth.items()[key].name, state.rank, state.maximum, status]
-		button.tooltip_text = caption.text + ("\n" + state.reason if not state.reason.is_empty() else "")
-		button.accessibility_name = caption.text
-	var total: int = Growth.items().values().filter(func(item): return item.kind == "talents").size()
-	balance.text = "金币 %s\n已激活 %d / %d" % [app.model.Economy.format(profile.coins), profile.tree.size(), total]
-	detail_title.text = "%s · %s" % [BRANCHES[garden.family[id]].name, node.name] if garden.family.has(id) else node.name
-	var lines: Array[String] = ["等级 %d / %d" % [offer.rank, offer.maximum], "当前效果\n" + Growth.active_text(id, offer.rank)]
-	if not node.parent.is_empty():
-		lines.append("前置 · " + Growth.items()[node.parent].name)
-	if not offer.maxed:
-		lines.append("下一级 · %s\n%s" % [Growth.gate_label(offer.gate), offer.next.text])
-		for rank_index in range(offer.rank + 2, offer.maximum + 1):
-			var level := Growth.level(id, rank_index)
-			lines.append("Lv.%d · %s · %s 金币\n%s" % [rank_index, Growth.gate_label(level.gate), app.model.Economy.format(int(level.cost)), level.text])
-	detail_effect.text = "\n".join(lines)
-	detail_status.text = offer.reason if not offer.ready else "条件已满足"
-	buy.text = offer.reason if offer.maxed else "%s · %s 金币" % ["升级" if offer.active else "解锁", app.model.Economy.format(offer.price)]
-	buy.add_theme_color_override("font_color", Kit.COIN_INK)
-	buy.disabled = not offer.ready
+func category(id: String) -> String:
+	if id in SPECIALTY_ANCHORS:
+		var item: Dictionary = Growth.items()[id]
+		var actor: Dictionary = app.model.lookup(app.model.data.guardians, item.actor)
+		return "伙伴专精 · " + actor.get("name", item.actor)
+	if id in ["orbit", "paper"]:
+		return "伙伴解锁"
+	if id in SUPPLY:
+		return "战前补给"
+	if id in TOOLS:
+		return "主动技能"
+	if id in ["trap", "pod"]:
+		return "路线设施"
+	return "守卫强化"
+
+func refresh_nodes() -> void:
+	var related := peer_of(inspected)
+	for id in buttons:
+		var offer: Dictionary = app.model.growth_offer(id)
+		var button: Button = buttons[id]
+		var fill := ACTIVE_FILL if offer.active else INACTIVE_FILL
+		var edge := MAXED_EDGE if offer.maxed else ACTIVE_EDGE if offer.active else INACTIVE_EDGE
+		var radius := 26 if id in SPECIALTY_ANCHORS else 18
+		var normal := Kit.paper(fill, edge, radius, 2)
+		normal.set_content_margin_all(0)
+		normal_styles[id] = normal
+		var focus := Kit.paper(Color.TRANSPARENT, FOCUS_EDGE, radius + 4, 2)
+		focus.set_expand_margin_all(4)
+		button.add_theme_stylebox_override("focus", focus)
+		button.set_meta("growth_active", offer.active)
+		var unit := "星" if id in SPECIALTY_ANCHORS else "级"
+		var status := "满级" if offer.maxed else "可激活" if offer.ready else "已激活" if offer.active else "锁定"
+		var level := "%d/%d" % [offer.rank, offer.maximum]
+		rank_labels[id].text = level
+		button.accessibility_name = "%s，%s %s，%s" % [Growth.items()[id].name, level, unit, status]
+		update_node_style(id, related)
+	balance.text = "金币 %s" % app.model.Economy.format(app.model.state.profile.coins)
 	garden.queue_redraw()
+	update_selection()
 
-func outline_selection(fill: StyleBoxFlat, frame: StyleBoxFlat) -> StyleBoxFlat:
-	fill.shadow_color = frame.border_color
-	fill.shadow_size = 4
-	return fill
+func peer_of(id: String) -> String:
+	var peer: Variant = SPECIALTY_ANCHORS.get(id, SPECIALTY_ANCHORS.find_key(id))
+	return "" if peer == null else peer
 
-func purchase() -> void:
-	if not app.model.buy_tree_talent(selected):
+func update_node_style(id: String, related: String) -> void:
+	var button: Button = buttons[id]
+	var style: StyleBoxFlat = normal_styles[id]
+	if id == inspected or id == related:
+		style = style.duplicate()
+		style.shadow_color = FOCUS_EDGE if id == inspected else ACTIVE_EDGE
+		style.shadow_size = 4 if id == inspected else 2
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		button.add_theme_stylebox_override(state, style)
+	button.set_meta("growth_selected", id == inspected)
+
+func update_selection() -> void:
+	var id := "" if dragging else (hovered if not hovered.is_empty() else selected)
+	if id != inspected:
+		var previous := inspected
+		inspected = id
+		garden.inspected = id
+		var related := peer_of(id)
+		for key in [previous, peer_of(previous), id, related]:
+			if not key.is_empty():
+				update_node_style(key, related)
+		garden.queue_redraw()
+	if id.is_empty():
+		tip.hide()
+		return
+	var offer: Dictionary = app.model.growth_offer(id)
+	tip.show_talent(id, category(id) + " · " + Growth.items()[id].name, offer, app.model.state.profile.coins)
+	queue_tip_layout()
+
+func set_hovered(id: String) -> void:
+	if hovered == id:
+		return
+	hovered = id
+	map.mouse_default_cursor_shape = CURSOR_ARROW if id.is_empty() else CURSOR_POINTING_HAND
+	update_selection()
+
+func focus_node(id: String) -> void:
+	if not id in buttons:
+		return
+	overview = false
+	var center: Vector2 = POSITIONS[id]
+	var related := peer_of(id)
+	if not related.is_empty():
+		center = center.lerp(POSITIONS[related], 0.42)
+	var factor := maxf(zoom, 0.82)
+	set_view(factor, map.size * 0.5 - center * factor)
+	selected = id
+	hovered = ""
+	update_selection()
+
+func fit_factor() -> float:
+	return maxf(0.1, minf((map.size.x - 24) / MAP_SIZE.x, (map.size.y - 20) / MAP_SIZE.y))
+
+func map_resized() -> void:
+	if not is_instance_valid(zoom_label):
+		return
+	if overview:
+		fit_map()
+	else:
+		queue_tip_layout()
+
+func fit_map() -> void:
+	var factor := fit_factor()
+	set_view(factor, (map.size - MAP_SIZE * factor) * 0.5)
+
+func reset_view() -> void:
+	overview = true
+	hovered = ""
+	selected = ""
+	previous_click = ""
+	fit_map()
+	update_selection()
+
+func set_view(factor: float, pan: Vector2) -> void:
+	if zoom != factor:
+		zoom = factor
+		garden.scale = Vector2.ONE * zoom
+		var text_step := 2 if app.model.state.settings.large_text else 0
+		for id in captions:
+			captions[id].add_theme_font_size_override("font_size", maxi(16, ceili(10.5 / zoom)) + text_step)
+			captions[id].visible = zoom >= 0.34
+			rank_labels[id].visible = zoom >= 0.61
+		for label in group_labels:
+			label.add_theme_font_size_override("font_size", maxi(21, ceili(11.5 / zoom)) + text_step)
+		zoom_label.text = "%d%%" % roundi(zoom * 100)
+	var margin := Vector2(80, 65)
+	garden.position = pan.clamp(margin - MAP_SIZE * zoom, map.size - margin)
+	queue_tip_layout()
+
+func zoom_center(factor: float) -> void:
+	zoom_at(factor, map.size * 0.5)
+
+func zoom_at(factor: float, at: Vector2) -> void:
+	var next := clampf(zoom * factor, fit_factor() * 0.85, 1.65)
+	overview = false
+	previous_click = ""
+	set_view(next, at - (at - garden.position) * (next / zoom))
+
+func node_at(point: Vector2) -> String:
+	if not Rect2(Vector2.ZERO, map.size).has_point(point):
+		return ""
+	var in_world := (point - garden.position) / zoom
+	var closest := INF
+	var hit := ""
+	for id in buttons:
+		var button: Button = buttons[id]
+		var caption: Label = captions[id]
+		var hits_tile := button.get_rect().grow(4.0).has_point(in_world)
+		var hits_caption := caption.visible and caption.get_rect().has_point(in_world)
+		if hits_tile or hits_caption:
+			var distance := in_world.distance_squared_to(POSITIONS[id])
+			if distance < closest:
+				hit = id
+				closest = distance
+	return hit
+
+func map_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if pressing and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+			cancel_press()
+		if pressing and (dragging or press_position.distance_to(event.position) >= DRAG_THRESHOLD):
+			if not dragging:
+				dragging = true
+				overview = false
+				previous_click = ""
+				hovered = ""
+				map.mouse_default_cursor_shape = CURSOR_DRAG
+				update_selection()
+			set_view(zoom, original_pan + event.position - press_position)
+			map.accept_event()
+		elif not pressing:
+			set_hovered(node_at(event.position))
+	elif event is InputEventMouseButton:
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and event.pressed:
+			zoom_at(1.14 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.14, event.position)
+			set_hovered(node_at(event.position))
+			map.accept_event()
+		elif event.button_index == MOUSE_BUTTON_LEFT:
+			handle_left_button(event)
+			map.accept_event()
+
+func cancel_press() -> void:
+	pressing = false
+	dragging = false
+	previous_click = ""
+	map.mouse_default_cursor_shape = CURSOR_ARROW
+	update_selection()
+
+func handle_left_button(event: InputEventMouseButton) -> void:
+	var id := node_at(event.position)
+	if event.pressed:
+		pressing = true
+		dragging = false
+		pressed_node = id
+		press_position = event.position
+		original_pan = garden.position
+		double_press = event.double_click and not id.is_empty() and id == previous_click
+		return
+	if not pressing:
+		return
+	var stationary := not dragging and event.position.distance_to(press_position) < DRAG_THRESHOLD
+	pressing = false
+	dragging = false
+	hovered = ""
+	map.mouse_default_cursor_shape = CURSOR_POINTING_HAND if not id.is_empty() else CURSOR_ARROW
+	if stationary and id == pressed_node:
+		selected = id
+		if double_press:
+			previous_click = ""
+			purchase(id)
+			return
+		previous_click = id
+	else:
+		previous_click = ""
+	update_selection()
+
+func node_key_input(event: InputEvent, id: String) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.shift_pressed and event.keycode == KEY_ENTER:
+		focus_node(id)
+		purchase(id)
+		buttons[id].accept_event()
+
+func purchase(id: String) -> void:
+	var offer: Dictionary = app.model.growth_offer(id)
+	if not offer.ready:
+		update_selection()
+		return
+	if not app.model.buy_growth(id, offer.rank + 1):
 		app.notify(app.model.last_error)
-		select(selected)
+		update_selection()
 		return
 	app.main_view.rebuild()
 	app.commit()
-	select(selected)
+	refresh_nodes()
 
+func queue_tip_layout() -> void:
+	if not tip_layout_queued and is_instance_valid(tip):
+		tip_layout_queued = true
+		layout_tip.call_deferred()
+
+func layout_tip() -> void:
+	tip_layout_queued = false
+	if inspected.is_empty():
+		tip.hide()
+		return
+	var anchor: Vector2 = garden.position + Vector2(POSITIONS[inspected]) * zoom
+	var bounds := Rect2(Vector2.ZERO, map.size).grow(-8)
+	if not bounds.has_point(anchor):
+		tip.hide()
+		return
+	var width := minf(318.0, bounds.size.x)
+	var box_size := Vector2(width, 0)
+	if tip.custom_minimum_size.x != width:
+		tip.custom_minimum_size.x = width
+	tip.size = box_size
+	var right := anchor.x + 33.0 * zoom + 10.0
+	var left := anchor.x - 33.0 * zoom - 10.0 - tip.size.x
+	var y := clampf(anchor.y - 38.0, bounds.position.y, maxf(bounds.position.y, bounds.end.y - tip.size.y))
+	if right + tip.size.x <= bounds.end.x:
+		tip.position = Vector2(right, y)
+	elif left >= bounds.position.x:
+		tip.position = Vector2(left, y)
+	else:
+		var above := anchor.y - 35.0 * zoom - tip.size.y - 9.0
+		var below := anchor.y + 55.0 * zoom + 10.0
+		tip.position = Vector2(clampf(anchor.x - tip.size.x * 0.5, bounds.position.x, bounds.end.x - tip.size.x),
+			clampf(above if above >= bounds.position.y else below, bounds.position.y, maxf(bounds.position.y, bounds.end.y - tip.size.y)))
+	tip.show()

@@ -45,6 +45,22 @@ var support_art := false
 var observed_tick := -1
 var previous_distance := 0.0
 var current_distance := 0.0
+var idle_head_offset := INF
+
+func head_anchor() -> Vector2:
+	if is_inf(idle_head_offset):
+		var frames := sprite.sprite_frames
+		if frames.has_animation(&"idle") and frames.get_frame_count(&"idle") > 0:
+			var texture := frames.get_frame_texture(&"idle", 0)
+			var image := texture.get_image()
+			if image != null and not image.is_empty():
+				if image.is_compressed():
+					image.decompress()
+				var visible_pixels := image.get_used_rect()
+				idle_head_offset = float(visible_pixels.position.y) / image.get_height() * texture.get_height() - texture.get_height() * .5
+		if is_inf(idle_head_offset):
+			idle_head_offset = -46.0
+	return position + sprite.position + (sprite.offset + Vector2(0, idle_head_offset)) * sprite.scale
 
 func rendered_distance(distance: float, tick: int, phase: float) -> float:
 	if observed_tick<0:current_distance=distance

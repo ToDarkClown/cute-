@@ -1,6 +1,7 @@
 extends RefCounted
 const Rig = preload("res://scripts/garden_guard/s5_cosmetic_rig.gd")
 const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
+const CLAUDE_EAR_CLIP_OFFSET := Vector2(-14, 4)
 var art: RefCounted
 var config: Dictionary
 var cache: Dictionary = {}
@@ -216,7 +217,11 @@ func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictiona
 	var hat: Dictionary = hat_fit.hats.get(id, {})
 	if hat.is_empty():
 		var offset: Array = fit.get("offset", [0, 0])
-		rig.equip(head, aura, Vector2(offset[0], offset[1]), scale_factor)
+		var attachment := Vector2(offset[0], offset[1])
+		# Claude's pins and bows sit at the left ear base on the authored head poses.
+		if actor == "claude" and not fit.is_empty():
+			attachment = CLAUDE_EAR_CLIP_OFFSET
+		rig.equip(head, aura, attachment, scale_factor)
 		return
 	var look: Dictionary = hat_fit.looks.get(key.get_base_dir(), {})
 	if look.has("hat_width"):

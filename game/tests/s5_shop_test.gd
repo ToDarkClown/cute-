@@ -79,6 +79,11 @@ func run() -> void:
 		"main shop and talents share the top navigation row")
 	await click(main_shop_button)
 	check(await storefront_ready(), "main navigation opens the storefront")
+	if "--preview-only" in OS.get_cmdline_user_args():
+		app.set_process(true)
+		await verify_actor_preview(app.shop_view)
+		await finish_report(report)
+		return
 	fit(app.shop_view, "main")
 	await capture("main_storefront", root)
 	var shop = app.shop_view
@@ -88,7 +93,16 @@ func run() -> void:
 	check(listed_guardians == app.main_view.guard_buttons.map(func(button): return button.actor_id),
 		"shop guardian dropdown follows the main field roster order")
 	var expected_order := ["bigmouth", "healer", "fog", "bell", "longneck", "deepseek", "claude", "mushroom"]
-	check(listed_guardians == expected_order, "guardians sort by ascending recruitment food with stable ties")
+	var authored_order: Array = app.model.data.guardians.map(func(row): return row.id)
+	var ordered_by_live_cost := listed_guardians.size() == authored_order.size() and listed_guardians.all(func(id): return id in authored_order)
+	for i in range(1, listed_guardians.size()):
+		var a: String = listed_guardians[i - 1]
+		var b: String = listed_guardians[i]
+		var cost_a: int = app.model.stats(a).cost
+		var cost_b: int = app.model.stats(b).cost
+		ordered_by_live_cost = ordered_by_live_cost and (cost_a < cost_b or (cost_a == cost_b and authored_order.find(a) < authored_order.find(b)))
+	check(ordered_by_live_cost and not listed_guardians.is_empty() and listed_guardians.count("bigmouth") == 1,
+		"guardians sort by ascending current recruitment food with stable ties")
 	var first_page: Array = CardCollection.dex_pages()[0]
 	var sorted_cards := CardCollection.sort_page(first_page, {"mushroom": {"stars": [1]}})
 	var card_guardians := sorted_cards.filter(func(cell): return cell.entry.kind == "guard")
@@ -321,7 +335,7 @@ func run() -> void:
 	await settle()
 	shop = app.shop_view
 	await click(product("night_cap"))
-	check(not shop.preview_sprite.is_playing() and shop.action_left<=0,"reduced motion keeps product try-on static")
+	check(not shop.preview_sprite.is_playing() and shop.preview_action == shop.STILL_ACTION,"reduced motion keeps product try-on static")
 	shop.show_action("play")
 	check(shop.preview_sprite.is_playing() and shop.preview_sprite.speed_scale>0,"manual action remains available with reduced motion")
 	var coins_before_failure = app.model.state.profile.coins
@@ -348,12 +362,75 @@ func run() -> void:
 	app.switch_mode("main")
 	await settle()
 	await verify_disguise_equipment()
+	await finish_report(report)
+
+func finish_report(report: String) -> void:
 	var file = FileAccess.open(report, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"captures":captures}, "  "))
 	print("Shop UI: ", assertions, " assertions; ", failures)
 	app.queue_free()
 	await settle()
 	quit(0 if failures.is_empty() else 1)
+
+func verify_actor_preview(shop: Control) -> void:
+	var sprite: AnimatedSprite2D = shop.preview_sprite
+	check(not sprite.is_playing() and sprite.animation == "idle" and sprite.frame == 0,
+		"opening the shop shows the stationary idle pose")
+	check(shop.clip_picker.selected == 0 and shop.clip_picker.get_selected_metadata() == shop.STILL_ACTION,
+		"stationary is the default action selection")
+	shop.target = "claude"
+	shop.refresh()
+	await click(product("paper_bow"))
+	var rig: Node2D = sprite.get_meta("cosmetic_rig")
+	var head: Sprite2D = rig.head
+	check(head.visible, "paper bow is visible during the try-on")
+	verify_cat_ear_clip(sprite, rig)
+	var picker: OptionButton = shop.clip_picker
+	var finished: Array[StringName] = []
+	sprite.animation_finished.connect(func(): finished.append(sprite.animation))
+	select_preview_action(picker, "pet_start")
+	var deadline := Time.get_ticks_msec() + 3000
+	while finished.size() < 2 and Time.get_ticks_msec() < deadline:
+		await process_frame
+	check(finished == [&"pet_start", &"pet_start"] and sprite.is_playing()
+		and picker.get_selected_metadata() == "pet_start",
+		"one-shot preview repeats the selected clip through two completions")
+	await click(product("claude_coco"))
+	check(sprite.animation == "pet_start" and sprite.is_playing() and picker.get_selected_metadata() == "pet_start",
+		"trying on a skin keeps the chosen action playing")
+	verify_cat_ear_clip(sprite, rig)
+	var frames: SpriteFrames = sprite.sprite_frames
+	check(not frames.get_animation_loop("pet_start"), "shop leaves the source clip's one-shot setting intact")
+	select_preview_action(picker, "walk")
+	await create_timer(1.5).timeout
+	check(sprite.animation == "walk" and sprite.is_playing() and picker.get_selected_metadata() == "walk",
+		"native loop keeps playing after the previous preview time limit")
+	select_preview_action(picker, shop.STILL_ACTION)
+	await create_timer(0.25).timeout
+	check(not sprite.is_playing() and sprite.animation == "idle" and sprite.frame == 0 and sprite.frame_progress == 0.0,
+		"choosing stationary stops motion and shows the first idle frame")
+	select_preview_action(picker, "walk")
+	shop.change_scope("monster")
+	check(not sprite.is_playing() and picker.get_selected_metadata() == shop.STILL_ACTION,
+		"switching to a different character starts at the stationary pose")
+	select_preview_action(picker, "move")
+	shop.change_scope("scene")
+	check(not sprite.is_playing() and not sprite.visible, "scene previews pause the hidden character animation")
+
+func select_preview_action(picker: OptionButton, clip: String) -> void:
+	for index in picker.item_count:
+		if picker.get_item_metadata(index) == clip:
+			picker.select(index)
+			picker.item_selected.emit(index)
+			return
+	check(false, "preview picker offers " + clip)
+
+func verify_cat_ear_clip(sprite: AnimatedSprite2D, rig: Node2D) -> void:
+	var anchor: Array = rig.poses[str(sprite.animation)][str(sprite.frame)].head.position
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	var units := texture.get_width() / 128.0
+	var ear_base := (Vector2(anchor[0], anchor[1]) + Vector2(-14, 4)) * units + sprite.offset
+	check(rig.head.position.is_equal_approx(ear_base), "paper bow follows the current frame's ear base")
 
 func verify_disguise_equipment() -> void:
 	app.close_modal()
@@ -377,8 +454,15 @@ func verify_disguise_equipment() -> void:
 	var outfit = {"skin":"deepseek_gamini"}
 	check(app.store.load_state().profile.cosmetics.equipped.deepseek == outfit, "purchased disguise survives reload")
 	app.close_modal()
+	# Use classic recruitment for a cross-mode cosmetic check. The campaign
+	# recruitment snapshot on a fresh G001 correctly excludes DeepSeek.
+	check(app.model.start_mission(false, "L01"), "open a battle with the test guardian unlocked")
+	app.main_view.rebuild()
 	app.model.state.battle.food = 100
-	check(app.model.place("deepseek", 0), "place equipped guardian in battle")
+	var placed: bool = app.model.place("deepseek", 0)
+	check(placed, "place equipped guardian in battle")
+	if not placed:
+		return
 	app.main_view.sync_actors()
 	var guard: Dictionary = app.model.state.battle.guardians.back()
 	var battle_sprite: AnimatedSprite2D = app.main_view.nodes[guard.id].sprite
@@ -483,18 +567,23 @@ func verify_scene_equipment() -> void:
 	await capture("scene_models_seed_picker",root)
 	app.close_modal()
 	await capture("scene_models_battle",root)
-	var goal: Dictionary = app.model.state.battle.goal.duplicate(true)
-	app.model.state.battle.goal.kind = "escort"
+	var snapshot: Dictionary = app.model.state.duplicate(true)
+	for id in ["G037", "G020"]:
+		var gate: String = app.model.level(id).unlock_after
+		if not gate in app.model.state.profile.cleared:
+			app.model.state.profile.cleared.append(gate)
+	check(app.model.start_mission(false, "G037"), "scene fixture opens a real escort map")
 	app.model.state.battle.goal.cart = {"spawned":true,"hp":0,"distance":45.0,"arrived":false}
-	app.main_view.refresh()
+	app.main_view.rebuild()
 	await settle()
 	await capture("scene_models_cart_damaged",root)
-	app.model.state.battle.goal.kind = "dual"
+	check(app.model.start_mission(false, "G020"), "scene fixture opens a real dual map")
 	app.model.state.battle.goal.hp = [6,2]
-	app.main_view.refresh()
+	app.main_view.rebuild()
 	await settle()
 	await capture("scene_models_baskets",root)
-	app.model.state.battle.goal = goal
+	app.model.state = snapshot
+	app.main_view.rebuild()
 	app.switch_mode("garden")
 	await settle()
 	check(app.desktop_view.garden_scene.beds[0].bed_texture() == app.cosmetic_visuals.scene_texture("scene_plot","scene_plot_terraces"),"garden renders the saved field design")

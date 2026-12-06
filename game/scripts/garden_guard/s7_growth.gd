@@ -47,7 +47,7 @@ static func level(id: String, target: int) -> Dictionary:
 	var levels: Array = items().get(id, {}).get("levels", [])
 	return levels[target - 1] if target > 0 and target <= levels.size() else {}
 
-static func offer(profile: Dictionary, id: String) -> Dictionary:
+static func offer(profile: Dictionary, id: String, preview_after: int = 0) -> Dictionary:
 	var item: Dictionary = items().get(id, {})
 	if item.is_empty():
 		return {}
@@ -56,6 +56,9 @@ static func offer(profile: Dictionary, id: String) -> Dictionary:
 	var gate: String = next.get("gate", "")
 	var parent: String = item.parent
 	var gate_open: bool = gate.is_empty() or gate in profile.cleared
+	if not gate_open and preview_after > 0 and gate.begins_with("G"):
+		var stage_number := gate.trim_prefix("G").to_int()
+		gate_open = stage_number > 0 and stage_number <= preview_after and gate == "G%03d" % stage_number
 	var has_parent := parent.is_empty() or rank(profile, parent) > 0
 	var price: int = int(next.get("cost", 0))
 	var can_afford: bool = profile.coins >= price
@@ -123,6 +126,11 @@ static func gate_label(gate: String) -> String:
 
 static func milestones(model: RefCounted) -> Array:
 	var list: Array = config().milestones.duplicate(true)
+	for index in list.size():
+		if list[index].id == "new_boss":
+			list[index] = milestone("new_boss", "S7-2 隔离样板", "",
+				"可单独试玩分段护送、作物交货、双筐、特殊规则和三种首领。正式主线的区域首领排期仍在规划。", "")
+			break
 	var progression: Dictionary = model.campaign.progression
 	for actor in progression.recruit_after:
 		list.append(milestone("guard/" + actor, model.lookup(model.data.guardians, actor).name, progression.recruit_after[actor],

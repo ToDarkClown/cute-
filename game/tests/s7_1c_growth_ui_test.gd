@@ -1,5 +1,6 @@
 extends "res://tests/s5_campaign_test.gd"
 
+const TalentInput := preload("res://tests/s7_talent_input.gd")
 const AppScene := preload("res://scenes/garden_guard/app.tscn")
 var app: Node
 var images: Array[String] = []
@@ -46,55 +47,122 @@ func run() -> void:
 	app.clear_notice()
 	app.s4_menu.talents()
 	await frames(10)
-	var first: Button = app.find_child("Talent_roots", true, false)
-	var other: Button = app.find_child("Talent_watch", true, false)
-	check(first != null and other != null, "正式天赋树已打开")
-	other.pressed.emit()
+	var tree = app.modal.find_child("TalentTree", true, false)
+	var first: Button = tree.buttons.roots
+	var other: Button = tree.buttons.watch
+	var reachable: Button = tree.buttons.reach
+	var locked: Button = tree.buttons.strike
+	var spec: Button = tree.buttons.spec_healer
+	var expected: Array = model.Growth.items().keys().filter(func(id): return model.Growth.items()[id].kind in ["talents", "partners"])
+	check(tree.buttons.size() == expected.size() and expected.all(func(id): return id in tree.buttons),
+		"天赋树包含全部基础、扩展天赋和伙伴专精")
+	check(tree.map.size.x == tree.size.x and tree.garden.associations.size() == 8 and tree.garden.links.size() == 41
+		and find_label(app.modal, "基础天赋") == null and find_label(app.modal, "扩展天赋") == null
+		and app.modal.find_children("*", "LineEdit", true, false).is_empty()
+		and app.modal.find_child("BuyTalent", true, false) == null, "全宽地图移除了分类、搜索和右栏，实线与虚线各用独立数据")
+	check(not tree.tip.visible and tree.map.get_global_rect().encloses(first.get_global_rect().abs()),
+		"默认全图显示且提示收起")
+	await shot("01-天赋全图.png", root)
+
+	TalentInput.move(root, TalentInput.center(other))
 	await frames()
-	check(first.get_meta("growth_active") and other.get_meta("growth_active") and not first.get_meta("growth_selected") and other.get_meta("growth_selected"),
-		"切换详情后两节点持续激活，选中态独立")
-	var normal := first.get_theme_stylebox("normal") as StyleBoxFlat
-	var hover := first.get_theme_stylebox("hover") as StyleBoxFlat
-	check(normal.bg_color.g > normal.bg_color.r and hover.bg_color.g > hover.bg_color.r, "悬停保持购买底色")
-	check("1/1 · 满级" in first.tooltip_text and "1/3" in other.tooltip_text, "已满级与未满级都有数字提示")
-	await shot("02-新版天赋点亮.png", root)
-	for arg in args:
-		if not arg.begins_with("--baseline="):
-			continue
-		var old := GDScript.new()
-		old.source_code = FileAccess.get_file_as_string(arg.trim_prefix("--baseline="))
-		check(old.reload() == OK, "载入修改前的真实天赋树源码")
-		var old_body: VBoxContainer = app.open_content_modal("萝卜天赋树", true, 1080, 620)
-		var old_view: Control = old.new()
-		old_body.add_child(old_view)
-		old_view.setup(app, "roots")
-		await frames(10)
-		old_view.select("watch")
-		await frames()
-		await shot("01-旧版天赋点亮.png", root)
+	check(tree.tip.visible and tree.tip.title.text == "守卫强化 · 守望" and tree.tip.effect.text == model.Growth.level("watch", 2).text
+		and "G065" in tree.tip.gate.text and not tree.tip.prerequisite.visible, "悬停提示只显示当前待激活效果和条件")
+	check("基础普通伤害 +15%" in tree.tip.total.text and "医师每次治疗 +1" in tree.tip.total.text
+		and tree.tip.get_theme_stylebox("panel").bg_color.a < 1.0, "半透明提示底部显示累计已激活属性")
+	check(first.get_meta("growth_active") and other.get_meta("growth_active") and other.get_meta("growth_selected"),
+		"切换提示保留激活状态")
+	var maxed := first.get_theme_stylebox("normal") as StyleBoxFlat
+	var active := other.get_theme_stylebox("normal") as StyleBoxFlat
+	var unopened := reachable.get_theme_stylebox("normal") as StyleBoxFlat
+	var blocked := locked.get_theme_stylebox("normal") as StyleBoxFlat
+	check(maxed.bg_color == active.bg_color and active.bg_color.is_equal_approx(Color("fffaf0")) and maxed.border_color != active.border_color,
+		"已激活与满级共用亮白底，通过边框区分")
+	check(unopened.bg_color == blocked.bg_color and blocked.bg_color.is_equal_approx(Color("e0dfc8")),
+		"可激活与锁定的零级节点共用原底色")
+	await shot("02-守望提示.png", root)
+
+	var coins: int = model.state.profile.coins
+	TalentInput.click(locked, true)
+	await frames()
+	check(tree.tip.visible and tree.tip.total.text == "尚未解锁" and "高枝" in tree.tip.prerequisite.text
+		and tree.tip.prerequisite.get_theme_color("font_color") == tree.tip.INK_MUTED
+		and model.state.profile.coins == coins, "锁定节点提示前置条件，双击无扣费")
+	TalentInput.click(reachable)
+	check(model.state.profile.coins == coins and model.Growth.rank(model.state.profile, "reach") == 0,
+		"单击可激活天赋只查看")
+	var point := TalentInput.center(reachable)
+	var pan: Vector2 = tree.garden.position
+	TalentInput.mouse_button(root, point, true)
+	TalentInput.move(root, point + Vector2(105, 34), true)
+	check(tree.dragging and not tree.tip.visible, "从节点按住拖动时隐藏提示")
+	TalentInput.mouse_button(root, point + Vector2(105, 34), false)
+	check(tree.garden.position.distance_to(pan) > 40.0 and model.state.profile.coins == coins,
+		"拖动平移且无扣费")
+	var zoom_before: float = tree.zoom
+	point = TalentInput.center(tree.map)
+	var location: Vector2 = (tree.map.get_global_transform_with_canvas().affine_inverse() * point - tree.garden.position) / zoom_before
+	TalentInput.mouse_button(root, point, true, false, MOUSE_BUTTON_WHEEL_UP)
+	var location_after: Vector2 = (tree.map.get_global_transform_with_canvas().affine_inverse() * point - tree.garden.position) / float(tree.zoom)
+	check(tree.zoom > zoom_before and location.distance_to(location_after) < 0.01, "滚轮以鼠标为缩放中心")
+	tree.reset_view()
+
+	model.preview_growth_after = 130
+	TalentInput.click(other, true)
+	await frames()
+	check(model.Growth.rank(model.state.profile, "watch") == 2 and model.state.profile.coins == coins - 9000
+		and "还差" in tree.tip.price.text, "真实双击事件扣费一次，金币不足时显示差额")
+	TalentInput.click(other, true)
+	check(model.Growth.rank(model.state.profile, "watch") == 2 and model.state.profile.coins == coins - 9000,
+		"已达成关卡条件但金币不足时双击仍无扣费")
+	model.add_coins(30000)
+	TalentInput.click(other, true)
+	await frames()
+	check(model.Growth.rank(model.state.profile, "watch") == 3 and not tree.tip.current.visible
+		and "基础普通伤害 +15%" in tree.tip.total.text and "普通伤害 +2" in tree.tip.total.text
+		and "医师每次治疗 +3" in tree.tip.total.text, "点满后只展示累计属性，百分比和固定值分别显示")
+	model.add_coins(10000)
+	TalentInput.click(spec, true)
+	await frames()
+	check(model.Growth.rank(model.state.profile, "spec_healer") == 1
+		and "伙伴专精" in tree.tip.title.text and "G150" in tree.tip.gate.text
+		and "急救治疗 +2" in tree.tip.total.text, "同一张图可以购买伙伴专精，虚线不新增前置")
+	await shot("03-医师专精.png", root)
+
 	app.close_modal()
 	var store := Store.new()
 	store.folder = "user://test_s7_1c_ui_roundtrip"
 	check(store.save(model.state), "保存天赋树隔离快照 · " + store.error)
 	var reloaded: Variant = store.load_state()
+	check(reloaded is Dictionary and model.Growth.rank(reloaded.profile, "watch") == 3
+		and model.Growth.rank(reloaded.profile, "spec_healer") == 1, "游戏存档恢复天赋和伙伴专精")
 	if reloaded is Dictionary:
 		model.state = reloaded
-	app.s4_menu.talents()
+	model.state.settings.large_text = true
+	app.refresh_text_size()
+	app.s4_menu.talents(Callable(), "返回", "spec_healer")
+	await frames(12)
+	tree = app.modal.find_child("TalentTree", true, false)
+	spec = tree.buttons.spec_healer
+	check(tree.tip.visible and tree.tip.effect.get_theme_font_size("font_size") == 19
+		and tree.map.get_global_rect().encloses(tree.tip.get_global_rect())
+		and not tree.tip.get_global_rect().intersects(spec.get_global_rect()),
+		"大字号长提示在地图内完整显示，避开选中节点")
+	await shot("04-大字号专精.png", root)
+	app.close_modal()
+	model.state.settings.large_text = false
+	model.preview_growth_after = 0
+	app.refresh_text_size()
+	app.s4_menu.growth_journey(Callable())
+	await frames()
+	var specialty_link := find_label(app.modal, "查看伙伴专精") as Button
+	check(specialty_link != null, "成长旅程保留专精入口")
+	specialty_link.pressed.emit()
 	await frames(9)
-	first = app.find_child("Talent_roots", true, false)
-	other = app.find_child("Talent_watch", true, false)
-	check(first.get_meta("growth_active") and other.get_meta("growth_active"), "关页、重开和读档后保持激活")
-	var extended := find_label(app, "扩展天赋") as Button
-	check(extended != null, "扩展天赋分页可见")
-	extended.pressed.emit()
-	await frames(8)
-	check(app.find_child("Talent_bark", true, false) != null and find_label(app, "通关 G006") != null, "新节点与未来门槛可预览")
-	await shot("03-扩展天赋.png", root)
-	app.s4_menu.partner_growth(Callable())
-	await frames(8)
-	var spec := app.find_child("Specialty_healer", true, false) as Button
-	check(spec != null and spec.disabled and "G100" in spec.text, "早期可见八名专精且不可购买")
-	await shot("04-伙伴专精.png", root)
+	tree = app.modal.find_child("TalentTree", true, false)
+	check(tree != null and tree.selected == "spec_bigmouth", "成长旅程直接定位统一地图中的专精")
+	app.close_modal()
+
 	app.show_levels()
 	await frames(6)
 	var next := app.find_child("GrowthMilestone", true, false) as Button

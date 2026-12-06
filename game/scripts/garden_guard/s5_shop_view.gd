@@ -2,6 +2,7 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
+const STILL_ACTION := ""
 ## Browse products and preview a draft before saving an outfit.
 var app: Node
 var target = "bigmouth"
@@ -29,14 +30,14 @@ var compare_button: Button
 var reset_button: Button
 var fitting_status: Label
 var active = true
-var action_left = 0.0
-var last_action = ""
+var preview_action := STILL_ACTION
+var preview_actor_key := ""
+var live_preview_sprite_id := 0
 var small = false
 var comparing = false
 var preview_dragging = false
 var preview_drag_start = Vector2.ZERO
 var preview_origin = Vector2.ZERO
-var action_queue: Array = []
 var clip_picker: OptionButton
 var scope_buttons: Dictionary = {}
 var category_picker: OptionButton
@@ -254,7 +255,7 @@ func build_preview(parent: Node) -> void:
 	preview_area.custom_minimum_size.y = 175 if embedded else 280
 	preview_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	preview_area.mouse_filter = Control.MOUSE_FILTER_STOP
-	preview_area.tooltip_text = "点击角色预览一个动作"
+	preview_area.tooltip_text = "点击角色切换随机动作"
 	preview_area.gui_input.connect(func(event):
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			random_action())
@@ -348,11 +349,12 @@ func change_scope(value: String) -> void:
 	else:
 		preview_panel.get_parent().visible = scope != "toys"
 	if scope == "toys":
-		action_left = 0.0
-		action_queue.clear()
+		preview_actor_key = ""
 		if small:
 			app.desktop_view.layout_key = ""
 			app.desktop_view.refresh()
+		else:
+			preview_sprite.pause()
 	previously_previewed_scene = false
 	populate_targets()
 	refresh()
@@ -599,6 +601,8 @@ func populate_clips() -> void:
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
 	var frames = sprite.sprite_frames
+	clip_picker.add_item("动作 · 原地不动")
+	clip_picker.set_item_metadata(0, STILL_ACTION)
 	var names = {"idle":"待机", "walk":"小步", "move":"移动", "celebrate":"庆祝", "play":"陪玩", "wake":"醒来", "pet_start":"摸摸开始", "pet_loop":"摸摸", "pet_end":"摸摸结束", "eat":"吃东西", "held":"被提起", "land":"落地", "drowsy":"犯困", "sleep_start":"入睡", "sleep_loop":"熟睡", "attack":"攻击", "hurt":"受击", "skill":"技能", "retreat":"后退", "curl":"卷球", "curled":"蜷缩"}
 	for clip in frames.get_animation_names():
 		var name: String={"windup":"蓄力","interrupt":"被打断","support_windup":"技能蓄力",
@@ -606,7 +610,7 @@ func populate_clips() -> void:
 		if target==app.model.Balance.SHELL_THROWER and clip=="attack":name="投掷"
 		clip_picker.add_item("动作 · " + name)
 		clip_picker.set_item_metadata(clip_picker.item_count - 1, str(clip))
-	sync_clip_label(sprite)
+	sync_clip_label()
 
 func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	var tile = Button.new()
@@ -678,9 +682,9 @@ func refresh_preview() -> void:
 			app.desktop_view.layout_key = ""
 			app.desktop_view.refresh()
 		previously_previewed_scene = true
-		action_left = 0
-		action_queue.clear()
+		preview_actor_key = ""
 		if live: return
+		preview_sprite.pause()
 		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
 		var id: String = loadout.get("skin", "")
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
@@ -690,17 +694,19 @@ func refresh_preview() -> void:
 	previously_previewed_scene = false
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite): return
+	var sprite_changed: bool = live_preview_sprite_id != sprite.get_instance_id()
 	live_preview_sprite_id = sprite.get_instance_id()
 	var context = preview_context()
 	var outfit = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
-	var frames = app.cosmetic_visuals.frames(target, context, outfit)
-	if sprite.get_meta("shop_preview_actor", "") != target + "/" + context:
-		sprite.sprite_frames = frames
-		sprite.speed_scale = 1.0
-		sprite.play("idle")
-		sprite.set_meta("shop_preview_actor", target + "/" + context)
-		action_left = 0
-		action_queue.clear()
+	var actor_changed: bool = preview_actor_key != target + "/" + context
+	if actor_changed:
+		preview_actor_key = target + "/" + context
+		preview_action = STILL_ACTION
+	if actor_changed or sprite_changed:
+		sprite.sprite_frames = app.cosmetic_visuals.frames(target, context, outfit)
+		var repeat_action := repeat_preview_action.bind(sprite)
+		if not sprite.animation_finished.is_connected(repeat_action):
+			sprite.animation_finished.connect(repeat_action)
 	var factor = 1.32 if embedded else 2.0
 	if small:
 		factor = 0.9 if app.model.state.mode == "garden" else 1.0
@@ -710,50 +716,47 @@ func refresh_preview() -> void:
 	if target in app.model.Balance.SUPPORT_ENEMIES:factor*=128.0/192.0
 	sprite.scale = Vector2.ONE * factor * (app.art.life_render_scale(target) if context == "life" else 1.0)
 	app.cosmetic_visuals.apply(sprite, target, context, outfit, app.model.state.settings.reduced_motion)
-	static_if_reduced(sprite)
-
-func static_if_reduced(sprite: AnimatedSprite2D) -> void:
-	if app.model.state.settings.reduced_motion and action_left <= 0:
-		sprite.play("idle")
-		sprite.set_frame_and_progress(0, 0)
-		sprite.pause()
+	if preview_action != STILL_ACTION and not sprite.sprite_frames.has_animation(preview_action):
+		preview_action = STILL_ACTION
+	if actor_changed or sprite_changed or preview_action == STILL_ACTION:
+		play_preview_action(sprite)
 
 func random_action() -> void:
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
 	var pool = ["walk", "celebrate", "play", "wake", "pet_start"] if preview_context() == "life" else ["move", "attack", "curl"]
 	if target in app.model.Balance.SUPPORT_ENEMIES:pool.append("support_windup")
-	pool = pool.filter(func(clip): return sprite.sprite_frames.has_animation(clip) and clip != last_action)
-	last_action = "idle" if pool.is_empty() else pool.pick_random()
-	show_action(last_action)
+	pool = pool.filter(func(clip): return sprite.sprite_frames.has_animation(clip) and clip != preview_action)
+	if not pool.is_empty(): show_action(pool.pick_random())
 
 func show_action(clip: String) -> void:
 	var sprite = preview_actor_sprite()
-	if not is_instance_valid(sprite) or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(clip): return
-	action_queue.clear()
-	if clip == "pet_start": action_queue = ["pet_loop", "pet_end"]
-	elif clip == "curl": action_queue = ["curled"]
-	elif clip == "support_windup": action_queue = ["support_cast"]
-	play_preview_clip(sprite, clip)
+	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
+	if clip != STILL_ACTION and not sprite.sprite_frames.has_animation(clip): return
+	preview_action = clip
+	play_preview_action(sprite)
+	sync_clip_label()
 
-func play_preview_clip(sprite: AnimatedSprite2D, clip: String) -> void:
+func play_preview_action(sprite: AnimatedSprite2D) -> void:
 	sprite.speed_scale = 1.0
-	sprite.play(clip)
+	if preview_action == STILL_ACTION:
+		sprite.pause()
+		sprite.animation = &"idle"
+	else:
+		sprite.play(preview_action)
 	sprite.set_frame_and_progress(0, 0.0)
-	sync_clip_label(sprite)
-	var frames = sprite.sprite_frames
-	var duration = 0.0
-	for i in range(frames.get_frame_count(clip)): duration += frames.get_frame_duration(clip, i) / frames.get_animation_speed(clip)
-	action_left = maxf(1.3, duration) if frames.get_animation_loop(clip) else duration
 
-func sync_clip_label(sprite: AnimatedSprite2D) -> void:
+func repeat_preview_action(sprite: AnimatedSprite2D) -> void:
+	# Replay one-shot clips without changing the SpriteFrames shared by gameplay.
+	if active and preview_action != STILL_ACTION and sprite == preview_actor_sprite() and sprite.animation == preview_action:
+		play_preview_action(sprite)
+
+func sync_clip_label() -> void:
 	if clip_picker == null: return
 	for i in range(clip_picker.item_count):
-		if clip_picker.get_item_metadata(i) == str(sprite.animation): clip_picker.select(i); return
+		if clip_picker.get_item_metadata(i) == preview_action: clip_picker.select(i); return
 
-var live_preview_sprite_id = 0
-
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not active: return
 	if observed_exchange_stock >= 0:
 		var profile: Dictionary = app.model.state.profile
@@ -768,16 +771,7 @@ func _process(delta: float) -> void:
 		var live_sprite = preview_actor_sprite()
 		if is_instance_valid(live_sprite) and live_sprite.get_instance_id() != live_preview_sprite_id:
 			refresh_preview()
-	if action_left > 0:
-		action_left -= minf(delta, 0.1)
-		if action_left <= 0:
-			var sprite = preview_actor_sprite()
-			if is_instance_valid(sprite):
-				if not action_queue.is_empty(): play_preview_clip(sprite, action_queue.pop_front())
-				else:
-					sprite.play("idle")
-					static_if_reduced(sprite)
-					sync_clip_label(sprite)
+			populate_clips()
 
 func show_transaction_notice(message: String) -> void:
 	transaction_notice = message
