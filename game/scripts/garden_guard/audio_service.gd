@@ -2,6 +2,8 @@ extends Node
 
 const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
 const ARCADE_BUS := &"GardenGuardArcade"
+const WINDOW_BUS := &"GardenGuardWindow"
+const OUTPUT_BUS := &"GardenGuardOutput"
 const COMMON_EFFECTS := {
 	"click": preload("res://assets/audio/click.wav"),
 	"night": preload("res://assets/audio/night.wav"),
@@ -15,6 +17,9 @@ var main_story_active := false
 var arcade_active := false
 var arcade_gain := -1.0
 var arcade_muted := false
+var window_scope := ""
+var window_gain := -1.0
+var output_muted := false
 var effects: Array = []
 var current = ""
 var volume = .65
@@ -24,9 +29,10 @@ var last_effect = 0
 var effect_streams := COMMON_EFFECTS.duplicate()
 var s4_sounds=["split_soft","heal_blossom","dig_soft","focus_whistle","aid_pop","wish_complete","visitor_note"]
 func _ready() -> void:
-	if AudioServer.get_bus_index(ARCADE_BUS) < 0:
-		AudioServer.add_bus()
-		AudioServer.set_bus_name(AudioServer.bus_count - 1, ARCADE_BUS)
+	for bus in [OUTPUT_BUS, WINDOW_BUS, ARCADE_BUS]:
+		ensure_bus(bus)
+	AudioServer.set_bus_send(AudioServer.get_bus_index(WINDOW_BUS), OUTPUT_BUS)
+	AudioServer.set_bus_send(AudioServer.get_bus_index(ARCADE_BUS), OUTPUT_BUS)
 	for name in ["garden_loop","battle_loop"]:
 		var player = AudioStreamPlayer.new(); player.stream = load("res://assets/audio/"+name+".wav")
 		player.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD; player.stream.loop_end = player.stream.data.size()/2
@@ -36,6 +42,12 @@ func _ready() -> void:
 		else: battle = player
 	for i in range(6):
 		var player = AudioStreamPlayer.new(); add_child(player); effects.append(player)
+
+func ensure_bus(bus: StringName) -> void:
+	if AudioServer.get_bus_index(bus) < 0:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+
 func load_main_story_music() -> void:
 	if not ResourceLoader.exists(MAIN_STORY_MUSIC):
 		return
@@ -52,7 +64,7 @@ func load_main_story_music() -> void:
 
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
-	var quiet = desktop and desktop_mute
+	var quiet = desktop and desktop_mute and not arcade_active
 	var fade_speed := 150.0 if current == "result" else 90.0
 	var use_main_story := main_story_active and main_story_music != null
 	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
@@ -61,7 +73,7 @@ func _process(dt: float) -> void:
 		main_story_music.volume_db = move_toward(main_story_music.volume_db, target if use_main_story and current != "result" and not quiet else -80, dt * fade_speed)
 func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 	if DisplayServer.get_name() == "headless": return
-	if volume <= 0 or (desktop and desktop_mute and not active): return
+	if playback_muted() or (desktop and desktop_mute and not arcade_active and not active): return
 	if not name in ["spore_pop","bell_chime","root_rustle","pod_snap"] and not active and Time.get_ticks_msec()-last_effect < 120: return
 	last_effect = Time.get_ticks_msec()
 	var player := free_effect()
@@ -77,33 +89,57 @@ func free_effect() -> AudioStreamPlayer:
 	return null
 
 func play_effect(player: AudioStreamPlayer, stream: AudioStream, pitch: float, gain: float) -> void:
-	player.bus = ARCADE_BUS if arcade_active else &"Master"
+	player.bus = active_bus()
 	player.stream=stream
 	player.volume_db=linear_to_db(maxf(.0001,float(volume)*gain))
 	player.pitch_scale=pitch
 	player.play()
 
+func active_bus() -> StringName:
+	if arcade_active:
+		return ARCADE_BUS
+	return WINDOW_BUS if not window_scope.is_empty() else &"Master"
+
+func playback_muted() -> bool:
+	return volume <= 0.0 or output_muted or (arcade_muted if arcade_active else window_gain == 0.0)
+
+func set_window_mix(scope: String, gain: float, muted: bool) -> void:
+	if output_muted != muted:
+		output_muted = muted
+		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), muted)
+	if window_scope != scope:
+		window_scope = scope
+		if not arcade_active:
+			route_shared_players()
+	if window_gain != gain:
+		window_gain = gain
+		set_bus_mix(WINDOW_BUS, gain, gain <= 0.0)
+
+func route_shared_players() -> void:
+	for music in [garden, battle, main_story_music]:
+		if is_instance_valid(music):
+			music.bus = active_bus()
+	for player in effects:
+		player.stop()
+
 func set_arcade_mix(active: bool, gain: float, hidden: bool) -> void:
 	if arcade_active != active:
-		for music in [garden, battle, main_story_music]:
-			if is_instance_valid(music):
-				music.bus = ARCADE_BUS if active else &"Master"
-	if arcade_active and not active:
-		for player in effects:
-			if player.bus == ARCADE_BUS:
-				player.stop()
-	arcade_active = active
+		arcade_active = active
+		route_shared_players()
 	var muted := hidden or gain <= 0.0
 	if arcade_gain == gain and arcade_muted == muted:
 		return
 	arcade_gain = gain
 	arcade_muted = muted
-	var bus := AudioServer.get_bus_index(ARCADE_BUS)
+	set_bus_mix(ARCADE_BUS, gain, muted)
+
+func set_bus_mix(name: StringName, gain: float, muted: bool) -> void:
+	var bus := AudioServer.get_bus_index(name)
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(.0001, gain)))
 	AudioServer.set_bus_mute(bus, muted)
 
 func battle_outcome(won: bool) -> void:
-	if DisplayServer.get_name() == "headless" or volume <= 0:
+	if DisplayServer.get_name() == "headless" or playback_muted():
 		return
 	var cue: AudioStream = preload("res://assets/audio/s4/wish_complete.wav") if won else preload("res://assets/audio/raid.wav")
 	if not won:
@@ -116,12 +152,12 @@ func battle_outcome(won: bool) -> void:
 	play_effect(player, cue, 1.0 if won else 0.72, 0.86)
 
 func cabinet_sound(stream: AudioStream, pitch: float = 1.0) -> void:
-	if DisplayServer.get_name()=="headless" or volume<=0:return
+	if DisplayServer.get_name()=="headless" or playback_muted():return
 	var player := free_effect()
 	if player!=null:play_effect(player,stream,pitch,.82)
 
 func companion_note(stream: AudioStream, pitch: float) -> void:
-	if DisplayServer.get_name() == "headless" or volume <= 0 or desktop_mute:
+	if DisplayServer.get_name() == "headless" or playback_muted() or desktop_mute:
 		return
 	var player := free_effect()
 	if player != null:
@@ -133,3 +169,5 @@ func stop_all() -> void:
 
 func _exit_tree() -> void:
 	stop_all()
+	if output_muted:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), false)

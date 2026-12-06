@@ -46,6 +46,7 @@ var campaign_view: RefCounted
 var editor_layer: Control
 var editor_test_backup: Dictionary={}
 var editor_current_id="G001"
+var editor_growth_profile := "C"
 var companion_window: Window
 var companion_root: Control
 var companion_menu: Window
@@ -125,11 +126,18 @@ var card_cabinet_loading := false
 var arcade_opening_position: Variant
 var hidden_arcade_position: Variant
 var arcade_resize_grip: Control
+var arcade_grip_hover := false
+var arcade_grip_pressed := false
 var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
 var card_stage := false
 var card_opening: Control
 var tooltip_style := TooltipStyle.new()
+signal audio_settings_changed
+
+const WINDOW_VOLUME_KEYS := {"main": "volume", "garden": "garden_volume", "pet": "pet_volume", "typing": "typing_volume"}
+const WINDOW_MUTE_KEYS := {"garden": "camp_mute", "pet": "pet_mute", "typing": "typing_mute"}
+
 func typing_mode() -> bool:
 	return model.state.mode == "typing"
 
@@ -241,6 +249,8 @@ func _ready() -> void:
 			push_error("未知主线成长档案 " + campaign_growth)
 			get_tree().quit(2)
 			return
+		if not campaign_growth.is_empty():
+			editor_growth_profile = campaign_growth
 	if "--economy-dev" in args and OS.has_feature("editor"):
 		economy_dev = EconomyDev.from_args(args)
 		if economy_dev == null or preview:
@@ -445,6 +455,8 @@ func _ready() -> void:
 		var level_id: String = args[editor_arg + 1]
 		if model.campaign.is_campaign(level_id):
 			open_editor(level_id)
+	elif not campaign_id.is_empty() and model.state.battle.get("mechanics", {}).get("version") == 1:
+		campaign_view.show_mechanics(model.level(), close_modal, "进入布阵", false)
 	if "--smoke-test" in args:await get_tree().create_timer(2).timeout;quit_game()
 func finish_startup() -> void:
 	# The first native ShowWindow may inherit a launcher's minimized state.
@@ -600,6 +612,7 @@ func commit(message: String = "", sound_name: String = "click", refresh_ui: bool
 		if store.blocked or save_failure:paused=true;if_storage_error();return false
 		request_save()
 	if not message.is_empty():notify(message)
+	update_audio_mix()
 	if not sound_name.is_empty():audio.sound(sound_name)
 	if refresh_ui:refresh_active_views()
 	show_resource_changes()
@@ -689,8 +702,19 @@ func show_resource_changes() -> void:
 	resource_badges.visible=not quiet_pet and not card_stage and not is_instance_valid(battle_result_effect) and (not slot_open or is_instance_valid(slot_stake_badge))
 	if not resource_badges.visible or slot_open:return
 	if not small_mode() and food_delta!=0:resource_badge("粮",food_delta)
-	if coin_delta!=0 and not (small_mode() and not model.state.camp.get("activity_result", {}).is_empty()):
+	# 结算页自己有一套金币演出，结算纸面上不再叠浮动数字。
+	var result_page: bool = bool(desktop_view.get("result_page_open")) and not model.state.camp.get("activity_result", {}).is_empty()
+	if coin_delta!=0 and not result_page and not (small_mode() and not model.state.camp.get("activity_result", {}).is_empty()):
 		resource_badge("金币",coin_delta,animate_arcade_gain)
+
+## 结算纸面出现时收掉还在飘的金币数字：纸面上有自己的金币演出。
+func dismiss_resource_floats() -> void:
+	if resource_badges == null:
+		return
+	for child in resource_badges.get_children():
+		resource_badges.remove_child(child)
+		child.queue_free()
+	slot_stake_badge = null
 
 func resource_badge(currency: String, amount: int, animate_gain: bool = false, slot_area: Rect2 = Rect2()) -> void:
 	var in_companion := small_mode()
@@ -993,6 +1017,7 @@ func guard_arcade_geometry(dt: float) -> void:
 	if arcade_geometry_wait < .4:
 		return
 	arcade_geometry_wait = 0.0
+	place_arcade_resize_grip(true)
 	var logical := ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
 	var want := float(logical.x) / float(logical.y)
 	var has := float(win.size.x) / maxf(1.0, float(win.size.y))
@@ -1032,30 +1057,96 @@ func setup_arcade_resize_grip() -> void:
 	grip.accessibility_name = grip.tooltip_text
 	companion_root.add_child(grip)
 	grip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	grip.offset_left = -34
-	grip.offset_top = -30
-	grip.offset_right = -10
-	grip.offset_bottom = -8
+	place_grip_rect(grip, "default")
 	if DisplayServer.get_name() != "headless":
 		grip.mouse_default_cursor_shape = Control.CURSOR_FDIAGSIZE
-	grip.draw.connect(func():
-		for length in [6, 11, 16]:
-			var start := Vector2(21 - length, 18)
-			var end := Vector2(21, 18 - length)
-			grip.draw_line(start, end, Color("4b382b"), 3, true)
-			grip.draw_line(start, end, Color("f2ce96"), 1, true))
+	grip.draw.connect(draw_arcade_resize_grip.bind(grip))
 	grip.gui_input.connect(arcade_resize_input)
+	grip.mouse_entered.connect(func():
+		arcade_grip_hover = true
+		grip.queue_redraw())
+	grip.mouse_exited.connect(func():
+		arcade_grip_hover = false
+		grip.queue_redraw())
 	companion_window.focus_exited.connect(finish_arcade_resize)
 	grip.hide()
 	arcade_resize_grip = grip
+
+## 手柄的矩形：弹珠台与泡泡龙各用右下角独立的 26×26 角位，其余小游戏保持原位置。
+## 这里的四个数字必须与 s5_pinball_cabinet.gd / s5_bubble_cabinet.gd 的 GRIP_PAD 对应。
+func place_grip_rect(grip: Control, mode: String) -> void:
+	# 只在数值真的变化时写 offset：每帧重复写会让控件反复重排/重绘。
+	var left := -34.0
+	var top := -30.0
+	var right := -10.0
+	var bottom := -8.0
+	if mode == "pinball":
+		left = -38.0
+		top = -42.0
+		right = -12.0
+		bottom = -16.0
+	elif mode == "bubble":
+		left = -36.0
+		top = -34.0
+		right = -10.0
+		bottom = -8.0
+	if is_equal_approx(grip.offset_left, left) and is_equal_approx(grip.offset_top, top) \
+			and is_equal_approx(grip.offset_right, right) and is_equal_approx(grip.offset_bottom, bottom):
+		return
+	grip.offset_left = left
+	grip.offset_top = top
+	grip.offset_right = right
+	grip.offset_bottom = bottom
+
+func grip_mode(arcade_open: bool) -> String:
+	if not arcade_open:
+		return "default"
+	var activity: Dictionary = model.state.camp.activity
+	if String(activity.get("kind", "")) == "play_pinball":
+		return "pinball"
+	# 只有现代泡泡龙机柜在右下角留了角垫；旧版泡泡龙保持原手柄位置。
+	if activity.has("bubble"):
+		return "bubble"
+	return "default"
+
+func place_arcade_resize_grip(arcade_open: bool) -> void:
+	if arcade_resize_grip == null or not is_instance_valid(arcade_resize_grip):
+		return
+	place_grip_rect(arcade_resize_grip, grip_mode(arcade_open))
+
+func draw_arcade_resize_grip(grip: Control) -> void:
+	var size := grip.size
+	var pad := minf(size.x, size.y) - 8.0
+	if pad <= 2.0:
+		return
+	var x1 := size.x - 4.5
+	var y1 := size.y - 4.5
+	var dark := Color("4b382b")
+	var light := Color("f2ce96")
+	if arcade_grip_pressed:
+		dark = Color("2d2018")
+		light = Color("d8b47a")
+	elif arcade_grip_hover:
+		dark = Color("5d4534")
+		light = Color("ffe6b6")
+	for i in range(3):
+		var d := pad * i / 3.0
+		var start := Vector2(x1 - pad + d, y1)
+		var end := Vector2(x1, y1 - pad + d)
+		grip.draw_line(start, end, dark, 3, true)
+		grip.draw_line(start, end, light, 1, true)
 
 func arcade_resize_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		arcade_resize_grip.accept_event()
 		if event.pressed:
+			arcade_grip_pressed = true
+			arcade_resize_grip.queue_redraw()
 			arcade_resize_origin = DisplayServer.mouse_get_position()
 			arcade_resize_initial_size = companion_window.size
 		else:
+			arcade_grip_pressed = false
+			arcade_resize_grip.queue_redraw()
 			finish_arcade_resize()
 	elif event is InputEventMouseMotion and arcade_resize_initial_size != Vector2i.ZERO:
 		if not event.button_mask & MOUSE_BUTTON_MASK_LEFT:
@@ -1073,6 +1164,9 @@ func arcade_resize_input(event: InputEvent) -> void:
 			window.size = extent
 
 func finish_arcade_resize() -> void:
+	arcade_grip_pressed = false
+	if arcade_resize_grip != null and is_instance_valid(arcade_resize_grip):
+		arcade_resize_grip.queue_redraw()
 	if arcade_resize_initial_size == Vector2i.ZERO:
 		return
 	var changed := companion_window.size != arcade_resize_initial_size
@@ -1250,7 +1344,31 @@ func show_storage_problem() -> void:
 		model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
+func notify_battle_failure(message: String) -> void:
+	if message.is_empty():
+		return
+	if not modal_open and is_instance_valid(main_view) and main_view.is_visible_in_tree() and is_instance_valid(main_view.board):
+		var previous := main_view.board.get_node_or_null("BattleFailureFloat") as Control
+		if previous != null:
+			if previous.get_node("Value").text == message:
+				return
+			main_view.board.remove_child(previous)
+			previous.queue_free()
+		var feedback := ResourceFloat.new()
+		main_view.board.add_child(feedback)
+		feedback.setup_battle_failure(ui_theme.default_font, message, model.state.settings.large_text, model.state.settings.reduced_motion)
+		return
+	if toast == null or (toast_time > 0 and notice_priority == 2):
+		return
+	if toast_time > 0 and toast.text == message and toast.has_meta("battle_failure"):
+		toast_time = 1.3
+		return
+	show_notice(message, true)
+
 func notify(message: String) -> void:
+	show_notice(message, false)
+
+func show_notice(message: String, battle_failure: bool) -> void:
 	if toast==null:return
 	var failed := "失败" in message
 	var important := "保存失败" in message or message.begins_with("小游戏结算失败") or message.begins_with("存档需要")
@@ -1259,13 +1377,17 @@ func notify(message: String) -> void:
 	if desktop_view!=null and desktop_view.activity_open() and not failed and not important and not (achievement and arcade_achievement_slot()):
 		return
 	if toast_time > 0:
-		if toast.text == message or (notice_priority == 2 and not important):
+		if (toast.text == message and not battle_failure) or (notice_priority == 2 and not important):
 			return
 		if notice_priority == 1:
 			interrupted_achievement = toast.text
 	notice_priority = priority
 	toast.text=message
-	toast_time=clampf(2.5+message.length()*.08,3.5,15)
+	if battle_failure:
+		toast.set_meta("battle_failure", true)
+	else:
+		toast.remove_meta("battle_failure")
+	toast_time=1.3 if battle_failure else clampf(2.5+message.length()*.08,3.5,15)
 	toast.visible=true
 	layout_notice()
 	update_passthrough()
@@ -1299,7 +1421,7 @@ func layout_notice() -> void:
 	var docked := dock.has_area()
 	var max_width := minf(canvas.x-16, 206.0 if bubble_result else 242.0 if arcade_result else 406.0 if small else 640.0)
 	if docked:
-		font_size = 14 + (2 if model.state.settings.large_text else 0)
+		font_size = (16 if toast.has_meta("battle_failure") else 14) + (2 if model.state.settings.large_text else 0)
 		padding.y = 4
 	var extent := measure_notice(dock.size.x if docked else max_width,
 		dock.size.y if docked else canvas.y-16, font_size, padding, leading_space, docked)
@@ -1343,7 +1465,7 @@ func layout_notice() -> void:
 		var bounds := notice_around_modal(Rect2(position_value,extent),canvas,font_size,padding,leading_space)
 		position_value=bounds.position
 		extent=bounds.size
-	var failed := "失败" in toast.text
+	var failed := "失败" in toast.text or toast.has_meta("battle_failure")
 	var style: StyleBoxFlat
 	if field:
 		style = NoticeStyle.field_note(Color("ffe4ce") if failed else Color("fff0c4"),
@@ -1547,23 +1669,70 @@ func arcade_audio_kind() -> String:
 func arcade_volume(kind: String) -> float:
 	return float(model.state.settings.get("arcade_volumes", {}).get(kind, 1.0))
 
-func set_arcade_volume(kind: String, gain: float) -> void:
-	var volumes: Dictionary = model.state.settings.get("arcade_volumes", {})
-	volumes[kind] = clampf(gain, 0.0, 1.0)
-	model.state.settings.arcade_volumes = volumes
-	update_arcade_mix()
-	if not preview:
-		request_save()
+func audio_controls_muted(scope: String) -> bool:
+	var settings: Dictionary = model.state.settings
+	return settings.get("global_mute", false) or settings.get(WINDOW_MUTE_KEYS.get(scope, ""), false)
 
-func update_arcade_mix() -> void:
+func effective_volume(scope: String) -> float:
+	if audio_controls_muted(scope):
+		return 0.0
+	var key: String = WINDOW_VOLUME_KEYS.get(scope, "")
+	return arcade_volume(scope) if key.is_empty() else float(model.state.settings.get(key, .65))
+
+func set_audio_volume(scope: String, gain: float) -> void:
+	gain = clampf(gain, 0.0, 1.0)
+	var settings: Dictionary = model.state.settings
+	if WINDOW_VOLUME_KEYS.has(scope):
+		settings[WINDOW_VOLUME_KEYS[scope]] = gain
+	else:
+		var volumes: Dictionary = settings.get("arcade_volumes", {})
+		volumes[scope] = gain
+		settings.arcade_volumes = volumes
+	update_audio_mix()
+	audio_settings_changed.emit()
+	request_save()
+
+func bind_volume_slider(slider: HSlider, caption: Label, scope: String, title: String) -> void:
+	slider.max_value = 1.0
+	slider.step = .01
+	slider.accessibility_name = title
+	var refresh := func() -> void:
+		var gain := effective_volume(scope)
+		slider.set_value_no_signal(gain)
+		slider.editable = not audio_controls_muted(scope)
+		caption.text = "%s · %d%%" % [title, roundi(gain * 100.0)]
+	refresh.call()
+	audio_settings_changed.connect(refresh)
+	slider.tree_exiting.connect(func(): audio_settings_changed.disconnect(refresh), CONNECT_ONE_SHOT)
+	slider.value_changed.connect(func(gain: float) -> void:
+		if audio_controls_muted(scope):
+			refresh.call()
+		else:
+			set_audio_volume(scope, gain))
+
+func set_audio_mute(key: String, muted: bool) -> void:
+	model.state.settings[key] = muted
+	update_audio_mix()
+	audio_settings_changed.emit()
+	request_save()
+
+func update_audio_mix() -> void:
 	var kind := arcade_audio_kind()
+	var scope: String = model.state.mode
+	var is_arcade := not kind.is_empty()
 	var native_minimized := DisplayServer.get_name() != "headless" and current_window().mode == Window.MODE_MINIMIZED
-	audio.set_arcade_mix(not kind.is_empty(), arcade_volume(kind), minimized_to_tray or native_minimized)
+	audio.set_window_mix(scope, effective_volume(scope), model.state.settings.get("global_mute", false))
+	audio.set_arcade_mix(is_arcade, effective_volume(kind), minimized_to_tray or native_minimized)
+	# The arcade slider starts at 100% of the cabinet's authored mix.
+	audio.volume = .65 if is_arcade else 1.0
+	audio.desktop = scope != "main" and not is_arcade
+	audio.desktop_mute = scope == "pet" and model.state.camp.pet_life.mode != "free"
+	audio.main_story_active = scope == "main"
 
 func minimize_arcade_window() -> void:
 	if not arcade_audio_kind().is_empty():
 		minimize_window(current_window())
-		update_arcade_mix()
+		update_audio_mix()
 
 func minimize_window(window: Window) -> void:
 	if not window.visible or window.mode == Window.MODE_MINIMIZED:
@@ -1668,7 +1837,10 @@ func apply_mode(opening_position: Variant = null) -> void:
 			win.unfocusable=not arcade_open
 			restore_hwnd=true
 		arcade_resize_grip.visible = arcade_open
-		if not arcade_open:arcade_resize_initial_size=Vector2i.ZERO
+		place_arcade_resize_grip(arcade_open)
+		if not arcade_open:
+			arcade_resize_initial_size=Vector2i.ZERO
+			arcade_grip_pressed=false
 		if not win.borderless:
 			win.borderless=true
 			restore_hwnd=true
@@ -1767,7 +1939,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 		pet_anchor = null
 	if toast.visible:layout_notice()
 	applying_window=false;update_passthrough()
-	update_arcade_mix()
+	update_audio_mix()
 	update_garden_presentation()
 	set_hidden_audio(false)
 func resize_companion(opening_position: Variant = null) -> void:
@@ -1888,7 +2060,7 @@ func use_tool_slot(slot: int, quick: bool = false) -> void:
 	var target=model.quick_tool_target(id,cursor)
 	cancel_aim()
 	if target.is_empty():
-		notify("还没有受伤的守卫" if id=="radish_aid" else "还没有可打击的敌人")
+		notify_battle_failure("还没有受伤的守卫" if id=="radish_aid" else "还没有可打击的敌人")
 		return
 	aim_tool=id
 	confirm_aim(target.point,target.id)
@@ -1905,8 +2077,8 @@ func cancel_aim() -> void:
 func confirm_aim(p: Vector2, target: int) -> void:
 	if model.use_tool(aim_tool,p,target):
 		var id=aim_tool;cancel_aim();present_events();commit("",{"whistle_focus":"s5_bean_burst","radish_aid":"aid_pop","bean_bomb":"s5_bean_burst","radish_decoy":"s5_decoy","grass_hedge":"s5_hedge"}.get(id,"click"))
-	elif model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:notify("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
-	else:notify("没有有效目标 · 粮和次数保留")
+	elif model.state.battle.food<model.ACTIVE_SKILL_FOOD_COST:notify_battle_failure("施放主动技能需要 %d 粮" % model.ACTIVE_SKILL_FOOD_COST)
+	else:notify_battle_failure("没有有效目标 · 粮和次数保留")
 func economy_activity_seconds() -> float:
 	return float(model.state.camp.activity.get("economy_ms", 0.0)) / 1000.0
 
@@ -1962,12 +2134,11 @@ func _process(dt: float) -> void:
 	var native_minimized := DisplayServer.get_name() != "headless" and win.mode == Window.MODE_MINIMIZED
 	set_hidden_audio(minimized_to_tray or overlay_hidden or (native_minimized and arcade_audio_kind().is_empty()
 		and (not manage_open() or manage_window.mode == Window.MODE_MINIMIZED)))
-	update_arcade_mix()
+	update_audio_mix()
 	sync_typing_input(typing_mode() and not modal_open and (visible or typing_window_wait_until > 0))
 	if typing_listening and visible and typing_input.ready:
 		dispatch_typing_events(typing_events)
-	audio.volume=model.state.settings.volume;audio.desktop_mute=model.state.settings.camp_mute or typing_mode() or (model.state.mode == "pet" and not desktop_view.activity_open() and model.state.camp.pet_life.mode != "free");audio.desktop=small_mode();audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
-	audio.main_story_active = model.state.mode == "main"
+	audio.current="battle" if not small_mode() and not paused and model.state.battle.phase=="battle" else "garden"
 	if is_instance_valid(battle_result_effect):audio.current="result"
 	if dt>2:accumulator=0;battle_clock.reset()
 	else:
@@ -2055,7 +2226,7 @@ func combat_step() -> bool:
 		var terminal: bool = model.state.battle.phase in ["victory", "defeat"]
 		if economy_dev != null and model.state.battle.phase == "defeat":
 			economy_dev.bucket("campaign").failed_rounds += 1
-		if model.state.battle.phase == "victory" and model.state.battle.id not in model.state.profile.settled:
+		if model.state.battle.phase == "victory" and not battle_result_is_available(model.state.battle):
 			paused=true
 			if model.terminal_payment_pending:
 				save_failure = true
@@ -2081,6 +2252,8 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		elif event.kind=="s5_seal":audio.sound("s5_paper_seal",false)
 		elif event.kind=="s5_support_cast" and event.effect!="heal":
 			audio.sound({"move_up":"root_rustle","attack_down":"bell_chime","frozen":"s5_paper_seal"}[event.effect],false)
+		elif event.kind == "s7_mechanic_notice" and event.get("mechanic", "") not in ["cart_hit", "boss_warning", "boss_phase", "boss_interrupt"] and not small_mode():
+			notify(event.text)
 		if wave >= 0 and not event.has("wave"):
 			event["wave"] = wave
 		if tick >= 0 and not event.has("tick"):
@@ -2587,6 +2760,9 @@ func card_pack_sound(alias: String) -> void:
 		"reveal_rare":"s5_tide","reveal_sr":"bell_chime","reveal_ssr":"s5_bean_burst","results":"s5_cook_done"}.get(alias,"")
 	if not sound.is_empty():audio.sound(sound)
 func show_reward() -> void:s4_menu.reward()
+func battle_result_is_available(battle: Dictionary) -> bool:
+	return battle.get("editor_preview", false) or model.campaign.sample_entries.has(battle.level) or battle.id in model.state.profile.settled
+
 func start_or_resume() -> void:
 	if modal_open or arcade_hub_open or (small_mode() and desktop_view.activity_open()):return
 	if not model.is_s5():super.start_or_resume();return
@@ -2594,18 +2770,18 @@ func start_or_resume() -> void:
 	if b.phase=="goal":
 		model.complete_goal()
 		if b.phase=="goal":
-			notify("请收获成熟作物，目标不再推进生长")
+			notify("请在菜地对已成熟的订单作物点击「交货」" if b.get("mechanics", {}).has("orders") else "请收获成熟作物，目标不再推进生长")
 		elif commit("", ""):
 			play_battle_result()
 		return
 	if b.phase=="reward":show_reward();return
 	if b.phase in ["victory","defeat"]:
-		if b.phase == "victory" and b.id not in model.state.profile.settled and not model.settle():
+		if b.phase == "victory" and not battle_result_is_available(b) and not model.settle():
 			return
 		show_result()
 		return
 	if b.phase=="prep":
-		if not model.start_wave():notify("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
+		if not model.start_wave():notify_battle_failure("先在草垫上放置至少一位能攻击的伙伴，再开始守护");return
 		var active_lanes := {}
 		for spawn in model.wave_queue():
 			active_lanes[spawn.lane]=true
@@ -2669,9 +2845,16 @@ func finish_battle_result(battle: Dictionary, phase: String) -> void:
 func defeat_reason(battle: Dictionary) -> String:
 	var goal: Dictionary = battle.get("goal", {})
 	match goal.get("result", ""):
-		"failed_harvest": return "成熟作物不足 · 已收获 %d / 2 株" % battle.harvest_count
+		"failed_harvest":
+			if battle.get("mechanics", {}).has("orders"):
+				return "订单未交齐 · 还缺 " + main_view.MechanismUI.order_missing(model, battle)
+			return "成熟作物不足 · 已收获 %d / 2 株" % battle.harvest_count
 		"cart_lost": return "运菜车被破坏"
+		"boss_escaped": return "首领突破防线"
 		"basket_lost":
+			var dual: Dictionary = battle.get("mechanics", {}).get("dual", {})
+			if not dual.is_empty():
+				return "两只粮筐失守" if goal.hp[0] <= 0 and goal.hp[1] <= 0 else dual.names[0 if goal.hp[0] <= 0 else 1] + "失守"
 			if goal.hp[0] <= 0 and goal.hp[1] <= 0:
 				return "上下路粮筐失守"
 			return "上路粮筐失守" if goal.hp[0] <= 0 else "下路粮筐失守"
@@ -2686,7 +2869,11 @@ func show_result() -> void:
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
 	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
-	if model.is_s5():s4_menu.text(summary,{"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind],20)
+	if model.is_s5():
+		var progress: String = main_view.MechanismUI.progress_text(model, b, false)
+		if progress.is_empty():
+			progress = {"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind]
+		s4_menu.text(summary, progress, 20)
 	var feedback: String=b.get("feedback","")
 	var coins := result_coins(b)
 	if not won:
@@ -2720,7 +2907,11 @@ func show_result() -> void:
 		if progression.facilities_after == b.level:unlocks.append("路线设施")
 		if progression.third_plot_after == b.level:unlocks.append("第三块菜地")
 		if not unlocks.is_empty():s4_menu.text(summary, "下次主线出征开放 · " + "、".join(unlocks))
-	if not won and model.is_s5() and b.goal.result=="failed_harvest":s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
+	if not won and model.is_s5() and b.goal.result=="failed_harvest":
+		if b.get("mechanics", {}).has("orders"):
+			s4_menu.info_card(body, "下次出征的订单准备", "预留菜地给订单作物。最终清场后仍可交付已经成熟的作物。")
+		else:
+			s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
 	var next := next_level_id() if won else ""
 	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
 	if not won:
@@ -2796,8 +2987,12 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 	if small_mode():check.theme_type_variation="CompanionMenuCheck"
 	card.add_child(check)
 	check.toggled.connect(func(on):
-		model.state.settings[key]=on
 		check.text="已开启" if on else "已关闭"
+		if key == "global_mute" or key in WINDOW_MUTE_KEYS.values():
+			set_audio_mute(key, on)
+			notify("设置已更新")
+			return
+		model.state.settings[key]=on
 		commit("设置已更新")
 		if key=="large_text":
 			var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
@@ -2843,17 +3038,20 @@ func open_settings(scroll_offset: int = 0) -> void:
 	settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。")
 	settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。")
 	var audio_settings=s4_menu.card_section(body,"声音")
-	var sound=s4_menu.info_card(audio_settings,"游戏音量","")
-	var volume_label=s4_menu.text(sound,"音量 · %d%%" % roundi(model.state.settings.volume*100))
+	var scope: String = model.state.mode
+	var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
+	var sound=s4_menu.info_card(audio_settings,title,"")
+	var volume_label=s4_menu.text(sound,"")
 	var volume=HSlider.new()
 	volume.name="VolumeSlider"
-	volume.min_value=0;volume.max_value=1;volume.step=.05;volume.value=model.state.settings.volume
 	volume.custom_minimum_size=Vector2(200,32)
 	sound.add_child(volume)
-	volume.value_changed.connect(func(v):model.state.settings.volume=v;volume_label.text="音量 · %d%%" % roundi(v*100))
-	volume.drag_ended.connect(func(_changed):commit("音量已保存"))
+	bind_volume_slider(volume, volume_label, scope, "音量")
 	if small_mode():volume.theme_type_variation="CompanionMenuSlider"
-	settings_toggle(audio_settings,"桌边环境静音","camp_mute","在小院与桌宠模式中关闭环境声音。")
+	if scope == "main":
+		settings_toggle(audio_settings,"全局静音","global_mute","所有窗口音量立即归零。取消勾选后恢复各自的音量。")
+	elif WINDOW_MUTE_KEYS.has(scope):
+		settings_toggle(audio_settings,"静音",WINDOW_MUTE_KEYS[scope],"关闭当前模式的声音。")
 	var options=s4_menu.card_grid(s4_menu.card_section(body,"辅助与引导"),2)
 	for entry in [
 		["减少动作","reduced_motion","减少装饰动作与表现。"],
@@ -2965,6 +3163,11 @@ func choose_seed(index: int=0,desktop: bool=false) -> void:
 			detail = "%d 波成熟 · 收获 %d 粮" % [spec.main_waves, spec.main_food + terrain_bonus]
 			if terrain_bonus > 0:
 				detail += "\n含沃土 +%d 粮" % terrain_bonus
+			if model.half_leafy_bonus(crop_id):
+				detail += "\n「实穗」与「多装一点」各计半粮，凑满 1 粮时发放。"
+			var remaining: int = model.order_remaining(crop_id)
+			if remaining > 0:
+				detail += "\n订单还需 %d 株" % remaining
 		if crop_id==current:detail+="\n当前沿用的种子"
 		var packet = art.texture("crop_" + id) if model.Garden.NEW_CROPS.has(id) else cosmetic_visuals.scene_image(model.state.profile, "scene_seed", id)
 		var card=s4_menu.info_card(seeds,model.crop_name(id),detail,packet,Color("e7edce") if crop_id==current else Color("fff9eb"))
@@ -3006,16 +3209,24 @@ func close_editor() -> void:
 func start_editor_test(draft: Dictionary) -> void:
 	var issue=model.Campaign.validate(draft)
 	if not issue.is_empty():notify(issue);return
-	if not model.campaign.positions.has(draft.id):notify("请先在目录中登记关卡");return
+	var sample: bool = model.campaign.sample_entries.has(draft.id)
+	if not model.campaign.positions.has(draft.id) and not sample:
+		notify("请先在目录中登记关卡")
+		return
 	if not flush_save():show_storage_problem();return
 	editor_test_backup=model.state.duplicate(true);editor_current_id=draft.id
 	model.campaign.cached_levels[draft.id]=draft.duplicate(true)
-	model.state=model.state.duplicate(true)
-	for id in model.campaign.predecessors(draft.id):
-		if not id in model.state.profile.cleared:model.state.profile.cleared.append(id);model.unlock_clear(id)
-	var ok=model.start_mission(false,draft.id)
+	var ok: bool
+	if sample:
+		ok = model.start_campaign_preview(draft.id, false, false, editor_growth_profile)
+	else:
+		model.state=model.state.duplicate(true)
+		for id in model.campaign.predecessors(draft.id):
+			if not id in model.state.profile.cleared:model.state.profile.cleared.append(id);model.unlock_clear(id)
+		ok = model.start_mission(false,draft.id)
 	model.campaign.cached_levels.erase(draft.id)
 	if not ok:model.state=editor_test_backup;editor_test_backup={};notify("无法开始验证");return
+	model.state.battle.editor_preview = true
 	editor_layer.hide();close_modal();main_view.show();main_view.rebuild();paused=false;notify("关卡验证 · 不写入玩家进度，底部可返回编辑器")
 ## 滚动条以前是引擎默认的深灰，和纸质界面完全不是一套语言。
 ## 这里只在 ui_theme 上登记一次，所有 ScrollContainer 共用。

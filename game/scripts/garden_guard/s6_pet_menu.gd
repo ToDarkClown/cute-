@@ -71,7 +71,7 @@ func show_typing() -> void:
 	_gap(body, 10)
 	app.build_window_size_control(body, "typing", 13)
 	_gap(body, 8)
-	_toggle_row(body, "静音", bool(app.model.state.settings.camp_mute), _set_mute)
+	_toggle_row(body, "静音", bool(app.model.state.settings.get("typing_mute", true)), _set_mute)
 	_gap(body, 6)
 	if _typing_choices().size() >= 2:
 		_row(body, "s5_mode_pet", "更换伙伴", typing_companions)
@@ -198,10 +198,16 @@ func settings() -> void:
 		app.apply_mode()
 		app.commit("", "")
 		settings())
-	_toggle_row(body, "环境静音", bool(settings.camp_mute), func(on: bool) -> void:
-		settings.camp_mute = on
-		app.audio.desktop_mute = on
-		app.commit("", "")
+	var caption := _label(body, "", 13, Kit.INK)
+	var volume := HSlider.new()
+	volume.name = "PetVolumeSlider"
+	volume.theme_type_variation = "CompanionMenuSlider"
+	volume.custom_minimum_size.y = 26
+	body.add_child(volume)
+	app.bind_volume_slider(volume, caption, size_mode, "打字模式音量" if app.typing_mode() else "桌宠音量")
+	var mute_key := "typing_mute" if app.typing_mode() else "pet_mute"
+	_toggle_row(body, "静音", bool(settings.get(mute_key, true)), func(on: bool) -> void:
+		app.set_audio_mute(mute_key, on)
 		settings())
 	_toggle_row(body, "减少动作", bool(settings.reduced_motion), func(on: bool) -> void:
 		settings.reduced_motion = on
@@ -786,9 +792,7 @@ func _care(kind: String) -> void:
 	view.interact(kind)
 
 func _set_mute(on: bool) -> void:
-	app.model.state.settings.camp_mute = on
-	app.audio.desktop_mute = on
-	app.commit("", "")
+	app.set_audio_mute("typing_mute", on)
 	show_typing()
 
 func _set_mode(id: String) -> void:
@@ -863,6 +867,6 @@ func _pet_status() -> String:
 	return "发呆中"
 
 func _typing_status() -> String:
-	if app.model.state.settings.camp_mute:
+	if app.effective_volume("typing") <= 0.0:
 		return "安静地陪你敲键盘 · 已静音"
 	return "跟着你的节奏敲键盘"

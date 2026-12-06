@@ -592,7 +592,7 @@ func construction(parent: Container) -> void:
 	var grid := page_grid(section, 2)
 	for id in m.Growth.config().garden:
 		var item: Dictionary = m.Growth.items()[id]
-		var offer: Dictionary = m.Growth.offer(m.state.profile, id)
+		var offer: Dictionary = m.growth_offer(id)
 		var card := page_card(grid, item.name + " · %d/%d" % [offer.rank, offer.maximum], m.Growth.active_text(id, offer.rank))
 		if not offer.maxed:
 			page_line(card, "每级提升 · " + offer.next.text)
@@ -600,7 +600,8 @@ func construction(parent: Container) -> void:
 			var next: Dictionary = m.Growth.level(id, rank_index)
 			page_line(card, "Lv.%d · %s · %s 金币" % [rank_index, m.Growth.gate_label(next.gate), m.Economy.format(int(next.cost))])
 		var text := "升至 Lv.%d" % (offer.rank + 1) if offer.ready else String(offer.reason)
-		page_action(card, text, buy_construction.bind(id, offer.rank + 1), offer.ready, not offer.ready or app.store.blocked or app.save_failure)
+		var action := page_action(card, text, buy_construction.bind(id, offer.rank + 1), offer.ready, not offer.ready or app.store.blocked or app.save_failure)
+		action.name = "GardenBuild_" + id
 	page_line(section, "自动收种按小院实际运行时间补充额度，关闭游戏后暂停。单田额度上限为每小时补充量加 4 株。", 13, Kit.INK_MUTED)
 
 func buy_construction(id: String, target: int) -> void:
@@ -1082,21 +1083,14 @@ func settings() -> void:
 		button.set_pressed_no_signal(app.garden_fps() == fps)
 
 	var audio := page_section(center.content, "声音")
-	var sound := page_card(audio, "游戏音量", "", app.art.texture("s5_camp_snack"))
-	var label := page_line(sound, "音量 · %d%%" % roundi(float(m.state.settings.volume) * 100), 13)
+	var sound := page_card(audio, "小院音量", "", app.art.texture("s5_camp_snack"))
+	var label := page_line(sound, "", 13)
 	var slider := HSlider.new()
 	slider.name = "ManageVolume"
-	slider.min_value = 0.0
-	slider.max_value = 1.0
-	slider.step = .05
-	slider.value = float(m.state.settings.volume)
 	slider.custom_minimum_size = Vector2(240, 28)
-	slider.value_changed.connect(func(value: float) -> void:
-		m.state.settings.volume = value
-		label.text = "音量 · %d%%" % roundi(value * 100))
-	slider.drag_ended.connect(func(_changed: bool) -> void: app.commit("音量已保存"))
 	sound.add_child(slider)
-	settings_toggle(audio, "桌边环境静音", "camp_mute", "在小院与桌宠模式中关闭环境声音。")
+	app.bind_volume_slider(slider, label, "garden", "音量")
+	settings_toggle(audio, "小院静音", "camp_mute", "关闭小院的声音。")
 
 	var assist := page_section(center.content, "辅助与引导")
 	var options := page_grid(assist, 2)
@@ -1155,8 +1149,12 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 	check.focus_mode = Control.FOCUS_NONE
 	card.add_child(check)
 	check.toggled.connect(func(on: bool) -> void:
-		m.state.settings[key] = on
 		check.text = "已开启" if on else "已关闭"
+		if key == "camp_mute":
+			app.set_audio_mute(key, on)
+			app.notify("设置已更新")
+			return
+		m.state.settings[key] = on
 		app.commit("设置已更新")
 		if key == "large_text":
 			app.refresh_text_size()

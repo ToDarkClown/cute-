@@ -48,7 +48,7 @@ func set_muted(value: bool) -> void:
 	muted = value
 
 func cue(key: String, level: int = 0) -> void:
-	if muted or voices.is_empty() or not CUES.has(key) or service == null or service.volume <= 0.0:
+	if muted or voices.is_empty() or not CUES.has(key) or service == null or service.playback_muted():
 		return
 	var now := Time.get_ticks_msec()
 	if now < int(after.get(key, 0)):
@@ -64,8 +64,5 @@ func cue(key: String, level: int = 0) -> void:
 		if player.playing:
 			continue
 		after[key] = now + int(GAP.get(key, 60))
-		player.stream = spec[0]
-		player.volume_db = linear_to_db(maxf(0.0001, float(service.volume) * float(spec[2])))
-		player.pitch_scale = maxf(0.5, float(spec[1]) + rise)
-		player.play()
+		service.play_effect(player, spec[0], maxf(0.5, float(spec[1]) + rise), spec[2])
 		return

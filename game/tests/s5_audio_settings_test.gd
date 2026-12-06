@@ -1,0 +1,117 @@
+extends SceneTree
+
+const AppScene := preload("res://scenes/garden_guard/app.tscn")
+
+var assertions := 0
+var failures: Array[String] = []
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func check(ok: bool, message: String) -> void:
+	assertions += 1
+	if not ok:
+		failures.append(message)
+		push_error(message)
+
+func slider_is(slider: HSlider, gain: float, editable: bool) -> bool:
+	var caption := slider.get_parent().get_child(slider.get_index() - 1) as Label
+	return is_equal_approx(slider.value, gain) and slider.editable == editable \
+		and caption.text.ends_with("%d%%" % roundi(gain * 100.0))
+
+func bus_has_gain(bus: int, gain: float) -> bool:
+	return not AudioServer.is_bus_mute(bus) and is_equal_approx(AudioServer.get_bus_volume_db(bus), linear_to_db(gain))
+
+func run() -> void:
+	if "--test-user" not in OS.get_cmdline_user_args():
+		quit(1)
+		return
+	var app := AppScene.instantiate()
+	root.add_child(app)
+	var deadline := Time.get_ticks_msec() + 12000
+	while app.main_view.board == null and Time.get_ticks_msec() < deadline:
+		await process_frame
+	app.close_modal()
+	app.open_settings()
+	var main := app.find_child("VolumeSlider", true, false) as HSlider
+	var global_mute := app.find_child("Setting_global_mute", true, false) as CheckBox
+	var window_bus := AudioServer.get_bus_index(app.audio.WINDOW_BUS)
+	var arcade_bus := AudioServer.get_bus_index(app.audio.ARCADE_BUS)
+	var output_bus := AudioServer.get_bus_index(app.audio.OUTPUT_BUS)
+	check(slider_is(main, .65, true) and bus_has_gain(window_bus, .65), "Main starts at its saved gain")
+	main.value = 0.0
+	check(slider_is(main, 0.0, true) and AudioServer.is_bus_mute(window_bus), "Main slider at zero silences its bus")
+	global_mute.button_pressed = true
+	check(slider_is(main, 0.0, false) and AudioServer.is_bus_mute(output_bus), "Main checkbox mutes the output and locks zero")
+	app.set_hidden_audio(true)
+	app.set_hidden_audio(false)
+	check(AudioServer.is_bus_mute(output_bus), "Restoring a hidden window preserves global mute")
+
+	app.start_arcade_game("play_sky")
+	await process_frame
+	var sky := app.desktop_view.find_child("ArcadeVolumeSlider", true, false) as HSlider
+	check(slider_is(sky, 0.0, false) and AudioServer.is_bus_mute(arcade_bus), "An arcade opened while globally muted displays zero")
+	app.set_audio_mute("global_mute", false)
+	check(slider_is(sky, 1.0, true) and bus_has_gain(arcade_bus, 1.0) and not app.audio.playback_muted(),
+		"Restoring arcade sound does not depend on main volume")
+	sky.value = .37
+	check(slider_is(sky, .37, true) and bus_has_gain(arcade_bus, .37), "Arcade slider changes its own bus")
+	check(is_zero_approx(app.effective_volume("main")) and is_equal_approx(app.effective_volume("play_pea"), 1.0),
+		"Arcade volume leaves main and another arcade independent")
+	app.desktop_view.exit_activity()
+	await process_frame
+
+	app.switch_mode("garden")
+	app.open_manage_center("settings")
+	var garden := app.manage_window.find_child("ManageVolume", true, false) as HSlider
+	var garden_mute := app.manage_window.find_child("Setting_camp_mute", true, false) as CheckBox
+	check(slider_is(garden, 0.0, false), "A locally muted garden displays zero")
+	garden_mute.button_pressed = false
+	garden.value = .42
+	check(slider_is(garden, .42, true) and bus_has_gain(window_bus, .42), "Garden slider adjusts only the garden")
+	app.close_manage_center()
+
+	app.switch_mode("pet")
+	app.s4_menu.pet_menu_ui().settings()
+	var pet := app.companion_menu.find_child("PetVolumeSlider", true, false) as HSlider
+	check(slider_is(pet, 0.0, false), "Pet keeps its mute after the garden is unmuted")
+	app.set_audio_mute("pet_mute", false)
+	pet.value = .71
+	check(slider_is(pet, .71, true) and bus_has_gain(window_bus, .71), "Pet has a separate gain")
+	app.switch_mode("typing")
+	app.s4_menu.pet_menu_ui().settings()
+	var typing := app.companion_menu.find_child("PetVolumeSlider", true, false) as HSlider
+	check(slider_is(typing, 0.0, false), "Typing keeps its independent default mute")
+	app.set_audio_mute("typing_mute", false)
+	typing.value = .24
+	check(slider_is(typing, .24, true) and bus_has_gain(window_bus, .24), "Typing adjusts its own gain")
+	app.switch_mode("main")
+	app.open_settings()
+	main = app.find_child("VolumeSlider", true, false) as HSlider
+	global_mute = app.find_child("Setting_global_mute", true, false) as CheckBox
+	main.value = .8
+	global_mute.button_pressed = true
+	for scope in ["main", "garden", "pet", "typing", "play_sky", "play_pea", "play_pack"]:
+		check(is_zero_approx(app.effective_volume(scope)), scope + " has zero effective volume under global mute")
+	while app.save_thread != null:
+		await process_frame
+	var saved: Dictionary = app.store.load_state()
+	check(saved.settings.global_mute and is_equal_approx(saved.settings.volume, .8)
+		and is_equal_approx(saved.settings.garden_volume, .42) and is_equal_approx(saved.settings.pet_volume, .71)
+		and is_equal_approx(saved.settings.typing_volume, .24) and is_equal_approx(saved.settings.arcade_volumes.play_sky, .37),
+		"Saving under global mute preserves every individual volume")
+	global_mute.button_pressed = false
+	check(slider_is(main, .8, true) and bus_has_gain(window_bus, .8), "Unchecking global mute restores the main gain")
+
+	var legacy: Dictionary = app.model.state.duplicate(true)
+	for key in ["garden_volume", "pet_volume", "typing_volume", "pet_mute", "typing_mute", "global_mute"]:
+		legacy.settings.erase(key)
+	var migrated: Dictionary = app.model.migrate(legacy)
+	check(is_equal_approx(migrated.settings.garden_volume, .8) and is_equal_approx(migrated.settings.pet_volume, .8)
+		and not migrated.settings.global_mute and is_equal_approx(migrated.settings.arcade_volumes.play_sky, .37),
+		"Legacy saves inherit desktop volumes once and retain arcade settings")
+
+	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
+	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures}))
+	report.close()
+	quit(0 if failures.is_empty() else 1)

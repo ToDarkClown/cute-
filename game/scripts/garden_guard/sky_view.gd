@@ -269,9 +269,7 @@ func world_seed() -> int:
 	return int(app.model.state.camp.get("arcade_seed", 1))
 
 func muted() -> bool:
-	# camp_mute 是「桌边环境静音」，只关闭小院/桌宠的环境声，
-	# 不能连带把玩家主动打开的小游戏一起变哑。
-	return app.audio == null or app.audio.volume <= 0 or app.model.state.settings.volume <= 0
+	return app.audio == null or app.audio.playback_muted()
 
 func set_music(kind: String) -> void:
 	if kind == music_kind:

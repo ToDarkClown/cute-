@@ -996,7 +996,8 @@ func toggle_furniture_music() -> void:
 func update_furniture_music(dt: float) -> void:
 	if not furniture_music:
 		return
-	if app.audio.desktop_mute or app.audio.volume <= 0.0 or app.model.state.settings.camp_mute:
+	var muted: bool = app.audio.desktop_mute or app.audio.playback_muted()
+	if muted:
 		furniture_player.stop()
 	furniture_note_wait -= dt
 	if furniture_note_wait > 0.0:
@@ -1006,7 +1007,7 @@ func update_furniture_music(dt: float) -> void:
 		return
 	if is_instance_valid(furniture) and furniture_note in [0, 3]:
 		furniture.show_note()
-	if DisplayServer.get_name() != "headless" and not app.audio.desktop_mute and not app.model.state.settings.camp_mute and app.audio.volume > 0.0:
+	if DisplayServer.get_name() != "headless" and not muted:
 		app.audio.play_effect(furniture_player, preload("res://assets/audio/s3/bell_chime.wav"), MELODY[furniture_note], .21)
 	furniture_note += 1
 	furniture_note_wait = .58
