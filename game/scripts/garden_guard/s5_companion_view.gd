@@ -290,6 +290,12 @@ func add_arcade_toolbar(parent: Control, right: float, top: float, height: float
 		dress_arcade_toolbar_button(button, item[0])
 
 func dress_arcade_toolbar_button(button: Button, icon: String) -> void:
+	button.add_theme_stylebox_override("normal", Kit.Journal.style("btn_round_secondary_normal"))
+	button.add_theme_stylebox_override("disabled", Kit.Journal.style("btn_round_secondary_disabled"))
+	button.add_theme_stylebox_override("hover", Kit.Journal.style("btn_round_secondary_hover"))
+	button.add_theme_stylebox_override("pressed", Kit.Journal.style("btn_round_secondary_pressed"))
+	button.add_theme_stylebox_override("hover_pressed", Kit.Journal.style("btn_round_secondary_pressed"))
+	button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(14))
 	button.draw.connect(draw_arcade_icon.bind(button, icon))
 
 func build_arcade_volume_panel(parent: Control, kind: String, right: float, top: float, height: float) -> Panel:
@@ -300,7 +306,7 @@ func build_arcade_volume_panel(parent: Control, kind: String, right: float, top:
 	panel.z_index = 36
 	panel.position = Vector2(right - WIDTH, top + height + 6 if top < 100 else top - HEIGHT - 6)
 	panel.size = Vector2(WIDTH, HEIGHT)
-	panel.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 10, 1, 2))
+	panel.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
 	parent.add_child(panel)
 	var caption: Label = app.label(panel, "", Vector2(12, 6), 13)
 	caption.add_theme_color_override("font_color", Kit.INK)
@@ -310,6 +316,7 @@ func build_arcade_volume_panel(parent: Control, kind: String, right: float, top:
 	slider.size = Vector2(WIDTH - 24, 24)
 	panel.add_child(slider)
 	app.bind_volume_slider(slider, caption, kind, "本小游戏音量")
+	Kit.Journal.dress_slider(slider)
 	panel.hide()
 	return panel
 
