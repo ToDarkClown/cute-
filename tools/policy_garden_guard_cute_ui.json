@@ -456,6 +456,18 @@
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/bowl.svg",
       "token": "bowl"
     },
+    "color/chair": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s6_pet_menu.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "1227ec412796a5130935f846e729ea73a52d1735be56a7b8819f7566d996226a",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/chair.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/chair.svg",
+      "token": "color/chair"
+    },
     "color/check": {
       "canvas": [
         24,
@@ -587,6 +599,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/minus.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/minus.svg",
       "token": "color/minus"
+    },
+    "color/moon": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s6_pet_menu.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "261353eda2ce5261fd50211272975ae235b1a22708951eb88d5f4792c6cb572c",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/moon.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/moon.svg",
+      "token": "color/moon"
     },
     "color/motion": {
       "canvas": [
@@ -767,6 +791,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/star.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/star.svg",
       "token": "star"
+    },
+    "color/swap": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s6_pet_menu.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "9c2410cc9ef9a9620cb0160980c1ca777cd69de1cd0e2e2be11283bd78444871",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/swap.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/swap.svg",
+      "token": "color/swap"
     },
     "color/sword": {
       "canvas": [

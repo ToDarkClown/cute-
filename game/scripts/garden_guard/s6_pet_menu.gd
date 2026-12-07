@@ -44,23 +44,27 @@ func show_pet() -> void:
 	_header(body, actor, _actor_name(actor), _pet_status())
 	_gap(body, 10)
 	var quick := _hbox(body, 6)
-	_tile(quick, "hand_icon", "摸摸", _care.bind("pet"))
-	_tile(quick, "s5_camp_snack", "喂食", _care.bind("feed"))
+	_tile(quick, "color/paw", "摸摸", _care.bind("pet"))
+	_tile(quick, "color/bowl", "喂食", _care.bind("feed"))
 	var resting: bool = bool(app.model.state.camp.sleep) or _pet_mode() == "rest"
-	_tile(quick, "s5_camp_sleep", "唤醒" if resting else "休息", _care.bind("sleep"))
+	_tile(quick, "color/moon", "唤醒" if resting else "休息", _care.bind("sleep"))
 	_gap(body, 12)
 	_section(body, "个性化")
 	var personal := _hbox(body, 6)
-	_tile(personal, "s5_mode_pet", "更换伙伴", companions)
-	_tile(personal, "supply_satchel", "更换装扮", func() -> void: cosmetics(""))
-	_tile(personal, "s5_pet_cushion", "桌面家具", furniture)
+	_tile(personal, "color/swap", "更换伙伴", companions)
+	_tile(personal, "color/shirt", "更换装扮", func() -> void: cosmetics(""))
+	_tile(personal, "color/chair", "桌面家具", furniture)
 	_gap(body, 12)
 	_section(body, "桌宠")
 	var grid := _grid(body, 2, 6)
-	_row(grid, "settings_button", "桌宠设置", settings)
-	_row(grid, "s5_typing_slender_head", "切换打字模式", func() -> void: app.switch_mode("typing"))
-	_row(grid, "play_button", "返回游戏", func() -> void: app.switch_mode("main"))
-	_row(grid, "cancel_button", "隐藏桌宠", app.hide_desktop)
+	_row(grid, "color/settings", "桌宠设置", settings)
+	_row(grid, "color/keyboard", "切换打字模式", func() -> void: app.switch_mode("typing"))
+	_row(grid, "color/house", "返回游戏", func() -> void: app.switch_mode("main"))
+	var hide := _row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
+	hide.add_theme_color_override("font_color", Kit.DANGER)
+	hide.add_theme_color_override("font_hover_color", Kit.DANGER)
+	hide.add_theme_color_override("icon_normal_color", Kit.DANGER)
+	hide.add_theme_color_override("icon_hover_color", Kit.DANGER)
 	app.fit_compact_menu(body)
 
 func show_typing() -> void:
@@ -74,13 +78,17 @@ func show_typing() -> void:
 	_toggle_row(body, "静音", bool(app.model.state.settings.get("typing_mute", true)), _set_mute)
 	_gap(body, 6)
 	if _typing_choices().size() >= 2:
-		_row(body, "s5_mode_pet", "更换伙伴", typing_companions)
+		_row(body, "color/swap", "更换伙伴", typing_companions)
 		_gap(body, 6)
 	var grid := _grid(body, 2, 6)
-	_row(grid, "settings_button", "桌宠设置", settings)
-	_row(grid, "s5_mode_pet", "切换陪伴模式", func() -> void: app.switch_mode("pet"))
-	_row(grid, "play_button", "返回游戏", func() -> void: app.switch_mode("main"))
-	_row(grid, "cancel_button", "隐藏桌宠", app.hide_desktop)
+	_row(grid, "color/settings", "桌宠设置", settings)
+	_row(grid, "color/paw", "切换陪伴模式", func() -> void: app.switch_mode("pet"))
+	_row(grid, "color/house", "返回游戏", func() -> void: app.switch_mode("main"))
+	var hide := _row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
+	hide.add_theme_color_override("font_color", Kit.DANGER)
+	hide.add_theme_color_override("font_hover_color", Kit.DANGER)
+	hide.add_theme_color_override("icon_normal_color", Kit.DANGER)
+	hide.add_theme_color_override("icon_hover_color", Kit.DANGER)
 	app.fit_compact_menu(body)
 
 func _typing_actor() -> String:
@@ -205,6 +213,7 @@ func settings() -> void:
 	volume.custom_minimum_size.y = 26
 	body.add_child(volume)
 	app.bind_volume_slider(volume, caption, size_mode, "打字模式音量" if app.typing_mode() else "桌宠音量")
+	Kit.Journal.dress_slider(volume)
 	var mute_key := "typing_mute" if app.typing_mode() else "pet_mute"
 	_toggle_row(body, "静音", bool(settings.get(mute_key, true)), func(on: bool) -> void:
 		app.set_audio_mute(mute_key, on)
@@ -258,11 +267,7 @@ func _header(parent: Container, actor: String, title: String, subtitle: String) 
 	row.add_theme_constant_override("separation", 10)
 	row.custom_minimum_size.y = 46
 	parent.add_child(row)
-	var chip := PanelContainer.new()
-	chip.custom_minimum_size = Vector2(46, 46)
-	var chip_style := Kit.paper(Color("f4e9d2"), Color("ddc8a6"), 11, 1)
-	chip_style.set_content_margin_all(3)
-	chip.add_theme_stylebox_override("panel", chip_style)
+	var chip := Kit.Journal.fixed_art("res_icon_ring", Vector2(50, 52))
 	row.add_child(chip)
 	var frame := TextureRect.new()
 	frame.texture = app.art.portrait(actor)
@@ -271,6 +276,11 @@ func _header(parent: Container, actor: String, title: String, subtitle: String) 
 	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chip.add_child(frame)
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.offset_left = 7
+	frame.offset_right = -7
+	frame.offset_top = 6
+	frame.offset_bottom = -9
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 1)
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -386,19 +396,19 @@ func _section(parent: Container, title: String) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	parent.add_child(row)
-	var line := ColorRect.new()
-	line.color = Color("e6d5b8")
-	line.custom_minimum_size = Vector2(12, 1)
+	var line := Panel.new()
+	line.custom_minimum_size = Vector2(12, 3)
 	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_theme_stylebox_override("panel", Kit.Journal.style("rule_dotted"))
 	row.add_child(line)
 	_label(row, title, 11, Kit.INK_MUTED)
-	var rest := ColorRect.new()
-	rest.color = Color("e6d5b8")
-	rest.custom_minimum_size = Vector2(0, 1)
+	var rest := Panel.new()
+	rest.custom_minimum_size = Vector2(0, 3)
 	rest.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	rest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rest.add_theme_stylebox_override("panel", Kit.Journal.style("rule_dotted"))
 	row.add_child(rest)
 	_gap(parent, 4)
 
@@ -431,7 +441,7 @@ func _tile(parent: Container, alias: String, title: String, action: Callable, he
 	box.offset_bottom = -4
 	button.add_child(box)
 	var icon := TextureRect.new()
-	icon.texture = app.art.texture(alias)
+	icon.texture = Kit.Journal.texture(alias) if alias.begins_with("color/") else app.art.texture(alias)
 	icon.custom_minimum_size = Vector2(23, 23)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -456,7 +466,7 @@ func _row(parent: Container, alias: String, title: String, action: Callable, dis
 	button.tooltip_text = title
 	button.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 9)
-	button.icon = app.art.texture(alias)
+	button.icon = Kit.Journal.texture(alias) if alias.begins_with("color/") else app.art.texture(alias)
 	button.expand_icon = true
 	button.add_theme_constant_override("icon_max_width", 18)
 	parent.add_child(button)
