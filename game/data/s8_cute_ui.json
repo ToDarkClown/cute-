@@ -775,11 +775,17 @@
   "color/bowl": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/bowl.svg"
   },
+  "color/check": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/check.svg"
+  },
   "color/eye": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/eye.svg"
   },
   "color/fence": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/fence.svg"
+  },
+  "color/flag": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/flag.svg"
   },
   "color/gamepad": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/gamepad.svg"
@@ -787,11 +793,17 @@
   "color/heart": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/heart.svg"
   },
+  "color/help": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/help.svg"
+  },
   "color/house": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/house.svg"
   },
   "color/keyboard": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/keyboard.svg"
+  },
+  "color/lock": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/lock.svg"
   },
   "color/minus": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/minus.svg"
@@ -808,14 +820,26 @@
   "color/pin": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/pin.svg"
   },
+  "color/play": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/play.svg"
+  },
+  "color/satchel": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/satchel.svg"
+  },
   "color/settings": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/settings.svg"
+  },
+  "color/shirt": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/shirt.svg"
   },
   "color/shop": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/shop.svg"
   },
   "color/sickle": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sickle.svg"
+  },
+  "color/skill": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/skill.svg"
   },
   "color/sound": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sound.svg"
@@ -840,6 +864,9 @@
   },
   "color/trophy": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/trophy.svg"
+  },
+  "color/warning": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/warning.svg"
   },
   "color/window": {
     "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/window.svg"
@@ -978,6 +1005,32 @@
       46
     ],
     "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_hover.png",
+    "tile": true,
+    "visible": [
+      80,
+      80
+    ]
+  },
+  "panel_card_locked": {
+    "content": [
+      14,
+      12,
+      14,
+      12
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      18
+    ],
+    "slice": [
+      30,
+      24,
+      30,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_locked.png",
     "tile": true,
     "visible": [
       80,
@@ -1186,6 +1239,32 @@
       12
     ],
     "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_muted.png",
+    "tile": false,
+    "visible": [
+      60,
+      22
+    ]
+  },
+  "pill_rose": {
+    "content": [
+      9,
+      2,
+      9,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      13,
+      12,
+      13,
+      12
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_rose.png",
     "tile": false,
     "visible": [
       60,

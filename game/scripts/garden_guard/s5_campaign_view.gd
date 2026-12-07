@@ -1,4 +1,6 @@
 extends RefCounted
+const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = Kit.Journal
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 
 class Thumbnail extends Control:
@@ -21,7 +23,7 @@ func show_chapter(index: int) -> void:
 	var chapters: Array = m.campaign.chapter_rows
 	if chapters.is_empty(): return
 	chapter = clampi(index, 0, chapters.size() - 1)
-	var body = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ids().size(), false, false, 1120)
+	var body = app.s4_menu.page("百夜守田 · %d关" % m.campaign.ids().size(), false, false, 1120, true)
 	var header := HBoxContainer.new()
 	body.add_child(header)
 	var selector=OptionButton.new();selector.custom_minimum_size=Vector2(420,42);selector.size_flags_horizontal=Control.SIZE_SHRINK_BEGIN
@@ -45,12 +47,28 @@ func show_chapter(index: int) -> void:
 		var id=entry.id;var l=m.campaign.level(id);var available=m.available_level(id);var won=id in m.state.profile.cleared
 		if available:
 			maps[l.map] = true
-		var card=Button.new();card.custom_minimum_size=Vector2(204,204);card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.disabled=not available;grid.add_child(card)
+		var card=Button.new();card.custom_minimum_size=Vector2(204,204);card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.disabled=not available
+		for state in ["normal", "disabled"]:
+			card.add_theme_stylebox_override(state, Journal.style("panel_card" if available else "panel_card_locked"))
+		card.add_theme_stylebox_override("hover", Journal.style("panel_card_hover"))
+		card.add_theme_stylebox_override("pressed", Journal.style("panel_card_selected"))
+		card.add_theme_stylebox_override("focus", Journal.focus_ring(14))
+		card.add_theme_color_override("font_color", Kit.INK)
+		grid.add_child(card)
 		card.tooltip_text="%s\n%d个入口 · %d波 · 初粮%d · 最多%d人\n%s\n%s" % [l.name,l.recipe.variants[0].paths.size(),l.waves.size(),l.initial_food,l.team_cap,l.get("note",l.recipe.name),"已通关，可重玩" if won else "点选进入布阵" if available else "先通关 "+str(l.unlock_after)]
 		var title=app.label(card,l.name,Vector2(9,8),14);title.size=Vector2(185,25);title.clip_text=true
 		var thumb=Thumbnail.new();thumb.level=l;thumb.position=Vector2(9,38);thumb.size=Vector2(185,112);thumb.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(thumb)
 		var goal={"survive":"守仓","harvest":"收获","escort":"护送","dual":"双筐"}[l.goal]
 		var info=app.label(card,("已通关 · " if won else "布阵 · " if available else "锁定 · ")+"%d路 / %d波 · %s" % [l.recipe.variants[0].paths.size(),l.waves.size(),goal],Vector2(9,163),13);info.size=Vector2(185,34);info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		info.add_theme_color_override("font_color", Kit.INK_SOFT)
+		var mark := TextureRect.new()
+		mark.texture = Journal.texture("color/check" if won else "color/lock" if not available else "color/flag")
+		mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		mark.position = Vector2(172, 9)
+		mark.size = Vector2(20, 20)
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(mark)
 		if not available:thumb.modulate.a=.55
 		card.pressed.connect(func():enter(id))
 	for map_id in maps:
@@ -82,7 +100,7 @@ func enter(id: String) -> void:
 		begin.call()
 
 func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text: String = "进入布阵", can_return: bool = true) -> void:
-	var body: VBoxContainer = app.s4_menu.page("出征简报", false, not begin.is_valid(), 820)
+	var body: VBoxContainer = app.s4_menu.page("出征简报", false, not begin.is_valid(), 820, true)
 	MechanismUI.add_deployment_briefing(app.s4_menu, body, app.model, level)
 	if begin.is_valid():
 		app.modal_actions.alignment = BoxContainer.ALIGNMENT_END
@@ -97,7 +115,7 @@ func show_mechanics(level: Dictionary, begin: Callable = Callable(), action_text
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.custom_minimum_size = Vector2(184, 46)
 func legacy_levels() -> void:
-	var m=app.model;var body=app.s4_menu.page("经典12关 · 保留原有目标与进度",false,true,900)
+	var m=app.model;var body=app.s4_menu.page("经典12关 · 保留原有目标与进度",false,true,900,true)
 	var grid=app.s4_menu.card_grid(body,3)
 	for l in m.s5.levels:
 		var id=l.id;var available=m.available_level(id);var won=id in m.state.profile.cleared

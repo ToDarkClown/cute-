@@ -9,6 +9,7 @@ const Garden=preload("res://scripts/garden_guard/s5_garden.gd")
 const FruitResult=preload("res://scripts/garden_guard/s5_fruit_win_effect.gd")
 const RewardText=preload("res://scripts/garden_guard/s5_reward_text.gd")
 const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal=Kit.Journal
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
 const WISH_REWARDS := {"photo": "照片", "hanging": "挂饰", "theme": "小院配色"}
 const FEATURE_TINT := Color("edf1dd")
@@ -29,7 +30,7 @@ const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 var recipe_selected="leaf_roll"
 var garden_section="种植"
 var tool_slot_selected=0
-func page(title: String, _camp: bool = false, dismiss: bool = true, width: float = 680, journal: bool = false) -> VBoxContainer:
+func page(title: String, _camp: bool = false, dismiss: bool = true, width: float = 680, journal: bool = true) -> VBoxContainer:
 	if app.small_mode():return app.open_companion_menu(title,dismiss,600)
 	return app.open_content_modal(title, dismiss, width, 0.0, journal)
 
@@ -46,9 +47,22 @@ func card_section(body: VBoxContainer, title: String) -> VBoxContainer:
 	var section := VBoxContainer.new()
 	section.add_theme_constant_override("separation", 8)
 	body.add_child(section)
-	var heading := text(section, title, 19)
-	heading.add_theme_color_override("font_color", Color("52603d"))
-	section.add_child(HSeparator.new())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	section.add_child(row)
+	var heading := Label.new()
+	heading.text = title
+	heading.add_theme_font_size_override("font_size", 17 + (2 if app.model.state.settings.large_text else 0))
+	heading.add_theme_color_override("font_color", Kit.INK)
+	heading.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(heading)
+	var rail := Panel.new()
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.custom_minimum_size = Vector2(1, 4)
+	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rail.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rail.add_theme_stylebox_override("panel", Journal.style("rule_dotted"))
+	row.add_child(rail)
 	return section
 
 func foldable_section(body: VBoxContainer, title: String) -> FoldableContainer:
@@ -85,8 +99,15 @@ func info_card(parent: Container, title: String, description: String, icon: Text
 	for edge in [SIDE_LEFT, SIDE_RIGHT]:style.set_content_margin(edge,12)
 	for edge in [SIDE_TOP, SIDE_BOTTOM]:style.set_content_margin(edge,vertical_padding)
 	surface.add_theme_stylebox_override("panel",style)
-	if not journal_id.is_empty():
-		Kit.Journal.apply_surface(surface, journal_id)
+	var skin_id := journal_id
+	if skin_id.is_empty() and not app.small_mode():
+		skin_id = "panel_card"
+	if not skin_id.is_empty():
+		var skin := Kit.Journal.style(skin_id)
+		if skin != null:
+			skin = skin.duplicate() as StyleBoxTexture
+			skin.modulate_color = tint
+			surface.add_theme_stylebox_override("panel", skin)
 	parent.add_child(surface)
 	var content=VBoxContainer.new()
 	content.add_theme_constant_override("separation",7)
@@ -252,6 +273,8 @@ func menu_button(parent: Container, title: String, action: Callable, alias: Stri
 		btn.custom_minimum_size.y=50
 		btn.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		btn.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+	else:
+		btn.theme_type_variation="JournalSecondary"
 	return btn
 
 ## S6 桌宠第一阶段：两个模式各用一份入口配置，共用同一套紧凑菜单组件。
@@ -422,13 +445,15 @@ func reward() -> void:
 			"rare":["ddd1ed","795247","稀有 ✦"], "epic":["ecd494","795247","史诗 ✧"],
 		}[rarity]
 		var card=Button.new();card.size_flags_horizontal=Control.SIZE_EXPAND_FILL;card.custom_minimum_size=Vector2(0,292);card.clip_contents=true;card.focus_mode=Control.FOCUS_ALL;row.add_child(card);app.reward_buttons.append(card)
-		var style=StyleBoxFlat.new();style.bg_color=Color(palette[0]);style.border_color=Color(palette[1]);style.set_border_width_all(3);style.set_corner_radius_all(16)
+		var style := Journal.style("panel_card").duplicate() as StyleBoxTexture
+		style.modulate_color = Color(palette[0])
 		card.add_theme_stylebox_override("normal",style)
-		var hover: StyleBoxFlat = style.duplicate()
-		hover.bg_color = style.bg_color.lightened(0.12)
-		hover.set_border_width_all(4)
+		card.add_theme_stylebox_override("disabled",style)
+		var hover := Journal.style("panel_card_hover").duplicate() as StyleBoxTexture
+		hover.modulate_color = Color(palette[0]).lightened(0.06)
 		card.add_theme_stylebox_override("hover",hover)
 		card.add_theme_stylebox_override("pressed",hover)
+		card.add_theme_stylebox_override("focus", Journal.focus_ring(16))
 		var margin=MarginContainer.new();margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);margin.add_theme_constant_override("margin_left",18);margin.add_theme_constant_override("margin_right",18);margin.add_theme_constant_override("margin_top",14);margin.add_theme_constant_override("margin_bottom",16);margin.mouse_filter=Control.MOUSE_FILTER_IGNORE;card.add_child(margin)
 		var col=VBoxContainer.new();col.mouse_filter=Control.MOUSE_FILTER_IGNORE;col.add_theme_constant_override("separation",8);margin.add_child(col)
 		text(col,str(i+1)+"　"+palette[2],19).mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -627,7 +652,7 @@ func guardian_metric(parent: GridContainer, caption: String, value: String) -> v
 	text(cell, value, 22)
 
 func talents(back: Callable = Callable(), back_label: String = "返回高级出征", initial: String = "") -> void:
-	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1192, 660)
+	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1192, 660, true)
 	var tree := TalentTree.new()
 	body.add_child(tree)
 	tree.setup(app, initial)

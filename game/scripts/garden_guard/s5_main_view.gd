@@ -355,7 +355,7 @@ func art_paths_ready(paths: Array) -> bool:
 	return true
 func build_global_navigation() -> void:
 	build_level_sign()
-	var food := build_resource_chip(FOOD_RECT, app.art.texture("supply_satchel"), "筹备粮", Color("e1ebbd"), Color("8da35f"),
+	var food := build_resource_chip(FOOD_RECT, Kit.Journal.texture("color/satchel"), "筹备粮", Color("e1ebbd"), Color("8da35f"),
 		"筹备粮 · 战斗中布阵与施放技能消耗，由主线菜地和关卡补给获得。")
 	food_label = food
 	food.position.y = 19
@@ -379,11 +379,11 @@ func build_global_navigation() -> void:
 	settings.text=""
 	settings.position=GEAR_RECT.position
 	settings.size=GEAR_RECT.size
-	settings.theme_type_variation="QuietIcon"
-	settings.icon=app.art.texture("settings_button")
-	settings.expand_icon=false
+	settings.theme_type_variation="JournalRound"
+	settings.icon=Kit.Journal.texture("color/settings")
+	settings.expand_icon=true
 	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	settings.add_theme_constant_override("icon_max_width",22)
+	settings.add_theme_constant_override("icon_max_width",20)
 	settings.focus_mode=Control.FOCUS_ALL
 	settings.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	settings.tooltip_text="设置 · 窗口、音量与辅助选项"
@@ -391,10 +391,13 @@ func build_global_navigation() -> void:
 	add_child(settings)
 	var help := Button.new()
 	help.name="MainHelpButton"
-	help.text="?"
+	help.text=""
 	help.position=HELP_RECT.position
 	help.size=HELP_RECT.size
-	help.theme_type_variation="QuietIcon"
+	help.theme_type_variation="JournalRound"
+	help.icon=Kit.Journal.texture("color/help")
+	help.expand_icon=true
+	help.add_theme_constant_override("icon_max_width",19)
 	help.focus_mode=Control.FOCUS_ALL
 	help.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	help.tooltip_text="帮助 · 操作说明与成就"
@@ -407,38 +410,48 @@ func build_level_sign() -> void:
 	sign.text=""
 	sign.position=LEVEL_RECT.position
 	sign.size=LEVEL_RECT.size
-	sign.theme_type_variation="NavChip"
+	sign.theme_type_variation="JournalSecondary"
+	for state in ["normal", "disabled"]:
+		sign.add_theme_stylebox_override(state, Kit.Journal.style("plaque_wood"))
+	var plaque_hover := Kit.Journal.style("plaque_wood").duplicate() as StyleBoxTexture
+	plaque_hover.modulate_color = Color(1.04, 1.04, 1.04)
+	sign.add_theme_stylebox_override("hover", plaque_hover)
+	sign.add_theme_stylebox_override("pressed", plaque_hover)
+	sign.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(18))
 	sign.focus_mode=Control.FOCUS_ALL
 	sign.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	sign.tooltip_text="查看章节、关卡与守护进度"
 	sign.accessibility_name="当前章节与进度"
 	sign.pressed.connect(app.show_levels)
 	add_child(sign)
-	var accent := Panel.new()
-	accent.position=Vector2(0, 13)
-	accent.size=Vector2(4, 30)
-	accent.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	accent.add_theme_stylebox_override("panel", Kit.borderless(Kit.LEAF, 2))
-	sign.add_child(accent)
-	level_chapter=app.label(sign,"",Vector2(14,3),9)
-	level_chapter.size=Vector2(212,13)
+	var flag := TextureRect.new()
+	flag.texture = Kit.Journal.texture("color/flag")
+	flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	flag.position = Vector2(8, 16)
+	flag.size = Vector2(22, 22)
+	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sign.add_child(flag)
+	level_chapter=app.label(sign,"",Vector2(38,4),9)
+	level_chapter.size=Vector2(200,13)
 	level_chapter.clip_text=true
-	level_chapter.add_theme_color_override("font_color",Kit.INK_MUTED)
+	level_chapter.add_theme_color_override("font_color",Color("f4e2bd"))
 	level_chapter.name="LevelChapter"
-	level_name=app.label(sign,"",Vector2(14,16),16)
+	level_name=app.label(sign,"",Vector2(38,17),16)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
-	level_name.size=Vector2(212,23)
+	level_name.size=Vector2(200,23)
 	level_name.clip_text=true
+	level_name.add_theme_color_override("font_color",Color("fff7e2"))
 	level_name.name="LevelName"
 	level_bar=LevelProgress.new()
-	level_bar.position=Vector2(10,47)
-	level_bar.size=Vector2(272,4)
+	level_bar.position=Vector2(38,43)
+	level_bar.size=Vector2(244,4)
 	level_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	sign.add_child(level_bar)
-	level_progress=app.label(sign,"",Vector2(170,22),10)
-	level_progress.size=Vector2(108,15)
+	level_progress=app.label(sign,"",Vector2(152,22),10)
+	level_progress.size=Vector2(96,15)
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	level_progress.add_theme_color_override("font_color",Kit.INK_SOFT)
+	level_progress.add_theme_color_override("font_color",Color("f7e9c8"))
 	level_progress.name="LevelProgress"
 
 func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, edge: Color, tip: String) -> Label:
@@ -448,7 +461,7 @@ func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Co
 	panel.size=rect.size
 	panel.mouse_filter=Control.MOUSE_FILTER_STOP
 	panel.tooltip_text=tip
-	panel.add_theme_stylebox_override("panel", Kit.paper(fill, edge, 11, 1, 2))
+	panel.add_theme_stylebox_override("panel", Kit.Journal.style("res_slot"))
 	add_child(panel)
 	var art := TextureRect.new()
 	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
@@ -476,7 +489,7 @@ func build_mode_strip() -> void:
 	strip.position=MODE_STRIP.position
 	strip.size=MODE_STRIP.size
 	strip.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	strip.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 12, 1, 2))
+	strip.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
 	add_child(strip)
 	var entries := [["小院", "GardenModeButton", func():app.switch_mode("garden"), "小院 · 种植、收获与布置"],
 		["桌宠", "PetModeButton", func():app.switch_mode("pet"), "桌宠 · 桌边陪伴与互动"],
@@ -493,6 +506,10 @@ func build_mode_strip() -> void:
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		button.tooltip_text=entry[3]
+		button.icon=Kit.Journal.texture(["color/house", "color/paw", "color/keyboard"][index])
+		button.expand_icon=true
+		button.add_theme_constant_override("icon_max_width",16)
+		button.add_theme_constant_override("h_separation",4)
 		button.pressed.connect(entry[2])
 		add_child(button)
 
@@ -502,7 +519,7 @@ func build_growth_strip() -> void:
 	strip.position=GROWTH_STRIP.position
 	strip.size=GROWTH_STRIP.size
 	strip.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	strip.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER_WARM, Kit.BORDER, 12, 1, 2))
+	strip.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
 	add_child(strip)
 	var shop := Button.new()
 	shop.name="CosmeticShopButton"
@@ -510,8 +527,9 @@ func build_growth_strip() -> void:
 	shop.position=GROWTH_STRIP.position + Vector2(4, 4)
 	shop.size=Vector2(90, 40)
 	shop.theme_type_variation="GroupSegment"
-	shop.icon=app.art.texture("supply_satchel")
-	shop.expand_icon=false
+	shop.icon=Kit.Journal.texture("color/shirt")
+	shop.expand_icon=true
+	shop.add_theme_constant_override("icon_max_width",17)
 	shop.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	shop.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	shop.add_theme_constant_override("icon_max_width",18)
@@ -527,6 +545,10 @@ func build_growth_strip() -> void:
 	talents.position=GROWTH_STRIP.position + Vector2(96, 4)
 	talents.size=Vector2(58, 40)
 	talents.theme_type_variation="GroupSegment"
+	talents.icon=Kit.Journal.texture("color/skill")
+	talents.expand_icon=true
+	talents.add_theme_constant_override("icon_max_width",15)
+	talents.add_theme_constant_override("h_separation",3)
 	talents.alignment=HORIZONTAL_ALIGNMENT_CENTER
 	talents.focus_mode=Control.FOCUS_ALL
 	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -540,8 +562,8 @@ func build_arcade_entry() -> void:
 	arcade_button.text="游乐园"
 	arcade_button.position=ARCADE_RECT.position
 	arcade_button.size=ARCADE_RECT.size
-	arcade_button.theme_type_variation="ArcadeCTA"
-	arcade_button.icon=Kit.gamepad_icon(44)
+	arcade_button.theme_type_variation="JournalAccent"
+	arcade_button.icon=Kit.Journal.texture("color/gamepad")
 	arcade_button.expand_icon=false
 	arcade_button.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	arcade_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
@@ -694,6 +716,11 @@ func build_battle_controls() -> void:
 		button.position=Vector2(12+188*i, 641)
 		button.size=Vector2(178, 50)
 		button.theme_type_variation="SkillButton"
+		button.add_theme_stylebox_override("normal", Kit.Journal.style("seg_on"))
+		button.add_theme_stylebox_override("disabled", Kit.Journal.style("seg_track"))
+		button.add_theme_stylebox_override("hover", Kit.Journal.style("tab_active"))
+		button.add_theme_stylebox_override("pressed", Kit.Journal.style("tab_active"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(14))
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		button.pressed.connect(func():
@@ -708,7 +735,12 @@ func build_battle_controls() -> void:
 		key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		key.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		key.add_theme_font_size_override("font_size",10+(2 if large else 0))
-		key.add_theme_stylebox_override("normal",Kit.pill(Color("eadfc6"),Color("d2bf9d"),6))
+		var cap := Kit.Journal.style("keycap").duplicate() as StyleBoxTexture
+		cap.content_margin_left = 3
+		cap.content_margin_right = 3
+		cap.content_margin_top = 1
+		cap.content_margin_bottom = 3
+		key.add_theme_stylebox_override("normal", cap)
 		key.add_theme_color_override("font_color",Kit.INK_SOFT)
 		key.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		button.add_child(key)
@@ -735,9 +767,10 @@ func build_battle_controls() -> void:
 	skills.text="主动技能"
 	skills.position=Vector2(380,641)
 	skills.size=Vector2(140,50)
-	skills.theme_type_variation="NavChip"
-	skills.icon=app.art.texture("s4_command_focus")
-	skills.expand_icon=false
+	skills.theme_type_variation="JournalSecondary"
+	skills.icon=Kit.Journal.texture("color/tools")
+	skills.expand_icon=true
+	skills.add_theme_constant_override("icon_max_width",20)
 	skills.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	skills.add_theme_constant_override("icon_max_width",20)
 	skills.add_theme_constant_override("h_separation",5)
@@ -775,7 +808,7 @@ func build_battle_controls() -> void:
 	speed_button.text=""
 	speed_button.position=Vector2(902,641)
 	speed_button.size=Vector2(96,50)
-	speed_button.theme_type_variation="NavChip"
+	speed_button.theme_type_variation="JournalSecondary"
 	speed_button.focus_mode=Control.FOCUS_ALL
 	speed_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	speed_button.pressed.connect(app.cycle_speed)
@@ -794,7 +827,11 @@ func build_battle_controls() -> void:
 	start.text="开始守护"
 	start.position=Vector2(1010,641)
 	start.size=Vector2(246,50)
-	start.theme_type_variation="PrimaryAction"
+	start.theme_type_variation="JournalPrimaryAction"
+	start.icon=Kit.Journal.texture("color/play")
+	start.expand_icon=true
+	start.add_theme_constant_override("icon_max_width",26)
+	start.add_theme_constant_override("h_separation",10)
 	start.focus_mode=Control.FOCUS_ALL
 	start.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	start.pressed.connect(app.start_or_resume)
@@ -1057,9 +1094,13 @@ func build_sidebar() -> void:
 	forecast.text=""
 	forecast.custom_minimum_size.y=38
 	forecast.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	forecast.theme_type_variation="SidebarStrip"
-	forecast.icon=app.art.texture("s5_goal_flag")
-	forecast.expand_icon=false
+	forecast.theme_type_variation="JournalSecondary"
+	forecast.add_theme_stylebox_override("normal", Kit.Journal.style("seg_on"))
+	forecast.add_theme_stylebox_override("hover", Kit.Journal.style("seg_on"))
+	forecast.add_theme_stylebox_override("pressed", Kit.Journal.style("tab_active"))
+	forecast.icon=Kit.Journal.texture("color/flag")
+	forecast.expand_icon=true
+	forecast.add_theme_constant_override("icon_max_width",18)
 	forecast.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	forecast.alignment=HORIZONTAL_ALIGNMENT_LEFT
 	forecast.add_theme_constant_override("icon_max_width",18)
@@ -1076,8 +1117,11 @@ func build_sidebar() -> void:
 	roster.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	roster.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	roster.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var roster_style := Kit.paper(Kit.PAPER, Kit.BORDER, 12, 1, 2)
-	roster_style.set_content_margin_all(6)
+	var roster_style := Kit.Journal.style("panel_paper").duplicate() as StyleBoxTexture
+	roster_style.content_margin_left = 7
+	roster_style.content_margin_right = 7
+	roster_style.content_margin_top = 7
+	roster_style.content_margin_bottom = 7
 	roster.add_theme_stylebox_override("panel", roster_style)
 	sidebar.add_child(roster)
 	var roster_box := VBoxContainer.new()
@@ -1172,7 +1216,7 @@ func build_sidebar() -> void:
 			detail.add_theme_font_size_override("font_size",9+(2 if m.state.settings.large_text else 0))
 			cost.hide()
 		else:
-			cost.add_theme_stylebox_override("normal",Kit.pill(Kit.LEAF_SOFT,Color("cfdcb8"),7))
+			cost.add_theme_stylebox_override("normal",Kit.Journal.style("pill_leaf"))
 			cost.add_theme_color_override("font_color",Kit.LEAF_DARK)
 
 	build_farm(sidebar, m.state.battle.plots.size())
@@ -1183,7 +1227,9 @@ func build_sidebar() -> void:
 			["设施", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
 		var button := Button.new()
 		button.text=entry[0]
-		button.theme_type_variation="GhostButton"
+		button.theme_type_variation="JournalSecondary"
+		button.add_theme_stylebox_override("normal", Kit.Journal.style("tab_inactive"))
+		button.add_theme_stylebox_override("hover", Kit.Journal.style("tab_hover"))
 		button.custom_minimum_size.y=28
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.focus_mode=Control.FOCUS_ALL

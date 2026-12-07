@@ -456,6 +456,18 @@
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/bowl.svg",
       "token": "bowl"
     },
+    "color/check": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_campaign_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "0335c8a906eee6081310737c2e805ed393b326c8e5265447c30fa72e0bbb032c",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/check.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/check.svg",
+      "token": "color/check"
+    },
     "color/eye": {
       "canvas": [
         24,
@@ -479,6 +491,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/fence.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/fence.svg",
       "token": "fence"
+    },
+    "color/flag": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "81c3b0485c5b168ec3d595121400dae3c6b491c792e2f498a97a69ee581ca4aa",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/flag.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/flag.svg",
+      "token": "color/flag"
     },
     "color/gamepad": {
       "canvas": [
@@ -504,6 +528,18 @@
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/heart.svg",
       "token": "heart"
     },
+    "color/help": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "99f552560c8df36b1f17084906e44e04c1562824687c59392d98873583ad9529",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/help.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/help.svg",
+      "token": "color/help"
+    },
     "color/house": {
       "canvas": [
         24,
@@ -527,6 +563,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/keyboard.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/keyboard.svg",
       "token": "keyboard"
+    },
+    "color/lock": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_campaign_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "4248734d7d4f416ca7c1a69e1eb4dcd88cab781ae745f99d94c774f9a69143fd",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/lock.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/lock.svg",
+      "token": "color/lock"
     },
     "color/minus": {
       "canvas": [
@@ -588,6 +636,30 @@
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/pin.svg",
       "token": "pin"
     },
+    "color/play": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "95cd8951a15ea24611bc30f26728792ae1dd96c435ce214c16b1046fafe5c47e",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/play.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/play.svg",
+      "token": "color/play"
+    },
+    "color/satchel": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "69d2477a5d98c7e826e5f4148a3575434102b4bf4c1b05e2e7eb32908441e611",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/satchel.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/satchel.svg",
+      "token": "color/satchel"
+    },
     "color/settings": {
       "canvas": [
         24,
@@ -599,6 +671,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/settings.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/settings.svg",
       "token": "settings"
+    },
+    "color/shirt": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "ae7f7bfce89eb6e16dc640938324a10b5b3f84ebf535b185a20a85127b5f97e4",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/shirt.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/shirt.svg",
+      "token": "color/shirt"
     },
     "color/shop": {
       "canvas": [
@@ -623,6 +707,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/sickle.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/sickle.svg",
       "token": "sickle"
+    },
+    "color/skill": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_main_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "bafce2b49fa2bd930fc5190806755ffb0e643d70d1ba6b5a46178cf0163e943a",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/skill.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/skill.svg",
+      "token": "color/skill"
     },
     "color/sound": {
       "canvas": [
@@ -719,6 +815,18 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/color/trophy.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/color/trophy.svg",
       "token": "trophy"
+    },
+    "color/warning": {
+      "canvas": [
+        24,
+        24
+      ],
+      "consumer": "game/scripts/garden_guard/s5_app.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "8fb7dab20838105202ea65a73aaddb7df71de6f9246a94fb13a7465e202b7871",
+      "source": "design/cute-ui-design-kit/03-icons/svg/color/warning.svg",
+      "target": "res://assets/garden_guard/ui/cute_kit/icons/color/warning.svg",
+      "token": "color/warning"
     },
     "color/window": {
       "canvas": [
@@ -924,6 +1032,18 @@
       "target": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_hover.png",
       "token": "panel_card_hover"
     },
+    "panel_card_locked": {
+      "canvas": [
+        104,
+        104
+      ],
+      "consumer": "game/scripts/garden_guard/s5_campaign_view.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "d7ef945f162fbeb00de79221ee891fa4b3554e24eaa82810afd9f9a296bb32e6",
+      "source": "design/cute-ui-design-kit/02-ui-kit/png/@1x/panel_card_locked.png",
+      "target": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_locked.png",
+      "token": "panel_card_locked"
+    },
     "panel_card_selected": {
       "canvas": [
         112,
@@ -1019,6 +1139,18 @@
       "source": "design/cute-ui-design-kit/02-ui-kit/png/@1x/pill_muted.png",
       "target": "res://assets/garden_guard/ui/cute_kit/parts/pill_muted.png",
       "token": "pill_muted"
+    },
+    "pill_rose": {
+      "canvas": [
+        64,
+        26
+      ],
+      "consumer": "game/scripts/garden_guard/s5_app.gd",
+      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
+      "sha256": "9ff5384cef01f3281f9c5685b0ba3ffbc5c1791b3d8b09f2d755c3fe4041ae17",
+      "source": "design/cute-ui-design-kit/02-ui-kit/png/@1x/pill_rose.png",
+      "target": "res://assets/garden_guard/ui/cute_kit/parts/pill_rose.png",
+      "token": "pill_rose"
     },
     "pill_sky": {
       "canvas": [

@@ -2925,14 +2925,52 @@ func result_coins(battle: Dictionary) -> int:
 func show_result() -> void:
 	var battle: Dictionary = model.state.battle
 	var won: bool = battle.phase == "victory"
-	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成 · " + defeat_reason(battle), false, false, 650)
+	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成 · " + defeat_reason(battle), false, false, 650, true)
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
 	build_battle_result_content(body, battle, won)
 	build_battle_result_actions(won)
 
 func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) -> void:
-	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
+	var hero := HBoxContainer.new()
+	hero.add_theme_constant_override("separation", 10)
+	body.add_child(hero)
+	var plate := UiKit.Journal.fixed_art("tile_leaf" if won else "tile_rose", Vector2(46, 46))
+	hero.add_child(plate)
+	var mark := TextureRect.new()
+	mark.texture = UiKit.Journal.texture("color/trophy" if won else "color/warning")
+	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(mark)
+	mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mark.offset_left = 7
+	mark.offset_right = -8
+	mark.offset_top = 7
+	mark.offset_bottom = -9
+	var hero_copy := VBoxContainer.new()
+	hero_copy.add_theme_constant_override("separation", 2)
+	hero_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hero_copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hero.add_child(hero_copy)
+	var hero_title := Label.new()
+	hero_title.text = "守护成功" if won else "本次守护未完成"
+	hero_title.theme_type_variation = "SectionTitle"
+	hero_copy.add_child(hero_title)
+	var hero_note := Label.new()
+	hero_note.text = "第 %d 波 · 击败 %d 位 · 漏菜 %d 位" % [int(b.get("wave", 0)) + 1, int(b.get("kills", 0)), int(b.get("leaks", 0))]
+	hero_note.theme_type_variation = "Meta"
+	hero_copy.add_child(hero_note)
+	var state_pill := Label.new()
+	state_pill.text = "胜利" if won else "未完成"
+	state_pill.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	state_pill.custom_minimum_size = Vector2(64, 26)
+	state_pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	state_pill.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
+	state_pill.add_theme_stylebox_override("normal", UiKit.Journal.style("pill_leaf" if won else "pill_rose"))
+	state_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hero.add_child(state_pill)
+	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"),12,Color("665447"),"panel_paper_stitch")
 	if model.is_s5():
 		var progress: String = main_view.MechanismUI.progress_text(model, b, false)
 		if progress.is_empty():
@@ -2983,9 +3021,11 @@ func build_battle_result_actions(won: bool) -> void:
 		s4_menu.menu_button(modal_actions,"查看成长",s4_menu.talents.bind(show_result, "返回战报"))
 		s4_menu.menu_button(modal_actions,"返回营地",switch_mode.bind("garden"))
 	if not next.is_empty():
-		s4_menu.menu_button(modal_actions,"下一关",mission_prompt.bind(next))
+		var next_button: Button = s4_menu.menu_button(modal_actions,"下一关",mission_prompt.bind(next))
+		next_button.theme_type_variation = "JournalPrimaryAction"
 	else:
-		s4_menu.menu_button(modal_actions,"返回战场",close_modal)
+		var back_button: Button = s4_menu.menu_button(modal_actions,"返回战场",close_modal)
+		back_button.theme_type_variation = "JournalPrimaryAction"
 func retry_current_mission() -> void:
 	var battle: Dictionary = model.state.battle
 	if not model.start_mission(false, battle.level, battle.get("modifier", ""), battle.get("elite", false), true):
@@ -3194,15 +3234,15 @@ func build_codex_content(body: VBoxContainer) -> void:
 		if state_v2_codex():
 			role+="\n"+(main_view.paper_seal_description(definition.skill.shield) if g.id=="claude" else definition.skill.trigger)
 		if not model.can_recruit(g.id):role+=" · "+model.guard_unlock_hint(g.id)
-		s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id))
+		s4_menu.info_card(guard_cards,g.name,detail+"\n"+role,art.portrait(g.id),Color("fff9eb"),12,Color("665447"),"panel_card")
 	var enemy_cards=s4_menu.card_grid(s4_menu.card_section(body,"来客"),2)
 	for original in model.data.enemies:
 		var enemy=model.definition(original.id,false) if state_v2_codex() else original
 		var detail=enemy.get("rule",enemy.get("role","沿所在线路向基地行进"))
 		if state_v2_codex():detail="生命%d · 移速%d · %d物理伤害 / %.2f秒\n物抗%d%% / 术抗%d%% · 漏怪%d\n%s\n应对：%s" % [enemy.hp,enemy.speed,enemy.damage,enemy.interval_ticks*.05,enemy.physical_resist_pct,enemy.arcane_resist_pct,enemy.leak,enemy.skill,enemy.counter]
-		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)))
+		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)),Color("fff9eb"),12,Color("665447"),"panel_card")
 	var thrower: Dictionary=model.Balance.shell_thrower().enemy
-	s4_menu.info_card(enemy_cards,thrower.name,"G011、G032 · 远程投掷\n"+thrower.skill+"\n"+thrower.counter,art.portrait(thrower.actor))
+	s4_menu.info_card(enemy_cards,thrower.name,"G011、G032 · 远程投掷\n"+thrower.skill+"\n"+thrower.counter,art.portrait(thrower.actor),Color("fff9eb"),12,Color("665447"),"panel_card")
 
 func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
