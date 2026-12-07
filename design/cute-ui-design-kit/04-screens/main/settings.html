@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>设置 · 主线窗口 (s5_app.gd open_settings)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<style>
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group > .card { padding: 4px 14px; }
+  .row .ctl .slider { width: 130px; flex: none; }
+  .val { font: 400 17px/1 var(--font-display); min-width: 44px; text-align: right; color: var(--ink-soft); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <!-- Main window behind the modal (dimmed). -->
+  <div class="art tone-meadow blur" style="left:12px;top:90px;width:960px;height:540px" data-art="P-BTL-01" data-label="战场底图（背后被压暗）"></div>
+  <div class="hud abs" style="left:12px;top:10px;width:294px;height:56px"></div>
+  <div class="hud abs" style="left:990px;top:90px;width:266px;height:540px"></div>
+  <div class="hud abs" style="left:12px;top:641px;width:1244px;height:50px"></div>
+  <div class="dim"></div>
+
+  <!-- Settings modal: 800 wide, rows instead of one card per setting. -->
+  <div class="modal paper stitch" style="left:240px;top:72px;width:800px;height:584px">
+    <div class="plaque wood"><i data-i="settings" data-size="26"></i>设置</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+
+    <div class="mbody">
+      <div class="grid2">
+        <div class="col gap12">
+          <div class="group">
+            <div class="sec"><i data-i="window" data-mono></i>显示与窗口</div>
+            <div class="card">
+              <div class="row">
+                <span class="tile sky"><i data-i="window" data-mono></i></span>
+                <div><div class="name">窗口大小</div><div class="hint">默认 125%</div></div>
+                <div class="ctl"><div class="slider"><div class="track"><div class="fill" style="width:40%"></div></div><div class="knob" style="left:40%"></div></div><span class="val">125%</span></div>
+              </div>
+              <div class="row">
+                <span class="tile wheat"><i data-i="textsize" data-mono></i></span>
+                <div><div class="name">大字号</div><div class="hint">放大界面文字，长内容可滚动</div></div>
+                <div class="ctl"><span class="toggle"></span></div>
+              </div>
+              <div class="row">
+                <span class="tile rose"><i data-i="pin" data-mono></i></span>
+                <div><div class="name">小窗置顶</div><div class="hint">小院与桌宠保持在最上层</div></div>
+                <div class="ctl"><span class="toggle on"></span></div>
+              </div>
+              <div class="row">
+                <span class="tile"><i data-i="eye" data-mono></i></span>
+                <div><div class="name">透明兼容底板</div><div class="hint">透明窗口显示异常时开启</div></div>
+                <div class="ctl"><span class="toggle"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="group">
+            <div class="sec"><i data-i="sound" data-mono></i>声音</div>
+            <div class="card">
+              <div class="row">
+                <span class="tile wheat"><i data-i="music" data-mono></i></span>
+                <div><div class="name">主线音量</div><div class="hint">战斗与界面</div></div>
+                <div class="ctl"><div class="slider"><div class="track"><div class="fill" style="width:72%"></div></div><div class="knob" style="left:72%"></div></div><span class="val">72%</span></div>
+              </div>
+              <div class="row">
+                <span class="tile clay"><i data-i="mute" data-mono></i></span>
+                <div><div class="name">全局静音</div><div class="hint">所有窗口立即静音</div></div>
+                <div class="ctl"><span class="toggle"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col gap12">
+          <div class="group">
+            <div class="sec"><i data-i="keyboard" data-mono></i>老板键</div>
+            <div class="card">
+              <div class="row">
+                <span class="tile"><i data-i="keyboard" data-mono></i></span>
+                <div><div class="name">隐藏 / 恢复窗口</div><div class="hint">随时一键收起游戏</div></div>
+                <div class="ctl"><span class="keys"><span class="key">Alt</span>+<span class="key">Q</span></span></div>
+              </div>
+              <div class="flex gap8" style="padding:4px 0 10px 48px">
+                <span class="btn btn-secondary btn-sm">修改快捷键</span>
+                <span class="btn btn-ghost btn-sm">恢复默认</span>
+              </div>
+            </div>
+          </div>
+          <div class="group">
+            <div class="sec"><i data-i="heart" data-mono></i>辅助与引导</div>
+            <div class="card">
+              <div class="row">
+                <span class="tile sky"><i data-i="motion" data-mono></i></span>
+                <div><div class="name">减少动作</div><div class="hint">减少装饰动画与镜头表现</div></div>
+                <div class="ctl"><span class="toggle"></span></div>
+              </div>
+              <div class="row">
+                <span class="tile rose"><i data-i="heart" data-mono></i></span>
+                <div><div class="name">轻松陪玩</div><div class="hint">小游戏使用更轻松的规则</div></div>
+                <div class="ctl"><span class="toggle on"></span></div>
+              </div>
+              <div class="row">
+                <span class="tile wheat"><i data-i="book" data-mono></i></span>
+                <div><div class="name">新规则引导</div><div class="hint">遇到新机制时弹出提示</div></div>
+                <div class="ctl"><span class="toggle on"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap8" style="padding:2px 2px 0">
+            <span class="art" style="position:relative;width:64px;height:64px;border-radius:50%;flex:none" ><span class="bun" data-bun="#e8c08a" data-size="64"></span></span>
+            <div class="tip tail-left" style="max-width:none;flex:1"><b>小提示</b>窗口太小时，可以在这里放大；小院和桌宠各自有单独的大小。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mfoot ruled">
+      <span class="btn btn-ghost btn-sm"><i data-i="book" data-mono></i>重看生活引导</span>
+      <span class="btn btn-ghost btn-sm"><i data-i="map" data-mono></i>地图编辑器</span>
+      <span class="right"></span>
+      <span class="btn btn-secondary"><i data-i="minimize" data-mono></i>最小化到任务栏</span>
+      <span class="btn btn-danger"><i data-i="exit" data-mono></i>退出并保存</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

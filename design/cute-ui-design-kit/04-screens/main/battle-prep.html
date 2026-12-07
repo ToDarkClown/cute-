@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>主战场 · 准备阶段 (s5_main_view.gd rebuild)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .pad-hover { position: absolute; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255,250,220,.9), 0 0 0 8px rgba(147,180,106,.55), 0 0 22px 8px rgba(255,240,170,.6); }
+  .ghost { position: absolute; transform: translate(-50%, -84%); opacity: .6; }
+  .place-tip { position: absolute; transform: translate(-50%, 0); white-space: nowrap; }
+  .socket { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,246,228,.85); border: 2px dashed var(--clay); box-shadow: 0 2px 0 rgba(110,50,25,.25); }
+  .socket svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage battle">
+
+  <!-- ===== Top bar ===== -->
+  <div class="lvl wood" style="left:12px;top:10px;width:294px;height:56px" title="LevelPlaque · 查看章节、关卡与守护进度">
+    <span class="medal">1</span>
+    <div class="ch">第 1 章 · 小院起步</div>
+    <div class="nm">010 · 守望萝卜田</div>
+    <div class="prog">已守 3 / 10</div>
+    <div class="thin"><i style="width:30%"></i></div>
+  </div>
+  <div class="res big food abs" style="left:318px;top:16px;width:118px">
+    <span class="ico"><i data-i="satchel"></i></span>
+    <span class="stack"><span class="lbl">筹备粮</span><span class="num">4</span></span>
+  </div>
+  <div class="res big coin abs" style="left:444px;top:16px;width:134px">
+    <span class="ico"><i data-i="coin"></i></span>
+    <span class="stack"><span class="lbl">金币</span><span class="num">1,234</span></span>
+  </div>
+  <div class="seg modes" style="left:584px;top:14px">
+    <span><i data-i="sprout"></i>小院</span>
+    <span><i data-i="paw"></i>桌宠</span>
+    <span><i data-i="keyboard"></i>打字</span>
+  </div>
+  <div class="abs flex gap6" style="left:810px;top:18px">
+    <span class="btn btn-secondary btn-sm" style="height:38px;padding:0 7px;gap:5px;font-size:13px"><i data-i="shop"></i>装扮商城</span>
+    <span class="btn btn-secondary btn-sm" style="height:38px;padding:0 7px;gap:5px;font-size:13px"><i data-i="skill"></i>天赋树</span>
+  </div>
+  <div class="btn btn-accent cta-arcade" style="left:1006px;top:12px;width:168px">
+    <span class="ring"><i data-i="gamepad"></i></span>游乐园<span class="chev">›</span>
+    <span class="badge dot"></span>
+  </div>
+  <span class="btn btn-secondary btn-icon abs" style="left:1184px;top:20px;width:36px;height:36px"><i data-i="settings"></i></span>
+  <span class="btn btn-secondary btn-icon abs" style="left:1226px;top:20px;width:36px;height:36px"><i data-i="help"></i></span>
+
+  <!-- ===== Board 960×540 ===== -->
+  <div class="board" style="left:12px;top:90px;width:960px;height:540px">
+    <div class="art tone-meadow" data-art="P-BTL-01" data-label="战场底图 · 春芽萝卜田 960×540"></div>
+    <svg class="map" width="954" height="534" viewBox="0 0 954 534">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M980 130 C 800 120, 720 220, 560 215 S 300 235, 170 262" stroke="#9c7650" stroke-width="48" opacity=".45"/>
+        <path d="M980 130 C 800 120, 720 220, 560 215 S 300 235, 170 262" stroke="#e2c493" stroke-width="40"/>
+        <path d="M980 130 C 800 120, 720 220, 560 215 S 300 235, 170 262" stroke="#f4e3bd" stroke-width="3" stroke-dasharray="2 16"/>
+        <path d="M980 420 C 800 430, 720 330, 560 330 S 300 300, 170 282" stroke="#9c7650" stroke-width="48" opacity=".45"/>
+        <path d="M980 420 C 800 430, 720 330, 560 330 S 300 300, 170 282" stroke="#e2c493" stroke-width="40"/>
+        <path d="M980 420 C 800 430, 720 330, 560 330 S 300 300, 170 282" stroke="#f4e3bd" stroke-width="3" stroke-dasharray="2 16"/>
+      </g>
+      <g>
+        <!-- 草垫 pads -->
+        <g fill="rgba(255,250,225,.55)" stroke="#5d7a42" stroke-width="2.5" stroke-dasharray="5 4">
+          <ellipse cx="470" cy="140" rx="30" ry="18"/>
+          <ellipse cx="660" cy="150" rx="30" ry="18"/>
+          <ellipse cx="560" cy="274" rx="30" ry="18"/>
+          <ellipse cx="330" cy="166" rx="30" ry="18"/>
+          <ellipse cx="460" cy="404" rx="30" ry="18"/>
+          <ellipse cx="690" cy="412" rx="30" ry="18"/>
+        </g>
+      </g>
+    </svg>
+    <!-- granary -->
+    <div class="art br tone-soil" style="left:36px;top:196px;width:130px;height:150px;border-radius:50% 50% 18px 18px;border:2px solid rgba(110,69,39,.5)" data-art="P-BTL-03"></div>
+    <div class="granary-label" style="left:101px;top:168px">萝卜仓 10/10</div>
+    <!-- facility sockets -->
+    <div class="socket" style="left:780px;top:150px"><i data-i="tools" data-mono style="color:#9c5232"></i></div>
+    <div class="socket" style="left:780px;top:388px"><i data-i="tools" data-mono style="color:#9c5232"></i></div>
+    <!-- entry cues -->
+    <div class="entry" style="left:948px;top:128px"><i data-i="flag" data-mono></i>1</div>
+    <div class="entry" style="left:948px;top:420px"><i data-i="flag" data-mono></i>2</div>
+    <!-- placed guardians -->
+    <div class="hpbar" style="left:560px;top:206px"><i style="width:100%"></i></div>
+    <div class="unit" style="left:560px;top:280px"><span class="bun" data-bun="#d98d86" data-size="56"></span></div>
+    <div class="hpbar" style="left:330px;top:98px"><i style="width:100%"></i></div>
+    <div class="unit" style="left:330px;top:172px"><span class="bun" data-bun="#8fae6a" data-size="56"></span></div>
+    <!-- hovered pad with recruit preview -->
+    <div class="pad-hover" style="left:470px;top:140px"></div>
+    <div class="ghost" style="left:470px;top:146px"><span class="bun" data-bun="#d98d86" data-size="56"></span></div>
+    <div class="place-tip pill leaf" style="left:470px;top:164px">放置 大嘴守卫 · 3粮</div>
+  </div>
+  <!-- scene status tag overlaps the board's top-right -->
+  <div class="hud scene-tag" style="left:766px;top:74px;width:206px;height:42px">
+    <span class="glyph"><i data-i="clock"></i></span>
+    <div><b>准备阶段</b><span>从右侧招募，点草垫布阵</span></div>
+  </div>
+
+  <!-- ===== Sidebar ===== -->
+  <div class="side" style="left:990px;top:90px;width:266px;height:540px">
+    <div class="hud forecast"><span class="flagb"><i data-i="flag"></i></span><b>第 1/4 波</b><span class="muted">·</span><span>2 只来客</span><span class="chev">›</span></div>
+
+    <div class="panel paper" style="height:308px">
+      <div class="phead"><span class="ttl">守卫营帐</span><span class="pill muted">守卫 2/4</span><span class="pill leaf right">备战期 · 可招募</span></div>
+      <div class="rgrid">
+        <div class="card rcard is-selected"><span class="pt"><span class="bun" data-bun="#d98d86" data-size="40"></span></span><span class="out"><i data-i="sword"></i></span><div class="nm">大嘴守卫</div><div class="ty">近战拦截</div><span class="pill wheat cost">3粮</span></div>
+        <div class="card rcard"><span class="pt"><span class="bun" data-bun="#8fae6a" data-size="40"></span></span><span class="out"><i data-i="heart"></i></span><div class="nm">叶帽医师</div><div class="ty">单体治疗</div><span class="pill wheat cost">2粮</span></div>
+        <div class="card rcard"><span class="pt"><span class="bun" data-bun="#d3a54a" data-size="40"></span></span><span class="out"><i data-i="target"></i></span><div class="nm">长颈哨兵</div><div class="ty">远程单体</div><span class="pill wheat cost">4粮</span></div>
+        <div class="card rcard"><span class="pt"><span class="bun" data-bun="#7e9aa6" data-size="40"></span></span><span class="out"><i data-i="wave"></i></span><div class="nm">雾团守护</div><div class="ty">范围减速</div><span class="pill wheat cost">3粮</span></div>
+        <div class="card rcard short"><span class="pt"><span class="bun" data-bun="#a97a8f" data-size="40"></span></span><span class="out"><i data-i="sparkle"></i></span><div class="nm">蘑菇投手</div><div class="ty">粮食不足</div><span class="pill cost">5粮</span></div>
+        <div class="card rcard"><span class="pt"><span class="bun" data-bun="#c79040" data-size="40"></span></span><span class="out"><i data-i="bell"></i></span><div class="nm">铃铛团子</div><div class="ty">群体辅助</div><span class="pill wheat cost">3粮</span></div>
+        <div class="card rcard is-locked locked"><span class="pt"><span class="bun" data-bun="#e0955a" data-size="40"></span></span><div class="nm">篮球鸡</div><div class="ty">远程控场</div><span class="lockhint"><i data-i="lock"></i>G011</span></div>
+        <div class="card rcard is-locked locked"><span class="pt"><span class="bun" data-bun="#c2704a" data-size="40"></span></span><div class="nm">萝卜猫</div><div class="ty">结界控场</div><span class="lockhint"><i data-i="lock"></i>G020</span></div>
+      </div>
+    </div>
+
+    <div class="panel paper" style="height:140px">
+      <div class="phead"><span class="ttl">菜地</span><span class="pill leaf right">已收获 1 / 2 株</span></div>
+      <div class="plots">
+        <div class="card plot">
+          <div class="ttl">萝卜<span class="t-micro">右键换种</span></div>
+          <div class="soil art tone-soil" data-art="P-BTL-07"></div>
+          <div class="act"><span class="pill wheat">还 2 波</span><i data-i="radish" data-size="20"></i></div>
+        </div>
+        <div class="card plot">
+          <div class="ttl">空田<span class="t-micro">右键换种</span></div>
+          <div class="soil art tone-soil" style="filter:saturate(.7) brightness(1.05)"></div>
+          <div class="act"><span class="btn btn-primary btn-sm" style="height:22px;padding:0 10px;font-size:12px;border-radius:8px">播种</span><i data-i="seed" data-size="20"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shortcuts">
+      <span class="btn btn-ghost"><i data-i="map" data-mono></i>关卡</span>
+      <span class="btn btn-ghost"><i data-i="report" data-mono></i>战报</span>
+      <span class="btn btn-ghost"><i data-i="tools" data-mono></i>设施</span>
+      <span class="btn btn-ghost"><i data-i="book" data-mono></i>图鉴</span>
+    </div>
+  </div>
+
+  <!-- ===== Bottom bar (y 641, h 50) ===== -->
+  <div class="hud skill off" style="left:12px;top:641px;width:178px">
+    <span class="key">Q</span><span class="ic"><i data-i="target"></i></span>
+    <div><div class="nm">哨声集火</div><div class="st">开战后可用</div></div>
+  </div>
+  <div class="hud skill off" style="left:200px;top:641px;width:178px">
+    <span class="key">W</span><span class="ic"><i data-i="radish"></i></span>
+    <div><div class="nm">救急萝卜</div><div class="st">开战后可用</div></div>
+  </div>
+  <span class="btn btn-secondary abs" style="left:388px;top:641px;width:140px;height:50px;border-radius:13px"><i data-i="skill"></i>主动技能</span>
+  <div class="cmdnote" style="left:540px;top:641px;width:350px">
+    <span class="tile"><i data-i="leaf" data-mono></i></span>
+    <div><div class="l1">点草垫放置 大嘴守卫</div><div class="l2">右键取消 · 拖动守卫可交换守位</div></div>
+  </div>
+  <span class="btn btn-secondary speed" style="left:902px;top:641px;width:96px"><span class="v">1×</span><span class="c">倍速</span></span>
+  <span class="btn btn-primary go" style="left:1010px;top:641px;width:246px"><i data-i="play" data-mono></i>开始守护</span>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

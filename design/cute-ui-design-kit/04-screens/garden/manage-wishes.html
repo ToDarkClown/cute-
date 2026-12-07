@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 心愿与收藏 (s6_manage_pages.gd:838, :903)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .curwish { display: flex; gap: 14px; padding: 14px; }
+  .curwish .note-paper { width: 120px; flex: none; position: relative; border-radius: 12px; }
+  .curwish .t { font: 400 21px/1.2 var(--font-display); }
+  .curwish .req { font-size: 13px; color: var(--ink-soft); margin: 4px 0 8px; }
+  .wish { padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .wish .btn { width: 100%; }
+  .wish .t { font-weight: 700; }
+  .wish .req { font-size: 12px; color: var(--ink-muted); }
+  .tabs { padding-left: 6px; border-bottom: 2px solid var(--line-strong); margin: 0 -2px; }
+  .tab { height: 32px; } .tab.active { height: 36px; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .photo { padding: 6px 6px 8px; background: #fffdf8; border: 1.5px solid var(--line); border-radius: 6px; box-shadow: 0 3px 6px rgba(77,50,30,.14); }
+  .photo .art { position: relative; height: 76px; border-radius: 3px; }
+  .photo .art > .art-tag { font-size: 9px; padding: 2px 5px; left: 3px; top: 3px; }
+  .photo .cap { font-size: 12px; font-weight: 700; margin-top: 5px; }
+  .photo .sub { font-size: 11px; color: var(--ink-muted); }
+  .photo:nth-child(1) { transform: rotate(-2deg); } .photo:nth-child(3) { transform: rotate(1.5deg); }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="4" data-thumb="38">
+    <div class="h-sec"><i data-i="star"></i>当前心愿</div>
+    <div class="card curwish" style="border-color:var(--wheat);box-shadow:inset 0 2px 0 #fff,0 3px 0 #e8cf96">
+      <div class="note-paper art tone-meadow" data-art="P-GDN-12"></div>
+      <div class="grow">
+        <div class="flex gap8"><span class="portrait" style="width:30px;height:30px;border-radius:50%"><span class="bun" data-bun="#e0955a" data-size="26"></span></span><span class="t">拍球前的点心</span><span class="pill sky right"><i data-i="camera" data-mono></i>奖励 · 照片</span></div>
+        <div class="req">想收下一颗萝卜，再轻轻摸摸鸡冠。</div>
+        <div class="flex gap6"><span class="chip">萝卜 1/2</span><span class="chip ok">摸摸 ✓</span><span class="t-caption">完成后会收进收藏</span></div>
+        <div class="flex gap6" style="margin-top:10px">
+          <span class="btn btn-primary btn-sm is-disabled" style="width:120px">领取</span>
+          <span class="btn btn-secondary btn-sm"><i data-i="tray"></i>交付所需蔬菜</span>
+          <span class="btn btn-ghost btn-sm"><i data-i="sprout"></i>去种植</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-sec"><i data-i="book"></i>可接心愿<span class="aside">每位伙伴 3 条</span></div>
+    <div class="g3">
+      <div class="card wish"><div class="flex gap6"><span class="bun" data-bun="#c2704a" data-size="22"></span><span class="t">萝卜还是纸巾</span></div><div class="req">给叶菜浇一次水，挑一片最大的叶子…</div><span class="pill sky" style="align-self:flex-start"><i data-i="camera" data-mono></i>照片</span><span class="btn btn-secondary btn-sm">切换到这个心愿</span></div>
+      <div class="card wish"><div class="flex gap6"><span class="bun" data-bun="#c2704a" data-size="22"></span><span class="t">滚回来的小球</span></div><div class="req">（心愿要求）</div><span class="pill wheat" style="align-self:flex-start"><i data-i="bell" data-mono></i>挂饰</span><span class="btn btn-secondary btn-sm">接受心愿</span></div>
+      <div class="card wish"><div class="flex gap6"><span class="bun" data-bun="#e0955a" data-size="22"></span><span class="t">球赛后的晚饭</span></div><div class="req">（心愿要求）</div><span class="pill leaf" style="align-self:flex-start"><i data-i="leaf" data-mono></i>小院配色</span><span class="btn btn-secondary btn-sm">接受心愿</span></div>
+    </div>
+
+    <div class="h-sec"><i data-i="camera"></i>收藏</div>
+    <div class="tabs">
+      <span class="tab active"><i data-i="camera"></i>照片</span>
+      <span class="tab"><i data-i="bell"></i>挂饰</span>
+      <span class="tab"><i data-i="leaf"></i>小院配色</span>
+    </div>
+    <div class="photos">
+      <div class="photo"><div class="art tone-meadow" data-art="P-GDN-12"></div><div class="cap">萝卜还是纸巾</div><div class="sub">心愿照片</div></div>
+      <div class="photo"><div class="art tone-sky" data-art="P-GDN-13"></div><div class="cap">萝卜猫与团子兔</div><div class="sub">伙伴合照</div></div>
+      <div class="photo"><div class="art tone-paper"></div><div class="cap" style="color:var(--ink-faint)">未收集</div><div class="sub">完成心愿后收进相册</div></div>
+      <div class="photo"><div class="art tone-paper"></div><div class="cap" style="color:var(--ink-faint)">未收集</div><div class="sub">完成心愿后收进相册</div></div>
+    </div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+/* Shared pieces for the arcade mockups (04-screens/arcade only). Builds on src/kit.css. */
+
+/* Shared mini-game toolbar (add_arcade_toolbar): 36 × height buttons, gap 6, order extras → 最小化 → 音量 → 退出. */
+.tb { position: absolute; display: flex; gap: 6px; z-index: 35; }
+.tbtn { width: 36px; height: 100%; border-radius: 8px; display: grid; place-items: center; color: #563a2c;
+  background: linear-gradient(180deg, #fffaf0, #f1e3c8); border: 1.5px solid #b28d6d; box-shadow: inset 0 1.5px 0 #fff, 0 2px 0 rgba(110,69,39,.35); }
+.tbtn svg { width: 17px; height: 17px; }
+.tbtn.hover { background: linear-gradient(180deg, #ffffff, #f7ecd6); border-color: #8f6a48; }
+.tbtn.pressed { transform: translateY(1.5px); box-shadow: inset 0 2px 3px rgba(110,69,39,.3); }
+.tb-ivory .tbtn { background: linear-gradient(180deg, #fbf5e6, #ded1b6); border-color: #5b431c; box-shadow: inset 0 -3px 0 #c9b893, 0 2px 0 #2d1d10; border-radius: 6px; }
+.tb-wood .tbtn { background: linear-gradient(180deg, #fbf3e2, #f6ecd6); border-color: #9a7b52; border-radius: 6px; box-shadow: inset 0 1px 0 #fff, 0 1.5px 0 rgba(110,69,39,.3); }
+.tb-dark .tbtn { background: linear-gradient(180deg, #4a3f48, #332a31); border-color: #c9a24a; color: #ffe39b; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 rgba(0,0,0,.4); }
+
+/* Ivory keycap buttons (pinball / marble / breakout bottom rows). */
+.ivory { position: absolute; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  font: 700 10px/1 var(--font-ui); color: #4a3221; background: linear-gradient(180deg, #fbf5e6, #ded1b6); border: 1.5px solid #5b431c; box-shadow: inset 0 -3px 0 #c9b893, 0 2px 0 #2d1d10; }
+.ivory kbd { font: 700 8.5px/1 var(--font-ui); padding: 2px 4px; border-radius: 3px; background: #4a3221; color: #fbf5e6; }
+.ivory svg { width: 15px; height: 15px; }
+.ivory.lit { background: linear-gradient(180deg, #f9e6a8, #e9c56a); }
+
+/* Enamel display window and amber LED text. */
+.win { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+.cap7 { font: 700 7.5px/1 var(--font-ui); color: #cfe0c8; letter-spacing: 1px; opacity: .85; }
+.led { font: 400 19px/1.05 var(--font-display); color: #ffe39b; text-shadow: 0 0 6px rgba(255,211,109,.45); letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+.ledbox { position: absolute; border-radius: 10px; background: linear-gradient(180deg, #2a2420, #3a302a); border: 2px solid #8f6c22; box-shadow: inset 0 0 0 1.5px #c9a24a, inset 0 4px 8px rgba(0,0,0,.45), 0 2px 0 rgba(40,25,10,.4); }
+
+/* Wooden cabinet body. */
+.cab { background: var(--woodgrain), linear-gradient(180deg, #a5703f, #8a5a33 55%, #6e4527); }
+.cab-light { background: var(--woodgrain), linear-gradient(180deg, #f2dcb3, #e6c896 60%, #d7b27a); }
+.frame { position: absolute; border-radius: 14px; border: 2px solid #5a381f; box-shadow: inset 0 2px 0 rgba(255,236,200,.6), 0 3px 0 rgba(50,30,15,.35); }
+
+/* Center banner (generic 本局结束 / 准备好了吗 / 好极了！ etc). */
+.ban { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 14px;
+  background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border: 2px solid var(--line-strong); box-shadow: 0 3px 0 rgba(122,79,44,.2), 0 10px 22px rgba(60,40,20,.28); }
+.ban .bt { font: 400 24px/1 var(--font-display); color: var(--ink); }
+.ban .bs { font: 500 11px/1 var(--font-ui); color: var(--ink-muted); }
+
+/* Floating combat text. */
+.float { position: absolute; font: 400 16px/1 var(--font-display); color: #ffe39b; text-shadow: 0 2px 0 #6b4a2c, 0 0 2px #6b4a2c, 0 0 6px rgba(60,40,20,.4); white-space: nowrap; }
+
+/* Resize grip (ArcadeResizeGrip): three diagonal strokes, dark under light. */
+.grip { position: absolute; width: 26px; height: 26px; background-repeat: no-repeat; background-size: 26px 26px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g stroke-linecap='round'><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%234b382b' stroke-width='3'/><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%23f2ce96' stroke-width='1'/></g></svg>"); }
+.grip.hover { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g stroke-linecap='round'><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%235d4534' stroke-width='3'/><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%23ffe6b6' stroke-width='1'/></g></svg>"); }
+.grip.pressed { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><g stroke-linecap='round'><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%232d2018' stroke-width='3'/><path d='M9 22L22 9M14 22L22 14M19 22L22 19' stroke='%23d8b47a' stroke-width='1'/></g></svg>"); }
+
+/* Small labelled stat used inside cabinets. */
+.capk { font: 700 8.5px/1 var(--font-ui); color: var(--ink-muted); letter-spacing: .5px; }
+.numk { font: 400 18px/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }

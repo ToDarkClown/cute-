@@ -3,6 +3,7 @@ import json,os,re,shutil,xml.etree.ElementTree as ET
 from pathlib import Path
 from check_s4 import S4Checker
 from check_assets import IMAGE_SUFFIXES,TEXT_SUFFIXES,exact_file,image_metadata,sha
+from cute_ui_assets import check_cute_ui
 class S5Checker(S4Checker):
  def __init__(self,root):super().__init__(root);self.stage='S5'
  def refresh_hash(self,path,previous):
@@ -89,7 +90,9 @@ class S5Checker(S4Checker):
   self.check_seed_v2(approved)
   self.check_s7_2b_art(approved)
   self.check_cabinet_art(approved)
-  self.stages['garden_guard_profile'].update(images=len(approved),png=sum(path.endswith('.png') for path in approved))
+  check_cute_ui(self, approved)
+  png=sum(path.endswith('.png') for path in approved)
+  self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
 
  def check_s7_2b_art(self, approved):

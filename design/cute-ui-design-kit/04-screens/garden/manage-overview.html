@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 小院总览 (s6_manage_pages.gd:105)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .stat { padding: 10px 12px; display: grid; grid-template-columns: 38px 1fr; column-gap: 10px; align-items: center; }
+  .stat .tile { grid-row: span 3; width: 38px; height: 38px; }
+  .stat .lbl { font-size: 12.5px; color: var(--ink-muted); font-weight: 500; }
+  .stat .big { font-size: 24px; margin: 2px 0; }
+  .stat .hint { font-size: 11.5px; color: var(--ink-muted); grid-column: 1 / -1; margin-top: 6px; padding-top: 6px; border-top: 1.5px dashed var(--line); }
+  .visitor { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--grain), linear-gradient(180deg, #fdf3dc, #f8e8c6); border: 2px solid #e8cf96; box-shadow: 0 3px 0 #e8cf96; }
+  .visitor .t { font-weight: 700; font-size: 15px; }
+  .visitor .d { font-size: 12.5px; color: var(--ink-soft); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .comp { display: flex; gap: 12px; padding: 12px; }
+  .wish .req { font-size: 13px; color: var(--ink-soft); margin: 4px 0 8px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="0" data-thumb="62">
+    <div class="g3">
+      <div class="card stat">
+        <span class="tile"><i data-i="fence" data-mono></i></span>
+        <span class="lbl">已解锁田地</span><span class="big t-num">2 / 4</span>
+        <span class="hint">扩建后新地块直接长在小院里</span>
+      </div>
+      <div class="card stat">
+        <span class="tile wheat"><i data-i="sickle" data-mono></i></span>
+        <span class="lbl">可收获</span><span class="big t-num">1 块</span>
+        <span class="hint">成熟作物在小院闪光提醒</span>
+      </div>
+      <div class="card stat">
+        <span class="tile sky"><i data-i="water" data-mono></i></span>
+        <span class="lbl">自动种植</span><span class="big" style="color:var(--leaf-dark)">已开启</span>
+        <span class="hint">等待下一次照料</span>
+      </div>
+    </div>
+    <div class="flex gap10">
+      <span class="btn btn-primary"><i data-i="sickle" data-mono></i>去收获 · 1 块成熟</span>
+      <span class="btn btn-secondary"><i data-i="tray"></i>打开仓库</span>
+      <span class="btn btn-secondary"><i data-i="star"></i>布置小院</span>
+    </div>
+
+    <div class="visitor">
+      <span class="portrait" style="width:52px;height:52px;border-radius:50%"><span class="bun" data-bun="#b9a58c" data-size="44"></span></span>
+      <div class="grow">
+        <div class="t">（访客名）来访中 <span class="pill wheat" style="margin-left:4px">访客</span></div>
+        <div class="d">接待会记一次心愿行动，也可能带走 1 份库存蔬菜。</div>
+      </div>
+      <span class="btn btn-accent btn-sm">接待这位访客</span>
+      <span class="btn btn-ghost btn-sm">稍后再说</span>
+    </div>
+
+    <div class="pair">
+      <div class="col gap6">
+        <div class="h-sec"><i data-i="paw"></i>当前伙伴</div>
+        <div class="card comp" style="background:var(--grain),linear-gradient(180deg,#f7faee,#f2f6e6);border-color:#a8b98f">
+          <span class="portrait" style="width:70px;height:70px"><span class="bun" data-bun="#c2704a" data-size="60"></span></span>
+          <div class="grow col gap4">
+            <div class="flex gap6"><b style="font-size:15.5px">萝卜猫</b><span class="pill leaf">当前伙伴</span></div>
+            <div class="t-caption">正在院里陪你</div>
+            <div class="flex gap6"><span class="heart-row"><i data-i="heart"></i><i data-i="heart"></i><i data-i="heart" data-mono style="color:#c9b59a"></i></span><span class="t-caption">好感度 2 / 3 · 熟悉</span></div>
+            <div class="flex gap6" style="margin-top:4px">
+              <span class="btn btn-secondary btn-sm">摸摸</span><span class="btn btn-secondary btn-sm">喂食</span><span class="btn btn-secondary btn-sm">休息</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col gap6">
+        <div class="h-sec"><i data-i="star"></i>当前心愿</div>
+        <div class="card pad wish">
+          <div class="flex gap6"><b style="font-size:15px">萝卜还是纸巾</b><span class="pill sky right"><i data-i="camera" data-mono></i>奖励 · 照片</span></div>
+          <div class="req">给叶菜浇一次水，挑一片最大的叶子铺在纸巾盒旁。</div>
+          <div class="flex gap6"><span class="chip">叶菜 1/2</span><span class="chip ok">浇水 ✓</span></div>
+          <div class="flex gap6" style="margin-top:10px">
+            <span class="btn btn-primary btn-sm is-disabled">领取心愿奖励</span>
+            <span class="btn btn-secondary btn-sm">从仓库交付</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col gap6">
+      <div class="h-sec"><i data-i="house"></i>访客<span class="aside">访客会自己来串门</span></div>
+      <div class="card pad flex gap10">
+        <span class="portrait" style="width:44px;height:44px;border-radius:50%"><span class="bun" data-bun="#b9a58c" data-size="38"></span></span>
+        <div class="grow"><b>（访客名）来访中</b><div class="t-caption">正在小院里等你</div></div>
+        <span class="btn btn-secondary btn-sm">打招呼</span><span class="btn btn-secondary btn-sm">赠送蔬菜</span><span class="btn btn-ghost btn-sm">下次再来</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

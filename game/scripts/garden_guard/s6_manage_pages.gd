@@ -3,6 +3,7 @@ extends RefCounted
 ## existing model: no page keeps its own copy of coins, stock or progress.
 
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = Kit.Journal
 const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
 const DECOR_POSITIONS := {"A": "左边", "B": "中间", "C": "右边"}
 const WISH_REWARDS := {"photo": "照片", "hanging": "挂饰", "theme": "小院配色"}
@@ -65,11 +66,11 @@ func page_grid(parent: Container, columns: int) -> GridContainer:
 	return center.grid(parent, columns)
 
 func page_card(parent: Container, title: String, detail: String = "", icon: Texture2D = null,
-		tint: Color = Color("fff9eb"), padding: int = 12) -> VBoxContainer:
-	return center.card(parent, title, detail, icon, tint, padding)
+		tint: Color = Color("fff9eb"), padding: int = 12, journal_id: String = "panel_card") -> VBoxContainer:
+	return center.card(parent, title, detail, icon, tint, padding, journal_id)
 
-func page_section(parent: Container, title: String) -> VBoxContainer:
-	return center.section(parent, title)
+func page_section(parent: Container, title: String, icon: String = "") -> VBoxContainer:
+	return center.section(parent, title, icon)
 
 func page_line(parent: Container, value: String, size: int = 14, ink: Color = Color("6b5038")) -> Label:
 	return center.line(parent, value, size, ink)
@@ -86,6 +87,17 @@ func page_small(parent: Container, label: String, handler: Callable, disabled: b
 
 func page_chip(parent: Container, value: String, tint: Color = Color("f2e6ce")) -> Label:
 	return center.chip(parent, value, tint)
+
+func page_tab(parent: Container, label: String) -> Button:
+	var button := Button.new()
+	button.text = label
+	button.theme_type_variation = "JournalTab"
+	button.toggle_mode = true
+	button.custom_minimum_size = Vector2(96, 34)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	parent.add_child(button)
+	return button
 
 func wish_status_text(goals, wish: Dictionary) -> String:
 	var status := String(goals.status())
@@ -115,10 +127,10 @@ func overview() -> void:
 			ready += 1
 	var count := 1 + plots.size()
 	var stats := page_grid(center.content, 3)
-	stat_tile(stats, "已解锁田地", "%d / 4" % count, "扩建后新地块直接长在小院里")
-	overview_refs["ready"] = stat_tile(stats, "可收获", "%d 块" % ready, "成熟作物在小院闪光提醒" if ready > 0 else "让作物慢慢长大").value
+	stat_tile(stats, "已解锁田地", "%d / 4" % count, "扩建后新地块直接长在小院里", "fence")
+	overview_refs["ready"] = stat_tile(stats, "可收获", "%d 块" % ready, "成熟作物在小院闪光提醒" if ready > 0 else "让作物慢慢长大", "sickle").value
 	overview_refs["status"] = stat_tile(stats, "自动种植", "已开启" if camp.auto_care else "已关闭",
-		String(camp.auto_status) if camp.auto_care else "开启后按方案播种、浇水与收获").hint
+		String(camp.auto_status) if camp.auto_care else "开启后按方案播种、浇水与收获", "sprout").hint
 
 	var row := page_grid(center.content, 3)
 	var harvest_label := "去收获 · %d 块成熟" % ready if ready > 0 else "去田地看看"
@@ -129,27 +141,31 @@ func overview() -> void:
 	wish_overview()
 	visitor_overview()
 
-func stat_tile(parent: Container, caption: String, value: String, hint: String) -> Dictionary:
+func stat_tile(parent: Container, caption: String, value: String, hint: String, icon: String = "sprout") -> Dictionary:
 	var surface := PanelContainer.new()
 	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style := Kit.paper(Color("f7ecd8"), Color("dfc9a8"), 12, 1)
-	style.content_margin_left = 12
-	style.content_margin_right = 10
-	style.content_margin_top = 9
-	style.content_margin_bottom = 8
-	surface.add_theme_stylebox_override("panel", style)
+	Journal.apply_surface(surface, "panel_card")
 	parent.add_child(surface)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 2)
 	surface.add_child(column)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 8)
+	column.add_child(head)
+	head.add_child(center.icon_plate("color/" + icon, "tile_leaf", Vector2(36, 36)))
+	var copy := VBoxContainer.new()
+	copy.add_theme_constant_override("separation", 0)
+	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(copy)
 	var label := Label.new()
 	label.text = caption
 	label.theme_type_variation = "Overline"
-	column.add_child(label)
+	copy.add_child(label)
 	var big := Label.new()
 	big.text = value
 	big.theme_type_variation = "BigNumber"
-	column.add_child(big)
+	copy.add_child(big)
 	var hint_label := page_line(column, hint, 12, Kit.INK_MUTED)
 	return {"value": big, "hint": hint_label}
 
@@ -159,24 +175,25 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	var spec: Dictionary = m.lookup(m.data.guardians, actor)
 	var surface := PanelContainer.new()
 	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var look := Kit.paper(Color("f2f6e6") if current else Color("fff9eb"),
-		Color("a8b98f") if current else Color("ddc7a6"), 12, 1)
-	look.content_margin_left = 12
-	look.content_margin_right = 12
-	look.content_margin_top = 10
-	look.content_margin_bottom = 10
-	surface.add_theme_stylebox_override("panel", look)
+	Journal.apply_surface(surface, "panel_card_selected" if current else "panel_card")
 	parent.add_child(surface)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("separation", 8)
 	surface.add_child(row)
+	var ring := Journal.fixed_art("res_icon_ring", Vector2(74, 78))
+	ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(ring)
 	var portrait := TextureRect.new()
 	portrait.texture = app.art.portrait(actor)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.custom_minimum_size = Vector2(70, 70)
-	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(portrait)
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.add_child(portrait)
+	portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	portrait.offset_left = 7
+	portrait.offset_right = -7
+	portrait.offset_top = 6
+	portrait.offset_bottom = -8
 	var column := VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 3)
@@ -184,11 +201,15 @@ func companion_card(parent: Container, actor: String, current: bool) -> VBoxCont
 	var title := Label.new()
 	title.text = String(spec.get("name", actor)) + (" · 当前伙伴" if current else "")
 	title.theme_type_variation = "CardTitle"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(title)
-	page_line(column, "正在休息" if m.state.camp.sleep and current else "正在院里陪你" if current else "在伙伴名单里", 13, Kit.INK_MUTED)
+	var status_row: HBoxContainer = center.row(column, 6)
+	page_line(status_row, "正在休息" if m.state.camp.sleep and current else "正在院里陪你" if current else "在伙伴名单里", 13, Kit.INK_MUTED)
+	page_chip(status_row, "当前伙伴" if current else ("已解锁" if actor in m.state.profile.unlocked else "未解锁"),
+		Color("e6efd6") if current or actor in m.state.profile.unlocked else Color("f2e6ce"))
 	var value: int = goals.affection(actor)
-	var meter := page_bar(column, value, goals.AFFECTION_MAX, Color("ba665f"))
+	var meter := page_bar(column, value, goals.AFFECTION_MAX, Kit.ROSE)
 	# Only the active companion keeps the historical node name; the roster has
 	# one meter per card and tests/automation address the current partner.
 	meter.name = "AffectionProgress" if current else "AffectionProgress_" + actor
@@ -262,12 +283,12 @@ func open_food() -> void:
 	app.s4_menu.food()
 
 func companion_overview() -> void:
-	companion_card(page_section(center.content, "当前伙伴"), String(model().state.camp.selected_companion_id), true)
+	companion_card(page_section(center.content, "当前伙伴", "paw"), String(model().state.camp.selected_companion_id), true)
 
 func wish_overview() -> void:
 	var m := model()
 	var goals = m.camp_goals
-	var section := page_section(center.content, "当前心愿")
+	var section := page_section(center.content, "当前心愿", "heart")
 	var wish: Dictionary = goals.wish()
 	if wish.is_empty():
 		page_card(section, "还没有接心愿", "选一条伙伴心愿，种菜、互动，收下照片、挂饰或小院配色。", app.art.texture("s5_camp_goal_slot"), Color("faf2e5"))
@@ -307,7 +328,7 @@ func wish_overview() -> void:
 func visitor_overview() -> void:
 	var m := model()
 	var camp: Dictionary = m.state.camp
-	var section := page_section(center.content, "访客")
+	var section := page_section(center.content, "访客", "bell")
 	if String(camp.visitor).is_empty():
 		page_line(section, "现在没有访客。安心挂机，稍后会有伙伴来串门。", 13, Kit.INK_MUTED)
 		return
@@ -336,7 +357,7 @@ func locate_plot(index: int) -> void:
 	if index >= plot_widgets.size():
 		return
 	var target: Control = plot_widgets[index].surface
-	target.add_theme_stylebox_override("panel", Kit.paper(Color("eef1dc"), Color("6e8749"), 10, 2))
+	Journal.apply_surface(target, "panel_card_selected")
 	target.set_meta("selected_plot", index)
 	await center.get_tree().process_frame
 	if is_instance_valid(target) and target.is_inside_tree():
@@ -346,7 +367,7 @@ func planting() -> void:
 	var m := model()
 	var goals = m.camp_goals
 	auto_planting(center.content)
-	var head := page_section(center.content, "生产地")
+	var head := page_section(center.content, "生产地", "sickle")
 	var grid := page_grid(head, 2)
 	plot_widgets = []
 	var plots: Array = goals.production_plots()
@@ -362,12 +383,7 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 	var title := "第一块田" if index == 0 else "第 %d 块田" % (index + 1)
 	var surface := PanelContainer.new()
 	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var look := Kit.paper(Color("fff9eb"), Color("ddc7a6"), 12, 1)
-	look.content_margin_left = 11
-	look.content_margin_right = 11
-	look.content_margin_top = 9
-	look.content_margin_bottom = 9
-	surface.add_theme_stylebox_override("panel", look)
+	Journal.apply_surface(surface, "panel_card")
 	parent.add_child(surface)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 4)
@@ -378,11 +394,14 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 	var icon := TextureRect.new()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(34, 34)
+	icon.custom_minimum_size = Vector2(36, 36)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	heading.add_child(icon)
 	var name_label := Label.new()
 	name_label.theme_type_variation = "CardTitle"
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_child(name_label)
 	var status := Label.new()
@@ -405,7 +424,7 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 			seed.select(seed.item_count - 1)
 	actions.add_child(seed)
 	var primary := Button.new()
-	primary.theme_type_variation = "ManageButton"
+	primary.theme_type_variation = "JournalPrimaryAction"
 	primary.custom_minimum_size = Vector2(76, 38)
 	primary.add_theme_font_size_override("font_size", 13 + center.text_step())
 	primary.focus_mode = Control.FOCUS_NONE
@@ -414,14 +433,14 @@ func plot_card(parent: Container, index: int) -> Dictionary:
 	var auto_button: Button = null
 	if index > 0:
 		auto_button = Button.new()
-		auto_button.theme_type_variation = "ManageButton"
+		auto_button.theme_type_variation = "JournalSecondary"
 		auto_button.toggle_mode = true
 		auto_button.custom_minimum_size = Vector2(76, 38)
 		auto_button.add_theme_font_size_override("font_size", 12 + center.text_step())
 		auto_button.focus_mode = Control.FOCUS_NONE
 		auto_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		auto_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		column.add_child(auto_button)
+		actions.add_child(auto_button)
 	var entry := {"index": index, "surface": surface, "icon": icon, "name": name_label, "status": status, "meter": meter,
 		"button": primary, "seed": seed, "auto": auto_button, "title": title}
 	var bed := index
@@ -468,6 +487,7 @@ func refresh_plot_card(entry: Dictionary) -> void:
 		meter.value = 0
 		entry.icon.texture = app.art.texture("scene_plot")
 		button.text = "播种"
+		button.theme_type_variation = "JournalPrimaryAction"
 		button.disabled = false
 		button.tooltip_text = "选择种子并播在这块田"
 	else:
@@ -478,14 +498,17 @@ func refresh_plot_card(entry: Dictionary) -> void:
 		if remaining <= 0.0:
 			status.text = "可收获 %d 株 · %s 金币" % [data.units, m.Economy.format(data.units * m.camp_goals.production_coins(crop))]
 			button.text = "收获"
+			button.theme_type_variation = "JournalAccent"
 			button.disabled = false
 		elif bool(data.watered):
 			status.text = "生长中 %s · 已浇水" % clock(remaining)
 			button.text = "生长中"
+			button.theme_type_variation = "JournalSecondary"
 			button.disabled = true
 		else:
 			status.text = "生长中 %s · 可浇水缩短 15 秒" % clock(remaining)
 			button.text = "浇水"
+			button.theme_type_variation = "JournalPrimaryAction"
 			button.disabled = false
 		button.tooltip_text = status.text
 	if data.auto and data.rate > 0:
@@ -517,7 +540,7 @@ func bed_action(index: int, seed: String) -> void:
 func auto_planting(parent: Container) -> void:
 	var m := model()
 	var camp: Dictionary = m.state.camp
-	var section := page_section(parent, "自动种植")
+	var section := page_section(parent, "自动种植", "sprout")
 	var row: HBoxContainer = center.row(section, 10)
 	var toggle := page_action(row, "", toggle_auto_planting, false, false, 128)
 	var plan := OptionButton.new()
@@ -562,7 +585,7 @@ func expansion(parent: Container) -> void:
 	var m := model()
 	var price: int = m.camp_goals.plot_price()
 	var count: int = 1 + m.camp_goals.production_plots().size()
-	var section := page_section(parent, "小院建设 · 已开垦 %d / 4 块田" % count)
+	var section := page_section(parent, "小院建设 · 已开垦 %d / 4 块田" % count, "fence")
 	if price <= 0:
 		page_line(section, "四块生产地都已扩建完成。", 13, Kit.INK_MUTED)
 		return
@@ -580,7 +603,7 @@ func expansion(parent: Container) -> void:
 func construction(parent: Container) -> void:
 	var m := model()
 	var goals = m.camp_goals
-	var section := page_section(parent, "生产设施")
+	var section := page_section(parent, "生产设施", "tools")
 	var crops: Array[String] = []
 	var count: int = 1 + goals.production_plots().size()
 	for id in m.state.profile.crops:
@@ -635,16 +658,9 @@ func storage() -> void:
 	var buttons: Array = []
 	for entry in [["仓库", "stock"], ["料理", "cook"], ["出征补给", "supply"]]:
 		var page := String(entry[1])
-		var button := Button.new()
-		button.text = String(entry[0])
-		button.toggle_mode = true
-		button.theme_type_variation = "ManageButton"
-		button.custom_minimum_size = Vector2(96, 34)
-		button.focus_mode = Control.FOCUS_NONE
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tabs.add_child(button)
-		buttons.append(button)
+		var button := page_tab(tabs, String(entry[0]))
 		button.pressed.connect(func() -> void: swap_tab(host, buttons, button, page))
+		buttons.append(button)
 	buttons[0].set_pressed_no_signal(true)
 	stock_page(host)
 
@@ -668,23 +684,25 @@ func stock_page(host: Container) -> void:
 		var id := String(spec.id)
 		var surface := PanelContainer.new()
 		surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var look := Kit.paper(Color("fff9eb"), Color("ddc7a6"), 12, 1)
-		look.content_margin_left = 10
-		look.content_margin_right = 10
-		look.content_margin_top = 9
-		look.content_margin_bottom = 9
-		surface.add_theme_stylebox_override("panel", look)
+		Journal.apply_surface(surface, "panel_card")
 		grid.add_child(surface)
 		var column := VBoxContainer.new()
 		column.add_theme_constant_override("separation", 3)
 		surface.add_child(column)
+		var ring := Journal.fixed_art("res_icon_ring", Vector2(58, 62))
+		ring.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		column.add_child(ring)
 		var icon := TextureRect.new()
 		icon.texture = app.art.texture("crop_" + id)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(50, 44)
-		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		column.add_child(icon)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ring.add_child(icon)
+		icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		icon.offset_left = 6
+		icon.offset_right = -6
+		icon.offset_top = 5
+		icon.offset_bottom = -7
 		var name_label := Label.new()
 		name_label.text = m.crop_name(id)
 		name_label.theme_type_variation = "CardTitle"
@@ -744,8 +762,9 @@ func supply_page(host: Container) -> void:
 	card.add_child(pips)
 	for i in range(3):
 		var pip := Panel.new()
-		pip.custom_minimum_size = Vector2(54, 18)
-		pip.add_theme_stylebox_override("panel", Kit.paper(Color("d9a35a") if i < supply else Color("eee3cd"), Color("c9a97e"), 9, 1))
+		pip.custom_minimum_size = Vector2(54, 16)
+		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pip.add_theme_stylebox_override("panel", Journal.style("bar_fill_gold" if i < supply else "bar_track"))
 		pips.add_child(pip)
 	page_line(card, "补给只由收获产生，不能购买。", 12, Kit.INK_MUTED)
 	page_action(host, "去主线出征", func() -> void: app.switch_mode("main"), true, false, 170.0)
@@ -763,16 +782,9 @@ func companions() -> void:
 	var buttons: Array = []
 	for entry in [["伙伴", "roster"], ["口味记录", "taste"], ["玩具", "toys"], ["访客", "visitor"]]:
 		var page := String(entry[1])
-		var button := Button.new()
-		button.text = String(entry[0])
-		button.toggle_mode = true
-		button.theme_type_variation = "ManageButton"
-		button.custom_minimum_size = Vector2(96, 34)
-		button.focus_mode = Control.FOCUS_NONE
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tabs.add_child(button)
-		buttons.append(button)
+		var button := page_tab(tabs, String(entry[0]))
 		button.pressed.connect(func() -> void: swap_tab(host, buttons, button, page))
+		buttons.append(button)
 	buttons[0].set_pressed_no_signal(true)
 	roster_page(host)
 
@@ -888,7 +900,7 @@ func wishes() -> void:
 	var available: Array = m.rules.wishes.filter(func(w: Dictionary) -> bool:
 		return w.id not in camp.claimed and w.id != camp.active_wish and goals.available(w))
 	if not available.is_empty():
-		var section := page_section(center.content, "可接心愿")
+		var section := page_section(center.content, "可接心愿", "heart")
 		var grid := page_grid(section, 2)
 		for w in available:
 			var wish_id := String(w.id)
@@ -901,7 +913,7 @@ func wishes() -> void:
 	collections_page()
 
 func collections_page() -> void:
-	var section := page_section(center.content, "收藏")
+	var section := page_section(center.content, "收藏", "star")
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 6)
 	section.add_child(tabs)
@@ -911,16 +923,9 @@ func collections_page() -> void:
 	var buttons: Array = []
 	for entry in [["照片", "photo"], ["挂饰", "hanging"], ["小院配色", "theme"]]:
 		var page := String(entry[1])
-		var button := Button.new()
-		button.text = String(entry[0])
-		button.toggle_mode = true
-		button.theme_type_variation = "ManageButton"
-		button.custom_minimum_size = Vector2(96, 34)
-		button.focus_mode = Control.FOCUS_NONE
-		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		tabs.add_child(button)
-		buttons.append(button)
+		var button := page_tab(tabs, String(entry[0]))
 		button.pressed.connect(func() -> void: swap_tab(host, buttons, button, page))
+		buttons.append(button)
 	buttons[0].set_pressed_no_signal(true)
 	photo_collection(host)
 
@@ -1060,68 +1065,147 @@ func codex() -> void:
 
 func settings() -> void:
 	var m := model()
-	var section := page_section(center.content, "窗口与显示")
-	var window_card := page_card(section, "小院大小", "只改变小院挂机窗口，管理中心始终按屏幕适配。", app.art.texture("s5_mode_garden"))
-	app.build_window_size_control(window_card, "garden")
-	page_small(window_card, "恢复默认大小", func() -> void:
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 14)
+	columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.content.add_child(columns)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.add_theme_constant_override("separation", 10)
+	columns.add_child(left)
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 10)
+	columns.add_child(right)
+
+	var window := page_section(left, "窗口与显示", "window")
+	var size_row: Container = Journal.settings_row(window, "小院大小", "只改变小院挂机窗口，管理中心按屏幕适配。", "color/window", "tile_sky", true)
+	var holder := VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 0)
+	size_row.add_child(holder)
+	app.build_window_size_control(holder, "garden")
+	var value_label: Label = holder.get_child(0)
+	var size_slider: HSlider = holder.get_child(1)
+	holder.remove_child(value_label)
+	holder.remove_child(size_slider)
+	var inline := HBoxContainer.new()
+	inline.add_theme_constant_override("separation", 10)
+	holder.add_child(inline)
+	size_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inline.add_child(size_slider)
+	value_label.add_theme_font_size_override("font_size", 15 + center.text_step())
+	value_label.add_theme_color_override("font_color", Kit.INK_SOFT)
+	value_label.custom_minimum_size.x = 46
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	inline.add_child(value_label)
+	size_slider.value_changed.connect(func(value: float) -> void:
+		value_label.text = "%d%%" % roundi(value * 100))
+	value_label.text = "%d%%" % roundi(size_slider.value * 100)
+	Journal.dress_slider(size_slider)
+	size_slider.name = "garden_scale_slider"
+	var reset := page_small(size_row, "恢复默认大小", func() -> void:
 		app.set_companion_scale("garden", 2.0)
 		center.open_page("settings"))
-	var toggles := page_grid(section, 2)
-	settings_toggle(toggles, "大字号", "large_text", "放大界面文字，长内容可滚动查看。")
-	settings_toggle(toggles, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。")
-	settings_toggle(toggles, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。")
-	var cadence := page_card(section, "挂机帧率", "", null, Color("f3ead6"), 8)
-	var rates: HBoxContainer = center.row(cadence)
-	for fps in [30, 60]:
-		var label := "节能挂机 · 30 FPS" if fps == 30 else "流畅挂机 · 60 FPS"
-		var button := page_action(rates, label, func() -> void:
-			app.set_garden_fps(fps)
-			for option in rates.get_children():
-				option.set_pressed_no_signal(int(option.get_meta("fps")) == fps))
-		button.set_meta("fps", fps)
-		button.toggle_mode = true
-		button.set_pressed_no_signal(app.garden_fps() == fps)
+	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	settings_toggle(window, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "color/textsize", "tile_wheat")
+	settings_toggle(window, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "color/pin", "tile_sky")
+	settings_toggle(window, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf")
 
-	var audio := page_section(center.content, "声音")
-	var sound := page_card(audio, "小院音量", "", app.art.texture("s5_camp_snack"))
-	var label := page_line(sound, "", 13)
+	var cadence := Journal.settings_row(window, "挂机帧率", "挂机时的刷新率，兼顾电量与流畅度。", "color/speed", "tile_sky", true)
+	var seg := PanelContainer.new()
+	var seg_style := Journal.style("seg_track").duplicate() as StyleBoxTexture
+	seg_style.content_margin_left = 5
+	seg_style.content_margin_right = 5
+	seg.add_theme_stylebox_override("panel", seg_style)
+	cadence.add_child(seg)
+	var rates := HBoxContainer.new()
+	rates.add_theme_constant_override("separation", 4)
+	seg.add_child(rates)
+	var cadence_buttons: Array = []
+	for fps in [30, 60]:
+		var option := Button.new()
+		option.text = "节能挂机 · 30 FPS" if fps == 30 else "流畅挂机 · 60 FPS"
+		option.custom_minimum_size = Vector2(0, 30)
+		option.add_theme_font_size_override("font_size", 12 + center.text_step())
+		option.toggle_mode = true
+		option.focus_mode = Control.FOCUS_NONE
+		option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		option.set_pressed_no_signal(app.garden_fps() == fps)
+		var on_style := Journal.style("seg_on")
+		option.add_theme_stylebox_override("pressed", on_style)
+		option.add_theme_stylebox_override("hover_pressed", on_style)
+		option.add_theme_color_override("font_pressed_color", Kit.LEAF_DARK)
+		option.add_theme_color_override("font_hover_pressed_color", Kit.LEAF_DARK)
+		option.set_meta("fps", fps)
+		option.pressed.connect(func() -> void:
+			app.set_garden_fps(fps)
+			for other in cadence_buttons:
+				other.set_pressed_no_signal(int(other.get_meta("fps")) == fps))
+		rates.add_child(option)
+		cadence_buttons.append(option)
+
+	var audio := page_section(left, "声音", "sound")
+	var volume_row: Container = Journal.settings_row(audio, "小院音量", "只调整小院与桌宠的声音。", "color/sound", "tile_wheat", true)
+	var caption := Label.new()
+	caption.theme_type_variation = "Meta"
+	volume_row.add_child(caption)
 	var slider := HSlider.new()
 	slider.name = "ManageVolume"
-	slider.custom_minimum_size = Vector2(240, 28)
-	sound.add_child(slider)
-	app.bind_volume_slider(slider, label, "garden", "音量")
-	settings_toggle(audio, "小院静音", "camp_mute", "关闭小院的声音。")
+	slider.custom_minimum_size = Vector2(180, 28)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	volume_row.add_child(slider)
+	app.bind_volume_slider(slider, caption, "garden", "音量")
+	Journal.dress_slider(slider)
+	settings_toggle(audio, "小院静音", "camp_mute", "关闭小院的声音。", "color/mute", "tile_rose")
 
-	var assist := page_section(center.content, "辅助与引导")
-	var options := page_grid(assist, 2)
-	settings_toggle(options, "减少动作", "reduced_motion", "减少装饰动作与小院环境动画。")
-	settings_toggle(options, "轻松陪玩", "easy_play", "新开小游戏时使用更轻松的辅助规则。")
-	settings_toggle(options, "新规则引导", "tutorial", "开启新规则的操作提示。")
-	settings_toggle(options, "打字键位反馈", "typing_key_feedback", "打字模式显示按键反馈。")
+	var assist := page_section(right, "辅助与引导", "heart")
+	settings_toggle(assist, "减少动作", "reduced_motion", "减少装饰动作与小院环境动画。", "color/motion", "tile_sky")
+	settings_toggle(assist, "轻松陪玩", "easy_play", "新开小游戏时使用更轻松的辅助规则。", "color/heart", "tile_rose")
+	settings_toggle(assist, "新规则引导", "tutorial", "开启新规则的操作提示。", "color/book", "tile_wheat")
+	settings_toggle(assist, "打字键位反馈", "typing_key_feedback", "打字模式显示按键反馈。", "color/keyboard", "tile_leaf")
 
-	var system := page_section(center.content, "系统")
-	var boss := page_card(system, "老板键 · " + app.BossKey.label(app.boss_binding()),
-		"按快捷键隐藏或恢复游戏窗口；点击下方按钮可修改。", app.art.texture("settings_button"))
-	var boss_row := HBoxContainer.new()
-	boss_row.add_theme_constant_override("separation", 6)
-	boss.add_child(boss_row)
+	var system := page_section(right, "系统", "settings")
+	var boss_row: Container = Journal.settings_row(system, "老板键 · " + app.BossKey.label(app.boss_binding()),
+		"隐藏或恢复游戏窗口，可点击下方按钮重录。", "color/keyboard", "tile_leaf", true)
+	var keys := HBoxContainer.new()
+	keys.add_theme_constant_override("separation", 4)
+	boss_row.add_child(keys)
+	for part in app.BossKey.label(app.boss_binding()).split("+"):
+		var cap := Label.new()
+		cap.text = String(part).strip_edges()
+		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cap.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		cap.custom_minimum_size = Vector2(32, 30)
+		cap.add_theme_font_size_override("font_size", 12 + center.text_step())
+		var cap_style := Journal.style("keycap").duplicate() as StyleBoxTexture
+		cap_style.content_margin_left = 4
+		cap_style.content_margin_right = 4
+		cap_style.content_margin_top = 2
+		cap_style.content_margin_bottom = 4
+		cap.add_theme_stylebox_override("normal", cap_style)
+		keys.add_child(cap)
+	var boss_actions := HBoxContainer.new()
+	boss_actions.add_theme_constant_override("separation", 6)
+	boss_row.add_child(boss_actions)
 	var hotkey := Button.new()
 	hotkey.name = "ManageBossKey"
 	hotkey.text = "修改快捷键"
-	hotkey.theme_type_variation = "ManageButton"
-	hotkey.custom_minimum_size = Vector2(130, 34)
+	hotkey.theme_type_variation = "JournalSecondary"
+	hotkey.custom_minimum_size = Vector2(120, 32)
 	hotkey.focus_mode = Control.FOCUS_NONE
+	hotkey.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	hotkey.pressed.connect(func() -> void:
 		app.boss_key_capture = hotkey
 		app.boss_key.command("0 0")
 		hotkey.text = "按下新快捷键 · Esc 取消"
 		hotkey.grab_focus())
-	boss_row.add_child(hotkey)
-	page_small(boss_row, "恢复默认", func() -> void:
+	boss_actions.add_child(hotkey)
+	page_small(boss_actions, "恢复默认", func() -> void:
 		m.state.settings.boss_key = app.BossKey.DEFAULT.duplicate()
 		app.boss_key.configure(app.boss_binding())
 		app.commit()
 		center.open_page("settings"))
+
 	var window_row := HBoxContainer.new()
 	window_row.add_theme_constant_override("separation", 6)
 	system.add_child(window_row)
@@ -1138,18 +1222,21 @@ func quit_game() -> void:
 	app.close_manage_center()
 	app.quit_game()
 
-func settings_toggle(parent: Container, title: String, key: String, description: String) -> void:
+func settings_toggle(parent: Container, title: String, key: String, description: String,
+		icon: String = "settings", tile: String = "tile_leaf") -> void:
 	var m := model()
-	var card := page_card(parent, title, description)
+	var row: Container = Journal.settings_row(parent, title, description, icon, tile)
 	var check := CheckBox.new()
 	check.name = "Setting_" + key
-	check.text = "已开启" if bool(m.state.settings.get(key, false)) else "已关闭"
 	check.button_pressed = bool(m.state.settings.get(key, false))
-	check.custom_minimum_size.y = 36
+	check.text = ""
+	check.custom_minimum_size = Vector2(64, 42)
 	check.focus_mode = Control.FOCUS_NONE
-	card.add_child(check)
+	check.accessibility_name = title
+	check.accessibility_description = description
+	Journal.dress_toggle(check)
+	row.add_child(check)
 	check.toggled.connect(func(on: bool) -> void:
-		check.text = "已开启" if on else "已关闭"
 		if key == "camp_mute":
 			app.set_audio_mute(key, on)
 			app.notify("设置已更新")

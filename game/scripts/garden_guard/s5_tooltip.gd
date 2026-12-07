@@ -76,7 +76,8 @@ func _on_node_added(node: Node) -> void:
 	var label := panel.get_child(0) as Label
 	if label != null:
 		style_label(label, owner)
-	panel.add_theme_stylebox_override("panel", _panel_style)
+	var journal := owner.has_meta(&"journal_tooltip")
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if journal else _panel_style)
 	_active[id] = {"panel": panel, "owner": owner, "host": host, "position": host.position}
 	set_process(true)
 	panel.tree_exiting.connect(func():
@@ -153,6 +154,15 @@ func _place(id: int) -> void:
 		transform = screen * transform
 		gap *= minf(absf(screen.get_scale().x), absf(screen.get_scale().y))
 	var target := transform * Rect2(Vector2.ZERO, owner.size)
+	var tail := panel.find_child("JournalTooltipTail", true, false) as Control
+	if tail != null:
+		var above := target.position.y - panel.size.y - gap
+		var center := target.get_center().x - panel.size.x * .5
+		var pointed := above >= bounds.position.y and center >= bounds.position.x and center + panel.size.x <= bounds.end.x
+		tail.self_modulate.a = 1.0 if pointed else 0.0
+		if pointed:
+			panel.position = Vector2i(Vector2(center, above).round())
+			return
 	panel.position = Vector2i(place(bounds, target, Vector2(panel.size), gap).round())
 
 static func place(bounds: Rect2, target: Rect2, extent: Vector2, gap: float = GAP) -> Vector2:

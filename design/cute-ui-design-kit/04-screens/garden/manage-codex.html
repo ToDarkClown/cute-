@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 图鉴与成就 (s6_manage_pages.gd:1036)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .head { display: flex; gap: 14px; align-items: center; padding: 14px; }
+  .medal { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff1c8, var(--wheat) 60%, var(--gold)); border: 2px solid var(--gold-dark); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 3px 0 var(--gold-dark); flex: none; }
+  .medal svg { width: 36px; height: 36px; }
+  .links { display: flex; gap: 8px; }
+  .links .btn { flex: 1; }
+  .ach { display: flex; gap: 10px; padding: 10px 12px; align-items: center; position: relative; }
+  .ach .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--paper-deep); border: 1.5px solid var(--line); }
+  .ach .ic svg { width: 24px; height: 24px; }
+  .ach.done { background: var(--grain), linear-gradient(180deg, #f4f7e8, #edf1dd); border-color: #c5d6a6; }
+  .ach.done .ic { background: var(--leaf-soft); border-color: #c5d6a6; }
+  .ach .nm { font-weight: 700; font-size: 14.5px; }
+  .ach .d { font-size: 12px; color: var(--ink-muted); }
+  .ach .pv { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .ach .pv .bar { flex: 1; height: 10px; }
+  .ach .pv span { font: 400 14px/1 var(--font-display); color: var(--ink-soft); }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <!-- Achievement names below are samples: Progress.ACHIEVEMENTS was not read. -->
+  <div class="mc paper" data-page="6" data-thumb="55">
+    <div class="card head paper-ish">
+      <span class="medal"><i data-i="trophy"></i></span>
+      <div class="grow">
+        <div class="flex gap8"><span class="t-h1">成就 · 7/20</span><span class="pill leaf">已完成 7</span></div>
+        <div class="t-caption" style="margin-top:4px">战斗、小院与收藏共同记录。完成的成就会在游戏里弹出提示。</div>
+        <div class="bar gold" style="margin-top:8px"><i style="width:35%"></i></div>
+      </div>
+    </div>
+    <div class="links">
+      <span class="btn btn-secondary"><i data-i="card"></i>卡牌图鉴 · 9/15</span>
+      <span class="btn btn-secondary"><i data-i="book"></i>伙伴与来客图鉴</span>
+      <span class="btn btn-accent"><i data-i="gift" data-mono></i>卡牌商店</span>
+    </div>
+    <div class="g2">
+      <div class="card ach done"><span class="ic"><i data-i="radish"></i></span><div class="grow"><div class="nm">第一次收获 · 已完成</div><div class="d">在小院收获第一株作物</div></div><span class="badge check" style="right:10px;top:50%;margin-top:-12px"></span></div>
+      <div class="card ach done"><span class="ic"><i data-i="shield"></i></span><div class="grow"><div class="nm">守住第一夜 · 已完成</div><div class="d">通关 001 · 初守萝卜仓</div></div><span class="badge check" style="right:10px;top:50%;margin-top:-12px"></span></div>
+      <div class="card ach"><span class="ic"><i data-i="fence"></i></span><div class="grow"><div class="nm">小院满园</div><div class="d">开垦全部 4 块生产田</div><div class="pv"><div class="bar"><i style="width:50%"></i></div><span>2 / 4</span></div></div></div>
+      <div class="card ach"><span class="ic"><i data-i="heart"></i></span><div class="grow"><div class="nm">好感满满</div><div class="d">与 3 位伙伴达到「亲近」</div><div class="pv"><div class="bar rose"><i style="width:33%"></i></div><span>1 / 3</span></div></div></div>
+      <div class="card ach"><span class="ic"><i data-i="camera"></i></span><div class="grow"><div class="nm">相册小当家</div><div class="d">收集 10 张心愿照片</div><div class="pv"><div class="bar sky"><i style="width:30%"></i></div><span>3 / 10</span></div></div></div>
+      <div class="card ach"><span class="ic"><i data-i="gamepad"></i></span><div class="grow"><div class="nm">游乐园常客</div><div class="d">玩遍 9 款小游戏</div><div class="pv"><div class="bar gold"><i style="width:55%"></i></div><span>5 / 9</span></div></div></div>
+    </div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>战斗结算 · 阶段 B 胜利 (s5_app.gd show_result)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .shade { position: absolute; inset: 0; background: rgba(33,59,41,.42); }
+  .sum { display: flex; gap: 14px; align-items: center; padding: 12px 16px; background: var(--grain), linear-gradient(180deg, #eff4dc, #e7edce); border-color: #bccb98; }
+  .sum .big { margin-left: auto; text-align: right; }
+  .sum .big b { display: block; font: 400 24px/1 var(--font-display); color: var(--leaf-deep); }
+  .reward { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+  .reward .amt { font: 400 40px/1 var(--font-display); color: var(--coin-ink); -webkit-text-stroke: 0; text-shadow: 0 2px 0 #fff3cf; }
+  .reward .coinb { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff6d6, #ffe08f); border: 2px solid #d9b56c; box-shadow: 0 3px 0 rgba(137,96,7,.25); }
+  .reward .coinb svg { width: 36px; height: 36px; }
+  .unlocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .unl { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; font-size: 12.5px; font-weight: 700; text-align: center; }
+  .unl .ui { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--paper-warm); border: 1.5px solid var(--line); overflow: hidden; }
+  .unl .ui svg { width: 28px; height: 28px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="shade"></div>
+
+  <div class="modal paper stitch" style="left:167px;top:104px;width:650px;height:520px">
+    <div class="plaque wood"><i data-i="trophy" data-size="26"></i>守护胜利</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:12px">
+      <div class="card sum">
+        <span class="tile" style="width:46px;height:46px"><i data-i="report" data-mono></i></span>
+        <div>
+          <div class="t-h2">010 · 守望萝卜田</div>
+          <div class="t-caption">路线 G010-A · 赶走 12 位 · 漏菜 0 位</div>
+        </div>
+        <div class="big"><span class="t-micro">仓库生命</span><b>10/10</b></div>
+      </div>
+
+      <div class="card reward">
+        <span class="coinb"><i data-i="coin"></i></span>
+        <div>
+          <div class="t-micro">本关奖励</div>
+          <div class="amt">到账 +120</div>
+        </div>
+        <div class="right col" style="align-items:flex-end;gap:6px">
+          <div class="flex gap6"><span class="pill wheat">首胜 100</span><span class="pill wheat">章末 20</span></div>
+          <span class="t-caption">余额 <b class="coin-ink">1,354</b></span>
+        </div>
+      </div>
+
+      <div class="tip tail-left" style="max-width:none;margin-left:64px;position:relative">
+        <span class="bun abs" data-bun="#d98d86" data-size="54" style="left:-66px;top:-6px"></span>
+        <b>大嘴守卫</b>两条路都守住了！下次试试把雾团放在转角，来客会更慢。
+      </div>
+
+      <div class="sec"><i data-i="unlock" data-mono></i>下次主线出征开放</div>
+      <div class="unlocks">
+        <div class="card unl"><span class="ui"><span class="bun" data-bun="#d3a54a" data-size="46"></span></span>长颈哨兵</div>
+        <div class="card unl"><span class="ui" style="background:#fbefd2"><i data-i="skill"></i></span>爆豆荚</div>
+        <div class="card unl"><span class="ui" style="background:var(--clay-soft)"><i data-i="tools"></i></span>路线设施</div>
+        <div class="card unl"><span class="ui" style="background:var(--leaf-soft)"><i data-i="sprout"></i></span>第三块菜地</div>
+      </div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-secondary"><i data-i="reset"></i>原路重试</span>
+      <span class="right"></span>
+      <span class="btn btn-primary btn-lg" style="min-width:184px">下一关<i data-i="next" data-mono></i></span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

@@ -29,9 +29,9 @@ const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 var recipe_selected="leaf_roll"
 var garden_section="种植"
 var tool_slot_selected=0
-func page(title: String, _camp: bool = false, dismiss: bool = true, width: float = 680) -> VBoxContainer:
+func page(title: String, _camp: bool = false, dismiss: bool = true, width: float = 680, journal: bool = false) -> VBoxContainer:
 	if app.small_mode():return app.open_companion_menu(title,dismiss,600)
-	return app.open_content_modal(title,dismiss,width)
+	return app.open_content_modal(title, dismiss, width, 0.0, journal)
 
 func card_grid(body: VBoxContainer, columns: int, keep_compact_columns: bool = false) -> GridContainer:
 	var grid=GridContainer.new()
@@ -73,7 +73,7 @@ func foldable_section(body: VBoxContainer, title: String) -> FoldableContainer:
 		fold.folding_changed.connect(func(_folded: bool): app.fit_content_modal.call_deferred())
 	return fold
 
-func info_card(parent: Container, title: String, description: String, icon: Texture2D = null, tint: Color = Color("fff9eb"), vertical_padding: int = 12, detail_ink: Color = Color("665447")) -> VBoxContainer:
+func info_card(parent: Container, title: String, description: String, icon: Texture2D = null, tint: Color = Color("fff9eb"), vertical_padding: int = 12, detail_ink: Color = Color("665447"), journal_id: String = "") -> VBoxContainer:
 	var surface=PanelContainer.new()
 	surface.set_meta("menu_card",true)
 	surface.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -85,6 +85,8 @@ func info_card(parent: Container, title: String, description: String, icon: Text
 	for edge in [SIDE_LEFT, SIDE_RIGHT]:style.set_content_margin(edge,12)
 	for edge in [SIDE_TOP, SIDE_BOTTOM]:style.set_content_margin(edge,vertical_padding)
 	surface.add_theme_stylebox_override("panel",style)
+	if not journal_id.is_empty():
+		Kit.Journal.apply_surface(surface, journal_id)
 	parent.add_child(surface)
 	var content=VBoxContainer.new()
 	content.add_theme_constant_override("separation",7)

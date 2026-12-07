@@ -7,18 +7,19 @@ extends Control
 ## the page body scrolls.
 
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = Kit.Journal
 const Pages = preload("res://scripts/garden_guard/s6_manage_pages.gd")
 const DESIGN := Vector2(900, 640)
 
 const PAGES := [
-	{"id": "overview", "label": "小院总览", "icon": "s5_mode_garden"},
-	{"id": "planting", "label": "种植与托管", "icon": "sprout_icon"},
-	{"id": "storage", "label": "仓库与料理", "icon": "s5_camp_inventory_full"},
-	{"id": "companions", "label": "伙伴与访客", "icon": "s5_mode_pet"},
-	{"id": "wishes", "label": "心愿与收藏", "icon": "s5_camp_wish_done"},
-	{"id": "shop", "label": "萝卜小铺", "icon": "supply_satchel"},
-	{"id": "codex", "label": "图鉴与成就", "icon": "s3_badge_c01"},
-	{"id": "settings", "label": "系统设置", "icon": "settings_button"},
+	{"id": "overview", "label": "小院总览", "icon": "house"},
+	{"id": "planting", "label": "种植与托管", "icon": "sprout"},
+	{"id": "storage", "label": "仓库与料理", "icon": "bowl"},
+	{"id": "companions", "label": "伙伴与访客", "icon": "paw"},
+	{"id": "wishes", "label": "心愿与收藏", "icon": "heart"},
+	{"id": "shop", "label": "萝卜小铺", "icon": "shop"},
+	{"id": "codex", "label": "图鉴与成就", "icon": "trophy"},
+	{"id": "settings", "label": "系统设置", "icon": "settings"},
 ]
 
 var app: Node
@@ -57,52 +58,60 @@ func build() -> void:
 	backdrop.name = "Backdrop"
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
-	var paper := Kit.paper(Color("fdf4e2"), Color("8a6440"), 16, 1, 8)
-	backdrop.add_theme_stylebox_override("panel", paper)
+	Journal.apply_surface(backdrop, "panel_paper")
 	add_child(backdrop)
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 22)
+		margin.add_theme_constant_override("margin_" + side, 18)
 	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 16)
+		margin.add_theme_constant_override("margin_" + side, 12)
 	add_child(margin)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 10)
+	column.add_theme_constant_override("separation", 6)
 	margin.add_child(column)
 
 	column.add_child(build_header())
 	column.add_child(separator())
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 12)
 	column.add_child(body)
 	body.add_child(build_nav())
 	body.add_child(build_content())
 	column.add_child(separator())
 	column.add_child(build_footer())
 
-func separator() -> HSeparator:
-	var line := HSeparator.new()
-	var style := StyleBoxLine.new()
-	style.color = Color("dcc4a0")
-	style.thickness = 1
-	line.add_theme_stylebox_override("separator", style)
-	line.custom_minimum_size.y = 1
+func separator() -> Control:
+	var line := Panel.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.custom_minimum_size.y = 4
+	line.add_theme_stylebox_override("panel", Journal.style("rule_dotted"))
 	return line
+
+func icon_plate(id: String, tile: String, extent: Vector2, glyph_inset: int = 7) -> Panel:
+	var plate := Journal.fixed_art(tile, extent)
+	var glyph := TextureRect.new()
+	glyph.texture = Journal.texture(id)
+	glyph.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glyph.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if id.begins_with("mono/"):
+		glyph.modulate = Kit.INK
+	plate.add_child(glyph)
+	glyph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	glyph.offset_left = glyph_inset
+	glyph.offset_right = -glyph_inset
+	glyph.offset_top = glyph_inset
+	glyph.offset_bottom = -glyph_inset
+	return plate
 
 func build_header() -> Control:
 	var header := HBoxContainer.new()
-	header.custom_minimum_size.y = 40
-	header.add_theme_constant_override("separation", 12)
-	var crest := TextureRect.new()
-	crest.texture = app.art.texture("sprout_icon")
-	crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	crest.custom_minimum_size = Vector2(26, 26)
-	crest.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(crest)
+	header.custom_minimum_size.y = 44
+	header.add_theme_constant_override("separation", 10)
+	header.add_child(icon_plate("color/sprout", "tile_leaf", Vector2(38, 38)))
 	page_title = Label.new()
 	page_title.name = "ManageTitle"
 	page_title.text = "小院总览"
@@ -114,11 +123,11 @@ func build_header() -> Control:
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(spacer)
 	var purse := PanelContainer.new()
-	var purse_style := Kit.paper(Color("f7e6c2"), Color("d3b183"), 10, 1)
+	var purse_style := Journal.style("res_slot").duplicate() as StyleBoxTexture
 	purse_style.content_margin_left = 8
-	purse_style.content_margin_right = 8
+	purse_style.content_margin_right = 18
 	purse_style.content_margin_top = 3
-	purse_style.content_margin_bottom = 3
+	purse_style.content_margin_bottom = 5
 	purse.add_theme_stylebox_override("panel", purse_style)
 	purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var purse_row := HBoxContainer.new()
@@ -139,23 +148,20 @@ func build_header() -> Control:
 	header.add_child(purse)
 	var minimize := Button.new()
 	minimize.name = "ManageMinimize"
-	minimize.text = "−"
-	minimize.theme_type_variation = "QuietIcon"
+	minimize.theme_type_variation = "JournalRound"
+	minimize.icon = Journal.texture("color/minus")
+	minimize.expand_icon = true
+	minimize.add_theme_constant_override("icon_max_width", 18)
 	minimize.custom_minimum_size = Vector2(34, 34)
-	minimize.add_theme_font_size_override("font_size", 24)
 	minimize.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	minimize.tooltip_text = "最小化到任务栏"
+	minimize.accessibility_name = minimize.tooltip_text
+	minimize.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	minimize.pressed.connect(func() -> void: app.minimize_window(window))
 	header.add_child(minimize)
-	var close := Button.new()
+	var close := Journal.close_button(func() -> void: app.close_manage_center())
 	close.name = "ManageClose"
-	close.text = "×"
-	close.theme_type_variation = "QuietIcon"
-	close.custom_minimum_size = Vector2(34, 34)
-	close.add_theme_font_size_override("font_size", 24)
 	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	close.tooltip_text = "关闭管理中心 · 回到小院（Esc）"
-	close.pressed.connect(func() -> void: app.close_manage_center())
 	header.add_child(close)
 	return header
 
@@ -163,36 +169,51 @@ func build_nav() -> Control:
 	var panel := PanelContainer.new()
 	nav_panel = panel
 	panel.custom_minimum_size.x = 186
-	var nav_style := Kit.paper(Color("f6ead4"), Color("dcc4a0"), 13, 1)
-	nav_style.set_content_margin_all(9)
+	var nav_style := Journal.style("panel_well").duplicate() as StyleBoxTexture
+	nav_style.content_margin_left = 8
+	nav_style.content_margin_right = 8
+	nav_style.content_margin_top = 9
+	nav_style.content_margin_bottom = 9
 	panel.add_theme_stylebox_override("panel", nav_style)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
 	panel.add_child(column)
+	var quiet := StyleBoxEmpty.new()
+	quiet.set_content_margin(SIDE_LEFT, 12)
+	quiet.set_content_margin(SIDE_RIGHT, 12)
+	quiet.set_content_margin(SIDE_TOP, 6)
+	quiet.set_content_margin(SIDE_BOTTOM, 6)
 	for entry in PAGES:
 		var button := Button.new()
 		button.name = "Nav_" + String(entry.id)
-		button.text = entry.label
+		button.text = String(entry.label)
 		button.theme_type_variation = "ManageButton"
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.custom_minimum_size.y = 40
-		button.icon = app.art.texture(entry.icon)
+		button.custom_minimum_size.y = 38
+		button.add_theme_stylebox_override("normal", quiet)
+		button.add_theme_stylebox_override("disabled", quiet)
+		button.add_theme_stylebox_override("hover", Journal.style("tab_hover"))
+		button.icon = Journal.texture("color/" + String(entry.icon))
 		button.expand_icon = true
 		button.add_theme_constant_override("icon_max_width", 22)
 		button.toggle_mode = true
-		var selected_style := theme.get_stylebox("pressed", "ManageButton").duplicate() as StyleBoxFlat
-		selected_style.bg_color = Color("526840")
-		selected_style.border_color = Color("384d30")
+		var selected_style := Journal.style("btn_primary_normal").duplicate() as StyleBoxTexture
+		selected_style.content_margin_left = 12
+		selected_style.content_margin_right = 12
+		selected_style.content_margin_top = 6
+		selected_style.content_margin_bottom = 6
 		button.add_theme_stylebox_override("pressed", selected_style)
 		button.add_theme_stylebox_override("hover_pressed", selected_style)
 		button.add_theme_color_override("font_pressed_color", Color("fff7df"))
 		button.add_theme_color_override("font_hover_pressed_color", Color("fff7df"))
+		button.add_theme_color_override("icon_pressed_color", Color("fff7df"))
+		button.add_theme_color_override("icon_hover_pressed_color", Color("fff7df"))
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.pressed.connect(func() -> void: open_page(String(entry.id)))
 		var pad := MarginContainer.new()
-		pad.add_theme_constant_override("margin_left", 6)
-		pad.add_theme_constant_override("margin_right", 4)
+		pad.add_theme_constant_override("margin_left", 2)
+		pad.add_theme_constant_override("margin_right", 2)
 		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(pad)
 		pad.add_child(button)
@@ -200,15 +221,28 @@ func build_nav() -> Control:
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(spacer)
+	var hint_row := HBoxContainer.new()
+	hint_row.add_theme_constant_override("separation", 6)
+	var rabbit := TextureRect.new()
+	rabbit.texture = app.art.portrait(app.model.state.camp.selected_companion_id)
+	rabbit.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rabbit.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rabbit.custom_minimum_size = Vector2(26, 26)
+	rabbit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rabbit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint_row.add_child(rabbit)
 	var hint := Label.new()
-	hint.text = "萝卜小院"
+	hint.text = "萝卜小院 · 管理中心"
 	hint.theme_type_variation = "Meta"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size.x = 160
+	hint.custom_minimum_size.x = 130
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hint_row.add_child(hint)
 	var hint_pad := MarginContainer.new()
 	for side in ["left", "right"]:
-		hint_pad.add_theme_constant_override("margin_" + side, 8)
-	hint_pad.add_child(hint)
+		hint_pad.add_theme_constant_override("margin_" + side, 4)
+	hint_pad.add_child(hint_row)
 	column.add_child(hint_pad)
 	return panel
 
@@ -216,9 +250,9 @@ func build_content() -> Control:
 	body_host = PanelContainer.new()
 	body_host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body_host.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var body_style := Kit.paper(Color("fffaf0"), Color("e0cbaa"), 13, 1)
+	var body_style := Journal.style("panel_paper").duplicate() as StyleBoxTexture
 	body_style.content_margin_left = 16
-	body_style.content_margin_right = 12
+	body_style.content_margin_right = 10
 	body_style.content_margin_top = 14
 	body_style.content_margin_bottom = 12
 	body_host.add_theme_stylebox_override("panel", body_style)
@@ -228,6 +262,7 @@ func build_content() -> Control:
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body_host.add_child(scroll)
+	Journal.dress_scroll(scroll)
 	shop_slot = PanelContainer.new()
 	shop_slot.name = "ManageShopSlot"
 	shop_slot.hide()
@@ -248,22 +283,23 @@ func build_footer() -> Control:
 	footer.name = "ManageFooter"
 	footer.custom_minimum_size.y = 42
 	footer.add_theme_constant_override("separation", 8)
-	for entry in [["塔防主线", "s5_mode_main", func() -> void: app.switch_mode("main")],
-			["游乐园", "s5_camp_ball", func() -> void: app.close_manage_center(); app.s4_menu.play_menu()],
-			["桌宠模式", "s5_mode_pet", func() -> void: app.switch_mode("pet")],
-			["打字模式", "", func() -> void: app.switch_mode("typing")]]:
+	for entry in [["塔防主线", "color/sword", func() -> void: app.switch_mode("main")],
+			["游乐园", "color/gamepad", func() -> void: app.close_manage_center(); app.s4_menu.play_menu()],
+			["桌宠模式", "color/paw", func() -> void: app.switch_mode("pet")],
+			["打字模式", "color/keyboard", func() -> void: app.switch_mode("typing")]]:
 		var button := Button.new()
 		button.text = entry[0]
-		button.theme_type_variation = "ManageButton"
-		button.custom_minimum_size = Vector2(116, 42)
+		button.theme_type_variation = "JournalSecondary"
+		button.custom_minimum_size = Vector2(116, 40)
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.tooltip_text = "切换到" + String(entry[0])
-		if not String(entry[1]).is_empty():
-			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			button.icon = app.art.texture(entry[1])
-			button.expand_icon = true
-			button.add_theme_constant_override("icon_max_width", 18)
+		button.accessibility_name = button.tooltip_text
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.icon = Journal.texture(String(entry[1]))
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width", 18)
+		button.add_theme_constant_override("h_separation", 6)
 		button.pressed.connect(entry[2])
 		footer.add_child(button)
 	var spacer := Control.new()
@@ -273,11 +309,17 @@ func build_footer() -> Control:
 	var back := Button.new()
 	back.name = "ManageBack"
 	back.text = "返回小院"
-	back.theme_type_variation = "PrimaryAction"
-	back.custom_minimum_size = Vector2(150, 38)
+	back.theme_type_variation = "JournalPrimaryAction"
+	back.icon = Journal.texture("mono/house")
+	back.expand_icon = true
+	back.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	back.add_theme_constant_override("icon_max_width", 20)
+	back.add_theme_constant_override("h_separation", 6)
+	back.custom_minimum_size = Vector2(150, 40)
 	back.focus_mode = Control.FOCUS_NONE
 	back.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	back.tooltip_text = "关闭管理中心，小院保持原位与大小"
+	back.accessibility_name = back.tooltip_text
 	back.pressed.connect(func() -> void: app.close_manage_center())
 	footer.add_child(back)
 	return footer
@@ -340,16 +382,38 @@ func close_center() -> void:
 func text_step() -> int:
 	return 2 if app.model.state.settings.large_text else 0
 
-func section(parent: Container, title: String) -> VBoxContainer:
+func glyph(id: String, extent: Vector2, ink: bool = false) -> TextureRect:
+	var image := TextureRect.new()
+	image.texture = Journal.texture(id)
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.custom_minimum_size = extent
+	image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if ink or id.begins_with("mono/"):
+		image.modulate = Kit.INK
+	return image
+
+func section(parent: Container, title: String, icon: String = "") -> VBoxContainer:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 7)
 	parent.add_child(column)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 7)
+	column.add_child(head)
+	if not icon.is_empty():
+		head.add_child(glyph("color/" + icon, Vector2(20, 20)))
 	var heading := Label.new()
 	heading.text = title
 	heading.theme_type_variation = "SectionTitle"
-	column.add_child(heading)
-	var line := separator()
-	column.add_child(line)
+	head.add_child(heading)
+	var rail := Panel.new()
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.custom_minimum_size = Vector2(1, 4)
+	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rail.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	rail.add_theme_stylebox_override("panel", Journal.style("rule_dotted"))
+	head.add_child(rail)
 	return column
 
 func grid(parent: Container, columns: int) -> GridContainer:
@@ -362,11 +426,11 @@ func grid(parent: Container, columns: int) -> GridContainer:
 	return node
 
 func card(parent: Container, title: String, detail: String = "", icon: Texture2D = null,
-		tint: Color = Color("fff9eb"), padding: int = 12) -> VBoxContainer:
+		tint: Color = Color("fff9eb"), padding: int = 12, journal_id: String = "panel_card") -> VBoxContainer:
 	var surface := PanelContainer.new()
 	surface.set_meta("menu_card", true)
 	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	surface.add_theme_stylebox_override("panel", Kit.paper(tint, Color("ddc7a6"), 12, 1))
+	Journal.apply_surface(surface, journal_id)
 	var pad := MarginContainer.new()
 	for side in ["left", "right"]:
 		pad.add_theme_constant_override("margin_" + side, padding + 2)
@@ -378,22 +442,29 @@ func card(parent: Container, title: String, detail: String = "", icon: Texture2D
 	column.add_theme_constant_override("separation", 6)
 	pad.add_child(column)
 	var heading := HBoxContainer.new()
-	heading.add_theme_constant_override("separation", 6)
+	heading.add_theme_constant_override("separation", 8)
 	column.add_child(heading)
 	if icon != null:
+		var plate := Journal.fixed_art("tile_wheat", Vector2(46, 46))
 		var image := TextureRect.new()
 		image.texture = icon
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		image.custom_minimum_size = Vector2(30, 30)
-		image.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		heading.add_child(image)
+		plate.add_child(image)
+		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		image.offset_left = 5
+		image.offset_right = -7
+		image.offset_top = 5
+		image.offset_bottom = -9
+		heading.add_child(plate)
 	var label := Label.new()
 	label.text = title
 	label.theme_type_variation = "CardTitle"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	heading.add_child(label)
 	if not detail.is_empty():
 		line(column, detail, 14, Kit.INK_SOFT)
@@ -413,7 +484,7 @@ func action(parent: Container, label: String, handler: Callable, primary: bool =
 		disabled: bool = false, minimum: float = 0.0) -> Button:
 	var button := Button.new()
 	button.text = label
-	button.theme_type_variation = "PrimaryAction" if primary else "ManageButton"
+	button.theme_type_variation = "JournalPrimaryAction" if primary else "JournalSecondary"
 	button.custom_minimum_size = Vector2(minimum, 42 if primary else 38)
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -434,12 +505,16 @@ func bar(parent: Container, value: float, maximum: float, fill: Color = Color("8
 	meter.max_value = maxf(1.0, maximum)
 	meter.value = clampf(value, 0.0, meter.max_value)
 	meter.show_percentage = false
-	meter.custom_minimum_size.y = height
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color("e6d5b8")
-	track.set_corner_radius_all(int(height * .5))
-	var inner := track.duplicate() as StyleBoxFlat
-	inner.bg_color = fill
+	meter.custom_minimum_size.y = maxf(10.0, height + 1.0)
+	var track := Journal.style("bar_track").duplicate() as StyleBoxTexture
+	track.set_content_margin_all(0)
+	var fill_id := "bar_fill_leaf"
+	if fill == Kit.WHEAT or fill == Kit.GOLD or fill == Color("d9a35a"):
+		fill_id = "bar_fill_gold"
+	elif fill == Kit.ROSE or fill == Kit.CLAY:
+		fill_id = "bar_fill_rose"
+	var inner := Journal.style(fill_id).duplicate() as StyleBoxTexture
+	inner.set_content_margin_all(0)
 	meter.add_theme_stylebox_override("background", track)
 	meter.add_theme_stylebox_override("fill", inner)
 	parent.add_child(meter)
@@ -448,8 +523,9 @@ func bar(parent: Container, value: float, maximum: float, fill: Color = Color("8
 func small_button(parent: Container, label: String, handler: Callable, disabled: bool = false) -> Button:
 	var button := Button.new()
 	button.text = label
-	button.theme_type_variation = "ManageButton"
-	button.custom_minimum_size = Vector2(0, 30)
+	button.theme_type_variation = "JournalSecondary"
+	button.custom_minimum_size = Vector2(0, 32)
+	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	button.add_theme_font_size_override("font_size", 13 + text_step())
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -463,10 +539,16 @@ func chip(parent: Container, value: String, tint: Color = Color("f2e6ce")) -> La
 	pill.text = value
 	pill.add_theme_font_size_override("font_size", 12 + text_step())
 	pill.add_theme_color_override("font_color", Kit.INK_SOFT)
-	var style := Kit.pill(tint, Color("d3b78d"), 8)
-	style.content_margin_left = 8
-	style.content_margin_right = 8
-	pill.add_theme_stylebox_override("normal", style)
+	var pill_id := "pill_muted"
+	if tint == Color("e6efd6") or tint == Kit.LEAF_SOFT:
+		pill_id = "pill_leaf"
+	elif tint == Color("f2e6ce"):
+		pill_id = "pill_wheat"
+	elif tint == Color("f9ead0"):
+		pill_id = "pill_sky"
+	pill.add_theme_stylebox_override("normal", Journal.style(pill_id))
+	pill.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pill.custom_minimum_size.y = 24
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	parent.add_child(pill)
 	return pill

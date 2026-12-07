@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>波次详情 (s5_menus.gd wave_details)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lane { padding: 10px 12px; background: var(--grain), linear-gradient(180deg, #f1f3e2, #e9ecd5); border-color: #c9d0a6; display: flex; flex-direction: column; gap: 6px; }
+  .lane .lh { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; }
+  .lane .lh .n { margin-left: auto; font: 400 18px/1 var(--font-display); }
+  .foe { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 11px; background: rgba(255,253,246,.85); border: 1.5px solid var(--line); }
+  .foe .mini { width: 40px; height: 40px; border-radius: 11px; background: var(--sky-soft); border: 1.5px solid #c6dadd; display: grid; place-items: center; flex: none; }
+  .foe .nm { font-size: 13.5px; font-weight: 700; }
+  .foe .tags { display: flex; gap: 4px; margin-top: 2px; }
+  .foe .tags .pill { height: 18px; font-size: 10.5px; padding: 0 6px; }
+  .foe .cnt { margin-left: auto; font: 400 20px/1 var(--font-display); }
+  .boss { background: var(--grain), linear-gradient(180deg, #fbf0de, #f7e7cc); border-color: #e3c49a; padding: 12px 14px; display: flex; gap: 14px; }
+  .stats { display: flex; gap: 6px; flex-wrap: wrap; }
+  .st { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px 0 5px; border-radius: 13px; background: #fffdf6; border: 1.5px solid var(--line); font-size: 12px; font-weight: 700; }
+  .st svg { width: 16px; height: 16px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+  <div class="modal paper stitch" style="left:265px;top:104px;width:750px;height:512px">
+    <div class="plaque wood"><i data-i="flag" data-size="26"></i>第 1/4 波 · 6 只</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:12px">
+      <div class="lanes">
+        <div class="card lane">
+          <div class="lh"><span class="tile clay" style="width:30px;height:30px"><i data-i="flag" data-mono></i></span>上路入口<span class="n">3 只</span></div>
+          <div class="t-caption">首怪 2.50秒 · 分裂后额外最多2只</div>
+          <div class="foe"><span class="mini"><svg width="32" height="27" viewBox="0 0 40 34"><path d="M4 28c0-12 7-22 16-22s16 10 16 22c0 2-2 3-4 3H8c-2 0-4-1-4-3z" fill="#9fd0b8" stroke="#4a3221" stroke-width="2.4"/><circle cx="15" cy="21" r="2.2" fill="#4a3221"/><circle cx="25" cy="21" r="2.2" fill="#4a3221"/></svg></span>
+            <div><div class="nm">慢悠悠史莱姆</div><div class="tags"><span class="pill sky">分裂</span></div></div><span class="cnt">× 2</span></div>
+          <div class="foe"><span class="mini" style="background:#f4e9dc;border-color:#e2cdb3"><svg width="34" height="25" viewBox="0 0 46 34"><path d="M5 27c0-11 8-19 18-19s18 8 18 19c0 2-2 3-4 3H9c-2 0-4-1-4-3z" fill="#d1b08e" stroke="#4a3221" stroke-width="2.4"/><path d="M14 11v19M23 8v22M32 11v19" stroke="#8d6a4b" stroke-width="2.4"/></svg></span>
+            <div><div class="nm">犰狳侦察员</div><div class="tags"><span class="pill muted">披甲</span><span class="pill clay">精英</span><span class="pill wheat">远投 2 物理</span></div></div><span class="cnt">× 1</span></div>
+        </div>
+        <div class="card lane">
+          <div class="lh"><span class="tile clay" style="width:30px;height:30px"><i data-i="flag" data-mono></i></span>下路入口<span class="n">3 只</span></div>
+          <div class="t-caption">首怪 4.00秒 · 第 2 只起加速</div>
+          <div class="foe"><span class="mini"><svg width="32" height="27" viewBox="0 0 40 34"><path d="M4 28c0-12 7-22 16-22s16 10 16 22c0 2-2 3-4 3H8c-2 0-4-1-4-3z" fill="#9fd0b8" stroke="#4a3221" stroke-width="2.4"/><circle cx="15" cy="21" r="2.2" fill="#4a3221"/><circle cx="25" cy="21" r="2.2" fill="#4a3221"/></svg></span>
+            <div><div class="nm">慢悠悠史莱姆</div><div class="tags"><span class="pill sky">分裂</span></div></div><span class="cnt">× 2</span></div>
+          <div class="foe"><span class="mini" style="background:var(--rose-soft);border-color:#e8c7c3"><svg width="30" height="28" viewBox="0 0 40 36"><circle cx="20" cy="20" r="13" fill="#e8a2a0" stroke="#4a3221" stroke-width="2.4"/><path d="M12 10c2-6 14-6 16 0" fill="#93b46a" stroke="#4a3221" stroke-width="2.4"/><circle cx="16" cy="21" r="2" fill="#4a3221"/><circle cx="24" cy="21" r="2" fill="#4a3221"/></svg></span>
+            <div><div class="nm">花苞史莱姆</div><div class="tags"><span class="pill leaf">治疗同伴</span></div></div><span class="cnt">× 1</span></div>
+        </div>
+      </div>
+
+      <div class="card boss">
+        <div class="art" style="position:relative;width:110px;height:110px;flex:none;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff6e4,#f0d6b2)" data-art="P-ENM-02"></div>
+        <div class="col gap6" style="flex:1">
+          <div class="flex gap8"><span class="t-h2">犰狳侦察员 · 披甲 · 精英</span><span class="pill clay right">本波重点</span></div>
+          <div class="stats">
+            <span class="st"><i data-i="heart"></i>生命 18</span>
+            <span class="st"><i data-i="shield"></i>物抗 40% / 术抗 0%</span>
+            <span class="st"><i data-i="sword"></i>远投 2 物理 / 1.50 秒</span>
+            <span class="st"><i data-i="speed"></i>移速 36</span>
+            <span class="st"><i data-i="star"></i>精英 +1</span>
+          </div>
+          <div class="ctext"><b>应对：</b>披甲来客怕法术，派蘑菇投手或雾团守护压在路口；远投会打后排，医师别站太前。</div>
+        </div>
+      </div>
+      <div class="t-caption" style="text-align:center">图标说明：<i data-i="heart" data-size="14"></i> 生命　<i data-i="shield" data-size="14"></i> 护甲　×2 分裂　+ 治疗　<i data-i="speed" data-size="14"></i> 冲刺　<i data-i="star" data-size="14"></i> 精英</div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-ghost btn-sm"><i data-i="book" data-mono></i>来客图鉴</span>
+      <span class="right"></span>
+      <span class="btn btn-primary">关闭</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

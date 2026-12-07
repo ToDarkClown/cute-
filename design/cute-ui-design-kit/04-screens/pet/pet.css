@@ -1,0 +1,37 @@
+/* Pet / typing compact menus (s6_pet_menu.gd). The windows are transparent: the desk backdrop only shows that. */
+.pm { position: absolute; inset: 0; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(198,166,124,.28); }
+.pm-head { height: 46px; display: flex; align-items: center; gap: 10px; flex: none; }
+.pm-face { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #fffaf0, #f4e9d2); border: 2px solid #ddc8a6; flex: none; }
+.pm-name { font-weight: 700; font-size: 16px; }
+.pm-status { font-size: 11.5px; color: var(--ink-muted); display: flex; align-items: center; gap: 4px; }
+.pm-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--leaf-light); box-shadow: 0 0 0 2px rgba(147,180,106,.3); }
+.pm-back { height: 30px; display: flex; align-items: center; gap: 8px; flex: none; }
+.pm-back .b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #fffdf6, var(--paper-deep)); border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 var(--line-strong); }
+.pm-back .b svg { width: 16px; height: 16px; }
+.pm-back .t { font: 400 19px/1 var(--font-display); }
+.pm-sec { font-size: 12px; font-weight: 700; color: var(--ink-muted); display: flex; align-items: center; gap: 6px; }
+.pm-sec::after { content: ""; flex: 1; border-top: 2px dotted var(--line-strong); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tl { height: 54px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12.5px; font-weight: 700;
+  background: var(--grain), linear-gradient(180deg, #fffdf6, var(--paper-warm)); border: 1.5px solid var(--line); box-shadow: inset 0 2px 0 #fff, 0 2px 0 var(--line); }
+.tl svg { width: 23px; height: 23px; }
+.tl.hot { border-color: var(--leaf); background: var(--grain), linear-gradient(180deg, #f7faee, var(--leaf-soft)); box-shadow: inset 0 2px 0 #fff, 0 2px 0 var(--leaf); }
+.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rw { height: 34px; border-radius: 10px; display: flex; align-items: center; gap: 7px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--ink-soft);
+  background: rgba(255,252,244,.7); border: 1.5px solid var(--line); }
+.rw svg { width: 18px; height: 18px; flex: none; }
+.rw.danger { color: var(--danger); border-color: #e3bcb0; }
+.sw { display: flex; align-items: center; gap: 8px; min-height: 30px; font-size: 13px; font-weight: 500; }
+.sw .lb { flex: 1; }
+.sw .toggle { transform: scale(.72); transform-origin: right center; margin-left: -10px; }
+.sw .slider { flex: none; width: 130px; height: 22px; }
+.sw .slider .knob { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.sw .slider .knob::after { inset: 5px; }
+.sw .slider .track { height: 10px; }
+.segw { display: flex; flex-direction: column; gap: 4px; }
+.segw .lb { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.segw .seg { display: flex; }
+.segw .seg span { flex: 1; justify-content: center; height: 26px; padding: 0 4px; font-size: 12px; }
+.box { border-radius: 12px; padding: 4px 10px; background: rgba(255,252,244,.7); border: 1.5px solid var(--line); }
+.box .sw + .sw { border-top: 1.5px dashed var(--line); }

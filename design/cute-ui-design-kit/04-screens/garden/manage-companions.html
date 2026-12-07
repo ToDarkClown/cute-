@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 伙伴与访客 · 伙伴 tab (s6_manage_pages.gd:755)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .tabs { border-bottom: 2px solid var(--line-strong); padding-left: 6px; margin: 0 -2px; }
+  .tab { height: 34px; min-width: 96px; justify-content: center; }
+  .tab svg { flex: none; }
+  .tab.active { height: 38px; }
+  .comp { display: flex; gap: 12px; padding: 12px; }
+  .comp .nm { font-weight: 700; font-size: 15.5px; }
+  .comp.cur { background: var(--grain), linear-gradient(180deg, #f7faee, #f2f6e6); border-color: #a8b98f; box-shadow: inset 0 2px 0 #fff, 0 3px 0 #a8b98f; }
+  .comp .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .lockp { filter: grayscale(1) brightness(1.1) opacity(.5); }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="3" data-thumb="48">
+    <div class="tabs">
+      <span class="tab active"><i data-i="paw"></i>伙伴</span>
+      <span class="tab"><i data-i="bowl"></i>口味记录</span>
+      <span class="tab"><i data-i="bell"></i>玩具</span>
+      <span class="tab"><i data-i="house"></i>访客<span class="badge dot" style="position:relative;width:10px;height:10px;border-width:1.5px"></span></span>
+    </div>
+    <div class="g2">
+      <div class="card comp cur" style="grid-column:1 / -1">
+        <span class="portrait" style="width:70px;height:70px"><span class="bun" data-bun="#c2704a" data-size="60"></span></span>
+        <div class="grow">
+          <div class="flex gap6"><span class="nm">萝卜猫</span><span class="pill leaf">当前伙伴</span></div>
+          <div class="t-caption">正在院里陪你</div>
+          <div class="flex gap6" style="margin-top:3px"><span class="heart-row"><i data-i="heart"></i><i data-i="heart"></i><i data-i="heart"></i></span><span class="t-caption">好感度 3 / 3 · 亲近</span></div>
+          <div class="btns"><span class="btn btn-secondary btn-sm">摸摸</span><span class="btn btn-secondary btn-sm">喂食</span><span class="btn btn-secondary btn-sm">休息</span><span class="btn btn-accent btn-sm">亲昵互动</span><span class="btn btn-secondary btn-sm"><i data-i="camera"></i>拍合照</span></div>
+        </div>
+      </div>
+      <div class="card comp">
+        <span class="portrait" style="width:70px;height:70px"><span class="bun" data-bun="#e0955a" data-size="60"></span></span>
+        <div class="grow">
+          <div class="nm">篮球鸡</div>
+          <div class="t-caption">在伙伴名单里</div>
+          <div class="flex gap6" style="margin-top:3px"><span class="heart-row"><i data-i="heart"></i><i data-i="heart" data-mono style="color:#c9b59a"></i><i data-i="heart" data-mono style="color:#c9b59a"></i></span><span class="t-caption">好感度 1 / 3 · 初见</span></div>
+          <div class="btns"><span class="btn btn-primary btn-sm">选为伙伴</span></div>
+        </div>
+      </div>
+      <div class="card comp">
+        <span class="portrait" style="width:70px;height:70px"><span class="bun" data-bun="#8fae6a" data-size="60"></span></span>
+        <div class="grow">
+          <div class="nm">叶帽医师</div>
+          <div class="t-caption">正在休息</div>
+          <div class="flex gap6" style="margin-top:3px"><span class="heart-row"><i data-i="heart"></i><i data-i="heart"></i><i data-i="heart" data-mono style="color:#c9b59a"></i></span><span class="t-caption">好感度 2 / 3 · 熟悉</span></div>
+          <div class="btns"><span class="btn btn-primary btn-sm">选为伙伴</span></div>
+        </div>
+      </div>
+      <div class="card comp">
+        <span class="portrait" style="width:70px;height:70px"><span class="bun" data-bun="#d98d86" data-size="60"></span></span>
+        <div class="grow">
+          <div class="nm">大嘴守卫</div>
+          <div class="t-caption">在伙伴名单里</div>
+          <div class="flex gap6" style="margin-top:3px"><span class="heart-row"><i data-i="heart"></i><i data-i="heart" data-mono style="color:#c9b59a"></i><i data-i="heart" data-mono style="color:#c9b59a"></i></span><span class="t-caption">好感度 1 / 3 · 初见</span></div>
+          <div class="btns"><span class="btn btn-primary btn-sm">选为伙伴</span></div>
+        </div>
+      </div>
+      <div class="card comp is-locked">
+        <span class="portrait lockp" style="width:70px;height:70px"><span class="bun" data-bun="#7e9aa6" data-size="60"></span></span>
+        <div class="grow">
+          <div class="flex gap6"><span class="nm" style="color:var(--ink-muted)">雾团守护</span><i data-i="lock" data-size="18"></i></div>
+          <div class="t-caption">通关后解锁</div>
+          <div class="btns"><span class="btn btn-sm is-disabled">未解锁</span></div>
+        </div>
+      </div>
+      <div class="card comp is-locked">
+        <span class="portrait lockp" style="width:70px;height:70px"><span class="bun" data-bun="#a97a8f" data-size="60"></span></span>
+        <div class="grow">
+          <div class="flex gap6"><span class="nm" style="color:var(--ink-muted)">蘑菇投手</span><i data-i="lock" data-size="18"></i></div>
+          <div class="t-caption">通关后解锁</div>
+          <div class="btns"><span class="btn btn-sm is-disabled">未解锁</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

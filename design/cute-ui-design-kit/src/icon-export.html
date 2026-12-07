@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Icon export source</title>
+<style>body{margin:0;padding:12px;display:flex;flex-wrap:wrap;gap:8px;width:900px}.x{display:inline-block;width:24px;height:24px;line-height:0}.x svg{display:block}</style>
+</head><body>
+<script src="icons.js"></script>
+<script>
+// Each icon is exported twice: full colour (<name>.png) and mono white (<name>_mono.png, tint with modulate in Godot).
+for (const n of Icons.names) for (const mono of [false, true]) {
+  const d = document.createElement('div');
+  d.className = 'x';
+  d.dataset.export = n + (mono ? '_mono' : '');
+  d.dataset.note = mono ? 'single colour, white; tint with modulate' : 'full colour';
+  d.style.color = '#ffffff';
+  d.innerHTML = Icons.svg(n, { inline: true, mono });
+  document.body.appendChild(d);
+}
+</script></body></html>

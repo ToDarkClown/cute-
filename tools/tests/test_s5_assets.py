@@ -3,6 +3,7 @@ import json,shutil,unittest
 from pathlib import Path
 import test_s4_assets as fixtures
 from check_s5 import S5Checker
+from cute_ui_assets import ARCHIVE, POLICY, read_json
 ROOT=fixtures.ROOT
 class S5ProfileTests(unittest.TestCase):
  def setUp(self):
@@ -34,6 +35,16 @@ class S5ProfileTests(unittest.TestCase):
   shutil.copytree(ROOT/'research/garden-guard/sky',self.root/'research/garden-guard/sky')
   shutil.copytree(ROOT/'research/garden-guard/scene',self.root/'research/garden-guard/scene')
   shutil.copytree(ROOT/'research/garden-guard/arcade',self.root/'research/garden-guard/arcade')
+  for rel in (POLICY, ARCHIVE + '02-ui-kit/ui-kit-manifest.json',
+              'tools/policy_garden_guard_s7_lobby.json', 'tools/policy_garden_guard_s7_2b.json',
+              'tools/policy_garden_guard_s5_seed_v2.json'):
+   dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
+  for row in read_json(ROOT/POLICY)['assets'].values():
+   dest=self.root/row['source'];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/row['source'],dest)
+  sources={row['source'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_2b.json')['images']}
+  sources.update(source['path'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_lobby.json')['images'] for source in row['sources'])
+  for rel in sources:
+   dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   for path in set(extension['evidence'])|set(extension['source_masters']):
    dest=self.root/path
    if dest.exists():continue
@@ -44,7 +55,10 @@ class S5ProfileTests(unittest.TestCase):
  def mutate(self,path,action):
   p=self.root/path;data=json.loads(p.read_text('utf8'));action(data);p.write_text(json.dumps(data),'utf8')
  def test_complete_frozen_baseline_plus_independent_shop(self):
-  c,a=self.checker();self.assertFalse(c.errors,c.errors);self.assertEqual(len(a),1127)
+  c,a=self.checker();self.assertFalse(c.errors,c.errors)
+  journal=read_json(self.root/POLICY)['assets']
+  self.assertEqual(len(a)-len(journal),1147)
+  self.assertEqual(c.stages['cute_ui'],{'status':'checked','images':len(journal)})
   self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':5,'reference_images':85})
  def test_cabinet_art_tampering(self):
   path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'

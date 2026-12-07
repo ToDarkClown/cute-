@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>战报 (s5_menus.gd reports)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .fold { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 11px; background: #fff9eb; border: 1.5px solid #d8b895; font-weight: 700; color: #493126; }
+  .fold .chev { margin-left: auto; color: var(--ink-muted); }
+  .rep { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .rep .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rep .tags .pill { height: 20px; font-size: 11px; }
+  .rep .goal { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .s3 { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; align-items: center; }
+  .s3 .well { padding: 7px 12px; display: flex; align-items: center; gap: 8px; }
+  .s3 .well b { font: 400 20px/1 var(--font-display); margin-left: auto; }
+  .s3 .well span { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+  .scrollbox { position: relative; display: flex; flex-direction: column; gap: 10px; padding-right: 16px; }
+  .scrollbox .scroll { position: absolute; right: 0; top: 0; bottom: 0; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+  <div class="modal paper stitch" style="left:280px;top:76px;width:720px;height:570px">
+    <div class="plaque wood"><i data-i="report" data-size="26"></i>战报</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:10px">
+      <div class="fold"><i data-i="book" data-size="20"></i>关卡机制 · 010 · 守望萝卜田<span class="chev">›</span></div>
+      <div class="scrollbox">
+        <div class="card rep">
+          <div class="flex gap8"><div class="tags"><span class="pill leaf">本场</span><span class="pill muted">G010</span><span class="pill muted">路线：G010-A</span><span class="pill clay">精英</span></div><span class="pill sky right">守护中</span></div>
+          <div class="goal"><i data-i="house" data-size="20"></i>主目标：守住仓库<span class="t-caption">· 进行中 · 第 2 / 4 波</span></div>
+          <div class="s3">
+            <div class="well"><i data-i="sword" data-size="20"></i><span>有效伤害</span><b>146</b></div>
+            <div class="well"><i data-i="heart" data-size="20"></i><span>实际治疗</span><b>22</b></div>
+            <div class="well"><i data-i="warning" data-size="20"></i><span>漏防次数</span><b>1</b></div>
+            <span class="btn btn-secondary btn-sm">查看详情</span>
+          </div>
+        </div>
+        <div class="card rep">
+          <div class="flex gap8"><div class="tags"><span class="pill muted">G009</span><span class="pill muted">路线：G009-B</span><span class="pill wheat">重试</span></div><span class="pill leaf right">守住了</span></div>
+          <div class="goal"><i data-i="house" data-size="20"></i>主目标：守住仓库<span class="t-caption">· 已完成</span></div>
+          <div class="s3">
+            <div class="well"><i data-i="sword" data-size="20"></i><span>有效伤害</span><b>312</b></div>
+            <div class="well"><i data-i="heart" data-size="20"></i><span>实际治疗</span><b>48</b></div>
+            <div class="well"><i data-i="warning" data-size="20"></i><span>漏防次数</span><b>0</b></div>
+            <span class="btn btn-secondary btn-sm">查看详情</span>
+          </div>
+        </div>
+        <div class="card rep">
+          <div class="flex gap8"><div class="tags"><span class="pill muted">G009</span><span class="pill muted">路线：G009-B</span></div><span class="pill rose right">未守住</span></div>
+          <div class="goal"><i data-i="sprout" data-size="20"></i>主目标：收获成熟作物<span class="t-caption">· 已收获 1 / 2 株</span></div>
+          <div class="s3">
+            <div class="well"><i data-i="sword" data-size="20"></i><span>有效伤害</span><b>201</b></div>
+            <div class="well"><i data-i="heart" data-size="20"></i><span>实际治疗</span><b>12</b></div>
+            <div class="well"><i data-i="warning" data-size="20"></i><span>漏防次数</span><b>4</b></div>
+            <span class="btn btn-secondary btn-sm">查看详情</span>
+          </div>
+        </div>
+        <div class="scroll" style="height:100%"><i style="top:0;height:60%"></i></div>
+      </div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="t-caption">最近 10 场战报 · 空状态显示「暂无战报 · 开始一场守护后，就能在这里查看战斗记录。」</span>
+      <span class="right"></span>
+      <span class="btn btn-primary">关闭</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

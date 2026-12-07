@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜小铺 · 主线窗口完整弹窗 (s5_shop_view.gd, s5_app.gd:3376 open_shop)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="shop.css">
+<style>
+  .modal .mbody { padding: 34px 22px 18px; }
+  .head { display: flex; align-items: center; gap: 10px; height: 40px; }
+  .head .res .num { font-size: 20px; }
+  .items { grid-template-columns: repeat(3, 1fr); }
+  .item .art { height: 144px; }
+  .item .art > .pill { position: absolute; right: 8px; top: 8px; }
+  .item .art > .art-tag { display: none; }
+  .item:first-child .art > .art-tag { display: block; }
+  .item .row1 { display: flex; align-items: center; gap: 6px; }
+  .dock { width: 310px; }
+  .dock .pv { height: 280px; }
+  .dock .ttl { font-size: 23px; }
+  .dock .worn span { width: 50px; }
+  .tx .det { font-size: 13.5px; }
+</style>
+</head>
+<body class="screen">
+<!-- Cosmetic names and prices are samples: the cosmetic catalogue was not read. -->
+<div class="stage">
+  <div class="art tone-meadow blur" style="left:12px;top:90px;width:960px;height:540px" data-art="P-BTL-01" data-label="战场底图（背后被压暗）"></div>
+  <div class="hud abs" style="left:12px;top:10px;width:294px;height:56px"></div>
+  <div class="hud abs" style="left:990px;top:90px;width:266px;height:540px"></div>
+  <div class="hud abs" style="left:12px;top:641px;width:1244px;height:50px"></div>
+  <div class="dim" style="background:rgba(51,31,18,.3)"></div>
+
+  <div class="modal paper stitch" style="left:24px;top:34px;width:1232px;height:662px">
+    <div class="plaque wood"><i data-i="shop" data-size="26"></i>萝卜小铺</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody">
+      <div class="shop">
+        <div class="shelf">
+          <div class="head">
+            <div class="scope" style="width:520px">
+              <span class="on"><i data-i="shield" data-mono></i>守卫</span><span><i data-i="sword"></i>怪物</span><span><i data-i="fence"></i>场景装扮</span><span><i data-i="bell"></i>玩具</span><span><i data-i="check"></i>已拥有</span>
+            </div>
+            <span class="right"></span>
+            <span class="res"><span class="ico"><i data-i="coin"></i></span><span class="num">12,345</span><span class="lbl">金币</span></span>
+          </div>
+          <div class="filters">
+            <span class="select" style="width:150px"><span class="bun" data-bun="#d98d86" data-size="22" style="margin-right:6px"></span>大嘴守卫</span>
+            <span class="select" style="width:120px">全部分类</span>
+            <span class="seg" style="margin-left:6px"><span class="on">帽子</span><span>发饰</span><span>光环</span><span>配色</span><span>服装</span></span>
+            <span class="select right" style="width:108px">推荐</span>
+          </div>
+          <div class="items">
+            <div class="card item sel">
+              <div class="art tone-paper" data-art="P-SHOP-01" data-label="装扮缩略图"><span class="bun" data-bun="#d98d86" data-size="84"></span><span class="pill sky">帽子</span></div>
+              <div class="row1"><span class="nm">草帽</span><span class="pill leaf right">试穿中</span></div>
+              <div class="pr"><i data-i="coin"></i>120 金币</div>
+            </div>
+            <div class="card item">
+              <div class="art tone-paper" data-art="P-SHOP-01"><span class="bun" data-bun="#d98d86" data-size="84"></span><span class="pill rose">发饰</span></div>
+              <div class="row1"><span class="nm">小花冠</span><span class="pill muted right">已搭配</span></div>
+              <div class="pr own"><i data-i="check"></i>已拥有</div>
+            </div>
+            <div class="card item">
+              <div class="art tone-paper" data-art="P-SHOP-01"><span class="bun" data-bun="#d98d86" data-size="84"></span><span class="pill wheat">光环</span></div>
+              <div class="row1"><span class="nm">萤火光环</span></div>
+              <div class="pr"><i data-i="coin"></i>300 金币</div>
+            </div>
+            <div class="card item">
+              <div class="art tone-paper" data-art="P-SHOP-01"><span class="bun" data-bun="#b7d0a8" data-size="84"></span><span class="pill leaf">配色</span></div>
+              <div class="row1"><span class="nm">薄荷配色</span></div>
+              <div class="pr"><i data-i="coin"></i>200 金币</div>
+            </div>
+            <div class="card item">
+              <div class="art tone-paper" data-art="P-SHOP-01"><span class="bun" data-bun="#d98d86" data-size="84"></span><span class="pill muted">服装</span></div>
+              <div class="row1"><span class="nm">小围裙</span></div>
+              <div class="pr"><i data-i="coin"></i>260 金币</div>
+            </div>
+            <div class="card item is-locked">
+              <div class="art tone-paper" data-art="P-SHOP-01" style="filter:grayscale(1) opacity(.6)"><span class="bun" data-bun="#d98d86" data-size="84"></span><span class="pill muted">帽子</span></div>
+              <div class="row1"><span class="nm" style="color:var(--ink-muted)">铃铛帽</span></div>
+              <div class="pr" style="color:var(--ink-muted)"><i data-i="lock"></i>徽章不足</div>
+            </div>
+          </div>
+          <div class="tx">
+            <span class="help"><i data-i="help"></i></span>
+            <span class="det">草帽 · 120 金币 · 试穿中 &nbsp;·&nbsp; <span class="muted">通关或在小院收菜可获得金币。</span></span>
+            <span class="btn btn-secondary" style="width:96px;height:40px;padding:0">恢复默认</span>
+            <span class="btn btn-primary" style="width:224px;height:40px"><i data-i="coin"></i>购买并应用 · 120 金币</span>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="ttl"><i data-i="shirt" data-size="24"></i>试衣间<span class="grip"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="pv art tone-meadow" data-art="P-SHOP-02" data-label="试衣台背景"><span class="bun" data-bun="#d98d86" data-size="170"></span><span class="pill leaf chipst">点角色播放随机动作</span></div>
+          <span class="select" style="height:32px">动作 · 待机</span>
+          <div class="row2"><span class="btn btn-secondary btn-sm"><i data-i="swap"></i>对比</span><span class="btn btn-secondary btn-sm"><i data-i="reset"></i>还原</span></div>
+          <span class="st">试穿中 · 有未购装扮</span>
+          <div class="worn"><span><i data-i="sparkle"></i></span><span><i data-i="star"></i></span><span class="empty"></span><span class="empty"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

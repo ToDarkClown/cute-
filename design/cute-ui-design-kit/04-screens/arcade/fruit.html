@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>跑灯水果机 · play_fruit (s5_slot_view.gd fruit branch + s5_slot_panel.gd) · 760×590</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  /* Body = 760×570 at y 20, under a 20px header strip. All body rects are offset by +20 here. */
+  .stage { --w: 760px; --h: 590px; border-radius: 14px; background: transparent; }
+  .strip { position: absolute; left: 0; top: 0; width: 760px; height: 20px; border-radius: 14px 14px 0 0; background: linear-gradient(180deg, #5a3a22, #432a18); color: #f3dfb8; font: 700 10px/20px var(--font-ui); padding-left: 14px; letter-spacing: 1px; }
+  .shell { position: absolute; left: 0; top: 20px; width: 760px; height: 570px; border-radius: 0 0 16px 16px; border: 2px solid #4a2e1a; }
+  .marquee { position: absolute; left: 0; top: 20px; width: 760px; height: 92px; background: linear-gradient(180deg, #2f4a3a, #22362b); border-bottom: 3px solid var(--brass); }
+  .bulb { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6c9, #ffd36d 60%, #c99a2e); box-shadow: 0 0 6px #ffd36d; }
+  .bulb.off { background: #5a4a2a; box-shadow: none; }
+  .board { position: absolute; left: 103px; top: 108px; width: 556px; height: 277px; border-radius: 14px; background: linear-gradient(180deg, #5a3a22, #3d2615); border: 2px solid var(--brass); box-shadow: inset 0 0 0 2px #6f5520, 0 3px 0 rgba(0,0,0,.35); }
+  .cell { position: absolute; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 7px;
+    background: linear-gradient(180deg, #fffaf0, #f1e3c8); border: 1.5px solid #6e4527; box-shadow: inset 0 -2px 0 rgba(198,166,124,.5); font: 400 13px/1 var(--font-display); color: var(--ink-soft); }
+  .cell svg { width: 22px; height: 22px; }
+  .cell { z-index: 2; }
+  .cell.lit { background: radial-gradient(circle at 50% 40%, #fff6c9, #ffd36d 70%, #e9b84a); box-shadow: 0 0 10px #ffd36d, inset 0 0 0 2px #fff6c9; border-color: #8f6c22; }
+  .cell.trail { background: linear-gradient(180deg, #fff3cf, #f6e2b0); }
+  .lampc { position: absolute; left: 185px; top: 148px; width: 400px; height: 200px; border-radius: 12px; overflow: hidden; }
+  .plate { position: absolute; width: 86px; height: 27px; border-radius: 7px; display: grid; place-items: center; font: 700 10.5px/1 var(--font-ui); color: #4a3221; background: linear-gradient(180deg, #fbf5e6, #ded1b6); border: 1.5px solid #5b431c; }
+  .console { position: absolute; left: 20px; top: 388px; width: 720px; height: 196px; border-radius: 16px; }
+  .bet { position: absolute; top: 411px; width: 66px; height: 88px; }
+  .bet .dial { position: absolute; left: 6px; top: 5px; width: 54px; height: 17px; border-radius: 5px; background: #2a2420; border: 1px solid #c9a24a; color: #ffe39b; font: 400 12px/17px var(--font-display); text-align: center; box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
+  .bet .key { position: absolute; left: 0; top: 26px; width: 66px; height: 60px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 3px;
+    background: linear-gradient(180deg, #fbf5e6, #ded1b6); border: 1.5px solid #5b431c; box-shadow: inset 0 -4px 0 #c9b893, 0 3px 0 #2d1d10; font: 700 9.5px/1 var(--font-ui); color: var(--ink-soft); }
+  .bet .key .bun { position: absolute; top: 2px; }
+  .bet.on .key { background: linear-gradient(180deg, #fff6c9, #f2d68a); }
+  .bet.on .dial { color: #fff6c9; text-shadow: 0 0 5px #ffd36d; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="strip">跑灯水果机</div>
+  <div class="shell cab"></div>
+
+  <!-- marquee sign with LED windows -->
+  <div class="marquee"></div>
+  <div id="bulbs"></div>
+  <div class="abs" style="left:0;top:26px;width:760px;text-align:center;font:400 30px/1 var(--font-display);color:#fff3d6;text-shadow:0 2px 0 #6f5520,0 0 10px rgba(255,211,109,.4)">跑灯水果机</div>
+  <div class="ledbox" style="left:113px;top:69px;width:270px;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 12px"><span class="cap7" style="font-size:9px">持有金币</span><span class="flex gap6"><i data-i="coin" data-size="18"></i><span class="led" style="font-size:22px">12,340</span></span></div>
+  <div class="ledbox" style="left:391px;top:69px;width:264px;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 12px"><span class="cap7" style="font-size:9px;color:#ffd2c8">幸运彩金</span><span class="led" style="font-size:22px;color:#ffc9a8">88,800</span></div>
+  <div class="tb tb-wood" style="left:616px;top:32px;height:32px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+
+  <!-- lamp board: 24 cells around the centre -->
+  <div class="board"></div>
+  <div id="cells"></div>
+  <div class="lampc art tone-felt" data-art="P-FRT-01" data-label="灯盘中央底图"></div>
+  <!-- centre panel (RESULT state) -->
+  <div class="abs" style="left:277px;top:203px;width:211px;height:95px;border-radius:12px;background:var(--grain),linear-gradient(180deg,#fffaf0,var(--paper-warm));border:2px solid #8f6c22;box-shadow:0 3px 0 rgba(0,0,0,.3);text-align:center">
+    <div style="margin-top:9px;font:700 12px/1 var(--font-ui);color:var(--ink-soft)">本轮获得</div>
+    <div class="flex center gap6" style="margin-top:6px"><i data-i="coin" data-size="22"></i><span class="t-num" style="font-size:28px;color:var(--coin-ink)">+3,000</span></div>
+    <div style="margin-top:8px;font:500 10.5px/1 var(--font-ui);color:var(--leaf-dark)">投入 1,700 · 净赚 +1,300</div>
+  </div>
+  <div class="plate" style="left:192px;top:316px">开火车 · 6 节</div>
+  <div class="plate" style="left:486px;top:316px;color:#9c5232">×2 双倍结算</div>
+
+  <!-- console -->
+  <div class="console cab-light" style="border:2px solid #9a7b52;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)"></div>
+  <div class="abs" style="left:109px;top:392px;width:542px;text-align:center;font:700 11px/13px var(--font-ui);color:var(--ink-soft)">下注合计  1,700 · 按开始再跑一轮</div>
+  <div id="bets"></div>
+  <span class="btn btn-secondary abs" style="left:99px;top:521px;width:89px;height:42px"><i data-i="book" data-mono></i>规则</span>
+  <span class="btn btn-secondary abs" style="left:192px;top:521px;width:91px;height:42px"><i data-i="card" data-mono></i>图鉴</span>
+  <span class="btn btn-primary btn-cta abs" style="left:288px;top:508px;width:189px;height:66px;font-size:28px">开始</span>
+  <span class="btn btn-secondary abs" style="left:509px;top:521px;width:117px;height:42px"><i data-i="report" data-mono></i>记录</span>
+</div>
+<script>
+  // marquee bulbs
+  let b = '';
+  for (let i = 0; i < 46; i++) b += `<span class="bulb${i % 3 === 1 ? ' off' : ''}" style="left:${8 + i * 16.4}px;top:24px"></span>`;
+  document.getElementById('bulbs').innerHTML = b;
+  // 24 cells: 7 top, 5 right, 7 bottom (reversed), 5 left (reversed)
+  const IC = ['radish', 'leaf', 'bell', 'star', 'coin', 'heart', 'seed', 'water'];
+  const MUL = ['×2', '×5', '×10', '×20', '', '×3', '×5', '×50'];
+  const cells = [];
+  const w = 77.77, yTop = 111.9, yBot = 343.3, xL = 108.2, xR = 574.8, ch = 38.28;
+  for (let i = 0; i < 7; i++) cells.push([xL + i * w, yTop, w - 4, 38]);
+  for (let i = 0; i < 5; i++) cells.push([xR, yTop + 40 + i * ch, w - 4, ch - 3]);
+  for (let i = 6; i >= 0; i--) cells.push([xL + i * w, yBot + 2, w - 4, 38]);
+  for (let i = 4; i >= 0; i--) cells.push([xL, yTop + 40 + i * ch, w - 4, ch - 3]);
+  const svgI = n => `<i data-i="${n}"></i>`;
+  document.getElementById('cells').innerHTML = cells.map(([x, y, cw, chh], i) => {
+    const k = i % 8, cls = i === 9 ? ' lit' : (i === 7 || i === 8 ? ' trail' : '');
+    return `<div class="cell${cls}" style="left:${x + 2}px;top:${y}px;width:${cw}px;height:${chh}px">${svgI(IC[k])}${MUL[k] ? `<span>${MUL[k]}</span>` : ''}</div>`;
+  }).join('');
+  // 8 bet keys (BET_RECTS), one per guardian
+  const G = [['大嘴', '#d98d86', 200], ['医师', '#8fae6a', 0], ['长颈', '#d3a54a', 300], ['雾团', '#7e9aa6', 0], ['蘑菇', '#a97a8f', 500], ['铃铛', '#c79040', 0], ['篮球鸡', '#e0955a', 400], ['萝卜猫', '#c2704a', 300]];
+  document.getElementById('bets').innerHTML = G.map(([n, c, v], i) => `<div class="bet${v ? ' on' : ''}" style="left:${105 + i * 69.27}px">
+    <div class="dial">${v || 0}</div><div class="key"><span class="bun" data-bun="${c}" data-size="40"></span>${n}</div></div>`).join('');
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

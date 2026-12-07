@@ -98,6 +98,7 @@ var typing_rhythm_held: Dictionary = {}
 var typing_window_wait_until := 0
 
 var boss_key_capture: Button
+var settings_return_focus := false
 var native_root_hidden := false
 var tray: StatusIndicator
 var tray_menu=RID()
@@ -856,12 +857,14 @@ func handle_boss_key(event: InputEventKey) -> bool:
 		var binding := BossKey.from_event(event)
 		if binding == BossKey.LEGACY_DEFAULT:
 			boss_key_capture.text="老板键 · "+BossKey.label(boss_binding())
+			apply_boss_key_skin(boss_key_capture, false)
 			boss_key_capture=null
 			boss_key.configure(boss_binding())
 			return true
 		if BossKey.valid(binding):
 			model.state.settings.boss_key=binding
 			boss_key_capture.text="老板键 · "+BossKey.label(binding)
+			apply_boss_key_skin(boss_key_capture, false)
 			boss_key_capture=null
 			boss_key.configure(binding)
 			commit()
@@ -1484,11 +1487,12 @@ func layout_notice() -> void:
 		style.shadow_color = Color(0, 0, 0, .28)
 	style.shadow_size = 3
 	style.shadow_offset = Vector2(0, 2)
-	toast_back.add_theme_stylebox_override("panel", style)
+	var journal := uses_journal_notice(arcade_result)
+	toast_back.add_theme_stylebox_override("panel", UiKit.Journal.style("panel_toast") if journal else style)
 	var ink := Color("493126") if field else Color("fff6e3")
 	if "获得金币 +" in toast.text or (toast.text.begins_with("还差 ") and toast.text.ends_with(" 金币")):
 		ink = UiKit.COIN_INK if field else UiKit.COIN_LIGHT
-	toast.add_theme_color_override("font_color", ink)
+	toast.add_theme_color_override("font_color", UiKit.INK if journal else ink)
 	var layer_parent: Node = self if host==get_window() else host
 	if notice_layer.get_parent()!=layer_parent:
 		notice_layer.reparent(layer_parent,false)
@@ -1501,6 +1505,14 @@ func layout_notice() -> void:
 	field_notice_icon.position.y=roundf((extent.y-field_notice_icon.size.y)*.5)
 	if is_instance_valid(main_view.command_note):
 		main_view.command_note.visible=not docked or not toast.visible
+
+func uses_journal_notice(arcade_result: bool) -> bool:
+	if is_instance_valid(active_box) and active_box.has_meta(&"journal_surface"):
+		return true
+	if arcade_result:
+		var result_panel: Node = desktop_view.get_node_or_null("ArcadeResultPanel")
+		return result_panel != null and result_panel.has_meta(&"journal_surface")
+	return false
 
 func measure_notice(max_width: float, max_height: float, font_size: int, padding: Vector2,
 		leading_space: float = 0.0, stretch: bool = false) -> Vector2:
@@ -2247,6 +2259,7 @@ func present_events() -> void:
 	dispatch_battle_events()
 
 func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
+	var whistle_has_damage_label := false
 	for event in model.events:
 		if event.kind=="s5_tide":audio.sound("s5_tide",false)
 		elif event.kind=="s5_seal":audio.sound("s5_paper_seal",false)
@@ -2259,7 +2272,12 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		if tick >= 0 and not event.has("tick"):
 			event["tick"] = tick
 		main_view.present(event)
+		if event.kind == "s5_tool" and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
+			whistle_has_damage_label = true
 	if not (small_mode() or arcade_hub_open or minimized_to_tray):
+		# The whistle event draws the actual HP loss. Skip the legacy tool hit number.
+		if whistle_has_damage_label:
+			model.events = model.events.filter(func(event): return event.kind != "hit" or event.get("from", 0) != -99)
 		super.present_events()
 	model.events=[]
 
@@ -2274,7 +2292,7 @@ func open_modal(title: String, body: String = "") -> Panel:
 	get_window().unfocusable=false
 	return active_box
 
-func open_content_modal(title: String, dismiss: bool, width: float, fixed_height: float = 0.0) -> VBoxContainer:
+func open_content_modal(title: String, dismiss: bool, width: float, fixed_height: float = 0.0, journal: bool = false) -> VBoxContainer:
 	reset_modal(root)
 	var dim=ColorRect.new()
 	dim.color=Color(.2,.12,.07,.35)
@@ -2282,6 +2300,9 @@ func open_content_modal(title: String, dismiss: bool, width: float, fixed_height
 	modal.add_child(dim)
 	active_box=panel(modal,Rect2(0,0,width,0),Color("fff3db"))
 	active_box.mouse_filter=Control.MOUSE_FILTER_STOP
+	if journal:
+		active_box.set_meta(&"journal_surface", true)
+		UiKit.Journal.apply_surface(active_box, "panel_paper")
 	if fixed_height > 0.0:
 		active_box.custom_minimum_size.y = fixed_height
 	content_layout=VBoxContainer.new()
@@ -2289,11 +2310,14 @@ func open_content_modal(title: String, dismiss: bool, width: float, fixed_height
 	content_layout.size.x=width-40
 	content_layout.add_theme_constant_override("separation",12)
 	active_box.add_child(content_layout)
-	label(content_layout,title,Vector2.ZERO,25)
+	build_content_heading(title, dismiss, journal)
 	content_scroll=ScrollContainer.new()
 	content_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	content_scroll.follow_focus=true
 	content_layout.add_child(content_scroll)
+	if journal:
+		UiKit.Journal.dress_scroll(content_scroll)
+		UiKit.Journal.apply_surface(content_scroll, "panel_well")
 	content_body=VBoxContainer.new()
 	content_body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if fixed_height > 0.0:
@@ -2307,11 +2331,33 @@ func open_content_modal(title: String, dismiss: bool, width: float, fixed_height
 		modal_actions.alignment=BoxContainer.ALIGNMENT_END
 		var close_button=button(modal_actions,"关闭",Rect2(),close_modal)
 		close_button.custom_minimum_size=Vector2(128,42)
+		if journal:
+			close_button.theme_type_variation = "JournalSecondary"
 	if toast.visible:layout_notice()
 	content_body.minimum_size_changed.connect(queue_modal_fit)
 	modal_actions.minimum_size_changed.connect(queue_modal_fit)
 	queue_modal_fit()
 	return content_body
+
+func build_content_heading(title: String, dismiss: bool, journal: bool) -> void:
+	if not journal:
+		label(content_layout, title, Vector2.ZERO, 25)
+		return
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	content_layout.add_child(row)
+	var plaque := PanelContainer.new()
+	plaque.custom_minimum_size.y = UiKit.Journal.visible_size("plaque_wood").y
+	plaque.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiKit.Journal.apply_surface(plaque, "plaque_wood")
+	row.add_child(plaque)
+	var heading: Label = label(plaque, title, Vector2.ZERO, 21)
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	heading.add_theme_color_override("font_color", Color("fff5dc"))
+	if dismiss:
+		var close := UiKit.Journal.close_button(close_modal)
+		close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(close)
 
 func fixed_content_height() -> float:
 	return active_box.custom_minimum_size.y if is_instance_valid(content_layout) else 0.0
@@ -2425,10 +2471,11 @@ func fit_companion_menu(body: VBoxContainer) -> void:
 
 ## S6 桌宠浮层：一块干净的圆角纸面，尺寸由调用方给定。
 ## scrollable 只留给二级选择面板；主菜单必须一屏放下，不出现滚动条。
-func open_compact_menu(width: int, height: int, scrollable: bool = false) -> VBoxContainer:
+func open_compact_menu(width: int, height: int, scrollable: bool = false, journal: bool = false) -> VBoxContainer:
 	reset_modal(companion_menu)
-	menu_width = width + MENU_PANEL_INSET * 2
-	menu_height = height + MENU_PANEL_INSET * 2
+	var inset := 18 if journal else MENU_PANEL_INSET
+	menu_width = width + inset * 2
+	menu_height = height + inset * 2
 	menu_fitted_height = height
 	compact_menu = true
 	menu_dismissible = true
@@ -2442,12 +2489,15 @@ func open_compact_menu(width: int, height: int, scrollable: bool = false) -> VBo
 	surface.shadow_color = Color(0.30, 0.20, 0.12, 0.18)
 	surface.shadow_offset = Vector2(0, 3)
 	active_box.add_theme_stylebox_override("panel", surface)
+	if journal:
+		UiKit.Journal.apply_surface(active_box, "panel_paper")
+		active_box.set_meta(&"journal_surface", true)
 	modal.add_child(active_box)
 	active_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	active_box.offset_left = MENU_PANEL_INSET
-	active_box.offset_top = MENU_PANEL_INSET
-	active_box.offset_right = -MENU_PANEL_INSET
-	active_box.offset_bottom = -MENU_PANEL_INSET
+	active_box.offset_left = inset
+	active_box.offset_top = inset
+	active_box.offset_right = -inset
+	active_box.offset_bottom = -inset
 	var margin := MarginContainer.new()
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for edge in ["left", "right"]:
@@ -2473,6 +2523,8 @@ func open_compact_menu(width: int, height: int, scrollable: bool = false) -> VBo
 		scroll.follow_focus = true
 		layout.add_child(scroll)
 		scroll.add_child(list)
+		if journal:
+			UiKit.Journal.dress_scroll(scroll)
 		companion_menu_scroll = scroll
 	else:
 		layout.add_child(list)
@@ -2493,7 +2545,7 @@ func fit_compact_menu(body: VBoxContainer, keep_height: bool = false) -> void:
 	if not is_instance_valid(body) or body != companion_menu_body:
 		return
 	if not keep_height:
-		menu_height = maxi(96, ceili(body.get_combined_minimum_size().y) + 24 + MENU_PANEL_INSET * 2)
+		menu_height = maxi(96, ceili(body.get_combined_minimum_size().y + 24 + active_box.offset_top - active_box.offset_bottom))
 	menu_fitted_height = menu_height
 	place_companion_menu()
 	if not companion_menu.visible:
@@ -2580,6 +2632,7 @@ func clear_modal_contents() -> void:
 		boss_key_capture=null
 		boss_key.configure(boss_binding())
 	modal_open=false
+	settings_return_focus = false
 	for child in modal.get_children():
 		modal.remove_child(child)
 		child.queue_free()
@@ -2590,6 +2643,7 @@ func clear_modal_contents() -> void:
 
 func close_modal() -> void:
 	if modal==null:return
+	var restore_settings_focus := settings_return_focus
 	tooltip_style.dismiss()
 	clear_modal_contents()
 	modal.hide()
@@ -2605,6 +2659,10 @@ func close_modal() -> void:
 			companion_window.grab_focus()
 	if toast.visible:layout_notice()
 	update_passthrough()
+	if restore_settings_focus and not small_mode() and main_view.is_visible_in_tree():
+		var settings := main_view.get_node_or_null("SettingsButton") as Button
+		if settings != null:
+			settings.grab_focus()
 
 func open_card_cabinet(_entry: Dictionary, _stage: int, source: String) -> void:
 	if desktop_view.activity_open():
@@ -2865,9 +2923,15 @@ func result_coins(battle: Dictionary) -> int:
 	return original if battle.get("economy_version") == model.Economy.VERSION else original * int(model.Economy.config().legacy_multiplier)
 
 func show_result() -> void:
-	var b=model.state.battle;var won=b.phase=="victory";var body=s4_menu.page("守护胜利" if won else "守护未完成 · "+defeat_reason(b),false,false,650)
+	var battle: Dictionary = model.state.battle
+	var won: bool = battle.phase == "victory"
+	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成 · " + defeat_reason(battle), false, false, 650)
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
+	build_battle_result_content(body, battle, won)
+	build_battle_result_actions(won)
+
+func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) -> void:
 	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"))
 	if model.is_s5():
 		var progress: String = main_view.MechanismUI.progress_text(model, b, false)
@@ -2912,6 +2976,7 @@ func show_result() -> void:
 			s4_menu.info_card(body, "下次出征的订单准备", "预留菜地给订单作物。最终清场后仍可交付已经成熟的作物。")
 		else:
 			s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
+func build_battle_result_actions(won: bool) -> void:
 	var next := next_level_id() if won else ""
 	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
 	if not won:
@@ -2944,7 +3009,7 @@ func hide_desktop() -> void:
 func add_window_size_control(body: VBoxContainer) -> void:
 	build_window_size_control(body, model.state.mode)
 
-func build_window_size_control(body: VBoxContainer, mode: String, title_size: int = 18) -> void:
+func build_window_size_control(body: Container, mode: String, title_size: int = 18, journal: bool = false) -> void:
 	var title: String = {"main":"主线大小","garden":"小院大小","pet":"桌宠大小","typing":"打字模式大小"}[mode]
 	var value_label: Label = s4_menu.text(body, title, title_size)
 	# 这是一行固定短句；自动换行会让窄面板按最小宽度算成多行高。
@@ -2961,6 +3026,8 @@ func build_window_size_control(body: VBoxContainer, mode: String, title_size: in
 	value_label.text = title+" · %d%%" % roundi(slider.value*100)
 	slider.custom_minimum_size.y = 32
 	if small_mode():slider.theme_type_variation="CompanionMenuSlider"
+	if journal:
+		UiKit.Journal.dress_slider(slider)
 	body.add_child(slider)
 	var apply_size := func():
 		if not is_instance_valid(slider) or not slider.is_inside_tree() or model.state.mode!=mode:return
@@ -2977,14 +3044,22 @@ func build_window_size_control(body: VBoxContainer, mode: String, title_size: in
 	slider.drag_ended.connect(func(changed):
 		drag.active=false
 		if changed:apply_size.call_deferred())
-func settings_toggle(parent: Container, title: String, key: String, description: String) -> void:
-	var card=s4_menu.info_card(parent,title,description)
+func settings_toggle(parent: Container, title: String, key: String, description: String, icon: String = "", tile: String = "") -> void:
+	var card: Container
+	if icon.is_empty():
+		card = s4_menu.info_card(parent, title, description)
+	else:
+		card = UiKit.Journal.settings_row(parent, title, description, icon, tile)
 	var check=CheckBox.new()
 	check.name="Setting_"+key
 	check.text="已开启" if model.state.settings[key] else "已关闭"
 	check.button_pressed=model.state.settings[key]
 	check.custom_minimum_size.y=42
 	if small_mode():check.theme_type_variation="CompanionMenuCheck"
+	check.accessibility_name = title
+	if not icon.is_empty():
+		UiKit.Journal.dress_toggle(check)
+		check.accessibility_description = description
 	card.add_child(check)
 	check.toggled.connect(func(on):
 		check.text="已开启" if on else "已关闭"
@@ -2998,14 +3073,38 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 			var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
 			var offset=scroll.scroll_vertical
 			refresh_text_size()
-			open_settings(offset)
+			open_settings(offset, check.name)
 		elif key in ["topmost","compatibility"]:
 			if is_instance_valid(manage_window):manage_window.always_on_top=model.state.settings.topmost
 			apply_mode())
 
-func open_settings(scroll_offset: int = 0) -> void:
-	var body=s4_menu.page("设置",false,true,800)
-	var shortcut=s4_menu.info_card(body,"老板键","按快捷键隐藏或恢复游戏窗口，点击下方按钮可修改。",art.texture("settings_button"),Menus5.FEATURE_TINT)
+func open_settings(scroll_offset: int = 0, focus_name: StringName = &"") -> void:
+	var journal := not small_mode()
+	var body: VBoxContainer = s4_menu.page("设置", false, true, 800, journal)
+	settings_return_focus = journal
+	build_settings_content(body, journal)
+	var scroll: ScrollContainer = companion_menu_scroll if small_mode() else content_scroll
+	if focus_name != &"" or scroll_offset > 0:
+		restore_settings_position.call_deferred(body, scroll, scroll_offset, focus_name)
+
+func restore_settings_position(body: Control, scroll: ScrollContainer, offset: int, focus_name: StringName) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(body) or not body.is_inside_tree():
+		return
+	var target := body.find_child(focus_name, true, false) as Control if focus_name != &"" else null
+	if target != null:
+		target.grab_focus()
+	scroll.scroll_vertical = offset
+
+func apply_boss_key_skin(control: Button, recording: bool) -> void:
+	if control.theme_type_variation != &"JournalKeycap":
+		return
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		UiKit.Journal.apply_surface(control, "keycap_recording" if recording else "keycap", state)
+
+func build_settings_content(body: VBoxContainer, journal: bool) -> void:
+	const SHORTCUT_HELP := "按快捷键隐藏或恢复游戏窗口，点击下方按钮可修改。"
+	var shortcut: Container = UiKit.Journal.settings_row(body, "老板键", SHORTCUT_HELP, "mono/keyboard", "tile_wheat", true) if journal else s4_menu.info_card(body, "老板键", SHORTCUT_HELP, art.texture("settings_button"), Menus5.FEATURE_TINT)
 	var hotkey=Button.new()
 	hotkey.name="BossKey"
 	hotkey.text="老板键 · "+BossKey.label(boss_binding())
@@ -3014,33 +3113,42 @@ func open_settings(scroll_offset: int = 0) -> void:
 	hotkey.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hotkey.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	if small_mode():hotkey.theme_type_variation="CompanionMenuButton"
+	if journal:
+		hotkey.theme_type_variation = "JournalKeycap"
+		apply_boss_key_skin(hotkey, false)
 	shortcut.add_child(hotkey)
 	hotkey.pressed.connect(func():
 		boss_key_capture=hotkey
 		boss_key.command("0 0")
 		boss_key_capture.text="按下新快捷键 · Esc 取消"
+		apply_boss_key_skin(hotkey, true)
 		boss_key_capture.grab_focus())
-	s4_menu.choice(shortcut,"恢复默认 · "+BossKey.label(BossKey.DEFAULT),func():
+	var reset_key: Button = s4_menu.choice(shortcut,"恢复默认 · "+BossKey.label(BossKey.DEFAULT),func():
 		model.state.settings.boss_key=BossKey.DEFAULT.duplicate()
 		boss_key.configure(boss_binding())
 		commit()
 		open_settings())
 	var windows=s4_menu.card_section(body,"显示与窗口")
-	var sizes=s4_menu.info_card(windows,"窗口大小","")
-	add_window_size_control(sizes)
-	s4_menu.choice(sizes,"恢复默认大小",func():
+	var sizes: Container = UiKit.Journal.settings_row(windows, "窗口大小", "", "mono/window", "tile_sky", true) if journal else s4_menu.info_card(windows, "窗口大小", "")
+	build_window_size_control(sizes, model.state.mode, 18, journal)
+	var reset_size: Button = s4_menu.choice(sizes,"恢复默认大小",func():
 		var mode: String = model.state.mode
 		if mode=="main":set_main_window_scale(1.25)
 		else:set_companion_scale(mode,2.0)
 		open_settings())
-	var display=s4_menu.card_grid(windows,2)
-	settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。")
-	settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。")
-	settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。")
+	if journal:
+		for reset in [reset_key, reset_size]:
+			reset.theme_type_variation = "JournalSecondary"
+			reset.autowrap_mode = TextServer.AUTOWRAP_OFF
+			reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var display: Container = windows if journal else s4_menu.card_grid(windows, 2)
+	settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。", "mono/textsize" if journal else "", "tile_sky")
+	settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。", "mono/pin" if journal else "", "tile_sky")
+	settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。", "mono/window" if journal else "", "tile_sky")
 	var audio_settings=s4_menu.card_section(body,"声音")
 	var scope: String = model.state.mode
 	var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
-	var sound=s4_menu.info_card(audio_settings,title,"")
+	var sound: Container = UiKit.Journal.settings_row(audio_settings, title, "", "mono/sound", "tile_leaf", true) if journal else s4_menu.info_card(audio_settings, title, "")
 	var volume_label=s4_menu.text(sound,"")
 	var volume=HSlider.new()
 	volume.name="VolumeSlider"
@@ -3048,16 +3156,19 @@ func open_settings(scroll_offset: int = 0) -> void:
 	sound.add_child(volume)
 	bind_volume_slider(volume, volume_label, scope, "音量")
 	if small_mode():volume.theme_type_variation="CompanionMenuSlider"
+	if journal:
+		UiKit.Journal.dress_slider(volume)
 	if scope == "main":
-		settings_toggle(audio_settings,"全局静音","global_mute","所有窗口音量立即归零。取消勾选后恢复各自的音量。")
+		settings_toggle(audio_settings,"全局静音","global_mute","所有窗口音量立即归零。取消勾选后恢复各自的音量。", "mono/mute", "tile_leaf")
 	elif WINDOW_MUTE_KEYS.has(scope):
 		settings_toggle(audio_settings,"静音",WINDOW_MUTE_KEYS[scope],"关闭当前模式的声音。")
-	var options=s4_menu.card_grid(s4_menu.card_section(body,"辅助与引导"),2)
+	var assist: VBoxContainer = s4_menu.card_section(body, "辅助与引导")
+	var options: Container = assist if journal else s4_menu.card_grid(assist, 2)
 	for entry in [
-		["减少动作","reduced_motion","减少装饰动作与表现。"],
-		["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。"],
-		["新规则引导","tutorial","开启新规则的操作提示。"],
-	]:settings_toggle(options,entry[0],entry[1],entry[2])
+		["减少动作","reduced_motion","减少装饰动作与表现。","mono/motion"],
+		["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。","mono/gamepad"],
+		["新规则引导","tutorial","开启新规则的操作提示。","mono/help"],
+	]:settings_toggle(options,entry[0],entry[1],entry[2],entry[3] if journal else "", "tile_wheat")
 	var management=s4_menu.card_section(body,"帮助与游戏管理")
 	var help=s4_menu.info_card(management,"操作说明与工具","")
 	s4_menu.choice(help,"重看生活引导",s4_menu.guide)
@@ -3065,12 +3176,14 @@ func open_settings(scroll_offset: int = 0) -> void:
 	var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
 	s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
 	s4_menu.choice(session,"退出并保存",quit_game)
-	if scroll_offset>0:
-		var scroll: ScrollContainer=companion_menu_scroll if small_mode() else content_scroll
-		scroll.set_deferred("scroll_vertical",scroll_offset)
 
 func show_codex() -> void:
-	var body=s4_menu.page("伙伴与来客图鉴",false,true,800)
+	var body: VBoxContainer = s4_menu.page("伙伴与来客图鉴", false, true, 800)
+	build_codex_content(body)
+	s4_menu.menu_button(modal_actions,"查看下一波来客",s4_menu.encounter)
+	s4_menu.menu_button(modal_actions,"卡牌图鉴",s4_menu.card_dex)
+
+func build_codex_content(body: VBoxContainer) -> void:
 	var guard_cards=s4_menu.card_grid(s4_menu.card_section(body,"守卫"),2)
 	for actor in model.guardian_ids_by_food():
 		var g = model.lookup(model.data.guardians, actor)
@@ -3090,8 +3203,6 @@ func show_codex() -> void:
 		s4_menu.info_card(enemy_cards,enemy.name,detail,art.portrait(enemy.get("actor",enemy.id)))
 	var thrower: Dictionary=model.Balance.shell_thrower().enemy
 	s4_menu.info_card(enemy_cards,thrower.name,"G011、G032 · 远程投掷\n"+thrower.skill+"\n"+thrower.counter,art.portrait(thrower.actor))
-	s4_menu.menu_button(modal_actions,"查看下一波来客",s4_menu.encounter)
-	s4_menu.menu_button(modal_actions,"卡牌图鉴",s4_menu.card_dex)
 
 func refresh_text_size() -> void:
 	ui_theme.default_font_size=20 if model.state.settings.large_text else 18;main_view.rebuild();desktop_view.refresh()
@@ -3386,6 +3497,9 @@ func open_shop() -> void:
 		return
 	main_view.cancel_drag()
 	reset_modal(companion_menu if small_mode() else root)
+	build_shop_modal(script)
+
+func build_shop_modal(script: Script) -> void:
 	if small_mode():
 		# 桌宠浮层可能是紧凑宽度；整间小铺要恢复 548 的设计宽度。
 		menu_width=548;compact_menu=false

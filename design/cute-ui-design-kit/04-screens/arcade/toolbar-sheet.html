@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小游戏共用工具栏 · 音量浮层 · 设置浮层 · 缩放把手 · 退出提示（样张）· 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 480px; --h: 400px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border-radius: 14px; }
+  .h { position: absolute; font: 700 9.5px/1 var(--font-ui); color: var(--ink); display: flex; align-items: center; gap: 5px; }
+  .h::before { content: ""; width: 3px; height: 11px; border-radius: 2px; background: var(--leaf); }
+  .h span { font-weight: 500; color: var(--ink-muted); font-size: 8px; }
+  .lab { position: absolute; width: 60px; text-align: center; font: 500 7px/1.3 var(--font-ui); color: var(--ink-muted); }
+  .tb { position: absolute; }
+  .pop { position: absolute; border-radius: 10px; background: var(--grain), linear-gradient(180deg, #fffdf6, var(--paper-warm)); border: 1.5px solid var(--line-strong); box-shadow: 0 3px 0 rgba(122,79,44,.15), 0 8px 16px rgba(77,50,30,.18); }
+  .toastx { position: absolute; height: 26px; padding: 0 12px 0 5px; border-radius: 13px; display: flex; align-items: center; gap: 6px; font: 700 9.5px/1 var(--font-ui); color: #493126;
+    background: #fff0c4; border: 2px solid #a77546; border-bottom-width: 3px; box-shadow: 0 4px 8px rgba(60,40,20,.18); white-space: nowrap; }
+  .toastx .ic { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--leaf-soft); }
+  .toastx .ic svg { width: 12px; height: 12px; }
+  .toastx.fail { background: #ffe4ce; border-color: #a65e44; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <!-- 1 default toolbar -->
+  <div class="h" style="left:12px;top:10px">共用工具栏 · 纸面键 <span>36 宽 · 间距 6</span></div>
+  <div class="tb" style="left:12px;top:28px;height:30px"><span class="tbtn"><i data-i="pause" data-mono></i></span><span class="tbtn"><i data-i="settings" data-mono></i></span><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+  <div class="lab" style="left:0px;top:62px">暂停或继续<br>（P）</div>
+  <div class="lab" style="left:42px;top:62px">小游戏设置<br>（泡泡龙）</div>
+  <div class="lab" style="left:84px;top:62px">最小化窗口</div>
+  <div class="lab" style="left:126px;top:62px">本小游戏<br>音量设置</div>
+  <div class="lab" style="left:168px;top:62px">结束并结算</div>
+
+  <div class="h" style="left:260px;top:10px">状态 <span>常态 / 悬停 / 按下</span></div>
+  <div class="tb" style="left:260px;top:28px;height:30px;gap:14px"><span class="tbtn"><i data-i="exit" data-mono></i></span><span class="tbtn hover"><i data-i="exit" data-mono></i></span><span class="tbtn pressed"><i data-i="exit" data-mono></i></span></div>
+  <div class="lab" style="left:248px;top:62px">常态</div><div class="lab" style="left:298px;top:62px">悬停</div><div class="lab" style="left:348px;top:62px">按下</div>
+  <div class="lab" style="left:396px;top:30px;width:76px;text-align:left;line-height:1.45">退出键提示：<br>默认「结束并结算」<br>接种子「退出并放弃未完成局」<br>机台「返回」</div>
+
+  <!-- 2 themed variants -->
+  <div class="h" style="left:12px;top:92px">弹珠台 · 象牙键帽</div>
+  <div class="tb tb-ivory" style="left:12px;top:108px;height:26px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+  <div class="h" style="left:156px;top:92px">泡泡龙 · 浅木</div>
+  <div class="tb tb-wood" style="left:156px;top:108px;height:26px"><span class="tbtn"><i data-i="settings" data-mono></i></span><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+  <div class="h" style="left:332px;top:92px">萝卜空战 · 深色</div>
+  <div class="abs" style="left:326px;top:104px;width:148px;height:36px;border-radius:8px;background:#251f26"></div>
+  <div class="tb tb-dark" style="left:332px;top:109px;height:26px;gap:4px"><span class="tbtn" style="width:31px"><i data-i="pause" data-mono></i></span><span class="tbtn" style="width:31px"><i data-i="minimize" data-mono></i></span><span class="tbtn" style="width:31px"><i data-i="sound" data-mono></i></span><span class="tbtn" style="width:31px"><i data-i="exit" data-mono></i></span></div>
+
+  <!-- 3 popovers -->
+  <div class="h" style="left:12px;top:156px">音量浮层 <span>204 × 65 · 工具栏顶部 &lt; 100 时向下展开</span></div>
+  <div class="pop" style="left:12px;top:174px;width:204px;height:65px">
+    <div class="abs" style="left:12px;top:8px;font:700 12px/1 var(--font-ui)">本小游戏音量 · 70%</div>
+    <div class="slider abs" style="left:12px;top:33px;width:180px;height:24px"><div class="track"><div class="fill" style="width:70%"></div></div><div class="knob" style="left:70%;width:20px;height:20px;margin:-10px 0 0 -10px"></div></div>
+  </div>
+  <div class="h" style="left:244px;top:156px">设置浮层（泡泡龙）<span>206 × 96</span></div>
+  <div class="pop" style="left:244px;top:174px;width:206px;height:96px">
+    <div class="abs" style="left:11px;top:7px;font:700 11.5px/1 var(--font-ui)">小游戏设置</div>
+    <div class="abs flex between" style="left:11px;top:24px;width:184px;height:24px;padding:0 8px;border-radius:7px;background:var(--leaf-soft);font:700 10.5px/1 var(--font-ui)"><span>色弱符号</span><span class="toggle on" style="transform:scale(.6);transform-origin:right center"></span></div>
+    <div class="abs flex between" style="left:11px;top:50px;width:184px;height:24px;padding:0 8px;border-radius:7px;background:var(--paper-deep);font:700 10.5px/1 var(--font-ui)"><span>轻量特效</span><span class="toggle" style="transform:scale(.6);transform-origin:right center"></span></div>
+    <div class="abs" style="left:11px;top:80px;font:500 8.5px/1 var(--font-ui);color:var(--ink-muted)">点击场地关闭面板</div>
+  </div>
+
+  <!-- 4 grips -->
+  <div class="h" style="left:12px;top:256px">缩放把手 <span>26 × 26 · 拖动缩放窗口</span></div>
+  <span class="grip" style="left:16px;top:276px;background-color:#efe6d2;border-radius:6px"></span><span class="grip hover" style="left:60px;top:276px;background-color:#efe6d2;border-radius:6px"></span><span class="grip pressed" style="left:104px;top:276px;background-color:#efe6d2;border-radius:6px"></span>
+  <div class="lab" style="left:-1px;top:306px">常态</div><div class="lab" style="left:43px;top:306px">悬停</div><div class="lab" style="left:87px;top:306px">按下</div>
+
+  <!-- 5 exit toasts -->
+  <div class="h" style="left:170px;top:286px">退出提示</div>
+  <div class="toastx" style="left:170px;top:302px"><span class="ic"><i data-i="check" data-mono style="color:#4f6b39"></i></span>已返回，得分与奖励已保存</div>
+  <div class="toastx" style="left:170px;top:334px"><span class="ic"><i data-i="info" data-mono style="color:#5d8792"></i></span>已退出本局，未发放奖励</div>
+  <div class="toastx fail" style="left:170px;top:366px"><span class="ic" style="background:#f8e5d8"><i data-i="warning" data-mono style="color:#b4553c"></i></span>小游戏结算失败，请重试退出</div>
+  <div class="h" style="left:12px;top:330px">通用横幅</div>
+  <div class="ban" style="left:12px;top:346px;width:146px;height:46px;gap:3px"><div class="bt" style="font-size:17px">准备好了吗</div><div class="bs" style="font-size:9px">点击场地或按 Enter</div></div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

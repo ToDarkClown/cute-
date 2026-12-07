@@ -2119,7 +2119,10 @@ func present_combat_polish(event: Dictionary) -> void:
 					return
 			var reach := 23.0 if source.actor in ["mushroom", "bell"] else 18.0
 			if reduced: reach *= .72
-			battle_fx.cast(style, target.position + Vector2(0, -18), reach, [], .42)
+			if target.guard_animation == null and style in ["strike", "leaf_hit"]:
+				battle_fx.cast("enemy_contact", target.position + Vector2(0, -17), reach, [], .27)
+			else:
+				battle_fx.cast(style, target.position + Vector2(0, -18), reach, [], .42)
 		"heal":
 			if target == null:
 				return
@@ -2163,6 +2166,8 @@ func present(event: Dictionary) -> void:
 		granary_hit(event)
 	var id={"s5_tide":"fx_tide_wave","s5_seal":"fx_paper_seal"}.get(event.kind,"")
 	if event.kind=="s5_tool":id={"whistle_focus":"fx_bean_burst","bean_bomb":"fx_bean_burst","radish_decoy":"fx_decoy_leaf","grass_hedge":"fx_hedge_grow"}.get(event.tool,"")
+	if event.kind == "s5_tool" and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
+		id = ""
 	if not id.is_empty() and app.art.config.effects.has(id) and ResourceLoader.exists(app.art.config.effects[id]):
 		var fx=AnimatedSprite2D.new();fx.sprite_frames=app.art.effect_frames(id);fx.position=Vector2(event.position[0],event.position[1]);fx.scale=Vector2.ONE*.85;fx.z_index=2;board.add_child(fx);fx.play("play")
 		var lifetime := battle_tween(fx)
@@ -2248,6 +2253,9 @@ func present_battle_fx(event: Dictionary) -> void:
 	if not event.has("position"):return
 	var point:=Vector2(event.position[0],event.position[1])
 	match event.kind:
+		"s5_tool":
+			if event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
+				battle_fx.cast("whistle_impact", point - Vector2(0, 22), 38.0, [], .68)
 		"bell_pulse":
 			var points=[]
 			for g in app.model.state.battle.guardians:

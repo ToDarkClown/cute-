@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>花园弹珠台 · 分层拆解（给 Codex 组装用）· 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<style>
+  .stage { --w: 480px; --h: 400px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); }
+  .q { position: absolute; width: 211px; height: 176px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.15); background: #fff; }
+  .q iframe { width: 480px; height: 400px; border: 0; transform: scale(.4396); transform-origin: 0 0; pointer-events: none; }
+  .ql { position: absolute; display: flex; align-items: center; gap: 4px; font: 700 9px/1 var(--font-ui); color: var(--ink); }
+  .ql b { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--leaf); color: #fff; font-size: 8.5px; }
+  .ql span { font-weight: 500; color: var(--ink-muted); font-size: 7.5px; }
+  .note { font-size: 6.2px; line-height: 1.35; padding: 2px 5px; border-width: 1px; border-radius: 4px; max-width: 198px; }
+  .order { position: absolute; left: 436px; top: 20px; width: 38px; display: flex; flex-direction: column; gap: 3px; font: 700 6.6px/1.2 var(--font-ui); color: var(--ink-soft); }
+  .order div { padding: 3px 3px; border-radius: 4px; background: var(--paper-deep); border: 1px solid var(--line); text-align: center; }
+  .order .t { background: none; border: 0; color: var(--ink-muted); padding: 0; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="ql" style="left:8px;top:5px"><b>1</b>静态底图 bake <span>P-PIN-01 + 机柜 P-PIN-02</span></div>
+  <div class="q" style="left:8px;top:20px"><iframe src="pinball.html?layer=bg"></iframe></div>
+  <div class="ql" style="left:223px;top:5px"><b>2</b>精灵层 + 锚点 <span>P-PIN-03…15</span></div>
+  <div class="q" style="left:223px;top:20px"><iframe src="pinball.html?layer=sprites"></iframe></div>
+  <div class="ql" style="left:8px;top:202px"><b>3</b>机柜面板与 HUD <span>UI kit + Godot 文字</span></div>
+  <div class="q" style="left:8px;top:217px"><iframe src="pinball.html?layer=hud"></iframe></div>
+  <div class="ql" style="left:223px;top:202px"><b>4</b>合成效果 <span>pinball.html</span></div>
+  <div class="q" style="left:223px;top:217px"><iframe src="pinball.html"></iframe></div>
+
+  <div class="note" style="left:14px;top:174px"><b>只烘焙一次：</b>草地、花坛、小溪、山坡、木栅墙、菜架、发射道。墙线必须压在 WALLS 坐标上。</div>
+  <div class="note" style="left:229px;top:174px"><b>按锚点居中放置。</b>风车、水车按代码旋转；花朵、种灯、菜靶、弹弓按状态换帧。</div>
+  <div class="note" style="left:14px;top:371px"><b>所有文字和数字由 Godot 绘制。</b>面板用 UI kit 九宫格（panel_paper / plate_enamel / keycap）。</div>
+  <div class="note" style="left:229px;top:371px"><b>验收：</b>与 05-asset-specs/pinball-layout-guide.png 叠图，碰撞线 0 偏移。</div>
+
+  <div class="order">
+    <div class="t">绘制顺序</div>
+    <div>底图</div><div>种灯 洞穴</div><div>水车 风车</div><div>花朵 弹弓</div><div>球（桥下）</div><div>木桥</div><div>球（桥上）</div><div>挡板</div><div>机柜面板</div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

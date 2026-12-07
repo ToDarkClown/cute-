@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>守住萝卜田 · UI 组件总表</title>
+<link rel="stylesheet" href="../src/kit.css">
+<link rel="stylesheet" href="../src/screens.css">
+<style>
+  body { background: #efe6d2; }
+  .sheet { width: 1600px; padding: 36px 40px 44px; background: var(--grain), linear-gradient(180deg, #f4ecd9, #efe4cc); }
+  .head { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 22px; }
+  .head .sub { color: var(--ink-muted); font-size: 14px; padding-bottom: 6px; }
+  .cols { display: grid; grid-template-columns: 1.18fr 1fr 1fr; gap: 22px; align-items: start; }
+  .box { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .lbl { font: 500 11px/1 var(--font-ui); color: var(--ink-faint); letter-spacing: .4px; margin-top: 2px; }
+  .line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .demo-card { width: 92px; height: 76px; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--ink-soft); position: relative; }
+  .mini-row { width: 100%; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <span class="plaque wood"><i data-i="sprout" data-size="26"></i>小院手账 · UI 组件</span>
+    <span class="sub">守住萝卜田 UI kit · 纸张 + 木牌 + 叶绿主按钮 · 光源左上 · 暖棕描边。所有切图见 png/@1x @2x @3x，九宫格参数见 ui-kit-manifest.json</span>
+  </div>
+  <div class="cols">
+    <!-- Column 1: buttons -->
+    <div class="paper box">
+      <div class="sec"><i data-i="play" data-mono></i>按钮 Buttons</div>
+      <div class="lbl">PRIMARY · normal / hover / pressed / disabled</div>
+      <div class="line"><span class="btn btn-primary">开始守护</span><span class="btn btn-primary is-hover">开始守护</span><span class="btn btn-primary is-pressed">开始守护</span><span class="btn btn-primary is-disabled">开始守护</span></div>
+      <div class="lbl">SECONDARY</div>
+      <div class="line"><span class="btn btn-secondary">返回</span><span class="btn btn-secondary is-hover">返回</span><span class="btn btn-secondary is-pressed">返回</span><span class="btn btn-secondary is-disabled">返回</span></div>
+      <div class="lbl">ACCENT（购买、领取等收获类动作）</div>
+      <div class="line"><span class="btn btn-accent"><i data-i="coin" data-mono></i>购买</span><span class="btn btn-accent is-hover">购买</span><span class="btn btn-accent is-pressed">购买</span><span class="btn btn-accent is-disabled">购买</span></div>
+      <div class="lbl">DANGER（退出、移除）</div>
+      <div class="line"><span class="btn btn-danger">退出并保存</span><span class="btn btn-danger is-hover">移除守卫</span><span class="btn btn-ghost">稍后再说</span></div>
+      <div class="lbl">CTA · LG · SM</div>
+      <div class="line"><span class="btn btn-primary btn-cta">开始守护</span></div>
+      <div class="line"><span class="btn btn-primary btn-lg"><i data-i="play" data-mono></i>进入布阵</span><span class="btn btn-secondary btn-sm">修改快捷键</span><span class="btn btn-primary btn-sm">装备</span></div>
+      <div class="lbl">ROUND · CLOSE</div>
+      <div class="line">
+        <span class="btn btn-secondary btn-icon"><i data-i="settings"></i></span>
+        <span class="btn btn-secondary btn-icon"><i data-i="help"></i></span>
+        <span class="btn btn-primary btn-icon"><i data-i="play" data-mono></i></span>
+        <span class="btn btn-secondary btn-icon sm"><i data-i="minus" data-mono></i></span>
+        <span class="btn btn-secondary btn-icon sm"><i data-i="plus" data-mono></i></span>
+        <span class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></span>
+      </div>
+      <div class="sec" style="margin-top:6px"><i data-i="flag" data-mono></i>标题牌 Plaques</div>
+      <div class="line"><span class="plaque wood">设置</span><span class="plaque wood sm">萝卜小院</span></div>
+      <div class="line"><div class="enamel" style="width:150px;height:44px;display:grid;place-items:center;font:400 24px/1 var(--font-display);color:#ffe7a6;letter-spacing:2px">012500</div><span class="t-caption">珐琅计分窗（仅游乐园机台）</span></div>
+    </div>
+
+    <!-- Column 2: controls -->
+    <div class="paper box">
+      <div class="sec"><i data-i="settings" data-mono></i>控件 Controls</div>
+      <div class="lbl">TOGGLE · off / on / hover / disabled</div>
+      <div class="line"><span class="toggle"></span><span class="toggle on"></span><span class="toggle is-hover"></span><span class="toggle on is-hover"></span><span class="toggle is-disabled"></span><span class="toggle on is-disabled"></span></div>
+      <div class="lbl">SLIDER · CHECK</div>
+      <div class="line"><div class="slider" style="width:220px;flex:none"><div class="track"><div class="fill" style="width:62%"></div></div><div class="knob" style="left:62%"></div></div><span class="t-num" style="font-size:18px">62%</span><span class="check"></span><span class="check on"></span></div>
+      <div class="lbl">TABS · SEGMENTED</div>
+      <div class="tabs"><span class="tab active"><i data-i="sprout" data-mono></i>仓库</span><span class="tab is-hover">料理</span><span class="tab">出征补给</span></div>
+      <div class="line"><span class="seg"><span class="on">小院</span><span>桌宠</span><span>打字</span></span><span class="seg"><span>安静</span><span class="on">自然</span><span>活泼</span></span></div>
+      <div class="lbl">INPUT</div>
+      <div class="line"><span class="input" style="width:200px"><span class="ph">关卡名称</span></span><span class="input focus" style="width:200px">守望萝卜田</span></div>
+      <div class="lbl">PROGRESS · DOTS</div>
+      <div class="bar" style="width:100%"><i style="width:68%"></i></div>
+      <div class="line" style="flex-wrap:nowrap"><div class="bar gold" style="flex:1"><i style="width:45%"></i></div><div class="bar clay" style="flex:1"><i style="width:30%"></i></div><div class="bar sky" style="flex:1"><i style="width:80%"></i></div><div class="bar rose" style="flex:1"><i style="width:55%"></i></div></div>
+      <div class="line"><span class="dots"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></span><span class="t-caption">波次 / 步骤 / 分页</span></div>
+      <div class="lbl">SETTINGS ROW（图标块 + 名称 + 说明 + 控件）</div>
+      <div class="card" style="padding:2px 14px">
+        <div class="row"><span class="tile sky"><i data-i="motion" data-mono></i></span><div><div class="name">减少动作</div><div class="hint">减少装饰动画与镜头表现</div></div><div class="ctl"><span class="toggle on"></span></div></div>
+        <div class="row"><span class="tile wheat"><i data-i="keyboard" data-mono></i></span><div><div class="name">老板键</div><div class="hint">隐藏或恢复游戏窗口</div></div><div class="ctl"><span class="keys"><span class="key">Alt</span>+<span class="key">Q</span></span></div></div>
+      </div>
+      <div class="lbl">SCROLLBAR</div>
+      <div class="line"><div class="scroll" style="height:70px"><i style="top:8px;height:30px"></i></div><span class="t-caption">木色滚动条</span></div>
+    </div>
+
+    <!-- Column 3: surfaces and small parts -->
+    <div class="paper box">
+      <div class="sec"><i data-i="card" data-mono></i>面板 Surfaces</div>
+      <div class="line">
+        <div class="card demo-card">普通</div>
+        <div class="card is-hover demo-card">悬停</div>
+        <div class="card is-selected demo-card">选中<span class="badge check" style="right:-8px;top:-8px"></span></div>
+        <div class="card is-locked demo-card"><span class="col center" style="align-items:center;gap:2px"><i data-i="lock" data-size="20"></i><span class="t-micro">锁定</span></span></div>
+      </div>
+      <div class="line"><div class="well" style="width:150px;height:60px;display:grid;place-items:center" ><span class="t-caption">凹槽 well</span></div><div class="hud" style="width:150px;height:60px;display:grid;place-items:center"><span class="t-caption">HUD 浮层</span></div></div>
+      <div class="lbl">RESOURCE · PILLS · BADGES</div>
+      <div class="line"><span class="res"><span class="ico"><i data-i="coin"></i></span><span class="num">12,340</span><span class="lbl">金币</span></span><span class="res"><span class="ico"><i data-i="satchel"></i></span><span class="num">7</span><span class="lbl">筹备粮</span></span></div>
+      <div class="line"><span class="pill leaf">已收获</span><span class="pill wheat">3粮</span><span class="pill sky">稀有</span><span class="pill clay">NEW</span><span class="pill rose">生命危急</span><span class="pill muted">未解锁</span></div>
+      <div class="line"><span style="position:relative;width:44px;height:44px" class="card"><span class="badge dot" style="right:-5px;top:-5px"></span></span><span style="position:relative;width:44px;height:44px" class="card"><span class="badge count" style="right:-8px;top:-8px">3</span></span><span class="keys"><span class="key">Q</span><span class="key">W</span><span class="key">Esc</span></span></div>
+      <div class="lbl">TOOLTIP · TOAST</div>
+      <div class="tip" style="max-width:300px"><b>大嘴守卫</b>3粮 · 近战拦截 · 生命 30 · 范围 72</div>
+      <div style="height:4px"></div>
+      <div class="toast"><span class="ico"><i data-i="sprout"></i></span>设置已更新</div>
+      <div class="toast" style="background:var(--grain),linear-gradient(180deg,#fff6ef,#ffe4ce);border-color:#d9a48f"><span class="ico" style="background:#ffe4ce;border-color:#e6b9a5"><i data-i="warning"></i></span>先在草垫上放置至少一位能攻击的伙伴</div>
+    </div>
+  </div>
+</div>
+<script src="../src/icons.js"></script>
+<script src="../src/ui.js"></script>
+</body>
+</html>

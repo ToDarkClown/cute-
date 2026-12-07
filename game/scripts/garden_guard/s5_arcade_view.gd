@@ -433,25 +433,27 @@ func dress_toolbar() -> void:
 	if row == null:
 		return
 	for child in row.get_children():
-		if not child is Button:
-			continue
-		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
-			var style := StyleBoxFlat.new()
-			style.bg_color = Color("ded1b6")
-			if kind == "hover":
-				style.bg_color = Color("eadfc6")
-			elif kind == "pressed":
-				style.bg_color = Color("c3b494")
-			elif kind == "disabled":
-				style.bg_color = Color("b3a68c")
-			style.border_color = Color("5b431c")
-			style.set_border_width_all(1)
-			style.border_width_bottom = 2 if kind != "pressed" else 1
-			style.border_width_top = 1 if kind != "pressed" else 2
-			style.set_corner_radius_all(5)
-			child.add_theme_stylebox_override(kind, style)
-		for entry in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			child.add_theme_color_override(entry, Color("3b2a13"))
+		if child is Button:
+			dress_pinball_toolbar_button(child)
+
+func dress_pinball_toolbar_button(button: Button) -> void:
+	for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("ded1b6")
+		if kind == "hover":
+			style.bg_color = Color("eadfc6")
+		elif kind == "pressed":
+			style.bg_color = Color("c3b494")
+		elif kind == "disabled":
+			style.bg_color = Color("b3a68c")
+		style.border_color = Color("5b431c")
+		style.set_border_width_all(1)
+		style.border_width_bottom = 2 if kind != "pressed" else 1
+		style.border_width_top = 1 if kind != "pressed" else 2
+		style.set_corner_radius_all(5)
+		button.add_theme_stylebox_override(kind, style)
+	for entry in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(entry, Color("3b2a13"))
 
 func pinball_guide(target: Label, message: String, loud: bool) -> void:
 	# 说明文字直接印在机台控制面板的凹槽里：底板由机台画，这里只给字色。

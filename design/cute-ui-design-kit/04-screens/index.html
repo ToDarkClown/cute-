@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>守住萝卜田 · 界面稿索引</title>
+<link rel="stylesheet" href="../src/kit.css">
+<style>
+  body { background: #efe6d2; }
+  .sheet { width: 1600px; padding: 32px 36px 44px; background: var(--grain), linear-gradient(180deg,#f4ecd9,#efe4cc); display: flex; flex-direction: column; gap: 26px; }
+  .head { display: flex; align-items: flex-end; gap: 18px; }
+  .head .sub { color: var(--ink-muted); font-size: 14px; padding-bottom: 6px; }
+  section { display: flex; flex-direction: column; gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cell { display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px; color: var(--ink); text-decoration: none; }
+  .cell img { width: 100%; height: 200px; object-fit: contain; background: #e7dcc4; border-radius: 9px; border: 1.5px solid var(--line); }
+  .cell b { font-size: 13.5px; } .cell code { font: 500 11px/1 Consolas, monospace; color: var(--ink-muted); }
+  .missing { height: 200px; display: grid; place-items: center; color: var(--ink-faint); background: #f1e9db; border-radius: 9px; }
+</style></head>
+<body><div class="sheet">
+<div class="head"><span class="plaque wood">界面稿索引</span><span class="sub">48 张界面稿。点击缩略图打开 HTML 源稿（浏览器直接打开即可，需联网加载 Google Fonts）；同名 PNG 是 2x/3x 渲染图。标有「ART P-xxx」的区域是待出图位置，规格见 05-asset-specs。</span></div>
+<section><div class="sec">主线 · 守住萝卜田 <span class="pill muted">16</span></div><div class="grid"><a class="cell card" href="main/advanced-deploy.html"><img src="main/advanced-deploy.png" loading="lazy"><b>高级出征 (s5_menus.gd mission)</b><code>main/advanced-deploy.html</code></a>
+<a class="cell card" href="main/battle-prep.html"><img src="main/battle-prep.png" loading="lazy"><b>主战场 · 准备阶段 (s5_main_view.gd rebuild)</b><code>main/battle-prep.html</code></a>
+<a class="cell card" href="main/battle-wave.html"><img src="main/battle-wave.png" loading="lazy"><b>主战场 · 交战中 (s5_main_view.gd, battle phase)</b><code>main/battle-wave.html</code></a>
+<a class="cell card" href="main/briefing.html"><img src="main/briefing.png" loading="lazy"><b>出征简报 (s5_campaign_view.gd show_mechanics / s7_2_battle_ui.gd add_deployment_briefing)</b><code>main/briefing.html</code></a>
+<a class="cell card" href="main/chapter-select.html"><img src="main/chapter-select.png" loading="lazy"><b>关卡选择 (s5_campaign_view.gd show_chapter)</b><code>main/chapter-select.html</code></a>
+<a class="cell card" href="main/codex.html"><img src="main/codex.png" loading="lazy"><b>伙伴与来客图鉴 (s5_app.gd show_codex)</b><code>main/codex.html</code></a>
+<a class="cell card" href="main/guardian-info.html"><img src="main/guardian-info.png" loading="lazy"><b>守卫属性 (s5_menus.gd guardian)</b><code>main/guardian-info.html</code></a>
+<a class="cell card" href="main/help-confirm.html"><img src="main/help-confirm.png" loading="lazy"><b>帮助 + 确认对话框 (s5_menus.gd guide / s5_app.gd confirm)</b><code>main/help-confirm.html</code></a>
+<a class="cell card" href="main/reports.html"><img src="main/reports.png" loading="lazy"><b>战报 (s5_menus.gd reports)</b><code>main/reports.html</code></a>
+<a class="cell card" href="main/result-modal-lose.html"><img src="main/result-modal-lose.png" loading="lazy"><b>战斗结算 · 阶段 B 失败 (s5_app.gd show_result)</b><code>main/result-modal-lose.html</code></a>
+<a class="cell card" href="main/result-modal-win.html"><img src="main/result-modal-win.png" loading="lazy"><b>战斗结算 · 阶段 B 胜利 (s5_app.gd show_result)</b><code>main/result-modal-win.html</code></a>
+<a class="cell card" href="main/result-win.html"><img src="main/result-win.png" loading="lazy"><b>战斗结算 · 阶段 A 胜利横幅 (s5_battle_result_effect.gd)</b><code>main/result-win.html</code></a>
+<a class="cell card" href="main/reward-cards.html"><img src="main/reward-cards.png" loading="lazy"><b>守护奖励 · 选卡 (s5_menus.gd reward)</b><code>main/reward-cards.html</code></a>
+<a class="cell card" href="main/settings.html"><img src="main/settings.png" loading="lazy"><b>设置 · 主线窗口 (s5_app.gd open_settings)</b><code>main/settings.html</code></a>
+<a class="cell card" href="main/talents.html"><img src="main/talents.png" loading="lazy"><b>萝卜天赋树 (s5_menus.gd talents / s5_talent_tree.gd)</b><code>main/talents.html</code></a>
+<a class="cell card" href="main/wave-details.html"><img src="main/wave-details.png" loading="lazy"><b>波次详情 (s5_menus.gd wave_details)</b><code>main/wave-details.html</code></a></div></section>
+<section><div class="sec">萝卜小院 · 管理中心 · 商店 <span class="pill muted">10</span></div><div class="grid"><a class="cell card" href="garden/island.html"><img src="garden/island.png" loading="lazy"><b>萝卜小院 · 挂机小院窗口 480×300 (s6_garden_scene.gd, s5_companion_view.gd:554 overlay)</b><code>garden/island.html</code></a>
+<a class="cell card" href="garden/manage-codex.html"><img src="garden/manage-codex.png" loading="lazy"><b>小院管理中心 · 图鉴与成就 (s6_manage_pages.gd:1036)</b><code>garden/manage-codex.html</code></a>
+<a class="cell card" href="garden/manage-companions.html"><img src="garden/manage-companions.png" loading="lazy"><b>小院管理中心 · 伙伴与访客 · 伙伴 tab (s6_manage_pages.gd:755)</b><code>garden/manage-companions.html</code></a>
+<a class="cell card" href="garden/manage-overview.html"><img src="garden/manage-overview.png" loading="lazy"><b>小院管理中心 · 小院总览 (s6_manage_pages.gd:105)</b><code>garden/manage-overview.html</code></a>
+<a class="cell card" href="garden/manage-planting.html"><img src="garden/manage-planting.png" loading="lazy"><b>小院管理中心 · 种植与托管 (s6_manage_pages.gd:345)</b><code>garden/manage-planting.html</code></a>
+<a class="cell card" href="garden/manage-settings.html"><img src="garden/manage-settings.png" loading="lazy"><b>小院管理中心 · 系统设置 (s6_manage_pages.gd:1061)</b><code>garden/manage-settings.html</code></a>
+<a class="cell card" href="garden/manage-shop.html"><img src="garden/manage-shop.png" loading="lazy"><b>小院管理中心 · 萝卜小铺 (embedded s5_shop_view, s6_manage_pages.gd:1012)</b><code>garden/manage-shop.html</code></a>
+<a class="cell card" href="garden/manage-storage.html"><img src="garden/manage-storage.png" loading="lazy"><b>小院管理中心 · 仓库与料理 · 料理 tab (s6_manage_pages.gd:628)</b><code>garden/manage-storage.html</code></a>
+<a class="cell card" href="garden/manage-wishes.html"><img src="garden/manage-wishes.png" loading="lazy"><b>小院管理中心 · 心愿与收藏 (s6_manage_pages.gd:838, :903)</b><code>garden/manage-wishes.html</code></a>
+<a class="cell card" href="garden/shop-modal.html"><img src="garden/shop-modal.png" loading="lazy"><b>萝卜小铺 · 主线窗口完整弹窗 (s5_shop_view.gd, s5_app.gd:3376 open_shop)</b><code>garden/shop-modal.html</code></a></div></section>
+<section><div class="sec">桌边团子兔 · 桌宠与打字 <span class="pill muted">7</span></div><div class="grid"><a class="cell card" href="pet/pet-furniture.html"><img src="pet/pet-furniture.png" loading="lazy"><b>桌宠菜单 · 桌面家具 344×360 (s6_desktop_furniture.gd)</b><code>pet/pet-furniture.html</code></a>
+<a class="cell card" href="pet/pet-menu.html"><img src="pet/pet-menu.png" loading="lazy"><b>桌宠菜单 · 主菜单 340×330 (s6_pet_menu.gd:40 show_pet)</b><code>pet/pet-menu.html</code></a>
+<a class="cell card" href="pet/pet-outfit.html"><img src="pet/pet-outfit.png" loading="lazy"><b>桌宠菜单 · 装扮 392×430</b><code>pet/pet-outfit.html</code></a>
+<a class="cell card" href="pet/pet-roster.html"><img src="pet/pet-roster.png" loading="lazy"><b>桌宠菜单 · 更换伙伴 368×300</b><code>pet/pet-roster.html</code></a>
+<a class="cell card" href="pet/pet-settings.html"><img src="pet/pet-settings.png" loading="lazy"><b>桌宠菜单 · 桌宠设置 344×565</b><code>pet/pet-settings.html</code></a>
+<a class="cell card" href="pet/pet-window.html"><img src="pet/pet-window.png" loading="lazy"><b>桌宠窗口 236×200 + 快捷栏 (s5_pet_life.gd, s5_companion_view.gd:1437)</b><code>pet/pet-window.html</code></a>
+<a class="cell card" href="pet/typing-mode.html"><img src="pet/typing-mode.png" loading="lazy"><b>打字模式 · 268×282 画布 + 336×268 打字菜单 (s5_typing_view.gd, s6_pet_menu.gd:66)</b><code>pet/typing-mode.html</code></a></div></section>
+<section><div class="sec">萝卜游乐园 · 小游戏 <span class="pill muted">15</span></div><div class="grid"><a class="cell card" href="arcade/breakout.html"><img src="arcade/breakout.png" loading="lazy"><b>田园弹球（弹球消砖）· play_ball (breakout_view.gd + breakout_cabinet.gd) · 480×400</b><code>arcade/breakout.html</code></a>
+<a class="cell card" href="arcade/bubble.html"><img src="arcade/bubble.png" loading="lazy"><b>田园泡泡龙 · play_bubble (s5_bubble_view.gd + s5_bubble_cabinet.gd) · 480×400</b><code>arcade/bubble.html</code></a>
+<a class="cell card" href="arcade/card-pack-reveal.html"><img src="arcade/card-pack-reveal.png" loading="lazy"><b>萝卜卡包 · 翻卡结果与卡面 1★–5★ · play_pack (card_pack_opening.gd + card_view.gd) · 1280×720</b><code>arcade/card-pack-reveal.html</code></a>
+<a class="cell card" href="arcade/card-pack.html"><img src="arcade/card-pack.png" loading="lazy"><b>萝卜卡包 · 卡包台 + 概率弹窗 · play_pack (card_pack_opening.gd) · 1280×720</b><code>arcade/card-pack.html</code></a>
+<a class="cell card" href="arcade/fruit.html"><img src="arcade/fruit.png" loading="lazy"><b>跑灯水果机 · play_fruit (s5_slot_view.gd fruit branch + s5_slot_panel.gd) · 760×590</b><code>arcade/fruit.html</code></a>
+<a class="cell card" href="arcade/lobby.html"><img src="arcade/lobby.png" loading="lazy"><b>萝卜游乐园 · 大厅 (s5_arcade_hub.gd + s7_lobby_cards.gd) · 1280×720</b><code>arcade/lobby.html</code></a>
+<a class="cell card" href="arcade/marble.html"><img src="arcade/marble.png" loading="lazy"><b>连珠小径 · play_marble (s5_marble_view.gd, generic arcade frame) · 480×400</b><code>arcade/marble.html</code></a>
+<a class="cell card" href="arcade/pinball-layers.html"><img src="arcade/pinball-layers.png" loading="lazy"><b>花园弹珠台 · 分层拆解（给 Codex 组装用）· 480×400</b><code>arcade/pinball-layers.html</code></a>
+<a class="cell card" href="arcade/pinball.html"><img src="arcade/pinball.png" loading="lazy"><b>花园弹珠台 · play_pinball (s5_pinball_view.gd + s5_pinball_cabinet.gd) · 480×400</b><code>arcade/pinball.html</code></a>
+<a class="cell card" href="arcade/result-page.html"><img src="arcade/result-page.png" loading="lazy"><b>小游戏结算页（page 模式，花园弹珠台主题）· s5_arcade_result_panel.gd · 480×400</b><code>arcade/result-page.html</code></a>
+<a class="cell card" href="arcade/result-popup.html"><img src="arcade/result-popup.png" loading="lazy"><b>小游戏结算弹窗（popup 模式，连珠小径）· s5_arcade_result_panel.gd · 480×400</b><code>arcade/result-popup.html</code></a>
+<a class="cell card" href="arcade/seed.html"><img src="arcade/seed.png" loading="lazy"><b>丰收果园（接种子）· play_pea (s5_seed_view.gd) · 480×400 · approved reference, kit touch-up only</b><code>arcade/seed.html</code></a>
+<a class="cell card" href="arcade/sky.html"><img src="arcade/sky.png" loading="lazy"><b>萝卜空战 · play_sky (sky_view.gd) · flight HUD · 400×610</b><code>arcade/sky.html</code></a>
+<a class="cell card" href="arcade/slots.html"><img src="arcade/slots.png" loading="lazy"><b>摇杆老虎机 · play_slots (s5_slot_view.gd reels + s5_reel_cabinet.gd) · 760×720</b><code>arcade/slots.html</code></a>
+<a class="cell card" href="arcade/toolbar-sheet.html"><img src="arcade/toolbar-sheet.png" loading="lazy"><b>小游戏共用工具栏 · 音量浮层 · 设置浮层 · 缩放把手 · 退出提示（样张）· 480×400</b><code>arcade/toolbar-sheet.html</code></a></div></section>
+</div></body></html>

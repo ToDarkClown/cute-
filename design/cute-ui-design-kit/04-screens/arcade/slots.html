@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>摇杆老虎机 · play_slots (s5_slot_view.gd reels + s5_reel_cabinet.gd) · 760×720</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 760px; --h: 720px; background: transparent; }
+  .shell { position: absolute; left: 3px; top: 3px; width: 754px; height: 714px; border-radius: 22px; border: 2px solid #4a2e1a; box-shadow: inset 0 2px 0 rgba(255,226,180,.35); }
+  .awning { position: absolute; left: 16px; top: 10px; width: 728px; height: 60px; border-radius: 14px 14px 22px 22px; overflow: hidden; border: 2px solid #6e4527;
+    background: repeating-linear-gradient(90deg, #f7e3c4 0 40px, #d9675f 40px 80px); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: radial-gradient(circle at 20px -4px, transparent 16px, #6e4527 16px 18px, transparent 18px) 0 0 / 40px 14px; }
+  .sign { position: absolute; left: 150px; top: 20px; width: 460px; height: 54px; border-radius: 14px; display: grid; place-items: center; font: 400 30px/1 var(--font-display); color: #fff3d6; text-shadow: 0 2px 0 #6e4527, 0 0 8px rgba(110,69,39,.6); }
+  .face { position: absolute; left: 11px; top: 172px; width: 738px; height: 518px; border-radius: 18px; border: 2px solid #9a7b52; box-shadow: inset 0 2px 0 rgba(255,255,255,.6); }
+  .window { position: absolute; left: 40px; top: 188px; width: 440px; height: 308px; border-radius: 16px; background: linear-gradient(180deg, #5a3a22, #3d2615); border: 2px solid var(--brass); box-shadow: inset 0 0 0 2px #6f5520, 0 3px 0 rgba(0,0,0,.3); }
+  .glass { position: absolute; left: 58px; top: 206px; width: 404px; height: 276px; border-radius: 10px; overflow: hidden; background: linear-gradient(180deg, #fffaf0, #f3e6cd); box-shadow: inset 0 6px 12px rgba(0,0,0,.25), inset 0 -6px 12px rgba(0,0,0,.2); }
+  .reel { position: absolute; top: 0; width: 124px; height: 276px; background: linear-gradient(90deg, rgba(0,0,0,.08), transparent 18%, transparent 82%, rgba(0,0,0,.08)); }
+  .sym { position: absolute; left: 0; width: 124px; height: 84px; display: grid; place-items: center; }
+  .sym svg { width: 50px; height: 50px; }
+  .line { position: absolute; left: 50px; width: 420px; height: 4px; border-radius: 2px; }
+  .panel { position: absolute; border-radius: 12px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border: 1.5px solid #9a7b52; box-shadow: inset 0 1.5px 0 #fff, 0 2px 0 rgba(110,69,39,.3); }
+  .lever-ball { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd2c8, #e58a7f 55%, #b9584e); border: 2.5px solid #6e4527; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="shell cab"></div>
+  <div class="awning"></div>
+  <div class="sign wood">田园 · 摇杆老虎机</div>
+  <div class="abs" style="left:244px;top:76px;width:332px;height:26px;border-radius:13px;display:grid;place-items:center;font:700 12px/1 var(--font-ui);color:#f3dfb8;background:rgba(40,25,10,.35)">三轴 · 摇杆 · 8 条线</div>
+  <div class="tb tb-wood" style="left:616px;top:12px;height:32px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+
+  <!-- wallet / payout / odds tag -->
+  <div class="ledbox" style="left:26px;top:106px;width:318px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px"><span class="cap7" style="font-size:10px">持有金币</span><span class="flex gap8"><i data-i="coin" data-size="24"></i><span class="led" style="font-size:28px">12,340</span></span></div>
+  <div class="ledbox" style="left:356px;top:106px;width:236px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px"><span class="cap7" style="font-size:10px">本轮派彩</span><span class="flex gap8"><i data-i="leaf" data-size="22"></i><span class="led" style="font-size:28px">1,200</span></span></div>
+  <span class="btn btn-secondary abs" style="left:602px;top:108px;width:124px;height:56px;flex-direction:column;gap:3px;font-size:14px"><i data-i="report" data-mono></i>派彩概率</span>
+
+  <!-- face -->
+  <div class="face cab-light"></div>
+  <div class="window"></div>
+  <div class="glass" id="glass"></div>
+  <div class="abs" style="left:40px;top:497px;width:440px;text-align:center;font:700 10.5px/1 var(--font-ui);color:var(--ink-muted)"></div>
+
+  <!-- lever -->
+  <svg class="abs" style="left:492px;top:188px" width="214" height="308" viewBox="492 188 214 308">
+    <circle cx="599" cy="414" r="71" fill="#e8c08a" stroke="#6e4527" stroke-width="3"/>
+    <circle cx="599" cy="414" r="52" fill="#cf9a5f" stroke="#6e4527" stroke-width="2"/>
+    <circle cx="599" cy="414" r="18" fill="#c9a24a" stroke="#6e4527" stroke-width="2"/>
+    <path d="M599 414L599 300" stroke="#6e4527" stroke-width="30" stroke-linecap="round"/>
+    <path d="M599 414L599 300" stroke="#ecd08a" stroke-width="24" stroke-linecap="round"/>
+    <path d="M591 404L591 306" stroke="#fff6c9" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </svg>
+  <div class="lever-ball" style="left:553px;top:222px;width:92px;height:92px"></div>
+  <div class="abs" style="left:572px;top:236px;width:22px;height:22px;border-radius:50%;background:#fff;opacity:.55"></div>
+
+  <!-- wager & rail -->
+  <div class="panel" style="left:40px;top:504px;width:300px;height:54px;display:flex;align-items:center;gap:10px;padding:0 10px">
+    <span class="btn btn-secondary btn-icon sm"><i data-i="minus" data-mono></i></span>
+    <div class="grow" style="text-align:center"><div class="capk">投入</div><div class="t-num" style="font-size:22px;color:var(--coin-ink)">300</div></div>
+    <span class="btn btn-secondary btn-icon sm"><i data-i="plus" data-mono></i></span>
+    <div style="font:500 9.5px/1.3 var(--font-ui);color:var(--ink-muted);width:66px">加押／减押<br>左键／右键</div>
+  </div>
+  <div class="panel" style="left:352px;top:504px;width:354px;height:54px;display:flex;align-items:center;gap:12px;padding:0 14px">
+    <span class="pill clay" style="height:26px;font-size:12.5px">达成 2 条连线</span>
+    <div class="grow"><div class="capk">就绪</div><div style="font:700 15px/1.2 var(--font-ui);color:var(--coin-ink)">获得 1,200 金币</div></div>
+  </div>
+
+  <!-- rules, big key, function keys -->
+  <div class="panel" style="left:28px;top:566px;width:270px;height:122px;padding:10px 14px">
+    <div class="flex between"><span style="font:700 13px/1 var(--font-ui)">连线派奖说明</span><span class="pill leaf">有效线 ×8</span></div>
+    <div id="pay" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;font:500 11px/1 var(--font-ui);color:var(--ink-soft)"></div>
+  </div>
+  <span class="btn btn-accent btn-cta abs" style="left:512px;top:560px;width:194px;height:80px;font-size:30px;flex-direction:column;gap:2px">摇杆<span style="font:700 12px/1 var(--font-ui);opacity:.9">↵ Enter</span></span>
+  <span class="btn btn-secondary btn-sm abs" style="left:514px;top:646px;width:92px;height:36px">完整特效</span>
+  <span class="btn btn-secondary btn-sm abs" style="left:612px;top:646px;width:92px;height:36px">震动开</span>
+  <div class="abs" style="left:18px;top:688px;width:724px;height:24px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#6e4527,#4a2e1a)"></div>
+</div>
+<script>
+  const SY = ['radish', 'bell', 'star', 'leaf', 'coin', 'heart', 'seed'];
+  const reels = [['bell', 'radish', 'star', 'leaf'], ['leaf', 'radish', 'coin', 'bell'], ['star', 'radish', 'heart', 'seed']];
+  let g = '';
+  reels.forEach((col, ri) => {
+    const x = 8 + ri * 132;
+    g += `<div class="reel" style="left:${x}px">` + col.map((n, k) => `<div class="sym" style="top:${-42 + k * 84 + 12}px"><i data-i="${n}"></i></div>`).join('') + `</div>`;
+  });
+  // win line through the middle row + a diagonal line
+  g += `<div class="line" style="top:${-42 + 84 + 12 + 40}px;left:6px;width:392px;background:#d9675f;box-shadow:0 0 6px #d9675f;opacity:.85"></div>`;
+  g += `<svg class="abs" style="left:0;top:0" width="404" height="276"><path d="M30 60L202 138L374 216" stroke="#ffd36d" stroke-width="4" stroke-linecap="round" fill="none" opacity=".9"/></svg>`;
+  g += `<div class="abs" style="left:136px;top:100px;width:124px;height:84px;border-radius:12px;box-shadow:inset 0 0 0 3px #ffd36d,0 0 12px #ffd36d"></div>`;
+  document.getElementById('glass').innerHTML = g;
+  document.getElementById('pay').innerHTML = [['radish', '×3 萝卜', '×20'], ['bell', '×3 铃铛', '×10'], ['star', '×3 星星', '×8'], ['leaf', '×3 叶子', '×5'], ['coin', '任意两枚', '×2'], ['seed', '种子 ×1', '×1']]
+    .map(([i, n, m]) => `<div class="flex between"><span class="flex gap4"><i data-i="${i}" data-size="15"></i>${n}</span><b style="font:400 13px/1 var(--font-display);color:var(--coin-ink)">${m}</b></div>`).join('');
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

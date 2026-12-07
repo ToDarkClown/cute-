@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 系统设置 (s6_manage_pages.gd:1061)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .group { display: flex; flex-direction: column; gap: 6px; }
+  .group > .card { padding: 2px 12px; }
+  .row { grid-template-columns: 32px 1fr auto; min-height: 46px; gap: 10px; }
+  .row .tile { width: 32px; height: 32px; } .row .tile svg { width: 19px; height: 19px; }
+  .row .name { font-size: 14px; } .row .hint { font-size: 11.5px; }
+  .row .ctl .slider { width: 84px; flex: none; }
+  .val { font: 400 15px/1 var(--font-display); color: var(--ink-soft); }
+  .seg { display: flex; }
+  .seg span { flex: 1; justify-content: center; height: 28px; padding: 0 4px; font-size: 12px; }
+  .sysbtns { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 10px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="7" data-thumb="72">
+    <div class="cols">
+      <div class="col gap10">
+        <div class="group">
+          <div class="sec"><i data-i="window" data-mono></i>窗口与显示</div>
+          <div class="card">
+            <div class="row"><span class="tile sky"><i data-i="window" data-mono></i></span><div><div class="name">小院大小</div><div class="hint">只改小院窗口</div></div><div class="ctl"><div class="slider"><div class="track"><div class="fill" style="width:72%"></div></div><div class="knob" style="left:72%"></div></div><span class="val">200%</span></div></div>
+            <div class="row"><span class="tile wheat"><i data-i="textsize" data-mono></i></span><div><div class="name">大字号</div><div class="hint">放大界面文字</div></div><div class="ctl"><span class="toggle"></span></div></div>
+            <div class="row"><span class="tile rose"><i data-i="pin" data-mono></i></span><div><div class="name">小窗置顶</div><div class="hint">保持在其他窗口上方</div></div><div class="ctl"><span class="toggle on"></span></div></div>
+            <div class="row"><span class="tile"><i data-i="eye" data-mono></i></span><div><div class="name">透明兼容底板</div><div class="hint">透明窗口显示兼容底板</div></div><div class="ctl"><span class="toggle"></span></div></div>
+            <div class="row"><span class="tile clay"><i data-i="speed" data-mono></i></span><div><div class="name">挂机帧率</div><div class="hint">挂机时的刷新率</div></div><div class="ctl"></div><span class="seg" style="grid-column:2 / -1;margin:-4px 0 4px"><span class="on">节能挂机 · 30 FPS</span><span>流畅挂机 · 60 FPS</span></span></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="sec"><i data-i="sound" data-mono></i>声音</div>
+          <div class="card">
+            <div class="row"><span class="tile wheat"><i data-i="music" data-mono></i></span><div><div class="name">小院音量</div></div><div class="ctl"><div class="slider"><div class="track"><div class="fill" style="width:60%"></div></div><div class="knob" style="left:60%"></div></div><span class="val">60%</span></div></div>
+            <div class="row"><span class="tile clay"><i data-i="mute" data-mono></i></span><div><div class="name">小院静音</div></div><div class="ctl"><span class="toggle"></span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col gap10">
+        <div class="group">
+          <div class="sec"><i data-i="heart" data-mono></i>辅助与引导</div>
+          <div class="card">
+            <div class="row"><span class="tile sky"><i data-i="motion" data-mono></i></span><div><div class="name">减少动作</div><div class="hint">减少装饰动作与表现</div></div><div class="ctl"><span class="toggle"></span></div></div>
+            <div class="row"><span class="tile rose"><i data-i="heart" data-mono></i></span><div><div class="name">轻松陪玩</div><div class="hint">小游戏辅助规则</div></div><div class="ctl"><span class="toggle on"></span></div></div>
+            <div class="row"><span class="tile wheat"><i data-i="book" data-mono></i></span><div><div class="name">新规则引导</div><div class="hint">新规则的操作提示</div></div><div class="ctl"><span class="toggle on"></span></div></div>
+            <div class="row"><span class="tile"><i data-i="keyboard" data-mono></i></span><div><div class="name">打字键位反馈</div><div class="hint">打字时显示按键气泡</div></div><div class="ctl"><span class="toggle on"></span></div></div>
+          </div>
+        </div>
+        <div class="group">
+          <div class="sec"><i data-i="tools" data-mono></i>系统</div>
+          <div class="card">
+            <div class="row"><span class="tile"><i data-i="keyboard" data-mono></i></span><div><div class="name">老板键 · Ctrl+Alt+H</div><div class="hint">隐藏或恢复小院窗口</div></div><div class="ctl"></div><span class="keys" style="grid-column:2 / -1;margin:-2px 0 6px"><span class="key">Ctrl</span>+<span class="key">Alt</span>+<span class="key">H</span></span></div>
+            <div class="sysbtns">
+              <span class="btn btn-secondary btn-sm">修改快捷键</span><span class="btn btn-ghost btn-sm">恢复默认</span>
+              <span class="btn btn-secondary btn-sm"><i data-i="minimize"></i>最小化小院到任务栏</span>
+              <span class="btn btn-secondary btn-sm"><i data-i="book"></i>重看生活引导</span>
+              <span class="btn btn-danger btn-sm" style="width:140px"><i data-i="exit" data-mono></i>退出并保存</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-note"><i data-i="info"></i>最小化后可从任务栏恢复；老板键可把小院收进系统托盘。</div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

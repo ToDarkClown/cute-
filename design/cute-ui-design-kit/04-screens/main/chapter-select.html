@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>关卡选择 (s5_campaign_view.gd show_chapter)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .chap { display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 12px; }
+  .chap .region { position: relative; width: 150px; height: 48px; border-radius: 10px; flex: none; border: 2px solid var(--line-strong); }
+  .select { height: 42px; width: 400px; padding: 0 12px; border-radius: 11px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px;
+    background: linear-gradient(180deg, #fffefa, var(--paper-warm)); border: 2px solid var(--line-strong); box-shadow: inset 0 2px 0 #fff, 0 2px 0 var(--line-strong); }
+  .select .caret { margin-left: auto; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--ink-soft); }
+  .lgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .lcard { min-width: 0; height: 228px; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+  .lcard .ttl { font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .lcard .thumb { position: relative; height: 134px; border-radius: 10px; overflow: hidden; border: 1.5px solid #c9d3a8; background: #e6edcf; }
+  .lcard .thumb svg { display: block; width: 100%; height: 100%; }
+  .lcard .info { font-size: 12px; color: var(--ink-muted); display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .lcard .info .pill { height: 19px; font-size: 10.5px; padding: 0 6px; }
+  .lcard.is-locked .thumb { opacity: .55; filter: grayscale(.6); }
+  .lcard .lockover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,250,236,.9); border: 2px solid var(--line-strong); }
+  .lcard .done { position: absolute; right: 8px; top: 8px; }
+  .lcard .cur { position: absolute; right: -6px; top: -9px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+
+  <div class="modal paper stitch" style="left:80px;top:26px;width:1120px;height:676px">
+    <div class="plaque wood"><i data-i="map" data-size="26"></i>百夜守田 · 300关</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:38px;gap:14px">
+      <div class="well chap">
+        <span class="btn btn-secondary btn-icon sm" title="上一章"><i data-i="back"></i></span>
+        <div class="art region tone-meadow" data-art="P-MAIN-09"></div>
+        <div class="select"><i data-i="sprout"></i>春芽萝卜田 · 第1章 · 小院起步<span class="caret"></span></div>
+        <span class="btn btn-secondary btn-icon sm" title="下一章"><i data-i="next"></i></span>
+        <span class="right"></span>
+        <span class="btn btn-secondary btn-sm" style="height:36px"><i data-i="flag"></i>长颈哨兵 · 已守 3 / 5</span>
+        <span class="btn btn-secondary btn-sm" style="height:36px"><i data-i="sprout"></i>成长旅程</span>
+      </div>
+      <div class="lgrid" id="grid"></div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-ghost btn-sm"><i data-i="tools" data-mono></i>地图编辑器</span>
+      <span class="t-caption" style="margin-left:6px">左键选择关卡 · 已通关的关卡可以重玩</span>
+      <span class="right"></span>
+      <span class="btn btn-secondary">重玩本关</span>
+      <span class="btn btn-secondary"><i data-i="flag"></i>高级出征</span>
+      <span class="btn btn-primary"><i data-i="back" data-mono></i>返回战场</span>
+    </div>
+  </div>
+</div>
+<script>
+// Level cards: 5 columns × 2 rows = one chapter (10 levels). Names other than 001 and 010 are placeholder copy.
+const LV = [
+  ['001', '初守萝卜仓', 'done', 1, 3, '守仓'], ['002', '竹篱小路', 'done', 1, 3, '守仓'], ['003', '两畦新芽', 'done', 1, 3, '收获'],
+  ['004', '田埂转角', 'cur', 2, 3, '守仓'], ['005', '晚风菜园', 'lock', 2, 4, '收获'], ['006', '篱笆两侧', 'lock', 2, 4, '守仓'],
+  ['007', '小院回廊', 'lock', 2, 4, '双筐'], ['008', '运菜早班', 'lock', 2, 4, '护送'], ['009', '雾起之前', 'lock', 2, 4, '守仓'], ['010', '守望萝卜田', 'lock', 2, 4, '守仓'],
+];
+const ROADS = [
+  'M190 30 C 140 34, 120 70, 70 64 S 30 60, 14 58',
+  'M190 92 C 140 92, 120 52, 80 58 S 30 64, 14 60',
+];
+function thumb(n) {
+  const lanes = ROADS.slice(0, n).map(d => `<path d="${d}" stroke="#997357" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/><path d="${d}" stroke="#d9c095" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('');
+  const pads = [[60, 34], [104, 42], [96, 88], [140, 64], [44, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#507559" opacity=".8"/>`).join('');
+  return `<svg viewBox="0 0 186 112" preserveAspectRatio="xMidYMid slice"><rect width="186" height="112" fill="#e6edcf"/><circle cx="40" cy="20" r="26" fill="#d8e4b8"/><circle cx="160" cy="100" r="30" fill="#d3e0b0"/>${lanes}${pads}<rect x="4" y="46" width="16" height="24" rx="5" fill="#c99d6a" stroke="#7a4f2c" stroke-width="1.5"/></svg>`;
+}
+const grid = document.getElementById('grid');
+grid.innerHTML = LV.map(([id, name, st, lanes, waves, goal]) => {
+  const cls = st === 'cur' ? 'card lcard is-selected' : st === 'lock' ? 'card lcard is-locked' : 'card lcard';
+  const info = st === 'done' ? `<span class="pill leaf">已通关</span>${lanes}路 / ${waves}波 · ${goal}`
+    : st === 'cur' ? `<span class="pill wheat">布阵</span>${lanes}路 / ${waves}波 · ${goal}`
+    : `<span class="pill muted">锁定</span>通关 ${String(Number(id) - 1).padStart(3, '0')} 后开放`;
+  return `<div class="${cls}" style="position:relative">
+    <div class="ttl">${id} · ${name}</div>
+    <div class="thumb">${thumb(lanes)}${st === 'lock' ? '<span class="lockover"><i data-i="lock"></i></span>' : ''}</div>
+    <div class="info">${info}</div>
+    ${st === 'done' ? '<span class="badge check done"></span>' : ''}
+    ${st === 'cur' ? '<span class="pill clay cur">当前</span>' : ''}
+  </div>`;
+}).join('');
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

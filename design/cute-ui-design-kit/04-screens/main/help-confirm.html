@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>帮助 + 确认对话框 (s5_menus.gd guide / s5_app.gd confirm)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .hc { display: flex; gap: 12px; padding: 12px 14px; align-items: flex-start; }
+  .hc .tile { width: 44px; height: 44px; } .hc .tile svg { width: 26px; height: 26px; }
+  .prog { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .confirm { z-index: 20; }
+  .confirm .mbody { padding: 34px 22px 0; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+
+  <!-- 帮助 (680) -->
+  <div class="modal paper stitch" style="left:44px;top:110px;width:680px;height:516px">
+    <div class="plaque wood"><i data-i="help" data-size="26"></i>帮助</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:10px">
+      <div class="sec"><i data-i="trophy" data-mono></i>进度</div>
+      <div class="card prog">
+        <span class="tile wheat" style="width:44px;height:44px"><i data-i="trophy" data-mono></i></span>
+        <div class="grow"><div class="t-h3">成就 · 3/20</div><div class="bar gold" style="margin-top:6px"><i style="width:15%"></i></div></div>
+        <span class="btn btn-secondary btn-sm">成就</span>
+      </div>
+      <div class="sec"><i data-i="book" data-mono></i>玩法说明</div>
+      <div class="card hc"><span class="tile"><i data-i="sprout" data-mono></i></span><div><div class="t-h3">小院</div><div class="ctext">在萝卜小院里种菜、浇水和收获。收成会进仓库，也能变成出征补给。</div></div></div>
+      <div class="card hc"><span class="tile rose"><i data-i="paw" data-mono></i></span><div><div class="t-h3">桌宠</div><div class="ctext">让伙伴在桌面上陪你。摸摸、喂食和摆家具都能增加好感。</div></div></div>
+      <div class="card hc"><span class="tile sky"><i data-i="gamepad" data-mono></i></span><div><div class="t-h3">小游戏</div><div class="ctext">游乐园里有九款小游戏，得分越高，结算的金币越多。</div></div></div>
+    </div>
+    <div class="mfoot ruled"><span class="right"></span><span class="btn btn-primary">关闭</span></div>
+  </div>
+
+  <!-- 确认 (460) on top -->
+  <span class="note" style="left:770px;top:192px;border-color:#a77546;color:#6b5038">确认对话框（460 宽）叠加在任意页面之上，会再压暗一层</span>
+  <div class="modal paper stitch confirm" style="left:770px;top:268px;width:460px;height:248px">
+    <div class="plaque wood sm"><i data-i="warning" data-size="22"></i>请确认操作</div>
+    <div class="mbody" style="flex-direction:row;align-items:center;gap:14px">
+      <span class="bun" data-bun="#c79040" data-size="70"></span>
+      <div class="ctext" style="font-size:15px;color:var(--ink)">当前未完成的守护会结束。<br>进入新关卡布阵？</div>
+    </div>
+    <div class="mfoot ruled"><span class="right"></span><span class="btn btn-secondary">取消</span><span class="btn btn-primary">确认</span></div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桌宠菜单 · 桌面家具 344×360 (s6_desktop_furniture.gd)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="../garden/garden.css">
+<link rel="stylesheet" href="pet.css">
+<style>
+  .fl { display: flex; flex-direction: column; gap: 5px; overflow: hidden; flex: 1; }
+  .fr { height: 54px; display: flex; align-items: center; gap: 9px; padding: 0 8px; border-radius: 12px; background: rgba(255,252,244,.75); border: 1.5px solid var(--line); flex: none; }
+  .fr .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #fffdf6, var(--paper-deep)); border: 1.5px solid var(--line); flex: none; position: relative; }
+  .fr .ic svg { width: 24px; height: 24px; }
+  .fr .nm { font-weight: 700; font-size: 13.5px; }
+  .fr .ht { font-size: 11px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fr .tx { flex: 1; min-width: 0; }
+  .fr .stt { font-size: 11.5px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+  .fr .stt svg { width: 13px; height: 13px; }
+  .fr .btn { height: 28px; padding: 0 10px; font-size: 12.5px; }
+  .fr.placed { border-color: #c5d6a6; background: var(--grain), linear-gradient(180deg, #f7faee, #eef4e0); }
+</style>
+</head>
+<body class="screen">
+<div class="stage desk" style="--w:344px;--h:360px">
+  <div class="pm paper">
+    <div class="pm-back"><span class="b"><i data-i="back"></i></span><span class="t">桌面家具</span><span class="pill muted right" style="margin-right:4px">P-PET-02</span></div>
+    <div class="fl">
+      <div class="fr placed"><span class="ic"><i data-i="chair"></i></span><div class="tx"><div class="nm">软垫</div><div class="ht">在软垫上安静歇一会儿</div></div><span class="stt" style="color:var(--leaf-dark)"><i data-i="check"></i>已摆放</span><span class="btn btn-secondary">收起</span></div>
+      <div class="fr"><span class="ic"><i data-i="bowl"></i></span><div class="tx"><div class="nm">食盆</div><div class="ht">伙伴偶尔过来吃一点免费点心</div></div><span class="stt" style="color:var(--ink-muted)">已拥有</span><span class="btn btn-primary">摆放</span></div>
+      <div class="fr"><span class="ic"><i data-i="pot"></i></span><div class="tx"><div class="nm">盆栽</div><div class="ht">走到盆栽旁观察花叶</div></div><span class="stt" style="color:var(--coin-ink)"><i data-i="coin"></i>30 金币</span><span class="btn btn-accent">购买</span></div>
+      <div class="fr placed"><span class="ic"><i data-i="bell"></i></span><div class="tx"><div class="nm">小铃球</div><div class="ht">单击拨动，伙伴也会过来推球</div></div><span class="stt" style="color:var(--leaf-dark)"><i data-i="check"></i>已摆放</span><span class="btn btn-secondary">收起</span></div>
+      <div class="fr"><span class="ic"><i data-i="music"></i></span><div class="tx"><div class="nm">音乐盒</div><div class="ht">点击播放或关闭一小段旋律</div></div><span class="stt" style="color:var(--coin-ink)"><i data-i="coin"></i>55 金币</span><span class="btn btn-accent">购买</span></div>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

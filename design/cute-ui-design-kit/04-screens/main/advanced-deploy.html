@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>高级出征 (s5_menus.gd mission)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .goalc { display: flex; gap: 14px; align-items: center; padding: 12px 16px; }
+  .goalc .gi { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: var(--leaf-soft); border: 2px solid #c5d6a6; flex: none; }
+  .goalc .gi svg { width: 34px; height: 34px; }
+  .supply { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex: none; }
+  .crate { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(180deg, var(--wood-1), var(--wood-2)); border: 2px solid var(--wood-edge); box-shadow: inset 0 2px 0 rgba(255,236,200,.6); }
+  .crate svg { width: 20px; height: 20px; }
+  .crate.empty { background: var(--paper-deep); border: 2px dashed var(--line-strong); box-shadow: none; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mod { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 128px; position: relative; }
+  .mod .ttl { font-weight: 900; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .mod .ttl .tile { width: 32px; height: 32px; }
+  .mod .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+  .bonus { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bonus .card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+
+  <div class="modal paper stitch" style="left:135px;top:100px;width:1010px;height:532px">
+    <div class="plaque wood"><i data-i="flag" data-size="26"></i>高级出征 · 010 · 守望萝卜田</div>
+    <div class="mbody" style="padding-top:40px;gap:12px">
+      <div class="flex gap12">
+        <div class="card goalc grow">
+          <span class="gi"><i data-i="house"></i></span>
+          <div style="min-width:0">
+            <div class="flex gap8"><span class="t-h2">守住仓库</span><span class="pill leaf">主要目标</span></div>
+            <div class="ctext" style="font-size:12.5px;margin-top:3px">2个入口 · 分段错峰 · 4波 · 最多4位守卫 · 开局7粮<br>路线：上路入口经竹篱转角 · 下路入口沿田埂汇合到萝卜仓</div>
+          </div>
+        </div>
+        <div class="well supply">
+          <div style="margin-right:6px"><div class="t-label">出征补给 1/3</div><div class="t-micro">1份换1点基地护盾</div></div>
+          <span class="crate"><i data-i="satchel" data-mono style="color:#fff7e6"></i></span>
+          <span class="crate empty"></span><span class="crate empty"></span>
+        </div>
+      </div>
+
+      <div class="sec"><i data-i="card" data-mono></i>出征词条<span class="t-caption" style="font-weight:500">· 通关本关后可选</span></div>
+      <div class="mods">
+        <div class="card mod is-selected">
+          <div class="ttl"><span class="tile"><i data-i="leaf" data-mono></i></span>无词条</div>
+          <div class="ctext">正常预算。按关卡默认的粮食与来客出征。</div>
+          <div class="foot"><span class="pill leaf"><i data-i="check" data-mono></i>已选</span></div>
+        </div>
+        <div class="card mod">
+          <div class="ttl"><span class="tile wheat"><i data-i="satchel" data-mono></i></span>精打细算</div>
+          <div class="ctext">开局少 2 粮。通关后额外获得 30% 金币。</div>
+          <div class="foot"><span class="btn btn-secondary btn-sm">选择</span></div>
+        </div>
+        <div class="card mod is-locked">
+          <div class="ttl"><span class="tile clay"><i data-i="food" data-mono></i></span>丰足出征</div>
+          <div class="ctext">开局多 2 粮。每波额外来袭 2 只普通史莱姆。</div>
+          <div class="foot"><span class="pill muted"><i data-i="lock" data-mono></i>未解锁</span></div>
+        </div>
+      </div>
+
+      <div class="sec"><i data-i="star" data-mono></i>额外挑战与战斗加成</div>
+      <div class="bonus">
+        <div class="card">
+          <span class="tile clay" style="width:46px;height:46px"><i data-i="warning" data-mono></i></span>
+          <div class="grow"><div class="t-h3">精英来访</div><div class="ctext" style="font-size:12.5px">第 2 波追加 1 只明示精英犰狳，奖励更多。</div></div>
+          <div class="col" style="align-items:flex-end;gap:4px"><span class="toggle"></span><span class="t-micro">已关闭 · 点击开启</span></div>
+        </div>
+        <div class="card">
+          <span class="tile wheat" style="width:46px;height:46px"><i data-i="skill" data-mono></i></span>
+          <div class="grow"><div class="t-h3">萝卜天赋树</div><div class="ctext" style="font-size:12.5px">持有 <b class="coin-ink">1,234</b> 金币 · 出征前强化守卫</div></div>
+          <span class="btn btn-secondary btn-sm">查看天赋树</span>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-ghost">取消</span>
+      <span class="right"></span>
+      <span class="btn btn-secondary btn-lg">不带补给 · 出征</span>
+      <span class="btn btn-primary btn-lg"><i data-i="satchel" data-mono></i>带1份补给 · 出征</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

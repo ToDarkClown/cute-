@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>田园泡泡龙 · play_bubble (s5_bubble_view.gd + s5_bubble_cabinet.gd) · 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 480px; --h: 400px; background: transparent; }
+  .body { position: absolute; left: 2px; top: 2px; width: 476px; height: 396px; border-radius: 17px; border: 2px solid #9a7b52; box-shadow: inset 0 2px 0 rgba(255,255,255,.6); }
+  .header { position: absolute; left: 2px; top: 2px; width: 476px; height: 44px; border-radius: 17px 17px 0 0; background: linear-gradient(180deg, rgba(255,250,236,.75), rgba(246,236,214,.4)); border-bottom: 1.5px solid #c9a97a; }
+  .stile { position: absolute; top: 46px; width: 36px; height: 268px; background: var(--woodgrain), linear-gradient(90deg, #d7b27a, #e9cf9f 50%, #d7b27a); }
+  .recess { position: absolute; left: 38px; top: 52px; width: 404px; height: 262px; border-radius: 12px; overflow: hidden; border: 2px solid #9a7b52;
+    box-shadow: inset 0 3px 8px rgba(60,40,20,.35); }
+  .panel2 { position: absolute; border-radius: 12px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border: 1.5px solid #9a7b52; box-shadow: inset 0 1.5px 0 #fff, 0 2px 0 rgba(110,69,39,.3); }
+  .blk { width: 14px; height: 10px; border-radius: 3px; background: var(--paper-dark); box-shadow: inset 0 1px 1px rgba(122,79,44,.3); }
+  .blk.on { background: linear-gradient(180deg, #b2cf8b, var(--leaf)); box-shadow: 0 1px 0 var(--leaf-dark); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="body cab-light"></div>
+  <div class="header"></div>
+  <div class="stile" style="left:2px;border-radius:0 0 0 0"></div>
+  <div class="stile" style="left:442px"></div>
+
+  <!-- header text -->
+  <div class="abs" style="left:14px;top:9px;font:400 17px/1 var(--font-display);color:var(--ink)">田园泡泡龙</div>
+  <div class="abs" style="left:15px;top:30px;font:500 10.5px/1 var(--font-ui);color:var(--ink-muted)">第 3 关</div>
+  <div class="abs" style="left:126px;top:7px;width:172px;text-align:center"><span class="numk" style="font-size:21px">1280</span><span class="capk"> 分</span></div>
+  <div class="abs flex center gap4" style="left:126px;top:30px;width:172px;font:500 10.5px/1 var(--font-ui);color:var(--coin-ink)"><i data-i="coin" data-size="13"></i>预计 45 金币</div>
+  <div class="tb tb-wood" style="left:308px;top:9px;height:26px"><span class="tbtn"><i data-i="settings" data-mono></i></span><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+
+  <!-- play field -->
+  <div class="recess art tone-sky" style="position:absolute"></div>
+  <svg class="abs" style="left:38px;top:52px" width="404" height="262" viewBox="0 0 404 262" id="field"></svg>
+
+  <!-- launcher -->
+  <svg class="abs" style="left:190px;top:296px" width="100" height="74" viewBox="190 296 100 74">
+    <path d="M204 312a36 36 0 0 1 72 0v54h-72z" fill="#e9cf9f" stroke="#9a7b52" stroke-width="2"/>
+    <rect x="222" y="341" width="36" height="25" rx="6" fill="#cf9a5f" stroke="#6e4527" stroke-width="1.6"/>
+    <path d="M240 329L222 300" stroke="#6e4527" stroke-width="6" stroke-linecap="round"/>
+    <path d="M240 329L222 300" stroke="#e8c08a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="240" cy="329" r="11.5" fill="url(#bR)" stroke="#6e4527" stroke-width="1.5"/>
+    <circle cx="236" cy="325" r="3.5" fill="#fff" opacity=".8"/>
+    <defs><radialGradient id="bR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd2c8"/><stop offset=".6" stop-color="#e58a7f"/><stop offset="1" stop-color="#b9584e"/></radialGradient></defs>
+  </svg>
+  <div class="abs" style="left:204px;top:372px;width:72px;height:16px;border-radius:5px;background:#4a3221;color:#ffe39b;font:700 9px/16px var(--font-ui);text-align:center">准备发射</div>
+
+  <!-- gauge panel -->
+  <div class="panel2" style="left:12px;top:322px;width:178px;height:68px"></div>
+  <div class="abs flex gap6" style="left:22px;top:333px"><span class="capk" style="width:24px">下压</span>
+    <span class="blk on"></span><span class="blk on"></span><span class="blk on"></span><span class="blk"></span><span class="blk"></span>
+    <span class="capk" style="margin-left:4px;color:var(--ink-soft)">剩 3 次</span></div>
+  <div class="abs flex gap6" style="left:22px;top:358px"><span class="capk" style="width:24px">能量</span>
+    <div class="bar sky" style="width:94px;height:10px"><i style="width:100%"></i></div>
+    <span class="pill leaf" style="height:18px;font-size:10px;padding:0 6px"><span style="width:7px;height:7px;border-radius:50%;background:#93b46a;box-shadow:0 0 5px #93b46a"></span>就绪</span></div>
+
+  <!-- next bubble slot -->
+  <div class="panel2" style="left:292px;top:322px;width:146px;height:68px"></div>
+  <svg class="abs" style="left:303px;top:337px" width="38" height="38" viewBox="0 0 38 38">
+    <circle cx="19" cy="19" r="18" fill="#e9d7b6" stroke="#9a7b52" stroke-width="1.5"/>
+    <circle cx="19" cy="19" r="11.5" fill="url(#bG)" stroke="#6e4527" stroke-width="1.5"/><circle cx="15" cy="15" r="3.5" fill="#fff" opacity=".8"/>
+    <defs><radialGradient id="bG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e3f1c8"/><stop offset=".6" stop-color="#93b46a"/><stop offset="1" stop-color="#5f7d43"/></radialGradient></defs>
+  </svg>
+  <div class="abs" style="left:350px;top:343px;font:700 12px/1 var(--font-ui)">下一颗</div>
+  <div class="abs" style="left:350px;top:363px;font:500 10px/1 var(--font-ui);color:var(--ink-muted)">点击 / X 换色</div>
+  <span class="grip" style="left:444px;top:366px"></span>
+
+  <div class="art-tag abs" style="left:44px;top:292px">ART P-BUB-01 · 场地底图</div>
+  <div class="float" style="left:252px;top:186px">悬空掉落 ×4</div>
+  <div class="float" style="left:270px;top:206px;font-size:13px">+120 分</div>
+</div>
+<script>
+  const COL = { r: ['#ffd2c8', '#e58a7f', '#b9584e'], g: ['#e3f1c8', '#93b46a', '#5f7d43'], b: ['#e1f1f4', '#8fb6bf', '#5d8792'], y: ['#fff3c4', '#ffd36d', '#c99a2e'], p: ['#efe4fa', '#b9a2d6', '#7f68a0'] };
+  let defs = '<defs>' + Object.entries(COL).map(([k, c]) => `<radialGradient id="g${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('') + '</defs>';
+  const rows = ['rrggbbyyppggrrbby', 'gryybbpprrggyybb', 'ggrrppyybbrrggpp', 'byyrrggppbbyyrr', 'bbppyygg  rrppgg', 'yrrppg      ggb', ' pp           r'];
+  let s = defs;
+  // flower vine that presses down (花藤)
+  s += '<path d="M0 4q20 10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#6f9a4c" stroke-width="4"/>';
+  for (let x = 12; x < 404; x += 40) s += `<circle cx="${x}" cy="9" r="4" fill="#f4b9a3" stroke="#6e4527" stroke-width="1"/>`;
+  rows.forEach((row, ri) => {
+    [...row].forEach((c, ci) => {
+      if (c === ' ') return;
+      const x = 14 + ci * 23 + (ri % 2 ? 11.5 : 0), y = 26 + ri * 20;
+      s += `<circle cx="${x}" cy="${y}" r="11.2" fill="url(#g${c})" stroke="#6e4527" stroke-width="1.2"/><circle cx="${x - 4}" cy="${y - 4}" r="3.2" fill="#fff" opacity=".75"/>`;
+    });
+  });
+  // falling bubbles (悬空掉落)
+  [[232, 170, 'b'], [256, 186, 'y'], [214, 196, 'b'], [244, 208, 'b']].forEach(([x, y, c]) => { s += `<circle cx="${x}" cy="${y}" r="10" fill="url(#g${c})" stroke="#6e4527" stroke-width="1" opacity=".7"/>`; });
+  // aim line from the pivot (240,329) → field coords (202,277)
+  s += '<path d="M202 277L130 150L84 110" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>';
+  s += '<circle cx="84" cy="110" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>';
+  // warning line (警戒线)
+  s += '<path d="M6 236H398" stroke="#d9675f" stroke-width="1.6" stroke-dasharray="6 5" opacity=".8"/><text x="392" y="231" text-anchor="end" font-size="9" font-weight="700" fill="#b4553c" font-family="Noto Sans SC">警戒线</text>';
+  document.getElementById('field').innerHTML = s;
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

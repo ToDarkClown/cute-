@@ -1,5 +1,6 @@
 extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = Kit.Journal
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
@@ -57,6 +58,18 @@ func box(color: Color, border: Color = Color("d7c7a9")) -> StyleBoxFlat:
 	style.set_content_margin_all(12)
 	return style
 
+func surface(control: Control, id: String) -> void:
+	Journal.apply_surface(control, id)
+
+func dress_tile(tile: Button, selected: bool) -> void:
+	var normal := "panel_card_selected" if selected else "panel_card"
+	for state in ["normal", "disabled"]:
+		tile.add_theme_stylebox_override(state, Journal.style(normal))
+	tile.add_theme_stylebox_override("hover", Journal.style("panel_card_hover"))
+	for state in ["pressed", "hover_pressed", "focus"]:
+		tile.add_theme_stylebox_override(state, Journal.style("panel_card_selected"))
+	tile.add_theme_color_override("font_color", Kit.INK)
+
 func column(parent: Node) -> VBoxContainer:
 	var node = VBoxContainer.new()
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -82,13 +95,9 @@ func button(parent: Node, value: String, action: Callable, primary: bool = false
 	node.text = value
 	node.custom_minimum_size.y = 40
 	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style = box(Color("526b41") if primary else Color("f4ebd8"))
-	style.content_margin_top = 5
-	style.content_margin_bottom = 5
-	style.content_margin_left = 8
-	style.content_margin_right = 8
-	node.add_theme_stylebox_override("normal", style)
-	if primary: node.add_theme_color_override("font_color", Color("fff9ed"))
+	node.theme_type_variation = "JournalPrimaryAction" if primary else "JournalSecondary"
+	node.focus_mode = Control.FOCUS_NONE
+	node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	node.pressed.connect(action)
 	parent.add_child(node)
 	return node
@@ -109,10 +118,7 @@ func setup(controller: Node) -> void:
 	if not small: build_preview(content)
 	var panel = PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var shelf_style := box(Color("fff9ed"), Color("795247"))
-	if embedded:
-		shelf_style.set_content_margin_all(8)
-	panel.add_theme_stylebox_override("panel", shelf_style)
+	surface(panel, "panel_paper")
 	content.add_child(panel)
 	var shop = column(panel)
 	shop.add_theme_constant_override("separation", 7 if small else 8)
@@ -121,16 +127,24 @@ func setup(controller: Node) -> void:
 		var title = label(heading, "萝卜小铺", 26)
 		if small: app.enable_window_drag(title)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var coin := TextureRect.new()
+		coin.texture = Kit.coin_icon(22)
+		coin.custom_minimum_size = Vector2(18, 18)
+		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		heading.add_child(coin)
 		wallet = label(heading, "", 20)
 		wallet.add_theme_color_override("font_color", Kit.COIN_INK)
-		var close_button = button(heading, "关闭", app.close_modal)
+		var close_button := Journal.close_button(app.close_modal)
 		close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+		close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		heading.add_child(close_button)
 	var tabs = row(shop)
 	for entry in [["守卫", "guardian"], ["怪物", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
 		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
+		tab.theme_type_variation = "JournalTab"
 		tab.toggle_mode = true
-		tab.add_theme_stylebox_override("pressed", box(Color("526b41")))
-		tab.add_theme_color_override("font_pressed_color", Color("fff9ed"))
 		scope_buttons[entry[1]] = tab
 	var filter_row = row(shop)
 	filters = filter_row
@@ -173,13 +187,14 @@ func setup(controller: Node) -> void:
 	if small:
 		var fitting_panel = PanelContainer.new()
 		small_fitting = fitting_panel
-		fitting_panel.add_theme_stylebox_override("panel", box(Color("f4ebd8")))
+		surface(fitting_panel, "panel_well")
 		shop.add_child(fitting_panel)
 		build_fitting_controls(column(fitting_panel))
 	scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	Journal.dress_scroll(scroll)
 	shop.add_child(scroll)
 	grid = GridContainer.new()
 	grid.columns = 2 if small or embedded else 3
@@ -198,9 +213,8 @@ func setup(controller: Node) -> void:
 	shortage_help.custom_minimum_size = Vector2(24, 24)
 	shortage_help.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	shortage_help.mouse_default_cursor_shape = Control.CURSOR_HELP
-	var help_style = box(Color("f4ebd8"), Color("795247"))
+	var help_style = Journal.style("res_icon_ring").duplicate() as StyleBoxTexture
 	help_style.set_content_margin_all(0)
-	help_style.set_corner_radius_all(12)
 	shortage_help.add_theme_stylebox_override("panel", help_style)
 	transaction_row.add_child(shortage_help)
 	var question = label(shortage_help, "?", 16)
@@ -242,7 +256,7 @@ func build_preview(parent: Node) -> void:
 	parent.add_child(dock)
 	preview_panel = PanelContainer.new()
 	preview_panel.custom_minimum_size.x = dock_width
-	preview_panel.add_theme_stylebox_override("panel", box(Color("fff9ed"), Color("795247")))
+	surface(preview_panel, "panel_paper_stitch")
 	dock.add_child(preview_panel)
 	preview_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var body = column(preview_panel)
@@ -262,7 +276,7 @@ func build_preview(parent: Node) -> void:
 	preview_area.clip_contents = true
 	body.add_child(preview_area)
 	var backdrop = Panel.new()
-	backdrop.add_theme_stylebox_override("panel", box(Color("f4ebd7"), Color("eee2c8")))
+	surface(backdrop, "panel_well")
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	preview_area.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -420,7 +434,7 @@ func refresh_toys(profile: Dictionary) -> void:
 		tile.custom_minimum_size = Vector2(150, 225 if small else 238)
 		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var highlighted: bool = selected.get("id") == id
-		tile.add_theme_stylebox_override("normal", box(Color("e4ecd8"), Color("526b41")) if highlighted else box(Color("fffaf0")))
+		dress_tile(tile, highlighted)
 		tile.accessibility_name = item.name
 		grid.add_child(tile)
 		var content := column(tile)
@@ -618,7 +632,7 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	tile.custom_minimum_size = Vector2(145 if embedded else 150 if small else 175, 190)
 	tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var focused_item = selected.get("id") == item.id
-	tile.add_theme_stylebox_override("normal", box(Color("e4ecd8"), Color("526b41")) if focused_item else box(Color("fffaf0")))
+	dress_tile(tile, focused_item)
 	grid.add_child(tile)
 	var content = column(tile)
 	content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

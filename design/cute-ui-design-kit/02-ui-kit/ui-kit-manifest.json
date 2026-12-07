@@ -1,0 +1,2665 @@
+{
+  "about": "UI kit textures for 守住萝卜田. Files: png/@1x, @2x, @3x/<name>.png. All margins below are in @1x pixels; multiply by the scale you load.",
+  "godot": {
+    "texture_margin": "StyleBoxTexture.texture_margin_* (or NinePatchRect.patch_margin_*) = slice",
+    "expand_margin": "StyleBoxTexture.expand_margin_* = pad, so the visible box matches the Control rect and the shadow spills outside",
+    "content_margin": "StyleBoxTexture.content_margin_* = content",
+    "axis_stretch": "stretch = tile -> AXIS_STRETCH_MODE_TILE_FIT on both axes (grain stays crisp); stretch -> AXIS_STRETCH_MODE_STRETCH",
+    "fixed": "Entries without slice are fixed-size icons/knobs: use TextureRect, TextureButton or theme icons."
+  },
+  "items": {
+    "panel_paper": {
+      "file": "panel_paper.png",
+      "size_1x": {
+        "w": 120,
+        "h": 120
+      },
+      "visible_1x": {
+        "w": 96,
+        "h": 96
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 18
+      },
+      "slice": {
+        "left": 34,
+        "top": 28,
+        "right": 34,
+        "bottom": 40
+      },
+      "content": {
+        "left": 20,
+        "top": 18,
+        "right": 20,
+        "bottom": 18
+      },
+      "stretch": "tile",
+      "note": "Modal and page background. Centre is paper grain: tile it."
+    },
+    "panel_paper_stitch": {
+      "file": "panel_paper_stitch.png",
+      "size_1x": {
+        "w": 144,
+        "h": 144
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 120
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 18
+      },
+      "slice": {
+        "left": 40,
+        "top": 34,
+        "right": 40,
+        "bottom": 46
+      },
+      "content": {
+        "left": 24,
+        "top": 22,
+        "right": 24,
+        "bottom": 22
+      },
+      "stretch": "tile",
+      "note": "Paper with a dashed inner stitch, for the hero card of a page."
+    },
+    "panel_well": {
+      "file": "panel_well.png",
+      "size_1x": {
+        "w": 84,
+        "h": 84
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 20
+      },
+      "content": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "tile",
+      "note": "Recessed area: lists, scroll bodies, stat grids."
+    },
+    "panel_card": {
+      "file": "panel_card.png",
+      "size_1x": {
+        "w": 104,
+        "h": 104
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 18
+      },
+      "slice": {
+        "left": 30,
+        "top": 24,
+        "right": 30,
+        "bottom": 36
+      },
+      "content": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "tile",
+      "note": "Clickable card, normal."
+    },
+    "panel_card_hover": {
+      "file": "panel_card_hover.png",
+      "size_1x": {
+        "w": 116,
+        "h": 116
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 18,
+        "top": 8,
+        "right": 18,
+        "bottom": 28
+      },
+      "slice": {
+        "left": 36,
+        "top": 26,
+        "right": 36,
+        "bottom": 46
+      },
+      "content": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "tile",
+      "note": "Clickable card, hover. Lift the control 2px in code."
+    },
+    "panel_card_selected": {
+      "file": "panel_card_selected.png",
+      "size_1x": {
+        "w": 112,
+        "h": 112
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 16,
+        "top": 8,
+        "right": 16,
+        "bottom": 24
+      },
+      "slice": {
+        "left": 34,
+        "top": 26,
+        "right": 34,
+        "bottom": 42
+      },
+      "content": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "tile",
+      "note": "Selected card with a leaf ring."
+    },
+    "panel_card_locked": {
+      "file": "panel_card_locked.png",
+      "size_1x": {
+        "w": 104,
+        "h": 104
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 18
+      },
+      "slice": {
+        "left": 30,
+        "top": 24,
+        "right": 30,
+        "bottom": 36
+      },
+      "content": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "tile",
+      "note": "Locked card. Grey out the portrait in code (modulate)."
+    },
+    "panel_hud": {
+      "file": "panel_hud.png",
+      "size_1x": {
+        "w": 104,
+        "h": 90
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 64
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 20
+      },
+      "slice": {
+        "left": 28,
+        "top": 22,
+        "right": 28,
+        "bottom": 36
+      },
+      "content": {
+        "left": 12,
+        "top": 8,
+        "right": 12,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "Floating HUD chip over the battle board."
+    },
+    "panel_tooltip": {
+      "file": "panel_tooltip.png",
+      "size_1x": {
+        "w": 104,
+        "h": 88
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 60
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 22
+      },
+      "slice": {
+        "left": 26,
+        "top": 20,
+        "right": 26,
+        "bottom": 36
+      },
+      "content": {
+        "left": 14,
+        "top": 10,
+        "right": 14,
+        "bottom": 10
+      },
+      "stretch": "tile",
+      "note": "Tooltip body. Add tooltip_tail_down as a separate TextureRect."
+    },
+    "tooltip_tail_down": {
+      "file": "tooltip_tail_down.png",
+      "size_1x": {
+        "w": 20,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 20,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Tooltip tail, placed 22px from the left edge, overlapping the bottom border by 2px."
+    },
+    "panel_toast": {
+      "file": "panel_toast.png",
+      "size_1x": {
+        "w": 144,
+        "h": 72
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 44
+      },
+      "pad": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 22
+      },
+      "slice": {
+        "left": 36,
+        "top": 26,
+        "right": 36,
+        "bottom": 42
+      },
+      "content": {
+        "left": 46,
+        "top": 8,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "tile",
+      "note": "Toast pill. Icon sits in the left 44px."
+    },
+    "plaque_wood": {
+      "file": "plaque_wood.png",
+      "size_1x": {
+        "w": 168,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 46
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 12
+      },
+      "slice": {
+        "left": 32,
+        "top": 18,
+        "right": 32,
+        "bottom": 28
+      },
+      "content": {
+        "left": 32,
+        "top": 4,
+        "right": 32,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "Wooden title plaque with brass nails. Title text in cream with a brown 2px shadow."
+    },
+    "plaque_wood_sm": {
+      "file": "plaque_wood_sm.png",
+      "size_1x": {
+        "w": 128,
+        "h": 50
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 36
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 12
+      },
+      "slice": {
+        "left": 28,
+        "top": 14,
+        "right": 28,
+        "bottom": 24
+      },
+      "content": {
+        "left": 26,
+        "top": 3,
+        "right": 26,
+        "bottom": 5
+      },
+      "stretch": "stretch",
+      "note": "Small plaque for section headers and the courtyard sign."
+    },
+    "plate_enamel": {
+      "file": "plate_enamel.png",
+      "size_1x": {
+        "w": 124,
+        "h": 68
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 60
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 22
+      },
+      "content": {
+        "left": 14,
+        "top": 8,
+        "right": 14,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "Enamel score window with brass rim. Arcade cabinets only."
+    },
+    "bar_wood": {
+      "file": "bar_wood.png",
+      "size_1x": {
+        "w": 168,
+        "h": 38
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 24
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 12
+      },
+      "slice": {
+        "left": 18,
+        "top": 12,
+        "right": 18,
+        "bottom": 22
+      },
+      "content": null,
+      "stretch": "tile",
+      "note": "Wooden rail / shelf strip."
+    },
+    "btn_primary_normal": {
+      "file": "btn_primary_normal.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "primary button, normal."
+    },
+    "btn_primary_hover": {
+      "file": "btn_primary_hover.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "primary button, hover."
+    },
+    "btn_primary_pressed": {
+      "file": "btn_primary_pressed.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "primary button, pressed."
+    },
+    "btn_primary_disabled": {
+      "file": "btn_primary_disabled.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "primary button, disabled."
+    },
+    "btn_secondary_normal": {
+      "file": "btn_secondary_normal.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "secondary button, normal."
+    },
+    "btn_secondary_hover": {
+      "file": "btn_secondary_hover.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "secondary button, hover."
+    },
+    "btn_secondary_pressed": {
+      "file": "btn_secondary_pressed.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "secondary button, pressed."
+    },
+    "btn_secondary_disabled": {
+      "file": "btn_secondary_disabled.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "secondary button, disabled."
+    },
+    "btn_accent_normal": {
+      "file": "btn_accent_normal.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "accent button, normal."
+    },
+    "btn_accent_hover": {
+      "file": "btn_accent_hover.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "accent button, hover."
+    },
+    "btn_accent_pressed": {
+      "file": "btn_accent_pressed.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "accent button, pressed."
+    },
+    "btn_accent_disabled": {
+      "file": "btn_accent_disabled.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "accent button, disabled."
+    },
+    "btn_danger_normal": {
+      "file": "btn_danger_normal.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "danger button, normal."
+    },
+    "btn_danger_hover": {
+      "file": "btn_danger_hover.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "danger button, hover."
+    },
+    "btn_danger_pressed": {
+      "file": "btn_danger_pressed.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "danger button, pressed."
+    },
+    "btn_danger_disabled": {
+      "file": "btn_danger_disabled.png",
+      "size_1x": {
+        "w": 140,
+        "h": 60
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 40
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 26,
+        "top": 18,
+        "right": 26,
+        "bottom": 30
+      },
+      "content": {
+        "left": 18,
+        "top": 6,
+        "right": 18,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "danger button, disabled."
+    },
+    "btn_cta_normal": {
+      "file": "btn_cta_normal.png",
+      "size_1x": {
+        "w": 220,
+        "h": 78
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 58
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 32,
+        "top": 24,
+        "right": 32,
+        "bottom": 36
+      },
+      "content": {
+        "left": 30,
+        "top": 8,
+        "right": 30,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Large call to action (开始守护, 进入布阵), normal. Text in the display font."
+    },
+    "btn_cta_hover": {
+      "file": "btn_cta_hover.png",
+      "size_1x": {
+        "w": 220,
+        "h": 78
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 58
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 32,
+        "top": 24,
+        "right": 32,
+        "bottom": 36
+      },
+      "content": {
+        "left": 30,
+        "top": 8,
+        "right": 30,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Large call to action (开始守护, 进入布阵), hover. Text in the display font."
+    },
+    "btn_cta_pressed": {
+      "file": "btn_cta_pressed.png",
+      "size_1x": {
+        "w": 220,
+        "h": 78
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 58
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 32,
+        "top": 24,
+        "right": 32,
+        "bottom": 36
+      },
+      "content": {
+        "left": 30,
+        "top": 8,
+        "right": 30,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Large call to action (开始守护, 进入布阵), pressed. Text in the display font."
+    },
+    "btn_cta_disabled": {
+      "file": "btn_cta_disabled.png",
+      "size_1x": {
+        "w": 220,
+        "h": 78
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 58
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": {
+        "left": 32,
+        "top": 24,
+        "right": 32,
+        "bottom": 36
+      },
+      "content": {
+        "left": 30,
+        "top": 8,
+        "right": 30,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Large call to action (开始守护, 进入布阵), disabled. Text in the display font."
+    },
+    "btn_round_secondary_normal": {
+      "file": "btn_round_secondary_normal.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (secondary), normal. Fixed size: use as TextureButton."
+    },
+    "btn_round_secondary_hover": {
+      "file": "btn_round_secondary_hover.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (secondary), hover. Fixed size: use as TextureButton."
+    },
+    "btn_round_secondary_pressed": {
+      "file": "btn_round_secondary_pressed.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (secondary), pressed. Fixed size: use as TextureButton."
+    },
+    "btn_round_secondary_disabled": {
+      "file": "btn_round_secondary_disabled.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (secondary), disabled. Fixed size: use as TextureButton."
+    },
+    "btn_round_primary_normal": {
+      "file": "btn_round_primary_normal.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (primary), normal. Fixed size: use as TextureButton."
+    },
+    "btn_round_primary_hover": {
+      "file": "btn_round_primary_hover.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (primary), hover. Fixed size: use as TextureButton."
+    },
+    "btn_round_primary_pressed": {
+      "file": "btn_round_primary_pressed.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (primary), pressed. Fixed size: use as TextureButton."
+    },
+    "btn_round_primary_disabled": {
+      "file": "btn_round_primary_disabled.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Round icon button (primary), disabled. Fixed size: use as TextureButton."
+    },
+    "btn_close_normal": {
+      "file": "btn_close_normal.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Wooden round close button with the cream × baked in, normal. Use as TextureButton."
+    },
+    "btn_close_hover": {
+      "file": "btn_close_hover.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Wooden round close button with the cream × baked in, hover. Use as TextureButton."
+    },
+    "btn_close_pressed": {
+      "file": "btn_close_pressed.png",
+      "size_1x": {
+        "w": 58,
+        "h": 58
+      },
+      "visible_1x": {
+        "w": 38,
+        "h": 38
+      },
+      "pad": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 16
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Wooden round close button with the cream × baked in, pressed. Use as TextureButton."
+    },
+    "tab_inactive": {
+      "file": "tab_inactive.png",
+      "size_1x": {
+        "w": 104,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 4
+      },
+      "content": {
+        "left": 16,
+        "top": 4,
+        "right": 16,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Folder tab, inactive."
+    },
+    "tab_hover": {
+      "file": "tab_hover.png",
+      "size_1x": {
+        "w": 104,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 4
+      },
+      "content": {
+        "left": 16,
+        "top": 4,
+        "right": 16,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Folder tab, hover."
+    },
+    "tab_active": {
+      "file": "tab_active.png",
+      "size_1x": {
+        "w": 104,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 4
+      },
+      "content": {
+        "left": 16,
+        "top": 4,
+        "right": 16,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Folder tab, active. 6px taller; joins the panel below."
+    },
+    "seg_track": {
+      "file": "seg_track.png",
+      "size_1x": {
+        "w": 164,
+        "h": 42
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "content": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "Segmented control track."
+    },
+    "seg_on": {
+      "file": "seg_on.png",
+      "size_1x": {
+        "w": 84,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 30
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 14,
+        "top": 12,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": {
+        "left": 14,
+        "top": 4,
+        "right": 14,
+        "bottom": 4
+      },
+      "stretch": "stretch",
+      "note": "Selected segment."
+    },
+    "toggle_off": {
+      "file": "toggle_off.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "toggle_on": {
+      "file": "toggle_on.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "toggle_off_hover": {
+      "file": "toggle_off_hover.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "toggle_on_hover": {
+      "file": "toggle_on_hover.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "toggle_off_disabled": {
+      "file": "toggle_off_disabled.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "toggle_on_disabled": {
+      "file": "toggle_on_disabled.png",
+      "size_1x": {
+        "w": 60,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 28
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+    },
+    "slider_track": {
+      "file": "slider_track.png",
+      "size_1x": {
+        "w": 164,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 12
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 10,
+        "top": 8,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "HSlider track (slider style)."
+    },
+    "slider_fill": {
+      "file": "slider_fill.png",
+      "size_1x": {
+        "w": 104,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 12
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 10,
+        "top": 8,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "HSlider grabber_area / filled part."
+    },
+    "slider_knob": {
+      "file": "slider_knob.png",
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "HSlider grabber."
+    },
+    "slider_knob_hover": {
+      "file": "slider_knob_hover.png",
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "HSlider grabber_highlight."
+    },
+    "slider_knob_pressed": {
+      "file": "slider_knob_pressed.png",
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "HSlider grabber pressed."
+    },
+    "check_off": {
+      "file": "check_off.png",
+      "size_1x": {
+        "w": 28,
+        "h": 28
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "CheckBox unchecked."
+    },
+    "check_on": {
+      "file": "check_on.png",
+      "size_1x": {
+        "w": 28,
+        "h": 28
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "CheckBox checked."
+    },
+    "bar_track": {
+      "file": "bar_track.png",
+      "size_1x": {
+        "w": 164,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 12
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 10,
+        "top": 8,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar background."
+    },
+    "bar_fill_leaf": {
+      "file": "bar_fill_leaf.png",
+      "size_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar fill (leaf). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP."
+    },
+    "bar_fill_gold": {
+      "file": "bar_fill_gold.png",
+      "size_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar fill (gold). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP."
+    },
+    "bar_fill_clay": {
+      "file": "bar_fill_clay.png",
+      "size_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar fill (clay). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP."
+    },
+    "bar_fill_sky": {
+      "file": "bar_fill_sky.png",
+      "size_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar fill (sky). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP."
+    },
+    "bar_fill_rose": {
+      "file": "bar_fill_rose.png",
+      "size_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "visible_1x": {
+        "w": 100,
+        "h": 9
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "ProgressBar fill (rose). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP."
+    },
+    "dot_off": {
+      "file": "dot_off.png",
+      "size_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "visible_1x": {
+        "w": 10,
+        "h": 10
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Pager / step dot, empty."
+    },
+    "dot_on": {
+      "file": "dot_on.png",
+      "size_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "visible_1x": {
+        "w": 10,
+        "h": 10
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Pager / step dot, done."
+    },
+    "dot_current": {
+      "file": "dot_current.png",
+      "size_1x": {
+        "w": 21,
+        "h": 21
+      },
+      "visible_1x": {
+        "w": 13,
+        "h": 13
+      },
+      "pad": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Pager / step dot, current."
+    },
+    "keycap": {
+      "file": "keycap.png",
+      "size_1x": {
+        "w": 44,
+        "h": 38
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 32
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 12,
+        "top": 10,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "Key hint (Q, W, Alt+Q)."
+    },
+    "keycap_recording": {
+      "file": "keycap_recording.png",
+      "size_1x": {
+        "w": 52,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 32
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 18
+      },
+      "content": {
+        "left": 10,
+        "top": 4,
+        "right": 10,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "Key hint while recording a new shortcut."
+    },
+    "pill_leaf": {
+      "file": "pill_leaf.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (leaf)."
+    },
+    "pill_wheat": {
+      "file": "pill_wheat.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (wheat)."
+    },
+    "pill_sky": {
+      "file": "pill_sky.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (sky)."
+    },
+    "pill_clay": {
+      "file": "pill_clay.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (clay)."
+    },
+    "pill_rose": {
+      "file": "pill_rose.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (rose)."
+    },
+    "pill_muted": {
+      "file": "pill_muted.png",
+      "size_1x": {
+        "w": 64,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 60,
+        "h": 22
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 13,
+        "top": 12,
+        "right": 13,
+        "bottom": 12
+      },
+      "content": {
+        "left": 9,
+        "top": 2,
+        "right": 9,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Status pill (muted)."
+    },
+    "badge_check": {
+      "file": "badge_check.png",
+      "size_1x": {
+        "w": 28,
+        "h": 30
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Done badge for card corners."
+    },
+    "badge_dot": {
+      "file": "badge_dot.png",
+      "size_1x": {
+        "w": 18,
+        "h": 19
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Attention dot (unread / pending)."
+    },
+    "badge_count": {
+      "file": "badge_count.png",
+      "size_1x": {
+        "w": 24,
+        "h": 24
+      },
+      "visible_1x": {
+        "w": 20,
+        "h": 20
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "content": {
+        "left": 5,
+        "top": 0,
+        "right": 5,
+        "bottom": 0
+      },
+      "stretch": "stretch",
+      "note": "Number badge."
+    },
+    "res_slot": {
+      "file": "res_slot.png",
+      "size_1x": {
+        "w": 144,
+        "h": 41
+      },
+      "visible_1x": {
+        "w": 140,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 22,
+        "top": 20,
+        "right": 22,
+        "bottom": 21
+      },
+      "content": {
+        "left": 40,
+        "top": 2,
+        "right": 14,
+        "bottom": 2
+      },
+      "stretch": "stretch",
+      "note": "Resource counter slot (coins, food). Icon ring on the left."
+    },
+    "res_icon_ring": {
+      "file": "res_icon_ring.png",
+      "size_1x": {
+        "w": 34,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 30,
+        "h": 30
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Cream ring behind a resource icon."
+    },
+    "input_normal": {
+      "file": "input_normal.png",
+      "size_1x": {
+        "w": 172,
+        "h": 50
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "LineEdit normal."
+    },
+    "input_focus": {
+      "file": "input_focus.png",
+      "size_1x": {
+        "w": 172,
+        "h": 50
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 18,
+        "top": 18,
+        "right": 18,
+        "bottom": 18
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 12,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "LineEdit focus."
+    },
+    "scroll_track": {
+      "file": "scroll_track.png",
+      "size_1x": {
+        "w": 12,
+        "h": 84
+      },
+      "visible_1x": {
+        "w": 8,
+        "h": 80
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 6,
+        "top": 8,
+        "right": 6,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "VScrollBar scroll."
+    },
+    "scroll_grabber": {
+      "file": "scroll_grabber.png",
+      "size_1x": {
+        "w": 12,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 8,
+        "h": 40
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 6,
+        "top": 8,
+        "right": 6,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "VScrollBar grabber."
+    },
+    "scroll_grabber_hover": {
+      "file": "scroll_grabber_hover.png",
+      "size_1x": {
+        "w": 12,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 8,
+        "h": 40
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 6,
+        "top": 8,
+        "right": 6,
+        "bottom": 8
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "VScrollBar grabber_highlight."
+    },
+    "rule_dotted": {
+      "file": "rule_dotted.png",
+      "size_1x": {
+        "w": 160,
+        "h": 4
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 4
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile",
+      "note": "Section rule (dotted). Tile horizontally."
+    },
+    "rule_dashed": {
+      "file": "rule_dashed.png",
+      "size_1x": {
+        "w": 160,
+        "h": 3
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 4
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile",
+      "note": "Row separator (dashed). Tile horizontally."
+    },
+    "tile_leaf": {
+      "file": "tile_leaf.png",
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "Rounded icon tile (leaf) behind a 21px icon on settings rows."
+    },
+    "tile_sky": {
+      "file": "tile_sky.png",
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "Rounded icon tile (sky) behind a 21px icon on settings rows."
+    },
+    "tile_wheat": {
+      "file": "tile_wheat.png",
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "Rounded icon tile (wheat) behind a 21px icon on settings rows."
+    },
+    "tile_rose": {
+      "file": "tile_rose.png",
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "Rounded icon tile (rose) behind a 21px icon on settings rows."
+    },
+    "tile_clay": {
+      "file": "tile_clay.png",
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 14,
+        "top": 14,
+        "right": 14,
+        "bottom": 14
+      },
+      "content": null,
+      "stretch": "stretch",
+      "note": "Rounded icon tile (clay) behind a 21px icon on settings rows."
+    }
+  }
+}

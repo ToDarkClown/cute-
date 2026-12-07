@@ -1,0 +1,39 @@
+/* Shared layout for screen mockups. Each screen = one .stage at the game's logical canvas size. */
+body.screen { margin: 0; background: transparent; }
+.stage { position: relative; overflow: hidden; width: var(--w, 1280px); height: var(--h, 720px); background: #efe6d2; }
+.abs { position: absolute; }
+.flex { display: flex; align-items: center; } .col { display: flex; flex-direction: column; }
+.gap4 { gap: 4px; } .gap6 { gap: 6px; } .gap8 { gap: 8px; } .gap10 { gap: 10px; } .gap12 { gap: 12px; } .gap16 { gap: 16px; }
+.grow { flex: 1; } .right { margin-left: auto; } .center { justify-content: center; } .between { justify-content: space-between; }
+.dim { position: absolute; inset: 0; background: rgba(51,31,18,.38); }
+.blur { filter: blur(2px) saturate(.9); }
+
+/* Modal: paper panel, hanging wooden plaque title, wooden close button. */
+.modal { position: absolute; display: flex; flex-direction: column; }
+.modal > .plaque { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); z-index: 3; }
+.modal > .btn-close { position: absolute; right: -10px; top: -12px; z-index: 3; }
+.modal .mbody { flex: 1 1 auto; padding: 40px 26px 0; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.modal .mfoot { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 22px 18px; }
+.modal .mfoot.ruled { margin-top: 8px; border-top: 2px dotted var(--line-strong); }
+
+/* Illustration slot: painted-looking placeholder that carries its prompt id. */
+.art { position: absolute; overflow: hidden; border-radius: 12px; }
+.art::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .55; mix-blend-mode: multiply; }
+.art > .art-tag { left: 8px; top: 8px; }
+.art.br > .art-tag { left: auto; top: auto; right: 8px; bottom: 8px; }
+.tone-meadow { background: radial-gradient(40% 35% at 25% 30%, rgba(214,232,160,.9), transparent 70%), radial-gradient(35% 40% at 75% 70%, rgba(150,186,104,.7), transparent 70%), linear-gradient(170deg, #c3d995, #a7c47a 60%, #93b46a); }
+.tone-sky { background: radial-gradient(50% 40% at 70% 20%, rgba(255,255,255,.8), transparent 70%), linear-gradient(180deg, #cfe5ea, #eaf2e2 75%, #dfe9ca); }
+.tone-soil { background: radial-gradient(40% 40% at 30% 30%, rgba(230,196,150,.8), transparent 70%), linear-gradient(170deg, #cfa775, #b5844f); }
+.tone-wood { background: var(--woodgrain), linear-gradient(180deg, var(--wood-1), var(--wood-2) 60%, var(--wood-3)); }
+.tone-night { background: radial-gradient(45% 50% at 50% 10%, rgba(255,214,140,.35), transparent 70%), linear-gradient(180deg, #2f2a30, #3d2f27 70%, #2a2019); }
+.tone-felt { background: radial-gradient(70% 60% at 50% 40%, #3f6b55, #2b4a3b 70%, #22362b); }
+.tone-paper { background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); }
+.tone-cover { background: radial-gradient(50% 60% at 70% 40%, rgba(255,255,255,.35), transparent 70%), linear-gradient(135deg, var(--a, #9dc45f), var(--b, #2b431f)); }
+
+/* Character placeholder (round bun bunny), tinted per companion. */
+.bun { display: inline-block; line-height: 0; }
+.bun svg { display: block; }
+
+/* Annotation callouts for specs. */
+.note { position: absolute; z-index: 60; max-width: 240px; padding: 6px 10px; border-radius: 8px; background: #fff; border: 2px solid #d0573f; color: #8a2f1e; font: 600 12px/1.4 var(--font-ui); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.note b { color: #d0573f; }

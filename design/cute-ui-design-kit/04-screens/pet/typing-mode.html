@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>打字模式 · 268×282 画布 + 336×268 打字菜单 (s5_typing_view.gd, s6_pet_menu.gd:66)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="../garden/garden.css">
+<link rel="stylesheet" href="pet.css">
+<style>
+  .canvas { position: absolute; left: 12px; top: 12px; width: 268px; height: 282px; outline: 1.5px dashed rgba(255,255,255,.7); outline-offset: 2px; }
+  .menu { position: absolute; left: 300px; top: 12px; width: 336px; height: 268px; }
+  .desk-top { position: absolute; left: 6px; right: 6px; top: 150px; height: 88px; border-radius: 10px 10px 4px 4px; border: 2px solid var(--wood-edge); }
+  .kb { position: absolute; left: 71px; top: 156px; width: 116px; height: 34px; border-radius: 7px; background: linear-gradient(180deg, #fffaf0, #eadbc0); border: 2px solid #7a5a3c; box-shadow: 0 3px 0 rgba(77,50,30,.35); display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; padding: 4px; }
+  .kb i { border-radius: 2px; background: #fffdf6; box-shadow: 0 1px 0 #c9b59a; }
+  .kb i.hit { background: var(--leaf-light); }
+  .mouse { position: absolute; left: 196px; top: 164px; width: 18px; height: 24px; border-radius: 9px 9px 10px 10px; background: linear-gradient(180deg, #fffaf0, #eadbc0); border: 2px solid #7a5a3c; }
+  .paw { position: absolute; width: 18px; height: 13px; border-radius: 50%; background: #f3a464; border: 2px solid #633720; }
+  .bubble { position: absolute; left: 192px; top: 124px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px; display: grid; place-items: center; font: 700 12px/1 var(--font-ui); background: #fffaf0; border: 2px solid #78472e; box-shadow: 0 2px 0 rgba(77,50,30,.3); }
+  .floor { position: absolute; left: 0; right: 0; top: 238px; border-top: 2px dashed rgba(255,255,255,.6); }
+  .tagsm { position: absolute; padding: 1px 5px; border-radius: 6px; font: 700 8px/1.3 var(--font-ui); color: #fffdf4; background: rgba(74,50,33,.62); white-space: nowrap; z-index: 5; }
+  .lbl2 { position: absolute; font: 700 11px/1 var(--font-ui); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+</style>
+</head>
+<body class="screen">
+<div class="stage desk" style="--w:648px;--h:306px">
+  <span class="lbl2" style="left:20px;top:20px">打字画布 268×282（透明窗口）</span>
+  <div class="canvas">
+    <span class="bun abs" data-bun="#f3a464" data-size="120" style="left:68px;top:46px"></span>
+    <div class="desk-top tone-wood" style="position:absolute"></div>
+    <span class="tagsm" style="left:12px;top:222px">ART P-PET-04 · 打字书桌</span>
+    <span class="tagsm" style="left:84px;top:40px">ART P-PET-05 · 打字猫</span>
+    <div class="kb"><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="paw" style="left:96px;top:154px"></span><span class="paw" style="left:146px;top:160px"></span>
+    <div class="mouse"></div>
+    <span class="bubble">J</span>
+    <div class="floor"></div>
+  </div>
+  <div class="menu">
+    <div class="pm paper">
+      <div class="pm-head">
+        <span class="pm-face"><span class="bun" data-bun="#c2704a" data-size="40"></span></span>
+        <div class="grow"><div class="pm-name">萝卜猫</div><div class="pm-status">跟着你的节奏敲键盘</div></div>
+      </div>
+      <div class="box">
+        <div class="sw"><span class="lb">打字模式大小 · 200%</span><div class="slider" style="width:110px"><div class="track"><div class="fill" style="width:60%"></div></div><div class="knob" style="left:60%"></div></div></div>
+        <div class="sw"><span class="lb">静音</span><span class="toggle"></span></div>
+        <div class="sw"><span class="lb">更换伙伴</span><span class="pill leaf">萝卜猫 ›</span></div>
+      </div>
+      <div class="rows">
+        <span class="rw"><i data-i="settings"></i>桌宠设置</span>
+        <span class="rw"><i data-i="paw"></i>切换陪伴模式</span>
+        <span class="rw"><i data-i="house"></i>返回游戏</span>
+        <span class="rw danger"><i data-i="eye"></i>隐藏桌宠</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

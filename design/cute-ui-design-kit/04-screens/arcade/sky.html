@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜空战 · play_sky (sky_view.gd) · flight HUD · 400×610</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 400px; --h: 610px; border-radius: 14px; background: #251f26; }
+  .hdr { position: absolute; left: 6px; top: 6px; width: 388px; height: 64px; border-radius: 12px; background: linear-gradient(180deg, #2f2830, #251f26); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .goldline { position: absolute; left: 14px; top: 67px; width: 372px; height: 1.5px; background: linear-gradient(90deg, transparent, #c9a24a 15%, #ecd08a 50%, #c9a24a 85%, transparent); }
+  .hud2 { position: absolute; left: 8px; top: 556px; width: 384px; height: 47px; border-radius: 12px; background: linear-gradient(180deg, rgba(47,40,48,.92), rgba(37,31,38,.96)); border: 1.5px solid #6f5520; box-shadow: inset 0 0 0 1px rgba(201,162,74,.35); }
+  .hull { position: absolute; top: 566px; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 3px; background: linear-gradient(135deg, #ffd2c8, #e58a7f); border: 1.5px solid #fff3da; box-shadow: 0 0 6px rgba(229,138,127,.6); }
+  .hull.off { background: rgba(255,255,255,.08); border-color: rgba(255,243,218,.35); box-shadow: none; }
+  .seg { position: absolute; top: 568px; height: 9px; width: 24px; border-radius: 3px; background: rgba(255,255,255,.1); }
+  .seg.on { background: linear-gradient(180deg, #c3dde2, #8fb6bf); box-shadow: 0 0 5px rgba(143,182,191,.7); }
+  .lbl { position: absolute; font: 700 10px/1 var(--font-ui); color: #f3dfb8; letter-spacing: 1px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <!-- scrolling sky (P-SKY-01) -->
+  <div class="art" style="left:0;top:70px;width:400px;height:540px;border-radius:0;background:linear-gradient(180deg,#8fc6df 0%,#bfe0ea 45%,#f3e6cd 100%)" data-art="P-SKY-01" data-label="田园航线天空（纵向循环）"></div>
+  <svg class="abs" style="left:0;top:70px" width="400" height="540" viewBox="0 70 400 540" id="sky"></svg>
+
+  <!-- header -->
+  <div class="hdr"></div>
+  <div class="abs" style="left:20px;top:14px;font:400 25px/1 var(--font-display);color:#fff3d6">萝卜空战</div>
+  <div class="abs" style="left:21px;top:46px;font:700 11.5px/1 var(--font-ui);color:#ecd08a;letter-spacing:1px">第 3 关  ·  012500</div>
+  <div class="tb tb-dark" style="left:227px;top:17px;height:29px"><span class="tbtn"><i data-i="pause" data-mono></i></span><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+  <div class="goldline"></div>
+
+  <!-- toast -->
+  <div class="abs flex gap6" style="left:22px;top:524px;height:22px;padding:0 10px;border-radius:11px;background:rgba(37,31,38,.85);border:1px solid #c9a24a;color:#ffe39b;font:700 10.5px/1 var(--font-ui)"><i data-i="sparkle" data-size="13"></i>武器强化 Lv.2 · 三向弹幕</div>
+
+  <!-- bottom flight HUD -->
+  <div class="hud2"></div>
+  <span class="hull" style="left:29px"></span><span class="hull" style="left:51px"></span><span class="hull off" style="left:73px"></span>
+  <div class="lbl" style="left:24px;top:588px">耐久</div>
+  <span class="seg on" style="left:122px"></span><span class="seg on" style="left:149px"></span><span class="seg on" style="left:176px"></span><span class="seg on" style="left:203px"></span><span class="seg" style="left:230px"></span>
+  <div class="lbl" style="left:122px;top:586px">脉冲</div>
+  <div class="lbl" style="left:258px;top:568px;color:#c3dde2">4/5</div>
+  <span class="btn btn-accent btn-sm abs" style="left:295px;top:562px;width:82px;height:30px;font-size:13px"><i data-i="sparkle" data-mono data-size="15"></i>脉冲</span>
+</div>
+<script>
+  let s = '';
+  // clouds and field strips far below
+  [[60, 160, 1], [300, 250, .8], [120, 420, 1.2], [330, 470, .9]].forEach(([x, y, k]) => {
+    s += `<g transform="translate(${x} ${y}) scale(${k})" opacity=".9"><path d="M-40 10c-18 0-18-24 0-24 4-18 34-18 38-4 14-6 30 4 26 18 12 2 10 22-4 22H-34c-10 0-14-6-6-12z" fill="#fff"/></g>`;
+  });
+  s += '<path d="M0 560c60-20 120-16 200 0s140 18 200 0V610H0z" fill="#b9d18a" opacity=".7"/>';
+  // enemies: seed pods and a beetle squadron
+  [[90, 150], [150, 132], [210, 150]].forEach(([x, y]) => {
+    s += `<g transform="translate(${x} ${y})"><ellipse rx="14" ry="11" fill="#b9a2d6" stroke="#4a3221" stroke-width="1.6"/><path d="M-14 0c-8-4-10-10-6-14M14 0c8-4 10-10 6-14" stroke="#4a3221" stroke-width="1.6" fill="#efe4fa"/><circle cx="-4" cy="-2" r="2" fill="#4a3221"/><circle cx="4" cy="-2" r="2" fill="#4a3221"/></g>`;
+  });
+  s += `<g transform="translate(300 196)"><circle r="20" fill="#e2bd76" stroke="#4a3221" stroke-width="2"/><path d="M-20 0h40" stroke="#4a3221" stroke-width="1.6"/><circle cx="-7" cy="-6" r="2.4" fill="#4a3221"/><circle cx="7" cy="-6" r="2.4" fill="#4a3221"/><path d="M-26 -6l-8-6M26 -6l8-6" stroke="#4a3221" stroke-width="2" stroke-linecap="round"/></g>`;
+  // enemy shots
+  [[150, 180], [154, 210], [298, 232]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="4" fill="#d9675f" stroke="#fff3da" stroke-width="1.2"/>`; });
+  // player bullets (three-way)
+  [[200, 370], [200, 340], [200, 310], [182, 352], [164, 322], [218, 352], [236, 322]].forEach(([x, y]) => { s += `<rect x="${x - 2}" y="${y - 7}" width="4" height="12" rx="2" fill="#ffe39b" stroke="#c99a2e" stroke-width=".8"/>`; });
+  // player: radish plane
+  s += `<g transform="translate(200 420)">
+    <ellipse cx="0" cy="34" rx="22" ry="5" fill="rgba(60,40,20,.2)"/>
+    <path d="M-34 6l34-8 34 8-6 8H-28z" fill="#e8c08a" stroke="#4a3221" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M0 -24c10 0 14 10 14 22 0 14-8 24-14 30-6-6-14-16-14-30 0-12 4-22 14-22z" fill="#e58a7f" stroke="#4a3221" stroke-width="2"/>
+    <path d="M-5 -22l-6-12M0 -24v-14M5 -22l6-12" stroke="#6f9a4c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-4" r="5" fill="#cfe5ea" stroke="#4a3221" stroke-width="1.6"/>
+    <path d="M-12 24h24l-4 8h-16z" fill="#cf9a5f" stroke="#4a3221" stroke-width="1.6"/></g>`;
+  s += '<path d="M190 462l10 18 10-18" fill="#ffd36d" opacity=".85"/>';
+  document.getElementById('sky').innerHTML = s;
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

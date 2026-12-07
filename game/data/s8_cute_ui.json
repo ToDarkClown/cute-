@@ -1,0 +1,1858 @@
+{
+  "bar_fill_gold": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "slice": [
+      6,
+      4,
+      6,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/bar_fill_gold.png",
+    "tile": false,
+    "visible": [
+      100,
+      9
+    ]
+  },
+  "bar_fill_leaf": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "slice": [
+      6,
+      4,
+      6,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/bar_fill_leaf.png",
+    "tile": false,
+    "visible": [
+      100,
+      9
+    ]
+  },
+  "bar_fill_rose": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "slice": [
+      6,
+      4,
+      6,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/bar_fill_rose.png",
+    "tile": false,
+    "visible": [
+      100,
+      9
+    ]
+  },
+  "bar_track": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      10,
+      8,
+      10,
+      7
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/bar_track.png",
+    "tile": false,
+    "visible": [
+      160,
+      12
+    ]
+  },
+  "btn_accent_disabled": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_accent_disabled.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_accent_hover": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_accent_hover.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_accent_normal": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_accent_normal.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_accent_pressed": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_accent_pressed.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_close_hover": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_close_hover.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_close_normal": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_close_normal.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_close_pressed": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_close_pressed.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_cta_disabled": {
+    "content": [
+      30,
+      8,
+      30,
+      10
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      32,
+      24,
+      32,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_cta_disabled.png",
+    "tile": false,
+    "visible": [
+      200,
+      58
+    ]
+  },
+  "btn_cta_hover": {
+    "content": [
+      30,
+      8,
+      30,
+      10
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      32,
+      24,
+      32,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_cta_hover.png",
+    "tile": false,
+    "visible": [
+      200,
+      58
+    ]
+  },
+  "btn_cta_normal": {
+    "content": [
+      30,
+      8,
+      30,
+      10
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      32,
+      24,
+      32,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_cta_normal.png",
+    "tile": false,
+    "visible": [
+      200,
+      58
+    ]
+  },
+  "btn_cta_pressed": {
+    "content": [
+      30,
+      8,
+      30,
+      10
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      32,
+      24,
+      32,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_cta_pressed.png",
+    "tile": false,
+    "visible": [
+      200,
+      58
+    ]
+  },
+  "btn_danger_disabled": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_danger_disabled.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_danger_hover": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_danger_hover.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_danger_normal": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_danger_normal.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_danger_pressed": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_danger_pressed.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_primary_disabled": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_primary_disabled.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_primary_hover": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_primary_hover.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_primary_normal": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_primary_normal.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_primary_pressed": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_primary_pressed.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_round_primary_disabled": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_primary_disabled.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_primary_hover": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_primary_hover.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_primary_normal": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_primary_normal.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_primary_pressed": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_primary_pressed.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_secondary_disabled": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_secondary_disabled.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_secondary_hover": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_secondary_hover.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_secondary_normal": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_secondary_normal.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_round_secondary_pressed": {
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_round_secondary_pressed.png",
+    "visible": [
+      38,
+      38
+    ]
+  },
+  "btn_secondary_disabled": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_secondary_disabled.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_secondary_hover": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_secondary_hover.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_secondary_normal": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_secondary_normal.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "btn_secondary_pressed": {
+    "content": [
+      18,
+      6,
+      18,
+      8
+    ],
+    "pad": [
+      10,
+      4,
+      10,
+      16
+    ],
+    "slice": [
+      26,
+      18,
+      26,
+      30
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/btn_secondary_pressed.png",
+    "tile": false,
+    "visible": [
+      120,
+      40
+    ]
+  },
+  "color/bell": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/bell.svg"
+  },
+  "color/book": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/book.svg"
+  },
+  "color/bowl": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/bowl.svg"
+  },
+  "color/eye": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/eye.svg"
+  },
+  "color/fence": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/fence.svg"
+  },
+  "color/gamepad": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/gamepad.svg"
+  },
+  "color/heart": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/heart.svg"
+  },
+  "color/house": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/house.svg"
+  },
+  "color/keyboard": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/keyboard.svg"
+  },
+  "color/minus": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/minus.svg"
+  },
+  "color/motion": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/motion.svg"
+  },
+  "color/mute": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/mute.svg"
+  },
+  "color/paw": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/paw.svg"
+  },
+  "color/pin": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/pin.svg"
+  },
+  "color/settings": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/settings.svg"
+  },
+  "color/shop": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/shop.svg"
+  },
+  "color/sickle": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sickle.svg"
+  },
+  "color/sound": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sound.svg"
+  },
+  "color/speed": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/speed.svg"
+  },
+  "color/sprout": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sprout.svg"
+  },
+  "color/star": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/star.svg"
+  },
+  "color/sword": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/sword.svg"
+  },
+  "color/textsize": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/textsize.svg"
+  },
+  "color/tools": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/tools.svg"
+  },
+  "color/trophy": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/trophy.svg"
+  },
+  "color/window": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/color/window.svg"
+  },
+  "keycap": {
+    "content": [
+      10,
+      4,
+      10,
+      6
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      4
+    ],
+    "slice": [
+      12,
+      10,
+      12,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/keycap.png",
+    "tile": false,
+    "visible": [
+      40,
+      32
+    ]
+  },
+  "keycap_recording": {
+    "content": [
+      10,
+      4,
+      10,
+      6
+    ],
+    "pad": [
+      6,
+      6,
+      6,
+      8
+    ],
+    "slice": [
+      16,
+      14,
+      16,
+      18
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/keycap_recording.png",
+    "tile": false,
+    "visible": [
+      40,
+      32
+    ]
+  },
+  "mono/gamepad": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/gamepad.svg"
+  },
+  "mono/help": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/help.svg"
+  },
+  "mono/house": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/house.svg"
+  },
+  "mono/keyboard": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/keyboard.svg"
+  },
+  "mono/minus": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/minus.svg"
+  },
+  "mono/motion": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/motion.svg"
+  },
+  "mono/mute": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/mute.svg"
+  },
+  "mono/pin": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/pin.svg"
+  },
+  "mono/sound": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/sound.svg"
+  },
+  "mono/speed": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/speed.svg"
+  },
+  "mono/textsize": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/textsize.svg"
+  },
+  "mono/window": {
+    "texture": "res://assets/garden_guard/ui/cute_kit/icons/mono/window.svg"
+  },
+  "panel_card": {
+    "content": [
+      14,
+      12,
+      14,
+      12
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      18
+    ],
+    "slice": [
+      30,
+      24,
+      30,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_card.png",
+    "tile": true,
+    "visible": [
+      80,
+      80
+    ]
+  },
+  "panel_card_hover": {
+    "content": [
+      14,
+      12,
+      14,
+      12
+    ],
+    "pad": [
+      18,
+      8,
+      18,
+      28
+    ],
+    "slice": [
+      36,
+      26,
+      36,
+      46
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_hover.png",
+    "tile": true,
+    "visible": [
+      80,
+      80
+    ]
+  },
+  "panel_card_selected": {
+    "content": [
+      14,
+      12,
+      14,
+      12
+    ],
+    "pad": [
+      16,
+      8,
+      16,
+      24
+    ],
+    "slice": [
+      34,
+      26,
+      34,
+      42
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_card_selected.png",
+    "tile": true,
+    "visible": [
+      80,
+      80
+    ]
+  },
+  "panel_paper": {
+    "content": [
+      20,
+      18,
+      20,
+      18
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      18
+    ],
+    "slice": [
+      34,
+      28,
+      34,
+      40
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_paper.png",
+    "tile": true,
+    "visible": [
+      96,
+      96
+    ]
+  },
+  "panel_paper_stitch": {
+    "content": [
+      24,
+      22,
+      24,
+      22
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      18
+    ],
+    "slice": [
+      40,
+      34,
+      40,
+      46
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_paper_stitch.png",
+    "tile": true,
+    "visible": [
+      120,
+      120
+    ]
+  },
+  "panel_toast": {
+    "content": [
+      46,
+      8,
+      18,
+      8
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      22
+    ],
+    "slice": [
+      36,
+      26,
+      36,
+      42
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_toast.png",
+    "tile": true,
+    "visible": [
+      120,
+      44
+    ]
+  },
+  "panel_tooltip": {
+    "content": [
+      14,
+      10,
+      14,
+      10
+    ],
+    "pad": [
+      12,
+      6,
+      12,
+      22
+    ],
+    "slice": [
+      26,
+      20,
+      26,
+      36
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_tooltip.png",
+    "tile": true,
+    "visible": [
+      80,
+      60
+    ]
+  },
+  "panel_well": {
+    "content": [
+      14,
+      12,
+      14,
+      12
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/panel_well.png",
+    "tile": true,
+    "visible": [
+      80,
+      80
+    ]
+  },
+  "pill_leaf": {
+    "content": [
+      9,
+      2,
+      9,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      13,
+      12,
+      13,
+      12
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_leaf.png",
+    "tile": false,
+    "visible": [
+      60,
+      22
+    ]
+  },
+  "pill_muted": {
+    "content": [
+      9,
+      2,
+      9,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      13,
+      12,
+      13,
+      12
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_muted.png",
+    "tile": false,
+    "visible": [
+      60,
+      22
+    ]
+  },
+  "pill_sky": {
+    "content": [
+      9,
+      2,
+      9,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      13,
+      12,
+      13,
+      12
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_sky.png",
+    "tile": false,
+    "visible": [
+      60,
+      22
+    ]
+  },
+  "pill_wheat": {
+    "content": [
+      9,
+      2,
+      9,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      13,
+      12,
+      13,
+      12
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/pill_wheat.png",
+    "tile": false,
+    "visible": [
+      60,
+      22
+    ]
+  },
+  "plaque_wood": {
+    "content": [
+      32,
+      4,
+      32,
+      6
+    ],
+    "pad": [
+      4,
+      2,
+      4,
+      12
+    ],
+    "slice": [
+      32,
+      18,
+      32,
+      28
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/plaque_wood.png",
+    "tile": false,
+    "visible": [
+      160,
+      46
+    ]
+  },
+  "res_icon_ring": {
+    "pad": [
+      2,
+      2,
+      2,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/res_icon_ring.png",
+    "visible": [
+      30,
+      30
+    ]
+  },
+  "res_slot": {
+    "content": [
+      40,
+      2,
+      14,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      3
+    ],
+    "slice": [
+      22,
+      20,
+      22,
+      20
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/res_slot.png",
+    "tile": false,
+    "visible": [
+      140,
+      36
+    ]
+  },
+  "rule_dashed": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "slice": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/rule_dashed.png",
+    "tile": true,
+    "visible": [
+      160,
+      3
+    ]
+  },
+  "rule_dotted": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "slice": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/rule_dotted.png",
+    "tile": true,
+    "visible": [
+      160,
+      4
+    ]
+  },
+  "scroll_grabber": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      6,
+      8,
+      5,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/scroll_grabber.png",
+    "tile": false,
+    "visible": [
+      8,
+      40
+    ]
+  },
+  "scroll_grabber_hover": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      6,
+      8,
+      5,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/scroll_grabber_hover.png",
+    "tile": false,
+    "visible": [
+      8,
+      40
+    ]
+  },
+  "scroll_track": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      6,
+      8,
+      5,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/scroll_track.png",
+    "tile": false,
+    "visible": [
+      8,
+      80
+    ]
+  },
+  "seg_on": {
+    "content": [
+      14,
+      4,
+      14,
+      4
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      4
+    ],
+    "slice": [
+      14,
+      12,
+      14,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/seg_on.png",
+    "tile": false,
+    "visible": [
+      80,
+      30
+    ]
+  },
+  "seg_track": {
+    "content": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/seg_track.png",
+    "tile": false,
+    "visible": [
+      160,
+      38
+    ]
+  },
+  "slider_fill": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      10,
+      8,
+      10,
+      7
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/slider_fill.png",
+    "tile": false,
+    "visible": [
+      100,
+      12
+    ]
+  },
+  "slider_knob": {
+    "pad": [
+      6,
+      4,
+      6,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/slider_knob.png",
+    "visible": [
+      24,
+      24
+    ]
+  },
+  "slider_knob_hover": {
+    "pad": [
+      6,
+      4,
+      6,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/slider_knob_hover.png",
+    "visible": [
+      24,
+      24
+    ]
+  },
+  "slider_knob_pressed": {
+    "pad": [
+      6,
+      4,
+      6,
+      8
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/slider_knob_pressed.png",
+    "visible": [
+      24,
+      24
+    ]
+  },
+  "slider_track": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      10,
+      8,
+      10,
+      7
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/slider_track.png",
+    "tile": false,
+    "visible": [
+      160,
+      12
+    ]
+  },
+  "tab_active": {
+    "content": [
+      16,
+      4,
+      16,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "slice": [
+      16,
+      14,
+      16,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tab_active.png",
+    "tile": false,
+    "visible": [
+      100,
+      44
+    ]
+  },
+  "tab_hover": {
+    "content": [
+      16,
+      4,
+      16,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "slice": [
+      16,
+      14,
+      16,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tab_hover.png",
+    "tile": false,
+    "visible": [
+      100,
+      38
+    ]
+  },
+  "tab_inactive": {
+    "content": [
+      16,
+      4,
+      16,
+      2
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "slice": [
+      16,
+      14,
+      16,
+      4
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tab_inactive.png",
+    "tile": false,
+    "visible": [
+      100,
+      38
+    ]
+  },
+  "tile_leaf": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tile_leaf.png",
+    "tile": false,
+    "visible": [
+      36,
+      36
+    ]
+  },
+  "tile_rose": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tile_rose.png",
+    "tile": false,
+    "visible": [
+      36,
+      36
+    ]
+  },
+  "tile_sky": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tile_sky.png",
+    "tile": false,
+    "visible": [
+      36,
+      36
+    ]
+  },
+  "tile_wheat": {
+    "content": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pad": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "slice": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tile_wheat.png",
+    "tile": false,
+    "visible": [
+      36,
+      36
+    ]
+  },
+  "toggle_off": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_off.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "toggle_off_disabled": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_off_disabled.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "toggle_off_hover": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_off_hover.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "toggle_on": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_on.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "toggle_on_disabled": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_on_disabled.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "toggle_on_hover": {
+    "pad": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/toggle_on_hover.png",
+    "visible": [
+      48,
+      28
+    ]
+  },
+  "tooltip_tail_down": {
+    "pad": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "texture": "res://assets/garden_guard/ui/cute_kit/parts/tooltip_tail_down.png",
+    "visible": [
+      20,
+      12
+    ]
+  }
+}

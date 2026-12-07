@@ -1,7 +1,8 @@
 extends RefCounted
 ## S5 主线与游乐园共用的视觉令牌。
-## 这里只生成 StyleBox、FontVariation 和运行时绘制的图标，
-## 不新增导入素材、不改变素材登记，也不触碰任何业务规则。
+## 旧变体与手账变体共用字体和字号。界面通过显式变体采用新皮肤。
+
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const INK := Color("4a3221")
 const INK_SOFT := Color("6b5038")
@@ -196,6 +197,7 @@ static func install(theme: Theme, large: bool = false) -> void:
 		"disabled": paper(DISABLED_BG, BORDER, 10, 1),
 		"focus": outline(LEAF, 10, 2),
 	})
+	Journal.install(theme)
 	theme.set_meta(&"s5_kit_install", install_key)
 	theme.set_block_signals(blocked)
 	if not blocked:

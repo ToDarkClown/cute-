@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>战斗结算 · 阶段 B 失败 (s5_app.gd show_result)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px) saturate(.7); }
+  .shade { position: absolute; inset: 0; background: rgba(48,23,36,.49); }
+  .sum { display: flex; gap: 14px; align-items: center; padding: 12px 16px; background: var(--grain), linear-gradient(180deg, #fcefe6, #f9e8de); border-color: #e3bca6; }
+  .sum .big { margin-left: auto; text-align: right; }
+  .sum .big b { display: block; font: 400 24px/1 var(--font-display); color: var(--danger); }
+  .lines { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 12px 14px; display: flex; align-items: center; gap: 12px; }
+  .stat b { font: 400 22px/1.1 var(--font-display); display: block; }
+  .reason { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 12px; background: #fbe4da; border: 1.5px solid #e5b3a0; color: var(--danger); font-weight: 700; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="shade"></div>
+
+  <div class="modal paper stitch" style="left:167px;top:146px;width:650px;height:436px">
+    <div class="plaque wood"><i data-i="flag" data-size="26"></i>守护未完成 · 萝卜仓失守</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:12px">
+      <div class="card sum">
+        <span class="tile clay" style="width:46px;height:46px"><i data-i="report" data-mono></i></span>
+        <div>
+          <div class="t-h2">010 · 守望萝卜田</div>
+          <div class="t-caption">路线 G010-A · 赶走 9 位 · 漏菜 4 位</div>
+        </div>
+        <div class="big"><span class="t-micro">仓库生命</span><b>0/10</b></div>
+      </div>
+      <div class="reason"><i data-i="warning"></i>萝卜仓失守 · 下路来客没有被拦住</div>
+      <div class="lines">
+        <div class="card stat"><span class="tile sky"><i data-i="flag" data-mono></i></span><div><span class="t-micro">完成波次 · 击败来客</span><b>2 / 4 波 · 9 位</b></div></div>
+        <div class="card stat"><span class="tile wheat"><i data-i="coin" data-mono></i></span><div><span class="t-micro">本次获得</span><b class="coin-ink">30 金币</b></div></div>
+      </div>
+      <div class="tip tail-left" style="max-width:none;margin-left:64px;position:relative">
+        <span class="bun abs" data-bun="#8fae6a" data-size="54" data-mood="sleep" style="left:-66px;top:-6px"></span>
+        <b>叶帽医师</b>没关系，先去天赋树看看，再原路试一次吧。
+      </div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-ghost"><i data-i="house" data-mono></i>返回营地</span>
+      <span class="right"></span>
+      <span class="btn btn-secondary"><i data-i="skill"></i>查看成长</span>
+      <span class="btn btn-primary btn-lg" style="min-width:170px"><i data-i="reset" data-mono></i>原路重试</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

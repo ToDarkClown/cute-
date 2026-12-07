@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>战斗结算 · 阶段 A 胜利横幅 (s5_battle_result_effect.gd)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; }
+  .shade { position: absolute; left: 12px; top: 90px; width: 960px; height: 540px; border-radius: 16px; background: radial-gradient(60% 60% at 50% 48%, rgba(33,59,41,.12), rgba(33,59,41,.34)); }
+  .glow { position: absolute; left: 492px; top: 351px; width: 760px; height: 420px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255,236,170,.55), rgba(255,236,170,0)); }
+  .banner { position: absolute; left: 257px; top: 285px; width: 470px; height: 132px; z-index: 1; }
+  .banner .body { position: absolute; inset: 0; border-radius: 20px; background: radial-gradient(120% 100% at 50% 0%, #4a6b52, #304739 60%, #263a2e);
+    border: 3px solid #c9a24a; box-shadow: inset 0 0 0 2px #6f5520, inset 0 3px 0 rgba(255,255,255,.2), 0 6px 0 rgba(30,40,30,.35), 0 18px 30px rgba(20,30,20,.35); }
+  .banner .tail { position: absolute; top: 46px; width: 64px; height: 62px; background: linear-gradient(180deg, #3d5a45, #2b4133); border: 3px solid #c9a24a; z-index: -1; }
+  .banner .tail.l { left: -40px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 28% 50%); }
+  .banner .tail.r { right: -40px; clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%); }
+  .banner .emblem { position: absolute; left: 235px; top: 0; width: 76px; height: 76px; transform: translate(-50%, -58%); border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #fff6d6, #ffd36d 55%, #c9a24a); border: 3px solid #8f6c22; box-shadow: 0 4px 0 rgba(80,60,20,.4), 0 0 0 6px rgba(255,236,170,.35); }
+  .banner .emblem svg { width: 42px; height: 42px; }
+  .banner .title { position: absolute; left: 0; right: 0; top: 34px; text-align: center; font: 400 46px/1 var(--font-display); color: #fff3de; letter-spacing: 6px; text-shadow: 0 3px 0 #1f3226; }
+  .banner .detail { position: absolute; left: 0; right: 0; top: 90px; text-align: center; font-size: 19px; font-weight: 700; color: #ffd36d; }
+  .press { position: absolute; left: 370px; top: 431px; width: 244px; height: 32px; border-radius: 16px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff7e6;
+    background: rgba(38,58,46,.82); border: 1.5px solid rgba(255,236,170,.6); }
+  .conf { position: absolute; width: 9px; height: 15px; border-radius: 2px; }
+  .lift { position: absolute; transform: translate(-50%, -100%); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="shade"></div>
+  <div class="glow"></div>
+  <div id="confetti"></div>
+
+  <!-- guardians lift with joy -->
+  <div class="lift" style="left:300px;top:520px"><span class="bun" data-bun="#8fae6a" data-size="70"></span></div>
+  <div class="lift" style="left:684px;top:530px"><span class="bun" data-bun="#d98d86" data-size="76"></span></div>
+
+  <div class="banner">
+    <div class="tail l"></div><div class="tail r"></div>
+    <div class="body"></div>
+    <div class="emblem"><i data-i="check" data-mono style="color:#4f6b39" data-sw="2.6"></i></div>
+    <div class="title">守护胜利</div>
+    <div class="detail">守住全部 4 波 · 通关奖励 +120</div>
+  </div>
+  <div class="press">点击或按空格查看结算</div>
+  <span class="art-tag" style="left:620px;top:262px">ART P-MAIN-02 · 结算横幅与徽章</span>
+  <span class="art-tag" style="left:40px;top:140px">ART P-MAIN-03 · 彩纸</span>
+</div>
+<script>
+// Confetti colours from s5_battle_result_effect.gd.
+const C = ['#ffd376', '#fcf0b4', '#bde194', '#fff6dc', '#f1aa84'];
+let s = 7, h = '';
+const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+for (let i = 0; i < 70; i++) {
+  const x = 40 + rnd() * 900, y = 100 + rnd() * 500;
+  if (x > 220 && x < 770 && y > 250 && y < 470) continue;
+  h += `<i class="conf" style="left:${x}px;top:${y}px;background:${C[i % 5]};transform:rotate(${Math.round(rnd() * 180)}deg);box-shadow:0 1px 0 rgba(0,0,0,.12)"></i>`;
+}
+document.getElementById('confetti').innerHTML = h;
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

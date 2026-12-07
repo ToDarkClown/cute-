@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>伙伴与来客图鉴 (s5_app.gd show_codex)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cx { display: flex; gap: 12px; padding: 10px 12px; align-items: center; }
+  .cx .portrait { width: 74px; height: 74px; border-radius: 13px; }
+  .cx .nm { font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .cx .d { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+  .cx .d b { color: var(--ink); }
+  .cx.is-locked .portrait { filter: grayscale(1) opacity(.55); }
+  .enemy .portrait { background: radial-gradient(circle at 50% 40%, #fbfdfb, #e4f0f1); border-color: #c6dadd; place-items: center; }
+  .scrollbox { position: relative; display: flex; flex-direction: column; gap: 10px; padding-right: 16px; overflow: hidden; height: 514px; }
+  .enemy .art-tag { font-size: 8.5px; padding: 2px 4px; left: 3px; top: 3px; }
+  .scrollbox .scroll { position: absolute; right: 0; top: 0; bottom: 0; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+  <div class="modal paper stitch" style="left:240px;top:40px;width:800px;height:644px">
+    <div class="plaque wood"><i data-i="book" data-size="26"></i>伙伴与来客图鉴</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:40px;gap:10px">
+      <div class="scrollbox">
+        <div class="sec"><i data-i="shield" data-mono></i>守卫</div>
+        <div class="g2">
+          <div class="card cx"><span class="portrait"><span class="bun" data-bun="#d98d86" data-size="66"></span></span><div><div class="nm">大嘴守卫<span class="pill wheat">3粮</span></div><div class="d">生命30 · 范围72<br><b>近战拦截</b> · 可同时接战 2 名</div></div></div>
+          <div class="card cx"><span class="portrait"><span class="bun" data-bun="#8fae6a" data-size="66"></span></span><div><div class="nm">叶帽医师<span class="pill wheat">2粮</span></div><div class="d">生命18 · 范围250<br><b>单体治疗</b> · 优先治疗生命最低的守卫</div></div></div>
+          <div class="card cx"><span class="portrait"><span class="bun" data-bun="#d3a54a" data-size="66"></span></span><div><div class="nm">长颈哨兵<span class="pill wheat">4粮</span></div><div class="d">生命20 · 范围270<br><b>远程单体</b> · 先打最靠近仓库的来客</div></div></div>
+          <div class="card cx"><span class="portrait"><span class="bun" data-bun="#7e9aa6" data-size="66"></span></span><div><div class="nm">雾团守护<span class="pill wheat">3粮</span></div><div class="d">生命18 · 范围180<br><b>范围减速</b> · 雾气中的来客变慢</div></div></div>
+          <div class="card cx is-locked"><span class="portrait"><span class="bun" data-bun="#e0955a" data-size="66"></span></span><div><div class="nm">篮球鸡<span class="pill muted"><i data-i="lock" data-mono></i>未解锁</span></div><div class="d">生命22 · 范围230<br><b>远程控场</b> · 通关 G011 后加入</div></div></div>
+          <div class="card cx is-locked"><span class="portrait"><span class="bun" data-bun="#c2704a" data-size="66"></span></span><div><div class="nm">萝卜猫<span class="pill muted"><i data-i="lock" data-mono></i>未解锁</span></div><div class="d">生命20 · 范围220<br><b>结界控场</b> · 通关 G020 后加入</div></div></div>
+        </div>
+        <div class="sec"><i data-i="flag" data-mono></i>来客</div>
+        <div class="g2">
+          <div class="card cx enemy"><span class="portrait art" style="position:relative" data-art="P-ENM-01"><svg width="48" height="41" viewBox="0 0 40 34"><path d="M4 28c0-12 7-22 16-22s16 10 16 22c0 2-2 3-4 3H8c-2 0-4-1-4-3z" fill="#9fd0b8" stroke="#4a3221" stroke-width="2"/><circle cx="15" cy="21" r="2" fill="#4a3221"/><circle cx="25" cy="21" r="2" fill="#4a3221"/></svg></span><div><div class="nm">慢悠悠史莱姆</div><div class="d">生命12 · 移速40 · 1物理伤害 / 1.00秒<br>物抗0% / 术抗0% · 漏怪1<br><b>应对：</b>任何守卫都能处理</div></div></div>
+          <div class="card cx enemy"><span class="portrait"><svg width="54" height="40" viewBox="0 0 46 34"><path d="M5 27c0-11 8-19 18-19s18 8 18 19c0 2-2 3-4 3H9c-2 0-4-1-4-3z" fill="#d1b08e" stroke="#4a3221" stroke-width="2"/><path d="M14 11v19M23 8v22M32 11v19" stroke="#8d6a4b" stroke-width="2"/></svg></span><div><div class="nm">犰狳侦察员</div><div class="d">生命18 · 移速36 · 远投 2 物理<br>物抗40% / 术抗0% · 漏怪1<br><b>应对：</b>法术守卫压在路口</div></div></div>
+        </div>
+        <div class="scroll" style="height:100%"><i style="top:0;height:52%"></i></div>
+      </div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="btn btn-secondary"><i data-i="flag"></i>查看下一波来客</span>
+      <span class="btn btn-secondary"><i data-i="card"></i>卡牌图鉴</span>
+      <span class="right"></span>
+      <span class="btn btn-primary">关闭</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

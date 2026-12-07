@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜卡包 · 卡包台 + 概率弹窗 · play_pack (card_pack_opening.gd) · 1280×720</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 1280px; --h: 720px; background: #2a2019; }
+  .shelf { position: absolute; left: 0; top: 452px; width: 1280px; height: 26px; background: var(--woodgrain), linear-gradient(180deg, #a5703f, #6e4527); box-shadow: 0 6px 12px rgba(0,0,0,.45); }
+  .pack { position: absolute; width: 197px; height: 279px; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 26px rgba(0,0,0,.45); border: 2px solid rgba(255,243,218,.5); }
+  .pack .crimp { position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 4px, rgba(0,0,0,.12) 4px 8px); }
+  .pack .emb { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,250,240,.88); border: 3px solid rgba(255,243,218,.9); box-shadow: 0 4px 10px rgba(0,0,0,.25); }
+  .pack .nm { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font: 400 24px/1 var(--font-display); color: #fff8ea; text-shadow: 0 2px 0 rgba(0,0,0,.3); }
+  .pack .stars { position: absolute; left: 0; right: 0; top: 232px; text-align: center; color: #ffe39b; font-size: 14px; letter-spacing: 3px; }
+  .plate2 { position: absolute; width: 260px; height: 100px; border-radius: 14px; padding: 10px 14px; text-align: center;
+    background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border: 2px solid var(--line-strong); box-shadow: 0 4px 0 rgba(0,0,0,.3); }
+  .plate2 .n { font: 700 16px/1 var(--font-ui); }
+  .plate2 .p { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 7px; font: 400 22px/1 var(--font-display); color: var(--coin-ink); }
+  .plate2 .o { margin-top: 8px; font: 500 11.5px/1.5 var(--font-ui); color: var(--ink-muted); }
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font: 500 14px/1 var(--font-ui); }
+  .tbl th { font: 700 12px/1 var(--font-ui); color: var(--ink-muted); text-align: left; padding: 8px 12px; border-bottom: 2px dotted var(--line-strong); }
+  .tbl td { padding: 9px 12px; border-bottom: 1.5px dashed var(--line); }
+  .tbl td:last-child, .tbl th:last-child { text-align: right; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .star5 { color: #ae7638; font-weight: 700; }
+  .dim { z-index: 10; } .modal { z-index: 11; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="art tone-night br" style="left:0;top:0;width:1280px;height:720px;border-radius:0" data-art="P-CARD-10" data-label="林中宝库背景 + 顶灯"></div>
+  <div class="abs" style="left:540px;top:0;width:200px;height:40px;border-radius:0 0 100px 100px;background:radial-gradient(circle at 50% 0,#fff3c4,#e9b84a 60%,#8f6c22);box-shadow:0 0 60px 30px rgba(255,211,109,.25)"></div>
+  <div class="shelf"></div>
+
+  <div class="abs" style="left:32px;top:22px;font:400 26px/1 var(--font-display);color:#f8dfaa">萝卜卡包</div>
+  <div class="abs flex gap8" style="left:32px;top:60px;font:700 20px/1 var(--font-ui);color:#fff3d6"><i data-i="coin" data-size="22"></i>金币 <span class="t-num" style="font-size:22px;color:#ffe39b">12,340</span></div>
+  <span class="btn btn-secondary abs" style="left:1114px;top:22px;width:140px"><i data-i="exit" data-mono></i>退出小游戏</span>
+
+  <div id="packs"></div>
+
+  <div class="abs" style="left:398px;top:594px;width:484px;height:44px;border-radius:22px;display:grid;place-items:center;font:700 16px/1 var(--font-ui);color:#fff3d6;background:rgba(20,14,10,.55);border:1.5px solid rgba(255,227,155,.35)">选择一档卡包</div>
+  <span class="btn btn-primary btn-lg is-disabled abs" style="left:538px;top:645px;width:204px">撕开卡包</span>
+
+  <!-- odds popup -->
+  <div class="dim" style="background:rgba(20,12,6,.55)"></div>
+  <div class="modal paper stitch" style="left:380px;top:120px;width:520px;height:470px">
+    <div class="plaque wood"><i data-i="card" data-size="24"></i>普通卡包 · 1,900 金币</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="gap:12px">
+      <div class="card" style="padding:4px 8px">
+        <table class="tbl">
+          <tr><th>星级</th><th>基础抽取概率</th><th>基础价值</th></tr>
+          <tr><td>1★ 普通</td><td>66.5%</td><td>200 金币</td></tr>
+          <tr><td>2★ 精良</td><td>26.5%</td><td>400 金币</td></tr>
+          <tr><td>3★ 稀有</td><td>5.0%</td><td>500 金币</td></tr>
+          <tr><td>4★ 史诗</td><td>1.6%</td><td>1,400 金币</td></tr>
+          <tr><td class="star5">5★ 传说</td><td class="star5">0.4%</td><td class="star5">6,800 金币</td></tr>
+        </table>
+      </div>
+      <div class="tip no-tail" style="max-width:none;font-size:12.5px;line-height:1.6">每包 5 张，每张独立抽取。<br>连续 25 包未出五星，下一包保底一张五星。<br>卡片按星级折算金币，重复卡也会折算。<br>开包后金币立即入账，退出前会自动保存。</div>
+    </div>
+    <div class="mfoot" style="justify-content:flex-end"><span class="btn btn-secondary" style="width:108px;height:38px">关闭</span></div>
+  </div>
+</div>
+<script>
+  const P = [
+    ['普通卡包', '1,900', '五星 0.4%/张 · 本包 2.0%', '保底 3/25 包', '#e8c08a', '#a96d3e', 1, 'P-CARD-01'],
+    ['高级卡包', '3,900', '五星 0.6%/张 · 本包 3.0%', '保底 7/20 包', '#8fb6bf', '#3f6670', 2, 'P-CARD-02'],
+    ['豪华卡包', '7,900', '五星 1.0%/张 · 本包 5.0%', '保底 2/14 包', '#c3abe0', '#5e477f', 3, 'P-CARD-03'],
+  ];
+  document.getElementById('packs').innerHTML = P.map(([n, price, odd, pity, a, b, k, id], i) => {
+    const cx = 340 + i * 300, top = i === 0 ? 150 : 172;
+    return `<div class="pack art" data-art="${id}" style="left:${cx - 98.5}px;top:${top}px;background:linear-gradient(160deg,${a},${b});${i === 0 ? 'box-shadow:0 0 0 4px #ffe39b,0 0 30px rgba(255,211,109,.6),0 14px 26px rgba(0,0,0,.45);' : ''}">
+      <span class="crimp" style="top:0"></span><span class="crimp" style="bottom:0"></span>
+      <span class="emb"><i data-i="radish" data-size="60"></i></span><div class="nm">${n}</div><div class="stars">${'★'.repeat(k)}</div></div>
+      <div class="plate2" style="left:${cx - 130}px;top:${top + 293}px"><div class="n">${n}</div><div class="p"><i data-i="coin" data-size="22"></i>${price}</div><div class="o">${odd}<br>${pity}</div></div>`;
+  }).join('');
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

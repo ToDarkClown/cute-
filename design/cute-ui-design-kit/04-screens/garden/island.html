@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜小院 · 挂机小院窗口 480×300 (s6_garden_scene.gd, s5_companion_view.gd:554 overlay)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  /* Everything outside the island is transparent in game; the desk backdrop only shows that here. */
+  .isl { position: absolute; left: 0; top: 0; width: 480px; height: 300px; }
+  .isl > svg { position: absolute; inset: 0; }
+  .tagsm { position: absolute; z-index: 6; padding: 1px 5px; border-radius: 6px; font: 700 8px/1.3 var(--font-ui); color: #fffdf4; background: rgba(74,50,33,.62); white-space: nowrap; }
+  .plot { position: absolute; width: 112px; height: 56px; border-radius: 14px; overflow: visible;
+    background: repeating-linear-gradient(90deg, rgba(110,69,39,.14) 0 3px, transparent 3px 14px), radial-gradient(60% 70% at 40% 35%, #c99a64, #a87442 75%, #946238);
+    border: 2px solid #7a4f2c; box-shadow: inset 0 3px 0 rgba(255,236,200,.35), inset 0 -4px 0 rgba(77,50,30,.25), 0 3px 0 rgba(77,50,30,.3); }
+  .plot .tagsm { left: 6px; bottom: -6px; }
+  .plot .crop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -62%); }
+  .plot .badge.check { right: -7px; top: -7px; }
+  .plot .spark { position: absolute; }
+  .plot .tbar { position: absolute; left: 22px; right: 22px; bottom: 7px; height: 7px; }
+  .plot .tbar > i::after { display: none; }
+  .post { position: absolute; width: 8px; border-radius: 3px; background: linear-gradient(90deg, var(--wood-2), var(--wood-3)); border: 1.5px solid var(--wood-edge); }
+  .sign { position: absolute; left: 18px; top: 14px; width: 101px; height: 34px; padding: 0 12px 0 16px; font-size: 16px; gap: 4px; }
+  .sign::before { left: 6px; } .sign::after { right: 6px; }
+  .charm { position: absolute; top: 52px; width: 19px; height: 21px; display: grid; place-items: center; }
+  .charm::before { content: ""; position: absolute; top: -6px; left: 9px; width: 1.5px; height: 8px; background: var(--wood-edge); }
+  .charm.empty { border: 1.5px dashed rgba(110,69,39,.55); border-radius: 7px; background: rgba(255,248,233,.35); }
+  .round { position: absolute; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #fff6e4, #fbeed4); border: 2px solid #b58a5b; box-shadow: inset 0 2px 0 #fff, 0 3px 0 rgba(110,69,39,.35); }
+  .round svg { width: 21px; height: 21px; }
+  .round.on { background: linear-gradient(180deg, #a3c27a, var(--leaf)); border-color: var(--leaf-dark); }
+  .round .badge.dot { right: -3px; top: -3px; width: 12px; height: 12px; }
+  .qbar { position: absolute; left: 400px; top: 46px; width: 38px; padding: 4px 3px; display: flex; flex-direction: column; gap: 4px; border-radius: 19px; background: var(--grain), linear-gradient(180deg, #fffaf0, #f6e9cf); border: 2px solid #b58a5b; box-shadow: 0 4px 0 rgba(110,69,39,.25), 0 8px 14px rgba(77,50,30,.25); }
+  .qbar .q { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); border: 1.5px solid var(--line-strong); }
+  .qbar .q svg { width: 18px; height: 18px; }
+  .qbar .q.hov { background: var(--leaf-soft); border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(147,180,106,.3); }
+  .qtip { position: absolute; right: 86px; top: 84px; max-width: none; padding: 6px 10px; font-size: 11px; }
+  .qtip b { font-size: 12px; margin: 0; }
+  .qtip::after { left: auto; right: -9px; top: 12px; bottom: auto; border-width: 2px 2px 0 0; }
+  .chipw { position: absolute; height: 25px; padding: 0 9px; display: inline-flex; align-items: center; gap: 4px; border-radius: 13px; font-size: 12px; font-weight: 700; color: var(--ink-soft);
+    background: linear-gradient(180deg, #fffaf0, #f6e9cf); border: 1.5px solid #b58a5b; box-shadow: 0 2px 0 rgba(110,69,39,.3); white-space: nowrap; }
+  .chipw svg { width: 15px; height: 15px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage desk" style="--w:480px;--h:300px">
+  <div class="isl">
+    <svg viewBox="0 0 480 300" width="480" height="300">
+      <defs>
+        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9875a"/><stop offset=".6" stop-color="#94643c"/><stop offset="1" stop-color="#6e4527"/></linearGradient>
+        <radialGradient id="grass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d4e6a8"/><stop offset=".55" stop-color="#b2cd84"/><stop offset="1" stop-color="#93b46a"/></radialGradient>
+      </defs>
+      <path d="M24 180C30 240 110 272 240 278C372 274 452 242 458 180L458 198C446 258 372 292 240 296C108 292 34 260 24 198Z" fill="url(#soil)" stroke="#6e4527" stroke-width="2"/>
+      <path d="M60 250l6 16M120 266l3 12M200 276l2 12M300 274l-3 12M380 258l-5 13M430 236l-6 10" stroke="#5c3a20" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M24 178C24 122 120 96 240 96C364 96 458 124 458 178C458 230 380 260 240 262C100 260 24 232 24 178Z" fill="url(#grass)" stroke="#5f7d43" stroke-width="2"/>
+      <path d="M40 160C60 118 150 104 240 104" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/>
+      <path d="M90 104C200 104 300 118 302 168S334 230 348 236" stroke="#efe6cf" stroke-width="15" stroke-linecap="round" stroke-dasharray="11 7" fill="none"/>
+      <path d="M90 104C200 104 300 118 302 168S334 230 348 236" stroke="#c6b48f" stroke-width="15" stroke-linecap="round" stroke-dasharray="11 7" fill="none" opacity=".35" transform="translate(0 2)"/>
+    </svg>
+    <span class="tagsm" style="left:200px;top:278px">ART P-GDN-01 · 浮空草岛</span>
+
+    <!-- tree (P-GDN-07), bush (P-GDN-09), cushion (P-GDN-08) -->
+    <div class="art" style="left:344px;top:118px;width:14px;height:30px;border-radius:4px;background:linear-gradient(90deg,#a96d3e,#7a4f2c)"></div>
+    <div class="art tone-meadow" style="left:300px;top:36px;width:110px;height:94px;border-radius:50% 50% 46% 46%;border:2px solid #5f7d43;background:radial-gradient(40% 40% at 35% 30%,#cfe3a0,transparent 70%),radial-gradient(70% 70% at 50% 55%,#93b46a,#6f8f4f)"></div>
+    <span class="tagsm" style="left:316px;top:64px">ART P-GDN-07 · 大树</span>
+    <div class="art" style="left:262px;top:110px;width:34px;height:22px;border-radius:50%;border:2px solid #5f7d43;background:radial-gradient(circle at 40% 35%,#bcd690,#86a85e)"></div>
+    <div class="art" style="left:346px;top:202px;width:92px;height:44px;border-radius:22px;border:2px solid #9c5232;background:radial-gradient(60% 70% at 40% 30%,#f3c3a6,#d98b62)"></div>
+    <span class="tagsm" style="left:352px;top:250px">ART P-GDN-08 · 软垫</span>
+    <span class="bun abs" data-bun="#c2704a" data-size="60" style="left:362px;top:180px"></span>
+
+    <!-- plot beds -->
+    <div class="plot" style="left:34px;top:132px"><span class="crop"><i data-i="seed" data-size="26"></i></span><span class="tagsm">P-GDN-02 空田</span></div>
+    <div class="plot" style="left:172px;top:132px"><span class="crop"><i data-i="sprout" data-size="30"></i></span><span class="abs" style="right:10px;top:6px"><i data-i="water" data-size="16"></i></span><div class="bar tbar"><i style="width:45%"></i></div><span class="tagsm">P-GDN-03 生长中</span></div>
+    <div class="plot" style="left:34px;top:200px"><span class="crop"><i data-i="radish" data-size="40"></i></span><span class="spark" style="left:18px;top:4px"><i data-i="sparkle" data-size="14"></i></span><span class="spark" style="right:20px;top:14px"><i data-i="sparkle" data-size="11"></i></span><span class="tagsm">P-GDN-04 成熟</span></div>
+    <div class="plot" style="left:172px;top:200px"><span class="crop"><i data-i="sprout" data-size="34"></i></span><span class="badge check"></span><span class="tagsm">托管中</span></div>
+
+    <!-- sign board with posts and charm slots -->
+    <div class="post" style="left:34px;top:44px;height:82px"></div>
+    <div class="post" style="left:91px;top:44px;height:62px"></div>
+    <div class="plaque wood sm sign"><i data-i="sprout" data-size="13"></i>萝卜小院</div>
+    <span class="charm" style="left:24px"><i data-i="bell" data-size="17"></i></span>
+    <span class="charm empty" style="left:53px"></span>
+    <span class="charm empty" style="left:82px"></span>
+
+    <!-- overlay controls -->
+    <span class="chipw" style="left:148px;top:10px"><i data-i="sickle"></i>田地 2 · 可收 1</span>
+    <span class="chipw" style="left:148px;top:40px;border-color:#d9a48f"><i data-i="house"></i>访客 · 来访中</span>
+    <span class="round on" style="left:402px;top:8px"><i data-i="gamepad" data-mono style="color:#fff"></i></span>
+    <span class="round" style="left:436px;top:8px"><i data-i="sprout"></i><span class="badge dot"></span></span>
+    <div class="qbar">
+      <span class="q"><i data-i="shield"></i></span>
+      <span class="q hov"><i data-i="gamepad"></i></span>
+      <span class="q"><i data-i="paw"></i></span>
+      <span class="q"><i data-i="keyboard"></i></span>
+      <span class="q"><i data-i="shop"></i></span>
+    </div>
+    <div class="tip qtip"><b>游乐园</b>挑选一个小游戏</div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

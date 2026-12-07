@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>守住萝卜田 · UI kit export source</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* Export page: every [data-export] wrapper becomes one transparent PNG.
+     The wrapper padding (data-pad) leaves room for the drop shadow; Godot gets it back as expand_margin. */
+  body { padding: 24px; width: 1360px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .x { display: inline-block; position: relative; }
+  .x > * { display: flex; align-items: center; justify-content: center; position: relative; }
+  .x .badge { position: relative; }
+  .x .card.is-hover { transform: none; }
+  .x .paper { box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(198,166,124,.28), 0 4px 0 rgba(122,79,44,.12), 0 6px 12px rgba(77,50,30,.16); }
+  .x .tip::after { display: none; }
+  .tail { width: 20px; height: 12px; overflow: hidden; }
+  .tail::before { content: ""; position: absolute; left: 3px; top: -8px; width: 14px; height: 14px; transform: rotate(45deg); background: var(--paper-warm); border: solid var(--line-strong); border-width: 0 2px 2px 0; }
+  .rule-dot { border-top: 3px dotted var(--line-strong); height: 0 !important; margin-top: 1px; }
+  .rule-dash { border-top: 2px dashed var(--line); height: 0 !important; margin-top: 1px; }
+  .fill-only { border-radius: 6px; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<script>
+// add(name, html, w, h, pad[l,t,r,b], corner[l,t,r,b] | null, content[l,t,r,b] | null, note, stretch)
+// corner = the part of the visible box that must not stretch; slice = corner + pad.
+const SPEC = [];
+function add(name, cls, w, h, pad, corner, content, note, stretch) {
+  SPEC.push({ name, cls, w, h, pad, corner, content, note, stretch });
+}
+const P_PANEL = [12, 6, 12, 18], P_BTN = [10, 4, 10, 16], P_CARD = [12, 6, 12, 18], P_RING = [16, 8, 16, 24], P_NONE = [2, 2, 2, 2];
+
+// Panels
+add('panel_paper', 'paper', 96, 96, P_PANEL, [22, 22, 22, 22], [20, 18, 20, 18], 'Modal and page background. Centre is paper grain: tile it.', 'tile');
+add('panel_paper_stitch', 'paper stitch', 120, 120, P_PANEL, [28, 28, 28, 28], [24, 22, 24, 22], 'Paper with a dashed inner stitch, for the hero card of a page.', 'tile');
+add('panel_well', 'well', 80, 80, P_NONE, [18, 18, 18, 18], [14, 12, 14, 12], 'Recessed area: lists, scroll bodies, stat grids.', 'tile');
+add('panel_card', 'card', 80, 80, P_CARD, [18, 18, 18, 18], [14, 12, 14, 12], 'Clickable card, normal.', 'tile');
+add('panel_card_hover', 'card is-hover', 80, 80, [18, 8, 18, 28], [18, 18, 18, 18], [14, 12, 14, 12], 'Clickable card, hover. Lift the control 2px in code.', 'tile');
+add('panel_card_selected', 'card is-selected', 80, 80, P_RING, [18, 18, 18, 18], [14, 12, 14, 12], 'Selected card with a leaf ring.', 'tile');
+add('panel_card_locked', 'card is-locked', 80, 80, P_CARD, [18, 18, 18, 18], [14, 12, 14, 12], 'Locked card. Grey out the portrait in code (modulate).', 'tile');
+add('panel_hud', 'hud', 80, 64, [12, 6, 12, 20], [16, 16, 16, 16], [12, 8, 12, 8], 'Floating HUD chip over the battle board.', 'stretch');
+add('panel_tooltip', 'tip', 80, 60, [12, 6, 12, 22], [14, 14, 14, 14], [14, 10, 14, 10], 'Tooltip body. Add tooltip_tail_down as a separate TextureRect.', 'tile');
+add('tooltip_tail_down', 'tail', 20, 12, [0, 0, 0, 0], null, null, 'Tooltip tail, placed 22px from the left edge, overlapping the bottom border by 2px.');
+add('panel_toast', 'toast', 120, 44, [12, 6, 12, 22], [24, 20, 24, 20], [46, 8, 18, 8], 'Toast pill. Icon sits in the left 44px.', 'tile');
+add('plaque_wood', 'wood plaque', 160, 46, [4, 2, 4, 12], [28, 16, 28, 16], [32, 4, 32, 6], 'Wooden title plaque with brass nails. Title text in cream with a brown 2px shadow.', 'stretch');
+add('plaque_wood_sm', 'wood plaque sm', 120, 36, [4, 2, 4, 12], [24, 12, 24, 12], [26, 3, 26, 5], 'Small plaque for section headers and the courtyard sign.', 'stretch');
+add('plate_enamel', 'enamel', 120, 60, [2, 2, 2, 6], [16, 16, 16, 16], [14, 8, 14, 8], 'Enamel score window with brass rim. Arcade cabinets only.', 'stretch');
+add('bar_wood', 'wood', 160, 24, [4, 2, 4, 12], [14, 10, 14, 10], null, 'Wooden rail / shelf strip.', 'tile');
+
+// Buttons: four kinds × four states, plus CTA, round and close
+for (const kind of ['primary', 'secondary', 'accent', 'danger']) {
+  for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
+    const c = `btn btn-${kind}` + (st === 'normal' ? '' : ` is-${st}`);
+    add(`btn_${kind}_${st}`, c, 120, 40, P_BTN, [16, 14, 16, 14], [18, 6, 18, 8], `${kind} button, ${st}.`, 'stretch');
+  }
+}
+for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
+  add(`btn_cta_${st}`, 'btn btn-primary btn-cta' + (st === 'normal' ? '' : ` is-${st}`), 200, 58, [10, 4, 10, 16], [22, 20, 22, 20], [30, 8, 30, 10], `Large call to action (开始守护, 进入布阵), ${st}. Text in the display font.`, 'stretch');
+}
+for (const kind of ['secondary', 'primary']) {
+  for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
+    add(`btn_round_${kind}_${st}`, `btn btn-${kind} btn-icon` + (st === 'normal' ? '' : ` is-${st}`), 38, 38, P_BTN, null, null, `Round icon button (${kind}), ${st}. Fixed size: use as TextureButton.`);
+  }
+}
+for (const st of ['normal', 'hover', 'pressed']) {
+  add(`btn_close_${st}`, 'btn-close' + (st === 'normal' ? '' : ` is-${st}`), 38, 38, [10, 4, 10, 16], null, null, `Wooden round close button with the cream × baked in, ${st}. Use as TextureButton.`);
+}
+
+// Tabs and segmented control
+add('tab_inactive', 'tab', 100, 38, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, inactive.', 'stretch');
+add('tab_hover', 'tab is-hover', 100, 38, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, hover.', 'stretch');
+add('tab_active', 'tab active', 100, 44, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, active. 6px taller; joins the panel below.', 'stretch');
+add('seg_track', 'seg', 160, 38, P_NONE, [14, 14, 14, 14], [3, 3, 3, 3], 'Segmented control track.', 'stretch');
+add('seg_on', 'seg-on-solo', 80, 30, [2, 2, 2, 4], [12, 10, 12, 10], [14, 4, 14, 4], 'Selected segment.', 'stretch');
+
+// Toggles, slider, check
+for (const [n, c] of [['toggle_off', 'toggle'], ['toggle_on', 'toggle on'], ['toggle_off_hover', 'toggle is-hover'], ['toggle_on_hover', 'toggle on is-hover'], ['toggle_off_disabled', 'toggle is-disabled'], ['toggle_on_disabled', 'toggle on is-disabled']]) {
+  add(n, c, 48, 28, [6, 6, 6, 6], null, null, 'Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox.');
+}
+add('slider_track', 'slider-track-solo', 160, 12, P_NONE, [8, 6, 8, 6], null, 'HSlider track (slider style).', 'stretch');
+add('slider_fill', 'slider-fill-solo', 100, 12, P_NONE, [8, 6, 8, 6], null, 'HSlider grabber_area / filled part.', 'stretch');
+add('slider_knob', 'slider-knob-solo', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber.');
+add('slider_knob_hover', 'slider-knob-solo is-hover', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber_highlight.');
+add('slider_knob_pressed', 'slider-knob-solo is-pressed', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber pressed.');
+add('check_off', 'check', 24, 24, P_NONE, null, null, 'CheckBox unchecked.');
+add('check_on', 'check on', 24, 24, P_NONE, null, null, 'CheckBox checked.');
+
+// Progress
+add('bar_track', 'bar', 160, 12, P_NONE, [8, 6, 8, 6], null, 'ProgressBar background.', 'stretch');
+for (const k of ['leaf', 'gold', 'clay', 'sky', 'rose']) add(`bar_fill_${k}`, `barfill ${k}`, 100, 9, [0, 0, 0, 0], [6, 4, 6, 4], null, `ProgressBar fill (${k}). Leaf = growth, gold = coins/records, clay = danger, sky = energy, rose = HP.`, 'stretch');
+add('dot_off', 'dotx', 10, 10, P_NONE, null, null, 'Pager / step dot, empty.');
+add('dot_on', 'dotx on', 10, 10, P_NONE, null, null, 'Pager / step dot, done.');
+add('dot_current', 'dotx cur', 13, 13, [4, 4, 4, 4], null, null, 'Pager / step dot, current.');
+
+// Small parts
+add('keycap', 'key', 40, 32, [2, 2, 2, 4], [10, 8, 10, 10], [10, 4, 10, 6], 'Key hint (Q, W, Alt+Q).', 'stretch');
+add('keycap_recording', 'key rec', 40, 32, [6, 6, 6, 8], [10, 8, 10, 10], [10, 4, 10, 6], 'Key hint while recording a new shortcut.', 'stretch');
+for (const k of ['leaf', 'wheat', 'sky', 'clay', 'rose', 'muted']) add(`pill_${k}`, `pill ${k}`, 60, 22, P_NONE, [11, 10, 11, 10], [9, 2, 9, 2], `Status pill (${k}).`, 'stretch');
+add('badge_check', 'badge check', 24, 24, [2, 2, 2, 4], null, null, 'Done badge for card corners.');
+add('badge_dot', 'badge dot', 14, 14, [2, 2, 2, 3], null, null, 'Attention dot (unread / pending).');
+add('badge_count', 'badge count', 20, 20, [2, 2, 2, 2], [10, 10, 10, 10], [5, 0, 5, 0], 'Number badge.', 'stretch');
+add('res_slot', 'res', 140, 36, [2, 2, 2, 3], [20, 18, 20, 18], [40, 2, 14, 2], 'Resource counter slot (coins, food). Icon ring on the left.', 'stretch');
+add('res_icon_ring', 'ring', 30, 30, [2, 2, 2, 4], null, null, 'Cream ring behind a resource icon.');
+add('input_normal', 'input', 160, 38, [6, 6, 6, 6], [12, 12, 12, 12], [12, 6, 12, 6], 'LineEdit normal.', 'stretch');
+add('input_focus', 'input focus', 160, 38, [6, 6, 6, 6], [12, 12, 12, 12], [12, 6, 12, 6], 'LineEdit focus.', 'stretch');
+add('scroll_track', 'scroll', 8, 80, P_NONE, [4, 6, 4, 6], null, 'VScrollBar scroll.', 'stretch');
+add('scroll_grabber', 'grab', 8, 40, P_NONE, [4, 6, 4, 6], null, 'VScrollBar grabber.', 'stretch');
+add('scroll_grabber_hover', 'grab hov', 8, 40, P_NONE, [4, 6, 4, 6], null, 'VScrollBar grabber_highlight.', 'stretch');
+add('rule_dotted', 'rule-dot', 160, 4, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Section rule (dotted). Tile horizontally.', 'tile');
+add('rule_dashed', 'rule-dash', 160, 4, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Row separator (dashed). Tile horizontally.', 'tile');
+for (const k of ['leaf', 'sky', 'wheat', 'rose', 'clay']) add(`tile_${k}`, `tile ${k === 'leaf' ? '' : k}`, 36, 36, P_NONE, [12, 12, 12, 12], null, `Rounded icon tile (${k}) behind a 21px icon on settings rows.`, 'stretch');
+
+// Build
+const extra = document.createElement('style');
+extra.textContent = `
+  .seg-on-solo { border-radius: 9px; background: linear-gradient(180deg,#fffdf6,var(--leaf-soft)); border: 1.5px solid var(--leaf-light); box-shadow: 0 2px 0 rgba(79,107,57,.25); }
+  .slider-track-solo { border-radius: 6px; background: linear-gradient(180deg,#e6d4b4,#f2e6d0); border: 1.5px solid var(--line-strong); box-shadow: inset 0 2px 3px rgba(122,79,44,.2); }
+  .slider-fill-solo { border-radius: 6px; background: linear-gradient(180deg,var(--leaf-light),var(--leaf)); border: 1.5px solid var(--leaf-dark); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); }
+  .slider-knob-solo { border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,var(--paper-warm) 65%,var(--paper-deep)); border: 2px solid var(--leaf-dark); box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 3px 4px rgba(77,50,30,.2); }
+  .slider-knob-solo::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--leaf-light); }
+  .slider-knob-solo.is-hover { box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 0 0 4px rgba(147,180,106,.28); }
+  .slider-knob-solo.is-pressed { transform: scale(.94); }
+  .barfill { border-radius: 5px; background: linear-gradient(180deg,#b2cf8b,var(--leaf-light) 40%,var(--leaf)); box-shadow: inset 0 -2px 0 rgba(47,70,30,.2); }
+  .barfill::after { content: ""; position: absolute; left: 4px; right: 4px; top: 2px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.45); }
+  .barfill.gold { background: linear-gradient(180deg,#ffe39b,var(--wheat) 45%,var(--gold)); }
+  .barfill.clay { background: linear-gradient(180deg,#ecb08d,var(--clay-light) 45%,var(--clay)); }
+  .barfill.sky { background: linear-gradient(180deg,#c3dde2,var(--sky) 45%,var(--sky-dark)); }
+  .barfill.rose { background: linear-gradient(180deg,#f3b4ab,#e58a7f 45%,var(--radish)); }
+  .dotx { border-radius: 50%; background: var(--paper-dark); box-shadow: inset 0 1px 2px rgba(122,79,44,.25); }
+  .dotx.on { background: radial-gradient(circle at 35% 30%,#ffeab0,var(--gold)); box-shadow: 0 1px 0 var(--gold-dark); }
+  .dotx.cur { background: radial-gradient(circle at 35% 30%,#c8e0a6,var(--leaf)); box-shadow: 0 0 0 3px rgba(147,180,106,.3); }
+  .key.rec { border-color: var(--leaf); box-shadow: inset 0 -3px 0 var(--leaf-soft), 0 2px 0 var(--leaf), 0 0 0 4px rgba(147,180,106,.3); }
+  .ring { border-radius: 50%; background: var(--cream); border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.2); }
+  .grab { border-radius: 4px; background: linear-gradient(90deg,var(--wood-2),var(--wood-3)); }
+  .grab.hov { background: linear-gradient(90deg,var(--wood-1),var(--wood-2)); }
+`;
+document.head.appendChild(extra);
+
+for (const s of SPEC) {
+  const [l, t, r, b] = s.pad;
+  const wrap = document.createElement('div');
+  wrap.className = 'x';
+  wrap.style.padding = `${t}px ${r}px ${b}px ${l}px`;
+  wrap.dataset.export = s.name;
+  wrap.dataset.visible = `${s.w},${s.h}`;
+  wrap.dataset.pad = s.pad.join(',');
+  if (s.corner) wrap.dataset.slice = s.corner.map((c, i) => c + s.pad[i]).join(',');
+  if (s.content) wrap.dataset.content = s.content.join(',');
+  if (s.stretch) wrap.dataset.stretch = s.stretch;
+  wrap.dataset.note = s.note;
+  const el = document.createElement('div');
+  el.className = s.cls;
+  el.style.width = s.w + 'px';
+  el.style.height = s.h + 'px';
+  if (s.name.startsWith('btn_close')) el.innerHTML = Icons.svg('close', { inline: true, mono: true, size: 18, sw: 2.6 }).replace('stroke="currentColor"', 'stroke="#fff7e6"');
+  wrap.appendChild(el);
+  document.body.appendChild(wrap);
+}
+</script>
+</body>
+</html>

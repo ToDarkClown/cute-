@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小游戏结算弹窗（popup 模式，连珠小径）· s5_arcade_result_panel.gd · 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 480px; --h: 400px; background: transparent; }
+  .bg { position: absolute; left: 0; top: 0; width: 480px; height: 400px; border: 0; pointer-events: none; }
+  .card2 { position: absolute; left: 56px; top: 58px; width: 368px; height: 258px; border-radius: 16px; background: var(--grain), var(--fiber), linear-gradient(180deg, #fffbf2, #f3e9d3);
+    border: 2px solid #4b6238; box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(75,98,56,.3), 0 14px 28px rgba(30,20,10,.35); }
+  .st3 { position: absolute; top: 200px; width: 100px; text-align: center; }
+  .st3 .c { font: 700 9px/1 var(--font-ui); color: #8a7965; }
+  .st3 .v { margin-top: 6px; font: 700 16px/1 var(--font-ui); color: #493b2d; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bg" src="marble.html"></iframe>
+  <div class="dim" style="background:rgba(40,28,16,.45);border-radius:16px"></div>
+  <div class="card2"></div>
+  <div class="abs" style="left:78px;top:78px;font:700 19px/1 var(--font-ui);color:#493b2d">第 3 关</div>
+  <div class="abs" style="left:340px;top:76px;width:62px;height:24px;border-radius:12px;display:grid;place-items:center;font:700 11px/1 var(--font-ui);color:#4b6238;background:#eaefe1;border:1.5px solid #718a58">通关</div>
+  <div class="abs" style="left:78px;top:106px;font:500 11px/1 var(--font-ui);color:#8a7965">珠链已清空</div>
+  <div class="abs flex" style="left:78px;top:128px;align-items:baseline;gap:6px"><i data-i="coin" data-size="26" style="align-self:center"></i><span class="t-num" style="font-size:34px;color:var(--coin-ink)">+38</span><span style="font:700 11px/1 var(--font-ui);color:var(--coin-ink)">金币</span></div>
+  <div class="abs" style="left:78px;top:176px;font:500 9.5px/1 var(--font-ui);color:#a8997f">离开小游戏时结算 · 尚未入账</div>
+  <div class="abs" style="left:78px;top:192px;width:324px;border-top:2px dotted rgba(113,138,88,.5)"></div>
+  <div class="st3" style="left:78px"><div class="c">总得分</div><div class="v">1,250</div></div>
+  <div class="st3" style="left:190px"><div class="c">最高连击</div><div class="v">×7</div></div>
+  <div class="st3" style="left:302px"><div class="c">消除珠子</div><div class="v">86</div></div>
+  <span class="btn btn-primary abs" style="left:84px;top:272px;width:146px;height:36px"><i data-i="next" data-mono></i>下一关</span>
+  <span class="btn btn-secondary abs" style="left:250px;top:272px;width:146px;height:36px"><i data-i="house" data-mono></i>返回小院</span>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

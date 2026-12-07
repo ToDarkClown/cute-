@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>出征简报 (s5_campaign_view.gd show_mechanics / s7_2_battle_ui.gd add_deployment_briefing)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  .hero { display: flex; gap: 16px; padding: 12px; background: var(--grain), linear-gradient(180deg, #eef3de, #e3ebcc); border: 2px solid #a0ad7c; border-radius: 14px; position: relative; }
+  .hero::before { content: ""; position: absolute; left: -2px; top: 14px; bottom: 14px; width: 5px; border-radius: 0 3px 3px 0; background: var(--leaf); }
+  .hero .pv { position: relative; width: 250px; height: 150px; flex: none; border-radius: 11px; border: 2px solid #a0ad7c; }
+  .hero .lv { font: 400 30px/1.1 var(--font-display); color: #283e2a; margin: 2px 0 6px; }
+  .hero .goal { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 21px; color: #3b5532; }
+  .hero .goal svg { width: 24px; height: 24px; }
+  .hero .obj { font-size: 13.5px; color: #4e5a3a; margin-top: 6px; line-height: 1.55; }
+  .cards3 { display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: 12px; }
+  .bcard { padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+  .bcard.boss { background: var(--grain), linear-gradient(180deg, #fbefdd, #f8e6ce); border-color: #e7c39a; }
+  .bcard.tipc { background: var(--grain), linear-gradient(180deg, #fdf5e2, #fbf0d8); }
+  .foe { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+  .foe .mini { width: 30px; height: 30px; border-radius: 9px; background: var(--sky-soft); border: 1.5px solid #c6dadd; display: grid; place-items: center; flex: none; overflow: hidden; }
+  .foe b { margin-left: auto; font: 400 17px/1 var(--font-display); }
+  .boss .art-tag { font-size: 9px; padding: 2px 5px; left: 4px; top: 4px; }
+  .fold { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 11px; background: #fff9eb; border: 1.5px solid #d8b895; font-weight: 700; font-size: 14px; color: #493126; }
+  .fold .chev { margin-left: auto; color: var(--ink-muted); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+
+  <div class="modal paper stitch" style="left:230px;top:56px;width:820px;height:622px">
+    <div class="plaque wood"><i data-i="report" data-size="26"></i>出征简报</div>
+    <div class="btn-close"><i data-i="close" data-mono data-size="18" data-sw="2.6" style="color:#fff7e6"></i></div>
+    <div class="mbody" style="padding-top:38px;gap:12px">
+      <div class="hero">
+        <div class="art pv tone-meadow br" data-art="P-MAIN-10" data-label="关卡预览"></div>
+        <div style="flex:1;min-width:0">
+          <span class="pill leaf">第 1 章 · 小院起步</span>
+          <div class="lv">010 · 守望萝卜田</div>
+          <div class="goal"><i data-i="house"></i>守住仓库</div>
+          <div class="obj">两条入口路段同时来客，萝卜仓有 10 点生命。<br>先在两条入口路段各放一个守卫，再补治疗和减速。</div>
+        </div>
+      </div>
+
+      <div class="cards3">
+        <div class="card bcard">
+          <div class="ctitle"><i data-i="report"></i>开局一览</div>
+          <div class="kv"><span>路线 · 波次</span><b>2 · 4</b></div>
+          <div class="kv"><span>基础筹备粮</span><b>7</b></div>
+          <div class="kv"><span>守卫上限</span><b>4 位</b></div>
+        </div>
+        <div class="card bcard">
+          <div class="ctitle"><i data-i="flag"></i>来敌威胁</div>
+          <div class="foe"><span class="mini"><svg width="26" height="22" viewBox="0 0 40 34"><path d="M4 28c0-12 7-22 16-22s16 10 16 22c0 2-2 3-4 3H8c-2 0-4-1-4-3z" fill="#9fd0b8" stroke="#4a3221" stroke-width="2.5"/><circle cx="15" cy="21" r="2.4" fill="#4a3221"/><circle cx="25" cy="21" r="2.4" fill="#4a3221"/></svg></span>慢悠悠史莱姆<b>×6</b></div>
+          <div class="foe"><span class="mini" style="background:#f4e9dc;border-color:#e2cdb3"><svg width="28" height="22" viewBox="0 0 46 34"><path d="M5 27c0-11 8-19 18-19s18 8 18 19c0 2-2 3-4 3H9c-2 0-4-1-4-3z" fill="#d1b08e" stroke="#4a3221" stroke-width="2.5"/><path d="M14 11v19M23 8v22M32 11v19" stroke="#8d6a4b" stroke-width="2.5"/></svg></span>犰狳侦察员<b>×2</b></div>
+          <div class="flex gap6" style="margin-top:2px"><span class="pill clay"><i data-i="warning" data-mono></i>伏击 · 第 2 波 · 1 路 40%</span></div>
+        </div>
+        <div class="card bcard boss">
+          <div class="ctitle"><i data-i="warning"></i>首领 · 硬壳史莱姆</div>
+          <div class="flex gap10">
+            <div class="art" style="position:relative;width:80px;height:80px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff6e4,#f0d6b2)" data-art="P-ENM-03"></div>
+            <div class="ctext" style="font-size:12.5px">第 3 波从 2 号道路进场。<br>生命降至 50% 进入第二阶段。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bcard tipc">
+        <div class="ctitle"><i data-i="sparkle"></i>本关提示</div>
+        <div class="ctext">硬壳史莱姆物抗很高，优先放蘑菇投手或雾团守护。菜地里的萝卜成熟后记得收获，可以多补 2 粮。</div>
+      </div>
+      <div class="fold"><i data-i="book" data-size="20"></i>战场规则<span class="t-caption">· 双路错峰 · 首领二阶段</span><span class="chev">›</span></div>
+    </div>
+    <div class="mfoot ruled">
+      <span class="t-caption">进入布阵后仍可返回选关</span>
+      <span class="right"></span>
+      <span class="btn btn-secondary" style="width:108px;height:46px">返回</span>
+      <span class="btn btn-primary btn-lg" style="width:184px;height:46px"><i data-i="play" data-mono></i>进入布阵</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

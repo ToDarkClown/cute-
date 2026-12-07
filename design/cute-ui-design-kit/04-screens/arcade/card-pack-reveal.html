@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜卡包 · 翻卡结果与卡面 1★–5★ · play_pack (card_pack_opening.gd + card_view.gd) · 1280×720</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 1280px; --h: 720px; background: #2a2019; }
+  /* Card face: 280×392 in the game, shown here at the 0.72 fan scale (201.6×282.2). */
+  .cardw { position: absolute; width: 201.6px; height: 282.2px; border-radius: 16px; padding: 3px; box-shadow: 0 14px 24px rgba(0,0,0,.45); }
+  .cardf { position: relative; width: 100%; height: 100%; border-radius: 13px; padding: 9px; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .cardf::before { content: ""; position: absolute; inset: 0; background: var(--grain); opacity: .5; pointer-events: none; }
+  .cardf .top { width: 100%; display: flex; justify-content: space-between; align-items: center; font: 700 10.5px/1 var(--font-ui); }
+  .cardf .kind { padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.7); color: var(--ink-soft); }
+  .cardf .rar { padding: 3px 7px; border-radius: 6px; color: #fff; }
+  .cardf .med { position: relative; margin-top: 8px; width: 100%; height: 124px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 2px 6px rgba(0,0,0,.2); }
+  .cardf .med .art-tag { left: 6px; top: auto; bottom: 6px; font-size: 9px; padding: 2px 6px; }
+  .cardf .nm { margin-top: 10px; font: 400 21px/1 var(--font-display); color: var(--ink); }
+  .cardf .st { margin-top: 6px; letter-spacing: 4px; font-size: 14px; }
+  .cardf .role { margin-top: 6px; font: 500 11.5px/1 var(--font-ui); color: var(--ink-muted); }
+  .price { position: absolute; width: 201.6px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: rgba(20,14,10,.6); border: 1.5px solid rgba(255,227,155,.4); font: 400 20px/1 var(--font-display); color: #ffe39b; }
+  .newtag { position: absolute; z-index: 3; padding: 4px 10px; border-radius: 8px; background: var(--radish); color: #fff; font: 700 12px/1 var(--font-ui); box-shadow: 0 2px 0 #9c3d36; transform: rotate(8deg); }
+  .glow5 { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,227,155,.55), rgba(255,227,155,0) 65%); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="art tone-night" style="left:0;top:0;width:1280px;height:720px;border-radius:0"></div>
+  <div class="art-tag abs" style="left:12px;top:690px">ART P-CARD-10 · 林中宝库背景</div>
+
+  <div class="abs" style="left:32px;top:22px;font:400 26px/1 var(--font-display);color:#f8dfaa">萝卜卡包</div>
+  <div class="abs flex gap8" style="left:32px;top:60px;font:700 20px/1 var(--font-ui);color:#fff3d6"><i data-i="coin" data-size="22"></i>金币 <span class="t-num" style="font-size:22px;color:#ffe39b">19,740</span></div>
+  <span class="btn btn-secondary abs" style="left:1114px;top:22px;width:140px"><i data-i="exit" data-mono></i>退出小游戏</span>
+
+  <!-- value header -->
+  <div class="abs" style="left:440px;top:20px;width:400px;text-align:center">
+    <div style="font:700 15px/1 var(--font-ui);color:#f3dfb8;letter-spacing:2px">卡片总价值</div>
+    <div class="flex center gap8" style="margin-top:8px"><i data-i="coin" data-size="34"></i><span class="t-num" style="font-size:44px;color:#ffe39b;text-shadow:0 0 14px rgba(255,211,109,.5)">9,300</span></div>
+    <div style="margin-top:8px;font:500 13px/1 var(--font-ui);color:#f3dfb8">开包花费 1,900   ·   预计净收益 <b style="color:#c4e6a0">+7,400</b></div>
+  </div>
+
+  <div class="glow5" style="left:930px;top:120px;width:320px;height:360px"></div>
+  <div id="cards"></div>
+
+  <div class="abs" style="left:398px;top:594px;width:484px;height:44px;border-radius:22px;display:grid;place-items:center;font:700 16px/1 var(--font-ui);color:#fff3d6;background:rgba(20,14,10,.55);border:1.5px solid rgba(255,227,155,.35)">获得 9,300 金币 · 新收集 1 张</div>
+  <span class="btn btn-primary btn-lg abs" style="left:430px;top:645px;width:204px"><i data-i="reset" data-mono></i>再来一包</span>
+  <span class="btn btn-secondary btn-lg abs" style="left:646px;top:645px;width:204px"><i data-i="book" data-mono></i>卡牌图鉴</span>
+</div>
+<script>
+  // rarity palettes from the reward cards: fill / border / label
+  const R = [
+    ['普通', '#fffdf4', '#9b8877', '#f3ece0', 1, '#b8a998'],
+    ['精良', '#e5efd4', '#64804c', '#cfe0b0', 2, '#64804c'],
+    ['稀有', '#deedf7', '#487797', '#bcd8ea', 3, '#487797'],
+    ['史诗', '#eee2f8', '#8060a1', '#d9c6ee', 4, '#8060a1'],
+    ['传说', '#f5d889', '#ae7638', '#fbe7b0', 5, '#ae7638'],
+  ];
+  const C = [
+    ['守卫', '大嘴守卫', '近战拦截', '#d98d86', 'P-CARD-11', '+200'],
+    ['守卫', '叶帽医师', '单体治疗', '#8fae6a', 'P-CARD-12', '+400'],
+    ['来客', '果壳投筐怪', '远投后排', '#c9a06e', 'P-CARD-21', '+500'],
+    ['守卫', '雾团守护', '范围减速', '#7e9aa6', 'P-CARD-14', '+1,400'],
+    ['守卫', '萝卜猫', '结界控场', '#c2704a', 'P-CARD-18', '+6,800'],
+  ];
+  document.getElementById('cards').innerHTML = C.map(([kind, name, role, col, id, val], i) => {
+    const [rn, fill, edge, medBg, stars, lab] = R[i];
+    const x = 91 + i * 224, y = 150 - (i === 4 ? 14 : 0);
+    const outer = i === 4 ? 'conic-gradient(from 0deg,#ffd36d,#f39a7a,#c3abe0,#8fb6bf,#b2cf8b,#ffd36d)' : edge;
+    return `<div class="cardw" style="left:${x}px;top:${y}px;background:${outer};${i === 4 ? 'box-shadow:0 0 26px rgba(255,211,109,.65),0 14px 24px rgba(0,0,0,.45)' : ''}">
+      <div class="cardf" style="background:linear-gradient(180deg,${fill},${medBg})">
+        <div class="top"><span class="kind">${kind}</span><span class="rar" style="background:${lab}">${rn}</span></div>
+        <div class="med" style="background:radial-gradient(circle at 50% 40%,#fffaf0,${medBg} 75%);border:2px solid ${edge}"><span class="bun" data-bun="${col}" data-size="104"></span><span class="art-tag">ART ${id}</span></div>
+        <div class="nm">${name}</div>
+        <div class="st" style="color:${i === 4 ? '#ae7638' : '#c9a24a'}">${'★'.repeat(stars)}<span style="color:rgba(74,50,33,.18)">${'★'.repeat(5 - stars)}</span></div>
+        <div class="role">${role}</div>
+      </div></div>
+      <div class="price" style="left:${x}px;top:${y + 296}px"><i data-i="coin" data-size="20"></i>${val}</div>
+      ${i === 4 ? `<span class="newtag" style="left:${x + 150}px;top:${y - 10}px">新卡</span>` : ''}`;
+  }).join('');
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

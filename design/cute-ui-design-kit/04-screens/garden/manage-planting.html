@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 种植与托管 (s6_manage_pages.gd:345)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .auto { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+  .plot { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .plot .top { display: flex; gap: 10px; align-items: center; }
+  .plot .art { position: relative; width: 56px; height: 48px; border-radius: 10px; flex: none; }
+  .plot .art > .art-tag { display: none; }
+  .plot .ttl { font-weight: 700; font-size: 15px; }
+  .plot .st { font-size: 12.5px; color: var(--ink-muted); }
+  .plot .acts { display: flex; gap: 6px; align-items: center; }
+  .plot .select { height: 32px; width: 92px; }
+  .expand { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-style: dashed; background: var(--grain), linear-gradient(180deg, #fbf5e8, #f5ead4); }
+  .expand .art { position: relative; width: 84px; height: 56px; border-radius: 10px; flex: none; }
+  .expand .art > .art-tag { font-size: 9px; padding: 2px 5px; left: 4px; top: 4px; }
+  .fac { padding: 10px 12px; }
+  .yield { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="1" data-thumb="40">
+    <div class="h-sec"><i data-i="water"></i>自动种植<span class="aside">托管时按方案播种、浇水与收获</span></div>
+    <div class="card auto">
+      <span class="tile sky"><i data-i="water" data-mono></i></span>
+      <div class="grow"><div style="font-weight:700">自动种植方案</div><div class="t-caption">等待下一次照料 · 第一块田由你照料</div></div>
+      <span class="select">跟随心愿</span>
+      <span class="toggle on"></span>
+    </div>
+
+    <div class="h-sec"><i data-i="fence"></i>生产地<span class="aside">小院建设 · 已开垦 2 / 4 块田</span></div>
+    <div class="g2">
+      <div class="card plot">
+        <div class="top">
+          <div class="art tone-soil" data-art="P-GDN-03" data-label="生长中"><span class="abs" style="left:14px;top:8px"><i data-i="sprout" data-size="28"></i></span></div>
+          <div class="grow"><div class="ttl">第一块田 · 萝卜</div><div class="st">生长中 1:20 · 可浇水缩短 15 秒</div></div>
+        </div>
+        <div class="bar"><i style="width:56%"></i></div>
+        <div class="acts"><span class="select">萝卜</span><span class="btn btn-primary btn-sm grow"><i data-i="water" data-mono></i>浇水</span><span class="btn btn-secondary btn-sm">托管</span></div>
+      </div>
+      <div class="card plot is-selected">
+        <div class="top">
+          <div class="art tone-soil" data-art="P-GDN-04" data-label="成熟"><span class="abs" style="left:14px;top:6px"><i data-i="radish" data-size="30"></i></span></div>
+          <div class="grow"><div class="ttl">第 2 块田 · 萝卜</div><div class="st">可收获 3 株 · 45 金币</div></div>
+        </div>
+        <div class="bar gold"><i style="width:100%"></i></div>
+        <div class="acts"><span class="select">萝卜</span><span class="btn btn-accent btn-sm grow"><i data-i="sickle" data-mono></i>收获</span><span class="btn btn-secondary btn-sm" style="border-color:var(--leaf);color:var(--leaf-dark)">托管中</span></div>
+      </div>
+    </div>
+
+    <div class="card expand">
+      <div class="art tone-soil" data-art="P-GDN-15" data-label="待开垦"></div>
+      <div class="grow">
+        <div class="flex gap6"><b style="font-size:15px">第 3 块生产田</b><span class="pill leaf">可直接开垦</span></div>
+        <div class="t-caption" style="margin-top:3px">相同作物和收获节奏下，理想总产量 +50%。</div>
+      </div>
+      <span class="btn btn-primary"><i data-i="coin"></i>扩建 · 1,200 金币</span>
+    </div>
+
+    <div class="h-sec"><i data-i="tools"></i>生产设施</div>
+    <div class="g2">
+      <div class="card fac">
+        <b>当前理想产量 · 2 块田</b>
+        <div class="yield">萝卜 · 180 秒 / 株 · 15 金币 / 株 · 600 金币 / 小时<br>叶菜 · 120 秒 / 株 · 8 金币 / 株 · 480 金币 / 小时</div>
+      </div>
+      <div class="card fac">
+        <div class="flex gap6"><b>（设施名） · 1/5</b><span class="pill leaf right">每级提升</span></div>
+        <div class="t-caption">Lv.2 · 通关 G010 · 800 金币</div>
+        <span class="btn btn-secondary btn-sm" style="margin-top:6px">升至 Lv.2</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

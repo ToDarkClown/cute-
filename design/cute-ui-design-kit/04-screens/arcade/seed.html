@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>丰收果园（接种子）· play_pea (s5_seed_view.gd) · 480×400 · approved reference, kit touch-up only</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 480px; --h: 400px; border-radius: 14px; }
+  .chipx { position: absolute; height: 34px; border-radius: 12px; display: flex; align-items: center; gap: 7px; padding: 0 12px 0 8px; }
+  .seedd { position: absolute; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <!-- Orchard background (P-SEED-01): sky, tree row, grass. Approved art direction: keep. -->
+  <div class="art tone-sky" style="left:0;top:0;width:480px;height:400px;border-radius:0"></div>
+  <svg class="abs" style="left:0;top:0" width="480" height="400" viewBox="0 0 480 400">
+    <path d="M0 150c60-30 120-22 170-6 50-26 120-30 180-8 50-14 90-10 130 4V400H0z" fill="#b9d18a"/>
+    <path d="M0 196c80-18 170-12 240 0s170 10 240-6V400H0z" fill="#a9c47b"/>
+    <g opacity=".95">
+      <ellipse cx="62" cy="128" rx="46" ry="38" fill="#7f9c5a"/><rect x="56" y="150" width="12" height="40" rx="4" fill="#9c6d40"/>
+      <ellipse cx="420" cy="122" rx="50" ry="40" fill="#86a560"/><rect x="414" y="146" width="12" height="44" rx="4" fill="#9c6d40"/>
+      <circle cx="44" cy="118" r="6" fill="#e58a7f"/><circle cx="78" cy="132" r="6" fill="#ffd36d"/><circle cx="400" cy="112" r="6" fill="#e58a7f"/><circle cx="440" cy="134" r="6" fill="#e58a7f"/>
+    </g>
+    <path d="M0 330h480v70H0z" fill="#98b56c"/>
+  </svg>
+  <div class="art-tag abs" style="left:8px;top:300px">ART P-SEED-01 · 丰收果园背景</div>
+
+  <!-- falling seeds (P-SEED-02 red, -03 green, -04 golden) -->
+  <svg class="abs" style="left:0;top:0" width="480" height="400" viewBox="0 0 480 400" id="seeds"></svg>
+
+  <!-- basket (P-SEED-05) -->
+  <svg class="abs" style="left:186px;top:270px" width="96" height="64" viewBox="0 0 96 64">
+    <ellipse cx="48" cy="58" rx="40" ry="5" fill="rgba(60,40,20,.25)"/>
+    <path d="M8 20h80l-8 34a6 6 0 0 1-6 5H22a6 6 0 0 1-6-5z" fill="#cf9a5f" stroke="#6e4527" stroke-width="2"/>
+    <path d="M14 30h68M18 42h60" stroke="#a96d3e" stroke-width="2"/>
+    <path d="M28 20v38M48 20v38M68 20v38" stroke="#a96d3e" stroke-width="1.5" opacity=".6"/>
+    <rect x="4" y="14" width="88" height="10" rx="5" fill="#e58a7f" stroke="#6e4527" stroke-width="2"/>
+    <path d="M28 18c6-6 4-12 10-14M60 18c-4-6 0-12-6-14" stroke="#93b46a" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="float" style="left:278px;top:248px">连击 ×6</div>
+  <div class="float" style="left:150px;top:228px;font-size:13px;color:#fff3c4">金叶连击</div>
+
+  <!-- top HUD -->
+  <div class="chipx hud" style="left:12px;top:12px"><i data-i="flag" data-size="20"></i><span style="font:700 13px/1 var(--font-ui)">阶段 2 / 4</span></div>
+  <div class="chipx hud" style="left:178px;top:12px;width:124px;justify-content:center"><i data-i="clock" data-size="20"></i><span class="capk">剩余</span><span class="numk">1:24</span></div>
+  <div class="hud abs" style="left:340px;top:12px;width:128px;height:48px;padding:6px 10px">
+    <div class="flex between"><span class="capk">得分</span><span class="numk" style="font-size:22px">126</span></div>
+    <div class="flex between" style="margin-top:4px"><span class="capk">目标 180</span><div class="bar gold" style="width:56px;height:8px"><i style="width:70%"></i></div></div>
+  </div>
+
+  <!-- bottom panel with a notch for the toolbar -->
+  <div class="paper flat abs" style="left:8px;top:346px;width:334px;height:48px;border-radius:14px"></div>
+  <div class="abs flex gap8" style="left:18px;top:352px">
+    <span class="tile rose" style="width:34px;height:34px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 3.5c4 3 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 1.5-7 5.5-10z" fill="#e58a7f" stroke="#4a3221" stroke-width="2"/></svg></span>
+    <div><div style="font:700 12.5px/1 var(--font-ui)">红色种子</div><div class="capk" style="margin-top:5px">左键换色</div></div>
+  </div>
+  <div class="abs" style="left:136px;top:354px;width:196px">
+    <div class="flex between"><span class="capk"><i data-i="sparkle" data-size="11"></i> 丰收能量</span><span class="capk" style="color:var(--leaf-dark)">还需 8 颗</span></div>
+    <div class="bar" style="margin-top:6px;height:12px"><i style="width:62%"></i></div>
+  </div>
+  <div class="abs" style="left:344px;top:346px;width:128px;height:48px;border-radius:14px;background:linear-gradient(180deg,#e9d7b6,#f3e6cd);box-shadow:inset 0 2px 4px rgba(122,79,44,.25)"></div>
+  <div class="tb" style="left:348px;top:350px;height:32px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+</div>
+<script>
+  const seed = (x, y, c, s = 1, gold) => `<g transform="translate(${x} ${y}) scale(${s})">${gold ? '<circle r="13" fill="#ffd36d" opacity=".45"/>' : ''}<path d="M0 -10c6 5 8 10 8 14a8 8 0 0 1-16 0c0-4 2-9 8-14z" fill="${c}" stroke="#4a3221" stroke-width="1.8"/><path d="M-3 0c1-3 2-4 4-5" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none" stroke-linecap="round"/></g>`;
+  document.getElementById('seeds').innerHTML = [
+    [90, 92, '#e58a7f'], [160, 150, '#93b46a'], [232, 70, '#e58a7f'], [300, 128, '#e58a7f'], [372, 84, '#93b46a'], [420, 200, '#e58a7f'],
+    [120, 232, '#93b46a'], [240, 214, '#e58a7f', 1.05], [338, 186, '#ffd36d', 1.2, true], [60, 170, '#e58a7f', .9],
+  ].map(a => seed(...a)).join('') + '<path d="M240 214v-24M338 186v-26" stroke="#fff" stroke-width="2" stroke-dasharray="2 4" opacity=".7"/>';
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

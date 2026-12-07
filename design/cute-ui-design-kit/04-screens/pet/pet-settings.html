@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桌宠菜单 · 桌宠设置 344×565</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="../garden/garden.css">
+<link rel="stylesheet" href="pet.css">
+<style>
+  .pm { gap: 6px; }
+  .sw { min-height: 27px; }
+  .box { padding: 2px 10px; }
+  .val { font: 400 14px/1 var(--font-display); color: var(--ink-soft); width: 36px; text-align: right; }
+</style>
+</head>
+<body class="screen">
+<div class="stage desk" style="--w:344px;--h:565px">
+  <div class="pm paper">
+    <div class="pm-back"><span class="b"><i data-i="back"></i></span><span class="t">桌宠设置</span></div>
+    <div class="box">
+      <div class="sw"><span class="lb">桌宠大小 · 100%</span><div class="slider"><div class="track"><div class="fill" style="width:20%"></div></div><div class="knob" style="left:20%"></div></div></div>
+      <div class="sw" style="justify-content:flex-end;min-height:24px"><span class="btn btn-ghost btn-sm" style="height:24px;font-size:12.5px">恢复默认大小</span></div>
+    </div>
+    <div class="box">
+      <div class="sw"><span class="lb">锁定位置</span><span class="toggle"></span></div>
+      <div class="sw"><span class="lb">全屏时自动隐藏</span><span class="toggle on"></span></div>
+      <div class="sw"><span class="lb">自动低功耗</span><span class="toggle on"></span></div>
+      <div class="sw"><span class="lb">始终置顶</span><span class="toggle on"></span></div>
+    </div>
+    <div class="box">
+      <div class="sw"><span class="lb">桌宠音量</span><div class="slider" style="width:110px"><div class="track"><div class="fill" style="width:55%"></div></div><div class="knob" style="left:55%"></div></div><span class="val">55%</span></div>
+      <div class="sw"><span class="lb">静音</span><span class="toggle"></span></div>
+      <div class="sw"><span class="lb">减少动作</span><span class="toggle"></span></div>
+      <div class="sw"><span class="lb">键位反馈</span><span class="toggle on"></span></div>
+    </div>
+    <div class="segw"><span class="lb">活动范围</span><span class="seg"><span>固定位置</span><span class="on">附近活动</span><span>全屏活动</span></span></div>
+    <div class="segw"><span class="lb">陪伴方式</span><span class="seg"><span class="on">自由活动</span><span>安静陪伴</span><span>专注陪伴</span><span>休息</span></span></div>
+    <div class="segw"><span class="lb">活跃程度</span><span class="seg"><span>安静</span><span class="on">自然</span><span>活泼</span></span></div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

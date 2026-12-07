@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>花园弹珠台 · play_pinball (s5_pinball_view.gd + s5_pinball_cabinet.gd) · 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<style>
+  /* Cabinet: walnut body, paper side panels, enamel score windows, ivory keycaps. */
+  .stage { --w: 480px; --h: 400px; border-radius: 16px; background: var(--woodgrain), linear-gradient(180deg, #a5703f, #8a5a33 55%, #6e4527); }
+  .stage::after { content: ""; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 2px #5a381f, inset 0 2px 0 3px rgba(255,226,180,.35); pointer-events: none; }
+  .backglass { position: absolute; left: 9px; top: 4px; width: 462px; height: 44px; border-radius: 10px; background: linear-gradient(180deg, #5a3a22, #432a18); box-shadow: inset 0 1px 0 rgba(255,220,170,.25), 0 2px 0 rgba(0,0,0,.25); }
+  .nameplate { position: absolute; left: 11px; top: 7px; width: 166px; height: 36px; border-radius: 8px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
+    background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-deep)); border: 1.5px solid var(--brass); box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(0,0,0,.25); }
+  .nameplate .t { font: 400 17px/1 var(--font-display); color: var(--ink); }
+  .nameplate .s { font: 700 7.5px/1 var(--font-ui); color: var(--ink-muted); letter-spacing: 1px; margin-top: 3px; }
+  .win { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; border-radius: 8px; }
+  .win .cap { font: 700 7.5px/1 var(--font-ui); color: #cfe0c8; letter-spacing: 1px; opacity: .85; }
+  .win .num { font: 400 19px/1.05 var(--font-display); color: #ffe39b; text-shadow: 0 0 6px rgba(255,211,109,.45); letter-spacing: .5px; }
+  .bed { position: absolute; left: 82px; top: 44px; width: 302px; height: 308px; border-radius: 14px;
+    background: var(--woodgrain), linear-gradient(180deg, var(--wood-1), var(--wood-2) 55%, var(--wood-3)); border: 2px solid #5a381f;
+    box-shadow: inset 0 2px 0 rgba(255,236,200,.6), 0 3px 0 rgba(50,30,15,.35); }
+  .field-shade { position: absolute; left: 94px; top: 55px; width: 284px; height: 289px; border-radius: 10px; pointer-events: none;
+    box-shadow: inset 0 3px 8px rgba(40,25,10,.45), inset 0 0 0 1.5px rgba(70,45,25,.8); }
+  .side { position: absolute; border-radius: 10px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm) 70%, var(--paper-deep));
+    border: 1.5px solid #5a381f; box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 rgba(198,166,124,.35), 0 2px 0 rgba(40,25,10,.35); }
+  .cap8 { font: 700 8px/1 var(--font-ui); color: var(--ink-muted); letter-spacing: 1px; text-align: center; }
+  .medal { position: absolute; left: 18px; top: 86px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 35% 30%, #4c7460, var(--enamel) 60%, var(--enamel-deep)); box-shadow: inset 0 0 0 2px var(--brass), inset 0 0 0 3.5px #6f5520, 0 2px 0 rgba(40,25,10,.35); }
+  .medal svg { width: 28px; height: 28px; }
+  .mlist { position: absolute; left: 13px; top: 219px; width: 62px; }
+  .mlist div { height: 18.6px; display: flex; align-items: center; gap: 4px; font: 500 8.5px/1 var(--font-ui); color: var(--ink-soft); padding-left: 3px; border-radius: 5px; }
+  .mlist div i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--paper-dark); box-shadow: inset 0 1px 1px rgba(122,79,44,.3); }
+  .mlist div.done { color: var(--ink-muted); } .mlist div.done i { background: var(--leaf-light); box-shadow: 0 0 0 1px var(--leaf-dark); }
+  .mlist div.cur { background: var(--leaf-soft); color: var(--leaf-deep); font-weight: 700; box-shadow: inset 0 0 0 1px #c5d6a6; }
+  .mlist div.cur i { background: #ffd36d; box-shadow: 0 0 0 1px var(--gold-dark), 0 0 4px #ffd36d; }
+  .kv { position: absolute; left: 392px; width: 74px; display: flex; justify-content: space-between; align-items: baseline; font: 500 8.5px/1 var(--font-ui); color: var(--ink-muted); }
+  .kv b { font: 400 13px/1 var(--font-display); color: var(--ink); }
+  .guide { position: absolute; left: 389px; top: 232px; width: 78px; height: 60px; border-radius: 8px; display: grid; place-items: center; text-align: center;
+    font: 700 8.5px/1.45 var(--font-ui); color: var(--ink-soft); background: linear-gradient(180deg, #f1e2c6, #f8eedb); border: 1px solid var(--line); box-shadow: inset 0 2px 3px rgba(122,79,44,.15); }
+  .deck { position: absolute; left: 4px; top: 352px; width: 472px; height: 44px; border-radius: 10px; background: var(--woodgrain), linear-gradient(180deg, #9a6a3d, #7a4f2c); box-shadow: inset 0 1.5px 0 rgba(255,226,180,.35); }
+  .tray { position: absolute; left: 8px; top: 355px; width: 464px; height: 33px; border-radius: 8px; background: linear-gradient(180deg, #4a2f1b, #5d3c24); box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,226,180,.25); }
+  .ktray { position: absolute; left: 306px; top: 356px; width: 132px; height: 31px; border-radius: 7px; background: linear-gradient(180deg, #3d2615, #4f331f); box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
+  .ivory { position: absolute; top: 358px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
+    font: 700 9.5px/1 var(--font-ui); color: #4a3221; background: linear-gradient(180deg, #fbf5e6, #ded1b6); border: 1.5px solid #5b431c; box-shadow: inset 0 -3px 0 #c9b893, 0 2px 0 #2d1d10; }
+  .ivory kbd { font: 700 8px/1 var(--font-ui); padding: 2px 4px; border-radius: 3px; background: #4a3221; color: #fbf5e6; }
+  .ivory svg { width: 15px; height: 15px; }
+  .ivory.hold { background: linear-gradient(180deg, #f9e6a8, #e9c56a); }
+  .grip { position: absolute; left: 442px; top: 358px; width: 26px; height: 26px; }
+  /* Layer views (?layer=bg|sprites|hud) used by pinball-layers.html */
+  .checker { background: repeating-conic-gradient(#efe6d2 0 25%, #fffaf0 0 50%) 0 0 / 16px 16px; }
+  body[data-layer=bg] .stage > :not(#pf), body[data-layer=sprites] .stage > :not(#pf) { visibility: hidden; }
+  body[data-layer=bg] .stage, body[data-layer=sprites] .stage { background: repeating-conic-gradient(#efe6d2 0 25%, #fffaf0 0 50%) 0 0 / 16px 16px; }
+  body[data-layer=bg] .stage::after, body[data-layer=sprites] .stage::after { display: none; }
+  .field-empty { display: none; }
+  body[data-layer=hud] .field-empty { display: block; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <!-- Backglass -->
+  <div class="backglass"></div>
+  <div class="nameplate"><i data-i="sprout" data-size="22"></i><div><div class="t">花园弹珠台</div><div class="s">田园机械系列</div></div></div>
+  <div class="win enamel" style="left:184px;top:6px;width:142px;height:38px;flex-direction:row;align-items:center;justify-content:space-between"><span class="cap">得分</span><span class="num" style="font-size:22px">34,800</span></div>
+  <div class="win enamel" style="left:332px;top:7px;width:66px;height:36px"><span class="cap">本局</span><span class="num" style="display:flex;align-items:center;gap:3px"><svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#e4ecec" stroke="#fff" stroke-width=".8"/><circle cx="4.5" cy="4.3" r="1.4" fill="#fff"/></svg>×3</span></div>
+  <div class="win enamel" style="left:406px;top:7px;width:64px;height:36px"><span class="cap">倍率</span><span class="num">×2</span></div>
+
+  <!-- Playfield: wooden bed, painted garden (P-PIN-01) and sprites -->
+  <div class="bed"></div>
+  <svg id="pf" class="abs" style="left:0;top:0" width="480" height="400" viewBox="0 0 480 400"></svg>
+  <div class="field-shade"></div>
+  <div class="field-empty checker abs" style="left:94px;top:55px;width:284px;height:289px;border-radius:10px"></div>
+
+  <!-- Left panel: current mission -->
+  <div class="side" style="left:9px;top:56px;width:70px;height:290px"></div>
+  <div class="abs cap8" style="left:9px;top:66px;width:70px">当前任务</div>
+  <div class="medal" style="color:#ffe39b"><i data-i="seed" data-mono data-size="28"></i></div>
+  <div class="abs" style="left:9px;top:145px;width:70px;text-align:center;font:700 13px/1 var(--font-ui)">播种</div>
+  <div class="abs" style="left:9px;top:162px;width:70px;text-align:center;font:500 8.5px/1 var(--font-ui);color:var(--ink-muted)">点亮种灯</div>
+  <div class="abs t-num" style="left:9px;top:175px;width:70px;text-align:center;font-size:13px;color:var(--leaf-dark)">2 / 4</div>
+  <div class="abs dots" style="left:20px;top:192px;gap:5px"><i class="on" style="width:8px;height:8px"></i><i class="on" style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i></div>
+  <div class="abs" style="left:16px;top:211px;width:56px;border-top:1.5px dotted var(--line-strong)"></div>
+  <div class="mlist">
+    <div class="cur"><i></i>播种</div>
+    <div class="done"><i></i>灌溉</div>
+    <div class="done"><i></i>开花</div>
+    <div class="done"><i></i>丰收</div>
+    <div><i></i>风车挑战</div>
+    <div><i></i>轨道挑战</div>
+  </div>
+
+  <!-- Right panel: run progress -->
+  <div class="side" style="left:386px;top:56px;width:86px;height:290px"></div>
+  <div class="abs cap8" style="left:386px;top:66px;width:86px">本局进度</div>
+  <div class="win enamel" style="left:391px;top:88px;width:76px;height:32px;flex-direction:row;align-items:baseline;justify-content:center;gap:4px"><span class="cap" style="font-size:8px">完成</span><span class="num" style="font-size:20px">3</span><span class="cap" style="font-size:8px">项</span></div>
+  <div class="kv" style="top:132px">场上<b>1 球</b></div>
+  <div class="abs" style="left:392px;top:145px;width:74px;border-top:1px dashed var(--line)"></div>
+  <div class="kv" style="top:151px">最高<b>3,400</b></div>
+  <div class="abs pill wheat" style="left:396px;top:176px;width:66px;justify-content:center"><i data-i="sparkle" data-size="12"></i>丰收多球</div>
+  <div class="abs" style="left:389px;top:206px;width:78px;display:flex;justify-content:center;gap:3px">
+    <span class="pill muted" style="height:17px;font-size:8px;padding:0 5px">发球保护</span>
+  </div>
+  <div class="guide">长按蓄力<br>松手发球<br>点台面击球</div>
+  <span class="abs bun" data-bun="#d98b62" data-size="40" style="left:409px;top:300px"></span>
+
+  <!-- Deck -->
+  <div class="deck"></div>
+  <div class="tray"></div>
+  <div class="ivory" style="left:12px;width:84px"><i data-i="back" data-mono data-size="13" data-sw="2.6"></i>左挡 <kbd>A</kbd></div>
+  <div class="ivory" style="left:101px;width:84px">右挡 <kbd>D</kbd><i data-i="next" data-mono data-size="13" data-sw="2.6"></i></div>
+  <div class="ivory hold" style="left:190px;width:98px">按住蓄力 <kbd>Enter</kbd></div>
+  <div class="ktray"></div>
+  <div class="ivory" style="left:312px;width:36px"><i data-i="minimize" data-mono></i></div>
+  <div class="ivory" style="left:354px;width:36px"><i data-i="sound" data-mono></i></div>
+  <div class="ivory" style="left:396px;width:36px"><i data-i="exit" data-mono></i></div>
+  <svg class="grip" viewBox="0 0 26 26"><g stroke-linecap="round"><path d="M9 22L22 9M14 22L22 14M19 22L22 19" stroke="#2d2018" stroke-width="3"/><path d="M9 22L22 9M14 22L22 14M19 22L22 19" stroke="#f2ce96" stroke-width="1"/></g></svg>
+</div>
+<script src="pinball-geo.js"></script>
+<script>
+  // ?layer=bg | sprites | hud | all (default). pinball-layers.html shows the layers side by side.
+  const G = PinballGeo, layer = new URLSearchParams(location.search).get('layer') || 'all';
+  document.body.dataset.layer = layer;
+  let svg = G.defs();
+  if (layer === 'all' || layer === 'bg') svg += G.background();
+  if (layer === 'all' || layer === 'sprites') svg += G.sprites({
+    lit: [true, true, false, false], cropsDown: 1, hit: 1, raised: [false, true],
+    balls: [[252, 238]],
+  });
+  if (layer === 'sprites') svg += G.anchors();
+  if (layer === 'all') svg += `<g opacity=".5">${[[244, 256, 4], [238, 270, 3], [233, 283, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}</g>`;
+  document.getElementById('pf').innerHTML = svg;
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

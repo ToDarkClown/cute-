@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小院管理中心 · 仓库与料理 · 料理 tab (s6_manage_pages.gd:628)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="garden.css">
+<style>
+  .tabs { border-bottom: 2px solid var(--line-strong); padding-left: 6px; margin: 0 -2px; }
+  .tab { height: 34px; min-width: 96px; justify-content: center; }
+  .tab svg { flex: none; }
+  .tab.active { height: 38px; }
+  .stock { display: flex; gap: 8px; }
+  .stock .s { flex: 1; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--paper-warm); border: 1.5px solid var(--line); }
+  .stock .s svg { width: 26px; height: 26px; }
+  .stock .s .n { font: 400 18px/1 var(--font-display); margin-left: auto; }
+  .bench { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
+  .recipe { display: flex; gap: 12px; padding: 10px 12px; align-items: center; }
+  .recipe .art { position: relative; width: 64px; height: 56px; border-radius: 12px; flex: none; }
+  .recipe .art > .art-tag { display: none; }
+  .recipe .nm { font-weight: 700; font-size: 15px; }
+  .recipe .mat { font-size: 12px; color: var(--ink-muted); margin: 2px 0 6px; }
+  .fav { position: absolute; right: 10px; top: 10px; }
+</style>
+</head>
+<body class="screen">
+<div class="stage mcw" style="--w:900px;--h:640px">
+  <div class="mc paper" data-page="2" data-thumb="70">
+    <div class="tabs">
+      <span class="tab"><i data-i="tray"></i>仓库</span>
+      <span class="tab active"><i data-i="bowl"></i>料理</span>
+      <span class="tab"><i data-i="flag"></i>出征补给</span>
+    </div>
+    <div class="stock">
+      <span class="s"><i data-i="leaf"></i>叶菜<span class="n">2 份</span></span>
+      <span class="s"><i data-i="radish"></i>萝卜<span class="n">3 份</span></span>
+      <span class="s"><i data-i="seed"></i>毛豆<span class="n" style="color:var(--ink-faint)">0 份</span></span>
+    </div>
+    <div class="card bench">
+      <span class="tile wheat"><i data-i="bowl" data-mono></i></span>
+      <div class="grow"><b style="font-size:15px">料理台</b><div class="t-caption">成品 2 / 6 · 料理可喂给伙伴，也会记进口味。</div></div>
+      <div style="width:150px"><div class="bar gold"><i style="width:33%"></i></div></div>
+      <span class="t-num" style="font-size:18px">2 / 6</span>
+    </div>
+    <div class="g2">
+      <div class="card recipe">
+        <div class="art tone-paper" data-art="P-FOOD-04" data-label="叶叶卷"><span class="abs" style="left:18px;top:14px"><i data-i="leaf" data-size="28"></i></span></div>
+        <div class="grow"><div class="nm">叶叶卷</div><div class="mat">材料 叶菜1 · 库存 1 份</div><span class="btn btn-primary btn-sm">制作 1 份</span></div>
+      </div>
+      <div class="card recipe">
+        <div class="art tone-paper" data-art="P-FOOD-05" data-label="萝卜小包"><span class="abs" style="left:18px;top:14px"><i data-i="radish" data-size="28"></i></span></div>
+        <div class="grow"><div class="nm">萝卜小包</div><div class="mat">材料 萝卜1 · 库存 1 份</div><span class="btn btn-primary btn-sm">制作 1 份</span></div>
+        <span class="pill rose fav"><i data-i="heart" data-mono></i>大嘴守卫最爱</span>
+      </div>
+      <div class="card recipe is-disabled">
+        <div class="art tone-paper" data-art="P-FOOD-06" data-label="豆豆饼"><span class="abs" style="left:18px;top:14px"><i data-i="seed" data-size="28"></i></span></div>
+        <div class="grow"><div class="nm">豆豆饼</div><div class="mat">材料 毛豆1 · 库存 0 份</div><span class="btn btn-sm is-disabled">缺少毛豆</span></div>
+      </div>
+      <div class="card recipe">
+        <div class="art tone-paper" data-art="P-FOOD-07" data-label="小院拼盘"><span class="abs" style="left:18px;top:14px"><i data-i="bowl" data-size="28"></i></span></div>
+        <div class="grow"><div class="nm">小院拼盘</div><div class="mat">材料 叶菜1 + 萝卜1 + 毛豆1 · 库存 0 份</div><span class="btn btn-sm is-disabled">制作 1 份</span></div>
+      </div>
+    </div>
+    <div class="foot-note"><i data-i="info"></i>料理不会自动消耗；喂食在伙伴页面。</div>
+  </div>
+</div>
+<script src="manage.js"></script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

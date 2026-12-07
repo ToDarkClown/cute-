@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桌宠菜单 · 装扮 392×430</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="../garden/garden.css">
+<link rel="stylesheet" href="pet.css">
+<style>
+  .tabs2 { display: flex; gap: 4px; }
+  .tabs2 span { flex: 1; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--ink-soft); background: var(--paper-deep); border: 1.5px solid var(--line); }
+  .tabs2 span.on { color: #fff9ed; font-weight: 700; background: linear-gradient(180deg, #8fae6a, #526b41); border-color: #3c5329; box-shadow: 0 2px 0 #3c5329; }
+  .og { overflow: hidden; flex: 1; min-height: 0; align-content: start; display: grid; grid-template-columns: repeat(3, 108px); gap: 8px; justify-content: center; }
+  .oc { width: 108px; height: 112px; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .oc .pv { position: relative; width: 58px; height: 58px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #fffdf6, var(--paper-deep)); border: 1.5px solid var(--line); }
+  .oc .nm { font-size: 12.5px; font-weight: 700; }
+  .oc .st { font-size: 11.5px; font-weight: 700; display: flex; align-items: center; gap: 3px; color: var(--coin-ink); }
+  .oc .st svg { width: 13px; height: 13px; }
+  .oc .st.use { color: var(--leaf-dark); } .oc .st.own { color: var(--ink-muted); }
+</style>
+</head>
+<body class="screen">
+<!-- Outfit names and prices are samples. -->
+<div class="stage desk" style="--w:392px;--h:430px">
+  <div class="pm paper">
+    <div class="pm-back"><span class="b"><i data-i="back"></i></span><span class="t">萝卜猫 · 装扮</span></div>
+    <div class="tabs2"><span>皮肤</span><span class="on">头饰</span><span>配色</span><span>光效</span></div>
+    <div class="og">
+      <div class="card oc is-selected"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">小草帽</span><span class="st use"><i data-i="check"></i>使用中</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">小花冠</span><span class="st own">已拥有</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">铃铛发卡</span><span class="st"><i data-i="coin"></i>120</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">叶子帽</span><span class="st"><i data-i="coin"></i>90</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">蝴蝶结</span><span class="st"><i data-i="coin"></i>150</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">萝卜发夹</span><span class="st"><i data-i="coin"></i>200</span></div>
+
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">小星星</span><span class="st"><i data-i="coin"></i>80</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">云朵帽</span><span class="st"><i data-i="coin"></i>180</span></div>
+      <div class="card oc"><span class="pv"><span class="bun" data-bun="#c2704a" data-size="50"></span></span><span class="nm">樱桃夹</span><span class="st"><i data-i="coin"></i>240</span></div>
+    </div>
+    <div class="foot-note" style="justify-content:center"><i data-i="info"></i>点卡片立即换上；未拥有的装扮会先试穿。</div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

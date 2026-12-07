@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>守住萝卜田 · 设计系统「小院手账」</title>
+<link rel="stylesheet" href="../src/kit.css">
+<link rel="stylesheet" href="../src/screens.css">
+<style>
+  body { background: #efe6d2; }
+  .sheet { width: 1600px; padding: 36px 40px 44px; background: var(--grain), linear-gradient(180deg, #f4ecd9, #efe4cc); display: flex; flex-direction: column; gap: 22px; }
+  .head { display: flex; align-items: flex-end; gap: 18px; }
+  .head .sub { color: var(--ink-muted); font-size: 14px; padding-bottom: 6px; max-width: 1100px; }
+  .cols { display: grid; gap: 22px; align-items: start; }
+  .box { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .sw-row { display: flex; gap: 8px; }
+  .sw { flex: 1; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); background: #fff; }
+  .sw i { display: block; height: 54px; }
+  .sw span { display: block; padding: 5px 7px 6px; font: 500 11px/1.3 Consolas, monospace; color: var(--ink-soft); }
+  .sw span b { display: block; font: 700 12px/1.3 var(--font-ui); color: var(--ink); }
+  .fam { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; }
+  .fam .t-micro { text-transform: uppercase; }
+  .type-row { display: grid; grid-template-columns: 110px 1fr 120px; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1.5px dashed var(--line); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row code { font: 500 11px/1 Consolas, monospace; color: var(--ink-muted); }
+  .mat { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .mat > div { height: 110px; display: flex; align-items: flex-end; padding: 10px 12px; font-weight: 700; font-size: 13px; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  .rule { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .rule b { color: var(--ink); }
+  .ok svg, .no svg { width: 22px; height: 22px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .compare .cap { font-size: 12.5px; color: var(--ink-muted); margin-top: 6px; }
+  .flat-card { background: #fff8e9; border: 2px solid #e0cbaa; border-radius: 12px; padding: 12px 14px; font: 700 16px/1.4 "Noto Sans SC"; color: #4a3221; }
+  .flat-card .chk { margin-top: 8px; display: inline-flex; gap: 6px; align-items: center; font-weight: 400; font-size: 14px; }
+  .flat-card .chk::before { content: ""; width: 16px; height: 16px; border: 2px solid #8b7457; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <span class="plaque wood"><i data-i="book" data-size="26"></i>设计系统 · 小院手账</span>
+    <span class="sub">一套「手账纸 + 小木牌 + 菜园叶绿」的材质语言。界面像一本贴满便签的田园手账：纸有纹理，牌是木头的，按钮像压扁的叶片糖；光从左上来，所有描边是暖棕色，不用纯黑。</span>
+  </div>
+
+  <div class="cols" style="grid-template-columns: 1.25fr 1fr">
+    <div class="paper box">
+      <div class="sec"><i data-i="pot" data-mono></i>色板 Palette</div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#4a3221"></i><span><b>ink 墨</b>#4a3221</span></div>
+        <div class="sw"><i style="background:#6b5038"></i><span><b>ink-soft</b>#6b5038</span></div>
+        <div class="sw"><i style="background:#8b7457"></i><span><b>ink-muted</b>#8b7457</span></div>
+        <div class="sw"><i style="background:#b39f84"></i><span><b>ink-faint</b>#b39f84</span></div>
+        <div class="sw"><i style="background:#c6a67c"></i><span><b>line-strong</b>#c6a67c</span></div>
+        <div class="sw"><i style="background:#e0cbaa"></i><span><b>line</b>#e0cbaa</span></div>
+      </div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#fffcf4"></i><span><b>cream</b>#fffcf4</span></div>
+        <div class="sw"><i style="background:#fff8e9"></i><span><b>paper 纸</b>#fff8e9</span></div>
+        <div class="sw"><i style="background:#fbf1dd"></i><span><b>paper-warm</b>#fbf1dd</span></div>
+        <div class="sw"><i style="background:#f3e6cd"></i><span><b>paper-deep</b>#f3e6cd</span></div>
+        <div class="sw"><i style="background:#e9d7b6"></i><span><b>paper-dark</b>#e9d7b6</span></div>
+        <div class="sw"><i style="background:#efe6d2"></i><span><b>desk 底</b>#efe6d2</span></div>
+      </div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#edf3de"></i><span><b>leaf-soft</b>#edf3de</span></div>
+        <div class="sw"><i style="background:#93b46a"></i><span><b>leaf-light</b>#93b46a</span></div>
+        <div class="sw"><i style="background:#6f8f4f"></i><span><b>leaf 主色</b>#6f8f4f</span></div>
+        <div class="sw"><i style="background:#4f6b39"></i><span><b>leaf-dark</b>#4f6b39</span></div>
+        <div class="sw"><i style="background:#d98b62"></i><span><b>clay-light</b>#d98b62</span></div>
+        <div class="sw"><i style="background:#c2704a"></i><span><b>clay 强调</b>#c2704a</span></div>
+      </div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#e2bd76"></i><span><b>wheat 麦</b>#e2bd76</span></div>
+        <div class="sw"><i style="background:#ffd36d"></i><span><b>coin 金币</b>#ffd36d</span></div>
+        <div class="sw"><i style="background:#896007"></i><span><b>coin-ink</b>#896007</span></div>
+        <div class="sw"><i style="background:#8fb6bf"></i><span><b>sky 天</b>#8fb6bf</span></div>
+        <div class="sw"><i style="background:#c98a86"></i><span><b>rose 玫</b>#c98a86</span></div>
+        <div class="sw"><i style="background:#d9675f"></i><span><b>radish 萝卜</b>#d9675f</span></div>
+      </div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#e8c08a"></i><span><b>wood-1</b>#e8c08a</span></div>
+        <div class="sw"><i style="background:#cf9a5f"></i><span><b>wood-2</b>#cf9a5f</span></div>
+        <div class="sw"><i style="background:#a96d3e"></i><span><b>wood-3</b>#a96d3e</span></div>
+        <div class="sw"><i style="background:#6e4527"></i><span><b>wood-edge</b>#6e4527</span></div>
+        <div class="sw"><i style="background:#2f4a3a"></i><span><b>enamel 珐琅</b>#2f4a3a</span></div>
+        <div class="sw"><i style="background:#c9a24a"></i><span><b>brass 黄铜</b>#c9a24a</span></div>
+      </div>
+      <div class="t-caption">用色比例：纸色 70% · 木与描边 15% · 叶绿 10%（唯一主行动色） · 陶土 / 金币 / 天蓝 / 玫瑰 5%（状态与稀有度）。珐琅 + 黄铜只用于游乐园机台计分窗。</div>
+    </div>
+
+    <div class="col gap16">
+      <div class="paper box">
+        <div class="sec"><i data-i="textsize" data-mono></i>字体 Type</div>
+        <div class="fam"><span class="t-micro">Display</span><span class="t-h1">站酷快乐体 · 守住萝卜田 012500</span></div>
+        <div class="fam"><span class="t-micro">UI</span><span style="font-size:16px"><b style="font-weight:700">思源黑体 Bold</b> · <span style="font-weight:500">Medium</span> · Regular 守卫营帐</span></div>
+        <div>
+          <div class="type-row"><code>display 34</code><span class="t-display">守护胜利</span><code>标题横幅、CTA</code></div>
+          <div class="type-row"><code>h1 26</code><span class="t-h1">萝卜天赋树</span><code>弹窗标题牌</code></div>
+          <div class="type-row"><code>h2 18 / 700</code><span class="t-h2">守卫营帐</span><code>区块标题</code></div>
+          <div class="type-row"><code>h3 15 / 700</code><span class="t-h3">大嘴守卫</span><code>卡片 / 行标题</code></div>
+          <div class="type-row"><code>body 14</code><span class="t-body">成熟作物可以收粮，也可以交货。</span><code>正文</code></div>
+          <div class="type-row"><code>caption 12.5</code><span class="t-caption">放大界面文字，长内容可滚动查看</span><code>说明</code></div>
+          <div class="type-row"><code>micro 11</code><span class="t-micro">普通 · 白　保底 3/25 包</span><code>角标</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper box">
+    <div class="sec"><i data-i="leaf" data-mono></i>材质 Materials（光从左上：顶部 2px 高光，底部 3px 硬投影 + 柔和投影）</div>
+    <div class="mat">
+      <div class="paper flat" style="border-radius:14px">纸 paper · 面板 / 弹窗</div>
+      <div class="well">凹槽 well · 列表 / 统计</div>
+      <div class="card">卡片 card · 可点击</div>
+      <div class="wood" style="border-radius:14px;color:#fff7e6;text-shadow:0 2px 0 #6e4527">木 wood · 标题牌 / 栏杆</div>
+      <div class="enamel" style="color:#ffe7a6">珐琅 enamel · 机台计分</div>
+    </div>
+  </div>
+
+  <div class="cols" style="grid-template-columns: 1fr 1fr">
+    <div class="paper box">
+      <div class="sec"><i data-i="check" data-mono></i>规则 Rules</div>
+      <div class="rules">
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>一屏一个主按钮。</b>叶绿只给「开始守护 / 进入布阵 / 确认」这类主行动；其余用纸色次按钮。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>设置类用「行」不用「卡」。</b>图标块 + 名称 + 一句说明 + 右侧控件，行高 52，行间虚线。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>开关用拨动开关，</b>不用写着「已开启 / 已关闭」的复选框。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>弹窗都有木牌标题和木质关闭钮，</b>标题牌压在纸边上，让每个弹窗一眼可认。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>数字用展示字体</b>（金币、分数、倍率），文字用思源黑体真实粗细。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>插画是图片，界面是切图，</b>动画和数据交给代码；不要再用 draw_* 画场景。</span></div>
+        <div class="rule"><span class="no"><i data-i="close" style="color:#b4553c"></i></span><span><b>不用纯黑描边和纯白底。</b>最深是墨色 #4a3221，最白是奶油 #fffcf4。</span></div>
+        <div class="rule"><span class="no"><i data-i="close"></i></span><span><b>不用 FontVariation 加粗。</b>合成粗体会糊边；随包带 Medium / Bold 字重文件。</span></div>
+      </div>
+    </div>
+    <div class="paper box">
+      <div class="sec"><i data-i="swap" data-mono></i>前后对比 Before / After</div>
+      <div class="compare">
+        <div>
+          <div class="flat-card">大字号<div style="font-weight:400;font-size:13px;color:#665447">放大界面文字，长内容可滚动查看。</div><div class="chk">已关闭</div></div>
+          <div class="cap">现在：一个设置一张平卡，StyleBoxFlat，合成粗体，复选框写状态。</div>
+        </div>
+        <div>
+          <div class="card" style="padding:2px 14px"><div class="row"><span class="tile wheat"><i data-i="textsize" data-mono></i></span><div><div class="name">大字号</div><div class="hint">放大界面文字，长内容可滚动</div></div><div class="ctl"><span class="toggle"></span></div></div></div>
+          <div class="cap">之后：纸纹卡片里的设置行，图标块定位，拨动开关表达状态。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../src/icons.js"></script>
+<script src="../src/ui.js"></script>
+</body>
+</html>

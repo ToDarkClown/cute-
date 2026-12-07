@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小游戏结算页（page 模式，花园弹珠台主题）· s5_arcade_result_panel.gd · 480×400</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="arcade.css">
+<style>
+  .stage { --w: 480px; --h: 400px; background: #efe6d2; border-radius: 16px; --acc: #b99654; --deep: #7d5f2c; --soft: #f5eedf; }
+  .sheet { position: absolute; left: 12px; top: 8px; width: 456px; height: 384px; border-radius: 20px; background: var(--grain), var(--fiber), linear-gradient(180deg, #fffbf2, #f3e9d3);
+    border: 2px solid var(--deep); box-shadow: inset 0 2px 0 #fff, 0 4px 0 rgba(125,95,44,.25), 0 10px 20px rgba(60,40,20,.18); }
+  .sheet::after { content: ""; position: absolute; inset: 6px; border-radius: 15px; border: 1.5px dashed rgba(185,150,84,.5); }
+  .c9 { position: absolute; font: 700 9px/1 var(--font-ui); color: #8a7965; letter-spacing: .5px; }
+  .v15 { position: absolute; font: 700 15px/1 var(--font-ui); color: #493b2d; }
+  .chipA { position: absolute; height: 24px; padding: 0 10px; border-radius: 12px; display: flex; align-items: center; gap: 5px; font: 700 11px/1 var(--font-ui); color: var(--deep); background: var(--soft); border: 1.5px solid var(--acc); }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <div class="sheet"></div>
+  <!-- corner vines and wheat (procedural in game) -->
+  <svg class="abs" style="left:12px;top:8px" width="456" height="384" viewBox="0 0 456 384">
+    <path d="M430 14c-10 18-30 22-36 40M430 14c4 14-2 24 2 36" stroke="#93b46a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="402" cy="40" rx="6" ry="3.4" fill="#b2cf8b" transform="rotate(-40 402 40)"/><ellipse cx="420" cy="28" rx="6" ry="3.4" fill="#b2cf8b" transform="rotate(30 420 28)"/>
+    <path d="M18 370c14-10 20-24 22-40" stroke="#c9a24a" stroke-width="2" fill="none"/>
+    <ellipse cx="38" cy="334" rx="3" ry="6" fill="#e2bd76" transform="rotate(20 38 334)"/><ellipse cx="33" cy="346" rx="3" ry="6" fill="#e2bd76" transform="rotate(30 33 346)"/><ellipse cx="44" cy="344" rx="3" ry="6" fill="#e2bd76" transform="rotate(-20 44 344)"/>
+  </svg>
+
+  <!-- title -->
+  <div class="abs" style="left:26px;top:12px;width:20px;height:20px" id="glyph"></div>
+  <div class="abs" style="left:50px;top:13px;font:700 18px/1 var(--font-ui);color:#493b2d">花园弹珠台</div>
+  <div class="abs" style="left:50px;top:37px;font:500 9.5px/1 var(--font-ui);color:#8a7965">新纪录！ · 本局完成 3 项任务</div>
+
+  <!-- chip + coin hero -->
+  <div class="chipA" style="left:28px;top:62px"><i data-i="flag" data-size="13"></i>本局结束</div>
+  <div class="c9" style="left:30px;top:96px">本局获得</div>
+  <div class="abs flex" style="left:28px;top:108px;align-items:baseline;gap:6px"><span class="t-num" style="font-size:44px;color:var(--coin-ink)">+86</span><span style="font:700 11px/1 var(--font-ui);color:var(--coin-ink)">金币</span></div>
+  <div class="abs flex" style="left:244px;top:88px;width:200px;justify-content:flex-end;gap:6px;font:700 12px/1 var(--font-ui);color:#8a7965"><i data-i="coin" data-size="16"></i>余额 12,426</div>
+  <div class="abs" style="left:28px;top:172px;width:416px;border-top:2px dotted rgba(185,150,84,.55)"></div>
+
+  <!-- stats (2 columns) -->
+  <div class="c9" style="left:28px;top:190px">本局得分</div><div class="v15" style="left:28px;top:202px">34,800 分</div>
+  <div class="c9" style="left:152px;top:190px">最高连击</div><div class="v15" style="left:152px;top:202px">×12</div>
+  <div class="c9" style="left:28px;top:224px">完成任务</div><div class="v15" style="left:28px;top:236px">3 项</div>
+  <div class="c9" style="left:152px;top:224px">丰收多球</div><div class="v15" style="left:152px;top:236px">2 次</div>
+
+  <!-- record column -->
+  <div class="c9" style="left:300px;top:190px">最高纪录</div>
+  <div class="abs" style="left:300px;top:203px;font:700 20px/1 var(--font-ui);color:#493b2d">34,800</div>
+  <div class="abs" style="left:402px;top:192px;width:50px;height:20px;border-radius:10px;display:grid;place-items:center;font:700 10px/1 var(--font-ui);color:#fff;background:var(--radish);box-shadow:0 2px 0 #9c3d36">新纪录</div>
+  <div class="bar gold abs" style="left:300px;top:230px;width:140px;height:7px"><i style="width:100%"></i></div>
+  <div class="c9" style="left:300px;top:244px;color:var(--leaf-dark)">刷新纪录</div>
+
+  <!-- rewards -->
+  <div class="abs flex gap6" style="left:28px;top:264px;font:700 11px/1 var(--font-ui);color:#493b2d"><i data-i="satchel" data-size="15"></i>出征补给 +1 · 2 / 3</div>
+  <div class="abs" style="left:360px;top:263px;width:92px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:4px;font:700 10px/1 var(--font-ui);color:var(--deep);background:var(--soft);border:1.5px solid var(--acc)"><i data-i="sparkle" data-size="11"></i>花园徽章 +1</div>
+  <div class="abs" style="left:28px;top:284px;font:500 8.5px/1 var(--font-ui);color:#a8997f">补给目标 5000 分 ✓  ·  补给目标 20000 分 ✓</div>
+
+  <!-- companion reply -->
+  <div class="abs flex gap8" style="left:28px;top:298px"><span class="art" style="position:relative;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1.5px solid var(--acc);display:grid;place-items:center"><span class="bun" data-bun="#c2704a" data-size="22"></span></span>
+    <div class="tip tail-left" style="padding:5px 10px;font-size:10.5px;max-width:none">伙伴 · 三朵花都开好了！再来一局吧？</div></div>
+
+  <!-- actions -->
+  <span class="btn btn-primary abs" style="left:24px;top:338px;width:130px;height:38px"><i data-i="reset" data-mono></i>再玩一局</span>
+  <div class="tb" style="left:348px;top:342px;height:30px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
+</div>
+<script>
+  // pinball theme glyph: a small flower
+  let g = '<svg width="20" height="20" viewBox="-10 -10 20 20">';
+  for (let k = 0; k < 6; k++) g += `<ellipse cx="0" cy="-5" rx="3.2" ry="4.6" fill="#f4b9a3" stroke="#7d5f2c" stroke-width="1" transform="rotate(${k * 60})"/>`;
+  document.getElementById('glyph').innerHTML = g + '<circle r="3" fill="#ffe39b" stroke="#7d5f2c" stroke-width="1"/></svg>';
+</script>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>

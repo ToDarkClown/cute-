@@ -11,6 +11,7 @@ const COLORS := {
 	"dust": Color("d8c49a"), "leaf_hit": Color("b7d98a"), "spore": Color("d9b57a"),
 	"splash": Color("8fd8d2"), "seal_hit": Color("f4d79a"), "chime": Color("ffe08a"),
 	"mend": Color("c6eaa0"), "strike": Color("f2dcc0"),
+	"enemy_contact": Color("fff3d3"), "whistle_impact": Color("ffe4a4"),
 }
 const NAMES := {
 	"attack_up": "攻速提升", "attack_down": "攻速降低",
@@ -19,9 +20,9 @@ const NAMES := {
 }
 const MAX_BURSTS := 32
 const MAX_SHOTS := 14
-const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike"]
+const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike", "enemy_contact", "whistle_impact"]
 const STYLE_BUDGET := {"dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
-	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4}
+	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4, "enemy_contact": 4, "whistle_impact": 1}
 const SHOT_STYLES := {
 	"longneck": "leaf", "deepseek": "water", "claude": "paper",
 	"mushroom": "spore", "healer": "mend", "fog": "mist",
@@ -147,6 +148,30 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 	var tint: Color = COLORS[style]
 	var reach := radius * (.55 + .85 * ease(time, .45))
 	match style:
+		"enemy_contact":
+			# Brief broken edges leave the struck character readable.
+			var spread := radius * (.38 + .60 * ease(time, .50))
+			for angle in [-2.38, -1.46, -.55]:
+				var ray := Vector2.from_angle(angle)
+				var start := point + ray * spread
+				var tip := start + ray * (8.5 * (1.0 - .55 * time))
+				draw_line(start + Vector2(0, 1), tip + Vector2(0, 1), Color(.22, .20, .11, .78 * opacity), 4.2, true)
+				draw_line(start, tip, Color(tint, opacity), 2.2, true)
+		"whistle_impact":
+			# Two outward breaths focus one target. Keep the centre clear.
+			for i in range(2):
+				var beat := clampf((time - i * .18) / .72, 0, 1)
+				var edge := radius * (.42 + .76 * ease(beat, .45))
+				var alpha := (.5 + .5 * smoothstep(.0, .13, beat)) * (1.0 - smoothstep(.52, 1.0, beat))
+				if i > 0 and time < .18:
+					alpha = 0.0
+				for angle in [-2.65, .52]:
+					draw_arc(point, edge, angle, angle + 1.03, 20, Color(.22, .24, .14, alpha * opacity), 5.2 - i, true)
+					draw_arc(point, edge, angle, angle + 1.03, 20, Color(tint, alpha * opacity), 2.5 - i * .6, true)
+			for i in range(3):
+				var ray := Vector2.from_angle(-2.4 + i * .86)
+				var tip := point + ray * radius * (.7 + time * .45)
+				draw_line(tip - ray * 7, tip, Color(tint, .85 * (1.0 - time) * opacity), 2.4, true)
 		"dust":
 			draw_circle(point, reach * .72, Color(tint, .22 * opacity), true, -1, true)
 			for index in range(6):

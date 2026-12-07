@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>守护奖励 · 选卡 (s5_menus.gd reward)</title>
+<link rel="stylesheet" href="../../src/kit.css">
+<link rel="stylesheet" href="../../src/screens.css">
+<link rel="stylesheet" href="main.css">
+<style>
+  .bgframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; filter: blur(1.5px); }
+  /* Rarity frames: fill / border from s5_menus.gd, plus a gem pip and a top band in the rarity tone. */
+  .rc { --f: #fffdf4; --e: #9b8877; --band: #efe6d4; --gem: #c9bba5;
+    position: relative; height: 372px; border-radius: 18px; padding: 12px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    background: var(--grain), linear-gradient(180deg, #fffdf8, var(--f) 40%); border: 3px solid var(--e);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.75), 0 4px 0 var(--e), 0 12px 20px rgba(77,50,30,.18); }
+  .rc::before { content: ""; position: absolute; left: 3px; right: 3px; top: 3px; height: 46px; border-radius: 14px 14px 0 0; background: linear-gradient(180deg, var(--band), transparent); }
+  .rc .hdr { position: relative; width: 100%; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; color: var(--e); }
+  .rc .hdr .key { min-width: 28px; height: 28px; font-size: 14px; }
+  .rc .gem { margin-left: auto; width: 20px; height: 20px; transform: rotate(45deg); border-radius: 5px; background: linear-gradient(135deg, #fff, var(--gem)); border: 2px solid var(--e); }
+  .rc .pic { position: relative; width: 150px; height: 120px; border-radius: 16px; display: grid; place-items: end center; overflow: hidden; margin-top: 4px;
+    background: radial-gradient(circle at 50% 40%, #fffef8, var(--f) 70%); border: 2px solid color-mix(in srgb, var(--e) 45%, white); }
+  .rc .pic.icon { place-items: center; }
+  .rc .ttl { font-size: 23px; font-weight: 900; margin-top: 4px; }
+  .rc .chg { font: 400 21px/1.1 var(--font-display); color: var(--leaf-deep); }
+  .rc .lim { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+  .rc .tipx { font-size: 13.5px; color: #695a48; line-height: 1.45; margin-top: auto; padding-top: 8px; border-top: 1.5px dashed color-mix(in srgb, var(--e) 40%, white); width: 100%; }
+  .rc.white { --f: #fffdf4; --e: #9b8877; --band: #efe6d4; --gem: #d8ccb8; }
+  .rc.green { --f: #e5efd4; --e: #64804c; --band: #d2e3b6; --gem: #a9c97f; }
+  .rc.blue { --f: #deedf7; --e: #487797; --band: #c4ddee; --gem: #8dbbd9; }
+  .rc.purple { --f: #eee2f8; --e: #8060a1; --band: #ddc9ef; --gem: #b69ad6; }
+  .rc.rainbow { --f: #f5d889; --e: #ae7638; --band: #fbe6ae; --gem: #ffd36d; border-color: transparent;
+    background: var(--grain) padding-box, linear-gradient(180deg, #fffcf0, #fbefc8 40%) padding-box,
+      conic-gradient(from 0deg, #e58a7f, #ffd36d, #93b46a, #8fb6bf, #b69ad6, #e58a7f) border-box; }
+  .rc.focus { transform: translateY(-8px); box-shadow: inset 0 0 0 3px rgba(255,255,255,.75), 0 0 0 5px rgba(143,182,191,.45), 0 6px 0 var(--e), 0 18px 28px rgba(77,50,30,.25); }
+  .legend { display: flex; gap: 8px; align-items: center; }
+  .legend .rc { height: 30px; width: 96px; padding: 0; justify-content: center; border-radius: 10px; font-size: 12px; font-weight: 900; color: var(--e); flex-direction: row; box-shadow: 0 2px 0 var(--e); }
+  .legend .rc::before { display: none; }
+</style>
+</head>
+<body class="screen">
+<div class="stage">
+  <iframe class="bgframe" src="battle-prep.html"></iframe>
+  <div class="dim"></div>
+
+  <div class="modal paper stitch" style="left:130px;top:62px;width:1020px;height:604px">
+    <div class="plaque wood"><i data-i="gift" data-size="26"></i>守护奖励 · 选择一张</div>
+    <div class="mbody" style="padding-top:44px;gap:14px">
+      <div class="flex between">
+        <span class="t-caption">守住第 2 波！挑一张改良卡，准备下一波。</span>
+        <div class="legend"><span class="rc white">普通 · 白</span><span class="rc green">精良 · 绿</span><span class="rc blue">稀有 · 蓝</span><span class="rc purple">史诗 · 紫</span><span class="rc rainbow">传说 · 彩</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:6px 6px 0">
+        <div class="rc green">
+          <div class="hdr"><span class="key">1</span>精良 · 绿<span class="gem"></span></div>
+          <div class="pic"><span class="bun" data-bun="#d98d86" data-size="110"></span></div>
+          <div class="ttl">大嘴守卫 · 厚皮</div>
+          <div class="chg">生命 +20%</div>
+          <div class="lim">本场最多叠加 2 次</div>
+          <div class="tipx">守在两路交汇处时，能多扛住一轮冲锋。</div>
+        </div>
+        <div class="rc blue focus">
+          <div class="hdr"><span class="key">2</span>稀有 · 蓝<span class="gem"></span></div>
+          <div class="pic icon art" style="position:relative" data-art="P-MAIN-08"><i data-i="target" data-size="64"></i></div>
+          <div class="ttl">哨声集火 · 回响</div>
+          <div class="chg">共享次数 +1</div>
+          <div class="lim">本场 1 次</div>
+          <div class="tipx">哨声后 3 秒内，全体守卫攻速 +15%。</div>
+        </div>
+        <div class="rc rainbow">
+          <div class="hdr"><span class="key">3</span>传说 · 彩<span class="gem"></span></div>
+          <div class="pic"><span class="bun" data-bun="#c2704a" data-size="110"></span></div>
+          <div class="ttl">萝卜猫 · 结界加固</div>
+          <div class="chg">结界吸收 +3</div>
+          <div class="lim">本场 1 次 · 不可替换</div>
+          <div class="tipx">结界破裂时，周围来客减速 1 秒。</div>
+        </div>
+      </div>
+      <span class="art-tag" style="position:relative;align-self:flex-start;left:0;top:0">ART P-MAIN-04 · 稀有度卡框 ×5（彩框为动态描边）</span>
+    </div>
+    <div class="mfoot ruled">
+      <span class="keys"><span class="key">1</span><span class="key">2</span><span class="key">3</span></span>
+      <span class="t-caption">选卡 · 方向键与 Enter 也可操作</span>
+      <span class="right"></span>
+      <span class="btn btn-ghost">稍后选择 · Esc</span>
+      <span class="btn btn-secondary">跳过本次改良</span>
+    </div>
+  </div>
+</div>
+<script src="../../src/icons.js"></script>
+<script src="../../src/ui.js"></script>
+</body>
+</html>
