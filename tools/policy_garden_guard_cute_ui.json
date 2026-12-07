@@ -948,18 +948,6 @@
       "target": "res://assets/garden_guard/ui/cute_kit/icons/mono/keyboard.svg",
       "token": "mono/keyboard"
     },
-    "mono/minus": {
-      "canvas": [
-        24,
-        24
-      ],
-      "consumer": "game/scripts/garden_guard/s6_manage_center.gd",
-      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
-      "sha256": "1efdb8ebbe715740d9ae35dcec5031b67a703cf0e98b08cc3db9416284a8cf8f",
-      "source": "design/cute-ui-design-kit/03-icons/svg/mono/minus.svg",
-      "target": "res://assets/garden_guard/ui/cute_kit/icons/mono/minus.svg",
-      "token": "mono/minus"
-    },
     "mono/motion": {
       "canvas": [
         24,
@@ -1007,18 +995,6 @@
       "source": "design/cute-ui-design-kit/03-icons/svg/mono/sound.svg",
       "target": "res://assets/garden_guard/ui/cute_kit/icons/mono/sound.svg",
       "token": "mono/sound"
-    },
-    "mono/speed": {
-      "canvas": [
-        24,
-        24
-      ],
-      "consumer": "game/scripts/garden_guard/s6_manage_pages.gd",
-      "provenance": "Project-owner supplied Claude design kit, archived 2026-12-07.",
-      "sha256": "e1be9b98a0757ac0bf3ffab5b8c926c33fd63e6f0b5a1e17d73a5df8569391b6",
-      "source": "design/cute-ui-design-kit/03-icons/svg/mono/speed.svg",
-      "target": "res://assets/garden_guard/ui/cute_kit/icons/mono/speed.svg",
-      "token": "mono/speed"
     },
     "mono/textsize": {
       "canvas": [
