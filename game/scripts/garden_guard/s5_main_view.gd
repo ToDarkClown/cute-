@@ -420,7 +420,6 @@ func build_level_sign() -> void:
 	sign.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(18))
 	sign.focus_mode=Control.FOCUS_ALL
 	sign.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	sign.tooltip_text="查看章节、关卡与守护进度"
 	sign.accessibility_name="当前章节与进度"
 	sign.pressed.connect(app.show_levels)
 	add_child(sign)
@@ -432,26 +431,30 @@ func build_level_sign() -> void:
 	flag.size = Vector2(22, 22)
 	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sign.add_child(flag)
-	level_chapter=app.label(sign,"",Vector2(38,4),9)
-	level_chapter.size=Vector2(200,13)
+	level_chapter=app.label(sign,"",Vector2(38,2),9)
+	level_chapter.size=Vector2(146,15)
 	level_chapter.clip_text=true
-	level_chapter.add_theme_color_override("font_color",Color("f4e2bd"))
+	level_chapter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	level_chapter.add_theme_color_override("font_color",Color("4e2f1e"))
 	level_chapter.name="LevelChapter"
-	level_name=app.label(sign,"",Vector2(38,17),16)
+	level_name=app.label(sign,"",Vector2(38,20),16)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
-	level_name.size=Vector2(200,23)
+	level_name.size=Vector2(226,23)
 	level_name.clip_text=true
+	level_name.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	level_name.add_theme_color_override("font_color",Color("fff7e2"))
+	level_name.add_theme_color_override("font_outline_color",Color("724623"))
+	level_name.add_theme_constant_override("outline_size",2)
 	level_name.name="LevelName"
 	level_bar=LevelProgress.new()
-	level_bar.position=Vector2(38,43)
+	level_bar.position=Vector2(38,46)
 	level_bar.size=Vector2(244,4)
 	level_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	sign.add_child(level_bar)
-	level_progress=app.label(sign,"",Vector2(152,22),10)
-	level_progress.size=Vector2(96,15)
+	level_progress=app.label(sign,"",Vector2(194,2),10)
+	level_progress.size=Vector2(70,15)
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	level_progress.add_theme_color_override("font_color",Color("f7e9c8"))
+	level_progress.add_theme_color_override("font_color",Color("4e2f1e"))
 	level_progress.name="LevelProgress"
 
 func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, edge: Color, tip: String) -> Label:
@@ -1649,6 +1652,11 @@ func refresh_level_sign() -> void:
 		var waves: int=maxi(m.level().waves.size(),1)
 		ratio=float(mini(m.state.battle.wave,waves))/float(waves)
 		level_progress.text="第 %d 波" % mini(m.state.battle.wave+1,waves)
+	var sign: Button=level_name.get_parent()
+	var detail := "%s\n%s · %s" % [level_chapter.text, level_name.text, level_progress.text]
+	if sign.accessibility_description != detail:
+		sign.accessibility_description=detail
+		sign.tooltip_text="%s\n查看章节与关卡" % detail
 	level_bar.ratio=ratio
 	level_bar.queue_redraw()
 

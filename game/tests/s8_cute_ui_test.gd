@@ -203,6 +203,36 @@ func battle_result_checks() -> void:
 	check(app.model.state.profile.coins == wallet, "presenting result leaves wallet stable")
 	app.close_modal()
 
+func level_plaque_checks() -> void:
+	var level: Dictionary = app.model.level()
+	var original_name: String = level.name
+	level.name = "暮色山谷的萝卜守卫联合巡逻与秋日收获演练"
+	for spec in [[1.0, false, "normal"], [.75, true, "minimum-large-text"]]:
+		app.model.state.settings.large_text = spec[1]
+		app.refresh_text_size()
+		app.set_main_window_scale(spec[0])
+		await frames()
+		var plaque := app.main_view.get_node("LevelPlaque") as Button
+		var chapter := plaque.get_node("LevelChapter") as Label
+		var title := plaque.get_node("LevelName") as Label
+		var progress := plaque.get_node("LevelProgress") as Label
+		check(title.text == level.name and progress.text.begins_with("已守"), "plaque shows the current level and campaign progress")
+		check(not title.get_rect().intersects(progress.get_rect()), "level title leaves progress room at " + spec[2])
+		check(not chapter.get_rect().intersects(progress.get_rect()), "chapter leaves progress room at " + spec[2])
+		check(title.clip_text and title.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS,
+			"long names show an ellipsis")
+		check(plaque.tooltip_text.contains(level.name) and plaque.tooltip_text.contains(progress.text),
+			"the plaque tooltip gives the full title and progress")
+		plaque.grab_focus()
+		await capture("battle-plaque-" + spec[2], root)
+		await key(KEY_ENTER)
+		check(app.modal_open, "plaque opens the level picker with the keyboard")
+		app.close_modal()
+	level.name = original_name
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+	app.set_main_window_scale(1.0)
+
 func compact_menu_check() -> void:
 	var body: VBoxContainer = app.open_compact_menu(300, 190, true, true)
 	Journal.settings_row(body, "桌宠设置", "按当前窗口内容适配纸面和投影。", "mono/help", "tile_wheat")
@@ -242,7 +272,6 @@ func arcade_capture() -> void:
 	await capture("arcade-result", app.companion_window)
 	if not baseline:
 		var result_panel: Control = app.desktop_view.get_node("ArcadeResultPanel")
-		result_panel.set_meta(&"journal_surface", true)
 		app.notify("成就达成 · 花园试手")
 		await frames()
 		var coins: Label = result_panel.find_child("ArcadeCoinResult", true, false)
@@ -268,6 +297,7 @@ func run() -> void:
 		asset_checks()
 		await settings_checks()
 		await battle_result_checks()
+		await level_plaque_checks()
 	app.main_view.get_node("GardenModeButton").pressed.emit()
 	await frames()
 	app.desktop_view.garden_menu_button.pressed.emit()
