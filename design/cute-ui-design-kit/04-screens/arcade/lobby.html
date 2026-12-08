@@ -2,166 +2,154 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>萝卜游乐园 · 大厅 (s5_arcade_hub.gd + s7_lobby_cards.gd) · 1280×720</title>
+<title>萝卜游乐园 · 大厅 v2「田园游园会」(s5_arcade_hub.gd + s7_lobby_cards.gd) · 1280×720</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <style>
-  .stage { --w: 1280px; --h: 720px; background: linear-gradient(180deg, #e3f0e9 0, #eef2e2 190px, #eef2e2 694px, #ceded0 694px, #ceded0 696px, #dfe9ca 696px); }
-  /* hanging sign */
-  .sign { position: absolute; left: 132px; top: 0; width: 248px; height: 64px; }
-  .sign .rope { position: absolute; top: -4px; width: 3px; height: 20px; background: repeating-linear-gradient(180deg, #a98057 0 3px, #7a5534 3px 5px); border-radius: 2px; }
-  .sign .board { position: absolute; left: 4px; top: 10px; width: 240px; height: 52px; border-radius: 12px; }
-  .sign .face { position: absolute; left: 14px; top: 15px; width: 220px; height: 42px; border-radius: 8px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px;
-    background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-deep)); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(198,166,124,.4), 0 1px 0 rgba(110,69,39,.5); }
-  .sign .t { font: 400 22px/1 var(--font-display); color: var(--ink); }
-  .sign .s { font: 500 9.5px/1 var(--font-ui); color: var(--ink-muted); margin-top: 3px; letter-spacing: .5px; }
-  .nail { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff1cf, var(--brass) 55%, #7c5a1d); }
-  /* chips */
-  .chip { position: absolute; height: 46px; border-radius: 12px; display: flex; align-items: center; }
-  .chip .cap { font: 500 10.5px/1 var(--font-ui); color: var(--ink-muted); }
-  .chip .nm { font: 700 15px/1.2 var(--font-ui); color: var(--ink); }
-  /* featured cards */
-  .feat { position: absolute; overflow: hidden; box-shadow: 0 4px 0 rgba(60,40,20,.18), 0 12px 24px rgba(60,40,20,.18); border: 2px solid rgba(74,50,33,.55); }
-  .feat .cover { position: absolute; inset: 0; border-radius: 0; }
-  .feat .kick { font: 700 11px/1 var(--font-ui); letter-spacing: 2px; opacity: .85; }
-  .feat .ttl { font-family: var(--font-display); line-height: 1.1; }
-  .feat .bl { font: 500 13px/1.4 var(--font-ui); opacity: .92; }
-  .feat .st { display: inline-flex; align-items: center; gap: 6px; font: 700 12px/1 var(--font-ui); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); }
-  .feat.dark { color: #fff8ea; } .feat.dark .ttl { text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-  .feat .act { position: absolute; font: 700 13px/1 var(--font-ui); display: flex; align-items: center; gap: 4px; }
-  .chev { position: absolute; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,250,240,.9); border: 1.5px solid rgba(74,50,33,.4); }
-  .chev svg { width: 16px; height: 16px; }
-  /* divider */
-  .divider { position: absolute; left: 0; top: 372px; width: 1280px; height: 36px; background: #e8eddc; }
-  .dtag { position: absolute; left: 24px; top: 376px; width: 176px; height: 30px; border-radius: 10px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 0; }
-  .dtag .stripe { width: 4px; height: 18px; border-radius: 2px; background: var(--leaf); margin-left: 0; }
-  /* tiles */
-  .tile-card { position: absolute; width: 400px; height: 142px; border-radius: 15px; overflow: hidden; border: 2px solid rgba(74,50,33,.5); box-shadow: 0 3px 0 rgba(60,40,20,.16), 0 8px 16px rgba(60,40,20,.12); }
-  .tile-card .cover { position: absolute; inset: 0; border-radius: 0; }
-  .tile-card .chev { z-index: 2; }
-  .tile-card .plate { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; padding: 9px 14px 0; background: var(--grain), linear-gradient(180deg, rgba(255,250,240,.96), rgba(251,241,221,.98)); border-top: 1.5px solid var(--line-strong); }
-  .tile-card .plate .nm { font: 400 19px/1 var(--font-display); color: var(--ink); }
-  .tile-card .plate .mt { font: 500 12px/1 var(--font-ui); color: var(--ink-muted); margin-top: 6px; }
-  .tile-card .plate .acc { position: absolute; left: 0; top: 10px; width: 4px; height: 36px; border-radius: 0 3px 3px 0; }
-  .badge2 { position: absolute; right: 14px; top: 10px; height: 22px; padding: 0 10px 0 8px; border-radius: 7px; display: flex; align-items: center; gap: 5px; font: 700 11px/1 var(--font-ui); color: var(--ink);
-    background: linear-gradient(180deg, #fffdf6, var(--paper-warm)); border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.25); }
-  .badge2 i { width: 7px; height: 7px; border-radius: 50%; }
-  .locked .cover { filter: grayscale(.85) brightness(1.05) opacity(.6); }
-  .motif { position: absolute; inset: 0; }
+  .stage { --w: 1280px; --h: 720px; background: #f2f0dc; }
+  .sv { position: absolute; line-height: 0; }
+  .sv > svg { display: block; }
+  .cover { position: absolute; overflow: hidden; background: #cfd8c0; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tx { position: absolute; white-space: nowrap; }
+  .cap { font: 500 10.5px/1 var(--font-ui); color: var(--ink-muted); }
+  .disp { font-family: var(--font-display); font-weight: 400; color: var(--ink); line-height: 1.1; }
+  .tagtx { position: absolute; height: 22px; display: flex; align-items: center; gap: 4px; font: 700 11px/1 var(--font-ui); }
+  .tagtx svg { width: 12px; height: 12px; }
+  .act { display: flex; align-items: center; gap: 3px; font: 700 12.5px/1 var(--font-ui); }
+  .act svg { width: 14px; height: 14px; }
+  .mascot { position: absolute; display: block; }
 </style>
 </head>
 <body class="screen">
-<div class="stage">
-  <!-- distant hills (part of P-ARC-01 backdrop) -->
-  <div class="art tone-sky br" style="left:0;top:0;width:1280px;height:190px;border-radius:0;opacity:.9" data-art="P-ARC-01" data-label="大厅天空与远山"></div>
-
-  <!-- header -->
-  <span class="btn btn-secondary btn-sm abs" style="left:24px;top:14px;width:98px;padding:0 8px"><i data-i="back" data-mono data-size="16"></i>返回主线</span>
-  <div class="sign">
-    <span class="rope" style="left:40px"></span><span class="rope" style="left:204px"></span>
-    <div class="board wood"></div>
-    <div class="face"><i data-i="sprout" data-size="26"></i><div><div class="t">萝卜游乐园</div><div class="s">守住萝卜田 · 田园集市</div></div></div>
-    <span class="nail" style="left:9px;top:16px"></span><span class="nail" style="left:233px;top:16px"></span><span class="nail" style="left:9px;top:50px"></span><span class="nail" style="left:233px;top:50px"></span>
-  </div>
-  <div class="chip hud" style="left:884px;top:12px;width:186px">
-    <span style="width:3px;height:24px;border-radius:2px;background:var(--leaf);margin:0 9px 0 9px"></span>
-    <div class="grow"><div class="cap">最近游玩</div><div class="nm">花园弹珠台</div></div>
-    <span class="chev" style="position:relative;width:24px;height:24px;margin-right:10px;background:var(--paper-deep)"><i data-i="next" data-mono data-size="14"></i></span>
-  </div>
-  <div class="chip hud" style="left:1088px;top:12px;width:168px;padding-left:9px;gap:9px">
-    <i data-i="coin" data-size="28"></i>
-    <div><div class="cap">金币</div><div class="t-num" style="font-size:22px;line-height:1.05;color:var(--coin-ink)">12,340</div></div>
-  </div>
-
-  <!-- featured: hero (the peek companion sits behind its top edge) -->
-  <span class="abs bun" data-bun="#e8c08a" data-size="76" style="left:528px;top:24px"></span>
-  <div class="feat dark" style="left:24px;top:78px;width:620px;height:294px;border-radius:20px">
-    <div class="art cover tone-cover" data-art="P-ARC-11" data-label="泡泡龙封面 620×294" style="--a:#4ea3b8;--b:#0f3d4c"><svg class="motif" id="m-bubble" viewBox="0 0 620 294"></svg></div>
-    <div class="abs" style="inset:0;background:linear-gradient(90deg, rgba(15,61,76,.86) 0, rgba(15,61,76,.6) 34%, rgba(15,61,76,0) 64%)"></div>
-    <div class="abs kick" style="left:26px;top:30px">游乐园精选</div>
-    <div class="abs ttl" style="left:24px;top:48px;font-size:40px">泡泡龙</div>
-    <div class="abs bl" style="left:26px;top:100px">晶体三消 · 悬空掉落连锁</div>
-    <div class="abs st" style="left:24px;top:128px"><i data-i="trophy" data-size="15"></i>最高 1280 分 · 到达第 6 关 · 通关 5</div>
-    <span class="btn btn-primary btn-lg abs" style="left:24px;top:228px;width:168px;height:42px">进入泡泡龙<i data-i="next" data-mono data-size="16"></i></span>
-  </div>
-
-  <!-- featured: side cards -->
-  <div class="feat dark" style="left:664px;top:78px;width:600px;height:141px;border-radius:17px;background:#12382a">
-    <div class="art cover tone-cover" data-art="P-ARC-12" data-label="水果机封面" style="left:204px;--a:#3f8b68;--b:#12382a"><svg class="motif" id="m-bulbs" viewBox="0 0 396 141"></svg></div>
-    <div class="abs" style="left:204px;top:0;width:114px;height:141px;background:linear-gradient(90deg,#12382a,rgba(18,56,42,0))"></div>
-    <div class="abs kick" style="left:18px;top:16px">机台热场</div>
-    <div class="abs ttl" style="left:16px;top:34px;font-size:26px">跑灯水果机</div>
-    <div class="abs bl" style="left:18px;top:70px">跑灯停格 · 环形灯盘</div>
-    <div class="abs act" style="left:18px;top:110px;color:#ffe39b">进入机台 <i data-i="next" data-mono data-size="14"></i></div>
-  </div>
-  <div class="feat" style="left:664px;top:231px;width:600px;height:141px;border-radius:17px;background:#e6f2f8;border-color:rgba(42,95,126,.45)">
-    <div class="art cover tone-cover" data-art="P-ARC-13" data-label="萝卜空战封面" style="left:204px;--a:#86c3e6;--b:#2a5f7e"><svg class="motif" id="m-cloud" viewBox="0 0 396 141"></svg></div>
-    <div class="abs" style="left:204px;top:0;width:114px;height:141px;background:linear-gradient(90deg,#e6f2f8,rgba(230,242,248,0))"></div>
-    <div class="abs kick" style="left:18px;top:16px;color:#2f6f8f">高空航线</div>
-    <div class="abs ttl" style="left:16px;top:34px;font-size:26px;color:#1f4a63">萝卜空战</div>
-    <div class="abs bl" style="left:18px;top:70px;color:#4c7086">驾驶萝卜战机 · 击毁航线首领</div>
-    <div class="abs" style="left:18px;top:91px;font:700 12px/1 var(--font-ui);color:#2f6f8f">最高 12500 分 · 通关 3</div>
-    <div class="abs act" style="left:18px;top:114px;color:#2c6382">继续航线 <i data-i="next" data-mono data-size="14"></i></div>
-  </div>
-
-  <!-- divider with bunting -->
-  <div class="divider"></div>
-  <svg class="abs" id="bunting" style="left:212px;top:372px" width="1042" height="36" viewBox="0 0 1042 36"></svg>
-  <div class="dtag hud"><span class="stripe"></span><span style="font:700 14px/1 var(--font-ui)">更多游乐项目</span><span class="pill muted right" style="margin-right:0">6 项</span></div>
-  <span class="abs bun" data-bun="#f0c27a" data-size="80" style="left:540px;top:300px"></span>
-
-  <!-- 3 × 2 grid -->
-  <div id="grid"></div>
-</div>
+<div class="stage" id="stage"></div>
+<script src="../../src/art.js"></script>
+<script src="../../src/games/lobby.js"></script>
 <script>
-  // Cover motifs: quick placeholders for the painted covers (P-ARC-11…19).
-  const M = {
-    bubble: (w, h) => [...Array(16)].map((_, i) => { const x = 300 + ((i * 97) % 300), y = 30 + ((i * 53) % 230), r = 14 + (i * 7) % 22; return `<circle cx="${x}" cy="${y}" r="${r}" fill="${['#bfe3ea', '#f6c7b8', '#d9ecb6', '#ffe39b'][i % 4]}" fill-opacity=".85" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><circle cx="${x - r / 3}" cy="${y - r / 3}" r="${r / 4}" fill="#fff" fill-opacity=".7"/>`; }).join(''),
-    bulbs: () => [...Array(22)].map((_, i) => { const a = i / 22 * Math.PI * 2; return `<circle cx="${230 + Math.cos(a) * 120}" cy="${70 + Math.sin(a) * 52}" r="7" fill="${i % 3 ? '#ffe39b' : '#f39a7a'}" stroke="#fff3da" stroke-width="1.5"/>`; }).join('') + `<rect x="170" y="45" width="120" height="50" rx="10" fill="#1d4a37" stroke="#ffe39b" stroke-width="2"/>`,
-    cloud: () => `<path d="M140 90c-22 0-22-30 0-30 4-22 40-22 46-4 18-8 36 4 30 22 16 2 14 28-6 28H150c-12 0-18-8-10-16z" fill="#fff" fill-opacity=".9"/><path d="M300 50c-14 0-14-18 0-18 3-14 26-14 30-2 12-4 22 4 18 14 10 2 8 18-4 18h-40c-8 0-12-6-4-12z" fill="#fff" fill-opacity=".75"/><g transform="translate(250 92) rotate(-18)"><path d="M0 0c10-14 30-14 40 0-10 14-30 14-40 0z" fill="#f39a7a" stroke="#4a3221" stroke-width="2"/><path d="M-6 0l-10-8M-6 0l-10 8" stroke="#93b46a" stroke-width="4" stroke-linecap="round"/></g>`,
-    reels: () => [0, 1, 2].map(i => `<rect x="${150 + i * 66}" y="34" width="56" height="74" rx="10" fill="#fff8ea" stroke="#ffe39b" stroke-width="3"/><circle cx="${178 + i * 66}" cy="71" r="14" fill="${['#e58a7f', '#ffd36d', '#93b46a'][i]}"/>`).join(''),
-    fan: () => [-24, -8, 8, 24].map((a, i) => `<rect x="236" y="22" width="56" height="80" rx="8" fill="${['#e8dcf7', '#fff8ea', '#ffe39b', '#d9ecb6'][i]}" stroke="#4a3221" stroke-width="2" transform="rotate(${a} 264 120)"/>`).join(''),
-    seeds: () => [...Array(14)].map((_, i) => { const x = 160 + (i * 61) % 220, y = 14 + (i * 37) % 100; return `<path d="M${x} ${y}c6 5 8 10 8 14a8 8 0 0 1-16 0c0-4 2-9 8-14z" fill="${i % 3 ? '#e58a7f' : '#93b46a'}" stroke="#4a3221" stroke-width="1.5"/>`; }).join('') + `<path d="M210 120c20 12 80 12 100 0l-8 18h-84z" fill="#cf9a5f" stroke="#4a3221" stroke-width="2"/>`,
-    marble: () => [...Array(12)].map((_, i) => { const t = i / 11, x = 140 + t * 230, y = 70 + Math.sin(t * 6) * 28; return `<circle cx="${x}" cy="${y}" r="11" fill="${['#e58a7f', '#8fb6bf', '#ffd36d', '#93b46a'][i % 4]}" stroke="#4a3221" stroke-width="1.5"/>`; }).join(''),
-    ball: () => [...Array(15)].map((_, i) => `<rect x="${150 + (i % 5) * 44}" y="${22 + Math.floor(i / 5) * 22}" width="40" height="18" rx="5" fill="${['#f6c7a0', '#e8c08a', '#d9ecb6'][Math.floor(i / 5)]}" stroke="#4a3221" stroke-width="1.5"/>`).join('') + `<circle cx="262" cy="104" r="8" fill="#fff" stroke="#4a3221" stroke-width="1.5"/>`,
-    pinball: () => [[200, 60, '#f4b9a3'], [260, 46, '#c3abe0'], [232, 96, '#f5c552']].map(([x, y, c]) => [...Array(6)].map((_, k) => `<ellipse cx="${x}" cy="${y - 10}" rx="7" ry="10" fill="${c}" stroke="#4a3221" stroke-width="1.3" transform="rotate(${k * 60} ${x} ${y})"/>`).join('') + `<circle cx="${x}" cy="${y}" r="7" fill="#fff3c4" stroke="#4a3221" stroke-width="1.3"/>`).join(''),
+  // Covers / mascots: the game's own art (game/assets/garden_guard_s7_lobby). Opened inside the
+  // repo (design/cute-ui-design-kit/...) the relative path works; otherwise the public raw URL.
+  const SRC = ['../../../../game/assets/garden_guard_s7_lobby/', 'https://raw.githubusercontent.com/ToDarkClown/cute-/main/game/assets/garden_guard_s7_lobby/'];
+  const img = (name, extra = '') => `<img src="${SRC[0]}${name}.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${SRC[1]}${name}.png'}" ${extra}>`;
+  const L = Lobby, A = Art;
+  const GAMES = {
+    play_bubble: { accent: '#4ea3b8', deep: '#0f3d4c', focus: [.6, .515] },
+    play_fruit: { accent: '#3f8b68', deep: '#12382a', focus: [.56, .47] },
+    play_sky: { accent: '#86c3e6', deep: '#2a5f7e', focus: [.6, .445] },
+    play_slots: { accent: '#c08a52', deep: '#3a1c18', focus: [.5, .48] },
+    play_pack: { accent: '#a98ad6', deep: '#33234a', focus: [.5, .4] },
+    play_pea: { accent: '#9dc45f', deep: '#2b431f', focus: [.56, .49] },
+    play_marble: { accent: '#7fae7a', deep: '#213a2a', focus: [.5, .46] },
+    play_ball: { accent: '#e08a4e', deep: '#4a2415', focus: [.5, .59] },
+    play_pinball: { accent: '#63b3a6', deep: '#1d3f3c', focus: [.5, .6] },
   };
-  document.getElementById('m-bubble').innerHTML = M.bubble();
-  document.getElementById('m-bulbs').innerHTML = M.bulbs();
-  document.getElementById('m-cloud').innerHTML = M.cloud();
-  // bunting: sagging string with triangle flags
+  const at = (x, y, html, z = '') => `<div class="sv" style="left:${x}px;top:${y}px;${z}">${html}</div>`;
+  const cover = (id, x, y, w, h, radius, extra = '') => {
+    const f = GAMES[id].focus;
+    return `<div class="cover" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${radius};${extra}">${img(id, `style="object-position:${f[0] * 100}% ${f[1] * 100}%"`)}</div>`;
+  };
+  let h = '';
+
+  // ---------------------------------------------------------------- background
+  h += at(0, 0, L.background());
+
+  // ---------------------------------------------------------------- header
+  h += at(24, 12, L.backBtn('normal'));
+  h += `<div class="tx" style="left:44px;top:12px;width:62px;height:31px;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--font-ui);color:var(--ink)">返回主线</div>`;
+  h += at(132, 0, L.sign());
+  h += `<div class="tx" style="left:145px;top:15px;width:222px;height:41px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+          <div class="disp" style="font-size:22px">萝卜游乐园</div>
+          <div style="font:500 9.5px/1 var(--font-ui);color:var(--ink-muted);letter-spacing:1px">守住萝卜田 · 田园游园会</div></div>`;
+  // recent ticket stub
+  h += at(881, 9, L.chipRecent('normal'));
+  h += `<span class="tx" style="left:893px;top:23px;width:3px;height:24px;border-radius:2px;background:var(--leaf-light)"></span>`;
+  h += `<div class="tx cap" style="left:903px;top:18px">最近游玩</div>`;
+  h += `<div class="tx" style="left:903px;top:31px;font:700 15px/1.1 var(--font-ui);color:var(--ink)">花园弹珠台</div>`;
+  h += `<div class="tx" style="left:1046px;top:25px;color:var(--leaf-dark)"><i data-i="next" data-mono data-size="15"></i></div>`;
+  // coin purse
+  h += at(1085, 9, L.chipWallet());
+  h += `<div class="tx" style="left:1098px;top:20px"><i data-i="coin" data-size="26"></i></div>`;
+  h += `<div class="tx cap" style="left:1132px;top:17px">金币</div>`;
+  h += `<div class="tx t-num" style="left:1132px;top:30px;font-size:21px;line-height:1;color:var(--coin-ink)">6,000</div>`;
+
+  // ---------------------------------------------------------------- featured: hero stall
+  h += cover('play_bubble', 30, 84, 608, 282, '12px');
+  h += at(19, 74, L.frameWood(620, 294, 'normal'));
+  h += at(36, 96, L.note(244, 248, { tape: 'leaf' }));
   {
-    let s = '<path d="M0 4Q260 18 521 4T1042 4" fill="none" stroke="#a98057" stroke-width="1.5"/>';
-    const cols = ['#e58a7f', '#ffd36d', '#93b46a', '#8fb6bf', '#f4b9a3'];
-    for (let i = 0; i < 40; i++) {
-      const x = 10 + i * 26, y = 4 + 14 * Math.sin(((x % 521) / 521) * Math.PI);
-      s += `<path d="M${x} ${y}l9 0l-4.5 13z" fill="${cols[i % 5]}" stroke="#7a5534" stroke-width=".8"/>`;
-    }
-    document.getElementById('bunting').innerHTML = s;
+    const nx = 40, ny = 104;
+    const rb = A.svg(128, 28, A.ribbon(0, 0, 128, 28, { base: '#ec948a', light: '#f8c3b9', dark: '#c96b60', stitch: false }));
+    h += at(nx + 12, ny + 14, rb);
+    h += `<div class="tx" style="left:${nx + 26}px;top:${ny + 15}px;width:100px;height:19px;display:flex;align-items:center;justify-content:center;font:700 11.5px/1 var(--font-ui);color:#fffaf2;letter-spacing:2px;text-shadow:0 1px 0 rgba(150,70,60,.45)">游乐园精选</div>`;
+    h += `<div class="tx disp" style="left:${nx + 16}px;top:${ny + 50}px;font-size:40px">泡泡龙</div>`;
+    h += `<div class="tx" style="left:${nx + 18}px;top:${ny + 102}px;font:500 13px/1 var(--font-ui);color:var(--ink-soft)">晶体三消 · 悬空掉落连锁</div>`;
+    h += `<div class="tx" style="left:${nx + 16}px;top:${ny + 126}px"><span class="pill wheat"><i data-i="trophy" data-size="13"></i>最高 1280 分 · 第 6 关</span></div>`;
+    h += `<div class="tx" style="left:${nx + 16}px;top:${ny + 156}px;font:500 11.5px/1 var(--font-ui);color:var(--ink-muted)">已通关 5 次 · 今日还没玩过</div>`;
+    h += `<span class="btn btn-primary btn-lg abs" style="left:${nx + 16}px;top:${ny + 186}px;width:176px;height:44px;font-size:16px">进入泡泡龙<i data-i="next" data-mono data-size="16"></i></span>`;
   }
-  // 3 × 2 grid from s7_arcade_lobby.json tile order
+  // awning over the stall + peeking companion
+  h += at(12, 56, L.awning(19, 'rose').svg);
+  h += `<div class="mascot" style="left:550px;top:8px;width:62px;height:68px">${img('peek', 'style="width:100%;height:100%;object-fit:contain"')}</div>`;
+
+  // ---------------------------------------------------------------- featured: side stalls
+  const side = (id, y, panel, tape, kick, kickCol, title, blurb, action, actCol) => {
+    let s = `<div class="abs" style="left:670px;top:${y + 6}px;width:588px;height:129px;border-radius:11px;background:${panel}"></div>`;
+    s += cover(id, 864, y + 6, 394, 129, '0 11px 11px 0');
+    s += `<div class="abs" style="left:864px;top:${y + 6}px;width:110px;height:129px;background:linear-gradient(90deg, ${panel}, ${panel}00)"></div>`;
+    s += at(659, y - 4, L.frameWood(600, 141, 'normal'));
+    s += at(672, y + 4, L.note(190, 117, { tape }));
+    const nx = 676, ny = y + 12;
+    s += `<div class="tx" style="left:${nx + 14}px;top:${ny + 12}px;font:700 10.5px/1 var(--font-ui);letter-spacing:2px;color:${kickCol}">${kick}</div>`;
+    s += `<div class="tx disp" style="left:${nx + 13}px;top:${ny + 27}px;font-size:25px">${title}</div>`;
+    s += `<div class="tx" style="left:${nx + 14}px;top:${ny + 62}px;font:500 12px/1 var(--font-ui);color:var(--ink-soft)">${blurb}</div>`;
+    s += `<div class="tx act" style="left:${nx + 14}px;top:${ny + 86}px;color:${actCol}">${action}<i data-i="next" data-mono data-size="14"></i></div>`;
+    return s;
+  };
+  h += side('play_fruit', 78, '#12382a', 'wheat', '机台热场', 'var(--clay)', '跑灯水果机', '跑灯停格 · 环形灯盘', '进入机台', 'var(--leaf-dark)');
+  h += side('play_sky', 231, '#d6e9f2', 'rose', '高空航线', 'var(--sky-dark)', '萝卜空战', '驾驶萝卜战机 · 击毁首领', '选择航线', 'var(--leaf-dark)');
+
+  // ---------------------------------------------------------------- divider: sign + garland + greeter
+  h += at(24, 376, L.sectionSign());
+  h += `<div class="tx" style="left:56px;top:376px;height:27px;display:flex;align-items:center;font:700 13.5px/1 var(--font-ui);color:var(--ink)">更多游乐项目</div>`;
+  h += `<div class="tx" style="left:150px;top:380px"><span class="pill muted" style="height:19px;padding:0 7px;font-size:11px">6 项</span></div>`;
+  h += at(212, 374, L.garland(8).svg);
+  for (const x of [205, 1245]) h += at(x, 371.5, A.svg(14, 14, A.flower(7, 7, 5, { petal: A.C.cream, center: A.C.coin, sw: .9 })));
+  // greeter + speech bubble
+  h += at(404, 296, L.speech());
+  h += `<div class="tx" style="left:418px;top:304px;width:106px;height:24px;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--font-ui);color:var(--ink)">今天玩点什么呀？</div>`;
+  h += `<div class="abs" style="left:552px;top:378px;width:58px;height:9px;border-radius:50%;background:rgba(74,50,33,.18)"></div>`;
+  h += `<div class="mascot" style="left:543px;top:300px;width:75px;height:84px">${img('greeter', 'style="width:100%;height:100%;object-fit:contain"')}</div>`;
+
+  // ---------------------------------------------------------------- 3 x 2 ticket grid
   const T = [
-    ['摇杆老虎机', '三轴 · 摇杆 · 8 条线', '#c08a52', '#3a1c18', 'reels', 'P-ARC-14', { lock: true }],
-    ['萝卜卡包', '五张闪卡 · 星级折算', '#a98ad6', '#33234a', 'fan', 'P-ARC-15', { badge: ['待开卡包', '#a98ad6'] }],
-    ['接种子', '最高 236 分', '#9dc45f', '#2b431f', 'seeds', 'P-ARC-16', {}],
-    ['连珠小径', '当前第 3 关', '#7fae7a', '#213a2a', 'marble', 'P-ARC-17', { badge: ['进行中', '#93b46a'] }],
-    ['弹球消砖', '最高 820 分 · 最高第 7 关', '#e08a4e', '#4a2415', 'ball', 'P-ARC-18', { resume: '续玩 3 关' }],
-    ['花园弹珠台', '最高 3400 分', '#63b3a6', '#1d3f3c', 'pinball', 'P-ARC-19', { hover: true }],
+    ['play_slots', '摇杆老虎机', '三轴 · 摇杆 · 8 条线', { lock: true }],
+    ['play_pack', '萝卜卡包', '五张闪卡 · 星级折算', { tag: ['lilac', '待开卡包', '#7e62a6'] }],
+    ['play_pea', '接种子', '120 秒 · 竹篮接种子', {}],
+    ['play_marble', '连珠小径', '当前第 3 关', { tag: ['leaf', '进行中', '#4f6b39'] }],
+    ['play_ball', '弹球消砖', '最高 820 分 · 第 7 关', { tag: ['wheat', '可续玩 3 关', '#8a6414'] }],
+    ['play_pinball', '花园弹珠台', '花灯倍率 · 弹珠台', { hover: true }],
   ];
-  document.getElementById('grid').innerHTML = T.map(([nm, meta, a, b, motif, id, o], i) => {
-    const x = 24 + (i % 3) * 412, y = 408 + Math.floor(i / 3) * 152;
-    let extra = '';
-    if (o.lock) extra += `<span class="badge2"><i data-i="lock" data-size="13"></i>未解锁</span>`;
-    if (o.badge) extra += `<span class="badge2"><i style="background:${o.badge[1]}"></i>${o.badge[0]}</span>`;
-    if (o.resume) extra += `<span class="btn btn-accent btn-sm abs" style="right:10px;top:10px;width:88px;height:26px;font-size:12px">${o.resume}</span>`;
-    const hov = o.hover ? `<span class="chev" style="right:14px;bottom:14px;background:#2b2018;border-color:#2b2018;color:#fff8ea"><i data-i="next" data-mono></i></span>` : '';
-    return `<div class="tile-card${o.lock ? ' locked' : ''}" style="left:${x}px;top:${y}px">
-      <div class="art cover tone-cover" data-art="${id}" style="--a:${a};--b:${b}"><svg class="motif" viewBox="-20 -6 400 142">${M[motif]()}</svg></div>
-      <div class="abs" style="left:0;top:0;width:39%;height:84px;background:linear-gradient(90deg,${b}cc,${b}00)"></div>
-      ${extra}
-      <div class="plate"><span class="acc" style="background:${a}"></span><div class="nm">${nm}</div><div class="mt">${meta}</div></div>${hov}
-    </div>`;
-  }).join('');
+  T.forEach(([id, name, meta, o], i) => {
+    const x = 24 + (i % 3) * 412, y = 408 + Math.floor(i / 3) * 152, g = GAMES[id];
+    const state = o.lock ? 'locked' : o.hover ? 'hover' : 'normal';
+    h += cover(id, x + 4, y + 4, 392, 92, '12px 12px 0 0', o.lock ? 'filter:grayscale(.85) brightness(1.06) contrast(.9)' : '');
+    if (o.lock) {
+      h += `<div class="abs" style="left:${x + 4}px;top:${y + 4}px;width:392px;height:92px;border-radius:12px 12px 0 0;background:rgba(242,240,220,.28)"></div>`;
+      h += at(x + 4, y + 64, L.lockFence(28).svg);
+      const b = L.lockBadge();
+      h += at(x + 180, y + 26, b.svg);
+    }
+    h += at(x - 4, y - 4, L.ticket(400, 142, state));
+    h += `<span class="abs" style="left:${x + 12}px;top:${y + 105}px;width:4px;height:28px;border-radius:2px;background:${o.lock ? '#c9bba3' : g.accent}"></span>`;
+    h += `<div class="tx disp" style="left:${x + 24}px;top:${y + 102}px;font-size:19px;${o.lock ? 'color:#8b7457' : ''}">${name}</div>`;
+    h += `<div class="tx" style="left:${x + 25}px;top:${y + 126}px;font:500 12px/1 var(--font-ui);color:var(--ink-muted)">${meta}</div>`;
+    const tagBox = (tone, text, col, icon) => at(x + 292, y + 3, L.tag(tone)) +
+      `<div class="tagtx" style="left:${x + 324}px;top:${y + 10}px;width:56px;justify-content:center;color:${col}">${icon || ''}${text}</div>`;
+    if (o.lock) h += tagBox('muted', '未解锁', '#8b7457', '<i data-i="lock" data-mono data-size="11"></i>');
+    if (o.tag) h += tagBox(o.tag[0], o.tag[1], o.tag[2]);
+    if (o.hover) h += at(x + 352, y + 103, L.goBtn('hover'));
+  });
+
+  document.getElementById('stage').innerHTML = h;
 </script>
 <script src="../../src/icons.js"></script>
 <script src="../../src/ui.js"></script>

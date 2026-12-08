@@ -2,75 +2,204 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>连珠小径 · play_marble (s5_marble_view.gd, generic arcade frame) · 480×400</title>
+<title>连珠小径 · play_marble · v2 萌芽版 · 480×400</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <link rel="stylesheet" href="arcade.css">
 <style>
+  /* 画面全部由 07-art/marble 的 @2x PNG 以 1x 尺寸拼成；文字是引擎会画的文字（这里用 HTML 代替）。 */
   .stage { --w: 480px; --h: 400px; background: transparent; }
-  .outer { position: absolute; left: 2px; top: 2px; width: 476px; height: 396px; border-radius: 16px; border: 2px solid #b28d6d;
-    background: var(--grain), linear-gradient(180deg, #fff6e2, #fff3db 60%, #f6e6c6); box-shadow: inset 0 2px 0 #fff; }
-  .field { position: absolute; left: 13px; top: 56px; width: 454px; height: 283px; border-radius: 12px; overflow: hidden; border: 2px solid #9a7b52; box-shadow: inset 0 3px 8px rgba(60,40,20,.3); }
-  .guide { position: absolute; left: 150px; top: 5px; width: 180px; height: 36px; border-radius: 10px; display: grid; place-items: center; text-align: center;
-    font: 700 9.5px/1.45 var(--font-ui); color: var(--ink-soft); background: linear-gradient(180deg, #f1e2c6, #f8eedb); border: 1px solid var(--line); box-shadow: inset 0 2px 3px rgba(122,79,44,.15); }
+  .px { position: absolute; display: block; pointer-events: none; }
+  .lbl { position: absolute; white-space: nowrap; }
+  .title { left: 26px; top: 7px; width: 124px; font: 400 19px/24px var(--font-display); color: var(--ink); letter-spacing: .5px; }
+  .sub { left: 26px; top: 30px; width: 124px; font: 500 12px/16px var(--font-ui); color: var(--ink-soft); }
+  .guide { left: 185px; top: 9px; width: 148px; height: 36px; display: grid; place-items: center; text-align: center; font: 500 11px/16px var(--font-ui); color: #6d5647; }
+  .score { left: 378px; top: 8px; width: 78px; text-align: right; font: 400 19px/24px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .score small { font: 400 12px/1 var(--font-display); color: var(--ink-soft); margin-left: 2px; }
+  .best { left: 378px; top: 31px; width: 78px; text-align: right; font: 500 12px/16px var(--font-ui); color: var(--ink-muted); }
+  .count { left: 293px; top: 349px; width: 16px; text-align: right; font: 700 12px/15px var(--font-ui); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .next { font: 500 9px/1 var(--font-ui); color: #6b5a45; }
+  .float { position: absolute; font: 400 13px/1 var(--font-display); color: #5a462c; text-shadow: 0 0 2px #fff7dc, 0 0 2px #fff7dc, 0 0 3px #fff7dc; white-space: nowrap; }
+  /* engine buttons styled by the v2 kit (CONTROL_ROW y 342, h 29) */
+  .cb { position: absolute; height: 29px; padding: 0 8px; gap: 5px; font: 700 13px/1 var(--font-ui); border-radius: 11px; }
+  .cb::before { left: 6px; right: 6px; top: 2.5px; height: 5px; } .cb::after { top: 4px; left: 5px; width: 3px; height: 3px; }
+  .cb kbd { display: inline-grid; place-items: center; min-width: 15px; height: 16px; padding: 0 3px; border-radius: 4.5px; font: 700 9.5px/1 var(--font-ui);
+    color: var(--ink); background: linear-gradient(180deg, #fffefa, #f3e7d0); border: 1px solid #b79a74; box-shadow: inset 0 -1.5px 0 #e2cfae, 0 1px 0 rgba(122,79,44,.35); position: relative; z-index: 1; }
+  .cb.btn-primary kbd { border-color: #5a7f40; box-shadow: inset 0 -1.5px 0 #d9e9bf, 0 1px 0 rgba(47,70,30,.4); }
+  .tool { width: 36px; padding: 0; }
+  .tool svg { width: 20px; height: 20px; }
 </style>
 </head>
 <body class="screen">
-<div class="stage">
-  <div class="outer"></div>
-  <div class="abs" style="left:17px;top:5px;font:400 21px/1 var(--font-display)">连珠小径</div>
-  <div class="abs" style="left:17px;top:30px;font:500 11.5px/1 var(--font-ui);color:var(--ink-muted)">第 3 关 · 2/4 波 · 余 37</div>
-  <div class="guide">左键发射 · X 换珠<br>同色三连消 · 收拢连锁</div>
-  <div class="abs" style="left:251px;top:6px;width:211px;text-align:right"><span class="numk" style="font-size:21px">1250</span><span class="capk"> 分</span></div>
-  <div class="abs" style="left:251px;top:31px;width:211px;text-align:right;font:500 11.5px/1 var(--font-ui);color:var(--ink-muted)">最高 5 关</div>
+<div class="stage" id="stage">
+  <!-- field: meadow ground + runtime track + hole/burrow + chain + launcher + fx -->
+  <img class="px" src="../../07-art/marble/png/@2x/meadow_spring.png" style="left:13px;top:56px;width:454px;height:283px" alt="">
+  <canvas id="back" class="px" width="960" height="800" style="left:0;top:0;width:480px;height:400px"></canvas>
+  <div id="beads"></div>
+  <div id="rig"></div>
+  <canvas id="front" class="px" width="960" height="800" style="left:0;top:0;width:480px;height:400px"></canvas>
+  <div id="fronttext"></div>
 
-  <div class="field art tone-meadow" data-art="P-MAR-01" data-label="花园小径底图" style="position:absolute"></div>
-  <svg class="abs" style="left:13px;top:56px" width="454" height="283" viewBox="13 56 454 283" id="pf"></svg>
+  <!-- cabinet frame + HUD pieces -->
+  <img class="px" src="../../07-art/marble/png/@2x/cabinet_frame.png" style="left:0;top:0;width:480px;height:400px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/hud_plaque.png" style="left:14px;top:3px;width:162px;height:50px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/hud_notice.png" style="left:177px;top:3px;width:164px;height:48px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/hud_score.png" style="left:342px;top:3px;width:124px;height:50px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/hud_progress.png" style="left:226px;top:340px;width:90px;height:33px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/wave_pip_done.png" style="left:240.75px;top:350.5px;width:12px;height:12px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/wave_pip_now.png" style="left:251.25px;top:350.5px;width:12px;height:12px" alt="">
+  <img class="px" src="../../07-art/marble/png/@2x/hud_count_icon.png" style="left:274px;top:350.5px;width:18px;height:12px" alt="">
 
-  <div class="ivory" style="left:12px;top:342px;width:92px;height:29px"><i data-i="swap" data-mono></i>换珠 <kbd>X</kbd></div>
-  <div class="ivory lit" style="left:111px;top:342px;width:113px;height:29px">发射 <kbd>Enter</kbd></div>
-  <div class="tb" style="left:348px;top:342px;height:29px"><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
-  <span class="grip" style="left:446px;top:370px"></span>
-  <div class="float" style="left:300px;top:96px">COMBO ×3</div>
-  <div class="float" style="left:318px;top:116px;font-size:12px">连锁 +60</div>
+  <!-- engine text -->
+  <div class="lbl title">连珠小径</div>
+  <div class="lbl sub">第 1 关 · 青草小径</div>
+  <div class="lbl guide">左键发射 · X 换珠<br>同色三连消 · 收拢连锁</div>
+  <div class="lbl score">340<small>分</small></div>
+  <div class="lbl best">最高 3 关</div>
+  <div class="lbl count">14</div>
+
+  <!-- engine buttons (kit styles) + shared toolbar + resize grip -->
+  <div class="btn btn-secondary cb" style="left:12px;top:342px;width:92px">换珠 <kbd>X</kbd></div>
+  <div class="btn btn-primary cb" style="left:111px;top:342px;width:113px">发射 <kbd>Enter</kbd></div>
+  <div class="btn btn-secondary cb tool" style="left:318px;top:342px"><svg viewBox="-10 -10 20 20"><path d="M-7 4H7" stroke="#563a2c" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="btn btn-secondary cb tool" style="left:360px;top:342px"><svg viewBox="-10 -10 20 20"><path d="M-8 -3H-5L0 -7V7L-5 3H-8Z" fill="#563a2c"/><path d="M4.05 -2.94A5 5 0 0 1 4.05 2.94M7.28 -5.29A9 9 0 0 1 7.28 5.29" fill="none" stroke="#563a2c" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <div class="btn btn-secondary cb tool" style="left:402px;top:342px"><svg viewBox="-10 -10 20 20"><path d="M-1 -7H-7V7H-1M-3 0H8M4 -4L8 0L4 4" fill="none" stroke="#563a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <svg class="px" style="left:446px;top:370px" width="24" height="22" viewBox="0 0 24 22"><g stroke-linecap="round"><path d="M5.5 17.5L19.5 3.5M10.17 17.5L19.5 8.17M14.83 17.5L19.5 12.83" stroke="#4b382b" stroke-width="3"/><path d="M5.5 17.5L19.5 3.5M10.17 17.5L19.5 8.17M14.83 17.5L19.5 12.83" stroke="#f2ce96" stroke-width="1"/></g></svg>
 </div>
 <script>
-  const D = 'M13 84C150 58 400 54 438 128S420 318 260 318S48 300 52 214S130 112 236 116S372 160 344 224S240 262 196 222';
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.getElementById('pf');
-  let s = `<defs>${['#e58a7f', '#8fb6bf', '#ffd36d', '#93b46a'].map((c, i) => `<radialGradient id="m${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></radialGradient>`).join('')}</defs>`;
-  s += `<path d="${D}" fill="none" stroke="#a87a49" stroke-width="26" stroke-linecap="round" opacity=".9"/>`;
-  s += `<path d="${D}" fill="none" stroke="#d7ab78" stroke-width="20" stroke-linecap="round"/>`;
-  s += `<path d="${D}" fill="none" stroke="#efe2c8" stroke-width="2" stroke-dasharray="3 9" opacity=".8"/>`;
-  // tree hole at the end of the path
-  s += `<ellipse cx="190" cy="214" rx="26" ry="22" fill="#9c6d40" stroke="#6e4527" stroke-width="2"/><ellipse cx="190" cy="216" rx="15" ry="13" fill="#3b261a"/><path d="M168 200q22-12 44 0" stroke="#c99563" stroke-width="2" fill="none"/>`;
-  svg.innerHTML = s;
-  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', D); svg.appendChild(p);
-  const len = p.getTotalLength();
-  let beads = '';
-  const seq = [0, 0, 1, 2, 2, 3, 1, 1, 0, 3, 3, 2, 0, 1, 1, 1, 3, 2, 2, 0, 0, 3, 1, 2, 2, 3, 0, 0, 1, 3, 3, 2, 1, 1, 0, 2, 3, 3];
-  seq.forEach((c, i) => {
-    const d = 20 + i * 17.2 + (i > 22 ? 24 : 0);
-    if (d > len * .66) return;
-    const pt = p.getPointAtLength(d);
-    beads += `<circle cx="${pt.x}" cy="${pt.y}" r="8.4" fill="url(#m${c})" stroke="#6e4527" stroke-width="1.2"/><circle cx="${pt.x - 2.6}" cy="${pt.y - 2.8}" r="2" fill="#fff" opacity=".85"/>`;
-  });
-  p.remove();
-  // shooter: a radish turret with the loaded bead and the next bead on its shelf
-  beads += `<g transform="translate(286 196) rotate(-35)">
-    <ellipse cx="0" cy="4" rx="24" ry="20" fill="rgba(60,40,20,.25)"/>
-    <circle r="20" fill="#e58a7f" stroke="#6e4527" stroke-width="2"/><path d="M-6 -18l-6-12M0 -20v-13M6 -18l6-12" stroke="#6f9a4c" stroke-width="4" stroke-linecap="round"/>
-    <rect x="-6" y="-34" width="12" height="18" rx="5" fill="#cf9a5f" stroke="#6e4527" stroke-width="1.6"/>
-    <circle cx="0" cy="-36" r="8.4" fill="url(#m1)" stroke="#6e4527" stroke-width="1.2"/></g>
-    <circle cx="281" cy="201" r="2.4" fill="#4a3221"/><circle cx="293" cy="194" r="2.4" fill="#4a3221"/>
-    <rect x="270" y="222" width="36" height="16" rx="5" fill="#fff8ea" stroke="#9a7b52" stroke-width="1"/>
-    <circle cx="298" cy="230" r="5.4" fill="url(#m2)" stroke="#6e4527" stroke-width="1"/>
-    <text x="276" y="233" font-size="7" font-weight="700" fill="#6b5038" font-family="Noto Sans SC">下一颗</text>`;
-  // shot in flight with a trail
-  beads += `<path d="M262 170L232 138" stroke="#fff" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="228" cy="134" r="8.4" fill="url(#m1)" stroke="#6e4527" stroke-width="1.2"/>`;
-  svg.insertAdjacentHTML('beforeend', beads);
+(function () {
+  const PNG = n => `../../07-art/marble/png/@2x/${n}.png`;
+  const FIELD = [13, 56, 454, 283];
+  // ---- level 1 「青草小径」 track (s5_marble_levels.HANDMADE[0]) built like s5_marble_track.gd
+  const FLAT = [44.0, 286.0, 41.2, 227.0, 56.1, 174.4, 90.3, 132.4, 145.6, 102.9, 217.2, 90.0, 299.2, 90.6, 373.5, 107.5, 422.1, 145.4,
+    438.9, 195.2, 426.3, 244.2, 389.5, 276.6, 337.6, 288.3, 289.3, 274.2, 265.7, 244.5, 262.0, 226.0];
+  const PIVOT = [240, 306], CRADLE = [46, 7], SEAT = 38, STEP = 2;
+  const ctrl = []; for (let i = 0; i + 1 < FLAT.length; i += 2) ctrl.push([FLAT[i], FLAT[i + 1]]);
+  const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  function catmull(p0, p1, p2, p3, t) {
+    const t0 = 0, t1 = t0 + Math.sqrt(Math.max(dist(p0, p1), 1e-4)), t2 = t1 + Math.sqrt(Math.max(dist(p1, p2), 1e-4)), t3 = t2 + Math.sqrt(Math.max(dist(p2, p3), 1e-4));
+    const tt = t1 + (t2 - t1) * t;
+    const L = (a, b, ta, tb) => [a[0] * ((tb - tt) / (tb - ta)) + b[0] * ((tt - ta) / (tb - ta)), a[1] * ((tb - tt) / (tb - ta)) + b[1] * ((tt - ta) / (tb - ta))];
+    const a1 = L(p0, p1, t0, t1), a2 = L(p1, p2, t1, t2), a3 = L(p2, p3, t2, t3);
+    return L(L(a1, a2, t0, t2), L(a2, a3, t1, t3), t1, t2);
+  }
+  const n = ctrl.length;
+  const ext = [[ctrl[0][0] * 2 - ctrl[1][0], ctrl[0][1] * 2 - ctrl[1][1]], ...ctrl, [ctrl[n - 1][0] * 2 - ctrl[n - 2][0], ctrl[n - 1][1] * 2 - ctrl[n - 2][1]]];
+  const raw = [];
+  for (let i = 1; i < ext.length - 2; i++) for (let s = 0; s < 16; s++) raw.push(catmull(ext[i - 1], ext[i], ext[i + 1], ext[i + 2], s / 16));
+  raw.push(ext[ext.length - 2]);
+  const cum = [0]; for (let i = 1; i < raw.length; i++) cum.push(cum[i - 1] + dist(raw[i - 1], raw[i]));
+  const total = cum[cum.length - 1], count = Math.max(1, Math.floor(total / STEP));
+  const pts = []; let cur = 1;
+  for (let k = 0; k <= count; k++) {
+    const target = k * STEP;
+    while (cur < raw.length - 1 && cum[cur] < target) cur++;
+    const span = cum[cur] - cum[cur - 1], f = span <= 1e-5 ? 0 : (target - cum[cur - 1]) / span;
+    const c = Math.min(1, Math.max(0, f));
+    pts.push([raw[cur - 1][0] + (raw[cur][0] - raw[cur - 1][0]) * c, raw[cur - 1][1] + (raw[cur][1] - raw[cur - 1][1]) * c]);
+  }
+  const tans = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; const l = dist(a, b) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; });
+  const length = (pts.length - 1) * STEP;
+  const at = s => { const t = Math.min(Math.max(s, 0), length) / STEP, i = Math.floor(t); if (i >= pts.length - 1) return pts[pts.length - 1]; const f = t - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; };
+  const tan = s => tans[Math.min(tans.length - 1, Math.max(0, Math.round(Math.min(Math.max(s, 0), length) / STEP)))];
+
+  const load = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.src = src; });
+  const stage = document.getElementById('stage');
+  function img(name, x, y, w, h, extra = '') {
+    const el = document.createElement('img');
+    el.className = 'px'; el.src = PNG(name); el.alt = '';
+    el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}`;
+    return el;
+  }
+  const rigLayer = document.getElementById('rig'), beadLayer = document.getElementById('beads'), textLayer = document.getElementById('fronttext');
+
+  (async () => {
+    // ---- track strip tiled along the path (emulates Line2D texture_mode TILE, width 48)
+    const strip = await load(PNG('track_strip'));
+    const back = document.getElementById('back').getContext('2d');
+    back.scale(2, 2);
+    back.save();
+    back.beginPath(); back.roundRect(FIELD[0], FIELD[1], FIELD[2], FIELD[3], 12); back.clip();
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p = pts[i], t = tans[i], t2 = tans[i + 1];
+      const da = Math.abs(Math.atan2(t[0] * t2[1] - t[1] * t2[0], t[0] * t2[0] + t[1] * t2[1]));
+      const w = STEP + 24 * da + .7, u = ((i * STEP) % 128) * 2;
+      back.save(); back.translate(p[0] + t[0], p[1] + t[1]); back.rotate(Math.atan2(t[1], t[0]));
+      back.drawImage(strip, u, 0, STEP * 2, 96, -w / 2, -24, w, 48);
+      back.restore();
+    }
+    back.restore();
+
+    // ---- start burrow (fixed orientation, hole centre on the mouth) and end hole (calm frame)
+    const t0 = tan(0), p0 = at(0), mouth = [p0[0] - t0[0] * 10, p0[1] - t0[1] * 10];
+    beadLayer.appendChild(img('start_burrow', mouth[0] - 26, mouth[1] - 27, 52, 52));
+    const tE = tan(length), pE = at(length), hole = [pE[0] + tE[0] * 6, pE[1] + tE[1] * 6];
+    beadLayer.appendChild(img('end_hole_0', hole[0] - 28, hole[1] - 25, 56, 56));
+
+    // ---- the chain (level 1 uses colours 0..3); a two-bead gap just popped
+    const KEYS = ['red', 'blue', 'green', 'yellow'];
+    const seq = [2, 2, 0, 1, 1, 3, 0, 0, 2, -1, -1, 1, 3, 3, 0, 2, 2, 1, 3, 3, 0];
+    const tail = 22;
+    const beads = [];
+    seq.forEach((c, i) => { if (c >= 0) beads.push({ c, s: tail + i * 30 }); });
+    for (const b of beads.slice().reverse()) {
+      const p = at(b.s), roll = (b.s / 14) * 180 / Math.PI;
+      const wrap = document.createElement('div');
+      wrap.style.cssText = `position:absolute;left:${p[0] - 16}px;top:${p[1] - 16}px;width:32px;height:32px`;
+      wrap.innerHTML = `<div style="position:absolute;left:3.2px;top:6.4px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,rgba(36,46,20,.24) 0 55%,rgba(36,46,20,0) 72%)"></div>`;
+      wrap.appendChild(img('marble_' + KEYS[b.c], 0, 0, 32, 32, `transform:rotate(${roll}deg)`));
+      wrap.appendChild(img('marble_gloss', 0, 0, 32, 32));
+      beadLayer.appendChild(wrap);
+    }
+
+    // ---- launcher: base, cup back, next marble, cup front, barrel, loaded marble, muzzle
+    const aim = -112 * Math.PI / 180, dir = [Math.cos(aim), Math.sin(aim)], rot = aim * 180 / Math.PI + 90;
+    const cr = [PIVOT[0] + CRADLE[0], PIVOT[1] + CRADLE[1]];
+    rigLayer.appendChild(img('launcher_base', PIVOT[0] - 32, PIVOT[1] - 30, 64, 64));
+    rigLayer.appendChild(img('launcher_cup_back', cr[0] - 32, cr[1] - 8, 52, 28));
+    const nextAt = [cr[0], cr[1] + 2];
+    rigLayer.appendChild(img('marble_yellow', nextAt[0] - 16, nextAt[1] - 16, 32, 32));
+    rigLayer.appendChild(img('marble_gloss', nextAt[0] - 16, nextAt[1] - 16, 32, 32));
+    rigLayer.appendChild(img('launcher_cup_front', cr[0] - 32, cr[1] - 8, 52, 28));
+    rigLayer.appendChild(img('launcher_next_tag', cr[0] + 23, cr[1] - 11, 36, 16));
+    const tag = document.createElement('div'); tag.className = 'lbl next'; tag.textContent = '下一颗';
+    tag.style.left = (cr[0] + 28) + 'px'; tag.style.top = (cr[1] - 7.6) + 'px'; rigLayer.appendChild(tag);
+    rigLayer.appendChild(img('launcher_barrel', PIVOT[0] - 26, PIVOT[1] - 60, 52, 76, `transform-origin:26px 60px;transform:rotate(${rot}deg)`));
+    const seat = [PIVOT[0] + dir[0] * SEAT, PIVOT[1] + dir[1] * SEAT];
+    rigLayer.appendChild(img('marble_blue', seat[0] - 16, seat[1] - 16, 32, 32));
+    rigLayer.appendChild(img('marble_gloss', seat[0] - 16, seat[1] - 16, 32, 32));
+    rigLayer.appendChild(img('launcher_muzzle', PIVOT[0] - 26, PIVOT[1] - 60, 52, 76, `transform-origin:26px 60px;transform:rotate(${rot}deg)`));
+
+    // ---- front: aim dots to the first bead the ray meets, seam ring, pop sparkle + score text
+    const front = document.getElementById('front').getContext('2d');
+    front.scale(2, 2);
+    const origin = [PIVOT[0] + dir[0] * 54, PIVOT[1] + dir[1] * 54];
+    let hit = null, hitBead = null;
+    for (let d = 0; d < 420 && !hit; d += 1) {
+      const q = [origin[0] + dir[0] * d, origin[1] + dir[1] * d];
+      for (const b of beads) { const p = at(b.s); if (dist(p, q) < 28) { hit = q; hitBead = b; break; } }
+    }
+    const len = hit ? dist(origin, hit) : 300;
+    for (let tr = 12; tr < len - 4; tr += 9) {
+      const fade = 1 - .45 * Math.min(1, tr / Math.max(40, len));
+      const q = [origin[0] + dir[0] * tr, origin[1] + dir[1] * tr];
+      front.fillStyle = `rgba(25,45,70,${.14 * fade})`; front.beginPath(); front.arc(q[0], q[1], 2.8, 0, Math.PI * 2); front.fill();
+      front.fillStyle = `rgba(214,236,250,${.75 * fade})`; front.beginPath(); front.arc(q[0], q[1], 1.7, 0, Math.PI * 2); front.fill();
+    }
+    if (hitBead) {
+      const c = at(hitBead.s), t = tan(hitBead.s), side = ((hit[0] - c[0]) * t[0] + (hit[1] - c[1]) * t[1]) > 0 ? 1 : -1;
+      const slot = [c[0] + t[0] * side * 15, c[1] + t[1] * side * 15];
+      front.strokeStyle = 'rgba(255,250,220,.6)'; front.lineWidth = 1.4; front.beginPath(); front.arc(slot[0], slot[1], 12, 0, Math.PI * 2); front.stroke();
+    }
+    const fx = await load(PNG('fx_pop_1'));
+    const gap = at(tail + 9.5 * 30);
+    const tint = document.createElement('canvas'); tint.width = 80; tint.height = 80;
+    const tc = tint.getContext('2d'); tc.drawImage(fx, 0, 0); tc.globalCompositeOperation = 'source-atop'; tc.fillStyle = 'rgba(253,226,160,.55)'; tc.fillRect(0, 0, 80, 80);
+    front.drawImage(tint, gap[0] - 20, gap[1] - 20, 40, 40);
+    const fl = document.createElement('div'); fl.className = 'float'; fl.textContent = '+30';
+    fl.style.left = (gap[0] - 10) + 'px'; fl.style.top = (gap[1] - 34) + 'px'; textLayer.appendChild(fl);
+  })();
+})();
 </script>
-<script src="../../src/icons.js"></script>
-<script src="../../src/ui.js"></script>
 </body>
 </html>

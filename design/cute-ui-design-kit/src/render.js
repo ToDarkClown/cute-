@@ -8,7 +8,7 @@
 // Requires the playwright package; set PLAYWRIGHT_PATH and CHROME_PATH if they live elsewhere.
 const path = require('path');
 const fs = require('fs');
-const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'C:/Projects/Reservations/e2e/node_modules/playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 async function open(browser, html, width, height, dpr) {
@@ -46,11 +46,16 @@ async function shot(browser, { html, out, w, h, dpr }) {
         const dir = path.join(b, `@${s}x`);
         fs.mkdirSync(dir, { recursive: true });
         for (const el of items) {
-          const meta = await el.evaluate(x => ({
-            name: x.dataset.export, w: x.offsetWidth, h: x.offsetHeight,
-            visible: x.dataset.visible || null, pad: x.dataset.pad || null, slice: x.dataset.slice || null,
-            content: x.dataset.content || null, stretch: x.dataset.stretch || null, note: x.dataset.note || null,
-          }));
+          const meta = await el.evaluate(x => {
+            const m = {
+              name: x.dataset.export, w: x.offsetWidth, h: x.offsetHeight,
+              visible: x.dataset.visible || null, pad: x.dataset.pad || null, slice: x.dataset.slice || null,
+              content: x.dataset.content || null, stretch: x.dataset.stretch || null, note: x.dataset.note || null,
+            };
+            // v2: keep every other data-* attribute too (anchor, pivot, place, frames, group ...)
+            for (const [k, v] of Object.entries(x.dataset)) if (!(k in m) && k !== 'export') m[k] = v;
+            return m;
+          });
           await el.screenshot({ path: path.join(dir, meta.name + '.png'), omitBackground: true, timeout: 180000 });
           manifest[meta.name] = meta;
         }

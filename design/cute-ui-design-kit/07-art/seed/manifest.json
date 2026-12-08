@@ -1,0 +1,591 @@
+{
+  "about": "丰收果园 / 接种子（play_pea）界面皮肤：细原木画框、顶部 HUD、底部状态条、丰收能量芽苞与横幅彩带。插画背景、篮子、种子等手绘素材不动。文件在 png/@1x、@2x（画框另有 @2.5x）；坐标、锚点、切边都是 @1x 逻辑像素。图里没有任何文字，文字仍由 Godot 绘制。",
+  "scales": [
+    "@1x",
+    "@2x"
+  ],
+  "shell_scales": [
+    "@1x",
+    "@2x",
+    "@2.5x"
+  ],
+  "geometry_from_code": {
+    "window": [
+      480,
+      400
+    ],
+    "frame_old": {
+      "FRAME_W": 7.6,
+      "FRAME_OUTER_R": 14,
+      "FRAME_INNER_R": 12,
+      "src": "s5_seed_paint.gd"
+    },
+    "frame_new": {
+      "border": 7,
+      "opening": {
+        "x": 7,
+        "y": 7,
+        "w": 466,
+        "h": 386,
+        "r": 10
+      },
+      "outer_r": 16
+    },
+    "stage_card": {
+      "x": 10,
+      "y": 8,
+      "w": 132,
+      "h": 38,
+      "r": 12,
+      "dots": "(104 + 8.4i, 17)，STAGE_COUNT 4"
+    },
+    "timer": {
+      "cx": 240,
+      "cy": 29,
+      "r": 23,
+      "arc_r": 19.6,
+      "arc_w": 2.4
+    },
+    "score_card": {
+      "x": 338,
+      "y": 8,
+      "w": 132,
+      "h": 38,
+      "r": 12,
+      "goal_bar": {
+        "x": 392,
+        "y": 38.5,
+        "w": 66,
+        "h": 3
+      }
+    },
+    "bar": {
+      "x": 12,
+      "y": 348,
+      "w": 456,
+      "h": 44,
+      "r": 16
+    },
+    "chip": {
+      "x": 24,
+      "y": 355,
+      "w": 34,
+      "h": 30,
+      "r": 11
+    },
+    "energy": {
+      "x0": 150,
+      "x1": 330,
+      "y": 374,
+      "wave": 0.9,
+      "cells": "ENERGY_CELLS 9",
+      "labels_y": 361
+    },
+    "banner": {
+      "x": 240,
+      "baseline": 82,
+      "size": "18（丰收 / 终局 21）",
+      "sub": "+0.94 × size，10.5"
+    },
+    "toolbar": {
+      "right": 468,
+      "top": 350,
+      "height": 32,
+      "buttons": 3,
+      "span_assumed": [
+        348,
+        468
+      ],
+      "src": "s5_arcade_view.gd add_arcade_toolbar(self, 468, 350, 32)"
+    },
+    "resize_grip": {
+      "x": 446,
+      "y": 370,
+      "w": 24,
+      "h": 22,
+      "src": "s5_app.gd place_grip_rect \"default\""
+    },
+    "SPAWN_Y": 76,
+    "RIM_Y": 292
+  },
+  "layers": [
+    "backdrop / 篮子 / 种子（原画，不动）",
+    "seed_frame（Paint.game_frame 的位置），其上 _frame_harvest() 金光照旧",
+    "连击文字 → seed_ribbon_* + 横幅文字",
+    "seed_card_stage / seed_timer_badge / seed_card_score → HUD 文字、阶段点、计时弧、目标进度",
+    "seed_bar → 代码填色块 → seed_chip_frame → 种子图标 → 文字 → 芽苞（empty → filled / glow）"
+  ],
+  "godot": {
+    "place": "place = 可见框左上角（@1x，不含 pad）；draw_texture_rect 时 Rect2(place - pad.左上, size_1x)",
+    "anchor": "anchor = 图内中心点：draw_texture_rect(tex, Rect2(center - anchor·k, size_1x·k))，k 为缩放",
+    "texture_margin": "StyleBoxTexture.texture_margin_* 或 NinePatchRect.patch_margin_* = slice（已含 pad）",
+    "content_margin": "StyleBoxTexture.content_margin_* = content（相对可见框）",
+    "tile_x": "tile-x：StyleBoxTexture axis_stretch_horizontal = TILE_FIT，纵向 STRETCH",
+    "scale": "窗口 1 / 1.5 / 2 / 2.5 倍：@1x / @2x（开 mipmaps）/ @2x / @2.5x（只有画框）"
+  },
+  "items": {
+    "seed_frame": {
+      "id": "SEED-UI-01",
+      "group": "frame",
+      "file": {
+        "1x": "png/@1x/seed_frame.png",
+        "2x": "png/@2x/seed_frame.png",
+        "2.5x": "png/@2.5x/seed_frame.png"
+      },
+      "size_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "visible_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "layer": "frame",
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_paint.gd game_frame()：_corner_crescents、五层 _frame_box 木框环、TEX_GLOW 内阴影条、最外 1px 暗线、木纹线、45° 拼接缝、两处 _sprig；_frame_harvest() 保留",
+      "note": "整窗画框：木条 7 px，内开口 (7,7,466,386) r10 全透明（只有 4 px 柔和内阴影），外缘 r16；四角由木料 + 叶绿相角完全盖住，右下相角缩小且不放装饰，给缩放手柄留位。"
+    },
+    "seed_card_stage": {
+      "id": "SEED-UI-02",
+      "group": "hud",
+      "file": {
+        "1x": "png/@1x/seed_card_stage.png",
+        "2x": "png/@2x/seed_card_stage.png"
+      },
+      "size_1x": {
+        "w": 136,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 132,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "place": {
+        "x": 10,
+        "y": 8
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 18
+      },
+      "content": {
+        "left": 11,
+        "top": 6,
+        "right": 10,
+        "bottom": 4
+      },
+      "stretch": "stretch",
+      "replaces": "s5_seed_view.gd _stage_card() 的 Paint.card(rect, 12, 奶油白, BORDER, 4)",
+      "note": "左上阶段卡（奶油纸）。文字「阶段 n / 4」、阶段名与 4 个进度点仍由代码画；右下角萌芽装饰在点和文字之外。"
+    },
+    "seed_card_score": {
+      "id": "SEED-UI-02",
+      "group": "hud",
+      "file": {
+        "1x": "png/@1x/seed_card_score.png",
+        "2x": "png/@2x/seed_card_score.png"
+      },
+      "size_1x": {
+        "w": 136,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 132,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "place": {
+        "x": 338,
+        "y": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _score_card() 的 Paint.card + 目标进度条底色 draw_rect(bar, (0.87,0.82,0.71))",
+      "note": "右上得分卡：底部凹槽对准目标进度条 Rect2(392,38.5,66,3)。固定尺寸。"
+    },
+    "seed_timer_badge": {
+      "id": "SEED-UI-02",
+      "group": "hud",
+      "file": {
+        "1x": "png/@1x/seed_timer_badge.png",
+        "2x": "png/@2x/seed_timer_badge.png"
+      },
+      "size_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 212,
+        "y": 2
+      },
+      "anchor": {
+        "x": 28,
+        "y": 27
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _timer_dial() 的 soft_shadow、draw_circle 底盘与 draw_arc 外描边",
+      "note": "中央计时圆章（r23，中心 240,29）。凹槽环对准代码画的进度弧 r19.6 / 宽 2.4；右上小叶。"
+    },
+    "seed_timer_badge_harvest": {
+      "id": "SEED-UI-02",
+      "group": "hud",
+      "file": {
+        "1x": "png/@1x/seed_timer_badge_harvest.png",
+        "2x": "png/@2x/seed_timer_badge_harvest.png"
+      },
+      "size_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 212,
+        "y": 2
+      },
+      "anchor": {
+        "x": 28,
+        "y": 27
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _timer_dial() 的 soft_shadow、draw_circle 底盘与 draw_arc 外描边",
+      "note": "计时圆章（丰收中）：暖金底 + 两颗小星光。"
+    },
+    "seed_bar": {
+      "id": "SEED-UI-03",
+      "group": "bar",
+      "file": {
+        "1x": "png/@1x/seed_bar.png",
+        "2x": "png/@2x/seed_bar.png"
+      },
+      "size_1x": {
+        "w": 462,
+        "h": 53
+      },
+      "visible_1x": {
+        "w": 456,
+        "h": 44
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 6
+      },
+      "place": {
+        "x": 12,
+        "y": 348
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _draw_bar() 的 Paint.card(rect, 16, …, 6) + _energy_meter() 的两条藤枝 draw_polyline",
+      "note": "底部状态条：色块凹座 (22,353,38,34)、两条点线分隔（x 140 / 340）、丰收能量藤（150→330，y 374，正弦 0.9）。工具栏 x 348–468 与右下缩放角保持素面。固定尺寸。"
+    },
+    "seed_chip_frame": {
+      "id": "SEED-UI-03",
+      "group": "bar",
+      "file": {
+        "1x": "png/@1x/seed_chip_frame.png",
+        "2x": "png/@2x/seed_chip_frame.png"
+      },
+      "size_1x": {
+        "w": 38,
+        "h": 35
+      },
+      "visible_1x": {
+        "w": 34,
+        "h": 30
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 24,
+        "y": 355
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _draw_bar() 色块的暗色描边、gloss 小卡与 TEX_GLOW 柔光（色块底色仍由代码填）",
+      "note": "颜色色块外框（中心透明）：代码先填红 / 绿 / 金色块，再叠这张，最后画种子图标。"
+    },
+    "seed_bead_empty": {
+      "id": "SEED-UI-03",
+      "group": "bar",
+      "file": {
+        "1x": "png/@1x/seed_bead_empty.png",
+        "2x": "png/@2x/seed_bead_empty.png"
+      },
+      "size_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 143,
+        "y": 367
+      },
+      "anchor": {
+        "x": 7,
+        "y": 7
+      },
+      "step": {
+        "x": 22.5,
+        "y": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _energy_meter() 每格的阴影圆、奶油圆与描边弧",
+      "note": "丰收能量芽苞（空）。第 i 颗中心 (150 + 22.5i, 374 + 0.9·sin(2πi/8))，共 ENERGY_CELLS = 9 颗。"
+    },
+    "seed_bead_filled": {
+      "id": "SEED-UI-03",
+      "group": "bar",
+      "file": {
+        "1x": "png/@1x/seed_bead_filled.png",
+        "2x": "png/@2x/seed_bead_filled.png"
+      },
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 8,
+        "y": 10
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _energy_meter() 的金色芽苞与高光点",
+      "note": "丰收能量芽苞（已满）：金色芽苞 + 两片小叶。半格时按 0.75 + 0.25·fill 缩放。"
+    },
+    "seed_bead_glow": {
+      "id": "SEED-UI-03",
+      "group": "bar",
+      "file": {
+        "1x": "png/@1x/seed_bead_glow.png",
+        "2x": "png/@2x/seed_bead_glow.png"
+      },
+      "size_1x": {
+        "w": 26,
+        "h": 26
+      },
+      "visible_1x": {
+        "w": 26,
+        "h": 26
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 13,
+        "y": 13
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_seed_view.gd _energy_meter() 满格时的 TEX_GLOW 光带与末格 5 片 TEX_PETAL 花",
+      "note": "能量满格时最后一颗（x 330）开花 + 柔光，可随 pulse 改透明度。"
+    },
+    "seed_ribbon_gold": {
+      "id": "SEED-UI-04",
+      "group": "banner",
+      "file": {
+        "1x": "png/@1x/seed_ribbon_gold.png",
+        "2x": "png/@2x/seed_ribbon_gold.png"
+      },
+      "size_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 140,
+        "y": 57
+      },
+      "slice": {
+        "left": 40,
+        "top": 0,
+        "right": 40,
+        "bottom": 0
+      },
+      "content": {
+        "left": 40,
+        "top": 6,
+        "right": 40,
+        "bottom": 14
+      },
+      "stretch": "tile-x",
+      "replaces": "s5_seed_view.gd _draw_banner() 的两层奶油 TEX_GLOW（标题与副标题文字保留）",
+      "note": "横幅彩带（金）：丰收时刻 / 终局丰收 / 丰收收获。标题文字仍由代码画，中心 (240,75)；带身 (164..316, 61..89)。"
+    },
+    "seed_ribbon_leaf": {
+      "id": "SEED-UI-04",
+      "group": "banner",
+      "file": {
+        "1x": "png/@1x/seed_ribbon_leaf.png",
+        "2x": "png/@2x/seed_ribbon_leaf.png"
+      },
+      "size_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 140,
+        "y": 57
+      },
+      "slice": {
+        "left": 40,
+        "top": 0,
+        "right": 40,
+        "bottom": 0
+      },
+      "content": {
+        "left": 40,
+        "top": 6,
+        "right": 40,
+        "bottom": 14
+      },
+      "stretch": "tile-x",
+      "replaces": "s5_seed_view.gd _draw_banner() 的两层奶油 TEX_GLOW（标题与副标题文字保留）",
+      "note": "横幅彩带（叶绿）：阶段名 / 连击称号。标题文字仍由代码画，中心 (240,75)；带身 (164..316, 61..89)。"
+    },
+    "seed_ribbon_rose": {
+      "id": "SEED-UI-04",
+      "group": "banner",
+      "file": {
+        "1x": "png/@1x/seed_ribbon_rose.png",
+        "2x": "png/@2x/seed_ribbon_rose.png"
+      },
+      "size_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 44
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 140,
+        "y": 57
+      },
+      "slice": {
+        "left": 40,
+        "top": 0,
+        "right": 40,
+        "bottom": 0
+      },
+      "content": {
+        "left": 40,
+        "top": 6,
+        "right": 40,
+        "bottom": 14
+      },
+      "stretch": "tile-x",
+      "replaces": "s5_seed_view.gd _draw_banner() 的两层奶油 TEX_GLOW（标题与副标题文字保留）",
+      "note": "横幅彩带（玫瑰）：即将结束。标题文字仍由代码画，中心 (240,75)；带身 (164..316, 61..89)。"
+    }
+  }
+}

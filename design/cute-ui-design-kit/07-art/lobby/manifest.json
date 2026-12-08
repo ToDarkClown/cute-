@@ -1,0 +1,1259 @@
+{
+  "about": "萝卜游乐园大厅 · 田园游园会（v2）素材。招牌、木相框、便签、门票卡壳、价签、栅栏锁罩、彩旗花环与整页背景；9 张封面原图与 greeter/peek 伙伴图保留不动。",
+  "files": "png/@1x、@2x、@3x/<name>.png（背景类只有 @1x、@2x）。下面所有数值都是 @1x 像素；加载 @2x/@3x 时乘以倍率。",
+  "godot": {
+    "texture_margin": "StyleBoxTexture.texture_margin_* 或 NinePatchRect.patch_margin_* = slice（已含 pad）",
+    "expand_margin": "StyleBoxTexture.expand_margin_* = pad：可见框与 Control 等大，阴影/光晕溢出到外面",
+    "content_margin": "StyleBoxTexture.content_margin_* = content（相对可见框）",
+    "axis_stretch": "stretch → AXIS_STRETCH_MODE_STRETCH；tile → 两个方向 TILE_FIT；tile-x → 横向 TILE_FIT、纵向 STRETCH；fixed → TextureRect / draw_texture 原尺寸",
+    "place": "place = 推荐放置坐标（父节点坐标系，@1x，指可见框左上角，不含 pad）"
+  },
+  "items": {
+    "lobby_sign": {
+      "file": "lobby_sign.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 248,
+        "h": 64
+      },
+      "visible_1x": {
+        "w": 248,
+        "h": 64
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 40,
+        "top": 26,
+        "right": 40,
+        "bottom": 16
+      },
+      "content": {
+        "left": 22,
+        "top": 14,
+        "right": 22,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "暖木悬挂招牌（空白奶油纸面，Godot 绘制「萝卜游乐园」与副标题）。节点 HubSign (132,0) 248×64，直接 draw_texture。",
+      "place": [
+        132,
+        0
+      ]
+    },
+    "lobby_back_normal": {
+      "file": "lobby_back_normal.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 16,
+        "right": 14,
+        "bottom": 18
+      },
+      "content": {
+        "left": 20,
+        "top": 4,
+        "right": 16,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "木箭头路牌「返回主线」按钮（normal）。节点 (24,12) 98×36；文字 13px 粗体 ink #4a3221。",
+      "place": [
+        24,
+        12
+      ]
+    },
+    "lobby_back_hover": {
+      "file": "lobby_back_hover.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 16,
+        "right": 14,
+        "bottom": 18
+      },
+      "content": {
+        "left": 20,
+        "top": 4,
+        "right": 16,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "木箭头路牌「返回主线」按钮（hover）。节点 (24,12) 98×36；文字 13px 粗体 ink #4a3221。",
+      "place": [
+        24,
+        12
+      ]
+    },
+    "lobby_back_pressed": {
+      "file": "lobby_back_pressed.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 98,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 16,
+        "right": 14,
+        "bottom": 18
+      },
+      "content": {
+        "left": 20,
+        "top": 4,
+        "right": 16,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "木箭头路牌「返回主线」按钮（pressed）。节点 (24,12) 98×36；文字 13px 粗体 ink #4a3221。",
+      "place": [
+        24,
+        12
+      ]
+    },
+    "lobby_chip_recent": {
+      "file": "lobby_chip_recent.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 192,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 186,
+        "h": 46
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 25,
+        "top": 23,
+        "right": 45,
+        "bottom": 27
+      },
+      "content": {
+        "left": 19,
+        "top": 5,
+        "right": 34,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "「最近游玩」门票存根（normal）：右侧 33px 为撕口存根（放 chevron）。节点 (884,12) 186×46。",
+      "place": [
+        884,
+        12
+      ]
+    },
+    "lobby_chip_recent_hover": {
+      "file": "lobby_chip_recent_hover.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 192,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 186,
+        "h": 46
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 25,
+        "top": 23,
+        "right": 45,
+        "bottom": 27
+      },
+      "content": {
+        "left": 19,
+        "top": 5,
+        "right": 34,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "「最近游玩」门票存根（hover）：右侧 33px 为撕口存根（放 chevron）。节点 (884,12) 186×46。",
+      "place": [
+        884,
+        12
+      ]
+    },
+    "lobby_chip_wallet": {
+      "file": "lobby_chip_wallet.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 174,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 168,
+        "h": 46
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 47,
+        "top": 23,
+        "right": 27,
+        "bottom": 27
+      },
+      "content": {
+        "left": 44,
+        "top": 5,
+        "right": 12,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "金币小钱袋：左侧圆形凹槽放 color/coin（中心 23,22），右上幸运草。节点 (1088,12) 168×46。",
+      "place": [
+        1088,
+        12
+      ]
+    },
+    "lobby_awning_rose": {
+      "file": "lobby_awning_rose.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 0,
+        "right": 18,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "条纹集市遮阳篷（rose）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。"
+    },
+    "lobby_awning_leaf": {
+      "file": "lobby_awning_leaf.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 0,
+        "right": 18,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "条纹集市遮阳篷（leaf）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。"
+    },
+    "lobby_awning_sky": {
+      "file": "lobby_awning_sky.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 0,
+        "right": 18,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "条纹集市遮阳篷（sky）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。"
+    },
+    "lobby_awning_wheat": {
+      "file": "lobby_awning_wheat.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 0,
+        "right": 18,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "条纹集市遮阳篷（wheat）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。"
+    },
+    "lobby_awning_lilac": {
+      "file": "lobby_awning_lilac.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 196,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 18,
+        "top": 0,
+        "right": 18,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "条纹集市遮阳篷（lilac）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。"
+    },
+    "lobby_frame_wood": {
+      "file": "lobby_frame_wood.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 170,
+        "h": 131
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 120
+      },
+      "pad": {
+        "left": 5,
+        "top": 4,
+        "right": 5,
+        "bottom": 7
+      },
+      "slice": {
+        "left": 41,
+        "top": 40,
+        "right": 41,
+        "bottom": 43
+      },
+      "content": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "今日精选暖木相框（normal），中心透明（draw_center=false）。用于主卡 620×294 与侧卡 600×141；封面画在 rect.grow(-6) 内，木框盖住封面四角。"
+    },
+    "lobby_frame_wood_hover": {
+      "file": "lobby_frame_wood_hover.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 170,
+        "h": 131
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 120
+      },
+      "pad": {
+        "left": 5,
+        "top": 4,
+        "right": 5,
+        "bottom": 7
+      },
+      "slice": {
+        "left": 41,
+        "top": 40,
+        "right": 41,
+        "bottom": 43
+      },
+      "content": {
+        "left": 8,
+        "top": 8,
+        "right": 8,
+        "bottom": 8
+      },
+      "stretch": "stretch",
+      "note": "今日精选暖木相框（hover），中心透明（draw_center=false）。用于主卡 620×294 与侧卡 600×141；封面画在 rect.grow(-6) 内，木框盖住封面四角。"
+    },
+    "lobby_note": {
+      "file": "lobby_note.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 183,
+        "h": 135
+      },
+      "visible_1x": {
+        "w": 175,
+        "h": 121
+      },
+      "pad": {
+        "left": 4,
+        "top": 8,
+        "right": 4,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 76,
+        "top": 28,
+        "right": 30,
+        "bottom": 30
+      },
+      "content": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 14
+      },
+      "stretch": "tile",
+      "note": "奶油纸便签 + 左上和纸胶带 + 右下小爱心：精选卡上的文字全部落在这张纸上。中心 77×77 双向平铺（点阵周期 11、虚线周期 7）。主卡 (16,22) 248×250，侧卡 (12,12) 190×117。"
+    },
+    "lobby_note_wheat": {
+      "file": "lobby_note_wheat.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 183,
+        "h": 135
+      },
+      "visible_1x": {
+        "w": 175,
+        "h": 121
+      },
+      "pad": {
+        "left": 4,
+        "top": 8,
+        "right": 4,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 76,
+        "top": 28,
+        "right": 30,
+        "bottom": 30
+      },
+      "content": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 14
+      },
+      "stretch": "tile",
+      "note": "同 lobby_note，和纸胶带换成 麦黄格纹（效果图：跑灯水果机用 wheat，萝卜空战用 rose）。"
+    },
+    "lobby_note_rose": {
+      "file": "lobby_note_rose.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 183,
+        "h": 135
+      },
+      "visible_1x": {
+        "w": 175,
+        "h": 121
+      },
+      "pad": {
+        "left": 4,
+        "top": 8,
+        "right": 4,
+        "bottom": 6
+      },
+      "slice": {
+        "left": 76,
+        "top": 28,
+        "right": 30,
+        "bottom": 30
+      },
+      "content": {
+        "left": 16,
+        "top": 14,
+        "right": 16,
+        "bottom": 14
+      },
+      "stretch": "tile",
+      "note": "同 lobby_note，和纸胶带换成 粉色波点（效果图：跑灯水果机用 wheat，萝卜空战用 rose）。"
+    },
+    "lobby_ribbon_s": {
+      "file": "lobby_ribbon_s.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 128,
+        "h": 31
+      },
+      "visible_1x": {
+        "w": 128,
+        "h": 28
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 20,
+        "top": 1,
+        "right": 20,
+        "bottom": 10
+      },
+      "content": {
+        "left": 22,
+        "top": 1,
+        "right": 22,
+        "bottom": 7
+      },
+      "stretch": "stretch",
+      "note": "精选主卡便签上的小号粉色丝带（「游乐园精选」），只横向拉伸；文字 11.5px 粗体奶油色，字间距 2。主卡内 (28,40) 128×28。"
+    },
+    "lobby_ticket": {
+      "file": "lobby_ticket.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 187,
+        "h": 115
+      },
+      "visible_1x": {
+        "w": 179,
+        "h": 104
+      },
+      "pad": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 7
+      },
+      "slice": {
+        "left": 28,
+        "top": 22,
+        "right": 60,
+        "bottom": 63
+      },
+      "content": {
+        "left": 22,
+        "top": 10,
+        "right": 60,
+        "bottom": 6
+      },
+      "stretch": "tile-x",
+      "note": "3×2 纸框门票卡壳（normal）：封面窗口透明（封面画在 (4,4, w-8, h-50)，上角半径 12），底部 46px 奶油纸存根含打孔虚线与两侧半圆缺口、右下淡绿萌芽印章。横向 TILE_FIT（中段 99px = 虚线 9 × 点阵 11），纵向拉伸。"
+    },
+    "lobby_ticket_hover": {
+      "file": "lobby_ticket_hover.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 187,
+        "h": 115
+      },
+      "visible_1x": {
+        "w": 179,
+        "h": 104
+      },
+      "pad": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 7
+      },
+      "slice": {
+        "left": 28,
+        "top": 22,
+        "right": 60,
+        "bottom": 63
+      },
+      "content": {
+        "left": 22,
+        "top": 10,
+        "right": 60,
+        "bottom": 6
+      },
+      "stretch": "tile-x",
+      "note": "3×2 纸框门票卡壳（hover）：封面窗口透明（封面画在 (4,4, w-8, h-50)，上角半径 12），底部 46px 奶油纸存根含打孔虚线与两侧半圆缺口（无印章，右下放 lobby_go_hover）。横向 TILE_FIT（中段 99px = 虚线 9 × 点阵 11），纵向拉伸。"
+    },
+    "lobby_ticket_locked": {
+      "file": "lobby_ticket_locked.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 187,
+        "h": 115
+      },
+      "visible_1x": {
+        "w": 179,
+        "h": 104
+      },
+      "pad": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 7
+      },
+      "slice": {
+        "left": 28,
+        "top": 22,
+        "right": 60,
+        "bottom": 63
+      },
+      "content": {
+        "left": 22,
+        "top": 10,
+        "right": 60,
+        "bottom": 6
+      },
+      "stretch": "tile-x",
+      "note": "3×2 纸框门票卡壳（locked）：封面窗口透明（封面画在 (4,4, w-8, h-50)，上角半径 12），底部 46px 奶油纸存根含打孔虚线与两侧半圆缺口、右下锁形印章（存根转灰）。横向 TILE_FIT（中段 99px = 虚线 9 × 点阵 11），纵向拉伸。"
+    },
+    "lobby_tag_leaf": {
+      "file": "lobby_tag_leaf.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（leaf）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_tag_wheat": {
+      "file": "lobby_tag_wheat.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（wheat）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_tag_rose": {
+      "file": "lobby_tag_rose.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（rose）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_tag_lilac": {
+      "file": "lobby_tag_lilac.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（lilac）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_tag_sky": {
+      "file": "lobby_tag_sky.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（sky）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_tag_muted": {
+      "file": "lobby_tag_muted.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 98,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 88,
+        "h": 22
+      },
+      "pad": {
+        "left": 8,
+        "top": 7,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 30,
+        "top": 18,
+        "right": 12,
+        "bottom": 14
+      },
+      "content": {
+        "left": 24,
+        "top": 2,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "note": "价签状态角标（muted）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。"
+    },
+    "lobby_lock_fence": {
+      "file": "lobby_lock_fence.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 112,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 112,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "未解锁白栅栏透明罩：横向无缝平铺（周期 14）。铺在封面底部 (4, 64) 392×32，封面本身做去色。"
+    },
+    "lobby_lock_badge": {
+      "file": "lobby_lock_badge.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 40,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 46
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "打瞌睡的小锁，挂在栅栏中央（封面中心 x，y=38）。"
+    },
+    "lobby_go_normal": {
+      "file": "lobby_go_normal.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 34,
+        "h": 35
+      },
+      "visible_1x": {
+        "w": 30,
+        "h": 30
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "圆形果冻「进入」按钮（normal），悬停卡片时放在存根右侧 (w-46, h-37)。"
+    },
+    "lobby_go_hover": {
+      "file": "lobby_go_hover.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 34,
+        "h": 35
+      },
+      "visible_1x": {
+        "w": 30,
+        "h": 30
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "圆形果冻「进入」按钮（hover），悬停卡片时放在存根右侧 (w-46, h-37)。"
+    },
+    "lobby_section_sign": {
+      "file": "lobby_section_sign.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 176,
+        "h": 30
+      },
+      "visible_1x": {
+        "w": 176,
+        "h": 30
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 30,
+        "top": 14,
+        "right": 16,
+        "bottom": 16
+      },
+      "content": {
+        "left": 32,
+        "top": 3,
+        "right": 10,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "「更多游乐项目」木牌，左端萌芽圆章。节点 (24,376) 176×30；右侧放 pill_muted「6 项」。",
+      "place": [
+        24,
+        376
+      ]
+    },
+    "lobby_garland": {
+      "file": "lobby_garland.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 130,
+        "h": 34
+      },
+      "visible_1x": {
+        "w": 130,
+        "h": 34
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile-x",
+      "note": "彩旗花环（每段 130px：两枚小花钉之间下垂的绳 + 5 面小旗），横向无缝平铺。分隔带 (212,374) 1040×34 = 8 段。"
+    },
+    "lobby_garland_pin": {
+      "file": "lobby_garland_pin.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "花环两端的小花钉（盖住平铺两端的半朵花）。"
+    },
+    "lobby_speech": {
+      "file": "lobby_speech.png",
+      "scales": [
+        "@1x",
+        "@2x",
+        "@3x"
+      ],
+      "size_1x": {
+        "w": 136,
+        "h": 45
+      },
+      "visible_1x": {
+        "w": 132,
+        "h": 40
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "slice": {
+        "left": 18,
+        "top": 16,
+        "right": 38,
+        "bottom": 25
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 14,
+        "bottom": 12
+      },
+      "stretch": "stretch",
+      "note": "迎宾伙伴的气泡（例：今天玩点什么呀？），尾巴在右下指向 greeter。"
+    },
+    "lobby_bg": {
+      "file": "lobby_bg.png",
+      "scales": [
+        "@1x",
+        "@2x"
+      ],
+      "size_1x": {
+        "w": 1280,
+        "h": 720
+      },
+      "visible_1x": {
+        "w": 1280,
+        "h": 720
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "大厅整页背景 1280×720：天空 + 远处小游园会剪影（风车/帐篷/摩天轮）+ 点阵草地纸面 + 分隔草带(372–408) + 底部花边(700–720)。窗口比 1280 宽时，左右用 #f2f0dc 填充；比 720 高时，上方用 #d5eaee、下方用 #b8d48e。",
+      "place": [
+        0,
+        0
+      ]
+    }
+  }
+}

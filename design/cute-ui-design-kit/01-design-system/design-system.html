@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>守住萝卜田 · 设计系统「小院手账」</title>
+<title>守住萝卜田 · 设计系统「小院手账 · 萌芽版」v2</title>
 <link rel="stylesheet" href="../src/kit.css">
 <link rel="stylesheet" href="../src/screens.css">
 <style>
@@ -38,8 +38,8 @@
 <body>
 <div class="sheet">
   <div class="head">
-    <span class="plaque wood"><i data-i="book" data-size="26"></i>设计系统 · 小院手账</span>
-    <span class="sub">一套「手账纸 + 小木牌 + 菜园叶绿」的材质语言。界面像一本贴满便签的田园手账：纸有纹理，牌是木头的，按钮像压扁的叶片糖；光从左上来，所有描边是暖棕色，不用纯黑。</span>
+    <span class="plaque wood"><i data-i="book" data-size="26"></i>设计系统 · 小院手账 萌芽版</span>
+    <span class="sub">一套「手账纸 + 小木牌 + 菜园叶绿」的材质语言，v2 再加一点萌：更圆的角、贴纸式双描边（暖棕外线 + 奶油内线）、果冻高光、手账点阵纸、和纸胶带、小花钉、会眨眼的开关球。光从左上来，描边是暖棕色，不用纯黑。尺寸与九宫格参数与 v1 一致，切图可直接覆盖。</span>
   </div>
 
   <div class="cols" style="grid-template-columns: 1.25fr 1fr">
@@ -78,13 +78,22 @@
         <div class="sw"><i style="background:#d9675f"></i><span><b>radish 萝卜</b>#d9675f</span></div>
       </div>
       <div class="sw-row">
-        <div class="sw"><i style="background:#e8c08a"></i><span><b>wood-1</b>#e8c08a</span></div>
-        <div class="sw"><i style="background:#cf9a5f"></i><span><b>wood-2</b>#cf9a5f</span></div>
-        <div class="sw"><i style="background:#a96d3e"></i><span><b>wood-3</b>#a96d3e</span></div>
+        <div class="sw"><i style="background:#f0c995"></i><span><b>wood-1</b>#f0c995</span></div>
+        <div class="sw"><i style="background:#d9a467"></i><span><b>wood-2</b>#d9a467</span></div>
+        <div class="sw"><i style="background:#b07443"></i><span><b>wood-3</b>#b07443</span></div>
         <div class="sw"><i style="background:#6e4527"></i><span><b>wood-edge</b>#6e4527</span></div>
         <div class="sw"><i style="background:#2f4a3a"></i><span><b>enamel 珐琅</b>#2f4a3a</span></div>
-        <div class="sw"><i style="background:#c9a24a"></i><span><b>brass 黄铜</b>#c9a24a</span></div>
+        <div class="sw"><i style="background:#d1aa52"></i><span><b>brass 黄铜</b>#d1aa52</span></div>
       </div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#9fc673"></i><span><b>leaf-jelly 果冻叶</b>#9fc673</span></div>
+        <div class="sw"><i style="background:#f29b8f"></i><span><b>blush 腮红</b>#f29b8f</span></div>
+        <div class="sw"><i style="background:#f8c9a0"></i><span><b>peach 蜜桃</b>#f8c9a0</span></div>
+        <div class="sw"><i style="background:#fdebb0"></i><span><b>butter 奶油黄</b>#fdebb0</span></div>
+        <div class="sw"><i style="background:#cde6c0"></i><span><b>mint 薄荷</b>#cde6c0</span></div>
+        <div class="sw"><i style="background:#d6c3ec"></i><span><b>lilac 丁香</b>#d6c3ec</span></div>
+      </div>
+      <div class="t-caption">v2 新增的六个萌系点缀色只用在小面积：腮红、花瓣、胶带、彩旗、价签、高光。</div>
       <div class="t-caption">用色比例：纸色 70% · 木与描边 15% · 叶绿 10%（唯一主行动色） · 陶土 / 金币 / 天蓝 / 玫瑰 5%（状态与稀有度）。珐琅 + 黄铜只用于游乐园机台计分窗。</div>
     </div>
 
@@ -127,6 +136,9 @@
         <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>弹窗都有木牌标题和木质关闭钮，</b>标题牌压在纸边上，让每个弹窗一眼可认。</span></div>
         <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>数字用展示字体</b>（金币、分数、倍率），文字用思源黑体真实粗细。</span></div>
         <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>插画是图片，界面是切图，</b>动画和数据交给代码；不要再用 draw_* 画场景。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>萌点放在小部件上。</b>表情只给开关球、小锁、吉祥物、角标；大面板保持干净，靠圆角、点阵纸和胶带变可爱。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>装饰只放在九宫格角块里，</b>平铺区的图案周期必须整除区域长度，拉伸区只放纯色或渐变。</span></div>
+        <div class="rule"><span class="ok"><i data-i="check"></i></span><span><b>每个地方有自己的「场景物件」：</b>大厅是游园会（遮阳篷、门票、彩旗），小院是菜园（木牌、苗床、坐垫），机台是木框玩具。</span></div>
         <div class="rule"><span class="no"><i data-i="close" style="color:#b4553c"></i></span><span><b>不用纯黑描边和纯白底。</b>最深是墨色 #4a3221，最白是奶油 #fffcf4。</span></div>
         <div class="rule"><span class="no"><i data-i="close"></i></span><span><b>不用 FontVariation 加粗。</b>合成粗体会糊边；随包带 Medium / Bold 字重文件。</span></div>
       </div>

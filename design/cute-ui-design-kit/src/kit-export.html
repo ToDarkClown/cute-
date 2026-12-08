@@ -2,62 +2,71 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>守住萝卜田 · UI kit export source</title>
+<title>守住萝卜田 · UI kit v2（萌芽版）export source</title>
 <link rel="stylesheet" href="kit.css">
 <style>
   /* Export page: every [data-export] wrapper becomes one transparent PNG.
-     The wrapper padding (data-pad) leaves room for the drop shadow; Godot gets it back as expand_margin. */
+     The wrapper padding (data-pad) leaves room for the drop shadow; Godot gets it back as expand_margin.
+     v2 keeps the 98 v1 names, sizes, pads and slices exactly; new v2 parts are appended at the end. */
   body { padding: 24px; width: 1360px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
   .x { display: inline-block; position: relative; }
   .x > * { display: flex; align-items: center; justify-content: center; position: relative; }
   .x .badge { position: relative; }
   .x .card.is-hover { transform: none; }
-  .x .paper { box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(198,166,124,.28), 0 4px 0 rgba(122,79,44,.12), 0 6px 12px rgba(77,50,30,.16); }
+  .x .paper { box-shadow: inset 0 0 0 2px rgba(255,255,255,.72), inset 0 -4px 0 rgba(214,186,146,.26), 0 4px 0 rgba(150,104,62,.15), 0 7px 10px rgba(77,50,30,.15); }
+  .x .paper.stitch::after { display: none; }        /* replaced by an exact-period SVG stitch below */
   .x .tip::after { display: none; }
-  .tail { width: 20px; height: 12px; overflow: hidden; }
-  .tail::before { content: ""; position: absolute; left: 3px; top: -8px; width: 14px; height: 14px; transform: rotate(45deg); background: var(--paper-warm); border: solid var(--line-strong); border-width: 0 2px 2px 0; }
-  .rule-dot { border-top: 3px dotted var(--line-strong); height: 0 !important; margin-top: 1px; }
-  .rule-dash { border-top: 2px dashed var(--line); height: 0 !important; margin-top: 1px; }
+  .x svg.deco { position: absolute; left: -2px; top: -2px; pointer-events: none; overflow: visible; }
+  .tail, .rule, .solo-svg { display: block !important; }
+  .tail > svg, .rule > svg, .solo-svg > svg { display: block; }
   .fill-only { border-radius: 6px; }
 </style>
 </head>
 <body>
 <script src="icons.js"></script>
+<script src="art.js"></script>
 <script>
-// add(name, html, w, h, pad[l,t,r,b], corner[l,t,r,b] | null, content[l,t,r,b] | null, note, stretch)
+// add(name, cls, w, h, pad[l,t,r,b], corner[l,t,r,b] | null, content[l,t,r,b] | null, note, stretch, html?)
 // corner = the part of the visible box that must not stretch; slice = corner + pad.
 const SPEC = [];
-function add(name, cls, w, h, pad, corner, content, note, stretch) {
-  SPEC.push({ name, cls, w, h, pad, corner, content, note, stretch });
+function add(name, cls, w, h, pad, corner, content, note, stretch, html) {
+  SPEC.push({ name, cls, w, h, pad, corner, content, note, stretch, html });
 }
+const A = Art, C = Art.C;
 const P_PANEL = [12, 6, 12, 18], P_BTN = [10, 4, 10, 16], P_CARD = [12, 6, 12, 18], P_RING = [16, 8, 16, 24], P_NONE = [2, 2, 2, 2];
 
+// exact stitch: dash period 8 so the 64 px centre of panel_paper_stitch tiles without a seam
+const STITCH = `<svg class="deco" width="120" height="120" viewBox="0 0 120 120"><rect x="7" y="7" width="106" height="106" rx="13" fill="none" stroke="#c4a074" stroke-opacity=".62" stroke-width="1.6" stroke-dasharray="5 3"/></svg>`;
+
 // Panels
-add('panel_paper', 'paper', 96, 96, P_PANEL, [22, 22, 22, 22], [20, 18, 20, 18], 'Modal and page background. Centre is paper grain: tile it.', 'tile');
-add('panel_paper_stitch', 'paper stitch', 120, 120, P_PANEL, [28, 28, 28, 28], [24, 22, 24, 22], 'Paper with a dashed inner stitch, for the hero card of a page.', 'tile');
+add('panel_paper', 'paper', 96, 96, P_PANEL, [22, 22, 22, 22], [20, 18, 20, 18], 'Modal and page background. Centre is dotted journal paper: tile it (dot period 13 px).', 'tile');
+add('panel_paper_stitch', 'paper stitch', 120, 120, P_PANEL, [28, 28, 28, 28], [24, 22, 24, 22], 'Hero card: dashed inner stitch + two washi-tape corners (inside the corner slices). Tile the centre.', 'tile', STITCH);
 add('panel_well', 'well', 80, 80, P_NONE, [18, 18, 18, 18], [14, 12, 14, 12], 'Recessed area: lists, scroll bodies, stat grids.', 'tile');
 add('panel_card', 'card', 80, 80, P_CARD, [18, 18, 18, 18], [14, 12, 14, 12], 'Clickable card, normal.', 'tile');
 add('panel_card_hover', 'card is-hover', 80, 80, [18, 8, 18, 28], [18, 18, 18, 18], [14, 12, 14, 12], 'Clickable card, hover. Lift the control 2px in code.', 'tile');
 add('panel_card_selected', 'card is-selected', 80, 80, P_RING, [18, 18, 18, 18], [14, 12, 14, 12], 'Selected card with a leaf ring.', 'tile');
-add('panel_card_locked', 'card is-locked', 80, 80, P_CARD, [18, 18, 18, 18], [14, 12, 14, 12], 'Locked card. Grey out the portrait in code (modulate).', 'tile');
+add('panel_card_locked', 'card is-locked', 80, 80, P_CARD, [18, 18, 18, 18], [14, 12, 14, 12], 'Locked card (dashed edge). Grey out the portrait in code (modulate).', 'tile');
 add('panel_hud', 'hud', 80, 64, [12, 6, 12, 20], [16, 16, 16, 16], [12, 8, 12, 8], 'Floating HUD chip over the battle board.', 'stretch');
 add('panel_tooltip', 'tip', 80, 60, [12, 6, 12, 22], [14, 14, 14, 14], [14, 10, 14, 10], 'Tooltip body. Add tooltip_tail_down as a separate TextureRect.', 'tile');
-add('tooltip_tail_down', 'tail', 20, 12, [0, 0, 0, 0], null, null, 'Tooltip tail, placed 22px from the left edge, overlapping the bottom border by 2px.');
+add('tooltip_tail_down', 'tail', 20, 12, [0, 0, 0, 0], null, null, 'Tooltip tail (rounded), placed 22px from the left edge, overlapping the bottom border by 2px.', null,
+  `<svg width="20" height="12" viewBox="0 0 20 12"><path d="M0.5 0H19.5L11.8 9.4Q10 11.6 8.2 9.4Z" fill="#fcf3e2"/><path d="M1 0.2L8.2 9.4Q10 11.6 11.8 9.4L19 0.2" fill="none" stroke="#c6a67c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 add('panel_toast', 'toast', 120, 44, [12, 6, 12, 22], [24, 20, 24, 20], [46, 8, 18, 8], 'Toast pill. Icon sits in the left 44px.', 'tile');
-add('plaque_wood', 'wood plaque', 160, 46, [4, 2, 4, 12], [28, 16, 28, 16], [32, 4, 32, 6], 'Wooden title plaque with brass nails. Title text in cream with a brown 2px shadow.', 'stretch');
+add('plaque_wood', 'wood plaque', 160, 46, [4, 2, 4, 12], [28, 16, 28, 16], [32, 4, 32, 6], 'Wooden title plaque with flower-shaped brass nails. Title text in cream with a brown 2px shadow.', 'stretch');
 add('plaque_wood_sm', 'wood plaque sm', 120, 36, [4, 2, 4, 12], [24, 12, 24, 12], [26, 3, 26, 5], 'Small plaque for section headers and the courtyard sign.', 'stretch');
-add('plate_enamel', 'enamel', 120, 60, [2, 2, 2, 6], [16, 16, 16, 16], [14, 8, 14, 8], 'Enamel score window with brass rim. Arcade cabinets only.', 'stretch');
-add('bar_wood', 'wood', 160, 24, [4, 2, 4, 12], [14, 10, 14, 10], null, 'Wooden rail / shelf strip.', 'tile');
+add('plate_enamel', 'enamel', 120, 60, [2, 2, 2, 6], [16, 16, 16, 16], [14, 8, 14, 8], 'Enamel score window with brass rim and corner rivets. Arcade cabinets only.', 'stretch',
+  `<svg class="deco" width="120" height="60" viewBox="0 0 120 60">${A.rivet(8, 8, 2.2)}${A.rivet(112, 8, 2.2)}${A.rivet(8, 52, 2.2)}${A.rivet(112, 52, 2.2)}</svg>`);
+add('bar_wood', 'wood', 160, 24, [4, 2, 4, 12], [14, 10, 14, 10], null, 'Wooden rail / shelf strip.', 'tile',
+  `<svg class="deco" width="160" height="24" viewBox="0 0 160 24">${A.rivet(8, 12, 2.4)}${A.rivet(152, 12, 2.4)}</svg>`);
 
 // Buttons: four kinds × four states, plus CTA, round and close
 for (const kind of ['primary', 'secondary', 'accent', 'danger']) {
   for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
     const c = `btn btn-${kind}` + (st === 'normal' ? '' : ` is-${st}`);
-    add(`btn_${kind}_${st}`, c, 120, 40, P_BTN, [16, 14, 16, 14], [18, 6, 18, 8], `${kind} button, ${st}.`, 'stretch');
+    add(`btn_${kind}_${st}`, c, 120, 40, P_BTN, [16, 14, 16, 14], [18, 6, 18, 8], `${kind} jelly button, ${st}.`, 'stretch');
   }
 }
 for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
-  add(`btn_cta_${st}`, 'btn btn-primary btn-cta' + (st === 'normal' ? '' : ` is-${st}`), 200, 58, [10, 4, 10, 16], [22, 20, 22, 20], [30, 8, 30, 10], `Large call to action (开始守护, 进入布阵), ${st}. Text in the display font.`, 'stretch');
+  add(`btn_cta_${st}`, 'btn btn-primary btn-cta' + (st === 'normal' ? '' : ` is-${st}`), 200, 58, [10, 4, 10, 16], [22, 20, 22, 20], [30, 8, 30, 10], `Large call to action (开始守护, 进入布阵), ${st}. Two sparkles live in the right corner slice. Text in the display font.`, 'stretch');
 }
 for (const kind of ['secondary', 'primary']) {
   for (const st of ['normal', 'hover', 'pressed', 'disabled']) {
@@ -71,17 +80,17 @@ for (const st of ['normal', 'hover', 'pressed']) {
 // Tabs and segmented control
 add('tab_inactive', 'tab', 100, 38, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, inactive.', 'stretch');
 add('tab_hover', 'tab is-hover', 100, 38, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, hover.', 'stretch');
-add('tab_active', 'tab active', 100, 44, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, active. 6px taller; joins the panel below.', 'stretch');
+add('tab_active', 'tab active', 100, 44, [2, 2, 2, 0], [14, 12, 14, 4], [16, 4, 16, 2], 'Folder tab, active: 6px taller with a leaf-green top band; joins the panel below.', 'stretch');
 add('seg_track', 'seg', 160, 38, P_NONE, [14, 14, 14, 14], [3, 3, 3, 3], 'Segmented control track.', 'stretch');
 add('seg_on', 'seg-on-solo', 80, 30, [2, 2, 2, 4], [12, 10, 12, 10], [14, 4, 14, 4], 'Selected segment.', 'stretch');
 
 // Toggles, slider, check
 for (const [n, c] of [['toggle_off', 'toggle'], ['toggle_on', 'toggle on'], ['toggle_off_hover', 'toggle is-hover'], ['toggle_on_hover', 'toggle on is-hover'], ['toggle_off_disabled', 'toggle is-disabled'], ['toggle_on_disabled', 'toggle on is-disabled']]) {
-  add(n, c, 48, 28, [6, 6, 6, 6], null, null, 'Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox.');
+  add(n, c, 48, 28, [6, 6, 6, 6], null, null, 'Switch (CheckButton icon). Knob sleeps when off and smiles when on.');
 }
 add('slider_track', 'slider-track-solo', 160, 12, P_NONE, [8, 6, 8, 6], null, 'HSlider track (slider style).', 'stretch');
 add('slider_fill', 'slider-fill-solo', 100, 12, P_NONE, [8, 6, 8, 6], null, 'HSlider grabber_area / filled part.', 'stretch');
-add('slider_knob', 'slider-knob-solo', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber.');
+add('slider_knob', 'slider-knob-solo', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber: cream button with a little flower.');
 add('slider_knob_hover', 'slider-knob-solo is-hover', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber_highlight.');
 add('slider_knob_pressed', 'slider-knob-solo is-pressed', 24, 24, [6, 4, 6, 8], null, null, 'HSlider grabber pressed.');
 add('check_off', 'check', 24, 24, P_NONE, null, null, 'CheckBox unchecked.');
@@ -108,33 +117,60 @@ add('input_focus', 'input focus', 160, 38, [6, 6, 6, 6], [12, 12, 12, 12], [12, 
 add('scroll_track', 'scroll', 8, 80, P_NONE, [4, 6, 4, 6], null, 'VScrollBar scroll.', 'stretch');
 add('scroll_grabber', 'grab', 8, 40, P_NONE, [4, 6, 4, 6], null, 'VScrollBar grabber.', 'stretch');
 add('scroll_grabber_hover', 'grab hov', 8, 40, P_NONE, [4, 6, 4, 6], null, 'VScrollBar grabber_highlight.', 'stretch');
-add('rule_dotted', 'rule-dot', 160, 4, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Section rule (dotted). Tile horizontally.', 'tile');
-add('rule_dashed', 'rule-dash', 160, 4, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Row separator (dashed). Tile horizontally.', 'tile');
+add('rule_dotted', 'rule', 160, 4, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Section rule (round dots, period 8 px). Tile horizontally.', 'tile',
+  `<svg width="160" height="4" viewBox="0 0 160 4">${Array.from({ length: 20 }, (_, i) => `<circle cx="${4 + i * 8}" cy="2" r="1.45" fill="#c6a67c"/>`).join('')}</svg>`);
+add('rule_dashed', 'rule', 160, 3, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Row separator (soft dashes, period 10 px, 160x3 like v1). Tile horizontally.', 'tile',
+  `<svg width="160" height="3" viewBox="0 0 160 3">${Array.from({ length: 16 }, (_, i) => `<rect x="${2 + i * 10}" y=".5" width="6" height="2" rx="1" fill="#e0cbaa"/>`).join('')}</svg>`);
 for (const k of ['leaf', 'sky', 'wheat', 'rose', 'clay']) add(`tile_${k}`, `tile ${k === 'leaf' ? '' : k}`, 36, 36, P_NONE, [12, 12, 12, 12], null, `Rounded icon tile (${k}) behind a 21px icon on settings rows.`, 'stretch');
+
+// ---------------- v2 extras (new names) ----------------
+const RIB = { leaf: { base: C.leafMid, light: '#c3df9c', dark: C.leaf }, wheat: { base: '#ecc067', light: '#fbe3a3', dark: '#c99a3d' }, rose: { base: '#ee978a', light: '#fbc7bc', dark: '#cf6c62' }, sky: { base: '#9fc6cf', light: '#d6ecf0', dark: '#6f9da8' } };
+for (const [k, t] of Object.entries(RIB)) {
+  add(`ribbon_${k}`, 'solo-svg', 200, 36, [4, 2, 4, 8], [34, 18, 34, 16], [38, 4, 38, 10], `Ribbon banner (${k}) for level / wave / combo callouts. Stretch horizontally only; the tails live in the corner slices. Text in the display font, cream with a soft shadow.`, 'stretch',
+    `<svg width="200" height="36" viewBox="0 0 200 36" style="position:absolute;left:0;top:0">${A.ribbon(0, 0, 200, 36, Object.assign({ stitch: false }, t))}</svg>`);
+}
+for (const st of ['normal', 'hover', 'open']) {
+  add(`dropdown_${st}`, 'dropdown no-arrow' + (st === 'normal' ? '' : ` is-${st}`), 160, 38, [6, 6, 6, 8], [14, 14, 14, 14], [12, 6, 34, 6], `OptionButton ${st}. The arrow is a separate theme icon (dropdown_arrow); leave 34px on the right for it.`, 'stretch');
+}
+add('dropdown_arrow', 'solo-svg', 16, 16, [0, 0, 0, 0], null, null, 'OptionButton arrow icon (theme icon "arrow").', null,
+  `<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.2" fill="#edf3de" stroke="#93b46a" stroke-width="1.4"/><path d="M5 6.8l3 3 3-3" fill="none" stroke="#4f6b39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+const TAPE = { leaf: ['#eef4df', '#93b46a', 'gingham'], rose: ['#f9d8d0', '#fffaf4', 'dots'], wheat: ['#fbeccb', '#e2bd76', 'stripes'] };
+for (const [k, [bg, fg, kind]] of Object.entries(TAPE)) {
+  const id = 'tp' + k;
+  const pat = kind === 'gingham' ? A.ginghamPattern(id, 6, fg, bg, .42) : kind === 'dots' ? `<pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="${bg}"/><circle cx="2.5" cy="2.5" r="1.05" fill="${fg}"/></pattern>` : A.stripesPattern(id, 3, bg, fg, 45);
+  add(`tape_${k}`, 'solo-svg', 56, 16, [2, 2, 2, 2], null, null, `Washi tape strip (${k}) for pinning cards, photos and notes. Rotate freely in code.`, null,
+    `<svg width="56" height="16" viewBox="0 0 56 16"><defs>${pat}</defs><path d="M1 1.5H55L53.2 4.4 55 7.3 53.2 10.2 55 13.1 53.2 15H1L2.8 12.1 1 9.2 2.8 6.3 1 3.4Z" fill="url(#${id})" opacity=".93" stroke="#8a6a4a" stroke-opacity=".28" stroke-width=".6"/><rect x="2" y="2.6" width="52" height="2.2" fill="#fff" opacity=".45"/></svg>`);
+}
+add('bunting_strip', 'solo-svg', 160, 24, [0, 0, 0, 0], [0, 0, 0, 0], null, 'Bunting flags on a straight string. Tile horizontally (8 flags, period 160 px).', 'tile',
+  `<svg width="160" height="24" viewBox="0 0 160 24"><path d="M0 3.5H160" stroke="#5b3d27" stroke-width="1.4"/>${['#eaa27c', '#fdebb0', '#a8c97f', '#b8d8e0', '#e58a7f', '#d6c3ec', '#f8c9a0', '#cde6c0'].map((c, i) => { const x = 10 + i * 20; return `<path d="M${x - 7} 3.5H${x + 7}L${x + 1} 17Q${x} 18.4 ${x - 1} 17Z" fill="${c}" stroke="#5b3d27" stroke-width="1.1" stroke-linejoin="round"/><circle cx="${x}" cy="8.6" r="1.2" fill="#fff" opacity=".75"/>`; }).join('')}</svg>`);
+add('sparkle_s', 'solo-svg', 16, 16, [0, 0, 0, 0], null, null, 'Small sparkle sprite for "new", ripe and reward moments.', null,
+  `<svg width="16" height="16" viewBox="0 0 16 16">${A.sparkle(8, 8, 7, '#fdebb0', { stroke: '#b98a2c', sw: 1 })}${A.dot(6.2, 6.2, 1, '#fff')}</svg>`);
+add('heart_s', 'solo-svg', 14, 14, [1, 1, 1, 1], null, null, 'Small heart sprite (favourites, companion mood).', null,
+  `<svg width="14" height="14" viewBox="0 0 14 14">${A.heart(7, 7.4, 12, '#ee8f84', { stroke: '#a8453f', sw: 1.1 })}</svg>`);
 
 // Build
 const extra = document.createElement('style');
 extra.textContent = `
-  .seg-on-solo { border-radius: 9px; background: linear-gradient(180deg,#fffdf6,var(--leaf-soft)); border: 1.5px solid var(--leaf-light); box-shadow: 0 2px 0 rgba(79,107,57,.25); }
-  .slider-track-solo { border-radius: 6px; background: linear-gradient(180deg,#e6d4b4,#f2e6d0); border: 1.5px solid var(--line-strong); box-shadow: inset 0 2px 3px rgba(122,79,44,.2); }
-  .slider-fill-solo { border-radius: 6px; background: linear-gradient(180deg,var(--leaf-light),var(--leaf)); border: 1.5px solid var(--leaf-dark); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); }
-  .slider-knob-solo { border-radius: 50%; background: radial-gradient(circle at 35% 30%,#fff,var(--paper-warm) 65%,var(--paper-deep)); border: 2px solid var(--leaf-dark); box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 3px 4px rgba(77,50,30,.2); }
-  .slider-knob-solo::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--leaf-light); }
-  .slider-knob-solo.is-hover { box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 0 0 4px rgba(147,180,106,.28); }
+  .seg-on-solo { border-radius: 11px; background: linear-gradient(180deg,#fffefa,#e9f2d8); border: 1.5px solid #a8c97f; box-shadow: inset 0 2px 0 #fff, 0 2px 0 rgba(79,107,57,.28); }
+  .slider-track-solo { border-radius: 6px; background: linear-gradient(180deg,#e7d4b2,#f4e9d5); border: 1.5px solid var(--line-strong); box-shadow: inset 0 2px 3px rgba(122,79,44,.18); }
+  .slider-fill-solo { border-radius: 6px; background: linear-gradient(180deg,#b6d68c,var(--leaf-light) 55%,#7fa25a); border: 1.5px solid var(--leaf-dark); box-shadow: inset 0 2px 0 rgba(255,255,255,.4); }
+  .slider-knob-solo { border-radius: 50%; background: var(--knob-flower) center / 100% 100% no-repeat, radial-gradient(circle at 36% 30%,#fff,#fff8ec 65%,#f1e4cc); border: 2px solid var(--leaf-dark); box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 3px 4px rgba(77,50,30,.18); }
+  .slider-knob-solo.is-hover { box-shadow: 0 2px 0 rgba(60,83,41,.35), 0 0 0 4px rgba(253,235,176,.8); }
   .slider-knob-solo.is-pressed { transform: scale(.94); }
-  .barfill { border-radius: 5px; background: linear-gradient(180deg,#b2cf8b,var(--leaf-light) 40%,var(--leaf)); box-shadow: inset 0 -2px 0 rgba(47,70,30,.2); }
-  .barfill::after { content: ""; position: absolute; left: 4px; right: 4px; top: 2px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.45); }
-  .barfill.gold { background: linear-gradient(180deg,#ffe39b,var(--wheat) 45%,var(--gold)); }
-  .barfill.clay { background: linear-gradient(180deg,#ecb08d,var(--clay-light) 45%,var(--clay)); }
-  .barfill.sky { background: linear-gradient(180deg,#c3dde2,var(--sky) 45%,var(--sky-dark)); }
-  .barfill.rose { background: linear-gradient(180deg,#f3b4ab,#e58a7f 45%,var(--radish)); }
+  .barfill { border-radius: 5px; background: linear-gradient(180deg,#c3e09b,var(--leaf-light) 45%,#7fa25a); box-shadow: inset 0 -2px 0 rgba(47,70,30,.18); }
+  .barfill::after { content: ""; position: absolute; left: 4px; right: 4px; top: 1.5px; height: 2px; border-radius: 1px; background: rgba(255,255,255,.55); }
+  .barfill.gold { background: linear-gradient(180deg,#ffeab0,#f0c977 45%,var(--gold)); }
+  .barfill.clay { background: linear-gradient(180deg,#f4c2a3,#e59a72 45%,var(--clay)); }
+  .barfill.sky { background: linear-gradient(180deg,#d3e9ee,#9fc4cc 45%,var(--sky-dark)); }
+  .barfill.rose { background: linear-gradient(180deg,#f9c4bb,#ec958a 45%,var(--radish)); }
   .dotx { border-radius: 50%; background: var(--paper-dark); box-shadow: inset 0 1px 2px rgba(122,79,44,.25); }
-  .dotx.on { background: radial-gradient(circle at 35% 30%,#ffeab0,var(--gold)); box-shadow: 0 1px 0 var(--gold-dark); }
-  .dotx.cur { background: radial-gradient(circle at 35% 30%,#c8e0a6,var(--leaf)); box-shadow: 0 0 0 3px rgba(147,180,106,.3); }
-  .key.rec { border-color: var(--leaf); box-shadow: inset 0 -3px 0 var(--leaf-soft), 0 2px 0 var(--leaf), 0 0 0 4px rgba(147,180,106,.3); }
-  .ring { border-radius: 50%; background: var(--cream); border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.2); }
-  .grab { border-radius: 4px; background: linear-gradient(90deg,var(--wood-2),var(--wood-3)); }
-  .grab.hov { background: linear-gradient(90deg,var(--wood-1),var(--wood-2)); }
+  .dotx.on { background: radial-gradient(circle at 35% 30%,#fff2c4,#f0c977 55%,var(--gold)); box-shadow: 0 1px 0 var(--gold-dark); }
+  .dotx.cur { background: radial-gradient(circle at 35% 30%,#d6ecb4,var(--leaf-light) 50%,var(--leaf)); box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px rgba(168,201,127,.45); }
+  .key.rec { border-color: var(--leaf); background: linear-gradient(180deg,#fbfef4,#eef6de); box-shadow: inset 0 -4px 0 #d9e9bf, 0 2px 0 var(--leaf), 0 0 0 4px rgba(168,201,127,.35); }
+  .ring { border-radius: 50%; background: radial-gradient(circle at 36% 30%,#fff,var(--cream) 60%,#f6ead3); border: 1.5px solid var(--line-strong); box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 2px 0 rgba(122,79,44,.2); }
+  .grab { border-radius: 4px; background: linear-gradient(90deg,#e2b47c,var(--wood-2) 50%,var(--wood-3)); box-shadow: inset 1.5px 0 0 rgba(255,240,210,.6); }
+  .grab.hov { background: linear-gradient(90deg,#f0c995,#e2b47c 50%,var(--wood-2)); }
+  .dropdown.no-arrow::after { display: none; }
 `;
 document.head.appendChild(extra);
 
@@ -154,7 +190,8 @@ for (const s of SPEC) {
   el.className = s.cls;
   el.style.width = s.w + 'px';
   el.style.height = s.h + 'px';
-  if (s.name.startsWith('btn_close')) el.innerHTML = Icons.svg('close', { inline: true, mono: true, size: 18, sw: 2.6 }).replace('stroke="currentColor"', 'stroke="#fff7e6"');
+  if (s.name.startsWith('btn_close')) el.innerHTML = Icons.svg('close', { inline: true, mono: true, size: 18, sw: 3 }).replace('stroke="currentColor"', 'stroke="#fff8ea"');
+  if (s.html) el.innerHTML += s.html;
   wrap.appendChild(el);
   document.body.appendChild(wrap);
 }

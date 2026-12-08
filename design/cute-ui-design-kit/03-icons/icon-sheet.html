@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>守住萝卜田 · 图标总表</title>
+<title>守住萝卜田 · 图标总表（萌芽版 v2）</title>
 <link rel="stylesheet" href="../src/kit.css">
 <style>
   body { background: #efe6d2; }
@@ -12,7 +12,9 @@
   .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
   .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px 8px; }
   .cell .pair { display: flex; gap: 8px; align-items: center; }
-  .cell .chip { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--leaf); color: #fffdf3; }
+  .cell .chip { width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; color: #fffdf3;
+    background: linear-gradient(180deg, var(--leaf-jelly-1), var(--leaf-jelly-2) 45%, var(--leaf-jelly-3)); border: 1.5px solid var(--leaf-rim);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.5), 0 2px 0 var(--leaf-rim); }
   .cell .chip svg { width: 20px; height: 20px; }
   .cell code { font: 500 11px/1 Consolas, monospace; color: var(--ink-soft); }
 </style>
@@ -20,8 +22,8 @@
 <body>
 <div class="sheet">
   <div class="head">
-    <span class="plaque wood"><i data-i="star" data-size="26"></i>图标 Icons</span>
-    <span class="sub">24 栅格 · 2px 圆头暖棕描边 · 单色点缀填充。左：彩色版（svg/color、png/&lt;name&gt;.png）；右：单色版，按钮上用（svg/mono、png/&lt;name&gt;_mono.png，Godot 里用 modulate 着色）</span>
+    <span class="plaque wood"><i data-i="star" data-size="26"></i>图标 Icons · 萌芽版 v2</span>
+    <span class="sub">24 栅格 · 圆润饱满的形状 · 2px 圆头暖棕描边 · 粉彩点缀填充 · 左上果冻高光，少数图标带小脸和闪光。左：彩色版（svg/color、png/&lt;name&gt;.png）；右：单色版，按钮上用（svg/mono、png/&lt;name&gt;_mono.png，Godot 里用 modulate 着色）</span>
   </div>
   <div class="grid" id="g"></div>
 </div>

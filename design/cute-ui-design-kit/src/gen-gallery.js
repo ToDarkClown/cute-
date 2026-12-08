@@ -20,8 +20,22 @@ for (const [g, label] of GROUPS) {
   }).join('\n');
   sections += `<section><div class="sec">${esc(label)} <span class="pill muted">${pages.length}</span></div><div class="grid">${cells}</div></section>\n`;
 }
+// v2: 07-art modules (Godot-ready art packs). One card per module: its sheet / preview PNG + README.
+const ART_NAMES = { lobby: '萝卜游乐园大厅 · 田园游园会', garden: '萝卜小院 · 小岛与道具', marble: '连珠小径（祖玛）', pinball: '花园弹珠台', breakout: '弹球消砖 · 田园弹球', bubble: '泡泡龙 · 田园泡泡龙', seed: '接种子 · 丰收果园' };
+const artDir = path.join(root, '07-art');
+if (fs.existsSync(artDir)) {
+  const mods = fs.readdirSync(artDir).filter(m => fs.statSync(path.join(artDir, m)).isDirectory()).sort();
+  const cells = mods.map(m => {
+    const md = path.join(artDir, m);
+    const pngs = fs.readdirSync(md).filter(x => x.endsWith('.png')).sort((p, q) => (q.includes('sheet') - p.includes('sheet')));
+    const pic = pngs[0] ? `<img src="../07-art/${m}/${pngs[0]}" loading="lazy">` : '<div class="missing">见 README</div>';
+    const readme = fs.existsSync(path.join(md, 'README.md')) ? `../07-art/${m}/README.md` : `../07-art/${m}/`;
+    return `<a class="cell card" href="${readme}">${pic}<b>${esc(ART_NAMES[m] || m)}</b><code>07-art/${m}/</code></a>`;
+  }).join('\n');
+  sections += `<section><div class="sec">v2 素材包 07-art（可直接导入 Godot 的切图 + manifest + README） <span class="pill muted">${mods.length}</span></div><div class="grid">${cells}</div></section>\n`;
+}
 const page = `<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>守住萝卜田 · 界面稿索引</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>守住萝卜田 · 界面稿索引 · v2 萌芽版</title>
 <link rel="stylesheet" href="../src/kit.css">
 <style>
   body { background: #efe6d2; }

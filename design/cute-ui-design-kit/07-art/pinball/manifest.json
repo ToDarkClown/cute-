@@ -1,0 +1,1875 @@
+{
+ "module": "play_pinball · 花园弹珠台 · 萌系田园机台 v2",
+ "about": "机柜外壳、仪表、侧面板、任务奖章、按键与台面全部美术。所有图里没有文字和数字，文字仍由游戏绘制。",
+ "coords": "坐标单位为 480×400 窗口的逻辑像素（@1x），与 s5_pinball_layout.gd / s5_pinball_cabinet.gd 完全一致。",
+ "files": "png/@1x 与 png/@2x/<name>.png；pin_cabinet_shell、pin_field 另有 png/@2.5x（1200×1000、710×722）。",
+ "godot": {
+  "sprite": "place = 素材左上角放在游戏坐标；anchor = 素材内锚点（@1x 像素），at = 锚点要对准的游戏坐标。Sprite2D：centered=false、offset=-anchor、position=at；按 @2x 载入时 scale=0.5。",
+  "pivot": "pin_flipper：左挡板 offset=(-10,-12)、rotation=angle；右挡板 flip_h=true、offset=(-62,-12)、rotation=-angle（angle 即 flipper_angle，REST 0.32 / RAISED -0.54）。",
+  "rotor": "pin_windmill / pin_waterwheel 绕 anchor 正中心旋转，四向 / 八向对称，可直接用 wind_angle / water_angle。",
+  "texture_margin": "StyleBoxTexture.texture_margin_* = slice（@1x 像素，按载入倍率乘）",
+  "expand_margin": "StyleBoxTexture.expand_margin_* = pad，可见键帽与 Button 矩形一致，阴影溢出到外面",
+  "content_margin": "StyleBoxTexture.content_margin_* = content；pressed 的文字随键面下沉 2 px",
+  "axis_stretch": "stretch = AXIS_STRETCH_MODE_STRETCH"
+ },
+ "layers": [
+  {
+   "layer": 1,
+   "draw": [
+    "pin_field"
+   ],
+   "replaces": "s5_pinball_cabinet.gd：paint_field / path_art / creek_art / printed_motifs / planters / crop_shelf / rails / shooter_lane / drain_mouth"
+  },
+  {
+   "layer": 2,
+   "draw": [
+    "pin_cabinet_shell"
+   ],
+   "replaces": "s5_pinball_cabinet.gd：cabinet / bed / apron"
+  },
+  {
+   "layer": 3,
+   "draw": [
+    "pin_bridge_under",
+    "pin_seed_glow + pin_seed_lamp（SEEDS 0、2、3）",
+    "pin_radish ×3",
+    "pin_burrow",
+    "pin_lane_arrow ×3"
+   ],
+   "replaces": "cabinet：bridge() 贴地两端、cave_base()；view：seed_lamp() / crop() / cave()"
+  },
+  {
+   "layer": 4,
+   "draw": [
+    "pin_bumper ×3",
+    "pin_waterwheel",
+    "pin_windmill",
+    "pin_sling_left / right",
+    "pin_flipper ×2",
+    "pin_plunger"
+   ],
+   "replaces": "cabinet：slings() / device_mounts()；view：flower() / wheel() / slings() / flipper() / plunger() 的弹簧与旋钮"
+  },
+  {
+   "layer": 5,
+   "draw": [
+    "pin_ball_shadow + pin_ball（台面上的球）"
+   ],
+   "replaces": "view：marble()"
+  },
+  {
+   "layer": 6,
+   "draw": [
+    "pin_bridge_over",
+    "pin_seed_glow + pin_seed_lamp（SEEDS 1）",
+    "代码 bridge_lights()"
+   ],
+   "replaces": "cabinet：bridge() 架空部分；bridge_lights() 与 SEEDS[1] 的灯改到本层画"
+  },
+  {
+   "layer": 7,
+   "draw": [
+    "pin_ball_shadow + pin_ball（桥上的球）"
+   ],
+   "replaces": "view：marble(raised)"
+  },
+  {
+   "layer": 8,
+   "draw": [
+    "pin_backglass",
+    "pin_panel_left",
+    "pin_panel_right"
+   ],
+   "replaces": "cabinet：backglass() / side_panels()"
+  },
+  {
+   "layer": 9,
+   "draw": [
+    "pin_badge_sprout",
+    "pin_medal_*",
+    "伙伴头像（代码）",
+    "pin_cheer_frame",
+    "pin_key_*（Button StyleBox）",
+    "pin_grip_*"
+   ],
+   "replaces": "view：mission_panel() 的奖章圆与 mission_icon()；s5_arcade_view.gd：dress_key() / dress_pinball_toolbar_button()；s5_app.gd：draw_arcade_resize_grip()"
+  },
+  {
+   "layer": 10,
+   "draw": [
+    "游戏文字 paint_overlay()"
+   ],
+   "replaces": "—"
+  }
+ ],
+ "sets": {
+  "pin_key_ivory": [
+   "pin_key_ivory_normal.png",
+   "pin_key_ivory_hover.png",
+   "pin_key_ivory_pressed.png",
+   "pin_key_ivory_disabled.png"
+  ],
+  "pin_key_gold": [
+   "pin_key_gold_normal.png",
+   "pin_key_gold_hover.png",
+   "pin_key_gold_pressed.png",
+   "pin_key_gold_disabled.png"
+  ],
+  "pin_key_tool": [
+   "pin_key_tool_normal.png",
+   "pin_key_tool_hover.png",
+   "pin_key_tool_pressed.png",
+   "pin_key_tool_disabled.png"
+  ],
+  "pin_grip": [
+   "pin_grip_normal.png",
+   "pin_grip_hover.png",
+   "pin_grip_pressed.png"
+  ],
+  "pin_bumper_apricot": [
+   "pin_bumper_apricot_0.png",
+   "pin_bumper_apricot_1.png"
+  ],
+  "pin_bumper_wisteria": [
+   "pin_bumper_wisteria_0.png",
+   "pin_bumper_wisteria_1.png"
+  ],
+  "pin_bumper_marigold": [
+   "pin_bumper_marigold_0.png",
+   "pin_bumper_marigold_1.png"
+  ],
+  "pin_seed_lamp": [
+   "pin_seed_lamp_0.png",
+   "pin_seed_lamp_1.png"
+  ],
+  "pin_radish": [
+   "pin_radish_0.png",
+   "pin_radish_1.png"
+  ],
+  "pin_burrow": [
+   "pin_burrow_0.png",
+   "pin_burrow_1.png"
+  ],
+  "pin_sling_left": [
+   "pin_sling_left_0.png",
+   "pin_sling_left_1.png"
+  ],
+  "pin_sling_right": [
+   "pin_sling_right_0.png",
+   "pin_sling_right_1.png"
+  ],
+  "pin_plunger": [
+   "pin_plunger_0.png",
+   "pin_plunger_1.png",
+   "pin_plunger_2.png",
+   "pin_plunger_3.png"
+  ],
+  "pin_lane_arrow": [
+   "pin_lane_arrow_0.png",
+   "pin_lane_arrow_1.png"
+  ]
+ },
+ "items": {
+  "pin_cabinet_shell": {
+   "file": "pin_cabinet_shell.png",
+   "size_1x": {
+    "w": 480,
+    "h": 400
+   },
+   "scales": [
+    "@1x",
+    "@2x",
+    "@2.5x"
+   ],
+   "id": "PIN-UI-01",
+   "group": "shell",
+   "place": {
+    "x": 0,
+    "y": 0
+   },
+   "layer": "2",
+   "note": "机柜外壳：蜂蜜木、顶光倒角、花形铆钉、顶部仪表槽、两侧面板槽、底部按键台。FIELD(94,55,284,289) 圆角 8 的窗口透明，窗口内缘一圈半透明内阴影；底边 198–246 处接着台面的出球口。"
+  },
+  "pin_backglass": {
+   "file": "pin_backglass.png",
+   "size_1x": {
+    "w": 462,
+    "h": 44
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-02",
+   "group": "backglass",
+   "place": {
+    "x": 9,
+    "y": 4
+   },
+   "layer": "8",
+   "note": "一整条：奶油铭牌（左侧圆槽放嫩芽徽章）+ 得分 / 本局 / 倍率三个珐琅窗。本局窗已画 5 个球座 (342.6+11.2i, 36)；倍率窗已画灯座 (415,39)。"
+  },
+  "pin_badge_sprout": {
+   "file": "pin_badge_sprout.png",
+   "size_1x": {
+    "w": 24,
+    "h": 24
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-02",
+   "group": "backglass",
+   "place": {
+    "x": 18,
+    "y": 13
+   },
+   "anchor": {
+    "x": 12,
+    "y": 12
+   },
+   "at": [
+    [
+     30,
+     25
+    ]
+   ],
+   "layer": "9",
+   "note": "铭牌圆槽里的嫩芽徽章。"
+  },
+  "pin_panel_left": {
+   "file": "pin_panel_left.png",
+   "size_1x": {
+    "w": 70,
+    "h": 290
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-03",
+   "group": "panel",
+   "place": {
+    "x": 9,
+    "y": 56
+   },
+   "layer": "8",
+   "note": "左面板「当前任务」：奖章底垫 (44,112)、y=212 分隔点线、任务列表凹槽（行 y=226+18.6i）。"
+  },
+  "pin_panel_right": {
+   "file": "pin_panel_right.png",
+   "size_1x": {
+    "w": 86,
+    "h": 290
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-03",
+   "group": "panel",
+   "place": {
+    "x": 386,
+    "y": 56
+   },
+   "layer": "8",
+   "note": "右面板「本局进度」：完成计数珐琅窗 (391,88,76,32)、y=146 / 196 分隔点线、状态灯座 (399,181)、提示凹槽 (390,232,78,62)、伙伴底圆 (429,320)。"
+  },
+  "pin_cheer_frame": {
+   "file": "pin_cheer_frame.png",
+   "size_1x": {
+    "w": 42,
+    "h": 42
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-03",
+   "group": "panel",
+   "place": {
+    "x": 408,
+    "y": 299
+   },
+   "anchor": {
+    "x": 21,
+    "y": 21
+   },
+   "at": [
+    [
+     429,
+     320
+    ]
+   ],
+   "layer": "9",
+   "note": "伙伴助威圆框，中心镂空（内半径 15.6）。伙伴头像（≤ 32×32）画在面板之上、本框之下。"
+  },
+  "pin_medal_sow": {
+   "file": "pin_medal_sow.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 0,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 0「播种」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_medal_water": {
+   "file": "pin_medal_water.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 1,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 1「灌溉」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_medal_bloom": {
+   "file": "pin_medal_bloom.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 2,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 2「开花」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_medal_harvest": {
+   "file": "pin_medal_harvest.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 3,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 3「丰收」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_medal_windmill": {
+   "file": "pin_medal_windmill.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 4,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 4「风车挑战」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_medal_bridge": {
+   "file": "pin_medal_bridge.png",
+   "size_1x": {
+    "w": 52,
+    "h": 52
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-04",
+   "group": "medal",
+   "mission": 5,
+   "place": {
+    "x": 18,
+    "y": 87
+   },
+   "anchor": {
+    "x": 26,
+    "y": 25
+   },
+   "at": [
+    [
+     44,
+     112
+    ]
+   ],
+   "layer": "9",
+   "note": "任务 5「轨道挑战」奖章：绿珐琅 + 黄铜花边 + 奶油图形。"
+  },
+  "pin_key_ivory_normal": {
+   "file": "pin_key_ivory_normal.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "normal",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "左挡 A (12,358,84,26) · 右挡 D (101,358,84,26)",
+   "layer": "9",
+   "note": "象牙键帽，九宫格。pressed 时键面下沉 2 px、底唇变薄。"
+  },
+  "pin_key_ivory_hover": {
+   "file": "pin_key_ivory_hover.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "hover",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "左挡 A (12,358,84,26) · 右挡 D (101,358,84,26)",
+   "layer": "9",
+   "note": "象牙键帽，九宫格。pressed 时键面下沉 2 px、底唇变薄。"
+  },
+  "pin_key_ivory_pressed": {
+   "file": "pin_key_ivory_pressed.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "pressed",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 2,
+    "right": 6,
+    "bottom": 1
+   },
+   "stretch": "stretch",
+   "use": "左挡 A (12,358,84,26) · 右挡 D (101,358,84,26)",
+   "layer": "9",
+   "note": "象牙键帽，九宫格。pressed 时键面下沉 2 px、底唇变薄。"
+  },
+  "pin_key_ivory_disabled": {
+   "file": "pin_key_ivory_disabled.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "disabled",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "左挡 A (12,358,84,26) · 右挡 D (101,358,84,26)",
+   "layer": "9",
+   "note": "象牙键帽，九宫格。pressed 时键面下沉 2 px、底唇变薄。"
+  },
+  "pin_key_gold_normal": {
+   "file": "pin_key_gold_normal.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "normal",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "按住蓄力 (190,358,98,26)",
+   "layer": "9",
+   "note": "麦金蓄力键，九宫格；disabled 用于不能发球时。"
+  },
+  "pin_key_gold_hover": {
+   "file": "pin_key_gold_hover.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "hover",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "按住蓄力 (190,358,98,26)",
+   "layer": "9",
+   "note": "麦金蓄力键，九宫格；disabled 用于不能发球时。"
+  },
+  "pin_key_gold_pressed": {
+   "file": "pin_key_gold_pressed.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "pressed",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 2,
+    "right": 6,
+    "bottom": 1
+   },
+   "stretch": "stretch",
+   "use": "按住蓄力 (190,358,98,26)",
+   "layer": "9",
+   "note": "麦金蓄力键，九宫格；disabled 用于不能发球时。"
+  },
+  "pin_key_gold_disabled": {
+   "file": "pin_key_gold_disabled.png",
+   "size_1x": {
+    "w": 44,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "disabled",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 12,
+    "top": 10,
+    "right": 12,
+    "bottom": 15
+   },
+   "content": {
+    "left": 6,
+    "top": 0,
+    "right": 6,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "按住蓄力 (190,358,98,26)",
+   "layer": "9",
+   "note": "麦金蓄力键，九宫格；disabled 用于不能发球时。"
+  },
+  "pin_key_tool_normal": {
+   "file": "pin_key_tool_normal.png",
+   "size_1x": {
+    "w": 40,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "normal",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 15,
+    "top": 12,
+    "right": 15,
+    "bottom": 17
+   },
+   "content": {
+    "left": 4,
+    "top": 0,
+    "right": 4,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "最小化 (312,358) · 音量 (354,358) · 退出 (396,358)，均 36×26",
+   "layer": "9",
+   "note": "圆头功能键，与主键同材质；图标仍用游戏公共图标。"
+  },
+  "pin_key_tool_hover": {
+   "file": "pin_key_tool_hover.png",
+   "size_1x": {
+    "w": 40,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "hover",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 15,
+    "top": 12,
+    "right": 15,
+    "bottom": 17
+   },
+   "content": {
+    "left": 4,
+    "top": 0,
+    "right": 4,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "最小化 (312,358) · 音量 (354,358) · 退出 (396,358)，均 36×26",
+   "layer": "9",
+   "note": "圆头功能键，与主键同材质；图标仍用游戏公共图标。"
+  },
+  "pin_key_tool_pressed": {
+   "file": "pin_key_tool_pressed.png",
+   "size_1x": {
+    "w": 40,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "pressed",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 15,
+    "top": 12,
+    "right": 15,
+    "bottom": 17
+   },
+   "content": {
+    "left": 4,
+    "top": 2,
+    "right": 4,
+    "bottom": 1
+   },
+   "stretch": "stretch",
+   "use": "最小化 (312,358) · 音量 (354,358) · 退出 (396,358)，均 36×26",
+   "layer": "9",
+   "note": "圆头功能键，与主键同材质；图标仍用游戏公共图标。"
+  },
+  "pin_key_tool_disabled": {
+   "file": "pin_key_tool_disabled.png",
+   "size_1x": {
+    "w": 40,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "key",
+   "state": "disabled",
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "slice": {
+    "left": 15,
+    "top": 12,
+    "right": 15,
+    "bottom": 17
+   },
+   "content": {
+    "left": 4,
+    "top": 0,
+    "right": 4,
+    "bottom": 3
+   },
+   "stretch": "stretch",
+   "use": "最小化 (312,358) · 音量 (354,358) · 退出 (396,358)，均 36×26",
+   "layer": "9",
+   "note": "圆头功能键，与主键同材质；图标仍用游戏公共图标。"
+  },
+  "pin_grip_normal": {
+   "file": "pin_grip_normal.png",
+   "size_1x": {
+    "w": 26,
+    "h": 26
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "grip",
+   "state": "normal",
+   "place": {
+    "x": 442,
+    "y": 358
+   },
+   "layer": "9",
+   "note": "右下角缩放手柄 GRIP_PAD (442,358,26,26)；与退出键相距 10 px。"
+  },
+  "pin_grip_hover": {
+   "file": "pin_grip_hover.png",
+   "size_1x": {
+    "w": 26,
+    "h": 26
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "grip",
+   "state": "hover",
+   "place": {
+    "x": 442,
+    "y": 358
+   },
+   "layer": "9",
+   "note": "右下角缩放手柄 GRIP_PAD (442,358,26,26)；与退出键相距 10 px。"
+  },
+  "pin_grip_pressed": {
+   "file": "pin_grip_pressed.png",
+   "size_1x": {
+    "w": 26,
+    "h": 26
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-UI-05",
+   "group": "grip",
+   "state": "pressed",
+   "place": {
+    "x": 442,
+    "y": 358
+   },
+   "layer": "9",
+   "note": "右下角缩放手柄 GRIP_PAD (442,358,26,26)；与退出键相距 10 px。"
+  },
+  "pin_field": {
+   "file": "pin_field.png",
+   "size_1x": {
+    "w": 284,
+    "h": 289
+   },
+   "scales": [
+    "@1x",
+    "@2x",
+    "@2.5x"
+   ],
+   "id": "PIN-ART-01",
+   "group": "field",
+   "place": {
+    "x": 94,
+    "y": 55
+   },
+   "layer": "1",
+   "note": "台面底图（不透明，无活动部件）。矮木栅栏的中心线压在 WALLS 上，栏宽 6.2（碰撞半厚 2.6）；发射道刻度 GAUGE (364.2,248,6,64) 与绿色精准带 268.2–277.2 按代码数值画。"
+  },
+  "pin_bumper_apricot_0": {
+   "file": "pin_bumper_apricot_0.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 0,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     184,
+     139
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[0] 杏桃花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_bumper_apricot_1": {
+   "file": "pin_bumper_apricot_1.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 1,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     184,
+     139
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[0] 杏桃花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_bumper_wisteria_0": {
+   "file": "pin_bumper_wisteria_0.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 0,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     263,
+     145
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[1] 紫藤花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_bumper_wisteria_1": {
+   "file": "pin_bumper_wisteria_1.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 1,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     263,
+     145
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[1] 紫藤花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_bumper_marigold_0": {
+   "file": "pin_bumper_marigold_0.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 0,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     222,
+     191
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[2] 金盏花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_bumper_marigold_1": {
+   "file": "pin_bumper_marigold_1.png",
+   "size_1x": {
+    "w": 34,
+    "h": 34
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-02",
+   "group": "bumper",
+   "frame": 1,
+   "frames": "0 待机 · 1 命中开花",
+   "anchor": {
+    "x": 17,
+    "y": 17
+   },
+   "at": [
+    [
+     222,
+     191
+    ]
+   ],
+   "layer": "4",
+   "note": "FLOWERS[2] 金盏花弹跳器；奶油橡胶圈外缘半径 15 = 碰撞半径。"
+  },
+  "pin_seed_lamp_0": {
+   "file": "pin_seed_lamp_0.png",
+   "size_1x": {
+    "w": 16,
+    "h": 16
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-03",
+   "group": "lamp",
+   "frame": 0,
+   "frames": "0 灭 · 1 亮",
+   "anchor": {
+    "x": 8,
+    "y": 8
+   },
+   "at": [
+    [
+     121,
+     110
+    ],
+    [
+     156,
+     101
+    ],
+    [
+     293,
+     101
+    ],
+    [
+     325,
+     123
+    ]
+   ],
+   "layer": "3 (SEEDS[1] 为 6)",
+   "note": "种灯。SEEDS[1] (156,101) 挂在木桥栏杆托架上，须画在 pin_bridge_over 之后；其余三盏在层 3。"
+  },
+  "pin_seed_lamp_1": {
+   "file": "pin_seed_lamp_1.png",
+   "size_1x": {
+    "w": 16,
+    "h": 16
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-03",
+   "group": "lamp",
+   "frame": 1,
+   "frames": "0 灭 · 1 亮",
+   "anchor": {
+    "x": 8,
+    "y": 8
+   },
+   "at": [
+    [
+     121,
+     110
+    ],
+    [
+     156,
+     101
+    ],
+    [
+     293,
+     101
+    ],
+    [
+     325,
+     123
+    ]
+   ],
+   "layer": "3 (SEEDS[1] 为 6)",
+   "note": "种灯。SEEDS[1] (156,101) 挂在木桥栏杆托架上，须画在 pin_bridge_over 之后；其余三盏在层 3。"
+  },
+  "pin_seed_glow": {
+   "file": "pin_seed_glow.png",
+   "size_1x": {
+    "w": 28,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-03",
+   "group": "lamp",
+   "anchor": {
+    "x": 14,
+    "y": 14
+   },
+   "at": [
+    [
+     121,
+     110
+    ],
+    [
+     156,
+     101
+    ],
+    [
+     293,
+     101
+    ],
+    [
+     325,
+     123
+    ]
+   ],
+   "layer": "同所属种灯，先画光晕再画灯",
+   "note": "亮灯光晕，只在亮灯时画，可用 add 混合。"
+  },
+  "pin_radish_0": {
+   "file": "pin_radish_0.png",
+   "size_1x": {
+    "w": 16,
+    "h": 24
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-04",
+   "group": "crop",
+   "frame": 0,
+   "frames": "0 挂着 · 1 被打倒",
+   "anchor": {
+    "x": 8,
+    "y": 16
+   },
+   "at": [
+    [
+     196,
+     77
+    ],
+    [
+     222,
+     73
+    ],
+    [
+     248,
+     77
+    ]
+   ],
+   "layer": "3",
+   "note": "萝卜菜靶，锚点 (8,16) = 萝卜球心 = CROPS 点。代码倒下时下滑 6 px 并隐藏；如需过渡可先显示帧 1。"
+  },
+  "pin_radish_1": {
+   "file": "pin_radish_1.png",
+   "size_1x": {
+    "w": 16,
+    "h": 24
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-04",
+   "group": "crop",
+   "frame": 1,
+   "frames": "0 挂着 · 1 被打倒",
+   "anchor": {
+    "x": 8,
+    "y": 16
+   },
+   "at": [
+    [
+     196,
+     77
+    ],
+    [
+     222,
+     73
+    ],
+    [
+     248,
+     77
+    ]
+   ],
+   "layer": "3",
+   "note": "萝卜菜靶，锚点 (8,16) = 萝卜球心 = CROPS 点。代码倒下时下滑 6 px 并隐藏；如需过渡可先显示帧 1。"
+  },
+  "pin_windmill": {
+   "file": "pin_windmill.png",
+   "size_1x": {
+    "w": 36,
+    "h": 36
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-05",
+   "group": "rotor",
+   "anchor": {
+    "x": 18,
+    "y": 18
+   },
+   "at": [
+    [
+     222,
+     118
+    ]
+   ],
+   "layer": "4",
+   "note": "风车叶轮，四片叶 90° 对称，正中心旋转（代码 wind_angle）；叶尖半径 17。"
+  },
+  "pin_waterwheel": {
+   "file": "pin_waterwheel.png",
+   "size_1x": {
+    "w": 30,
+    "h": 30
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-05",
+   "group": "rotor",
+   "anchor": {
+    "x": 15,
+    "y": 15
+   },
+   "at": [
+    [
+     135,
+     157
+    ]
+   ],
+   "layer": "4",
+   "note": "水车，八桨 45° 对称，正中心旋转（代码 water_angle）；桨尖半径 14.2（碰撞 12）。"
+  },
+  "pin_burrow_0": {
+   "file": "pin_burrow_0.png",
+   "size_1x": {
+    "w": 32,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-06",
+   "group": "cave",
+   "frame": 0,
+   "frames": "0 待机 · 1 吞球（洞里探出眼睛）",
+   "anchor": {
+    "x": 16,
+    "y": 16
+   },
+   "at": [
+    [
+     290,
+     205
+    ]
+   ],
+   "layer": "3",
+   "note": "兔子洞，洞口中心 = CAVE (290,205)。"
+  },
+  "pin_burrow_1": {
+   "file": "pin_burrow_1.png",
+   "size_1x": {
+    "w": 32,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-06",
+   "group": "cave",
+   "frame": 1,
+   "frames": "0 待机 · 1 吞球（洞里探出眼睛）",
+   "anchor": {
+    "x": 16,
+    "y": 16
+   },
+   "at": [
+    [
+     290,
+     205
+    ]
+   ],
+   "layer": "3",
+   "note": "兔子洞，洞口中心 = CAVE (290,205)。"
+  },
+  "pin_bridge_under": {
+   "file": "pin_bridge_under.png",
+   "size_1x": {
+    "w": 206,
+    "h": 132
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-07",
+   "group": "bridge",
+   "place": {
+    "x": 109,
+    "y": 87
+   },
+   "layer": "3",
+   "note": "木拱桥贴地的两端坡道、入口 / 出口唇板（BRIDGE_MOUTH 120,211 · 出口 307,133）和两端的 2 个桥灯座（i=0、11），画在自由球之下。"
+  },
+  "pin_bridge_over": {
+   "file": "pin_bridge_over.png",
+   "size_1x": {
+    "w": 206,
+    "h": 132
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-07",
+   "group": "bridge",
+   "place": {
+    "x": 109,
+    "y": 87
+   },
+   "layer": "6",
+   "note": "架空桥身、桥影（会压暗桥下经过的球）、栏杆花钉、中间 10 个桥灯座 bridge_point(i/11)（i=1…10）、SEEDS[1] 托架。画在自由球之上、桥上球之下。"
+  },
+  "pin_sling_left_0": {
+   "file": "pin_sling_left_0.png",
+   "size_1x": {
+    "w": 48,
+    "h": 58
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-08",
+   "group": "sling",
+   "frame": 0,
+   "frames": "0 待机 · 1 弹击",
+   "place": {
+    "x": 110,
+    "y": 218
+   },
+   "anchor": {
+    "x": 20,
+    "y": 30.33
+   },
+   "at": [
+    [
+     130,
+     248.33
+    ]
+   ],
+   "layer": "4",
+   "note": "叶片弹弓，奶油橡胶带压在踢击边 SLINGS[0][0]→[1]。右侧三角不是左侧的精确镜像（差 1–3 px），所以单独绘制，不要 flip。"
+  },
+  "pin_sling_left_1": {
+   "file": "pin_sling_left_1.png",
+   "size_1x": {
+    "w": 48,
+    "h": 58
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-08",
+   "group": "sling",
+   "frame": 1,
+   "frames": "0 待机 · 1 弹击",
+   "place": {
+    "x": 110,
+    "y": 218
+   },
+   "anchor": {
+    "x": 20,
+    "y": 30.33
+   },
+   "at": [
+    [
+     130,
+     248.33
+    ]
+   ],
+   "layer": "4",
+   "note": "叶片弹弓，奶油橡胶带压在踢击边 SLINGS[0][0]→[1]。右侧三角不是左侧的精确镜像（差 1–3 px），所以单独绘制，不要 flip。"
+  },
+  "pin_sling_right_0": {
+   "file": "pin_sling_right_0.png",
+   "size_1x": {
+    "w": 48,
+    "h": 58
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-08",
+   "group": "sling",
+   "frame": 0,
+   "frames": "0 待机 · 1 弹击",
+   "place": {
+    "x": 287,
+    "y": 221
+   },
+   "anchor": {
+    "x": 28,
+    "y": 28.33
+   },
+   "at": [
+    [
+     315,
+     249.33
+    ]
+   ],
+   "layer": "4",
+   "note": "叶片弹弓，奶油橡胶带压在踢击边 SLINGS[1][0]→[1]。右侧三角不是左侧的精确镜像（差 1–3 px），所以单独绘制，不要 flip。"
+  },
+  "pin_sling_right_1": {
+   "file": "pin_sling_right_1.png",
+   "size_1x": {
+    "w": 48,
+    "h": 58
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-08",
+   "group": "sling",
+   "frame": 1,
+   "frames": "0 待机 · 1 弹击",
+   "place": {
+    "x": 287,
+    "y": 221
+   },
+   "anchor": {
+    "x": 28,
+    "y": 28.33
+   },
+   "at": [
+    [
+     315,
+     249.33
+    ]
+   ],
+   "layer": "4",
+   "note": "叶片弹弓，奶油橡胶带压在踢击边 SLINGS[1][0]→[1]。右侧三角不是左侧的精确镜像（差 1–3 px），所以单独绘制，不要 flip。"
+  },
+  "pin_flipper": {
+   "file": "pin_flipper.png",
+   "size_1x": {
+    "w": 72,
+    "h": 24
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-09",
+   "group": "flipper",
+   "pivot": {
+    "x": 10,
+    "y": 12
+   },
+   "at": [
+    [
+     157,
+     306
+    ],
+    [
+     289,
+     306
+    ]
+   ],
+   "layer": "4",
+   "note": "胡萝卜挡板，杆身半径 6.6→5.2，尖端圆心 (65,12)。左：offset=(-10,-12)、rotation=angle；右：flip_h=true、offset=(-62,-12)、rotation=-angle。"
+  },
+  "pin_ball": {
+   "file": "pin_ball.png",
+   "size_1x": {
+    "w": 12,
+    "h": 12
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "ball",
+   "anchor": {
+    "x": 6,
+    "y": 6
+   },
+   "layer": "5 / 7",
+   "note": "珍珠弹珠，外缘半径 5.8 = RADIUS。"
+  },
+  "pin_ball_shadow": {
+   "file": "pin_ball_shadow.png",
+   "size_1x": {
+    "w": 14,
+    "h": 10
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "ball",
+   "anchor": {
+    "x": 7,
+    "y": 5
+   },
+   "layer": "5 / 7（在球之前画）",
+   "note": "弹珠影子：地面球放在球心 + (1.6,2.8)，桥上球放在 + (3,8.4)。"
+  },
+  "pin_plunger_0": {
+   "file": "pin_plunger_0.png",
+   "size_1x": {
+    "w": 18,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "plunger",
+   "frame": 0,
+   "frames": "0 / 33 / 66 / 100% 蓄力",
+   "place": {
+    "x": 350,
+    "y": 322
+   },
+   "anchor": {
+    "x": 9,
+    "y": 0
+   },
+   "at": [
+    [
+     359,
+     322
+    ]
+   ],
+   "layer": "4",
+   "note": "发射杆：按钮中心 y = 322 + 7 + 8·charge（与 view.plunger() 一致），底座 y 345–350 压在机柜下框上。"
+  },
+  "pin_plunger_1": {
+   "file": "pin_plunger_1.png",
+   "size_1x": {
+    "w": 18,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "plunger",
+   "frame": 1,
+   "frames": "0 / 33 / 66 / 100% 蓄力",
+   "place": {
+    "x": 350,
+    "y": 322
+   },
+   "anchor": {
+    "x": 9,
+    "y": 0
+   },
+   "at": [
+    [
+     359,
+     322
+    ]
+   ],
+   "layer": "4",
+   "note": "发射杆：按钮中心 y = 322 + 7 + 8·charge（与 view.plunger() 一致），底座 y 345–350 压在机柜下框上。"
+  },
+  "pin_plunger_2": {
+   "file": "pin_plunger_2.png",
+   "size_1x": {
+    "w": 18,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "plunger",
+   "frame": 2,
+   "frames": "0 / 33 / 66 / 100% 蓄力",
+   "place": {
+    "x": 350,
+    "y": 322
+   },
+   "anchor": {
+    "x": 9,
+    "y": 0
+   },
+   "at": [
+    [
+     359,
+     322
+    ]
+   ],
+   "layer": "4",
+   "note": "发射杆：按钮中心 y = 322 + 7 + 8·charge（与 view.plunger() 一致），底座 y 345–350 压在机柜下框上。"
+  },
+  "pin_plunger_3": {
+   "file": "pin_plunger_3.png",
+   "size_1x": {
+    "w": 18,
+    "h": 28
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "plunger",
+   "frame": 3,
+   "frames": "0 / 33 / 66 / 100% 蓄力",
+   "place": {
+    "x": 350,
+    "y": 322
+   },
+   "anchor": {
+    "x": 9,
+    "y": 0
+   },
+   "at": [
+    [
+     359,
+     322
+    ]
+   ],
+   "layer": "4",
+   "note": "发射杆：按钮中心 y = 322 + 7 + 8·charge（与 view.plunger() 一致），底座 y 345–350 压在机柜下框上。"
+  },
+  "pin_lane_arrow_0": {
+   "file": "pin_lane_arrow_0.png",
+   "size_1x": {
+    "w": 12,
+    "h": 10
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "lane",
+   "frame": 0,
+   "frames": "0 灭 · 1 亮",
+   "anchor": {
+    "x": 6,
+    "y": 5
+   },
+   "at": [
+    [
+     359,
+     238
+    ],
+    [
+     359,
+     222
+    ],
+    [
+     359,
+     206
+    ]
+   ],
+   "layer": "3",
+   "note": "发射道三枚箭头灯（新增装饰），蓄力 ≥ 0.25 / 0.5 / 0.75 时由下往上点亮。"
+  },
+  "pin_lane_arrow_1": {
+   "file": "pin_lane_arrow_1.png",
+   "size_1x": {
+    "w": 12,
+    "h": 10
+   },
+   "scales": [
+    "@1x",
+    "@2x"
+   ],
+   "id": "PIN-ART-10",
+   "group": "lane",
+   "frame": 1,
+   "frames": "0 灭 · 1 亮",
+   "anchor": {
+    "x": 6,
+    "y": 5
+   },
+   "at": [
+    [
+     359,
+     238
+    ],
+    [
+     359,
+     222
+    ],
+    [
+     359,
+     206
+    ]
+   ],
+   "layer": "3",
+   "note": "发射道三枚箭头灯（新增装饰），蓄力 ≥ 0.25 / 0.5 / 0.75 时由下往上点亮。"
+  }
+ }
+}

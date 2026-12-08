@@ -1,5 +1,7 @@
 # 设计系统「小院手账」
 
+> v2「萌芽版」的变化与硬性规则见同目录 `cute-v2-style.md`。本文其余规则仍然有效。
+
 这一页是 `design-system.png` 的文字版。具体数值见 `tokens.json`，组件实物见 `../02-ui-kit/ui-kit-sheet.png`。
 
 ## 1. 一句话方向
@@ -38,11 +40,12 @@
 | 线 | line / line-strong | #e0cbaa / #c6a67c |
 | 主行动（叶绿） | leaf-soft / leaf-light / leaf / leaf-dark | #edf3de / #93b46a / #6f8f4f / #4f6b39 |
 | 强调（陶土）：购买、领取 | clay-light / clay / clay-dark | #d98b62 / #c2704a / #9c5232 |
-| 收获：金币、分数 | wheat / coin / coin-ink / gold | #e2bd76 / #ffd36d / #896007 / #c9a24a |
+| 收获：金币、分数 | wheat / coin / coin-ink / gold | #e2bd76 / #ffd36d / #896007 / #c9a24a（v2 黄铜 #d1aa52） |
 | 信息 | sky / sky-dark / sky-soft | #8fb6bf / #5d8792 / #e4f0f1 |
 | 危险、生命 | radish / danger / rose | #d9675f / #b4553c / #c98a86 |
-| 木 | wood-1 / 2 / 3 / edge | #e8c08a / #cf9a5f / #a96d3e / #6e4527 |
-| 机台 | enamel / brass | #2f4a3a / #c9a24a |
+| 木 | wood-1 / 2 / 3 / edge | #f0c995 / #d9a467 / #b07443 / #6e4527（v2 更暖更亮） |
+| 机台 | enamel / brass | #2f4a3a / #d1aa52 |
+| v2 萌系点缀 | blush / peach / butter / mint / lilac | #f29b8f / #f8c9a0 / #fdebb0 / #cde6c0 / #d6c3ec（只用于小面积） |
 
 稀有度沿用游戏现有配色（普通白、精良绿、稀有蓝、史诗紫、传说彩），见 `tokens.json → color.rarity`。
 

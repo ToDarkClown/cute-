@@ -1,0 +1,1681 @@
+{
+  "about": "田园泡泡龙（play_bubble）萌系田园美术：浅原木机台 + 池塘台面 + 果冻泡泡。文件在 png/@1x、@2x（机台外壳另有 @2.5x）；下面所有坐标、锚点、切边都是 @1x 逻辑像素，用 @2x 时乘 2。图里没有任何文字，文字仍由 Godot 绘制。",
+  "scales": [
+    "@1x",
+    "@2x"
+  ],
+  "shell_scales": [
+    "@1x",
+    "@2x",
+    "@2.5x"
+  ],
+  "geometry_from_code": {
+    "window": [
+      480,
+      400
+    ],
+    "FIELD": {
+      "x": 38,
+      "y": 52,
+      "w": 404,
+      "h": 262,
+      "src": "s5_bubble_cabinet.gd RECESS / s5_bubble_view.gd FIELD，r12"
+    },
+    "HEADER_BOTTOM": 46,
+    "BASE_TOP": 314,
+    "POCKET": {
+      "x": 204,
+      "y": 306,
+      "w": 72,
+      "h": 60,
+      "r": 12
+    },
+    "PIVOT": {
+      "x": 240,
+      "y": 329
+    },
+    "PEDESTAL": {
+      "x": 222,
+      "y": 341,
+      "w": 36,
+      "h": 25
+    },
+    "GAUGE_PANEL": {
+      "x": 12,
+      "y": 322,
+      "w": 178,
+      "h": 68
+    },
+    "SLOT_PANEL": {
+      "x": 292,
+      "y": 322,
+      "w": 146,
+      "h": 68
+    },
+    "SLOT_CUP": {
+      "x": 322,
+      "y": 356,
+      "r": 19
+    },
+    "NEXT_HIT": {
+      "x": 296,
+      "y": 326,
+      "w": 138,
+      "h": 60
+    },
+    "PLATE": {
+      "x": 204,
+      "y": 372,
+      "w": 72,
+      "h": 16
+    },
+    "GRIP_PAD": {
+      "x": 444,
+      "y": 366,
+      "w": 26,
+      "h": 26
+    },
+    "HEADER_CENTER": 212,
+    "HEADER_WIDTH": 172,
+    "grid": {
+      "RADIUS": 18,
+      "PITCH": 36,
+      "LEFT": 60,
+      "RIGHT": 420,
+      "CEILING": 74,
+      "ROW_H": 31.177,
+      "danger_y": 292.24,
+      "src": "s5_bubble_grid.gd"
+    },
+    "pips": "MISSES_TO_PRESS 个，Rect2(52 + 19i, 334, 15, 11)",
+    "energy_track": "Rect2(52, 365, 93, 11)，填充 Rect2(54, 367, 89 × 比例, 7)",
+    "lamp": "(155, 370)",
+    "toolbar_free": {
+      "x": 308,
+      "y": 9,
+      "w": 162,
+      "h": 26
+    }
+  },
+  "layers": [
+    "bub_pond（台面底图，最底层）",
+    "bub_vine_beam（横向平铺，贴台面顶沿）",
+    "bub_cabinet（整窗木框，盖住台面四角并压出内阴影）",
+    "bub_danger_line + bub_danger_flag_l/r",
+    "泡泡（bub_ball_* + bub_sym_* + bub_mark_coin）与特效 bub_pop_*",
+    "bub_launcher_base → 当前泡泡 → bub_launcher_barrel（炮管在泡泡之上）",
+    "底栏面板 → 豆 / 能量 / 灯 / 铭牌 → 文字",
+    "顶栏名牌、分数牌 → 文字与金币图标"
+  ],
+  "godot": {
+    "texture_margin": "StyleBoxTexture.texture_margin_* 或 NinePatchRect.patch_margin_* = slice（已含 pad）",
+    "expand_margin": "StyleBoxTexture.expand_margin_* = pad：可见框与 Rect2 等大，阴影溢出到外面",
+    "content_margin": "StyleBoxTexture.content_margin_* = content（相对可见框）",
+    "place": "place = 可见框左上角（父节点坐标，@1x，不含 pad）；Sprite2D 用 centered=false，position = place - (pad.left, pad.top)",
+    "anchor": "anchor = 图内中心点；Sprite2D centered=true 时与图片中心重合",
+    "pivot": "pivot = 图内旋转点；Sprite2D centered=false，offset = -pivot，position = 世界坐标中的旋转点",
+    "tile_x": "tile-x：TextureRect STRETCH_TILE 或 draw_texture_rect(tile=true)，纵向固定高度"
+  },
+  "items": {
+    "bub_cabinet": {
+      "id": "BUB-UI-01",
+      "group": "shell",
+      "file": {
+        "1x": "png/@1x/bub_cabinet.png",
+        "2x": "png/@2x/bub_cabinet.png",
+        "2.5x": "png/@2.5x/bub_cabinet.png"
+      },
+      "size_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "visible_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "layer": "cabinet",
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd paint()：body() / recess() 的木框倒角 / pocket() / base_panels() 的木底 / carvings() / outline()；bake_cabinet() 改为直接贴这张图",
+      "note": "整窗木框。台面窗口 RECESS(38,52,404,262) r12 全透明，发射口袋内已画好水面。"
+    },
+    "bub_pond": {
+      "id": "BUB-ART-01",
+      "group": "pond",
+      "file": {
+        "1x": "png/@1x/bub_pond.png",
+        "2x": "png/@2x/bub_pond.png"
+      },
+      "size_1x": {
+        "w": 404,
+        "h": 262
+      },
+      "visible_1x": {
+        "w": 404,
+        "h": 262
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 38,
+        "y": 52
+      },
+      "layer": "behind_cabinet",
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd recess() 的鼠尾草绿绒面、中心受光与四周压暗",
+      "note": "不透明池塘底图，画在机框后面。"
+    },
+    "bub_vine_beam": {
+      "id": "BUB-ART-05",
+      "group": "line",
+      "file": {
+        "1x": "png/@1x/bub_vine_beam.png",
+        "2x": "png/@2x/bub_vine_beam.png"
+      },
+      "size_1x": {
+        "w": 128,
+        "h": 18
+      },
+      "visible_1x": {
+        "w": 128,
+        "h": 18
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 38,
+        "y": 52
+      },
+      "layer": "behind_cabinet",
+      "slice": null,
+      "content": null,
+      "stretch": "tile-x",
+      "replaces": "新增（台面顶沿装饰，不参与碰撞）",
+      "note": "顶部花藤，横向平铺 404 宽（周期 128）。"
+    },
+    "bub_danger_line": {
+      "id": "BUB-ART-05",
+      "group": "line",
+      "file": {
+        "1x": "png/@1x/bub_danger_line.png",
+        "2x": "png/@2x/bub_danger_line.png"
+      },
+      "size_1x": {
+        "w": 128,
+        "h": 6
+      },
+      "visible_1x": {
+        "w": 128,
+        "h": 6
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 43,
+        "y": 289
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "tile-x",
+      "replaces": "s5_bubble_view.gd draw_hud() 里 draw_dashed_line(…, danger_y()) 的虚线",
+      "note": "警戒线，平铺 394 宽，中心线 y = 292.24。"
+    },
+    "bub_danger_line_warn": {
+      "id": "BUB-ART-05",
+      "group": "line",
+      "file": {
+        "1x": "png/@1x/bub_danger_line_warn.png",
+        "2x": "png/@2x/bub_danger_line_warn.png"
+      },
+      "size_1x": {
+        "w": 128,
+        "h": 6
+      },
+      "visible_1x": {
+        "w": 128,
+        "h": 6
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 43,
+        "y": 289
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "tile-x",
+      "replaces": "s5_bubble_view.gd draw_hud() 里 draw_dashed_line(…, danger_y()) 的虚线",
+      "note": "警戒线（剩 1 次 / 结束闪烁）。"
+    },
+    "bub_danger_flag_l": {
+      "id": "BUB-ART-05",
+      "group": "line",
+      "file": {
+        "1x": "png/@1x/bub_danger_flag_l.png",
+        "2x": "png/@2x/bub_danger_flag_l.png"
+      },
+      "size_1x": {
+        "w": 14,
+        "h": 18
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 18
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 37,
+        "y": 276
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "新增（警戒线两端标记）",
+      "note": "警戒线左端小旗。"
+    },
+    "bub_danger_flag_r": {
+      "id": "BUB-ART-05",
+      "group": "line",
+      "file": {
+        "1x": "png/@1x/bub_danger_flag_r.png",
+        "2x": "png/@2x/bub_danger_flag_r.png"
+      },
+      "size_1x": {
+        "w": 14,
+        "h": 18
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 18
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 429,
+        "y": 276
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "新增（警戒线两端标记）",
+      "note": "警戒线右端小旗。"
+    },
+    "bub_ball_0_red": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_0_red.png",
+        "2x": "png/@2x/bub_ball_0_red.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 0,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_ball_1_green": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_1_green.png",
+        "2x": "png/@2x/bub_ball_1_green.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 1,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_ball_2_blue": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_2_blue.png",
+        "2x": "png/@2x/bub_ball_2_blue.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 2,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_ball_3_lilac": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_3_lilac.png",
+        "2x": "png/@2x/bub_ball_3_lilac.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 3,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_ball_4_yellow": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_4_yellow.png",
+        "2x": "png/@2x/bub_ball_4_yellow.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 4,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_ball_5_orange": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_ball_5_orange.png",
+        "2x": "png/@2x/bub_ball_5_orange.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 5,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_ball_to() / shade_ball_to() 的 Shader 泡泡（bubble_material()）",
+      "note": "普通泡泡，按 Grid.RADIUS=18 出图；发射位按 14/18、储珠杯按 13/18 缩放。"
+    },
+    "bub_sym_0_radish": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_0_radish.png",
+        "2x": "png/@2x/bub_sym_0_radish.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 0,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_sym_1_leaf": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_1_leaf.png",
+        "2x": "png/@2x/bub_sym_1_leaf.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 1,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_sym_2_droplet": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_2_droplet.png",
+        "2x": "png/@2x/bub_sym_2_droplet.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 2,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_sym_3_star": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_3_star.png",
+        "2x": "png/@2x/bub_sym_3_star.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 3,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_sym_4_flower": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_4_flower.png",
+        "2x": "png/@2x/bub_sym_4_flower.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 4,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_sym_5_fruit": {
+      "id": "BUB-ART-02",
+      "group": "bubble",
+      "file": {
+        "1x": "png/@1x/bub_sym_5_fruit.png",
+        "2x": "png/@2x/bub_sym_5_fruit.png"
+      },
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 6,
+        "y": 6
+      },
+      "color": 5,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中颜色 0–5 的色弱符号（圆环 / 三角 / 方框 / 菱形 / 十字 / 双横线）",
+      "note": "色弱符号，叠在泡泡中心。"
+    },
+    "bub_ball_bomb": {
+      "id": "BUB-ART-03",
+      "group": "special",
+      "file": {
+        "1x": "png/@1x/bub_ball_bomb.png",
+        "2x": "png/@2x/bub_ball_bomb.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 6,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd special_layer(BOMB) 的 Shader 球体 + mark() 中 BOMB 的引信与火花",
+      "note": "炸弹泡泡（Rules.BOMB=6），铜帽和引信已画在内。"
+    },
+    "bub_ball_rainbow": {
+      "id": "BUB-ART-03",
+      "group": "special",
+      "file": {
+        "1x": "png/@1x/bub_ball_rainbow.png",
+        "2x": "png/@2x/bub_ball_rainbow.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 7,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd special_layer(RAINBOW) 的 Shader 球体 + mark() 中 RAINBOW 的细环",
+      "note": "彩虹万能泡泡（Rules.RAINBOW=7），珍珠底。"
+    },
+    "bub_ball_coin": {
+      "id": "BUB-ART-03",
+      "group": "special",
+      "file": {
+        "1x": "png/@1x/bub_ball_coin.png",
+        "2x": "png/@2x/bub_ball_coin.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "color": 8,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中 GOLD 分支（draw_coin 叠在泡泡上）",
+      "note": "金币泡泡整颗版（Rules.GOLD=8 一族）。"
+    },
+    "bub_mark_coin": {
+      "id": "BUB-ART-03",
+      "group": "special",
+      "file": {
+        "1x": "png/@1x/bub_mark_coin.png",
+        "2x": "png/@2x/bub_mark_coin.png"
+      },
+      "size_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 36
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 18,
+        "y": 18
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd mark() 中 GOLD 分支（带金币标记的普通色泡泡）",
+      "note": "带 gold 标记的普通泡泡：叠在彩色泡泡上，颜色仍可辨认。"
+    },
+    "bub_launcher_base": {
+      "id": "BUB-ART-04",
+      "group": "launcher",
+      "file": {
+        "1x": "png/@1x/bub_launcher_base.png",
+        "2x": "png/@2x/bub_launcher_base.png"
+      },
+      "size_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 208,
+        "y": 324
+      },
+      "pivot": {
+        "x": 32,
+        "y": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd launcher_base()（口袋里的木托 + 转盘轴环 + PEDESTAL）",
+      "note": "发射器底座，不旋转；托环中心 = PIVOT(240,329)。"
+    },
+    "bub_launcher_base_happy": {
+      "id": "BUB-ART-04",
+      "group": "launcher",
+      "file": {
+        "1x": "png/@1x/bub_launcher_base_happy.png",
+        "2x": "png/@2x/bub_launcher_base_happy.png"
+      },
+      "size_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 208,
+        "y": 324
+      },
+      "pivot": {
+        "x": 32,
+        "y": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd launcher_base()（口袋里的木托 + 转盘轴环 + PEDESTAL）",
+      "note": "发射器底座，不旋转；托环中心 = PIVOT(240,329)。"
+    },
+    "bub_launcher_base_worry": {
+      "id": "BUB-ART-04",
+      "group": "launcher",
+      "file": {
+        "1x": "png/@1x/bub_launcher_base_worry.png",
+        "2x": "png/@2x/bub_launcher_base_worry.png"
+      },
+      "size_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 64,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 208,
+        "y": 324
+      },
+      "pivot": {
+        "x": 32,
+        "y": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd launcher_base()（口袋里的木托 + 转盘轴环 + PEDESTAL）",
+      "note": "发射器底座，不旋转；托环中心 = PIVOT(240,329)。"
+    },
+    "bub_launcher_barrel": {
+      "id": "BUB-ART-04",
+      "group": "launcher",
+      "file": {
+        "1x": "png/@1x/bub_launcher_barrel.png",
+        "2x": "png/@2x/bub_launcher_barrel.png"
+      },
+      "size_1x": {
+        "w": 24,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 48
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 228,
+        "y": 281
+      },
+      "pivot": {
+        "x": 12,
+        "y": 48
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd launcher() 的炮管绘制",
+      "note": "炮管，绕 pivot 旋转，pivot 对齐 (240,329)；rotation = direction.angle() + PI/2。"
+    },
+    "bub_pop_0": {
+      "id": "BUB-ART-06",
+      "group": "fx",
+      "file": {
+        "1x": "png/@1x/bub_pop_0.png",
+        "2x": "png/@2x/bub_pop_0.png"
+      },
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "frames": 4,
+      "fps": 24,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_effect() 的 \"flash\" 与 \"ring\"（由 burst() 生成）；碎片与火花粒子保留",
+      "note": "消除特效白色帧，modulate 成泡泡颜色。"
+    },
+    "bub_pop_1": {
+      "id": "BUB-ART-06",
+      "group": "fx",
+      "file": {
+        "1x": "png/@1x/bub_pop_1.png",
+        "2x": "png/@2x/bub_pop_1.png"
+      },
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "frames": 4,
+      "fps": 24,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_effect() 的 \"flash\" 与 \"ring\"（由 burst() 生成）；碎片与火花粒子保留",
+      "note": "消除特效白色帧，modulate 成泡泡颜色。"
+    },
+    "bub_pop_2": {
+      "id": "BUB-ART-06",
+      "group": "fx",
+      "file": {
+        "1x": "png/@1x/bub_pop_2.png",
+        "2x": "png/@2x/bub_pop_2.png"
+      },
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "frames": 4,
+      "fps": 24,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_effect() 的 \"flash\" 与 \"ring\"（由 burst() 生成）；碎片与火花粒子保留",
+      "note": "消除特效白色帧，modulate 成泡泡颜色。"
+    },
+    "bub_pop_3": {
+      "id": "BUB-ART-06",
+      "group": "fx",
+      "file": {
+        "1x": "png/@1x/bub_pop_3.png",
+        "2x": "png/@2x/bub_pop_3.png"
+      },
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 20,
+        "y": 20
+      },
+      "frames": 4,
+      "fps": 24,
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_effect() 的 \"flash\" 与 \"ring\"（由 burst() 生成）；碎片与火花粒子保留",
+      "note": "消除特效白色帧，modulate 成泡泡颜色。"
+    },
+    "bub_gauge_panel": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_gauge_panel.png",
+        "2x": "png/@2x/bub_gauge_panel.png"
+      },
+      "size_1x": {
+        "w": 182,
+        "h": 74
+      },
+      "visible_1x": {
+        "w": 178,
+        "h": 68
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "place": {
+        "x": 12,
+        "y": 322
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd base_panels() / tray(GAUGE_PANEL) + draw_gauges() 里空豆槽、能量槽与灭灯的 panel_draw / draw_circle",
+      "note": "左侧仪表托盘：5 个下压凹槽 + 能量槽 + 就绪灯座已画在内。"
+    },
+    "bub_bead_on": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_bead_on.png",
+        "2x": "png/@2x/bub_bead_on.png"
+      },
+      "size_1x": {
+        "w": 19,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 15,
+        "h": 11
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 52,
+        "y": 334
+      },
+      "step": {
+        "x": 19,
+        "y": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里已用的下压豆 panel_draw（86a05c / c96a48）与高光线",
+      "note": "下压计数豆（已用）。第 i 颗放在 (52+19i, 334)。"
+    },
+    "bub_bead_warn": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_bead_warn.png",
+        "2x": "png/@2x/bub_bead_warn.png"
+      },
+      "size_1x": {
+        "w": 19,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 15,
+        "h": 11
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 52,
+        "y": 334
+      },
+      "step": {
+        "x": 19,
+        "y": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里已用的下压豆 panel_draw（86a05c / c96a48）与高光线",
+      "note": "下压计数豆（剩 1 次警告）。"
+    },
+    "bub_energy_fill": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_energy_fill.png",
+        "2x": "png/@2x/bub_energy_fill.png"
+      },
+      "size_1x": {
+        "w": 24,
+        "h": 7
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 7
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 54,
+        "y": 367
+      },
+      "slice": {
+        "left": 4,
+        "top": 0,
+        "right": 4,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里能量填充 panel_draw（9a79ab / a877c0）与高光线",
+      "note": "能量填充，横向九宫格，宽 = 89 × 能量比例。"
+    },
+    "bub_energy_fill_ready": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_energy_fill_ready.png",
+        "2x": "png/@2x/bub_energy_fill_ready.png"
+      },
+      "size_1x": {
+        "w": 24,
+        "h": 7
+      },
+      "visible_1x": {
+        "w": 24,
+        "h": 7
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 54,
+        "y": 367
+      },
+      "slice": {
+        "left": 4,
+        "top": 0,
+        "right": 4,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里能量填充 panel_draw（9a79ab / a877c0）与高光线",
+      "note": "能量满（就绪）。"
+    },
+    "bub_lamp_off": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_lamp_off.png",
+        "2x": "png/@2x/bub_lamp_off.png"
+      },
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 147,
+        "y": 362
+      },
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里就绪灯的两层 draw_circle",
+      "note": "就绪灯（未满），中心 (155,370)。"
+    },
+    "bub_lamp_on": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_lamp_on.png",
+        "2x": "png/@2x/bub_lamp_on.png"
+      },
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 147,
+        "y": 362
+      },
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_gauges() 里就绪灯的两层 draw_circle",
+      "note": "就绪灯（满）。"
+    },
+    "bub_slot_panel": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_slot_panel.png",
+        "2x": "png/@2x/bub_slot_panel.png"
+      },
+      "size_1x": {
+        "w": 150,
+        "h": 74
+      },
+      "visible_1x": {
+        "w": 146,
+        "h": 68
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "place": {
+        "x": 292,
+        "y": 322
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_cabinet.gd base_panels() / tray(SLOT_PANEL) + 储珠杯",
+      "note": "右侧储珠托盘：储珠杯 r19（中心 322,356）+ 换色提示底。"
+    },
+    "bub_slot_cup_hover": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_slot_cup_hover.png",
+        "2x": "png/@2x/bub_slot_cup_hover.png"
+      },
+      "size_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": {
+        "x": 298,
+        "y": 332
+      },
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "新增（hover_next 时叠加；现在只改提示文字颜色与下划线）",
+      "note": "悬停 NEXT_HIT 时叠在储珠杯上。"
+    },
+    "bub_plate": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_plate.png",
+        "2x": "png/@2x/bub_plate.png"
+      },
+      "size_1x": {
+        "w": 76,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 72,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 1,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 204,
+        "y": 372
+      },
+      "slice": {
+        "left": 10,
+        "top": 6,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": {
+        "left": 10,
+        "top": 1,
+        "right": 10,
+        "bottom": 1
+      },
+      "stretch": "stretch",
+      "replaces": "s5_bubble_cabinet.gd base_panels() 的 PLATE 铭牌 + draw_plate() 的 warn / ready 底色 panel_draw",
+      "note": "状态铭牌（准备发射 / 即将下压 / 就绪）。"
+    },
+    "bub_plate_warn": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_plate_warn.png",
+        "2x": "png/@2x/bub_plate_warn.png"
+      },
+      "size_1x": {
+        "w": 76,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 72,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 1,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 204,
+        "y": 372
+      },
+      "slice": {
+        "left": 10,
+        "top": 6,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": {
+        "left": 10,
+        "top": 1,
+        "right": 10,
+        "bottom": 1
+      },
+      "stretch": "stretch",
+      "replaces": "s5_bubble_cabinet.gd base_panels() 的 PLATE 铭牌 + draw_plate() 的 warn / ready 底色 panel_draw",
+      "note": "状态铭牌（准备发射 / 即将下压 / 就绪）。"
+    },
+    "bub_plate_ready": {
+      "id": "BUB-UI-02",
+      "group": "panel",
+      "file": {
+        "1x": "png/@1x/bub_plate_ready.png",
+        "2x": "png/@2x/bub_plate_ready.png"
+      },
+      "size_1x": {
+        "w": 76,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 72,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 1,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 204,
+        "y": 372
+      },
+      "slice": {
+        "left": 10,
+        "top": 6,
+        "right": 10,
+        "bottom": 8
+      },
+      "content": {
+        "left": 10,
+        "top": 1,
+        "right": 10,
+        "bottom": 1
+      },
+      "stretch": "stretch",
+      "replaces": "s5_bubble_cabinet.gd base_panels() 的 PLATE 铭牌 + draw_plate() 的 warn / ready 底色 panel_draw",
+      "note": "状态铭牌（准备发射 / 即将下压 / 就绪）。"
+    },
+    "bub_title_tag": {
+      "id": "BUB-UI-03",
+      "group": "header",
+      "file": {
+        "1x": "png/@1x/bub_title_tag.png",
+        "2x": "png/@2x/bub_title_tag.png"
+      },
+      "size_1x": {
+        "w": 112,
+        "h": 44
+      },
+      "visible_1x": {
+        "w": 108,
+        "h": 38
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "place": {
+        "x": 6,
+        "y": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "新增（顶栏左侧「田园泡泡龙 / 第 N 关」的底牌）",
+      "note": "顶栏左侧名牌：标题与关卡文字由引擎画。"
+    },
+    "bub_score_board": {
+      "id": "BUB-UI-03",
+      "group": "header",
+      "file": {
+        "1x": "png/@1x/bub_score_board.png",
+        "2x": "png/@2x/bub_score_board.png"
+      },
+      "size_1x": {
+        "w": 184,
+        "h": 49
+      },
+      "visible_1x": {
+        "w": 180,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 3
+      },
+      "place": {
+        "x": 122,
+        "y": 3
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 14
+      },
+      "content": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "replaces": "新增分数底牌；底部凹槽代替 draw_header() 里进度条底色 draw_rect(d9bf92)",
+      "note": "顶栏中间分数牌，底部凹槽装金币进度条。"
+    },
+    "bub_coin_icon": {
+      "id": "BUB-UI-03",
+      "group": "header",
+      "file": {
+        "1x": "png/@1x/bub_coin_icon.png",
+        "2x": "png/@2x/bub_coin_icon.png"
+      },
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "place": null,
+      "anchor": {
+        "x": 8,
+        "y": 8
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "s5_bubble_view.gd draw_coin()（顶栏预计金币图标、draw_coins() 飞金币、\"drop\" 金币）",
+      "note": "金币图标（预计金币、飞金币）。"
+    }
+  }
+}

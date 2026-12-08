@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>田园泡泡龙 · 美术导出页（play_bubble）</title>
+<style>
+  /* Every [data-export] wrapper becomes one transparent PNG at its @1x size (render.js elements).
+     ?set=shell keeps only the cabinet shell for the extra @2.5x pass. */
+  body { margin: 0; padding: 20px; width: 1360px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; background: transparent; }
+  .x { display: inline-block; position: relative; line-height: 0; }
+  .x > svg { display: block; }
+</style>
+</head>
+<body>
+<script src="../art.js"></script>
+<script src="bubble.js"></script>
+<script>
+  const only = new URLSearchParams(location.search).get('set');
+  for (const it of BubbleArt.assets()) {
+    if (only === 'shell' && !it.data.shell) continue;
+    const el = document.createElement('div');
+    el.className = 'x';
+    el.style.width = it.w + 'px';
+    el.style.height = it.h + 'px';
+    el.dataset.export = it.name;
+    for (const [k, v] of Object.entries(it.data)) el.dataset[k] = v;
+    if (!it.data.visible) el.dataset.visible = `${it.w},${it.h}`;
+    if (!it.data.pad) el.dataset.pad = '0,0,0,0';
+    el.innerHTML = it.svg;
+    document.body.appendChild(el);
+  }
+</script>
+</body>
+</html>

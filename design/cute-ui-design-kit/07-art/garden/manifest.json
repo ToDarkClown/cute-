@@ -1,0 +1,1168 @@
+{
+  "about": "萝卜小院（挂机小院窗口 480×300）场景美术。文件在 png/@1x、@2x（UI 皮肤另有 @3x）。下列坐标与边距均为 @1x 逻辑像素。",
+  "canvas": {
+    "w": 480,
+    "h": 300
+  },
+  "geometry": "s6_garden_scene.gd：smooth_outline(anchors(), 7)、_offset_outline(15, .988) 土坡、_offset_outline(22, .982) 投影、smooth_open_path() 小路、PATH_HALF 半宽；窗口形状 = convex_hull(轮廓 + 24px 投影 + 6 个补点) 并上 REGIONS。",
+  "godot": {
+    "scene": "整岛底图与覆盖层：在 GardenScene._draw() 里 draw_texture_rect(tex, Rect2(place, size), false)。",
+    "sprite": "精灵：TextureRect，position = place，size = size_1x，expand_mode = EXPAND_IGNORE_SIZE。",
+    "prop": "道具：沿用 prop(alias, foot, width)，图片底边中点就是脚点，高度 = width × aspect。",
+    "ui": "UI 皮肤：StyleBoxTexture，texture_margin = slice，expand_margin = pad，content_margin = content；无 slice 的整张拉伸。"
+  },
+  "items": {
+    "island_base_meadow": {
+      "file": "island_base_meadow.png",
+      "kind": "scene",
+      "size_1x": {
+        "w": 480,
+        "h": 300
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "alias": "s6_garden_island_meadow",
+      "replaces": "_draw(): shadow_mesh + soil_mesh(s5_scene_dirt) + grass_mesh(s5_scene_base_meadow) + patches + path shoulder + path_mesh + _draw_path_stones + outline + crest rim",
+      "note": "整岛底图（草地）：投影、土坡、草顶、小路和踏脚石都已画好，轮廓与 smooth_outline()/_offset_outline() 完全重合，岛外透明。用一次 draw_texture_rect(Rect2(0,0,480,300)) 代替五层网格。不是平铺纹理，请用新别名，不要覆盖 s5_scene_base_*。"
+    },
+    "island_base_wetland": {
+      "file": "island_base_wetland.png",
+      "kind": "scene",
+      "size_1x": {
+        "w": 480,
+        "h": 300
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "alias": "s6_garden_island_wetland",
+      "replaces": "_draw(): shadow_mesh + soil_mesh(s5_scene_dirt) + grass_mesh(s5_scene_base_wetland) + patches + path shoulder + path_mesh + _draw_path_stones + outline + crest rim",
+      "note": "整岛底图（湿地）：投影、土坡、草顶、小路和踏脚石都已画好，轮廓与 smooth_outline()/_offset_outline() 完全重合，岛外透明。用一次 draw_texture_rect(Rect2(0,0,480,300)) 代替五层网格。不是平铺纹理，请用新别名，不要覆盖 s5_scene_base_*。"
+    },
+    "island_base_wheat": {
+      "file": "island_base_wheat.png",
+      "kind": "scene",
+      "size_1x": {
+        "w": 480,
+        "h": 300
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "alias": "s6_garden_island_wheat",
+      "replaces": "_draw(): shadow_mesh + soil_mesh(s5_scene_dirt) + grass_mesh(s5_scene_base_wheat) + patches + path shoulder + path_mesh + _draw_path_stones + outline + crest rim",
+      "note": "整岛底图（麦田）：投影、土坡、草顶、小路和踏脚石都已画好，轮廓与 smooth_outline()/_offset_outline() 完全重合，岛外透明。用一次 draw_texture_rect(Rect2(0,0,480,300)) 代替五层网格。不是平铺纹理，请用新别名，不要覆盖 s5_scene_base_*。"
+    },
+    "island_path": {
+      "file": "island_path.png",
+      "kind": "overlay",
+      "size_1x": {
+        "w": 480,
+        "h": 300
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 0,
+        "y": 0
+      },
+      "alias": "s6_garden_path",
+      "replaces": "_draw(): path shoulder polyline + path_mesh + _draw_path_stones",
+      "note": "只有小路（含路肩阴影与六块踏脚石），给仍保留草地网格的方案叠加使用。"
+    },
+    "sign": {
+      "file": "sign.png",
+      "kind": "sprite",
+      "size_1x": {
+        "w": 110,
+        "h": 122
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 14,
+        "y": 10
+      },
+      "label_rect": {
+        "x": 21,
+        "y": 8,
+        "w": 72,
+        "h": 25
+      },
+      "charm_hooks": [
+        {
+          "x": 19.2,
+          "y": 40
+        },
+        {
+          "x": 48.2,
+          "y": 40
+        },
+        {
+          "x": 77.2,
+          "y": 40
+        }
+      ],
+      "alias": "s6_garden_sign",
+      "replaces": "draw_sign()",
+      "note": "告示牌：木板、两根木桩、三个挂护符的小铜环和萝卜小伙伴。标题仍由引擎 Label 绘制在 label 框内。"
+    },
+    "sign_hover": {
+      "file": "sign_hover.png",
+      "kind": "sprite",
+      "size_1x": {
+        "w": 110,
+        "h": 122
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 14,
+        "y": 10
+      },
+      "label_rect": {
+        "x": 21,
+        "y": 8,
+        "w": 72,
+        "h": 25
+      },
+      "charm_hooks": [
+        {
+          "x": 19.2,
+          "y": 40
+        },
+        {
+          "x": 48.2,
+          "y": 40
+        },
+        {
+          "x": 77.2,
+          "y": 40
+        }
+      ],
+      "alias": "s6_garden_sign_hover",
+      "replaces": "draw_sign()",
+      "note": "告示牌悬停态（木板更亮，外缘一圈奶油黄光）。"
+    },
+    "plot_bed": {
+      "file": "plot_bed.png",
+      "kind": "sprite",
+      "size_1x": {
+        "w": 112,
+        "h": 56
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": "PLOT_SLOTS[i].position",
+      "crop_foot": {
+        "x": 56,
+        "y": 37
+      },
+      "alias": "planter",
+      "replaces": "res://assets/garden_guard_s5_scene_models/field_default.svg",
+      "note": "田地（scene_plot 默认皮肤）：木框高床、深色松土和三条软垄沟。垄沟正好落在代码画垄线的 y=23.5/30.2/37，作物脚点 (56,37)。"
+    },
+    "plot_ripe_glow": {
+      "file": "plot_ripe_glow.png",
+      "kind": "overlay",
+      "size_1x": {
+        "w": 112,
+        "h": 56
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": "PLOT_SLOTS[i].position",
+      "alias": "s6_garden_plot_ripe",
+      "note": "成熟时叠在田地图上、作物下面的暖黄光晕。"
+    },
+    "plot_hover": {
+      "file": "plot_hover.png",
+      "kind": "overlay",
+      "size_1x": {
+        "w": 112,
+        "h": 56
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": "PLOT_SLOTS[i].position",
+      "alias": "s6_garden_plot_hover",
+      "note": "悬停时叠在田地图上的奶油黄描边。"
+    },
+    "pet_cushion": {
+      "file": "pet_cushion.png",
+      "kind": "sprite",
+      "size_1x": {
+        "w": 92,
+        "h": 44
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "place": {
+        "x": 346,
+        "y": 202
+      },
+      "foot": {
+        "x": 46,
+        "y": 36
+      },
+      "alias": "s5_pet_cushion",
+      "replaces": "res://assets/garden_guard_s5_pet_v21/cushion.png",
+      "note": "伙伴坐垫：方形蓬松坐垫，四角小流苏、四颗簇绒扣。奶白中性色，方便 modulate 按主题着色；伙伴脚点 COMPANION_FOOT 在图内 (46,36)。"
+    },
+    "tree_fruit": {
+      "file": "tree_fruit.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 112,
+        "h": 112
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 56,
+        "y": 112
+      },
+      "aspect": 1,
+      "uses": [
+        {
+          "foot": {
+            "x": 358,
+            "y": 135
+          },
+          "width": 112,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_tree_fruit",
+      "replaces": "res://assets/garden_guard_s5_scene/tree_fruit.png",
+      "note": "果树（红果子）。脚点在图片底边中点；宽高比 1.000，高度由代码按比例算出。"
+    },
+    "tree_round": {
+      "file": "tree_round.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 112,
+        "h": 112
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 56,
+        "y": 112
+      },
+      "aspect": 1,
+      "uses": [
+        {
+          "foot": {
+            "x": 358,
+            "y": 135
+          },
+          "width": 112,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_tree_round",
+      "replaces": "res://assets/garden_guard_s5_scene/tree_round.png",
+      "note": "圆冠开花树。脚点在图片底边中点；宽高比 1.000，高度由代码按比例算出。"
+    },
+    "tree_tall": {
+      "file": "tree_tall.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 103,
+        "h": 112
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 51.5,
+        "y": 112
+      },
+      "aspect": 1.087,
+      "uses": [
+        {
+          "foot": {
+            "x": 358,
+            "y": 135
+          },
+          "width": 103,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_tree_tall",
+      "replaces": "res://assets/garden_guard_s5_scene/tree_tall.png",
+      "note": "高个子柏树。脚点在图片底边中点；宽高比 1.087，高度由代码按比例算出。"
+    },
+    "tree_old": {
+      "file": "tree_old.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 112,
+        "h": 112
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 56,
+        "y": 112
+      },
+      "aspect": 1,
+      "uses": [
+        {
+          "foot": {
+            "x": 358,
+            "y": 135
+          },
+          "width": 112,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_tree_old",
+      "replaces": "res://assets/garden_guard_s5_scene/tree_old.png",
+      "note": "老橡树（树洞、几片黄叶）。脚点在图片底边中点；宽高比 1.000，高度由代码按比例算出。"
+    },
+    "bush_round": {
+      "file": "bush_round.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 52,
+        "h": 40
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 26,
+        "y": 40
+      },
+      "aspect": 0.769,
+      "uses": [
+        {
+          "foot": {
+            "x": 22,
+            "y": 256
+          },
+          "width": 52,
+          "flip": false
+        },
+        {
+          "foot": {
+            "x": 318,
+            "y": 258
+          },
+          "width": 46,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_bush_round",
+      "replaces": "res://assets/garden_guard_s5_scene/bush_round.png",
+      "note": "圆灌木。脚点在图片底边中点；宽高比 0.769，高度由代码按比例算出。"
+    },
+    "bush_flower": {
+      "file": "bush_flower.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 46,
+        "h": 36
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 23,
+        "y": 36
+      },
+      "aspect": 0.783,
+      "uses": [
+        {
+          "foot": {
+            "x": 318,
+            "y": 258
+          },
+          "width": 46,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_bush_flower",
+      "replaces": "res://assets/garden_guard_s5_scene/bush_flower.png",
+      "note": "开花灌木。脚点在图片底边中点；宽高比 0.783，高度由代码按比例算出。"
+    },
+    "bush_dark": {
+      "file": "bush_dark.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 46,
+        "h": 36
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 23,
+        "y": 36
+      },
+      "aspect": 0.783,
+      "uses": [
+        {
+          "foot": {
+            "x": 318,
+            "y": 258
+          },
+          "width": 46,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_bush_dark",
+      "replaces": "res://assets/garden_guard_s5_scene/bush_dark.png",
+      "note": "深色灌木（丁香紫浆果）。脚点在图片底边中点；宽高比 0.783，高度由代码按比例算出。"
+    },
+    "fern": {
+      "file": "fern.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 40,
+        "h": 32
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 20,
+        "y": 32
+      },
+      "aspect": 0.8,
+      "uses": [
+        {
+          "foot": {
+            "x": 338,
+            "y": 270
+          },
+          "width": 40,
+          "flip": true
+        }
+      ],
+      "alias": "s5_scene_fern",
+      "replaces": "res://assets/garden_guard_s5_scene/fern.png",
+      "note": "蕨。脚点在图片底边中点；宽高比 0.800，高度由代码按比例算出。"
+    },
+    "prop_fence": {
+      "file": "prop_fence.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 58,
+        "h": 44
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 29,
+        "y": 44
+      },
+      "aspect": 0.759,
+      "uses": [
+        {
+          "foot": {
+            "x": 414,
+            "y": 190
+          },
+          "width": 58,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_fence",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_fence.png",
+      "note": "小木栅栏（带藤花）。脚点在图片底边中点；宽高比 0.759，高度由代码按比例算出。"
+    },
+    "prop_stump": {
+      "file": "prop_stump.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 58,
+        "h": 40
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 29,
+        "y": 40
+      },
+      "aspect": 0.69,
+      "uses": [
+        {
+          "foot": {
+            "x": 414,
+            "y": 190
+          },
+          "width": 58,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_stump",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_stump.png",
+      "note": "树桩（顶上冒嫩芽）。脚点在图片底边中点；宽高比 0.690，高度由代码按比例算出。"
+    },
+    "prop_haystack": {
+      "file": "prop_haystack.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 58,
+        "h": 46
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 29,
+        "y": 46
+      },
+      "aspect": 0.793,
+      "uses": [
+        {
+          "foot": {
+            "x": 414,
+            "y": 190
+          },
+          "width": 58,
+          "flip": false
+        },
+        {
+          "foot": {
+            "x": 300,
+            "y": 150
+          },
+          "width": 34,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_haystack",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_haystack.png",
+      "note": "草垛。脚点在图片底边中点；宽高比 0.793，高度由代码按比例算出。"
+    },
+    "prop_boulder": {
+      "file": "prop_boulder.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 58,
+        "h": 40
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 29,
+        "y": 40
+      },
+      "aspect": 0.69,
+      "uses": [
+        {
+          "foot": {
+            "x": 414,
+            "y": 190
+          },
+          "width": 58,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_boulder",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_boulder.png",
+      "note": "长青苔的石头。脚点在图片底边中点；宽高比 0.690，高度由代码按比例算出。"
+    },
+    "prop_barrel": {
+      "file": "prop_barrel.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 58,
+        "h": 48
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 29,
+        "y": 48
+      },
+      "aspect": 0.828,
+      "uses": [
+        {
+          "foot": {
+            "x": 414,
+            "y": 190
+          },
+          "width": 58,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_barrel",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_barrel.png",
+      "note": "木桶。脚点在图片底边中点；宽高比 0.828，高度由代码按比例算出。"
+    },
+    "prop_bucket": {
+      "file": "prop_bucket.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 34,
+        "h": 30
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 17,
+        "y": 30
+      },
+      "aspect": 0.882,
+      "uses": [
+        {
+          "foot": {
+            "x": 300,
+            "y": 150
+          },
+          "width": 34,
+          "flip": false
+        },
+        {
+          "foot": {
+            "x": 36,
+            "y": 186
+          },
+          "width": 26,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_bucket",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_bucket.png",
+      "note": "水桶。脚点在图片底边中点；宽高比 0.882，高度由代码按比例算出。"
+    },
+    "prop_crate": {
+      "file": "prop_crate.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 34,
+        "h": 28
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 17,
+        "y": 28
+      },
+      "aspect": 0.824,
+      "uses": [
+        {
+          "foot": {
+            "x": 300,
+            "y": 150
+          },
+          "width": 34,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_crate",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_crate.png",
+      "note": "装萝卜的木箱。脚点在图片底边中点；宽高比 0.824，高度由代码按比例算出。"
+    },
+    "prop_stones": {
+      "file": "prop_stones.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 30,
+        "h": 20
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 15,
+        "y": 20
+      },
+      "aspect": 0.667,
+      "uses": [
+        {
+          "foot": {
+            "x": 106,
+            "y": 98
+          },
+          "width": 30,
+          "flip": false
+        },
+        {
+          "foot": {
+            "x": 330,
+            "y": 232
+          },
+          "width": 24,
+          "flip": true
+        },
+        {
+          "foot": {
+            "x": 300,
+            "y": 150
+          },
+          "width": 34,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_stones",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_stones.png",
+      "note": "三块小石子（也被画成路上的踏脚石）。脚点在图片底边中点；宽高比 0.667，高度由代码按比例算出。"
+    },
+    "prop_branch": {
+      "file": "prop_branch.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 34,
+        "h": 20
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 17,
+        "y": 20
+      },
+      "aspect": 0.588,
+      "uses": [
+        {
+          "foot": {
+            "x": 300,
+            "y": 150
+          },
+          "width": 34,
+          "flip": false
+        }
+      ],
+      "alias": "s5_scene_prop_branch",
+      "replaces": "res://assets/garden_guard_s5_scene/prop_branch.png",
+      "note": "落枝。脚点在图片底边中点；宽高比 0.588，高度由代码按比例算出。"
+    },
+    "flower_patch": {
+      "file": "flower_patch.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 38,
+        "h": 26
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 19,
+        "y": 26
+      },
+      "aspect": 0.684,
+      "uses": [
+        {
+          "foot": {
+            "x": 250,
+            "y": 268
+          },
+          "width": 38,
+          "flip": false
+        },
+        {
+          "foot": {
+            "x": 74,
+            "y": 266
+          },
+          "width": 32,
+          "flip": true
+        }
+      ],
+      "alias": "s5_scene_flower_patch",
+      "replaces": "res://assets/garden_guard_s5_scene/flower_patch.png",
+      "note": "一丛小花。脚点在图片底边中点；宽高比 0.684，高度由代码按比例算出。"
+    },
+    "grass_tuft": {
+      "file": "grass_tuft.png",
+      "kind": "prop",
+      "size_1x": {
+        "w": 26,
+        "h": 18
+      },
+      "scales": [
+        1,
+        2
+      ],
+      "foot": {
+        "x": 13,
+        "y": 18
+      },
+      "aspect": 0.692,
+      "uses": [
+        {
+          "note": "15 shore spots, w14-26"
+        }
+      ],
+      "alias": "s5_scene_grass_tuft",
+      "replaces": "res://assets/garden_guard_s5_scene/grass_tuft.png",
+      "note": "草丛。脚点在图片底边中点；宽高比 0.692，高度由代码按比例算出。"
+    },
+    "chip_garden_normal": {
+      "file": "chip_garden_normal.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_wheat",
+      "note": "田地胶囊（production_button），normal。左上角一枚小嫩芽当标签。"
+    },
+    "chip_garden_hover": {
+      "file": "chip_garden_hover.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_leaf",
+      "note": "田地胶囊（production_button），hover。左上角一枚小嫩芽当标签。"
+    },
+    "chip_garden_pressed": {
+      "file": "chip_garden_pressed.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_leaf",
+      "note": "田地胶囊（production_button），pressed。左上角一枚小嫩芽当标签。"
+    },
+    "chip_visitor_normal": {
+      "file": "chip_visitor_normal.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_wheat",
+      "note": "访客胶囊（visitor_chip），normal。左上角一颗小爱心当标签。"
+    },
+    "chip_visitor_hover": {
+      "file": "chip_visitor_hover.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_leaf",
+      "note": "访客胶囊（visitor_chip），hover。左上角一颗小爱心当标签。"
+    },
+    "chip_visitor_pressed": {
+      "file": "chip_visitor_pressed.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 70,
+        "h": 33
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 64,
+        "h": 25
+      },
+      "pad": {
+        "left": 3,
+        "top": 4,
+        "right": 3,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 19,
+        "top": 16,
+        "right": 17,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 3,
+        "right": 10,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "replaces": "pill_leaf",
+      "note": "访客胶囊（visitor_chip），pressed。左上角一颗小爱心当标签。"
+    },
+    "btn_round_garden_normal": {
+      "file": "btn_round_garden_normal.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 40,
+        "h": 42
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 34,
+        "h": 34
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "btn_round_secondary_normal",
+      "note": "小院圆钮（模式快捷栏 / 管理中心 / 快捷栏五个入口），normal。投影收在 4px 内，不会被窗口形状裁掉。"
+    },
+    "btn_round_garden_hover": {
+      "file": "btn_round_garden_hover.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 40,
+        "h": 42
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 34,
+        "h": 34
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "btn_round_secondary_hover",
+      "note": "小院圆钮（模式快捷栏 / 管理中心 / 快捷栏五个入口），hover。投影收在 4px 内，不会被窗口形状裁掉。"
+    },
+    "btn_round_garden_pressed": {
+      "file": "btn_round_garden_pressed.png",
+      "kind": "ui",
+      "size_1x": {
+        "w": 40,
+        "h": 42
+      },
+      "scales": [
+        1,
+        2,
+        3
+      ],
+      "visible_1x": {
+        "w": 34,
+        "h": 34
+      },
+      "pad": {
+        "left": 3,
+        "top": 3,
+        "right": 3,
+        "bottom": 5
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "replaces": "btn_round_secondary_pressed",
+      "note": "小院圆钮（模式快捷栏 / 管理中心 / 快捷栏五个入口），pressed。投影收在 4px 内，不会被窗口形状裁掉。"
+    }
+  }
+}

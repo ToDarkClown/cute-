@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>田园弹球（弹球消砖 play_ball）· 美术导出页</title>
+<style>
+  body { margin: 0; padding: 16px; width: 1360px; background: transparent; font: 11px/1.35 "Microsoft YaHei", sans-serif; color: #6b5038; }
+  h3 { width: 100%; margin: 6px 0 2px; font-size: 12px; color: #4a3221; display: none; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .cell { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+  .cell small { display: none; }
+  [data-export] { display: inline-block; position: relative; line-height: 0; }
+  [data-export] svg { display: block; }
+  /* #review: same page on a paper background with captions, for checking */
+  body.review { background: #efe5cf; }
+  body.review h3, body.review .cell small { display: block; }
+  body.review .zoom [data-export] { zoom: 3; }
+</style>
+<script src="../art.js"></script>
+<script src="breakout.js"></script>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  // Each part: one [data-export] element at its @1x size. data-* attributes go to manifest.raw.json.
+  const B = window.BreakoutArt, G = B.G;
+  const wrap = document.getElementById('wrap');
+  // #review → paper background with captions; #only=brick,paddle → export a subset only
+  const review = location.hash.startsWith('#review');
+  const only = (location.hash.match(/only=([\w,]+)/) || [])[1]?.split(',');
+  if (review) document.body.classList.add('review');
+  function head(t) { const h = document.createElement('h3'); h.textContent = t; wrap.appendChild(h); }
+  function add(name, w, h, svg, meta = {}, zoom = false) {
+    if (only && !only.some(t => name.includes(t))) return;
+    const cell = document.createElement('div');
+    cell.className = 'cell' + (zoom ? ' zoom' : '');
+    const el = document.createElement('div');
+    el.dataset.export = name;
+    el.style.width = w + 'px';
+    el.style.height = h + 'px';
+    for (const [k, v] of Object.entries(meta)) if (v != null) el.dataset[k] = Array.isArray(v) ? v.join(',') : v;
+    el.innerHTML = svg;
+    cell.appendChild(el);
+    const cap = document.createElement('small');
+    cap.textContent = name;
+    cell.appendChild(cap);
+    wrap.appendChild(cell);
+  }
+
+  // ---------------------------------------------------------------- UI-01 cabinet + ART-01 playfield
+  head('BRK-UI-01 机柜外壳 · BRK-ART-01 草坪场地');
+  add('brk_frame', 480, 400, B.frame(), {
+    group: 'ui', id: 'BRK-UI-01', anchor: '0,0', place: '0,0', layer: 'cabinet, above brk_playfield',
+    window: '22,69,436,268',
+    replaces: 'breakout_cabinet.gd _draw() (bevel/wood/brass/rivets/vines/separators/coin-plate bevel)',
+    note: '蜂蜜胡桃木机柜。场地窗口（FIELD 22,69,436,268）透明，窗口内上沿和左沿带 8/5 px 的柔和内阴影，所以要画在场地图之上。已烘进：分数槽、生命槽、金币珐琅牌、8 格强化槽、缩放手柄垫。',
+  });
+  add('brk_playfield', 436, 268, B.playfield(), {
+    group: 'art', id: 'BRK-ART-01', anchor: '0,0', place: '22,69', layer: 'cabinet, first child',
+    replaces: 'breakout_cabinet.gd FELT shader ColorRect + draw_markings()',
+    note: '不透明草坪场地：割草条纹对齐 8 列砖（52 px 周期，起点 x=32），上部是砖块所在的花畦（行 0–6），下部空草坪带淡三叶草印。',
+  });
+
+  // ---------------------------------------------------------------- UI-02 slots, tray, small HUD sprites
+  head('BRK-UI-02 读数槽 · 强化槽 · 生命 · 金币');
+  add('brk_slot_paper', 52, 42, B.slotPaper(48, 38), {
+    group: 'ui', id: 'BRK-UI-02', pad: '2,2,2,2', slice: '14,14,14,14', content: '8,4,8,4', stretch: 'tile',
+    place: 'score 148,9 (112x38) · lives 266,9 (88x38)',
+    replaces: 'breakout_cabinet.gd separators (x 157/242/299/354)',
+    note: '凹陷纸面读数槽（九宫格）。已烘进 brk_frame；单独切图供改布局时用。中心区 24 px = 3 个点阵周期（8 px），横向平铺无缝。',
+  }, true);
+  add('brk_coin_plate', 96, 42, B.coinPlate(), {
+    group: 'ui', id: 'BRK-UI-02', pad: '2,1,2,3', place: '362,10', fixed: 'COIN_PLATE 364,11,92,38',
+    replaces: 'breakout_cabinet.gd bevel(Rect2(364,11,92,38)) + line y48',
+    note: '珐琅金币牌，黄铜边，固定尺寸。已烘进 brk_frame。牌内文字仍由 draw_header() 绘制（浅色字）。',
+  }, true);
+  add('brk_tray', 120, 38, B.tray(), {
+    group: 'ui', id: 'BRK-UI-02', pad: '1,1,1,1', place: '148,343', cells: 'POWER_BAR 152,347 · 4x2 · 28x15',
+    replaces: 'breakout_view.gd draw_power_bar() empty background',
+    note: '凹陷纸面强化槽，8 个浅格。槽体 118x36 落在 (149,344)，格子左上 = (152,347) + (28c, 15r)。已烘进 brk_frame。',
+  }, true);
+  add('brk_tray_chip', 27, 14, B.trayChip(), {
+    group: 'ui', id: 'BRK-UI-02', anchor: '0,0', place: 'POWER_BAR.position + cell * POWER_CELL',
+    replaces: 'breakout_view.gd draw_power_bar() slab(bounds)/draw_rect(bounds)',
+    note: '生效中强化的格子底片（27x14）。图标左上 = 格子 + (1,0)；剩余秒数居中于 (21,10)；进度条 Rect2(15.6, 11.6, 9.2 × 剩余比例, 1.4) 画在右下凹槽 (14.8..25.4, 11.3..13.2)。',
+  }, true);
+  add('brk_life_on', 12, 12, B.life(true), { group: 'ui', id: 'BRK-UI-02', anchor: '6,6', place: 'centre (298 + 14i, 37)', replaces: 'draw_header() lives draw_circle', note: '剩余生命。' }, true);
+  add('brk_life_off', 12, 12, B.life(false), { group: 'ui', id: 'BRK-UI-02', anchor: '6,6', place: 'centre (298 + 14i, 37)', replaces: 'draw_header() lives draw_circle', note: '已失去的生命（空心凹槽）。' }, true);
+  add('brk_coin', 12, 12, B.coin(), { group: 'ui', id: 'BRK-UI-02', anchor: '6,6', place: 'centre (376,35)', replaces: 'draw_header() glyph("gold") in the coin plate', note: '金币牌里的小金币。' }, true);
+
+  // ---------------------------------------------------------------- UI-03 power icons
+  head('BRK-UI-03 强化图标 14×14');
+  const NAMES = { triple: '三重球', storm: '弹球风暴', fire: '火焰穿透', blast: '爆炸球', wide: '巨型挡板', slow: '弹球减速（蜗牛）', magnet: '磁力挡板', net: '底部保护网', gold: '黄金球', rapid: '自动连射' };
+  for (const k of B.POWERS) add(`brk_icon_${k}`, 14, 14, B.icon(k), {
+    group: 'icon', id: 'BRK-UI-03', kind: k, anchor: '7,7', place: 'tray chip + (1,0); pickup note; tooltip',
+    replaces: 'breakout_art.gd glyph(kind)', note: NAMES[k],
+  }, true);
+
+  // ---------------------------------------------------------------- ART-02 bricks
+  head('BRK-ART-02 砖块（46×18 砖体，画布 52×26）');
+  const BRK = { anchor: '26,12', place: 'Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)', replaces: 'breakout_art.gd brick() / fruit() / clover()' };
+  const FN = ['陶土橙', '杏黄', '蜜桃粉'];
+  for (let f = 0; f < 3; f++) add(`brk_brick_f_${f}`, 52, 26, B.brick('F', f), { group: 'brick', id: 'BRK-ART-02', type: 'F', state: `family=${f} ((row+col)%3)`, ...BRK, note: `F 果篮 1HP · ${FN[f]}` }, true);
+  add('brk_brick_w_2', 52, 26, B.brick('W', 2), { group: 'brick', id: 'BRK-ART-02', type: 'W', state: 'hp=2', ...BRK, note: 'W 木箱 2HP · 完好' }, true);
+  add('brk_brick_w_1', 52, 26, B.brick('W', 1), { group: 'brick', id: 'BRK-ART-02', type: 'W', state: 'hp=1', ...BRK, note: 'W 木箱 · 裂开（缺角 + 裂缝）' }, true);
+  add('brk_brick_s_3', 52, 26, B.brick('S', 3), { group: 'brick', id: 'BRK-ART-02', type: 'S', state: 'hp=3', ...BRK, note: 'S 青苔石 3HP · 完好' }, true);
+  add('brk_brick_s_2', 52, 26, B.brick('S', 2), { group: 'brick', id: 'BRK-ART-02', type: 'S', state: 'hp=2', ...BRK, note: 'S 青苔石 · 轻裂' }, true);
+  add('brk_brick_s_1', 52, 26, B.brick('S', 1), { group: 'brick', id: 'BRK-ART-02', type: 'S', state: 'hp=1', ...BRK, note: 'S 青苔石 · 重裂（缺角）' }, true);
+  add('brk_brick_x', 52, 26, B.brick('X'), { group: 'brick', id: 'BRK-ART-02', type: 'X', state: 'hp=1', ...BRK, note: 'X 辣椒炸弹 1HP · 引信火花 + 小脸' }, true);
+  add('brk_brick_g_2', 52, 26, B.brick('G', 2), { group: 'brick', id: 'BRK-ART-02', type: 'G', state: 'hp=2', ...BRK, note: 'G 金麦草垛 2HP · 完好' }, true);
+  add('brk_brick_g_1', 52, 26, B.brick('G', 1), { group: 'brick', id: 'BRK-ART-02', type: 'G', state: 'hp=1', ...BRK, note: 'G 金麦草垛 · 裂开（右绳滑落）' }, true);
+  add('brk_brick_l', 52, 26, B.brick('L'), { group: 'brick', id: 'BRK-ART-02', type: 'L', state: 'hp=1', ...BRK, note: 'L 幸运丁香花 1HP · 必掉落 · 小脸 + 闪光' }, true);
+  add('brk_brick_iron', 52, 26, B.brick('#'), { group: 'brick', id: 'BRK-ART-02', type: '#', state: 'unbreakable', ...BRK, note: '# 铁木块 · 不可破坏 · 铁箍 + 黄铜铆钉 + 小锁' }, true);
+
+  // ---------------------------------------------------------------- ART-03 paddle
+  head('BRK-ART-03 挡板（三段切，两端 14 px）');
+  const PAD = { slice: '15,0,15,0', pad: '1,8,1,4', anchor: 'body top-left = (1,8)', place: 'visible body Rect2(pet_x - half, 310, 2*half, 14); with expand_margin = pad the texture covers (pet_x - half - 1, 302, 2*half + 2, 26)', replaces: 'breakout_art.gd paddle()' };
+  add('brk_paddle', 78, 26, B.paddle('normal'), { group: 'paddle', id: 'BRK-ART-03', state: 'normal', ...PAD, note: '木挡板，黄铜花钉端帽。中段只有横向色带，可任意拉宽（76 → 92 → 119 → 144）。' }, true);
+  add('brk_paddle_magnet', 78, 26, B.paddle('magnet'), { group: 'paddle', id: 'BRK-ART-03', state: 'magnet', ...PAD, note: '磁力：粉色端帽 + 顶部柔和粉光。配 brk_paddle_inlay_magnet。' }, true);
+  add('brk_paddle_rapid', 78, 26, B.paddle('rapid'), { group: 'paddle', id: 'BRK-ART-03', state: 'rapid', ...PAD, note: '连射：丁香端帽，两端各立一门种子小炮（炮口 = 子弹出生点 pet_x ± (half-8)）。' }, true);
+  add('brk_paddle_inlay_leaf', 20, 10, B.inlay('leaf'), { group: 'paddle', id: 'BRK-ART-03', anchor: '10,5', place: 'centre (pet_x, 316)', replaces: 'paddle() clover inlay', note: '挡板中央叶片镶嵌（不随挡板拉伸）。' }, true);
+  add('brk_paddle_inlay_magnet', 20, 10, B.inlay('magnet'), { group: 'paddle', id: 'BRK-ART-03', anchor: '10,5', place: 'centre (pet_x, 316)', replaces: 'paddle() magnet arc', note: '磁力状态的中央镶嵌。' }, true);
+  add('brk_paddle_inlay_face', 20, 10, B.inlay('face'), { group: 'paddle', id: 'BRK-ART-03', anchor: '10,5', place: 'centre (pet_x, 316)', note: '可选：带小脸的中央镶嵌（挡板代表伙伴 pet_x 时使用）。' }, true);
+  add('brk_paddle_cannon', 8, 10, B.cannon(), { group: 'paddle', id: 'BRK-ART-03', anchor: '4,9.2', place: '(pet_x ± (half - 8), 311 + recoil*3)', replaces: 'paddle() rapid slab', note: '单独的种子小炮：磁力 + 连射同时生效时叠在 brk_paddle_magnet 上，也可做后坐动画。' }, true);
+
+  // ---------------------------------------------------------------- ART-04 balls
+  head('BRK-ART-04 弹球（球径 12，画布 18×18）');
+  const BALL = { anchor: '9,9', place: '(ball.x - 9, ball.y - 9)', replaces: 'breakout_art.gd sphere() + draw_ball() tint' };
+  add('brk_ball', 18, 18, B.ball('normal'), { group: 'ball', id: 'BRK-ART-04', state: 'normal', ...BALL, note: '奶油木球 + 小叶子。' }, true);
+  add('brk_ball_fire', 18, 18, B.ball('fire'), { group: 'ball', id: 'BRK-ART-04', state: 'fire', ...BALL, note: '火焰穿透。' }, true);
+  add('brk_ball_blast', 18, 18, B.ball('blast'), { group: 'ball', id: 'BRK-ART-04', state: 'blast', ...BALL, note: '爆炸球：星形火花。' }, true);
+  add('brk_ball_gold', 18, 18, B.ball('gold'), { group: 'ball', id: 'BRK-ART-04', state: 'gold', ...BALL, note: '黄金球。' }, true);
+  add('brk_ball_slow', 18, 18, B.ball('slow'), { group: 'ball', id: 'BRK-ART-04', state: 'slow', ...BALL, note: '减速（ball_tint 也会给 slow 换色）：蜗牛壳螺纹。' }, true);
+
+  // ---------------------------------------------------------------- ART-05 capsules
+  head('BRK-ART-05 掉落胶囊（豆荚 28×14，画布 32×20）');
+  for (const k of B.POWERS) add(`brk_capsule_${k}`, 32, 20, B.capsule(k), {
+    group: 'capsule', id: 'BRK-ART-05', kind: k, anchor: '16,9', place: '(drop.x - 16, drop.y - 9)',
+    replaces: 'breakout_view.gd draw_drop()', note: `${NAMES[k]} 豆荚胶囊`,
+  }, true);
+
+  // ---------------------------------------------------------------- ART-06 net, bullet, debris
+  head('BRK-ART-06 保护网 · 种子弹 · 碎屑');
+  add('brk_net_2', 436, 10, B.net(2), { group: 'fx', id: 'BRK-ART-06', state: 'net=2', anchor: '0,5', place: '22,322 (rope centre = NET_Y 327)', replaces: 'breakout_view.gd draw_net()', note: '藤蔓保护网，还能接 2 次。' });
+  add('brk_net_1', 436, 10, B.net(1), { group: 'fx', id: 'BRK-ART-06', state: 'net=1', anchor: '0,5', place: '22,322', replaces: 'breakout_view.gd draw_net()', note: '只剩 1 次：断了三处、叶子发黄。' });
+  add('brk_bullet', 6, 12, B.bullet(), { group: 'fx', id: 'BRK-ART-06', anchor: '3,0.6', place: '(bolt.x - 3, bolt.y - 0.6)', replaces: 'breakout_view.gd _draw() bolts line()', note: '种子弹，尖端 = 子弹坐标。' }, true);
+  for (let f = 0; f < 4; f++) add(`brk_debris_${f}`, 24, 24, B.debris(f), {
+    group: 'fx', id: 'BRK-ART-06', frame: `${f}/4`, anchor: '12,12', place: 'brick centre (break event p)',
+    replaces: 'breakout_view.gd draw_effect() "break" arc + crumbs()', note: '碎砖 4 帧，跟随 break 特效 0.58 s：frame = min(3, floor(t * 4))。',
+  }, true);
+</script>
+</body>
+</html>

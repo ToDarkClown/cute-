@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜小院 · 场景美术导出页（萌芽版 v2）</title>
+<style>
+  /* Every [data-export] wrapper becomes one transparent PNG at its exact @1x size.
+     node src/render.js elements src/games/garden-export.html 07-art/garden/png 1,2
+     node src/render.js elements "src/games/garden-export.html#ui" <tmp> 3   (UI skins only, for @3x) */
+  html, body { margin: 0; background: transparent; }
+  body { padding: 12px; width: 1360px; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .x { position: relative; flex: none; }
+  .x > svg { display: block; }
+</style>
+</head>
+<body>
+<script src="../art.js"></script>
+<script src="garden.js"></script>
+<script>
+const G = Garden, g = G.geo;
+const ONLY_UI = location.hash === '#ui';
+const S = [];
+// add(name, w, h, body, meta) — meta keys become data-* attributes (copied into manifest.raw.json)
+function add(name, w, h, body, meta = {}) { S.push({ name, w, h, body, meta }); }
+const SCENE = 'res://assets/garden_guard_s5_scene/';
+
+if (!ONLY_UI) {
+  // 1. Pre-composed island bases (one per ground theme) + the footpath alone
+  for (const t of ['meadow', 'wetland', 'wheat']) {
+    add(`island_base_${t}`, 480, 300, G.island(t), {
+      kind: 'scene', place: '0,0', alias: `s6_garden_island_${t}`,
+      replaces: `_draw(): shadow_mesh + soil_mesh(s5_scene_dirt) + grass_mesh(s5_scene_base_${t}) + patches + path shoulder + path_mesh + _draw_path_stones + outline + crest rim`,
+      note: `整岛底图（${{ meadow: '草地', wetland: '湿地', wheat: '麦田' }[t]}）：投影、土坡、草顶、小路和踏脚石都已画好，轮廓与 smooth_outline()/_offset_outline() 完全重合，岛外透明。用一次 draw_texture_rect(Rect2(0,0,480,300)) 代替五层网格。不是平铺纹理，请用新别名，不要覆盖 s5_scene_base_*。`,
+    });
+  }
+  add('island_path', 480, 300, G.islandPathOnly(), {
+    kind: 'overlay', place: '0,0', alias: 's6_garden_path', replaces: '_draw(): path shoulder polyline + path_mesh + _draw_path_stones',
+    note: '只有小路（含路肩阴影与六块踏脚石），给仍保留草地网格的方案叠加使用。',
+  });
+
+  // 2. Sign: board + posts + charm hooks, one sprite
+  const [sx, sy, sw, sh] = G.SIGN_SPRITE;
+  for (const hover of [false, true]) {
+    add(hover ? 'sign_hover' : 'sign', sw, sh, G.sign(hover), {
+      kind: 'sprite', place: `${sx},${sy}`, alias: hover ? 's6_garden_sign_hover' : 's6_garden_sign', label: `${35 - sx},${18 - sy},72,25`,
+      hooks: G.CHARM_HOOKS.map(([x, y]) => `${(x - sx).toFixed(1)},${y - sy}`).join(' '),
+      replaces: 'draw_sign()',
+      note: hover ? '告示牌悬停态（木板更亮，外缘一圈奶油黄光）。' : '告示牌：木板、两根木桩、三个挂护符的小铜环和萝卜小伙伴。标题仍由引擎 Label 绘制在 label 框内。',
+    });
+  }
+
+  // 3. Plot bed (scene_plot fallback "planter") + overlays
+  add('plot_bed', 112, 56, G.plotBed(), {
+    kind: 'sprite', place: 'PLOT_SLOTS[i].position', alias: 'planter', replaces: 'res://assets/garden_guard_s5_scene_models/field_default.svg',
+    note: '田地（scene_plot 默认皮肤）：木框高床、深色松土和三条软垄沟。垄沟正好落在代码画垄线的 y=23.5/30.2/37，作物脚点 (56,37)。',
+  });
+  add('plot_ripe_glow', 112, 56, G.plotRipeGlow(), { kind: 'overlay', place: 'PLOT_SLOTS[i].position', alias: 's6_garden_plot_ripe', note: '成熟时叠在田地图上、作物下面的暖黄光晕。' });
+  add('plot_hover', 112, 56, G.plotHover(), { kind: 'overlay', place: 'PLOT_SLOTS[i].position', alias: 's6_garden_plot_hover', note: '悬停时叠在田地图上的奶油黄描边。' });
+
+  // 4. Pet cushion (neutral, the engine tints it with THEME_SCENERY[5])
+  add('pet_cushion', 92, 44, G.cushion(), {
+    kind: 'sprite', place: '346,202', alias: 's5_pet_cushion', replaces: 'res://assets/garden_guard_s5_pet_v21/cushion.png', foot: '46,36',
+    note: '伙伴坐垫：方形蓬松坐垫，四角小流苏、四颗簇绒扣。奶白中性色，方便 modulate 按主题着色；伙伴脚点 COMPANION_FOOT 在图内 (46,36)。',
+  });
+
+  // 5. Props: same alias names as today, foot = bottom centre
+  const USES = {
+    tree_fruit: '358,135 w112', tree_round: '358,135 w112', tree_old: '358,135 w112', tree_tall: '358,135 w103',
+    bush_round: '22,256 w52; 318,258 w46', bush_flower: '318,258 w46', bush_dark: '318,258 w46', fern: '338,270 w40 flip',
+    prop_fence: '414,190 w58', prop_stump: '414,190 w58', prop_haystack: '414,190 w58; 300,150 w34', prop_boulder: '414,190 w58', prop_barrel: '414,190 w58',
+    prop_bucket: '300,150 w34; 36,186 w26', prop_crate: '300,150 w34', prop_stones: '106,98 w30; 330,232 w24 flip; 300,150 w34', prop_branch: '300,150 w34',
+    flower_patch: '250,268 w38; 74,266 w32 flip', grass_tuft: '15 shore spots, w14-26',
+  };
+  const NAMES = {
+    tree_fruit: '果树（红果子）', tree_round: '圆冠开花树', tree_old: '老橡树（树洞、几片黄叶）', tree_tall: '高个子柏树',
+    bush_round: '圆灌木', bush_flower: '开花灌木', bush_dark: '深色灌木（丁香紫浆果）', fern: '蕨', prop_fence: '小木栅栏（带藤花）',
+    prop_stump: '树桩（顶上冒嫩芽）', prop_haystack: '草垛', prop_boulder: '长青苔的石头', prop_barrel: '木桶', prop_bucket: '水桶',
+    prop_crate: '装萝卜的木箱', prop_stones: '三块小石子（也被画成路上的踏脚石）', prop_branch: '落枝', flower_patch: '一丛小花', grass_tuft: '草丛',
+  };
+  for (const [n, p] of Object.entries(G.PROPS)) {
+    add(n, p[0], p[1], G.prop(n), {
+      kind: 'prop', foot: `${p[0] / 2},${p[1]}`, alias: `s5_scene_${n}`, replaces: `${SCENE}${n}.png`, uses: USES[n],
+      note: `${NAMES[n]}。脚点在图片底边中点；宽高比 ${(p[1] / p[0]).toFixed(3)}，高度由代码按比例算出。`,
+    });
+  }
+}
+
+// 6. HUD skins (UI: also exported at @3x)
+const C9 = G.CHIP, padStr = C9.pad.join(','), sliceStr = C9.corner.map((c, i) => c + C9.pad[i]).join(',');
+for (const [kind, label] of [['leaf', 'garden'], ['rose', 'visitor']]) {
+  for (const st of ['normal', 'hover', 'pressed']) {
+    add(`chip_${label}_${st}`, C9.w + C9.pad[0] + C9.pad[2], C9.h + C9.pad[1] + C9.pad[3], G.chip(kind, st), {
+      kind: 'ui', visible: `${C9.w},${C9.h}`, pad: padStr, slice: sliceStr, content: C9.content.join(','), stretch: 'stretch',
+      replaces: st === 'normal' ? 'pill_wheat' : 'pill_leaf',
+      note: label === 'garden' ? `田地胶囊（production_button），${st}。左上角一枚小嫩芽当标签。` : `访客胶囊（visitor_chip），${st}。左上角一颗小爱心当标签。`,
+    });
+  }
+}
+const RB = G.RBTN;
+for (const st of ['normal', 'hover', 'pressed']) {
+  add(`btn_round_garden_${st}`, RB.d + RB.pad[0] + RB.pad[2], RB.d + RB.pad[1] + RB.pad[3], G.roundButton(st), {
+    kind: 'ui', visible: `${RB.d},${RB.d}`, pad: RB.pad.join(','), stretch: 'fixed', replaces: `btn_round_secondary_${st}`,
+    note: `小院圆钮（模式快捷栏 / 管理中心 / 快捷栏五个入口），${st}。投影收在 4px 内，不会被窗口形状裁掉。`,
+  });
+}
+
+for (const s of S) {
+  const wrap = document.createElement('div');
+  wrap.className = 'x';
+  wrap.dataset.export = s.name;
+  wrap.style.width = s.w + 'px';
+  wrap.style.height = s.h + 'px';
+  for (const [k, v] of Object.entries(s.meta)) if (v != null) wrap.dataset[k] = v;
+  if (!wrap.dataset.visible) wrap.dataset.visible = `${s.w},${s.h}`;
+  wrap.innerHTML = Art.svg(s.w, s.h, s.body);
+  document.body.appendChild(wrap);
+}
+</script>
+</body>
+</html>

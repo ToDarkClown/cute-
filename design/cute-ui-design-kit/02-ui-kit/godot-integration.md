@@ -2,11 +2,21 @@
 
 > **注意：** 下面的 Godot API 名称凭 Godot 4.x 的经验写成。制作本包时无法查询官方文档核对，接入前请对照你所用 Godot 版本的文档检查一遍。主要需要核对 StyleBoxTexture、Theme、CheckButton、HSlider 的属性名，以及 `RenderingServer.canvas_item_add_nine_patch` 的参数。
 
+## 0. v2「萌芽版」直接替换（已接入 v1 的项目看这一节就够了）
+
+v2 只换外观：98 张 v1 切图的**文件名、PNG 尺寸、pad、slice、content、拉伸方式全部不变**（逐项比对过 @1x / @2x / @3x），所以游戏里的 `game/data/s8_cute_ui.json` 和 `s8_journal_ui.gd` 都不用改。
+
+1. **切图**：把 `02-ui-kit/png/@1x/` 里与 `game/assets/garden_guard/ui/cute_kit/parts/` 同名的 80 张 PNG 覆盖过去（只覆盖同名文件，`.import` 不要动，Godot 会自动重新导入）。
+2. **图标**：`03-icons/svg/color/` 覆盖 `cute_kit/icons/color/` 的 38 个同名 SVG，`03-icons/svg/mono/` 覆盖 `cute_kit/icons/mono/` 的 10 个。v2 图标仍然只用纯色路径（没有滤镜、蒙版、渐变），ThorVG 可以正常导入。
+3. **检查**：跑一遍 `game/tests/s8_cute_ui_test.gd`。它检查的是节点、尺寸和九宫格中心（例如 `rule_dashed` 高 3px），v2 都满足。
+4. **可选的新零件**（v1 没有，不影响旧文件）：`ribbon_leaf / wheat / rose / sky`（关卡、连击飘字底）、`dropdown_normal / hover / open` + `dropdown_arrow`、`tape_leaf / rose / wheat`（和纸胶带贴角）、`bunting_strip`（平铺彩旗）、`sparkle_s`、`heart_s`。参数都在 `ui-kit-manifest.json` 里。
+5. **场景素材**在 `../07-art/`：大厅、小院、连珠小径、花园弹珠台、弹球消砖、泡泡龙、接种子，每个目录都有自己的 README（接线方法和坐标）和 manifest.json。
+
 ## 1. 文件
 
 ```
 02-ui-kit/
-  png/@1x/  png/@2x/  png/@3x/   98 张切图，同名，三种倍率
+  png/@1x/  png/@2x/  png/@3x/   112 张切图（v1 的 98 张 + v2 新增 14 张），同名，三种倍率
   ui-kit-manifest.json           每张图的九宫格参数，单位是 @1x 像素
   ui-kit-sheet.html / .png       组件总表，带文字和状态的效果图
 ```

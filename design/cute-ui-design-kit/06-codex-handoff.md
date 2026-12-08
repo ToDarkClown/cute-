@@ -1,6 +1,28 @@
-# 交给 Codex：UI 与视觉打磨任务书
+# 交给 Codex：UI 与视觉打磨任务书（含 v2 萌芽版）
 
 > 用法：把这一页全文复制给 Codex，并把整个 `cute-ui-design-kit/` 文件夹放进仓库根目录的 `design/`，路径为 `design/cute-ui-design-kit/`。设计包本身不进游戏运行时；要用到的切图、图标和字体，按第 3 节复制到 `res://ui/kit/`。
+
+## 0. v2「萌芽版」本轮任务（先做这一节）
+
+v1 的主题与切图已经接入游戏。本轮只做外观，不改玩法、数值、碰撞和节点名（第 3 节的硬性约束全部照旧）。每个阶段一个 PR，附默认窗口下的改前 / 改后截图，并跑现有测试。
+
+| 阶段 | 内容 | 依据 | 验收 |
+| --- | --- | --- | --- |
+| V2-0 直接替换 | 覆盖 80 张 parts 与 38 + 10 个图标 | `02-ui-kit/godot-integration.md` 第 0 节 | `s8_cute_ui_test.gd` 通过；设置页与 `04-screens/main/settings.png` 观感一致 |
+| V2-1 游乐园大厅 | 背景、招牌、返回路牌、最近 / 金币小牌、精选摊位（遮阳篷、木相框、便签）、分隔带花环、门票卡、价签、栅栏锁罩 | `07-art/lobby/README.md` | 与 `04-screens/arcade/lobby.png` 并排一致；9 张封面原图不变；悬停、点击、键盘焦点、「最近游玩」跳转都照旧；大字号下标题不溢出 |
+| V2-2 萝卜小院 | 小岛底图（三种地貌）、小路、木牌、苗床、宠物坐垫、道具、HUD 小牌 | `07-art/garden/README.md` | 与 `04-screens/garden/island.png` 一致；窗口形状 / 点击区域 / 透明区与原来相同 |
+| V2-3 连珠小径 | 台面、可平铺小路（Line2D）、起点洞与终点树桩、糖果珠三层（底色 / 特殊标 / 固定高光）、发射器、顶栏与底栏 | `07-art/marble/README.md` | 与 `04-screens/arcade/marble.png` 一致；各关路径、发射角、换珠和消除判定完全不变 |
+| V2-4 花园弹珠台 | 外壳、台面、互动件精灵、按键样式、奶油纸侧栏文字配色 | `07-art/pinball/README.md` | 调试绘制叠加 WALLS / SLINGS 与新底图对齐；与 `pinball.png` 一致 |
+| V2-5 弹球消砖 | 外壳、砖块、挡板三段式、球、道具胶囊、顶栏纸槽、底栏新布局 | `07-art/breakout/README.md` | 碰撞仍为 46×18 砖、76 px 挡板；底栏按钮不再压木栏，间距 ≥ 8 px；与 `breakout.png` 一致 |
+| V2-6 泡泡龙 | 机框、池塘台面、泡泡与色弱符号、特殊泡、炮台、藤蔓、底栏面板 | `07-art/bubble/README.md` | 网格半径 18、危险线位置不变；与 `bubble.png` 一致 |
+| V2-7 接种子 | 细木相框、顶栏卡片、丰收丝带、底栏 | `07-art/seed/README.md` | 原有果园插画、竹篮、种子贴图不变；与 `seed.png` 一致 |
+
+通用做法：
+
+- 每个 `07-art/<模块>/README.md` 都写了「图层顺序」和「每张图替换哪段 `draw_*` 代码」。先按图层顺序把贴图画上，再删掉对应的程序绘制，最后核对文字颜色。
+- 九宫格参数一律读 `manifest.json`：slice → texture_margin（已含 pad），pad → expand_margin，content → content_margin，tile / tile-x → TILE_FIT。
+- 各模块 README 的「与需求不同处」以代码为准；如果作者想按需求改代码里的尺寸，另开 PR，不和美术混在一起。
+- 若某处 README 与界面稿冲突，以 README 写明的坐标为准，并在 PR 里说明。
 
 ## 1. 背景
 

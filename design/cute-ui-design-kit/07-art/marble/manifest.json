@@ -1,0 +1,1440 @@
+{
+  "about": "连珠小径（play_marble）v2 萌芽版素材：机框、HUD 底板、横幅、危险光晕、三套草地底图、轨道条、起点土洞、终点树洞、萝卜发射器、6 色珠子 + 固定高光层、3 种特殊珠标记、特效帧。",
+  "files": "png/@1x、@2x/<name>.png。下面所有数值都是 @1x 逻辑像素（窗口 480×400）；加载 @2x 时乘以 2。",
+  "godot": {
+    "texture_margin": "StyleBoxTexture.texture_margin_* 或 NinePatchRect.patch_margin_* = slice（从 PNG 边缘量，已含 pad）",
+    "expand_margin": "StyleBoxTexture.expand_margin_* = pad：可见框与 Control 等大，阴影溢出到外面",
+    "content_margin": "StyleBoxTexture.content_margin_* = content（相对可见框）",
+    "axis_stretch": "stretch → AXIS_STRETCH_MODE_STRETCH；tile-x → Line2D 纹理平铺；fixed → TextureRect / draw_texture 原尺寸",
+    "place": "place：有 anchor / pivot 的素材 = 该点在屏幕上的位置（可以是代码表达式）；其他 = 可见框左上角（不含 pad）",
+    "anchor": "anchor / pivot：PNG 内的像素坐标。draw_texture 位置 = place - anchor；旋转素材以 pivot 为中心旋转（Sprite2D.offset = 尺寸/2 - pivot）"
+  },
+  "coords": {
+    "FIELD": [13, 56, 454, 283],
+    "SAFE": [30, 74, 420, 218],
+    "launcher": "launcher() = (240,306)；各关 x 在 214..266，y 恒为 306",
+    "CRADLE": [46, 7],
+    "BEAD_SEAT": 38,
+    "BARREL_MOUTH": 38,
+    "MUZZLE": 54,
+    "bead_draw_size": 31,
+    "PITCH": 30,
+    "GRIP": [446, 370, 24, 22],
+    "coin_target": [360, 27],
+    "toolbar": "底栏右侧：最小化 (318,342,36,29)、音量 (360,342,36,29)、退出 (402,342,36,29)",
+    "controls": "换珠 X (12,342,92,29)、发射 Enter (111,342,113,29)"
+  },
+  "hud_labels": {
+    "title": {
+      "rect": [26, 7, 124, 24],
+      "px": 19,
+      "font": "display",
+      "align": "left",
+      "text": "连珠小径"
+    },
+    "status": {
+      "rect": [26, 30, 124, 16],
+      "px": 12,
+      "align": "left",
+      "text": "第 %d 关 · %s（关卡地图名）"
+    },
+    "guide": {
+      "rect": [185, 9, 148, 36],
+      "px": 11,
+      "align": "center",
+      "lines": 2,
+      "text": "ArcadeGuide 提示 / 反馈；loud 时换 hud_notice_loud"
+    },
+    "score": {
+      "rect": [378, 8, 78, 24],
+      "px": 19,
+      "font": "display",
+      "align": "right",
+      "text": "%d 分"
+    },
+    "detail": {
+      "rect": [378, 31, 78, 15],
+      "px": 12,
+      "align": "right",
+      "text": "最高 %d 关"
+    },
+    "count": {
+      "rect": [293, 349, 16, 15],
+      "px": 12,
+      "weight": "bold",
+      "align": "right",
+      "text": "%d（= beads.size() + pending，≤ 2 位）"
+    },
+    "next": {
+      "at": "cradle_point() + (28,0)",
+      "px": 9,
+      "color": "#6b5a45",
+      "text": "下一颗"
+    },
+    "banner": {
+      "at": [240, 130],
+      "px": 19,
+      "align": "center",
+      "text": "横幅文字基线"
+    }
+  },
+  "layers": [
+    "meadow_<theme>（场地底，13,56）",
+    "track_strip（Line2D，width 48，沿 track.points）",
+    "start_burrow / end_hole_0 + end_hole_1（交叉淡入）",
+    "danger_glow（alpha 随 danger）",
+    "珠子：影子 → marble_<color>（随 roll 旋转）→ marble_<special>（不旋转）→ marble_gloss（不旋转）",
+    "发射器：launcher_base → launcher_cup_back → 下一颗珠 → launcher_cup_front → launcher_next_tag + 文字 → launcher_barrel → 装填珠 → launcher_muzzle",
+    "特效 fx_* / 连击文字 / 横幅 banner_*",
+    "cabinet_frame（480×400，窗口透明）",
+    "hud_plaque / hud_notice(_loud) / hud_score / hud_progress + wave_pip_* + hud_count_icon",
+    "引擎文字、按钮、工具栏、缩放手柄"
+  ],
+  "themes": {
+    "meadow_spring": ["s_curve", "wave"],
+    "meadow_moss": ["moss_loop", "spiral"],
+    "meadow_dusk": ["double_arc"],
+    "rule": "按关卡轨道模板选择；手工关：1 青草小径 s_curve、2 花园回廊 moss_loop、3 蜗牛花园 spiral、4 溪边小径 wave、5 四季花园 double_arc"
+  },
+  "animations": {
+    "end_hole": {
+      "frames": ["end_hole_0", "end_hole_1"],
+      "fps": null,
+      "anchor": [28, 25],
+      "note": "不是循环动画：0 = 平静，1 = 危险；按 heat = smoothstep(0.72, 1, danger) 交叉淡入。"
+    },
+    "fx_pop": {
+      "frames": ["fx_pop_0", "fx_pop_1", "fx_pop_2", "fx_pop_3"],
+      "fps": 24,
+      "anchor": [20, 20],
+      "note": "消除：每颗被消的珠子一个，modulate 为该珠颜色（COLORS[i]），scale 1。"
+    },
+    "fx_blast": {
+      "frames": ["fx_blast_0", "fx_blast_1", "fx_blast_2", "fx_blast_3"],
+      "fps": 20,
+      "anchor": [40, 40],
+      "note": "爆裂珠：以爆点为中心，modulate 奶油黄 #ffe9a8 或杏橙 #f6b27a。"
+    },
+    "fx_frost": {
+      "frames": ["fx_frost_0", "fx_frost_1"],
+      "fps": 10,
+      "anchor": [24, 24],
+      "note": "冰封珠：以命中点为中心，modulate 淡蓝 #d6f2ff；第 1 帧保持到冰封结束再淡出。"
+    }
+  },
+  "items": {
+    "cabinet_frame": {
+      "id": "MAR-UI-01",
+      "file": "cabinet_frame.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "visible_1x": {
+        "w": 480,
+        "h": 400
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": [0, 0],
+      "layer": "frame",
+      "note": "整窗机框。窗口 FIELD(13,56,454,283) r12 全透明（只有内阴影的半透明边），画在场地、珠子、发射器、特效之上，HUD 底板与文字之下。顶部有一条浅凹槽放三块 HUD 底板，底栏中间 (228,342,86,29) 有进度凹槽；右下角 GRIP(446,370,24,22) 是素面凹槽，留给缩放手柄。"
+    },
+    "hud_plaque": {
+      "id": "MAR-UI-02",
+      "file": "hud_plaque.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 162,
+        "h": 50
+      },
+      "visible_1x": {
+        "w": 158,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 34,
+        "bottom": 16
+      },
+      "content": {
+        "left": 10,
+        "top": 4,
+        "right": 24,
+        "bottom": 4
+      },
+      "stretch": "stretch",
+      "place": [16, 5],
+      "note": "关卡名牌：第一行标题「连珠小径」，第二行「第 X 关 · 地图名」。右上和纸胶带、右下三叶草都在切边内。"
+    },
+    "hud_notice": {
+      "id": "MAR-UI-02",
+      "file": "hud_notice.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 164,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "content": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "stretch": "stretch",
+      "place": [179, 5],
+      "note": "提示凹槽：ArcadeGuide 两行提示 / 反馈。"
+    },
+    "hud_notice_loud": {
+      "id": "MAR-UI-02",
+      "file": "hud_notice_loud.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 164,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "content": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "stretch": "stretch",
+      "place": [179, 5],
+      "note": "提示凹槽高亮态（feedback / 危险提示 loud=true 时）。"
+    },
+    "hud_score": {
+      "id": "MAR-UI-02",
+      "file": "hud_score.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 124,
+        "h": 50
+      },
+      "visible_1x": {
+        "w": 120,
+        "h": 44
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 4
+      },
+      "slice": {
+        "left": 34,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "content": {
+        "left": 34,
+        "top": 3,
+        "right": 8,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "place": [344, 5],
+      "coin_target": [360, 27],
+      "note": "奶白珐琅计分窗：左侧金币杯中心 (360,27) 作为飞金币目标；分数与「最高 N 关」由引擎画。"
+    },
+    "hud_progress": {
+      "id": "MAR-UI-03",
+      "file": "hud_progress.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 90,
+        "h": 33
+      },
+      "visible_1x": {
+        "w": 86,
+        "h": 29
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "content": {
+        "left": 6,
+        "top": 3,
+        "right": 5,
+        "bottom": 3
+      },
+      "stretch": "stretch",
+      "place": [228, 342],
+      "note": "底栏中间进度凹槽：波次圆点 + 剩余珠数。"
+    },
+    "wave_pip_done": {
+      "id": "MAR-UI-03",
+      "file": "wave_pip_done.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "anchor": [6, 6],
+      "note": "已清空的波次。"
+    },
+    "wave_pip_now": {
+      "id": "MAR-UI-03",
+      "file": "wave_pip_now.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "anchor": [6, 6],
+      "note": "当前波次。"
+    },
+    "wave_pip_todo": {
+      "id": "MAR-UI-03",
+      "file": "wave_pip_todo.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 12,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "center (252 + 10.5*i - 5.25*(n-1), 356.5)",
+      "anchor": [6, 6],
+      "note": "未到的波次。"
+    },
+    "hud_count_icon": {
+      "id": "MAR-UI-03",
+      "file": "hud_count_icon.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 18,
+        "h": 12
+      },
+      "visible_1x": {
+        "w": 18,
+        "h": 12
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "center (283,356.5)",
+      "anchor": [9, 6],
+      "note": "剩余珠数图标（三颗小珠）。数字由引擎画在右侧。"
+    },
+    "banner_leaf": {
+      "id": "MAR-UI-04",
+      "file": "banner_leaf.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 46,
+        "top": 0,
+        "right": 46,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "place": [110, 98],
+      "text_at": [240, 130],
+      "note": "关卡 / 波次开始（level、stage）。"
+    },
+    "banner_wheat": {
+      "id": "MAR-UI-04",
+      "file": "banner_wheat.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 46,
+        "top": 0,
+        "right": 46,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "place": [110, 98],
+      "text_at": [240, 130],
+      "note": "波次清空 / 通关（clear）。"
+    },
+    "banner_rose": {
+      "id": "MAR-UI-04",
+      "file": "banner_rose.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 46,
+        "top": 0,
+        "right": 46,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "place": [110, 98],
+      "text_at": [240, 130],
+      "note": "危险（warn）。"
+    },
+    "banner_sky": {
+      "id": "MAR-UI-04",
+      "file": "banner_sky.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 46,
+        "top": 0,
+        "right": 46,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "place": [110, 98],
+      "text_at": [240, 130],
+      "note": "冰封（freeze）。"
+    },
+    "banner_lilac": {
+      "id": "MAR-UI-04",
+      "file": "banner_lilac.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 260,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 46,
+        "top": 0,
+        "right": 46,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "stretch",
+      "place": [110, 98],
+      "text_at": [240, 130],
+      "note": "回溯（retro）。"
+    },
+    "danger_glow": {
+      "id": "MAR-UI-05",
+      "file": "danger_glow.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "visible_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": [13, 56],
+      "note": "危险暖光晕，透明中心。alpha = smoothstep(0.72,1,danger) × (0.75 + 0.25 × 呼吸)。"
+    },
+    "meadow_spring": {
+      "id": "MAR-ART-01",
+      "file": "meadow_spring.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "visible_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": [13, 56],
+      "note": "春日草坪：s_curve、wave 模板。"
+    },
+    "meadow_moss": {
+      "id": "MAR-ART-01",
+      "file": "meadow_moss.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "visible_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": [13, 56],
+      "note": "苔藓林地：moss_loop、spiral 模板。"
+    },
+    "meadow_dusk": {
+      "id": "MAR-ART-01",
+      "file": "meadow_dusk.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "visible_1x": {
+        "w": 454,
+        "h": 283
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": [13, 56],
+      "note": "黄昏花坡：double_arc 模板。"
+    },
+    "track_strip": {
+      "id": "MAR-ART-02",
+      "file": "track_strip.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 128,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 128,
+        "h": 48
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "tile-x",
+      "line_width": 48,
+      "note": "轨道条，横向无缝（周期 128）。Line2D width 48，texture_mode TILE，texture_repeat ENABLED。"
+    },
+    "start_burrow": {
+      "id": "MAR-ART-03",
+      "file": "start_burrow.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 52,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 52,
+        "h": 52
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "point_at(0) - tangent(0) * 10",
+      "anchor": [26, 27],
+      "note": "起点土洞：洞口中心 = anchor，固定朝向不旋转（光向保持左上），珠子从洞里往任意方向出来。"
+    },
+    "end_hole_0": {
+      "id": "MAR-ART-04",
+      "file": "end_hole_0.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "point_at(length) + tangent(length) * 6",
+      "anchor": [28, 25],
+      "anim": "end_hole",
+      "frame": 0,
+      "note": "平静帧。"
+    },
+    "end_hole_1": {
+      "id": "MAR-ART-04",
+      "file": "end_hole_1.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 56
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "point_at(length) + tangent(length) * 6",
+      "anchor": [28, 25],
+      "anim": "end_hole",
+      "frame": 1,
+      "note": "危险帧：洞里暖光 + 一对偷看的眼睛。"
+    },
+    "launcher_base": {
+      "id": "MAR-ART-05",
+      "file": "launcher_base.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 64,
+        "h": 64
+      },
+      "visible_1x": {
+        "w": 64,
+        "h": 64
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "launcher()",
+      "pivot": [32, 30],
+      "note": "萝卜墩底座，不旋转。pivot = launcher()，关卡里 x 在 214..266 之间。"
+    },
+    "launcher_barrel": {
+      "id": "MAR-ART-05",
+      "file": "launcher_barrel.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 52,
+        "h": 76
+      },
+      "visible_1x": {
+        "w": 52,
+        "h": 76
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "launcher() - direction * recoil_offset()",
+      "pivot": [26, 60],
+      "rotate": "aim_angle + PI/2",
+      "note": "炮管，枪口朝上为 0°。座位（BEAD_SEAT 38）在 pivot 上方 38 px，底下的深色凹位就是装弹位。"
+    },
+    "launcher_muzzle": {
+      "id": "MAR-ART-05",
+      "file": "launcher_muzzle.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 52,
+        "h": 76
+      },
+      "visible_1x": {
+        "w": 52,
+        "h": 76
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "same transform as launcher_barrel",
+      "pivot": [26, 60],
+      "rotate": "aim_angle + PI/2",
+      "note": "枪口圈，画在装填珠之后（BARREL_MOUTH 38）。"
+    },
+    "launcher_cup_back": {
+      "id": "MAR-ART-05",
+      "file": "launcher_cup_back.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 52,
+        "h": 28
+      },
+      "visible_1x": {
+        "w": 52,
+        "h": 28
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "cradle_point() = launcher() + CRADLE(46,7)",
+      "anchor": [32, 8],
+      "note": "下一颗的玻璃杯后半 + 木支架，画在下一颗珠子之前。"
+    },
+    "launcher_cup_front": {
+      "id": "MAR-ART-05",
+      "file": "launcher_cup_front.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 52,
+        "h": 28
+      },
+      "visible_1x": {
+        "w": 52,
+        "h": 28
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "cradle_point() = launcher() + CRADLE(46,7)",
+      "anchor": [32, 8],
+      "note": "玻璃杯前沿，画在下一颗珠子之后。"
+    },
+    "launcher_next_tag": {
+      "id": "MAR-ART-05",
+      "file": "launcher_next_tag.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 36,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 36,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "place": "cradle_point() + (28,0)",
+      "anchor": [5, 11],
+      "text_at": "cradle_point() + (28,0) 9 px 基线",
+      "note": "「下一颗」小纸签底。"
+    },
+    "marble_red": {
+      "id": "MAR-ART-06",
+      "file": "marble_red.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 0,
+      "note": "珊瑚红（COLORS[0]）+ 色弱符号「圆环」。会随滚动旋转。"
+    },
+    "marble_blue": {
+      "id": "MAR-ART-06",
+      "file": "marble_blue.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 1,
+      "note": "海玻璃蓝（COLORS[1]）+ 色弱符号「菱形」。会随滚动旋转。"
+    },
+    "marble_green": {
+      "id": "MAR-ART-06",
+      "file": "marble_green.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 2,
+      "note": "叶绿（COLORS[2]）+ 色弱符号「三叶」。会随滚动旋转。"
+    },
+    "marble_yellow": {
+      "id": "MAR-ART-06",
+      "file": "marble_yellow.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 3,
+      "note": "奶油黄（COLORS[3]）+ 色弱符号「四角星」。会随滚动旋转。"
+    },
+    "marble_purple": {
+      "id": "MAR-ART-06",
+      "file": "marble_purple.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 4,
+      "note": "丁香紫（COLORS[4]）+ 色弱符号「月牙」。会随滚动旋转。"
+    },
+    "marble_orange": {
+      "id": "MAR-ART-06",
+      "file": "marble_orange.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "rotate": "roll",
+      "color_index": 5,
+      "note": "杏橙（COLORS[5]）+ 色弱符号「三点」。会随滚动旋转。"
+    },
+    "marble_gloss": {
+      "id": "MAR-ART-06",
+      "file": "marble_gloss.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "note": "固定高光层：每颗珠子最后叠一次，不旋转。"
+    },
+    "marble_bomb": {
+      "id": "MAR-ART-07",
+      "file": "marble_bomb.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "special": 1,
+      "note": "爆裂（SPECIAL_BOMB=1）：叠在该珠颜色底之上、高光之下，不旋转。"
+    },
+    "marble_freeze": {
+      "id": "MAR-ART-07",
+      "file": "marble_freeze.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "special": 2,
+      "note": "冰封（SPECIAL_FREEZE=2）：叠在该珠颜色底之上、高光之下，不旋转。"
+    },
+    "marble_retro": {
+      "id": "MAR-ART-07",
+      "file": "marble_retro.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "visible_1x": {
+        "w": 32,
+        "h": 32
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [16, 16],
+      "special": 3,
+      "note": "回溯（SPECIAL_RETRO=3）：叠在该珠颜色底之上、高光之下，不旋转。"
+    },
+    "fx_pop_0": {
+      "id": "MAR-ART-08",
+      "file": "fx_pop_0.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [20, 20],
+      "anim": "fx_pop",
+      "frame": 0,
+      "note": "消除闪光，白色，modulate 成珠子颜色。"
+    },
+    "fx_pop_1": {
+      "id": "MAR-ART-08",
+      "file": "fx_pop_1.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [20, 20],
+      "anim": "fx_pop",
+      "frame": 1,
+      "note": "消除闪光，白色，modulate 成珠子颜色。"
+    },
+    "fx_pop_2": {
+      "id": "MAR-ART-08",
+      "file": "fx_pop_2.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [20, 20],
+      "anim": "fx_pop",
+      "frame": 2,
+      "note": "消除闪光，白色，modulate 成珠子颜色。"
+    },
+    "fx_pop_3": {
+      "id": "MAR-ART-08",
+      "file": "fx_pop_3.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "visible_1x": {
+        "w": 40,
+        "h": 40
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [20, 20],
+      "anim": "fx_pop",
+      "frame": 3,
+      "note": "消除闪光，白色，modulate 成珠子颜色。"
+    },
+    "fx_blast_0": {
+      "id": "MAR-ART-08",
+      "file": "fx_blast_0.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [40, 40],
+      "anim": "fx_blast",
+      "frame": 0,
+      "note": "爆裂冲击环，白色，modulate 奶油黄 / 杏橙。"
+    },
+    "fx_blast_1": {
+      "id": "MAR-ART-08",
+      "file": "fx_blast_1.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [40, 40],
+      "anim": "fx_blast",
+      "frame": 1,
+      "note": "爆裂冲击环，白色，modulate 奶油黄 / 杏橙。"
+    },
+    "fx_blast_2": {
+      "id": "MAR-ART-08",
+      "file": "fx_blast_2.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [40, 40],
+      "anim": "fx_blast",
+      "frame": 2,
+      "note": "爆裂冲击环，白色，modulate 奶油黄 / 杏橙。"
+    },
+    "fx_blast_3": {
+      "id": "MAR-ART-08",
+      "file": "fx_blast_3.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "visible_1x": {
+        "w": 80,
+        "h": 80
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [40, 40],
+      "anim": "fx_blast",
+      "frame": 3,
+      "note": "爆裂冲击环，白色，modulate 奶油黄 / 杏橙。"
+    },
+    "fx_frost_0": {
+      "id": "MAR-ART-08",
+      "file": "fx_frost_0.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [24, 24],
+      "anim": "fx_frost",
+      "frame": 0,
+      "note": "冰封雪花，白色，modulate 淡蓝。"
+    },
+    "fx_frost_1": {
+      "id": "MAR-ART-08",
+      "file": "fx_frost_1.png",
+      "scales": ["@1x", "@2x"],
+      "size_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "visible_1x": {
+        "w": 48,
+        "h": 48
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "anchor": [24, 24],
+      "anim": "fx_frost",
+      "frame": 1,
+      "note": "冰封雪花，白色，modulate 淡蓝。"
+    }
+  }
+}

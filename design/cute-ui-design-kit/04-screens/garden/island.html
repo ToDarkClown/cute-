@@ -2,102 +2,135 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>萝卜小院 · 挂机小院窗口 480×300 (s6_garden_scene.gd, s5_companion_view.gd:554 overlay)</title>
+<title>萝卜小院 · 挂机小院窗口 480×300（萌芽版 v2，由 07-art/garden 切图拼成）</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <link rel="stylesheet" href="garden.css">
 <style>
-  /* Everything outside the island is transparent in game; the desk backdrop only shows that here. */
-  .isl { position: absolute; left: 0; top: 0; width: 480px; height: 300px; }
-  .isl > svg { position: absolute; inset: 0; }
-  .tagsm { position: absolute; z-index: 6; padding: 1px 5px; border-radius: 6px; font: 700 8px/1.3 var(--font-ui); color: #fffdf4; background: rgba(74,50,33,.62); white-space: nowrap; }
-  .plot { position: absolute; width: 112px; height: 56px; border-radius: 14px; overflow: visible;
-    background: repeating-linear-gradient(90deg, rgba(110,69,39,.14) 0 3px, transparent 3px 14px), radial-gradient(60% 70% at 40% 35%, #c99a64, #a87442 75%, #946238);
-    border: 2px solid #7a4f2c; box-shadow: inset 0 3px 0 rgba(255,236,200,.35), inset 0 -4px 0 rgba(77,50,30,.25), 0 3px 0 rgba(77,50,30,.3); }
-  .plot .tagsm { left: 6px; bottom: -6px; }
-  .plot .crop { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -62%); }
-  .plot .badge.check { right: -7px; top: -7px; }
-  .plot .spark { position: absolute; }
-  .plot .tbar { position: absolute; left: 22px; right: 22px; bottom: 7px; height: 7px; }
-  .plot .tbar > i::after { display: none; }
-  .post { position: absolute; width: 8px; border-radius: 3px; background: linear-gradient(90deg, var(--wood-2), var(--wood-3)); border: 1.5px solid var(--wood-edge); }
-  .sign { position: absolute; left: 18px; top: 14px; width: 101px; height: 34px; padding: 0 12px 0 16px; font-size: 16px; gap: 4px; }
-  .sign::before { left: 6px; } .sign::after { right: 6px; }
-  .charm { position: absolute; top: 52px; width: 19px; height: 21px; display: grid; place-items: center; }
-  .charm::before { content: ""; position: absolute; top: -6px; left: 9px; width: 1.5px; height: 8px; background: var(--wood-edge); }
-  .charm.empty { border: 1.5px dashed rgba(110,69,39,.55); border-radius: 7px; background: rgba(255,248,233,.35); }
-  .round { position: absolute; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #fff6e4, #fbeed4); border: 2px solid #b58a5b; box-shadow: inset 0 2px 0 #fff, 0 3px 0 rgba(110,69,39,.35); }
-  .round svg { width: 21px; height: 21px; }
-  .round.on { background: linear-gradient(180deg, #a3c27a, var(--leaf)); border-color: var(--leaf-dark); }
-  .round .badge.dot { right: -3px; top: -3px; width: 12px; height: 12px; }
-  .qbar { position: absolute; left: 400px; top: 46px; width: 38px; padding: 4px 3px; display: flex; flex-direction: column; gap: 4px; border-radius: 19px; background: var(--grain), linear-gradient(180deg, #fffaf0, #f6e9cf); border: 2px solid #b58a5b; box-shadow: 0 4px 0 rgba(110,69,39,.25), 0 8px 14px rgba(77,50,30,.25); }
-  .qbar .q { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); border: 1.5px solid var(--line-strong); }
-  .qbar .q svg { width: 18px; height: 18px; }
-  .qbar .q.hov { background: var(--leaf-soft); border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(147,180,106,.3); }
-  .qtip { position: absolute; right: 86px; top: 84px; max-width: none; padding: 6px 10px; font-size: 11px; }
-  .qtip b { font-size: 12px; margin: 0; }
-  .qtip::after { left: auto; right: -9px; top: 12px; bottom: auto; border-width: 2px 2px 0 0; }
-  .chipw { position: absolute; height: 25px; padding: 0 9px; display: inline-flex; align-items: center; gap: 4px; border-radius: 13px; font-size: 12px; font-weight: 700; color: var(--ink-soft);
-    background: linear-gradient(180deg, #fffaf0, #f6e9cf); border: 1.5px solid #b58a5b; box-shadow: 0 2px 0 rgba(110,69,39,.3); white-space: nowrap; }
-  .chipw svg { width: 15px; height: 15px; }
+  /* Layers follow the engine: GardenScene._draw → sign holder → props (z 2–6) → beds (z 7) → companion (z 20) → HUD.
+     The whole window is clipped to the shaped-window polygon (windowPolygon in src/games/garden.js), like the game. */
+  .win { position: absolute; left: 0; top: 0; width: 480px; height: 300px; z-index: 1; }
+  .win > img, .win > svg, .win > .lay { position: absolute; display: block; }
+  .flip { transform: scaleX(-1); }
+  .title { position: absolute; left: 35px; top: 18px; width: 72px; height: 25px; display: grid; place-items: center;
+    font: 400 16px/1 var(--font-display); color: #342619; letter-spacing: .5px; white-space: nowrap; }
+  .chip { position: absolute; height: 25px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; white-space: nowrap;
+    font: 500 13px/1 var(--font-ui); color: #6b5038; border-style: solid;
+    border-image-slice: 48 51 48 57 fill; border-image-width: 16px 17px 16px 19px; border-image-outset: 4px 3px 4px 3px; }
+  .chip svg { width: 15px; height: 15px; flex: none; }
+  .chip.garden { border-image-source: url("../../07-art/garden/png/@3x/chip_garden_normal.png"); }
+  .chip.visitor { border-image-source: url("../../07-art/garden/png/@3x/chip_visitor_normal.png"); }
+  .rbtn { position: absolute; width: 34px; height: 34px; display: grid; place-items: center; }
+  .rbtn > img { position: absolute; left: -3px; top: -3px; width: 40px; height: 42px; }
+  .rbtn > svg { position: relative; width: 20px; height: 20px; }
 </style>
 </head>
 <body class="screen">
 <div class="stage desk" style="--w:480px;--h:300px">
-  <div class="isl">
-    <svg viewBox="0 0 480 300" width="480" height="300">
-      <defs>
-        <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9875a"/><stop offset=".6" stop-color="#94643c"/><stop offset="1" stop-color="#6e4527"/></linearGradient>
-        <radialGradient id="grass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d4e6a8"/><stop offset=".55" stop-color="#b2cd84"/><stop offset="1" stop-color="#93b46a"/></radialGradient>
-      </defs>
-      <path d="M24 180C30 240 110 272 240 278C372 274 452 242 458 180L458 198C446 258 372 292 240 296C108 292 34 260 24 198Z" fill="url(#soil)" stroke="#6e4527" stroke-width="2"/>
-      <path d="M60 250l6 16M120 266l3 12M200 276l2 12M300 274l-3 12M380 258l-5 13M430 236l-6 10" stroke="#5c3a20" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-      <path d="M24 178C24 122 120 96 240 96C364 96 458 124 458 178C458 230 380 260 240 262C100 260 24 232 24 178Z" fill="url(#grass)" stroke="#5f7d43" stroke-width="2"/>
-      <path d="M40 160C60 118 150 104 240 104" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".45"/>
-      <path d="M90 104C200 104 300 118 302 168S334 230 348 236" stroke="#efe6cf" stroke-width="15" stroke-linecap="round" stroke-dasharray="11 7" fill="none"/>
-      <path d="M90 104C200 104 300 118 302 168S334 230 348 236" stroke="#c6b48f" stroke-width="15" stroke-linecap="round" stroke-dasharray="11 7" fill="none" opacity=".35" transform="translate(0 2)"/>
-    </svg>
-    <span class="tagsm" style="left:200px;top:278px">ART P-GDN-01 · 浮空草岛</span>
-
-    <!-- tree (P-GDN-07), bush (P-GDN-09), cushion (P-GDN-08) -->
-    <div class="art" style="left:344px;top:118px;width:14px;height:30px;border-radius:4px;background:linear-gradient(90deg,#a96d3e,#7a4f2c)"></div>
-    <div class="art tone-meadow" style="left:300px;top:36px;width:110px;height:94px;border-radius:50% 50% 46% 46%;border:2px solid #5f7d43;background:radial-gradient(40% 40% at 35% 30%,#cfe3a0,transparent 70%),radial-gradient(70% 70% at 50% 55%,#93b46a,#6f8f4f)"></div>
-    <span class="tagsm" style="left:316px;top:64px">ART P-GDN-07 · 大树</span>
-    <div class="art" style="left:262px;top:110px;width:34px;height:22px;border-radius:50%;border:2px solid #5f7d43;background:radial-gradient(circle at 40% 35%,#bcd690,#86a85e)"></div>
-    <div class="art" style="left:346px;top:202px;width:92px;height:44px;border-radius:22px;border:2px solid #9c5232;background:radial-gradient(60% 70% at 40% 30%,#f3c3a6,#d98b62)"></div>
-    <span class="tagsm" style="left:352px;top:250px">ART P-GDN-08 · 软垫</span>
-    <span class="bun abs" data-bun="#c2704a" data-size="60" style="left:362px;top:180px"></span>
-
-    <!-- plot beds -->
-    <div class="plot" style="left:34px;top:132px"><span class="crop"><i data-i="seed" data-size="26"></i></span><span class="tagsm">P-GDN-02 空田</span></div>
-    <div class="plot" style="left:172px;top:132px"><span class="crop"><i data-i="sprout" data-size="30"></i></span><span class="abs" style="right:10px;top:6px"><i data-i="water" data-size="16"></i></span><div class="bar tbar"><i style="width:45%"></i></div><span class="tagsm">P-GDN-03 生长中</span></div>
-    <div class="plot" style="left:34px;top:200px"><span class="crop"><i data-i="radish" data-size="40"></i></span><span class="spark" style="left:18px;top:4px"><i data-i="sparkle" data-size="14"></i></span><span class="spark" style="right:20px;top:14px"><i data-i="sparkle" data-size="11"></i></span><span class="tagsm">P-GDN-04 成熟</span></div>
-    <div class="plot" style="left:172px;top:200px"><span class="crop"><i data-i="sprout" data-size="34"></i></span><span class="badge check"></span><span class="tagsm">托管中</span></div>
-
-    <!-- sign board with posts and charm slots -->
-    <div class="post" style="left:34px;top:44px;height:82px"></div>
-    <div class="post" style="left:91px;top:44px;height:62px"></div>
-    <div class="plaque wood sm sign"><i data-i="sprout" data-size="13"></i>萝卜小院</div>
-    <span class="charm" style="left:24px"><i data-i="bell" data-size="17"></i></span>
-    <span class="charm empty" style="left:53px"></span>
-    <span class="charm empty" style="left:82px"></span>
-
-    <!-- overlay controls -->
-    <span class="chipw" style="left:148px;top:10px"><i data-i="sickle"></i>田地 2 · 可收 1</span>
-    <span class="chipw" style="left:148px;top:40px;border-color:#d9a48f"><i data-i="house"></i>访客 · 来访中</span>
-    <span class="round on" style="left:402px;top:8px"><i data-i="gamepad" data-mono style="color:#fff"></i></span>
-    <span class="round" style="left:436px;top:8px"><i data-i="sprout"></i><span class="badge dot"></span></span>
-    <div class="qbar">
-      <span class="q"><i data-i="shield"></i></span>
-      <span class="q hov"><i data-i="gamepad"></i></span>
-      <span class="q"><i data-i="paw"></i></span>
-      <span class="q"><i data-i="keyboard"></i></span>
-      <span class="q"><i data-i="shop"></i></span>
-    </div>
-    <div class="tip qtip"><b>游乐园</b>挑选一个小游戏</div>
-  </div>
+  <div class="win" id="win"></div>
 </div>
 <script src="../../src/icons.js"></script>
-<script src="../../src/ui.js"></script>
+<script src="../../src/art.js"></script>
+<script src="../../src/games/garden.js"></script>
+<script>
+// THEME_SCENERY (s6_garden_scene.gd): ground, tree, bush, big prop, small prop, cushion tint
+const THEMES = {
+  meadow: ['meadow', 'fruit', 'flower', 'fence', 'bucket', '#f3c8aa', '#f2c9b4'],   // bigmouth
+  wetland: ['wetland', 'old', 'dark', 'boulder', 'stones', '#b4c7c5', '#cfd9dc'],   // fog
+  wheat: ['wheat', 'tall', 'dark', 'haystack', 'crate', '#f0d597', '#f1dcae'],      // longneck
+};
+const theme = THEMES[location.hash.slice(1)] ? location.hash.slice(1) : 'meadow';
+const T = THEMES[theme];
+const PNG = '../../07-art/garden/png/@2x/';
+const ASPECT = Object.fromEntries(Object.entries(Garden.PROPS).map(([k, p]) => [k, p[1] / p[0]]));
+const win = document.getElementById('win');
+const layers = [];   // [z, order, html]
+let order = 0;
+const put = (z, html) => layers.push([z, order++, html]);
+const img = (file, x, y, w, h, extra = '') => `<img src="${PNG}${file}.png" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" ${extra}>`;
+const shadows = [];
+
+// scene _draw(): island base, then contact shadows
+put(-1, img(`island_base_${T[0]}`, 0, 0, 480, 300));
+function prop(name, fx, fy, w, z, flip = false) {
+  const h = w * ASPECT[name];
+  put(z, img(name, fx - w / 2, fy - h, w, h, flip ? 'class="flip"' : ''));
+  shadows.push([fx, fy, w]);
+}
+// build_decor() in code order
+prop(`tree_${T[1]}`, 358, 135, T[1] === 'tall' ? 103 : 112, 3);
+prop('bush_round', 22, 256, 52, 4);
+prop(`bush_${T[2]}`, 318, 258, 46, 4);
+prop('fern', 338, 270, 40, 4, true);
+prop(`prop_${T[3]}`, 414, 190, 58, 2);
+prop('prop_stones', 106, 98, 30, 4);
+prop('prop_stones', 330, 232, 24, 4, true);
+prop(`prop_${T[4]}`, 300, 150, 34, 5);
+prop('prop_bucket', 36, 186, 26, 5);
+prop('flower_patch', 250, 268, 38, 5);
+prop('flower_patch', 74, 266, 32, 5, true);
+// the rest mat: tinted with modulate like the engine (multiply)
+const tint = [1, 3, 5].map(i => (parseInt(T[5].slice(i, i + 2), 16) / 255).toFixed(3));
+put(2, `<svg width="92" height="44" style="left:346px;top:202px"><filter id="modulate" color-interpolation-filters="sRGB"><feColorMatrix values="${tint[0]} 0 0 0 0  0 ${tint[1]} 0 0 0  0 0 ${tint[2]} 0 0  0 0 0 1 0"/></filter><image href="${PNG}pet_cushion.png" width="92" height="44" filter="url(#modulate)"/></svg>`);
+shadows.push([392, 242, 92]);
+for (const [x, y, w] of Garden.geo.SHORE_TUFTS) prop('grass_tuft', x, y, w, 6);
+put(-0.5, `<svg width="480" height="300" style="left:0;top:0">${shadows.map(([x, y, w]) => `<ellipse cx="${x}" cy="${y - 1}" rx="${w * .38}" ry="${w * .38 * .22}" fill="rgb(77,54,31)" opacity="${w > 80 ? .1 : .16}"/>`).join('')}</svg>`);
+
+// sign holder (z 0): sprite, engine title label, charms (A: bell, B: clover, C empty)
+put(0, img('sign', 14, 10, 110, 122) + `<div class="title">萝卜小院</div>`);
+const charm = (i, inner) => `<svg width="19" height="21" viewBox="0 0 19 21" style="left:${24 + i * 29}px;top:50px">${inner}</svg>`;
+put(0.5, charm(0, `<path d="M9 0V4" stroke="#8a6a24" stroke-width="1.2"/>${Icons.svg('bell', { inline: true, size: 17 }).replace('<svg', '<svg x=".5" y="3.4"')}`) +
+  charm(1, `<path d="M9 0V5" stroke="#8a6a24" stroke-width="1.2"/>${Art.clover(9, 12, 5.2, { fill: '#bfe29a', line: '#4f6b39' })}${Art.sparkle(15.5, 6, 2.2, '#fdebb0', { stroke: '#b98a2c', sw: .5 })}`));
+
+// beds (z 7): code shadow, texture, overlays, crops placed by code
+const bedShadow = `<g transform="translate(56 46.48) rotate(-2.29) scale(1 .17)"><circle r="53.76" fill="rgb(69,64,31)" opacity=".17"/><circle r="44.8" fill="rgb(66,51,31)" opacity=".23"/></g>`;
+const crop = (kind, p) => {
+  const ext = kind === 'ripe' ? [46, 52] : kind === 'grow' ? [40 * (1 + .04 * p), 40 * (1 + .04 * p)] : [28 * (1 + .12 * p), 28 * (1 + .12 * p)];
+  const x = (112 - ext[0]) / 2, y = 56 * .66 - ext[1];
+  let body;
+  if (kind === 'ripe') body = `<svg x="${x}" y="${y}" width="${ext[0]}" height="${ext[1]}" viewBox="0 0 46 52">${Art.leaf(22, 24, 18, -118, { fill: '#a8c97f', sw: 1.6 })}${Art.leaf(24, 24, 19, -62, { fill: '#8db466', sw: 1.6 })}${Art.leaf(23, 24, 14, -90, { fill: '#c0e295', sw: 1.4 })}<path d="M23 22C33 22 38 29 37 36S30 46 24 51Q23 52 22 51C16 46 9 43 9 36S13 22 23 22Z" fill="#ec8d81" stroke="#5b3d27" stroke-width="1.8"/><ellipse cx="16.5" cy="29" rx="3.6" ry="2.2" transform="rotate(-35 16.5 29)" fill="#fff" opacity=".75"/></svg>`;
+  else body = `<svg x="${x}" y="${y}" width="${ext[0]}" height="${ext[1]}" viewBox="0 0 28 28">${Art.sprout(14.6, 27, kind === 'grow' ? 1.85 : 1.4)}</svg>`;
+  return body;
+};
+const sparkles = `<g fill="#ffe9a8" opacity=".78">${[[38.08, 10.08, 3.4], [76.16, 16.8, 2.4]].map(([x, y, r]) => `<path d="M${x} ${y - r}L${x + r * .5} ${y}L${x} ${y + r}L${x - r * .5} ${y}Z"/><path d="M${x - r} ${y}L${x} ${y - r * .5}L${x + r} ${y}L${x} ${y + r * .5}Z"/>`).join('')}</g>`;
+const furrows = [0, 1, 2].map(r => { const y = 56 * (.42 + r * .12); return `<line x1="29.12" y1="${y}" x2="82.88" y2="${y - 1.4}" stroke="rgb(111,81,54)" stroke-opacity=".3" stroke-width="1.2"/>`; }).join('');
+const autoMark = `<circle cx="100" cy="10" r="6" fill="#fff4d8" fill-opacity=".88" stroke="#8b6b45"/><path d="M98 10l2 2 3-4" fill="none" stroke="#6f8f4f" stroke-width="1.3"/>`;
+const plus = `<circle cx="56" cy="26" r="7" fill="#fff4d2" fill-opacity=".74"/><path d="M53 26h6M56 23v6" stroke="#7a5a3c" stroke-width="1.4"/>`;
+const bedState = [
+  ['ripe', 1, ['plot_ripe_glow'], sparkles],
+  ['grow', .55, [], ''],
+  ['empty', 0, ['plot_hover'], furrows + plus, true],
+  ['seed', .4, [], autoMark],
+];
+Garden.geo.PLOT_SLOTS.forEach(([x, y, w, h], i) => {
+  const [kind, p, over, code, hover] = bedState[i];
+  const under = hover ? `<ellipse cx="56" cy="27" rx="61.6" ry="35.7" fill="#f7e3a8" opacity=".26"/>` : '';
+  put(7, `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="left:${x}px;top:${y}px;overflow:visible">${bedShadow}${under}<image href="${PNG}plot_bed.png" width="112" height="56"/>${over.map(o => `<image href="${PNG}${o}.png" width="112" height="56"/>`).join('')}${code}${kind === 'empty' ? '' : crop(kind, p)}</svg>`);
+});
+
+// companion on the mat (z 20), stand-in for the pet sprite
+const k = 58 / 64;
+put(20, `<svg width="480" height="300" style="left:0;top:0">${Art.bunny(392, 238 - 24 * k, 58, T[6], 'happy')}</svg>`);
+
+// HUD overlay (s5_companion_view.gd build_garden_overlay)
+const icon = n => Icons.svg(n, { inline: true, size: 15 });
+put(30, `<div class="chip garden" id="prod" style="left:148px;top:10px">${icon('sickle')}田地 4 · 可收 1</div>`);
+put(30, `<div class="chip visitor" id="visit" style="left:148px;top:40px">${icon('bell')}访客 · 小麻雀</div>`);
+put(30, `<div class="rbtn" style="left:402px;top:8px"><img src="${PNG.replace('@2x', '@3x')}btn_round_garden_normal.png">${Icons.svg('gamepad', { inline: true, size: 20 })}</div>`);
+put(30, `<div class="rbtn" style="left:436px;top:8px"><img src="${PNG.replace('@2x', '@3x')}btn_round_garden_normal.png">${Icons.svg('house', { inline: true, size: 20 })}</div>`);
+
+layers.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+win.innerHTML = layers.map(l => l[2]).join('');
+
+// shaped window: hull + fixed regions + visible overlays grown by 4 (outline_with_overlays)
+function clip() {
+  const r = el => { const b = el.getBoundingClientRect(); return [b.left - 4, b.top - 4, b.width + 8, b.height + 8]; };
+  const overlays = [r(document.getElementById('prod')), r(document.getElementById('visit'))];
+  const pts = Garden.geo.windowPolygon(overlays);
+  win.style.clipPath = `polygon(${pts.map(p => `${p[0]}px ${p[1]}px`).join(',')})`;
+}
+document.fonts.ready.then(clip);
+clip();
+</script>
 </body>
 </html>

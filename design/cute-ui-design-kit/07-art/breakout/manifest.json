@@ -1,0 +1,1746 @@
+{
+ "about": "田园弹球（弹球消砖 play_ball）萌系田园美术。文件在 png/@1x 与 png/@2x；所有坐标、锚点、切边都是 @1x 逻辑像素，用 @2x 时乘 2。图里没有任何文字，文字仍由 Godot 绘制。",
+ "scales": [
+  "@1x",
+  "@2x"
+ ],
+ "geometry_from_code": {
+  "window": [
+   480,
+   400
+  ],
+  "FIELD": {
+   "x": 22,
+   "y": 69,
+   "w": 436,
+   "h": 268,
+   "src": "breakout_rules.gd / breakout_cabinet.gd"
+  },
+  "BRICK_SIZE": {
+   "w": 46,
+   "h": 18,
+   "src": "breakout_rules.gd BRICK_SIZE (collision)"
+  },
+  "CELL": {
+   "w": 52,
+   "h": 25
+  },
+  "ORIGIN": {
+   "x": 58,
+   "y": 91
+  },
+  "COLS": 8,
+  "MAX_ROWS": 7,
+  "PADDLE_Y": 310,
+  "paddle_collision_h": 10,
+  "half_width": {
+   "normal": 38,
+   "easy": 46,
+   "wide_factor": 1.56
+  },
+  "RADIUS": 6,
+  "NET_Y": 327,
+  "bolt": "spawn (pet_x ± (half - 8), PADDLE_Y - 3), drawn 11 px long",
+  "COIN_PLATE": {
+   "x": 364,
+   "y": 11,
+   "w": 92,
+   "h": 38
+  },
+  "POWER_BAR": {
+   "x": 146,
+   "y": 348,
+   "w": 112,
+   "h": 30,
+   "cell": [
+    28,
+    15
+   ],
+   "cols": 4,
+   "visible": 8
+  },
+  "HELP_BAR": {
+   "x": 112,
+   "y": 344,
+   "w": 28,
+   "h": 28
+  },
+  "serve_button": {
+   "x": 14,
+   "y": 344,
+   "w": 94,
+   "h": 28
+  },
+  "toolbar": {
+   "right": 438,
+   "top": 348,
+   "height": 24,
+   "buttons": 4,
+   "button_w": 36,
+   "gap": 6,
+   "span": [
+    276,
+    438
+   ]
+  },
+  "resize_grip": {
+   "x": 446,
+   "y": 370,
+   "w": 24,
+   "h": 22,
+   "src": "s5_app.gd place_grip_rect default"
+  }
+ },
+ "proposed_layout": {
+  "note": "只改 UI 摆放，不碰玩法。底栏四组控件各占一个槽，彼此间距 ≥ 8 px，右下角缩放手柄区留空。",
+  "serve_button": {
+   "x": 14,
+   "y": 348,
+   "w": 94,
+   "h": 28
+  },
+  "HELP_BAR": {
+   "x": 112,
+   "y": 348,
+   "w": 28,
+   "h": 28
+  },
+  "POWER_BAR": {
+   "x": 152,
+   "y": 347,
+   "w": 112,
+   "h": 30,
+   "tray_art": {
+    "x": 149,
+    "y": 344,
+    "w": 118,
+    "h": 36
+   }
+  },
+  "toolbar": {
+   "right": 438,
+   "top": 350,
+   "height": 24,
+   "span": [
+    276,
+    438
+   ]
+  },
+  "resize_grip": {
+   "x": 446,
+   "y": 370,
+   "w": 24,
+   "h": 22,
+   "gap_to_exit": 8
+  },
+  "score_slot": {
+   "x": 150,
+   "y": 11,
+   "w": 112,
+   "h": 38,
+   "label": "centre x 206, baseline 23",
+   "value": "centre x 206, baseline 45",
+   "combo": "x 226, baseline 24"
+  },
+  "lives_slot": {
+   "x": 268,
+   "y": 11,
+   "w": 88,
+   "h": 38,
+   "label": "centre x 312, baseline 23",
+   "icons": "centres (298 + 14i, 37)"
+  }
+ },
+ "godot": {
+  "slice": "StyleBoxTexture.texture_margin_* 或 NinePatchRect.patch_margin_*",
+  "pad": "StyleBoxTexture.expand_margin_*（可见部分对齐控件矩形，阴影溢出）",
+  "content": "StyleBoxTexture.content_margin_*",
+  "stretch": "tile → AXIS_STRETCH_MODE_TILE_FIT；stretch → AXIS_STRETCH_MODE_STRETCH；fixed → 直接 draw_texture",
+  "anchor": "锚点 = 图片左上为原点的 @1x 像素；draw_texture(tex, 目标点 - anchor)",
+  "draw_order": [
+   "brk_playfield",
+   "brk_frame",
+   "bricks",
+   "brk_net_*",
+   "capsules",
+   "bullets",
+   "fx",
+   "paddle (+ inlay, cannons)",
+   "balls",
+   "HUD text / chips / icons"
+  ]
+ },
+ "items": [
+  {
+   "name": "brk_frame",
+   "id": "BRK-UI-01",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_frame.png",
+    "2x": "png/@2x/brk_frame.png"
+   },
+   "size_1x": {
+    "w": 480,
+    "h": 400
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "place": "0,0",
+   "window": {
+    "x": 22,
+    "y": 69,
+    "w": 436,
+    "h": 268
+   },
+   "layer": "cabinet, above brk_playfield",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_cabinet.gd _draw() (bevel/wood/brass/rivets/vines/separators/coin-plate bevel)",
+   "note": "蜂蜜胡桃木机柜。场地窗口（FIELD 22,69,436,268）透明，窗口内上沿和左沿带 8/5 px 的柔和内阴影，所以要画在场地图之上。已烘进：分数槽、生命槽、金币珐琅牌、8 格强化槽、缩放手柄垫。"
+  },
+  {
+   "name": "brk_slot_paper",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_slot_paper.png",
+    "2x": "png/@2x/brk_slot_paper.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 42
+   },
+   "anchor": null,
+   "place": "score 148,9 (112x38) · lives 266,9 (88x38)",
+   "slice": {
+    "left": 14,
+    "top": 14,
+    "right": 14,
+    "bottom": 14
+   },
+   "pad": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "content": {
+    "left": 8,
+    "top": 4,
+    "right": 8,
+    "bottom": 4
+   },
+   "stretch": "tile",
+   "replaces": "breakout_cabinet.gd separators (x 157/242/299/354)",
+   "note": "凹陷纸面读数槽（九宫格）。已烘进 brk_frame；单独切图供改布局时用。中心区 24 px = 3 个点阵周期（8 px），横向平铺无缝。"
+  },
+  {
+   "name": "brk_coin_plate",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_coin_plate.png",
+    "2x": "png/@2x/brk_coin_plate.png"
+   },
+   "size_1x": {
+    "w": 96,
+    "h": 42
+   },
+   "anchor": null,
+   "place": "362,10",
+   "fixed": "COIN_PLATE 364,11,92,38",
+   "slice": null,
+   "pad": {
+    "left": 2,
+    "top": 1,
+    "right": 2,
+    "bottom": 3
+   },
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_cabinet.gd bevel(Rect2(364,11,92,38)) + line y48",
+   "note": "珐琅金币牌，黄铜边，固定尺寸。已烘进 brk_frame。牌内文字仍由 draw_header() 绘制（浅色字）。"
+  },
+  {
+   "name": "brk_tray",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_tray.png",
+    "2x": "png/@2x/brk_tray.png"
+   },
+   "size_1x": {
+    "w": 120,
+    "h": 38
+   },
+   "anchor": null,
+   "place": "148,343",
+   "cells": "POWER_BAR 152,347 · 4x2 · 28x15",
+   "slice": null,
+   "pad": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_power_bar() empty background",
+   "note": "凹陷纸面强化槽，8 个浅格。槽体 118x36 落在 (149,344)，格子左上 = (152,347) + (28c, 15r)。已烘进 brk_frame。"
+  },
+  {
+   "name": "brk_tray_chip",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_tray_chip.png",
+    "2x": "png/@2x/brk_tray_chip.png"
+   },
+   "size_1x": {
+    "w": 27,
+    "h": 14
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "place": "POWER_BAR.position + cell * POWER_CELL",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_power_bar() slab(bounds)/draw_rect(bounds)",
+   "note": "生效中强化的格子底片（27x14）。图标左上 = 格子 + (1,0)；剩余秒数居中于 (21,10)；进度条 Rect2(15.6, 11.6, 9.2 × 剩余比例, 1.4) 画在右下凹槽 (14.8..25.4, 11.3..13.2)。"
+  },
+  {
+   "name": "brk_life_on",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_life_on.png",
+    "2x": "png/@2x/brk_life_on.png"
+   },
+   "size_1x": {
+    "w": 12,
+    "h": 12
+   },
+   "anchor": {
+    "x": 6,
+    "y": 6
+   },
+   "place": "centre (298 + 14i, 37)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "draw_header() lives draw_circle",
+   "note": "剩余生命。"
+  },
+  {
+   "name": "brk_life_off",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_life_off.png",
+    "2x": "png/@2x/brk_life_off.png"
+   },
+   "size_1x": {
+    "w": 12,
+    "h": 12
+   },
+   "anchor": {
+    "x": 6,
+    "y": 6
+   },
+   "place": "centre (298 + 14i, 37)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "draw_header() lives draw_circle",
+   "note": "已失去的生命（空心凹槽）。"
+  },
+  {
+   "name": "brk_coin",
+   "id": "BRK-UI-02",
+   "group": "ui",
+   "file": {
+    "1x": "png/@1x/brk_coin.png",
+    "2x": "png/@2x/brk_coin.png"
+   },
+   "size_1x": {
+    "w": 12,
+    "h": 12
+   },
+   "anchor": {
+    "x": 6,
+    "y": 6
+   },
+   "place": "centre (376,35)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "draw_header() glyph(\"gold\") in the coin plate",
+   "note": "金币牌里的小金币。"
+  },
+  {
+   "name": "brk_icon_triple",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_triple.png",
+    "2x": "png/@2x/brk_icon_triple.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "triple",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "三重球"
+  },
+  {
+   "name": "brk_icon_storm",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_storm.png",
+    "2x": "png/@2x/brk_icon_storm.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "storm",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "弹球风暴"
+  },
+  {
+   "name": "brk_icon_fire",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_fire.png",
+    "2x": "png/@2x/brk_icon_fire.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "fire",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "火焰穿透"
+  },
+  {
+   "name": "brk_icon_blast",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_blast.png",
+    "2x": "png/@2x/brk_icon_blast.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "blast",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "爆炸球"
+  },
+  {
+   "name": "brk_icon_wide",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_wide.png",
+    "2x": "png/@2x/brk_icon_wide.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "wide",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "巨型挡板"
+  },
+  {
+   "name": "brk_icon_slow",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_slow.png",
+    "2x": "png/@2x/brk_icon_slow.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "slow",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "弹球减速（蜗牛）"
+  },
+  {
+   "name": "brk_icon_magnet",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_magnet.png",
+    "2x": "png/@2x/brk_icon_magnet.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "magnet",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "磁力挡板"
+  },
+  {
+   "name": "brk_icon_net",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_net.png",
+    "2x": "png/@2x/brk_icon_net.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "net",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "底部保护网"
+  },
+  {
+   "name": "brk_icon_gold",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_gold.png",
+    "2x": "png/@2x/brk_icon_gold.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "gold",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "黄金球"
+  },
+  {
+   "name": "brk_icon_rapid",
+   "id": "BRK-UI-03",
+   "group": "icon",
+   "file": {
+    "1x": "png/@1x/brk_icon_rapid.png",
+    "2x": "png/@2x/brk_icon_rapid.png"
+   },
+   "size_1x": {
+    "w": 14,
+    "h": 14
+   },
+   "kind": "rapid",
+   "anchor": {
+    "x": 7,
+    "y": 7
+   },
+   "place": "tray chip + (1,0); pickup note; tooltip",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd glyph(kind)",
+   "note": "自动连射"
+  },
+  {
+   "name": "brk_playfield",
+   "id": "BRK-ART-01",
+   "group": "art",
+   "file": {
+    "1x": "png/@1x/brk_playfield.png",
+    "2x": "png/@2x/brk_playfield.png"
+   },
+   "size_1x": {
+    "w": 436,
+    "h": 268
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   },
+   "place": "22,69",
+   "layer": "cabinet, first child",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_cabinet.gd FELT shader ColorRect + draw_markings()",
+   "note": "不透明草坪场地：割草条纹对齐 8 列砖（52 px 周期，起点 x=32），上部是砖块所在的花畦（行 0–6），下部空草坪带淡三叶草印。"
+  },
+  {
+   "name": "brk_brick_f_0",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_f_0.png",
+    "2x": "png/@2x/brk_brick_f_0.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "F",
+   "state": "family=0 ((row+col)%3)",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "F 果篮 1HP · 陶土橙"
+  },
+  {
+   "name": "brk_brick_f_1",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_f_1.png",
+    "2x": "png/@2x/brk_brick_f_1.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "F",
+   "state": "family=1 ((row+col)%3)",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "F 果篮 1HP · 杏黄"
+  },
+  {
+   "name": "brk_brick_f_2",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_f_2.png",
+    "2x": "png/@2x/brk_brick_f_2.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "F",
+   "state": "family=2 ((row+col)%3)",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "F 果篮 1HP · 蜜桃粉"
+  },
+  {
+   "name": "brk_brick_w_2",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_w_2.png",
+    "2x": "png/@2x/brk_brick_w_2.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "W",
+   "state": "hp=2",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "W 木箱 2HP · 完好"
+  },
+  {
+   "name": "brk_brick_w_1",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_w_1.png",
+    "2x": "png/@2x/brk_brick_w_1.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "W",
+   "state": "hp=1",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "W 木箱 · 裂开（缺角 + 裂缝）"
+  },
+  {
+   "name": "brk_brick_s_3",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_s_3.png",
+    "2x": "png/@2x/brk_brick_s_3.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "S",
+   "state": "hp=3",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "S 青苔石 3HP · 完好"
+  },
+  {
+   "name": "brk_brick_s_2",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_s_2.png",
+    "2x": "png/@2x/brk_brick_s_2.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "S",
+   "state": "hp=2",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "S 青苔石 · 轻裂"
+  },
+  {
+   "name": "brk_brick_s_1",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_s_1.png",
+    "2x": "png/@2x/brk_brick_s_1.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "S",
+   "state": "hp=1",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "S 青苔石 · 重裂（缺角）"
+  },
+  {
+   "name": "brk_brick_x",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_x.png",
+    "2x": "png/@2x/brk_brick_x.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "X",
+   "state": "hp=1",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "X 辣椒炸弹 1HP · 引信火花 + 小脸"
+  },
+  {
+   "name": "brk_brick_g_2",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_g_2.png",
+    "2x": "png/@2x/brk_brick_g_2.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "G",
+   "state": "hp=2",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "G 金麦草垛 2HP · 完好"
+  },
+  {
+   "name": "brk_brick_g_1",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_g_1.png",
+    "2x": "png/@2x/brk_brick_g_1.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "G",
+   "state": "hp=1",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "G 金麦草垛 · 裂开（右绳滑落）"
+  },
+  {
+   "name": "brk_brick_l",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_l.png",
+    "2x": "png/@2x/brk_brick_l.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "L",
+   "state": "hp=1",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "L 幸运丁香花 1HP · 必掉落 · 小脸 + 闪光"
+  },
+  {
+   "name": "brk_brick_iron",
+   "id": "BRK-ART-02",
+   "group": "brick",
+   "file": {
+    "1x": "png/@1x/brk_brick_iron.png",
+    "2x": "png/@2x/brk_brick_iron.png"
+   },
+   "size_1x": {
+    "w": 52,
+    "h": 26
+   },
+   "type": "#",
+   "state": "unbreakable",
+   "anchor": {
+    "x": 26,
+    "y": 12
+   },
+   "place": "Rules.center(b) - (26,12) = (32 + 52*col, 79 + 25*row)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd brick() / fruit() / clover()",
+   "note": "# 铁木块 · 不可破坏 · 铁箍 + 黄铜铆钉 + 小锁"
+  },
+  {
+   "name": "brk_paddle",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle.png",
+    "2x": "png/@2x/brk_paddle.png"
+   },
+   "size_1x": {
+    "w": 78,
+    "h": 26
+   },
+   "state": "normal",
+   "anchor": "body top-left = (1,8)",
+   "place": "visible body Rect2(pet_x - half, 310, 2*half, 14); with expand_margin = pad the texture covers (pet_x - half - 1, 302, 2*half + 2, 26)",
+   "slice": {
+    "left": 15,
+    "top": 0,
+    "right": 15,
+    "bottom": 0
+   },
+   "pad": {
+    "left": 1,
+    "top": 8,
+    "right": 1,
+    "bottom": 4
+   },
+   "content": null,
+   "stretch": "stretch",
+   "replaces": "breakout_art.gd paddle()",
+   "note": "木挡板，黄铜花钉端帽。中段只有横向色带，可任意拉宽（76 → 92 → 119 → 144）。"
+  },
+  {
+   "name": "brk_paddle_magnet",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_magnet.png",
+    "2x": "png/@2x/brk_paddle_magnet.png"
+   },
+   "size_1x": {
+    "w": 78,
+    "h": 26
+   },
+   "state": "magnet",
+   "anchor": "body top-left = (1,8)",
+   "place": "visible body Rect2(pet_x - half, 310, 2*half, 14); with expand_margin = pad the texture covers (pet_x - half - 1, 302, 2*half + 2, 26)",
+   "slice": {
+    "left": 15,
+    "top": 0,
+    "right": 15,
+    "bottom": 0
+   },
+   "pad": {
+    "left": 1,
+    "top": 8,
+    "right": 1,
+    "bottom": 4
+   },
+   "content": null,
+   "stretch": "stretch",
+   "replaces": "breakout_art.gd paddle()",
+   "note": "磁力：粉色端帽 + 顶部柔和粉光。配 brk_paddle_inlay_magnet。"
+  },
+  {
+   "name": "brk_paddle_rapid",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_rapid.png",
+    "2x": "png/@2x/brk_paddle_rapid.png"
+   },
+   "size_1x": {
+    "w": 78,
+    "h": 26
+   },
+   "state": "rapid",
+   "anchor": "body top-left = (1,8)",
+   "place": "visible body Rect2(pet_x - half, 310, 2*half, 14); with expand_margin = pad the texture covers (pet_x - half - 1, 302, 2*half + 2, 26)",
+   "slice": {
+    "left": 15,
+    "top": 0,
+    "right": 15,
+    "bottom": 0
+   },
+   "pad": {
+    "left": 1,
+    "top": 8,
+    "right": 1,
+    "bottom": 4
+   },
+   "content": null,
+   "stretch": "stretch",
+   "replaces": "breakout_art.gd paddle()",
+   "note": "连射：丁香端帽，两端各立一门种子小炮（炮口 = 子弹出生点 pet_x ± (half-8)）。"
+  },
+  {
+   "name": "brk_paddle_inlay_leaf",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_inlay_leaf.png",
+    "2x": "png/@2x/brk_paddle_inlay_leaf.png"
+   },
+   "size_1x": {
+    "w": 20,
+    "h": 10
+   },
+   "anchor": {
+    "x": 10,
+    "y": 5
+   },
+   "place": "centre (pet_x, 316)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "paddle() clover inlay",
+   "note": "挡板中央叶片镶嵌（不随挡板拉伸）。"
+  },
+  {
+   "name": "brk_paddle_inlay_magnet",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_inlay_magnet.png",
+    "2x": "png/@2x/brk_paddle_inlay_magnet.png"
+   },
+   "size_1x": {
+    "w": 20,
+    "h": 10
+   },
+   "anchor": {
+    "x": 10,
+    "y": 5
+   },
+   "place": "centre (pet_x, 316)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "paddle() magnet arc",
+   "note": "磁力状态的中央镶嵌。"
+  },
+  {
+   "name": "brk_paddle_inlay_face",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_inlay_face.png",
+    "2x": "png/@2x/brk_paddle_inlay_face.png"
+   },
+   "size_1x": {
+    "w": 20,
+    "h": 10
+   },
+   "anchor": {
+    "x": 10,
+    "y": 5
+   },
+   "place": "centre (pet_x, 316)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": null,
+   "note": "可选：带小脸的中央镶嵌（挡板代表伙伴 pet_x 时使用）。"
+  },
+  {
+   "name": "brk_paddle_cannon",
+   "id": "BRK-ART-03",
+   "group": "paddle",
+   "file": {
+    "1x": "png/@1x/brk_paddle_cannon.png",
+    "2x": "png/@2x/brk_paddle_cannon.png"
+   },
+   "size_1x": {
+    "w": 8,
+    "h": 10
+   },
+   "anchor": {
+    "x": 4,
+    "y": 9.2
+   },
+   "place": "(pet_x ± (half - 8), 311 + recoil*3)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "paddle() rapid slab",
+   "note": "单独的种子小炮：磁力 + 连射同时生效时叠在 brk_paddle_magnet 上，也可做后坐动画。"
+  },
+  {
+   "name": "brk_ball",
+   "id": "BRK-ART-04",
+   "group": "ball",
+   "file": {
+    "1x": "png/@1x/brk_ball.png",
+    "2x": "png/@2x/brk_ball.png"
+   },
+   "size_1x": {
+    "w": 18,
+    "h": 18
+   },
+   "state": "normal",
+   "anchor": {
+    "x": 9,
+    "y": 9
+   },
+   "place": "(ball.x - 9, ball.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd sphere() + draw_ball() tint",
+   "note": "奶油木球 + 小叶子。"
+  },
+  {
+   "name": "brk_ball_fire",
+   "id": "BRK-ART-04",
+   "group": "ball",
+   "file": {
+    "1x": "png/@1x/brk_ball_fire.png",
+    "2x": "png/@2x/brk_ball_fire.png"
+   },
+   "size_1x": {
+    "w": 18,
+    "h": 18
+   },
+   "state": "fire",
+   "anchor": {
+    "x": 9,
+    "y": 9
+   },
+   "place": "(ball.x - 9, ball.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd sphere() + draw_ball() tint",
+   "note": "火焰穿透。"
+  },
+  {
+   "name": "brk_ball_blast",
+   "id": "BRK-ART-04",
+   "group": "ball",
+   "file": {
+    "1x": "png/@1x/brk_ball_blast.png",
+    "2x": "png/@2x/brk_ball_blast.png"
+   },
+   "size_1x": {
+    "w": 18,
+    "h": 18
+   },
+   "state": "blast",
+   "anchor": {
+    "x": 9,
+    "y": 9
+   },
+   "place": "(ball.x - 9, ball.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd sphere() + draw_ball() tint",
+   "note": "爆炸球：星形火花。"
+  },
+  {
+   "name": "brk_ball_gold",
+   "id": "BRK-ART-04",
+   "group": "ball",
+   "file": {
+    "1x": "png/@1x/brk_ball_gold.png",
+    "2x": "png/@2x/brk_ball_gold.png"
+   },
+   "size_1x": {
+    "w": 18,
+    "h": 18
+   },
+   "state": "gold",
+   "anchor": {
+    "x": 9,
+    "y": 9
+   },
+   "place": "(ball.x - 9, ball.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd sphere() + draw_ball() tint",
+   "note": "黄金球。"
+  },
+  {
+   "name": "brk_ball_slow",
+   "id": "BRK-ART-04",
+   "group": "ball",
+   "file": {
+    "1x": "png/@1x/brk_ball_slow.png",
+    "2x": "png/@2x/brk_ball_slow.png"
+   },
+   "size_1x": {
+    "w": 18,
+    "h": 18
+   },
+   "state": "slow",
+   "anchor": {
+    "x": 9,
+    "y": 9
+   },
+   "place": "(ball.x - 9, ball.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_art.gd sphere() + draw_ball() tint",
+   "note": "减速（ball_tint 也会给 slow 换色）：蜗牛壳螺纹。"
+  },
+  {
+   "name": "brk_capsule_triple",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_triple.png",
+    "2x": "png/@2x/brk_capsule_triple.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "triple",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "三重球 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_storm",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_storm.png",
+    "2x": "png/@2x/brk_capsule_storm.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "storm",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "弹球风暴 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_fire",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_fire.png",
+    "2x": "png/@2x/brk_capsule_fire.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "fire",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "火焰穿透 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_blast",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_blast.png",
+    "2x": "png/@2x/brk_capsule_blast.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "blast",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "爆炸球 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_wide",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_wide.png",
+    "2x": "png/@2x/brk_capsule_wide.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "wide",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "巨型挡板 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_slow",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_slow.png",
+    "2x": "png/@2x/brk_capsule_slow.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "slow",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "弹球减速（蜗牛） 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_magnet",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_magnet.png",
+    "2x": "png/@2x/brk_capsule_magnet.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "magnet",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "磁力挡板 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_net",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_net.png",
+    "2x": "png/@2x/brk_capsule_net.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "net",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "底部保护网 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_gold",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_gold.png",
+    "2x": "png/@2x/brk_capsule_gold.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "gold",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "黄金球 豆荚胶囊"
+  },
+  {
+   "name": "brk_capsule_rapid",
+   "id": "BRK-ART-05",
+   "group": "capsule",
+   "file": {
+    "1x": "png/@1x/brk_capsule_rapid.png",
+    "2x": "png/@2x/brk_capsule_rapid.png"
+   },
+   "size_1x": {
+    "w": 32,
+    "h": 20
+   },
+   "kind": "rapid",
+   "anchor": {
+    "x": 16,
+    "y": 9
+   },
+   "place": "(drop.x - 16, drop.y - 9)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_drop()",
+   "note": "自动连射 豆荚胶囊"
+  },
+  {
+   "name": "brk_net_2",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_net_2.png",
+    "2x": "png/@2x/brk_net_2.png"
+   },
+   "size_1x": {
+    "w": 436,
+    "h": 10
+   },
+   "state": "net=2",
+   "anchor": {
+    "x": 0,
+    "y": 5
+   },
+   "place": "22,322 (rope centre = NET_Y 327)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_net()",
+   "note": "藤蔓保护网，还能接 2 次。"
+  },
+  {
+   "name": "brk_net_1",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_net_1.png",
+    "2x": "png/@2x/brk_net_1.png"
+   },
+   "size_1x": {
+    "w": 436,
+    "h": 10
+   },
+   "state": "net=1",
+   "anchor": {
+    "x": 0,
+    "y": 5
+   },
+   "place": "22,322",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_net()",
+   "note": "只剩 1 次：断了三处、叶子发黄。"
+  },
+  {
+   "name": "brk_bullet",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_bullet.png",
+    "2x": "png/@2x/brk_bullet.png"
+   },
+   "size_1x": {
+    "w": 6,
+    "h": 12
+   },
+   "anchor": {
+    "x": 3,
+    "y": 0.6
+   },
+   "place": "(bolt.x - 3, bolt.y - 0.6)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd _draw() bolts line()",
+   "note": "种子弹，尖端 = 子弹坐标。"
+  },
+  {
+   "name": "brk_debris_0",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_debris_0.png",
+    "2x": "png/@2x/brk_debris_0.png"
+   },
+   "size_1x": {
+    "w": 24,
+    "h": 24
+   },
+   "frame": "0/4",
+   "anchor": {
+    "x": 12,
+    "y": 12
+   },
+   "place": "brick centre (break event p)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_effect() \"break\" arc + crumbs()",
+   "note": "碎砖 4 帧，跟随 break 特效 0.58 s：frame = min(3, floor(t * 4))。"
+  },
+  {
+   "name": "brk_debris_1",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_debris_1.png",
+    "2x": "png/@2x/brk_debris_1.png"
+   },
+   "size_1x": {
+    "w": 24,
+    "h": 24
+   },
+   "frame": "1/4",
+   "anchor": {
+    "x": 12,
+    "y": 12
+   },
+   "place": "brick centre (break event p)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_effect() \"break\" arc + crumbs()",
+   "note": "碎砖 4 帧，跟随 break 特效 0.58 s：frame = min(3, floor(t * 4))。"
+  },
+  {
+   "name": "brk_debris_2",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_debris_2.png",
+    "2x": "png/@2x/brk_debris_2.png"
+   },
+   "size_1x": {
+    "w": 24,
+    "h": 24
+   },
+   "frame": "2/4",
+   "anchor": {
+    "x": 12,
+    "y": 12
+   },
+   "place": "brick centre (break event p)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_effect() \"break\" arc + crumbs()",
+   "note": "碎砖 4 帧，跟随 break 特效 0.58 s：frame = min(3, floor(t * 4))。"
+  },
+  {
+   "name": "brk_debris_3",
+   "id": "BRK-ART-06",
+   "group": "fx",
+   "file": {
+    "1x": "png/@1x/brk_debris_3.png",
+    "2x": "png/@2x/brk_debris_3.png"
+   },
+   "size_1x": {
+    "w": 24,
+    "h": 24
+   },
+   "frame": "3/4",
+   "anchor": {
+    "x": 12,
+    "y": 12
+   },
+   "place": "brick centre (break event p)",
+   "slice": null,
+   "pad": null,
+   "content": null,
+   "stretch": "fixed",
+   "replaces": "breakout_view.gd draw_effect() \"break\" arc + crumbs()",
+   "note": "碎砖 4 帧，跟随 break 特效 0.58 s：frame = min(3, floor(t * 4))。"
+  }
+ ]
+}

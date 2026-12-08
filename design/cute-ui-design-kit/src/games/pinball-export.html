@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>花园弹珠台 · v2 美术导出页</title>
+<style>
+  /* 每个 [data-export] 元素导出为一张透明 PNG，尺寸 = @1x 逻辑尺寸。
+     ?only=a,b 只导出列出的素材（机柜外壳与台面底图另出 @2.5x 时使用）。 */
+  body { margin: 0; padding: 16px; background: transparent; width: 1360px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  [data-export] { display: inline-block; position: relative; line-height: 0; }
+  [data-export] > svg { display: block; }
+</style>
+<script src="../art.js"></script>
+<script src="pinball.js"></script>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  const only = new URLSearchParams(location.search).get('only');
+  const pick = only ? new Set(only.split(',')) : null;
+  const wrap = document.getElementById('wrap');
+  for (const a of Pinball.ASSETS) {
+    if (pick && !pick.has(a.name)) continue;
+    const el = document.createElement('div');
+    el.dataset.export = a.name;
+    el.style.width = a.w + 'px';
+    el.style.height = a.h + 'px';
+    for (const [k, v] of Object.entries(a.data)) el.dataset[k] = v;
+    el.innerHTML = a.svg();
+    wrap.appendChild(el);
+  }
+</script>
+</body>
+</html>

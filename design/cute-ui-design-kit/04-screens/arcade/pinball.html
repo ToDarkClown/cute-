@@ -2,133 +2,204 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>花园弹珠台 · play_pinball (s5_pinball_view.gd + s5_pinball_cabinet.gd) · 480×400</title>
+<title>花园弹珠台 · play_pinball · v2 萌系田园机台 · 480×400</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <style>
-  /* Cabinet: walnut body, paper side panels, enamel score windows, ivory keycaps. */
-  .stage { --w: 480px; --h: 400px; border-radius: 16px; background: var(--woodgrain), linear-gradient(180deg, #a5703f, #8a5a33 55%, #6e4527); }
-  .stage::after { content: ""; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 2px #5a381f, inset 0 2px 0 3px rgba(255,226,180,.35); pointer-events: none; }
-  .backglass { position: absolute; left: 9px; top: 4px; width: 462px; height: 44px; border-radius: 10px; background: linear-gradient(180deg, #5a3a22, #432a18); box-shadow: inset 0 1px 0 rgba(255,220,170,.25), 0 2px 0 rgba(0,0,0,.25); }
-  .nameplate { position: absolute; left: 11px; top: 7px; width: 166px; height: 36px; border-radius: 8px; padding: 0 8px 0 6px; display: flex; align-items: center; gap: 6px;
-    background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-deep)); border: 1.5px solid var(--brass); box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(0,0,0,.25); }
-  .nameplate .t { font: 400 17px/1 var(--font-display); color: var(--ink); }
-  .nameplate .s { font: 700 7.5px/1 var(--font-ui); color: var(--ink-muted); letter-spacing: 1px; margin-top: 3px; }
-  .win { position: absolute; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; border-radius: 8px; }
-  .win .cap { font: 700 7.5px/1 var(--font-ui); color: #cfe0c8; letter-spacing: 1px; opacity: .85; }
-  .win .num { font: 400 19px/1.05 var(--font-display); color: #ffe39b; text-shadow: 0 0 6px rgba(255,211,109,.45); letter-spacing: .5px; }
-  .bed { position: absolute; left: 82px; top: 44px; width: 302px; height: 308px; border-radius: 14px;
-    background: var(--woodgrain), linear-gradient(180deg, var(--wood-1), var(--wood-2) 55%, var(--wood-3)); border: 2px solid #5a381f;
-    box-shadow: inset 0 2px 0 rgba(255,236,200,.6), 0 3px 0 rgba(50,30,15,.35); }
-  .field-shade { position: absolute; left: 94px; top: 55px; width: 284px; height: 289px; border-radius: 10px; pointer-events: none;
-    box-shadow: inset 0 3px 8px rgba(40,25,10,.45), inset 0 0 0 1.5px rgba(70,45,25,.8); }
-  .side { position: absolute; border-radius: 10px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm) 70%, var(--paper-deep));
-    border: 1.5px solid #5a381f; box-shadow: inset 0 1.5px 0 #fff, inset 0 -2px 0 rgba(198,166,124,.35), 0 2px 0 rgba(40,25,10,.35); }
-  .cap8 { font: 700 8px/1 var(--font-ui); color: var(--ink-muted); letter-spacing: 1px; text-align: center; }
-  .medal { position: absolute; left: 18px; top: 86px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
-    background: radial-gradient(circle at 35% 30%, #4c7460, var(--enamel) 60%, var(--enamel-deep)); box-shadow: inset 0 0 0 2px var(--brass), inset 0 0 0 3.5px #6f5520, 0 2px 0 rgba(40,25,10,.35); }
-  .medal svg { width: 28px; height: 28px; }
-  .mlist { position: absolute; left: 13px; top: 219px; width: 62px; }
-  .mlist div { height: 18.6px; display: flex; align-items: center; gap: 4px; font: 500 8.5px/1 var(--font-ui); color: var(--ink-soft); padding-left: 3px; border-radius: 5px; }
-  .mlist div i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--paper-dark); box-shadow: inset 0 1px 1px rgba(122,79,44,.3); }
-  .mlist div.done { color: var(--ink-muted); } .mlist div.done i { background: var(--leaf-light); box-shadow: 0 0 0 1px var(--leaf-dark); }
-  .mlist div.cur { background: var(--leaf-soft); color: var(--leaf-deep); font-weight: 700; box-shadow: inset 0 0 0 1px #c5d6a6; }
-  .mlist div.cur i { background: #ffd36d; box-shadow: 0 0 0 1px var(--gold-dark), 0 0 4px #ffd36d; }
-  .kv { position: absolute; left: 392px; width: 74px; display: flex; justify-content: space-between; align-items: baseline; font: 500 8.5px/1 var(--font-ui); color: var(--ink-muted); }
-  .kv b { font: 400 13px/1 var(--font-display); color: var(--ink); }
-  .guide { position: absolute; left: 389px; top: 232px; width: 78px; height: 60px; border-radius: 8px; display: grid; place-items: center; text-align: center;
-    font: 700 8.5px/1.45 var(--font-ui); color: var(--ink-soft); background: linear-gradient(180deg, #f1e2c6, #f8eedb); border: 1px solid var(--line); box-shadow: inset 0 2px 3px rgba(122,79,44,.15); }
-  .deck { position: absolute; left: 4px; top: 352px; width: 472px; height: 44px; border-radius: 10px; background: var(--woodgrain), linear-gradient(180deg, #9a6a3d, #7a4f2c); box-shadow: inset 0 1.5px 0 rgba(255,226,180,.35); }
-  .tray { position: absolute; left: 8px; top: 355px; width: 464px; height: 33px; border-radius: 8px; background: linear-gradient(180deg, #4a2f1b, #5d3c24); box-shadow: inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(255,226,180,.25); }
-  .ktray { position: absolute; left: 306px; top: 356px; width: 132px; height: 31px; border-radius: 7px; background: linear-gradient(180deg, #3d2615, #4f331f); box-shadow: inset 0 2px 3px rgba(0,0,0,.5); }
-  .ivory { position: absolute; top: 358px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
-    font: 700 9.5px/1 var(--font-ui); color: #4a3221; background: linear-gradient(180deg, #fbf5e6, #ded1b6); border: 1.5px solid #5b431c; box-shadow: inset 0 -3px 0 #c9b893, 0 2px 0 #2d1d10; }
-  .ivory kbd { font: 700 8px/1 var(--font-ui); padding: 2px 4px; border-radius: 3px; background: #4a3221; color: #fbf5e6; }
-  .ivory svg { width: 15px; height: 15px; }
-  .ivory.hold { background: linear-gradient(180deg, #f9e6a8, #e9c56a); }
-  .grip { position: absolute; left: 442px; top: 358px; width: 26px; height: 26px; }
-  /* Layer views (?layer=bg|sprites|hud) used by pinball-layers.html */
+  /* 全部由 07-art/pinball 的 PNG 拼成（按 @2x 载入、显示为逻辑尺寸）；文字是游戏运行时绘制的那一层。 */
+  .stage { --w: 480px; --h: 400px; background: transparent; }
+  .stage img { position: absolute; display: block; }
+  .rot { position: absolute; width: 0; height: 0; }
+  .key { position: absolute; box-sizing: border-box; border-style: solid; }
+  .lbl { position: absolute; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+    font: 700 11px/1 var(--font-ui); color: #3a2712; white-space: nowrap; }
+  .lbl svg { width: 15px; height: 15px; }
+  .tx { position: absolute; white-space: nowrap; line-height: 1; }
+  .tx.c { transform: translateX(-50%); }
+  .tx.r { transform: translateX(-100%); }
+  .d { font-family: var(--font-display); }
+  .guide { position: absolute; left: 389px; top: 232px; width: 78px; height: 60px; box-sizing: border-box; padding: 6px 4px 4px;
+    text-align: center; font: 500 11px/15px var(--font-ui); color: #6b5038; }
+  .pal { position: absolute; left: 413px; top: 304px; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; }
+  .pal .bun { position: absolute; left: -4px; top: -9px; }
+  svg.ov { position: absolute; left: 0; top: 0; overflow: visible; }
+  /* ?layer=base | sprites | hud 只显示对应的层（pinball-layers.html 用） */
   .checker { background: repeating-conic-gradient(#efe6d2 0 25%, #fffaf0 0 50%) 0 0 / 16px 16px; }
-  body[data-layer=bg] .stage > :not(#pf), body[data-layer=sprites] .stage > :not(#pf) { visibility: hidden; }
-  body[data-layer=bg] .stage, body[data-layer=sprites] .stage { background: repeating-conic-gradient(#efe6d2 0 25%, #fffaf0 0 50%) 0 0 / 16px 16px; }
-  body[data-layer=bg] .stage::after, body[data-layer=sprites] .stage::after { display: none; }
-  .field-empty { display: none; }
-  body[data-layer=hud] .field-empty { display: block; }
+  body[data-view=base] [data-l]:not([data-l="1"]):not([data-l="2"]) { display: none; }
+  body[data-view=sprites] [data-l]:not([data-l="3"]):not([data-l="4"]):not([data-l="5"]):not([data-l="6"]):not([data-l="7"]):not([data-l="a"]) { display: none; }
+  body[data-view=hud] [data-l]:not([data-l="8"]):not([data-l="9"]):not([data-l="10"]) { display: none; }
+  body:not([data-view=sprites]) [data-l="a"] { display: none; }
 </style>
 </head>
 <body class="screen">
-<div class="stage">
-  <!-- Backglass -->
-  <div class="backglass"></div>
-  <div class="nameplate"><i data-i="sprout" data-size="22"></i><div><div class="t">花园弹珠台</div><div class="s">田园机械系列</div></div></div>
-  <div class="win enamel" style="left:184px;top:6px;width:142px;height:38px;flex-direction:row;align-items:center;justify-content:space-between"><span class="cap">得分</span><span class="num" style="font-size:22px">34,800</span></div>
-  <div class="win enamel" style="left:332px;top:7px;width:66px;height:36px"><span class="cap">本局</span><span class="num" style="display:flex;align-items:center;gap:3px"><svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#e4ecec" stroke="#fff" stroke-width=".8"/><circle cx="4.5" cy="4.3" r="1.4" fill="#fff"/></svg>×3</span></div>
-  <div class="win enamel" style="left:406px;top:7px;width:64px;height:36px"><span class="cap">倍率</span><span class="num">×2</span></div>
-
-  <!-- Playfield: wooden bed, painted garden (P-PIN-01) and sprites -->
-  <div class="bed"></div>
-  <svg id="pf" class="abs" style="left:0;top:0" width="480" height="400" viewBox="0 0 480 400"></svg>
-  <div class="field-shade"></div>
-  <div class="field-empty checker abs" style="left:94px;top:55px;width:284px;height:289px;border-radius:10px"></div>
-
-  <!-- Left panel: current mission -->
-  <div class="side" style="left:9px;top:56px;width:70px;height:290px"></div>
-  <div class="abs cap8" style="left:9px;top:66px;width:70px">当前任务</div>
-  <div class="medal" style="color:#ffe39b"><i data-i="seed" data-mono data-size="28"></i></div>
-  <div class="abs" style="left:9px;top:145px;width:70px;text-align:center;font:700 13px/1 var(--font-ui)">播种</div>
-  <div class="abs" style="left:9px;top:162px;width:70px;text-align:center;font:500 8.5px/1 var(--font-ui);color:var(--ink-muted)">点亮种灯</div>
-  <div class="abs t-num" style="left:9px;top:175px;width:70px;text-align:center;font-size:13px;color:var(--leaf-dark)">2 / 4</div>
-  <div class="abs dots" style="left:20px;top:192px;gap:5px"><i class="on" style="width:8px;height:8px"></i><i class="on" style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i><i style="width:8px;height:8px"></i></div>
-  <div class="abs" style="left:16px;top:211px;width:56px;border-top:1.5px dotted var(--line-strong)"></div>
-  <div class="mlist">
-    <div class="cur"><i></i>播种</div>
-    <div class="done"><i></i>灌溉</div>
-    <div class="done"><i></i>开花</div>
-    <div class="done"><i></i>丰收</div>
-    <div><i></i>风车挑战</div>
-    <div><i></i>轨道挑战</div>
-  </div>
-
-  <!-- Right panel: run progress -->
-  <div class="side" style="left:386px;top:56px;width:86px;height:290px"></div>
-  <div class="abs cap8" style="left:386px;top:66px;width:86px">本局进度</div>
-  <div class="win enamel" style="left:391px;top:88px;width:76px;height:32px;flex-direction:row;align-items:baseline;justify-content:center;gap:4px"><span class="cap" style="font-size:8px">完成</span><span class="num" style="font-size:20px">3</span><span class="cap" style="font-size:8px">项</span></div>
-  <div class="kv" style="top:132px">场上<b>1 球</b></div>
-  <div class="abs" style="left:392px;top:145px;width:74px;border-top:1px dashed var(--line)"></div>
-  <div class="kv" style="top:151px">最高<b>3,400</b></div>
-  <div class="abs pill wheat" style="left:396px;top:176px;width:66px;justify-content:center"><i data-i="sparkle" data-size="12"></i>丰收多球</div>
-  <div class="abs" style="left:389px;top:206px;width:78px;display:flex;justify-content:center;gap:3px">
-    <span class="pill muted" style="height:17px;font-size:8px;padding:0 5px">发球保护</span>
-  </div>
-  <div class="guide">长按蓄力<br>松手发球<br>点台面击球</div>
-  <span class="abs bun" data-bun="#d98b62" data-size="40" style="left:409px;top:300px"></span>
-
-  <!-- Deck -->
-  <div class="deck"></div>
-  <div class="tray"></div>
-  <div class="ivory" style="left:12px;width:84px"><i data-i="back" data-mono data-size="13" data-sw="2.6"></i>左挡 <kbd>A</kbd></div>
-  <div class="ivory" style="left:101px;width:84px">右挡 <kbd>D</kbd><i data-i="next" data-mono data-size="13" data-sw="2.6"></i></div>
-  <div class="ivory hold" style="left:190px;width:98px">按住蓄力 <kbd>Enter</kbd></div>
-  <div class="ktray"></div>
-  <div class="ivory" style="left:312px;width:36px"><i data-i="minimize" data-mono></i></div>
-  <div class="ivory" style="left:354px;width:36px"><i data-i="sound" data-mono></i></div>
-  <div class="ivory" style="left:396px;width:36px"><i data-i="exit" data-mono></i></div>
-  <svg class="grip" viewBox="0 0 26 26"><g stroke-linecap="round"><path d="M9 22L22 9M14 22L22 14M19 22L22 19" stroke="#2d2018" stroke-width="3"/><path d="M9 22L22 9M14 22L22 14M19 22L22 19" stroke="#f2ce96" stroke-width="1"/></g></svg>
-</div>
-<script src="pinball-geo.js"></script>
+<div class="stage" id="st"></div>
+<script src="../../src/art.js"></script>
+<script src="../../src/games/pinball.js"></script>
 <script>
-  // ?layer=bg | sprites | hud | all (default). pinball-layers.html shows the layers side by side.
-  const G = PinballGeo, layer = new URLSearchParams(location.search).get('layer') || 'all';
-  document.body.dataset.layer = layer;
-  let svg = G.defs();
-  if (layer === 'all' || layer === 'bg') svg += G.background();
-  if (layer === 'all' || layer === 'sprites') svg += G.sprites({
-    lit: [true, true, false, false], cropsDown: 1, hit: 1, raised: [false, true],
-    balls: [[252, 238]],
-  });
-  if (layer === 'sprites') svg += G.anchors();
-  if (layer === 'all') svg += `<g opacity=".5">${[[244, 256, 4], [238, 270, 3], [233, 283, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}</g>`;
-  document.getElementById('pf').innerHTML = svg;
+  const view = new URLSearchParams(location.search).get('layer') || 'all';
+  document.body.dataset.view = view;
+  const st = document.getElementById('st');
+  if (view !== 'all') st.classList.add('checker');
+  const { L, CAB, ART } = Pinball;
+  const DIR = '../../07-art/pinball/png/@2x/';
+  const el = (tag, layer, css, html) => { const e = document.createElement(tag); e.dataset.l = layer; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; st.appendChild(e); return e; };
+  function img(layer, name, x, y, w, h, extra = '') {
+    const i = el('img', layer, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}`);
+    i.src = DIR + name + '.png';
+    return i;
+  }
+  const at = (layer, name, p, w, h, ax, ay, extra) => img(layer, name, p[0] - ax, p[1] - ay, w, h, extra);
+  function flipper(side, angle) {
+    const p = L.PIVOTS[side], d = el('div', '4', `left:${p[0]}px;top:${p[1]}px;transform:rotate(${side ? -angle : angle}rad)`);
+    d.className = 'rot';
+    const i = document.createElement('img');
+    i.src = DIR + 'pin_flipper.png';
+    i.style.cssText = `left:${side ? -62 : -10}px;top:-12px;width:72px;height:24px;${side ? 'transform:scaleX(-1)' : ''}`;
+    d.appendChild(i);
+  }
+  function svgLayer(layer, body) {
+    return el('div', layer, 'position:absolute;left:0;top:0', `<svg class="ov" width="480" height="400" viewBox="0 0 480 400">${body}</svg>`);
+  }
+  // StyleBoxTexture 九宫格：控件矩形 + pad（expand margin），切片 = slice
+  function key(kind, state, r, label) {
+    const tool = kind === 'tool', sl = tool ? [15, 12, 15, 17] : [12, 10, 12, 15], pad = [2, 1, 2, 3];
+    const [x, y, w, h] = r, k = el('div', '9', `left:${x - pad[0]}px;top:${y - pad[1]}px;width:${w + pad[0] + pad[2]}px;height:${h + pad[1] + pad[3]}px;` +
+      `border-width:${sl[1]}px ${sl[2]}px ${sl[3]}px ${sl[0]}px;border-image:url(${DIR}pin_key_${kind}_${state}.png) ${sl[1] * 2} ${sl[2] * 2} ${sl[3] * 2} ${sl[0] * 2} fill stretch`);
+    k.className = 'key';
+    const c = state === 'pressed' ? (tool ? [4, 2, 4, 1] : [6, 2, 6, 1]) : (tool ? [4, 0, 4, 3] : [6, 0, 6, 3]);
+    const t = el('div', '9', `left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:${c[1]}px ${c[2]}px ${c[3]}px ${c[0]}px`, label);
+    t.className = 'lbl';
+  }
+  // 运行时文字：Godot draw_string 的坐标是基线左端
+  function T(text, x, base, size, color, o = {}) {
+    const t = el('span', '10', `left:${x}px;top:${(base - size * .88).toFixed(2)}px;font-size:${size}px;color:${color};${o.css || ''}`, text);
+    t.className = 'tx' + (o.c ? ' c' : '') + (o.r ? ' r' : '') + (o.d ? ' d' : '');
+    if (o.w) t.style.fontWeight = o.w;
+    return t;
+  }
+
+  // ---------------------------------------------------------------- 1 · 台面底图   2 · 机柜外壳
+  img('1', 'pin_field', 94, 55, 284, 289);
+  img('2', 'pin_cabinet_shell', 0, 0, 480, 400);
+
+  // ---------------------------------------------------------------- 3 · 贴地精灵
+  img('3', 'pin_bridge_under', 109, 87, 206, 132);
+  const lit = [true, true, false, false];
+  [0, 2, 3].forEach(i => { if (lit[i]) at('3', 'pin_seed_glow', L.SEEDS[i], 28, 28, 14, 14); at('3', 'pin_seed_lamp_' + (lit[i] ? 1 : 0), L.SEEDS[i], 16, 16, 8, 8); });
+  const knocked = [true, false, true];
+  L.CROPS.forEach((p, i) => at('3', 'pin_radish_' + (knocked[i] ? 1 : 0), p, 16, 24, 8, 16));
+  at('3', 'pin_burrow_0', L.CAVE, 32, 28, 16, 16);
+  ART.ARROWS.forEach(p => at('3', 'pin_lane_arrow_0', p, 12, 10, 6, 5));
+
+  // ---------------------------------------------------------------- 4 · 装置、弹弓、挡板、发射杆
+  ['apricot', 'wisteria', 'marigold'].forEach((k, i) => at('4', `pin_bumper_${k}_${i === 1 ? 1 : 0}`, L.FLOWERS[i], 34, 34, 17, 17));
+  at('4', 'pin_waterwheel', L.WATER, 30, 30, 15, 15, 'transform:rotate(14deg)');
+  at('4', 'pin_windmill', L.WIND, 36, 36, 18, 18, 'transform:rotate(-22deg)');
+  img('4', 'pin_sling_left_0', ART.SLING_BOX[0][0], ART.SLING_BOX[0][1], 48, 58);
+  img('4', 'pin_sling_right_0', ART.SLING_BOX[1][0], ART.SLING_BOX[1][1], 48, 58);
+  flipper(0, L.REST);
+  flipper(1, L.RAISED);
+  img('4', 'pin_plunger_0', 350, 322, 18, 28);
+  // 代码保留：蓄力指针 Rect2(363, y-1.2, 8.2, 2.4)，y = 308 - 56·charge
+  svgLayer('4', `<rect x="363" y="306.8" width="8.2" height="2.4" fill="#4a3221" fill-opacity=".55"/><rect x="363.2" y="307" width="7.8" height="2" fill="#ffe0a4"/><rect x="363.2" y="307" width="7.8" height=".7" fill="#fff6dd"/>`);
+
+  // ---------------------------------------------------------------- 5 · 台面上的球（丰收多球：金色拖尾 + 光圈由代码画）
+  const free = [252, 238];
+  let trail = '';
+  for (let i = 0; i < 6; i++) { const a = [free[0] - 26 + i * 4.2, free[1] - 30 + i * 4.9], b = [a[0] + 4.2, a[1] + 4.9]; trail += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#ffdf9d" stroke-opacity="${((i + 1) / 6 * .26).toFixed(3)}" stroke-width="${1 + i * .6}" stroke-linecap="round"/>`; }
+  svgLayer('5', trail + `<circle cx="${free[0]}" cy="${free[1]}" r="8" fill="#ffce62" fill-opacity=".45"/>`);
+  at('5', 'pin_ball_shadow', [free[0] + 1.6, free[1] + 2.8], 14, 10, 7, 5);
+  at('5', 'pin_ball', free, 12, 12, 6, 6);
+
+  // ---------------------------------------------------------------- 6 · 架空桥面 + SEEDS[1] + 代码桥灯
+  img('6', 'pin_bridge_over', 109, 87, 206, 132);
+  if (lit[1]) at('6', 'pin_seed_glow', L.SEEDS[1], 28, 28, 14, 14);
+  at('6', 'pin_seed_lamp_' + (lit[1] ? 1 : 0), L.SEEDS[1], 16, 16, 8, 8);
+  const head = .55;
+  let lights = '';
+  for (let i = 0; i < 12; i++) {
+    const t = i / 11, [x, y] = Pinball.bridgePoint(t);
+    if (head + .12 >= t && head - .25 <= t) lights += `<circle cx="${x}" cy="${y}" r="3.2" fill="#ffd98f" fill-opacity=".3"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fffbe9"/>`;
+    else lights += `<circle cx="${x}" cy="${y}" r="1.5" fill="#42341e"/>`;
+  }
+  svgLayer('6', lights);
+
+  // ---------------------------------------------------------------- 7 · 桥上的球
+  const ride = Pinball.bridgePoint(head);
+  svgLayer('7', `<circle cx="${ride[0]}" cy="${ride[1]}" r="8" fill="#ffce62" fill-opacity=".45"/>`);
+  at('7', 'pin_ball_shadow', [ride[0] + 3, ride[1] + 8.4], 14, 10, 7, 5);
+  at('7', 'pin_ball', ride, 12, 12, 6, 6);
+
+  // ---------------------------------------------------------------- 8 · 仪表与侧面板
+  img('8', 'pin_backglass', 9, 4, 462, 44);
+  img('8', 'pin_panel_left', 9, 56, 70, 290);
+  img('8', 'pin_panel_right', 386, 56, 86, 290);
+
+  // ---------------------------------------------------------------- 9 · 徽章、奖章、伙伴、按键、手柄
+  img('9', 'pin_badge_sprout', 18, 13, 24, 24);
+  img('9', 'pin_medal_harvest', 18, 87, 52, 52);
+  el('div', '9', '', '<span class="bun" data-bun="#f2c9a0" data-size="40"></span>').className = 'pal';
+  img('9', 'pin_cheer_frame', 408, 299, 42, 42);
+  key('ivory', 'normal', [12, 358, 84, 26], '<i data-i="back" data-mono data-size="13" data-sw="2.6"></i>左挡 A');
+  key('ivory', 'pressed', [101, 358, 84, 26], '右挡 D<i data-i="next" data-mono data-size="13" data-sw="2.6"></i>');
+  key('gold', 'normal', [190, 358, 98, 26], '按住蓄力');
+  key('tool', 'normal', [312, 358, 36, 26], '<i data-i="minimize" data-mono data-size="15"></i>');
+  key('tool', 'normal', [354, 358, 36, 26], '<i data-i="sound" data-mono data-size="15"></i>');
+  key('tool', 'hover', [396, 358, 36, 26], '<i data-i="exit" data-mono data-size="15"></i>');
+  img('9', 'pin_grip_normal', 442, 358, 26, 26);
+  // 本局球位：代码在球座里画 3 颗钢珠（这里用 pin_ball 缩小）
+  for (let i = 0; i < 3; i++) at('9', 'pin_ball', [342.6 + i * 11.2, 36], 7.2, 7.2, 3.6, 3.6);
+  // 倍率灯 (415,39)
+  svgLayer('9', `<circle cx="415" cy="39" r="6" fill="#ffd98f" fill-opacity=".3"/><circle cx="415" cy="39" r="2.4" fill="#fff3c6"/>`);
+  // 进度灯 y=196、状态灯 (399,181)
+  let lamps = '';
+  for (let i = 0; i < 3; i++) { const x = 44 - 12.6 + i * 12.6, on = i < 2; lamps += `<circle cx="${x + .5}" cy="196.9" r="4.1" fill="#4a3221" fill-opacity=".14"/><circle cx="${x}" cy="196" r="3.9" fill="#c6a67c"/><circle cx="${x}" cy="196" r="2.9" fill="${on ? '#f0b06a' : '#efe2c8'}"/>` + (on ? `<circle cx="${x - .7}" cy="195" r="1.2" fill="#fffdf2"/>` : ''); }
+  lamps += `<circle cx="399" cy="181" r="5.8" fill="#e8b45e" fill-opacity=".25"/><circle cx="399" cy="181" r="3.2" fill="#e8b45e"/><circle cx="398.2" cy="180.2" r="1" fill="#fff" fill-opacity=".8"/>`;
+  // 任务列表：当前行底色 + 色条 + 圆点
+  const tints = ['#ffd489', '#8fc6c0', '#f0a7bd', '#f0b06a', '#cbd493', '#e7c98a'], mission = 3;
+  for (let i = 0; i < 6; i++) {
+    const y = 226 + i * 18.6;
+    if (i === mission) lamps += `<rect x="13" y="${y - 2}" width="62" height="16" rx="4" fill="#fdebb0" fill-opacity=".75"/><rect x="13" y="${y - 2}" width="2" height="16" rx="1" fill="${tints[i]}"/>`;
+    lamps += `<circle cx="20" cy="${y + 6}" r="2.4" fill="${i === mission ? tints[i] : i < mission ? '#d1aa52' : '#e3d3b4'}" ${i === mission ? 'stroke="#c9953f" stroke-width=".6"' : ''}/>`;
+    if (i < mission) lamps += `<path d="M18.7 ${y + 6}l1 1.1 1.7-1.9" fill="none" stroke="#fff8e6" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  svgLayer('9', lamps);
+
+  // ---------------------------------------------------------------- 10 · 游戏文字（颜色按奶油纸面板换成墨色）
+  // 铭牌：标题让开徽章，x 从 plate.x+12 移到 plate.x+36，宽度上限 80
+  T('花园弹珠台', 47, 32, 15, '#31422a', { d: 1 });
+  T('G-07', 129, 22, 7.5, 'rgba(109,91,54,.85)', { w: 700 });
+  T('田园机械系列', 129, 34, 6.5, 'rgba(109,91,54,.6)');
+  // 珐琅窗里保持亮色字
+  T('得分', 192, 21, 8, 'rgba(236,226,200,.75)', { w: 700 });
+  T('34800', 315, 40.4, 25, '#7a4f14', { r: 1, d: 1, css: 'opacity:.85' });
+  T('34800', 316, 39, 25, '#ffdf9d', { r: 1, d: 1 });
+  T('本局', 365, 21, 8, 'rgba(236,226,200,.75)', { c: 1, w: 700 });
+  T('倍率', 438, 20, 8, 'rgba(236,226,200,.75)', { c: 1, w: 700 });
+  T('×2', 438, 41, 18, '#ffdf9d', { c: 1, d: 1 });
+  // 左面板
+  T('当前任务', 16, 80, 11, '#4a3221', { w: 700 });
+  T('丰收', 44, 152, 13, '#4a3221', { c: 1, w: 700 });
+  T('击落菜靶', 44, 167, 9, '#8b7457', { c: 1, w: 500 });
+  T('2 / 3', 44, 181, 8, '#4f6b39', { c: 1, w: 700 });
+  ['播种', '灌溉', '开花', '丰收', '风车挑战', '轨道挑战'].forEach((n, i) => T(n, 27, 226 + i * 18.6 + 9.4, 9, i === mission ? '#4a3221' : i < mission ? '#b39f84' : '#6b5038', { w: i === mission ? 700 : 500 }));
+  // 右面板
+  T('本局进度', 394, 80, 11, '#4a3221', { w: 700 });
+  T('完成', 398, 101, 8, 'rgba(236,226,200,.75)', { w: 700 });
+  T('3', 421, 115, 19, '#ffd98d', { d: 1 });
+  T('项', 435, 114, 8, 'rgba(236,226,200,.78)', { w: 700 });
+  T('场上', 396, 137, 8, '#8b7457', { w: 500 });
+  T('2 球', 420, 138, 11, '#4a3221', { d: 1 });
+  T('最高', 396, 156, 8, '#8b7457', { w: 500 });
+  T('3400', 420, 157, 10, '#6b5038', { d: 1 });
+  T('丰收多球', 406, 184.5, 9, '#a8741f', { w: 700 });
+  el('div', '10', '', '长按蓄力<br>松手发球<br>点台面击球').className = 'guide';
+
+  // 精灵层视图：锚点
+  if (view === 'sprites') {
+    const pts = [...L.FLOWERS, ...L.SEEDS, ...L.CROPS, L.WIND, L.WATER, L.CAVE, ...L.PIVOTS, L.SHOOTER];
+    svgLayer('a', pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#e0442e"/><circle cx="${x}" cy="${y}" r="3.2" fill="none" stroke="#e0442e" stroke-width=".7"/>`).join(''));
+  }
 </script>
 <script src="../../src/icons.js"></script>
 <script src="../../src/ui.js"></script>

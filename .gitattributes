@@ -4,3 +4,5 @@
 # These approved originals end with one CRLF after LF text.
 /game/scripts/garden_guard/s2_frozen/model.gd -text whitespace=cr-at-eol
 /research/garden-guard/radish_cat_typing/master.svg -text whitespace=cr-at-eol
+# Preserve the supplier's CRLF CSV in the byte-for-byte V2 archive.
+/design/cute-ui-design-kit/05-asset-specs/asset-list.csv -text whitespace=cr-at-eol

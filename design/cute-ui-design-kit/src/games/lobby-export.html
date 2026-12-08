@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>萝卜游乐园大厅 · 田园游园会 v2 · 导出页</title>
+<style>
+  body { margin: 0; padding: 16px; background: transparent; font: 12px/1.4 "Microsoft YaHei", sans-serif; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .cell { display: flex; flex-direction: column; gap: 4px; }
+  .cell > small { color: #8b7457; }
+  [data-export] { position: relative; line-height: 0; }
+  [data-export] svg { display: block; }
+  body.bg [data-export] { margin: 0; }
+</style>
+<script src="../art.js"></script>
+<script src="lobby.js"></script>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  // Each entry: name, node w/h, pad [l,t,r,b], corner (node coords, without pad), content, stretch, note, svg
+  const L = window.Lobby;
+  const parts = [];
+  function add(name, w, h, pad, corner, content, stretch, note, svgStr, extra) {
+    parts.push({ name, w, h, pad, corner, content, stretch, note, svgStr, extra: extra || {} });
+  }
+  const P0 = [0, 0, 0, 0];
+
+  // ---- header
+  add('lobby_sign', 248, 64, P0, [40, 26, 40, 16], [22, 14, 22, 8], 'stretch',
+    '暖木悬挂招牌（空白奶油纸面，Godot 绘制「萝卜游乐园」与副标题）。节点 HubSign (132,0) 248×64，直接 draw_texture。', L.sign(), { place: '132,0' });
+  for (const st of ['normal', 'hover', 'pressed'])
+    add(`lobby_back_${st}`, 98, 36, P0, [18, 16, 14, 18], [20, 4, 16, 7], 'stretch',
+      `木箭头路牌「返回主线」按钮（${st}）。节点 (24,12) 98×36；文字 13px 粗体 ink #4a3221。`, L.backBtn(st), { place: '24,12' });
+  for (const st of ['normal', 'hover'])
+    add(`lobby_chip_recent${st === 'hover' ? '_hover' : ''}`, 186, 46, [3, 3, 3, 3], [22, 20, 42, 24], [19, 5, 34, 7], 'stretch',
+      `「最近游玩」门票存根（${st}）：右侧 33px 为撕口存根（放 chevron）。节点 (884,12) 186×46。`, L.chipRecent(st), { place: '884,12' });
+  add('lobby_chip_wallet', 168, 46, [3, 3, 3, 3], [44, 20, 24, 24], [44, 5, 12, 7], 'stretch',
+    '金币小钱袋：左侧圆形凹槽放 color/coin（中心 23,22），右上幸运草。节点 (1088,12) 168×46。', L.chipWallet(), { place: '1088,12' });
+
+  // ---- featured
+  for (const tone of Object.keys(L.AWN)) {
+    const a = L.awning(5, tone);
+    add(`lobby_awning_${tone}`, a.w, a.h, P0, [18, 0, 18, 0], null, 'tile-x',
+      `条纹集市遮阳篷（${tone}）+ 木杆。中间 160px 以 32px 为周期无缝平铺（AXIS_STRETCH_MODE_TILE_FIT 横向），高度固定 34。精选大卡用 rose：位置 (12,56) 尺寸 644×34。`, a.svg);
+  }
+  for (const st of ['normal', 'hover'])
+    add(`lobby_frame_wood${st === 'hover' ? '_hover' : ''}`, 160, 120, [5, 4, 5, 7], [36, 36, 36, 36], [8, 8, 8, 8], 'stretch',
+      `今日精选暖木相框（${st}），中心透明（draw_center=false）。用于主卡 620×294 与侧卡 600×141；封面画在 rect.grow(-6) 内，木框盖住封面四角。`, L.frameWood(160, 120, st));
+  add('lobby_note', 175, 121, [4, 8, 4, 6], [72, 20, 26, 24], [16, 14, 16, 14], 'tile',
+    '奶油纸便签 + 左上和纸胶带 + 右下小爱心：精选卡上的文字全部落在这张纸上。中心 77×77 双向平铺（点阵周期 11、虚线周期 7）。主卡 (16,22) 248×250，侧卡 (12,12) 190×117。', L.note(175, 121));
+
+  for (const tape of ['wheat', 'rose'])
+    add(`lobby_note_${tape}`, 175, 121, [4, 8, 4, 6], [72, 20, 26, 24], [16, 14, 16, 14], 'tile',
+      `同 lobby_note，和纸胶带换成 ${tape === 'wheat' ? '麦黄格纹' : '粉色波点'}（效果图：跑灯水果机用 wheat，萝卜空战用 rose）。`, L.note(175, 121, { tape }));
+  add('lobby_ribbon_s', 128, 28, [0, 0, 0, 3], [20, 1, 20, 7], [22, 1, 22, 7], 'stretch',
+    '精选主卡便签上的小号粉色丝带（「游乐园精选」），只横向拉伸；文字 11.5px 粗体奶油色，字间距 2。主卡内 (28,40) 128×28。',
+    Art.svg(128, 31, Art.ribbon(0, 0, 128, 28, { base: '#ec948a', light: '#f8c3b9', dark: '#c96b60', stitch: false })));
+
+  // ---- grid
+  for (const st of ['normal', 'hover', 'locked'])
+    add(`lobby_ticket${st === 'normal' ? '' : '_' + st}`, 179, 104, [4, 4, 4, 7], [24, 18, 56, 56], [22, 10, 60, 6], 'tile-x',
+      `3×2 纸框门票卡壳（${st}）：封面窗口透明（封面画在 (4,4, w-8, h-50)，上角半径 12），底部 46px 奶油纸存根含打孔虚线与两侧半圆缺口${st === 'normal' ? '、右下淡绿萌芽印章' : st === 'locked' ? '、右下锁形印章（存根转灰）' : '（无印章，右下放 lobby_go_hover）'}。横向 TILE_FIT（中段 99px = 虚线 9 × 点阵 11），纵向拉伸。`, L.ticket(179, 104, st));
+  for (const tone of Object.keys(L.TAG))
+    add(`lobby_tag_${tone}`, 88, 22, [8, 7, 2, 3], [22, 11, 10, 11], [24, 2, 8, 3], 'stretch',
+      `价签状态角标（${tone}）：左端穿孔与小绳。卡片右上 (w-100,10) 88×22。`, L.tag(tone));
+  { const f = L.lockFence(8);
+    add('lobby_lock_fence', f.w, f.h, P0, [0, 0, 0, 0], null, 'tile-x',
+      '未解锁白栅栏透明罩：横向无缝平铺（周期 14）。铺在封面底部 (4, 64) 392×32，封面本身做去色。', f.svg); }
+  { const b = L.lockBadge(); add('lobby_lock_badge', b.w, b.h, P0, null, null, 'fixed', '打瞌睡的小锁，挂在栅栏中央（封面中心 x，y=38）。', b.svg); }
+  for (const st of ['normal', 'hover'])
+    add(`lobby_go_${st}`, 30, 30, [2, 2, 2, 3], null, null, 'fixed', `圆形果冻「进入」按钮（${st}），悬停卡片时放在存根右侧 (w-46, h-37)。`, L.goBtn(st));
+
+  // ---- divider
+  add('lobby_section_sign', 176, 30, P0, [30, 14, 16, 16], [32, 3, 10, 6], 'stretch',
+    '「更多游乐项目」木牌，左端萌芽圆章。节点 (24,376) 176×30；右侧放 pill_muted「6 项」。', L.sectionSign(), { place: '24,376' });
+  { const g = L.garland(1);
+    add('lobby_garland', g.w, g.h, P0, [0, 0, 0, 0], null, 'tile-x',
+      '彩旗花环（每段 130px：两枚小花钉之间下垂的绳 + 5 面小旗），横向无缝平铺。分隔带 (212,374) 1040×34 = 8 段。', g.svg); }
+  add('lobby_garland_pin', 14, 14, P0, null, null, 'fixed', '花环两端的小花钉（盖住平铺两端的半朵花）。', Art.svg(14, 14, Art.flower(7, 7, 5, { petal: Art.C.cream, center: Art.C.coin, sw: .9 })));
+  add('lobby_speech', 132, 40, [2, 2, 2, 3], [16, 14, 36, 22], [12, 6, 14, 12], 'stretch',
+    '迎宾伙伴的气泡（例：今天玩点什么呀？），尾巴在右下指向 greeter。', L.speech());
+
+  const wrap = document.getElementById('wrap');
+  // optional filter for re-exporting single parts: lobby-export.html#only=name1,name2
+  const only = (location.hash.match(/only=([^&]+)/) || [])[1];
+  for (const p of parts) {
+    if (only && !only.split(',').includes(p.name)) continue;
+    const [l, t, r, b] = p.pad;
+    const W = p.w + l + r, H = p.h + t + b;
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    const el = document.createElement('div');
+    el.dataset.export = p.name;
+    el.style.width = W + 'px'; el.style.height = H + 'px';
+    el.dataset.visible = `${p.w},${p.h}`;
+    el.dataset.pad = p.pad.join(',');
+    if (p.corner) el.dataset.slice = [p.corner[0] + l, p.corner[1] + t, p.corner[2] + r, p.corner[3] + b].join(',');
+    if (p.content) el.dataset.content = p.content.join(',');
+    el.dataset.stretch = p.stretch;
+    el.dataset.note = p.note;
+    for (const [k, v] of Object.entries(p.extra)) el.dataset[k] = v;
+    el.innerHTML = p.svgStr;
+    const svgEl = el.querySelector('svg');
+    svgEl.setAttribute('width', W); svgEl.setAttribute('height', H);
+    const cap = document.createElement('small');
+    cap.textContent = `${p.name} ${W}×${H}`;
+    cell.appendChild(el); cell.appendChild(cap);
+    wrap.appendChild(cell);
+  }
+</script>
+</body>
+</html>

@@ -2,44 +2,61 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>花园弹珠台 · 分层拆解（给 Codex 组装用）· 480×400</title>
+<title>花园弹珠台 · v2 分层拆解 · 480×400</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <style>
   .stage { --w: 480px; --h: 400px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); }
-  .q { position: absolute; width: 211px; height: 176px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.15); background: #fff; }
-  .q iframe { width: 480px; height: 400px; border: 0; transform: scale(.4396); transform-origin: 0 0; pointer-events: none; }
-  .ql { position: absolute; display: flex; align-items: center; gap: 4px; font: 700 9px/1 var(--font-ui); color: var(--ink); }
-  .ql b { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: var(--leaf); color: #fff; font-size: 8.5px; }
-  .ql span { font-weight: 500; color: var(--ink-muted); font-size: 7.5px; }
-  .note { font-size: 6.2px; line-height: 1.35; padding: 2px 5px; border-width: 1px; border-radius: 4px; max-width: 198px; }
-  .order { position: absolute; left: 436px; top: 20px; width: 38px; display: flex; flex-direction: column; gap: 3px; font: 700 6.6px/1.2 var(--font-ui); color: var(--ink-soft); }
-  .order div { padding: 3px 3px; border-radius: 4px; background: var(--paper-deep); border: 1px solid var(--line); text-align: center; }
-  .order .t { background: none; border: 0; color: var(--ink-muted); padding: 0; }
+  .hd { position: absolute; left: 8px; top: 6px; font: 400 12px/1 var(--font-display); color: var(--ink); letter-spacing: .5px; }
+  .q { position: absolute; width: 182px; height: 152px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--line-strong); box-shadow: 0 2px 0 rgba(122,79,44,.15); background: #fff; }
+  .q iframe { width: 480px; height: 400px; border: 0; transform: scale(.37917); transform-origin: 0 0; pointer-events: none; }
+  .ql { position: absolute; display: flex; align-items: center; gap: 4px; font: 700 8.5px/1 var(--font-ui); color: var(--ink); white-space: nowrap; }
+  .ql b { display: inline-grid; place-items: center; min-width: 14px; height: 14px; padding: 0 3px; box-sizing: border-box; border-radius: 7px; background: var(--leaf); color: #fff; font-size: 7.5px; }
+  .ql span { font-weight: 500; color: var(--ink-muted); font-size: 7px; }
+  .nt { position: absolute; font: 500 6.6px/1.4 var(--font-ui); color: var(--ink-soft); width: 182px; }
+  .nt b { color: var(--ink); }
+  .order { position: absolute; left: 390px; top: 22px; width: 84px; display: flex; flex-direction: column; gap: 3px; }
+  .order .t { font: 700 8px/1 var(--font-ui); color: var(--ink); margin-bottom: 2px; }
+  .order div.l { display: flex; gap: 4px; align-items: flex-start; padding: 3px 4px; border-radius: 6px; background: #fffdf7; border: 1px solid var(--line); font: 500 6.4px/1.35 var(--font-ui); color: var(--ink-soft); }
+  .order div.l i { flex: none; display: inline-grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; background: var(--paper-deep); border: 1px solid var(--line-strong); font: 700 6.5px/1 var(--font-ui); font-style: normal; color: var(--ink); }
+  .order div.l.g1 { background: #f3f8e8; border-color: #cfe3b3; }
+  .order div.l.g2 { background: #fff6dc; border-color: #ead9a8; }
+  .order div.l.g3 { background: #fdf1ea; border-color: #efd2c2; }
+  .order div.l b { color: var(--ink); font-weight: 700; }
+  .arrow { position: absolute; left: 380px; top: 40px; width: 6px; height: 344px; border-radius: 3px; background: linear-gradient(180deg, #e9d7b6, #c6a67c); }
+  .arrow::after { content: ""; position: absolute; left: -3px; bottom: -6px; border: 6px solid transparent; border-top: 7px solid #c6a67c; border-bottom: 0; }
 </style>
 </head>
 <body class="screen">
 <div class="stage">
-  <div class="ql" style="left:8px;top:5px"><b>1</b>静态底图 bake <span>P-PIN-01 + 机柜 P-PIN-02</span></div>
-  <div class="q" style="left:8px;top:20px"><iframe src="pinball.html?layer=bg"></iframe></div>
-  <div class="ql" style="left:223px;top:5px"><b>2</b>精灵层 + 锚点 <span>P-PIN-03…15</span></div>
-  <div class="q" style="left:223px;top:20px"><iframe src="pinball.html?layer=sprites"></iframe></div>
-  <div class="ql" style="left:8px;top:202px"><b>3</b>机柜面板与 HUD <span>UI kit + Godot 文字</span></div>
-  <div class="q" style="left:8px;top:217px"><iframe src="pinball.html?layer=hud"></iframe></div>
-  <div class="ql" style="left:223px;top:202px"><b>4</b>合成效果 <span>pinball.html</span></div>
-  <div class="q" style="left:223px;top:217px"><iframe src="pinball.html"></iframe></div>
+  <div class="hd">花园弹珠台 · v2 分层（全部来自 07-art/pinball）</div>
 
-  <div class="note" style="left:14px;top:174px"><b>只烘焙一次：</b>草地、花坛、小溪、山坡、木栅墙、菜架、发射道。墙线必须压在 WALLS 坐标上。</div>
-  <div class="note" style="left:229px;top:174px"><b>按锚点居中放置。</b>风车、水车按代码旋转；花朵、种灯、菜靶、弹弓按状态换帧。</div>
-  <div class="note" style="left:14px;top:371px"><b>所有文字和数字由 Godot 绘制。</b>面板用 UI kit 九宫格（panel_paper / plate_enamel / keycap）。</div>
-  <div class="note" style="left:229px;top:371px"><b>验收：</b>与 05-asset-specs/pinball-layout-guide.png 叠图，碰撞线 0 偏移。</div>
+  <div class="ql" style="left:8px;top:22px"><b>1–2</b>台面底图 + 机柜外壳</div>
+  <div class="q" style="left:8px;top:36px"><iframe src="pinball.html?layer=base"></iframe></div>
+  <div class="ql" style="left:198px;top:22px"><b>3–7</b>台面精灵 <span>红点 = 代码锚点</span></div>
+  <div class="q" style="left:198px;top:36px"><iframe src="pinball.html?layer=sprites"></iframe></div>
+  <div class="ql" style="left:8px;top:206px"><b>8–10</b>仪表、面板、按键 + 游戏文字</div>
+  <div class="q" style="left:8px;top:220px"><iframe src="pinball.html?layer=hud"></iframe></div>
+  <div class="ql" style="left:198px;top:206px"><b>合成</b>pinball.html</div>
+  <div class="q" style="left:198px;top:220px"><iframe src="pinball.html"></iframe></div>
 
+  <div class="nt" style="left:8px;top:376px"><b>木栅栏中心线压在 WALLS 上</b>，花朵橡胶圈 = 碰撞半径 15，挡板枢轴 (10,12) 对 PIVOTS。</div>
+  <div class="nt" style="left:198px;top:376px"><b>图里没有字。</b>奶油纸面板上的字改用墨色，珐琅窗里的字保持亮色。</div>
+
+  <div class="arrow"></div>
   <div class="order">
-    <div class="t">绘制顺序</div>
-    <div>底图</div><div>种灯 洞穴</div><div>水车 风车</div><div>花朵 弹弓</div><div>球（桥下）</div><div>木桥</div><div>球（桥上）</div><div>挡板</div><div>机柜面板</div>
+    <div class="t">Godot 绘制顺序 ↓</div>
+    <div class="l g1"><i>1</i><span><b>pin_field</b> 台面底图</span></div>
+    <div class="l g1"><i>2</i><span><b>pin_cabinet_shell</b> 窗口透明</span></div>
+    <div class="l g2"><i>3</i><span>桥脚 · 种灯 0/2/3 · 萝卜 · 兔子洞 · 箭头灯</span></div>
+    <div class="l g2"><i>4</i><span>花朵 · 水车 · 风车 · 弹弓 · 挡板 · 发射杆</span></div>
+    <div class="l g2"><i>5</i><span>台面上的球（先画影子）</span></div>
+    <div class="l g2"><i>6</i><span><b>pin_bridge_over</b> · 种灯 1 · 桥灯</span></div>
+    <div class="l g2"><i>7</i><span>桥上的球</span></div>
+    <div class="l g3"><i>8</i><span>仪表条 · 左右面板</span></div>
+    <div class="l g3"><i>9</i><span>徽章 · 奖章 · 伙伴框 · 按键 · 手柄</span></div>
+    <div class="l g3"><i>10</i><span>游戏文字</span></div>
   </div>
 </div>
-<script src="../../src/icons.js"></script>
-<script src="../../src/ui.js"></script>
 </body>
 </html>

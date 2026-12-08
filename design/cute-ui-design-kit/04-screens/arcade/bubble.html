@@ -2,99 +2,141 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>田园泡泡龙 · play_bubble (s5_bubble_view.gd + s5_bubble_cabinet.gd) · 480×400</title>
+<title>田园泡泡龙 · play_bubble · 480×400（v2 机柜与美术合成稿）</title>
 <link rel="stylesheet" href="../../src/kit.css">
 <link rel="stylesheet" href="../../src/screens.css">
 <link rel="stylesheet" href="arcade.css">
 <style>
+  /* Composed only from 07-art/bubble PNGs; every word and number below is live text drawn by the engine. */
   .stage { --w: 480px; --h: 400px; background: transparent; }
-  .body { position: absolute; left: 2px; top: 2px; width: 476px; height: 396px; border-radius: 17px; border: 2px solid #9a7b52; box-shadow: inset 0 2px 0 rgba(255,255,255,.6); }
-  .header { position: absolute; left: 2px; top: 2px; width: 476px; height: 44px; border-radius: 17px 17px 0 0; background: linear-gradient(180deg, rgba(255,250,236,.75), rgba(246,236,214,.4)); border-bottom: 1.5px solid #c9a97a; }
-  .stile { position: absolute; top: 46px; width: 36px; height: 268px; background: var(--woodgrain), linear-gradient(90deg, #d7b27a, #e9cf9f 50%, #d7b27a); }
-  .recess { position: absolute; left: 38px; top: 52px; width: 404px; height: 262px; border-radius: 12px; overflow: hidden; border: 2px solid #9a7b52;
-    box-shadow: inset 0 3px 8px rgba(60,40,20,.35); }
-  .panel2 { position: absolute; border-radius: 12px; background: var(--grain), linear-gradient(180deg, #fffaf0, var(--paper-warm)); border: 1.5px solid #9a7b52; box-shadow: inset 0 1.5px 0 #fff, 0 2px 0 rgba(110,69,39,.3); }
-  .blk { width: 14px; height: 10px; border-radius: 3px; background: var(--paper-dark); box-shadow: inset 0 1px 1px rgba(122,79,44,.3); }
-  .blk.on { background: linear-gradient(180deg, #b2cf8b, var(--leaf)); box-shadow: 0 1px 0 var(--leaf-dark); }
+  .stage img, .stage .px { position: absolute; display: block; }
+  .tile-x { position: absolute; background-repeat: repeat-x; }
+  #hud { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #hud text { font-family: var(--font-ui); }
+  #hud .disp { font-family: var(--font-display); }
 </style>
 </head>
 <body class="screen">
-<div class="stage">
-  <div class="body cab-light"></div>
-  <div class="header"></div>
-  <div class="stile" style="left:2px;border-radius:0 0 0 0"></div>
-  <div class="stile" style="left:442px"></div>
-
-  <!-- header text -->
-  <div class="abs" style="left:14px;top:9px;font:400 17px/1 var(--font-display);color:var(--ink)">田园泡泡龙</div>
-  <div class="abs" style="left:15px;top:30px;font:500 10.5px/1 var(--font-ui);color:var(--ink-muted)">第 3 关</div>
-  <div class="abs" style="left:126px;top:7px;width:172px;text-align:center"><span class="numk" style="font-size:21px">1280</span><span class="capk"> 分</span></div>
-  <div class="abs flex center gap4" style="left:126px;top:30px;width:172px;font:500 10.5px/1 var(--font-ui);color:var(--coin-ink)"><i data-i="coin" data-size="13"></i>预计 45 金币</div>
+<div class="stage" id="stage">
+  <!-- 1 behind the cabinet: pond + vine beam -->
+  <img src="../../07-art/bubble/png/@2x/bub_pond.png" style="left:38px;top:52px;width:404px;height:262px" alt="">
+  <div class="tile-x" style="left:38px;top:52px;width:404px;height:18px;background-image:url(../../07-art/bubble/png/@2x/bub_vine_beam.png);background-size:128px 18px"></div>
+  <!-- 2 cabinet shell -->
+  <img src="../../07-art/bubble/png/@2x/bub_cabinet.png" style="left:0;top:0;width:480px;height:400px" alt="">
+  <!-- 3 danger line + flags -->
+  <div class="tile-x" style="left:43px;top:289.2px;width:394px;height:6px;background-image:url(../../07-art/bubble/png/@2x/bub_danger_line.png);background-size:128px 6px"></div>
+  <img src="../../07-art/bubble/png/@2x/bub_danger_flag_l.png" style="left:37px;top:276px;width:14px;height:18px" alt="">
+  <img src="../../07-art/bubble/png/@2x/bub_danger_flag_r.png" style="left:429px;top:276px;width:14px;height:18px" alt="">
+  <!-- 4 bottom trays, plate, header pieces -->
+  <img src="../../07-art/bubble/png/@2x/bub_gauge_panel.png" style="left:10px;top:320px;width:182px;height:74px" alt="">
+  <img src="../../07-art/bubble/png/@2x/bub_slot_panel.png" style="left:290px;top:320px;width:150px;height:74px" alt="">
+  <img src="../../07-art/bubble/png/@2x/bub_plate.png" style="left:202px;top:371px;width:76px;height:20px" alt="">
+  <img src="../../07-art/bubble/png/@2x/bub_title_tag.png" style="left:4px;top:3px;width:112px;height:44px" alt="">
+  <img src="../../07-art/bubble/png/@2x/bub_score_board.png" style="left:120px;top:1px;width:184px;height:49px" alt="">
+  <div id="sprites"></div>
+  <!-- 5 live engine text and vector marks -->
+  <svg id="hud" width="480" height="400" viewBox="0 0 480 400"></svg>
+  <!-- 6 shared toolbar (add_arcade_toolbar 470, 9, 26 + 设置) and the resize grip -->
   <div class="tb tb-wood" style="left:308px;top:9px;height:26px"><span class="tbtn"><i data-i="settings" data-mono></i></span><span class="tbtn"><i data-i="minimize" data-mono></i></span><span class="tbtn"><i data-i="sound" data-mono></i></span><span class="tbtn"><i data-i="exit" data-mono></i></span></div>
-
-  <!-- play field -->
-  <div class="recess art tone-sky" style="position:absolute"></div>
-  <svg class="abs" style="left:38px;top:52px" width="404" height="262" viewBox="0 0 404 262" id="field"></svg>
-
-  <!-- launcher -->
-  <svg class="abs" style="left:190px;top:296px" width="100" height="74" viewBox="190 296 100 74">
-    <path d="M204 312a36 36 0 0 1 72 0v54h-72z" fill="#e9cf9f" stroke="#9a7b52" stroke-width="2"/>
-    <rect x="222" y="341" width="36" height="25" rx="6" fill="#cf9a5f" stroke="#6e4527" stroke-width="1.6"/>
-    <path d="M240 329L222 300" stroke="#6e4527" stroke-width="6" stroke-linecap="round"/>
-    <path d="M240 329L222 300" stroke="#e8c08a" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="240" cy="329" r="11.5" fill="url(#bR)" stroke="#6e4527" stroke-width="1.5"/>
-    <circle cx="236" cy="325" r="3.5" fill="#fff" opacity=".8"/>
-    <defs><radialGradient id="bR" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd2c8"/><stop offset=".6" stop-color="#e58a7f"/><stop offset="1" stop-color="#b9584e"/></radialGradient></defs>
-  </svg>
-  <div class="abs" style="left:204px;top:372px;width:72px;height:16px;border-radius:5px;background:#4a3221;color:#ffe39b;font:700 9px/16px var(--font-ui);text-align:center">准备发射</div>
-
-  <!-- gauge panel -->
-  <div class="panel2" style="left:12px;top:322px;width:178px;height:68px"></div>
-  <div class="abs flex gap6" style="left:22px;top:333px"><span class="capk" style="width:24px">下压</span>
-    <span class="blk on"></span><span class="blk on"></span><span class="blk on"></span><span class="blk"></span><span class="blk"></span>
-    <span class="capk" style="margin-left:4px;color:var(--ink-soft)">剩 3 次</span></div>
-  <div class="abs flex gap6" style="left:22px;top:358px"><span class="capk" style="width:24px">能量</span>
-    <div class="bar sky" style="width:94px;height:10px"><i style="width:100%"></i></div>
-    <span class="pill leaf" style="height:18px;font-size:10px;padding:0 6px"><span style="width:7px;height:7px;border-radius:50%;background:#93b46a;box-shadow:0 0 5px #93b46a"></span>就绪</span></div>
-
-  <!-- next bubble slot -->
-  <div class="panel2" style="left:292px;top:322px;width:146px;height:68px"></div>
-  <svg class="abs" style="left:303px;top:337px" width="38" height="38" viewBox="0 0 38 38">
-    <circle cx="19" cy="19" r="18" fill="#e9d7b6" stroke="#9a7b52" stroke-width="1.5"/>
-    <circle cx="19" cy="19" r="11.5" fill="url(#bG)" stroke="#6e4527" stroke-width="1.5"/><circle cx="15" cy="15" r="3.5" fill="#fff" opacity=".8"/>
-    <defs><radialGradient id="bG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e3f1c8"/><stop offset=".6" stop-color="#93b46a"/><stop offset="1" stop-color="#5f7d43"/></radialGradient></defs>
-  </svg>
-  <div class="abs" style="left:350px;top:343px;font:700 12px/1 var(--font-ui)">下一颗</div>
-  <div class="abs" style="left:350px;top:363px;font:500 10px/1 var(--font-ui);color:var(--ink-muted)">点击 / X 换色</div>
   <span class="grip" style="left:444px;top:366px"></span>
-
-  <div class="art-tag abs" style="left:44px;top:292px">ART P-BUB-01 · 场地底图</div>
-  <div class="float" style="left:252px;top:186px">悬空掉落 ×4</div>
-  <div class="float" style="left:270px;top:206px;font-size:13px">+120 分</div>
 </div>
 <script>
-  const COL = { r: ['#ffd2c8', '#e58a7f', '#b9584e'], g: ['#e3f1c8', '#93b46a', '#5f7d43'], b: ['#e1f1f4', '#8fb6bf', '#5d8792'], y: ['#fff3c4', '#ffd36d', '#c99a2e'], p: ['#efe4fa', '#b9a2d6', '#7f68a0'] };
-  let defs = '<defs>' + Object.entries(COL).map(([k, c]) => `<radialGradient id="g${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('') + '</defs>';
-  const rows = ['rrggbbyyppggrrbby', 'gryybbpprrggyybb', 'ggrrppyybbrrggpp', 'byyrrggppbbyyrr', 'bbppyygg  rrppgg', 'yrrppg      ggb', ' pp           r'];
-  let s = defs;
-  // flower vine that presses down (花藤)
-  s += '<path d="M0 4q20 10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#6f9a4c" stroke-width="4"/>';
-  for (let x = 12; x < 404; x += 40) s += `<circle cx="${x}" cy="9" r="4" fill="#f4b9a3" stroke="#6e4527" stroke-width="1"/>`;
-  rows.forEach((row, ri) => {
-    [...row].forEach((c, ci) => {
-      if (c === ' ') return;
-      const x = 14 + ci * 23 + (ri % 2 ? 11.5 : 0), y = 26 + ri * 20;
-      s += `<circle cx="${x}" cy="${y}" r="11.2" fill="url(#g${c})" stroke="#6e4527" stroke-width="1.2"/><circle cx="${x - 4}" cy="${y - 4}" r="3.2" fill="#fff" opacity=".75"/>`;
-    });
+  const PNG = n => `../../07-art/bubble/png/@2x/${n}.png`;
+  const NAMES = ['bub_ball_0_red', 'bub_ball_1_green', 'bub_ball_2_blue', 'bub_ball_3_lilac', 'bub_ball_4_yellow', 'bub_ball_5_orange'];
+  const SHADE = ['#ee8189', '#a0d078', '#82c5e8', '#bc9fe8', '#f6d266', '#f4a25b'];
+  const LEFT = 60, CEIL = 74, PITCH = 36, ROW_H = 31.17691454, PIVOT = [240, 329];
+  const pos = (col, row) => [LEFT + (col + .5 * (row & 1)) * PITCH, CEIL + row * ROW_H];
+  const sp = document.getElementById('sprites');
+  const img = (n, x, y, w, h, css = '') => { const i = document.createElement('img'); i.src = PNG(n); i.alt = ''; i.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;${css}`; sp.appendChild(i); return i; };
+  // white FX frame × colour, like CanvasItem.modulate
+  let tid = 0;
+  const tint = (n, x, y, w, h, color, alpha = 1) => {
+    const [r, g, b] = color.match(/\w\w/g).map(v => (parseInt(v, 16) / 255).toFixed(3));
+    const id = 'mod' + tid++;
+    sp.insertAdjacentHTML('beforeend', `<svg class="px" width="${w}" height="${h}" style="left:${x}px;top:${y}px;overflow:visible"><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0 0 ${g} 0 0 0 0 0 ${b} 0 0 0 0 0 ${alpha} 0"/></filter><image href="${PNG(n)}" width="${w}" height="${h}" filter="url(#${id})"/></svg>`);
+  };
+
+  // board (第 3 关, parity 0); '.' = empty, 'g' marks the gold-flagged bubble
+  const BOARD = [
+    '00112244335',
+    '0112244335',
+    '44550011223',
+    '4550011223',
+    '223..4g.550',
+    '23...44.50',
+  ];
+  const GOLD_COLOR = 4;
+  BOARD.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === '.') return;
+    const [x, y] = pos(c, r);
+    const color = ch === 'g' ? GOLD_COLOR : +ch;
+    img(NAMES[color], x - 18, y - 18, 36, 36);
+    if (ch === 'g') img('bub_mark_coin', x - 18, y - 18, 36, 36);
+  }));
+
+  // falling bubbles (悬空掉落) with two faint ghosts, and one pop frame
+  [[118, 212, 2], [146, 236, 2], [104, 252, 3], [134, 262, 2]].forEach(([x, y, c]) => {
+    const r = 18 * .92;
+    img(NAMES[c], x - r, y - 8 - r * .84, r * 1.68, r * 1.68, 'opacity:.18');
+    img(NAMES[c], x - r, y - r, r * 2, r * 2, 'opacity:.95');
   });
-  // falling bubbles (悬空掉落)
-  [[232, 170, 'b'], [256, 186, 'y'], [214, 196, 'b'], [244, 208, 'b']].forEach(([x, y, c]) => { s += `<circle cx="${x}" cy="${y}" r="10" fill="url(#g${c})" stroke="#6e4527" stroke-width="1" opacity=".7"/>`; });
-  // aim line from the pivot (240,329) → field coords (202,277)
-  s += '<path d="M202 277L130 150L84 110" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>';
-  s += '<circle cx="84" cy="110" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3"/>';
-  // warning line (警戒线)
-  s += '<path d="M6 236H398" stroke="#d9675f" stroke-width="1.6" stroke-dasharray="6 5" opacity=".8"/><text x="392" y="231" text-anchor="end" font-size="9" font-weight="700" fill="#b4553c" font-family="Noto Sans SC">警戒线</text>';
-  document.getElementById('field').innerHTML = s;
+  { const [x, y] = pos(4, 4); tint('bub_pop_1', x - 20, y - 20, 40, 40, SHADE[1]); }
+
+  // launcher: base, barrel aimed at the ghost cell, loaded bubble on the pivot
+  const ghost = pos(7, 5);
+  const ang = Math.atan2(ghost[0] - PIVOT[0], PIVOT[1] - ghost[1]) * 180 / Math.PI;
+  img('bub_launcher_base', 208, 324, 64, 40);
+  img('bub_launcher_barrel', 228, 281, 24, 48, `transform-origin:12px 48px;transform:rotate(${ang.toFixed(2)}deg)`);
+  const CUR = 3;
+  img(NAMES[CUR], PIVOT[0] - 14, PIVOT[1] - 14, 28, 28);
+  // next bubble in the cup (rainbow special) + 3 press beads + energy fill + lamp
+  img('bub_ball_rainbow', 322 - 13, 356 - 13, 26, 26);
+  for (let i = 0; i < 3; i++) img('bub_bead_on', 50 + i * 19, 332, 19, 16);
+  { const d = document.createElement('div'); d.className = 'px'; d.style.cssText = `left:54px;top:367px;width:${(89 * 2 / 8).toFixed(1)}px;height:7px;border-style:solid;border-width:0 4px;border-image:url(${PNG('bub_energy_fill')}) 0 8 fill / 0 4px stretch`; sp.appendChild(d); }
+  img('bub_lamp_off', 147, 362, 16, 16);
+
+  // ---------------------------------------------------------------- engine-drawn layer (SVG text + aim marks)
+  const NS = 'http://www.w3.org/2000/svg';
+  const hud = document.getElementById('hud');
+  let h = '';
+  // aim dots: from 50 px (just past the muzzle) to the ghost, spacing 10.5
+  { const shade = SHADE[CUR], dx = ghost[0] - PIVOT[0], dy = ghost[1] - PIVOT[1], len = Math.hypot(dx, dy) - 18;
+    for (let t = 50; t < len; t += 10.5) {
+      const f = 1 - t / len, x = PIVOT[0] + dx / Math.hypot(dx, dy) * t, y = PIVOT[1] + dy / Math.hypot(dx, dy) * t;
+      h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.7 + f * 1.5).toFixed(2)}" fill="#3d2a3f" opacity="${(.13 + f * .17).toFixed(2)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5 + f * 1.4).toFixed(2)}" fill="#d3c0f0" opacity="${(.68 + f * .32).toFixed(2)}"/>`;
+    }
+    // ghost seat
+    h += `<circle cx="${ghost[0]}" cy="${ghost[1].toFixed(1)}" r="16.2" fill="${shade}" opacity=".16"/>`;
+    for (let i = 0; i < 16; i += 2) {
+      const a0 = i / 16 * Math.PI * 2, a1 = (i + 1) / 16 * Math.PI * 2, R = 17;
+      h += `<path d="M${(ghost[0] + R * Math.cos(a0)).toFixed(1)} ${(ghost[1] + R * Math.sin(a0)).toFixed(1)}A${R} ${R} 0 0 1 ${(ghost[0] + R * Math.cos(a1)).toFixed(1)} ${(ghost[1] + R * Math.sin(a1)).toFixed(1)}" fill="none" stroke="#6a5285" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    h += `<circle cx="${ghost[0]}" cy="${ghost[1].toFixed(1)}" r="2.2" fill="#6a5285" opacity=".7"/>`;
+  }
+  // header: title + stage, score + purse + coin-goal bar
+  h += `<text x="14" y="22" class="disp" font-size="16" fill="#4a3826">田园泡泡龙</text>`;
+  h += `<text x="15" y="37" font-size="10.5" font-weight="500" fill="#7a6448">第 3 关</text>`;
+  h += `<text x="212" y="23" text-anchor="middle" class="disp" font-size="20" fill="#4a3826">1280<tspan font-family="Noto Sans SC" font-size="11" font-weight="700" dx="2">分</tspan></text>`;
+  h += `<text x="219" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#896007">预计 45 金币</text>`;
+  h += `<rect x="126" y="41.5" width="${(172 * .42).toFixed(1)}" height="2" rx="1" fill="#d9a53f"/>`;
+  // gauge tray labels
+  h += `<text x="22" y="344" font-size="10.5" font-weight="700" fill="#7a6448">下压</text>`;
+  h += `<text x="149" y="344" font-size="9.5" font-weight="500" fill="#7a6448">剩 2 次</text>`;
+  h += `<text x="22" y="375" font-size="10.5" font-weight="700" fill="#7a6448">能量</text>`;
+  // energy ticks (engine)
+  for (let i = 1; i < 8; i++) { const x = 54 + 89 * i / 8; h += `<path d="M${x.toFixed(2)} 367V374" stroke="#f6ecd6" stroke-opacity=".75" stroke-width="1"/>`; }
+  // slot tray labels
+  h += `<text x="350" y="350" font-size="12" font-weight="700" fill="#4a3826">下一颗</text>`;
+  h += `<text x="350" y="370" font-size="9.5" font-weight="500" fill="#7a6448">点击 / X 换色</text>`;
+  // status plate
+  h += `<text x="240" y="384" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7a6448">待发射</text>`;
+  // reward texts (tier 3 + tier 1)
+  h += `<text x="240" y="238" text-anchor="middle" class="disp" font-size="24" fill="#2a1a0a" opacity=".3" transform="translate(0 4)">悬空掉落 ×4</text>`;
+  h += `<text x="240" y="238" text-anchor="middle" class="disp" font-size="24" fill="#fbc44a" stroke="#54300c" stroke-width="5" stroke-linejoin="round" paint-order="stroke">悬空掉落 ×4</text>`;
+  h += `<text x="240" y="262" text-anchor="middle" class="disp" font-size="15" fill="#a8621d" stroke="#fff3d4" stroke-width="3" stroke-linejoin="round" paint-order="stroke">+80 分</text>`;
+  hud.innerHTML = h;
+  // purse coin icon sits left of the purse text, like draw_header()
+  document.fonts.ready.then(() => { const t = hud.querySelectorAll('text')[3]; const bb = t.getBBox(); img('bub_coin_icon', Math.round(bb.x - 16), 31, 13, 13); });
 </script>
 <script src="../../src/icons.js"></script>
 <script src="../../src/ui.js"></script>

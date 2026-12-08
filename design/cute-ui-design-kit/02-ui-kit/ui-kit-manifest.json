@@ -37,7 +37,7 @@
         "bottom": 18
       },
       "stretch": "tile",
-      "note": "Modal and page background. Centre is paper grain: tile it."
+      "note": "Modal and page background. Centre is dotted journal paper: tile it (dot period 13 px)."
     },
     "panel_paper_stitch": {
       "file": "panel_paper_stitch.png",
@@ -68,7 +68,7 @@
         "bottom": 22
       },
       "stretch": "tile",
-      "note": "Paper with a dashed inner stitch, for the hero card of a page."
+      "note": "Hero card: dashed inner stitch + two washi-tape corners (inside the corner slices). Tile the centre."
     },
     "panel_well": {
       "file": "panel_well.png",
@@ -223,7 +223,7 @@
         "bottom": 12
       },
       "stretch": "tile",
-      "note": "Locked card. Grey out the portrait in code (modulate)."
+      "note": "Locked card (dashed edge). Grey out the portrait in code (modulate)."
     },
     "panel_hud": {
       "file": "panel_hud.png",
@@ -306,7 +306,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Tooltip tail, placed 22px from the left edge, overlapping the bottom border by 2px."
+      "note": "Tooltip tail (rounded), placed 22px from the left edge, overlapping the bottom border by 2px."
     },
     "panel_toast": {
       "file": "panel_toast.png",
@@ -368,7 +368,7 @@
         "bottom": 6
       },
       "stretch": "stretch",
-      "note": "Wooden title plaque with brass nails. Title text in cream with a brown 2px shadow."
+      "note": "Wooden title plaque with flower-shaped brass nails. Title text in cream with a brown 2px shadow."
     },
     "plaque_wood_sm": {
       "file": "plaque_wood_sm.png",
@@ -430,7 +430,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "Enamel score window with brass rim. Arcade cabinets only."
+      "note": "Enamel score window with brass rim and corner rivets. Arcade cabinets only."
     },
     "bar_wood": {
       "file": "bar_wood.png",
@@ -487,7 +487,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "primary button, normal."
+      "note": "primary jelly button, normal."
     },
     "btn_primary_hover": {
       "file": "btn_primary_hover.png",
@@ -518,7 +518,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "primary button, hover."
+      "note": "primary jelly button, hover."
     },
     "btn_primary_pressed": {
       "file": "btn_primary_pressed.png",
@@ -549,7 +549,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "primary button, pressed."
+      "note": "primary jelly button, pressed."
     },
     "btn_primary_disabled": {
       "file": "btn_primary_disabled.png",
@@ -580,7 +580,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "primary button, disabled."
+      "note": "primary jelly button, disabled."
     },
     "btn_secondary_normal": {
       "file": "btn_secondary_normal.png",
@@ -611,7 +611,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "secondary button, normal."
+      "note": "secondary jelly button, normal."
     },
     "btn_secondary_hover": {
       "file": "btn_secondary_hover.png",
@@ -642,7 +642,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "secondary button, hover."
+      "note": "secondary jelly button, hover."
     },
     "btn_secondary_pressed": {
       "file": "btn_secondary_pressed.png",
@@ -673,7 +673,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "secondary button, pressed."
+      "note": "secondary jelly button, pressed."
     },
     "btn_secondary_disabled": {
       "file": "btn_secondary_disabled.png",
@@ -704,7 +704,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "secondary button, disabled."
+      "note": "secondary jelly button, disabled."
     },
     "btn_accent_normal": {
       "file": "btn_accent_normal.png",
@@ -735,7 +735,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "accent button, normal."
+      "note": "accent jelly button, normal."
     },
     "btn_accent_hover": {
       "file": "btn_accent_hover.png",
@@ -766,7 +766,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "accent button, hover."
+      "note": "accent jelly button, hover."
     },
     "btn_accent_pressed": {
       "file": "btn_accent_pressed.png",
@@ -797,7 +797,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "accent button, pressed."
+      "note": "accent jelly button, pressed."
     },
     "btn_accent_disabled": {
       "file": "btn_accent_disabled.png",
@@ -828,7 +828,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "accent button, disabled."
+      "note": "accent jelly button, disabled."
     },
     "btn_danger_normal": {
       "file": "btn_danger_normal.png",
@@ -859,7 +859,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "danger button, normal."
+      "note": "danger jelly button, normal."
     },
     "btn_danger_hover": {
       "file": "btn_danger_hover.png",
@@ -890,7 +890,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "danger button, hover."
+      "note": "danger jelly button, hover."
     },
     "btn_danger_pressed": {
       "file": "btn_danger_pressed.png",
@@ -921,7 +921,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "danger button, pressed."
+      "note": "danger jelly button, pressed."
     },
     "btn_danger_disabled": {
       "file": "btn_danger_disabled.png",
@@ -952,7 +952,7 @@
         "bottom": 8
       },
       "stretch": "stretch",
-      "note": "danger button, disabled."
+      "note": "danger jelly button, disabled."
     },
     "btn_cta_normal": {
       "file": "btn_cta_normal.png",
@@ -983,7 +983,7 @@
         "bottom": 10
       },
       "stretch": "stretch",
-      "note": "Large call to action (开始守护, 进入布阵), normal. Text in the display font."
+      "note": "Large call to action (开始守护, 进入布阵), normal. Two sparkles live in the right corner slice. Text in the display font."
     },
     "btn_cta_hover": {
       "file": "btn_cta_hover.png",
@@ -1014,7 +1014,7 @@
         "bottom": 10
       },
       "stretch": "stretch",
-      "note": "Large call to action (开始守护, 进入布阵), hover. Text in the display font."
+      "note": "Large call to action (开始守护, 进入布阵), hover. Two sparkles live in the right corner slice. Text in the display font."
     },
     "btn_cta_pressed": {
       "file": "btn_cta_pressed.png",
@@ -1045,7 +1045,7 @@
         "bottom": 10
       },
       "stretch": "stretch",
-      "note": "Large call to action (开始守护, 进入布阵), pressed. Text in the display font."
+      "note": "Large call to action (开始守护, 进入布阵), pressed. Two sparkles live in the right corner slice. Text in the display font."
     },
     "btn_cta_disabled": {
       "file": "btn_cta_disabled.png",
@@ -1076,7 +1076,7 @@
         "bottom": 10
       },
       "stretch": "stretch",
-      "note": "Large call to action (开始守护, 进入布阵), disabled. Text in the display font."
+      "note": "Large call to action (开始守护, 进入布阵), disabled. Two sparkles live in the right corner slice. Text in the display font."
     },
     "btn_round_secondary_normal": {
       "file": "btn_round_secondary_normal.png",
@@ -1400,7 +1400,7 @@
         "bottom": 2
       },
       "stretch": "stretch",
-      "note": "Folder tab, active. 6px taller; joins the panel below."
+      "note": "Folder tab, active: 6px taller with a leaf-green top band; joins the panel below."
     },
     "seg_track": {
       "file": "seg_track.png",
@@ -1483,7 +1483,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "toggle_on": {
       "file": "toggle_on.png",
@@ -1504,7 +1504,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "toggle_off_hover": {
       "file": "toggle_off_hover.png",
@@ -1525,7 +1525,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "toggle_on_hover": {
       "file": "toggle_on_hover.png",
@@ -1546,7 +1546,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "toggle_off_disabled": {
       "file": "toggle_off_disabled.png",
@@ -1567,7 +1567,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "toggle_on_disabled": {
       "file": "toggle_on_disabled.png",
@@ -1588,7 +1588,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "Switch (CheckButton icon). Replaces the 已开启/已关闭 CheckBox."
+      "note": "Switch (CheckButton icon). Knob sleeps when off and smiles when on."
     },
     "slider_track": {
       "file": "slider_track.png",
@@ -1661,7 +1661,7 @@
       "slice": null,
       "content": null,
       "stretch": "fixed",
-      "note": "HSlider grabber."
+      "note": "HSlider grabber: cream button with a little flower."
     },
     "slider_knob_hover": {
       "file": "slider_knob_hover.png",
@@ -2503,7 +2503,7 @@
       },
       "content": null,
       "stretch": "tile",
-      "note": "Section rule (dotted). Tile horizontally."
+      "note": "Section rule (round dots, period 8 px). Tile horizontally."
     },
     "rule_dashed": {
       "file": "rule_dashed.png",
@@ -2513,7 +2513,7 @@
       },
       "visible_1x": {
         "w": 160,
-        "h": 4
+        "h": 3
       },
       "pad": {
         "left": 0,
@@ -2529,7 +2529,7 @@
       },
       "content": null,
       "stretch": "tile",
-      "note": "Row separator (dashed). Tile horizontally."
+      "note": "Row separator (soft dashes, period 10 px, 160x3 like v1). Tile horizontally."
     },
     "tile_leaf": {
       "file": "tile_leaf.png",
@@ -2660,6 +2660,375 @@
       "content": null,
       "stretch": "stretch",
       "note": "Rounded icon tile (clay) behind a 21px icon on settings rows."
+    },
+    "ribbon_leaf": {
+      "file": "ribbon_leaf.png",
+      "size_1x": {
+        "w": 208,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 36
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 38,
+        "top": 20,
+        "right": 38,
+        "bottom": 24
+      },
+      "content": {
+        "left": 38,
+        "top": 4,
+        "right": 38,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Ribbon banner (leaf) for level / wave / combo callouts. Stretch horizontally only; the tails live in the corner slices. Text in the display font, cream with a soft shadow."
+    },
+    "ribbon_wheat": {
+      "file": "ribbon_wheat.png",
+      "size_1x": {
+        "w": 208,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 36
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 38,
+        "top": 20,
+        "right": 38,
+        "bottom": 24
+      },
+      "content": {
+        "left": 38,
+        "top": 4,
+        "right": 38,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Ribbon banner (wheat) for level / wave / combo callouts. Stretch horizontally only; the tails live in the corner slices. Text in the display font, cream with a soft shadow."
+    },
+    "ribbon_rose": {
+      "file": "ribbon_rose.png",
+      "size_1x": {
+        "w": 208,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 36
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 38,
+        "top": 20,
+        "right": 38,
+        "bottom": 24
+      },
+      "content": {
+        "left": 38,
+        "top": 4,
+        "right": 38,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Ribbon banner (rose) for level / wave / combo callouts. Stretch horizontally only; the tails live in the corner slices. Text in the display font, cream with a soft shadow."
+    },
+    "ribbon_sky": {
+      "file": "ribbon_sky.png",
+      "size_1x": {
+        "w": 208,
+        "h": 46
+      },
+      "visible_1x": {
+        "w": 200,
+        "h": 36
+      },
+      "pad": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 38,
+        "top": 20,
+        "right": 38,
+        "bottom": 24
+      },
+      "content": {
+        "left": 38,
+        "top": 4,
+        "right": 38,
+        "bottom": 10
+      },
+      "stretch": "stretch",
+      "note": "Ribbon banner (sky) for level / wave / combo callouts. Stretch horizontally only; the tails live in the corner slices. Text in the display font, cream with a soft shadow."
+    },
+    "dropdown_normal": {
+      "file": "dropdown_normal.png",
+      "size_1x": {
+        "w": 172,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 22
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 34,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "OptionButton normal. The arrow is a separate theme icon (dropdown_arrow); leave 34px on the right for it."
+    },
+    "dropdown_hover": {
+      "file": "dropdown_hover.png",
+      "size_1x": {
+        "w": 172,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 22
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 34,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "OptionButton hover. The arrow is a separate theme icon (dropdown_arrow); leave 34px on the right for it."
+    },
+    "dropdown_open": {
+      "file": "dropdown_open.png",
+      "size_1x": {
+        "w": 172,
+        "h": 52
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 38
+      },
+      "pad": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 8
+      },
+      "slice": {
+        "left": 20,
+        "top": 20,
+        "right": 20,
+        "bottom": 22
+      },
+      "content": {
+        "left": 12,
+        "top": 6,
+        "right": 34,
+        "bottom": 6
+      },
+      "stretch": "stretch",
+      "note": "OptionButton open. The arrow is a separate theme icon (dropdown_arrow); leave 34px on the right for it."
+    },
+    "dropdown_arrow": {
+      "file": "dropdown_arrow.png",
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "OptionButton arrow icon (theme icon \"arrow\")."
+    },
+    "tape_leaf": {
+      "file": "tape_leaf.png",
+      "size_1x": {
+        "w": 60,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Washi tape strip (leaf) for pinning cards, photos and notes. Rotate freely in code."
+    },
+    "tape_rose": {
+      "file": "tape_rose.png",
+      "size_1x": {
+        "w": 60,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Washi tape strip (rose) for pinning cards, photos and notes. Rotate freely in code."
+    },
+    "tape_wheat": {
+      "file": "tape_wheat.png",
+      "size_1x": {
+        "w": 60,
+        "h": 20
+      },
+      "visible_1x": {
+        "w": 56,
+        "h": 16
+      },
+      "pad": {
+        "left": 2,
+        "top": 2,
+        "right": 2,
+        "bottom": 2
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Washi tape strip (wheat) for pinning cards, photos and notes. Rotate freely in code."
+    },
+    "bunting_strip": {
+      "file": "bunting_strip.png",
+      "size_1x": {
+        "w": 160,
+        "h": 24
+      },
+      "visible_1x": {
+        "w": 160,
+        "h": 24
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "content": null,
+      "stretch": "tile",
+      "note": "Bunting flags on a straight string. Tile horizontally (8 flags, period 160 px)."
+    },
+    "sparkle_s": {
+      "file": "sparkle_s.png",
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "pad": {
+        "left": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Small sparkle sprite for \"new\", ripe and reward moments."
+    },
+    "heart_s": {
+      "file": "heart_s.png",
+      "size_1x": {
+        "w": 16,
+        "h": 16
+      },
+      "visible_1x": {
+        "w": 14,
+        "h": 14
+      },
+      "pad": {
+        "left": 1,
+        "top": 1,
+        "right": 1,
+        "bottom": 1
+      },
+      "slice": null,
+      "content": null,
+      "stretch": "fixed",
+      "note": "Small heart sprite (favourites, companion mood)."
     }
   }
 }
