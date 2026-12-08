@@ -8,6 +8,7 @@ extends Node2D
 ## 布局常量同时被表现层与入口层引用：改动这里等于改动整个窗口结构。
 
 const Art = preload("res://scripts/garden_guard/s5_bubble_art.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const CANVAS := Vector2(480, 400)
 const BODY := Rect2(2, 2, 476, 396)
@@ -38,6 +39,10 @@ func _draw() -> void:
 	draw_ms = snappedf((Time.get_ticks_usec() - started) / 1000.0, .01)
 
 func paint(c: CanvasItem) -> void:
+	var cabinet := Journal.texture("scene/bubble/bub_cabinet")
+	if cabinet != null:
+		paint_v2(c, cabinet)
+		return
 	body(c)
 	recess(c)
 	pocket(c)
@@ -45,6 +50,32 @@ func paint(c: CanvasItem) -> void:
 	launcher_base(c)
 	carvings(c)
 	outline(c)
+
+## 小院手账 V2 静态机柜分层：池塘底 → 顶部花藤 → 浅原木外壳 → 顶栏/底栏静板。
+## 动态元素（泡泡、炮台、豆、能量、铭牌、文字、工具栏与缩放手柄）全部在视图层叠加。
+func paint_v2(c: CanvasItem, cabinet: Texture2D) -> void:
+	var pond := Journal.texture("scene/bubble/bub_pond")
+	if pond != null:
+		c.draw_texture_rect(pond, RECESS, false)
+	var vine := Journal.texture("scene/bubble/bub_vine_beam")
+	if vine != null:
+		# @2x 256×36 平铺带：缩 0.5 使逻辑周期保持 128×18 且像素不糊。
+		c.draw_set_transform(RECESS.position, 0.0, Vector2(0.5, 0.5))
+		c.draw_texture_rect(vine, Rect2(Vector2.ZERO, Vector2(RECESS.size.x * 2.0, 36.0)), true)
+		c.draw_set_transform(Vector2.ZERO)
+	c.draw_texture_rect(cabinet, Rect2(Vector2.ZERO, CANVAS), false)
+	var title_tag := Journal.texture("scene/bubble/bub_title_tag")
+	if title_tag != null:
+		c.draw_texture_rect(title_tag, Rect2(4, 3, 112, 44), false)
+	var score_style := Journal.style("scene/bubble/bub_score_board")
+	if score_style != null:
+		c.draw_style_box(score_style, Rect2(120, 0, 184, 48))
+	var gauge := Journal.texture("scene/bubble/bub_gauge_panel")
+	if gauge != null:
+		c.draw_texture_rect(gauge, Rect2(10, 320, 182, 74), false)
+	var slot := Journal.texture("scene/bubble/bub_slot_panel")
+	if slot != null:
+		c.draw_texture_rect(slot, Rect2(290, 320, 150, 74), false)
 
 ## 整块木料：顶栏横纹、底栏横纹、左右立梃竖纹，接缝处压一条暗线。
 func body(c: CanvasItem) -> void:

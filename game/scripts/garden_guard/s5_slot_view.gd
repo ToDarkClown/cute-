@@ -1170,8 +1170,8 @@ const FRUIT_SAMPLES := [
 	{"name": "大满贯", "stop": 9, "special": "grand_slam", "bets": {}},
 	{"name": "大满贯 · 高额投入", "stop": 9, "special": "grand_slam", "stake": 1000, "bets": {}},
 	{"name": "开火车 24 节 · 最长", "stop": 9, "special": "train", "cars": 24, "bets": {}},
-	{"name": "左小篮球鸡 · 额外大三元", "stop": 2, "special": "large_triple", "bets": {}},
-	{"name": "右小篮球鸡 · 额外小三元", "stop": 4, "special": "small_triple", "bets": {}},
+	{"name": "左小鸡太美 · 额外大三元", "stop": 2, "special": "large_triple", "bets": {}},
+	{"name": "右小鸡太美 · 额外小三元", "stop": 4, "special": "small_triple", "bets": {}},
 	{"name": "超级大奖 · 全圈派奖", "stop": 3, "special": "chicken_super", "bets": {0: 500, 2: 0, 7: 0}},
 ]
 
@@ -2204,7 +2204,7 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 		draw_texture_rect(portrait, fitted_portrait(portrait, at, extent), false, shade)
 		draw_multiplier_tag(inner, int(tile[1]), bet > 0, dim, center_chicken)
 		if center_chicken:
-			# 中央篮球鸡是超级大奖的入口：一顶极简的铜冠，只做标记。
+			# 中央鸡太美是超级大奖的入口：一顶极简的铜冠，只做标记。
 			var crown := inner.position + Vector2(29, 4)
 			draw_colored_polygon(PackedVector2Array([
 				crown + Vector2(-8, 0), crown + Vector2(-6, -5), crown + Vector2(-2, -2),

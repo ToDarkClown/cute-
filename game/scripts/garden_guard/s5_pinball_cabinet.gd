@@ -6,6 +6,7 @@ extends Node2D
 
 const Layout = preload("res://scripts/garden_guard/s5_pinball_layout.gd")
 const Art = preload("res://scripts/garden_guard/s5_pinball_art.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const FIELD := Rect2(94, 55, 284, 289)
 const BED := Rect2(82, 44, 302, 308)
@@ -32,25 +33,51 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var started := Time.get_ticks_usec()
-	cabinet()
-	backglass()
-	side_panels()
-	bed()
-	paint_field()
-	path_art()
-	creek_art()
-	printed_motifs()
-	planters()
-	crop_shelf()
-	rails()
-	slings()
-	bridge()
-	cave_base()
-	device_mounts()
-	shooter_lane()
-	drain_mouth()
-	apron()
+	var shell := Journal.texture("scene/pinball/pin_cabinet_shell")
+	if shell != null:
+		paint_v2(shell)
+	else:
+		cabinet()
+		backglass()
+		side_panels()
+		bed()
+		paint_field()
+		path_art()
+		creek_art()
+		printed_motifs()
+		planters()
+		crop_shelf()
+		rails()
+		slings()
+		bridge()
+		cave_base()
+		device_mounts()
+		shooter_lane()
+		drain_mouth()
+		apron()
 	draw_ms = snappedf((Time.get_ticks_usec() - started) / 1000.0, .01)
+
+## 小院手账 V2 静态机台：底图 → 蜂蜜木外壳（窗洞透明带内影）→ 下层高架桥 → 顶表与奶油纸侧板。
+func paint_v2(shell: Texture2D) -> void:
+	var field := Journal.texture("scene/pinball/pin_field")
+	if field != null:
+		draw_texture_rect(field, FIELD, false)
+	draw_texture_rect(shell, Rect2(0, 0, 480, 400), false)
+	var bridge_under := Journal.texture("scene/pinball/pin_bridge_under")
+	if bridge_under != null:
+		draw_texture_rect(bridge_under, Rect2(109, 87, 206, 132), false)
+	var bg := Journal.texture("scene/pinball/pin_backglass")
+	if bg != null:
+		draw_texture_rect(bg, BACKGLASS, false)
+	var left_p := Journal.texture("scene/pinball/pin_panel_left")
+	if left_p != null:
+		draw_texture_rect(left_p, LEFT_PANEL, false)
+	var right_p := Journal.texture("scene/pinball/pin_panel_right")
+	if right_p != null:
+		draw_texture_rect(right_p, RIGHT_PANEL, false)
+	var badge := Journal.texture("scene/pinball/pin_badge_sprout")
+	if badge != null:
+		draw_texture_rect(badge, Rect2(18, 13, 24, 24), false)
 
 # ---------------------------------------------------------------- 机柜
 

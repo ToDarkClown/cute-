@@ -208,11 +208,25 @@ func test_settlement() -> void:
 		"settlement pays the V3 quote once and records completed missions")
 	check(store.save(model.state) and store.load_state().camp.activity_result.missions == 4, "mission summary survives disk reload")
 
+func test_v2_contrast() -> void:
+	var PinballView := preload("res://scripts/garden_guard/s5_pinball_view.gd")
+	var bg := Color("61906e")
+	var lum := func(c: Color) -> float:
+		return 0.2126 * pow(c.r, 2.2) + 0.7152 * pow(c.g, 2.2) + 0.0722 * pow(c.b, 2.2)
+	var bg_l: float = lum.call(bg)
+	var fg_l: float = lum.call(PinballView.ENAMEL_LABEL)
+	var sh_l: float = lum.call(PinballView.ENAMEL_SHADOW)
+	var direct_contrast: float = (maxf(fg_l, bg_l) + 0.05) / (minf(fg_l, bg_l) + 0.05)
+	var outline_contrast: float = (maxf(fg_l, sh_l) + 0.05) / (minf(fg_l, sh_l) + 0.05)
+	check(direct_contrast >= 3.4 and outline_contrast >= 10.0,
+		"V2 enamel gauge labels maintain high contrast (direct=%.2f, outline=%.2f)" % [direct_contrast, outline_contrast])
+
 func run() -> void:
 	test_launch()
 	test_physics()
 	test_missions()
 	test_settlement()
+	test_v2_contrast()
 	var simulation := test_regression()
 	var result := {"assertions": checks, "failures": failures, "simulation": simulation}
 	var out := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)

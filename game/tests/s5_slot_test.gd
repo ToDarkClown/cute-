@@ -127,7 +127,7 @@ func check_rules() -> void:
 		var expected := 0 if tile[0] == Slots.REPLAY else int(all_bets[int(tile[0])] * tile[1])
 		check(Slots.prize_for_lamp(sample, index) == expected, "fruit pays the landed multiplier")
 	check(Slots.FRUIT_ACTORS.slice(0, 2) == ["deepseek", "claude"] and
-		Slots.FRUIT_LABELS.slice(0, 2) == ["篮球鸡", "萝卜猫"], "fruit betting slots show chicken first and cat second")
+		Slots.FRUIT_LABELS.slice(0, 2) == ["鸡太美", "萝卜猫"], "fruit betting slots show chicken first and cat second")
 	var m := Model.new()
 	m.start_mission()
 	m.state.mode = "pet"

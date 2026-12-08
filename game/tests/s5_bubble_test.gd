@@ -6,6 +6,7 @@ const Bubble = Deluxe.Bubble
 const Grid = Bubble.Grid
 const Model = preload("res://scripts/garden_guard/model.gd")
 const Store = preload("res://scripts/garden_guard/save_store.gd")
+const BubbleView = preload("res://scripts/garden_guard/s5_bubble_view.gd")
 var failures: Array[String] = []
 var assertions := 0
 var economy := {}
@@ -383,6 +384,19 @@ func economy_check() -> void:
 				"coins_per_minute": coins * 60.0 / seconds, "avg_stage": stages / float(runs), "rounds": rounds}
 		economy["aimed" if careful else "random"] = summary
 
+func view_orphan_check() -> void:
+	var before := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	for i in range(4):
+		var view := BubbleView.new()
+		view.configure(Deluxe.new_game("play_bubble", 42 + i, false), ThemeDB.fallback_font, 0)
+		root.add_child(view)
+		await process_frame
+		view.queue_free()
+		await process_frame
+		await process_frame
+	var after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	expect(after == before, "repeated bubble view lifecycles leak zero orphan nodes (%d -> %d)" % [before, after])
+
 func run() -> void:
 	generated_boards()
 	trajectory()
@@ -390,6 +404,7 @@ func run() -> void:
 	pressure()
 	previews()
 	saves()
+	await view_orphan_check()
 	if "--economy" in OS.get_cmdline_user_args():
 		economy_check()
 	if DisplayServer.get_name() != "headless":
@@ -584,6 +599,7 @@ func visual() -> void:
 	var first_arena: Control = app.desktop_view.get_child(0)
 	# Compare cabinet counts, then verify the first tree was released.
 	var node_baseline := get_node_count()
+	var orphan_baseline := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	var memory_before := OS.get_static_memory_usage()
 	for i in range(4):
 		app.desktop_view.exit_activity()
@@ -593,7 +609,10 @@ func visual() -> void:
 		await frames()
 	expect(not is_instance_valid(first_arena), "closing the cabinet frees its effect and audio children")
 	expect(get_node_count() <= node_baseline + 2, "repeated opens do not grow the scene tree")
+	var orphan_after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	expect(orphan_after <= orphan_baseline, "repeated opens do not leak orphan nodes (%d -> %d)" % [orphan_baseline, orphan_after])
 	performance.reopen = {"cycles": 4, "nodes_before": node_baseline, "nodes_after": get_node_count(),
+		"orphans_before": orphan_baseline, "orphans_after": orphan_after,
 		"tracked_memory_before": memory_before, "tracked_memory_after": OS.get_static_memory_usage()}
 	expect(app.model.state.profile.coins == coins + payout, "repeated mid-round exits leave the wallet unchanged")
 	app.desktop_view.exit_activity()

@@ -69,8 +69,9 @@ func setup(controller: Node, companion: Control) -> void:
 	cues.music_stream("boss")
 	if app.model.camp_goals.sky_run != null:
 		input_ready = not activity().paused
-	owner_view.add_window_drag_region(self, Rect2(9, 7, 244, 49), false)
+	owner_view.add_window_drag_region(self, Rect2(9, 7, 214, 49), false)
 	owner_view.add_arcade_toolbar(self, 389, 17, 29)
+	dress_sky_toolbar()
 	mouse_exited.connect(func(): pointer = Vector2.INF)
 	get_window().focus_exited.connect(on_focus_left)
 	build_controls()
@@ -121,10 +122,12 @@ func build_controls() -> void:
 				action("SkyLaunch", "出发", Rect2(92, 385, 216, 44), launch.bind(int(active.stage), active.loadout), true)
 				action("SkySelect", "重选关卡", Rect2(92, 441, 216, 36), show_selection)
 			else:
-				pause_button = action("SkyPause", "Ⅱ", Rect2(309, 17, 35, 29), toggle_pause)
+				pause_button = action("SkyPause", "Ⅱ", Rect2(227, 17, 36, 29), toggle_pause)
 				pause_button.tooltip_text = "暂停 / 继续（P）"
-				super_button = action("SkySuper", "脉冲", Rect2(295, 556, 82, 30), fire_super)
+				dress_sky_dark_key(pause_button)
+				super_button = action("SkySuper", "脉冲", Rect2(282, 553, 80, 30), fire_super, true)
 				super_button.tooltip_text = "丰收脉冲（空格 / 右键）"
+				dress_sky_cta(super_button)
 		"clear", "lost":
 			var run: Battle = app.model.camp_goals.sky_run
 			if run != null and run.phase == "death":
@@ -139,9 +142,26 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 	button.name = id
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_font_size_override("font_size", 17 if rect.size.y >= 35 else 13)
+	if primary and id in ["SkyLaunch", "SkyContinue"]:
+		var ok := false
+		for state in Kit.Journal.STATES:
+			var base := Kit.Journal.style("btn_accent_" + state)
+			if base != null:
+				ok = true
+				var copy := base.duplicate() as StyleBoxTexture
+				copy.content_margin_left = 14
+				copy.content_margin_right = 14
+				button.add_theme_stylebox_override(state, copy)
+		if ok:
+			if button.has_theme_stylebox_override("pressed"):
+				button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+			for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+				button.add_theme_color_override(slot, Color("3c2414"))
+			button.add_theme_color_override("font_disabled_color", Color("8f7d68"))
+			return button
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		var style := StyleBoxFlat.new()
-		style.set_corner_radius_all(8)
+		style.set_corner_radius_all(9)
 		style.set_border_width_all(1)
 		style.content_margin_left = 14
 		style.content_margin_right = 14
@@ -159,6 +179,60 @@ func action(id: String, label: String, rect: Rect2, pressed: Callable, primary :
 		button.add_theme_color_override(state, Color("30242b") if primary else CREAM)
 	button.add_theme_color_override("font_disabled_color", Color("a2a597"))
 	return button
+
+func dress_sky_toolbar() -> void:
+	var row := get_node_or_null("ArcadeToolbar")
+	if row == null:
+		return
+	for child in row.get_children():
+		if child is Button:
+			dress_sky_dark_key(child)
+
+func dress_sky_dark_key(control: Button) -> void:
+	control.set_meta("icon_ink", Color("f7dda4"))
+	for state in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
+		var style := StyleBoxFlat.new()
+		style.set_corner_radius_all(8)
+		style.set_border_width_all(1)
+		style.bg_color = Color("2d2632")
+		style.border_color = Color("c8a05c")
+		if state == "hover":
+			style.bg_color = Color("3d3444")
+			style.border_color = Color("e8c47e")
+		elif state == "pressed" or state == "hover_pressed":
+			style.bg_color = Color("201b24")
+			style.border_color = Color("b28a46")
+		elif state == "disabled":
+			style.bg_color = Color("28242b")
+			style.border_color = Color("6b5d49")
+		control.add_theme_stylebox_override(state, style)
+	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		control.add_theme_color_override(slot, Color("f7dda4"))
+	control.add_theme_color_override("font_disabled_color", Color("8f816a"))
+
+func dress_sky_cta(control: Button) -> void:
+	for state in ["normal", "hover", "pressed"]:
+		var base := Kit.Journal.style("btn_cta_" + state)
+		if base != null:
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 10
+			copy.content_margin_right = 10
+			copy.content_margin_top = 2
+			copy.content_margin_bottom = 4
+			control.add_theme_stylebox_override(state, copy)
+	var dis := StyleBoxFlat.new()
+	dis.bg_color = Color("352e3a")
+	dis.border_color = Color("736352")
+	dis.set_border_width_all(1)
+	dis.set_corner_radius_all(12)
+	dis.content_margin_left = 10
+	dis.content_margin_right = 10
+	control.add_theme_stylebox_override("disabled", dis)
+	if control.has_theme_stylebox_override("pressed"):
+		control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
+	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		control.add_theme_color_override(slot, Color("fffaf0"))
+	control.add_theme_color_override("font_disabled_color", Color("a89c92"))
 
 func choose(stage: int) -> void:
 	selected = stage
@@ -476,43 +550,85 @@ func draw_banner(run: Battle) -> void:
 func draw_toast(run: Battle) -> void:
 	var t := clampf(run.notice_left / 1.1, 0.0, 1.0)
 	var alpha := minf(1.0, t * 3.2)
-	var at := Vector2(22, 528)
-	draw_rect(Rect2(at.x - 8, at.y - 15, 168, 22), Color(.09, .11, .12, .62 * alpha))
-	draw_circle(at + Vector2(0, -4), 4.0, Color(1, .86, .5, alpha), true, -1, true)
-	art.title(run.notice, at, 12, Color(1, .93, .76, alpha))
+	var at := Vector2(28, 526)
+	var text_w: float = app.ui_theme.default_font.get_string_size(run.notice, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	var pill := StyleBoxFlat.new()
+	pill.bg_color = Color(0.16, 0.14, 0.18, 0.84 * alpha)
+	pill.border_color = Color(0.78, 0.63, 0.36, 0.90 * alpha)
+	pill.set_border_width_all(1)
+	pill.set_corner_radius_all(11)
+	pill.anti_aliasing = true
+	draw_style_box(pill, Rect2(14, at.y - 16, clampf(text_w + 34.0, 130.0, 340.0), 23))
+	var d := at + Vector2(-7, -4.5)
+	draw_colored_polygon(PackedVector2Array([d + Vector2(0, -4.2), d + Vector2(3.6, 0),
+		d + Vector2(0, 4.2), d + Vector2(-3.6, 0)]), Color(1, .84, .46, alpha))
+	art.title(run.notice, at + Vector2(2, 0), 12, Color(1, .95, .82, alpha))
+
+static func energy_pips(energy_value: float) -> int:
+	return clampi(int(floor(energy_value / 20.0)), 0, 5)
+
+func pulse_hud_state(run: Battle) -> Dictionary:
+	return {
+		"pips": energy_pips(float(run.energy)),
+		"ready": run.energy >= 100,
+		"bar_units": clampf(energy_display / 20.0, 0.0, 5.0),
+	}
 
 func draw_hud(run: Battle) -> void:
-	draw_rect(Rect2(8, 556, 384, 47), Color("251f26"))
-	draw_rect(Rect2(18, 558, 364, 30), Color(.08, .07, .11, .88))
+	var bar := StyleBoxFlat.new()
+	bar.bg_color = Color("28212be8")
+	bar.border_color = Color("9c7c4c")
+	bar.set_border_width_all(1)
+	bar.set_corner_radius_all(11)
+	bar.anti_aliasing = true
+	draw_style_box(bar, Rect2(8, 549, 384, 38))
 	for index in range(Tuning.HULL_MAX):
-		var at := Vector2(36 + index * 22, 573)
+		var at := Vector2(30 + index * 22, 563)
 		var alive: bool = float(index) < hull_display
 		var pop: float = 1.0
 		if index < run.hull and float(index) + 1.0 > hull_display:
 			pop = 1.0 + (float(index) + 1.0 - hull_display) * .5
-		var ink: Color = Color("ffcf82") if alive else Color("4e3d46")
+		var ink: Color = Color("f2a89c") if alive else Color("544752")
 		if run.hurt_flash > .18 and index == run.hull:
-			ink = Color("ff8f6a")
+			ink = Color("ff7f64")
 		draw_set_transform(at, 0.0, Vector2(pop, pop))
-		draw_colored_polygon(PackedVector2Array([Vector2(0, -8), Vector2(6, 2), Vector2(0, 8), Vector2(-6, 2)]), ink)
-		draw_colored_polygon(PackedVector2Array([Vector2(0, -4), Vector2(3, 2), Vector2(0, 5), Vector2(-3, 2)]),
-			Color(.11, .09, .13) if alive else Color(.07, .06, .09))
+		if alive:
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -7.5), Vector2(6.5, 0), Vector2(0, 7.5), Vector2(-6.5, 0)]),
+				Color("ffdfd6"))
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -6.2), Vector2(5.4, 0), Vector2(0, 6.2), Vector2(-5.4, 0)]), ink)
+		else:
+			draw_polyline(PackedVector2Array([Vector2(0, -6.5), Vector2(5.6, 0), Vector2(0, 6.5), Vector2(-5.6, 0), Vector2(0, -6.5)]),
+				ink, 1.5, true)
 		draw_set_transform(Vector2.ZERO)
-	var meter := Rect2(122, 568, 132, 9)
-	draw_rect(meter, Color("3c3746"))
-	var fill := meter
-	fill.size.x *= clampf(energy_display * .01, 0.0, 1.0)
-	draw_rect(fill, MINT if run.energy < 100 else GOLD)
-	for index in range(1, 5):
-		var x := meter.position.x + meter.size.x * .2 * float(index)
-		draw_line(Vector2(x, meter.position.y), Vector2(x, meter.end.y), Color(.13, .12, .16, .8), 1)
-	if energy_glow > 0.0:
-		var shine := fposmod(preview_clock * .6, 1.0)
-		draw_rect(Rect2(meter.position.x + meter.size.x * shine, meter.position.y, 12, meter.size.y),
-			Color(1, 1, .82, .28 * energy_glow))
-		draw_rect(meter.grow(1.5), Color(1, .86, .48, .55 * energy_glow), false, 1)
-	art.title("脉冲", Vector2(122, 588), 10, Color(.86, .92, .84, .8))
-	if run.energy >= 100:
-		art.title("就绪", Vector2(258, 588), 10, Color(1, .86, .48, .9), true)
-	if is_instance_valid(super_button) and run.energy >= 100:
-		draw_rect(Rect2(293, 554, 86, 34), Color(1, .84, .46, .35), false, 2)
+	art.title("耐久", Vector2(22, 583), 10, Color(.90, .86, .80, .85))
+	var seg_x := 112.0
+	var seg_y := 559.0
+	var seg_w := 23.0
+	var seg_gap := 4.0
+	var seg_h := 9.0
+	var filled_units := clampf(energy_display / 20.0, 0.0, 5.0)
+	var ready_all := run.energy >= 100
+	for index in range(5):
+		var rect := Rect2(seg_x + index * (seg_w + seg_gap), seg_y, seg_w, seg_h)
+		var frac := clampf(filled_units - float(index), 0.0, 1.0)
+		var slot := StyleBoxFlat.new()
+		slot.bg_color = Color("362f3e")
+		slot.border_color = Color("998a7c") if frac <= 0.0 else (Color("f5cd82") if ready_all else Color("cbe4ed"))
+		slot.set_border_width_all(1)
+		slot.set_corner_radius_all(4)
+		slot.anti_aliasing = true
+		draw_style_box(slot, rect)
+		if frac > 0.02:
+			var fill_box := StyleBoxFlat.new()
+			fill_box.bg_color = GOLD if ready_all else Color("98cde0")
+			fill_box.set_corner_radius_all(3)
+			fill_box.anti_aliasing = true
+			draw_style_box(fill_box, Rect2(rect.position + Vector2(1, 1), Vector2((rect.size.x - 2.0) * frac, rect.size.y - 2.0)))
+	var pips := energy_pips(float(run.energy))
+	art.title("%d/5" % pips, Vector2(seg_x + 5.0 * (seg_w + seg_gap) + 2.0, 568), 11,
+		GOLD if ready_all else Color(.88, .86, .84, .92))
+	art.title("脉冲", Vector2(seg_x, 583), 10, Color(.90, .86, .80, .85))
+	if ready_all:
+		art.title("就绪", Vector2(seg_x + 36, 583), 10, GOLD)
+	if is_instance_valid(super_button) and ready_all:
+		draw_rect(Rect2(280, 551, 84, 34), Color(1, .84, .46, .35), false, 2)

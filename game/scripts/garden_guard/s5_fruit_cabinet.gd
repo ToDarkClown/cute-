@@ -53,7 +53,7 @@ const AMBER_HOT := Color("ffc39a")
 const AMBER_DEAD := Color("40180b")
 const MINT := Color("b8dd9a")
 
-## 派奖格与中央篮球鸡：深红珐琅。
+## 派奖格与中央鸡太美：深红珐琅。
 const RED_ENAMEL := Color("7d2a1d")
 const RED_ENAMEL_LIGHT := Color("a13a26")
 const GOLD_FACE := Color("f8d79c")

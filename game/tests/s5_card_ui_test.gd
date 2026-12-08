@@ -119,7 +119,7 @@ func check_pet_menu(large: bool) -> void:
 	var suffix := "_large" if large else ""
 	check(app.companion_menu.visible and app.companion_menu.size.x<=580,"pet menu stays compact")
 	check(body.find_children("*","ScrollContainer",true,false).is_empty(),"main pet menu never scrolls")
-	for action in ["摸摸","喂食","休息","更换伙伴","更换装扮","桌面家具","桌宠设置","切换打字模式","返回游戏","隐藏桌宠"]:
+	for action in ["摸摸","喂食","休息","更换伙伴","更换装扮","桌面家具","桌宠设置","切换打字模式","返回游戏","隐藏桌宠","退出游戏"]:
 		check(find_text(body,action)!=null,"pet menu keeps "+action)
 	for gone in ["相册","图鉴","小游戏","萝卜小铺","陪伴玩具","好感度"]:
 		check(find_text(body,gone)==null,"pet menu drops "+gone)

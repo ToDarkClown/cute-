@@ -8,9 +8,37 @@ extends Node2D
 const Cabinet = preload("res://scripts/garden_guard/s5_pinball_cabinet.gd")
 const Art = preload("res://scripts/garden_guard/s5_pinball_art.gd")
 const Pinball = preload("res://scripts/garden_guard/s5_pinball.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const Layout = Pinball.Layout
 const INK := Color("22150c")
+const PAPER_INK := Color("4a3221")
+const PAPER_SUB := Color("6b5038")
+const PAPER_HINT := Color("8b7457")
+const PAPER_PASS := Color("b39f84")
+const PAPER_LEAF := Color("4f6b39")
+const ENAMEL_LABEL := Color("fffdf2")
+const ENAMEL_SHADOW := Color("16301f", .88)
 const GOLD := Color("ffdf9d")
+const BUMPER_IDS := [
+	["scene/pinball/pin_bumper_apricot_0", "scene/pinball/pin_bumper_apricot_1"],
+	["scene/pinball/pin_bumper_wisteria_0", "scene/pinball/pin_bumper_wisteria_1"],
+	["scene/pinball/pin_bumper_marigold_0", "scene/pinball/pin_bumper_marigold_1"],
+]
+const MEDAL_IDS := [
+	"scene/pinball/pin_medal_sow",
+	"scene/pinball/pin_medal_water",
+	"scene/pinball/pin_medal_bloom",
+	"scene/pinball/pin_medal_harvest",
+	"scene/pinball/pin_medal_windmill",
+	"scene/pinball/pin_medal_bridge",
+]
+const PLUNGER_IDS := [
+	"scene/pinball/pin_plunger_0",
+	"scene/pinball/pin_plunger_1",
+	"scene/pinball/pin_plunger_2",
+	"scene/pinball/pin_plunger_3",
+]
+const LANE_ARROWS := [Vector2(359, 238), Vector2(359, 222), Vector2(359, 206)]
 const FLOWER_NAMES := ["杏桃花", "紫藤花", "金盏花"]
 const PETALS := [Color("c4705f"), Color("9d7fb4"), Color("d9a94e")]
 const CROP_COLORS := [Color("d8794f"), Color("d8b195"), Color("b57bab")]
@@ -22,6 +50,7 @@ const BAKE_SETTLE := .20
 var table: Dictionary
 var activity: Dictionary
 var font: Font
+var portrait_fn: Callable
 var text_scale := 1.0
 var effects: Array = []
 var trails: Dictionary = {}
@@ -168,9 +197,9 @@ func refresh(a: Dictionary, dt: float, low_motion: bool) -> void:
 		effects = effects.filter(func(e): return e.age < e.life)
 	shown_score = a.score if reduced else move_toward(shown_score, a.score, dt * maxf(52.0, (a.score - shown_score) * 10))
 	_watch_scale(dt)
-	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f" % [a.lives, a.multiplier,
+	var key := "%d|%d|%d|%d|%d|%d|%d|%d|%d|%.2f|%s" % [a.lives, a.multiplier,
 		table.mission, table.progress, table.completed, table.balls.size(), int(table.multiball),
-		int(table.save_for > 0.0), best, text_scale]
+		int(table.save_for > 0.0), best, text_scale, str(a.get("actor", ""))]
 	if key != overlay_key:
 		overlay_key = key
 		overlay.queue_redraw()
@@ -188,39 +217,71 @@ func event(e: Dictionary) -> void:
 		if effects.size() > 30:
 			effects.pop_front()
 
+func use_v2() -> bool:
+	return Journal.texture("scene/pinball/pin_cabinet_shell") != null
+
 func _draw() -> void:
 	if table.is_empty() or steel == null:
 		return
 	var started := Time.get_ticks_usec()
+	var v2 := use_v2()
 	# 分数是每帧滚动的，放在动画层；侧板与球数只在状态变化时重画。
 	score_window(self)
+	# Layer 3: 种灯 (0,2,3; 1 移至高架桥之上)、萝卜靶、鼠洞、发射道箭头。
 	for i in range(Layout.SEEDS.size()):
+		if v2 and i == 1:
+			continue
 		seed_lamp(Layout.SEEDS[i], int(table.seeds) & (1 << i) != 0, table.mission == 0)
-	for i in range(Layout.FLOWERS.size()):
-		flower(i)
 	for i in range(Layout.CROPS.size()):
 		crop(i)
-	wheel(Layout.WIND, table.wind_angle, false)
-	wheel(Layout.WATER, table.water_angle, true)
 	cave()
+	if v2:
+		lane_arrows()
+	# Layer 4: 花朵、水车、风车、弹弓、挡板、推杆。
+	for i in range(Layout.FLOWERS.size()):
+		flower(i)
+	wheel(Layout.WATER, table.water_angle, true)
+	wheel(Layout.WIND, table.wind_angle, false)
 	slings()
 	for side in range(2):
 		flipper(side)
-	bridge_lights()
+	if not v2:
+		bridge_lights()
 	plunger()
 	for e in effects:
 		draw_effect(e)
+	# Layer 5: 台面上的球。
 	if table.balls.is_empty():
 		marble(Layout.SHOOTER + Vector2(0, table.charge * 6), 1.0, false)
 	for item in table.balls:
 		if item.mode != "bridge":
 			draw_ball(item)
-	# 桥上的球最后画：它在抬高的一层。
+	# Layer 6: 高架桥上层 → SEEDS[1] → 桥灯。
+	if v2:
+		var bridge_over := Journal.texture("scene/pinball/pin_bridge_over")
+		if bridge_over != null:
+			draw_texture_rect(bridge_over, Rect2(109, 87, 206, 132), false)
+		seed_lamp(Layout.SEEDS[1], int(table.seeds) & (1 << 1) != 0, table.mission == 0)
+		bridge_lights()
+	# Layer 7: 桥上的球最后画（在抬高的一层）。
 	for item in table.balls:
 		if item.mode == "bridge":
 			draw_ball(item)
 	drain_lip()
 	draw_cost_usec = Time.get_ticks_usec() - started
+
+func lane_arrows() -> void:
+	var off_tex := Journal.texture("scene/pinball/pin_lane_arrow_0")
+	var on_tex := Journal.texture("scene/pinball/pin_lane_arrow_1")
+	if off_tex == null and on_tex == null:
+		return
+	var thresholds := [0.25, 0.50, 0.75]
+	for i in range(LANE_ARROWS.size()):
+		var lit: bool = table.charge >= thresholds[i]
+		var tex := on_tex if lit else off_tex
+		if tex != null:
+			var p: Vector2 = LANE_ARROWS[i]
+			draw_texture_rect(tex, Rect2(p - Vector2(6, 5), Vector2(12, 10)), false)
 
 func paint_overlay(canvas: CanvasItem) -> void:
 	if table.is_empty():
@@ -249,34 +310,46 @@ func score_window(canvas: CanvasItem) -> void:
 		canvas.draw_rect(Rect2(Cabinet.SCORE_WINDOW.position + Vector2(4, 4),
 			Cabinet.SCORE_WINDOW.size - Vector2(8, 8)), Color(Art.LAMP, .05))
 
+func enamel_label(canvas: CanvasItem, value: String, p: Vector2, size: int, centered: bool = false, fallback_alpha: float = .70) -> void:
+	var at := p
+	if centered:
+		at.x -= Art.text_width(font, value, size) * .5
+	if use_v2():
+		canvas.draw_string_outline(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 2, ENAMEL_SHADOW)
+		canvas.draw_string(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, ENAMEL_LABEL)
+	else:
+		canvas.draw_string(font, at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(Art.CREAM_DIM, fallback_alpha))
+
 func backglass_text(canvas: CanvasItem) -> void:
-	# 铭牌：奶油珐琅上的深绿刻字。
+	# 铭牌：奶油珐琅上的深绿刻字。V2 左侧让开芽苗徽章（+36，宽度上限 80px）。
 	var plate := Cabinet.NAME_PLATE
-	# 标题的字号按铭牌宽度收：大字号时宁可缩一点，也不能压到右边的编号。
-	var title_size := fs(18)
-	for candidate in [fs(18), fs(16), fs(15), fs(14)]:
+	var v2 := use_v2()
+	var title_x := plate.position.x + (36.0 if v2 else 12.0)
+	var title_max := 80.0 if v2 else 100.0
+	var candidates := [fs(16), fs(15), fs(14), fs(13), fs(12)] if v2 else [fs(18), fs(16), fs(15), fs(14)]
+	var title_size: int = candidates[-1]
+	for candidate in candidates:
 		title_size = candidate
-		if Art.text_width(font, "花园弹珠台", candidate) <= 100.0:
+		if Art.text_width(font, "花园弹珠台", candidate) <= title_max:
 			break
-	canvas.draw_string(font, Vector2(plate.position.x + 12, plate.position.y + 25), "花园弹珠台",
+	canvas.draw_string(font, Vector2(title_x, plate.position.y + 25), "花园弹珠台",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, title_size, Color("31422a"))
 	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 15), "G-07",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(7.5), Color("6d5b36", .85))
 	canvas.draw_string(font, Vector2(plate.position.x + 118, plate.position.y + 27), "田园机械系列",
 		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(6.5), Color("6d5b36", .55))
 	# 得分。
-	canvas.draw_string(font, Cabinet.SCORE_WINDOW.position + Vector2(8, 15), "得分",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(8), Color(Art.CREAM_DIM, .70))
+	enamel_label(canvas, "得分", Cabinet.SCORE_WINDOW.position + Vector2(8, 15), fs(8), false, .70)
 	# 剩余钢珠。
 	var balls := Cabinet.BALLS_WINDOW
-	Art.centered(canvas, font, balls.get_center().x, balls.position.y + 14, "本局", fs(8),
-		Color(Art.CREAM_DIM, .70))
+	enamel_label(canvas, "本局", Vector2(balls.get_center().x, balls.position.y + 14), fs(8), true, .70)
 	var lives: int = activity.lives
 	var start: float = balls.get_center().x - 5 * 11.2 * .5 + 5.6
 	for i in range(5):
 		var p := Vector2(start + i * 11.2, balls.position.y + 29)
-		canvas.draw_circle(p, 4.0, Color("0d1712"), true, -1, true)
-		canvas.draw_arc(p, 4.0, 0, TAU, 14, Color(Art.BRASS, .40), .8, true)
+		if not v2:
+			canvas.draw_circle(p, 4.0, Color("0d1712"), true, -1, true)
+			canvas.draw_arc(p, 4.0, 0, TAU, 14, Color(Art.BRASS, .40), .8, true)
 		if i < lives:
 			Art.steel_ball(canvas, p, 3.5)
 	if lives > 5:
@@ -284,10 +357,11 @@ func backglass_text(canvas: CanvasItem) -> void:
 			fs(9), Art.CREAM)
 	# 倍率。
 	var mult := Cabinet.MULT_WINDOW
-	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 13, "倍率", fs(8),
-		Color(Art.CREAM_DIM, .70))
+	enamel_label(canvas, "倍率", Vector2(mult.get_center().x, mult.position.y + 13), fs(8), true, .70)
 	var value := "×%d" % activity.multiplier
-	var lit: Color = Color("ffdf9d") if activity.multiplier > 1 else Color("9c8a63")
+	var lit: Color = Color("ffdf9d") if activity.multiplier > 1 else (Color("f4ebd2") if v2 else Color("9c8a63"))
+	if v2:
+		Art.centered(canvas, font, mult.get_center().x - .5, mult.position.y + 35.2, value, fs(18), ENAMEL_SHADOW)
 	Art.centered(canvas, font, mult.get_center().x, mult.position.y + 34, value, fs(18), lit)
 	if activity.multiplier > 1:
 		canvas.draw_circle(Vector2(mult.position.x + 9, mult.position.y + 32), 6.0,
@@ -302,8 +376,15 @@ func seed_lamp(p: Vector2, on: bool, objective: bool) -> void:
 	for e in effects:
 		if e.kind == "seed_lamp" and e.p.distance_squared_to(p) < 9.0:
 			pop = maxf(pop, 1.0 - e.age / e.life)
-	# 灯座已经烘在机台上，这里只画玻璃与光。
-	if on:
+	var tex_lamp := Journal.texture("scene/pinball/pin_seed_lamp_1" if on else "scene/pinball/pin_seed_lamp_0")
+	if tex_lamp != null:
+		if on:
+			var glow := Journal.texture("scene/pinball/pin_seed_glow")
+			if glow != null:
+				var gside := 28.0 + pop * 4.0
+				draw_texture_rect(glow, Rect2(p - Vector2(gside * .5, gside * .5), Vector2(gside, gside)), false)
+		draw_texture_rect(tex_lamp, Rect2(p - Vector2(8, 8), Vector2(16, 16)), false)
+	elif on:
 		draw_circle(p, 10.4 + pop * 1.6, Color(Art.LAMP, .12 + pop * .10), true, -1, true)
 		draw_circle(p, 5.8, Color("ffe0a0"), true, -1, true)
 		draw_circle(p - Vector2(1.2, 1.7), 3.1, Color("fff8dd"), true, -1, true)
@@ -328,6 +409,16 @@ func seed_lamp(p: Vector2, on: bool, objective: bool) -> void:
 func flower(i: int) -> void:
 	var p: Vector2 = Layout.FLOWERS[i]
 	var active: float = table.cd[i]
+	var hit := active > .11
+	var bumper_tex := Journal.texture(BUMPER_IDS[i][1 if hit else 0])
+	if bumper_tex != null:
+		var squash := smoothstep(.10, .24, active)
+		var sc := 1.0 - 0.08 * squash if not reduced else 1.0
+		var side := 34.0 * sc
+		draw_texture_rect(bumper_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
+		if table.mission == 2 and table.flower_goal == i:
+			objective_ring(p, 18.4)
+		return
 	var tint: Color = PETALS[i]
 	var squash := smoothstep(.10, .24, active)
 	var outer := 12.4 - 1.9 * squash
@@ -373,6 +464,23 @@ func flower(i: int) -> void:
 func crop(i: int) -> void:
 	var p: Vector2 = Layout.CROPS[i]
 	var down: bool = int(table.crops) & (1 << i) != 0
+	var radish_up := Journal.texture("scene/pinball/pin_radish_0")
+	var radish_down := Journal.texture("scene/pinball/pin_radish_1")
+	if radish_up != null:
+		if down:
+			var pop_down := false
+			for e in effects:
+				if e.kind == "crop" and e.index == i and e.age < .22:
+					pop_down = true
+			if radish_down != null:
+				draw_texture_rect(radish_down, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false,
+					Color(1, 1, 1, 1.0 if pop_down else .72))
+			return
+		draw_texture_rect(radish_up, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false)
+		if table.mission == 3:
+			draw_arc(p + Vector2(0, -1), 11.6, 3.4, 5.9, 14,
+				Color(Art.LAMP, .5 + .2 * sin(clock * 5.0)), 1.3, true)
+		return
 	var shift := 0.0
 	if down:
 		shift = 6.0
@@ -409,6 +517,20 @@ func crop(i: int) -> void:
 			Color(Art.LAMP, .5 + .2 * sin(clock * 5.0)), 1.3, true)
 
 func wheel(p: Vector2, angle: float, water: bool) -> void:
+	var wheel_tex := Journal.texture("scene/pinball/pin_waterwheel" if water else "scene/pinball/pin_windmill")
+	if wheel_tex != null:
+		var side := 30.0 if water else 36.0
+		var half := side * .5
+		draw_set_transform(p, angle)
+		draw_texture_rect(wheel_tex, Rect2(-half, -half, side, side), false)
+		draw_set_transform(Vector2.ZERO)
+		if water and table.water_speed > 1.0:
+			for i in range(3):
+				var n := Vector2.from_angle(angle + i * TAU / 3.0) * 16.6
+				draw_circle(p + n + Vector2(0, 3), 1.2, Color("cbe7d6", .45), true, -1, true)
+		if table.mission == (1 if water else 4):
+			objective_ring(p, (12.6 if water else 12.0) + 5.6)
+		return
 	var radius := 12.6 if water else 12.0
 	var blades := 8 if water else 4
 	for i in range(blades):
@@ -445,6 +567,19 @@ func wheel(p: Vector2, angle: float, water: bool) -> void:
 
 func cave() -> void:
 	var p := Layout.CAVE
+	var holding: bool = table.cd[7] > 2.02
+	if not holding:
+		for item in table.balls:
+			if item.mode == "cave":
+				holding = true
+				break
+	var burrow := Journal.texture("scene/pinball/pin_burrow_1" if holding else "scene/pinball/pin_burrow_0")
+	if burrow != null:
+		draw_texture_rect(burrow, Rect2(p - Vector2(16, 16), Vector2(32, 28)), false)
+		if table.cd[7] > 2.02:
+			var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
+			draw_arc(p, 11.2, 0, TAU * energy + .1, 24, Color("ffc46d"), 1.6, true)
+		return
 	var energy := smoothstep(0.0, .76, 2.80 - float(table.cd[7]))
 	if table.cd[7] > 2.02:
 		var alpha := .35 + .3 * energy
@@ -455,6 +590,17 @@ func cave() -> void:
 	draw_arc(p, 11.4, 3.3, 6.1, 18, Color(Art.BRASS_DARK, .70), .9, true)
 
 func slings() -> void:
+	var sling_l0 := Journal.texture("scene/pinball/pin_sling_left_0")
+	if sling_l0 != null:
+		var hit_l: bool = table.cd[3] > .08
+		var hit_r: bool = table.cd[4] > .08
+		var tex_l := Journal.texture("scene/pinball/pin_sling_left_1") if hit_l else sling_l0
+		var tex_r := Journal.texture("scene/pinball/pin_sling_right_1" if hit_r else "scene/pinball/pin_sling_right_0")
+		if tex_l != null:
+			draw_texture_rect(tex_l, Rect2(110, 218, 48, 58), false)
+		if tex_r != null:
+			draw_texture_rect(tex_r, Rect2(287, 221, 48, 58), false)
+		return
 	for side in range(2):
 		if table.cd[3 + side] <= .10:
 			continue
@@ -472,6 +618,16 @@ func slings() -> void:
 ## 挡板：一整件机械，橡胶包边 + 木质板身 + 铜轴。
 func flipper(side: int) -> void:
 	var p: Vector2 = Layout.PIVOTS[side]
+	var flipper_tex := Journal.texture("scene/pinball/pin_flipper")
+	if flipper_tex != null:
+		var angle: float = table.angles[side]
+		if side == 0:
+			draw_set_transform(p, angle, Vector2.ONE)
+		else:
+			draw_set_transform(p, -angle, Vector2(-1.0, 1.0))
+		draw_texture_rect(flipper_tex, Rect2(-10.0, -12.0, 72.0, 24.0), false)
+		draw_set_transform(Vector2.ZERO)
+		return
 	var tip := Layout.tip(side, table.angles[side])
 	var dir := (tip - p).normalized()
 	var length := p.distance_to(tip)
@@ -572,6 +728,15 @@ func bridge_lights() -> void:
 
 func plunger() -> void:
 	var charge: float = table.charge
+	var idx := clampi(roundi(charge * 3.0), 0, 3)
+	var plunger_tex := Journal.texture(PLUNGER_IDS[idx])
+	if plunger_tex != null:
+		draw_texture_rect(plunger_tex, Rect2(350, 322, 18, 28), false)
+		var py := 308.0 - 56.0 * charge
+		draw_rect(Rect2(363.0, py - 1.2, 8.2, 2.4), Color(Art.INK, .55))
+		draw_rect(Rect2(363.2, py - 1.0, 7.8, 2.0), Color("ffe0a4"))
+		draw_rect(Rect2(363.2, py - 1.0, 7.8, .7), Color("fff6dd"))
+		return
 	var head := Layout.SHOOTER + Vector2(0, 7 + charge * 8)
 	var seat := 346.0
 	# 弹簧：俯视看是一圈圈叠起来的钢丝，压得越狠越紧。
@@ -619,6 +784,18 @@ func draw_ball(item: Dictionary) -> void:
 func marble(p: Vector2, size_factor: float, raised: bool) -> void:
 	var r := Layout.RADIUS * size_factor
 	var offset := Vector2(3.0, 8.4) if raised else Vector2(1.6, 2.8)
+	var ball_tex := Journal.texture("scene/pinball/pin_ball")
+	if ball_tex != null:
+		var shadow_tex := Journal.texture("scene/pinball/pin_ball_shadow")
+		if shadow_tex != null:
+			var sw := 14.0 * size_factor * (1.08 if raised else 1.0)
+			var sh := 10.0 * size_factor * (1.08 if raised else 1.0)
+			draw_texture_rect(shadow_tex, Rect2(p + offset * size_factor - Vector2(sw * .5, sh * .5), Vector2(sw, sh)), false)
+		if table.multiball:
+			draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
+		var side := 12.0 * size_factor
+		draw_texture_rect(ball_tex, Rect2(p - Vector2(side * .5, side * .5), Vector2(side, side)), false)
+		return
 	draw_circle(p + offset * size_factor, r * (1.08 if raised else 1.0), Color("#1d2421b0"), true, -1, true)
 	if table.multiball:
 		draw_circle(p, r + 2.2, Color("#ffce6273"), true, -1, true)
@@ -720,39 +897,52 @@ func mission_panel(canvas: CanvasItem) -> void:
 	var x := Cabinet.LEFT_PANEL.position.x
 	var center := x + Cabinet.LEFT_PANEL.size.x * .5
 	var mission: int = table.mission
+	var v2 := use_v2()
 	canvas.draw_string(font, Vector2(x + 7, Cabinet.LEFT_PANEL.position.y + 24), "当前任务",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), Color(Art.CREAM, .88))
-	# 任务徽章：珐琅圆章 + 细铜圈。
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), PAPER_INK if v2 else Color(Art.CREAM, .88))
 	var icon_p := Vector2(center, 112)
-	canvas.draw_circle(icon_p + Vector2(1.2, 2.0), 19.4, Color(Art.INK, .38), true, -1, true)
-	canvas.draw_circle(icon_p, 18.8, Art.BRASS_DARK, true, -1, true)
-	canvas.draw_circle(icon_p, 17.6, Art.BRASS, true, -1, true)
-	canvas.draw_circle(icon_p, 15.8, Color("2b3d2e"), true, -1, true)
-	canvas.draw_arc(icon_p, 15.8, 3.4, 5.6, 18, Color(Art.CREAM, .16), 1.0, true)
-	mission_icon(canvas, mission, icon_p, MISSION_LAMPS[mission])
+	var medal_tex := Journal.texture(MEDAL_IDS[clampi(mission, 0, MEDAL_IDS.size() - 1)]) if v2 else null
+	if medal_tex != null:
+		canvas.draw_texture_rect(medal_tex, Rect2(18, 87, 52, 52), false)
+	else:
+		# 任务徽章：珐琅圆章 + 细铜圈。
+		canvas.draw_circle(icon_p + Vector2(1.2, 2.0), 19.4, Color(Art.INK, .38), true, -1, true)
+		canvas.draw_circle(icon_p, 18.8, Art.BRASS_DARK, true, -1, true)
+		canvas.draw_circle(icon_p, 17.6, Art.BRASS, true, -1, true)
+		canvas.draw_circle(icon_p, 15.8, Color("2b3d2e"), true, -1, true)
+		canvas.draw_arc(icon_p, 15.8, 3.4, 5.6, 18, Color(Art.CREAM, .16), 1.0, true)
+		mission_icon(canvas, mission, icon_p, MISSION_LAMPS[mission])
 	# 任务名与提示。
 	var tint: Color = MISSION_LAMPS[mission]
-	Art.centered(canvas, font, center, 152, Pinball.MISSION_NAMES[mission], fs(13), tint.lightened(.30))
+	Art.centered(canvas, font, center, 152, Pinball.MISSION_NAMES[mission], fs(13),
+		PAPER_INK if v2 else tint.lightened(.30))
 	var hint: String = FLOWER_NAMES[table.flower_goal] if mission == 2 else MISSION_HINTS[mission]
 	if not hint.is_empty():
-		Art.centered(canvas, font, center, 167, hint, fs(9), Color(Art.CREAM, .62))
+		Art.centered(canvas, font, center, 167, hint, fs(9), PAPER_HINT if v2 else Color(Art.CREAM, .62))
 	var target: int = Pinball.MISSION_TARGETS[mission]
 	var done: int = mini(int(table.progress), target)
-	Art.centered(canvas, font, center, 181, "%d / %d" % [done, target], fs(8), Color(Art.CREAM_DIM, .80))
+	Art.centered(canvas, font, center, 181, "%d / %d" % [done, target], fs(8),
+		PAPER_LEAF if v2 else Color(Art.CREAM_DIM, .80))
 	# 进度灯：一排玻璃泡，亮着的才算完成。
 	var gap := 12.6
 	var start := center - gap * (target - 1) * .5
 	for i in range(target):
 		var p := Vector2(start + i * gap, 196)
 		var on := i < done
-		canvas.draw_circle(p + Vector2(.7, 1.2), 4.2, Color(Art.INK, .35), true, -1, true)
-		canvas.draw_circle(p, 3.9, Art.BRASS_DARK, true, -1, true)
-		canvas.draw_circle(p, 2.9, tint if on else Color("35452f"), true, -1, true)
-		if on:
-			canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
-	# 分隔。
-	canvas.draw_line(Vector2(x + 7, 212), Vector2(x + 70, 212), Color(Art.BRASS_DARK, .85), 1.0, true)
-	canvas.draw_line(Vector2(x + 7, 213), Vector2(x + 70, 213), Color(Art.CREAM, .07), 1.0, true)
+		if v2:
+			canvas.draw_circle(p, 3.9, Color("c6a67c"), true, -1, true)
+			canvas.draw_circle(p, 2.9, tint.darkened(.08) if on else Color("efe2c8"), true, -1, true)
+			if on:
+				canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
+		else:
+			canvas.draw_circle(p + Vector2(.7, 1.2), 4.2, Color(Art.INK, .35), true, -1, true)
+			canvas.draw_circle(p, 3.9, Art.BRASS_DARK, true, -1, true)
+			canvas.draw_circle(p, 2.9, tint if on else Color("35452f"), true, -1, true)
+			if on:
+				canvas.draw_circle(p - Vector2(.7, 1.0), 1.2, Color("fffdf2"), true, -1, true)
+	if not v2:
+		canvas.draw_line(Vector2(x + 7, 212), Vector2(x + 70, 212), Color(Art.BRASS_DARK, .85), 1.0, true)
+		canvas.draw_line(Vector2(x + 7, 213), Vector2(x + 70, 213), Color(Art.CREAM, .07), 1.0, true)
 	# 六个任务顺序：做完的压暗打勾，当前的点亮。
 	for i in range(Pinball.MISSION_NAMES.size()):
 		var y := 226.0 + i * 18.6
@@ -760,13 +950,17 @@ func mission_panel(canvas: CanvasItem) -> void:
 		var passed := i < mission
 		var tint_i: Color = MISSION_LAMPS[i]
 		if current:
-			canvas.draw_rect(Rect2(x + 4, y - 2, 64, 16), Color(Art.BRASS, .18))
-			canvas.draw_line(Vector2(x + 4, y - 2), Vector2(x + 4, y + 14), tint_i, 2.0, true)
-		canvas.draw_circle(Vector2(x + 11, y + 6), 2.4, tint_i if current else
-			(Color(Art.BRASS, .50) if passed else Color("44503c")), true, -1, true)
+			canvas.draw_rect(Rect2(x + 4, y - 2, 62 if v2 else 64, 16),
+				Color("fdebb0", .75) if v2 else Color(Art.BRASS, .18))
+			canvas.draw_line(Vector2(x + 4, y - 2), Vector2(x + 4, y + 14), tint_i.darkened(.15) if v2 else tint_i, 2.0, true)
+		canvas.draw_circle(Vector2(x + 11, y + 6), 2.4,
+			(tint_i.darkened(.12) if v2 else tint_i) if current else
+			(Color("c6a67c") if (v2 and passed) else Color("d8cab0") if v2 else Color(Art.BRASS, .50) if passed else Color("44503c")),
+			true, -1, true)
 		if passed:
-			canvas.draw_line(Vector2(x + 9, y + 6), Vector2(x + 10.2, y + 7.4), Color("241c10"), 1.0, true)
-		var ink := Color(Art.CREAM, .92) if current else (Color(Art.CREAM, .46) if not passed else Color(Art.CREAM, .30))
+			canvas.draw_line(Vector2(x + 9, y + 6), Vector2(x + 10.2, y + 7.4), Color("4a3221") if v2 else Color("241c10"), 1.0, true)
+		var ink := (PAPER_INK if current else (PAPER_PASS if passed else PAPER_SUB)) if v2 \
+			else (Color(Art.CREAM, .92) if current else (Color(Art.CREAM, .46) if not passed else Color(Art.CREAM, .30)))
 		text_on(canvas, Pinball.MISSION_NAMES[i], Vector2(x + 18, y + 9.4), fs(9), ink)
 
 func mission_icon(canvas: CanvasItem, kind: int, p: Vector2, tint: Color) -> void:
@@ -815,22 +1009,24 @@ func mission_icon(canvas: CanvasItem, kind: int, p: Vector2, tint: Color) -> voi
 
 func progress_panel(canvas: CanvasItem) -> void:
 	var x := Cabinet.RIGHT_PANEL.position.x
+	var v2 := use_v2()
 	canvas.draw_string(font, Vector2(x + 8, Cabinet.RIGHT_PANEL.position.y + 24), "本局进度",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), Color(Art.CREAM, .88))
-	# 任务计数窗。
+		HORIZONTAL_ALIGNMENT_LEFT, -1, fs(11), PAPER_INK if v2 else Color(Art.CREAM, .88))
+	# 任务计数窗（深绿珐琅窗保持高对比亮色）。
 	var window := Rect2(391, 88, 76, 32)
-	text_on(canvas, "完成", window.position + Vector2(7, 13), fs(8), Color(Art.CREAM_DIM, .72))
+	enamel_label(canvas, "完成", window.position + Vector2(7, 13), fs(8), false, .72)
 	var count := "%d" % int(table.completed)
 	var count_width := Art.text_width(font, count, fs(19))
+	if v2:
+		text_on(canvas, count, Vector2(window.position.x + 29.5, window.position.y + 28.2), fs(19), ENAMEL_SHADOW)
 	text_on(canvas, count, Vector2(window.position.x + 30, window.position.y + 27), fs(19), Color("ffd98d"))
-	text_on(canvas, "项", Vector2(window.position.x + 33 + count_width, window.position.y + 26), fs(8),
-		Color(Art.CREAM_DIM, .75))
+	enamel_label(canvas, "项", Vector2(window.position.x + 33 + count_width, window.position.y + 26), fs(8), false, .75)
 	# 场上球数 / 最高分。
 	var balls: int = table.balls.size()
-	text_on(canvas, "场上", Vector2(x + 10, 137), fs(8), Color(Art.CREAM_DIM, .68))
-	text_on(canvas, "%d 球" % balls, Vector2(x + 34, 138), fs(11), Color(Art.CREAM, .90))
-	text_on(canvas, "最高", Vector2(x + 10, 156), fs(8), Color(Art.CREAM_DIM, .68))
-	text_on(canvas, "%d" % best, Vector2(x + 34, 157), fs(10), Color(Art.CREAM, .72))
+	text_on(canvas, "场上", Vector2(x + 10, 137), fs(8), PAPER_HINT if v2 else Color(Art.CREAM_DIM, .68))
+	text_on(canvas, "%d 球" % balls, Vector2(x + 34, 138), fs(11), PAPER_INK if v2 else Color(Art.CREAM, .90))
+	text_on(canvas, "最高", Vector2(x + 10, 156), fs(8), PAPER_HINT if v2 else Color(Art.CREAM_DIM, .68))
+	text_on(canvas, "%d" % best, Vector2(x + 34, 157), fs(10), PAPER_SUB if v2 else Color(Art.CREAM, .72))
 	# 状态灯：多球 / 发球保护。
 	var badge := ""
 	var tint := Color("6f8f5a")
@@ -846,10 +1042,22 @@ func progress_panel(canvas: CanvasItem) -> void:
 	if not badge.is_empty():
 		canvas.draw_circle(Vector2(x + 13, 181), 3.2, tint, true, -1, true)
 		canvas.draw_circle(Vector2(x + 13, 181), 5.8, Color(tint, .20), true, -1, true)
-		text_on(canvas, badge, Vector2(x + 20, 184.5), fs(9), tint.lightened(.32))
+		text_on(canvas, badge, Vector2(x + 20, 184.5), fs(9),
+			tint.darkened(.35) if v2 else tint.lightened(.32))
 	else:
-		canvas.draw_circle(Vector2(x + 13, 181), 2.8, Color("4b4234"), true, -1, true)
-		text_on(canvas, "待命中", Vector2(x + 20, 184.5), fs(9), Color(Art.CREAM, .38))
+		if not v2:
+			canvas.draw_circle(Vector2(x + 13, 181), 2.8, Color("4b4234"), true, -1, true)
+		text_on(canvas, "待命中", Vector2(x + 20, 184.5), fs(9), PAPER_PASS if v2 else Color(Art.CREAM, .38))
+	# 右下角伙伴助威相框：头像画在框下，相框盖在上面。
+	if v2:
+		var cheer_frame := Journal.texture("scene/pinball/pin_cheer_frame")
+		var actor := str(activity.get("actor", ""))
+		if portrait_fn.is_valid() and not actor.is_empty():
+			var portrait: Texture2D = portrait_fn.call(actor)
+			if portrait != null:
+				canvas.draw_texture_rect(portrait, Rect2(413, 304, 32, 32), false)
+		if cheer_frame != null:
+			canvas.draw_texture_rect(cheer_frame, Rect2(408, 299, 42, 42), false)
 
 func label(value: String, p: Vector2, size: int, tint: Color) -> void:
 	draw_string(font, p, value, HORIZONTAL_ALIGNMENT_LEFT, -1, size, tint)

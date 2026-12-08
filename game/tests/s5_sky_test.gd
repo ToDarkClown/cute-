@@ -495,6 +495,31 @@ func ui_test() -> void:
 		view.find_child("SkyContinue", true, false).pressed.emit()
 		run = app.model.camp_goals.sky_run
 		check(active.stage == 2 and run.loadout() == expected_gear, "next sortie retains equipment")
+		# Pulse readout follows real energy immediately on both full-charge pickup and release,
+		# while energy_display keeps animating the progress bar.
+		run.enemies.clear()
+		run.next_flight = run.flights.size()
+		run.config.gate = 1.0e9
+		run.energy = 0
+		view.energy_display = 0.0
+		run.collect({"kind": "super"})
+		view._process(.016)
+		var hud_pickup: Dictionary = view.pulse_hud_state(run)
+		check(run.energy == 100 and not view.super_button.disabled and hud_pickup.ready
+			and int(hud_pickup.pips) == 5 and float(hud_pickup.bar_units) < 2.5,
+			"super pickup immediately shows 5/5 with ready state while bar animates up")
+		for step_i in range(60):
+			view._process(.02)
+		check(view.energy_display >= 99.0, "animated pulse bar catches up after pickup")
+		check(run.use_super(), "ready pulse releases cleanly")
+		view._process(.016)
+		var hud_release: Dictionary = view.pulse_hud_state(run)
+		check(run.energy == 0 and view.super_button.disabled and not hud_release.ready
+			and int(hud_release.pips) == 0 and float(hud_release.bar_units) > 2.5,
+			"pulse release immediately drops readout to 0/5 while bar animates down")
+		for step_i in range(60):
+			view._process(.02)
+		check(view.energy_display <= 1.0, "animated pulse bar catches up after release")
 		if visible:
 			await native_pressure(app, run)
 	push_key(app.companion_window, KEY_ESCAPE, true)

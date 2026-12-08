@@ -383,18 +383,22 @@ func _style_glow(style: String) -> Color:
 
 func set_coin_balance(coins: int) -> void:
 	_coin_balance = coins
+	var show_balance := coins >= 0 and not is_instance_valid(_dex_layer)
 	if is_instance_valid(_balance_label):
-		_balance_label.visible = coins >= 0 and not is_instance_valid(_dex_layer)
+		_balance_label.visible = show_balance
 		var text := "金币 %s" % CoinFormat.format(coins - _coins_left_to_show - _pack_coins_left)
 		if _balance_label.text != text:
 			_balance_label.text = text
+	var balance_icon := get_node_or_null("CardPackBalanceIcon")
+	if balance_icon != null:
+		balance_icon.visible = show_balance
 
 func _build_backdrop() -> void:
 	var gradient := Gradient.new()
-	# 森林宝库仍然是深色的，但色调往暖褐偏一点，和主线的木/麦色接上。
-	gradient.set_color(0,Color("3c4a3c"))
-	gradient.set_color(1,Color("0f1a1c"))
-	gradient.add_point(.56,Color("24302c"))
+	# 林中宝库暖褐底色，与 V2 手账卡包界面和主线木/麦色接上。
+	gradient.set_color(0, Color("3c3027"))
+	gradient.set_color(1, Color("18120e"))
+	gradient.add_point(.56, Color("29201a"))
 	var texture := GradientTexture2D.new()
 	texture.width = 768
 	texture.height = 432
@@ -441,7 +445,20 @@ func _build_backdrop() -> void:
 	add_child(_name_label)
 	_balance_label = _label(22 if _dex_large_text else 20, Kit.COIN_LIGHT)
 	_balance_label.name = "CardPackBalance"
-	_balance_label.position = Vector2(32, 60)
+	var coin_icon_tex := Kit.Journal.texture("color/coin")
+	if coin_icon_tex != null:
+		var coin_badge := TextureRect.new()
+		coin_badge.name = "CardPackBalanceIcon"
+		coin_badge.texture = coin_icon_tex
+		coin_badge.position = Vector2(32, 62)
+		coin_badge.size = Vector2(20, 20)
+		coin_badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		coin_badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		coin_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(coin_badge)
+		_balance_label.position = Vector2(58, 60)
+	else:
+		_balance_label.position = Vector2(32, 60)
 	add_child(_balance_label)
 	var balance := _coin_balance if _coin_balance >= 0 else int(_payload.meta.get("balance", -1)) if _payload != null else -1
 	set_coin_balance(balance)
@@ -457,7 +474,7 @@ func _build_backdrop() -> void:
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hint.z_index = 75
 	add_child(_hint)
-	_action = _button("撕开卡包",_advance)
+	_action = _button("撕开卡包", _advance, true)
 	_action.name = "PackAction"
 	_action.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_action.offset_left = -102
@@ -467,7 +484,7 @@ func _build_backdrop() -> void:
 	_action.z_index = 75
 	add_child(_action)
 
-	_exit_button = _button("退出小游戏", close_opening)
+	_exit_button = _button("退出小游戏", close_opening, false, "color/exit")
 	_exit_button.name = "CardPackExit"
 	_exit_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_exit_button.offset_left = -166.0
@@ -559,38 +576,83 @@ func _show_pack_odds(item: Dictionary) -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var card := PanelContainer.new()
 	center.add_child(card)
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color("172f2b")
-	panel.border_color = Color("b6955e")
-	panel.set_border_width_all(1)
-	panel.set_corner_radius_all(10)
-	panel.set_content_margin_all(22)
-	card.add_theme_stylebox_override("panel", panel)
+	var paper_style := Kit.Journal.style("panel_paper")
+	if paper_style != null:
+		var copy := paper_style.duplicate() as StyleBoxTexture
+		copy.content_margin_left = 26
+		copy.content_margin_right = 26
+		copy.content_margin_top = 20
+		copy.content_margin_bottom = 22
+		card.add_theme_stylebox_override("panel", copy)
+	else:
+		var panel := StyleBoxFlat.new()
+		panel.bg_color = Color("f6eedc")
+		panel.border_color = Color("b6955e")
+		panel.set_border_width_all(2)
+		panel.set_corner_radius_all(14)
+		panel.set_content_margin_all(22)
+		card.add_theme_stylebox_override("panel", panel)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 12)
 	card.add_child(box)
-	var title := _label(24, Kit.COIN_LIGHT)
+
+	var plaque_wrap := PanelContainer.new()
+	plaque_wrap.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var plaque_style := Kit.Journal.style("plaque_wood")
+	if plaque_style != null:
+		var pcopy := plaque_style.duplicate() as StyleBoxTexture
+		pcopy.content_margin_left = 24
+		pcopy.content_margin_right = 24
+		pcopy.content_margin_top = 6
+		pcopy.content_margin_bottom = 8
+		plaque_wrap.add_theme_stylebox_override("panel", pcopy)
+	box.add_child(plaque_wrap)
+	var title := _label(22, Color("fff9ea"))
 	title.text = "%s · %s 金币" % [item.name, CoinFormat.format(item.price)]
-	box.add_child(title)
+	plaque_wrap.add_child(title)
+
+	var table_wrap := PanelContainer.new()
+	var card_style := Kit.Journal.style("panel_card")
+	if card_style != null:
+		var tcopy := card_style.duplicate() as StyleBoxTexture
+		tcopy.content_margin_left = 22
+		tcopy.content_margin_right = 22
+		tcopy.content_margin_top = 12
+		tcopy.content_margin_bottom = 12
+		table_wrap.add_theme_stylebox_override("panel", tcopy)
+	box.add_child(table_wrap)
 
 	var grid := GridContainer.new()
 	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 4)
+	grid.add_theme_constant_override("h_separation", 42)
+	grid.add_theme_constant_override("v_separation", 6)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(grid)
+	table_wrap.add_child(grid)
 	for heading in ["星级", "基础抽取概率", "基础价值"]:
-		var label := _label(16, Color("ffe9ad"))
+		var label := _label(15, Color("7d654b"))
 		label.text = heading
 		grid.add_child(label)
 	for i in item.probabilities.size():
+		var legendary: bool = i == item.probabilities.size() - 1
 		for cell in ["%d★" % (i + 1), "%.1f%%" % (100.0 * item.probabilities[i]), "%s 金币" % CoinFormat.format(item.pay[i])]:
-			var label := _label(16, Kit.COIN_LIGHT if cell.ends_with("金币") else Color("f6ecd8"))
+			var ink := Color("b45a28") if legendary else (Kit.COIN_INK if cell.ends_with("金币") else Kit.Journal.INK)
+			var label := _label(16, ink)
 			label.text = cell
 			grid.add_child(label)
 
-	var notes := _label(16, Color("f0e2bb"))
+	var notes_wrap := PanelContainer.new()
+	var well_style := Kit.Journal.style("panel_well")
+	if well_style != null:
+		var ncopy := well_style.duplicate() as StyleBoxTexture
+		ncopy.content_margin_left = 18
+		ncopy.content_margin_right = 18
+		ncopy.content_margin_top = 12
+		ncopy.content_margin_bottom = 12
+		notes_wrap.add_theme_stylebox_override("panel", ncopy)
+	box.add_child(notes_wrap)
+
+	var notes := _label(15, Color("5a4432"))
 	notes.name = "PackOddsNotes"
 	notes.text = ("每包 %d 张不同角色，自然出五星 %.2f%%，含保底长期 %.2f%%。\n"
 		+ "各档独立计数。已连续 %d 包无五星，最多再开 %d 包必出。\n"
@@ -599,13 +661,13 @@ func _show_pack_odds(item: Dictionary) -> void:
 			item.card_count, 100.0 * item.pack_five, 100.0 * item.five_star, item.missed, item.pity - item.missed,
 			item.floor_star, str(item.first_ratio), 100.0 * item.rtp, CoinFormat.format(item.page_reward)]
 
-	box.add_child(notes)
-	var close := _button("关闭", close_pack_odds)
+	notes_wrap.add_child(notes)
+	var close := _button("关闭", close_pack_odds, false)
 	close.name = "PackOddsClose"
 	close.focus_next = NodePath(".")
 	close.focus_previous = NodePath(".")
 	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	close.custom_minimum_size = Vector2(108, 38)
+	close.custom_minimum_size = Vector2(116, 40)
 	box.add_child(close)
 	close.grab_focus()
 
@@ -685,24 +747,52 @@ func _label(font_size: int, color: Color) -> Label:
 	label.add_theme_color_override("font_color",color)
 	return label
 
-func _button(title: String, handler: Callable) -> Button:
+func _button(title: String, handler: Callable, primary: bool = false, icon_id: String = "") -> Button:
 	var button := Button.new()
 	button.text = title
 	button.z_index = 75
-	button.add_theme_font_override("font",FontUI)
-	button.add_theme_font_size_override("font_size",17)
-	for mode in ["normal","hover","pressed","focus"]:
-		var outline := StyleBoxFlat.new()
-		outline.bg_color = Color.TRANSPARENT if mode=="focus" else Color("3e6559") if mode=="hover" else Color("263f3a")
-		outline.border_color = Color("f8dfaa") if mode=="focus" else Color("83a594")
-		outline.set_border_width_all(1)
-		outline.set_corner_radius_all(8)
-		button.add_theme_stylebox_override(mode,outline)
-	button.add_theme_color_override("font_color", Color("f6ecd8"))
-	button.add_theme_color_override("font_hover_color", Color("ffffff"))
-	button.add_theme_color_override("font_pressed_color", Color("e8d8b0"))
-	button.add_theme_color_override("font_disabled_color", Color("9aa89e"))
-	button.add_theme_color_override("font_focus_color", Color("f6ecd8"))
+	button.add_theme_font_override("font", FontUI)
+	button.add_theme_font_size_override("font_size", 17)
+	var family := "btn_primary_" if primary else "btn_secondary_"
+	var styled := false
+	for state in Kit.Journal.STATES:
+		var base := Kit.Journal.style(family + state)
+		if base != null:
+			styled = true
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 14
+			copy.content_margin_right = 14
+			copy.content_margin_top = 4
+			copy.content_margin_bottom = 6
+			button.add_theme_stylebox_override(state, copy)
+	if styled:
+		if button.has_theme_stylebox_override("pressed"):
+			button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
+		var ink := Color("fffdf6") if primary else Kit.Journal.INK
+		for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(slot, ink)
+		button.add_theme_color_override("font_disabled_color", Color("8a7c6c"))
+	else:
+		for mode in ["normal", "hover", "pressed", "focus"]:
+			var outline := StyleBoxFlat.new()
+			outline.bg_color = Color.TRANSPARENT if mode == "focus" else Color("3e6559") if mode == "hover" else Color("263f3a")
+			outline.border_color = Color("f8dfaa") if mode == "focus" else Color("83a594")
+			outline.set_border_width_all(1)
+			outline.set_corner_radius_all(8)
+			button.add_theme_stylebox_override(mode, outline)
+		button.add_theme_color_override("font_color", Color("f6ecd8"))
+		button.add_theme_color_override("font_hover_color", Color("ffffff"))
+		button.add_theme_color_override("font_pressed_color", Color("e8d8b0"))
+		button.add_theme_color_override("font_disabled_color", Color("9aa89e"))
+		button.add_theme_color_override("font_focus_color", Color("f6ecd8"))
+	if not icon_id.is_empty():
+		var icon_tex := Kit.Journal.texture(icon_id)
+		if icon_tex != null:
+			button.icon = icon_tex
+			button.expand_icon = true
+			button.add_theme_constant_override("icon_max_width", 18)
+			button.add_theme_constant_override("h_separation", 6)
 	button.pressed.connect(handler)
 	return button
 
@@ -1234,13 +1324,13 @@ func _show_finish_bar() -> void:
 	_finish_bar.z_index = 80
 	add_child(_finish_bar)
 
-	var again := _button("再来一包", _on_replay)
+	var again := _button("再来一包", _on_replay, true)
 	again.name = "CardPackAgain"
 	again.position = Vector2(0, 0)
 	again.size = Vector2(184, 54)
 	_finish_bar.add_child(again)
 
-	var dex := _button("卡牌图鉴", _on_dex)
+	var dex := _button("卡牌图鉴", _on_dex, false, "color/book")
 	dex.name = "CardPackDex"
 	dex.position = Vector2(208, 0)
 	dex.size = Vector2(184, 54)
@@ -1272,6 +1362,9 @@ func _open_dex() -> void:
 	_finish_bar.hide()
 	_exit_button.hide()
 	_balance_label.hide()
+	var balance_icon := get_node_or_null("CardPackBalanceIcon")
+	if balance_icon != null:
+		balance_icon.hide()
 	_dex_layer = ColorRect.new()
 	_dex_layer.color = Color(0.04, 0.055, 0.045, 0.94)
 	_dex_layer.z_index = 140
