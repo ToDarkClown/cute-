@@ -7,10 +7,12 @@ const BrickArt = preload("res://scripts/garden_guard/breakout_art.gd")
 const FX_CAP := 52
 const PARTICLE_CAP := 160
 ## The bottom timber rail: serve button, help chip, live effects, cabinet tools.
-const POWER_BAR := Rect2(146, 344, 232, 28)
+const POWER_BAR := Rect2(146, 348, 112, 30)
 const HELP_BAR := Rect2(112, 344, 28, 28)
 const COIN_PLATE := Rect2(364, 11, 92, 38)
-const CHIP := 29.0
+const POWER_COLUMNS := 4
+const POWER_CELL := Vector2(28, 15)
+const POWER_VISIBLE := 8
 const REWARD := Vector2(405, 31)
 var activity: Dictionary
 var brick_layer: Control
@@ -368,29 +370,31 @@ func draw_power_bar(s: Dictionary) -> void:
 	for kind in Data.POWER_ORDER:
 		if not s.powers.has(kind):
 			continue
-		if index >= 8:
-			text_at("+%d" % (s.powers.size() - 8), POWER_BAR.position + Vector2(224, 18), 9, MUTED)
+		if index >= POWER_VISIBLE:
+			text_at("+%d" % (s.powers.size() - POWER_VISIBLE), POWER_BAR.end + Vector2(2, -4), 8, MUTED)
 			break
 		var left: float = s.powers[kind]
 		var full: float = Data.POWERS[kind][1]
 		var ratio := clampf(left / maxf(.001, full), 0.0, 1.0)
 		var tint := power_tint(kind)
-		var p := Vector2(POWER_BAR.position.x + index * CHIP, POWER_BAR.position.y)
+		var cell := Vector2(index % POWER_COLUMNS, floori(float(index) / POWER_COLUMNS))
+		var p := POWER_BAR.position + cell * POWER_CELL
+		var bounds := Rect2(p, POWER_CELL - Vector2.ONE)
 		var flash := clampf(1.0 - (clock - float(power_flash.get(kind, -9.0))) * 2.2, 0.0, 1.0)
 		var warning := left <= 3.0 and not reduced
 		var pulse := .72 + .28 * absf(sin(clock * 5.0)) if warning else 1.0
 		# The chip fades over its last third of a second instead of vanishing.
 		var fade := clampf(left / .34, 0.0, 1.0)
-		slab(Rect2(p, Vector2(27, 28)), Color(Color("3d2e26"), .35 + .65 * fade), 5)
-		draw_rect(Rect2(p, Vector2(27, 28)), Color(tint, .22 * fade), false, 1)
+		slab(bounds, Color(Color("3d2e26"), .35 + .65 * fade), 4)
+		draw_rect(bounds, Color(tint, .22 * fade), false, 1)
 		if flash > 0.0:
-			slab(Rect2(p, Vector2(27, 28)), Color(tint, .30 * flash), 5)
-		glyph(kind, p + Vector2(13.5, 10.5), Color(tint, pulse * (.4 + .6 * fade)), 7.0)
-		text_at(str(ceili(left)), p + Vector2(13.5, 24), 10, Color(tint, pulse * (.4 + .6 * fade)), true)
-		line(p + Vector2(4, 26), p + Vector2(23, 26), Color(tint, .18 * fade), 1)
-		line(p + Vector2(4, 26), p + Vector2(4 + 19.0 * ratio, 26), Color(tint, .86 * fade), 1)
+			slab(bounds, Color(tint, .30 * flash), 4)
+		glyph(kind, p + Vector2(7, 6.5), Color(tint, pulse * (.4 + .6 * fade)), 4.6)
+		text_at(str(ceili(left)), p + Vector2(20, 10), 9, Color(tint, pulse * (.4 + .6 * fade)), true)
+		line(p + Vector2(3, 12), p + Vector2(24, 12), Color(tint, .18 * fade), 1)
+		line(p + Vector2(3, 12), p + Vector2(3 + 21.0 * ratio, 12), Color(tint, .86 * fade), 1)
 		if warning:
-			draw_arc(p + Vector2(13.5, 14), 11.4, 0, TAU, 20, Color(tint, .30 * pulse * fade), 1, true)
+			draw_arc(p + Vector2(7, 6.5), 5.5, 0, TAU, 20, Color(tint, .30 * pulse * fade), 1, true)
 		index += 1
 	if index == 0:
 		text_at("强化道具会显示在这里", Vector2(POWER_BAR.position.x + POWER_BAR.size.x * .5, POWER_BAR.position.y + 18),
@@ -405,7 +409,8 @@ func describe_tooltip(p: Vector2) -> String:
 	if COIN_PLATE.has_point(p):
 		return "当前预计 %s 金币。有效得分和清关计入奖励，徽章条件独立。" % CoinFormat.format(projected)
 	if POWER_BAR.has_point(p):
-		var index := floori((p.x - POWER_BAR.position.x) / CHIP)
+		var cell := ((p - POWER_BAR.position) / POWER_CELL).floor()
+		var index := int(cell.y) * POWER_COLUMNS + int(cell.x)
 		for kind in Data.POWER_ORDER:
 			if not a.breakout.powers.has(kind):
 				continue
