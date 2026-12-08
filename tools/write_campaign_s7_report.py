@@ -9,7 +9,7 @@ DESIGN = ROOT / "design/garden-guard"
 CONTENT = ROOT / "game/data/campaign_s7"
 EVIDENCE = DESIGN / "s7-1-evidence"
 ACTORS = {"bigmouth":"大嘴守卫","healer":"叶帽医师","fog":"雾团守护","mushroom":"蘑菇投手",
-          "longneck":"长颈哨兵","bell":"铃铛团子","deepseek":"篮球鸡","claude":"萝卜猫"}
+          "longneck":"长颈哨兵","bell":"铃铛团子","deepseek":"鸡太美","claude":"萝卜猫"}
 ENEMIES = {"slime":"普通史莱姆","armadillo":"犰狳","shell_slime":"硬壳史莱姆","roller":"滚团",
            "sprout_slime":"分裂芽怪","herb_snail":"草药蜗牛","burrow_mole":"钻地鼹鼠","clover_medic":"苜蓿医师",
            "wind_hare":"风兔","brass_beetle":"铜甲虫","frost_moth":"霜蛾","shell_thrower":"远投壳怪"}

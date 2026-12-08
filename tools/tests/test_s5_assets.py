@@ -41,6 +41,11 @@ class S5ProfileTests(unittest.TestCase):
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   for row in read_json(ROOT/POLICY)['assets'].values():
    dest=self.root/row['source'];dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/row['source'],dest)
+   if row['target'].startswith('res://assets/garden_guard/ui/cute_kit/scene/'):
+    module=row['target'].split('/')[-2]
+    original=f"{ARCHIVE}07-art/{module}/png/@{row['scale']}/{dest.name}"
+    for rel in (original, f"{ARCHIVE}07-art/{module}/manifest.json"):
+     source=self.root/rel;source.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,source)
   sources={row['source'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_2b.json')['images']}
   sources.update(source['path'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_lobby.json')['images'] for source in row['sources'])
   for rel in sources:

@@ -14,7 +14,7 @@ JSON_NAME = "S7-1B-正式百关资源与阵容平衡数据.json"
 HTML_NAME = "S7-1B-战斗平衡审阅.html"
 FORMAL_IDS = tuple(f"G{number:03d}" for number in range(1, 101))
 ACTORS = dict(zip(("bigmouth", "healer", "fog", "mushroom", "longneck", "bell", "deepseek", "claude"),
-                  ("大嘴守卫", "叶帽医师", "雾团守护", "蘑菇投手", "长颈哨兵", "铃铛团子", "篮球鸡", "萝卜猫")))
+                  ("大嘴守卫", "叶帽医师", "雾团守护", "蘑菇投手", "长颈哨兵", "铃铛团子", "鸡太美", "萝卜猫")))
 CROPS = {"leafy": "叶菜", "daikon": "白萝卜", "edamame": "毛豆"}
 POLICIES = {
     "mixed": "混合阵容", "mixed_tools": "混合、种植、技能与设施", "mixed_no_farm": "混合、不种植",

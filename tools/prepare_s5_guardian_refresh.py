@@ -17,7 +17,7 @@ SHOP = 'game/assets/garden_guard_s5_shop'
 DISGUISES = 'game/assets/garden_guard_s5_shop_disguises'
 EXPANSION = 'game/assets/garden_guard_s5_shop_expansion'
 ACTORS = {
-    'deepseek': {'name': '篮球鸡', 'design': '奶油色小鸡，灰色中分羽毛、红鸡冠、黑白背带裤与小篮球。'},
+    'deepseek': {'name': '鸡太美', 'design': '奶油色小鸡，灰色中分羽毛、红鸡冠、黑白背带裤与小篮球。'},
     'claude': {'name': '萝卜猫', 'design': '暖橘虎斑猫、奶油胸口、纸巾盒与萝卜，尾巴悄悄勾住萝卜。'},
 }
 ASSET_NAMES = {'deepseek': 'basketball_chicken', 'claude': 'radish_cat'}
@@ -58,13 +58,13 @@ LOW = {'s8', 's9', 's10', 's11', 'r1', 'r2', 'r3', 'r4', 'r5', 'm9'}
 DIGEST = lambda content: hashlib.sha256(content).hexdigest()
 RULE_TEXT = {
     'levels': {
-        'L03': {'note': '保留第3波幼苗可选目标；篮球鸡在天赋树解锁'},
+        'L03': {'note': '保留第3波幼苗可选目标；鸡太美在天赋树解锁'},
         'L06': {'note': '第2波起护送运菜车；幼苗可选目标保留；萝卜猫在天赋树解锁'},
     },
     'wishes_added': {
-        'wish_deepseek_1': {'title': '拍球前的点心', 'request': '想收下一颗萝卜，再轻轻摸摸鸡冠。', 'story': '篮球鸡把球夹在翅膀下，三两口吃完点心，才想起来擦擦嘴。'},
-        'wish_deepseek_2': {'story': '豆豆稳稳落进小碗，篮球鸡拍了两下球，把最圆的一颗留给你。'},
-        'wish_deepseek_3': {'title': '球赛后的晚饭', 'story': '小小的菜车旁多了一只空碗，篮球鸡把球抱好，等你一起开饭。'},
+        'wish_deepseek_1': {'title': '拍球前的点心', 'request': '想收下一颗萝卜，再轻轻摸摸鸡冠。', 'story': '鸡太美把球夹在翅膀下，三两口吃完点心，才想起来擦擦嘴。'},
+        'wish_deepseek_2': {'story': '豆豆稳稳落进小碗，鸡太美拍了两下球，把最圆的一颗留给你。'},
+        'wish_deepseek_3': {'title': '球赛后的晚饭', 'story': '小小的菜车旁多了一只空碗，鸡太美把球抱好，等你一起开饭。'},
         'wish_claude_1': {'title': '萝卜还是纸巾', 'request': '给叶菜浇一次水，挑一片最大的叶子铺在纸巾盒旁。', 'story': '萝卜猫伸爪碰了碰纸巾，尾巴却把萝卜偷偷勾了回来。'},
         'wish_claude_2': {'story': '球滚回来时带着一片小叶子，萝卜猫用爪尖把它压在纸巾盒底下。'},
         'wish_claude_3': {'title': '给萝卜留个位置', 'story': '萝卜猫把纸巾盒往旁边挪了一点，给你和最大的萝卜各腾了个位置。'},
@@ -76,7 +76,7 @@ RULE_TEXT = {
         'claude_trap': {'name': '纸巾绊脚'},
     },
     'upgrades_added': {
-        'tidal_power': {'name': '弹力加练', 'effect': '篮球鸡普通伤害+1'},
+        'tidal_power': {'name': '弹力加练', 'effect': '鸡太美普通伤害+1'},
         'tidal_push': {'name': '回弹余力', 'effect': '存在后推时距离+16，最多80。缓冲球印形态时不进入候选'},
         'paper_range': {'name': '抽出长纸巾', 'effect': '萝卜猫攻击与结界点可设置范围+30'},
         'paper_shield': {'name': '叠巾护身', 'effect': '结界授盾+1，最终盾总上限6。纸巾绊脚形态时不进入候选'},

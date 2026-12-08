@@ -46,18 +46,21 @@ static func visible_size(id: String) -> Vector2:
 static func style(id: String) -> StyleBoxTexture:
 	if _styles.has(id):
 		return _styles[id]
+	var spec := entry(id)
+	if id.begins_with("scene/") and not spec.has("slice"):
+		return null
 	var source := texture(id)
 	if source == null:
 		return null
-	var spec := entry(id)
 	var box := StyleBoxTexture.new()
 	box.texture = source
 	for side in SIDES:
 		box.set_texture_margin(side, spec.get("slice", [0, 0, 0, 0])[side])
 		box.set_expand_margin(side, spec.get("pad", [0, 0, 0, 0])[side])
 		box.set_content_margin(side, spec.get("content", [0, 0, 0, 0])[side])
-	if spec.get("tile", false):
+	if spec.get("tile", false) or spec.get("tile_x", false):
 		box.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	if spec.get("tile", false):
 		box.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
 	_styles[id] = box
 	return box
@@ -152,7 +155,88 @@ static func fixed_art(id: String, extent: Vector2 = Vector2.ZERO) -> Panel:
 	apply_surface(part, id)
 	return part
 
-static func settings_row(parent: Container, title: String, description: String, icon: String, tile: String, stacked: bool = false) -> Container:
+static func round_button(button: Button, icon_id: String, icon_px: int = 18, primary: bool = false) -> void:
+	button.theme_type_variation = "JournalRoundPrimary" if primary else "JournalRound"
+	button.text = ""
+	button.icon = texture(icon_id)
+	button.expand_icon = true
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
+	button.add_theme_constant_override("icon_max_width", icon_px)
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	if icon_id.begins_with("mono/"):
+		var ink := Color("fff9e9") if primary else INK
+		for state in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+			button.add_theme_color_override(state, ink)
+
+static func apply_centered_icon_styles(button: Button, family: String, icon_px: int = 18, gap: int = 6) -> void:
+	var shift := icon_px + gap
+	for state in STATES:
+		var box := style(family + "_" + state)
+		if box == null:
+			continue
+		var copy := box.duplicate() as StyleBoxTexture
+		var base_x := copy.content_margin_right
+		copy.content_margin_left = base_x + shift
+		copy.content_margin_right = base_x
+		button.add_theme_stylebox_override(state, copy)
+	if button.has_theme_stylebox_override("pressed"):
+		button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+
+static func attach_centered_icon(button: Button, icon_id: String, icon_px: int = 18, gap: int = 6, tint: Color = Color.WHITE, family: String = "") -> void:
+	button.icon = null
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.set_meta(&"centered_icon_id", icon_id)
+	button.set_meta(&"centered_icon_px", icon_px)
+	button.set_meta(&"centered_icon_gap", gap)
+	button.set_meta(&"centered_icon_tint", tint)
+	if not family.is_empty():
+		apply_centered_icon_styles(button, family, icon_px, gap)
+	if button.has_meta(&"centered_icon_bound"):
+		button.queue_redraw()
+		return
+	button.set_meta(&"centered_icon_bound", true)
+	button.draw.connect(func() -> void:
+		var id := String(button.get_meta(&"centered_icon_id", ""))
+		if id.is_empty():
+			return
+		var tex := texture(id)
+		if tex == null:
+			return
+		var px := float(button.get_meta(&"centered_icon_px", 18))
+		var sep := float(button.get_meta(&"centered_icon_gap", 6))
+		var color: Color = button.get_meta(&"centered_icon_tint", Color.WHITE)
+		var box := button.get_theme_stylebox("normal")
+		var font := button.get_theme_font("font")
+		var fsize := button.get_theme_font_size("font_size")
+		var text_w := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x if font != null else 0.0
+		var pad_r := box.content_margin_right if box != null else 8.0
+		var pad_t := box.content_margin_top if box != null else 0.0
+		var pad_b := box.content_margin_bottom if box != null else 0.0
+		var total_w := px + sep + text_w if text_w > 0.0 else px
+		var start_x := clampf((button.size.x - total_w) * 0.5, pad_r, maxf(pad_r, button.size.x - pad_r - px))
+		var cy := (pad_t + button.size.y - pad_b) * 0.5
+		var draw_tint := button.get_theme_color("font_disabled_color") if button.disabled else color
+		button.draw_texture_rect(tex, Rect2(Vector2(start_x, cy - px * 0.5).round(), Vector2(px, px)), false, draw_tint))
+
+static func card_panel(parent: Container, pad_h: int = 14, pad_v: int = 10) -> VBoxContainer:
+	var surface := PanelContainer.new()
+	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var skin := style("panel_card").duplicate() as StyleBoxTexture
+	skin.content_margin_left = pad_h
+	skin.content_margin_right = pad_h
+	skin.content_margin_top = pad_v
+	skin.content_margin_bottom = pad_v
+	surface.add_theme_stylebox_override("panel", skin)
+	parent.add_child(surface)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 6)
+	surface.add_child(body)
+	return body
+
+static func settings_row(parent: Container, title: String, description: String, icon: String, tile: String, stacked: bool = false, show_rule: bool = true) -> Container:
 	var block := VBoxContainer.new()
 	block.add_theme_constant_override("separation", 5)
 	block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -178,6 +262,8 @@ static func settings_row(parent: Container, title: String, description: String, 
 	glyph.offset_bottom = -6
 	var copy := VBoxContainer.new()
 	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	copy.add_theme_constant_override("separation", 1)
 	row.add_child(copy)
 	var heading := Label.new()
 	heading.text = title
@@ -190,9 +276,10 @@ static func settings_row(parent: Container, title: String, description: String, 
 		detail.theme_type_variation = "Meta"
 		detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		copy.add_child(detail)
-	var rail := fixed_art("rule_dashed", Vector2(1, visible_size("rule_dashed").y))
-	rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	block.add_child(rail)
+	if show_rule:
+		var rail := fixed_art("rule_dashed", Vector2(1, visible_size("rule_dashed").y))
+		rail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		block.add_child(rail)
 	if not stacked:
 		return row
 	var inline := VBoxContainer.new()
@@ -207,13 +294,17 @@ static func dress_toggle(control: CheckBox) -> void:
 	for icon in ["checked", "unchecked", "checked_disabled", "unchecked_disabled"]:
 		control.add_theme_icon_override(icon, _blank)
 	var blank_style := StyleBoxEmpty.new()
-	blank_style.content_margin_left = 8
-	blank_style.content_margin_right = 58
+	blank_style.content_margin_left = 0
+	blank_style.content_margin_right = 0
 	for state in STATES + ["hover_pressed"]:
 		control.add_theme_stylebox_override(state, blank_style)
-	control.add_theme_stylebox_override("focus", focus_ring())
+	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
+		control.add_theme_color_override(color_name, Color(0, 0, 0, 0))
+	control.add_theme_stylebox_override("focus", focus_ring(14))
+	control.clip_text = true
 	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	control.custom_minimum_size.y = 42
+	control.custom_minimum_size = Vector2(54, 36)
+	control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	control.draw.connect(func():
 		var id := "toggle_on" if control.button_pressed else "toggle_off"
 		if control.disabled:
@@ -221,15 +312,20 @@ static func dress_toggle(control: CheckBox) -> void:
 		elif control.is_hovered():
 			id += "_hover"
 		var extent := visible_size(id)
-		control.draw_style_box(style(id), Rect2(Vector2(control.size.x - extent.x - 4, (control.size.y - extent.y) * .5), extent)))
+		control.draw_style_box(style(id), Rect2(Vector2(control.size.x - extent.x - 3, (control.size.y - extent.y) * .5).round(), extent)))
 
 static func dress_slider(control: HSlider) -> void:
 	var track := style("slider_track").duplicate() as StyleBoxTexture
 	track.content_margin_top = 6
 	track.content_margin_bottom = 6
+	track.expand_margin_top += 2
+	track.expand_margin_bottom = maxf(0.0, track.expand_margin_bottom - 2)
+	var fill := style("slider_fill").duplicate() as StyleBoxTexture
+	fill.expand_margin_top += 2
+	fill.expand_margin_bottom = maxf(0.0, fill.expand_margin_bottom - 2)
 	control.add_theme_stylebox_override("slider", track)
-	control.add_theme_stylebox_override("grabber_area", style("slider_fill"))
-	control.add_theme_stylebox_override("grabber_area_highlight", style("slider_fill"))
+	control.add_theme_stylebox_override("grabber_area", fill)
+	control.add_theme_stylebox_override("grabber_area_highlight", fill)
 	var normal := texture("slider_knob")
 	var hover := texture("slider_knob_hover")
 	var pressed := texture("slider_knob_pressed")
