@@ -306,7 +306,8 @@ func build_arcade_volume_panel(parent: Control, kind: String, right: float, top:
 	panel.z_index = 36
 	panel.position = Vector2(right - WIDTH, top + height + 6 if top < 100 else top - HEIGHT - 6)
 	panel.size = Vector2(WIDTH, HEIGHT)
-	panel.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
+	var panel_style := Kit.Journal.style("panel_paper")
+	panel.add_theme_stylebox_override("panel", panel_style if panel_style != null else Kit.Journal.style("seg_track"))
 	parent.add_child(panel)
 	var caption: Label = app.label(panel, "", Vector2(12, 6), 13)
 	caption.add_theme_color_override("font_color", Kit.INK)
@@ -326,7 +327,7 @@ func arcade_volume_has_focus() -> bool:
 
 func draw_arcade_icon(button: Button, icon: String) -> void:
 	var center := (button.size * .5).floor()
-	var ink := Color("563a2c")
+	var ink: Color = button.get_meta("icon_ink", Color("563a2c"))
 	if icon == "Exit":
 		button.draw_polyline(PackedVector2Array([center + Vector2(-1, -7), center + Vector2(-7, -7), center + Vector2(-7, 7), center + Vector2(-1, 7)]), ink, 2, true)
 		button.draw_line(center + Vector2(-3, 0), center + Vector2(8, 0), ink, 2, true)
@@ -444,7 +445,7 @@ func refresh() -> void:
 		var profile: Dictionary = app.model.state.profile
 		var seed_id: String = app.cosmetic_visuals.scene_equipped(profile, "scene_seed")
 		var show_packet: bool = not c.crop and not seed_id.is_empty()
-		planter_picture.texture = app.cosmetic_visuals.scene_image(profile, "scene_plot")
+		planter_picture.texture = app.cosmetic_visuals.garden_scene_image(profile, "scene_plot")
 		crop_picture.texture = app.cosmetic_visuals.scene_texture("scene_seed", seed_id, c.crop_id) if show_packet else app.art.texture(material_alias)
 		crop_picture.visible = c.crop or show_packet
 	if activity_label!=null and not c.activity.is_empty() and not Arcade.is_modern(c.activity):
@@ -570,14 +571,14 @@ func build_garden_overlay() -> void:
 	garden_menu_button.flat = false
 	garden_menu_button.tooltip_text = GARDEN_MENU_TIP
 	garden_menu_button.accessibility_name = "小院管理中心"
-	production_button = garden_chip("田地", Vector2(148, 10), func() -> void: app.open_manage_center("planting"))
+	production_button = garden_chip("田地", Vector2(130, 10), func() -> void: app.open_manage_center("planting"), false)
 	production_button.name = "ProductionPlots"
 	production_button.tooltip_text = "查看全部地块、扩建与自动种植"
 	production_button.icon = Kit.Journal.texture("color/sickle")
 	production_button.expand_icon = false
 	production_button.add_theme_constant_override("icon_max_width", 15)
 	production_button.add_theme_constant_override("h_separation", 4)
-	visitor_chip = garden_chip("访客", Vector2(148, 40), func() -> void: app.open_manage_center("companions"))
+	visitor_chip = garden_chip("访客", Vector2(130, 40), func() -> void: app.open_manage_center("companions"), true)
 	visitor_chip.name = "GardenVisitor"
 	visitor_chip.icon = Kit.Journal.texture("color/bell")
 	visitor_chip.expand_icon = false
@@ -588,10 +589,11 @@ func build_garden_overlay() -> void:
 	garden_quick_tab.name = "GardenQuickTab"
 	garden_quick_tab.tooltip_text = "模式快捷栏 · 悬停展开，快速前往其他模式"
 	garden_quick_tab.accessibility_name = "模式快捷栏"
-	garden_quick_tab.icon = Kit.gamepad_icon(26)
+	garden_quick_tab.icon = Kit.Journal.texture("color/gamepad")
+	garden_quick_tab.expand_icon = true
 	garden_quick_bar = HBoxContainer.new()
 	garden_quick_bar.name = "GardenQuickBar"
-	garden_quick_bar.position = Vector2(230, 8)
+	garden_quick_bar.position = Vector2(303, 46)
 	garden_quick_bar.add_theme_constant_override("separation", 3)
 	garden_quick_bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	garden_quick_bar.modulate.a = 0.0
@@ -632,51 +634,62 @@ func garden_round_button(glyph: String, at: Vector2, action: Callable, alias: St
 	add_child(button)
 	return button
 
+func garden_round_style(state: String) -> StyleBoxTexture:
+	var box := StyleBoxTexture.new()
+	box.texture = Kit.Journal.texture("scene/garden/btn_round_garden_" + state)
+	box.expand_margin_left = 3
+	box.expand_margin_top = 3
+	box.expand_margin_right = 3
+	box.expand_margin_bottom = 5
+	return box
+
 func dress_garden_round_button(button: Button) -> void:
 	button.flat = false
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.vertical_icon_alignment = VERTICAL_ALIGNMENT_CENTER
 	button.add_theme_color_override("font_color", Kit.INK)
 	button.add_theme_color_override("font_hover_color", Kit.INK)
 	button.add_theme_color_override("font_pressed_color", Kit.INK)
+	var normal := garden_round_style("normal")
+	var hover := garden_round_style("hover")
+	var pressed := garden_round_style("pressed")
 	for state in ["normal", "disabled"]:
-		button.add_theme_stylebox_override(state, Kit.Journal.style("btn_round_secondary_normal"))
-	button.add_theme_stylebox_override("hover", Kit.Journal.style("btn_round_secondary_hover"))
-	button.add_theme_stylebox_override("pressed", Kit.Journal.style("btn_round_secondary_pressed"))
-	button.add_theme_stylebox_override("hover_pressed", Kit.Journal.style("btn_round_secondary_pressed"))
-	button.add_theme_stylebox_override("focus", Kit.Journal.style("btn_round_secondary_hover"))
-	button.add_theme_constant_override("icon_max_width", 20)
+		button.add_theme_stylebox_override(state, normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", pressed)
+	button.add_theme_stylebox_override("focus", hover)
+	button.add_theme_constant_override("icon_max_width", 18)
 
-func garden_chip(value: String, at: Vector2, action: Callable) -> Button:
+func garden_chip(value: String, at: Vector2, action: Callable, visitor: bool = false) -> Button:
 	var button := Button.new()
 	button.text = value
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.position = at
 	button.custom_minimum_size = Vector2(0, 25)
-	dress_garden_chip(button)
+	dress_garden_chip(button, visitor)
 	button.pressed.connect(action)
 	button.mouse_entered.connect(func() -> void: garden_quick_hold = 6.0)
 	button.mouse_exited.connect(func() -> void: garden_quick_hold = 1.0)
 	add_child(button)
 	return button
 
-func dress_garden_chip(button: Button) -> void:
+func dress_garden_chip(button: Button, visitor: bool = false) -> void:
 	button.add_theme_font_size_override("font_size", 13 if not app.model.state.settings.large_text else 15)
 	button.add_theme_color_override("font_color", Kit.INK_SOFT)
 	button.add_theme_color_override("font_hover_color", Kit.INK)
-	var normal := Kit.Journal.style("pill_wheat").duplicate() as StyleBoxTexture
-	normal.content_margin_left = 10
-	normal.content_margin_right = 10
-	normal.content_margin_top = 3
-	normal.content_margin_bottom = 3
-	var hover := Kit.Journal.style("pill_leaf").duplicate() as StyleBoxTexture
-	hover.content_margin_left = 10
-	hover.content_margin_right = 10
-	hover.content_margin_top = 3
-	hover.content_margin_bottom = 3
+	var stem := "scene/garden/chip_visitor_" if visitor else "scene/garden/chip_garden_"
+	var normal := Kit.Journal.style(stem + "normal")
+	var hover := Kit.Journal.style(stem + "hover")
+	var pressed := Kit.Journal.style(stem + "pressed")
 	for state in ["normal", "disabled"]:
 		button.add_theme_stylebox_override(state, normal)
-	for state in ["hover", "pressed", "hover_pressed", "focus"]:
+	for state in ["hover", "focus"]:
 		button.add_theme_stylebox_override(state, hover)
+	for state in ["pressed", "hover_pressed"]:
+		button.add_theme_stylebox_override(state, pressed)
 
 func toggle_garden_quick_bar() -> void:
 	if not is_instance_valid(garden_quick_bar):
@@ -685,6 +698,7 @@ func toggle_garden_quick_bar() -> void:
 		garden_quick_hold = 0.0
 		return
 	garden_quick_bar.visible = true
+	app.update_passthrough()
 	garden_quick_hold = 6.0
 	if not is_instance_valid(garden_quick_tween) or not garden_quick_tween.is_running():
 		garden_quick_tween = create_tween()
@@ -703,6 +717,7 @@ func update_garden_quick_bar(dt: float) -> void:
 		# Hovering the tab is enough to reveal the bar; clicking only pins it.
 		if not garden_quick_bar.visible:
 			garden_quick_bar.visible = true
+			app.update_passthrough()
 			if not is_instance_valid(garden_quick_tween) or not garden_quick_tween.is_running():
 				garden_quick_tween = create_tween()
 				garden_quick_tween.tween_property(garden_quick_bar, "modulate:a", 1.0, .16)
@@ -712,7 +727,8 @@ func update_garden_quick_bar(dt: float) -> void:
 			garden_quick_tween.tween_property(garden_quick_bar, "modulate:a", 0.0, .22)
 			garden_quick_tween.tween_callback(func() -> void:
 				if is_instance_valid(garden_quick_bar):
-					garden_quick_bar.visible = false)
+					garden_quick_bar.visible = false
+					app.update_passthrough())
 
 func request_bed_action(index: int) -> void:
 	var camp: Dictionary = app.model.state.camp

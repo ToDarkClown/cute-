@@ -498,6 +498,46 @@ func test_levels() -> void:
 	Levels.note(camp, "play_marble", 7, false)
 	check(int(Levels.progress(camp, "play_marble").best) == 7, "a failed retry never lowers the record")
 
+func test_top_fx_redraw() -> void:
+	var MarbleView := preload("res://scripts/garden_guard/s5_marble_view.gd")
+	var a: Dictionary = Arcade.new_game("play_marble", 42, false)
+	var view := MarbleView.new()
+	view.configure(a, ThemeDB.fallback_font, 0)
+	root.add_child(view)
+	await process_frame
+	var draws := [0]
+	view.frame_layer.draw.connect(func(): draws[0] += 1)
+	view.frame(a, 0.0, false, 0, null)
+	await process_frame
+	# Flying coin expires on a low-fps large dt step while HUD state is unchanged.
+	view.coins[0] = {"age": 0.0, "life": 0.10, "delay": 0.0, "from": Vector2(349, 235)}
+	view.frame(a, 0.01, false, 0, null)
+	await process_frame
+	check(view.frame_top_fx, "active flying coin marks frame_top_fx")
+	var draws_active: int = draws[0]
+	view.frame(a, 0.25, false, 0, null)
+	await process_frame
+	check(float(view.coins[0].life) == 0.0 and not view.frame_top_fx,
+		"expired flying coin clears frame_top_fx even on a large dt frame")
+	if DisplayServer.get_name() != "headless":
+		check(draws[0] > draws_active, "expiring last coin triggers a clearing redraw of frame_layer")
+	# Flying score card expires cleanly during a level-clear pause.
+	a.level_done = true
+	view.frame(a, 0.01, false, 0, null)
+	view.spawn_fly(150)
+	view.frame(a, 0.01, false, 0, null)
+	await process_frame
+	check(view.frame_top_fx, "active flying score card marks frame_top_fx during level-clear hold")
+	var draws_fly_active: int = draws[0]
+	view.frame(a, 1.50, false, 0, null)
+	await process_frame
+	check(not view.frame_top_fx and not view.effects.any(func(e): return float(e.life) > 0.0 and e.kind == "fly"),
+		"expired flying score card clears frame_top_fx during level-clear hold")
+	if DisplayServer.get_name() != "headless":
+		check(draws[0] > draws_fly_active, "expiring last fly text triggers a clearing redraw of frame_layer")
+	view.queue_free()
+	await process_frame
+
 func run() -> void:
 	test_match()
 	test_chain()
@@ -516,6 +556,7 @@ func run() -> void:
 	test_endings()
 	test_save()
 	test_levels()
+	await test_top_fx_redraw()
 	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
 	report.store_string(JSON.stringify({"assertions": assertions, "failures": failures}, "\t"))
 	report.close()

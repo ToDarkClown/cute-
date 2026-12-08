@@ -226,7 +226,7 @@ func live_tip(window: Window, parent: Control, name: String, point: Vector2, val
 		check(label != null and label.text == value, "tooltip keeps full text in " + name)
 		if value.length() > 40:
 			check(label.get_line_count() > 1, "tooltip wraps long text in " + name)
-		var area := window.get_visible_rect() if panel.is_embedded() else window.get_screen_transform() * window.get_visible_rect()
+		var area := window.get_visible_rect() if panel.is_embedded() else Transform2D(0.0, Vector2(window.position)) * window.get_screen_transform() * window.get_visible_rect()
 		check(area.grow(2).encloses(Rect2(panel.position, panel.size)), "tooltip bounds stay within its window in " + name)
 		geometry.append({"capture": name, "window": str(window.size), "logical": str(window.get_visible_rect()), "dpi": DisplayServer.screen_get_dpi(window.current_screen), "popup": str(Rect2(panel.position, panel.size)), "embedded": panel.is_embedded()})
 		await screenshot(name, window if panel.is_embedded() else panel)

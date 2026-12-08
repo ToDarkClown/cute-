@@ -8,6 +8,7 @@ extends Button
 signal action_requested(index: int)
 signal detail_requested(index: int)
 
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const GROW_FIRST := 1.0 / 3.0
 const SPARKLE_HZ := 6.0
 
@@ -157,7 +158,7 @@ func refresh() -> void:
 
 func bed_texture() -> Texture2D:
 	# Exposed so checks can confirm the equipped field art without a node per bed.
-	return app.cosmetic_visuals.scene_image(app.model.state.profile, "scene_plot")
+	return app.cosmetic_visuals.garden_scene_image(app.model.state.profile, "scene_plot")
 
 func hint(remaining: float, watered: bool) -> String:
 	if crop_id.is_empty():
@@ -226,15 +227,28 @@ func paint(canvas: Control) -> void:
 	canvas.draw_circle(Vector2.ZERO, extent.x * .48, Color(.27, .25, .12, .17), true, -1.0, true)
 	canvas.draw_circle(Vector2.ZERO, extent.x * .40, Color(.26, .20, .12, .23), true, -1.0, true)
 	canvas.draw_set_transform(Vector2.ZERO)
-	if hover:
-		canvas.draw_set_transform(center + Vector2(0, -1), 0.0, Vector2(1.0, .58))
-		canvas.draw_circle(Vector2.ZERO, extent.x * .55, Color("f7e3a8", .26), true, -1.0, true)
-		canvas.draw_set_transform(Vector2.ZERO)
-	if field_texture != null:
-		canvas.draw_texture_rect(field_texture, Rect2(Vector2.ZERO, extent), false)
+	var using_default: bool = app == null or app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_plot").is_empty()
+	var v2_bed: Texture2D = Journal.texture("scene/garden/plot_bed")
+	var base_tex: Texture2D = field_texture
+	if base_tex == null and using_default:
+		base_tex = v2_bed
+	if base_tex != null:
+		canvas.draw_texture_rect(base_tex, Rect2(Vector2.ZERO, extent), false)
 	else:
 		canvas.draw_rect(Rect2(Vector2(4, extent.y * .28), Vector2(extent.x - 8, extent.y * .62)), Color("9a7550"))
-	if crop_id.is_empty():
+	if ripe:
+		var ripe_glow := Journal.texture("scene/garden/plot_ripe_glow")
+		if ripe_glow != null:
+			canvas.draw_texture_rect(ripe_glow, Rect2(Vector2.ZERO, extent), false)
+	if hover:
+		var hover_rim := Journal.texture("scene/garden/plot_hover")
+		if hover_rim != null:
+			canvas.draw_texture_rect(hover_rim, Rect2(Vector2.ZERO, extent), false)
+		else:
+			canvas.draw_set_transform(center + Vector2(0, -1), 0.0, Vector2(1.0, .58))
+			canvas.draw_circle(Vector2.ZERO, extent.x * .55, Color("f7e3a8", .26), true, -1.0, true)
+			canvas.draw_set_transform(Vector2.ZERO)
+	if crop_id.is_empty() and not (using_default and v2_bed != null):
 		paint_furrows(canvas, extent)
 	if hover and crop_id.is_empty():
 		var mark := center + Vector2(0, -2)

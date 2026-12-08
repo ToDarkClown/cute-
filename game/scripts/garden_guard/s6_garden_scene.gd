@@ -7,6 +7,7 @@ extends Control
 ## bound to the real camp state; nothing here fakes progress or stock.
 
 const Bed = preload("res://scripts/garden_guard/s6_plot_bed.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const CANVAS := Vector2(480, 300)
 const ISLAND_CENTER := Vector2(240, 176)
@@ -49,17 +50,10 @@ var plot_count := 1
 var theme_accent := Color.TRANSPARENT
 var title_label: Label
 var island_points := PackedVector2Array()
-var grass_mesh: ArrayMesh
-var soil_mesh: ArrayMesh
-var shadow_mesh: ArrayMesh
-var path_mesh: ArrayMesh
-var soil_polygon := PackedVector2Array()
-var path_polygon := PackedVector2Array()
 var decor: Array[Control] = []
 var charms: Array[TextureRect] = []
 var sway: Array[Dictionary] = []
 var shadows: Array = []
-var patches: Array = []
 var butterflies: Array = []
 var leaf: TextureRect
 var leaf_clock := 24.0
@@ -69,14 +63,12 @@ var theme_settings: Array = []
 var large_title := false
 var sign: Control
 var sign_hovered := false
-var path_centers := PackedVector2Array()
 var native_outline := PackedVector2Array()
 var native_overlays: Array[Rect2] = []
 var hit_top := PackedFloat32Array()
 var hit_bottom := PackedFloat32Array()
 var ambient_step := 0.0
 var reduced_ambient := false
-var white_texture: ImageTexture
 
 func setup(controller: Node, owner_view: Control) -> void:
 	app = controller
@@ -86,22 +78,7 @@ func setup(controller: Node, owner_view: Control) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	size = CANVAS
-	var pixel := Image.create(2, 2, false, Image.FORMAT_RGBA8)
-	pixel.fill(Color.WHITE)
-	white_texture = ImageTexture.create_from_image(pixel)
 	island_points = smooth_outline(anchors(), 7)
-	soil_polygon = _offset_outline(island_points, SOIL_DEPTH, .988)
-	path_centers = smooth_open_path()
-	var widths: Array = []
-	for i in path_centers.size():
-		var segment := mini(i / 5, PATH_HALF.size() - 2)
-		widths.append(lerpf(PATH_HALF[segment], PATH_HALF[segment + 1], float(i - segment * 5) / 5.0))
-	path_polygon = ribbon(Array(path_centers), widths)
-	grass_mesh = textured_mesh(island_points, Vector2(512, 512), Color.WHITE)
-	soil_mesh = textured_mesh(soil_polygon, Vector2(180, 110), Color(.86, .70, .51))
-	shadow_mesh = textured_mesh(_offset_outline(island_points, 22.0, .982), Vector2.ONE, Color(.28, .20, .12, .09))
-	path_mesh = textured_mesh(path_polygon, Vector2(170, 170), Color(.98, .95, .86, .94))
-	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	build()
 
 func anchors() -> Array:
@@ -242,38 +219,12 @@ func set_sign_hovered(hovered: bool) -> void:
 	sign.queue_redraw()
 
 func draw_sign(holder: Control) -> void:
-	for foot: Vector2 in SIGN_FEET:
-		holder.draw_set_transform(foot + Vector2(1, 0), 0.0, Vector2(1, .37))
-		holder.draw_circle(Vector2.ZERO, 8, Color("53472b", .26), true, -1.0, true)
-		holder.draw_circle(Vector2(-1, 0), 4.8, Color("675634", .56), true, -1.0, true)
-		holder.draw_set_transform(Vector2.ZERO)
-		var top := SIGN_BOARD.end.y - 4
-		holder.draw_rect(Rect2(foot.x - 2.5, top, 5, foot.y - top), Color("8a6440"))
-		holder.draw_line(Vector2(foot.x + 1.2, top), foot + Vector2(1.2, -2), Color("a9805a"), 1.1, true)
-		holder.draw_polyline(PackedVector2Array([foot + Vector2(-4, -3), foot + Vector2(-2, 0),
-			foot + Vector2(1, -.5), foot + Vector2(4, -2)]), Color("657747"), 1.4, true)
+	var tex := Journal.texture("scene/garden/sign_hover" if sign_hovered else "scene/garden/sign")
+	if tex != null:
+		holder.draw_texture_rect(tex, Rect2(14, 10, 110, 122), false)
 
-	var board := PackedVector2Array([
-		SIGN_BOARD.position + Vector2(1, 0), Vector2(SIGN_BOARD.end.x - 2, SIGN_BOARD.position.y + 1),
-		SIGN_BOARD.end + Vector2(-1, -2), Vector2(SIGN_BOARD.position.x + 2, SIGN_BOARD.end.y - 1),
-	])
-	var wood: Color = theme_settings[6] if not theme_settings.is_empty() else Color("c08f5f")
-	holder.draw_colored_polygon(board, wood.lightened(.13) if sign_hovered else wood)
-	holder.draw_colored_polygon(PackedVector2Array([board[0] + Vector2(4, 4), board[1] + Vector2(-4, 5),
-		board[2] + Vector2(-5, -5), board[3] + Vector2(5, -4)]), Color("d3a373", .40))
-	board.append(board[0])
-	holder.draw_polyline(board, Color("6b4a31"), 1.8, true)
-	holder.draw_circle(SIGN_BOARD.position + Vector2(6, 7), 1.5, Color("6b4a31"), true, -1.0, true)
-	holder.draw_texture_rect(art.texture("sprout_icon"), Rect2(SIGN_BOARD.position + Vector2(4, 11), Vector2(13, 13)), false)
-
-	var grip := Vector2(SIGN_BOARD.end.x - 7, SIGN_BOARD.get_center().y)
-	holder.draw_line(grip + Vector2(0, -5), grip + Vector2(0, 5), Color("795638", .64), 8, true)
-	for row in [-4, 0, 4]:
-		for column in [-1.6, 1.6]:
-			holder.draw_circle(grip + Vector2(column, row), 1, Color("f3d4a8"), true, -1.0, true)
-
-func prop(alias: String, foot: Vector2, width: float, layer: int, flip: bool = false, tint: Color = Color.WHITE) -> TextureRect:
-	var texture: Texture2D = art.texture(alias)
+func prop(scene_id: String, foot: Vector2, width: float, layer: int, flip: bool = false, tint: Color = Color.WHITE) -> TextureRect:
+	var texture: Texture2D = Journal.texture(scene_id)
 	var node := TextureRect.new()
 	node.texture = texture
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -290,7 +241,7 @@ func prop(alias: String, foot: Vector2, width: float, layer: int, flip: bool = f
 	node.modulate = tint
 	if flip:
 		node.flip_h = true
-	node.name = "Prop_" + alias
+	node.name = "Prop_" + scene_id.get_file()
 	add_child(node)
 	decor.append(node)
 	# Every prop gets a tight contact shadow, so nothing reads as floating.
@@ -303,40 +254,35 @@ func swaying(node: Control, amplitude: float, speed: float, phase: float) -> voi
 
 func build_decor() -> void:
 	var scenery: Array = theme_settings if not theme_settings.is_empty() else ["meadow", "fruit", "flower", "fence", "barrel", Color.WHITE, Color("c08f5f")]
-	var tree := prop("s5_scene_tree_" + scenery[1], Vector2(358, 135), 103 if scenery[1] == "tall" else 112, 3)
+	var tree := prop("scene/garden/tree_" + scenery[1], Vector2(358, 135), 103 if scenery[1] == "tall" else 112, 3)
 	tree.pivot_offset = Vector2(tree.size.x * .5, tree.size.y)
 	swaying(tree, .010, .5, .4)
-	prop("s5_scene_bush_round", Vector2(22, 256), 52, 4)
-	prop("s5_scene_bush_" + scenery[2], Vector2(318, 258), 46, 4)
-	prop("s5_scene_fern", Vector2(338, 270), 40, 4, true)
-	prop("s5_scene_prop_" + scenery[3], Vector2(414, 190), 58, 2)
-	prop("s5_scene_prop_stones", Vector2(106, 98), 30, 4)
-	prop("s5_scene_prop_stones", Vector2(330, 232), 24, 4, true)
-	prop("s5_scene_prop_" + scenery[4], Vector2(300, 150), 34, 5)
-	prop("s5_scene_prop_bucket", Vector2(36, 186), 26, 5)
-	prop("s5_scene_flower_patch", Vector2(250, 268), 38, 5)
-	prop("s5_scene_flower_patch", Vector2(74, 266), 32, 5, true)
+	prop("scene/garden/bush_round", Vector2(26, 256), 52, 4)
+	prop("scene/garden/bush_" + scenery[2], Vector2(318, 258), 46, 4)
+	prop("scene/garden/fern", Vector2(338, 270), 40, 4, true)
+	prop("scene/garden/prop_" + scenery[3], Vector2(414, 190), 58, 2)
+	prop("scene/garden/prop_stones", Vector2(106, 98), 30, 4)
+	prop("scene/garden/prop_stones", Vector2(330, 232), 24, 4, true)
+	prop("scene/garden/prop_" + scenery[4], Vector2(300, 150), 34, 5)
+	prop("scene/garden/prop_bucket", Vector2(36, 186), 26, 5)
+	prop("scene/garden/flower_patch", Vector2(250, 268), 38, 5)
+	prop("scene/garden/flower_patch", Vector2(74, 266), 32, 5, true)
 	# The rest mat is part of the scene, not a card; the companion stands on it.
-	var mat := prop("s5_pet_cushion", REST_MAT.end - Vector2(REST_MAT.size.x * .5, 4), REST_MAT.size.x, 2, false, scenery[5])
+	var mat := prop("scene/garden/pet_cushion", REST_MAT.end - Vector2(REST_MAT.size.x * .5, 4), REST_MAT.size.x, 2, false, scenery[5])
 	mat.position = REST_MAT.position
 	mat.size = REST_MAT.size
 	mat.pivot_offset = REST_MAT.size * .5
 	# Grass tufts along the shore; some of them breathe with the wind.
 	var spots := [[62, 268, 26.0], [126, 272, 24.0], [196, 274, 22.0], [246, 270, 26.0],
 		[288, 262, 24.0], [396, 268, 22.0], [438, 252, 22.0], [30, 130, 20.0],
-		[104, 86, 18.0], [158, 82, 16.0], [214, 70, 15.0], [268, 70, 16.0],
+		[104, 86, 18.0], [158, 82, 16.0], [214, 76, 15.0], [268, 70, 16.0],
 		[318, 66, 14.0], [368, 68, 16.0], [416, 80, 15.0]]
 	var k := 0
 	for spot in spots:
-		var tuft := prop("s5_scene_grass_tuft", Vector2(spot[0], spot[1]), float(spot[2]), 6)
+		var tuft := prop("scene/garden/grass_tuft", Vector2(spot[0], spot[1]), float(spot[2]), 6)
 		if k % 2 == 0:
 			swaying(tuft, .035, 1.1, float(k) * 1.3)
 		k += 1
-	# Soft texture patches break the flat meadow into lived-in ground.
-	patches = [[Vector2(120, 150), "s5_scene_patch_grass", .52, .22, .0],
-		[Vector2(250, 200), "s5_scene_patch_moss", .44, .20, 1.4],
-		[Vector2(96, 232), "s5_scene_patch_grass", .40, .18, 2.2],
-		[Vector2(300, 118), "s5_scene_patch_moss", .34, .16, .8]]
 
 func build_beds() -> void:
 	for index in range(PLOT_SLOTS.size()):
@@ -393,7 +339,7 @@ func refresh() -> void:
 		shadows.clear()
 		build_decor()
 		sign.queue_redraw()
-		title_label.add_theme_color_override("font_color", Color("342619"))
+		title_label.add_theme_color_override("font_color", Journal.INK)
 		native_outline = PackedVector2Array()
 		queue_redraw()
 	plot_count = 1 + app.model.camp_goals.production_plots().size()
@@ -503,50 +449,14 @@ func paint_butterfly(canvas: Control, index: int) -> void:
 # -------------------------------------------------------------------- draw
 
 func _draw() -> void:
-	if art == null:
-		return
-	draw_mesh(shadow_mesh, white_texture)
-	draw_mesh(soil_mesh, art.texture("s5_scene_dirt"))
-	draw_mesh(grass_mesh, art.texture("s5_scene_base_" + (theme_settings[0] if not theme_settings.is_empty() else "meadow")))
-	# Contact shadows sit above the painted soil and below the prop layers.
+	var ground: String = theme_settings[0] if not theme_settings.is_empty() else "meadow"
+	var island := Journal.texture("scene/garden/island_base_" + ground)
+	if island != null:
+		draw_texture_rect(island, Rect2(Vector2.ZERO, CANVAS), false)
+	# Contact shadows sit above the painted island and below the prop layers.
 	for shadow in shadows:
 		draw_set_transform(shadow.at + Vector2(0, -1), 0.0, Vector2(1.0, .22))
 		draw_circle(Vector2.ZERO, float(shadow.width) * .38, Color(.30, .21, .12, float(shadow.alpha)), true, -1.0, true)
-	draw_set_transform(Vector2.ZERO)
-	for patch in patches:
-		var texture: Texture2D = art.texture(patch[1])
-		if texture == null:
-			continue
-		var extent := Vector2(420, 300) * float(patch[2])
-		draw_set_transform(patch[0], float(patch[4]), Vector2(1.0, .82))
-		draw_texture_rect(texture, Rect2(-extent.x * .5, -extent.y * .5, extent.x, extent.y), false, Color(1, 1, 1, float(patch[3])))
-	draw_set_transform(Vector2.ZERO)
-	# The path tucks under the beds; its shoulder keeps it painted into the grass.
-	draw_polyline(path_centers, Color(.35, .27, .15, .13), 20.0, true)
-	draw_mesh(path_mesh, art.texture("s5_scene_dirt"))
-	_draw_path_stones()
-	draw_polyline(island_points, Color("6b4b31", .34), 1.5, true)
-	# A warm rim on the crest separates the grass from the desktop behind it.
-	var crest := PackedVector2Array()
-	for point in island_points:
-		if point.y < ISLAND_CENTER.y - 6.0:
-			crest.append(point)
-	if crest.size() > 2:
-		draw_polyline(crest, Color(1.0, .97, .86, .30), 2.2, true)
-	if theme_accent.a > 0.0:
-		var base := SIGN_BOARD.end + Vector2(-12, -2)
-		draw_colored_polygon(PackedVector2Array([base, base + Vector2(0, 18), base + Vector2(-15, 9)]), theme_accent)
-		draw_circle(base + Vector2(0, 2), 2.1, Color("6b4a31"), true, -1.0, true)
-
-func _draw_path_stones() -> void:
-	var stones: Texture2D = art.texture("s5_scene_prop_stones")
-	if stones == null:
-		return
-	var pebbles := [[146, 132, 8.0, .3], [163, 190, 7.5, 1.4], [174, 248, 8.5, 2.4],
-		[230, 254, 7.5, .9], [296, 244, 8.0, 2.0], [340, 226, 8.0, .2]]
-	for pebble in pebbles:
-		draw_set_transform(Vector2(pebble[0], pebble[1]), pebble[3], Vector2(1.0, .62))
-		draw_texture_rect(stones, Rect2(-pebble[2] * .5, -pebble[2] * .5, pebble[2], pebble[2]), false, Color(1, 1, 1, .80))
 	draw_set_transform(Vector2.ZERO)
 
 func composer_state() -> Dictionary:
