@@ -1,0 +1,24 @@
+{
+	"captures": [
+		"native-resized-play_ball",
+		"native-resized-play_marble"
+	],
+	"checks": 12,
+	"failures": [],
+	"notes": [
+		"[  5.69] PASS play_ball opens",
+		"[  6.23] PASS play_ball activation click lands on the verified test HWND",
+		"[  6.57] PASS drag driver: ",
+		"[  6.62] PASS play_ball grip resizes without exiting",
+		"[  6.62] play_ball 96 DPI, (720, 600) -> (669, 557)",
+		"[  7.14] PASS click driver: ",
+		"[  7.41] PASS play_ball right edge of exit closes after resize",
+		"[  7.41] PASS play_marble opens",
+		"[  7.78] PASS play_marble activation click lands on the verified test HWND",
+		"[  8.09] PASS drag driver: ",
+		"[  8.13] PASS play_marble grip resizes without exiting",
+		"[  8.13] play_marble 96 DPI, (669, 557) -> (618, 515)",
+		"[  8.55] PASS click driver: ",
+		"[  8.81] PASS play_marble right edge of exit closes after resize"
+	]
+}
