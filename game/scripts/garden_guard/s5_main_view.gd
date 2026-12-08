@@ -18,14 +18,14 @@ const SIDEBAR_WIDTH := 266
 const SIDEBAR_GAP := 8
 const SIDEBAR_RECT := Rect2(990, 90, 266, 540)
 const COMMAND_NOTE_BOUNDS := Rect2(550, 641, 335, 50)
-const LEVEL_RECT := Rect2(12, 10, 294, 56)
-const FOOD_RECT := Rect2(318, 12, 118, 50)
-const COIN_RECT := Rect2(444, 16, 134, 44)
-const MODE_STRIP := Rect2(582, 14, 236, 48)
-const GROWTH_STRIP := Rect2(830, 14, 158, 48)
-const ARCADE_RECT := Rect2(1000, 10, 174, 56)
-const GEAR_RECT := Rect2(1186, 22, 32, 32)
-const HELP_RECT := Rect2(1224, 22, 32, 32)
+const LEVEL_RECT := Rect2(12, 12, 294, 48)
+const FOOD_RECT := Rect2(316, 14, 114, 44)
+const COIN_RECT := Rect2(438, 14, 134, 44)
+const MODE_STRIP := Rect2(580, 14, 212, 44)
+const GROWTH_STRIP := Rect2(800, 14, 194, 44)
+const ARCADE_RECT := Rect2(1002, 12, 172, 48)
+const GEAR_RECT := Rect2(1184, 17, 38, 38)
+const HELP_RECT := Rect2(1228, 17, 38, 38)
 const SCENE_TAG_RECT := Rect2(766, 74, 206, 40)
 const GOAL_TEXT := {"survive": "守住仓库", "harvest": "收获成熟作物", "escort": "护送运菜车", "dual": "守住两只粮筐"}
 const GRANARY_SCALE := 1.5
@@ -355,17 +355,13 @@ func art_paths_ready(paths: Array) -> bool:
 	return true
 func build_global_navigation() -> void:
 	build_level_sign()
-	var food := build_resource_chip(FOOD_RECT, Kit.Journal.texture("color/satchel"), "筹备粮", Color("e1ebbd"), Color("8da35f"),
+	var food := build_resource_chip(FOOD_RECT, Kit.Journal.texture("color/satchel"), "筹备粮", Color("eef5df"), Color("8da35f"),
 		"筹备粮 · 战斗中布阵与施放技能消耗，由主线菜地和关卡补给获得。")
 	food_label = food
-	food.position.y = 19
-	food.size.y = 29
-	food.add_theme_font_size_override("font_size", 19)
 	food.add_theme_color_override("font_color", Color("334921"))
 	var food_caption := food.get_parent().get_node("ResourceCaption") as Label
-	food_caption.add_theme_font_size_override("font_size", 12)
-	food_caption.add_theme_color_override("font_color", Color("3f5427"))
-	var coin := build_resource_chip(COIN_RECT, Kit.coin_icon(44), "金币", Color("fdf0cf"), Color("e2c58b"),
+	food_caption.add_theme_color_override("font_color", Color("4d6334"))
+	var coin := build_resource_chip(COIN_RECT, Kit.Journal.texture("color/coin"), "金币", Color("fff8e8"), Color("e2c58b"),
 		"金币 · 通关、小院收获与小游戏结算获得，用于成长和装扮。")
 	coin_label = coin
 	coin_label.add_theme_color_override("font_color", Kit.COIN_INK)
@@ -376,30 +372,19 @@ func build_global_navigation() -> void:
 	build_arcade_entry()
 	var settings := Button.new()
 	settings.name="SettingsButton"
-	settings.text=""
 	settings.position=GEAR_RECT.position
 	settings.size=GEAR_RECT.size
-	settings.theme_type_variation="JournalRound"
-	settings.icon=Kit.Journal.texture("color/settings")
-	settings.expand_icon=true
-	settings.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	settings.add_theme_constant_override("icon_max_width",20)
+	Kit.Journal.round_button(settings, "color/settings", 20)
 	settings.focus_mode=Control.FOCUS_ALL
-	settings.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	settings.tooltip_text="设置 · 窗口、音量与辅助选项"
 	settings.pressed.connect(app.open_settings)
 	add_child(settings)
 	var help := Button.new()
 	help.name="MainHelpButton"
-	help.text=""
 	help.position=HELP_RECT.position
 	help.size=HELP_RECT.size
-	help.theme_type_variation="JournalRound"
-	help.icon=Kit.Journal.texture("color/help")
-	help.expand_icon=true
-	help.add_theme_constant_override("icon_max_width",19)
+	Kit.Journal.round_button(help, "color/help", 20)
 	help.focus_mode=Control.FOCUS_ALL
-	help.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	help.tooltip_text="帮助 · 操作说明与成就"
 	help.pressed.connect(app.s4_menu.guide)
 	add_child(help)
@@ -417,70 +402,74 @@ func build_level_sign() -> void:
 	plaque_hover.modulate_color = Color(1.04, 1.04, 1.04)
 	sign.add_theme_stylebox_override("hover", plaque_hover)
 	sign.add_theme_stylebox_override("pressed", plaque_hover)
-	sign.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(18))
+	sign.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(16))
 	sign.focus_mode=Control.FOCUS_ALL
 	sign.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	sign.accessibility_name="当前章节与进度"
 	sign.pressed.connect(app.show_levels)
 	add_child(sign)
-	var flag := TextureRect.new()
-	flag.texture = Kit.Journal.texture("color/flag")
-	flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	flag.position = Vector2(8, 16)
-	flag.size = Vector2(22, 22)
-	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sign.add_child(flag)
-	level_chapter=app.label(sign,"",Vector2(38,2),9)
-	level_chapter.size=Vector2(146,15)
+	level_chapter=app.label(sign,"",Vector2(34,3),9)
+	level_chapter.size=Vector2(138,14)
 	level_chapter.clip_text=true
 	level_chapter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	level_chapter.add_theme_color_override("font_color",Color("4e2f1e"))
+	level_chapter.add_theme_color_override("font_color",Color("59361f"))
 	level_chapter.name="LevelChapter"
-	level_name=app.label(sign,"",Vector2(38,20),16)
+	level_name=app.label(sign,"",Vector2(34,21),15)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
-	level_name.size=Vector2(226,23)
+	level_name.size=Vector2(226,20)
+	level_name.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_name.clip_text=true
 	level_name.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	level_name.add_theme_color_override("font_color",Color("fff7e2"))
-	level_name.add_theme_color_override("font_outline_color",Color("724623"))
+	level_name.add_theme_color_override("font_color",Color("fff8e6"))
+	level_name.add_theme_color_override("font_outline_color",Color("6b4120"))
 	level_name.add_theme_constant_override("outline_size",2)
 	level_name.name="LevelName"
 	level_bar=LevelProgress.new()
-	level_bar.position=Vector2(38,46)
-	level_bar.size=Vector2(244,4)
+	level_bar.position=Vector2(34,42)
+	level_bar.size=Vector2(226,3)
 	level_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	sign.add_child(level_bar)
-	level_progress=app.label(sign,"",Vector2(194,2),10)
-	level_progress.size=Vector2(70,15)
+	level_progress=app.label(sign,"",Vector2(174,3),9)
+	level_progress.size=Vector2(86,14)
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	level_progress.add_theme_color_override("font_color",Color("4e2f1e"))
+	level_progress.add_theme_color_override("font_color",Color("59361f"))
 	level_progress.name="LevelProgress"
 
-func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, edge: Color, tip: String) -> Label:
+func build_resource_chip(rect: Rect2, icon: Texture2D, caption: String, fill: Color, _edge: Color, tip: String) -> Label:
 	var panel := Panel.new()
 	panel.name="Resource_" + caption
 	panel.position=rect.position
 	panel.size=rect.size
 	panel.mouse_filter=Control.MOUSE_FILTER_STOP
 	panel.tooltip_text=tip
-	panel.add_theme_stylebox_override("panel", Kit.Journal.style("res_slot"))
+	var slot_style := Kit.Journal.style("res_slot").duplicate() as StyleBoxTexture
+	slot_style.set_content_margin_all(0)
+	slot_style.modulate_color = fill
+	panel.add_theme_stylebox_override("panel", slot_style)
 	add_child(panel)
+	var ring := Kit.Journal.fixed_art("res_icon_ring", Vector2(30, 30))
+	ring.position = Vector2(7, 7)
+	panel.add_child(ring)
 	var art := TextureRect.new()
 	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.texture=icon
-	art.position=Vector2(8, 9)
-	art.size=Vector2(26, 26)
 	art.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	panel.add_child(art)
-	var head: Label = app.label(panel,caption,Vector2(40,3),9)
+	ring.add_child(art)
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	art.offset_left = 5
+	art.offset_right = -5
+	art.offset_top = 5
+	art.offset_bottom = -5
+	var head: Label = app.label(panel,caption,Vector2(42,3),10)
 	head.name="ResourceCaption"
-	head.size=Vector2(rect.size.x-46,13)
+	head.size=Vector2(rect.size.x-48,16)
+	head.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	head.clip_text=true
 	head.add_theme_color_override("font_color",Kit.INK_MUTED)
-	var value: Label = app.label(panel,"",Vector2(40,16),15)
-	value.size=Vector2(rect.size.x-46,24)
+	var value: Label = app.label(panel,"",Vector2(42,18),16)
+	value.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
+	value.size=Vector2(rect.size.x-48,22)
 	value.clip_text=true
 	value.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	value.add_theme_color_override("font_color",Kit.INK)
@@ -502,41 +491,34 @@ func build_mode_strip() -> void:
 		var button := Button.new()
 		button.name=entry[1]
 		button.text=entry[0]
-		button.position=MODE_STRIP.position + Vector2(4 + index * 78, 4)
-		button.size=Vector2(74, 40)
+		button.position=MODE_STRIP.position + Vector2(4 + index * 68, 4)
+		button.size=Vector2(66, 36)
 		button.theme_type_variation="GroupSegment"
-		button.alignment=HORIZONTAL_ALIGNMENT_CENTER
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		button.tooltip_text=entry[3]
-		button.icon=Kit.Journal.texture(["color/house", "color/paw", "color/keyboard"][index])
-		button.expand_icon=true
-		button.add_theme_constant_override("icon_max_width",16)
-		button.add_theme_constant_override("h_separation",4)
+		for spec in [["normal", Color.TRANSPARENT], ["disabled", Color.TRANSPARENT], ["hover", Color("f6e8cd")], ["pressed", Color("ecd8b6")]]:
+			var sb := Kit.borderless(spec[1], 9)
+			sb.content_margin_left = 20
+			sb.content_margin_right = 4
+			button.add_theme_stylebox_override(spec[0], sb)
+		Kit.Journal.attach_centered_icon(button, ["color/house", "color/paw", "color/keyboard"][index], 15, 3)
 		button.pressed.connect(entry[2])
 		add_child(button)
 
 func build_growth_strip() -> void:
-	var strip := Panel.new()
-	strip.name="GrowthStrip"
-	strip.position=GROWTH_STRIP.position
-	strip.size=GROWTH_STRIP.size
-	strip.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	strip.add_theme_stylebox_override("panel", Kit.Journal.style("seg_track"))
-	add_child(strip)
 	var shop := Button.new()
 	shop.name="CosmeticShopButton"
 	shop.text="装扮商城"
-	shop.position=GROWTH_STRIP.position + Vector2(4, 4)
-	shop.size=Vector2(90, 40)
-	shop.theme_type_variation="GroupSegment"
-	shop.icon=Kit.Journal.texture("color/shirt")
-	shop.expand_icon=true
-	shop.add_theme_constant_override("icon_max_width",17)
-	shop.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
-	shop.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	shop.add_theme_constant_override("icon_max_width",18)
-	shop.add_theme_constant_override("h_separation",4)
+	shop.position=Vector2(GROWTH_STRIP.position.x, GROWTH_STRIP.position.y + 1)
+	shop.size=Vector2(104, 42)
+	shop.theme_type_variation="JournalSecondary"
+	shop.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+	Kit.Journal.attach_centered_icon(shop, "color/shirt", 16, 4, Color.WHITE, "btn_secondary")
+	for st in Kit.Journal.STATES:
+		var sb := shop.get_theme_stylebox(st) as StyleBoxTexture
+		sb.content_margin_left = 26
+		sb.content_margin_right = 6
 	shop.focus_mode=Control.FOCUS_ALL
 	shop.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	shop.tooltip_text="装扮商城 · 为伙伴和场景换装"
@@ -545,14 +527,15 @@ func build_growth_strip() -> void:
 	var talents := Button.new()
 	talents.name="TalentButton"
 	talents.text="天赋树"
-	talents.position=GROWTH_STRIP.position + Vector2(96, 4)
-	talents.size=Vector2(58, 40)
-	talents.theme_type_variation="GroupSegment"
-	talents.icon=Kit.Journal.texture("color/skill")
-	talents.expand_icon=true
-	talents.add_theme_constant_override("icon_max_width",15)
-	talents.add_theme_constant_override("h_separation",3)
-	talents.alignment=HORIZONTAL_ALIGNMENT_CENTER
+	talents.position=Vector2(GROWTH_STRIP.position.x + 110, GROWTH_STRIP.position.y + 1)
+	talents.size=Vector2(84, 42)
+	talents.theme_type_variation="JournalSecondary"
+	talents.add_theme_font_size_override("font_size", 13 + (2 if app.model.state.settings.large_text else 0))
+	Kit.Journal.attach_centered_icon(talents, "color/skill", 16, 4, Color.WHITE, "btn_secondary")
+	for st in Kit.Journal.STATES:
+		var sb := talents.get_theme_stylebox(st) as StyleBoxTexture
+		sb.content_margin_left = 26
+		sb.content_margin_right = 6
 	talents.focus_mode=Control.FOCUS_ALL
 	talents.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	talents.tooltip_text="天赋树 · 用金币强化守护"
@@ -566,24 +549,42 @@ func build_arcade_entry() -> void:
 	arcade_button.position=ARCADE_RECT.position
 	arcade_button.size=ARCADE_RECT.size
 	arcade_button.theme_type_variation="JournalAccent"
-	arcade_button.icon=Kit.Journal.texture("color/gamepad")
-	arcade_button.expand_icon=false
-	arcade_button.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
-	arcade_button.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	arcade_button.add_theme_constant_override("icon_max_width",44)
-	arcade_button.add_theme_constant_override("h_separation",8)
+	arcade_button.alignment=HORIZONTAL_ALIGNMENT_CENTER
+	arcade_button.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
+	arcade_button.add_theme_font_size_override("font_size", 19 + (2 if app.model.state.settings.large_text else 0))
+	for st in Kit.Journal.STATES:
+		var sb := Kit.Journal.style("btn_accent_" + st).duplicate() as StyleBoxTexture
+		sb.content_margin_left = 44
+		sb.content_margin_right = 24
+		arcade_button.add_theme_stylebox_override(st, sb)
+	arcade_button.add_theme_stylebox_override("hover_pressed", arcade_button.get_theme_stylebox("pressed"))
 	arcade_button.focus_mode=Control.FOCUS_ALL
 	arcade_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	arcade_button.tooltip_text="萝卜游乐园 · 九款小游戏与分数挑战"
 	arcade_button.pressed.connect(app.open_arcade_hub)
 	add_child(arcade_button)
-	var chevron: Label = app.label(arcade_button,"›",Vector2(146,13),20)
-	chevron.size=Vector2(18,30)
+	var badge := Kit.Journal.fixed_art("res_icon_ring", Vector2(30, 30))
+	badge.position = Vector2(12, 8)
+	arcade_button.add_child(badge)
+	var pad_icon := TextureRect.new()
+	pad_icon.texture = Kit.Journal.texture("color/gamepad")
+	pad_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pad_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pad_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.add_child(pad_icon)
+	pad_icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pad_icon.offset_left = 5
+	pad_icon.offset_right = -5
+	pad_icon.offset_top = 5
+	pad_icon.offset_bottom = -5
+	var chevron: Label = app.label(arcade_button,"›",Vector2(144,8),20)
+	chevron.size=Vector2(20,30)
 	chevron.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	chevron.add_theme_color_override("font_color",Color(1, .96, .86, .72))
+	chevron.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	chevron.add_theme_color_override("font_color",Color(1, .96, .86, .82))
 	arcade_dot=Panel.new()
 	arcade_dot.name="ArcadePendingDot"
-	arcade_dot.position=Vector2(158, 5)
+	arcade_dot.position=Vector2(156, 5)
 	arcade_dot.size=Vector2(9, 9)
 	arcade_dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var dot_style := Kit.paper(Color("ffe1a0"), Color("fff3d6"), 5, 1)
@@ -719,11 +720,11 @@ func build_battle_controls() -> void:
 		button.position=Vector2(12+188*i, 641)
 		button.size=Vector2(178, 50)
 		button.theme_type_variation="SkillButton"
-		button.add_theme_stylebox_override("normal", Kit.Journal.style("seg_on"))
-		button.add_theme_stylebox_override("disabled", Kit.Journal.style("seg_track"))
-		button.add_theme_stylebox_override("hover", Kit.Journal.style("tab_active"))
-		button.add_theme_stylebox_override("pressed", Kit.Journal.style("tab_active"))
-		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(14))
+		button.add_theme_stylebox_override("normal", Kit.Journal.style("panel_card"))
+		button.add_theme_stylebox_override("disabled", Kit.Journal.style("panel_card_locked"))
+		button.add_theme_stylebox_override("hover", Kit.Journal.style("panel_card_hover"))
+		button.add_theme_stylebox_override("pressed", Kit.Journal.style("panel_card_selected"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(12))
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		button.pressed.connect(func():
@@ -733,14 +734,14 @@ func build_battle_controls() -> void:
 		tool_buttons.append(button)
 		var key := Label.new()
 		key.text="Q" if i==0 else "W"
-		key.position=Vector2(8,5)
-		key.size=Vector2(18,18)
+		key.position=Vector2(6,6)
+		key.size=Vector2(20,20)
 		key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		key.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		key.add_theme_font_size_override("font_size",10+(2 if large else 0))
 		var cap := Kit.Journal.style("keycap").duplicate() as StyleBoxTexture
-		cap.content_margin_left = 3
-		cap.content_margin_right = 3
+		cap.content_margin_left = 2
+		cap.content_margin_right = 2
 		cap.content_margin_top = 1
 		cap.content_margin_bottom = 3
 		key.add_theme_stylebox_override("normal", cap)
@@ -750,18 +751,20 @@ func build_battle_controls() -> void:
 		var skill_icon:=TextureRect.new()
 		skill_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		skill_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		skill_icon.position=Vector2(31,12)
+		skill_icon.position=Vector2(30,12)
 		skill_icon.size=Vector2(26,26)
 		skill_icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		button.add_child(skill_icon)
 		skill_icons.append(skill_icon)
-		var title: Label=app.label(button,"",Vector2(63,8),12)
+		var title: Label=app.label(button,"",Vector2(62,7),12)
 		title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.35))
-		title.size=Vector2(108,16)
+		title.size=Vector2(108,18)
+		title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		title.clip_text=true
 		skill_names.append(title)
-		var state: Label=app.label(button,"",Vector2(63,25),10)
+		var state: Label=app.label(button,"",Vector2(62,26),10)
 		state.size=Vector2(108,16)
+		state.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		state.clip_text=true
 		state.add_theme_color_override("font_color",Kit.INK_MUTED)
 		skill_states.append(state)
@@ -771,12 +774,7 @@ func build_battle_controls() -> void:
 	skills.position=Vector2(380,641)
 	skills.size=Vector2(140,50)
 	skills.theme_type_variation="JournalSecondary"
-	skills.icon=Kit.Journal.texture("color/tools")
-	skills.expand_icon=true
-	skills.add_theme_constant_override("icon_max_width",20)
-	skills.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
-	skills.add_theme_constant_override("icon_max_width",20)
-	skills.add_theme_constant_override("h_separation",5)
+	Kit.Journal.attach_centered_icon(skills, "color/tools", 18, 6, Color.WHITE, "btn_secondary")
 	skills.focus_mode=Control.FOCUS_ALL
 	skills.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	skills.tooltip_text="主动技能 · 查看技能说明与剩余次数"
@@ -791,17 +789,22 @@ func build_battle_controls() -> void:
 	hint.size = COMMAND_NOTE_BOUNDS.size
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var paper := Kit.paper(Color(1,.973,.902,.82), Color("e4d3b4"), 10, 1)
+	var paper := Kit.Journal.style("panel_well").duplicate() as StyleBoxTexture
 	paper.set_content_margin_all(0)
-	paper.content_margin_left = 42
+	paper.content_margin_left = 40
 	paper.content_margin_right = 10
 	hint.add_theme_stylebox_override("normal", paper)
-	var leaf: TextureRect = app.picture(hint, "leaf_projectile", Rect2())
+	var leaf := TextureRect.new()
+	leaf.texture = Kit.Journal.texture("color/leaf")
+	leaf.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	leaf.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	leaf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.add_child(leaf)
 	leaf.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
 	leaf.offset_left = 12
-	leaf.offset_right = 34
-	leaf.offset_top = -9
-	leaf.offset_bottom = 9
+	leaf.offset_right = 32
+	leaf.offset_top = -10
+	leaf.offset_bottom = 10
 	guard_info = app.label(command_note, "", Vector2(0, 1), 13)
 	guard_info.size = COMMAND_NOTE_BOUNDS.size
 	guard_info.hide()
@@ -816,25 +819,24 @@ func build_battle_controls() -> void:
 	speed_button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	speed_button.pressed.connect(app.cycle_speed)
 	controls.add_child(speed_button)
-	speed_note=app.label(speed_button,"1×",Vector2(0,5),19)
-	speed_note.size=Vector2(96,28)
+	speed_note=app.label(speed_button,"1×",Vector2(0,4),18)
+	speed_note.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
+	speed_note.size=Vector2(96,26)
 	speed_note.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	speed_note.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	speed_note.add_theme_color_override("font_color",Kit.INK)
-	var speed_caption: Label=app.label(speed_button,"倍速",Vector2(0,32),8)
-	speed_caption.size=Vector2(96,12)
+	var speed_caption: Label=app.label(speed_button,"倍速",Vector2(0,29),10)
+	speed_caption.size=Vector2(96,15)
 	speed_caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	speed_caption.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	speed_caption.add_theme_color_override("font_color",Kit.INK_MUTED)
 	start=Button.new()
 	start.name="StartGuardButton"
 	start.text="开始守护"
 	start.position=Vector2(1010,641)
 	start.size=Vector2(246,50)
-	start.theme_type_variation="JournalPrimaryAction"
-	start.icon=Kit.Journal.texture("color/play")
-	start.expand_icon=true
-	start.add_theme_constant_override("icon_max_width",26)
-	start.add_theme_constant_override("h_separation",10)
+	start.theme_type_variation="JournalArcadeCTA"
+	Kit.Journal.attach_centered_icon(start, "mono/play", 19, 8, Color("fff9e9"), "btn_cta")
 	start.focus_mode=Control.FOCUS_ALL
 	start.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	start.pressed.connect(app.start_or_resume)
@@ -1133,14 +1135,19 @@ func build_sidebar() -> void:
 	roster.add_child(roster_box)
 	var head := HBoxContainer.new()
 	head.name="GuardRosterHeader"
-	head.custom_minimum_size.y=20
+	head.custom_minimum_size.y=22
+	head.add_theme_constant_override("separation", 5)
 	head.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	roster_box.add_child(head)
 	var head_title: Label = app.label(head,"守卫营帐",Vector2.ZERO,13)
 	head_title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
 	head_title.add_theme_color_override("font_color",Kit.INK)
-	hud=app.label(head,"",Vector2.ZERO,12)
+	head_title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	hud=app.label(head,"",Vector2.ZERO,11)
 	hud.name="GuardCapacity"
+	hud.add_theme_stylebox_override("normal", Kit.Journal.style("pill_muted"))
+	hud.add_theme_color_override("font_color", Kit.INK_SOFT)
+	hud.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	hud.tooltip_text="已上场守卫 / 本关守卫上限"
 	var head_gap := Control.new()
 	head_gap.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1148,7 +1155,9 @@ func build_sidebar() -> void:
 	head.add_child(head_gap)
 	roster_tag = app.label(head,"",Vector2.ZERO,10)
 	roster_tag.name="RosterPhaseTag"
+	roster_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_leaf"))
 	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK)
+	roster_tag.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 
 	var recruits := sidebar_grid(roster_box, "RecruitRoster")
 	recruits.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -1174,8 +1183,9 @@ func build_sidebar() -> void:
 				app.queue_art(recruit_life_paths(g.id), true))
 		recruits.add_child(btn);guard_buttons.append(btn)
 		var frame:=Panel.new()
-		frame.position=Vector2(5,5)
-		var portrait_size := 34 if first_order else 40
+		var portrait_size := 34 if first_order else 38
+		var frame_y := 8 if first_order else 10
+		frame.position=Vector2(5, frame_y)
 		frame.size=Vector2(portrait_size, portrait_size)
 		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		frame.clip_contents=true
@@ -1188,36 +1198,51 @@ func build_sidebar() -> void:
 		portrait.position=Vector2(2,2)
 		portrait.size=Vector2(portrait_size - 4, portrait_size - 4)
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		if locked or unavailable:
+			portrait.modulate = Color(.74, .71, .67, .75)
 		frame.add_child(portrait)
 		var glyph:=StateGlyph.new()
-		glyph.position=Vector2(31,2)
-		glyph.size=Vector2(15,15)
+		glyph.position=Vector2(30, 3)
+		glyph.size=Vector2(15, 15)
 		glyph.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		glyph.hide()
 		btn.add_child(glyph)
 		recruit_glyphs[g.id]=glyph
-		var title: Label=app.label(btn,g.name.split("·")[-1],Vector2(50,3),11)
+		var title: Label=app.label(btn,g.name.split("·")[-1],Vector2(47, 4),11)
 		title.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
-		title.size=Vector2(66,16)
+		title.size=Vector2(70, 17)
+		title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		title.clip_text=true
 		recruit_titles[g.id]=title
-		var detail=app.label(btn,m.guard_unlock_hint(g.id) if locked else "新出征可用" if unavailable else output_type,Vector2(50,19),10)
-		detail.size=Vector2(66,14)
+		var detail=app.label(btn, output_type, Vector2(47, 20), 10)
+		detail.size=Vector2(70, 14)
+		detail.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		detail.clip_text=true
 		detail.name = "RecruitDetails"
 		recruit_details[g.id]=detail
-		var cost: Label = app.label(btn, cost_text, Vector2(50,34), 10)
+		var cost: Label = app.label(btn, m.guard_unlock_hint(g.id).replace("通关 ", "").replace(" 解锁", "") if locked else ("新出征" if unavailable else cost_text), Vector2(47, 36 if not first_order else 33), 10)
 		cost.name = "RecruitCost"
-		cost.size=Vector2(46,18)
+		cost.size=Vector2(66, 18)
 		cost.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		cost.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		cost.clip_text=true
 		if btn.disabled:
-			detail.text=m.guard_unlock_hint(g.id)
-			detail.position=Vector2(5, portrait_size + 6)
-			detail.size=Vector2(112,14)
-			detail.add_theme_font_size_override("font_size",9+(2 if m.state.settings.large_text else 0))
-			cost.hide()
+			cost.add_theme_stylebox_override("normal", Kit.Journal.style("pill_muted"))
+			cost.add_theme_color_override("font_color", Kit.INK_MUTED)
+			cost.set_meta(&"locked_pill", true)
+			var lock_icon := TextureRect.new()
+			lock_icon.name = "LockIcon"
+			lock_icon.texture = Kit.Journal.texture("color/lock")
+			lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			lock_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			lock_icon.position = Vector2(4, 3)
+			lock_icon.size = Vector2(11, 11)
+			lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cost.add_child(lock_icon)
+			var lock_pill := Kit.Journal.style("pill_muted").duplicate() as StyleBoxTexture
+			lock_pill.content_margin_left = 16
+			lock_pill.content_margin_right = 4
+			cost.add_theme_stylebox_override("normal", lock_pill)
 		else:
 			cost.add_theme_stylebox_override("normal",Kit.Journal.style("pill_leaf"))
 			cost.add_theme_color_override("font_color",Kit.LEAF_DARK)
@@ -1225,25 +1250,26 @@ func build_sidebar() -> void:
 	build_farm(sidebar, m.state.battle.plots.size())
 	var actions := sidebar_grid(sidebar, "BattleShortcuts")
 	actions.columns=4
-	actions.custom_minimum_size.y=28
-	for entry in [["关卡", app.show_levels, "战役关卡与章节进度"], ["战报", app.s4_menu.reports, "本局、关卡机制与历史战报"],
-			["设施", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
+	actions.custom_minimum_size.y=30
+	for entry in [["关卡", "color/map", app.show_levels, "战役关卡与章节进度"], ["战报", "color/report", app.s4_menu.reports, "本局、关卡机制与历史战报"],
+			["设施", "color/tools", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", "color/book", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
 		var button := Button.new()
 		button.text=entry[0]
 		button.theme_type_variation="JournalSecondary"
-		button.add_theme_stylebox_override("normal", Kit.Journal.style("tab_inactive"))
-		button.add_theme_stylebox_override("hover", Kit.Journal.style("tab_hover"))
-		button.custom_minimum_size.y=28
+		button.custom_minimum_size.y=30
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.focus_mode=Control.FOCUS_ALL
 		button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-		button.tooltip_text=entry[2]
-		button.add_theme_stylebox_override("normal",Kit.paper(Color("f7eeda"),Color("e5d4b6"),7,1))
-		button.add_theme_stylebox_override("hover",Kit.paper(Color("fffdf6"),Kit.BORDER_STRONG,7,1))
-		button.add_theme_stylebox_override("pressed",Kit.paper(Color("ecdcbe"),Kit.BORDER_STRONG,7,1))
-		button.add_theme_stylebox_override("focus",Kit.outline(Kit.LEAF,7,1))
+		button.tooltip_text=entry[3]
 		button.add_theme_font_size_override("font_size",11+(2 if m.state.settings.large_text else 0))
-		button.pressed.connect(entry[1])
+		Kit.Journal.attach_centered_icon(button, entry[1], 13, 3, Color.WHITE, "btn_secondary")
+		for st in Kit.Journal.STATES:
+			var sb := button.get_theme_stylebox(st) as StyleBoxTexture
+			sb.content_margin_left = 18
+			sb.content_margin_right = 2
+			sb.content_margin_top = 2
+			sb.content_margin_bottom = 4
+		button.pressed.connect(entry[2])
 		actions.add_child(button)
 
 func sidebar_grid(parent: Container, node_name: String) -> GridContainer:
@@ -1273,7 +1299,9 @@ func build_farm(parent: Container, plot_count: int) -> void:
 	farm.custom_minimum_size.y = 177 if show_intro else 140
 	farm.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	farm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	farm.add_theme_stylebox_override("panel", Kit.paper(Kit.PAPER, Kit.BORDER, 12, 1, 2))
+	var farm_skin := Kit.Journal.style("panel_paper").duplicate() as StyleBoxTexture
+	farm_skin.set_content_margin_all(0)
+	farm.add_theme_stylebox_override("panel", farm_skin)
 	parent.add_child(farm)
 	var title: Label = app.label(farm, "菜地", Vector2(10, 5), 12)
 	title.add_theme_color_override("font_color",Kit.INK_SOFT)
@@ -1588,22 +1616,25 @@ func refresh_start(battle: Dictionary) -> void:
 		start.tooltip_text = "在右侧菜地点击已成熟作物的「交货」"
 	if key==start_style_key:return
 	start_style_key=key
-	var fill := Kit.LEAF
-	var edge := Kit.LEAF_DARK
-	var hover := Color("7c9d59")
-	var ink := Color("fff7e6")
+	var family := "btn_cta"
+	var ink := Color("fff9e9")
+	var icon_id := "mono/play"
 	match battle.phase:
 		"battle":
 			if not app.paused:
-				fill=Color("ecd9b6");edge=Color("c6a97c");hover=Color("f3e3c6");ink=Kit.INK
+				family = "btn_secondary"
+				ink = Kit.INK
+				icon_id = "mono/pause"
 		"reward":
-			fill=Kit.GOLD;edge=Color("a9842f");hover=Color("d6b05c")
+			family = "btn_accent"
 		"victory":
-			fill=Kit.CLAY;edge=Kit.CLAY_DARK;hover=Color("cd7d55")
+			family = "btn_accent"
 		"defeat":
-			fill=Color("a8695a");edge=Color("8a4f43");hover=Color("b57a6b")
-	for state in ["normal","hover","pressed","disabled","focus"]:
-		start.add_theme_stylebox_override(state,_start_style(state,fill,edge,hover))
+			family = "btn_danger"
+			ink = Color("7d3427")
+			icon_id = "color/play"
+	Kit.Journal.attach_centered_icon(start, icon_id, 19, 8, ink, family)
+	start.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(14))
 	start.add_theme_color_override("font_color",ink)
 	start.add_theme_color_override("font_hover_color",ink)
 	start.add_theme_color_override("font_pressed_color",ink)
@@ -1797,13 +1828,13 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 			var detail_node: Label=recruit_details.get(actor)
 			var cost_node: Label=btn.get_node_or_null("RecruitCost") as Label
 			if detail_node!=null:
-				detail_node.text=m.guard_unlock_hint(actor) if locked_now else "新出征可用" if unavailable else GUARD_OUTPUT_TYPES[actor]
-				detail_node.position=Vector2(5,40 if btn.custom_minimum_size.y < 60 else 46) if locked_now else Vector2(50,19)
-				detail_node.size=Vector2(112,14) if locked_now else Vector2(66,14)
-				detail_node.add_theme_font_size_override("font_size",(9 if locked_now else 10)+(2 if m.state.settings.large_text else 0))
+				detail_node.text=GUARD_OUTPUT_TYPES[actor]
 			if cost_node!=null:
-				cost_node.visible=not locked_now
-				cost_node.text="%d粮" % cost
+				cost_node.visible=true
+				cost_node.text=m.guard_unlock_hint(actor).replace("通关 ", "").replace(" 解锁", "") if locked_now else "%d粮" % cost
+				var lock_icon := cost_node.get_node_or_null("LockIcon")
+				if lock_icon != null:
+					lock_icon.visible = locked_now
 		var state := "ready"
 		if locked_now:
 			state="locked"
@@ -1815,7 +1846,7 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 			state="short"
 		var glyph: StateGlyph=recruit_glyphs.get(actor)
 		if glyph!=null:
-			glyph.kind={"locked":"lock","selected":"check","short":"short","battle":"pause"}.get(state,"")
+			glyph.kind={"selected":"check","short":"short","battle":"pause"}.get(state,"")
 			glyph.visible=not str(glyph.kind).is_empty()
 			glyph.ink=Kit.INK_SOFT if state!="short" else Kit.DANGER
 			glyph.face=Kit.CREAM if state!="short" else Color("fbe3d8")
@@ -1828,41 +1859,47 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 			detail.add_theme_color_override("font_color",Kit.LEAF_DARK if state=="selected" else Kit.INK_MUTED)
 		if btn.get_meta("visual_state","")!=state:
 			btn.set_meta("visual_state",state)
-			var fill := Kit.PAPER
-			var edge := Kit.BORDER
-			var width := 1
-			var shadow := 1
-			var hover_fill := Color("fffdf6")
-			var hover_edge := Kit.BORDER_STRONG
+			var normal_id := "panel_card"
+			var hover_id := "panel_card_hover"
+			var tint := Color.WHITE
 			match state:
 				"short":
-					fill=Color("f5eee3");edge=Color("dcc0b2");hover_fill=Color("faf4ea");hover_edge=Color("c99a86")
+					tint = Color("f7ece4")
 				"locked":
-					fill=Color("eae3d5");edge=Color("d3c5ae");hover_fill=fill;hover_edge=edge
+					normal_id = "panel_card_locked"
+					hover_id = "panel_card_locked"
 				"selected":
-					fill=Color("f1f7e4");edge=Kit.LEAF;width=2;shadow=2;hover_fill=Color("f7fbea");hover_edge=Kit.LEAF_DARK
+					normal_id = "panel_card_selected"
+					hover_id = "panel_card_selected"
 				"battle":
-					fill=Color("f2eee4");edge=Color("d9cfba");hover_fill=Color("f7f3ea");hover_edge=Color("c9b795")
-			btn.add_theme_stylebox_override("normal",Kit.paper(fill,edge,10,width,shadow))
-			btn.add_theme_stylebox_override("hover",Kit.paper(hover_fill,hover_edge,10,maxi(width,1),shadow+1))
-			btn.add_theme_stylebox_override("pressed",Kit.paper(fill.darkened(.05),hover_edge,10,width,0))
-			btn.add_theme_stylebox_override("hover_pressed",Kit.paper(fill.darkened(.05),hover_edge,10,width,0))
-			btn.add_theme_stylebox_override("disabled",Kit.paper(fill,edge,10,width,0))
-			btn.add_theme_stylebox_override("focus",Kit.outline(Kit.LEAF,10,2))
+					tint = Color("f4f0e6")
+			var normal_box := Kit.Journal.style(normal_id).duplicate() as StyleBoxTexture
+			normal_box.set_content_margin_all(0)
+			normal_box.modulate_color = tint
+			var hover_box := Kit.Journal.style(hover_id).duplicate() as StyleBoxTexture
+			hover_box.set_content_margin_all(0)
+			hover_box.modulate_color = tint
+			var pressed_box := Kit.Journal.style("panel_card_selected").duplicate() as StyleBoxTexture
+			pressed_box.set_content_margin_all(0)
+			btn.add_theme_stylebox_override("normal", normal_box)
+			btn.add_theme_stylebox_override("hover", hover_box)
+			btn.add_theme_stylebox_override("pressed", pressed_box)
+			btn.add_theme_stylebox_override("hover_pressed", pressed_box)
+			btn.add_theme_stylebox_override("disabled", normal_box)
+			btn.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
 			var cost_label: Label=btn.get_node_or_null("RecruitCost") as Label
-			if cost_label!=null and cost_label.visible:
-				var pill_fill := Kit.LEAF_SOFT
-				var pill_edge := Color("cfdcb8")
+			if cost_label!=null and cost_label.visible and not locked_now:
+				var pill_id := "pill_leaf"
 				var pill_ink := Kit.LEAF_DARK
 				match state:
 					"short":
-						pill_fill=Color("f8ded3");pill_edge=Color("dda992");pill_ink=Kit.DANGER
+						pill_id = "pill_rose"; pill_ink = Kit.DANGER
 					"battle":
-						pill_fill=Color("e7e0d1");pill_edge=Color("d2c6b1");pill_ink=Kit.INK_MUTED
+						pill_id = "pill_muted"; pill_ink = Kit.INK_MUTED
 					"selected":
-						pill_fill=Color("e4efd2");pill_edge=Kit.LEAF;pill_ink=Kit.LEAF_DARK
-				cost_label.add_theme_stylebox_override("normal",Kit.pill(pill_fill,pill_edge,7))
-				cost_label.add_theme_color_override("font_color",pill_ink)
+						pill_id = "pill_leaf"; pill_ink = Kit.LEAF_DARK
+				cost_label.add_theme_stylebox_override("normal", Kit.Journal.style(pill_id))
+				cost_label.add_theme_color_override("font_color", pill_ink)
 		btn.modulate=Color(1,1,1,1) if state!="locked" else Color(.94,.92,.88,1)
 		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, "未解锁" if state=="locked" else "可招募" if state=="ready" else "粮食不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
 

@@ -66,7 +66,7 @@ func run() -> void:
 	app.set_process(false)
 	app.close_modal()
 	app.model.add_coins(300000)
-	var guardian_names := {"deepseek":"篮球鸡", "claude":"萝卜猫"}
+	var guardian_names := {"deepseek":"鸡太美", "claude":"萝卜猫"}
 	for actor in guardian_names:
 		var expected: String = guardian_names[actor]
 		check(app.model.lookup(app.model.data.guardians,actor).name == expected, "recruit and companion use " + expected)
@@ -177,7 +177,7 @@ func run() -> void:
 	await settle()
 	check(shop.targets.get_selected_metadata() == "claude", "guardian selection is preserved after rebuilding the ordered dropdown")
 	check(shop.target_name("claude") == "萝卜猫", "shop uses the guardian display name")
-	check(shop.target_name("deepseek") == "篮球鸡", "shop uses the expanded guardian display name")
+	check(shop.target_name("deepseek") == "鸡太美", "shop uses the expanded guardian display name")
 	await click(product("claude_garden"))
 	check(shop.preview_sprite.sprite_frames == app.cosmetic_visuals.frames("claude", "life", {"skin":"claude_garden"}), "complete skin uses its actual animation resource")
 	check(shop.buy_button.disabled, "locked guardian skin purchase gated")
@@ -496,7 +496,9 @@ func verify_scene_equipment() -> void:
 	await capture("field_default_battle",root)
 	app.switch_mode("garden")
 	await settle()
-	check(app.desktop_view.garden_scene.beds[0].bed_texture() == default_field, "default artwork appears in the garden")
+	var garden_default_field: Texture2D = app.cosmetic_visuals.garden_scene_texture("scene_plot", "")
+	check(garden_default_field != null and garden_default_field != default_field, "garden default plot resolves to V2 plot bed")
+	check(app.desktop_view.garden_scene.beds[0].bed_texture() == garden_default_field, "default artwork appears in the garden")
 	await capture("field_default_garden",app.companion_window)
 	app.switch_mode("main")
 	await settle()
@@ -506,6 +508,7 @@ func verify_scene_equipment() -> void:
 	var shop = app.shop_view
 	await click(shop.scope_buttons.scene)
 	check(shop.target=="scene_plot" and shop.targets.item_count==5, "scene tab filters to five scene types")
+	check(shop.scene_preview.texture == default_field, "main shop default plot preview matches battlefield appearance")
 	var materials: Dictionary = app.model.state.camp.materials
 	var material: String = app.model.Garden.material("daikon")
 	var previous_stock: int = materials.get(material, 0)
@@ -597,6 +600,17 @@ func verify_scene_equipment() -> void:
 	if not is_instance_valid(shop):
 		return
 	await click(shop.scope_buttons.scene)
+	var equipped_plot: Texture2D = app.cosmetic_visuals.scene_texture("scene_plot", "scene_plot_terraces")
+	check(shop.scene_preview.texture == equipped_plot, "embedded garden shop shows equipped plot skin")
+	shop.restore_default()
+	await settle()
+	check(shop.scene_preview.texture == garden_default_field, "embedded garden shop default preview matches garden bed")
+	check(app.desktop_view.garden_scene.beds[0].bed_texture() == garden_default_field, "restoring default from garden shop restores V2 garden bed")
+	await click(product("scene_plot_terraces"))
+	await click(shop.apply_button)
+	await settle()
+	check(shop.scene_preview.texture == equipped_plot and app.desktop_view.garden_scene.beds[0].bed_texture() == equipped_plot,
+		"re-equipping plot skin from garden shop updates both preview and garden bed")
 	await select_scene("scene_seed")
 	await click(product("scene_seed_honey"))
 	check(shop.embedded and shop.wallet == null, "garden scene shop shares the centre header and wallet")

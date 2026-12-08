@@ -72,7 +72,7 @@ func full_growth() -> void:
 	check(m.aid_heal() == 52 and m.growth_bonus("whistle_damage") == 8 and m.growth_bonus("bomb_damage") == 12, "主动技能真实数值接入")
 	check(m.stats("healer").heal > m.definition("healer").heal and m.stats("mushroom").damage > m.definition("mushroom").damage, "医师与蘑菇真实属性提升")
 	check(m.growth_bonus("triage_heal") == 6 and m.growth_bonus("power_bonus") == 6 and m.growth_bonus("mist_ticks") == 12, "医师、长颈、雾团专精累加")
-	check(m.growth_bonus("bell_ticks") == 12 and m.stats("deepseek").push == 66 and m.stats("claude").seal_shield == 9, "铃铛、篮球鸡、萝卜猫专精数值")
+	check(m.growth_bonus("bell_ticks") == 12 and m.stats("deepseek").push == 66 and m.stats("claude").seal_shield == 9, "铃铛、鸡太美、萝卜猫专精数值")
 	check(m.growth_bonus("brace_pct") == 12 and m.growth_bonus("splash_damage") == 3, "大嘴与蘑菇专精数值")
 	check(m.place("bigmouth", 0), "压力夹具部署大嘴")
 	var guard: Dictionary = b.guardians[0]

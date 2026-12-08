@@ -131,6 +131,10 @@ var arcade_grip_hover := false
 var arcade_grip_pressed := false
 var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
+var last_main_window_size := Vector2i.ZERO
+var main_aspect_guarding := false
+var main_aspect_dirty := false
+var main_aspect_wait := 0.0
 var card_stage := false
 var card_opening: Control
 var tooltip_style := TooltipStyle.new()
@@ -425,6 +429,7 @@ func _ready() -> void:
 		if win == companion_window:
 			win.close_requested.connect(close_companion_window)
 		else:
+			win.size_changed.connect(on_main_window_resized)
 			win.close_requested.connect(quit_game)
 	if model.state.settings.has("main_window"):
 		var w=model.state.settings.main_window;main_size=Vector2i(w.size[0],w.size[1]);main_position=Vector2i(w.position[0],w.position[1])
@@ -949,15 +954,72 @@ func main_window_limit() -> Vector2i:
 func main_window_scale(extent: Vector2i) -> float:
 	return minf(extent.x/float(MAIN_CANVAS.x),extent.y/float(MAIN_CANVAS.y))
 
+func main_window_extent(factor: float) -> Vector2i:
+	var limit := main_window_limit()
+	var min_factor := main_window_scale(MAIN_MIN_SIZE)
+	var max_factor := maxf(min_factor, main_window_scale(limit))
+	return Vector2i((Vector2(MAIN_CANVAS) * clampf(factor, min_factor, max_factor)).round())
+
+func main_aspect_extent(extent: Vector2i, previous: Vector2i) -> Vector2i:
+	var logical := Vector2(MAIN_CANVAS)
+	var dx := absi(extent.x - previous.x)
+	var dy := absi(extent.y - previous.y)
+	var factor: float
+	if previous == Vector2i.ZERO or (dx > 0 and dy > 0):
+		factor = Vector2(extent).dot(logical) / logical.length_squared()
+	elif dx >= dy:
+		factor = float(extent.x) / logical.x
+	else:
+		factor = float(extent.y) / logical.y
+	return main_window_extent(factor)
+
+func on_main_window_resized() -> void:
+	if applying_window or main_aspect_guarding or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
+		return
+	var main := get_window()
+	if main.mode != Window.MODE_WINDOWED or not main.visible:
+		return
+	var current := main.size
+	if current.x <= 0 or current.y <= 0:
+		return
+	var target := main_aspect_extent(current, last_main_window_size)
+	if absi(current.x - target.x) <= 1 and absi(current.y - target.y) <= 1:
+		last_main_window_size = current
+		main_size = current
+		main_aspect_dirty = false
+		return
+	main_aspect_dirty = true
+	main_aspect_wait = 0.0
+	main_aspect_guarding = true
+	main.size = target
+	last_main_window_size = main.size
+	main_size = main.size
+	main_aspect_guarding = false
+
+func guard_main_geometry(dt: float) -> void:
+	if not main_aspect_dirty or applying_window or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
+		return
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		main_aspect_wait = 0.0
+		return
+	main_aspect_wait += dt
+	if main_aspect_wait < 0.08:
+		return
+	main_aspect_dirty = false
+	on_main_window_resized()
+
 func set_main_window_scale(value: float) -> void:
 	var main := get_window()
-	var extent := Vector2i((Vector2(MAIN_CANVAS)*value).round()).clamp(MAIN_MIN_SIZE,main_window_limit())
+	var extent := main_window_extent(value)
 	if main.mode==Window.MODE_WINDOWED and main.size==extent:return
+	main_aspect_guarding = true
 	main.mode=Window.MODE_WINDOWED
 	main.size=extent
 	clamp_window()
 	main_size=main.size
+	last_main_window_size=main.size
 	main_position=main.position
+	main_aspect_guarding = false
 	commit("", "")
 func arcade_scale() -> float:
 	return clampf(float(model.state.settings.get("arcade_scale",1.5)),.6,2.5)
@@ -1023,9 +1085,7 @@ func guard_arcade_geometry(dt: float) -> void:
 	place_arcade_resize_grip(true)
 	var logical := ArcadeRegistry.canvas_for(model.state.camp.activity, model.state.camp.get("activity_result", {}))
 	var want := float(logical.x) / float(logical.y)
-	var has := float(win.size.x) / maxf(1.0, float(win.size.y))
-	var fruit: bool = model.state.camp.activity.get("kind") == ArcadeRegistry.Arcade.Slots.FRUIT
-	var wrong_ratio := absf(win.size.x - win.size.y * want) > 1.2 if fruit else absf(want - has) > want * .02
+	var wrong_ratio := absf(win.size.x - win.size.y * want) > 1.5
 	# 先把坏状态记下来再纠正，否则改完 aspect 就比不出原来的比例了。
 	var broken: bool = wrong_ratio or win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND
 	if win.content_scale_aspect != Window.CONTENT_SCALE_ASPECT_EXPAND:
@@ -1045,9 +1105,14 @@ func remember_arcade_size() -> void:
 	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
 	var logical := companion_window.content_scale_size
 	var extent := companion_window.size
-	if model.state.camp.activity.get("kind") == ArcadeRegistry.Arcade.Slots.FRUIT \
-			and absf(extent.x - extent.y * float(logical.x) / maxf(1.0, logical.y)) > 1.2:
-		return
+	if logical.x > 0 and logical.y > 0 and absf(extent.x - extent.y * float(logical.x) / float(logical.y)) > 1.5:
+		var area := DisplayServer.screen_get_usable_rect(companion_window.current_screen)
+		var logical_vec := Vector2(logical)
+		var factor := Vector2(extent).dot(logical_vec) / logical_vec.length_squared()
+		var snapped := arcade_extent(logical, factor, area.size)
+		if snapped != extent:
+			companion_window.size = snapped
+			return
 	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
 	sizes[str(logical)]=[extent.x,extent.y]
 	model.state.settings.arcade_window_sizes=sizes
@@ -1119,6 +1184,13 @@ func place_arcade_resize_grip(arcade_open: bool) -> void:
 
 func draw_arcade_resize_grip(grip: Control) -> void:
 	var size := grip.size
+	if grip_mode(desktop_view != null and desktop_view.activity_open()) == "pinball":
+		var id := "scene/pinball/pin_grip_pressed" if arcade_grip_pressed else (
+			"scene/pinball/pin_grip_hover" if arcade_grip_hover else "scene/pinball/pin_grip_normal")
+		var tex := UiKit.Journal.texture(id)
+		if tex != null:
+			grip.draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false)
+			return
 	var pad := minf(size.x, size.y) - 8.0
 	if pad <= 2.0:
 		return
@@ -1712,7 +1784,7 @@ func bind_volume_slider(slider: HSlider, caption: Label, scope: String, title: S
 		var gain := effective_volume(scope)
 		slider.set_value_no_signal(gain)
 		slider.editable = not audio_controls_muted(scope)
-		caption.text = "%s · %d%%" % [title, roundi(gain * 100.0)]
+		caption.text = "%d%%" % roundi(gain * 100.0) if title.is_empty() else "%s · %d%%" % [title, roundi(gain * 100.0)]
 	refresh.call()
 	audio_settings_changed.connect(refresh)
 	slider.tree_exiting.connect(func(): audio_settings_changed.disconnect(refresh), CONNECT_ONE_SHOT)
@@ -1934,8 +2006,9 @@ func apply_mode(opening_position: Variant = null) -> void:
 		if restoring:
 			if main.mode!=Window.MODE_WINDOWED:main.mode=Window.MODE_WINDOWED
 			if main.content_scale_size!=MAIN_CANVAS:main.content_scale_size=MAIN_CANVAS
-			var extent := main_size.clamp(MAIN_MIN_SIZE,main_window_limit())
+			var extent := main_window_extent(main_window_scale(main_size))
 			if main.size!=extent:main.size=extent
+			last_main_window_size = main.size
 		if opening_position != null and main.position!=opening_position:
 			main.position = opening_position
 		elif opening_position == null and restoring and main.position!=main_position:
@@ -2129,6 +2202,7 @@ func _process(dt: float) -> void:
 			toggle_boss_key()
 	poll_overlay_fullscreen()
 	if not applying_window:
+		guard_main_geometry(dt)
 		guard_arcade_geometry(dt)
 		if small_mode() or minimized_to_tray:park_main_window()
 		if desktop_overlay() and not minimized_to_tray:
@@ -2346,14 +2420,28 @@ func build_content_heading(title: String, dismiss: bool, journal: bool) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	content_layout.add_child(row)
+	var left_pad := Control.new()
+	left_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if dismiss:
+		left_pad.custom_minimum_size.x = UiKit.Journal.visible_size("btn_close_normal").x
+	row.add_child(left_pad)
 	var plaque := PanelContainer.new()
-	plaque.custom_minimum_size.y = UiKit.Journal.visible_size("plaque_wood").y
-	plaque.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	plaque.custom_minimum_size = Vector2(200, UiKit.Journal.visible_size("plaque_wood").y)
+	plaque.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	UiKit.Journal.apply_surface(plaque, "plaque_wood")
 	row.add_child(plaque)
-	var heading: Label = label(plaque, title, Vector2.ZERO, 21)
-	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	heading.add_theme_color_override("font_color", Color("fff5dc"))
+	var heading: Label = label(plaque, title, Vector2.ZERO, 20)
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	heading.add_theme_font_override("font", UiKit.font(ui_theme.default_font, .45))
+	heading.add_theme_color_override("font_color", Color("fff8e6"))
+	heading.add_theme_color_override("font_outline_color", Color("6b4120"))
+	heading.add_theme_constant_override("outline_size", 2)
+	var right_pad := Control.new()
+	right_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(right_pad)
 	if dismiss:
 		var close := UiKit.Journal.close_button(close_modal)
 		close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -2376,8 +2464,10 @@ func fit_content_modal() -> void:
 	for child in content_layout.get_children():
 		if child != content_scroll and child.visible:
 			chrome += child.get_combined_minimum_size().y + content_layout.get_theme_constant("separation")
+	var scroll_style := content_scroll.get_theme_stylebox("panel")
+	var scroll_pad := ceilf(scroll_style.get_minimum_size().y) + 2.0 if scroll_style != null else 0.0
 	var fixed_height := fixed_content_height()
-	var body_height := maxf(44.0, fixed_height - chrome) if fixed_height > 0.0 else minf(content_body.get_combined_minimum_size().y, maxf(44.0, 660.0 - chrome))
+	var body_height := maxf(44.0, fixed_height - chrome) if fixed_height > 0.0 else minf(content_body.get_combined_minimum_size().y + scroll_pad, maxf(44.0, 680.0 - chrome))
 	var height := chrome + body_height
 	content_scroll.custom_minimum_size.y=body_height
 	content_layout.size.y=height-30.0
@@ -3084,17 +3174,17 @@ func build_window_size_control(body: Container, mode: String, title_size: int = 
 	slider.drag_ended.connect(func(changed):
 		drag.active=false
 		if changed:apply_size.call_deferred())
-func settings_toggle(parent: Container, title: String, key: String, description: String, icon: String = "", tile: String = "") -> void:
+func settings_toggle(parent: Container, title: String, key: String, description: String, icon: String = "", tile: String = "", show_rule: bool = true) -> void:
 	var card: Container
 	if icon.is_empty():
 		card = s4_menu.info_card(parent, title, description)
 	else:
-		card = UiKit.Journal.settings_row(parent, title, description, icon, tile)
+		card = UiKit.Journal.settings_row(parent, title, description, icon, tile, false, show_rule)
 	var check=CheckBox.new()
 	check.name="Setting_"+key
 	check.text="已开启" if model.state.settings[key] else "已关闭"
 	check.button_pressed=model.state.settings[key]
-	check.custom_minimum_size.y=42
+	check.custom_minimum_size.y=36
 	if small_mode():check.theme_type_variation="CompanionMenuCheck"
 	check.accessibility_name = title
 	if not icon.is_empty():
@@ -3120,7 +3210,7 @@ func settings_toggle(parent: Container, title: String, key: String, description:
 
 func open_settings(scroll_offset: int = 0, focus_name: StringName = &"") -> void:
 	var journal := not small_mode()
-	var body: VBoxContainer = s4_menu.page("设置", false, true, 800, journal)
+	var body: VBoxContainer = s4_menu.page("设置", false, true, 880 if journal else 800, journal)
 	settings_return_focus = journal
 	build_settings_content(body, journal)
 	var scroll: ScrollContainer = companion_menu_scroll if small_mode() else content_scroll
@@ -3143,79 +3233,266 @@ func apply_boss_key_skin(control: Button, recording: bool) -> void:
 		UiKit.Journal.apply_surface(control, "keycap_recording" if recording else "keycap", state)
 
 func build_settings_content(body: VBoxContainer, journal: bool) -> void:
-	const SHORTCUT_HELP := "按快捷键隐藏或恢复游戏窗口，点击下方按钮可修改。"
-	var shortcut: Container = UiKit.Journal.settings_row(body, "老板键", SHORTCUT_HELP, "mono/keyboard", "tile_wheat", true) if journal else s4_menu.info_card(body, "老板键", SHORTCUT_HELP, art.texture("settings_button"), Menus5.FEATURE_TINT)
-	var hotkey=Button.new()
-	hotkey.name="BossKey"
-	hotkey.text="老板键 · "+BossKey.label(boss_binding())
-	hotkey.custom_minimum_size.y=48
-	hotkey.add_theme_font_size_override("font_size",24 if model.state.settings.large_text else 22)
-	hotkey.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	hotkey.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	if small_mode():hotkey.theme_type_variation="CompanionMenuButton"
-	if journal:
-		hotkey.theme_type_variation = "JournalKeycap"
-		apply_boss_key_skin(hotkey, false)
-	shortcut.add_child(hotkey)
+	const SHORTCUT_HELP := "随时一键收起或恢复游戏窗口"
+	if not journal:
+		var shortcut: Container = s4_menu.info_card(body, "老板键", SHORTCUT_HELP, art.texture("settings_button"), Menus5.FEATURE_TINT)
+		var hotkey=Button.new()
+		hotkey.name="BossKey"
+		hotkey.text="老板键 · "+BossKey.label(boss_binding())
+		hotkey.custom_minimum_size.y=48
+		hotkey.add_theme_font_size_override("font_size",24 if model.state.settings.large_text else 22)
+		hotkey.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		hotkey.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		hotkey.theme_type_variation="CompanionMenuButton"
+		shortcut.add_child(hotkey)
+		hotkey.pressed.connect(func():
+			boss_key_capture=hotkey
+			boss_key.command("0 0")
+			boss_key_capture.text="按下新快捷键 · Esc 取消"
+			boss_key_capture.grab_focus())
+		s4_menu.choice(shortcut,"恢复默认 · "+BossKey.label(BossKey.DEFAULT),func():
+			model.state.settings.boss_key=BossKey.DEFAULT.duplicate()
+			boss_key.configure(boss_binding())
+			commit()
+			open_settings())
+		var windows=s4_menu.card_section(body,"显示与窗口")
+		var sizes: Container = s4_menu.info_card(windows, "窗口大小", "")
+		build_window_size_control(sizes, model.state.mode, 18, false)
+		s4_menu.choice(sizes,"恢复默认大小",func():
+			var mode: String = model.state.mode
+			if mode=="main":set_main_window_scale(1.25)
+			else:set_companion_scale(mode,2.0)
+			open_settings())
+		var display: Container = s4_menu.card_grid(windows, 2)
+		settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。")
+		settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。")
+		settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。")
+		var audio_settings=s4_menu.card_section(body,"声音")
+		var scope: String = model.state.mode
+		var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
+		var sound: Container = s4_menu.info_card(audio_settings, title, "")
+		var volume_label=s4_menu.text(sound,"")
+		var volume=HSlider.new()
+		volume.name="VolumeSlider"
+		volume.custom_minimum_size=Vector2(200,32)
+		sound.add_child(volume)
+		bind_volume_slider(volume, volume_label, scope, "音量")
+		volume.theme_type_variation="CompanionMenuSlider"
+		if WINDOW_MUTE_KEYS.has(scope):
+			settings_toggle(audio_settings,"静音",WINDOW_MUTE_KEYS[scope],"关闭当前模式的声音。")
+		var assist: VBoxContainer = s4_menu.card_section(body, "辅助与引导")
+		var options: Container = s4_menu.card_grid(assist, 2)
+		for entry in [
+			["减少动作","reduced_motion","减少装饰动作与表现。"],
+			["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。"],
+			["新规则引导","tutorial","开启新规则的操作提示。"],
+		]:settings_toggle(options,entry[0],entry[1],entry[2])
+		var management=s4_menu.card_section(body,"帮助与游戏管理")
+		var help=s4_menu.info_card(management,"操作说明与工具","")
+		s4_menu.choice(help,"重看生活引导",s4_menu.guide)
+		var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
+		s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
+		s4_menu.choice(session,"退出并保存",quit_game)
+		return
+
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 16)
+	columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(columns)
+	var left_col := VBoxContainer.new()
+	left_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_col.add_theme_constant_override("separation", 8)
+	columns.add_child(left_col)
+	var right_col := VBoxContainer.new()
+	right_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right_col.add_theme_constant_override("separation", 8)
+	columns.add_child(right_col)
+
+	var windows: VBoxContainer = s4_menu.card_section(left_col, "显示与窗口")
+	var windows_card := UiKit.Journal.card_panel(windows, 12, 6)
+	var sizes: Container = UiKit.Journal.settings_row(windows_card, "窗口大小", "默认 125%，拖动后松手生效", "mono/window", "tile_sky", true)
+	var size_holder := VBoxContainer.new()
+	size_holder.add_theme_constant_override("separation", 0)
+	sizes.add_child(size_holder)
+	build_window_size_control(size_holder, model.state.mode, 15, true)
+	var size_label: Label = size_holder.get_child(0)
+	var size_slider: HSlider = size_holder.get_child(1)
+	size_holder.remove_child(size_label)
+	size_holder.remove_child(size_slider)
+	var size_inline := HBoxContainer.new()
+	size_inline.add_theme_constant_override("separation", 8)
+	size_holder.add_child(size_inline)
+	size_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	size_inline.add_child(size_slider)
+	size_label.custom_minimum_size.x = 48
+	size_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	size_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	size_label.text = "%d%%" % roundi(size_slider.value * 100)
+	size_slider.value_changed.connect(func(v: float) -> void: size_label.text = "%d%%" % roundi(v * 100))
+	size_inline.add_child(size_label)
+	var reset_size := Button.new()
+	reset_size.text = "恢复默认大小"
+	reset_size.theme_type_variation = "JournalSecondary"
+	reset_size.custom_minimum_size = Vector2(0, 30)
+	reset_size.size_flags_horizontal = Control.SIZE_SHRINK_END
+	reset_size.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	reset_size.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
+	reset_size.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	reset_size.pressed.connect(func():
+		var mode: String = model.state.mode
+		if mode=="main":set_main_window_scale(1.25)
+		else:set_companion_scale(mode,2.0)
+		open_settings())
+	size_inline.add_child(reset_size)
+	settings_toggle(windows_card, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "mono/textsize", "tile_wheat", true)
+	settings_toggle(windows_card, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "mono/pin", "tile_rose", true)
+	settings_toggle(windows_card, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf", false)
+
+	var audio_settings: VBoxContainer = s4_menu.card_section(left_col, "声音")
+	var audio_card := UiKit.Journal.card_panel(audio_settings, 12, 6)
+	var scope: String = model.state.mode
+	var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
+	var sound: Container = UiKit.Journal.settings_row(audio_card, title, "战斗与界面音效", "mono/sound", "tile_wheat", true)
+	var vol_inline := HBoxContainer.new()
+	vol_inline.add_theme_constant_override("separation", 8)
+	sound.add_child(vol_inline)
+	var volume := HSlider.new()
+	volume.name = "VolumeSlider"
+	volume.custom_minimum_size = Vector2(160, 28)
+	volume.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vol_inline.add_child(volume)
+	var volume_label := Label.new()
+	volume_label.theme_type_variation = "Meta"
+	volume_label.custom_minimum_size.x = 68
+	volume_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	volume_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	vol_inline.add_child(volume_label)
+	bind_volume_slider(volume, volume_label, scope, "")
+	UiKit.Journal.dress_slider(volume)
+	if scope == "main":
+		settings_toggle(audio_card, "全局静音", "global_mute", "所有窗口声音立即归零。", "mono/mute", "tile_rose", false)
+	elif WINDOW_MUTE_KEYS.has(scope):
+		settings_toggle(audio_card, "静音", WINDOW_MUTE_KEYS[scope], "关闭当前模式的声音。", "mono/mute", "tile_rose", false)
+
+	var shortcut_section: VBoxContainer = s4_menu.card_section(right_col, "老板键")
+	var shortcut_card := UiKit.Journal.card_panel(shortcut_section, 12, 8)
+	var shortcut: Container = UiKit.Journal.settings_row(shortcut_card, "隐藏 / 恢复窗口", SHORTCUT_HELP, "mono/keyboard", "tile_leaf", true, false)
+	var key_row := HBoxContainer.new()
+	key_row.add_theme_constant_override("separation", 6)
+	shortcut.add_child(key_row)
+	var hotkey := Button.new()
+	hotkey.name = "BossKey"
+	hotkey.text = BossKey.label(boss_binding())
+	hotkey.custom_minimum_size = Vector2(118, 34)
+	hotkey.add_theme_font_size_override("font_size", 15 if model.state.settings.large_text else 14)
+	hotkey.theme_type_variation = "JournalKeycap"
+	hotkey.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	apply_boss_key_skin(hotkey, false)
+	key_row.add_child(hotkey)
 	hotkey.pressed.connect(func():
 		boss_key_capture=hotkey
 		boss_key.command("0 0")
 		boss_key_capture.text="按下新快捷键 · Esc 取消"
 		apply_boss_key_skin(hotkey, true)
 		boss_key_capture.grab_focus())
-	var reset_key: Button = s4_menu.choice(shortcut,"恢复默认 · "+BossKey.label(BossKey.DEFAULT),func():
+	var reset_key := Button.new()
+	reset_key.text = "恢复默认"
+	reset_key.theme_type_variation = "JournalSecondary"
+	reset_key.custom_minimum_size = Vector2(86, 34)
+	reset_key.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
+	reset_key.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	reset_key.pressed.connect(func():
 		model.state.settings.boss_key=BossKey.DEFAULT.duplicate()
 		boss_key.configure(boss_binding())
 		commit()
 		open_settings())
-	var windows=s4_menu.card_section(body,"显示与窗口")
-	var sizes: Container = UiKit.Journal.settings_row(windows, "窗口大小", "", "mono/window", "tile_sky", true) if journal else s4_menu.info_card(windows, "窗口大小", "")
-	build_window_size_control(sizes, model.state.mode, 18, journal)
-	var reset_size: Button = s4_menu.choice(sizes,"恢复默认大小",func():
-		var mode: String = model.state.mode
-		if mode=="main":set_main_window_scale(1.25)
-		else:set_companion_scale(mode,2.0)
-		open_settings())
-	if journal:
-		for reset in [reset_key, reset_size]:
-			reset.theme_type_variation = "JournalSecondary"
-			reset.autowrap_mode = TextServer.AUTOWRAP_OFF
-			reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var display: Container = windows if journal else s4_menu.card_grid(windows, 2)
-	settings_toggle(display,"大字号","large_text","放大界面文字，长内容可滚动查看。", "mono/textsize" if journal else "", "tile_sky")
-	settings_toggle(display,"小窗置顶","topmost","让小院与桌宠窗口保持在其他窗口上方。", "mono/pin" if journal else "", "tile_sky")
-	settings_toggle(display,"透明兼容底板","compatibility","为透明窗口显示兼容底板。", "mono/window" if journal else "", "tile_sky")
-	var audio_settings=s4_menu.card_section(body,"声音")
-	var scope: String = model.state.mode
-	var title: String = {"main": "主线音量", "garden": "小院音量", "pet": "桌宠音量", "typing": "打字模式音量"}.get(scope, "音量")
-	var sound: Container = UiKit.Journal.settings_row(audio_settings, title, "", "mono/sound", "tile_leaf", true) if journal else s4_menu.info_card(audio_settings, title, "")
-	var volume_label=s4_menu.text(sound,"")
-	var volume=HSlider.new()
-	volume.name="VolumeSlider"
-	volume.custom_minimum_size=Vector2(200,32)
-	sound.add_child(volume)
-	bind_volume_slider(volume, volume_label, scope, "音量")
-	if small_mode():volume.theme_type_variation="CompanionMenuSlider"
-	if journal:
-		UiKit.Journal.dress_slider(volume)
-	if scope == "main":
-		settings_toggle(audio_settings,"全局静音","global_mute","所有窗口音量立即归零。取消勾选后恢复各自的音量。", "mono/mute", "tile_leaf")
-	elif WINDOW_MUTE_KEYS.has(scope):
-		settings_toggle(audio_settings,"静音",WINDOW_MUTE_KEYS[scope],"关闭当前模式的声音。")
-	var assist: VBoxContainer = s4_menu.card_section(body, "辅助与引导")
-	var options: Container = assist if journal else s4_menu.card_grid(assist, 2)
-	for entry in [
-		["减少动作","reduced_motion","减少装饰动作与表现。","mono/motion"],
-		["轻松陪玩","easy_play","新开小游戏时使用更轻松的辅助规则。","mono/gamepad"],
-		["新规则引导","tutorial","开启新规则的操作提示。","mono/help"],
-	]:settings_toggle(options,entry[0],entry[1],entry[2],entry[3] if journal else "", "tile_wheat")
-	var management=s4_menu.card_section(body,"帮助与游戏管理")
-	var help=s4_menu.info_card(management,"操作说明与工具","")
-	s4_menu.choice(help,"重看生活引导",s4_menu.guide)
-	if not small_mode():s4_menu.choice(help,"地图编辑器",func():open_editor())
-	var session=s4_menu.info_card(management,"窗口与退出","最小化后可从任务栏恢复。老板键可收进系统托盘。")
-	s4_menu.choice(session,"最小化到任务栏",func():hide_desktop.call_deferred())
-	s4_menu.choice(session,"退出并保存",quit_game)
+	key_row.add_child(reset_key)
+
+	var assist: VBoxContainer = s4_menu.card_section(right_col, "辅助与引导")
+	var assist_card := UiKit.Journal.card_panel(assist, 12, 8)
+	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动作与镜头表现。", "mono/motion", "tile_sky", true)
+	settings_toggle(assist_card, "轻松陪玩", "easy_play", "小游戏使用更轻松的辅助规则。", "mono/gamepad", "tile_rose", true)
+	settings_toggle(assist_card, "新规则引导", "tutorial", "遇到新机制时弹出操作提示。", "mono/help", "tile_wheat", false)
+
+	var tip_card := UiKit.Journal.card_panel(right_col, 12, 10)
+	var tip_row := HBoxContainer.new()
+	tip_row.add_theme_constant_override("separation", 10)
+	tip_card.add_child(tip_row)
+	var mascot := TextureRect.new()
+	mascot.texture = art.portrait(model.state.camp.selected_companion_id)
+	mascot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mascot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	mascot.custom_minimum_size = Vector2(44, 44)
+	mascot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mascot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tip_row.add_child(mascot)
+	var tip_copy := VBoxContainer.new()
+	tip_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tip_copy.add_theme_constant_override("separation", 2)
+	tip_row.add_child(tip_copy)
+	var tip_title := Label.new()
+	tip_title.text = "小提示"
+	tip_title.theme_type_variation = "SectionTitle"
+	tip_copy.add_child(tip_title)
+	var tip_body := Label.new()
+	tip_body.text = "窗口太小时可以在这里放大；小院和桌宠各自有独立大小。"
+	tip_body.theme_type_variation = "Meta"
+	tip_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tip_copy.add_child(tip_body)
+
+	# Bottom footer actions matching 04-screens/main/settings.png
+	modal_actions.alignment = BoxContainer.ALIGNMENT_BEGIN
+	var existing_close: Control = modal_actions.get_child(0) if modal_actions.get_child_count() > 0 else null
+	var guide_btn := Button.new()
+	guide_btn.text = "重看生活引导"
+	guide_btn.theme_type_variation = "GhostButton"
+	guide_btn.custom_minimum_size = Vector2(118, 38)
+	guide_btn.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
+	guide_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UiKit.Journal.attach_centered_icon(guide_btn, "color/book", 16, 5)
+	for spec in [["normal", Color.TRANSPARENT], ["disabled", Color.TRANSPARENT], ["hover", Color("f3e7d1")], ["pressed", Color("ead9ba")]]:
+		var sb := UiKit.borderless(spec[1], 8)
+		sb.content_margin_left = 24
+		sb.content_margin_right = 6
+		guide_btn.add_theme_stylebox_override(spec[0], sb)
+	guide_btn.pressed.connect(s4_menu.guide)
+	modal_actions.add_child(guide_btn)
+	var editor_btn := Button.new()
+	editor_btn.text = "地图编辑器"
+	editor_btn.theme_type_variation = "GhostButton"
+	editor_btn.custom_minimum_size = Vector2(106, 38)
+	editor_btn.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
+	editor_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UiKit.Journal.attach_centered_icon(editor_btn, "color/map", 16, 5)
+	for spec in [["normal", Color.TRANSPARENT], ["disabled", Color.TRANSPARENT], ["hover", Color("f3e7d1")], ["pressed", Color("ead9ba")]]:
+		var sb := UiKit.borderless(spec[1], 8)
+		sb.content_margin_left = 24
+		sb.content_margin_right = 6
+		editor_btn.add_theme_stylebox_override(spec[0], sb)
+	editor_btn.pressed.connect(func(): open_editor())
+	modal_actions.add_child(editor_btn)
+	var footer_spacer := Control.new()
+	footer_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modal_actions.add_child(footer_spacer)
+	var min_btn := Button.new()
+	min_btn.text = "最小化到任务栏"
+	min_btn.theme_type_variation = "JournalSecondary"
+	min_btn.custom_minimum_size = Vector2(142, 40)
+	min_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UiKit.Journal.attach_centered_icon(min_btn, "color/minimize", 16, 6, Color.WHITE, "btn_secondary")
+	min_btn.pressed.connect(func(): hide_desktop.call_deferred())
+	modal_actions.add_child(min_btn)
+	var quit_btn := Button.new()
+	quit_btn.text = "退出并保存"
+	quit_btn.theme_type_variation = "JournalDanger"
+	quit_btn.custom_minimum_size = Vector2(124, 40)
+	quit_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	UiKit.Journal.attach_centered_icon(quit_btn, "color/exit", 16, 6, Color("7d3427"), "btn_danger")
+	quit_btn.pressed.connect(quit_game)
+	modal_actions.add_child(quit_btn)
+	if existing_close != null:
+		modal_actions.move_child(existing_close, modal_actions.get_child_count() - 1)
 
 func show_codex() -> void:
 	var body: VBoxContainer = s4_menu.page("伙伴与来客图鉴", false, true, 800)

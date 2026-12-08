@@ -20,7 +20,7 @@ const TRIAL_THROW_TICKS={
 	"G011":[80,0,152,56],
 	"G032":[0,125,0,86,126],
 }
-const GUARDIAN_DISPLAY_NAMES={"deepseek":"篮球鸡","claude":"萝卜猫"}
+const GUARDIAN_DISPLAY_NAMES={"deepseek":"鸡太美","claude":"萝卜猫"}
 const SUPPORT_ENEMIES=["clover_medic","wind_hare","brass_beetle","frost_moth"]
 const SUPPORT_WAVE_LIMITS={"G082":6,"G090":1,"G092":6}
 static var latest: Dictionary={}

@@ -34,8 +34,8 @@ const REACTIONS = {
 		"photo": {"title": "伞帽下的合照", "clip": "celebrate", "frame": 2, "text": "蘑菇投手摆好伞帽，团子兔在旁边等快门。", "x": 154}},
 	"bell": {"close": "play", "reply": "团子摇铃回应", "comfort": "团子轻轻摇了下铃，没有多说什么", "neighbor": "healer",
 		"photo": {"title": "铃声里的合照", "clip": "play", "frame": 2, "text": "铃铛响了一声，团子兔正好转过头来。", "x": 175}},
-	"deepseek": {"close": "play", "reply": "篮球鸡得意地拍了两下球", "comfort": "篮球鸡把球抱在怀里，等你下次投", "neighbor": "claude", "trim": "s5_hanging_deepseek",
-		"photo": {"title": "小院里的投篮", "clip": "play", "frame": 3, "text": "篮球鸡拍了拍球，团子兔在旁边等着接。", "x": 158}},
+	"deepseek": {"close": "play", "reply": "鸡太美得意地拍了两下球", "comfort": "鸡太美把球抱在怀里，等你下次投", "neighbor": "claude", "trim": "s5_hanging_deepseek",
+		"photo": {"title": "小院里的投篮", "clip": "play", "frame": 3, "text": "鸡太美拍了拍球，团子兔在旁边等着接。", "x": 158}},
 	"claude": {"close": "play", "reply": "萝卜猫碰了碰纸巾，尾巴悄悄往回勾", "comfort": "萝卜猫把纸巾推过来，尾巴盖住爪子", "neighbor": "deepseek", "trim": "s5_hanging_claude",
 		"photo": {"title": "萝卜还是纸巾", "clip": "play", "frame": 3, "text": "萝卜猫的爪子伸向纸巾盒，尾巴已经把萝卜勾回了身边。", "x": 157}},
 }

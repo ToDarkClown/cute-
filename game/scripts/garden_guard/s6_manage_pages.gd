@@ -1079,7 +1079,8 @@ func settings() -> void:
 	columns.add_child(right)
 
 	var window := page_section(left, "窗口与显示", "window")
-	var size_row: Container = Journal.settings_row(window, "小院大小", "只改变小院挂机窗口，管理中心按屏幕适配。", "color/window", "tile_sky", true)
+	var window_card := Journal.card_panel(window, 14, 10)
+	var size_row: Container = Journal.settings_row(window_card, "小院大小", "只改变小院挂机窗口，管理中心按屏幕适配。", "color/window", "tile_sky", true)
 	var holder := VBoxContainer.new()
 	holder.add_theme_constant_override("separation", 0)
 	size_row.add_child(holder)
@@ -1095,8 +1096,9 @@ func settings() -> void:
 	inline.add_child(size_slider)
 	value_label.add_theme_font_size_override("font_size", 15 + center.text_step())
 	value_label.add_theme_color_override("font_color", Kit.INK_SOFT)
-	value_label.custom_minimum_size.x = 46
+	value_label.custom_minimum_size.x = 48
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inline.add_child(value_label)
 	size_slider.value_changed.connect(func(value: float) -> void:
 		value_label.text = "%d%%" % roundi(value * 100))
@@ -1107,33 +1109,42 @@ func settings() -> void:
 		app.set_companion_scale("garden", 2.0)
 		center.open_page("settings"))
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	settings_toggle(window, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "color/textsize", "tile_wheat")
-	settings_toggle(window, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "color/pin", "tile_sky")
-	settings_toggle(window, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf")
+	settings_toggle(window_card, "大字号", "large_text", "放大界面文字，长内容可滚动查看。", "color/textsize", "tile_wheat", true)
+	settings_toggle(window_card, "小窗置顶", "topmost", "让小院与桌宠窗口保持在其他窗口上方。", "color/pin", "tile_rose", true)
+	settings_toggle(window_card, "透明兼容底板", "compatibility", "为透明窗口显示兼容底板。", "color/eye", "tile_leaf", true)
 
-	var cadence := Journal.settings_row(window, "挂机帧率", "挂机时的刷新率，兼顾电量与流畅度。", "color/speed", "tile_sky", true)
+	var cadence := Journal.settings_row(window_card, "挂机帧率", "挂机时的刷新率，兼顾电量与流畅度。", "color/speed", "tile_sky", true, false)
 	var seg := PanelContainer.new()
+	seg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var seg_style := Journal.style("seg_track").duplicate() as StyleBoxTexture
-	seg_style.content_margin_left = 5
-	seg_style.content_margin_right = 5
+	seg_style.content_margin_left = 4
+	seg_style.content_margin_right = 4
+	seg_style.content_margin_top = 3
+	seg_style.content_margin_bottom = 3
 	seg.add_theme_stylebox_override("panel", seg_style)
 	cadence.add_child(seg)
 	var rates := HBoxContainer.new()
 	rates.add_theme_constant_override("separation", 4)
+	rates.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	seg.add_child(rates)
 	var cadence_buttons: Array = []
 	for fps in [30, 60]:
 		var option := Button.new()
 		option.text = "节能挂机 · 30 FPS" if fps == 30 else "流畅挂机 · 60 FPS"
 		option.custom_minimum_size = Vector2(0, 30)
+		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		option.add_theme_font_size_override("font_size", 12 + center.text_step())
 		option.toggle_mode = true
 		option.focus_mode = Control.FOCUS_NONE
 		option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		option.set_pressed_no_signal(app.garden_fps() == fps)
+		option.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		option.add_theme_stylebox_override("hover", Kit.borderless(Color("f4e8d2"), 9))
 		var on_style := Journal.style("seg_on")
 		option.add_theme_stylebox_override("pressed", on_style)
 		option.add_theme_stylebox_override("hover_pressed", on_style)
+		option.add_theme_color_override("font_color", Kit.INK_SOFT)
+		option.add_theme_color_override("font_hover_color", Kit.INK)
 		option.add_theme_color_override("font_pressed_color", Kit.LEAF_DARK)
 		option.add_theme_color_override("font_hover_pressed_color", Kit.LEAF_DARK)
 		option.set_meta("fps", fps)
@@ -1145,41 +1156,57 @@ func settings() -> void:
 		cadence_buttons.append(option)
 
 	var audio := page_section(left, "声音", "sound")
-	var volume_row: Container = Journal.settings_row(audio, "小院音量", "只调整小院与桌宠的声音。", "color/sound", "tile_wheat", true)
-	var caption := Label.new()
-	caption.theme_type_variation = "Meta"
-	volume_row.add_child(caption)
+	var audio_card := Journal.card_panel(audio, 14, 10)
+	var volume_row: Container = Journal.settings_row(audio_card, "小院音量", "只调整小院与桌宠的声音。", "color/sound", "tile_wheat", true)
+	var vol_inline := HBoxContainer.new()
+	vol_inline.add_theme_constant_override("separation", 8)
+	volume_row.add_child(vol_inline)
 	var slider := HSlider.new()
 	slider.name = "ManageVolume"
-	slider.custom_minimum_size = Vector2(180, 28)
+	slider.custom_minimum_size = Vector2(160, 28)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	volume_row.add_child(slider)
-	app.bind_volume_slider(slider, caption, "garden", "音量")
+	vol_inline.add_child(slider)
+	var caption := Label.new()
+	caption.theme_type_variation = "Meta"
+	caption.custom_minimum_size.x = 64
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	vol_inline.add_child(caption)
+	app.bind_volume_slider(slider, caption, "garden", "")
 	Journal.dress_slider(slider)
-	settings_toggle(audio, "小院静音", "camp_mute", "关闭小院的声音。", "color/mute", "tile_rose")
+	settings_toggle(audio_card, "小院静音", "camp_mute", "关闭小院的声音。", "color/mute", "tile_rose", false)
 
 	var assist := page_section(right, "辅助与引导", "heart")
-	settings_toggle(assist, "减少动作", "reduced_motion", "减少装饰动作与小院环境动画。", "color/motion", "tile_sky")
-	settings_toggle(assist, "轻松陪玩", "easy_play", "新开小游戏时使用更轻松的辅助规则。", "color/heart", "tile_rose")
-	settings_toggle(assist, "新规则引导", "tutorial", "开启新规则的操作提示。", "color/book", "tile_wheat")
-	settings_toggle(assist, "打字键位反馈", "typing_key_feedback", "打字模式显示按键反馈。", "color/keyboard", "tile_leaf")
+	var assist_card := Journal.card_panel(assist, 14, 10)
+	settings_toggle(assist_card, "减少动作", "reduced_motion", "减少装饰动作与小院环境动画。", "color/motion", "tile_sky", true)
+	settings_toggle(assist_card, "轻松陪玩", "easy_play", "新开小游戏时使用更轻松的辅助规则。", "color/heart", "tile_rose", true)
+	settings_toggle(assist_card, "新规则引导", "tutorial", "开启新规则的操作提示。", "color/book", "tile_wheat", true)
+	settings_toggle(assist_card, "打字键位反馈", "typing_key_feedback", "打字模式显示按键反馈。", "color/keyboard", "tile_leaf", false)
 
 	var system := page_section(right, "系统", "settings")
-	var boss_row: Container = Journal.settings_row(system, "老板键 · " + app.BossKey.label(app.boss_binding()),
+	var system_card := Journal.card_panel(system, 14, 10)
+	var boss_row: Container = Journal.settings_row(system_card, "老板键 · " + app.BossKey.label(app.boss_binding()),
 		"隐藏或恢复游戏窗口，可点击下方按钮重录。", "color/keyboard", "tile_leaf", true)
 	var keys := HBoxContainer.new()
 	keys.add_theme_constant_override("separation", 4)
 	boss_row.add_child(keys)
-	for part in app.BossKey.label(app.boss_binding()).split("+"):
+	var key_parts: PackedStringArray = app.BossKey.label(app.boss_binding()).split("+")
+	for idx in range(key_parts.size()):
+		if idx > 0:
+			var plus := Label.new()
+			plus.text = "+"
+			plus.theme_type_variation = "Meta"
+			plus.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			keys.add_child(plus)
 		var cap := Label.new()
-		cap.text = String(part).strip_edges()
+		cap.text = String(key_parts[idx]).strip_edges()
 		cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cap.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		cap.custom_minimum_size = Vector2(32, 30)
+		cap.custom_minimum_size = Vector2(36, 30)
 		cap.add_theme_font_size_override("font_size", 12 + center.text_step())
 		var cap_style := Journal.style("keycap").duplicate() as StyleBoxTexture
-		cap_style.content_margin_left = 4
-		cap_style.content_margin_right = 4
+		cap_style.content_margin_left = 6
+		cap_style.content_margin_right = 6
 		cap_style.content_margin_top = 2
 		cap_style.content_margin_bottom = 4
 		cap.add_theme_stylebox_override("normal", cap_style)
@@ -1191,7 +1218,7 @@ func settings() -> void:
 	hotkey.name = "ManageBossKey"
 	hotkey.text = "修改快捷键"
 	hotkey.theme_type_variation = "JournalSecondary"
-	hotkey.custom_minimum_size = Vector2(120, 32)
+	hotkey.custom_minimum_size = Vector2(116, 34)
 	hotkey.focus_mode = Control.FOCUS_NONE
 	hotkey.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	hotkey.pressed.connect(func() -> void:
@@ -1208,29 +1235,32 @@ func settings() -> void:
 
 	var window_row := HBoxContainer.new()
 	window_row.add_theme_constant_override("separation", 6)
-	system.add_child(window_row)
-	page_small(window_row, "最小化小院到任务栏", func() -> void:
+	system_card.add_child(window_row)
+	var min_btn := page_small(window_row, "最小化小院到任务栏", func() -> void:
 		app.close_manage_center()
 		app.hide_desktop())
-	page_small(window_row, "重看生活引导", func() -> void:
+	min_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var guide_btn := page_small(window_row, "重看生活引导", func() -> void:
 		app.close_manage_center()
 		app.s4_menu.guide())
-	page_action(system, "退出并保存", quit_game, false, false, 140.0)
-	page_line(system, "最小化后从任务栏恢复。用老板键隐藏后，可按同一快捷键或点击托盘图标恢复。", 12, Kit.INK_MUTED)
+	guide_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var quit_btn := page_action(system_card, "退出并保存", quit_game, false, false, 140.0)
+	quit_btn.theme_type_variation = "JournalDanger"
+	page_line(system_card, "最小化后从任务栏恢复。用老板键隐藏后，可按同一快捷键或点击托盘图标恢复。", 12, Kit.INK_MUTED)
 
 func quit_game() -> void:
 	app.close_manage_center()
 	app.quit_game()
 
 func settings_toggle(parent: Container, title: String, key: String, description: String,
-		icon: String = "settings", tile: String = "tile_leaf") -> void:
+		icon: String = "settings", tile: String = "tile_leaf", show_rule: bool = true) -> void:
 	var m := model()
-	var row: Container = Journal.settings_row(parent, title, description, icon, tile)
+	var row: Container = Journal.settings_row(parent, title, description, icon, tile, false, show_rule)
 	var check := CheckBox.new()
 	check.name = "Setting_" + key
 	check.button_pressed = bool(m.state.settings.get(key, false))
 	check.text = ""
-	check.custom_minimum_size = Vector2(64, 42)
+	check.custom_minimum_size = Vector2(54, 36)
 	check.focus_mode = Control.FOCUS_NONE
 	check.accessibility_name = title
 	check.accessibility_description = description

@@ -149,8 +149,9 @@ func _place(id: int) -> void:
 	var transform := owner.get_global_transform_with_canvas()
 	var gap := GAP
 	if not panel.is_embedded():
-		var screen := host.get_screen_transform()
-		bounds = (screen * bounds).intersection(Rect2(DisplayServer.screen_get_usable_rect(host.current_screen)))
+		var screen := Transform2D(0.0, Vector2(host.position)) * host.get_screen_transform()
+		var usable := Rect2(DisplayServer.screen_get_usable_rect(host.current_screen))
+		bounds = (screen * bounds).intersection(usable) if usable.has_area() else (screen * bounds)
 		transform = screen * transform
 		gap *= minf(absf(screen.get_scale().x), absf(screen.get_scale().y))
 	var target := transform * Rect2(Vector2.ZERO, owner.size)

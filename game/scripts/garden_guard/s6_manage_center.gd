@@ -124,39 +124,37 @@ func build_header() -> Control:
 	header.add_child(spacer)
 	var purse := PanelContainer.new()
 	var purse_style := Journal.style("res_slot").duplicate() as StyleBoxTexture
-	purse_style.content_margin_left = 8
-	purse_style.content_margin_right = 18
-	purse_style.content_margin_top = 3
-	purse_style.content_margin_bottom = 5
+	purse_style.content_margin_left = 10
+	purse_style.content_margin_right = 16
+	purse_style.content_margin_top = 4
+	purse_style.content_margin_bottom = 4
 	purse.add_theme_stylebox_override("panel", purse_style)
 	purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var purse_row := HBoxContainer.new()
 	purse_row.add_theme_constant_override("separation", 6)
 	purse.add_child(purse_row)
 	var coin := TextureRect.new()
-	coin.texture = Kit.coin_icon(24)
-	coin.custom_minimum_size = Vector2(20, 20)
+	coin.texture = Journal.texture("color/coin")
+	coin.custom_minimum_size = Vector2(22, 22)
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	purse_row.add_child(coin)
 	wallet = Label.new()
 	wallet.name = "ManageWallet"
 	wallet.text = "0"
 	wallet.theme_type_variation = "BigNumber"
+	wallet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 	purse_row.add_child(wallet)
 	header.add_child(purse)
 	var minimize := Button.new()
 	minimize.name = "ManageMinimize"
-	minimize.theme_type_variation = "JournalRound"
-	minimize.icon = Journal.texture("color/minus")
-	minimize.expand_icon = true
-	minimize.add_theme_constant_override("icon_max_width", 18)
-	minimize.custom_minimum_size = Vector2(34, 34)
+	Journal.round_button(minimize, "color/minus", 18)
+	minimize.custom_minimum_size = Journal.visible_size("btn_round_secondary_normal")
 	minimize.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	minimize.tooltip_text = "最小化到任务栏"
 	minimize.accessibility_name = minimize.tooltip_text
-	minimize.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	minimize.pressed.connect(func() -> void: app.minimize_window(window))
 	header.add_child(minimize)
 	var close := Journal.close_button(func() -> void: app.close_manage_center())
@@ -227,7 +225,7 @@ func build_nav() -> Control:
 	rabbit.texture = app.art.portrait(app.model.state.camp.selected_companion_id)
 	rabbit.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rabbit.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	rabbit.custom_minimum_size = Vector2(26, 26)
+	rabbit.custom_minimum_size = Vector2(32, 32)
 	rabbit.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	rabbit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint_row.add_child(rabbit)
@@ -295,27 +293,31 @@ func build_footer() -> Control:
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.tooltip_text = "切换到" + String(entry[0])
 		button.accessibility_name = button.tooltip_text
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.icon = Journal.texture(String(entry[1]))
-		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width", 18)
-		button.add_theme_constant_override("h_separation", 6)
+		Journal.attach_centered_icon(button, String(entry[1]), 17, 6, Color.WHITE, "btn_secondary")
 		button.pressed.connect(entry[2])
 		footer.add_child(button)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	footer.add_child(spacer)
+	var quit := Button.new()
+	quit.name = "ManageQuit"
+	quit.text = "退出游戏"
+	quit.theme_type_variation = "JournalDanger"
+	Journal.attach_centered_icon(quit, "color/exit", 17, 6, Color("7d3427"), "btn_danger")
+	quit.custom_minimum_size = Vector2(118, 40)
+	quit.focus_mode = Control.FOCUS_NONE
+	quit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	quit.tooltip_text = "保存进度并退出游戏"
+	quit.accessibility_name = quit.tooltip_text
+	quit.pressed.connect(func() -> void: app.quit_game())
+	footer.add_child(quit)
 	var back := Button.new()
 	back.name = "ManageBack"
 	back.text = "返回小院"
 	back.theme_type_variation = "JournalPrimaryAction"
-	back.icon = Journal.texture("mono/house")
-	back.expand_icon = true
-	back.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	back.add_theme_constant_override("icon_max_width", 20)
-	back.add_theme_constant_override("h_separation", 6)
-	back.custom_minimum_size = Vector2(150, 40)
+	Journal.attach_centered_icon(back, "mono/house", 18, 7, Color("fff9e9"), "btn_primary")
+	back.custom_minimum_size = Vector2(138, 40)
 	back.focus_mode = Control.FOCUS_NONE
 	back.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	back.tooltip_text = "关闭管理中心，小院保持原位与大小"
@@ -453,10 +455,10 @@ func card(parent: Container, title: String, detail: String = "", icon: Texture2D
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		plate.add_child(image)
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		image.offset_left = 5
-		image.offset_right = -7
-		image.offset_top = 5
-		image.offset_bottom = -9
+		image.offset_left = 6
+		image.offset_right = -6
+		image.offset_top = 6
+		image.offset_bottom = -6
 		heading.add_child(plate)
 	var label := Label.new()
 	label.text = title

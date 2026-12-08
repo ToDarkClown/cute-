@@ -148,9 +148,23 @@ func setup(controller: Node, initial: String = "") -> void:
 	var minus: Button = app.s4_menu.menu_button(controls, "−", zoom_center.bind(1.0 / 1.18))
 	var plus: Button = app.s4_menu.menu_button(controls, "+", zoom_center.bind(1.18))
 	for control in [full, minus, plus]:
+		control.autowrap_mode = TextServer.AUTOWRAP_OFF
 		control.size_flags_horizontal = SIZE_SHRINK_BEGIN
-		control.custom_minimum_size = Vector2(56 if control == full else 34, 32)
+		control.size_flags_vertical = SIZE_SHRINK_CENTER
+		control.custom_minimum_size = Vector2(68 if control == full else 36, 34)
 		control.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var pad_x := 10.0 if control == full else 6.0
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			var skin := Kit.Journal.style("btn_secondary_" + state)
+			if skin != null:
+				var copy := skin.duplicate() as StyleBoxTexture
+				copy.content_margin_left = pad_x
+				copy.content_margin_right = pad_x
+				copy.content_margin_top = 4.0
+				copy.content_margin_bottom = 5.0
+				control.add_theme_stylebox_override(state, copy)
+		if control.has_theme_stylebox_override("pressed"):
+			control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
 	minus.accessibility_name = "缩小地图"
 	plus.accessibility_name = "放大地图"
 	zoom_label = app.label(controls, "", Vector2.ZERO, 14)

@@ -225,8 +225,8 @@ func run() -> void:
 	check(app.model.state.mode == "main" and not menu.visible, "return entry goes back to the main game and closes the pet menu")
 	app.switch_mode("pet");await frames()
 	right_click_at(Vector2(80,110));await frames()
-	check(button_with_text(app.companion_menu,"回小院")==null and button_with_text(app.companion_menu,"退出游戏")==null,
-		"pet menu drops the extra garden and quit entries")
+	check(button_with_text(app.companion_menu,"回小院")==null and button_with_text(app.companion_menu,"退出游戏")!=null,
+		"pet menu drops the extra garden entry and exposes direct quit")
 	app.close_modal()
 	app.switch_mode("garden");await frames()
 	app.set_companion_scale("garden",1.25);await frames()
@@ -251,6 +251,8 @@ func run() -> void:
 		manage_minimize.pressed.emit()
 		await check_taskbar_minimize(app.manage_window, "management centre")
 		check(app.manage_center.page_id == "overview" and app.garden_surface_visible(), "centre minimizes independently and restores its page")
+	var manage_quit := app.manage_window.find_child("ManageQuit",true,false) as Button
+	check(manage_quit != null and manage_quit.text == "退出游戏", "centre footer exposes direct quit")
 	var manage_back := app.manage_window.find_child("ManageBack",true,false) as Button
 	check(manage_back != null and manage_back.text == "返回小院", "centre footer ends with return to the garden")
 	manage_back.pressed.emit();await frames()
@@ -304,6 +306,8 @@ func run() -> void:
 	await check_taskbar_minimize(app.companion_window, "native pet")
 	app.switch_mode("typing");await create_timer(.8).timeout
 	app.s4_menu.typing_menu();await frames()
+	var typing_quit := button_with_text(app.companion_menu, "退出游戏")
+	check(typing_quit != null, "typing menu exposes direct quit")
 	var typing_minimize := button_with_text(app.companion_menu, "隐藏桌宠")
 	check(typing_minimize != null, "typing menu offers taskbar minimize")
 	if typing_minimize != null:

@@ -86,7 +86,7 @@
     },
     {
       "id": "deepseek",
-      "name": "篮球鸡",
+      "name": "鸡太美",
       "unlock_after": "L03",
       "cost": 4,
       "hp": 22,
@@ -1026,7 +1026,7 @@
       "teach": [
         "highground"
       ],
-      "note": "保留第3波幼苗可选目标；篮球鸡在天赋树解锁",
+      "note": "保留第3波幼苗可选目标；鸡太美在天赋树解锁",
       "enabled_terrain": [
         "highground"
       ],
@@ -4163,11 +4163,11 @@
       "id": "tidal_power",
       "name": "弹力加练",
       "rarity": "uncommon",
-      "effect": "篮球鸡普通伤害+1",
+      "effect": "鸡太美普通伤害+1",
       "target": "deepseek",
       "stat": "damage",
       "amount": 1,
-      "description": "篮球鸡普通伤害+1"
+      "description": "鸡太美普通伤害+1"
     },
     {
       "id": "tidal_push",

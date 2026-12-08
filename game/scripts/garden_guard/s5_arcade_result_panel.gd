@@ -393,9 +393,9 @@ func _build_reply() -> void:
 	var reply: Dictionary = data.get("reply", {})
 	if reply.is_empty() or str(reply.get("text", "")).is_empty():
 		return
-	reply_label = _text("伙伴 · " + str(reply.text), Vector2(PAGE_LEFT + 34, 298), 10, INK_SOFT)
+	reply_label = _text("伙伴 · " + str(reply.text), Vector2(PAGE_LEFT + 38, 300), 10, INK_SOFT)
 	reply_label.name = "ResultReply"
-	_fit(reply_label, PAGE_RIGHT - PAGE_LEFT - 40)
+	_fit(reply_label, PAGE_RIGHT - PAGE_LEFT - 52)
 
 # ------------------------------------------------------------------ 文字与按钮
 
@@ -455,18 +455,39 @@ func _action(label: String, rect: Rect2, callback: Callable, primary: bool) -> B
 	action_buttons.append(button)
 	return button
 
-## 按钮材质：奶油纸面 + 主题色描边；主按钮用主题浅底，次按钮用纸白。
+## 按钮材质：V2 小院手账主按钮（草叶绿果冻按钮）与次按钮（奶油纸面按钮）。
 static func style_action(button: Button, palette: Dictionary, primary: bool) -> void:
+	var family := "btn_primary_" if primary else "btn_secondary_"
+	var styled := false
+	for state in Kit.Journal.STATES:
+		var base := Kit.Journal.style(family + state)
+		if base != null:
+			styled = true
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.content_margin_left = 10
+			copy.content_margin_right = 10
+			copy.content_margin_top = 4
+			copy.content_margin_bottom = 6
+			button.add_theme_stylebox_override(state, copy)
+	if styled:
+		if button.has_theme_stylebox_override("pressed"):
+			button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+		button.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(12))
+		var ink := Color("fffdf6") if primary else Kit.Journal.INK
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			button.add_theme_color_override(state, ink)
+		button.add_theme_color_override("font_disabled_color", Color("9a8b75"))
+		return
 	var deep: Color = palette.get("deep", Color("586b38"))
 	var soft: Color = palette.get("soft", Color("eef1e2"))
-	var base := soft if primary else WHITE_PAPER
+	var base_fill := soft if primary else WHITE_PAPER
 	var edge := deep.darkened(.05)
 	for state in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
-		var fill: Color = base
+		var fill: Color = base_fill
 		if state == "hover":
-			fill = base.lightened(.06)
+			fill = base_fill.lightened(.06)
 		elif state == "pressed" or state == "hover_pressed":
-			fill = base.darkened(.07)
+			fill = base_fill.darkened(.07)
 		elif state == "disabled":
 			fill = Color("efe9dc")
 		var style := StyleBoxFlat.new()
@@ -481,9 +502,9 @@ static func style_action(button: Button, palette: Dictionary, primary: bool) -> 
 		style.shadow_size = 2 if state == "normal" else 1
 		style.shadow_offset = Vector2(0, 1)
 		button.add_theme_stylebox_override(state, style)
-	var ink: Color = deep.darkened(.12)
+	var fallback_ink: Color = deep.darkened(.12)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		button.add_theme_color_override(state, ink)
+		button.add_theme_color_override(state, fallback_ink)
 	button.add_theme_color_override("font_disabled_color", Color("9a8b75"))
 
 # ------------------------------------------------------------------ 徽章
@@ -491,7 +512,7 @@ static func style_action(button: Button, palette: Dictionary, primary: bool) -> 
 func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0) -> Rect2:
 	var label := str(chip.get("label", ""))
 	var size_px := 11 + (2 if large else 0)
-	var width := maxf(min_width, font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x + height + 12)
+	var width := maxf(min_width, font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x + 22.0)
 	var rect := Rect2(at, Vector2(width, height))
 	var fill: Color = palette.soft
 	var ink: Color = palette.deep
@@ -500,18 +521,21 @@ func _chip(chip: Dictionary, at: Vector2, height: float, min_width: float = 0.0)
 		fill = Color("f7e6df")
 		ink = CLAY
 	elif tone == "ended":
-		fill = Color("e8dbc0")
+		fill = Color("f3ead2")
 		ink = Color("5e4c33")
-	elif tone == "record" or tone == "grade" and int(chip.get("tier", 1)) >= 3:
+	elif tone == "record":
+		fill = Color("cf5c4c")
+		ink = Color("fffaf2")
+	elif tone == "grade" and int(chip.get("tier", 1)) >= 3:
 		fill = Color("fbf0d5")
 		ink = Color("8a5312")
 	elif tone == "grade":
 		fill = palette.soft
 		ink = palette.deep
-	chips.append({"rect": rect, "fill": fill, "ink": ink})
+	chips.append({"rect": rect, "fill": fill, "ink": ink, "solid": tone == "record"})
 	var text: Label = _text(label, Vector2.ZERO, 11, ink, true)
-	text.size = Vector2(width - height * .55, height - 6)
-	text.position = Vector2(at.x + height * .5 + 1, at.y + (height - text.get_minimum_size().y) * .5)
+	text.size = Vector2(width - 8.0, height - 2.0)
+	text.position = Vector2(at.x + 4.0, at.y + 1.0)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.name = "ResultChip"
@@ -523,7 +547,7 @@ func _draw_chips() -> void:
 		var rect: Rect2 = chip.rect
 		var style := StyleBoxFlat.new()
 		style.bg_color = chip.fill
-		style.border_color = Color(chip.ink, .38)
+		style.border_color = Color(chip.fill.darkened(.16), .75) if bool(chip.get("solid", false)) else Color(chip.ink, .38)
 		style.set_border_width_all(1)
 		style.set_corner_radius_all(int(rect.size.y * .5))
 		style.anti_aliasing = true
@@ -784,14 +808,21 @@ func _separators() -> void:
 
 func _dividers() -> void:
 	if mode == "popup":
-		layer.draw_line(Vector2(sheet.position.x + 22, sheet.position.y + 38),
-			Vector2(sheet.end.x - 22, sheet.position.y + 38), Color(PAPER_LINE, .8), 1.0, true)
+		layer.draw_line(Vector2(sheet.position.x + 22, sheet.position.y + 136),
+			Vector2(sheet.end.x - 22, sheet.position.y + 136), Color(PAPER_LINE, .8), 1.0, true)
 		return
 	layer.draw_line(Vector2(PAGE_LEFT - 4, 184), Vector2(PAGE_RIGHT + 4, 184), Color(PAPER_LINE, .85), 1.0, true)
 	layer.draw_line(Vector2(20, 330), Vector2(460, 330), Color(PAPER_LINE, .45), 1.0, true)
 
-## 金币图标：全局统一的一枚，主题色不参与。
+## 金币图标：全局统一的一枚，主题色不参与；右上角余额旁配同套小金币图标。
 func _coin_icon() -> void:
+	if wallet != null:
+		var small_coin := Kit.Journal.texture("color/coin")
+		if small_coin != null:
+			var w_size := wallet.get_theme_font_size("font_size")
+			var w_width: float = font.get_string_size(wallet.text, HORIZONTAL_ALIGNMENT_LEFT, -1, w_size).x
+			var icon_x := wallet.position.x + wallet.size.x - w_width - 18.0
+			layer.draw_texture_rect(small_coin, Rect2(icon_x, wallet.position.y + 1.0, 14.0, 14.0), false)
 	var tex := _coin()
 	if hero == null or unit_label == null:
 		return
@@ -812,20 +843,40 @@ func _record_bar() -> void:
 	var record: Dictionary = data.get("record", {})
 	if record.is_empty():
 		return
-	layer.draw_rect(bar_rect, Color(PAPER_LINE, .55))
+	var track_style := Kit.Journal.style("bar_track")
+	if track_style != null:
+		layer.draw_style_box(track_style, Rect2(bar_rect.position.x, bar_rect.position.y - 1.0, bar_rect.size.x, bar_rect.size.y + 2.0))
+	else:
+		layer.draw_rect(bar_rect, Color(PAPER_LINE, .55))
 	var ratio := clampf(float(record.get("ratio", 0.0)), 0.0, 1.0) * bar_t
 	if ratio <= 0.0:
 		return
-	var fill: Color = GOLD if bool(record.get("fresh", false)) else palette.accent
-	layer.draw_rect(Rect2(bar_rect.position, Vector2(bar_rect.size.x * ratio, bar_rect.size.y)), fill)
-	layer.draw_rect(Rect2(bar_rect.position, Vector2(bar_rect.size.x * ratio, 1.5)), Color(WHITE_PAPER, .55))
+	var fresh: bool = bool(record.get("fresh", false))
+	var fill_w := bar_rect.size.x * ratio
+	var fill_style := Kit.Journal.style("bar_fill_gold" if fresh else "bar_fill_leaf")
+	if fill_style != null and fill_w >= 8.0:
+		layer.draw_style_box(fill_style, Rect2(bar_rect.position.x, bar_rect.position.y - 1.0, fill_w, bar_rect.size.y + 2.0))
+	else:
+		var fill: Color = GOLD if fresh else palette.accent
+		layer.draw_rect(Rect2(bar_rect.position, Vector2(fill_w, bar_rect.size.y)), fill)
+		layer.draw_rect(Rect2(bar_rect.position, Vector2(fill_w, 1.5)), Color(WHITE_PAPER, .55))
 
-## 伙伴反馈：一枚小头像 + 一句台词，读者一眼知道这是谁在说话。
+## 伙伴反馈：一枚小头像 + 暖纸对话气泡 + 一句台词，读者一眼知道这是谁在说话。
 func _reply_avatar() -> void:
 	if reply_label == null:
 		return
+	var r_size := reply_label.get_theme_font_size("font_size")
+	var r_width: float = font.get_string_size(reply_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, r_size).x
+	var bubble_w := minf(PAGE_RIGHT - (PAGE_LEFT + 30.0), r_width + 20.0)
+	var bubble := StyleBoxFlat.new()
+	bubble.bg_color = Color("fffaf0", .94)
+	bubble.border_color = Color(PAPER_LINE, .95)
+	bubble.set_border_width_all(1)
+	bubble.set_corner_radius_all(11)
+	bubble.anti_aliasing = true
+	layer.draw_style_box(bubble, Rect2(PAGE_LEFT + 30.0, 295.0, bubble_w, 24.0))
 	var actor := str(data.get("reply", {}).get("actor", ""))
-	var center := Vector2(PAGE_LEFT + 13, 308)
+	var center := Vector2(PAGE_LEFT + 13, 307)
 	layer.draw_circle(center, 13.0, Color(palette.soft, .98), true, -1.0, true)
 	layer.draw_arc(center, 13.0, 0, TAU, 24, Color(palette.accent, .5), 1.0, true)
 	var tex: Texture2D = null

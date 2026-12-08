@@ -1,6 +1,7 @@
 extends RefCounted
 const Rig = preload("res://scripts/garden_guard/s5_cosmetic_rig.gd")
 const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const CLAUDE_EAR_CLIP_OFFSET := Vector2(-14, 4)
 var art: RefCounted
 var config: Dictionary
@@ -132,6 +133,16 @@ func scene_equipped(profile: Dictionary, target: String) -> String:
 
 func scene_image(profile: Dictionary, target: String, variant: String = "default") -> Texture2D:
 	return scene_texture(target, scene_equipped(profile, target), variant)
+
+func garden_scene_texture(target: String, id: String, variant: String = "default") -> Texture2D:
+	if target == "scene_plot" and id.is_empty():
+		var v2 := Journal.texture("scene/garden/plot_bed")
+		if v2 != null:
+			return v2
+	return scene_texture(target, id, variant)
+
+func garden_scene_image(profile: Dictionary, target: String, variant: String = "default") -> Texture2D:
+	return garden_scene_texture(target, scene_equipped(profile, target), variant)
 
 ## Shop scene art is flat vector work; a light warm grade drops it onto the
 ## painted meadow key without changing its own colours. Built-in art is

@@ -1154,7 +1154,7 @@ func fruit_prizes(round: Dictionary) -> void:
 		var snapshot: Dictionary = round.fruit_result
 		var primary: Dictionary = snapshot.base
 		if not primary.is_empty() and not snapshot.events.is_empty():
-			info_card(body, "小篮球鸡 · 主停派彩", "%s 金币" % FruitResult.coin_text(int(primary.paid)))
+			info_card(body, "小鸡太美 · 主停派彩", "%s 金币" % FruitResult.coin_text(int(primary.paid)))
 		for entry in snapshot.events:
 			var parts := PackedStringArray()
 			for cell in entry.cells:
@@ -1167,7 +1167,7 @@ func fruit_prizes(round: Dictionary) -> void:
 				parts.append("彩金到账 %s 金币" % FruitResult.coin_text(int(entry.direct_paid)))
 			info_card(body, "%s · %s 金币" % [entry.name, FruitResult.coin_text(int(entry.paid))],
 				"\n".join(parts) if not parts.is_empty() else "下方列出各段派奖。")
-	info_card(body, "24 格跑灯", "每项投入 100 金币起，最高 9,900 金币。格位派彩等于该角色投入乘盘面倍率。两侧篮球鸡有机会追加花式奖。")
+	info_card(body, "24 格跑灯", "每项投入 100 金币起，最高 9,900 金币。格位派彩等于该角色投入乘盘面倍率。两侧鸡太美有机会追加花式奖。")
 	for award in fruit_rules.catalog(book):
 		var description: String = award.rule
 		var fixed := PackedStringArray()

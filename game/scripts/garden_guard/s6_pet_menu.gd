@@ -25,6 +25,11 @@ const CARD_HOVER := Color("fffaf1")
 const CARD_PRESS := Color("f0e2c6")
 const CARD_EDGE := Color("e6d5b8")
 const CARD_EDGE_HOVER := Color("cdb692")
+const DANGER_BG := Color("faece6")
+const DANGER_HOVER := Color("fff3ee")
+const DANGER_PRESS := Color("f1d8ce")
+const DANGER_EDGE := Color("e4bfb2")
+const DANGER_INK := Color("8f3b28")
 const CHIP_BG := Color("edf2df")
 const CHIP_EDGE := Color("b6c79a")
 const DISABLED_BG := Color("f1ece1")
@@ -39,7 +44,7 @@ func _init(controller: Node) -> void:
 
 func show_pet() -> void:
 	var actor: String = app.model.state.camp.selected_companion_id
-	body = app.open_compact_menu(PET_WIDTH, 330)
+	body = app.open_compact_menu(PET_WIDTH, 372)
 	body.add_theme_constant_override("separation", 0)
 	_header(body, actor, _actor_name(actor), _pet_status())
 	_gap(body, 10)
@@ -60,15 +65,13 @@ func show_pet() -> void:
 	_row(grid, "color/settings", "桌宠设置", settings)
 	_row(grid, "color/keyboard", "切换打字模式", func() -> void: app.switch_mode("typing"))
 	_row(grid, "color/house", "返回游戏", func() -> void: app.switch_mode("main"))
-	var hide := _row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
-	hide.add_theme_color_override("font_color", Kit.DANGER)
-	hide.add_theme_color_override("font_hover_color", Kit.DANGER)
-	hide.add_theme_color_override("icon_normal_color", Kit.DANGER)
-	hide.add_theme_color_override("icon_hover_color", Kit.DANGER)
+	_row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
+	_gap(body, 6)
+	_danger_row(body, "color/exit", "退出游戏", app.quit_game, "保存进度并退出游戏")
 	app.fit_compact_menu(body)
 
 func show_typing() -> void:
-	body = app.open_compact_menu(TYPING_WIDTH, 268)
+	body = app.open_compact_menu(TYPING_WIDTH, 310)
 	body.add_theme_constant_override("separation", 0)
 	var current := _typing_actor()
 	_header(body, current, _actor_name(current), _typing_status())
@@ -84,11 +87,9 @@ func show_typing() -> void:
 	_row(grid, "color/settings", "桌宠设置", settings)
 	_row(grid, "color/paw", "切换陪伴模式", func() -> void: app.switch_mode("pet"))
 	_row(grid, "color/house", "返回游戏", func() -> void: app.switch_mode("main"))
-	var hide := _row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
-	hide.add_theme_color_override("font_color", Kit.DANGER)
-	hide.add_theme_color_override("font_hover_color", Kit.DANGER)
-	hide.add_theme_color_override("icon_normal_color", Kit.DANGER)
-	hide.add_theme_color_override("icon_hover_color", Kit.DANGER)
+	_row(grid, "color/eye", "隐藏桌宠", app.hide_desktop)
+	_gap(body, 6)
+	_danger_row(body, "color/exit", "退出游戏", app.quit_game, "保存进度并退出游戏")
 	app.fit_compact_menu(body)
 
 func _typing_actor() -> String:
@@ -471,6 +472,21 @@ func _row(parent: Container, alias: String, title: String, action: Callable, dis
 	button.add_theme_constant_override("icon_max_width", 18)
 	parent.add_child(button)
 	button.pressed.connect(action)
+	return button
+
+func _danger_row(parent: Container, alias: String, title: String, action: Callable, tooltip: String = "") -> Button:
+	var button := _row(parent, "", title, action)
+	button.name = "QuitGameButton"
+	button.tooltip_text = title if tooltip.is_empty() else tooltip
+	button.accessibility_name = button.tooltip_text
+	_style(button, DANGER_BG, DANGER_HOVER, DANGER_PRESS, DANGER_EDGE, 9)
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var box := button.get_theme_stylebox(state) as StyleBoxFlat
+		if box != null:
+			box.content_margin_left = 8 + 18 + 6
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(state, DANGER_INK)
+	Kit.Journal.attach_centered_icon(button, alias, 18, 6, Color.WHITE)
 	return button
 
 func _toggle_row(parent: Container, title: String, on: bool, action: Callable) -> Button:

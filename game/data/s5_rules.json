@@ -73,7 +73,7 @@
   "npc_added": [
     {
       "id": "deepseek",
-      "name": "篮球鸡",
+      "name": "鸡太美",
       "unlock_after": "L03",
       "cost": 4,
       "hp": 22,
@@ -182,7 +182,7 @@
       "id": "tidal_power",
       "name": "弹力加练",
       "rarity": "uncommon",
-      "effect": "篮球鸡普通伤害+1"
+      "effect": "鸡太美普通伤害+1"
     },
     {
       "id": "tidal_push",
@@ -2981,7 +2981,7 @@
       "teach": [
         "highground"
       ],
-      "note": "保留第3波幼苗可选目标；篮球鸡在天赋树解锁",
+      "note": "保留第3波幼苗可选目标；鸡太美在天赋树解锁",
       "team_cap": 4,
       "waves": [
         {
@@ -6247,7 +6247,7 @@
       },
       "action": "pet",
       "request": "想收下一颗萝卜，再轻轻摸摸鸡冠。",
-      "story": "篮球鸡把球夹在翅膀下，三两口吃完点心，才想起来擦擦嘴。",
+      "story": "鸡太美把球夹在翅膀下，三两口吃完点心，才想起来擦擦嘴。",
       "parent": null,
       "reward_kind": "photo",
       "reward_alias": "s5_photo_deepseek"
@@ -6263,7 +6263,7 @@
       },
       "action": "play_pea",
       "request": "带上叶菜和豆粒，陪它接一次豆豆。",
-      "story": "豆豆稳稳落进小碗，篮球鸡拍了两下球，把最圆的一颗留给你。",
+      "story": "豆豆稳稳落进小碗，鸡太美拍了两下球，把最圆的一颗留给你。",
       "parent": "wish_deepseek_1",
       "reward_kind": "hanging",
       "reward_alias": "s5_hanging_deepseek"
@@ -6279,7 +6279,7 @@
       },
       "action": "meal",
       "request": "收下两种菜，再分享一份亲手做的料理。",
-      "story": "小小的菜车旁多了一只空碗，篮球鸡把球抱好，等你一起开饭。",
+      "story": "小小的菜车旁多了一只空碗，鸡太美把球抱好，等你一起开饭。",
       "parent": "wish_deepseek_2",
       "reward_kind": "theme",
       "reward_alias": "s5_theme_deepseek"

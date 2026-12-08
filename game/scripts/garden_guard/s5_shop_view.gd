@@ -128,8 +128,8 @@ func setup(controller: Node) -> void:
 		if small: app.enable_window_drag(title)
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var coin := TextureRect.new()
-		coin.texture = Kit.coin_icon(22)
-		coin.custom_minimum_size = Vector2(18, 18)
+		coin.texture = Journal.texture("color/coin")
+		coin.custom_minimum_size = Vector2(20, 20)
 		coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -702,7 +702,7 @@ func refresh_preview() -> void:
 		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
 		var id: String = loadout.get("skin", "")
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
-		scene_preview.texture = app.cosmetic_visuals.scene_texture(target, id, variant)
+		scene_preview.texture = app.cosmetic_visuals.garden_scene_texture(target, id, variant) if embedded else app.cosmetic_visuals.scene_texture(target, id, variant)
 		scene_preview.modulate = app.cosmetic_visuals.scene_tint(id, variant == "damaged")
 		return
 	previously_previewed_scene = false
@@ -850,6 +850,12 @@ func _outfit_for_apply() -> Dictionary:
 			result[slot] = id
 	return result
 
+func refresh_live_scene() -> void:
+	if is_instance_valid(app.main_view):
+		app.main_view.refresh()
+	if embedded and is_instance_valid(app.desktop_view):
+		app.desktop_view.refresh()
+
 func buy_and_apply() -> void:
 	if app.save_failure or app.store.blocked:
 		return
@@ -864,7 +870,7 @@ func buy_and_apply() -> void:
 		return
 	drafts.erase(target)
 	show_transaction_notice(("已兑换并换上 " if selected.has("exchange") or selected.has("token") else "已购买并换上 ") + selected.name)
-	app.main_view.refresh()
+	refresh_live_scene()
 	refresh()
 
 func apply_current() -> void:
@@ -880,7 +886,7 @@ func apply_current() -> void:
 	if not persist("已换上 " + selected.name):
 		return
 	drafts.erase(target)
-	app.main_view.refresh()
+	refresh_live_scene()
 	refresh()
 
 func restore_default() -> void:
@@ -896,7 +902,7 @@ func restore_default() -> void:
 	if not persist("已恢复默认外观"):
 		return
 	drafts.erase(target)
-	app.main_view.refresh()
+	refresh_live_scene()
 	refresh()
 
 func apply_outfit() -> void:
@@ -905,7 +911,7 @@ func apply_outfit() -> void:
 	var problem = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, draft())
 	if not problem.is_empty(): show_transaction_notice(problem); return
 	if not persist("搭配已保存"): return
-	app.main_view.refresh()
+	refresh_live_scene()
 	refresh()
 
 func reset_preview() -> void:
