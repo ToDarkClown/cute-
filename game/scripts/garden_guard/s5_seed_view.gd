@@ -13,6 +13,7 @@ const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const Rules = preload("res://scripts/garden_guard/s5_seed_rules.gd")
 const Paint = preload("res://scripts/garden_guard/s5_seed_paint.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const FIELD := Rect2(0, 0, 480, 400)
 const INK := Paint.INK
@@ -104,6 +105,7 @@ var sprint_seen := false
 var best := 0
 var toolbar_dressed := false
 var toolbar_tries := 0
+var ribbon_styles: Dictionary = {}
 
 func set_best(value: int) -> void:
 	best = maxi(0, value)
@@ -196,8 +198,8 @@ func frame(a: Dictionary, dt: float, is_reduced: bool, reward: int, audio: Node)
 	_dress_toolbar()
 	queue_redraw()
 
-## 底部三个功能按钮由外层工具栏创建，这里把它们换成奶油白圆钮，和状态条同一套材质。
-## 只在本局生效，不碰公共 Theme。
+## 底部三个功能按钮由外层工具栏创建，这里收紧尺寸与位置：
+## 落在 seed_bar 右侧点线分隔 (x=340) 与默认缩放手柄 (x=446) 之间，沿用套件圆钮样式。
 func _dress_toolbar() -> void:
 	if toolbar_dressed or toolbar_tries > 240:
 		return
@@ -205,29 +207,20 @@ func _dress_toolbar() -> void:
 	var parent := get_parent()
 	if parent == null:
 		return
-	var bar := parent.find_child("ArcadeToolbar", false, false)
+	var bar := parent.find_child("ArcadeToolbar", false, false) as HBoxContainer
 	if bar == null:
 		return
 	toolbar_dressed = true
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(1.0, 0.99, 0.95, 0.90)
-	normal.set_corner_radius_all(15)
-	normal.border_color = Color(0.86, 0.79, 0.66, 0.75)
-	normal.set_border_width_all(1)
-	normal.anti_aliasing = true
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(1.0, 0.99, 0.95, 1.0)
-	hover.border_color = Color(0.72, 0.62, 0.44, 0.95)
-	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = Color(0.94, 0.88, 0.76, 1.0)
-	var empty := StyleBoxEmpty.new()
+	var count := 0
 	for child in bar.get_children():
 		if child is Button:
 			var button: Button = child
-			button.add_theme_stylebox_override("normal", normal)
-			button.add_theme_stylebox_override("hover", hover)
-			button.add_theme_stylebox_override("pressed", pressed)
-			button.add_theme_stylebox_override("focus", empty)
+			button.custom_minimum_size = Vector2(28, 28)
+			count += 1
+	bar.add_theme_constant_override("separation", 4)
+	if count > 0:
+		var total_w := 28.0 * float(count) + 4.0 * float(count - 1)
+		bar.position = Vector2(438.0 - total_w, 356.0)
 
 func _tick_body(a: Dictionary, dt: float) -> void:
 	var x := float(a.pet_x)
@@ -259,6 +252,8 @@ func _draw() -> void:
 	_draw_field_light()
 	_draw_basket_shadow()
 	_draw_basket_back()
+	# 丰收 / 终局彩带留在种子后面，让 y=76 出生点下落的种子始终留在彩带前景。
+	_draw_harvest_banner_ribbon()
 	_draw_seeds()
 	_draw_caught()
 	_draw_fliers(_shake_offset())
@@ -266,7 +261,8 @@ func _draw() -> void:
 	_draw_front_fx()
 	Paint.game_frame(self, warm, clock, reduced)
 	_draw_combo()
-	_draw_banner()
+	# 关卡提示、倒计时警告与全部横幅文字画在前景，避免下落种子遮挡文字。
+	_draw_banner_foreground()
 	_draw_hud()
 	_draw_bar()
 	_draw_curtain()
@@ -872,38 +868,76 @@ func _left_leaf(at: Vector2, scale: float, alpha: float) -> void:
 	draw_texture_rect(Paint.TEX_PETAL, Rect2(-4.0, -9.0, 8.0, 18.0), false, Color(0.42, 0.62, 0.30, alpha * 0.95))
 	draw_set_transform(Vector2.ZERO)
 
-## 提示：放在 HUD 下方、种子出生点之上，永远不挡掉落。
-func _draw_banner() -> void:
-	if banner_time <= 0.0 or banner.is_empty():
-		return
+func _ribbon_style(id: String) -> StyleBoxTexture:
+	if ribbon_styles.has(id):
+		return ribbon_styles[id]
+	var base := Journal.style(id)
+	if base == null:
+		return null
+	var copy := base.duplicate() as StyleBoxTexture
+	ribbon_styles[id] = copy
+	return copy
+
+## 提示：彩带位于 HUD 下方，绘在种子层之后让下落种子留在前景。
+func _is_harvest_banner() -> bool:
+	return banner_kind in ["harvest", "finale"]
+
+func _banner_metrics() -> Dictionary:
 	var alpha := minf(1.0, banner_time * 2.4) * minf(1.0, (banner_life - banner_time) * 8.0 + 0.2)
 	var punch := 1.0 + banner_punch * 0.10
-	var at := Vector2(240, 82)
 	var tint := INK
+	var ribbon_id := "scene/seed/seed_ribbon_leaf"
 	match banner_kind:
 		"harvest":
 			tint = Color("8a4b10")
+			ribbon_id = "scene/seed/seed_ribbon_gold"
 		"finale":
 			tint = Color("93400e")
+			ribbon_id = "scene/seed/seed_ribbon_gold"
 		"reward":
 			tint = Color("7a5a18")
+			ribbon_id = "scene/seed/seed_ribbon_gold"
 		"warn":
 			tint = Color("7a3c26")
+			ribbon_id = "scene/seed/seed_ribbon_rose"
 		"combo":
 			tint = Color("7a5218")
+			ribbon_id = "scene/seed/seed_ribbon_leaf"
 	var fsize := int(round(18.0 * punch))
-	if banner_kind in ["harvest", "finale"]:
-		fsize = int(round(21.0 * punch))
-	# 两层奶油光：丰收/终局在金色背景上也要压得住
-	var r := float(fsize) * 2.0
-	draw_texture_rect(Paint.TEX_GLOW, Rect2(at.x - r, at.y - fsize * 0.9 - r * 0.5, r * 2, r * 1.0),
-		false, Color(1.0, 0.99, 0.92, 0.34 * alpha))
-	draw_texture_rect(Paint.TEX_GLOW, Rect2(at.x - r * 0.7, at.y - fsize * 0.7 - r * 0.3, r * 1.4, r * 0.7),
-		false, Color(1.0, 0.99, 0.94, 0.26 * alpha))
-	_outlined(banner, at, fsize, Color(tint, alpha), Color(1.0, 0.99, 0.95, alpha * 0.98), 2.0)
+	if _is_harvest_banner():
+		fsize = int(round(20.0 * punch))
+	var rw := clampf(maxf(200.0, _text_width(banner, fsize, true) + 72.0), 200.0, 340.0)
+	return {
+		"alpha": alpha,
+		"tint": tint,
+		"ribbon_id": ribbon_id,
+		"fsize": fsize,
+		"rw": rw,
+	}
+
+func _draw_banner_ribbon(m: Dictionary) -> void:
+	var ribbon := _ribbon_style(str(m.ribbon_id))
+	if ribbon != null:
+		ribbon.modulate_color = Color(1.0, 1.0, 1.0, float(m.alpha))
+		draw_style_box(ribbon, Rect2(240.0 - float(m.rw) * 0.5, 58.0, float(m.rw), 44.0))
+
+func _draw_harvest_banner_ribbon() -> void:
+	if banner_time <= 0.0 or banner.is_empty() or not _is_harvest_banner():
+		return
+	_draw_banner_ribbon(_banner_metrics())
+
+func _draw_banner_foreground() -> void:
+	if banner_time <= 0.0 or banner.is_empty():
+		return
+	var m := _banner_metrics()
+	if not _is_harvest_banner():
+		_draw_banner_ribbon(m)
+	var alpha: float = m.alpha
+	var at := Vector2(240.0, 82.5)
+	_outlined(banner, at, int(m.fsize), Color(m.tint, alpha), Color(1.0, 0.99, 0.95, alpha * 0.98), 2.2)
 	if not banner_sub.is_empty():
-		_outlined(banner_sub, at + Vector2(0, fsize * 0.94), 10.5,
-			Color(0.28, 0.20, 0.13, alpha * 0.98), Color(1.0, 0.99, 0.95, alpha * 0.95), 1.3)
+		_outlined(banner_sub, Vector2(240.0, 108.0), 10.5,
+			Color(0.28, 0.20, 0.13, alpha * 0.98), Color(1.0, 0.99, 0.95, alpha * 0.96), 1.6)
 
 # ---------------------------------------------------------------- HUD
 
@@ -913,10 +947,13 @@ func _draw_hud() -> void:
 	_timer_dial(a)
 	_score_card(a)
 
-## 左上：阶段与阶段进度。一块奶油白小卡，四个点表示走到第几段。
+## 左上：阶段与阶段进度。奶油纸卡片贴图，四个点表示走到第几段。
 func _stage_card(a: Dictionary) -> void:
-	var rect := Rect2(10, 8, 132, 38)
-	Paint.card(self, rect, 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
+	var card_tex := Journal.texture("scene/seed/seed_card_stage")
+	if card_tex != null:
+		draw_texture_rect(card_tex, Rect2(8, 6, 136, 44), false)
+	else:
+		Paint.card(self, Rect2(10, 8, 132, 38), 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
 	var stage_no := C.stage_of(int(a.stage))
 	copy("阶段 %d / %d" % [stage_no, C.STAGE_COUNT], Vector2(21, 21), 8.5, MUTED)
 	var info := C.stage(stage_no)
@@ -934,14 +971,18 @@ func _stage_card(a: Dictionary) -> void:
 		else:
 			draw_circle(at, 2.2, Color(0.78, 0.73, 0.63, 0.5), true, -1.0, true)
 
-## 中央：剩余时间。一枚奶油白圆盘，外圈是一条随时长收缩的细环。
+## 中央：剩余时间。圆章贴图 + 进度细弧。
 func _timer_dial(a: Dictionary) -> void:
 	var hunting := Rules.harvest_active(a)
 	var center := Vector2(240, 29)
 	var radius := 23.0
-	Paint.soft_shadow(self, center + Vector2(0, 2), 24, 22, Color(0.24, 0.20, 0.12, 0.18), 2)
-	draw_circle(center, radius, Color(1.0, 0.995, 0.97, 0.95), true, -1.0, true)
-	draw_arc(center, radius - 0.6, 0, TAU, 44, Color(Paint.BORDER, 0.95), 1.2, true)
+	var badge_tex := Journal.texture("scene/seed/seed_timer_badge_harvest" if hunting else "scene/seed/seed_timer_badge")
+	if badge_tex != null:
+		draw_texture_rect(badge_tex, Rect2(center.x - 28.0, center.y - 27.0, 56.0, 56.0), false)
+	else:
+		Paint.soft_shadow(self, center + Vector2(0, 2), 24, 22, Color(0.24, 0.20, 0.12, 0.18), 2)
+		draw_circle(center, radius, Color(1.0, 0.995, 0.97, 0.95), true, -1.0, true)
+		draw_arc(center, radius - 0.6, 0, TAU, 44, Color(Paint.BORDER, 0.95), 1.2, true)
 	var left := maxf(0.0, float(a.duration) - float(a.elapsed))
 	var ratio := clampf(left / maxf(1.0, float(a.duration)), 0.0, 1.0)
 	var ring: Color = Paint.LEAF if left > 12.0 else Paint.RED
@@ -961,10 +1002,13 @@ func _timer_dial(a: Dictionary) -> void:
 	draw_string(_bold(), Vector2(center.x - _text_width(text, size, true) * 0.5, 38), text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)
 
-## 右上：得分 + 补给目标进度。目标进度用一条极细的金线压在卡片下沿。
+## 右上：得分 + 补给目标进度。目标条凹槽已绘在卡片贴图里，此处只画金色填充。
 func _score_card(a: Dictionary) -> void:
-	var rect := Rect2(338, 8, 132, 38)
-	Paint.card(self, rect, 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
+	var card_tex := Journal.texture("scene/seed/seed_card_score")
+	if card_tex != null:
+		draw_texture_rect(card_tex, Rect2(336, 6, 136, 44), false)
+	else:
+		Paint.card(self, Rect2(338, 8, 132, 38), 12, Color(1.0, 0.995, 0.97, 0.94), Paint.BORDER, 4)
 	var low: int = int(C.COIN_GOALS[0])
 	var high: int = int(C.COIN_GOALS[C.COIN_GOALS.size() - 1])
 	var score := int(a.score)
@@ -986,28 +1030,33 @@ func _score_card(a: Dictionary) -> void:
 	draw_string(_bold(), Vector2(459 - w, 33), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, tint)
 	copy("目标 %d" % target, Vector2(349, 42), 7.5, Color(0.44, 0.36, 0.26, 0.8))
 	var bar := Rect2(392, 38.5, 66, 3)
-	draw_rect(bar, Color(0.87, 0.82, 0.71, 0.9))
+	if card_tex == null:
+		draw_rect(bar, Color(0.87, 0.82, 0.71, 0.9))
 	if progress > 0.01:
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress, bar.size.y)), Paint.GOLD)
 
 # ---------------------------------------------------------------- 状态条
 
-## 底部：一条轻盈的奶油白状态条 —— 当前颜色 / 丰收能量 / 功能按钮。
+## 底部：奶油白状态条贴图 —— 当前颜色 / 丰收能量 / 功能按钮。
 func _draw_bar() -> void:
 	var a := activity
 	var hunting := Rules.harvest_active(a)
-	var rect := Rect2(12, 348, 456, 44)
-	Paint.card(self, rect, 16, Color(1.0, 0.99, 0.96, 0.93), Paint.BORDER, 6)
-	# 左：当前颜色。整块色块是主视觉，种子图标压在中间。
+	var bar_tex := Journal.texture("scene/seed/seed_bar")
+	if bar_tex != null:
+		draw_texture_rect(bar_tex, Rect2(9, 345, 462, 53), false)
+	else:
+		Paint.card(self, Rect2(12, 348, 456, 44), 16, Color(1.0, 0.99, 0.96, 0.93), Paint.BORDER, 6)
+	# 左：当前颜色。整块色块在凹座内填色，叠外框贴图，再放种子图标。
 	var state := _cloth_color(a)
 	var tint: Color = Paint.RED if state == 0 else (Paint.GREEN if state == 1 else Paint.GOLD)
 	var chip := Rect2(24, 355, 34, 30)
-	Paint.card(self, chip, 11, tint, tint.darkened(0.22), 0, 1)
-	var gloss := Rect2(chip.position.x + 2.0, chip.position.y + 1.6, chip.size.x - 4.0, 11.0)
-	Paint.card(self, gloss, 9, Color(1, 1, 1, 0.16), Color.TRANSPARENT, 0, 0)
+	var chip_frame := Journal.texture("scene/seed/seed_chip_frame")
+	if chip_frame != null:
+		Paint.card(self, chip.grow(-1.0), 10, tint, Color.TRANSPARENT, 0, 0)
+		draw_texture_rect(chip_frame, Rect2(22, 353, 38, 35), false)
+	else:
+		Paint.card(self, chip, 11, tint, tint.darkened(0.22), 0, 1)
 	var icon_kind := C.Kind.RAINBOW if hunting else (C.Kind.RED if state == 0 else C.Kind.GREEN)
-	draw_texture_rect(Paint.TEX_GLOW, Rect2(chip.position.x + 3.0, chip.position.y + 2.0,
-		chip.size.x - 6.0, chip.size.y - 4.0), false, Color(1.0, 0.98, 0.90, 0.22))
 	Paint.seed_at(self, chip.get_center() + Vector2(0, 1), icon_kind, -0.06, 0.98, 1.0)
 	var title := "红色种子" if state == 0 else "绿色种子"
 	if hunting:
@@ -1018,7 +1067,7 @@ func _draw_bar() -> void:
 	copy("左键换色" if not hunting else "丰收中", Vector2(66, 383), 8.5, Color(0.40, 0.33, 0.24, 0.85))
 	_energy_meter(a, hunting)
 
-## 丰收能量：一条藤蔓，九枚芽苞。满格时整条亮起来，丰收中则当作倒计时消耗。
+## 丰收能量：九枚芽苞贴在 seed_bar 烘焙好的藤蔓上；满格时末格点亮光晕贴图。
 func _energy_meter(a: Dictionary, hunting: bool) -> void:
 	var need := C.energy_need(int(a.harvests))
 	var ratio := clampf(energy_shown / maxf(1.0, need), 0.0, 1.0)
@@ -1035,37 +1084,24 @@ func _energy_meter(a: Dictionary, hunting: bool) -> void:
 		hint = "终局丰收即将开始"
 	var hw := _text_width(hint, 8.5)
 	copy(hint, Vector2(x1 - hw, 361), 8.5, Color(0.44, 0.36, 0.26, 0.8))
-	# 藤：一条带轻微起伏的枝，芽苞挂在上面
 	var cells := C.ENERGY_CELLS
 	var span := x1 - x0
-	var stem := PackedVector2Array()
-	for i in range(13):
-		var t := float(i) / 12.0
-		stem.append(Vector2(x0 + span * t, y + sin(t * PI * 2.0) * 0.9))
-	draw_polyline(stem, Color(0.62, 0.56, 0.42, 0.55), 2.4, true)
-	draw_polyline(stem, Color(0.93, 0.90, 0.80, 0.55), 1.0, true)
+	var tex_empty := Journal.texture("scene/seed/seed_bead_empty")
+	var tex_filled := Journal.texture("scene/seed/seed_bead_filled")
+	var tex_glow := Journal.texture("scene/seed/seed_bead_glow")
 	for i in range(cells):
 		var t := float(i) / float(maxi(1, cells - 1))
 		var at := Vector2(x0 + span * t, y + sin(t * PI * 2.0) * 0.9)
 		var fill := clampf(ratio * float(cells) - float(i), 0.0, 1.0)
-		draw_circle(at, 5.2, Color(0.52, 0.45, 0.33, 0.30), true, -1.0, true)
-		draw_circle(at, 4.6, Color(0.99, 0.97, 0.91, 0.98), true, -1.0, true)
-		draw_arc(at, 4.6, 0, TAU, 16, Color(0.72, 0.65, 0.51, 0.55), 1.0, true)
-		if fill > 0.02:
-			var bud: Color = Paint.GOLD.lerp(Paint.GOLD_DEEP, 0.30 * (1.0 - fill))
-			draw_circle(at, 4.0 * (0.75 + 0.25 * fill), bud, true, -1.0, true)
-			draw_circle(at + Vector2(-1.2, -1.3), 1.5, Color(1.0, 0.98, 0.88, 0.9 * fill), true, -1.0, true)
-	if ratio >= 0.995:
+		if tex_empty != null:
+			draw_texture_rect(tex_empty, Rect2(at.x - 7.0, at.y - 7.0, 14.0, 14.0), false)
+		if fill > 0.02 and tex_filled != null:
+			var s := 0.75 + 0.25 * fill
+			draw_texture_rect(tex_filled, Rect2(at.x - 8.0 * s, at.y - 10.0 * s, 16.0 * s, 16.0 * s), false)
+	if ratio >= 0.995 and tex_glow != null:
 		var pulse := 0.5 + 0.5 * sin(clock * 3.4)
-		draw_texture_rect(Paint.TEX_GLOW, Rect2(x0 - 22, y - 20, x1 - x0 + 44, 40), false,
-			Color(1.0, 0.86, 0.44, 0.10 + 0.12 * pulse))
-		# 最后一枚芽苞开花：满格时给一个明确"可以丰收了"的信号
-		var at := Vector2(x1, y)
-		for i in range(5):
-			var a2 := TAU * float(i) / 5.0 - PI * 0.5
-			draw_texture_rect(Paint.TEX_PETAL, Rect2(at.x + cos(a2) * 4.2 - 2.4, at.y + sin(a2) * 4.2 - 3.6, 4.8, 7.2),
-				false, Color(1.0, 0.92, 0.62, 0.95))
-		draw_circle(at, 2.0, Color(1.0, 0.97, 0.86, 0.95), true, -1.0, true)
+		draw_texture_rect(tex_glow, Rect2(x1 - 13.0, y - 13.0, 26.0, 26.0), false,
+			Color(1.0, 1.0, 1.0, 0.72 + 0.28 * pulse))
 
 ## 开局倒计时：压暗 + 标题 + 大字，不用面板。
 func _draw_curtain() -> void:

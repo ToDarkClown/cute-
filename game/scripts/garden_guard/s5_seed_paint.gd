@@ -7,6 +7,7 @@ extends RefCounted
 ## 这样倾斜、缩放、换层都是同一套变换，不会错位。
 
 const C = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 const ART := "res://assets/garden_guard_s5_seed_v2/"
 
@@ -245,33 +246,14 @@ static func light_band(v: CanvasItem, rect: Rect2, tint: Color, strength: float)
 
 
 # ---------------------------------------------------------------- 游戏边框
-# 绘本相框：外侧深色结构边 → 轻原木受光面 → 圆润倒角 → 内侧细暗边 → 画面内阴影。
-# 木框用 StyleBoxFlat 的「只画边框」叠出同心环，圆角和接缝由引擎保证；
+# 绘本相框：V2 木质画框贴图（外缘圆角 + 四角叶绿相角 + 内阴影已烘焙），
 # 只有丰收模式的内沿流光每帧变化；不接收鼠标。
 
-const FRAME_W := 7.6
-const FRAME_OUTER_R := 14.0
-const FRAME_INNER_R := 12.0
+const FRAME_W := 7.0
+const FRAME_OUTER_R := 16.0
+const FRAME_INNER_R := 10.0
 
-static var _frame_boxes := {}
 static var _inner_edge := PackedVector2Array()
-
-
-static func _frame_box(v: CanvasItem, inset: float, radius: float, width: float, tint: Color) -> void:
-	var key := "frame_%.2f_%.2f_%.2f_%s" % [inset, radius, width, tint.to_html()]
-	var box: StyleBoxFlat = _frame_boxes.get(key)
-	if box == null:
-		box = StyleBoxFlat.new()
-		box.draw_center = false
-		box.bg_color = Color.TRANSPARENT
-		box.border_color = tint
-		box.set_border_width_all(int(round(width)))
-		box.set_corner_radius_all(int(round(radius)))
-		box.corner_detail = 10
-		box.anti_aliasing = true
-		box.anti_aliasing_size = 0.6
-		_frame_boxes[key] = box
-	v.draw_style_box(box, Rect2(inset, inset, 480.0 - inset * 2.0, 400.0 - inset * 2.0))
 
 
 static func _inner_edge_path() -> PackedVector2Array:
@@ -316,65 +298,10 @@ static func frame_point(t: float, inset: float) -> Vector2:
 	return Vector2(rect.position.x + r, rect.position.y + r) + Vector2.from_angle(PI + d / r) * r
 
 
-## 圆角外侧的四个角：把木框圆角之外的画面补成木色。
-## 画框外沿保持方角（窗口本身是方的），内侧开口仍是圆角；
-## 再用 45° 拼接缝把四个角连起来，避免出现黑色直角或缺口。
-static func _corner_crescents(v: CanvasItem, radius: float, tint: Color) -> void:
-	var steps := 8
-	var corners := [
-		[Vector2(0, 0), Vector2(radius, radius), PI, PI * 1.5],
-		[Vector2(480, 0), Vector2(480 - radius, radius), PI * 1.5, TAU],
-		[Vector2(480, 400), Vector2(480 - radius, 400 - radius), 0.0, PI * 0.5],
-		[Vector2(0, 400), Vector2(radius, 400 - radius), PI * 0.5, PI],
-	]
-	for data in corners:
-		var origin: Vector2 = data[0]
-		var center: Vector2 = data[1]
-		var a0: float = data[2]
-		var a1: float = data[3]
-		var pts := PackedVector2Array([origin])
-		for i in range(steps + 1):
-			pts.append(center + Vector2.from_angle(lerpf(a0, a1, float(i) / float(steps))) * radius)
-		v.draw_colored_polygon(pts, tint)
-
-
 static func game_frame(v: CanvasItem, warm: float, clock: float, reduced: bool) -> void:
-	_corner_crescents(v, FRAME_OUTER_R, Color("c8935c"))
-	# 1) 外侧深色结构边 + 原木主体 + 外侧受光 + 内侧背光 + 内侧细暗边
-	_frame_box(v, 0.0, FRAME_OUTER_R, 7.8, Color(0.26, 0.16, 0.10, 0.97))
-	_frame_box(v, 1.05, FRAME_OUTER_R - 1.0, 5.5, Color("c8935c"))
-	_frame_box(v, 1.15, FRAME_OUTER_R - 1.1, 1.0, Color(0.94, 0.79, 0.55, 0.62))
-	_frame_box(v, 5.05, FRAME_INNER_R + 1.0, 1.2, Color(0.47, 0.29, 0.16, 0.55))
-	_frame_box(v, FRAME_W - 1.0, FRAME_INNER_R - 1.0, 0.9, Color(0.22, 0.13, 0.08, 0.7))
-	# 2) 画面与框架之间的柔和内阴影：四条软边 + 四角
-	var shadow := Color(0.19, 0.12, 0.07, 0.20)
-	v.draw_texture_rect(TEX_GLOW, Rect2(FRAME_W, FRAME_W - 13.0, 480.0 - FRAME_W * 2.0, 34.0), false, shadow)
-	v.draw_texture_rect(TEX_GLOW, Rect2(FRAME_W, 400.0 - FRAME_W - 21.0, 480.0 - FRAME_W * 2.0, 34.0), false, shadow)
-	v.draw_texture_rect(TEX_GLOW, Rect2(FRAME_W - 13.0, FRAME_W, 34.0, 400.0 - FRAME_W * 2.0), false, shadow)
-	v.draw_texture_rect(TEX_GLOW, Rect2(480.0 - FRAME_W - 21.0, FRAME_W, 34.0, 400.0 - FRAME_W * 2.0), false, shadow)
-	for corner in [Vector2(FRAME_W, FRAME_W), Vector2(480.0 - FRAME_W, FRAME_W),
-			Vector2(FRAME_W, 400.0 - FRAME_W), Vector2(480.0 - FRAME_W, 400.0 - FRAME_W)]:
-		v.draw_texture_rect(TEX_GLOW, Rect2(corner.x - 27.0, corner.y - 27.0, 54.0, 54.0), false,
-			Color(0.19, 0.12, 0.07, 0.15))
-	# 2.5) 最外沿 1px 暗线：方角与直边连续，不留白边/黑直角
-	v.draw_rect(Rect2(0.5, 0.5, 479.0, 399.0), Color(0.26, 0.16, 0.10, 0.9), false, 1.0)
-	# 3) 每边几道很淡的木纹，只做方向感，不做密集纹理
-	var grain := Color(0.38, 0.22, 0.11, 0.14)
-	for i in range(4):
-		var off := 2.0 + float(i) * 1.35
-		v.draw_line(Vector2(50.0 + float(i) * 41.0, off), Vector2(128.0 + float(i) * 52.0, off + 0.5), grain, 0.7, true)
-		v.draw_line(Vector2(318.0 + float(i) * 22.0, 400.0 - off), Vector2(404.0 + float(i) * 16.0, 400.0 - off - 0.4), grain, 0.7, true)
-		v.draw_line(Vector2(off, 74.0 + float(i) * 46.0), Vector2(off + 0.5, 140.0 + float(i) * 44.0), grain, 0.7, true)
-		v.draw_line(Vector2(480.0 - off, 216.0 + float(i) * 38.0), Vector2(480.0 - off - 0.4, 278.0 + float(i) * 34.0), grain, 0.7, true)
-	# 4) 四角 45° 拼接缝
-	for corner in [Vector2(3.4, 3.4), Vector2(476.6, 3.4), Vector2(3.4, 396.6), Vector2(476.6, 396.6)]:
-		var sx := -1.0 if corner.x > 240.0 else 1.0
-		var sy := -1.0 if corner.y > 200.0 else 1.0
-		v.draw_line(corner, corner + Vector2(sx, sy) * 6.6, Color(0.24, 0.14, 0.08, 0.40), 1.0, true)
-	# 6) 左右边中部的两簇小藤叶：少量精致装饰，避开 HUD 与篮口
-	_sprig(v, Vector2(5.6, 150.0), 0.18, 0.74)
-	_sprig(v, Vector2(474.4, 236.0), PI - 0.18, 0.68)
-
+	var frame_tex := Journal.texture("scene/seed/seed_frame")
+	if frame_tex != null:
+		v.draw_texture_rect(frame_tex, Rect2(0, 0, 480, 400), false)
 	if warm > 0.01:
 		_frame_harvest(v, clampf(warm, 0.0, 1.0), clock, reduced)
 
@@ -409,34 +336,6 @@ static func _vine_leaf(v: CanvasItem, base: Vector2, angle: float, length: float
 	v.draw_polyline(rim, edge, 0.7, true)
 	# 中脉：从叶柄到叶尖的一条淡线
 	v.draw_line(base, base + dir * (length * 0.94), Color(0.82, 0.88, 0.66, 0.35), 0.6, true)
-
-
-## 一簇沿边框生长的迷你藤：S 形枝、交错叶片、两颗小果。
-static func _sprig(v: CanvasItem, at: Vector2, angle: float, scale: float) -> void:
-	var stem := Color(0.33, 0.42, 0.24, 0.95)
-	var fill := Color(0.48, 0.61, 0.35, 0.96)
-	var edge := Color(0.27, 0.36, 0.19, 0.95)
-	var dir := Vector2.from_angle(angle)
-	var side := Vector2.from_angle(angle + PI * 0.5)
-	var pts := PackedVector2Array()
-	for i in range(9):
-		var t := float(i) / 8.0
-		pts.append(at + dir * (22.0 * scale * t) + side * (sin(t * PI * 1.25) * 3.6 * scale))
-	var shadow := PackedVector2Array()
-	for p in pts:
-		shadow.append(p + Vector2(0.8, 1.3))
-	v.draw_polyline(shadow, Color(0.16, 0.10, 0.05, 0.22), 1.3, true)
-	v.draw_polyline(pts, stem, 1.0, true)
-	var spots := [[2, 1.0, 10.0], [3, -1.0, 11.5], [5, 1.0, 9.0], [6, -1.0, 7.0]]
-	for spot in spots:
-		var idx: int = spot[0]
-		var flip: float = spot[1]
-		var length: float = float(spot[2]) * scale
-		var base: Vector2 = pts[mini(idx, pts.size() - 1)] + side * flip * 0.8
-		var leaf_angle := angle + flip * 0.95
-		_vine_leaf(v, base, leaf_angle, length, length * 0.34, fill, edge)
-	v.draw_circle(pts[pts.size() - 1], 1.6 * scale, Color(0.90, 0.68, 0.32, 0.98), true, -1.0, true)
-	v.draw_circle(pts[pts.size() - 2] + side * 1.4, 1.1 * scale, Color(0.80, 0.55, 0.25, 0.95), true, -1.0, true)
 
 
 ## 丰收边框：内沿一条缓慢流动的暖金光，四角少量金色叶片与光尘。

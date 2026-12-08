@@ -50,6 +50,7 @@ func run() -> void:
 	patterns()
 	finale()
 	tamper_and_save()
+	banner_layers()
 	var report := calibrate()
 	report_checks(report)
 	report_result(report)
@@ -488,6 +489,36 @@ func report_checks(report: Dictionary) -> void:
 	harvest_counts.sort()
 	var median_harvests: int = int(harvest_counts[harvest_counts.size() / 2])
 	check(median_harvests >= 4, "一局里会触发 4 次以上丰收（中位 %d 次）" % median_harvests)
+
+func banner_layers() -> void:
+	var SeedView := preload("res://scripts/garden_guard/s5_seed_view.gd")
+	var a := fresh(79)
+	var view := SeedView.new()
+	view.configure(a, ThemeDB.fallback_font, 0)
+	root.add_child(view)
+	# Real harvest trigger: catch enough red seeds to fill harvest energy.
+	for i in range(9):
+		drop(a, C.Kind.RED)
+	view.frame(a, 1.0 / 60.0, false, 0, null)
+	check(view.banner == "丰收时刻" and view.banner_sub == "任意颜色都能接 · 种子变密" and view.banner_kind == "harvest",
+		"real harvest event populates exact harvest banner copy")
+	check(view._is_harvest_banner(), "harvest banner splits ribbon behind seeds while text renders in foreground")
+	# Real 2-second harvest warning trigger.
+	pump(a, C.HARVEST_ENTER + C.HARVEST_DURATION - C.HARVEST_WARN + 0.1)
+	view.frame(a, 1.0 / 60.0, false, 0, null)
+	check(view.banner == "即将结束" and view.banner_sub == "最后 2 秒" and view.banner_kind == "warn",
+		"real harvest_warn event populates last-2s warning banner")
+	check(not view._is_harvest_banner(), "countdown warning ribbon and text stay in foreground above seeds")
+	# Real stage transition trigger.
+	var b := fresh(83)
+	view.configure(b, ThemeDB.fallback_font, 0)
+	b.elapsed = float(C.stage(1).to) - 0.05
+	pump(b, 0.2)
+	view.frame(b, 1.0 / 60.0, false, 0, null)
+	check(view.banner == str(C.stage(2).name) and view.banner_kind == "stage",
+		"real stage event populates stage banner copy")
+	check(not view._is_harvest_banner(), "stage hint ribbon and text stay in foreground above seeds")
+	view.queue_free()
 
 func report_result(report: Dictionary) -> void:
 	var path: String = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else ""

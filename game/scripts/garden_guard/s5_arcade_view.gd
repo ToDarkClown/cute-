@@ -13,6 +13,7 @@ const BreakoutView = preload("res://scripts/garden_guard/breakout_view.gd")
 const BreakoutAudio = preload("res://scripts/garden_guard/breakout_audio.gd")
 const MarbleView = preload("res://scripts/garden_guard/s5_marble_view.gd")
 const MarbleAudio = preload("res://scripts/garden_guard/s5_marble_audio.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const SeedView = preload("res://scripts/garden_guard/s5_seed_view.gd")
 const SeedAudio = preload("res://scripts/garden_guard/s5_seed_audio.gd")
 const INK = Color("563a2c")
@@ -98,15 +99,28 @@ func setup(controller: Node, parent_view: Control) -> void:
 		breakout_audio.audio = app.audio
 		add_child(breakout_audio)
 		# The cabinet draws its own HUD; only the two controls live in the bottom rail.
-		action = button("发球", 14, 94, activate, Vector2(344, 28))
-		dress_button(action, true, 13)
+		action = button("发球", 14, 94, activate, Vector2(348, 28))
+		dress_marble_button(action, true)
 		action.tooltip_text = "点击场地、左键或 Enter / 空格发球"
-		var help := button("?", 112, 28, func(): pass, Vector2(344, 28))
+		var help := button("?", 112, 28, func(): pass, Vector2(348, 28))
 		help.name = "BreakoutHelp"
-		dress_button(help, false, 14)
+		help.add_theme_font_size_override("font_size", 14)
+		for state in Journal.STATES:
+			var rbox := Journal.style("btn_round_secondary_" + state)
+			if rbox != null:
+				var copy := rbox.duplicate() as StyleBoxTexture
+				copy.content_margin_left = 0
+				copy.content_margin_right = 0
+				copy.content_margin_top = 0
+				copy.content_margin_bottom = 2
+				help.add_theme_stylebox_override(state, copy)
+		if help.has_theme_stylebox_override("pressed"):
+			help.add_theme_stylebox_override("hover_pressed", help.get_theme_stylebox("pressed"))
+		for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			help.add_theme_color_override(slot, Journal.INK)
 		help.tooltip_text = "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
 		help.accessibility_name = "操作说明"
-		owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 348, 24,
+		owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 350, 24,
 			[["Pause", "暂停或继续（P）", toggle_breakout_pause]])
 		get_window().focus_exited.connect(clear_breakout_keys)
 		refresh_hud(a)
@@ -118,6 +132,8 @@ func setup(controller: Node, parent_view: Control) -> void:
 		shown_score = a.score
 		pinball_view = PinballView.new()
 		pinball_view.font = app.ui_theme.default_font
+		if app.get("art") != null and app.art.has_method("card_portrait"):
+			pinball_view.portrait_fn = app.art.card_portrait
 		add_child(pinball_view)
 		pinball_view.refresh(a, 0.0, app.model.state.settings.reduced_motion)
 		pinball_audio = PinballAudio.new()
@@ -200,23 +216,68 @@ func setup_marble(a: Dictionary) -> void:
 	marble_audio = MarbleAudio.new()
 	marble_audio.service = app.audio
 	add_child(marble_audio)
-	app.label(self, Arcade.NAMES[a.kind], Vector2(17, 5), 19)
-	status = app.label(self, "", Vector2(17, 30), 12)
-	status.size.x = 163
+	title_label = app.label(self, Arcade.NAMES[a.kind], Vector2(26, 5), 19)
+	title_label.size = Vector2(124, 24)
+	title_label.add_theme_color_override("font_color", Journal.INK)
+	status = app.label(self, "", Vector2(26, 28), 12)
+	status.size = Vector2(124, 16)
 	status.clip_text = true
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	score_label = app.label(self, "", Vector2(346, 6), 19)
-	score_label.size.x = 116
+	status.add_theme_color_override("font_color", Color("6b5a45"))
+	score_label = app.label(self, "", Vector2(374, 5), 19)
+	score_label.size = Vector2(82, 24)
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	detail = app.label(self, "", Vector2(346, 31), 12)
-	detail.size.x = 116
+	score_label.add_theme_color_override("font_color", Journal.INK)
+	detail = app.label(self, "", Vector2(374, 28), 12)
+	detail.size = Vector2(82, 16)
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	detail.add_theme_color_override("font_color", Color("6b5a45"))
 	var row := CONTROL_ROW
-	button("换珠 X", 12, 92, swap_color, row)
+	var swap_btn := button("换珠 X", 12, 92, swap_color, row)
+	dress_marble_button(swap_btn, false)
 	action = button("发射 Enter", 111, 113, activate, row)
+	dress_marble_button(action, true)
 	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, row.x, row.y)
-	setup_guide(Rect2(184, 5, 158, 36))
+	setup_guide(Rect2(179, 5, 160, 44))
+	guide.add_theme_constant_override("line_spacing", 0)
 	refresh_hud(a)
+
+func dress_marble_button(control: Button, primary: bool) -> void:
+	var family := "btn_primary_" if primary else "btn_secondary_"
+	for state in Journal.STATES:
+		var base := Journal.style(family + state)
+		if base == null:
+			continue
+		var copy := base.duplicate() as StyleBoxTexture
+		copy.content_margin_left = 8
+		copy.content_margin_right = 8
+		copy.content_margin_top = 2
+		copy.content_margin_bottom = 4
+		control.add_theme_stylebox_override(state, copy)
+	if control.has_theme_stylebox_override("pressed"):
+		control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
+	var ink := Color("fff9e9") if primary else Journal.INK
+	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		control.add_theme_color_override(slot, ink)
+	control.add_theme_color_override("font_disabled_color", Color("5d5042"))
+
+func marble_guide(target: Label, message: String, loud: bool) -> void:
+	if target.text == message and target.get_meta("loud", not loud) == loud:
+		return
+	var key := "marble_notice_loud" if loud else "marble_notice_idle"
+	var box: StyleBoxTexture = styles.get(key)
+	if box == null:
+		var base := Journal.style("scene/marble/hud_notice_loud" if loud else "scene/marble/hud_notice")
+		if base != null:
+			box = base.duplicate() as StyleBoxTexture
+			box.content_margin_top = 1
+			box.content_margin_bottom = 1
+			styles[key] = box
+	if box != null:
+		target.add_theme_stylebox_override("normal", box)
+	target.add_theme_color_override("font_color", Color("7d3427") if loud else Color("6d5647"))
+	target.set_meta("loud", loud)
+	target.text = message
 
 func setup_seed(a: Dictionary) -> void:
 	seed_view = SeedView.new()
@@ -229,8 +290,8 @@ func setup_seed(a: Dictionary) -> void:
 	seed_audio = SeedAudio.new()
 	seed_audio.service = app.audio
 	add_child(seed_audio)
-	# 底部面板右侧给退出按钮留了凹槽，按钮落在这里，不再盖住操作区。
-	owner_view.add_arcade_toolbar(self, 468, 350, 32)
+	# 底部面板右侧给退出按钮留了凹槽，右缘收齐至 438 避开缩放手柄。
+	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 350, 32)
 	refresh_hud(a)
 
 func seed_quote(a: Dictionary) -> int:
@@ -276,18 +337,18 @@ func dress_bubble_toolbar() -> void:
 			continue
 		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
 			var style := StyleBoxFlat.new()
-			style.bg_color = Color("f6ecd6")
+			style.bg_color = Color("f8f0dc")
 			if kind == "hover":
 				style.bg_color = Color("fffaf0")
 			elif kind == "pressed":
-				style.bg_color = Color("e2d2b0")
+				style.bg_color = Color("e5d5b4")
 			elif kind == "disabled":
 				style.bg_color = Color("e8dcc4")
 			style.border_color = Color("9a7b52")
 			style.set_border_width_all(1)
 			style.border_width_bottom = 2 if kind != "pressed" else 1
 			style.border_width_top = 1 if kind != "pressed" else 2
-			style.set_corner_radius_all(6)
+			style.set_corner_radius_all(7)
 			style.content_margin_left = 4
 			style.content_margin_right = 4
 			child.add_theme_stylebox_override(kind, style)
@@ -303,19 +364,23 @@ func build_settings_panel() -> void:
 	add_child(settings_panel)
 	var backdrop := Panel.new()
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("fdf3dd")
-	paper.border_color = Color("b18650")
-	paper.set_border_width_all(2)
-	paper.set_corner_radius_all(10)
-	paper.shadow_color = Color("3a342b30")
-	paper.shadow_size = 6
-	paper.shadow_offset = Vector2(0, 3)
-	backdrop.add_theme_stylebox_override("panel", paper)
+	var paper_style := Journal.style("panel_paper")
+	if paper_style != null:
+		backdrop.add_theme_stylebox_override("panel", paper_style)
+	else:
+		var paper := StyleBoxFlat.new()
+		paper.bg_color = Color("fdf3dd")
+		paper.border_color = Color("b18650")
+		paper.set_border_width_all(2)
+		paper.set_corner_radius_all(10)
+		paper.shadow_color = Color("3a342b30")
+		paper.shadow_size = 6
+		paper.shadow_offset = Vector2(0, 3)
+		backdrop.add_theme_stylebox_override("panel", paper)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	settings_panel.add_child(backdrop)
 	var title: Label = app.label(settings_panel, "小游戏设置", Vector2(12, 5), 12)
-	title.add_theme_color_override("font_color", Color("7d6a56"))
+	title.add_theme_color_override("font_color", Journal.INK)
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	symbol_toggle = settings_toggle("色弱符号", 24, garden_bubble_view.symbols, func(enabled: bool):
 		garden_bubble_view.symbols = enabled
@@ -323,8 +388,8 @@ func build_settings_panel() -> void:
 	light_toggle = settings_toggle("轻量特效", 50, garden_bubble_view.light_fx, func(enabled: bool):
 		garden_bubble_view.light_fx = enabled
 		owner_view.bubble_light_fx = enabled)
-	var hint: Label = app.label(settings_panel, "点击场地关闭面板", Vector2(12, 77), 10)
-	hint.add_theme_color_override("font_color", Color("93826c"))
+	var hint: Label = app.label(settings_panel, "点击场地关闭面板", Vector2(12, 75), 10)
+	hint.add_theme_color_override("font_color", Color("8a755d"))
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func settings_toggle(title: String, top: float, pressed: bool, handler: Callable) -> Button:
@@ -334,23 +399,32 @@ func settings_toggle(title: String, top: float, pressed: bool, handler: Callable
 	control.set_meta("label", title)
 	control.set_pressed_no_signal(pressed)
 	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	dress_button(control, false, 13)
+	dress_button(control, false, 12)
 	paint_toggle(control, pressed)
+	control.draw.connect(func():
+		var tex := Journal.texture("toggle_on" if control.button_pressed else "toggle_off")
+		if tex != null:
+			var sz := Vector2(30, 17)
+			control.draw_texture_rect(tex, Rect2(Vector2(control.size.x - sz.x - 6.0, (control.size.y - sz.y) * .5), sz), false))
 	control.toggled.connect(func(enabled: bool):
 		paint_toggle(control, enabled)
+		control.queue_redraw()
 		handler.call(enabled))
 	return control
 
 func paint_toggle(control: Button, on: bool) -> void:
-	control.text = ("✓ " if on else "○ ") + str(control.get_meta("label"))
+	control.text = str(control.get_meta("label"))
 	var fill := Color("e6f0d2") if on else Color("f7ecd6")
 	var edge := Color("8fa86a") if on else Color("d3bd97")
-	var ink := Color("47602c") if on else Color("7d6a56")
+	var ink := Color("47602c") if on else Journal.INK
 	for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var style: StyleBoxFlat = control.get_theme_stylebox(kind).duplicate()
 		style.bg_color = fill.darkened(.06) if kind == "pressed" else fill
 		style.border_color = edge
-		style.set_border_width_all(2 if on else 1)
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(8)
+		style.content_margin_left = 8
+		style.content_margin_right = 40
 		control.add_theme_stylebox_override(kind, style)
 	for kind in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
 			"font_hover_pressed_color"]:
@@ -401,29 +475,50 @@ func dress_button(control: Button, primary: bool, font_size: int) -> void:
 		control.add_theme_color_override(kind, ink)
 
 func dress_key(control: Button, primary: bool) -> void:
-	# 象牙键帽：一圈细铜边，下沿厚一点当厚度，按下去厚度换到上沿。
-	var fill := Color("e2c287") if primary else Color("ddd0b4")
-	var edge := Color("5b431c")
-	for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var style := StyleBoxFlat.new()
-		var shade := fill
-		if kind == "hover":
-			shade = fill.lightened(.10)
-		elif kind == "pressed":
-			shade = fill.darkened(.14)
-		elif kind == "disabled":
-			shade = Color("b3a68c")
-		style.bg_color = shade
-		style.border_color = edge
-		style.set_border_width_all(1)
-		style.border_width_bottom = 3 if kind != "pressed" else 1
-		style.border_width_top = 1 if kind != "pressed" else 3
-		style.set_corner_radius_all(6)
-		style.content_margin_left = 5
-		style.content_margin_right = 5
-		style.content_margin_top = 1 if kind != "pressed" else 3
-		style.content_margin_bottom = 2
-		control.add_theme_stylebox_override(kind, style)
+	var family := "scene/pinball/pin_key_gold_" if primary else "scene/pinball/pin_key_ivory_"
+	var has_v2 := Journal.style(family + "normal") != null
+	if has_v2:
+		for state in Journal.STATES:
+			var base := Journal.style(family + state)
+			if base == null:
+				continue
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.expand_margin_left = 2
+			copy.expand_margin_top = 1
+			copy.expand_margin_right = 2
+			copy.expand_margin_bottom = 3
+			copy.content_margin_left = 6
+			copy.content_margin_right = 6
+			copy.content_margin_top = 2 if state == "pressed" else 0
+			copy.content_margin_bottom = 1 if state == "pressed" else 3
+			control.add_theme_stylebox_override(state, copy)
+		if control.has_theme_stylebox_override("pressed"):
+			control.add_theme_stylebox_override("hover_pressed", control.get_theme_stylebox("pressed"))
+		control.add_theme_stylebox_override("focus", Journal.focus_ring(6))
+	else:
+		# 象牙键帽：一圈细铜边，下沿厚一点当厚度，按下去厚度换到上沿。
+		var fill := Color("e2c287") if primary else Color("ddd0b4")
+		var edge := Color("5b431c")
+		for kind in ["normal", "hover", "pressed", "disabled", "focus"]:
+			var style := StyleBoxFlat.new()
+			var shade := fill
+			if kind == "hover":
+				shade = fill.lightened(.10)
+			elif kind == "pressed":
+				shade = fill.darkened(.14)
+			elif kind == "disabled":
+				shade = Color("b3a68c")
+			style.bg_color = shade
+			style.border_color = edge
+			style.set_border_width_all(1)
+			style.border_width_bottom = 3 if kind != "pressed" else 1
+			style.border_width_top = 1 if kind != "pressed" else 3
+			style.set_corner_radius_all(6)
+			style.content_margin_left = 5
+			style.content_margin_right = 5
+			style.content_margin_top = 1 if kind != "pressed" else 3
+			style.content_margin_bottom = 2
+			control.add_theme_stylebox_override(kind, style)
 	for kind in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
 			"font_hover_pressed_color"]:
 		control.add_theme_color_override(kind, Color("3a2712"))
@@ -441,21 +536,40 @@ func dress_toolbar() -> void:
 			dress_pinball_toolbar_button(child)
 
 func dress_pinball_toolbar_button(button: Button) -> void:
-	for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("ded1b6")
-		if kind == "hover":
-			style.bg_color = Color("eadfc6")
-		elif kind == "pressed":
-			style.bg_color = Color("c3b494")
-		elif kind == "disabled":
-			style.bg_color = Color("b3a68c")
-		style.border_color = Color("5b431c")
-		style.set_border_width_all(1)
-		style.border_width_bottom = 2 if kind != "pressed" else 1
-		style.border_width_top = 1 if kind != "pressed" else 2
-		style.set_corner_radius_all(5)
-		button.add_theme_stylebox_override(kind, style)
+	if Journal.style("scene/pinball/pin_key_tool_normal") != null:
+		for state in Journal.STATES:
+			var base := Journal.style("scene/pinball/pin_key_tool_" + state)
+			if base == null:
+				continue
+			var copy := base.duplicate() as StyleBoxTexture
+			copy.expand_margin_left = 2
+			copy.expand_margin_top = 1
+			copy.expand_margin_right = 2
+			copy.expand_margin_bottom = 3
+			copy.content_margin_left = 4
+			copy.content_margin_right = 4
+			copy.content_margin_top = 2 if state == "pressed" else 0
+			copy.content_margin_bottom = 1 if state == "pressed" else 3
+			button.add_theme_stylebox_override(state, copy)
+		if button.has_theme_stylebox_override("pressed"):
+			button.add_theme_stylebox_override("hover_pressed", button.get_theme_stylebox("pressed"))
+		button.add_theme_stylebox_override("focus", Journal.focus_ring(6))
+	else:
+		for kind in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = Color("ded1b6")
+			if kind == "hover":
+				style.bg_color = Color("eadfc6")
+			elif kind == "pressed":
+				style.bg_color = Color("c3b494")
+			elif kind == "disabled":
+				style.bg_color = Color("b3a68c")
+			style.border_color = Color("5b431c")
+			style.set_border_width_all(1)
+			style.border_width_bottom = 2 if kind != "pressed" else 1
+			style.border_width_top = 1 if kind != "pressed" else 2
+			style.set_corner_radius_all(5)
+			button.add_theme_stylebox_override(kind, style)
 	for entry in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(entry, Color("3b2a13"))
 
@@ -469,10 +583,16 @@ func pinball_guide(target: Label, message: String, loud: bool) -> void:
 	style.set_border_width_all(0)
 	style.content_margin_left = 4
 	style.content_margin_right = 4
-	style.content_margin_top = 6
-	style.content_margin_bottom = 4
+	style.content_margin_top = 2
+	style.content_margin_bottom = 2
 	target.add_theme_stylebox_override("normal", style)
-	target.add_theme_color_override("font_color", Color("ffe6b4") if loud else Color("e6d6b4"))
+	var v2 := Journal.texture("scene/pinball/pin_panel_right") != null
+	if v2:
+		target.add_theme_color_override("font_color", Color("4a3221") if loud else Color("6b5038"))
+		target.add_theme_constant_override("line_spacing", -2)
+		target.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
+	else:
+		target.add_theme_color_override("font_color", Color("ffe6b4") if loud else Color("e6d6b4"))
 	target.set_meta("loud", loud)
 	target.text = message
 
@@ -806,19 +926,15 @@ func refresh_hud(a: Dictionary) -> void:
 	if marble_view != null:
 		var m: Dictionary = a.marble
 		var best: int = app.model.camp_goals.Levels.progress(app.model.state.camp, a.kind).best
-		var left: int = m.beads.size() + int(m.pending)
-		var total_waves: int = 1
-		var cfg: Variant = a.get("marble_cfg")
-		if cfg is Dictionary and cfg.get("waves") is Array:
-			total_waves = maxi(1, (cfg.waves as Array).size())
-		var level_text := "第 %d 关" % int(a.get("level", 1))
-		status.text = "%s · %d/%d 波 · 余 %d" % [level_text, int(a.stage), total_waves, left]
+		var cfg := Rules.Marble.level_config(a)
+		var level_num := int(a.get("level", 1))
+		status.text = "第 %d 关 · %s" % [level_num, str(cfg.get("name", "小径"))]
 		score_label.text = "%d 分" % a.score
 		detail.text = "最高 %d 关" % best
 		var message: String = TIPS[a.kind]
 		var loud: bool = a.feedback_for > 0.0 and not a.feedback.is_empty()
 		if a.get("level_done", false):
-			message = "第 %d 关完成" % int(a.get("level", 1))
+			message = "第 %d 关完成" % level_num
 		elif a.ended:
 			message = "本关失守 · 可重试"
 		elif a.stage_wait > 0.0:
@@ -827,7 +943,7 @@ func refresh_hud(a: Dictionary) -> void:
 			message = a.feedback
 		elif m.danger > 0.86:
 			message = "危险！珠链已贴近树洞"
-		NoticeStyle.arcade_guide(guide, a.kind, message, loud or (m.danger > 0.86 and not a.ended))
+		marble_guide(guide, message, loud or (m.danger > 0.86 and not a.ended))
 		action.disabled = a.paused or a.ended or bool(a.get("level_done", false)) \
 			or not a.shot.is_empty() or a.cooldown > 0.0
 		return

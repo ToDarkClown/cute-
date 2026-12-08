@@ -1,15 +1,15 @@
 extends RefCounted
-## S7 游乐园卡片：主推荐（hero）、次推荐（side）与六个普通项目（tile）共用一套
-## 绘制语言。封面只负责“画”，进入、存档与悬停状态由 s5_arcade_hub.gd 管。
-##
-## 封面使用等比裁切，悬停锚点以母图坐标配置。
+## S7 游乐园卡片（V2 田园游园会）：主推荐（hero）、次推荐（side）与六个普通项目（tile）。
+## 封面与悬停动效保持原样；外壳与文字底衬改用 V2 木相框、奶油便签、纸质门票与价签素材。
 
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 
 # ---------------------------------------------------------------- 基础卡面
 
 class Base extends Control:
 	const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+	const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 	const Cards = preload("res://scripts/garden_guard/s7_lobby_cards.gd")
 
 	var cover: Texture2D
@@ -19,8 +19,8 @@ class Base extends Control:
 	var focus := Vector2(.5, .5)
 	var effect_anchor := Vector2(.65, .42)
 	var scrim_strength := .86
-	var radius := 14.0
-	var backdrop := Color("e9efdb")
+	var radius := 12.0
+	var backdrop := Color("f2f0dc")
 	var dim := Color.WHITE
 	var kind := "tile"
 	var hover := 0.0
@@ -31,8 +31,6 @@ class Base extends Control:
 	var action: Button
 	var reduced := false
 	var big := false
-	var shadow_style: StyleBoxFlat
-	var border_style: StyleBoxFlat
 
 	func configure(look: Dictionary, page: Color, corners: float) -> void:
 		radius = corners
@@ -47,33 +45,16 @@ class Base extends Control:
 		backdrop = page
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		shadow_style = StyleBoxFlat.new()
-		shadow_style.bg_color = Color(0, 0, 0, 0)
-		shadow_style.set_corner_radius_all(int(corners))
-		shadow_style.shadow_color = Color(.22, .27, .16, .17)
-		shadow_style.shadow_size = 6
-		shadow_style.shadow_offset = Vector2(0, 3)
-		border_style = StyleBoxFlat.new()
-		border_style.bg_color = Color(0, 0, 0, 0)
-		border_style.border_color = Color(accent, .34)
-		border_style.set_border_width_all(1)
-		border_style.set_corner_radius_all(int(corners))
-		border_style.anti_aliasing = true
 
 	func _draw() -> void:
 		if size.x < 8.0 or size.y < 8.0:
 			return
-		var full := Rect2(Vector2.ZERO, size)
-		draw_style_box(shadow_style, full)
-		_draw_cover(_cover_bounds())
+		var bounds := _cover_bounds()
+		_draw_cover(bounds)
 		_paint_scrim()
 		if cover != null and hover > .002 and not reduced:
 			_draw_motif()
-		_round_corners(full, radius, backdrop)
 		_paint_extra()
-		border_style.border_color = Color(accent, .45 + .55 * hover)
-		border_style.set_border_width_all(1 if hover < .5 else 2)
-		draw_style_box(border_style, full.grow(-1.0))
 
 	func _cover_bounds() -> Rect2:
 		return Rect2(Vector2.ZERO, size)
@@ -221,27 +202,18 @@ class Base extends Control:
 	func reset_hover() -> void:
 		set_hover(false, true)
 
-	# ------------------------------------------------------------ 渐变
-	## 顶点色四边形：比运行时生成 GradientTexture2D 稳，也不会在首帧画成白块。
-	func _vgrad(rect: Rect2, top: Color, bottom: Color) -> void:
-		draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y),
-			rect.end, Vector2(rect.position.x, rect.end.y)]),
-			PackedColorArray([top, top, bottom, bottom]))
-
+	# ------------------------------------------------------------ 渐变与圆角
 	func _hgrad(rect: Rect2, left: Color, right: Color) -> void:
 		draw_polygon(PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y),
 			rect.end, Vector2(rect.position.x, rect.end.y)]),
 			PackedColorArray([left, right, right, left]))
 
-	# ------------------------------------------------------------ 圆角
-	func _round_corners(rect: Rect2, r: float, fill: Color) -> void:
+	func _round_top_corners(rect: Rect2, r: float, fill: Color) -> void:
 		var rad := minf(r, minf(rect.size.x, rect.size.y) * .5)
 		if rad <= .5:
 			return
 		_corner(Vector2(rect.position.x, rect.position.y), Vector2(1, 1), -PI * .5, rad, fill)
 		_corner(Vector2(rect.end.x, rect.position.y), Vector2(-1, 1), 0.0, rad, fill)
-		_corner(Vector2(rect.end.x, rect.end.y), Vector2(-1, -1), PI * .5, rad, fill)
-		_corner(Vector2(rect.position.x, rect.end.y), Vector2(1, -1), PI, rad, fill)
 
 	func _corner(corner: Vector2, inward: Vector2, start: float, r: float, fill: Color) -> void:
 		var pivot := corner + inward * r
@@ -252,12 +224,10 @@ class Base extends Control:
 		draw_colored_polygon(points, fill)
 
 	# ------------------------------------------------------------ 文本
-	func label(parent: Node, size_px: int, ink: Color, outline: Color, outline_w: int) -> Label:
+	func label(parent: Node, size_px: int, ink: Color) -> Label:
 		var node := Label.new()
 		node.add_theme_font_size_override("font_size", size_px)
 		node.add_theme_color_override("font_color", ink)
-		node.add_theme_color_override("font_outline_color", outline)
-		node.add_theme_constant_override("outline_size", outline_w)
 		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.clip_text = true
 		node.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -265,47 +235,60 @@ class Base extends Control:
 		return node
 
 
-# ---------------------------------------------------------------- 普通项目
+# ---------------------------------------------------------------- 普通项目（门票卡）
 
 class Tile extends Base:
-	## 底部信息带高度：标题 + 一行真实数据/项目说明。
-	const PLATE := 58.0
+	const PLATE := 46.0
 	var title_label: Label
 	var meta_label: Label
 	var state_label: Label
 	var title_text := ""
 	var meta_text := ""
 	var state_text := ""
+	var is_locked := false
 	var resume_button: Button
 	var checkpoint := 0
 	var base_sizes: Array = [18, 12, 10]
+	var accent_bar_style: StyleBoxFlat
+	static var _fence_box: StyleBoxTexture
 
 	func _ready() -> void:
-		title_label = label(self, 16, Color("fffaf0"), Color(accent_deep, .55), 4)
+		accent_bar_style = Kit.borderless(accent, 2)
+		title_label = label(self, 18, Journal.INK)
 		title_label.name = "CardTitle"
-		meta_label = label(self, 11, Color(1, 1, 1, .90), Color(accent_deep, .45), 3)
+		title_label.theme_type_variation = "CardTitle"
+		meta_label = label(self, 12, Kit.INK_MUTED)
 		meta_label.name = "CardMeta"
-		state_label = label(self, 9, Color("ffeec4"), Color(accent_deep, .5), 3)
+		state_label = label(self, 10, Kit.INK_MUTED)
 		state_label.name = "CardState"
-		state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		state_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		state_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_layout()
+
+	func _cover_bounds() -> Rect2:
+		return Rect2(4, 4, size.x - 8, size.y - 50)
 
 	func _layout() -> void:
 		if title_label == null:
 			return
-		title_label.position = Vector2(14, size.y - PLATE + 12)
-		title_label.size = Vector2(size.x - 64, 24)
-		meta_label.position = Vector2(14, size.y - 24)
-		meta_label.size = Vector2(size.x - 62, 16)
-		state_label.position = Vector2(size.x - 96, 12)
-		state_label.size = Vector2(82, 18)
+		title_label.position = Vector2(24, size.y - PLATE + (0.0 if big else 1.0))
+		title_label.size = Vector2(size.x - 90, 28 if big else 26)
+		meta_label.position = Vector2(25, size.y - (21 if big else 20))
+		meta_label.size = Vector2(size.x - 90, 20 if big else 17)
+		if is_locked:
+			state_label.position = Vector2(size.x - 66, 10)
+			state_label.size = Vector2(50, 22)
+		else:
+			state_label.position = Vector2(size.x - 78, 10)
+			state_label.size = Vector2(64, 22)
 
 	func update_text(title: String, state: String, locked: bool, large_size: bool) -> void:
-		var shade := Color(.62, .60, .56) if locked else Color.WHITE
-		if title_text == title and state_text == state and dim == shade and big == large_size:
+		var shade := Color(.66, .64, .60) if locked else Color.WHITE
+		if title_text == title and state_text == state and is_locked == locked and dim == shade and big == large_size:
 			return
 		title_text = title
 		state_text = state
+		is_locked = locked
 		dim = shade
 		big = large_size
 		refresh_text()
@@ -317,47 +300,83 @@ class Tile extends Base:
 		title_label.add_theme_font_size_override("font_size", base_sizes[0] + step)
 		meta_label.add_theme_font_size_override("font_size", base_sizes[1] + step)
 		state_label.add_theme_font_size_override("font_size", base_sizes[2] + step)
+		title_label.add_theme_color_override("font_color", Kit.INK_MUTED if is_locked else Journal.INK)
+		state_label.add_theme_color_override("font_color", _state_ink())
 		title_label.text = title_text
 		meta_label.text = meta_text
 		state_label.text = state_text
 		state_label.visible = not state_text.is_empty()
+		if accent_bar_style != null:
+			accent_bar_style.bg_color = Color("c9bba3") if is_locked else accent
 		_layout()
 		queue_redraw()
 
+	func _state_tag_id() -> String:
+		if is_locked or state_text == "未解锁":
+			return "scene/lobby/lobby_tag_muted"
+		if state_text == "进行中":
+			return "scene/lobby/lobby_tag_leaf"
+		if state_text == "待开卡包":
+			return "scene/lobby/lobby_tag_lilac"
+		return "scene/lobby/lobby_tag_wheat"
+
+	func _state_ink() -> Color:
+		if is_locked or state_text == "未解锁":
+			return Kit.INK_MUTED
+		if state_text == "进行中":
+			return Color("4f6b39")
+		if state_text == "待开卡包":
+			return Color("7e62a6")
+		return Color("8a6414")
+
 	func _paint_scrim() -> void:
-		var h := PLATE + 12.0
-		var edge := size.x * .39
-		_vgrad(Rect2(0, size.y - h, edge, h - 29), Color(accent_deep, 0), Color(accent_deep, scrim_strength))
-		_vgrad(Rect2(0, size.y - 29, edge, 29), Color(accent_deep, scrim_strength), Color(accent_deep, .96))
-		var mid := size.y - 29
-		draw_polygon(PackedVector2Array([Vector2(edge, size.y - h), Vector2(size.x, size.y - h),
-			Vector2(size.x, mid), Vector2(edge, mid)]),
-			PackedColorArray([Color(accent_deep, 0), Color(accent_deep, 0),
-			Color(accent_deep, .10), Color(accent_deep, scrim_strength)]))
-		draw_polygon(PackedVector2Array([Vector2(edge, mid), Vector2(size.x, mid), size, Vector2(edge, size.y)]),
-			PackedColorArray([Color(accent_deep, scrim_strength), Color(accent_deep, .10),
-			Color(accent_deep, .24), Color(accent_deep, .96)]))
+		var bounds := _cover_bounds()
+		_round_top_corners(bounds, 12.0, backdrop)
+		if is_locked:
+			draw_rect(bounds, Color("f2f0dc", 0.30))
+			if _fence_box == null:
+				var base := Journal.style("scene/lobby/lobby_lock_fence")
+				if base != null:
+					_fence_box = base.duplicate() as StyleBoxTexture
+					# 原图宽 113px（左缘 1px 透明），裁出 112px 周期无缝平铺。
+					_fence_box.region_rect = Rect2(1, 0, 112, 32)
+			if _fence_box != null:
+				draw_style_box(_fence_box, Rect2(4, 64, size.x - 8, 32))
+			var lock_badge := Journal.texture("scene/lobby/lobby_lock_badge")
+			if lock_badge != null:
+				draw_texture_rect(lock_badge, Rect2((size.x - 40.0) * .5, 26.0, 40.0, 46.0), false)
 
 	func _paint_extra() -> void:
+		var shell_id := "scene/lobby/lobby_ticket_locked" if is_locked else (
+			"scene/lobby/lobby_ticket_hover" if hover > .5 else "scene/lobby/lobby_ticket")
+		var shell := Journal.style(shell_id)
+		if shell != null:
+			draw_style_box(shell, Rect2(Vector2.ZERO, size))
+		if accent_bar_style != null:
+			draw_style_box(accent_bar_style, Rect2(12, size.y - PLATE + 9, 4, 28))
 		if not state_text.is_empty():
-			draw_style_box(Kit.paper(Color(accent_deep, .80), Color(accent, .55), 8, 1),
-				Rect2(size.x - 104, 10, 90, 22))
-			draw_circle(Vector2(size.x - 96, 21), 3.0, Color(accent))
-		if hover > .01:
-			var p := Vector2(size.x - 28, size.y - 28)
-			draw_circle(p, 11.0, Color(accent_deep, .62 * hover))
-			draw_polyline(PackedVector2Array([p + Vector2(-3, -4), p + Vector2(2, 0), p + Vector2(-3, 4)]),
-				Color(1, 1, 1, .9 * hover), 1.7, true)
+			var tag_box := Journal.style(_state_tag_id())
+			if tag_box != null:
+				draw_style_box(tag_box, Rect2(size.x - 100.0, 10.0, 88.0, 22.0))
+			if is_locked:
+				var lock_icon := Journal.texture("mono/lock")
+				if lock_icon != null:
+					draw_texture_rect(lock_icon, Rect2(size.x - 74.0, 15.0, 11.0, 11.0), false, Kit.INK_MUTED)
+		if not is_locked and hover > .01:
+			var go := Journal.texture("scene/lobby/lobby_go_hover")
+			if go != null:
+				draw_texture_rect(go, Rect2(size.x - 48.0, size.y - 39.0, 34.0, 35.0), false, Color(1, 1, 1, hover))
 
 	func apply_large(flag: bool) -> void:
 		big = flag
 		refresh_text()
 
 
-# ---------------------------------------------------------------- 精选推荐
+# ---------------------------------------------------------------- 精选推荐（木相框 + 奶油便签）
 
 class Feature extends Base:
 	var slot := "hero"
+	var side_index := 0
 	var panel_light := false
 	var kicker := ""
 	var blurb := ""
@@ -367,97 +386,182 @@ class Feature extends Base:
 	var stat_label: Label
 	var action_label: Label
 	var cta: Button
-	var base_sizes: Array = [9, 32, 11, 11, 10]
+	var base_sizes: Array = [11, 34, 12, 11, 12]
+	static var _frame_normal: StyleBoxTexture
+	static var _frame_hover: StyleBoxTexture
 
 	func _ready() -> void:
 		kind = "feature"
-		kicker_label = label(self, 9, Color("ffe9b8"), Color(accent_deep, .6), 3)
+		kicker_label = label(self, 11 if slot == "hero" else 10, Color("fffaf2") if slot == "hero" else Color("c2704a"))
 		kicker_label.name = "FeatureKicker"
-		title_label = label(self, 32 if slot == "hero" else 21, Color("fffaf0"),
-			Color(accent_deep, .55), 5 if slot == "hero" else 3)
+		if slot == "hero":
+			kicker_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			kicker_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		title_label = label(self, 34 if slot == "hero" else 21, Journal.INK)
 		title_label.name = "FeatureTitle"
 		title_label.theme_type_variation = "HeroTitle" if slot == "hero" else "CardTitle"
-		blurb_label = label(self, 11, Color(1, 1, 1, .84), Color(accent_deep, .45), 3)
-		stat_label = label(self, 11, Color("dff3ee"), Color(accent_deep, .45), 3)
+		blurb_label = label(self, 12 if slot == "hero" else 11, Kit.INK_SOFT)
+		stat_label = label(self, 11, Color("7a5a14"))
 		stat_label.name = "FeatureStat"
-		action_label = label(self, 10, Color("e8c07a"), Color(accent_deep, .45), 3)
+		action_label = label(self, 12, Color("4f6b39"))
 		action_label.name = "FeatureAction"
+		action_label.theme_type_variation = "CardTitle"
+		action_label.visible = slot != "hero"
 		_layout()
+
+	func _text_width(node: Label, text_value: String) -> float:
+		if node == null or text_value.is_empty():
+			return 0.0
+		var f := node.get_theme_font("font")
+		if f == null:
+			f = ThemeDB.fallback_font
+		var fsize := node.get_theme_font_size("font_size")
+		return f.get_string_size(text_value, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
+
+	func _hero_note_metrics() -> Dictionary:
+		var blurb_w := _text_width(blurb_label, blurb_label.text)
+		var stat_w := _text_width(stat_label, stat_label.text)
+		# 单行优先在可容宽度内自适应放宽便签；若仍超出单行容量，则切两行胶囊避免省略截断。
+		var note_w := clampf(maxf(244.0, maxf(blurb_w + 38.0, stat_w + 56.0)), 244.0, 276.0)
+		var max_stat_w := note_w - 56.0
+		var wrap_stat := stat_w > max_stat_w
+		var pill_w := clampf(stat_w + 36.0, 96.0, note_w - 22.0) if not wrap_stat else (note_w - 22.0)
+		var pill_h := 42.0 if wrap_stat else (26.0 if big else 24.0)
+		return {
+			"note_w": note_w,
+			"max_stat_w": max_stat_w,
+			"wrap_stat": wrap_stat,
+			"pill_w": pill_w,
+			"pill_h": pill_h,
+		}
+
+	func _side_note_metrics() -> Dictionary:
+		var title_w := _text_width(title_label, title_label.text)
+		var blurb_w := _text_width(blurb_label, blurb_label.text)
+		var action_w := _text_width(action_label, action_label.text)
+		var max_w := maxf(title_w, maxf(blurb_w, action_w))
+		var note_w := clampf(maxf(190.0, max_w + 30.0), 190.0, 228.0)
+		var text_w := note_w - 26.0
+		var wrap_blurb := blurb_w > text_w
+		return {
+			"note_w": note_w,
+			"text_w": text_w,
+			"wrap_blurb": wrap_blurb,
+		}
 
 	func _layout() -> void:
 		if title_label == null:
 			return
 		if slot == "hero":
-			kicker_label.position = Vector2(26, 24)
-			kicker_label.size = Vector2(300, 16)
-			title_label.position = Vector2(24, 40)
-			title_label.size = Vector2(size.x * .48, 46)
-			blurb_label.position = Vector2(26, 94)
-			blurb_label.size = Vector2(size.x * .44, 18)
-			stat_label.position = Vector2(26, 118)
-			stat_label.size = Vector2(size.x * .44, 18)
+			var m := _hero_note_metrics()
+			var note_w: float = m.note_w
+			var wrap_stat: bool = m.wrap_stat
+			var pill_h: float = m.pill_h
+			kicker_label.position = Vector2(40, 43)
+			kicker_label.size = Vector2(104, 20)
+			title_label.position = Vector2(32, 74)
+			title_label.size = Vector2(note_w - 28.0, 48)
+			blurb_label.position = Vector2(34, 126)
+			blurb_label.size = Vector2(note_w - 32.0, 22 if big else 20)
+			stat_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap_stat else TextServer.AUTOWRAP_OFF
+			stat_label.clip_text = not wrap_stat
+			stat_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap_stat else TextServer.OVERRUN_TRIM_ELLIPSIS
+			stat_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			stat_label.position = Vector2(52, 151)
+			stat_label.size = Vector2(m.max_stat_w + 4.0, pill_h)
 			if cta != null:
-				cta.position = Vector2(24, size.y - 66)
-				cta.size = Vector2(168, 42)
+				cta.position = Vector2(32, size.y - 82)
+				cta.size = Vector2(176, 44)
 		else:
-			var step := -9.0 if big else 0.0
-			kicker_label.position = Vector2(18, 15)
-			kicker_label.size = Vector2(size.x * .36, 14)
-			title_label.position = Vector2(16, 28 + step)
-			title_label.size = Vector2(size.x * .40, 35)
-			blurb_label.position = Vector2(18, 64 + step)
-			blurb_label.size = Vector2(size.x * .38, 16)
-			stat_label.position = Vector2(18, 86 + step)
-			stat_label.size = Vector2(size.x * .38, 16)
-			action_label.position = Vector2(18, size.y - 26)
-			action_label.size = Vector2(size.x * .36, 18)
+			var m := _side_note_metrics()
+			var text_w: float = m.text_w
+			var wrap_blurb: bool = m.wrap_blurb
+			kicker_label.position = Vector2(26, 20)
+			kicker_label.size = Vector2(text_w, 16)
+			if big:
+				title_label.position = Vector2(25, 22 if wrap_blurb else 28)
+				title_label.size = Vector2(text_w + 2.0, 34)
+				blurb_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap_blurb else TextServer.AUTOWRAP_OFF
+				blurb_label.clip_text = not wrap_blurb
+				blurb_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap_blurb else TextServer.OVERRUN_TRIM_ELLIPSIS
+				blurb_label.position = Vector2(26, 58 if wrap_blurb else 67)
+				blurb_label.size = Vector2(text_w, 38 if wrap_blurb else 22)
+			else:
+				title_label.position = Vector2(25, 36)
+				title_label.size = Vector2(text_w + 2.0, 34)
+				blurb_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wrap_blurb else TextServer.AUTOWRAP_OFF
+				blurb_label.clip_text = not wrap_blurb
+				blurb_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING if wrap_blurb else TextServer.OVERRUN_TRIM_ELLIPSIS
+				blurb_label.position = Vector2(26, 70 if wrap_blurb else 73)
+				blurb_label.size = Vector2(text_w, 30 if wrap_blurb else 18)
+			stat_label.position = Vector2(26, 90)
+			stat_label.size = Vector2(text_w, 16)
+			action_label.position = Vector2(26, 99 if big else 98)
+			action_label.size = Vector2(text_w, 24 if big else 22)
 
 	func set_panel_light(light: bool) -> void:
 		panel_light = light and slot == "side"
-		light = panel_light
-		var ink := Color("1f4a63") if light else Color("fffaf0")
-		title_label.add_theme_color_override("font_color", ink)
-		title_label.add_theme_color_override("font_outline_color",
-			Color(1, 1, 1, .55) if light else Color(accent_deep, .55))
-		kicker_label.add_theme_color_override("font_color",
-			Color(accent_deep, .82) if light else Color("ffe9b8"))
-		kicker_label.add_theme_color_override("font_outline_color",
-			Color(1, 1, 1, .5) if light else Color(accent_deep, .6))
-		blurb_label.add_theme_color_override("font_color",
-			Color("4c7086") if light else Color(1, 1, 1, .84))
-		stat_label.add_theme_color_override("font_color",
-			Color("2f6f8f") if light else Color("dff3ee"))
-		action_label.add_theme_color_override("font_color",
-			Color("2c6382") if light else Color("e8c07a"))
-		var outline := Color(1, 1, 1, .38) if light else Color(accent_deep, .7)
-		blurb_label.add_theme_color_override("font_outline_color", outline)
-		stat_label.add_theme_color_override("font_outline_color", outline)
+		if slot == "side":
+			kicker_label.add_theme_color_override("font_color", Color("5d8792") if panel_light else Color("c2704a"))
+			title_label.add_theme_color_override("font_color", Journal.INK)
+			blurb_label.add_theme_color_override("font_color", Kit.INK_SOFT)
+			stat_label.add_theme_color_override("font_color", Color("7a5a14"))
+			action_label.add_theme_color_override("font_color", Color("4f6b39"))
 
 	func _cover_bounds() -> Rect2:
 		if slot == "side":
-			var start := size.x * .34
-			return Rect2(start, 0, size.x - start, size.y)
-		return super._cover_bounds()
+			return Rect2(200, 6, size.x - 206, size.y - 12)
+		return Rect2(6, 6, size.x - 12, size.y - 12)
 
 	func _paint_scrim() -> void:
-		if slot == "hero":
-			# 左侧压深：标题、数据、按钮都在这一侧，右侧留给封面和小伙伴。
-			# 左侧两段压深：文字区足够暗，右侧仍看得见封面。
-			_hgrad(Rect2(0, 0, size.x * .34, size.y), Color(accent_deep, .86), Color(accent_deep, .60))
-			_hgrad(Rect2(size.x * .34, 0, size.x * .30, size.y), Color(accent_deep, .60), Color(accent_deep, 0))
-		else:
-			var edge := _cover_bounds().position.x
-			var tint := Color("eaf4fa") if panel_light else accent_deep
-			draw_rect(Rect2(0, 0, edge + 1, size.y), tint)
-			_hgrad(Rect2(edge, 0, size.x * .19, size.y), tint, Color(tint, 0))
+		if slot == "side":
+			var tint := Color("d6e9f2") if panel_light else accent_deep
+			var solid_end := maxf(204.0, 12.0 + float(_side_note_metrics().note_w) + 2.0)
+			draw_rect(Rect2(6, 6, solid_end - 6.0, size.y - 12), tint)
+			_hgrad(Rect2(solid_end, 6, 108, size.y - 12), tint, Color(tint, 0))
+
+	func _wood_frame(hovered: bool) -> StyleBoxTexture:
+		if _frame_normal == null:
+			var bn := Journal.style("scene/lobby/lobby_frame_wood")
+			if bn != null:
+				_frame_normal = bn.duplicate() as StyleBoxTexture
+				_frame_normal.draw_center = false
+		if _frame_hover == null:
+			var bh := Journal.style("scene/lobby/lobby_frame_wood_hover")
+			if bh != null:
+				_frame_hover = bh.duplicate() as StyleBoxTexture
+				_frame_hover.draw_center = false
+		return _frame_hover if hovered else _frame_normal
 
 	func _paint_extra() -> void:
-		if slot == "side":
-			# 次推荐右上角的箭头，告诉玩家整张卡都能点。
-			var p := Vector2(size.x - 26, 26)
-			draw_circle(p, 13.0, Color(1, 1, 1, .10 + .14 * hover))
-			draw_polyline(PackedVector2Array([p + Vector2(-3, -5), p + Vector2(2, 0), p + Vector2(-3, 5)]),
-				Color(1, 1, 1, .55 + .3 * hover), 1.8, true)
+		var frame := _wood_frame(hover > .5)
+		if slot == "hero":
+			var m := _hero_note_metrics()
+			if frame != null:
+				draw_style_box(frame, Rect2(Vector2.ZERO, size))
+			var note := Journal.style("scene/lobby/lobby_note")
+			if note != null:
+				draw_style_box(note, Rect2(16, 26, m.note_w, 248))
+			if not kicker.is_empty():
+				var ribbon := Journal.style("scene/lobby/lobby_ribbon_s")
+				if ribbon != null:
+					draw_style_box(ribbon, Rect2(28, 40, 128, 28))
+			if stat_label != null and not stat_label.text.is_empty():
+				var pill := Journal.style("pill_wheat")
+				var pill_h: float = m.pill_h
+				if pill != null:
+					draw_style_box(pill, Rect2(30, 151, m.pill_w, pill_h))
+				var trophy := Journal.texture("color/trophy")
+				if trophy != null:
+					draw_texture_rect(trophy, Rect2(36, 151.0 + (pill_h - 13.0) * .5, 13, 13), false)
+		else:
+			var m := _side_note_metrics()
+			if frame != null:
+				draw_style_box(frame, Rect2(Vector2.ZERO, size))
+			var note_id := "scene/lobby/lobby_note_rose" if (panel_light or side_index == 1) else "scene/lobby/lobby_note_wheat"
+			var note := Journal.style(note_id)
+			if note != null:
+				draw_style_box(note, Rect2(12, 12, m.note_w, 117))
 
 	func set_texts(kick: String, title: String, blurb_line: String, stat_line: String) -> void:
 		kicker = kick
@@ -468,16 +572,20 @@ class Feature extends Base:
 		title_label.text = title
 		blurb_label.text = blurb_line
 		stat_label.text = stat_line
+		stat_label.visible = not stat_line.is_empty() and slot == "hero"
+		_layout()
+		queue_redraw()
 
 	func apply_large(flag: bool) -> void:
 		big = flag
 		if title_label == null:
 			return
-		_layout()
 		kicker_label.visible = not kicker.is_empty() and (slot == "hero" or not flag)
 		var step := 2 if flag else 0
-		kicker_label.add_theme_font_size_override("font_size", base_sizes[0] + step)
+		kicker_label.add_theme_font_size_override("font_size", (base_sizes[0] if slot == "hero" else 10) + step)
 		title_label.add_theme_font_size_override("font_size", (base_sizes[1] if slot == "hero" else 21) + step)
-		blurb_label.add_theme_font_size_override("font_size", base_sizes[2] + step)
+		blurb_label.add_theme_font_size_override("font_size", (base_sizes[2] if slot == "hero" else 11) + step)
 		stat_label.add_theme_font_size_override("font_size", base_sizes[3] + step)
 		action_label.add_theme_font_size_override("font_size", base_sizes[4] + step)
+		_layout()
+		queue_redraw()

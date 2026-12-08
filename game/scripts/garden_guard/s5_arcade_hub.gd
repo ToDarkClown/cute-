@@ -34,6 +34,7 @@ class Petal extends Control:
 
 const Registry = preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
+const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
 const Cards = preload("res://scripts/garden_guard/s7_lobby_cards.gd")
 const Lobby = preload("res://scripts/garden_guard/s7_arcade_lobby.gd")
 
@@ -59,11 +60,11 @@ const TILE_H := 142
 const TILE_GAP_X := 12
 const TILE_GAP_Y := 10
 
-const PAGE := Color("eef2e2")
-const PAGE_FEATURE := Color("eef2e2")
-const PAGE_TILE := Color("e9efdb")
-const SKY := Color("e3f0e9")
-const GRASS := Color("dfe9ca")
+const PAGE := Color("f2f0dc")
+const PAGE_FEATURE := Color("f2f0dc")
+const PAGE_TILE := Color("f2f0dc")
+const SKY := Color("d5eaee")
+const GRASS := Color("b8d48e")
 const WOOD := Color("a97a4c")
 const WOOD_DARK := Color("6b4a2c")
 
@@ -96,7 +97,10 @@ var recent_bar: Panel
 var recent_bar_style: StyleBoxFlat
 var recent_hit: Button
 var peek: TextureRect
+var hero_awning: Panel
 var greeter: TextureRect
+var greeter_speech: Panel
+var garland_box: StyleBoxTexture
 var cta: Button
 var clock := 0.0
 var built := false
@@ -153,23 +157,19 @@ func _draw() -> void:
 			extent.end, Vector2(extent.position.x, extent.end.y)]),
 			PackedColorArray([GRASS, GRASS, PAGE, PAGE]))
 
-## 静态场景：渐变背景、分段色带与底部草色。
+## 静态场景：V2 田园游园会背景图 + 迎宾小鸡脚底投影。
 func _paint_board(node: Control) -> void:
 	var w := node.size.x
 	var h := node.size.y
-	node.draw_rect(Rect2(0, 0, w, h), PAGE)
-	# 远天：很淡的一层薄荷色，让页面顶部不像一张纸。
-	node.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, 190), Vector2(0, 190)]),
-		PackedColorArray([SKY, SKY, Color(PAGE, 0), Color(PAGE, 0)]))
-	# 篮球鸡站在分隔带上缘，脚下阴影与下方旗绳分开。
-	node.draw_rect(Rect2(0, DIVIDER_TOP, w, DIVIDER_H), Color("e8eddc"))
+	var bg := Journal.texture("scene/lobby/lobby_bg")
+	if bg != null:
+		node.draw_texture_rect(bg, Rect2(0, 0, w, h), false)
+	else:
+		node.draw_rect(Rect2(0, 0, w, h), PAGE)
 	if greeter != null:
 		node.draw_set_transform(GREETER_FEET + Vector2(1, -5), 0, Vector2(1, .14))
 		node.draw_circle(Vector2.ZERO, 26, Color(.23, .31, .18, .19), true)
 		node.draw_set_transform(Vector2.ZERO)
-	# 底部草色延伸到舞台边界。
-	node.draw_rect(Rect2(0, 694, w, h - 694), GRASS)
-	node.draw_rect(Rect2(0, 694, w, 2), Color("ceded0"))
 
 func _tex(alias: String) -> Texture2D:
 	if art == null:
@@ -181,15 +181,23 @@ func _tex(alias: String) -> Texture2D:
 func _build_header() -> void:
 	back = Button.new()
 	back.name = "ArcadeHubBack"
-	back.text = "‹ 返回主线"
+	back.text = "返回主线"
 	back.position = Vector2(MARGIN, 12)
 	back.size = Vector2(98, 36)
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		var fill := Color("fff8e9") if state != "pressed" else Color("efdfc2")
-		back.add_theme_stylebox_override(state, Kit.paper(fill, Color("d6bd97"), 10, 1, 2 if state == "normal" else 1))
-	back.add_theme_stylebox_override("focus", Kit.outline(Color("8fae6a"), 10, 2))
-	back.add_theme_color_override("font_color", Kit.INK_SOFT)
-	back.add_theme_color_override("font_hover_color", Kit.INK)
+	var back_normal := Journal.style("scene/lobby/lobby_back_normal")
+	var back_hover := Journal.style("scene/lobby/lobby_back_hover")
+	var back_pressed := Journal.style("scene/lobby/lobby_back_pressed")
+	if back_normal != null:
+		back.add_theme_stylebox_override("normal", back_normal)
+		back.add_theme_stylebox_override("disabled", back_normal)
+	if back_hover != null:
+		back.add_theme_stylebox_override("hover", back_hover)
+	if back_pressed != null:
+		back.add_theme_stylebox_override("pressed", back_pressed)
+		back.add_theme_stylebox_override("hover_pressed", back_pressed)
+	back.add_theme_stylebox_override("focus", Journal.focus_ring(10))
+	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		back.add_theme_color_override(slot, Journal.INK)
 	_size_text(back, 13)
 	back.focus_mode = Control.FOCUS_ALL
 	back.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -197,29 +205,31 @@ func _build_header() -> void:
 	back.pressed.connect(func(): back_requested.emit())
 	board.add_child(back)
 
-	# 游乐园招牌：两块木板挂在两根绳子上，轻晃。
+	# 游乐园招牌：V2 暖木挂牌，轻晃。
 	sign = Sign.new()
 	sign.host = self
 	sign.name = "HubSign"
 	sign.position = Vector2(132, 0)
-	sign.size = Vector2(248, 60)
+	sign.size = Vector2(248, 64)
 	sign.pivot_offset = Vector2(124, 2)
 	sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(sign)
 	var title: Label = Label.new()
 	title.name = "HubTitle"
 	title.text = "萝卜游乐园"
-	title.position = Vector2(22, 8)
-	title.size = Vector2(210, 30)
+	title.position = Vector2(13, 12)
+	title.size = Vector2(222, 28)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.theme_type_variation = "HeroTitle"
-	_size_text(title, 23)
-	title.add_theme_color_override("font_color", Color("4a3221"))
+	_size_text(title, 21)
+	title.add_theme_color_override("font_color", Journal.INK)
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sign.add_child(title)
 	var subtitle: Label = Label.new()
-	subtitle.text = "守住萝卜田 · 田园集市"
-	subtitle.position = Vector2(23, 36)
-	subtitle.size = Vector2(210, 14)
+	subtitle.text = "守住萝卜田 · 田园游园会"
+	subtitle.position = Vector2(13, 39)
+	subtitle.size = Vector2(222, 15)
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_size_text(subtitle, 9)
 	subtitle.add_theme_color_override("font_color", Color("8b7457"))
 	subtitle.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -229,27 +239,9 @@ func _build_header() -> void:
 	_build_recent()
 
 func _paint_sign(node: Control) -> void:
-	# 两根麻绳
-	for x in [66.0, 182.0]:
-		node.draw_line(Vector2(x, 0), Vector2(x, 13), Color("7a5b3a"), 2.0, true)
-		node.draw_circle(Vector2(x, 13), 2.6, Color("d9b271"))
-	# 外板
-	node.draw_style_box(Kit.paper(Color("6d4a2c", .20), Color(0, 0, 0, 0), 10, 0, 7), Rect2(2, 12, 248, 50))
-	node.draw_style_box(Kit.paper(WOOD, WOOD_DARK, 10, 2), Rect2(0, 10, 248, 50))
-	node.draw_style_box(Kit.paper(Color("9a6d43", .9), Color("7d5634"), 8, 1), Rect2(4, 14, 240, 42))
-	# 木纹
-	for i in range(4):
-		var y := 20.0 + float(i) * 10.0
-		node.draw_line(Vector2(14, y), Vector2(234, y + sin(float(i) * 2.3) * 1.6), Color(.32, .21, .12, .18), 1.0)
-	# 内嵌奶白面板
-	node.draw_style_box(Kit.paper(Color("f9ecc9"), Color("e2cfa4"), 7, 1), Rect2(14, 14, 220, 42))
-	# 四角铜钉
-	for p in [Vector2(9, 19), Vector2(239, 19), Vector2(9, 51), Vector2(239, 51)]:
-		node.draw_circle(p, 2.6, Color("e2c99c"))
-		node.draw_circle(p, 1.2, Color(.35, .24, .14, .55))
-	# 左上角的小叶芽，接上主线的萝卜田标识
-	node.draw_line(Vector2(20, 22), Vector2(26, 15), Color("6f8f4f"), 1.6, true)
-	node.draw_circle(Vector2(27, 14), 3.0, Color("8fae6a"))
+	var tex := Journal.texture("scene/lobby/lobby_sign")
+	if tex != null:
+		node.draw_texture_rect(tex, Rect2(0, 0, 248, 64), false)
 
 func _build_wallet() -> void:
 	var panel := Panel.new()
@@ -258,20 +250,22 @@ func _build_wallet() -> void:
 	panel.size = Vector2(168, 46)
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.tooltip_text = "金币 · 通关、小院收获与小游戏结算获得"
-	panel.add_theme_stylebox_override("panel", Kit.paper(Color("fff8e9"), Color("d6bd97"), 12, 1, 3))
+	var wallet_skin := Journal.style("scene/lobby/lobby_chip_wallet")
+	panel.add_theme_stylebox_override("panel", wallet_skin if wallet_skin != null else Kit.paper(Color("fff8e9"), Color("d6bd97"), 12, 1, 3))
 	board.add_child(panel)
 	var coin := TextureRect.new()
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	coin.texture = Kit.coin_icon(48)
-	coin.position = Vector2(10, 10)
+	var kit_coin := Journal.texture("color/coin")
+	coin.texture = kit_coin if kit_coin != null else Kit.coin_icon(48)
+	coin.position = Vector2(10, 8)
 	coin.size = Vector2(26, 26)
 	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(coin)
 	wallet_coin = coin
 	var caption: Label = Label.new()
 	caption.text = "金币"
-	caption.position = Vector2(44, 5)
+	caption.position = Vector2(44, 4)
 	caption.size = Vector2(110, 13)
 	_size_text(caption, 9)
 	caption.add_theme_color_override("font_color", Kit.INK_MUTED)
@@ -279,9 +273,10 @@ func _build_wallet() -> void:
 	panel.add_child(caption)
 	wallet = Label.new()
 	wallet.text = "0"
-	wallet.position = Vector2(44, 19)
-	wallet.size = Vector2(114, 24)
-	_size_text(wallet, 17)
+	wallet.position = Vector2(44, 15)
+	wallet.size = Vector2(114, 26)
+	wallet.theme_type_variation = "BigNumber"
+	_size_text(wallet, 18)
 	wallet.add_theme_color_override("font_color", Kit.COIN_INK)
 	wallet.clip_text = true
 	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -292,13 +287,14 @@ func _build_recent() -> void:
 	recent_chip.name = "ArcadeRecent"
 	recent_chip.position = Vector2(884, 12)
 	recent_chip.size = Vector2(186, 46)
-	recent_chip.add_theme_stylebox_override("panel", Kit.paper(Color("fdf6e6"), Color("dccbaa"), 12, 1, 2))
+	var recent_skin := Journal.style("scene/lobby/lobby_chip_recent")
+	recent_chip.add_theme_stylebox_override("panel", recent_skin if recent_skin != null else Kit.paper(Color("fdf6e6"), Color("dccbaa"), 12, 1, 2))
 	recent_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(recent_chip)
 	recent_bar = Panel.new()
 	recent_bar.position = Vector2(9, 11)
 	recent_bar.size = Vector2(3, 24)
-	recent_bar_style = Kit.borderless(Color("c2704a"), 2)
+	recent_bar_style = Kit.borderless(Color("93b46a"), 2)
 	recent_bar.add_theme_stylebox_override("panel", recent_bar_style)
 	recent_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	recent_chip.add_child(recent_bar)
@@ -314,17 +310,18 @@ func _build_recent() -> void:
 	recent_name.name = "ArcadeRecentName"
 	recent_name.text = "—"
 	recent_name.position = Vector2(19, 20)
-	recent_name.size = Vector2(136, 20)
+	recent_name.size = Vector2(130, 20)
 	_size_text(recent_name, 12)
-	recent_name.add_theme_color_override("font_color", Kit.INK)
+	recent_name.add_theme_color_override("font_color", Journal.INK)
 	recent_name.clip_text = true
 	recent_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	recent_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	recent_chip.add_child(recent_name)
 	recent_chevron = Label.new()
 	recent_chevron.text = "›"
-	recent_chevron.position = Vector2(164, 12)
-	recent_chevron.size = Vector2(16, 22)
+	recent_chevron.position = Vector2(161, 11)
+	recent_chevron.size = Vector2(16, 24)
+	recent_chevron.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_size_text(recent_chevron, 16)
 	recent_chevron.add_theme_color_override("font_color", Kit.INK_MUTED)
 	recent_chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -335,10 +332,22 @@ func _build_recent() -> void:
 	recent_hit.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		recent_hit.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	recent_hit.add_theme_stylebox_override("focus", Kit.outline(Color("8fae6a"), 12, 2))
+	recent_hit.add_theme_stylebox_override("focus", Journal.focus_ring(12))
+	recent_hit.mouse_entered.connect(_set_recent_hover.bind(true))
+	recent_hit.mouse_exited.connect(_set_recent_hover.bind(false))
+	recent_hit.focus_entered.connect(_set_recent_hover.bind(true))
+	recent_hit.focus_exited.connect(_set_recent_hover.bind(false))
 	recent_hit.pressed.connect(_open_recent)
 	recent_chip.add_child(recent_hit)
 	_update_recent()
+
+func _set_recent_hover(on: bool) -> void:
+	if recent_chip == null:
+		return
+	var active := on and recent_hit != null and not recent_hit.disabled
+	var skin := Journal.style("scene/lobby/lobby_chip_recent_hover" if active else "scene/lobby/lobby_chip_recent")
+	if skin != null:
+		recent_chip.add_theme_stylebox_override("panel", skin)
 
 func _open_recent() -> void:
 	if recent_hit.disabled or recent.is_empty():
@@ -368,6 +377,7 @@ func _update_recent() -> void:
 	recent_hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if has_entry else Control.CURSOR_ARROW
 	recent_chevron.visible = has_entry
 	if not has_entry:
+		_set_recent_hover(false)
 		recent_name.text = "还没有记录"
 		recent_name.add_theme_color_override("font_color", Kit.INK_MUTED)
 		recent_bar_style.bg_color = Color("cbbda4")
@@ -395,51 +405,49 @@ func _build_divider() -> void:
 	tag.name = "ArcadeMoreTag"
 	tag.position = Vector2(MARGIN, DIVIDER_TOP + 4)
 	tag.size = Vector2(176, 30)
-	tag.add_theme_stylebox_override("panel", Kit.paper(Color("fdf7e7"), Color("d9c5a2"), 9, 1, 2))
+	var sign_skin := Journal.style("scene/lobby/lobby_section_sign")
+	tag.add_theme_stylebox_override("panel", sign_skin if sign_skin != null else Kit.paper(Color("fdf7e7"), Color("d9c5a2"), 9, 1, 2))
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(tag)
-	var stripe := Panel.new()
-	stripe.position = Vector2(0, 6)
-	stripe.size = Vector2(4, 18)
-	stripe.add_theme_stylebox_override("panel", Kit.borderless(Color("8fae6a"), 2))
-	stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag.add_child(stripe)
 	var label := Label.new()
 	label.text = "更多游乐项目"
-	label.position = Vector2(14, 4)
-	label.size = Vector2(120, 22)
+	label.position = Vector2(29, 3)
+	label.size = Vector2(104, 23)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.theme_type_variation = "SectionTitle"
 	_size_text(label, 13)
-	label.add_theme_color_override("font_color", Kit.INK)
+	label.add_theme_color_override("font_color", Journal.INK)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.add_child(label)
+	var count_pill := Panel.new()
+	count_pill.position = Vector2(135, 5)
+	count_pill.size = Vector2(35, 19)
+	count_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Journal.apply_surface(count_pill, "pill_muted")
+	tag.add_child(count_pill)
 	var count := Label.new()
 	count.text = "6 项"
-	count.position = Vector2(132, 6)
-	count.size = Vector2(38, 18)
+	count.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_size_text(count, 9)
-	count.add_theme_color_override("font_color", Kit.INK_MUTED)
-	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	count.add_theme_color_override("font_color", Kit.INK_SOFT)
 	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag.add_child(count)
+	count_pill.add_child(count)
 
 func _paint_bunting(node: Control) -> void:
-	var from := Vector2(212, 15)
-	var to := Vector2(STAGE.x - 26, 15)
-	var sag := 9.0
-	var points: Array[Vector2] = []
-	for i in range(41):
-		var t := float(i) / 40.0
-		points.append(from.lerp(to, t) + Vector2(0, sin(t * PI) * sag))
-	for i in range(points.size() - 1):
-		node.draw_line(points[i], points[i + 1], Color(.42, .31, .18, .34), 1.2, true)
-	var tones := [Color("e8a06b"), Color("e2bd76"), Color("a9c08a"), Color("d99a96"), Color("f3e3c4"), Color("93b6bd")]
-	for i in range(0, points.size() - 1, 2):
-		var top := points[i]
-		var sway := sin(clock * 1.6 + float(i) * .55) * 1.6
-		var tip := top + Vector2(sway, 16.0)
-		var shape := PackedVector2Array([top + Vector2(-6, 0), top + Vector2(6, 0), tip])
-		node.draw_colored_polygon(shape, Color(tones[(i / 2) % tones.size()], .9))
-		node.draw_line(top + Vector2(-6, 0), tip, Color(.42, .31, .18, .14), 1.0, true)
+	if garland_box == null:
+		var base := Journal.style("scene/lobby/lobby_garland")
+		if base != null:
+			garland_box = base.duplicate() as StyleBoxTexture
+			# 原图宽 131px（左缘 1px 透明），裁出 130px 周期无缝平铺 8 段。
+			garland_box.region_rect = Rect2(1, 0, 130, 34)
+	if garland_box != null:
+		node.draw_style_box(garland_box, Rect2(212, 2, 1040, 34))
+	var pin := Journal.texture("scene/lobby/lobby_garland_pin")
+	if pin != null:
+		node.draw_texture_rect(pin, Rect2(205, -0.5, 14, 14), false)
+		node.draw_texture_rect(pin, Rect2(1245, -0.5, 14, 14), false)
 
 func _build_ambient() -> void:
 	for i in range(2):
@@ -499,10 +507,20 @@ func rebuild_body() -> void:
 	built = true
 	_build_featured()
 	_build_grid()
+	_build_awning()
 	_build_peek()
 	_build_greeter()
 	for id in stalls:
 		cover_ready(id, Lobby.cover(id, art))
+
+func _build_awning() -> void:
+	hero_awning = Panel.new()
+	hero_awning.name = "HeroAwning"
+	hero_awning.position = Vector2(12, 56)
+	hero_awning.size = Vector2(644, 34)
+	hero_awning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Journal.apply_surface(hero_awning, "scene/lobby/lobby_awning_rose")
+	board.add_child(hero_awning)
 
 func _build_peek() -> void:
 	var spec: Dictionary = Lobby.companions().get("peek", {})
@@ -516,8 +534,8 @@ func _build_peek() -> void:
 	peek.texture = texture
 	peek.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	peek.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	peek.position = Vector2(MARGIN + HERO_W - 118, FEATURE_TOP - 61)
-	peek.size = Vector2(88, 72)
+	peek.position = Vector2(550, 8)
+	peek.size = Vector2(62, 68)
 	peek.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(peek)
 
@@ -550,9 +568,10 @@ func _build_featured() -> void:
 			card.size = Vector2(HERO_W, FEATURE_H)
 			card.configure(look, PAGE_FEATURE, 20.0)
 		else:
+			card.side_index = side_slot
 			card.position = Vector2(SIDE_X, side_slot * (SIDE_H + SIDE_GAP))
 			card.size = Vector2(SIDE_W, SIDE_H)
-			card.configure(look, PAGE_FEATURE, 17.0)
+			card.configure(look, PAGE_FEATURE, 12.0)
 			side_slot += 1
 		hero_row.add_child(card)
 		stalls[id] = card
@@ -568,9 +587,9 @@ func _build_hero_cta(card, id: String) -> void:
 	cta = Button.new()
 	cta.name = "ArcadeHeroStart"
 	cta.text = "开始"
-	cta.theme_type_variation = "ArcadeCTA"
-	cta.position = Vector2(24, card.size.y - 66)
-	cta.size = Vector2(168, 42)
+	cta.theme_type_variation = "JournalPrimaryAction"
+	cta.position = Vector2(32, card.size.y - 82)
+	cta.size = Vector2(176, 44)
 	_size_text(cta, 15)
 	cta.focus_mode = Control.FOCUS_ALL
 	cta.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -595,6 +614,23 @@ func _build_greeter() -> void:
 	greeter.size = GREETER_SIZE
 	greeter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(greeter)
+	greeter_speech = Panel.new()
+	greeter_speech.name = "GreeterSpeech"
+	greeter_speech.position = Vector2(404, 296)
+	greeter_speech.size = Vector2(132, 40)
+	greeter_speech.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Journal.apply_surface(greeter_speech, "scene/lobby/lobby_speech")
+	board.add_child(greeter_speech)
+	var line := Label.new()
+	line.text = "今天玩点什么呀？"
+	line.position = Vector2(10, 6)
+	line.size = Vector2(110, 24)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_size_text(line, 11)
+	line.add_theme_color_override("font_color", Journal.INK)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	greeter_speech.add_child(line)
 
 func _build_grid() -> void:
 	grid = GridContainer.new()
@@ -627,15 +663,25 @@ func _build_resume(card, id: String) -> void:
 	var resume := Button.new()
 	resume.name = "ArcadeResume"
 	resume.theme_type_variation = "GhostButton"
-	resume.add_theme_stylebox_override("normal", Kit.paper(Color(accent_of(id), .92), Color("4a2f14", .55), 8, 1))
-	resume.add_theme_stylebox_override("hover", Kit.paper(Color(accent_of(id), 1), Color("4a2f14", .75), 8, 1))
-	resume.add_theme_stylebox_override("pressed", Kit.paper(Color(accent_of(id), .8), Color("4a2f14", .8), 8, 1))
-	resume.add_theme_stylebox_override("focus", Kit.outline(Color("fff3d2"), 8, 2))
-	resume.add_theme_color_override("font_color", Color("31200f"))
-	resume.add_theme_color_override("font_hover_color", Color("241708"))
-	_size_text(resume, 9)
-	resume.position = Vector2(card.size.x - 98, 10)
-	resume.size = Vector2(88, 24)
+	var base := Journal.style("scene/lobby/lobby_tag_wheat")
+	if base != null:
+		var normal := base.duplicate() as StyleBoxTexture
+		var hover := base.duplicate() as StyleBoxTexture
+		hover.modulate_color = Color(1.04, 1.02, 0.96, 1.0)
+		var pressed := base.duplicate() as StyleBoxTexture
+		pressed.modulate_color = Color(0.92, 0.89, 0.84, 1.0)
+		resume.add_theme_stylebox_override("normal", normal)
+		resume.add_theme_stylebox_override("hover", hover)
+		resume.add_theme_stylebox_override("pressed", pressed)
+		resume.add_theme_stylebox_override("hover_pressed", pressed)
+	else:
+		resume.add_theme_stylebox_override("normal", Kit.paper(Color(accent_of(id), .92), Color("4a2f14", .55), 8, 1))
+	resume.add_theme_stylebox_override("focus", Journal.focus_ring(8))
+	for slot in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		resume.add_theme_color_override(slot, Color("8a6414"))
+	_size_text(resume, 10)
+	resume.position = Vector2(card.size.x - 100, 10)
+	resume.size = Vector2(88, 22)
 	resume.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	resume.hide()
 	card.add_child(resume)
@@ -782,7 +828,8 @@ func _refresh_cards() -> void:
 			card.set_texts(str(look.get("kicker", "")), title, blurb, stats)
 			if card.cta != null:
 				card.cta.disabled = locked
-				card.cta.text = Registry.action_label(entry, model, resuming) if resuming else "进入" + title
+				var action_str := Registry.action_label(entry, model, resuming) if resuming else "进入" + title
+				card.cta.text = action_str + "  ›"
 			card.action_label.text = Registry.action_label(entry, model, resuming) + "  ›"
 		else:
 			var meta := stats if not stats.is_empty() else str(Lobby.look(str(id)).get("note", ""))

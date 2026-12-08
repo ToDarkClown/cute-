@@ -7,13 +7,33 @@ const BrickArt = preload("res://scripts/garden_guard/breakout_art.gd")
 const FX_CAP := 52
 const PARTICLE_CAP := 160
 ## The bottom timber rail: serve button, help chip, live effects, cabinet tools.
-const POWER_BAR := Rect2(146, 348, 112, 30)
-const HELP_BAR := Rect2(112, 344, 28, 28)
+const POWER_BAR := Rect2(152, 347, 112, 30)
+const HELP_BAR := Rect2(112, 348, 28, 28)
 const COIN_PLATE := Rect2(364, 11, 92, 38)
 const POWER_COLUMNS := 4
 const POWER_CELL := Vector2(28, 15)
 const POWER_VISIBLE := 8
 const REWARD := Vector2(405, 31)
+const CAPSULE_TEX := {
+	"triple": "scene/breakout/brk_capsule_triple",
+	"storm": "scene/breakout/brk_capsule_storm",
+	"fire": "scene/breakout/brk_capsule_fire",
+	"blast": "scene/breakout/brk_capsule_blast",
+	"wide": "scene/breakout/brk_capsule_wide",
+	"slow": "scene/breakout/brk_capsule_slow",
+	"magnet": "scene/breakout/brk_capsule_magnet",
+	"net": "scene/breakout/brk_capsule_net",
+	"gold": "scene/breakout/brk_capsule_gold",
+	"rapid": "scene/breakout/brk_capsule_rapid",
+}
+const DEBRIS_TEX := [
+	"scene/breakout/brk_debris_0",
+	"scene/breakout/brk_debris_1",
+	"scene/breakout/brk_debris_2",
+	"scene/breakout/brk_debris_3",
+]
+var bold_font: Font
+var overlay_styles: Dictionary = {}
 var activity: Dictionary
 var brick_layer: Control
 var brick_nodes := {}
@@ -53,6 +73,7 @@ var tier_coins: Array = Data.TIER_COINS
 func configure(a: Dictionary, typeface: Font, coins: int, economy: Dictionary = {}) -> void:
 	activity = a
 	font = typeface
+	bold_font = Kit.font(typeface, 0.55)
 	last_seq = a.breakout.seq
 	previous_tier = coins
 	preview_drawn = coins
@@ -142,11 +163,21 @@ func update_tracks(a: Dictionary) -> void:
 func power_tint(kind: String) -> Color:
 	return Color(Data.POWERS[kind][3])
 
-func ball_tint(a: Dictionary) -> Color:
+func ball_state(a: Dictionary) -> String:
 	for kind in ["gold", "fire", "blast", "slow"]:
 		if a.breakout.powers.has(kind):
-			return power_tint(kind)
-	return Color("fff5c9")
+			return kind
+	return ""
+
+func _overlay_box(id: String) -> StyleBoxTexture:
+	if overlay_styles.has(id):
+		return overlay_styles[id]
+	var base := Journal.style(id)
+	if base == null:
+		return null
+	var copy := base.duplicate() as StyleBoxTexture
+	overlay_styles[id] = copy
+	return copy
 
 func play_event(e: Dictionary) -> void:
 	var p := Vector2(e.x, e.y)
@@ -301,10 +332,14 @@ func _draw() -> void:
 	draw_net(s.net)
 	for item in s.drops:
 		draw_drop(item)
+	var bullet_tex := Journal.texture("scene/breakout/brk_bullet")
 	for bolt in s.bolts:
 		var p := Vector2(bolt.x, bolt.y)
-		line(p, p + Vector2(0, 11), Color("bb83ce"), 3.5)
-		line(p, p + Vector2(0, 8), Color("ffe0f8"), 1.4)
+		if bullet_tex != null:
+			draw_texture_rect(bullet_tex, Rect2(p.x - 3.0, p.y - 0.6, 6.0, 12.0), false)
+		else:
+			line(p, p + Vector2(0, 11), Color("bb83ce"), 3.5)
+			line(p, p + Vector2(0, 8), Color("ffe0f8"), 1.4)
 	particle_budget = PARTICLE_CAP
 	for priority in range(4, -1, -1):
 		for effect in effects:
@@ -320,7 +355,7 @@ func _draw() -> void:
 		draw_ball(a, ball)
 	if a.await_launch and not a.ended and a.stage_wait <= 0.0:
 		var lift := 0.85 * sin(clock * 8.0) if not reduced else 0.0
-		sphere(Rules.serve_point(a) + Vector2(0, -1 + lift), Rules.RADIUS, ball_tint(a), 1.0, 0.0)
+		ball_sprite(Rules.serve_point(a) + Vector2(0, -1 + lift), ball_state(a), 1.0, 0.0)
 	if not a.paused:
 		for item in notes:
 			draw_note(item)
@@ -329,44 +364,54 @@ func _draw() -> void:
 		draw_pause(a)
 
 func draw_header(a: Dictionary) -> void:
-	text_at("田园弹球", Vector2(24, 29), 21)
+	text_at("田园弹球", Vector2(25, 30.5), 21, Color("8a5530", 0.72), false, bold_font)
+	text_at("田园弹球", Vector2(24, 29), 21, Color("fff8e8"), false, bold_font)
 	var step: int = int(a.stage)
 	var headline := "第 %d 关 · %s" % [step, stage_name]
 	# The board number gives a small hop when a new one opens.
 	var score_text := str(a.score)
 	var headline_px := roundi(11.0 * (1.0 + .22 * stage_pop))
 	var score_px := roundi((16.0 if score_text.length() > 6 else 20.0) * (1.0 + .10 * score_pop))
-	if step > 9999 or score_text.length() > 6:
-		var score_left := 172.0 - font.get_string_size(score_text, HORIZONTAL_ALIGNMENT_LEFT, -1, score_px).x * .5
-		if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > score_left - 29.0:
-			headline = "第 %d 关" % step
-	text_at(headline, Vector2(25, 47), headline_px, MUTED)
-	text_at(score_text, Vector2(172, 45), score_px, CREAM, true)
-	text_at("分数", Vector2(172, 23), 9, MUTED, true)
+	if font.get_string_size(headline, HORIZONTAL_ALIGNMENT_LEFT, -1, headline_px).x > 119.0:
+		headline = "第 %d 关" % step
+	text_at(headline, Vector2(26, 48), headline_px, Color("5b3d27", 0.55))
+	text_at(headline, Vector2(25, 47), headline_px, Color("fff1d0"))
+	text_at("分数", Vector2(206, 23), 9, MUTED, true)
+	text_at(score_text, Vector2(206, 45), score_px, INK, true, bold_font)
 	if a.combo >= 2:
-		text_at("×%d" % mini(999, a.combo), Vector2(192, 24), 10, GOLD)
-	text_at("生命", Vector2(262, 23), 9, MUTED, true)
+		text_at("×%d" % mini(999, a.combo), Vector2(226, 24), 10, Color("c2704a"), false, bold_font)
+	text_at("生命", Vector2(312, 23), 9, MUTED, true)
+	var life_on := Journal.texture("scene/breakout/brk_life_on")
+	var life_off := Journal.texture("scene/breakout/brk_life_off")
 	for i in range(3):
-		var p := Vector2(252 + i * 12, 37)
-		draw_circle(p, 4.4, Color("ef9980") if i < a.lives else Color("574235"), true, -1, true)
-		if i < a.lives:
-			draw_circle(p + Vector2(-1, -1), 1.3, Color("ffc3a2"), true, -1, true)
-	# The brass plate carries the one number a run is paid on.
-	text_at("预计金币", Vector2(372, 22), 8, MUTED)
-	glyph("gold", Vector2(376, 35), GOLD, 4.6)
-	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, Kit.COIN_LIGHT)
+		var p := Vector2(298 + i * 14, 37)
+		var ltex := life_on if i < a.lives else life_off
+		if ltex != null:
+			draw_texture_rect(ltex, Rect2(p.x - 6.0, p.y - 6.0, 12.0, 12.0), false)
+		else:
+			draw_circle(p, 4.4, Color("ef9980") if i < a.lives else Color("574235"), true, -1, true)
+	# The enamel coin plate carries the one number a run is paid on.
+	var enamel_muted := Color("cfe0c8")
+	text_at("预计金币", Vector2(372, 22), 8, enamel_muted)
+	var coin_tex := Journal.texture("scene/breakout/brk_coin")
+	if coin_tex != null:
+		draw_texture_rect(coin_tex, Rect2(370, 29, 12, 12), false)
+	else:
+		glyph("gold", Vector2(376, 35), GOLD, 4.6)
+	text_at("+" + CoinFormat.format(projected), Vector2(386, 41), 16, Kit.COIN_LIGHT, false, bold_font)
 	var tier := "满档"
 	if a.score < int(tiers[0]):
 		tier = "%d/%d" % [a.score, int(tiers[0])]
 	elif a.score < int(tiers[1]):
 		tier = "%d/%d" % [a.score, int(tiers[1])]
-	text_at_right(tier, 450, 41, 8, MUTED if a.score < int(tiers[1]) else GOLD.lightened(.2))
+	text_at_right(tier, 450, 41, 8, enamel_muted if a.score < int(tiers[1]) else GOLD.lightened(.2))
 	if payout_pulse > 0.0 and not reduced:
 		draw_arc(Vector2(376, 35), 7.0 + 5.0 * (1.0 - payout_pulse / .62), 0, TAU, 20,
 			Color(GOLD, payout_pulse), 1, true)
 
 func draw_power_bar(s: Dictionary) -> void:
 	var index := 0
+	var chip_tex := Journal.texture("scene/breakout/brk_tray_chip")
 	for kind in Data.POWER_ORDER:
 		if not s.powers.has(kind):
 			continue
@@ -385,20 +430,20 @@ func draw_power_bar(s: Dictionary) -> void:
 		var pulse := .72 + .28 * absf(sin(clock * 5.0)) if warning else 1.0
 		# The chip fades over its last third of a second instead of vanishing.
 		var fade := clampf(left / .34, 0.0, 1.0)
-		slab(bounds, Color(Color("3d2e26"), .35 + .65 * fade), 4)
-		draw_rect(bounds, Color(tint, .22 * fade), false, 1)
+		if chip_tex != null:
+			draw_texture_rect(chip_tex, bounds, false, Color(1.0, 1.0, 1.0, .35 + .65 * fade))
+		else:
+			slab(bounds, Color(Color("fdf6e4"), .35 + .65 * fade), 4)
 		if flash > 0.0:
-			slab(bounds, Color(tint, .30 * flash), 4)
-		glyph(kind, p + Vector2(7, 6.5), Color(tint, pulse * (.4 + .6 * fade)), 4.6)
-		text_at(str(ceili(left)), p + Vector2(20, 10), 9, Color(tint, pulse * (.4 + .6 * fade)), true)
-		line(p + Vector2(3, 12), p + Vector2(24, 12), Color(tint, .18 * fade), 1)
-		line(p + Vector2(3, 12), p + Vector2(3 + 21.0 * ratio, 12), Color(tint, .86 * fade), 1)
-		if warning:
-			draw_arc(p + Vector2(7, 6.5), 5.5, 0, TAU, 20, Color(tint, .30 * pulse * fade), 1, true)
+			slab(bounds, Color(tint, .24 * flash), 4)
+		power_icon(kind, p + Vector2(1.0, 0.0), Color(1.0, 1.0, 1.0, pulse * (.4 + .6 * fade)))
+		var sec_ink := Color("c2704a") if left <= 3.0 else INK
+		text_at(str(ceili(left)), p + Vector2(21.0, 10.0), 9, Color(sec_ink, pulse * (.4 + .6 * fade)), true, bold_font)
+		draw_rect(Rect2(p + Vector2(15.6, 11.6), Vector2(9.2 * ratio, 1.4)), Color(tint.darkened(0.24), .92 * fade))
 		index += 1
 	if index == 0:
 		text_at("强化道具会显示在这里", Vector2(POWER_BAR.position.x + POWER_BAR.size.x * .5, POWER_BAR.position.y + 18),
-			10, Color(MUTED, .62), true)
+			10, Color(MUTED, .75), true)
 
 func describe_tooltip(p: Vector2) -> String:
 	var a := activity
@@ -427,13 +472,13 @@ func describe_tooltip(p: Vector2) -> String:
 	return ""
 
 func draw_net(charges: int) -> void:
-	if charges == 0:
+	if charges <= 0:
+		return
+	var tex := Journal.texture("scene/breakout/brk_net_2" if charges >= 2 else "scene/breakout/brk_net_1")
+	if tex != null:
+		draw_texture_rect(tex, Rect2(22, 322, 436, 10), false)
 		return
 	var tint := Color("a4dfb3")
-	for i in range(31):
-		var p := Vector2(23 + i * 14.4, Rules.NET_Y)
-		line(p + Vector2(0, -3), p + Vector2(10, 3), Color(tint, .58))
-		line(p + Vector2(0, 3), p + Vector2(10, -3), Color(tint, .38))
 	line(Vector2(23, Rules.NET_Y), Vector2(457, Rules.NET_Y), Color(tint, .48 + .18 * charges), 1)
 
 func draw_drop(item: Dictionary) -> void:
@@ -441,16 +486,16 @@ func draw_drop(item: Dictionary) -> void:
 		return
 	var p := Vector2(item.x, item.y)
 	var kind: String = item.type
-	var tint := power_tint(kind)
 	var bob := sin(clock * 7.0 + item.id) if not reduced else 0.0
 	p.x += bob
-	draw_circle(p + Vector2(0, 2), 12.0, SHADOW, true, -1, true)
-	draw_circle(p, 11.0 + bob * .4, Color(tint, .30), true, -1, true)
+	var id := str(CAPSULE_TEX.get(kind, ""))
+	var tex := Journal.texture(id) if not id.is_empty() else null
+	if tex != null:
+		draw_texture_rect(tex, Rect2(p.x - 16.0, p.y - 9.0, 32.0, 20.0), false)
+		return
+	var tint := power_tint(kind)
 	draw_circle(p, 8.8, Color("33402f"), true, -1, true)
-	draw_arc(p, 9.6, 0, TAU, 24, tint, 1.4, true)
 	glyph(kind, p, tint, 6.6)
-	if not reduced:
-		sparkle(p + Vector2(-9, -8), 2.5 + bob, Color(tint, .82))
 
 func draw_aim(a: Dictionary) -> void:
 	var p := Rules.serve_point(a)
@@ -460,9 +505,8 @@ func draw_aim(a: Dictionary) -> void:
 		alpha *= .92 + .08 * sin(clock * 2.4)
 	for i in range(5):
 		var dot := p + v * (13 + i * 7.5)
-		draw_circle(dot, 2.0 - .23 * i, Color(CREAM, (.86 - .13 * i) * alpha), true, -1, true)
-	if not reduced:
-		draw_arc(p, 9 + sin(clock * 7) * 1.4, PI + .2, TAU - .2, 17, Color(GOLD, .55 * alpha), 1, true)
+		draw_circle(dot, 2.3 - .23 * i, Color(INK, (.42 - .06 * i) * alpha), true, -1, true)
+		draw_circle(dot, 1.8 - .20 * i, Color(CREAM, (.92 - .12 * i) * alpha), true, -1, true)
 	draw_serve_prompt(a, alpha)
 
 ## A small annotation beside the paddle: never over the ball, never over the aim.
@@ -472,28 +516,32 @@ func draw_serve_prompt(a: Dictionary, alpha: float) -> void:
 	var tail := "点击发球 · Enter"
 	var head_width: float = font.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x if first else 0.0
 	var tail_width: float = font.get_string_size(tail, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	var width: float = maxf(head_width, tail_width) + 18.0
-	var height: float = 34.0 if first else 22.0
-	var top: float = 266.0 if first else 276.0
+	var width: float = maxf(head_width, tail_width) + 22.0
+	var height: float = 36.0 if first else 24.0
+	var top: float = 264.0 if first else 274.0
 	var half: float = paddle_width + 12.0
 	var x: float = a.pet_x + half
 	if x + width > 452.0:
 		x = a.pet_x - half - width
 	x = clampf(x, 26.0, 452.0 - width)
-	slab(Rect2(x, top, width, height), Color(Color("14231b"), .58 * alpha), 8)
-	draw_arc(Vector2(x, top + height * .5), 3.0 + sin(clock * 3.0) * .6, -PI * .5, PI * .5, 10,
-		Color(GOLD, .5 * alpha), 1, true)
-	if first:
-		text_at(head, Vector2(x + 9, top + 13), 9, Color(MUTED, alpha))
-		text_at(tail, Vector2(x + 9, top + 28), 11, Color(CREAM, alpha))
+	var pill := _overlay_box("pill_wheat")
+	if pill != null:
+		pill.modulate_color = Color(1.0, 1.0, 1.0, alpha)
+		draw_style_box(pill, Rect2(x, top, width, height))
 	else:
-		text_at(tail, Vector2(x + 9, top + 15), 11, Color(CREAM, alpha))
+		slab(Rect2(x, top, width, height), Color(Color("fff8e8"), .92 * alpha), 9)
+	if first:
+		text_at(head, Vector2(x + 11, top + 14), 9, Color(INK_SOFT, alpha))
+		text_at(tail, Vector2(x + 11, top + 29), 11, Color(INK, alpha), false, bold_font)
+	else:
+		text_at(tail, Vector2(x + 11, top + 16), 11, Color(INK, alpha), false, bold_font)
 
 func draw_ball(a: Dictionary, ball: Dictionary) -> void:
 	var p := Vector2(ball.x, ball.y)
 	if p.y > Rules.FIELD.end.y:
 		return
-	var tint := ball_tint(a)
+	var state := ball_state(a)
+	var tint := power_tint(state) if not state.is_empty() else Color("fff8e8")
 	var v := Vector2(ball.vx, ball.vy)
 	var power: Dictionary = a.breakout.powers
 	var rate: float = Data.POWERS.slow[2] if a.breakout.powers.has("slow") else 1.0
@@ -502,7 +550,7 @@ func draw_ball(a: Dictionary, ball: Dictionary) -> void:
 		var strength := clampf((v.length() * rate - 235) / 295.0, .12, 1.0)
 		var track: PackedVector2Array = tracks.get(ball.id, PackedVector2Array())
 		var max_length := 15.0 + strength * 24.0 + minf(9.0, a.combo * 1.5)
-		if tint != Color("fff5c9"):
+		if not state.is_empty():
 			max_length += 8.0
 		var from := p
 		for i in range(track.size() - 1, -1, -1):
@@ -511,29 +559,33 @@ func draw_ball(a: Dictionary, ball: Dictionary) -> void:
 			if t <= 0.0:
 				break
 			var trail_tint := power_tint("fire") if power.has("fire") else tint
-			line(from, q, Color(trail_tint, t * .35), 1.0 + t * 4.8)
+			line(from, q, Color(trail_tint, t * .38), 1.0 + t * 4.8)
 			from = q
 		var impact := clampf(1.0 - (clock - ball_impacts.get(ball.id, -1.0)) * 7.0, 0, 1)
 		stretch = 1.0 + .13 * strength - impact * .24
-	sphere(p, Rules.RADIUS, tint, stretch, v.angle())
+	ball_sprite(p, state, stretch, v.angle())
 	if power.has("blast") or ball.hold > 0:
 		var rim := power_tint("magnet") if ball.hold > 0 else power_tint("blast")
-		draw_arc(p, Rules.RADIUS + 2.6, .3, TAU - .3, 21, Color(rim, .66), 1, true)
+		draw_arc(p, Rules.RADIUS + 2.6, .3, TAU - .3, 21, Color(rim, .66), 1.2, true)
 
 func draw_note(item: Dictionary) -> void:
 	var t := clampf((clock - float(item.start)) / maxf(.001, float(item.until) - float(item.start)), 0.0, 1.0)
 	var alpha := 1.0 - smoothstep(.55, 1.0, t)
 	var p: Vector2 = item.p + Vector2(0, -34.0 - 14.0 * t + float(item.get("lift", 0.0)))
-	p.x = clampf(p.x, 62, 418)
+	p.x = clampf(p.x, 70, 410)
 	p.y = clampf(p.y, 84, 288)
-	var tint: Color = item.tint
 	var text: String = item.text
 	var size_px := 11
-	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
-	var rect := Rect2(p + Vector2(-width * .5 - 8, -12), Vector2(width + 16, 18))
-	slab(rect, Color(Color("1b2a22"), .82 * alpha), 9)
-	glyph(str(item.kind), p + Vector2(-width * .5 + 1, -3), Color(tint, alpha), 4.6)
-	text_at(text, p + Vector2(4, 1), size_px, Color(tint, alpha), true)
+	var width := (bold_font if bold_font != null else font).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+	var rect := Rect2(p + Vector2(-width * .5 - 14, -12), Vector2(width + 30, 22))
+	var pill := _overlay_box("pill_leaf")
+	if pill != null:
+		pill.modulate_color = Color(1.0, 1.0, 1.0, alpha)
+		draw_style_box(pill, rect)
+	else:
+		slab(rect, Color(Color("edf3de"), .94 * alpha), 10)
+	power_icon(str(item.kind), rect.position + Vector2(6.0, 4.0), Color(1.0, 1.0, 1.0, alpha))
+	text_at(text, rect.position + Vector2(23.0, 15.0), size_px, Color(INK, alpha), false, bold_font)
 
 func draw_stage_card(a: Dictionary) -> void:
 	var t := (clock - stage_card) / .96
@@ -542,25 +594,34 @@ func draw_stage_card(a: Dictionary) -> void:
 	var alpha := smoothstep(0.0, .16, t) * (1.0 - smoothstep(.68, 1.0, t))
 	var special := not stage_special.is_empty()
 	var centre := Vector2(240, 142)
-	var width := 108.0 if not special else 152.0
-	var card := Rect2(centre - Vector2(width * .5, 0), Vector2(width, 58))
+	var width := 136.0 if not special else 172.0
+	var card := Rect2(centre - Vector2(width * .5, 0), Vector2(width, 62))
 	if special:
 		for i in range(12):
-			var q := centre + Vector2(0, 29) + Vector2.from_angle(i * TAU / 12.0 + t * 2.0) * (58 + 30 * t)
+			var q := centre + Vector2(0, 31) + Vector2.from_angle(i * TAU / 12.0 + t * 2.0) * (62 + 30 * t)
 			sparkle(q, 3.2 * (1.0 - t) + 1.0, Color(GOLD, alpha * .85))
-	slab(card, Color(Color("15231a"), .80 * alpha), 12)
-	draw_rect(card, Color(GOLD, (.62 if special else .28) * alpha), false, 1 if not special else 2)
-	text_at("第 %d 关" % a.stage, centre + Vector2(0, 32), 20, Color(CREAM, alpha), true)
-	text_at(stage_name, centre + Vector2(0, 50), 12, Color(GOLD, alpha), true)
+	var panel := _overlay_box("panel_card")
+	if panel != null:
+		panel.modulate_color = Color(1.0, 1.0, 1.0, alpha)
+		draw_style_box(panel, card)
+	else:
+		slab(card, Color(Color("fff8e9"), .94 * alpha), 12)
+	text_at("第 %d 关" % a.stage, centre + Vector2(0, 32), 20, Color(INK, alpha), true, bold_font)
+	text_at(stage_name, centre + Vector2(0, 50), 12, Color(Color("c2704a") if special else Color("6f8f4f"), alpha), true, bold_font)
 
 func draw_pause(a: Dictionary) -> void:
 	var field := Rules.FIELD
-	draw_rect(field, Color(Color("0c1511"), .52))
-	draw_rect(Rect2(120, 178, 240, 84), Color(Color("15231a"), .92), true)
-	draw_rect(Rect2(120, 178, 240, 84), Color(GOLD, .32), false, 1)
-	text_at("暂停", Vector2(240, 208), 24, Color(CREAM, .98), true)
-	text_at("按 P 或点击暂停键继续", Vector2(240, 230), 11, Color(MUTED, .92), true)
-	text_at("第 %d 关 · %s" % [a.stage, stage_name], Vector2(240, 250), 11, Color(GOLD, .92), true)
+	draw_rect(field, Color(Color("241c13"), .42))
+	var card := Rect2(120, 174, 240, 92)
+	var panel := _overlay_box("panel_paper")
+	if panel != null:
+		panel.modulate_color = Color.WHITE
+		draw_style_box(panel, card)
+	else:
+		slab(card, Color("fff8e9"), 12)
+	text_at("暂停", Vector2(240, 206), 22, INK, true, bold_font)
+	text_at("按 P 或点击暂停键继续", Vector2(240, 229), 11, INK_SOFT, true)
+	text_at("第 %d 关 · %s" % [a.stage, stage_name], Vector2(240, 250), 11, Color("6f8f4f"), true, bold_font)
 
 func draw_effect(fx: Dictionary) -> void:
 	var p: Vector2 = fx.p
@@ -576,7 +637,12 @@ func draw_effect(fx: Dictionary) -> void:
 				if fx.kind == "shard":
 					count = 7
 				var radius := minf(size_px * (.23 + t * .77), minf(absf(p.x - 22.0), absf(458.0 - p.x)))
-				if radius > 3 and p.y > 73:
+				if fx.kind == "break":
+					var d_tex := Journal.texture(DEBRIS_TEX[mini(3, int(floor(t * 4.0)))])
+					if d_tex != null:
+						draw_texture_rect(d_tex, Rect2(p.x - 12.0, p.y - 12.0, 24.0, 24.0), false,
+							Color(1.0, 1.0, 1.0, 1.0 - smoothstep(.65, 1.0, t)))
+				elif radius > 3 and p.y > 73:
 					draw_arc(p, radius, .18, TAU + .18, 21, Color(tint, (1 - t) * .62), 2 if fx.kind == "burst" else 1, true)
 					if fx.kind == "burst":
 						draw_arc(p, radius * .72, -2.8, 2.8, 23, Color(GOLD, (1 - t) * .44), 1, true)
@@ -620,8 +686,8 @@ func draw_effect(fx: Dictionary) -> void:
 func floating(note: String, p: Vector2, px: int, tint: Color, opacity: float) -> void:
 	p.x = clampf(p.x, 71, 409)
 	p.y = clampf(p.y, 80, 305)
-	text_at(note, p + Vector2(0, 1.5), px, Color(Color("16241e"), opacity), true)
-	text_at(note, p, px, Color(tint, opacity), true)
+	text_at(note, p + Vector2(0, 1.2), px, Color(INK, opacity * .85), true, bold_font)
+	text_at(note, p, px, Color(tint, opacity), true, bold_font)
 
 func crumbs(p: Vector2, tint: Color, direction: Vector2, count: int, t: float, spread: float, material: String = "") -> void:
 	for i in range(count):

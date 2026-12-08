@@ -24,6 +24,19 @@ func frames(count: int = 4) -> void:
 	for i in range(count):
 		await process_frame
 
+func label_fits(node: Label) -> bool:
+	if node == null or not node.visible or node.text.is_empty():
+		return true
+	var font := node.get_theme_font("font")
+	if font == null:
+		font = ThemeDB.fallback_font
+	var fsize := node.get_theme_font_size("font_size")
+	if node.autowrap_mode == TextServer.AUTOWRAP_OFF:
+		return font.get_string_size(node.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x <= node.size.x + 1.0
+	return node.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING \
+		and node.get_line_count() == node.get_visible_line_count() \
+		and float(node.get_line_count() * node.get_line_height()) <= node.size.y + 4.0
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty():
@@ -162,7 +175,7 @@ func run() -> void:
 	check(tile2.hover == 0.0, "reduced motion resets instantly")
 	app.model.state.settings.reduced_motion = false
 
-	# 大字号：字号 +2，卡片尺寸不变，文字不越界。
+	# 大字号：字号 +2，卡片尺寸不变，文字不越界且不截断关键文案。
 	app.close_arcade_hub()
 	app.model.state.settings.large_text = true
 	app.refresh_text_size()
@@ -171,6 +184,19 @@ func run() -> void:
 	check(hub.stalls["play_slots"].title_label.get_theme_font_size("font_size") == 20, "large text bumps tile titles")
 	check(is_equal_approx(hub.stalls["play_slots"].size.y, 142), "large text keeps tile height")
 	check(hub.stalls["play_slots"].title_label.size.x <= 400 - 40, "title keeps room inside the card")
+	check(hero.stat_label.text.contains("通关 6") and label_fits(hero.stat_label),
+		"large text hero stats render completely without ellipsis: " + hero.stat_label.text)
+	check(label_fits(hero.blurb_label), "large text hero blurb renders completely")
+	check(label_fits(side_a.blurb_label), "large text side card A blurb renders completely")
+	check(side_b.blurb_label.text.ends_with("首领") and label_fits(side_b.blurb_label),
+		"large text sky blurb renders completely without ellipsis: " + side_b.blurb_label.text)
+	check(label_fits(side_b.title_label) and label_fits(side_b.action_label),
+		"large text sky title and action render completely")
+	for id in hub.stalls:
+		var card = hub.stalls[id]
+		if card.kind == "tile":
+			check(label_fits(card.title_label) and label_fits(card.meta_label),
+				"large text tile copy fits without truncation: " + str(id))
 	app.close_arcade_hub()
 	app.model.state.settings.large_text = false
 	app.refresh_text_size()
