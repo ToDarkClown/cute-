@@ -32,6 +32,7 @@ const TIPS = {
 const ORIGIN = Vector2(240, 330)
 const CONTROL_ROW := Vector2(342, 29)
 const BUBBLE_CONTROL_ROW := Vector2(352, 34)
+const TOOLBAR_RIGHT_WITH_RESIZE_GAP := 438.0
 var app: Node
 var owner_view: Control
 var bound_activity: Dictionary
@@ -105,7 +106,7 @@ func setup(controller: Node, parent_view: Control) -> void:
 		dress_button(help, false, 14)
 		help.tooltip_text = "鼠标 / A D 移动挡板\n左键 / Enter / 空格 发球\nP 暂停 · 击碎全部目标进入下一关"
 		help.accessibility_name = "操作说明"
-		owner_view.add_arcade_toolbar(self, 461, 348, 24,
+		owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, 348, 24,
 			[["Pause", "暂停或继续（P）", toggle_breakout_pause]])
 		get_window().focus_exited.connect(clear_breakout_keys)
 		refresh_hud(a)
@@ -201,17 +202,20 @@ func setup_marble(a: Dictionary) -> void:
 	add_child(marble_audio)
 	app.label(self, Arcade.NAMES[a.kind], Vector2(17, 5), 19)
 	status = app.label(self, "", Vector2(17, 30), 12)
-	score_label = app.label(self, "", Vector2(251, 6), 19)
-	score_label.size.x = 211
+	status.size.x = 163
+	status.clip_text = true
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	score_label = app.label(self, "", Vector2(346, 6), 19)
+	score_label.size.x = 116
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	detail = app.label(self, "", Vector2(251, 31), 12)
-	detail.size.x = 211
+	detail = app.label(self, "", Vector2(346, 31), 12)
+	detail.size.x = 116
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var row := CONTROL_ROW
 	button("换珠 X", 12, 92, swap_color, row)
 	action = button("发射 Enter", 111, 113, activate, row)
-	owner_view.add_arcade_toolbar(self, 468, row.x, row.y)
-	setup_guide(Rect2(150, 5, 180, 36))
+	owner_view.add_arcade_toolbar(self, TOOLBAR_RIGHT_WITH_RESIZE_GAP, row.x, row.y)
+	setup_guide(Rect2(184, 5, 158, 36))
 	refresh_hud(a)
 
 func setup_seed(a: Dictionary) -> void:

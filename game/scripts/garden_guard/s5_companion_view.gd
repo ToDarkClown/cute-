@@ -1041,8 +1041,8 @@ func arcade_result(result: Dictionary) -> void:
 	if bool(payload.record.get("fresh", false)) and payload.get("kind") != "play_pea" and not record_announced:
 		record_announced = true
 		app.audio.sound("wish_complete")
-	# 最小化 / 音量 / 退出：结算页保留机台工具条，功能不因换皮丢失。
-	add_arcade_toolbar(self, 456, 338, 38)
+	# 结算工具条与右下角缩放手柄之间留 8 像素。
+	add_arcade_toolbar(self, 438, 338, 38)
 	# 结算页顶部是标题与状态，拖动热区只保留在标题带，且不压气泡。
 	add_window_drag_region(self, Rect2(0, 0, 480, 56), false)
 

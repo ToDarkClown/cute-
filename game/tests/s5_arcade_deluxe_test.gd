@@ -5,6 +5,7 @@ const Rules = Arcade.Deluxe
 const Model = preload("res://scripts/garden_guard/model.gd")
 const Store = preload("res://scripts/garden_guard/save_store.gd")
 const EconomyArcade = preload("res://scripts/garden_guard/economy/arcade_registry.gd")
+const BreakoutCatalog = preload("res://scripts/garden_guard/breakout_catalog.gd")
 var app: Node
 var assertions := 0
 var failures := []
@@ -483,11 +484,17 @@ func run() -> void:
 			frame_times.sort()
 			pinball_frame_ms = {"p50": frame_times[30], "p95": frame_times[56]}
 		elif kind == "play_ball":
+			await check_breakout_power_bar(view, active)
 			await click(app.companion_window,Vector2(240,192))
 			check(not active.await_launch, kind + " launches from normal pointer input")
+			check_resize_clearance("弹球消砖局内")
 		elif kind == "play_marble":
+			check(view.status.get_rect().end.x < view.guide.position.x
+				and view.guide.get_rect().end.x < view.detail.position.x,
+				"连珠小径的波次、操作提示与最高关各有位置")
 			await click(app.companion_window,Vector2(155,160))
 			check(active.shots == 1, "marble pointer launches")
+			check_resize_clearance("连珠小径局内")
 		else:
 			var original_color: int = active.color
 			await click(app.companion_window, Vector2(100,295))
@@ -546,6 +553,8 @@ func run() -> void:
 		check(["Minimize", "Volume", "Exit"].all(func(id): return toolbar.has_node(id)),
 			kind + " exposes minimize, volume and exit")
 		var exit_button: Button = toolbar.get_node("Exit")
+		if kind in ["play_ball", "play_marble", "play_pinball"]:
+			check_resize_clearance(kind + " 结算")
 		await click(app.companion_window, exit_button.get_global_rect().get_center())
 		check(app.model.state.camp.activity.is_empty(), kind + " exits through visible control")
 	app.model.camp_goals.animate("idle")
@@ -560,6 +569,11 @@ func run() -> void:
 	check(legacy_tip != null and legacy_tip.visible and legacy_tip.text == legacy.feedback
 		and legacy_guide != null and legacy_guide.get_rect().end.y <= 55
 		and legacy_tip.get_rect().end.y <= 55, "旧版泡泡龙的规则和反馈使用顶部提示位")
+	app.model.camp_goals.stop_activity()
+	check(app.model.camp_goals.start_activity_legacy("play_pinball"), "恢复旧版弹珠台")
+	app.resize_companion()
+	await frames()
+	check_resize_clearance("旧版弹珠台")
 	app.model.camp_goals.stop_activity()
 	for kind in [Arcade.Slots.REELS, Arcade.Slots.FRUIT]:
 		check(app.model.camp_goals.start_activity(kind), kind + " opens permanent coin cabinet")
@@ -578,3 +592,30 @@ func run() -> void:
 	f.close()
 	print(JSON.stringify(report))
 	quit(0 if failures.is_empty() else 1)
+
+func check_resize_clearance(context: String) -> void:
+	var exit_button := app.desktop_view.find_child("Exit", true, false) as Button
+	check(exit_button != null and exit_button.get_global_rect().end.x + 8 <= app.arcade_resize_grip.get_global_rect().position.x,
+		context + " 退出键与缩放手柄留出间隔")
+
+func check_breakout_power_bar(view: Control, active: Dictionary) -> void:
+	var cabinet: Control = view.breakout_view
+	var rail: Rect2 = cabinet.POWER_BAR
+	var pause_button: Button = view.get_node("ArcadeToolbar/Pause")
+	check(not rail.intersects(pause_button.get_global_rect()), "弹球道具栏与暂停键热区互不遮挡")
+	var fixture := {}
+	for kind in BreakoutCatalog.POWER_ORDER:
+		var seconds: float = BreakoutCatalog.POWERS[kind][1]
+		if seconds > 0:
+			fixture[kind] = seconds
+	var previous: Dictionary = active.breakout.powers
+	active.breakout.powers = fixture
+	var cell: Vector2 = cabinet.POWER_CELL
+	var index := 0
+	for kind in fixture:
+		var center := rail.position + Vector2(index % 4 + .5, floori(float(index) / 4) + .5) * cell
+		check(cabinet.describe_tooltip(center).begins_with(BreakoutCatalog.POWERS[kind][0]),
+			"弹球道具提示与格位对应：" + kind)
+		index += 1
+	await shot("play_ball_powers")
+	active.breakout.powers = previous

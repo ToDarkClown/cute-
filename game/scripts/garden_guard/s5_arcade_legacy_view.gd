@@ -21,7 +21,8 @@ func setup(controller: Node,parent_view: Control) -> void:
 		app.button(self,"D / 右挡板",Rect2(130,342,108,29),func():fire(Vector2(340,310)))
 	else:
 		app.button(self,"换色 X",Rect2(12,row.x,100,row.y),func():var a=app.model.state.camp.activity;Arcade.input(a,Vector2(a.aim[0],a.aim[1]),false,true))
-	owner_view.add_arcade_toolbar(self, 440 if kind == "play_bubble" else 468, row.x, row.y)
+	# Keep the vintage cabinets' tool buttons clear of the window resize grip.
+	owner_view.add_arcade_toolbar(self, 440 if kind == "play_bubble" else 434, row.x, row.y)
 	if kind == "play_bubble":
 		shot_count = app.label(self, "", Vector2(335, 17), 12)
 		guide = app.label(self, "鼠标 / ← → 瞄准\n左键 / Enter 发射", Vector2(155, 7), 12)
