@@ -22,6 +22,12 @@ func slider_is(slider: HSlider, gain: float, editable: bool) -> bool:
 func bus_has_gain(bus: int, gain: float) -> bool:
 	return not AudioServer.is_bus_mute(bus) and is_equal_approx(AudioServer.get_bus_volume_db(bus), linear_to_db(gain))
 
+func window_music_silenced(audio: Node) -> bool:
+	for music in audio.music_players():
+		if music.bus != audio.WINDOW_BUS or music.playing or music.volume_db > -79.9:
+			return false
+	return true
+
 func run() -> void:
 	if "--test-user" not in OS.get_cmdline_user_args():
 		quit(1)
@@ -39,6 +45,28 @@ func run() -> void:
 	var arcade_bus := AudioServer.get_bus_index(app.audio.ARCADE_BUS)
 	var output_bus := AudioServer.get_bus_index(app.audio.OUTPUT_BUS)
 	check(slider_is(main, .65, true) and bus_has_gain(window_bus, .65), "Main starts at its saved gain")
+	var main_bgm: AudioStreamPlayer = app.audio.main_story_music if app.audio.main_story_music != null else app.audio.garden
+	app.audio._process(1.0)
+	check(main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0 and app.audio.main_story_active,
+		"Main BGM fades in on the window bus")
+	main_bgm.play()
+	app.close_modal()
+	app.start_arcade_game("play_sky")
+	check(app.audio.arcade_active and not app.audio.main_story_active and window_music_silenced(app.audio),
+		"Entering play_sky immediately stops main BGM and keeps window BGM off the arcade bus")
+	await process_frame
+	app.audio._process(1.0)
+	check(app.audio.arcade_active and not app.audio.main_story_active and window_music_silenced(app.audio),
+		"Window BGM stays stopped during play_sky")
+	app.desktop_view.exit_activity()
+	await process_frame
+	app.audio._process(1.0)
+	check(not app.audio.arcade_active and app.audio.main_story_active
+		and main_bgm.bus == app.audio.WINDOW_BUS and main_bgm.volume_db > -20.0,
+		"Exiting play_sky restores main BGM on the window bus")
+	app.open_settings()
+	main = app.find_child("VolumeSlider", true, false) as HSlider
+	global_mute = app.find_child("Setting_global_mute", true, false) as CheckBox
 	main.value = 0.0
 	check(slider_is(main, 0.0, true) and AudioServer.is_bus_mute(window_bus), "Main slider at zero silences its bus")
 	global_mute.button_pressed = true
@@ -54,6 +82,8 @@ func run() -> void:
 	app.set_audio_mute("global_mute", false)
 	check(slider_is(sky, 1.0, true) and bus_has_gain(arcade_bus, 1.0) and not app.audio.playback_muted(),
 		"Restoring arcade sound does not depend on main volume")
+	app.audio._process(1.0)
+	check(window_music_silenced(app.audio), "Unmuting arcade at 100% keeps main and garden BGM silent")
 	sky.value = .37
 	check(slider_is(sky, .37, true) and bus_has_gain(arcade_bus, .37), "Arcade slider changes its own bus")
 	check(is_zero_approx(app.effective_volume("main")) and is_equal_approx(app.effective_volume("play_pea"), 1.0),
@@ -70,6 +100,20 @@ func run() -> void:
 	garden.value = .42
 	check(slider_is(garden, .42, true) and bus_has_gain(window_bus, .42), "Garden slider adjusts only the garden")
 	app.close_manage_center()
+	app.audio._process(1.0)
+	check(app.audio.garden.bus == app.audio.WINDOW_BUS and app.audio.garden.volume_db > -20.0,
+		"Garden BGM plays on the window bus when unmuted")
+	app.audio.garden.play()
+	app.start_arcade_game("play_pea")
+	await process_frame
+	app.audio._process(1.0)
+	check(app.audio.arcade_active and window_music_silenced(app.audio),
+		"Entering an arcade from the garden stops garden BGM and keeps it on the window bus")
+	app.desktop_view.exit_activity()
+	await process_frame
+	app.audio._process(1.0)
+	check(not app.audio.arcade_active and app.audio.garden.bus == app.audio.WINDOW_BUS and app.audio.garden.volume_db > -20.0,
+		"Exiting an arcade restores garden BGM on the window bus")
 
 	app.switch_mode("pet")
 	app.s4_menu.pet_menu_ui().settings()

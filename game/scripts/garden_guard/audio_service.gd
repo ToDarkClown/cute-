@@ -57,14 +57,15 @@ func load_main_story_music() -> void:
 	stream.loop = true
 	main_story_music = AudioStreamPlayer.new()
 	main_story_music.stream = stream
+	main_story_music.bus = window_bus()
 	main_story_music.volume_db = -80
 	add_child(main_story_music)
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not arcade_active:
 		main_story_music.play()
 
 func _process(dt: float) -> void:
 	var target = linear_to_db(maxf(.0001,volume*.4))
-	var quiet = desktop and desktop_mute and not arcade_active
+	var quiet = arcade_active or (desktop and desktop_mute)
 	var fade_speed := 150.0 if current == "result" else 90.0
 	var use_main_story := main_story_active and main_story_music != null
 	garden.volume_db = move_toward(garden.volume_db,target if not use_main_story and not current in ["battle", "result"] and not quiet else -80,dt*fade_speed)
@@ -95,13 +96,38 @@ func play_effect(player: AudioStreamPlayer, stream: AudioStream, pitch: float, g
 	player.pitch_scale=pitch
 	player.play()
 
+func window_bus() -> StringName:
+	return WINDOW_BUS if not window_scope.is_empty() else &"Master"
+
 func active_bus() -> StringName:
 	if arcade_active:
 		return ARCADE_BUS
-	return WINDOW_BUS if not window_scope.is_empty() else &"Master"
+	return window_bus()
 
 func playback_muted() -> bool:
 	return volume <= 0.0 or output_muted or (arcade_muted if arcade_active else window_gain == 0.0)
+
+func music_players() -> Array[AudioStreamPlayer]:
+	var players: Array[AudioStreamPlayer] = []
+	for music in [garden, battle, main_story_music]:
+		if is_instance_valid(music):
+			players.append(music)
+	return players
+
+func route_music_players() -> void:
+	var bus := window_bus()
+	for music in music_players():
+		music.bus = bus
+
+func sync_window_music() -> void:
+	for music in music_players():
+		if arcade_active:
+			music.volume_db = -80
+			if music.playing:
+				music.stop()
+		elif DisplayServer.get_name() != "headless" and music.stream != null and not music.playing:
+			music.volume_db = -80
+			music.play()
 
 func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 	if output_muted != muted:
@@ -109,16 +135,16 @@ func set_window_mix(scope: String, gain: float, muted: bool) -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(OUTPUT_BUS), muted)
 	if window_scope != scope:
 		window_scope = scope
-		if not arcade_active:
+		if arcade_active:
+			route_music_players()
+		else:
 			route_shared_players()
 	if window_gain != gain:
 		window_gain = gain
 		set_bus_mix(WINDOW_BUS, gain, gain <= 0.0)
 
 func route_shared_players() -> void:
-	for music in [garden, battle, main_story_music]:
-		if is_instance_valid(music):
-			music.bus = active_bus()
+	route_music_players()
 	for player in effects:
 		player.stop()
 
@@ -126,6 +152,7 @@ func set_arcade_mix(active: bool, gain: float, hidden: bool) -> void:
 	if arcade_active != active:
 		arcade_active = active
 		route_shared_players()
+		sync_window_music()
 	var muted := hidden or gain <= 0.0
 	if arcade_gain == gain and arcade_muted == muted:
 		return
