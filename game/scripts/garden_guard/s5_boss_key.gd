@@ -37,10 +37,16 @@ public static class GardenGuardHotkey {
     [DllImport("user32.dll")] static extern bool GetMonitorInfoW(IntPtr monitor, ref MonitorInfo info);
     [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr window);
     [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint threadId, ref GuiThreadInfo info);
     [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out Rect bounds, int size);
     [StructLayout(LayoutKind.Sequential)] struct Point { public int X, Y; }
     [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] struct MonitorInfo { public int Size; public Rect Monitor, Work; public uint Flags; }
+    [StructLayout(LayoutKind.Sequential)] struct GuiThreadInfo {
+        public int Size, Flags;
+        public IntPtr Active, Focus, Capture, MenuOwner, MoveSize, Caret;
+        public Rect CaretRect;
+    }
     static bool Down(int key) { return GetAsyncKeyState(key) < 0; }
 
     static bool ForegroundFullscreen(int ownPid, Point overlay) {
@@ -90,6 +96,9 @@ public static class GardenGuardHotkey {
         bool monitorFullscreen = false;
         Point overlay = new Point();
         long nextSample = 0;
+        int windowOwner;
+        uint mainThread = GetWindowThreadProcessId(window, out windowOwner);
+        bool moveSizing = false;
         var clock = Stopwatch.StartNew();
         try { SetThreadDpiAwarenessContext(new IntPtr(-4)); } catch (EntryPointNotFoundException) {}
         send(82);
@@ -135,6 +144,14 @@ public static class GardenGuardHotkey {
                 nextSample = clock.ElapsedMilliseconds + 450;
                 send(ForegroundFullscreen(parentId, overlay) ? (byte)70 : (byte)78);
             }
+            if (mainThread != 0) {
+                var gui = new GuiThreadInfo { Size = Marshal.SizeOf(typeof(GuiThreadInfo)) };
+                bool nowMoveSizing = GetGUIThreadInfo(mainThread, ref gui) && (gui.Flags & 2) != 0;
+                if (nowMoveSizing != moveSizing) {
+                    moveSizing = nowMoveSizing;
+                    send(moveSizing ? (byte)77 : (byte)109);
+                }
+            }
             Thread.Sleep(8);
         }
     }
@@ -146,6 +163,7 @@ public static class GardenGuardHotkey {
 var runner: Dictionary = {}
 var ready := false
 var fullscreen_sample := -1
+var in_move_size := false
 
 static func virtual_key(key: int) -> int:
 	if (key >= KEY_A and key <= KEY_Z) or (key >= KEY_0 and key <= KEY_9):
@@ -195,10 +213,13 @@ func poll() -> int:
 			presses+=1
 		elif signal_byte in [70, 78]:
 			fullscreen_sample = int(signal_byte == 70)
+		elif signal_byte in [77, 109]:
+			in_move_size = signal_byte == 77
 	if not OS.is_process_running(runner.pid):
 		runner={}
 		ready=false
 		fullscreen_sample = -1
+		in_move_size = false
 	return presses
 
 func command(value: String) -> void:
@@ -219,3 +240,4 @@ func stop() -> void:
 		OS.kill(runner.pid)
 		runner={}
 	ready=false
+	in_move_size=false

@@ -60,24 +60,69 @@ func shot(label: String) -> void:
 	await RenderingServer.frame_post_draw
 	var window=app.companion_menu if app.companion_menu.visible else app.current_window()
 	window.get_texture().get_image().save_png(OS.get_cmdline_user_args()[0].get_base_dir()+"/s5_window_"+label+".png")
+func settle_main_aspect() -> void:
+	await frames()
+	for _i in range(12):
+		if not app.main_aspect_dirty:
+			break
+		await create_timer(.02).timeout
+	await frames()
+
 func check_main_scaling() -> void:
 	app.notify("窗口缩放")
 	for extent in [Vector2i(960,540),Vector2i(1440,720),Vector2i(960,720)]:
 		root.size=extent
-		await frames()
+		await settle_main_aspect()
+		var actual: Vector2i = root.size
 		var layout: Control=app.root
 		var viewport_size := root.get_visible_rect().size
 		var scale := root.get_stretch_transform().get_scale()
-		var expected_scale := minf(extent.x/1280.0,extent.y/720.0)
-		check(root.size==extent,"%s main window accepts resize" % str(extent))
+		var expected_scale := minf(actual.x/1280.0,actual.y/720.0)
+		var aspect_error := absf(float(actual.x) - float(actual.y) * 16.0 / 9.0)
+		if extent == Vector2i(960,540):
+			check(actual==extent,"%s proportional main window keeps exact size" % str(extent))
+		else:
+			check(aspect_error <= 1.5, "%s main window snaps to locked 16:9 ratio (got %s)" % [str(extent), str(actual)])
 		check(scale.distance_to(Vector2.ONE*expected_scale)<.002,"%s main canvas scales equally on both axes" % str(extent))
 		check(layout.size==Vector2(1280,720) and layout.get_rect().get_center().distance_to(viewport_size*.5)<1,
 			"%s main layout remains centered" % str(extent))
 		check(app.notice_layer.offset==layout.position,"%s notice follows the main layout" % str(extent))
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
-		check(image.get_size()==extent and image.get_pixel(1,1).r>.5 and image.get_pixel(image.get_width()-2,image.get_height()-2).r>.5,
+		check(image.get_size()==actual and image.get_pixel(1,1).r>.5 and image.get_pixel(image.get_width()-2,image.get_height()-2).r>.5,
 			"%s rendered canvas covers the window edges" % str(extent))
+	# Pure horizontal stretch (1280x720 -> 1600x720) must defer outside WM_SIZE, then scale height proportionally.
+	root.size = Vector2i(1280, 720)
+	await settle_main_aspect()
+	root.size = Vector2i(1600, 720)
+	check(root.size == Vector2i(1600, 720) and app.main_aspect_dirty,
+		"main aspect lock defers resize outside WM_SIZE/size_changed")
+	await settle_main_aspect()
+	check(absi(root.size.x - 1600) <= 1 and absi(root.size.y - 900) <= 1,
+		"horizontal main stretch scales height proportionally (got %s)" % str(root.size))
+	# Pure vertical shrink (1600x900 -> 1600x720) must scale width proportionally.
+	root.size = Vector2i(1600, 720)
+	await settle_main_aspect()
+	check(absi(root.size.x - 1280) <= 1 and absi(root.size.y - 720) <= 1,
+		"vertical main resize scales width proportionally (got %s)" % str(root.size))
+	# Native OS horizontal widening past usable height limit must snap cleanly inside usable work area.
+	var wid := root.get_window_id()
+	var hwnd := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE, wid)
+	var area := DisplayServer.screen_get_usable_rect(root.current_screen)
+	var outer_pos := DisplayServer.window_get_position_with_decorations(wid)
+	var outer_size := DisplayServer.window_get_size_with_decorations(wid)
+	if hwnd != 0 and area.has_area():
+		OS.create_process("python", ["-c",
+			"import ctypes,sys; u=ctypes.windll.user32; u.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4)); u.SetWindowPos(int(sys.argv[1]),0,int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),0x4004)",
+			str(hwnd), str(outer_pos.x), str(outer_pos.y), str(area.size.x), str(outer_size.y)])
+		await create_timer(.45).timeout
+		await settle_main_aspect()
+		var after_size := root.size
+		var after_outer := Rect2i(DisplayServer.window_get_position_with_decorations(wid), DisplayServer.window_get_size_with_decorations(wid))
+		check(absf(float(after_size.x) - float(after_size.y) * 16.0 / 9.0) <= 1.5,
+			"native over-wide resize snaps back to 16:9 (got %s)" % str(after_size))
+		check(after_outer.position.y >= area.position.y - 2 and after_outer.end.y <= area.end.y + 2,
+			"snapped main window stays vertically within screen work area (%s in %s)" % [str(after_outer), str(area)])
 	app.clear_notice()
 func press_windows(keys: Array) -> void:
 	var command := "import ctypes,sys,time; u=ctypes.windll.user32; keys=list(map(int,sys.argv[1:])); [u.keybd_event(k,0,0,0) for k in keys]; time.sleep(.12); [u.keybd_event(k,0,2,0) for k in reversed(keys)]"

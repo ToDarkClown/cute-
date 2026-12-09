@@ -132,9 +132,13 @@ var arcade_grip_pressed := false
 var arcade_resize_origin := Vector2i.ZERO
 var arcade_resize_initial_size := Vector2i.ZERO
 var last_main_window_size := Vector2i.ZERO
+var last_main_window_position := Vector2i.ZERO
 var main_aspect_guarding := false
 var main_aspect_dirty := false
 var main_aspect_wait := 0.0
+var main_aspect_frames := 0
+var main_was_moving_or_sizing := false
+var arcade_aspect_queued := false
 var card_stage := false
 var card_opening: Control
 var tooltip_style := TooltipStyle.new()
@@ -946,10 +950,21 @@ func set_companion_scale(mode: String, value: float) -> void:
 	if model.state.mode==mode and not minimized_to_tray and not desktop_view.activity_open():resize_companion()
 	commit("", "")
 
+func main_window_chrome() -> Vector2i:
+	var chrome := Vector2i(16, 40)
+	if DisplayServer.get_name() == "headless":
+		return chrome
+	var main := get_window()
+	if main.mode == Window.MODE_WINDOWED and main.visible:
+		var diff := DisplayServer.window_get_size_with_decorations(main.get_window_id()) - main.size
+		if diff.x >= 0 and diff.y >= 0 and diff.x < 120 and diff.y < 160:
+			chrome = Vector2i(diff.x, diff.y if diff.y > 0 else 40)
+	return chrome
+
 func main_window_limit() -> Vector2i:
 	var area := DisplayServer.screen_get_usable_rect(get_window().current_screen)
 	if not area.has_area():return Vector2i(1600,900)
-	return (area.size-Vector2i(0,40)).clamp(MAIN_MIN_SIZE,Vector2i(16384,16384))
+	return (area.size - main_window_chrome()).clamp(MAIN_MIN_SIZE, Vector2i(16384, 16384))
 
 func main_window_scale(extent: Vector2i) -> float:
 	return minf(extent.x/float(MAIN_CANVAS.x),extent.y/float(MAIN_CANVAS.y))
@@ -959,6 +974,13 @@ func main_window_extent(factor: float) -> Vector2i:
 	var min_factor := main_window_scale(MAIN_MIN_SIZE)
 	var max_factor := maxf(min_factor, main_window_scale(limit))
 	return Vector2i((Vector2(MAIN_CANVAS) * clampf(factor, min_factor, max_factor)).round())
+
+func main_window_is_proportional(extent: Vector2i) -> bool:
+	var limit := main_window_limit()
+	if extent.x < MAIN_MIN_SIZE.x or extent.y < MAIN_MIN_SIZE.y or extent.x > limit.x or extent.y > limit.y:
+		return false
+	var want := float(MAIN_CANVAS.x) / float(MAIN_CANVAS.y)
+	return absf(float(extent.x) - float(extent.y) * want) <= 1.5
 
 func main_aspect_extent(extent: Vector2i, previous: Vector2i) -> Vector2i:
 	var logical := Vector2(MAIN_CANVAS)
@@ -973,52 +995,159 @@ func main_aspect_extent(extent: Vector2i, previous: Vector2i) -> Vector2i:
 		factor = float(extent.y) / logical.y
 	return main_window_extent(factor)
 
+func clamp_main_window_to_screen(main: Window) -> void:
+	if main == null or main.mode != Window.MODE_WINDOWED or not main.visible or DisplayServer.get_name() == "headless":
+		return
+	var screen := clampi(main.current_screen, 0, DisplayServer.get_screen_count() - 1)
+	var area := DisplayServer.screen_get_usable_rect(screen)
+	if not area.has_area():
+		return
+	var outer_pos := DisplayServer.window_get_position_with_decorations(main.get_window_id())
+	var outer_size := DisplayServer.window_get_size_with_decorations(main.get_window_id())
+	var top_left_pad := main.position - outer_pos
+	var bottom_right_pad := (outer_pos + outer_size) - (main.position + main.size)
+	if top_left_pad.x < 0 or top_left_pad.y < 0 or top_left_pad.x > 64 or top_left_pad.y > 128:
+		top_left_pad = Vector2i(8, 31)
+	if bottom_right_pad.x < 0 or bottom_right_pad.y < 0 or bottom_right_pad.x > 64 or bottom_right_pad.y > 64:
+		bottom_right_pad = Vector2i(8, 8)
+	var min_pos := area.position + top_left_pad
+	var max_pos := Vector2i(
+		maxi(min_pos.x, area.end.x - main.size.x - bottom_right_pad.x),
+		maxi(min_pos.y, area.end.y - main.size.y - bottom_right_pad.y))
+	var clamped := Vector2i(
+		clampi(main.position.x, min_pos.x, max_pos.x),
+		clampi(main.position.y, min_pos.y, max_pos.y))
+	if main.position != clamped:
+		main.position = clamped
+
 func on_main_window_resized() -> void:
 	if applying_window or main_aspect_guarding or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
 		return
 	var main := get_window()
 	if main.mode != Window.MODE_WINDOWED or not main.visible:
+		main_aspect_dirty = false
+		main_aspect_frames = 0
+		main_aspect_wait = 0.0
+		return
+	var current := main.size
+	if current.x <= 0 or current.y <= 0:
+		return
+	if main_window_is_proportional(current):
+		last_main_window_size = current
+		last_main_window_position = main.position
+		main_size = current
+		main_position = main.position
+		main_aspect_dirty = false
+		main_aspect_frames = 0
+		main_aspect_wait = 0.0
+		return
+	# Never call main.size = ... synchronously inside size_changed (WM_SIZE):
+	# on Windows gl_compatibility, re-entrant MoveWindow lets the outer WM_SIZE
+	# overwrite the OpenGL context size back to the stale wide rect, producing a
+	# black top bar, vertical squashing and right-edge clipping.
+	main_aspect_dirty = true
+	main_aspect_wait = 0.0
+	main_aspect_frames = 0
+
+func apply_main_aspect() -> void:
+	if applying_window or main_aspect_guarding or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
+		return
+	var main := get_window()
+	if main.mode != Window.MODE_WINDOWED or not main.visible:
+		main_aspect_dirty = false
+		main_aspect_frames = 0
+		main_aspect_wait = 0.0
 		return
 	var current := main.size
 	if current.x <= 0 or current.y <= 0:
 		return
 	var target := main_aspect_extent(current, last_main_window_size)
-	if absi(current.x - target.x) <= 1 and absi(current.y - target.y) <= 1:
-		last_main_window_size = current
-		main_size = current
-		main_aspect_dirty = false
-		return
-	main_aspect_dirty = true
+	var anchored_position := main.position
+	if last_main_window_size != Vector2i.ZERO:
+		var prev_end := last_main_window_position + last_main_window_size
+		var cur_end := main.position + current
+		if absi(cur_end.x - prev_end.x) <= 2 and absi(main.position.x - last_main_window_position.x) > 2:
+			anchored_position.x = cur_end.x - target.x
+		if absi(cur_end.y - prev_end.y) <= 2 and absi(main.position.y - last_main_window_position.y) > 2:
+			anchored_position.y = cur_end.y - target.y
+	main_aspect_dirty = false
+	main_aspect_frames = 0
 	main_aspect_wait = 0.0
+	if absi(current.x - target.x) <= 1 and absi(current.y - target.y) <= 1 and main_window_is_proportional(current):
+		last_main_window_size = current
+		last_main_window_position = main.position
+		main_size = current
+		main_position = main.position
+		return
 	main_aspect_guarding = true
 	main.size = target
+	if main.position != anchored_position:
+		main.position = anchored_position
+	clamp_main_window_to_screen(main)
 	last_main_window_size = main.size
+	last_main_window_position = main.position
 	main_size = main.size
+	main_position = main.position
 	main_aspect_guarding = false
 
 func guard_main_geometry(dt: float) -> void:
-	if not main_aspect_dirty or applying_window or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
+	if applying_window or main_aspect_guarding or small_mode() or minimized_to_tray or DisplayServer.get_name() == "headless":
+		main_was_moving_or_sizing = false
 		return
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	var main := get_window()
+	if main.mode != Window.MODE_WINDOWED or not main.visible:
+		main_aspect_dirty = false
+		main_aspect_frames = 0
 		main_aspect_wait = 0.0
+		main_was_moving_or_sizing = false
 		return
+	if boss_key.ready and boss_key.in_move_size:
+		main_was_moving_or_sizing = true
+		main_aspect_wait = 0.0
+		main_aspect_frames = 0
+		return
+	var just_finished_drag := main_was_moving_or_sizing
+	main_was_moving_or_sizing = false
+	if not main_aspect_dirty:
+		if main_window_is_proportional(main.size):
+			last_main_window_size = main.size
+			last_main_window_position = main.position
+			main_size = main.size
+			main_position = main.position
+			return
+		main_aspect_dirty = true
+		main_aspect_wait = 0.0
+		main_aspect_frames = 0
+	if not just_finished_drag and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		main_aspect_wait = 0.0
+		main_aspect_frames = 0
+		return
+	main_aspect_frames += 1
 	main_aspect_wait += dt
-	if main_aspect_wait < 0.08:
-		return
-	main_aspect_dirty = false
-	on_main_window_resized()
+	if not just_finished_drag:
+		if boss_key.ready:
+			if main_aspect_frames < 2:
+				return
+		elif main_aspect_wait < 0.08:
+			return
+	apply_main_aspect()
 
 func set_main_window_scale(value: float) -> void:
 	var main := get_window()
 	var extent := main_window_extent(value)
 	if main.mode==Window.MODE_WINDOWED and main.size==extent:return
 	main_aspect_guarding = true
+	main_aspect_dirty = false
+	main_aspect_frames = 0
+	main_aspect_wait = 0.0
 	main.mode=Window.MODE_WINDOWED
 	main.size=extent
+	clamp_main_window_to_screen(main)
 	clamp_window()
 	main_size=main.size
 	last_main_window_size=main.size
 	main_position=main.position
+	last_main_window_position=main.position
 	main_aspect_guarding = false
 	commit("", "")
 func arcade_scale() -> float:
@@ -1106,16 +1235,26 @@ func remember_arcade_size() -> void:
 	var logical := companion_window.content_scale_size
 	var extent := companion_window.size
 	if logical.x > 0 and logical.y > 0 and absf(extent.x - extent.y * float(logical.x) / float(logical.y)) > 1.5:
+		if not arcade_aspect_queued:
+			arcade_aspect_queued = true
+			call_deferred("apply_arcade_aspect")
+		return
+	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
+	sizes[str(logical)]=[extent.x,extent.y]
+	model.state.settings.arcade_window_sizes=sizes
+
+func apply_arcade_aspect() -> void:
+	arcade_aspect_queued = false
+	if applying_window or not is_instance_valid(desktop_view) or not desktop_view.activity_open() or not small_mode():return
+	var logical := companion_window.content_scale_size
+	var extent := companion_window.size
+	if logical.x > 0 and logical.y > 0 and absf(extent.x - extent.y * float(logical.x) / float(logical.y)) > 1.5:
 		var area := DisplayServer.screen_get_usable_rect(companion_window.current_screen)
 		var logical_vec := Vector2(logical)
 		var factor := Vector2(extent).dot(logical_vec) / logical_vec.length_squared()
 		var snapped := arcade_extent(logical, factor, area.size)
 		if snapped != extent:
 			companion_window.size = snapped
-			return
-	var sizes: Dictionary=model.state.settings.get("arcade_window_sizes",{})
-	sizes[str(logical)]=[extent.x,extent.y]
-	model.state.settings.arcade_window_sizes=sizes
 
 func setup_arcade_resize_grip() -> void:
 	var grip := Control.new()
@@ -1158,6 +1297,12 @@ func place_grip_rect(grip: Control, mode: String) -> void:
 		top = -34.0
 		right = -10.0
 		bottom = -8.0
+	elif mode == "reels":
+		# 新摇杆机台外壳右下角为大圆角黄铜边，手柄落在底角红漆弯边正中，避开螺钉与外透明角。
+		left = -43.0
+		top = -41.0
+		right = -19.0
+		bottom = -19.0
 	if is_equal_approx(grip.offset_left, left) and is_equal_approx(grip.offset_top, top) \
 			and is_equal_approx(grip.offset_right, right) and is_equal_approx(grip.offset_bottom, bottom):
 		return
@@ -1172,6 +1317,8 @@ func grip_mode(arcade_open: bool) -> String:
 	var activity: Dictionary = model.state.camp.activity
 	if String(activity.get("kind", "")) == "play_pinball":
 		return "pinball"
+	if String(activity.get("kind", "")) == "play_slots":
+		return "reels"
 	# 只有现代泡泡龙机柜在右下角留了角垫；旧版泡泡龙保持原手柄位置。
 	if activity.has("bubble"):
 		return "bubble"
@@ -1258,7 +1405,10 @@ func remember_window() -> void:
 	var win=current_window()
 	if not win.visible or win.mode==Window.MODE_MINIMIZED:return
 	var area=DisplayServer.screen_get_usable_rect(win.current_screen)
-	var record={"size":[win.size.x,win.size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen),"screen":[area.position.x,area.position.y,area.size.x,area.size.y],"margins":[area.end.x-win.position.x-win.size.x,area.end.y-win.position.y-win.size.y]}
+	var recorded_size: Vector2i = win.size
+	if not small_mode() and win.mode == Window.MODE_WINDOWED and not main_window_is_proportional(recorded_size):
+		recorded_size = main_aspect_extent(recorded_size, last_main_window_size)
+	var record={"size":[recorded_size.x,recorded_size.y],"position":[win.position.x,win.position.y],"dpi":DisplayServer.screen_get_dpi(win.current_screen),"screen":[area.position.x,area.position.y,area.size.x,area.size.y],"margins":[area.end.x-win.position.x-recorded_size.x,area.end.y-win.position.y-recorded_size.y]}
 	if desktop_overlay():
 		var key: String = model.state.mode + "_window"
 		if model.state.mode == "pet" and pet_anchor != null:
@@ -1811,7 +1961,7 @@ func update_audio_mix() -> void:
 	audio.volume = .65 if is_arcade else 1.0
 	audio.desktop = scope != "main" and not is_arcade
 	audio.desktop_mute = scope == "pet" and model.state.camp.pet_life.mode != "free"
-	audio.main_story_active = scope == "main"
+	audio.main_story_active = scope == "main" and not is_arcade
 
 func minimize_arcade_window() -> void:
 	if not arcade_audio_kind().is_empty():
@@ -2009,6 +2159,9 @@ func apply_mode(opening_position: Variant = null) -> void:
 			var extent := main_window_extent(main_window_scale(main_size))
 			if main.size!=extent:main.size=extent
 			last_main_window_size = main.size
+			main_aspect_dirty = false
+			main_aspect_frames = 0
+			main_aspect_wait = 0.0
 		if opening_position != null and main.position!=opening_position:
 			main.position = opening_position
 		elif opening_position == null and restoring and main.position!=main_position:
@@ -2016,6 +2169,11 @@ func apply_mode(opening_position: Variant = null) -> void:
 		focused=true
 		if main_view.visible and not card_stage:main_view.refresh()
 	clamp_window()
+	if not small:
+		var main_after := get_window()
+		if main_after.mode == Window.MODE_WINDOWED and main_after.visible and main_window_is_proportional(main_after.size):
+			last_main_window_size = main_after.size
+			last_main_window_position = main_after.position
 	if overlay and model.state.mode == "pet":
 		if pet_anchor == null:
 			pet_anchor = desktop_foot()
@@ -2047,6 +2205,9 @@ func clamp_window() -> void:
 	var win=current_window();var screen=clampi(win.current_screen,0,DisplayServer.get_screen_count()-1);var area=DisplayServer.screen_get_usable_rect(screen)
 	if not area.has_area():return
 	if win.mode==Window.MODE_MINIMIZED:return
+	if not small_mode():
+		clamp_main_window_to_screen(win)
+		return
 	# Keep the arcade resize grip on screen even when opening from a pet near the edge.
 	var fits := area.encloses(Rect2i(win.position, win.size)) if small_mode() and (desktop_view.activity_open() or desktop_overlay()) else area.has_point(win.position)
 	if arcade_opening_position != win.position or not fits:

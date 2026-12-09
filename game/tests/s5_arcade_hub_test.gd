@@ -107,7 +107,9 @@ func run() -> void:
 	for extent in [Vector2i(960, 540), Vector2i(1440, 720), Vector2i(960, 720)]:
 		root.size = extent
 		await frames()
-		check(root.size == extent and app.arcade_hub.size == Vector2(1280, 720), "hub tracks native main resize: " + str(extent))
+		var ratio_ok: bool = (DisplayServer.get_name() == "headless" and root.size == extent) \
+			or absf(float(root.size.x) - float(root.size.y) * 16.0 / 9.0) <= 1.5
+		check(ratio_ok and app.arcade_hub.size == Vector2(1280, 720), "hub tracks proportional main resize: " + str(extent) + " -> " + str(root.size))
 	send_key(root, KEY_ESCAPE)
 	check(not app.arcade_hub_open and app.main_view.visible and app.model.state.battle == prep, "Escape returns to intact preparation")
 	check(app.main_view.board.size == Vector2(960, 540), "battlefield coordinates are preserved")
