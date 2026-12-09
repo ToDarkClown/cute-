@@ -59,9 +59,12 @@ func setup(view: Control) -> void:
 	material = cabinet.reel_shell_mask(cabinet.REEL_SHIFT)
 	if coin_texture == null:
 		coin_texture = make_coin_texture()
-	reward_label = make_label(Rect2(cabinet.ReelCabinet.RAIL.position - cabinet.REEL_SHIFT, cabinet.ReelCabinet.RAIL.size).grow(-6.0), 24)
+	var rail_local := Rect2(cabinet.ReelCabinet.RAIL_INNER.position - cabinet.REEL_SHIFT + Vector2(0.0, -2.5),
+		cabinet.ReelCabinet.RAIL_INNER.size)
+	reward_label = make_label(rail_local, 18)
 	reward_label.add_theme_color_override("font_color", Kit.COIN_LIGHT)
-	title_label = make_label(Rect2(122, 92, 220, 42), 22)
+	var win_local := Rect2(cabinet.ReelCabinet.WINDOW.position - cabinet.REEL_SHIFT, cabinet.ReelCabinet.WINDOW.size)
+	title_label = make_label(Rect2(win_local.get_center().x - 110.0, win_local.position.y - 18.0, 220.0, 34.0), 20)
 	for i in range(3):
 		var voice := AudioStreamPlayer.new()
 		voice.bus = cabinet.app.audio.ARCADE_BUS
@@ -412,14 +415,22 @@ func draw_rays(target: Control, center: Vector2, count: int, inner: float, outer
 			tip, center + (axis * inner - spread) * stretch]),
 			PackedColorArray([Color(GOLD, alpha), Color(GOLD, 0), Color(GOLD, alpha)]))
 
+func board_center() -> Vector2:
+	return cabinet.ReelCabinet.GLASS.get_center() - position
+
 func draw_cabinet() -> void:
 	var age := time - resonance
 	if profile.bulbs == 0 or age < 0.0:
 		return
 	var fade := finish_fade()
-	var perimeter := PackedVector2Array([Vector2(4, 117), Vector2(436, 117), Vector2(440, 121),
-		Vector2(440, 407), Vector2(436, 411), Vector2(4, 411), Vector2(0, 407),
-		Vector2(0, 121), Vector2(4, 117)])
+	var frame := Rect2(cabinet.ReelCabinet.WINDOW.position - position, cabinet.ReelCabinet.WINDOW.size).grow(-7.0)
+	var c := 8.0
+	var perimeter := PackedVector2Array([
+		Vector2(frame.position.x + c, frame.position.y), Vector2(frame.end.x - c, frame.position.y),
+		Vector2(frame.end.x, frame.position.y + c), Vector2(frame.end.x, frame.end.y - c),
+		Vector2(frame.end.x - c, frame.end.y), Vector2(frame.position.x + c, frame.end.y),
+		Vector2(frame.position.x, frame.end.y - c), Vector2(frame.position.x, frame.position.y + c),
+		Vector2(frame.position.x + c, frame.position.y)])
 	var bulbs: int = int(profile.bulbs) / (2 if reduced_fx else 1)
 	for i in range(bulbs):
 		var fraction := float(i) / bulbs
@@ -429,12 +440,12 @@ func draw_cabinet() -> void:
 		draw_circle(point, 4.5, Color(GOLD, alpha * .28), true, -1, true)
 		draw_circle(point, 1.9, Color(WHITE_GOLD, alpha), true, -1, true)
 	var warmth := sin(PI * clampf(age / .57, 0, 1)) * fade
-	draw_arc(cabinet.ReelCabinet.BASE - position, 37, 0, TAU, 48, Color(GOLD, warmth * .65), 3.0, true)
+	draw_arc(cabinet.ReelCabinet.BASE - position, 44.0, 0, TAU, 48, Color(GOLD, warmth * .65), 3.0, true)
 	var rail := reward_label.get_rect()
 	draw_line(Vector2(rail.position.x + 8, rail.end.y), Vector2(rail.end.x - 8, rail.end.y),
 		Color(GOLD, warmth * .34), 1.5, true)
 	if time >= burst:
-		draw_rays(self, REWARD + Vector2(0, 11), profile.rays / (2 if reduced_fx else 1), 97.0, 204.0,
+		draw_rays(self, board_center(), profile.rays / (2 if reduced_fx else 1), 97.0, 204.0,
 			(1.0 - smoothstep(.05, .60, time - burst)) * .65 * fade, .17)
 	if title_label.visible:
 		var at := title_label.get_rect().get_center()
@@ -457,6 +468,9 @@ func draw_coins() -> void:
 	var age := time - burst
 	if age < 0.0:
 		return
+	var origin := board_center()
+	var shell_local := Rect2(cabinet.ReelCabinet.SHELL.grow(-8.0).position - position,
+		cabinet.ReelCabinet.SHELL.grow(-8.0).size)
 	var destination: Vector2 = cabinet.counter.get_rect().get_center() - position
 	for i in range(coin_traits.size()):
 		var traits := coin_traits[i]
@@ -466,11 +480,11 @@ func draw_coins() -> void:
 			continue
 		var t := local_time / life
 		var velocity := coin_velocities[i]
-		var point := REWARD + velocity * local_time + Vector2(0, 420.0 * local_time * local_time)
+		var point := origin + velocity * local_time + Vector2(0, 420.0 * local_time * local_time)
 		if i % 4 != 0:
 			var pull := pow(clampf((t - .30) / .70, 0, 1), 2.3)
 			point = point.lerp(destination, pull) + Vector2(36.0 * sin(traits.y), -37.0) * sin(PI * pull)
-		if not Rect2(15, 16, 650, 519).has_point(point):
+		if not shell_local.has_point(point):
 			continue
 		var spin := cos(traits.y + local_time * traits.z)
 		var alpha := (1.0 - smoothstep(.83, 1.0, t)) * .95
@@ -497,12 +511,14 @@ func draw_reel_light(target: Control) -> void:
 	if age >= 0.0:
 		if full_board:
 			var wave := clampf(age / .48, 0, 1)
+			var glass_local := Rect2(cabinet.ReelCabinet.GLASS.position - cabinet.REEL_SHIFT,
+				cabinet.ReelCabinet.GLASS.size)
 			for layer in range(2 if reduced_fx else 3):
-				var radius := lerpf(35.0, 239.0 - 21.0 * layer, ease(wave, .53))
-				target.draw_arc(Vector2(220, 265), radius, 0, TAU, 48,
+				var radius := lerpf(35.0, 245.0 - 21.0 * layer, ease(wave, .53))
+				target.draw_arc(glass_local.get_center(), radius, 0, TAU, 48,
 					Color(GOLD, (1.0 - wave) * (.52 - layer * .12)), 2.3, true)
 			if wave < 1.0:
-				target.draw_rect(Rect2(0, 113, 440, 300), Color(GOLD, sin(PI * wave) * .10))
+				target.draw_rect(glass_local, Color(GOLD, sin(PI * wave) * .10))
 	target.draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:

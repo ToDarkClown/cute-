@@ -1,10 +1,10 @@
 {
   "id": "s5_cabinet_art",
   "approval": {
-    "date": "2026-12-03",
+    "date": "2026-12-09",
     "status": "approved",
     "source": "Project owner confirmed in the cabinet artwork review that the references are GPT-generated and approved for use.",
-    "scope": "The existing 99 fruit PNGs and five reel PNGs in the reviewed inventory, including their cabinet derivatives."
+    "scope": "The existing 99 fruit PNGs and 36 pastoral slot reel PNGs in the reviewed inventory, including their cabinet derivatives."
   },
   "kits": {
     "fruit": {
@@ -1003,57 +1003,367 @@
       ]
     },
     "reel": {
-      "reference_kit": "slot_machine_reference_kit/target_reference.png",
+      "reference_kit": "田园摇杆老虎机_Godot素材包",
       "images": [
+        {
+          "file": "cabinet_shell.png",
+          "canvas": [
+            2240,
+            2120
+          ],
+          "sha256": "ab9700951916d650a8d9fd84f6107a00b31fc31a3061cf9b61aa6c08c8ba4837",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "console_fascia.png",
+          "canvas": [
+            1968,
+            578
+          ],
+          "sha256": "6b4130dc88112ea50caab4578ead443a6669edef0cf149482f6b00903e0d8fa5",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "exit_button_disabled.png",
+          "canvas": [
+            102,
+            100
+          ],
+          "sha256": "ac023058bbacc3dd91dbaec717808c239a7296449fb3d292f06de7249573b395",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "exit_button_normal.png",
+          "canvas": [
+            102,
+            100
+          ],
+          "sha256": "ed9c8d22ffb2b86b25159a1481ebc80832b14b42474d2b29a77fc9903212bf5b",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "exit_button_pressed.png",
+          "canvas": [
+            102,
+            100
+          ],
+          "sha256": "19afb00e67cc795d0791bedf6d6e1cb8654a4f60395c67601445280cb5de6c88",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "floral_sprig_left.png",
+          "canvas": [
+            226,
+            158
+          ],
+          "sha256": "1ad4356e82fcb3fe04fa5b2713600a4763e373b2bfd8e975dbdce55d6526398d",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "floral_sprig_right.png",
+          "canvas": [
+            226,
+            158
+          ],
+          "sha256": "9fb93ea915216f515cae7e0488c3ff679f19ee4d30e974704070778aa89c65b9",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "footer_blooms.png",
+          "canvas": [
+            164,
+            114
+          ],
+          "sha256": "d4295389cb37f1286ba282f8c70a7e16979777f79ed96ed480f51fcd4a0147a4",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "lamp_off.png",
+          "canvas": [
+            72,
+            72
+          ],
+          "sha256": "ad923513bff6e5568cd786595e9f5fe6a3070bf0720c8bc71b914c6fa6eb3b32",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "lamp_on.png",
+          "canvas": [
+            72,
+            72
+          ],
+          "sha256": "a7a815e9dd702e9c81828c9a57372a66af5e98ed521a022897172642c2bf3e11",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
         {
           "file": "lever_ball.png",
           "canvas": [
-            112,
-            112
+            214,
+            226
           ],
-          "sha256": "b9b9051108024e7c1f860d35b7693f4b5155d0cda660ca58b8e43e28323f8654",
+          "sha256": "3f243ef064f76fed695c85cc01e93cf034553bb01fc771d799edb2b53b358c46",
           "use": "runtime",
-          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
         },
         {
           "file": "lever_base.png",
           "canvas": [
-            174,
-            174
+            354,
+            332
           ],
-          "sha256": "1a45a947abb1fd6c2f81d922a256a2695b0783b54314a0d9f7d0b8fc07a90358",
+          "sha256": "8ad09209380dd7f947ac07b3f507fe2c098d59f581cc99dc1b6fa0eff0bd1234",
           "use": "runtime",
-          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "lever_plate.png",
+          "canvas": [
+            528,
+            932
+          ],
+          "sha256": "fc6546427549f6277dad0a4cb4988cf19b7066fa765223d1c3f64d71f2e82a16",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
         },
         {
           "file": "lever_shaft.png",
           "canvas": [
-            29,
-            134
+            74,
+            494
           ],
-          "sha256": "4d324f49372d698b13145e59743a6a6983876ae4f40e34e3c52957731903d962",
+          "sha256": "918cbab472f6c923b8207a51639a3a7974bd24c21b3ccff21fd410d8ad925aff",
           "use": "runtime",
-          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
         },
         {
           "file": "marquee.png",
           "canvas": [
-            428,
-            65
+            1216,
+            184
           ],
-          "sha256": "480458d185fe1102d5f33ca2336c94eb603da3415026e89d1089f129ae5e8538",
+          "sha256": "a3b8fd465625600c95c511e70422e336dd8f29238008d50d24ac43136a718072",
           "use": "runtime",
-          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
         },
         {
-          "file": "pull_button.png",
+          "file": "notice_wood.png",
           "canvas": [
-            356,
-            109
+            446,
+            348
           ],
-          "sha256": "f518de300cc3a6a8f2f4c907f9338cff3eb36211d1e241746f1c3ba30b190a25",
+          "sha256": "42a707888b88c8b7aa11bd047af51568e5ddbf3f4999d4d9a4be2b206eea8cff",
           "use": "runtime",
-          "source": "Cut from the approved GPT-generated reference; retained project cutout or revised mask."
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "payline_plate.png",
+          "canvas": [
+            778,
+            364
+          ],
+          "sha256": "01ed110d4d6afe19501fbc99e2fe4b006cd1b3931ffdb1f6a254e8da2db684ed",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "payout_meter.png",
+          "canvas": [
+            948,
+            140
+          ],
+          "sha256": "d2c0741bf1128a12437ef6702158f23e30c94f0895eb14294bfc8cbb39df2d5c",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "pull_button_disabled.png",
+          "canvas": [
+            640,
+            206
+          ],
+          "sha256": "3a6ca2061958dca85b42311836be39f9aff5a9e208b2f3d774272d8f3f7d9fc4",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "pull_button_normal.png",
+          "canvas": [
+            640,
+            206
+          ],
+          "sha256": "569c402da9ba8a6674ddb8d1beb399a5d00dcfba8c314080d477a186e6df653a",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "pull_button_pressed.png",
+          "canvas": [
+            640,
+            206
+          ],
+          "sha256": "19408d163eee9f22cb65333b6e7ded99dbcfa21c562b8cba5164ce2f805573a5",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "reel_bezel.png",
+          "canvas": [
+            1450,
+            932
+          ],
+          "sha256": "c9345ec15795b27f4be119586b8eae4b3b68391b4d913db5d347ac8d8a8166e7",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "reel_glass_reflection.png",
+          "canvas": [
+            1330,
+            124
+          ],
+          "sha256": "219991a9d7f1b35d8a7ff8d51d22af5be98c7ec8cfda349a6f6d05a79b40d131",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "reel_well.png",
+          "canvas": [
+            1450,
+            932
+          ],
+          "sha256": "d221e3014fbd7203edb49b1a44379507e8366c9515d7c64b96dca449288bdd1f",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "result_plate.png",
+          "canvas": [
+            984,
+            124
+          ],
+          "sha256": "7045425502a0ac063bf337f912eda84c42faf5ba429494bc2f19bf70271bc331",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "scalloped_canopy.png",
+          "canvas": [
+            1998,
+            224
+          ],
+          "sha256": "69e5599c3087ae24acf8292bf8b7976ca12c8c43ffd9d8ab3cd4eb5effff3367",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "stake_plate.png",
+          "canvas": [
+            912,
+            124
+          ],
+          "sha256": "6d96d93191fbd6842c52da69b7aae781ad2d7d5ace980ed53c4a3d9fd1fffd5d",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "subtitle_plate.png",
+          "canvas": [
+            744,
+            76
+          ],
+          "sha256": "0406d243f4a97e83b3c69da9f87d01d53c51e0faf2d81f158e00de0f5405acf1",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "tile_cream.png",
+          "canvas": [
+            420,
+            256
+          ],
+          "sha256": "66269642d7ed262bc5e8bedcd5b7b7af6dbb0711b1e3753564bc4ab4807d5e6f",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "tile_highlight.png",
+          "canvas": [
+            420,
+            256
+          ],
+          "sha256": "4729a131f46cd25bc8e839b69e574b370bd276b4383796c7c5f30e2b0241626d",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "tile_lilac.png",
+          "canvas": [
+            420,
+            256
+          ],
+          "sha256": "0c0e3383e1f1533ab464acbf73d2463ff27953cb29342bd47995c33d961fe314",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "tile_mint.png",
+          "canvas": [
+            420,
+            256
+          ],
+          "sha256": "170aa8c2dcd0aca811d887f7e2339f94ea364b86257ee2ff0f1f8edda513b926",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "utility_button_disabled.png",
+          "canvas": [
+            308,
+            120
+          ],
+          "sha256": "65faf2a33d5c0592b6e8524ecc39cf21cf83469d6fccb922ff1ce389e886b91f",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "utility_button_normal.png",
+          "canvas": [
+            308,
+            120
+          ],
+          "sha256": "0f3b0e292b8d0910d478fdbee91d981a7d07cd795c1bdd9019f63c2ab23e198e",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "utility_button_pressed.png",
+          "canvas": [
+            308,
+            120
+          ],
+          "sha256": "2db28e88f798d65e57efe7bc0f2f603315d01a40522804f4de3e165d0d96dd61",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
+        },
+        {
+          "file": "wallet_meter.png",
+          "canvas": [
+            948,
+            140
+          ],
+          "sha256": "d2c0741bf1128a12437ef6702158f23e30c94f0895eb14294bfc8cbb39df2d5c",
+          "use": "runtime",
+          "source": "Supplied pastoral slot cabinet UI asset pack (田园摇杆老虎机_Godot素材包)."
         }
       ]
     }

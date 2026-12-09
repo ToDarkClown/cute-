@@ -122,12 +122,12 @@ const PANEL_TINTS := [
 ]
 const PORTRAIT_SCALE := [1.0, 1.14, 0.95, 1.0, 1.0, 1.02, 0.94, 0.92]
 
-const REEL_SIZE = Vector2(124, 84)
-const REEL_STEP = Vector2(132, REEL_SIZE.y)
-const REEL_TILE_SIZE = REEL_SIZE - Vector2(0, 4)
-const REEL_ICON_SIZE = Vector2(66, 66)
-const REEL_ORIGIN = Vector2(26, 137)
-const REEL_SHIFT := Vector2(40, 81)
+const REEL_SIZE = Vector2(ReelCabinet.REEL_TILE_SIZE.x, ReelCabinet.REEL_TILE_STEP.y)
+const REEL_STEP = ReelCabinet.REEL_TILE_STEP
+const REEL_TILE_SIZE = ReelCabinet.REEL_TILE_SIZE
+const REEL_ICON_SIZE = ReelCabinet.REEL_ICON_SIZE
+const REEL_ORIGIN = ReelCabinet.REEL_TILE_ORIGIN
+const REEL_SHIFT = ReelCabinet.GLASS.position
 const LAMP_ORIGIN = Vector2(25, 118)
 const LAMP_STEP = Vector2(92, 41)
 const LAMP_SIZE = Vector2(79, 36)
@@ -307,20 +307,20 @@ class ConsoleLayer extends Control:
 		if not view.fruit_preview.is_empty():
 			view.draw_preview_ribbon(self)
 
-## 一格转轮符号：面板自己画亚克力材质，图标与高亮圈是它的子节点。
-## 材质必须画在 Panel 自身上——用 `show_behind_parent` 的子层会绕过滚轮的裁切。
+## 一格转轮符号：使用素材包的瓦片贴图，图标与高亮圈是它的子节点。
 class ReelTile extends Panel:
-	var tint := Color("f3cdac")
+	var symbol := -1
 
-	func apply(next: Color) -> void:
-		if next == tint:
+	func apply(next: int) -> void:
+		if next == symbol:
 			return
-		tint = next
+		symbol = next
 		queue_redraw()
 
 	func _draw() -> void:
-		ReelCabinet.acrylic_face(self,
-			Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3)), tint)
+		var texture := ReelCabinet.tile_texture(maxi(0, symbol))
+		if texture != null:
+			draw_texture_rect(texture, Rect2(Vector2.ZERO, size), false)
 
 func setup(controller: Node, parent_view: Control) -> void:
 	app = controller
@@ -368,14 +368,14 @@ func setup(controller: Node, parent_view: Control) -> void:
 		var mask := fruit_frame_material(true)
 		mask.set_shader_parameter("backdrop_offset_y", float(FRUIT_HEADER))
 		paint.material = mask
+		owner_view.add_arcade_toolbar(self, canvas_size.x - 24, 12)
 	else:
-		paint.material = reel_shell_mask()
-		var surround := Control.new()
-		surround.mouse_filter = MOUSE_FILTER_IGNORE
-		surround.z_index = 3
-		surround.draw.connect(func(): ReelCabinet.outer_trim(surround))
-		add_child(surround)
-	owner_view.add_arcade_toolbar(self, canvas_size.x - 24, 12)
+		# 新摇杆机台外壳本身自带完整透明圆角与阴影，不再叠加程序裁切或程序外框。
+		backdrop.position = Vector2.ZERO
+		backdrop.size = canvas_size
+		paint.position = Vector2.ZERO
+		owner_view.add_arcade_toolbar(self, ReelCabinet.TOOLBAR_RIGHT, ReelCabinet.TOOLBAR_TOP, ReelCabinet.TOOLBAR_SIZE)
+		dress_reel_toolbar()
 	get_window().focus_exited.connect(stop_repeat)
 	# 顶部金币读数由数码管绘制；这个 Label 只作为数值镜像，供金币飞行定位与
 	# 无障碍读取使用，所以位置对齐数字区但本身不显示。
@@ -408,8 +408,46 @@ func reel_shell_mask(offset := Vector2.ZERO) -> ShaderMaterial:
 	var rect := ReelCabinet.SHELL
 	mask.set_shader_parameter("panel_rect", Vector4(
 		rect.position.x - offset.x, rect.position.y - offset.y, rect.size.x, rect.size.y))
-	mask.set_shader_parameter("corner_radius", 24.0)
+	mask.set_shader_parameter("corner_radius", ReelCabinet.SHELL_RADIUS)
 	return mask
+
+func dress_reel_toolbar() -> void:
+	var row := get_node_or_null("ArcadeToolbar") as HBoxContainer
+	if row == null:
+		return
+	var btn_size := ReelCabinet.TOOLBAR_SIZE
+	var gap := ReelCabinet.TOOLBAR_GAP
+	var count := row.get_child_count()
+	row.add_theme_constant_override("separation", int(gap))
+	row.position = Vector2(ReelCabinet.TOOLBAR_RIGHT - (btn_size * count + gap * maxf(0, count - 1)),
+		ReelCabinet.TOOLBAR_TOP)
+	for child in row.get_children():
+		var button := child as Button
+		if button == null:
+			continue
+		button.custom_minimum_size = Vector2(btn_size, btn_size)
+		if button.name == "Exit":
+			button.set_meta("icon_ink", Color(0, 0, 0, 0))
+			for pair in [["normal", "exit_button_normal", Color.WHITE],
+					["hover", "exit_button_normal", Color(1.08, 1.05, 1.02)],
+					["pressed", "exit_button_pressed", Color.WHITE],
+					["hover_pressed", "exit_button_pressed", Color.WHITE],
+					["disabled", "exit_button_disabled", Color.WHITE]]:
+				var texture := ReelCabinet.art(pair[1])
+				if texture != null:
+					var style := StyleBoxTexture.new()
+					style.texture = texture
+					style.modulate_color = pair[2]
+					button.add_theme_stylebox_override(pair[0], style)
+			button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		else:
+			button.set_meta("icon_ink", Color("4e2d13"))
+			for pair in [["normal", "normal"], ["hover", "hover"], ["pressed", "pressed"],
+					["hover_pressed", "pressed"], ["disabled", "disabled"]]:
+				var style := StyleBoxTexture.new()
+				style.texture = ReelCabinet.brass_round_texture(pair[1])
+				button.add_theme_stylebox_override(pair[0], style)
+			button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 ## 子画布也要跟随机身裁切：投影和装饰只允许落在机台以内，不能漏到窗口边缘。
 func clip_to_shell(layer: Control) -> void:
@@ -421,7 +459,7 @@ func clip_to_shell(layer: Control) -> void:
 ## 摇杆机的金币窗是它自己的宽度，金币飞行跟着窗口走。
 func ledger_origin() -> Vector2:
 	if not fruit:
-		return ReelCabinet.WALLET.position + Vector2(ReelCabinet.WALLET.size.x - 120, 32)
+		return ReelCabinet.WALLET_DIGITS.get_center()
 	return WALLET_RECT.position + Vector2(WALLET_RECT.size.x - 150, 26)
 
 func key(title: String, rect: Rect2, action: Callable) -> Button:
@@ -606,7 +644,7 @@ func setup_reels() -> void:
 	reel_viewport.transparent_bg = true
 	reel_viewport.disable_3d = true
 	reel_viewport.gui_disable_input = true
-	reel_viewport.size = Vector2i(aperture.size * 2)
+	reel_viewport.size = Vector2i((aperture.size * 2.0).round())
 	reel_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(reel_viewport)
 	var reel_canvas := Control.new()
@@ -622,8 +660,23 @@ func setup_reels() -> void:
 	var composite := ShaderMaterial.new()
 	composite.shader = preload("res://scripts/garden_guard/shaders/reel_aperture.gdshader")
 	composite.set_shader_parameter("aperture_size", aperture.size)
+	composite.set_shader_parameter("corner_radius", ReelCabinet.GLASS_CORNER_RADIUS)
 	reel_surface.material = composite
 	add_child(reel_surface)
+	var highlight_tex := ReelCabinet.art("tile_highlight")
+	var highlight_style: StyleBox
+	if highlight_tex != null:
+		var tex_style := StyleBoxTexture.new()
+		tex_style.texture = highlight_tex
+		highlight_style = tex_style
+	else:
+		var glow := StyleBoxFlat.new()
+		glow.bg_color = Color.TRANSPARENT
+		glow.border_color = Color("ffe2ac")
+		glow.set_border_width_all(2)
+		glow.set_corner_radius_all(10)
+		glow.anti_aliasing = true
+		highlight_style = glow
 	for col in range(3):
 		var strip := Control.new()
 		strip.mouse_filter = MOUSE_FILTER_IGNORE
@@ -652,15 +705,7 @@ func setup_reels() -> void:
 			var rim := Panel.new()
 			rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			rim.size = tile.size
-			var glow := StyleBoxFlat.new()
-			glow.bg_color = Color.TRANSPARENT
-			glow.border_color = Color("ffe2ac")
-			glow.set_border_width_all(2)
-			glow.set_corner_radius_all(10)
-			glow.shadow_color = Color(1, .78, .38, .55)
-			glow.shadow_size = 7
-			glow.anti_aliasing = true
-			rim.add_theme_stylebox_override("panel", glow)
+			rim.add_theme_stylebox_override("panel", highlight_style)
 			tile.add_child(rim)
 			faces.append(tile)
 		strips_tiles.append(tiles)
@@ -677,7 +722,7 @@ func setup_reels() -> void:
 	reel_glass.size = canvas_size
 	reel_glass.mouse_filter = MOUSE_FILTER_IGNORE
 	reel_glass.z_index = 1
-	reel_glass.draw.connect(func(): ReelCabinet.draw_glass(reel_glass))
+	reel_glass.draw.connect(draw_reel_glass_layer)
 	add_child(reel_glass)
 	clip_to_shell(reel_glass)
 	lever_hit = key("", ReelCabinet.LEVER, start)
@@ -687,7 +732,7 @@ func setup_reels() -> void:
 	lever_hit.button_up.connect(queue_redraw)
 	lever_hit.mouse_entered.connect(queue_redraw)
 	lever_hit.mouse_exited.connect(queue_redraw)
-	start_button = key("摇杆  ↵", ReelCabinet.BIG, start)
+	start_button = key("摇杆", ReelCabinet.BIG, start)
 	var wager := Control.new()
 	wager.name = "ReelWager"
 	wager.position = ReelCabinet.WAGER.position
@@ -709,11 +754,13 @@ func toggle_effects() -> void:
 	light_effects = not light_effects
 	reel_win.reduced_fx = light_effects
 	effects_key.text = tr("轻量特效") if light_effects else tr("完整特效")
+	queue_redraw()
 
 func toggle_shake() -> void:
 	local_shake = not local_shake
 	reel_win.shake_enabled = local_shake
 	shake_key.text = tr("震动开") if local_shake else tr("震动关")
+	queue_redraw()
 
 func skip_reel_win() -> void:
 	reel_win.clear()
@@ -1589,11 +1636,13 @@ func refresh() -> void:
 		reel_lines = preview_lines if not preview_grid.is_empty() else (
 			Rules.winning_lines(a.grid) if motion.is_empty() and a.spun else [])
 
-		start_button.text = tr("跳过庆祝") if reel_win.active else tr("摇杆")
+		start_button.text = tr("跳过庆祝") if reel_win.active else (tr("转动中") if motion == "spin" else tr("摇杆"))
 		lever_hit.tooltip_text = tr("跳过庆祝 · Enter / 空格") if reel_win.active else tr("拉摇杆或按 Enter")
 		start_button.disabled = not allowed or (not reel_win.active and available_amount() < a.stake)
 		lever_hit.disabled = start_button.disabled
 		update_reels(a.grid if preview_grid.is_empty() else preview_grid)
+		if reel_glass != null:
+			reel_glass.queue_redraw()
 	queue_redraw()
 
 func update_reels(grid: Array) -> void:
@@ -1636,7 +1685,7 @@ func update_reels(grid: Array) -> void:
 					highlight = .55
 			if icon.texture != portraits[symbol]:
 				icon.texture = portraits[symbol]
-				face.apply(REEL_COLORS[symbol])
+				face.apply(symbol)
 			icon.scale = Vector2.ONE * bounce
 			icon.material.set_shader_parameter("dim", dim)
 			rim.visible = highlight > 0.0
@@ -1905,9 +1954,9 @@ func paint_backdrop(target: Control) -> void:
 		return
 	draw_shell(target)
 
-## 摇杆机的机身、符号窗、摇杆与控制台底板全部是静态的，一起缓存。
+## 摇杆机的机身、符号窗、摇杆底座与控制台底板全部是静态的，一起缓存。
 func paint_reel_backdrop(target: Control) -> void:
-	ReelCabinet.shell(target, app.ui_theme.default_font, 26 + font_size_bonus)
+	ReelCabinet.shell(target, app.ui_theme.default_font, 28 + font_size_bonus)
 
 ## 外壳：两个机台共用材质语言，但各有自己的布局与挂件。
 ## 水果机保持原样；摇杆机走 `s5_reel_cabinet` 的独立结构。
@@ -1939,21 +1988,11 @@ func draw_side_lamps(_target: Control) -> void:
 ## 每帧重绘的读数：数码管数字与调试提示。
 func draw_shell_readouts() -> void:
 	if not fruit:
-		draw_reel_readout(ReelCabinet.WALLET, app.model.Economy.format(display_balance()),
-			Color("ff7a3c"), 26.0)
-		draw_reel_readout(ReelCabinet.PAYOUT, app.model.Economy.format(reel_shown_payout()),
-			Cabinet.AMBER, 24.0)
+		ReelCabinet.draw_wallet_readout(self, app.model.Economy.format(display_balance()))
+		ReelCabinet.draw_payout_readout(self, app.model.Economy.format(reel_shown_payout()))
 		return
 	draw_led_digits(WALLET_RECT, app.model.Economy.format(display_balance()), Color("ff7a3c"), 28 + font_size_bonus)
 	draw_led_digits(JACKPOT_RECT, jackpot_text(display_jackpot()), Cabinet.AMBER, 28 + font_size_bonus)
-
-## 摇杆机数码窗里的七段数字：左侧留给币种图标，右侧右对齐。
-func draw_reel_readout(rect: Rect2, text: String, tint: Color, indent: float) -> void:
-	var glass := ReelCabinet.glass_of(rect)
-	# 铭条占玻璃顶部 15 px，数字在剩下的一条里撑到最大。
-	var area := Rect2(glass.position + Vector2(8 + indent, 16),
-		Vector2(glass.size.x - 16 - indent, glass.size.y - 18))
-	FruitDepth.readout(self, tex("led_segments_depth"), area, text, tint, .14)
 
 func jackpot_text(amount: int) -> String:
 	var digits_value := str(maxi(0, amount))
@@ -1991,25 +2030,49 @@ func wallet_window() -> Rect2:
 func jackpot_window() -> Rect2:
 	return JACKPOT_RECT
 
+func draw_reel_glass_layer() -> void:
+	ReelCabinet.draw_glass(reel_glass)
+	ReelCabinet.draw_lamps(reel_glass, reel_lamp_states())
+
+func reel_lamp_states() -> Array:
+	var states: Array = []
+	states.resize(ReelCabinet.LAMP_SRC_CENTERS.size())
+	var reduced: bool = app != null and app.model.state.settings.reduced_motion
+	if motion == "spin" and not reduced:
+		var phase := floori(elapsed * 9.0)
+		for i in range(states.size()):
+			var row := i % 7
+			states[i] = ((row + phase) % 2) == 0
+	elif reel_win != null and reel_win.active and not reduced:
+		var phase := floori(reel_win.time * 10.0)
+		for i in range(states.size()):
+			states[i] = ((i + phase) % 2) == 0
+	else:
+		states.fill(true)
+	return states
+
+func reel_lever_pull() -> float:
+	if lever_hit != null and lever_hit.is_pressed():
+		return 1.0
+	if motion == "spin":
+		if elapsed < 0.14:
+			return 1.0
+		if elapsed < 0.36:
+			return 1.0 - smoothstep(0.14, 0.36, elapsed)
+	return 0.0
+
 # ---------------------------------------------------------------- 摇杆老虎机
-## 3×3 转轮机台：机壳、符号窗、摇杆与说明面板都在背景层；
+## 3×3 转轮机台：机壳、符号窗、摇杆底座与说明面板都在背景层；
 ## 每帧只重画会变的东西——摇杆、读数、战报与按键状态。
 func draw_reels() -> void:
 	var a := activity()
 	var preview := not preview_grid.is_empty()
 	var font: Font = app.ui_theme.default_font
-	# 摇杆：球头与杆身是一个整体，按压时整根往下走。
-	var pressed := lever_hit.is_pressed() or (motion == "spin" and elapsed < .2)
-	var grip: Vector2 = ReelCabinet.BALL.lerp(ReelCabinet.PULLED, 1.0 if pressed else 0.0)
-	ReelCabinet.lever(self, grip, 1.0 if lever_hit.is_hovered() else 0.0)
-	# 下注条：投入额用数码管读，提示走下面一行小字。
+	# 摇杆：支点锁在底座插口内，拉下时仅杆身透视缩短、球头不变形。
+	ReelCabinet.lever(self, reel_lever_pull(), 1.0 if lever_hit.is_hovered() else 0.0)
+	# 下注条：静态底图与「投入」标签在背景层，这里只重绘七段投入额。
 	var short_stake: bool = motion.is_empty() and not preview and available_amount() < a.stake
-	var strip := ReelCabinet.WAGER
-	self.draw_texture_rect(Kit.coin_icon(32), Rect2(strip.position + Vector2(12, 16), Vector2(20, 20)),
-		false, Color(1, 1, 1, .95))
-	ink("投入", strip.position + Vector2(38, 30), 13, Color("ffe6b4"))
-	FruitDepth.readout(self, tex("led_segments_depth"), Rect2(strip.position + Vector2(78, 13), Vector2(strip.size.x - 92, 22)),
-		app.model.Economy.format(int(a.stake)), Color("ff7a3c") if not short_stake else Color("ff4a2a"), .14)
+	ReelCabinet.draw_stake_readout(self, app.model.Economy.format(int(a.stake)), short_stake)
 	var hint := "就绪"
 	var has_result: bool = motion.is_empty() and (a.spun or preview)
 	if motion == "spin":
@@ -2035,30 +2098,29 @@ static func reel_result_text(paid: int) -> String:
 	return "获得 %s 金币" % FruitWinEffect.coin_text(paid, false) if paid > 0 else "本轮未获奖励"
 
 func draw_rail(font: Font, result: String, paid: bool, short_stake: bool) -> void:
-	var rail := ReelCabinet.RAIL
-	var tone := Color("ffb19a") if short_stake else (Kit.COIN_LIGHT if paid else Color("ffe6b4"))
-	ReelCabinet.text(self, font, result, rail.grow_individual(-13, -9, -34, -9),
-		18 + font_size_bonus, tone)
-	Cabinet.bulb(self, Vector2(rail.end.x - 19, rail.get_center().y), 3.4,
-		1.0 if paid else .12, Cabinet.AMBER_HOT)
+	var rail := ReelCabinet.RAIL_INNER
+	var tone := Color("ffb19a") if short_stake else (ReelCabinet.RESULT_GOLD if paid else ReelCabinet.CREAM_TEXT)
+	var pts := Cabinet.fit_points(font, result, rail, 16 + font_size_bonus, 11, 6.0, 1.0)
+	ReelCabinet.text(self, font, result, rail, pts, tone)
 
 func draw_reel_sign(font: Font, caption: String) -> void:
-	var plate := ReelCabinet.SIGN2.grow(-12.0)
+	var plate := ReelCabinet.SIGN2.grow_individual(-12.0, -10.0, -12.0, -48.0)
 	ReelCabinet.carved(self, font, caption,
-		Rect2(plate.position.x, plate.get_center().y - 19, plate.size.x, 29), 15 + font_size_bonus)
-	ReelCabinet.carved(self, font, "加押／减押 · 左键／右键",
-		Rect2(plate.position.x, plate.get_center().y + 12, plate.size.x, 22), 11 + font_size_bonus)
+		Rect2(plate.position.x, plate.position.y + 4.0, plate.size.x, 26.0), 14 + font_size_bonus)
+	ReelCabinet.carved(self, font, "左键加押 · 右键减押",
+		Rect2(plate.position.x, plate.position.y + 32.0, plate.size.x, 20.0), 10 + font_size_bonus,
+		ReelCabinet.WOOD_HINT)
 
 func draw_reel_keys() -> void:
 	var font: Font = app.ui_theme.default_font
 	ReelCabinet.dome_button(self, ReelCabinet.BIG, start_button.text, font, not start_button.disabled,
-		1.0 if start_button.is_hovered() else 0.0, start_button.is_pressed())
+		1.0 if start_button.is_hovered() else 0.0, start_button.is_pressed(), font_size_bonus)
 	ReelCabinet.tag(self, ReelCabinet.TAG, details_button.text, font, not details_button.disabled,
-		details_button.is_hovered(), details_button.is_pressed())
+		details_button.is_hovered(), details_button.is_pressed(), font_size_bonus)
 	ReelCabinet.small_key(self, ReelCabinet.FUNC[0], effects_key.text, font, true,
-		1.0 if effects_key.is_hovered() else 0.0, effects_key.is_pressed())
+		1.0 if effects_key.is_hovered() else 0.0, effects_key.is_pressed(), font_size_bonus)
 	ReelCabinet.small_key(self, ReelCabinet.FUNC[1], shake_key.text, font, true,
-		1.0 if shake_key.is_hovered() else 0.0, shake_key.is_pressed())
+		1.0 if shake_key.is_hovered() else 0.0, shake_key.is_pressed(), font_size_bonus)
 
 func draw_action_face(rect: Rect2, label: String, button: Button, face: Color, edge: Color) -> void:
 	var hover := action_hover == button.text or action_hover == label

@@ -331,7 +331,7 @@ func check_view() -> void:
 	check(not effect.active and reel_view.motion.is_empty() and app.model.state.profile.coins == full_board_wallet,
 		"Enter dismisses the celebration without starting or paying another spin")
 	await snapshot("s5_slots_reels_settled", app.companion_window)
-	await click(Vector2(636, 155))
+	await click(View.ReelCabinet.TAG.get_center())
 	check(app.modal_open and app.companion_menu.title.contains("派彩概率"), "reel probability disclosure opens directly")
 	if app.modal_open:
 		var labels: Array[Node] = app.companion_menu.find_children("*", "Label", true, false)
@@ -343,7 +343,7 @@ func check_view() -> void:
 		await frames()
 	after_spin = full_board_wallet
 	await check_reel_effects(reel_view)
-	await click(Vector2(718, 28))
+	await click(Vector2(708, 48))
 	check(app.model.state.camp.activity.is_empty(), "return closes reel cabinet")
 	if "--slot-reels-only" in OS.get_cmdline_user_args():
 		return
