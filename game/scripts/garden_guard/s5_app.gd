@@ -1566,7 +1566,15 @@ func show_storage_problem() -> void:
 		store.folder="%s_%d" % [recovery_path, int(Time.get_unix_time_from_system())];store.blocked=false;store.lock_profile();save_failure=false;autosave_error=false;pending_save={}
 		model.terminal_payment_pending = false
 		model.camp_goals.auto_retry_after.clear()
-		model.state=model.fresh();model.start_mission();close_modal();commit("原文件保留，新档另存");apply_mode())
+		model.state = model.fresh()
+		# Use the same official starting mission as a normal new profile.
+		model.start_mission(false, model.campaign.ids().front())
+		close_modal()
+		paused = false
+		accumulator = 0.0
+		main_view.rebuild()
+		commit("原文件保留，新档另存")
+		apply_mode())
 func if_storage_error() -> void:
 	if not autosave_error:autosave_error=true;call_deferred("show_storage_problem")
 func notify_battle_failure(message: String) -> void:
