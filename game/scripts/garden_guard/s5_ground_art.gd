@@ -149,35 +149,36 @@ static func facility_marker(canvas: CanvasItem, point: Vector2, texture: Texture
 	var light := Color("afe1d7").lerp(Color("4ae3ff"), hover)
 	# Blue breath stays as the project's facility language, but sits low.
 	var halo := lerpf(.04 + .10 * breath, .62, hover)
-	var glow_size := Vector2.ONE * (50.0 + 8.0 * hover)
+	var glow_size := Vector2.ONE * (44.0 + 6.0 * hover)
 	canvas.draw_texture_rect(facility_glow_texture(), Rect2(point - glow_size / 2, glow_size), false, Color(light, halo))
 	# A turned-earth socket with a low stone lip replaces the white disc. Soft
-	# edges keep it from reading as a dark hole punched into the meadow.
+	# edges keep it from reading as a dark hole punched into the meadow, and
+	# dimensions stay within the 54px road width on vertical, horizontal and curved segments.
 	var socket := Anchor.soft_shadow()
-	_soft_disc(canvas, point + Vector2(0, 4), Vector2(26, 16), Color("4a4430"), .22, socket)
-	_soft_disc(canvas, point + Vector2(0, 1), Vector2(19.5, 11.4), Color("6d5b3c"), .78, socket)
-	_soft_disc(canvas, point + Vector2(-1, 0), Vector2(15.0, 8.6), Color("7f6a47"), .86, socket)
+	_soft_disc(canvas, point + Vector2(0, 3.5), Vector2(21.5, 13.5), Color("4a4430"), .22, socket)
+	_soft_disc(canvas, point + Vector2(0, 1), Vector2(16.8, 10.2), Color("6d5b3c"), .78, socket)
+	_soft_disc(canvas, point + Vector2(-1, 0), Vector2(13.0, 7.8), Color("7f6a47"), .86, socket)
 	var stones := tex("s5_scene_prop_stones")
 	if stones:
 		for i in range(7):
 			var angle := TAU * float(i) / 7.0 + .35
-			var at := point + Vector2(cos(angle), sin(angle) * .58) * 20.5
-			var size := 12.0 + float(i % 2) * 3.0
+			var at := point + Vector2(cos(angle), sin(angle) * .60) * 16.8
+			var size := 10.0 + float(i % 2) * 2.5
 			canvas.draw_texture_rect(stones, Rect2(at - Vector2(size * .5, size * .55), Vector2(size, size)), false, Color(1.0, .98, .90, .90))
 	canvas.draw_set_transform(point, 0.0, Vector2(1, .6))
 	if empty:
 		for i in range(10):
 			var angle2 := TAU * float(i) / 10.0
 			var fade := .10 + .24 * breath
-			canvas.draw_arc(Vector2.ZERO, 12.0, angle2, angle2 + .24, 4, Color("8fd6c8", fade), 1.5, true)
+			canvas.draw_arc(Vector2.ZERO, 10.8, angle2, angle2 + .24, 4, Color("8fd6c8", fade), 1.5, true)
 	canvas.draw_set_transform(Vector2.ZERO)
 	if texture != null:
-		var icon_size := Vector2.ONE * 40.0 * scale
+		var icon_size := Vector2.ONE * 38.0 * scale
 		canvas.draw_texture_rect(texture, Rect2(point - icon_size * .5 + Vector2(0, -2), icon_size), false)
 	if hover > 0.0:
 		canvas.draw_set_transform(point, 0.0, Vector2(1, .62))
-		canvas.draw_arc(Vector2.ZERO, 20.0, -2.95, -1.88, 18, Color("a0f7ff", .62 * hover), 1.6, true)
-		canvas.draw_arc(Vector2.ZERO, 22.5, .58, 1.43, 16, Color("79e9fc", .46 * hover), 1.2, true)
+		canvas.draw_arc(Vector2.ZERO, 18.0, -2.95, -1.88, 18, Color("a0f7ff", .62 * hover), 1.6, true)
+		canvas.draw_arc(Vector2.ZERO, 20.5, .58, 1.43, 16, Color("79e9fc", .46 * hover), 1.2, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 	if hover > 0.0 or (empty and pulse >= 0.0):
 		draw_facility_motes(canvas, point + Vector2(0, -6), light, hover, pulse, empty)

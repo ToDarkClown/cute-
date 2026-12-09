@@ -285,7 +285,8 @@ func present_events() -> void:
 			elif event.kind=="bell_pulse":play_s3_fx("fx_bell_wave",p,"bell_chime",false)
 			else:
 				audio.sound("root_rustle" if event.facility=="root_trap" else "pod_snap",false)
-				if event.facility=="pod_trap":play_s3_fx("fx_spore_burst",p,"",false)
+				var fx_pos: Vector2 = main_view.facility_visual_position(int(event.slot)) if event.has("slot") and main_view.has_method("facility_visual_position") else p
+				if event.facility=="pod_trap":play_s3_fx("fx_spore_burst",fx_pos,"",false)
 		if event.kind == "leak":
 			audio.sound("raid",false); notify("%s路漏菜 · 仓库 -%d" % ["上" if event.lane == 0 else "下",event.amount])
 			var img = picture(main_view.stage,"bunny_shock",Rect2(850,320,35,43)); fade_node(img)

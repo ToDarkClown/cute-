@@ -439,13 +439,17 @@ func build_level_sign() -> void:
 	sign.accessibility_name="当前章节与进度"
 	sign.pressed.connect(app.show_levels)
 	add_child(sign)
-	level_chapter=app.label(sign,"",Vector2(34,3),9)
+	# 大字号会把章节行撑高，两种字号各留一套纵向节奏，牌内文字才不贴上下边
+	var tall: bool = app.model.state.settings.large_text
+	var chapter_top: float = 3.0 if tall else 5.0
+	level_chapter=app.label(sign,"",Vector2(34,chapter_top),9)
 	level_chapter.size=Vector2(138,14)
+	level_chapter.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_chapter.clip_text=true
 	level_chapter.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	level_chapter.add_theme_color_override("font_color",Color("59361f"))
 	level_chapter.name="LevelChapter"
-	level_name=app.label(sign,"",Vector2(34,21),15)
+	level_name=app.label(sign,"",Vector2(34,21 if tall else 19),15)
 	level_name.add_theme_font_override("font",Kit.font(app.ui_theme.default_font,.45))
 	level_name.size=Vector2(226,20)
 	level_name.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
@@ -456,12 +460,13 @@ func build_level_sign() -> void:
 	level_name.add_theme_constant_override("outline_size",2)
 	level_name.name="LevelName"
 	level_bar=LevelProgress.new()
-	level_bar.position=Vector2(34,42)
+	level_bar.position=Vector2(34,42 if tall else 40)
 	level_bar.size=Vector2(226,3)
 	level_bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	sign.add_child(level_bar)
-	level_progress=app.label(sign,"",Vector2(174,3),9)
+	level_progress=app.label(sign,"",Vector2(174,chapter_top),9)
 	level_progress.size=Vector2(86,14)
+	level_progress.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	level_progress.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	level_progress.add_theme_color_override("font_color",Color("59361f"))
 	level_progress.name="LevelProgress"
@@ -1009,13 +1014,19 @@ func nearest_pad(p: Vector2) -> int:
 		var d=p.distance_to(app.model.pad_position(i))
 		if d<distance:distance=d;result=i
 	return result
+func facility_visual_position(slot: int) -> Vector2:
+	var logical: Vector2 = app.model.facility_position(slot)
+	if route_surface != null and app.model.is_s5():
+		return route_surface.road_point(slot, logical)
+	return logical
+
 func facility_socket_at(point: Vector2) -> int:
 	var m=app.model
 	if not m.is_s5() or not m.facilities_open():return -1
 	var slot := -1
 	var best := 23.0 * 23.0
 	for lane in range(m.map_data().paths.size()):
-		var distance := point.distance_squared_to(m.facility_position(lane))
+		var distance := point.distance_squared_to(facility_visual_position(lane))
 		if distance < best:
 			best=distance
 			slot=lane
@@ -2280,6 +2291,8 @@ func present(event: Dictionary) -> void:
 	present_battle_fx(event)
 	if event.has("position"):
 		var point=Vector2(event.position[0],event.position[1])
+		if event.kind=="facility" and event.has("slot"):
+			point=facility_visual_position(int(event.slot))
 		if event.kind in ["s5_throw_hit","s5_tool","split","burrow","facility"]:effects.append({"p":point,"age":0.0})
 		var change: int=event.get("hp_change",0)
 		if change!=0 or event.kind=="s5_throw_hit":
@@ -2913,7 +2926,7 @@ func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> v
 	var facilities: Array[Vector2] = []
 	if m.facilities_open():
 		for slot in range(b.route.paths.size()):
-			facilities.append(m.facility_position(slot))
+			facilities.append(facility_visual_position(slot))
 	var wetlands: Array[Vector2] = []
 	for cell in b.route.get("wetland_cells", []):
 		wetlands.append(Vector2(60.0 + 56.0 * float(cell[0]), 88.0 + 56.0 * float(cell[1])))
@@ -3471,7 +3484,7 @@ func cache_route_directions() -> void:
 	var sockets: Array[Vector2]=[]
 	var lane_count: int=m.map_data().paths.size()
 	if m.facilities_open():
-		for lane in range(lane_count):sockets.append(m.facility_position(lane))
+		for lane in range(lane_count):sockets.append(facility_visual_position(lane))
 	for lane in range(lane_count):
 		var marks := PackedVector3Array()
 		for fraction in [.2,.45,.7]:
@@ -3699,7 +3712,7 @@ func _draw() -> void:
 					var alias := ("s3_root_" if facility.facility_id=="root_trap" else "s3_pod_")+("ready" if facility.state=="armed" else "used")
 					texture=app.art.texture(alias)
 					break
-			var point: Vector2=origin+m.facility_position(slot)
+			var point: Vector2=origin+facility_visual_position(slot)
 			var pulse := -1.0 if reduced else fposmod(facility_light_time/FACILITY_PULSE_PERIOD+slot*.17,1.0)
 			var hover := (1.0 if reduced else facility_hover_strength) if slot == highlight_slot else 0.0
 			GroundArt.facility_marker(self,point,texture,hover,pulse)

@@ -77,6 +77,27 @@ class ActorRoute:
 				.5 + offset / (radius * 2.0))
 		return points[index] + directions[index] * (distance - distances[index])
 
+	func distance_for_point(target: Vector2) -> float:
+		var best_d2 := INF
+		var best_distance := 0.0
+		for i in range(points.size() - 1):
+			var a := points[i]
+			var b := points[i + 1]
+			var ab := b - a
+			var len2 := ab.length_squared()
+			var t := clampf((target - a).dot(ab) / len2, 0.0, 1.0) if len2 > 0.0001 else 0.0
+			var closest := a + ab * t
+			var d2 := target.distance_squared_to(closest)
+			if d2 < best_d2:
+				best_d2 = d2
+				best_distance = distances[i] + sqrt(len2) * t
+		return best_distance
+
+	func snap_point(target: Vector2) -> Vector2:
+		if points.size() < 2:
+			return target
+		return point_at(distance_for_point(target))
+
 var art: RefCounted
 var surface_id := ""
 var visual_theme_id := ""
@@ -212,6 +233,12 @@ func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_them
 	_sync_ground_sprites()
 	_build_scene()
 	queue_redraw()
+
+
+func road_point(lane: int, logical_point: Vector2) -> Vector2:
+	if lane >= 0 and lane < actor_routes.size():
+		return actor_routes[lane].snap_point(logical_point)
+	return logical_point
 
 
 func _build_scene() -> void:
