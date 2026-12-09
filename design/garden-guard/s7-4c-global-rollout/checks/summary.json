@@ -1,0 +1,100 @@
+{
+  "import_exit": 0,
+  "godot": {
+    "s7_4c_global_test": {
+      "ok": false,
+      "error": "Automated engine check failed; E:\\game code\\new game by art\\tmp\\s5_s7_4c_global_test_1796811535972339400\\engine.log",
+      "assertions": null,
+      "failures": [],
+      "details": {}
+    },
+    "s7_4b_theme_test": {
+      "ok": false,
+      "error": "Automated engine check failed; E:\\game code\\new game by art\\tmp\\s5_s7_4b_theme_test_1796811542451756800\\engine.log",
+      "assertions": 106,
+      "failures": [
+        "G001 resolves to its region theme",
+        "G031 resolves to its region theme",
+        "G049 resolves to its region theme",
+        "G051 resolves to its region theme",
+        "G099 resolves to its region theme",
+        "G101 resolves to its region theme",
+        "G149 resolves to its region theme",
+        "G151 resolves to its region theme",
+        "G299 resolves to its region theme"
+      ],
+      "details": {
+        "s74_ancient_max_pivot_err": 6.29135975032113e-05,
+        "s74_autumn_max_pivot_err": 6.82393801980652e-05,
+        "s74_spring_max_pivot_err": 6.103515625e-05,
+        "s74_summer_max_pivot_err": 6.15101453149691e-05
+      }
+    },
+    "s7_4a_theme_test": {
+      "ok": false,
+      "error": "Automated engine check failed; E:\\game code\\new game by art\\tmp\\s5_s7_4a_theme_test_1796811554936796000\\engine.log",
+      "assertions": 52,
+      "failures": [
+        "G031 uses clean region theme under Batch C",
+        "G199 uses clean region theme under Batch C",
+        "G201 uses clean region theme under Batch C",
+        "G249 uses clean region theme under Batch C",
+        "G251 uses clean region theme under Batch C",
+        "Round-trip to G031 switches cleanly to s74_spring_region"
+      ],
+      "details": {
+        "s74_forest_max_pivot_err": 6.15101453149691e-05,
+        "s74_snow_max_pivot_err": 6.82393801980652e-05
+      }
+    },
+    "s7_campaign_themes_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 51,
+      "failures": [],
+      "details": {}
+    },
+    "s7_campaign_core_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 540,
+      "failures": [],
+      "details": {}
+    },
+    "s7_3b_battle_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 82,
+      "failures": [],
+      "details": {}
+    },
+    "s7_3c_block_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 66,
+      "failures": [],
+      "details": {}
+    },
+    "s7_campaign_editor_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 14,
+      "failures": [],
+      "details": {}
+    }
+  },
+  "tools": {
+    "check_assets": {
+      "exit": 1
+    },
+    "check_licenses": {
+      "exit": 0
+    },
+    "check_s5_balance": {
+      "exit": 0
+    },
+    "test_campaign_s7": {
+      "exit": 0
+    }
+  }
+}

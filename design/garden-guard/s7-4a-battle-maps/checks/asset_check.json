@@ -1,0 +1,142 @@
+{
+  "ok": false,
+  "profile": "garden_guard",
+  "stage": "S5",
+  "stages": {
+    "source_catalog": {
+      "status": "checked",
+      "images": 148,
+      "adopted": 46
+    },
+    "document": {
+      "status": "checked",
+      "rows": 148
+    },
+    "garden_guard_profile": {
+      "status": "checked",
+      "images": 1717,
+      "baseline_images": 400,
+      "hd_images": 28,
+      "shop_images": 462,
+      "sky_images": 24,
+      "pet_furniture_images": 5,
+      "typing_images": 19,
+      "card_pack_images": 4,
+      "garden_crop_images": 6,
+      "revised_meal_images": 1,
+      "thrower_images": 12,
+      "radish_cat_idle_images": 2,
+      "battle_support_images": 60,
+      "png": 1354,
+      "svg": 363,
+      "resources": 59,
+      "animations": 387,
+      "frames": 3419
+    },
+    "shop": {
+      "status": "checked",
+      "images": 162,
+      "png": 144,
+      "svg": 18,
+      "resources": 6,
+      "animations": 48,
+      "frames": 169,
+      "body_poses": 338,
+      "head_poses": 300,
+      "products": 18
+    },
+    "shop_expansion": {
+      "status": "checked",
+      "products": 33,
+      "targets": 12,
+      "poses": 508
+    },
+    "shop_disguises": {
+      "status": "checked",
+      "products": 4,
+      "images": 120,
+      "resources": 8,
+      "animations": 80,
+      "frames": 312
+    },
+    "scene_shop": {
+      "status": "checked",
+      "products": 26,
+      "images": 38
+    },
+    "scene_models": {
+      "status": "checked",
+      "products": 30,
+      "images": 43
+    },
+    "s6_typing_art": {
+      "status": "checked",
+      "images": 6
+    },
+    "card_pack": {
+      "status": "checked",
+      "images": 4
+    },
+    "s7_lobby_art": {
+      "status": "checked",
+      "images": 11
+    },
+    "scene_art": {
+      "status": "checked",
+      "images": 41
+    },
+    "arcade_covers": {
+      "status": "checked",
+      "images": 9
+    },
+    "battle_polish": {
+      "status": "checked",
+      "images": 5
+    },
+    "seed_v2": {
+      "status": "checked",
+      "images": 19
+    },
+    "s7_2b_art": {
+      "status": "checked",
+      "images": 1
+    },
+    "cabinet_art": {
+      "status": "checked",
+      "fruit_images": 99,
+      "reel_images": 36,
+      "reference_images": 85
+    },
+    "cute_ui": {
+      "status": "checked",
+      "images": 426
+    },
+    "s7_4_battle_maps": {
+      "status": "checked",
+      "batch": "A",
+      "images": 113
+    },
+    "game": {
+      "status": "checked",
+      "images": 1717,
+      "literal_references": 2490
+    }
+  },
+  "errors": [
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "limits": [
+    "Literal reference coverage plus code audit; actual visual/input/gameplay/export acceptance is recorded separately."
+  ]
+}

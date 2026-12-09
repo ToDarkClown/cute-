@@ -1,0 +1,347 @@
+{
+	"assertions": 27,
+	"failures": [],
+	"observations": [
+		{
+			"bridge_spans": 0,
+			"decor_count": 16,
+			"file": "g150_decluttered_prep_1280.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": true,
+			"visual_theme_id": "s74_autumn",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"boss": "slime",
+			"bridge_spans": 0,
+			"decor_count": 16,
+			"file": "g150_decluttered_boss_1280.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": true,
+			"visual_theme_id": "s74_autumn",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 14,
+			"file": "r01_g001_spring_m01.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G001",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_spring_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 14,
+			"file": "r02_g059_summer_m03_wet.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G059",
+			"map": "M03",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_summer_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 12,
+			"file": "r03_g112_autumn_m02.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G112",
+			"map": "M02",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_autumn_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 8,
+			"file": "r04_g152_forest_m03_wet.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G152",
+			"map": "M03",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_forest_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 13,
+			"file": "r05_g211_snow_m03_wet.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G211",
+			"map": "M03",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_snow_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 13,
+			"file": "r06_g252_ancient_m01.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G252",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_ancient_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 12,
+			"file": "r03_g111_autumn_dual.png",
+			"goal": "dual",
+			"large_text": false,
+			"level": "G111",
+			"map": "M02",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_autumn_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 12,
+			"file": "r02_g057_summer_escort.png",
+			"goal": "escort",
+			"large_text": false,
+			"level": "G057",
+			"map": "M02",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_summer_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 13,
+			"file": "r05_g206_snow_dual_wet.png",
+			"goal": "dual",
+			"large_text": false,
+			"level": "G206",
+			"map": "M02",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_snow_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 14,
+			"file": "r01_g001_combat_1280.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G001",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_spring_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 12,
+			"file": "r03_g112_combat_1280.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G112",
+			"map": "M02",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_autumn_region",
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 16,
+			"file": "g150_decluttered_small_960.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": true,
+			"visual_theme_id": "s74_autumn",
+			"window": [
+				960,
+				540
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 13,
+			"file": "r05_g211_small_960.png",
+			"goal": "survive",
+			"large_text": false,
+			"level": "G211",
+			"map": "M03",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_snow_region",
+			"window": [
+				960,
+				540
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 14,
+			"file": "r01_g001_large_text_1280.png",
+			"goal": "survive",
+			"large_text": true,
+			"level": "G001",
+			"map": "M01",
+			"reduced_motion": false,
+			"uses_terrain": false,
+			"visual_theme_id": "s74_spring_region",
+			"window": [
+				1280,
+				720
+			]
+		}
+	],
+	"screenshots": [
+		"g150_decluttered_prep_1280.png",
+		"g150_decluttered_boss_1280.png",
+		"r01_g001_spring_m01.png",
+		"r02_g059_summer_m03_wet.png",
+		"r03_g112_autumn_m02.png",
+		"r04_g152_forest_m03_wet.png",
+		"r05_g211_snow_m03_wet.png",
+		"r06_g252_ancient_m01.png",
+		"r03_g111_autumn_dual.png",
+		"r02_g057_summer_escort.png",
+		"r05_g206_snow_dual_wet.png",
+		"r01_g001_combat_1280.png",
+		"r03_g112_combat_1280.png",
+		"g150_decluttered_small_960.png",
+		"r05_g211_small_960.png",
+		"r01_g001_large_text_1280.png"
+	],
+	"timings": {
+		"cold_G001": {
+			"call_usec": 62066,
+			"settled_usec": 93895
+		},
+		"cold_G057": {
+			"call_usec": 105681,
+			"settled_usec": 158808
+		},
+		"cold_G059": {
+			"call_usec": 138521,
+			"settled_usec": 190324
+		},
+		"cold_G111": {
+			"call_usec": 57381,
+			"settled_usec": 107763
+		},
+		"cold_G112": {
+			"call_usec": 77775,
+			"settled_usec": 126686
+		},
+		"cold_G150_decluttered": {
+			"call_usec": 164554,
+			"settled_usec": 246585
+		},
+		"cold_G152": {
+			"call_usec": 183356,
+			"settled_usec": 238516
+		},
+		"cold_G206": {
+			"call_usec": 71206,
+			"settled_usec": 128576
+		},
+		"cold_G211": {
+			"call_usec": 123423,
+			"settled_usec": 165925
+		},
+		"cold_G252": {
+			"call_usec": 120948,
+			"settled_usec": 163645
+		},
+		"combat_G001": {
+			"call_usec": 47275,
+			"settled_usec": 80739
+		},
+		"combat_G112": {
+			"call_usec": 46245,
+			"settled_usec": 80467
+		},
+		"combat_G150": {
+			"call_usec": 57599,
+			"settled_usec": 108764
+		},
+		"large_G001": {
+			"call_usec": 48724,
+			"settled_usec": 87327
+		},
+		"small_G150": {
+			"call_usec": 54148,
+			"settled_usec": 111996
+		},
+		"small_G211": {
+			"call_usec": 65133,
+			"settled_usec": 107252
+		}
+	}
+}

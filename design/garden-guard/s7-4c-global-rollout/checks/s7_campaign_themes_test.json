@@ -1,0 +1,312 @@
+{
+	"assertions": 51,
+	"captures": [],
+	"failures": [],
+	"headless": true,
+	"observations": [
+		{
+			"base": "s74_spring_ground",
+			"base_path": "res://assets/garden_guard_s7_4/spring/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_spring_hero_garden_flower",
+				"s74_spring_hero_pale_boundary",
+				"s74_spring_sprite_004",
+				"s74_spring_hero_propagation_house",
+				"s74_spring_hero_garden_flower",
+				"s74_spring_hero_pale_boundary",
+				"s74_spring_hero_spring_pear",
+				"s74_spring_hero_pale_boundary",
+				"s74_spring_sprite_004",
+				"s74_spring_hero_pear_blossom",
+				"s74_spring_sprite_004",
+				"s74_spring_hero_nursery_bed",
+				"s74_spring_sprite_031",
+				"s74_spring_sprite_033"
+			],
+			"detail_style": "clover",
+			"level": "G001",
+			"map": "M01",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#967953",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#8c6d48",
+				"rut_alpha": 0.05,
+				"shoulder": "#d9c39b",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_spring_road_shoulder_tile",
+				"texture": "s74_spring_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G001_map|A|1|s74_spring_region|M01",
+			"theme": "s74_spring_region",
+			"transition": "enter_M01",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s74_spring_ground",
+			"base_path": "res://assets/garden_guard_s7_4/spring/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_spring_hero_garden_flower",
+				"s74_spring_hero_pale_boundary",
+				"s74_spring_sprite_033",
+				"s74_spring_sprite_033",
+				"s74_spring_sprite_033",
+				"s74_spring_hero_spring_pear",
+				"s74_spring_hero_nursery_bed",
+				"s74_spring_hero_pear_blossom",
+				"s74_spring_sprite_004",
+				"s74_spring_hero_propagation_house",
+				"s74_spring_hero_garden_flower",
+				"s74_spring_sprite_033",
+				"s74_spring_hero_garden_flower",
+				"s74_spring_hero_pale_boundary"
+			],
+			"detail_style": "clover",
+			"level": "G031",
+			"map": "M02",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#967953",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#8c6d48",
+				"rut_alpha": 0.05,
+				"shoulder": "#d9c39b",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_spring_road_shoulder_tile",
+				"texture": "s74_spring_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G031_map|A|2|s74_spring_region|M02",
+			"theme": "s74_spring_region",
+			"transition": "enter_M02",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s74_summer_ground",
+			"base_path": "res://assets/garden_guard_s7_4/summer/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_010",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_048",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_026",
+				"s74_summer_hero_blue_roof_shed"
+			],
+			"detail_style": "clover",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#7e7657",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#7c7050",
+				"rut_alpha": 0.04,
+				"shoulder": "#cfc6a3",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_summer_road_shoulder_tile",
+				"texture": "s74_summer_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G066_map|A|3|s74_summer_region|M03",
+			"theme": "s74_summer_region",
+			"transition": "enter_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s74_summer_ground",
+			"base_path": "res://assets/garden_guard_s7_4/summer/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_010",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_048",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_026",
+				"s74_summer_hero_blue_roof_shed"
+			],
+			"detail_style": "clover",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#7e7657",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#7c7050",
+				"rut_alpha": 0.04,
+				"shoulder": "#cfc6a3",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_summer_road_shoulder_tile",
+				"texture": "s74_summer_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G066_map|A|3|s74_summer_region|M03",
+			"theme": "s74_summer_region",
+			"transition": "retry_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s74_summer_ground",
+			"base_path": "res://assets/garden_guard_s7_4/summer/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_010",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_048",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_026",
+				"s74_summer_hero_blue_roof_shed"
+			],
+			"detail_style": "clover",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#7e7657",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#7c7050",
+				"rut_alpha": 0.04,
+				"shoulder": "#cfc6a3",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_summer_road_shoulder_tile",
+				"texture": "s74_summer_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G066_map|A|3|s74_summer_region|M03",
+			"theme": "s74_summer_region",
+			"transition": "skin_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		},
+		{
+			"base": "s74_summer_ground",
+			"base_path": "res://assets/garden_guard_s7_4/summer/ground.png",
+			"board_size": [
+				960.0,
+				540.0
+			],
+			"decor": [
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_smooth_stone",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_010",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_048",
+				"s74_summer_hero_reed_clump",
+				"s74_summer_sprite_026",
+				"s74_summer_sprite_026",
+				"s74_summer_hero_blue_roof_shed"
+			],
+			"detail_style": "clover",
+			"level": "G066",
+			"map": "M03",
+			"road": {
+				"bridge_spans_visual_only": [],
+				"bridge_texture": "",
+				"edge_alpha": 0.4,
+				"edge_color": "#7e7657",
+				"fringe": [],
+				"fringe_density": 0.0,
+				"gravel": "",
+				"organic_wobble": 0.0,
+				"rut": "#7c7050",
+				"rut_alpha": 0.04,
+				"shoulder": "#cfc6a3",
+				"shoulder_alpha": 0.58,
+				"shoulder_texture": "s74_summer_road_shoulder_tile",
+				"texture": "s74_summer_road_tile",
+				"tint": "#ffffff",
+				"uv_scale": 272.0
+			},
+			"scene_key": "G066_map|A|3|s74_summer_region|M03",
+			"theme": "s74_summer_region",
+			"transition": "reload_M03",
+			"window_size": [
+				1600,
+				900
+			]
+		}
+	]
+}

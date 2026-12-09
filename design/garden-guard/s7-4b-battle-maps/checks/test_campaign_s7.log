@@ -1,0 +1,14 @@
+
+--- STDERR ---
+test_budget_and_counter_validation_tracks_selected_content (test_campaign_s7.CampaignPipelineTest.test_budget_and_counter_validation_tracks_selected_content) ... ok
+test_fingerprints_ignore_palette_and_collinear_waypoints (test_campaign_s7.CampaignPipelineTest.test_fingerprints_ignore_palette_and_collinear_waypoints) ... ok
+test_formal_world_allows_authored_templates_without_play_duplicates (test_campaign_s7.CampaignPipelineTest.test_formal_world_allows_authored_templates_without_play_duplicates) ... ok
+test_future_economy_is_explicit_and_optional (test_campaign_s7.CampaignPipelineTest.test_future_economy_is_explicit_and_optional) ... ok
+test_manifest_references_sparse_ordered_ids_without_reading_maps (test_campaign_s7.CampaignPipelineTest.test_manifest_references_sparse_ordered_ids_without_reading_maps) ... ok
+test_seeded_flat_output_is_reproducible_and_variants_are_reachable (test_campaign_s7.CampaignPipelineTest.test_seeded_flat_output_is_reproducible_and_variants_are_reachable) ... ok
+test_write_new_preserves_preexisting_output (test_campaign_s7.CampaignPipelineTest.test_write_new_preserves_preexisting_output) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.443s
+
+OK

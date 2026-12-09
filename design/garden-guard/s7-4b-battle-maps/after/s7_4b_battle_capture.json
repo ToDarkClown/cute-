@@ -1,0 +1,452 @@
+{
+	"assertions": 62,
+	"failures": [],
+	"mode": "after",
+	"observations": [
+		{
+			"bridge_spans": 0,
+			"decor_count": 36,
+			"file": "g050_prep_1280.png",
+			"large_text": false,
+			"level": "G050",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G050_map|A|1|s74_spring|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_spring",
+			"tick": 0,
+			"visual_theme_id": "s74_spring",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 2,
+			"decor_count": 57,
+			"file": "g100_prep_1280.png",
+			"large_text": false,
+			"level": "G100",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G100_map|A|2|s74_summer|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_summer",
+			"tick": 0,
+			"visual_theme_id": "s74_summer",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 43,
+			"file": "g150_prep_1280.png",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G150_map|A|3|s74_autumn|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_autumn",
+			"tick": 0,
+			"visual_theme_id": "s74_autumn",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 20,
+			"file": "g300_prep_1280.png",
+			"large_text": false,
+			"level": "G300",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G300_map|A|3|s74_ancient|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_ancient",
+			"tick": 0,
+			"visual_theme_id": "s74_ancient",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 18,
+			"file": "g001_m01_fallback_1280.png",
+			"large_text": false,
+			"level": "G001",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G001_map|A|1|M01",
+			"surface_id": "M01",
+			"theme_id": "meadow_spring",
+			"tick": 0,
+			"visual_theme_id": "",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 2,
+			"decor_count": 57,
+			"file": "g100_small_960.png",
+			"large_text": false,
+			"level": "G100",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G100_map|A|2|s74_summer|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_summer",
+			"tick": 0,
+			"visual_theme_id": "s74_summer",
+			"wave": 1,
+			"window": [
+				960,
+				540
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 43,
+			"file": "g150_small_960.png",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G150_map|A|3|s74_autumn|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_autumn",
+			"tick": 0,
+			"visual_theme_id": "s74_autumn",
+			"wave": 1,
+			"window": [
+				960,
+				540
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 36,
+			"file": "g050_large_text_1280.png",
+			"large_text": true,
+			"level": "G050",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G050_map|A|1|s74_spring|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_spring",
+			"tick": 0,
+			"visual_theme_id": "s74_spring",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 20,
+			"file": "g300_large_text_1280.png",
+			"large_text": true,
+			"level": "G300",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G300_map|A|3|s74_ancient|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_ancient",
+			"tick": 0,
+			"visual_theme_id": "s74_ancient",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 2,
+			"decor_count": 57,
+			"file": "g100_reduced_motion_1280.png",
+			"large_text": false,
+			"level": "G100",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": true,
+			"scene_key": "G100_map|A|2|s74_summer|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_summer",
+			"tick": 0,
+			"visual_theme_id": "s74_summer",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"bridge_spans": 0,
+			"decor_count": 43,
+			"file": "g150_reduced_motion_1280.png",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": true,
+			"scene_key": "G150_map|A|3|s74_autumn|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_autumn",
+			"tick": 0,
+			"visual_theme_id": "s74_autumn",
+			"wave": 1,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"boss_hp": 310,
+			"boss_phase": 1,
+			"boss_status": "即将张壳 · 2.0 秒",
+			"bridge_spans": 0,
+			"decor_count": 36,
+			"file": "g050_boss_warning_1280.png",
+			"large_text": false,
+			"level": "G050",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G050_map|A|1|s74_spring|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_spring",
+			"tick": 142,
+			"visual_theme_id": "s74_spring",
+			"wave": 3,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"boss_hp": 560,
+			"boss_phase": 1,
+			"boss_status": "冲锋蓄力 · 2.1 秒",
+			"bridge_spans": 2,
+			"decor_count": 57,
+			"file": "g100_boss_warning_1280.png",
+			"large_text": false,
+			"level": "G100",
+			"map": "M02",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G100_map|A|2|s74_summer|M02",
+			"surface_id": "M02",
+			"theme_id": "s74_summer",
+			"tick": 115,
+			"visual_theme_id": "s74_summer",
+			"wave": 3,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"boss_hp": 790,
+			"boss_phase": 1,
+			"boss_status": "召集援兵 · 2.1 秒",
+			"bridge_spans": 0,
+			"decor_count": 43,
+			"file": "g150_boss_warning_1280.png",
+			"large_text": false,
+			"level": "G150",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G150_map|A|3|s74_autumn|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_autumn",
+			"tick": 103,
+			"visual_theme_id": "s74_autumn",
+			"wave": 4,
+			"window": [
+				1280,
+				720
+			]
+		},
+		{
+			"boss_hp": 1050,
+			"boss_phase": 1,
+			"boss_status": "召集援兵 · 2.5 秒",
+			"bridge_spans": 0,
+			"decor_count": 20,
+			"file": "g300_boss_warning_1280.png",
+			"large_text": false,
+			"level": "G300",
+			"map": "M01",
+			"mode": "after",
+			"reduced_motion": false,
+			"scene_key": "G300_map|A|3|s74_ancient|M01",
+			"surface_id": "M01",
+			"theme_id": "s74_ancient",
+			"tick": 103,
+			"visual_theme_id": "s74_ancient",
+			"wave": 4,
+			"window": [
+				1280,
+				720
+			]
+		}
+	],
+	"screenshots": [
+		"g050_prep_1280.png",
+		"g100_prep_1280.png",
+		"g150_prep_1280.png",
+		"g300_prep_1280.png",
+		"g001_m01_fallback_1280.png",
+		"g100_small_960.png",
+		"g150_small_960.png",
+		"g050_large_text_1280.png",
+		"g300_large_text_1280.png",
+		"g100_reduced_motion_1280.png",
+		"g150_reduced_motion_1280.png",
+		"g050_boss_warning_1280.png",
+		"g100_boss_warning_1280.png",
+		"g150_boss_warning_1280.png",
+		"g300_boss_warning_1280.png"
+	],
+	"timings": {
+		"cold_G050": [
+			{
+				"call_usec": 186828,
+				"settled_usec": 348117
+			}
+		],
+		"cold_G100": [
+			{
+				"call_usec": 232934,
+				"settled_usec": 299544
+			}
+		],
+		"cold_G150": [
+			{
+				"call_usec": 246685,
+				"settled_usec": 315745
+			}
+		],
+		"cold_G300": [
+			{
+				"call_usec": 173428,
+				"settled_usec": 241818
+			}
+		],
+		"combat_G050": [
+			{
+				"call_usec": 60268,
+				"settled_usec": 114981
+			}
+		],
+		"combat_G100": [
+			{
+				"call_usec": 55855,
+				"settled_usec": 114539
+			}
+		],
+		"combat_G150": [
+			{
+				"call_usec": 54603,
+				"settled_usec": 98934
+			}
+		],
+		"combat_G300": [
+			{
+				"call_usec": 62298,
+				"settled_usec": 108875
+			}
+		],
+		"hot_G001_m01_fallback": [
+			{
+				"call_usec": 58095,
+				"settled_usec": 107356
+			}
+		],
+		"hot_G050": [
+			{
+				"call_usec": 71195,
+				"settled_usec": 132944
+			}
+		],
+		"hot_G100": [
+			{
+				"call_usec": 91111,
+				"settled_usec": 176072
+			}
+		],
+		"hot_G150": [
+			{
+				"call_usec": 79554,
+				"settled_usec": 147935
+			}
+		],
+		"hot_G300": [
+			{
+				"call_usec": 64266,
+				"settled_usec": 125944
+			}
+		],
+		"large_G050": [
+			{
+				"call_usec": 47570,
+				"settled_usec": 92297
+			}
+		],
+		"large_G300": [
+			{
+				"call_usec": 57388,
+				"settled_usec": 107059
+			}
+		],
+		"reduced_G100": [
+			{
+				"call_usec": 48623,
+				"settled_usec": 98169
+			}
+		],
+		"reduced_G150": [
+			{
+				"call_usec": 58276,
+				"settled_usec": 109043
+			}
+		],
+		"small_G100": [
+			{
+				"call_usec": 54456,
+				"settled_usec": 129434
+			}
+		],
+		"small_G150": [
+			{
+				"call_usec": 71760,
+				"settled_usec": 132923
+			}
+		]
+	}
+}

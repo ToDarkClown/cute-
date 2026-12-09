@@ -1,0 +1,75 @@
+{
+  "godot": {
+    "s7_4b_theme_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 125,
+      "failures": [],
+      "details": {
+        "s74_ancient_max_pivot_err": 6.29135975032113e-05,
+        "s74_autumn_max_pivot_err": 6.82393801980652e-05,
+        "s74_spring_max_pivot_err": 6.103515625e-05,
+        "s74_summer_max_pivot_err": 6.15101453149691e-05
+      }
+    },
+    "s7_4a_theme_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 54,
+      "failures": [],
+      "details": {
+        "s74_forest_max_pivot_err": 6.15101453149691e-05,
+        "s74_snow_max_pivot_err": 6.82393801980652e-05
+      }
+    },
+    "s7_campaign_themes_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 51,
+      "failures": [],
+      "details": {}
+    },
+    "s7_campaign_core_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 540,
+      "failures": [],
+      "details": {}
+    },
+    "s7_3b_battle_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 82,
+      "failures": [],
+      "details": {}
+    },
+    "s7_3c_block_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 66,
+      "failures": [],
+      "details": {}
+    },
+    "s7_campaign_editor_test": {
+      "ok": true,
+      "error": null,
+      "assertions": 14,
+      "failures": [],
+      "details": {}
+    }
+  },
+  "tools": {
+    "check_assets": {
+      "exit": 1
+    },
+    "check_licenses": {
+      "exit": 2
+    },
+    "check_s5_balance": {
+      "exit": 0
+    },
+    "test_campaign_s7": {
+      "exit": 0
+    }
+  }
+}
