@@ -2,12 +2,14 @@ extends Control
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const Journal = Kit.Journal
 const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
+const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
 ## Browse products and preview a draft before saving an outfit.
 var app: Node
 var target = "bigmouth"
 var category = "all"
+var home_region = "all"
 var scope = "guardian"
 var drafts: Dictionary = {}
 var selected: Dictionary = {}
@@ -158,8 +160,10 @@ func setup(controller: Node) -> void:
 		target = targets.get_item_metadata(index)
 		selected = {}
 		scene_variant = "default"
+		home_region = "all"
 		comparing = false
 		clear_transaction_notice()
+		sync_category_picker()
 		refresh())
 	var categories = OptionButton.new()
 	category_picker = categories
@@ -168,11 +172,16 @@ func setup(controller: Node) -> void:
 		categories.clip_text = true
 		categories.fit_to_longest_item = false
 		categories.custom_minimum_size.x = 100
-	for entry in [[ "全部" if embedded else "全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
-		categories.add_item(entry[0])
-		categories.set_item_metadata(categories.item_count - 1, entry[1])
-	categories.item_selected.connect(func(index): category = categories.get_item_metadata(index); refresh())
+	categories.item_selected.connect(func(index):
+		var value: String = str(categories.get_item_metadata(index))
+		if target == "scene_home" and scope == "scene":
+			home_region = value
+			selected = {}
+		else:
+			category = value
+		refresh())
 	filter_row.add_child(categories)
+	sync_category_picker()
 	var sort = OptionButton.new()
 	if small: sort.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if embedded:
@@ -345,18 +354,45 @@ func target_name(id: String) -> String:
 	var entry: Dictionary = app.model.lookup(app.model.data.guardians,id) if guardian else app.model.definition(id,false)
 	return {"bigmouth": "大嘴守卫", "slime": "慢悠悠史莱姆", "armadillo": "犰狳侦察员"}.get(id, entry.get("name", id))
 
+func sync_category_picker() -> void:
+	if category_picker == null:
+		return
+	category_picker.clear()
+	if scope == "scene" and target == "scene_home":
+		category_picker.tooltip_text = "按大区筛选粮仓外观"
+		category_picker.add_item("全区" if embedded else "全部大区")
+		category_picker.set_item_metadata(0, "all")
+		for reg in LandmarkHomes.REGION_ORDER:
+			category_picker.add_item(LandmarkHomes.region_name(reg))
+			category_picker.set_item_metadata(category_picker.item_count - 1, reg)
+		for i in range(category_picker.item_count):
+			if str(category_picker.get_item_metadata(i)) == home_region:
+				category_picker.select(i)
+				break
+		category_picker.visible = true
+		return
+	category_picker.tooltip_text = "装扮分类"
+	for entry in [["全部" if embedded else "全部分类", "all"], ["帽子", "hat"], ["发饰", "hair"], ["光环", "aura"], ["配色", "color"], ["服装", "skin"]]:
+		category_picker.add_item(entry[0])
+		category_picker.set_item_metadata(category_picker.item_count - 1, entry[1])
+	for i in range(category_picker.item_count):
+		if str(category_picker.get_item_metadata(i)) == category:
+			category_picker.select(i)
+			break
+	category_picker.visible = scope != "scene"
+
 func change_scope(value: String) -> void:
 	scope = value
 	selected = {}
 	scene_variant = "default"
 	category = "all"
-	category_picker.select(0)
+	home_region = "all"
 	comparing = false
 	clear_transaction_notice()
 	if scope == "guardian" and not target in app.model.cosmetic_shop.guardians: target = "bigmouth"
 	if scope == "monster" and (target in app.model.cosmetic_shop.guardians or is_scene_target()): target = "slime"
 	if scope == "scene" and not is_scene_target(): target = "scene_plot"
-	category_picker.visible = scope != "scene"
+	sync_category_picker()
 	filters.visible = scope != "toys"
 	if small:
 		small_fitting.visible = scope != "toys"
@@ -403,7 +439,12 @@ func refresh() -> void:
 	if scope == "toys":
 		refresh_toys(profile)
 		return
-	var visible_items = app.model.cosmetic_shop.items.filter(func(item): return target in item.targets and (category == "all" or item.kind == category) and (scope != "owned" or item.id in owned))
+	var visible_items = app.model.cosmetic_shop.items.filter(func(item):
+		if not (target in item.targets): return false
+		if scope == "owned" and not (item.id in owned): return false
+		if target == "scene_home" and scope == "scene":
+			return home_region == "all" or str(item.get("region_id", "")) == home_region
+		return category == "all" or item.kind == category)
 	if get_meta("sort", 0) == 1:
 		visible_items.sort_custom(func(a, b):
 			if a.has("token") != b.has("token"):
@@ -478,10 +519,11 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 	for child in slots.get_children(): slots.remove_child(child); child.queue_free()
 	var shown_outfit = formal if comparing else outfit
 	slots.visible = not shown_outfit.is_empty()
-	for slot in ["skin", "head", "color", "aura"]:
+	for slot in app.model.cosmetic_shop.slots_for(target):
 		var id = shown_outfit.get(slot, "")
 		if id.is_empty(): continue
-		var item_name: String = app.model.cosmetic_shop.by_id[id].name
+		var item_data: Dictionary = app.model.cosmetic_shop.by_id[id]
+		var item_name: String = item_data.name
 		var btn = button(slots, "", func(): draft().erase(slot); refresh())
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		btn.custom_minimum_size = Vector2(36 if embedded else 50, 36)
@@ -490,7 +532,8 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 		btn.expand_icon = true
 		btn.add_theme_constant_override("icon_max_width", 28)
 		btn.disabled = comparing
-		btn.tooltip_text = item_name if comparing else "移除「%s」" % item_name
+		var reg_prefix := (str(item_data.get("region_name", "")) + " · ") if target == "scene_home" and not str(item_data.get("region_name", "")).is_empty() else ""
+		btn.tooltip_text = reg_prefix + (item_name if comparing else "移除「%s」" % item_name)
 		btn.accessibility_name = btn.tooltip_text
 	var unowned = outfit.values().filter(func(id): return not id in owned)
 	fitting_status.text = "正式搭配" if comparing or not changed else "试穿中" if unowned.is_empty() else "试穿中 · 有未购装扮"
@@ -505,7 +548,7 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 	set_shortage_help("")
 	if default_button != null:
 		var formal_look: Dictionary = app.model.cosmetic_shop.outfit(profile, target)
-		default_button.visible = scope != "toys" and not is_scene_target() and not formal_look.is_empty()
+		default_button.visible = scope != "toys" and (not is_scene_target() or target == "scene_home") and not formal_look.is_empty()
 	detail.text = "选择一件装扮试穿"
 	if selected.is_empty():
 		action_button.visible = false
@@ -514,6 +557,8 @@ func refresh_purchase(profile: Dictionary, owned: Array) -> void:
 	action_button.visible = true
 	action_button.disabled = app.save_failure or app.store.blocked
 	detail.text = selected.name
+	if target == "scene_home" and not str(selected.get("region_name", "")).is_empty():
+		detail.text += "（%s）" % str(selected.region_name)
 	if scope == "toys":
 		refresh_toy_action(profile, owned)
 		return
@@ -652,6 +697,8 @@ func build_tile(item: Dictionary, owned: Array, formal: Dictionary) -> void:
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var price_text = "已拥有" if item.id in owned else app.model.cosmetic_shop.price_text(item)
+	if target == "scene_home" and not str(item.get("region_name", "")).is_empty():
+		price_text = str(item.region_name) + " · " + price_text
 	var shown_outfit = formal if comparing else draft()
 	if shown_outfit.get(item.slot) == item.id:
 		price_text += " · " + ("已搭配" if formal.get(item.slot) == item.id else "试穿中")
@@ -700,6 +747,16 @@ func refresh_preview() -> void:
 		if live: return
 		preview_sprite.pause()
 		var loadout = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
+		if target == "scene_home":
+			var preview_region := str(selected.get("region_id", ""))
+			if preview_region.is_empty():
+				preview_region = home_region if home_region != "all" else LandmarkHomes.resolve_region_id(app.model, app.model.state.battle)
+			if preview_region.is_empty():
+				preview_region = "region-01"
+			var hid := str(loadout.get(preview_region, ""))
+			scene_preview.texture = app.cosmetic_visuals.home_preview_texture(preview_region, hid)
+			scene_preview.modulate = app.cosmetic_visuals.scene_tint(hid if not hid.is_empty() else "s74_landmark_home_", scene_variant == "damaged")
+			return
 		var id: String = loadout.get("skin", "")
 		var variant = "daikon" if target == "scene_seed" and scene_variant == "default" else scene_variant
 		scene_preview.texture = app.cosmetic_visuals.garden_scene_texture(target, id, variant) if embedded else app.cosmetic_visuals.scene_texture(target, id, variant)
@@ -842,7 +899,7 @@ func primary_action() -> void:
 func _outfit_for_apply() -> Dictionary:
 	var owned: Array = app.model.state.profile.cosmetics.owned
 	var result: Dictionary = {}
-	for slot in app.model.cosmetic_shop.SLOTS:
+	for slot in app.model.cosmetic_shop.slots_for(target):
 		var id := String(draft().get(slot, ""))
 		if id.is_empty():
 			continue
@@ -895,7 +952,15 @@ func restore_default() -> void:
 	if not app.flush_save():
 		show_transaction_notice("保存尚未完成，请先处理保存问题。")
 		return
-	var problem: String = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, {})
+	var next_outfit: Dictionary = {}
+	if target == "scene_home":
+		var reg := str(selected.get("region_id", ""))
+		if reg.is_empty() and home_region != "all":
+			reg = home_region
+		if not reg.is_empty():
+			next_outfit = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
+			next_outfit.erase(reg)
+	var problem: String = app.model.cosmetic_shop.apply_outfit(app.model.state.profile, target, next_outfit)
 	if not problem.is_empty():
 		show_transaction_notice(problem)
 		return

@@ -125,66 +125,6 @@
       ]
     },
     {
-      "id": "scene_home_toadstool",
-      "name": "蘑菇粮仓",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_silo",
-      "name": "麦穗圆筒仓",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_windmill",
-      "name": "风车粮仓",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_burrow",
-      "name": "山丘地窖",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_pagoda",
-      "name": "飞檐谷阁",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_pumpkin",
-      "name": "南瓜谷堡",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 40,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
       "id": "scene_cart_barrow",
       "name": "独轮菜车",
       "kind": "scene",
@@ -388,42 +328,6 @@
         "daikon": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_daikon.svg",
         "leafy": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_leafy.svg",
         "edamame": "res://assets/garden_guard_s5_scene_models/scene_seed_pouch_edamame.svg"
-      }
-    },
-    "scene_home_toadstool": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_toadstool.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_toadstool.svg"
-      }
-    },
-    "scene_home_silo": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_silo.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_silo.svg"
-      }
-    },
-    "scene_home_windmill": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_windmill.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_windmill.svg"
-      }
-    },
-    "scene_home_burrow": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_burrow.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_burrow.svg"
-      }
-    },
-    "scene_home_pagoda": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_pagoda.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_pagoda.svg"
-      }
-    },
-    "scene_home_pumpkin": {
-      "texture": "res://assets/garden_guard_s5_scene_models/scene_home_pumpkin.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_models/scene_home_pumpkin.svg"
       }
     },
     "scene_cart_barrow": {

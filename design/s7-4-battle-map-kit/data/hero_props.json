@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "props": [
+    {
+      "key": "propagation_house",
+      "name": "玻璃育苗棚",
+      "kind": "environment",
+      "asset_id": "s74_spring_hero_propagation_house",
+      "path": "assets/spring/props/hero_propagation_house.png",
+      "pivot_px": [
+        145.5,
+        108.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.603352
+      ],
+      "draw_size_board_px": [
+        194.0,
+        119.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "pear_blossom",
+      "name": "粉白梨花树",
+      "kind": "tree",
+      "asset_id": "s74_spring_hero_pear_blossom",
+      "path": "assets/spring/props/hero_pear_blossom.png",
+      "pivot_px": [
+        77.0,
+        148.5
+      ],
+      "pivot_uv": [
+        0.48125,
+        0.868421
+      ],
+      "draw_size_board_px": [
+        106.667,
+        114.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "spring_pear",
+      "name": "青叶春树",
+      "kind": "tree",
+      "asset_id": "s74_spring_hero_spring_pear",
+      "path": "assets/spring/props/hero_spring_pear.png",
+      "pivot_px": [
+        70.0,
+        137.5
+      ],
+      "pivot_uv": [
+        0.479452,
+        0.88141
+      ],
+      "draw_size_board_px": [
+        97.333,
+        104.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "nursery_bed",
+      "name": "三垄育苗床",
+      "kind": "low",
+      "asset_id": "s74_spring_hero_nursery_bed",
+      "path": "assets/spring/props/hero_nursery_bed.png",
+      "pivot_px": [
+        108.5,
+        85.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.772727
+      ],
+      "draw_size_board_px": [
+        144.667,
+        73.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "garden_flower",
+      "name": "田边小花",
+      "kind": "low",
+      "asset_id": "s74_spring_hero_garden_flower",
+      "path": "assets/spring/props/hero_garden_flower.png",
+      "pivot_px": [
+        35.0,
+        29.5
+      ],
+      "pivot_uv": [
+        0.522388,
+        0.641304
+      ],
+      "draw_size_board_px": [
+        44.667,
+        30.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "pale_boundary",
+      "name": "矮木围栏",
+      "kind": "low",
+      "asset_id": "s74_spring_hero_pale_boundary",
+      "path": "assets/spring/props/hero_pale_boundary.png",
+      "pivot_px": [
+        73.0,
+        19.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.76
+      ],
+      "draw_size_board_px": [
+        97.333,
+        16.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "watermill",
+      "name": "蓝瓦水车磨坊",
+      "kind": "environment",
+      "asset_id": "s74_summer_hero_watermill",
+      "path": "assets/summer/props/hero_watermill.png",
+      "pivot_px": [
+        180.5,
+        141.5
+      ],
+      "pivot_uv": [
+        0.622414,
+        0.661215
+      ],
+      "draw_size_board_px": [
+        193.333,
+        142.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "riverside_willow",
+      "name": "垂枝溪柳",
+      "kind": "tree",
+      "asset_id": "s74_summer_hero_riverside_willow",
+      "path": "assets/summer/props/hero_riverside_willow.png",
+      "pivot_px": [
+        84.0,
+        149.0
+      ],
+      "pivot_uv": [
+        0.509091,
+        0.90303
+      ],
+      "draw_size_board_px": [
+        110.0,
+        110.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "blue_roof_shed",
+      "name": "蓝瓦溪畔小屋",
+      "kind": "environment",
+      "asset_id": "s74_summer_hero_blue_roof_shed",
+      "path": "assets/summer/props/hero_blue_roof_shed.png",
+      "pivot_px": [
+        71.0,
+        110.0
+      ],
+      "pivot_uv": [
+        0.503546,
+        0.814815
+      ],
+      "draw_size_board_px": [
+        94.0,
+        90.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "reed_clump",
+      "name": "溪岸芦苇",
+      "kind": "low",
+      "asset_id": "s74_summer_hero_reed_clump",
+      "path": "assets/summer/props/hero_reed_clump.png",
+      "pivot_px": [
+        28.5,
+        48.5
+      ],
+      "pivot_uv": [
+        0.452381,
+        0.915094
+      ],
+      "draw_size_board_px": [
+        42.0,
+        35.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "smooth_stone",
+      "name": "溪岸卵石",
+      "kind": "low",
+      "asset_id": "s74_summer_hero_smooth_stone",
+      "path": "assets/summer/props/hero_smooth_stone.png",
+      "pivot_px": [
+        35.0,
+        41.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.66129
+      ],
+      "draw_size_board_px": [
+        46.667,
+        41.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "lotus_leaf",
+      "name": "水面睡莲",
+      "kind": "low",
+      "asset_id": "s74_summer_hero_lotus_leaf",
+      "path": "assets/summer/props/hero_lotus_leaf.png",
+      "pivot_px": [
+        31.0,
+        25.0
+      ],
+      "pivot_uv": [
+        0.508197,
+        0.520833
+      ],
+      "draw_size_board_px": [
+        40.667,
+        32.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "copper_market",
+      "name": "铜瓦果市",
+      "kind": "environment",
+      "asset_id": "s74_autumn_hero_copper_market",
+      "path": "assets/autumn/props/hero_copper_market.png",
+      "pivot_px": [
+        83.5,
+        82.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.811881
+      ],
+      "draw_size_board_px": [
+        111.333,
+        67.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "harvest_apple_tree",
+      "name": "秋色苹果树",
+      "kind": "tree",
+      "asset_id": "s74_autumn_hero_harvest_apple_tree",
+      "path": "assets/autumn/props/hero_harvest_apple_tree.png",
+      "pivot_px": [
+        73.0,
+        109.5
+      ],
+      "pivot_uv": [
+        0.51773,
+        0.842308
+      ],
+      "draw_size_board_px": [
+        94.0,
+        86.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "copper_barn",
+      "name": "铜瓦小粮仓",
+      "kind": "environment",
+      "asset_id": "s74_autumn_hero_copper_barn",
+      "path": "assets/autumn/props/hero_copper_barn.png",
+      "pivot_px": [
+        85.0,
+        88.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.752137
+      ],
+      "draw_size_board_px": [
+        113.333,
+        78.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "harvest_furrows",
+      "name": "收割麦垄",
+      "kind": "low",
+      "asset_id": "s74_autumn_hero_harvest_furrows",
+      "path": "assets/autumn/props/hero_harvest_furrows.png",
+      "pivot_px": [
+        112.5,
+        91.0
+      ],
+      "pivot_uv": [
+        0.470711,
+        0.728
+      ],
+      "draw_size_board_px": [
+        159.333,
+        83.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "apple_crate",
+      "name": "盛苹果木箱",
+      "kind": "low",
+      "asset_id": "s74_autumn_hero_apple_crate",
+      "path": "assets/autumn/props/hero_apple_crate.png",
+      "pivot_px": [
+        22.0,
+        30.5
+      ],
+      "pivot_uv": [
+        0.5,
+        0.7625
+      ],
+      "draw_size_board_px": [
+        29.333,
+        26.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "wheat_bale",
+      "name": "扎绳麦捆",
+      "kind": "low",
+      "asset_id": "s74_autumn_hero_wheat_bale",
+      "path": "assets/autumn/props/hero_wheat_bale.png",
+      "pivot_px": [
+        24.0,
+        22.5
+      ],
+      "pivot_uv": [
+        0.489796,
+        0.625
+      ],
+      "draw_size_board_px": [
+        32.667,
+        24.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "acorn_workshop",
+      "name": "橡果灯工坊",
+      "kind": "environment",
+      "asset_id": "s74_forest_hero_acorn_workshop",
+      "path": "assets/forest/props/hero_acorn_workshop.png",
+      "pivot_px": [
+        120.5,
+        151.0
+      ],
+      "pivot_uv": [
+        0.489837,
+        0.71564
+      ],
+      "draw_size_board_px": [
+        164.0,
+        140.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "soft_forest_tree",
+      "name": "团冠幽林树",
+      "kind": "tree",
+      "asset_id": "s74_forest_hero_soft_forest_tree",
+      "path": "assets/forest/props/hero_soft_forest_tree.png",
+      "pivot_px": [
+        101.0,
+        159.0
+      ],
+      "pivot_uv": [
+        0.540107,
+        0.952096
+      ],
+      "draw_size_board_px": [
+        124.667,
+        111.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "leaf_tile_hut",
+      "name": "叶瓦小作坊",
+      "kind": "environment",
+      "asset_id": "s74_forest_hero_leaf_tile_hut",
+      "path": "assets/forest/props/hero_leaf_tile_hut.png",
+      "pivot_px": [
+        83.0,
+        129.0
+      ],
+      "pivot_uv": [
+        0.491124,
+        0.724719
+      ],
+      "draw_size_board_px": [
+        112.667,
+        118.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "acorn_lantern",
+      "name": "橡果吊灯",
+      "kind": "environment",
+      "asset_id": "s74_forest_hero_acorn_lantern",
+      "path": "assets/forest/props/hero_acorn_lantern.png",
+      "pivot_px": [
+        8.5,
+        71.0
+      ],
+      "pivot_uv": [
+        0.096591,
+        0.934211
+      ],
+      "draw_size_board_px": [
+        58.667,
+        50.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "forest_lily",
+      "name": "幽林睡莲叶",
+      "kind": "low",
+      "asset_id": "s74_forest_hero_forest_lily",
+      "path": "assets/forest/props/hero_forest_lily.png",
+      "pivot_px": [
+        32.0,
+        26.0
+      ],
+      "pivot_uv": [
+        0.516129,
+        0.577778
+      ],
+      "draw_size_board_px": [
+        41.333,
+        30.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "pond_reeds",
+      "name": "池畔水草",
+      "kind": "low",
+      "asset_id": "s74_forest_hero_pond_reeds",
+      "path": "assets/forest/props/hero_pond_reeds.png",
+      "pivot_px": [
+        31.0,
+        46
+      ],
+      "pivot_uv": [
+        0.54386,
+        0.978723
+      ],
+      "draw_size_board_px": [
+        38.0,
+        31.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "snow_spa_lodge",
+      "name": "粉瓦暖泉住屋",
+      "kind": "environment",
+      "asset_id": "s74_snow_hero_snow_spa_lodge",
+      "path": "assets/snow/props/hero_snow_spa_lodge.png",
+      "pivot_px": [
+        139.5,
+        151.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.71564
+      ],
+      "draw_size_board_px": [
+        186.0,
+        140.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "frosted_berry_tree",
+      "name": "挂霜红果枝",
+      "kind": "tree",
+      "asset_id": "s74_snow_hero_frosted_berry_tree",
+      "path": "assets/snow/props/hero_frosted_berry_tree.png",
+      "pivot_px": [
+        76.0,
+        156.5
+      ],
+      "pivot_uv": [
+        0.575758,
+        0.931548
+      ],
+      "draw_size_board_px": [
+        88.0,
+        112.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "cedar_warm_tub",
+      "name": "雪地杉木小汤桶",
+      "kind": "low",
+      "asset_id": "s74_snow_hero_cedar_warm_tub",
+      "path": "assets/snow/props/hero_cedar_warm_tub.png",
+      "pivot_px": [
+        72.0,
+        111.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.645349
+      ],
+      "draw_size_board_px": [
+        96.0,
+        114.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "snow_rock",
+      "name": "覆雪圆石",
+      "kind": "low",
+      "asset_id": "s74_snow_hero_snow_rock",
+      "path": "assets/snow/props/hero_snow_rock.png",
+      "pivot_px": [
+        56.5,
+        74.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.711538
+      ],
+      "draw_size_board_px": [
+        75.333,
+        69.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "warm_porch_lamp",
+      "name": "雪村暖灯",
+      "kind": "environment",
+      "asset_id": "s74_snow_hero_warm_porch_lamp",
+      "path": "assets/snow/props/hero_warm_porch_lamp.png",
+      "pivot_px": [
+        8.0,
+        61.5
+      ],
+      "pivot_uv": [
+        0.106667,
+        0.960938
+      ],
+      "draw_size_board_px": [
+        50.0,
+        42.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "bath_steps",
+      "name": "雪村浅台阶",
+      "kind": "low",
+      "asset_id": "s74_snow_hero_bath_steps",
+      "path": "assets/snow/props/hero_bath_steps.png",
+      "pivot_px": [
+        48.0,
+        59.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.842857
+      ],
+      "draw_size_board_px": [
+        64.0,
+        46.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "ancient_roots",
+      "name": "盘根古树",
+      "kind": "tree",
+      "asset_id": "s74_ancient_hero_ancient_roots",
+      "path": "assets/ancient/props/hero_ancient_roots.png",
+      "pivot_px": [
+        107.5,
+        120.5
+      ],
+      "pivot_uv": [
+        0.545685,
+        0.782468
+      ],
+      "draw_size_board_px": [
+        131.333,
+        102.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "moss_stone",
+      "name": "苔藓石台组合",
+      "kind": "low",
+      "asset_id": "s74_ancient_hero_moss_stone",
+      "path": "assets/ancient/props/hero_moss_stone.png",
+      "pivot_px": [
+        65.0,
+        69.5
+      ],
+      "pivot_uv": [
+        0.5,
+        0.661905
+      ],
+      "draw_size_board_px": [
+        86.667,
+        70.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "jade_archive",
+      "name": "萝卜浮雕祭台",
+      "kind": "environment",
+      "asset_id": "s74_ancient_hero_jade_archive",
+      "path": "assets/ancient/props/hero_jade_archive.png",
+      "pivot_px": [
+        84.0,
+        102.0
+      ],
+      "pivot_uv": [
+        0.5,
+        0.675497
+      ],
+      "draw_size_board_px": [
+        112.0,
+        100.667
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "tiny_ground_cover",
+      "name": "古根草石",
+      "kind": "low",
+      "asset_id": "s74_ancient_hero_tiny_ground_cover",
+      "path": "assets/ancient/props/hero_tiny_ground_cover.png",
+      "pivot_px": [
+        26.5,
+        35.5
+      ],
+      "pivot_uv": [
+        0.420635,
+        0.71
+      ],
+      "draw_size_board_px": [
+        42.0,
+        33.333
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "stone_gate_reference",
+      "name": "古森石门纯视觉参考",
+      "kind": "reference_goal",
+      "asset_id": "s74_ancient_hero_stone_gate_reference",
+      "path": "assets/ancient/props/hero_stone_gate_reference.png",
+      "pivot_px": [
+        96.0,
+        98.0
+      ],
+      "pivot_uv": [
+        0.497409,
+        0.837607
+      ],
+      "draw_size_board_px": [
+        128.667,
+        78.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    },
+    {
+      "key": "moss_marker",
+      "name": "苔石小碑",
+      "kind": "low",
+      "asset_id": "s74_ancient_hero_moss_marker",
+      "path": "assets/ancient/props/hero_moss_marker.png",
+      "pivot_px": [
+        33.0,
+        37.5
+      ],
+      "pivot_uv": [
+        0.5,
+        0.568182
+      ],
+      "draw_size_board_px": [
+        44.0,
+        44.0
+      ],
+      "footprint_anchor_advisory": true,
+      "clipped": false
+    }
+  ]
+}

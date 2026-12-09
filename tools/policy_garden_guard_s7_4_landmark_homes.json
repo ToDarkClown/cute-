@@ -1,0 +1,833 @@
+{
+  "id": "s7_4_landmark_homes",
+  "pack_id": "s74_landmark_homes_v3",
+  "provenance": "Original S7-4 six-region landmark granary pack (31 skins: 6 approved regional defaults + 24 new shop skins + 1 retained cold snow variant; 62 RGBA PNGs), archived in design/s7-4-landmark-homes/.",
+  "license": "Original handmade 3D-modeled orthographic artwork for Garden Guard (S7-4 landmark homes pack)",
+  "manifest": "design/s7-4-landmark-homes/data/asset_manifest.json",
+  "manifest_sha256": "aec7db2422f291fdf1bf6c363d6aa71abea71b9c71f9c9708a94a04e0e222980",
+  "catalog": "game/data/s7_4_landmark_homes.json",
+  "catalog_sha256": "bbba9dd5a454162937317f3d1a3efecc8782eb77e16e188ae61b36b018efccd8",
+  "retired_s5_home_assets": [
+    "assets/garden_guard_s5_scene/bld_granary.png",
+    "assets/garden_guard_s5_scene_shop/scene_home_berry.svg",
+    "assets/garden_guard_s5_scene_shop/scene_home_honey.svg",
+    "assets/garden_guard_s5_scene_shop/scene_home_moss.svg",
+    "assets/garden_guard_s5_scene_shop/scene_home_plum.svg",
+    "assets/garden_guard_s5_scene_shop/scene_home_river.svg",
+    "assets/garden_guard_s5_scene_shop/scene_home_straw.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_burrow.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_pagoda.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_pumpkin.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_silo.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_toadstool.svg",
+    "assets/garden_guard_s5_scene_models/scene_home_windmill.svg"
+  ],
+  "images": [
+    {
+      "id": "s74_landmark_home_spring_default",
+      "skin_id": "s74_landmark_home_spring_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/spring/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/default.png",
+      "source_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_default_thumb",
+      "skin_id": "s74_landmark_home_spring_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/spring/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/spring/default_thumb.png",
+      "source_sha256": "2099ca9466de797165c063d876e335ab00e6ee86eb374ad84178d597d1f57e77",
+      "sha256": "2099ca9466de797165c063d876e335ab00e6ee86eb374ad84178d597d1f57e77",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_pear_glass_bloom",
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/spring/pear_glass_bloom.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/pear_glass_bloom.png",
+      "source_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_pear_glass_bloom_thumb",
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/spring/pear_glass_bloom_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/spring/pear_glass_bloom_thumb.png",
+      "source_sha256": "9918270753a19a0e8719e5ad6c7a4fd1d634cf7c2ccac0a443569f294210d45b",
+      "sha256": "9918270753a19a0e8719e5ad6c7a4fd1d634cf7c2ccac0a443569f294210d45b",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_mint_roof_vent",
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/spring/mint_roof_vent.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/mint_roof_vent.png",
+      "source_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_mint_roof_vent_thumb",
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/spring/mint_roof_vent_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/spring/mint_roof_vent_thumb.png",
+      "source_sha256": "3dc533d22f7ca556d6fd0dc21268d615164eb76037aa655bdb5c8407be44c22d",
+      "sha256": "3dc533d22f7ca556d6fd0dc21268d615164eb76037aa655bdb5c8407be44c22d",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_honey_seed_exchange",
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/spring/honey_seed_exchange.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/honey_seed_exchange.png",
+      "source_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_honey_seed_exchange_thumb",
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/spring/honey_seed_exchange_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/spring/honey_seed_exchange_thumb.png",
+      "source_sha256": "4cfe3fec8769940507d1bea04342636ff7fb3028dfff3a16cacfe816afb3c304",
+      "sha256": "4cfe3fec8769940507d1bea04342636ff7fb3028dfff3a16cacfe816afb3c304",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_blue_rain_nursery",
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/spring/blue_rain_nursery.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/spring/blue_rain_nursery.png",
+      "source_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_spring_blue_rain_nursery_thumb",
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/spring/blue_rain_nursery_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/spring/blue_rain_nursery_thumb.png",
+      "source_sha256": "88be0e13a19b350db9d8aad2c937553026c6574194e65bce04e0c2dfdb5354ac",
+      "sha256": "88be0e13a19b350db9d8aad2c937553026c6574194e65bce04e0c2dfdb5354ac",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_default",
+      "skin_id": "s74_landmark_home_summer_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/summer/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/default.png",
+      "source_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_default_thumb",
+      "skin_id": "s74_landmark_home_summer_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/summer/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/summer/default_thumb.png",
+      "source_sha256": "aaad75cbd694f2b722b84111325d3c197b8a33eee46b9c88734eb7fe10dde401",
+      "sha256": "aaad75cbd694f2b722b84111325d3c197b8a33eee46b9c88734eb7fe10dde401",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_double_blue_mill",
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/summer/double_blue_mill.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/double_blue_mill.png",
+      "source_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_double_blue_mill_thumb",
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/summer/double_blue_mill_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/summer/double_blue_mill_thumb.png",
+      "source_sha256": "1f2087d6f41e821a41eb816ea64f00caf62ca2ff64583a445b95bdd5775a26db",
+      "sha256": "1f2087d6f41e821a41eb816ea64f00caf62ca2ff64583a445b95bdd5775a26db",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/summer/white_sail_grain_quay.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/white_sail_grain_quay.png",
+      "source_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_white_sail_grain_quay_thumb",
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/summer/white_sail_grain_quay_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/summer/white_sail_grain_quay_thumb.png",
+      "source_sha256": "b622388bdd8f491fbdb0cfe7f3a31d19e30693632476c024c39271eff7d9c9e4",
+      "sha256": "b622388bdd8f491fbdb0cfe7f3a31d19e30693632476c024c39271eff7d9c9e4",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_brass_lock_granary",
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/summer/brass_lock_granary.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/brass_lock_granary.png",
+      "source_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_brass_lock_granary_thumb",
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/summer/brass_lock_granary_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/summer/brass_lock_granary_thumb.png",
+      "source_sha256": "2c310fe0b62f4e0477e18eda1a4ab19a189a6a03c35cea872b285c2583bd1275",
+      "sha256": "2c310fe0b62f4e0477e18eda1a4ab19a189a6a03c35cea872b285c2583bd1275",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_blue_moon_mill",
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/summer/blue_moon_mill.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/summer/blue_moon_mill.png",
+      "source_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_summer_blue_moon_mill_thumb",
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/summer/blue_moon_mill_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/summer/blue_moon_mill_thumb.png",
+      "source_sha256": "799a1d36bd4084bb7ddd791a833399b3366acbc56934400d18afb7ea30eba6a5",
+      "sha256": "799a1d36bd4084bb7ddd791a833399b3366acbc56934400d18afb7ea30eba6a5",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_default",
+      "skin_id": "s74_landmark_home_autumn_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/autumn/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/default.png",
+      "source_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_default_thumb",
+      "skin_id": "s74_landmark_home_autumn_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/autumn/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/autumn/default_thumb.png",
+      "source_sha256": "84b3607bdd56074ba2817eac1c4c1035aabcb52a8a701b8ff946aeb538493854",
+      "sha256": "84b3607bdd56074ba2817eac1c4c1035aabcb52a8a701b8ff946aeb538493854",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/autumn/harvest_bell_gate.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/harvest_bell_gate.png",
+      "source_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_harvest_bell_gate_thumb",
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/autumn/harvest_bell_gate_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/autumn/harvest_bell_gate_thumb.png",
+      "source_sha256": "ae5a131f2e8a8f7c88d84e9cbf19b6940fd988dd2b9efedc88f0c7760e877576",
+      "sha256": "ae5a131f2e8a8f7c88d84e9cbf19b6940fd988dd2b9efedc88f0c7760e877576",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/autumn/orchard_fair_canopy.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/orchard_fair_canopy.png",
+      "source_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_orchard_fair_canopy_thumb",
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/autumn/orchard_fair_canopy_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/autumn/orchard_fair_canopy_thumb.png",
+      "source_sha256": "9352f489ec623c77e527826b0a70152c5ff998ab3bc967b0a0cf55a915a5d09e",
+      "sha256": "9352f489ec623c77e527826b0a70152c5ff998ab3bc967b0a0cf55a915a5d09e",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/autumn/cedar_step_wagon.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cedar_step_wagon.png",
+      "source_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_cedar_step_wagon_thumb",
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/autumn/cedar_step_wagon_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/autumn/cedar_step_wagon_thumb.png",
+      "source_sha256": "fec7ea415de0bd066ff1d0013599663544508adc416b087271408c5e532de741",
+      "sha256": "fec7ea415de0bd066ff1d0013599663544508adc416b087271408c5e532de741",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_cider_bakehouse",
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/autumn/cider_bakehouse.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/autumn/cider_bakehouse.png",
+      "source_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_autumn_cider_bakehouse_thumb",
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/autumn/cider_bakehouse_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/autumn/cider_bakehouse_thumb.png",
+      "source_sha256": "21655766437ca34a7a1c7c3f718277bc43332f0ec16c1e4698b0f0cfc708d018",
+      "sha256": "21655766437ca34a7a1c7c3f718277bc43332f0ec16c1e4698b0f0cfc708d018",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_default",
+      "skin_id": "s74_landmark_home_forest_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/forest/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/default.png",
+      "source_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_default_thumb",
+      "skin_id": "s74_landmark_home_forest_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/forest/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/forest/default_thumb.png",
+      "source_sha256": "fe262ee2d8b1657e073160ae15140ba71f761130255da17c446d272a2c18d3ff",
+      "sha256": "fe262ee2d8b1657e073160ae15140ba71f761130255da17c446d272a2c18d3ff",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/forest/hanging_acorn_pods.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/hanging_acorn_pods.png",
+      "source_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_hanging_acorn_pods_thumb",
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/forest/hanging_acorn_pods_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/forest/hanging_acorn_pods_thumb.png",
+      "source_sha256": "f1904ec2c5e4720ee5a7aabcdff459cad3a6f8cd0ca95a36c2539ed9bdf5b379",
+      "sha256": "f1904ec2c5e4720ee5a7aabcdff459cad3a6f8cd0ca95a36c2539ed9bdf5b379",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_woodcutter_hoist",
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/forest/woodcutter_hoist.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/woodcutter_hoist.png",
+      "source_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_woodcutter_hoist_thumb",
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/forest/woodcutter_hoist_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/forest/woodcutter_hoist_thumb.png",
+      "source_sha256": "55fd9b5868921e14e0a3a63cde46e198c1810363b97b7f5163d8c039dddaa8c1",
+      "sha256": "55fd9b5868921e14e0a3a63cde46e198c1810363b97b7f5163d8c039dddaa8c1",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_dew_leaf_crown",
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/forest/dew_leaf_crown.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/dew_leaf_crown.png",
+      "source_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_dew_leaf_crown_thumb",
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/forest/dew_leaf_crown_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/forest/dew_leaf_crown_thumb.png",
+      "source_sha256": "331cd3751bfd9e109714185c7afd25d982242dfa2ecb9a6f80811514d688ec1d",
+      "sha256": "331cd3751bfd9e109714185c7afd25d982242dfa2ecb9a6f80811514d688ec1d",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_boughside_loft",
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/forest/boughside_loft.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/forest/boughside_loft.png",
+      "source_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_forest_boughside_loft_thumb",
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/forest/boughside_loft_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/forest/boughside_loft_thumb.png",
+      "source_sha256": "7f6f5606da4e08f9c7937b92040494c261b6e34733c18ef720d9ef09e6a94a2c",
+      "sha256": "7f6f5606da4e08f9c7937b92040494c261b6e34733c18ef720d9ef09e6a94a2c",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_default",
+      "skin_id": "s74_landmark_home_snow_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/default.png",
+      "source_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_default_thumb",
+      "skin_id": "s74_landmark_home_snow_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/default_thumb.png",
+      "source_sha256": "2e31f0b7fa8ede1a0b0c744c13577634f0392c7a3d4533719e23f9d69c6a10b3",
+      "sha256": "2e31f0b7fa8ede1a0b0c744c13577634f0392c7a3d4533719e23f9d69c6a10b3",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_cold",
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/aurora_cold.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_cold.png",
+      "source_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_cold_thumb",
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/aurora_cold_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/aurora_cold_thumb.png",
+      "source_sha256": "79e9865b9b0309dc9cc8ac477f0b4e2f61d9d97cb62c2e2962dc3dacea59574a",
+      "sha256": "79e9865b9b0309dc9cc8ac477f0b4e2f61d9d97cb62c2e2962dc3dacea59574a",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_frost_vent_stack",
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/frost_vent_stack.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/frost_vent_stack.png",
+      "source_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_frost_vent_stack_thumb",
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/frost_vent_stack_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/frost_vent_stack_thumb.png",
+      "source_sha256": "14262e3308bad1a4c9e789d229baca612a7a5e549379772de08438f9406021a1",
+      "sha256": "14262e3308bad1a4c9e789d229baca612a7a5e549379772de08438f9406021a1",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_prism",
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/aurora_prism.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/aurora_prism.png",
+      "source_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_aurora_prism_thumb",
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/aurora_prism_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/aurora_prism_thumb.png",
+      "source_sha256": "e984aab883b1ae27a766c6a0e1a470cdf969a0ee62789fa3e5bc323966f31453",
+      "sha256": "e984aab883b1ae27a766c6a0e1a470cdf969a0ee62789fa3e5bc323966f31453",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_alpine_beacon",
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/alpine_beacon.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/alpine_beacon.png",
+      "source_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_alpine_beacon_thumb",
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/alpine_beacon_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/alpine_beacon_thumb.png",
+      "source_sha256": "5305537f66471e6d71098063f088d34f470737e58590b8c394645bc80942f482",
+      "sha256": "5305537f66471e6d71098063f088d34f470737e58590b8c394645bc80942f482",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_berry_warming_depot",
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/snow/berry_warming_depot.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/snow/berry_warming_depot.png",
+      "source_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_snow_berry_warming_depot_thumb",
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/snow/berry_warming_depot_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/snow/berry_warming_depot_thumb.png",
+      "source_sha256": "d0ddca029254558530c9155363dc37230f455850190084ed36ebf959f23f3dac",
+      "sha256": "d0ddca029254558530c9155363dc37230f455850190084ed36ebf959f23f3dac",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_default",
+      "skin_id": "s74_landmark_home_ancient_default",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/ancient/default.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/default.png",
+      "source_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_default_thumb",
+      "skin_id": "s74_landmark_home_ancient_default",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/ancient/default_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/ancient/default_thumb.png",
+      "source_sha256": "b66bb54b9a76b6668b42177083b01c5415b58beac55bf7865592f1610c498f6f",
+      "sha256": "b66bb54b9a76b6668b42177083b01c5415b58beac55bf7865592f1610c498f6f",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/ancient/bronze_cross_ridge.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/bronze_cross_ridge.png",
+      "source_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_bronze_cross_ridge_thumb",
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/ancient/bronze_cross_ridge_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/ancient/bronze_cross_ridge_thumb.png",
+      "source_sha256": "331390ce770e3f5d174313bdde3174c0e649df5479ca20bda0aa86107d22c255",
+      "sha256": "331390ce770e3f5d174313bdde3174c0e649df5479ca20bda0aa86107d22c255",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_jade_double_stelae",
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/ancient/jade_double_stelae.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/jade_double_stelae.png",
+      "source_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_jade_double_stelae_thumb",
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/ancient/jade_double_stelae_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/ancient/jade_double_stelae_thumb.png",
+      "source_sha256": "9d00acb67783dde3aaf323db760161ec332188a6043ba1ea55edc98c28c75797",
+      "sha256": "9d00acb67783dde3aaf323db760161ec332188a6043ba1ea55edc98c28c75797",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_silver_root_clamp",
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/ancient/silver_root_clamp.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/silver_root_clamp.png",
+      "source_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_silver_root_clamp_thumb",
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/ancient/silver_root_clamp_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/ancient/silver_root_clamp_thumb.png",
+      "source_sha256": "81ca1d95c88898552cc3a573d7db3628805ebfa2fff2783a8d49634f779d98a4",
+      "sha256": "81ca1d95c88898552cc3a573d7db3628805ebfa2fff2783a8d49634f779d98a4",
+      "canvas": [
+        320,
+        240
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "asset_role": "battle",
+      "source": "design/s7-4-landmark-homes/assets/ancient/stone_archive_shelves.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/assets/ancient/stone_archive_shelves.png",
+      "source_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "canvas": [
+        768,
+        640
+      ]
+    },
+    {
+      "id": "s74_landmark_home_ancient_stone_archive_shelves_thumb",
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "asset_role": "shop_thumb",
+      "source": "design/s7-4-landmark-homes/shop/ancient/stone_archive_shelves_thumb.png",
+      "target": "res://assets/garden_guard_s7_4/landmark_homes/shop/ancient/stone_archive_shelves_thumb.png",
+      "source_sha256": "d6b0a58967d92cd78373a0cd5264494ecda97cc4f412cc6ffb866374d50b8df7",
+      "sha256": "d6b0a58967d92cd78373a0cd5264494ecda97cc4f412cc6ffb866374d50b8df7",
+      "canvas": [
+        320,
+        240
+      ]
+    }
+  ]
+}

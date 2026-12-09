@@ -152,8 +152,8 @@ func run() -> void:
 	check(not wallet.credit(source.profile, -1, "garden", "negative").ok, "reject negative credit")
 	check(not wallet.spend(source.profile, 1.5, "shop", "fraction").ok, "reject fractional spending")
 	check(not wallet.spend(source.profile, -100, "shop", "negative").ok, "reject negative spending")
-	# The S6 desktop food bowl adds 9,000 to the original furniture catalog.
-	check(totals.main + totals.toys == 1136900 and totals.furniture == 97500 and totals.exchange == 8, "catalog totals and 8 exchanges")
+	# S6 food bowl adds 9,000 to furniture; S7-4 replaces 12 old home SVGs with 25 landmark home skins at 8,800 gold each (+96,400 net).
+	check(totals.main + totals.toys == 1233300 and totals.furniture == 97500 and totals.exchange == 8, "catalog totals and 8 exchanges")
 	verify_live_settlement()
 	var summary := {"complete":true,"assertions":assertions,"failures":failures,"catalog":totals}
 	var args := OS.get_cmdline_user_args()

@@ -142,10 +142,10 @@ func run() -> void:
 
 	# 5. Bought barn skins on the real map.
 	await open_level("G001", ROSTER)
-	for id in ["scene_home_straw", "scene_home_moss", "scene_home_honey"]:
+	for id in ["s74_landmark_home_spring_pear_glass_bloom", "s74_landmark_home_spring_mint_roof_vent", "s74_landmark_home_spring_honey_seed_exchange"]:
 		if id not in app.model.state.profile.cosmetics.owned:
 			app.model.state.profile.cosmetics.owned.append(id)
-		app.model.state.profile.cosmetics.equipped["scene_home"] = {"skin": id}
+		app.model.state.profile.cosmetics.equipped["scene_home"] = {"region-01": id}
 		app.main_view.refresh()
 		await frames(6)
 		await shoot("15_barn_" + id, "scene_skin")

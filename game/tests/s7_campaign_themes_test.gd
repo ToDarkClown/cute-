@@ -4,7 +4,8 @@ extends SceneTree
 const AppScene = preload("res://scenes/garden_guard/app.tscn")
 const SceneTheme = preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const LEVELS := {"G001": "M01", "G031": "M02", "G066": "M03"}
-const SKIN := "scene_home_toadstool"
+const SKIN := "s74_landmark_home_summer_double_blue_mill"
+const SKIN_REGION := "region-02"
 
 var app: Node
 var assertions := 0
@@ -35,14 +36,15 @@ func capture(label: String) -> void:
 func verify_scene(level_id: String, map_id: String, label: String) -> void:
 	var battle: Dictionary = app.model.state.battle
 	var view: Control = app.main_view
-	var expected := SceneTheme.theme(map_id)
+	var expected := SceneTheme.resolve_battle_theme(app.model, battle, app.art)
 	check(app.model.level().id == level_id and app.model.level().map == map_id, label + " resolved official level")
 	check(battle.map == map_id and view.route_surface.surface_id == map_id, label + " battle and surface select same map")
 	check(view.scene_key.ends_with("|" + map_id) and view.route_surface.theme == expected, label + " theme is part of view cache")
 	check(view.route_surface.lanes.size() == battle.route.lanes.size(), label + " rendered route count")
 	var ground: Dictionary = expected.ground
 	var base: Texture2D = app.art.texture(ground.base)
-	check(base != null and app.art.texture(ground.tile) != null, label + " themed base and material load")
+	var tile_alias := str(ground.get("tile", ""))
+	check(base != null and (tile_alias.is_empty() or app.art.texture(tile_alias) != null), label + " themed base and material load")
 	check(view.route_surface.palette[0] == Color(ground.wash[0]), label + " resolved palette")
 	var style := SceneTheme.detail_style(expected)
 	check(view.ground_details.all(func(point): return point.z == style), label + " themed ground details")
@@ -91,11 +93,11 @@ func run() -> void:
 	var coins: int = app.model.state.profile.coins
 	if coins < price:
 		app.model.add_coins(price - coins)
-	var purchase: String = app.model.buy_and_equip_cosmetic(SKIN, "scene_home", {"skin": SKIN})
+	var purchase: String = app.model.buy_and_equip_cosmetic(SKIN, "scene_home", {SKIN_REGION: SKIN})
 	check(purchase.is_empty(), "buy and equip via cosmetic transaction " + purchase)
 	check(app.commit(), "refresh purchased scene skin")
 	await process_frame
-	check(app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_home") == SKIN, "warehouse skin equipped")
+	check(app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_home", SKIN_REGION) == SKIN, "warehouse skin equipped")
 	check(app.main_view.scene_key == theme_key, "object skin does not invalidate environment")
 	verify_scene("G066", "M03", "skin_M03")
 	await capture("skin_M03")
@@ -107,7 +109,7 @@ func run() -> void:
 		app.model.state = saved
 		app.main_view.rebuild()
 		await process_frame
-		check(app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_home") == SKIN, "warehouse skin survives disk reload")
+		check(app.cosmetic_visuals.scene_equipped(app.model.state.profile, "scene_home", SKIN_REGION) == SKIN, "warehouse skin survives disk reload")
 		verify_scene("G066", "M03", "reload_M03")
 		await capture("reload_M03")
 

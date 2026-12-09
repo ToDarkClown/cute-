@@ -1,0 +1,4605 @@
+{
+  "schema_version": 1,
+  "merge_only": true,
+  "stage_A_whitelist": [
+    "G200",
+    "G250"
+  ],
+  "stage_B_extra_after_visual_approval": [
+    "G050",
+    "G100",
+    "G150",
+    "G300"
+  ],
+  "default_mode": "existing theme",
+  "visual_themes": {
+    "s74_spring": {
+      "sample_level": "G050",
+      "ground_alias": "s74_spring_ground",
+      "terrain_alias": "s74_spring_terrain",
+      "road_tile_alias": "s74_spring_road_tile",
+      "shoulder_tile_alias": "s74_spring_road_shoulder_tile",
+      "bridge_tile_alias": null,
+      "bridge_visual_spans": [],
+      "sample_placements_key": "spring",
+      "fallback": "current map_id theme"
+    },
+    "s74_summer": {
+      "sample_level": "G100",
+      "ground_alias": "s74_summer_ground",
+      "terrain_alias": "s74_summer_terrain",
+      "road_tile_alias": "s74_summer_road_tile",
+      "shoulder_tile_alias": "s74_summer_road_shoulder_tile",
+      "bridge_tile_alias": "s74_summer_bridge_tile",
+      "bridge_visual_spans": [
+        {
+          "from_board_px": [
+            109.8,
+            144
+          ],
+          "to_board_px": [
+            209.9,
+            144
+          ]
+        },
+        {
+          "from_board_px": [
+            119.2,
+            424
+          ],
+          "to_board_px": [
+            240.5,
+            424
+          ]
+        }
+      ],
+      "sample_placements_key": "summer",
+      "fallback": "current map_id theme"
+    },
+    "s74_autumn": {
+      "sample_level": "G150",
+      "ground_alias": "s74_autumn_ground",
+      "terrain_alias": "s74_autumn_terrain",
+      "road_tile_alias": "s74_autumn_road_tile",
+      "shoulder_tile_alias": "s74_autumn_road_shoulder_tile",
+      "bridge_tile_alias": null,
+      "bridge_visual_spans": [],
+      "sample_placements_key": "autumn",
+      "fallback": "current map_id theme"
+    },
+    "s74_forest": {
+      "sample_level": "G200",
+      "ground_alias": "s74_forest_ground",
+      "terrain_alias": "s74_forest_terrain",
+      "road_tile_alias": "s74_forest_road_tile",
+      "shoulder_tile_alias": "s74_forest_road_shoulder_tile",
+      "bridge_tile_alias": "s74_forest_bridge_tile",
+      "bridge_visual_spans": [
+        {
+          "from_board_px": [
+            0,
+            200
+          ],
+          "to_board_px": [
+            257,
+            200
+          ]
+        }
+      ],
+      "sample_placements_key": "forest",
+      "fallback": "current map_id theme"
+    },
+    "s74_snow": {
+      "sample_level": "G250",
+      "ground_alias": "s74_snow_ground",
+      "terrain_alias": "s74_snow_terrain",
+      "road_tile_alias": "s74_snow_road_tile",
+      "shoulder_tile_alias": "s74_snow_road_shoulder_tile",
+      "bridge_tile_alias": null,
+      "bridge_visual_spans": [],
+      "sample_placements_key": "snow",
+      "fallback": "current map_id theme"
+    },
+    "s74_ancient": {
+      "sample_level": "G300",
+      "ground_alias": "s74_ancient_ground",
+      "terrain_alias": "s74_ancient_terrain",
+      "road_tile_alias": "s74_ancient_road_tile",
+      "shoulder_tile_alias": "s74_ancient_road_shoulder_tile",
+      "bridge_tile_alias": null,
+      "bridge_visual_spans": [],
+      "sample_placements_key": "ancient",
+      "fallback": "current map_id theme"
+    }
+  },
+  "candidate_art_library": {
+    "textures": {
+      "s74_ancient_ground": "res://assets/garden_guard_s7_4/ancient/ground.png",
+      "s5_scene_tree_s74_ancient_hero_ancient_roots": "res://assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",
+      "s74_ancient_hero_jade_archive": "res://assets/garden_guard_s7_4/ancient/props/hero_jade_archive.png",
+      "s74_ancient_hero_moss_marker": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",
+      "s74_ancient_hero_moss_stone": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_stone.png",
+      "s74_ancient_hero_tiny_ground_cover": "res://assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",
+      "s74_ancient_sprite_001": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",
+      "s74_ancient_sprite_002": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_002.png",
+      "s74_ancient_sprite_003": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",
+      "s74_ancient_sprite_007": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_007.png",
+      "s74_ancient_sprite_008": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_008.png",
+      "s74_ancient_sprite_010": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_010.png",
+      "s74_ancient_sprite_011": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_011.png",
+      "s74_ancient_sprite_013": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_013.png",
+      "s74_ancient_road_shoulder_tile": "res://assets/garden_guard_s7_4/ancient/road_shoulder_tile.png",
+      "s74_ancient_road_tile": "res://assets/garden_guard_s7_4/ancient/road_tile.png",
+      "s74_ancient_sprite_004": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_004.png",
+      "s74_ancient_sprite_005": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_005.png",
+      "s74_ancient_sprite_006": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_006.png",
+      "s74_ancient_sprite_009": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_009.png",
+      "s74_ancient_sprite_012": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_012.png",
+      "s74_ancient_sprite_014": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_014.png",
+      "s74_ancient_sprite_015": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_015.png",
+      "s74_ancient_sprite_016": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_016.png",
+      "s74_ancient_sprite_017": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_017.png",
+      "s74_ancient_sprite_018": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_018.png",
+      "s74_ancient_sprite_019": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_019.png",
+      "s74_ancient_sprite_020": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_020.png",
+      "s74_ancient_terrain": "res://assets/garden_guard_s7_4/ancient/terrain.png",
+      "s74_autumn_ground": "res://assets/garden_guard_s7_4/autumn/ground.png",
+      "s74_autumn_hero_apple_crate": "res://assets/garden_guard_s7_4/autumn/props/hero_apple_crate.png",
+      "s74_autumn_hero_copper_barn": "res://assets/garden_guard_s7_4/autumn/props/hero_copper_barn.png",
+      "s74_autumn_hero_copper_market": "res://assets/garden_guard_s7_4/autumn/props/hero_copper_market.png",
+      "s5_scene_tree_s74_autumn_hero_harvest_apple_tree": "res://assets/garden_guard_s7_4/autumn/props/hero_harvest_apple_tree.png",
+      "s74_autumn_hero_harvest_furrows": "res://assets/garden_guard_s7_4/autumn/props/hero_harvest_furrows.png",
+      "s74_autumn_hero_wheat_bale": "res://assets/garden_guard_s7_4/autumn/props/hero_wheat_bale.png",
+      "s74_autumn_sprite_007": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_007.png",
+      "s74_autumn_sprite_008": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_008.png",
+      "s74_autumn_sprite_012": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_012.png",
+      "s74_autumn_sprite_018": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_018.png",
+      "s74_autumn_sprite_019": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_019.png",
+      "s74_autumn_sprite_020": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_020.png",
+      "s74_autumn_sprite_034": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_034.png",
+      "s74_autumn_sprite_037": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_037.png",
+      "s74_autumn_road_shoulder_tile": "res://assets/garden_guard_s7_4/autumn/road_shoulder_tile.png",
+      "s74_autumn_road_tile": "res://assets/garden_guard_s7_4/autumn/road_tile.png",
+      "s74_autumn_sprite_001": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_001.png",
+      "s74_autumn_sprite_002": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_002.png",
+      "s74_autumn_sprite_003": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_003.png",
+      "s74_autumn_sprite_004": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_004.png",
+      "s74_autumn_sprite_005": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_005.png",
+      "s74_autumn_sprite_006": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_006.png",
+      "s74_autumn_sprite_009": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_009.png",
+      "s74_autumn_sprite_010": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_010.png",
+      "s74_autumn_sprite_011": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_011.png",
+      "s74_autumn_sprite_013": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_013.png",
+      "s74_autumn_sprite_014": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_014.png",
+      "s74_autumn_sprite_015": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_015.png",
+      "s74_autumn_sprite_016": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_016.png",
+      "s74_autumn_sprite_017": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_017.png",
+      "s74_autumn_sprite_021": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_021.png",
+      "s74_autumn_sprite_022": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_022.png",
+      "s74_autumn_sprite_023": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_023.png",
+      "s74_autumn_sprite_024": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_024.png",
+      "s74_autumn_sprite_025": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_025.png",
+      "s74_autumn_sprite_026": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_026.png",
+      "s74_autumn_sprite_027": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_027.png",
+      "s74_autumn_sprite_028": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_028.png",
+      "s74_autumn_sprite_029": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_029.png",
+      "s74_autumn_sprite_030": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_030.png",
+      "s74_autumn_sprite_031": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_031.png",
+      "s74_autumn_sprite_032": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_032.png",
+      "s74_autumn_sprite_033": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_033.png",
+      "s74_autumn_sprite_035": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_035.png",
+      "s74_autumn_sprite_036": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_036.png",
+      "s74_autumn_sprite_038": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_038.png",
+      "s74_autumn_sprite_039": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_039.png",
+      "s74_autumn_sprite_040": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_040.png",
+      "s74_autumn_sprite_041": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_041.png",
+      "s74_autumn_sprite_042": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_042.png",
+      "s74_autumn_sprite_043": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_043.png",
+      "s74_autumn_terrain": "res://assets/garden_guard_s7_4/autumn/terrain.png",
+      "s74_forest_bridge_tile": "res://assets/garden_guard_s7_4/forest/bridge_tile.png",
+      "s74_forest_ground": "res://assets/garden_guard_s7_4/forest/ground.png",
+      "s74_forest_hero_acorn_lantern": "res://assets/garden_guard_s7_4/forest/props/hero_acorn_lantern.png",
+      "s74_forest_hero_acorn_workshop": "res://assets/garden_guard_s7_4/forest/props/hero_acorn_workshop.png",
+      "s74_forest_hero_forest_lily": "res://assets/garden_guard_s7_4/forest/props/hero_forest_lily.png",
+      "s74_forest_hero_leaf_tile_hut": "res://assets/garden_guard_s7_4/forest/props/hero_leaf_tile_hut.png",
+      "s74_forest_hero_pond_reeds": "res://assets/garden_guard_s7_4/forest/props/hero_pond_reeds.png",
+      "s5_scene_tree_s74_forest_hero_soft_forest_tree": "res://assets/garden_guard_s7_4/forest/props/hero_soft_forest_tree.png",
+      "s74_forest_sprite_014": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_014.png",
+      "s74_forest_sprite_023": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_023.png",
+      "s74_forest_sprite_028": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_028.png",
+      "s74_forest_sprite_030": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_030.png",
+      "s74_forest_sprite_037": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_037.png",
+      "s74_forest_sprite_042": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_042.png",
+      "s74_forest_sprite_060": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_060.png",
+      "s74_forest_sprite_062": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_062.png",
+      "s74_forest_road_shoulder_tile": "res://assets/garden_guard_s7_4/forest/road_shoulder_tile.png",
+      "s74_forest_road_tile": "res://assets/garden_guard_s7_4/forest/road_tile.png",
+      "s74_forest_sprite_001": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_001.png",
+      "s74_forest_sprite_002": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_002.png",
+      "s74_forest_sprite_003": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_003.png",
+      "s74_forest_sprite_004": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_004.png",
+      "s74_forest_sprite_005": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_005.png",
+      "s74_forest_sprite_006": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_006.png",
+      "s74_forest_sprite_007": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_007.png",
+      "s74_forest_sprite_008": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_008.png",
+      "s74_forest_sprite_009": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_009.png",
+      "s74_forest_sprite_010": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_010.png",
+      "s74_forest_sprite_011": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_011.png",
+      "s74_forest_sprite_012": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_012.png",
+      "s74_forest_sprite_013": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_013.png",
+      "s74_forest_sprite_015": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_015.png",
+      "s74_forest_sprite_016": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_016.png",
+      "s74_forest_sprite_017": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_017.png",
+      "s74_forest_sprite_018": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_018.png",
+      "s74_forest_sprite_019": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_019.png",
+      "s74_forest_sprite_020": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_020.png",
+      "s74_forest_sprite_021": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_021.png",
+      "s74_forest_sprite_022": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_022.png",
+      "s74_forest_sprite_024": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_024.png",
+      "s74_forest_sprite_025": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_025.png",
+      "s74_forest_sprite_026": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_026.png",
+      "s74_forest_sprite_027": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_027.png",
+      "s74_forest_sprite_029": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_029.png",
+      "s74_forest_sprite_031": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_031.png",
+      "s74_forest_sprite_032": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_032.png",
+      "s74_forest_sprite_033": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_033.png",
+      "s74_forest_sprite_034": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_034.png",
+      "s74_forest_sprite_035": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_035.png",
+      "s74_forest_sprite_036": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_036.png",
+      "s74_forest_sprite_038": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_038.png",
+      "s74_forest_sprite_039": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_039.png",
+      "s74_forest_sprite_040": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_040.png",
+      "s74_forest_sprite_041": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_041.png",
+      "s74_forest_sprite_043": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_043.png",
+      "s74_forest_sprite_044": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_044.png",
+      "s74_forest_sprite_045": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_045.png",
+      "s74_forest_sprite_046": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_046.png",
+      "s74_forest_sprite_047": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_047.png",
+      "s74_forest_sprite_048": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_048.png",
+      "s74_forest_sprite_049": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_049.png",
+      "s74_forest_sprite_050": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_050.png",
+      "s74_forest_sprite_051": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_051.png",
+      "s74_forest_sprite_052": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_052.png",
+      "s74_forest_sprite_053": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_053.png",
+      "s74_forest_sprite_054": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_054.png",
+      "s74_forest_sprite_055": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_055.png",
+      "s74_forest_sprite_056": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_056.png",
+      "s74_forest_sprite_057": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_057.png",
+      "s74_forest_sprite_058": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_058.png",
+      "s74_forest_sprite_059": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_059.png",
+      "s74_forest_sprite_061": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_061.png",
+      "s74_forest_sprite_063": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_063.png",
+      "s74_forest_sprite_064": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_064.png",
+      "s74_forest_sprite_065": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_065.png",
+      "s74_forest_sprite_066": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_066.png",
+      "s74_forest_terrain": "res://assets/garden_guard_s7_4/forest/terrain.png",
+      "s74_snow_ground": "res://assets/garden_guard_s7_4/snow/ground.png",
+      "s74_snow_hero_bath_steps": "res://assets/garden_guard_s7_4/snow/props/hero_bath_steps.png",
+      "s74_snow_hero_cedar_warm_tub": "res://assets/garden_guard_s7_4/snow/props/hero_cedar_warm_tub.png",
+      "s5_scene_tree_s74_snow_hero_frosted_berry_tree": "res://assets/garden_guard_s7_4/snow/props/hero_frosted_berry_tree.png",
+      "s74_snow_hero_snow_rock": "res://assets/garden_guard_s7_4/snow/props/hero_snow_rock.png",
+      "s74_snow_hero_snow_spa_lodge": "res://assets/garden_guard_s7_4/snow/props/hero_snow_spa_lodge.png",
+      "s74_snow_hero_warm_porch_lamp": "res://assets/garden_guard_s7_4/snow/props/hero_warm_porch_lamp.png",
+      "s74_snow_sprite_004": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_004.png",
+      "s74_snow_sprite_007": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_007.png",
+      "s74_snow_sprite_009": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_009.png",
+      "s74_snow_sprite_011": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_011.png",
+      "s74_snow_sprite_016": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_016.png",
+      "s74_snow_sprite_025": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_025.png",
+      "s74_snow_sprite_029": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_029.png",
+      "s74_snow_sprite_034": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_034.png",
+      "s74_snow_road_shoulder_tile": "res://assets/garden_guard_s7_4/snow/road_shoulder_tile.png",
+      "s74_snow_road_tile": "res://assets/garden_guard_s7_4/snow/road_tile.png",
+      "s74_snow_sprite_001": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_001.png",
+      "s74_snow_sprite_002": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_002.png",
+      "s74_snow_sprite_003": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_003.png",
+      "s74_snow_sprite_005": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_005.png",
+      "s74_snow_sprite_006": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_006.png",
+      "s74_snow_sprite_008": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_008.png",
+      "s74_snow_sprite_010": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_010.png",
+      "s74_snow_sprite_012": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_012.png",
+      "s74_snow_sprite_013": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_013.png",
+      "s74_snow_sprite_014": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_014.png",
+      "s74_snow_sprite_015": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_015.png",
+      "s74_snow_sprite_017": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_017.png",
+      "s74_snow_sprite_018": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_018.png",
+      "s74_snow_sprite_019": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_019.png",
+      "s74_snow_sprite_020": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_020.png",
+      "s74_snow_sprite_021": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_021.png",
+      "s74_snow_sprite_022": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_022.png",
+      "s74_snow_sprite_023": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_023.png",
+      "s74_snow_sprite_024": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_024.png",
+      "s74_snow_sprite_026": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_026.png",
+      "s74_snow_sprite_027": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_027.png",
+      "s74_snow_sprite_028": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_028.png",
+      "s74_snow_sprite_030": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_030.png",
+      "s74_snow_sprite_031": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_031.png",
+      "s74_snow_sprite_032": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_032.png",
+      "s74_snow_sprite_033": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_033.png",
+      "s74_snow_sprite_035": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_035.png",
+      "s74_snow_sprite_036": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_036.png",
+      "s74_snow_sprite_037": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_037.png",
+      "s74_snow_sprite_038": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_038.png",
+      "s74_snow_terrain": "res://assets/garden_guard_s7_4/snow/terrain.png",
+      "s74_spring_ground": "res://assets/garden_guard_s7_4/spring/ground.png",
+      "s74_spring_hero_garden_flower": "res://assets/garden_guard_s7_4/spring/props/hero_garden_flower.png",
+      "s74_spring_hero_nursery_bed": "res://assets/garden_guard_s7_4/spring/props/hero_nursery_bed.png",
+      "s74_spring_hero_pale_boundary": "res://assets/garden_guard_s7_4/spring/props/hero_pale_boundary.png",
+      "s5_scene_tree_s74_spring_hero_pear_blossom": "res://assets/garden_guard_s7_4/spring/props/hero_pear_blossom.png",
+      "s74_spring_hero_propagation_house": "res://assets/garden_guard_s7_4/spring/props/hero_propagation_house.png",
+      "s5_scene_tree_s74_spring_hero_spring_pear": "res://assets/garden_guard_s7_4/spring/props/hero_spring_pear.png",
+      "s74_spring_sprite_004": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_004.png",
+      "s74_spring_sprite_007": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_007.png",
+      "s74_spring_sprite_013": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_013.png",
+      "s74_spring_sprite_018": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_018.png",
+      "s74_spring_sprite_031": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_031.png",
+      "s74_spring_sprite_033": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_033.png",
+      "s74_spring_road_shoulder_tile": "res://assets/garden_guard_s7_4/spring/road_shoulder_tile.png",
+      "s74_spring_road_tile": "res://assets/garden_guard_s7_4/spring/road_tile.png",
+      "s74_spring_sprite_001": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_001.png",
+      "s74_spring_sprite_002": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_002.png",
+      "s74_spring_sprite_003": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_003.png",
+      "s74_spring_sprite_005": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_005.png",
+      "s74_spring_sprite_006": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_006.png",
+      "s74_spring_sprite_008": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_008.png",
+      "s74_spring_sprite_009": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_009.png",
+      "s74_spring_sprite_010": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_010.png",
+      "s74_spring_sprite_011": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_011.png",
+      "s74_spring_sprite_012": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_012.png",
+      "s74_spring_sprite_014": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_014.png",
+      "s74_spring_sprite_015": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_015.png",
+      "s74_spring_sprite_016": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_016.png",
+      "s74_spring_sprite_017": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_017.png",
+      "s74_spring_sprite_019": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_019.png",
+      "s74_spring_sprite_020": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_020.png",
+      "s74_spring_sprite_021": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_021.png",
+      "s74_spring_sprite_022": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_022.png",
+      "s74_spring_sprite_023": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_023.png",
+      "s74_spring_sprite_024": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_024.png",
+      "s74_spring_sprite_025": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_025.png",
+      "s74_spring_sprite_026": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_026.png",
+      "s74_spring_sprite_027": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_027.png",
+      "s74_spring_sprite_028": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_028.png",
+      "s74_spring_sprite_029": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_029.png",
+      "s74_spring_sprite_030": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_030.png",
+      "s74_spring_sprite_032": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_032.png",
+      "s74_spring_sprite_034": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_034.png",
+      "s74_spring_sprite_035": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_035.png",
+      "s74_spring_sprite_036": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_036.png",
+      "s74_spring_terrain": "res://assets/garden_guard_s7_4/spring/terrain.png",
+      "s74_summer_bridge_tile": "res://assets/garden_guard_s7_4/summer/bridge_tile.png",
+      "s74_summer_ground": "res://assets/garden_guard_s7_4/summer/ground.png",
+      "s74_summer_hero_blue_roof_shed": "res://assets/garden_guard_s7_4/summer/props/hero_blue_roof_shed.png",
+      "s74_summer_hero_lotus_leaf": "res://assets/garden_guard_s7_4/summer/props/hero_lotus_leaf.png",
+      "s74_summer_hero_reed_clump": "res://assets/garden_guard_s7_4/summer/props/hero_reed_clump.png",
+      "s5_scene_tree_s74_summer_hero_riverside_willow": "res://assets/garden_guard_s7_4/summer/props/hero_riverside_willow.png",
+      "s74_summer_hero_smooth_stone": "res://assets/garden_guard_s7_4/summer/props/hero_smooth_stone.png",
+      "s74_summer_hero_watermill": "res://assets/garden_guard_s7_4/summer/props/hero_watermill.png",
+      "s74_summer_sprite_006": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_006.png",
+      "s74_summer_sprite_007": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_007.png",
+      "s74_summer_sprite_010": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_010.png",
+      "s74_summer_sprite_026": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_026.png",
+      "s74_summer_sprite_028": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_028.png",
+      "s74_summer_sprite_044": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_044.png",
+      "s74_summer_sprite_048": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_048.png",
+      "s74_summer_sprite_052": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_052.png",
+      "s74_summer_road_shoulder_tile": "res://assets/garden_guard_s7_4/summer/road_shoulder_tile.png",
+      "s74_summer_road_tile": "res://assets/garden_guard_s7_4/summer/road_tile.png",
+      "s74_summer_sprite_001": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_001.png",
+      "s74_summer_sprite_002": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_002.png",
+      "s74_summer_sprite_003": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_003.png",
+      "s74_summer_sprite_004": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_004.png",
+      "s74_summer_sprite_005": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_005.png",
+      "s74_summer_sprite_008": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_008.png",
+      "s74_summer_sprite_009": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_009.png",
+      "s74_summer_sprite_011": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_011.png",
+      "s74_summer_sprite_012": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_012.png",
+      "s74_summer_sprite_013": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_013.png",
+      "s74_summer_sprite_014": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_014.png",
+      "s74_summer_sprite_015": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_015.png",
+      "s74_summer_sprite_016": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_016.png",
+      "s74_summer_sprite_017": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_017.png",
+      "s74_summer_sprite_018": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_018.png",
+      "s74_summer_sprite_019": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_019.png",
+      "s74_summer_sprite_020": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_020.png",
+      "s74_summer_sprite_021": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_021.png",
+      "s74_summer_sprite_022": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_022.png",
+      "s74_summer_sprite_023": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_023.png",
+      "s74_summer_sprite_024": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_024.png",
+      "s74_summer_sprite_025": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_025.png",
+      "s74_summer_sprite_027": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_027.png",
+      "s74_summer_sprite_029": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_029.png",
+      "s74_summer_sprite_030": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_030.png",
+      "s74_summer_sprite_031": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_031.png",
+      "s74_summer_sprite_032": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_032.png",
+      "s74_summer_sprite_033": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_033.png",
+      "s74_summer_sprite_034": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_034.png",
+      "s74_summer_sprite_035": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_035.png",
+      "s74_summer_sprite_036": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_036.png",
+      "s74_summer_sprite_037": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_037.png",
+      "s74_summer_sprite_038": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_038.png",
+      "s74_summer_sprite_039": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_039.png",
+      "s74_summer_sprite_040": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_040.png",
+      "s74_summer_sprite_041": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_041.png",
+      "s74_summer_sprite_042": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_042.png",
+      "s74_summer_sprite_043": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_043.png",
+      "s74_summer_sprite_045": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_045.png",
+      "s74_summer_sprite_046": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_046.png",
+      "s74_summer_sprite_047": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_047.png",
+      "s74_summer_sprite_049": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_049.png",
+      "s74_summer_sprite_050": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_050.png",
+      "s74_summer_sprite_051": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_051.png",
+      "s74_summer_sprite_053": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_053.png",
+      "s74_summer_sprite_054": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_054.png",
+      "s74_summer_sprite_055": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_055.png",
+      "s74_summer_sprite_056": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_056.png",
+      "s74_summer_sprite_057": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_057.png",
+      "s74_summer_terrain": "res://assets/garden_guard_s7_4/summer/terrain.png"
+    }
+  },
+  "candidate_anchors": {
+    "items": {
+      "s5_scene_tree_s74_ancient_hero_ancient_roots": {
+        "anchor_uv": [
+          0.545685,
+          0.782468
+        ],
+        "anchor_px": [
+          107.5,
+          120.5
+        ],
+        "scale_hint_size_px": [
+          131.333,
+          102.667
+        ]
+      },
+      "s74_ancient_hero_jade_archive": {
+        "anchor_uv": [
+          0.5,
+          0.675497
+        ],
+        "anchor_px": [
+          84.0,
+          102.0
+        ],
+        "scale_hint_size_px": [
+          112.0,
+          100.667
+        ]
+      },
+      "s74_ancient_hero_moss_marker": {
+        "anchor_uv": [
+          0.5,
+          0.568182
+        ],
+        "anchor_px": [
+          33.0,
+          37.5
+        ],
+        "scale_hint_size_px": [
+          44.0,
+          44.0
+        ]
+      },
+      "s74_ancient_hero_moss_stone": {
+        "anchor_uv": [
+          0.5,
+          0.661905
+        ],
+        "anchor_px": [
+          65.0,
+          69.5
+        ],
+        "scale_hint_size_px": [
+          86.667,
+          70.0
+        ]
+      },
+      "s74_ancient_hero_tiny_ground_cover": {
+        "anchor_uv": [
+          0.420635,
+          0.71
+        ],
+        "anchor_px": [
+          26.5,
+          35.5
+        ],
+        "scale_hint_size_px": [
+          42.0,
+          33.333
+        ]
+      },
+      "s74_ancient_sprite_001": {
+        "anchor_uv": [
+          0.675213675,
+          0.866071429
+        ],
+        "anchor_px": [
+          79,
+          97
+        ],
+        "scale_hint_size_px": [
+          78.0,
+          74.666666667
+        ]
+      },
+      "s74_ancient_sprite_002": {
+        "anchor_uv": [
+          0.263157895,
+          0.880952381
+        ],
+        "anchor_px": [
+          30,
+          74
+        ],
+        "scale_hint_size_px": [
+          76.0,
+          56.0
+        ]
+      },
+      "s74_ancient_sprite_003": {
+        "anchor_uv": [
+          0.419354839,
+          0.872340426
+        ],
+        "anchor_px": [
+          26,
+          41
+        ],
+        "scale_hint_size_px": [
+          41.333333333,
+          31.333333333
+        ]
+      },
+      "s74_ancient_sprite_007": {
+        "anchor_uv": [
+          0.442105263,
+          0.835051546
+        ],
+        "anchor_px": [
+          42,
+          81
+        ],
+        "scale_hint_size_px": [
+          63.333333333,
+          64.666666667
+        ]
+      },
+      "s74_ancient_sprite_008": {
+        "anchor_uv": [
+          0.493506494,
+          0.906432749
+        ],
+        "anchor_px": [
+          114,
+          155
+        ],
+        "scale_hint_size_px": [
+          154.0,
+          114.0
+        ]
+      },
+      "s74_ancient_sprite_010": {
+        "anchor_uv": [
+          0.435897436,
+          0.846153846
+        ],
+        "anchor_px": [
+          17,
+          22
+        ],
+        "scale_hint_size_px": [
+          26.0,
+          17.333333333
+        ]
+      },
+      "s74_ancient_sprite_011": {
+        "anchor_uv": [
+          0.425,
+          0.857142857
+        ],
+        "anchor_px": [
+          17,
+          24
+        ],
+        "scale_hint_size_px": [
+          26.666666667,
+          18.666666667
+        ]
+      },
+      "s74_ancient_sprite_013": {
+        "anchor_uv": [
+          0.5,
+          0.84
+        ],
+        "anchor_px": [
+          16,
+          21
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          16.666666667
+        ]
+      },
+      "s74_ancient_sprite_004": {
+        "anchor_uv": [
+          0.487804878,
+          0.905660377
+        ],
+        "anchor_px": [
+          20,
+          48
+        ],
+        "scale_hint_size_px": [
+          27.333333333,
+          35.333333333
+        ]
+      },
+      "s74_ancient_sprite_005": {
+        "anchor_uv": [
+          0.407563025,
+          0.868644068
+        ],
+        "anchor_px": [
+          194,
+          205
+        ],
+        "scale_hint_size_px": [
+          317.333333333,
+          157.333333333
+        ]
+      },
+      "s74_ancient_sprite_006": {
+        "anchor_uv": [
+          0.420074349,
+          0.911111111
+        ],
+        "anchor_px": [
+          113,
+          205
+        ],
+        "scale_hint_size_px": [
+          179.333333333,
+          150.0
+        ]
+      },
+      "s74_ancient_sprite_009": {
+        "anchor_uv": [
+          0.5,
+          0.8
+        ],
+        "anchor_px": [
+          13,
+          20
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          16.666666667
+        ]
+      },
+      "s74_ancient_sprite_012": {
+        "anchor_uv": [
+          0.41025641,
+          0.833333333
+        ],
+        "anchor_px": [
+          16,
+          25
+        ],
+        "scale_hint_size_px": [
+          26.0,
+          20.0
+        ]
+      },
+      "s74_ancient_sprite_014": {
+        "anchor_uv": [
+          0.461538462,
+          0.833333333
+        ],
+        "anchor_px": [
+          12,
+          25
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          20.0
+        ]
+      },
+      "s74_ancient_sprite_015": {
+        "anchor_uv": [
+          0.462915601,
+          0.908296943
+        ],
+        "anchor_px": [
+          181,
+          208
+        ],
+        "scale_hint_size_px": [
+          260.666666667,
+          152.666666667
+        ]
+      },
+      "s74_ancient_sprite_016": {
+        "anchor_uv": [
+          0.600566572,
+          0.846846847
+        ],
+        "anchor_px": [
+          212,
+          94
+        ],
+        "scale_hint_size_px": [
+          235.333333333,
+          74.0
+        ]
+      },
+      "s74_ancient_sprite_017": {
+        "anchor_uv": [
+          0.505535055,
+          0.978021978
+        ],
+        "anchor_px": [
+          137,
+          89
+        ],
+        "scale_hint_size_px": [
+          180.666666667,
+          60.666666667
+        ]
+      },
+      "s74_ancient_sprite_018": {
+        "anchor_uv": [
+          0.481132075,
+          0.965909091
+        ],
+        "anchor_px": [
+          102,
+          85
+        ],
+        "scale_hint_size_px": [
+          141.333333333,
+          58.666666667
+        ]
+      },
+      "s74_ancient_sprite_019": {
+        "anchor_uv": [
+          0.375,
+          0.970588235
+        ],
+        "anchor_px": [
+          87,
+          66
+        ],
+        "scale_hint_size_px": [
+          154.666666667,
+          45.333333333
+        ]
+      },
+      "s74_ancient_sprite_020": {
+        "anchor_uv": [
+          0.377622378,
+          0.933333333
+        ],
+        "anchor_px": [
+          54,
+          56
+        ],
+        "scale_hint_size_px": [
+          95.333333333,
+          40.0
+        ]
+      },
+      "s74_autumn_hero_apple_crate": {
+        "anchor_uv": [
+          0.5,
+          0.7625
+        ],
+        "anchor_px": [
+          22.0,
+          30.5
+        ],
+        "scale_hint_size_px": [
+          29.333,
+          26.667
+        ]
+      },
+      "s74_autumn_hero_copper_barn": {
+        "anchor_uv": [
+          0.5,
+          0.752137
+        ],
+        "anchor_px": [
+          85.0,
+          88.0
+        ],
+        "scale_hint_size_px": [
+          113.333,
+          78.0
+        ]
+      },
+      "s74_autumn_hero_copper_market": {
+        "anchor_uv": [
+          0.5,
+          0.811881
+        ],
+        "anchor_px": [
+          83.5,
+          82.0
+        ],
+        "scale_hint_size_px": [
+          111.333,
+          67.333
+        ]
+      },
+      "s5_scene_tree_s74_autumn_hero_harvest_apple_tree": {
+        "anchor_uv": [
+          0.51773,
+          0.842308
+        ],
+        "anchor_px": [
+          73.0,
+          109.5
+        ],
+        "scale_hint_size_px": [
+          94.0,
+          86.667
+        ]
+      },
+      "s74_autumn_hero_harvest_furrows": {
+        "anchor_uv": [
+          0.470711,
+          0.728
+        ],
+        "anchor_px": [
+          112.5,
+          91.0
+        ],
+        "scale_hint_size_px": [
+          159.333,
+          83.333
+        ]
+      },
+      "s74_autumn_hero_wheat_bale": {
+        "anchor_uv": [
+          0.489796,
+          0.625
+        ],
+        "anchor_px": [
+          24.0,
+          22.5
+        ],
+        "scale_hint_size_px": [
+          32.667,
+          24.0
+        ]
+      },
+      "s74_autumn_sprite_007": {
+        "anchor_uv": [
+          0.491071429,
+          0.873786408
+        ],
+        "anchor_px": [
+          55,
+          90
+        ],
+        "scale_hint_size_px": [
+          74.666666667,
+          68.666666667
+        ]
+      },
+      "s74_autumn_sprite_008": {
+        "anchor_uv": [
+          0.495238095,
+          0.889908257
+        ],
+        "anchor_px": [
+          52,
+          97
+        ],
+        "scale_hint_size_px": [
+          70.0,
+          72.666666667
+        ]
+      },
+      "s74_autumn_sprite_012": {
+        "anchor_uv": [
+          0.495412844,
+          0.86407767
+        ],
+        "anchor_px": [
+          54,
+          89
+        ],
+        "scale_hint_size_px": [
+          72.666666667,
+          68.666666667
+        ]
+      },
+      "s74_autumn_sprite_018": {
+        "anchor_uv": [
+          0.576763485,
+          0.873015873
+        ],
+        "anchor_px": [
+          139,
+          110
+        ],
+        "scale_hint_size_px": [
+          160.666666667,
+          84.0
+        ]
+      },
+      "s74_autumn_sprite_019": {
+        "anchor_uv": [
+          0.481481481,
+          0.875
+        ],
+        "anchor_px": [
+          78,
+          84
+        ],
+        "scale_hint_size_px": [
+          108.0,
+          64.0
+        ]
+      },
+      "s74_autumn_sprite_020": {
+        "anchor_uv": [
+          0.42408377,
+          0.86746988
+        ],
+        "anchor_px": [
+          81,
+          72
+        ],
+        "scale_hint_size_px": [
+          127.333333333,
+          55.333333333
+        ]
+      },
+      "s74_autumn_sprite_034": {
+        "anchor_uv": [
+          0.491071429,
+          0.873786408
+        ],
+        "anchor_px": [
+          55,
+          90
+        ],
+        "scale_hint_size_px": [
+          74.666666667,
+          68.666666667
+        ]
+      },
+      "s74_autumn_sprite_037": {
+        "anchor_uv": [
+          0.485148515,
+          0.870967742
+        ],
+        "anchor_px": [
+          49,
+          81
+        ],
+        "scale_hint_size_px": [
+          67.333333333,
+          62.0
+        ]
+      },
+      "s74_autumn_sprite_001": {
+        "anchor_uv": [
+          0.378378378,
+          0.838235294
+        ],
+        "anchor_px": [
+          28,
+          57
+        ],
+        "scale_hint_size_px": [
+          49.333333333,
+          45.333333333
+        ]
+      },
+      "s74_autumn_sprite_002": {
+        "anchor_uv": [
+          0.494949495,
+          0.833333333
+        ],
+        "anchor_px": [
+          49,
+          60
+        ],
+        "scale_hint_size_px": [
+          66.0,
+          48.0
+        ]
+      },
+      "s74_autumn_sprite_003": {
+        "anchor_uv": [
+          0.419354839,
+          0.803030303
+        ],
+        "anchor_px": [
+          52,
+          53
+        ],
+        "scale_hint_size_px": [
+          82.666666667,
+          44.0
+        ]
+      },
+      "s74_autumn_sprite_004": {
+        "anchor_uv": [
+          0.540322581,
+          0.835616438
+        ],
+        "anchor_px": [
+          67,
+          61
+        ],
+        "scale_hint_size_px": [
+          82.666666667,
+          48.666666667
+        ]
+      },
+      "s74_autumn_sprite_005": {
+        "anchor_uv": [
+          0.494252874,
+          0.852941176
+        ],
+        "anchor_px": [
+          43,
+          58
+        ],
+        "scale_hint_size_px": [
+          58.0,
+          45.333333333
+        ]
+      },
+      "s74_autumn_sprite_006": {
+        "anchor_uv": [
+          0.49382716,
+          0.84057971
+        ],
+        "anchor_px": [
+          40,
+          58
+        ],
+        "scale_hint_size_px": [
+          54.0,
+          46.0
+        ]
+      },
+      "s74_autumn_sprite_009": {
+        "anchor_uv": [
+          0.565349544,
+          0.90797546
+        ],
+        "anchor_px": [
+          186,
+          296
+        ],
+        "scale_hint_size_px": [
+          219.333333333,
+          217.333333333
+        ]
+      },
+      "s74_autumn_sprite_010": {
+        "anchor_uv": [
+          0.530701754,
+          0.865546218
+        ],
+        "anchor_px": [
+          121,
+          103
+        ],
+        "scale_hint_size_px": [
+          152.0,
+          79.333333333
+        ]
+      },
+      "s74_autumn_sprite_011": {
+        "anchor_uv": [
+          0.47826087,
+          0.785714286
+        ],
+        "anchor_px": [
+          11,
+          11
+        ],
+        "scale_hint_size_px": [
+          15.333333333,
+          9.333333333
+        ]
+      },
+      "s74_autumn_sprite_013": {
+        "anchor_uv": [
+          0.493975904,
+          0.8625
+        ],
+        "anchor_px": [
+          41,
+          69
+        ],
+        "scale_hint_size_px": [
+          55.333333333,
+          53.333333333
+        ]
+      },
+      "s74_autumn_sprite_014": {
+        "anchor_uv": [
+          0.276527331,
+          0.835714286
+        ],
+        "anchor_px": [
+          86,
+          117
+        ],
+        "scale_hint_size_px": [
+          207.333333333,
+          93.333333333
+        ]
+      },
+      "s74_autumn_sprite_015": {
+        "anchor_uv": [
+          0.65,
+          0.769230769
+        ],
+        "anchor_px": [
+          13,
+          10
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          8.666666667
+        ]
+      },
+      "s74_autumn_sprite_016": {
+        "anchor_uv": [
+          0.333333333,
+          0.8125
+        ],
+        "anchor_px": [
+          6,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          10.666666667
+        ]
+      },
+      "s74_autumn_sprite_017": {
+        "anchor_uv": [
+          0.411764706,
+          0.833333333
+        ],
+        "anchor_px": [
+          7,
+          15
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          12.0
+        ]
+      },
+      "s74_autumn_sprite_021": {
+        "anchor_uv": [
+          0.309090909,
+          0.880952381
+        ],
+        "anchor_px": [
+          17,
+          37
+        ],
+        "scale_hint_size_px": [
+          36.666666667,
+          28.0
+        ]
+      },
+      "s74_autumn_sprite_022": {
+        "anchor_uv": [
+          0.315789474,
+          0.785714286
+        ],
+        "anchor_px": [
+          6,
+          11
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          9.333333333
+        ]
+      },
+      "s74_autumn_sprite_023": {
+        "anchor_uv": [
+          0.37755102,
+          0.782608696
+        ],
+        "anchor_px": [
+          37,
+          18
+        ],
+        "scale_hint_size_px": [
+          65.333333333,
+          15.333333333
+        ]
+      },
+      "s74_autumn_sprite_024": {
+        "anchor_uv": [
+          0.8,
+          0.8125
+        ],
+        "anchor_px": [
+          20,
+          13
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          10.666666667
+        ]
+      },
+      "s74_autumn_sprite_025": {
+        "anchor_uv": [
+          0.736842105,
+          0.733333333
+        ],
+        "anchor_px": [
+          14,
+          11
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          10.0
+        ]
+      },
+      "s74_autumn_sprite_026": {
+        "anchor_uv": [
+          0.382352941,
+          0.873684211
+        ],
+        "anchor_px": [
+          26,
+          83
+        ],
+        "scale_hint_size_px": [
+          45.333333333,
+          63.333333333
+        ]
+      },
+      "s74_autumn_sprite_027": {
+        "anchor_uv": [
+          0.710970464,
+          0.899038462
+        ],
+        "anchor_px": [
+          337,
+          187
+        ],
+        "scale_hint_size_px": [
+          316.0,
+          138.666666667
+        ]
+      },
+      "s74_autumn_sprite_028": {
+        "anchor_uv": [
+          0.435736677,
+          0.842696629
+        ],
+        "anchor_px": [
+          139,
+          75
+        ],
+        "scale_hint_size_px": [
+          212.666666667,
+          59.333333333
+        ]
+      },
+      "s74_autumn_sprite_029": {
+        "anchor_uv": [
+          0.45862069,
+          0.784210526
+        ],
+        "anchor_px": [
+          133,
+          149
+        ],
+        "scale_hint_size_px": [
+          193.333333333,
+          126.666666667
+        ]
+      },
+      "s74_autumn_sprite_030": {
+        "anchor_uv": [
+          0.454545455,
+          0.666666667
+        ],
+        "anchor_px": [
+          5,
+          8
+        ],
+        "scale_hint_size_px": [
+          7.333333333,
+          8.0
+        ]
+      },
+      "s74_autumn_sprite_031": {
+        "anchor_uv": [
+          0.333333333,
+          0.864864865
+        ],
+        "anchor_px": [
+          18,
+          32
+        ],
+        "scale_hint_size_px": [
+          36.0,
+          24.666666667
+        ]
+      },
+      "s74_autumn_sprite_032": {
+        "anchor_uv": [
+          0.590909091,
+          0.785714286
+        ],
+        "anchor_px": [
+          13,
+          11
+        ],
+        "scale_hint_size_px": [
+          14.666666667,
+          9.333333333
+        ]
+      },
+      "s74_autumn_sprite_033": {
+        "anchor_uv": [
+          0.505494505,
+          0.870588235
+        ],
+        "anchor_px": [
+          46,
+          74
+        ],
+        "scale_hint_size_px": [
+          60.666666667,
+          56.666666667
+        ]
+      },
+      "s74_autumn_sprite_035": {
+        "anchor_uv": [
+          0.528301887,
+          0.917431193
+        ],
+        "anchor_px": [
+          56,
+          100
+        ],
+        "scale_hint_size_px": [
+          70.666666667,
+          72.666666667
+        ]
+      },
+      "s74_autumn_sprite_036": {
+        "anchor_uv": [
+          0.5,
+          0.769230769
+        ],
+        "anchor_px": [
+          43,
+          70
+        ],
+        "scale_hint_size_px": [
+          57.333333333,
+          60.666666667
+        ]
+      },
+      "s74_autumn_sprite_038": {
+        "anchor_uv": [
+          0.505263158,
+          0.905882353
+        ],
+        "anchor_px": [
+          48,
+          77
+        ],
+        "scale_hint_size_px": [
+          63.333333333,
+          56.666666667
+        ]
+      },
+      "s74_autumn_sprite_039": {
+        "anchor_uv": [
+          0.493975904,
+          0.848101266
+        ],
+        "anchor_px": [
+          41,
+          67
+        ],
+        "scale_hint_size_px": [
+          55.333333333,
+          52.666666667
+        ]
+      },
+      "s74_autumn_sprite_040": {
+        "anchor_uv": [
+          0.647058824,
+          0.823529412
+        ],
+        "anchor_px": [
+          11,
+          14
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          11.333333333
+        ]
+      },
+      "s74_autumn_sprite_041": {
+        "anchor_uv": [
+          0.315789474,
+          0.769230769
+        ],
+        "anchor_px": [
+          6,
+          10
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          8.666666667
+        ]
+      },
+      "s74_autumn_sprite_042": {
+        "anchor_uv": [
+          0.523809524,
+          0.833333333
+        ],
+        "anchor_px": [
+          11,
+          15
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          12.0
+        ]
+      },
+      "s74_autumn_sprite_043": {
+        "anchor_uv": [
+          0.526315789,
+          0.764705882
+        ],
+        "anchor_px": [
+          10,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          11.333333333
+        ]
+      },
+      "s74_forest_hero_acorn_lantern": {
+        "anchor_uv": [
+          0.096591,
+          0.934211
+        ],
+        "anchor_px": [
+          8.5,
+          71.0
+        ],
+        "scale_hint_size_px": [
+          58.667,
+          50.667
+        ]
+      },
+      "s74_forest_hero_acorn_workshop": {
+        "anchor_uv": [
+          0.489837,
+          0.71564
+        ],
+        "anchor_px": [
+          120.5,
+          151.0
+        ],
+        "scale_hint_size_px": [
+          164.0,
+          140.667
+        ]
+      },
+      "s74_forest_hero_forest_lily": {
+        "anchor_uv": [
+          0.516129,
+          0.577778
+        ],
+        "anchor_px": [
+          32.0,
+          26.0
+        ],
+        "scale_hint_size_px": [
+          41.333,
+          30.0
+        ]
+      },
+      "s74_forest_hero_leaf_tile_hut": {
+        "anchor_uv": [
+          0.491124,
+          0.724719
+        ],
+        "anchor_px": [
+          83.0,
+          129.0
+        ],
+        "scale_hint_size_px": [
+          112.667,
+          118.667
+        ]
+      },
+      "s74_forest_hero_pond_reeds": {
+        "anchor_uv": [
+          0.54386,
+          0.978723
+        ],
+        "anchor_px": [
+          31.0,
+          46
+        ],
+        "scale_hint_size_px": [
+          38.0,
+          31.333
+        ]
+      },
+      "s5_scene_tree_s74_forest_hero_soft_forest_tree": {
+        "anchor_uv": [
+          0.540107,
+          0.952096
+        ],
+        "anchor_px": [
+          101.0,
+          159.0
+        ],
+        "scale_hint_size_px": [
+          124.667,
+          111.333
+        ]
+      },
+      "s74_forest_sprite_014": {
+        "anchor_uv": [
+          0.52173913,
+          0.886792453
+        ],
+        "anchor_px": [
+          24,
+          47
+        ],
+        "scale_hint_size_px": [
+          30.666666667,
+          35.333333333
+        ]
+      },
+      "s74_forest_sprite_023": {
+        "anchor_uv": [
+          0.523809524,
+          0.892857143
+        ],
+        "anchor_px": [
+          44,
+          75
+        ],
+        "scale_hint_size_px": [
+          56.0,
+          56.0
+        ]
+      },
+      "s74_forest_sprite_028": {
+        "anchor_uv": [
+          0.621621622,
+          0.869565217
+        ],
+        "anchor_px": [
+          46,
+          40
+        ],
+        "scale_hint_size_px": [
+          49.333333333,
+          30.666666667
+        ]
+      },
+      "s74_forest_sprite_030": {
+        "anchor_uv": [
+          0.547619048,
+          0.875
+        ],
+        "anchor_px": [
+          23,
+          49
+        ],
+        "scale_hint_size_px": [
+          28.0,
+          37.333333333
+        ]
+      },
+      "s74_forest_sprite_037": {
+        "anchor_uv": [
+          0.444444444,
+          0.857142857
+        ],
+        "anchor_px": [
+          16,
+          30
+        ],
+        "scale_hint_size_px": [
+          24.0,
+          23.333333333
+        ]
+      },
+      "s74_forest_sprite_042": {
+        "anchor_uv": [
+          0.744939271,
+          0.886178862
+        ],
+        "anchor_px": [
+          184,
+          218
+        ],
+        "scale_hint_size_px": [
+          164.666666667,
+          164.0
+        ]
+      },
+      "s74_forest_sprite_060": {
+        "anchor_uv": [
+          0.488151659,
+          0.881944444
+        ],
+        "anchor_px": [
+          103,
+          127
+        ],
+        "scale_hint_size_px": [
+          140.666666667,
+          96.0
+        ]
+      },
+      "s74_forest_sprite_062": {
+        "anchor_uv": [
+          0.589285714,
+          0.863247863
+        ],
+        "anchor_px": [
+          99,
+          101
+        ],
+        "scale_hint_size_px": [
+          112.0,
+          78.0
+        ]
+      },
+      "s74_forest_sprite_001": {
+        "anchor_uv": [
+          0.661490683,
+          0.786885246
+        ],
+        "anchor_px": [
+          852,
+          192
+        ],
+        "scale_hint_size_px": [
+          858.666666667,
+          162.666666667
+        ]
+      },
+      "s74_forest_sprite_002": {
+        "anchor_uv": [
+          0.52173913,
+          0.896825397
+        ],
+        "anchor_px": [
+          84,
+          226
+        ],
+        "scale_hint_size_px": [
+          107.333333333,
+          168.0
+        ]
+      },
+      "s74_forest_sprite_003": {
+        "anchor_uv": [
+          0.526315789,
+          0.833333333
+        ],
+        "anchor_px": [
+          10,
+          20
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          16.0
+        ]
+      },
+      "s74_forest_sprite_004": {
+        "anchor_uv": [
+          0.135135135,
+          0.818181818
+        ],
+        "anchor_px": [
+          5,
+          27
+        ],
+        "scale_hint_size_px": [
+          24.666666667,
+          22.0
+        ]
+      },
+      "s74_forest_sprite_005": {
+        "anchor_uv": [
+          0.25,
+          0.818181818
+        ],
+        "anchor_px": [
+          10,
+          27
+        ],
+        "scale_hint_size_px": [
+          26.666666667,
+          22.0
+        ]
+      },
+      "s74_forest_sprite_006": {
+        "anchor_uv": [
+          0.566666667,
+          0.8
+        ],
+        "anchor_px": [
+          17,
+          16
+        ],
+        "scale_hint_size_px": [
+          20.0,
+          13.333333333
+        ]
+      },
+      "s74_forest_sprite_007": {
+        "anchor_uv": [
+          0.466666667,
+          0.848484848
+        ],
+        "anchor_px": [
+          14,
+          28
+        ],
+        "scale_hint_size_px": [
+          20.0,
+          22.0
+        ]
+      },
+      "s74_forest_sprite_008": {
+        "anchor_uv": [
+          0.349206349,
+          0.857142857
+        ],
+        "anchor_px": [
+          22,
+          42
+        ],
+        "scale_hint_size_px": [
+          42.0,
+          32.666666667
+        ]
+      },
+      "s74_forest_sprite_009": {
+        "anchor_uv": [
+          0.142857143,
+          0.794871795
+        ],
+        "anchor_px": [
+          6,
+          31
+        ],
+        "scale_hint_size_px": [
+          28.0,
+          26.0
+        ]
+      },
+      "s74_forest_sprite_010": {
+        "anchor_uv": [
+          0.12195122,
+          0.857142857
+        ],
+        "anchor_px": [
+          5,
+          30
+        ],
+        "scale_hint_size_px": [
+          27.333333333,
+          23.333333333
+        ]
+      },
+      "s74_forest_sprite_011": {
+        "anchor_uv": [
+          0.217391304,
+          0.894736842
+        ],
+        "anchor_px": [
+          15,
+          51
+        ],
+        "scale_hint_size_px": [
+          46.0,
+          38.0
+        ]
+      },
+      "s74_forest_sprite_012": {
+        "anchor_uv": [
+          0.142857143,
+          0.80952381
+        ],
+        "anchor_px": [
+          7,
+          34
+        ],
+        "scale_hint_size_px": [
+          32.666666667,
+          28.0
+        ]
+      },
+      "s74_forest_sprite_013": {
+        "anchor_uv": [
+          0.49689441,
+          0.879069767
+        ],
+        "anchor_px": [
+          80,
+          189
+        ],
+        "scale_hint_size_px": [
+          107.333333333,
+          143.333333333
+        ]
+      },
+      "s74_forest_sprite_015": {
+        "anchor_uv": [
+          0.485714286,
+          0.904761905
+        ],
+        "anchor_px": [
+          17,
+          38
+        ],
+        "scale_hint_size_px": [
+          23.333333333,
+          28.0
+        ]
+      },
+      "s74_forest_sprite_016": {
+        "anchor_uv": [
+          0.526315789,
+          0.85
+        ],
+        "anchor_px": [
+          10,
+          17
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          13.333333333
+        ]
+      },
+      "s74_forest_sprite_017": {
+        "anchor_uv": [
+          0.538461538,
+          0.818181818
+        ],
+        "anchor_px": [
+          14,
+          18
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          14.666666667
+        ]
+      },
+      "s74_forest_sprite_018": {
+        "anchor_uv": [
+          0.523809524,
+          0.818181818
+        ],
+        "anchor_px": [
+          11,
+          18
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          14.666666667
+        ]
+      },
+      "s74_forest_sprite_019": {
+        "anchor_uv": [
+          0.5,
+          0.833333333
+        ],
+        "anchor_px": [
+          11,
+          20
+        ],
+        "scale_hint_size_px": [
+          14.666666667,
+          16.0
+        ]
+      },
+      "s74_forest_sprite_020": {
+        "anchor_uv": [
+          0.4,
+          0.866666667
+        ],
+        "anchor_px": [
+          20,
+          39
+        ],
+        "scale_hint_size_px": [
+          33.333333333,
+          30.0
+        ]
+      },
+      "s74_forest_sprite_021": {
+        "anchor_uv": [
+          0.673913043,
+          0.923076923
+        ],
+        "anchor_px": [
+          31,
+          60
+        ],
+        "scale_hint_size_px": [
+          30.666666667,
+          43.333333333
+        ]
+      },
+      "s74_forest_sprite_022": {
+        "anchor_uv": [
+          0.5,
+          0.789473684
+        ],
+        "anchor_px": [
+          8,
+          15
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          12.666666667
+        ]
+      },
+      "s74_forest_sprite_024": {
+        "anchor_uv": [
+          0.676923077,
+          0.808823529
+        ],
+        "anchor_px": [
+          44,
+          110
+        ],
+        "scale_hint_size_px": [
+          43.333333333,
+          90.666666667
+        ]
+      },
+      "s74_forest_sprite_025": {
+        "anchor_uv": [
+          0.44,
+          0.88
+        ],
+        "anchor_px": [
+          11,
+          22
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          16.666666667
+        ]
+      },
+      "s74_forest_sprite_026": {
+        "anchor_uv": [
+          0.48,
+          0.80952381
+        ],
+        "anchor_px": [
+          12,
+          17
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          14.0
+        ]
+      },
+      "s74_forest_sprite_027": {
+        "anchor_uv": [
+          0.48,
+          0.857142857
+        ],
+        "anchor_px": [
+          12,
+          24
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          18.666666667
+        ]
+      },
+      "s74_forest_sprite_029": {
+        "anchor_uv": [
+          0.451612903,
+          0.84
+        ],
+        "anchor_px": [
+          14,
+          21
+        ],
+        "scale_hint_size_px": [
+          20.666666667,
+          16.666666667
+        ]
+      },
+      "s74_forest_sprite_031": {
+        "anchor_uv": [
+          0.535714286,
+          0.857142857
+        ],
+        "anchor_px": [
+          15,
+          24
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          18.666666667
+        ]
+      },
+      "s74_forest_sprite_032": {
+        "anchor_uv": [
+          0.661764706,
+          0.857142857
+        ],
+        "anchor_px": [
+          45,
+          24
+        ],
+        "scale_hint_size_px": [
+          45.333333333,
+          18.666666667
+        ]
+      },
+      "s74_forest_sprite_033": {
+        "anchor_uv": [
+          0.704545455,
+          0.861111111
+        ],
+        "anchor_px": [
+          31,
+          31
+        ],
+        "scale_hint_size_px": [
+          29.333333333,
+          24.0
+        ]
+      },
+      "s74_forest_sprite_034": {
+        "anchor_uv": [
+          0.421052632,
+          0.8125
+        ],
+        "anchor_px": [
+          8,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          10.666666667
+        ]
+      },
+      "s74_forest_sprite_035": {
+        "anchor_uv": [
+          0.577777778,
+          0.838235294
+        ],
+        "anchor_px": [
+          52,
+          57
+        ],
+        "scale_hint_size_px": [
+          60.0,
+          45.333333333
+        ]
+      },
+      "s74_forest_sprite_036": {
+        "anchor_uv": [
+          0.473684211,
+          0.8125
+        ],
+        "anchor_px": [
+          9,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          10.666666667
+        ]
+      },
+      "s74_forest_sprite_038": {
+        "anchor_uv": [
+          0.555555556,
+          0.84
+        ],
+        "anchor_px": [
+          15,
+          21
+        ],
+        "scale_hint_size_px": [
+          18.0,
+          16.666666667
+        ]
+      },
+      "s74_forest_sprite_039": {
+        "anchor_uv": [
+          0.5,
+          0.857142857
+        ],
+        "anchor_px": [
+          14,
+          18
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          14.0
+        ]
+      },
+      "s74_forest_sprite_040": {
+        "anchor_uv": [
+          0.514285714,
+          0.866666667
+        ],
+        "anchor_px": [
+          18,
+          26
+        ],
+        "scale_hint_size_px": [
+          23.333333333,
+          20.0
+        ]
+      },
+      "s74_forest_sprite_041": {
+        "anchor_uv": [
+          0.5,
+          0.823529412
+        ],
+        "anchor_px": [
+          8,
+          14
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          11.333333333
+        ]
+      },
+      "s74_forest_sprite_043": {
+        "anchor_uv": [
+          0.421052632,
+          0.764705882
+        ],
+        "anchor_px": [
+          8,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          11.333333333
+        ]
+      },
+      "s74_forest_sprite_044": {
+        "anchor_uv": [
+          0.395348837,
+          0.868421053
+        ],
+        "anchor_px": [
+          17,
+          33
+        ],
+        "scale_hint_size_px": [
+          28.666666667,
+          25.333333333
+        ]
+      },
+      "s74_forest_sprite_045": {
+        "anchor_uv": [
+          0.4375,
+          0.827586207
+        ],
+        "anchor_px": [
+          14,
+          24
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          19.333333333
+        ]
+      },
+      "s74_forest_sprite_046": {
+        "anchor_uv": [
+          0.476190476,
+          0.869565217
+        ],
+        "anchor_px": [
+          10,
+          20
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          15.333333333
+        ]
+      },
+      "s74_forest_sprite_047": {
+        "anchor_uv": [
+          0.517241379,
+          0.826086957
+        ],
+        "anchor_px": [
+          15,
+          19
+        ],
+        "scale_hint_size_px": [
+          19.333333333,
+          15.333333333
+        ]
+      },
+      "s74_forest_sprite_048": {
+        "anchor_uv": [
+          0.482758621,
+          0.818181818
+        ],
+        "anchor_px": [
+          14,
+          18
+        ],
+        "scale_hint_size_px": [
+          19.333333333,
+          14.666666667
+        ]
+      },
+      "s74_forest_sprite_049": {
+        "anchor_uv": [
+          0.159090909,
+          0.849056604
+        ],
+        "anchor_px": [
+          7,
+          45
+        ],
+        "scale_hint_size_px": [
+          29.333333333,
+          35.333333333
+        ]
+      },
+      "s74_forest_sprite_050": {
+        "anchor_uv": [
+          0.464285714,
+          0.826086957
+        ],
+        "anchor_px": [
+          13,
+          19
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          15.333333333
+        ]
+      },
+      "s74_forest_sprite_051": {
+        "anchor_uv": [
+          0.573732719,
+          0.864253394
+        ],
+        "anchor_px": [
+          249,
+          191
+        ],
+        "scale_hint_size_px": [
+          289.333333333,
+          147.333333333
+        ]
+      },
+      "s74_forest_sprite_052": {
+        "anchor_uv": [
+          0.5,
+          0.8125
+        ],
+        "anchor_px": [
+          8,
+          13
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          10.666666667
+        ]
+      },
+      "s74_forest_sprite_053": {
+        "anchor_uv": [
+          0.4,
+          0.823529412
+        ],
+        "anchor_px": [
+          8,
+          14
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          11.333333333
+        ]
+      },
+      "s74_forest_sprite_054": {
+        "anchor_uv": [
+          0.5,
+          0.823529412
+        ],
+        "anchor_px": [
+          9,
+          14
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          11.333333333
+        ]
+      },
+      "s74_forest_sprite_055": {
+        "anchor_uv": [
+          0.484848485,
+          0.84
+        ],
+        "anchor_px": [
+          16,
+          21
+        ],
+        "scale_hint_size_px": [
+          22.0,
+          16.666666667
+        ]
+      },
+      "s74_forest_sprite_056": {
+        "anchor_uv": [
+          0.52,
+          0.846153846
+        ],
+        "anchor_px": [
+          13,
+          22
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          17.333333333
+        ]
+      },
+      "s74_forest_sprite_057": {
+        "anchor_uv": [
+          0.575757576,
+          0.846153846
+        ],
+        "anchor_px": [
+          19,
+          22
+        ],
+        "scale_hint_size_px": [
+          22.0,
+          17.333333333
+        ]
+      },
+      "s74_forest_sprite_058": {
+        "anchor_uv": [
+          0.444444444,
+          0.842105263
+        ],
+        "anchor_px": [
+          8,
+          16
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          12.666666667
+        ]
+      },
+      "s74_forest_sprite_059": {
+        "anchor_uv": [
+          0.512820513,
+          0.877192982
+        ],
+        "anchor_px": [
+          80,
+          150
+        ],
+        "scale_hint_size_px": [
+          104.0,
+          114.0
+        ]
+      },
+      "s74_forest_sprite_061": {
+        "anchor_uv": [
+          0.5,
+          0.851851852
+        ],
+        "anchor_px": [
+          18,
+          23
+        ],
+        "scale_hint_size_px": [
+          24.0,
+          18.0
+        ]
+      },
+      "s74_forest_sprite_063": {
+        "anchor_uv": [
+          0.470588235,
+          0.85
+        ],
+        "anchor_px": [
+          8,
+          17
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          13.333333333
+        ]
+      },
+      "s74_forest_sprite_064": {
+        "anchor_uv": [
+          0.5,
+          0.823529412
+        ],
+        "anchor_px": [
+          9,
+          14
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          11.333333333
+        ]
+      },
+      "s74_forest_sprite_065": {
+        "anchor_uv": [
+          0.470588235,
+          0.851851852
+        ],
+        "anchor_px": [
+          16,
+          23
+        ],
+        "scale_hint_size_px": [
+          22.666666667,
+          18.0
+        ]
+      },
+      "s74_forest_sprite_066": {
+        "anchor_uv": [
+          0.5,
+          1.0
+        ],
+        "anchor_px": [
+          10,
+          18
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          12.0
+        ]
+      },
+      "s74_snow_hero_bath_steps": {
+        "anchor_uv": [
+          0.5,
+          0.842857
+        ],
+        "anchor_px": [
+          48.0,
+          59.0
+        ],
+        "scale_hint_size_px": [
+          64.0,
+          46.667
+        ]
+      },
+      "s74_snow_hero_cedar_warm_tub": {
+        "anchor_uv": [
+          0.5,
+          0.645349
+        ],
+        "anchor_px": [
+          72.0,
+          111.0
+        ],
+        "scale_hint_size_px": [
+          96.0,
+          114.667
+        ]
+      },
+      "s5_scene_tree_s74_snow_hero_frosted_berry_tree": {
+        "anchor_uv": [
+          0.575758,
+          0.931548
+        ],
+        "anchor_px": [
+          76.0,
+          156.5
+        ],
+        "scale_hint_size_px": [
+          88.0,
+          112.0
+        ]
+      },
+      "s74_snow_hero_snow_rock": {
+        "anchor_uv": [
+          0.5,
+          0.711538
+        ],
+        "anchor_px": [
+          56.5,
+          74.0
+        ],
+        "scale_hint_size_px": [
+          75.333,
+          69.333
+        ]
+      },
+      "s74_snow_hero_snow_spa_lodge": {
+        "anchor_uv": [
+          0.5,
+          0.71564
+        ],
+        "anchor_px": [
+          139.5,
+          151.0
+        ],
+        "scale_hint_size_px": [
+          186.0,
+          140.667
+        ]
+      },
+      "s74_snow_hero_warm_porch_lamp": {
+        "anchor_uv": [
+          0.106667,
+          0.960938
+        ],
+        "anchor_px": [
+          8.0,
+          61.5
+        ],
+        "scale_hint_size_px": [
+          50.0,
+          42.667
+        ]
+      },
+      "s74_snow_sprite_004": {
+        "anchor_uv": [
+          0.490566038,
+          0.9
+        ],
+        "anchor_px": [
+          104,
+          144
+        ],
+        "scale_hint_size_px": [
+          141.333333333,
+          106.666666667
+        ]
+      },
+      "s74_snow_sprite_007": {
+        "anchor_uv": [
+          0.454545455,
+          0.888888889
+        ],
+        "anchor_px": [
+          25,
+          40
+        ],
+        "scale_hint_size_px": [
+          36.666666667,
+          30.0
+        ]
+      },
+      "s74_snow_sprite_009": {
+        "anchor_uv": [
+          0.442307692,
+          0.869565217
+        ],
+        "anchor_px": [
+          23,
+          40
+        ],
+        "scale_hint_size_px": [
+          34.666666667,
+          30.666666667
+        ]
+      },
+      "s74_snow_sprite_011": {
+        "anchor_uv": [
+          0.385714286,
+          0.907692308
+        ],
+        "anchor_px": [
+          27,
+          59
+        ],
+        "scale_hint_size_px": [
+          46.666666667,
+          43.333333333
+        ]
+      },
+      "s74_snow_sprite_016": {
+        "anchor_uv": [
+          0.621052632,
+          0.946341463
+        ],
+        "anchor_px": [
+          59,
+          194
+        ],
+        "scale_hint_size_px": [
+          63.333333333,
+          136.666666667
+        ]
+      },
+      "s74_snow_sprite_025": {
+        "anchor_uv": [
+          0.372881356,
+          0.872727273
+        ],
+        "anchor_px": [
+          22,
+          48
+        ],
+        "scale_hint_size_px": [
+          39.333333333,
+          36.666666667
+        ]
+      },
+      "s74_snow_sprite_029": {
+        "anchor_uv": [
+          0.458333333,
+          0.88
+        ],
+        "anchor_px": [
+          22,
+          44
+        ],
+        "scale_hint_size_px": [
+          32.0,
+          33.333333333
+        ]
+      },
+      "s74_snow_sprite_034": {
+        "anchor_uv": [
+          0.47,
+          0.87755102
+        ],
+        "anchor_px": [
+          47,
+          86
+        ],
+        "scale_hint_size_px": [
+          66.666666667,
+          65.333333333
+        ]
+      },
+      "s74_snow_sprite_001": {
+        "anchor_uv": [
+          0.47080292,
+          0.880239521
+        ],
+        "anchor_px": [
+          129,
+          147
+        ],
+        "scale_hint_size_px": [
+          182.666666667,
+          111.333333333
+        ]
+      },
+      "s74_snow_sprite_002": {
+        "anchor_uv": [
+          0.416666667,
+          0.4
+        ],
+        "anchor_px": [
+          5,
+          2
+        ],
+        "scale_hint_size_px": [
+          8.0,
+          3.333333333
+        ]
+      },
+      "s74_snow_sprite_003": {
+        "anchor_uv": [
+          0.552816901,
+          0.86627907
+        ],
+        "anchor_px": [
+          157,
+          149
+        ],
+        "scale_hint_size_px": [
+          189.333333333,
+          114.666666667
+        ]
+      },
+      "s74_snow_sprite_005": {
+        "anchor_uv": [
+          0.419928826,
+          0.900662252
+        ],
+        "anchor_px": [
+          118,
+          136
+        ],
+        "scale_hint_size_px": [
+          187.333333333,
+          100.666666667
+        ]
+      },
+      "s74_snow_sprite_006": {
+        "anchor_uv": [
+          0.523255814,
+          0.915789474
+        ],
+        "anchor_px": [
+          45,
+          87
+        ],
+        "scale_hint_size_px": [
+          57.333333333,
+          63.333333333
+        ]
+      },
+      "s74_snow_sprite_008": {
+        "anchor_uv": [
+          0.352941176,
+          0.8
+        ],
+        "anchor_px": [
+          6,
+          12
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          10.0
+        ]
+      },
+      "s74_snow_sprite_010": {
+        "anchor_uv": [
+          0.627118644,
+          0.909090909
+        ],
+        "anchor_px": [
+          37,
+          80
+        ],
+        "scale_hint_size_px": [
+          39.333333333,
+          58.666666667
+        ]
+      },
+      "s74_snow_sprite_012": {
+        "anchor_uv": [
+          0.660337553,
+          0.870967742
+        ],
+        "anchor_px": [
+          313,
+          216
+        ],
+        "scale_hint_size_px": [
+          316.0,
+          165.333333333
+        ]
+      },
+      "s74_snow_sprite_013": {
+        "anchor_uv": [
+          0.611253197,
+          0.888429752
+        ],
+        "anchor_px": [
+          239,
+          215
+        ],
+        "scale_hint_size_px": [
+          260.666666667,
+          161.333333333
+        ]
+      },
+      "s74_snow_sprite_014": {
+        "anchor_uv": [
+          0.636363636,
+          0.764705882
+        ],
+        "anchor_px": [
+          14,
+          13
+        ],
+        "scale_hint_size_px": [
+          14.666666667,
+          11.333333333
+        ]
+      },
+      "s74_snow_sprite_015": {
+        "anchor_uv": [
+          0.5,
+          0.833333333
+        ],
+        "anchor_px": [
+          13,
+          20
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          16.0
+        ]
+      },
+      "s74_snow_sprite_017": {
+        "anchor_uv": [
+          0.5,
+          0.851851852
+        ],
+        "anchor_px": [
+          15,
+          23
+        ],
+        "scale_hint_size_px": [
+          20.0,
+          18.0
+        ]
+      },
+      "s74_snow_sprite_018": {
+        "anchor_uv": [
+          0.407407407,
+          0.739130435
+        ],
+        "anchor_px": [
+          11,
+          17
+        ],
+        "scale_hint_size_px": [
+          18.0,
+          15.333333333
+        ]
+      },
+      "s74_snow_sprite_019": {
+        "anchor_uv": [
+          0.555555556,
+          0.777777778
+        ],
+        "anchor_px": [
+          10,
+          14
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          12.0
+        ]
+      },
+      "s74_snow_sprite_020": {
+        "anchor_uv": [
+          0.538461538,
+          0.857142857
+        ],
+        "anchor_px": [
+          14,
+          24
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          18.666666667
+        ]
+      },
+      "s74_snow_sprite_021": {
+        "anchor_uv": [
+          0.45,
+          0.823529412
+        ],
+        "anchor_px": [
+          9,
+          14
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          11.333333333
+        ]
+      },
+      "s74_snow_sprite_022": {
+        "anchor_uv": [
+          0.541666667,
+          0.826086957
+        ],
+        "anchor_px": [
+          13,
+          19
+        ],
+        "scale_hint_size_px": [
+          16.0,
+          15.333333333
+        ]
+      },
+      "s74_snow_sprite_023": {
+        "anchor_uv": [
+          0.551724138,
+          0.866666667
+        ],
+        "anchor_px": [
+          16,
+          26
+        ],
+        "scale_hint_size_px": [
+          19.333333333,
+          20.0
+        ]
+      },
+      "s74_snow_sprite_024": {
+        "anchor_uv": [
+          0.362445415,
+          0.887719298
+        ],
+        "anchor_px": [
+          83,
+          253
+        ],
+        "scale_hint_size_px": [
+          152.666666667,
+          190.0
+        ]
+      },
+      "s74_snow_sprite_026": {
+        "anchor_uv": [
+          0.15625,
+          0.821428571
+        ],
+        "anchor_px": [
+          5,
+          23
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          18.666666667
+        ]
+      },
+      "s74_snow_sprite_027": {
+        "anchor_uv": [
+          0.615384615,
+          0.827586207
+        ],
+        "anchor_px": [
+          16,
+          24
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          19.333333333
+        ]
+      },
+      "s74_snow_sprite_028": {
+        "anchor_uv": [
+          0.59375,
+          0.8
+        ],
+        "anchor_px": [
+          19,
+          16
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          13.333333333
+        ]
+      },
+      "s74_snow_sprite_030": {
+        "anchor_uv": [
+          0.546511628,
+          0.912621359
+        ],
+        "anchor_px": [
+          47,
+          94
+        ],
+        "scale_hint_size_px": [
+          57.333333333,
+          68.666666667
+        ]
+      },
+      "s74_snow_sprite_031": {
+        "anchor_uv": [
+          0.447916667,
+          0.974842767
+        ],
+        "anchor_px": [
+          43,
+          155
+        ],
+        "scale_hint_size_px": [
+          64.0,
+          106.0
+        ]
+      },
+      "s74_snow_sprite_032": {
+        "anchor_uv": [
+          0.517647059,
+          0.909090909
+        ],
+        "anchor_px": [
+          44,
+          80
+        ],
+        "scale_hint_size_px": [
+          56.666666667,
+          58.666666667
+        ]
+      },
+      "s74_snow_sprite_033": {
+        "anchor_uv": [
+          0.5,
+          0.904255319
+        ],
+        "anchor_px": [
+          41,
+          85
+        ],
+        "scale_hint_size_px": [
+          54.666666667,
+          62.666666667
+        ]
+      },
+      "s74_snow_sprite_035": {
+        "anchor_uv": [
+          0.5,
+          0.8
+        ],
+        "anchor_px": [
+          8,
+          16
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          13.333333333
+        ]
+      },
+      "s74_snow_sprite_036": {
+        "anchor_uv": [
+          0.545454545,
+          0.842105263
+        ],
+        "anchor_px": [
+          12,
+          16
+        ],
+        "scale_hint_size_px": [
+          14.666666667,
+          12.666666667
+        ]
+      },
+      "s74_snow_sprite_037": {
+        "anchor_uv": [
+          0.407407407,
+          0.777777778
+        ],
+        "anchor_px": [
+          11,
+          14
+        ],
+        "scale_hint_size_px": [
+          18.0,
+          12.0
+        ]
+      },
+      "s74_snow_sprite_038": {
+        "anchor_uv": [
+          0.296296296,
+          0.8
+        ],
+        "anchor_px": [
+          8,
+          20
+        ],
+        "scale_hint_size_px": [
+          18.0,
+          16.666666667
+        ]
+      },
+      "s74_spring_hero_garden_flower": {
+        "anchor_uv": [
+          0.522388,
+          0.641304
+        ],
+        "anchor_px": [
+          35.0,
+          29.5
+        ],
+        "scale_hint_size_px": [
+          44.667,
+          30.667
+        ]
+      },
+      "s74_spring_hero_nursery_bed": {
+        "anchor_uv": [
+          0.5,
+          0.772727
+        ],
+        "anchor_px": [
+          108.5,
+          85.0
+        ],
+        "scale_hint_size_px": [
+          144.667,
+          73.333
+        ]
+      },
+      "s74_spring_hero_pale_boundary": {
+        "anchor_uv": [
+          0.5,
+          0.76
+        ],
+        "anchor_px": [
+          73.0,
+          19.0
+        ],
+        "scale_hint_size_px": [
+          97.333,
+          16.667
+        ]
+      },
+      "s5_scene_tree_s74_spring_hero_pear_blossom": {
+        "anchor_uv": [
+          0.48125,
+          0.868421
+        ],
+        "anchor_px": [
+          77.0,
+          148.5
+        ],
+        "scale_hint_size_px": [
+          106.667,
+          114.0
+        ]
+      },
+      "s74_spring_hero_propagation_house": {
+        "anchor_uv": [
+          0.5,
+          0.603352
+        ],
+        "anchor_px": [
+          145.5,
+          108.0
+        ],
+        "scale_hint_size_px": [
+          194.0,
+          119.333
+        ]
+      },
+      "s5_scene_tree_s74_spring_hero_spring_pear": {
+        "anchor_uv": [
+          0.479452,
+          0.88141
+        ],
+        "anchor_px": [
+          70.0,
+          137.5
+        ],
+        "scale_hint_size_px": [
+          97.333,
+          104.0
+        ]
+      },
+      "s74_spring_sprite_004": {
+        "anchor_uv": [
+          0.49122807,
+          0.816666667
+        ],
+        "anchor_px": [
+          56,
+          98
+        ],
+        "scale_hint_size_px": [
+          76.0,
+          80.0
+        ]
+      },
+      "s74_spring_sprite_007": {
+        "anchor_uv": [
+          0.464088398,
+          0.888888889
+        ],
+        "anchor_px": [
+          84,
+          72
+        ],
+        "scale_hint_size_px": [
+          120.666666667,
+          54.0
+        ]
+      },
+      "s74_spring_sprite_013": {
+        "anchor_uv": [
+          0.502994012,
+          0.813953488
+        ],
+        "anchor_px": [
+          84,
+          35
+        ],
+        "scale_hint_size_px": [
+          111.333333333,
+          28.666666667
+        ]
+      },
+      "s74_spring_sprite_018": {
+        "anchor_uv": [
+          0.481927711,
+          0.949275362
+        ],
+        "anchor_px": [
+          120,
+          131
+        ],
+        "scale_hint_size_px": [
+          166.0,
+          92.0
+        ]
+      },
+      "s74_spring_sprite_031": {
+        "anchor_uv": [
+          0.661202186,
+          0.828402367
+        ],
+        "anchor_px": [
+          121,
+          140
+        ],
+        "scale_hint_size_px": [
+          122.0,
+          112.666666667
+        ]
+      },
+      "s74_spring_sprite_033": {
+        "anchor_uv": [
+          0.5,
+          0.816793893
+        ],
+        "anchor_px": [
+          63,
+          107
+        ],
+        "scale_hint_size_px": [
+          84.0,
+          87.333333333
+        ]
+      },
+      "s74_spring_sprite_001": {
+        "anchor_uv": [
+          0.293532338,
+          0.841025641
+        ],
+        "anchor_px": [
+          59,
+          164
+        ],
+        "scale_hint_size_px": [
+          134.0,
+          130.0
+        ]
+      },
+      "s74_spring_sprite_002": {
+        "anchor_uv": [
+          0.366666667,
+          0.862244898
+        ],
+        "anchor_px": [
+          55,
+          169
+        ],
+        "scale_hint_size_px": [
+          100.0,
+          130.666666667
+        ]
+      },
+      "s74_spring_sprite_003": {
+        "anchor_uv": [
+          0.480916031,
+          0.826086957
+        ],
+        "anchor_px": [
+          63,
+          95
+        ],
+        "scale_hint_size_px": [
+          87.333333333,
+          76.666666667
+        ]
+      },
+      "s74_spring_sprite_005": {
+        "anchor_uv": [
+          0.252955083,
+          0.911214953
+        ],
+        "anchor_px": [
+          107,
+          195
+        ],
+        "scale_hint_size_px": [
+          282.0,
+          142.666666667
+        ]
+      },
+      "s74_spring_sprite_006": {
+        "anchor_uv": [
+          0.428571429,
+          0.857142857
+        ],
+        "anchor_px": [
+          54,
+          168
+        ],
+        "scale_hint_size_px": [
+          84.0,
+          130.666666667
+        ]
+      },
+      "s74_spring_sprite_008": {
+        "anchor_uv": [
+          0.317073171,
+          0.825
+        ],
+        "anchor_px": [
+          13,
+          33
+        ],
+        "scale_hint_size_px": [
+          27.333333333,
+          26.666666667
+        ]
+      },
+      "s74_spring_sprite_009": {
+        "anchor_uv": [
+          0.380952381,
+          0.8
+        ],
+        "anchor_px": [
+          8,
+          16
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          13.333333333
+        ]
+      },
+      "s74_spring_sprite_010": {
+        "anchor_uv": [
+          0.611111111,
+          0.789473684
+        ],
+        "anchor_px": [
+          11,
+          15
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          12.666666667
+        ]
+      },
+      "s74_spring_sprite_011": {
+        "anchor_uv": [
+          0.3125,
+          0.857142857
+        ],
+        "anchor_px": [
+          5,
+          24
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          18.666666667
+        ]
+      },
+      "s74_spring_sprite_012": {
+        "anchor_uv": [
+          0.352941176,
+          0.777777778
+        ],
+        "anchor_px": [
+          6,
+          14
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          12.0
+        ]
+      },
+      "s74_spring_sprite_014": {
+        "anchor_uv": [
+          0.47826087,
+          0.789473684
+        ],
+        "anchor_px": [
+          11,
+          15
+        ],
+        "scale_hint_size_px": [
+          15.333333333,
+          12.666666667
+        ]
+      },
+      "s74_spring_sprite_015": {
+        "anchor_uv": [
+          0.435294118,
+          0.765957447
+        ],
+        "anchor_px": [
+          111,
+          108
+        ],
+        "scale_hint_size_px": [
+          170.0,
+          94.0
+        ]
+      },
+      "s74_spring_sprite_016": {
+        "anchor_uv": [
+          0.444444444,
+          0.727272727
+        ],
+        "anchor_px": [
+          8,
+          8
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          7.333333333
+        ]
+      },
+      "s74_spring_sprite_017": {
+        "anchor_uv": [
+          0.35,
+          0.814814815
+        ],
+        "anchor_px": [
+          7,
+          22
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          18.0
+        ]
+      },
+      "s74_spring_sprite_019": {
+        "anchor_uv": [
+          0.5625,
+          0.823529412
+        ],
+        "anchor_px": [
+          9,
+          14
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          11.333333333
+        ]
+      },
+      "s74_spring_sprite_020": {
+        "anchor_uv": [
+          0.272727273,
+          0.871794872
+        ],
+        "anchor_px": [
+          6,
+          34
+        ],
+        "scale_hint_size_px": [
+          14.666666667,
+          26.0
+        ]
+      },
+      "s74_spring_sprite_021": {
+        "anchor_uv": [
+          0.44,
+          0.782608696
+        ],
+        "anchor_px": [
+          11,
+          18
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          15.333333333
+        ]
+      },
+      "s74_spring_sprite_022": {
+        "anchor_uv": [
+          0.727272727,
+          0.861111111
+        ],
+        "anchor_px": [
+          24,
+          31
+        ],
+        "scale_hint_size_px": [
+          22.0,
+          24.0
+        ]
+      },
+      "s74_spring_sprite_023": {
+        "anchor_uv": [
+          0.375,
+          0.826086957
+        ],
+        "anchor_px": [
+          6,
+          19
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          15.333333333
+        ]
+      },
+      "s74_spring_sprite_024": {
+        "anchor_uv": [
+          0.491071429,
+          0.891304348
+        ],
+        "anchor_px": [
+          55,
+          41
+        ],
+        "scale_hint_size_px": [
+          74.666666667,
+          30.666666667
+        ]
+      },
+      "s74_spring_sprite_025": {
+        "anchor_uv": [
+          0.566666667,
+          0.777777778
+        ],
+        "anchor_px": [
+          17,
+          14
+        ],
+        "scale_hint_size_px": [
+          20.0,
+          12.0
+        ]
+      },
+      "s74_spring_sprite_026": {
+        "anchor_uv": [
+          0.5,
+          0.8
+        ],
+        "anchor_px": [
+          14,
+          20
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          16.666666667
+        ]
+      },
+      "s74_spring_sprite_027": {
+        "anchor_uv": [
+          0.533333333,
+          0.714285714
+        ],
+        "anchor_px": [
+          8,
+          10
+        ],
+        "scale_hint_size_px": [
+          10.0,
+          9.333333333
+        ]
+      },
+      "s74_spring_sprite_028": {
+        "anchor_uv": [
+          0.555555556,
+          0.8125
+        ],
+        "anchor_px": [
+          10,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          10.666666667
+        ]
+      },
+      "s74_spring_sprite_029": {
+        "anchor_uv": [
+          0.32,
+          0.851851852
+        ],
+        "anchor_px": [
+          8,
+          23
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          18.0
+        ]
+      },
+      "s74_spring_sprite_030": {
+        "anchor_uv": [
+          0.5346651,
+          0.762331839
+        ],
+        "anchor_px": [
+          455,
+          170
+        ],
+        "scale_hint_size_px": [
+          567.333333333,
+          148.666666667
+        ]
+      },
+      "s74_spring_sprite_032": {
+        "anchor_uv": [
+          0.615384615,
+          0.861111111
+        ],
+        "anchor_px": [
+          16,
+          31
+        ],
+        "scale_hint_size_px": [
+          17.333333333,
+          24.0
+        ]
+      },
+      "s74_spring_sprite_034": {
+        "anchor_uv": [
+          0.68,
+          0.80952381
+        ],
+        "anchor_px": [
+          17,
+          17
+        ],
+        "scale_hint_size_px": [
+          16.666666667,
+          14.0
+        ]
+      },
+      "s74_spring_sprite_035": {
+        "anchor_uv": [
+          0.368421053,
+          0.8125
+        ],
+        "anchor_px": [
+          7,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          10.666666667
+        ]
+      },
+      "s74_spring_sprite_036": {
+        "anchor_uv": [
+          0.411764706,
+          0.789473684
+        ],
+        "anchor_px": [
+          7,
+          15
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          12.666666667
+        ]
+      },
+      "s74_summer_hero_blue_roof_shed": {
+        "anchor_uv": [
+          0.503546,
+          0.814815
+        ],
+        "anchor_px": [
+          71.0,
+          110.0
+        ],
+        "scale_hint_size_px": [
+          94.0,
+          90.0
+        ]
+      },
+      "s74_summer_hero_lotus_leaf": {
+        "anchor_uv": [
+          0.508197,
+          0.520833
+        ],
+        "anchor_px": [
+          31.0,
+          25.0
+        ],
+        "scale_hint_size_px": [
+          40.667,
+          32.0
+        ]
+      },
+      "s74_summer_hero_reed_clump": {
+        "anchor_uv": [
+          0.452381,
+          0.915094
+        ],
+        "anchor_px": [
+          28.5,
+          48.5
+        ],
+        "scale_hint_size_px": [
+          42.0,
+          35.333
+        ]
+      },
+      "s5_scene_tree_s74_summer_hero_riverside_willow": {
+        "anchor_uv": [
+          0.509091,
+          0.90303
+        ],
+        "anchor_px": [
+          84.0,
+          149.0
+        ],
+        "scale_hint_size_px": [
+          110.0,
+          110.0
+        ]
+      },
+      "s74_summer_hero_smooth_stone": {
+        "anchor_uv": [
+          0.5,
+          0.66129
+        ],
+        "anchor_px": [
+          35.0,
+          41.0
+        ],
+        "scale_hint_size_px": [
+          46.667,
+          41.333
+        ]
+      },
+      "s74_summer_hero_watermill": {
+        "anchor_uv": [
+          0.622414,
+          0.661215
+        ],
+        "anchor_px": [
+          180.5,
+          141.5
+        ],
+        "scale_hint_size_px": [
+          193.333,
+          142.667
+        ]
+      },
+      "s74_summer_sprite_006": {
+        "anchor_uv": [
+          0.479338843,
+          0.852459016
+        ],
+        "anchor_px": [
+          58,
+          104
+        ],
+        "scale_hint_size_px": [
+          80.666666667,
+          81.333333333
+        ]
+      },
+      "s74_summer_sprite_007": {
+        "anchor_uv": [
+          0.441666667,
+          0.859504132
+        ],
+        "anchor_px": [
+          53,
+          104
+        ],
+        "scale_hint_size_px": [
+          80.0,
+          80.666666667
+        ]
+      },
+      "s74_summer_sprite_010": {
+        "anchor_uv": [
+          0.730769231,
+          0.928571429
+        ],
+        "anchor_px": [
+          152,
+          130
+        ],
+        "scale_hint_size_px": [
+          138.666666667,
+          93.333333333
+        ]
+      },
+      "s74_summer_sprite_026": {
+        "anchor_uv": [
+          0.480620155,
+          0.853846154
+        ],
+        "anchor_px": [
+          62,
+          111
+        ],
+        "scale_hint_size_px": [
+          86.0,
+          86.666666667
+        ]
+      },
+      "s74_summer_sprite_028": {
+        "anchor_uv": [
+          0.462264151,
+          0.897196262
+        ],
+        "anchor_px": [
+          49,
+          96
+        ],
+        "scale_hint_size_px": [
+          70.666666667,
+          71.333333333
+        ]
+      },
+      "s74_summer_sprite_044": {
+        "anchor_uv": [
+          0.46875,
+          0.92920354
+        ],
+        "anchor_px": [
+          60,
+          105
+        ],
+        "scale_hint_size_px": [
+          85.333333333,
+          75.333333333
+        ]
+      },
+      "s74_summer_sprite_048": {
+        "anchor_uv": [
+          0.481751825,
+          0.846715328
+        ],
+        "anchor_px": [
+          66,
+          116
+        ],
+        "scale_hint_size_px": [
+          91.333333333,
+          91.333333333
+        ]
+      },
+      "s74_summer_sprite_052": {
+        "anchor_uv": [
+          0.475409836,
+          0.845528455
+        ],
+        "anchor_px": [
+          58,
+          104
+        ],
+        "scale_hint_size_px": [
+          81.333333333,
+          82.0
+        ]
+      },
+      "s74_summer_sprite_001": {
+        "anchor_uv": [
+          0.537190083,
+          0.894117647
+        ],
+        "anchor_px": [
+          65,
+          152
+        ],
+        "scale_hint_size_px": [
+          80.666666667,
+          113.333333333
+        ]
+      },
+      "s74_summer_sprite_002": {
+        "anchor_uv": [
+          0.672413793,
+          0.886363636
+        ],
+        "anchor_px": [
+          39,
+          39
+        ],
+        "scale_hint_size_px": [
+          38.666666667,
+          29.333333333
+        ]
+      },
+      "s74_summer_sprite_003": {
+        "anchor_uv": [
+          0.486486486,
+          0.838095238
+        ],
+        "anchor_px": [
+          54,
+          88
+        ],
+        "scale_hint_size_px": [
+          74.0,
+          70.0
+        ]
+      },
+      "s74_summer_sprite_004": {
+        "anchor_uv": [
+          0.470588235,
+          0.818965517
+        ],
+        "anchor_px": [
+          64,
+          95
+        ],
+        "scale_hint_size_px": [
+          90.666666667,
+          77.333333333
+        ]
+      },
+      "s74_summer_sprite_005": {
+        "anchor_uv": [
+          0.661016949,
+          0.849315068
+        ],
+        "anchor_px": [
+          78,
+          124
+        ],
+        "scale_hint_size_px": [
+          78.666666667,
+          97.333333333
+        ]
+      },
+      "s74_summer_sprite_008": {
+        "anchor_uv": [
+          0.421052632,
+          0.8125
+        ],
+        "anchor_px": [
+          8,
+          13
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          10.666666667
+        ]
+      },
+      "s74_summer_sprite_009": {
+        "anchor_uv": [
+          0.5,
+          0.857142857
+        ],
+        "anchor_px": [
+          18,
+          24
+        ],
+        "scale_hint_size_px": [
+          24.0,
+          18.666666667
+        ]
+      },
+      "s74_summer_sprite_011": {
+        "anchor_uv": [
+          0.30952381,
+          0.895833333
+        ],
+        "anchor_px": [
+          13,
+          43
+        ],
+        "scale_hint_size_px": [
+          28.0,
+          32.0
+        ]
+      },
+      "s74_summer_sprite_012": {
+        "anchor_uv": [
+          0.553571429,
+          0.879032258
+        ],
+        "anchor_px": [
+          62,
+          109
+        ],
+        "scale_hint_size_px": [
+          74.666666667,
+          82.666666667
+        ]
+      },
+      "s74_summer_sprite_013": {
+        "anchor_uv": [
+          0.475,
+          0.9
+        ],
+        "anchor_px": [
+          19,
+          45
+        ],
+        "scale_hint_size_px": [
+          26.666666667,
+          33.333333333
+        ]
+      },
+      "s74_summer_sprite_014": {
+        "anchor_uv": [
+          0.411764706,
+          0.875
+        ],
+        "anchor_px": [
+          14,
+          35
+        ],
+        "scale_hint_size_px": [
+          22.666666667,
+          26.666666667
+        ]
+      },
+      "s74_summer_sprite_015": {
+        "anchor_uv": [
+          0.473684211,
+          0.80952381
+        ],
+        "anchor_px": [
+          9,
+          17
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          14.0
+        ]
+      },
+      "s74_summer_sprite_016": {
+        "anchor_uv": [
+          0.611111111,
+          0.80952381
+        ],
+        "anchor_px": [
+          11,
+          17
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          14.0
+        ]
+      },
+      "s74_summer_sprite_017": {
+        "anchor_uv": [
+          0.392857143,
+          0.878787879
+        ],
+        "anchor_px": [
+          11,
+          29
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          22.0
+        ]
+      },
+      "s74_summer_sprite_018": {
+        "anchor_uv": [
+          0.263157895,
+          0.782608696
+        ],
+        "anchor_px": [
+          5,
+          18
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          15.333333333
+        ]
+      },
+      "s74_summer_sprite_019": {
+        "anchor_uv": [
+          0.477272727,
+          0.848484848
+        ],
+        "anchor_px": [
+          21,
+          28
+        ],
+        "scale_hint_size_px": [
+          29.333333333,
+          22.0
+        ]
+      },
+      "s74_summer_sprite_020": {
+        "anchor_uv": [
+          0.416666667,
+          0.864864865
+        ],
+        "anchor_px": [
+          15,
+          32
+        ],
+        "scale_hint_size_px": [
+          24.0,
+          24.666666667
+        ]
+      },
+      "s74_summer_sprite_021": {
+        "anchor_uv": [
+          0.45,
+          0.910714286
+        ],
+        "anchor_px": [
+          18,
+          51
+        ],
+        "scale_hint_size_px": [
+          26.666666667,
+          37.333333333
+        ]
+      },
+      "s74_summer_sprite_022": {
+        "anchor_uv": [
+          0.53125,
+          0.852941176
+        ],
+        "anchor_px": [
+          17,
+          29
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          22.666666667
+        ]
+      },
+      "s74_summer_sprite_023": {
+        "anchor_uv": [
+          0.470588235,
+          0.846153846
+        ],
+        "anchor_px": [
+          16,
+          22
+        ],
+        "scale_hint_size_px": [
+          22.666666667,
+          17.333333333
+        ]
+      },
+      "s74_summer_sprite_024": {
+        "anchor_uv": [
+          0.402640264,
+          0.818181818
+        ],
+        "anchor_px": [
+          122,
+          189
+        ],
+        "scale_hint_size_px": [
+          202.0,
+          154.0
+        ]
+      },
+      "s74_summer_sprite_025": {
+        "anchor_uv": [
+          0.45,
+          0.8125
+        ],
+        "anchor_px": [
+          9,
+          13
+        ],
+        "scale_hint_size_px": [
+          13.333333333,
+          10.666666667
+        ]
+      },
+      "s74_summer_sprite_027": {
+        "anchor_uv": [
+          0.428571429,
+          0.870967742
+        ],
+        "anchor_px": [
+          12,
+          27
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          20.666666667
+        ]
+      },
+      "s74_summer_sprite_029": {
+        "anchor_uv": [
+          0.486486486,
+          0.892857143
+        ],
+        "anchor_px": [
+          18,
+          50
+        ],
+        "scale_hint_size_px": [
+          24.666666667,
+          37.333333333
+        ]
+      },
+      "s74_summer_sprite_030": {
+        "anchor_uv": [
+          0.46875,
+          0.896551724
+        ],
+        "anchor_px": [
+          15,
+          26
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          19.333333333
+        ]
+      },
+      "s74_summer_sprite_031": {
+        "anchor_uv": [
+          0.46875,
+          0.793103448
+        ],
+        "anchor_px": [
+          15,
+          23
+        ],
+        "scale_hint_size_px": [
+          21.333333333,
+          19.333333333
+        ]
+      },
+      "s74_summer_sprite_032": {
+        "anchor_uv": [
+          0.5,
+          0.818181818
+        ],
+        "anchor_px": [
+          12,
+          18
+        ],
+        "scale_hint_size_px": [
+          16.0,
+          14.666666667
+        ]
+      },
+      "s74_summer_sprite_033": {
+        "anchor_uv": [
+          0.529411765,
+          0.851851852
+        ],
+        "anchor_px": [
+          9,
+          23
+        ],
+        "scale_hint_size_px": [
+          11.333333333,
+          18.0
+        ]
+      },
+      "s74_summer_sprite_034": {
+        "anchor_uv": [
+          0.419354839,
+          0.84375
+        ],
+        "anchor_px": [
+          13,
+          27
+        ],
+        "scale_hint_size_px": [
+          20.666666667,
+          21.333333333
+        ]
+      },
+      "s74_summer_sprite_035": {
+        "anchor_uv": [
+          0.5,
+          0.857142857
+        ],
+        "anchor_px": [
+          12,
+          24
+        ],
+        "scale_hint_size_px": [
+          16.0,
+          18.666666667
+        ]
+      },
+      "s74_summer_sprite_036": {
+        "anchor_uv": [
+          0.571428571,
+          0.857142857
+        ],
+        "anchor_px": [
+          12,
+          18
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          14.0
+        ]
+      },
+      "s74_summer_sprite_037": {
+        "anchor_uv": [
+          0.523809524,
+          0.777777778
+        ],
+        "anchor_px": [
+          11,
+          14
+        ],
+        "scale_hint_size_px": [
+          14.0,
+          12.0
+        ]
+      },
+      "s74_summer_sprite_038": {
+        "anchor_uv": [
+          0.5,
+          0.869565217
+        ],
+        "anchor_px": [
+          9,
+          20
+        ],
+        "scale_hint_size_px": [
+          12.0,
+          15.333333333
+        ]
+      },
+      "s74_summer_sprite_039": {
+        "anchor_uv": [
+          0.496124031,
+          0.833333333
+        ],
+        "anchor_px": [
+          64,
+          105
+        ],
+        "scale_hint_size_px": [
+          86.0,
+          84.0
+        ]
+      },
+      "s74_summer_sprite_040": {
+        "anchor_uv": [
+          0.454545455,
+          0.84
+        ],
+        "anchor_px": [
+          15,
+          21
+        ],
+        "scale_hint_size_px": [
+          22.0,
+          16.666666667
+        ]
+      },
+      "s74_summer_sprite_041": {
+        "anchor_uv": [
+          0.5,
+          0.84375
+        ],
+        "anchor_px": [
+          19,
+          27
+        ],
+        "scale_hint_size_px": [
+          25.333333333,
+          21.333333333
+        ]
+      },
+      "s74_summer_sprite_042": {
+        "anchor_uv": [
+          0.473684211,
+          0.851851852
+        ],
+        "anchor_px": [
+          9,
+          23
+        ],
+        "scale_hint_size_px": [
+          12.666666667,
+          18.0
+        ]
+      },
+      "s74_summer_sprite_043": {
+        "anchor_uv": [
+          0.375,
+          0.8
+        ],
+        "anchor_px": [
+          6,
+          16
+        ],
+        "scale_hint_size_px": [
+          10.666666667,
+          13.333333333
+        ]
+      },
+      "s74_summer_sprite_045": {
+        "anchor_uv": [
+          0.724324324,
+          0.886363636
+        ],
+        "anchor_px": [
+          134,
+          156
+        ],
+        "scale_hint_size_px": [
+          123.333333333,
+          117.333333333
+        ]
+      },
+      "s74_summer_sprite_046": {
+        "anchor_uv": [
+          0.691489362,
+          0.869863014
+        ],
+        "anchor_px": [
+          65,
+          127
+        ],
+        "scale_hint_size_px": [
+          62.666666667,
+          97.333333333
+        ]
+      },
+      "s74_summer_sprite_047": {
+        "anchor_uv": [
+          0.482142857,
+          0.85840708
+        ],
+        "anchor_px": [
+          54,
+          97
+        ],
+        "scale_hint_size_px": [
+          74.666666667,
+          75.333333333
+        ]
+      },
+      "s74_summer_sprite_049": {
+        "anchor_uv": [
+          0.326530612,
+          0.930232558
+        ],
+        "anchor_px": [
+          16,
+          80
+        ],
+        "scale_hint_size_px": [
+          32.666666667,
+          57.333333333
+        ]
+      },
+      "s74_summer_sprite_050": {
+        "anchor_uv": [
+          0.536585366,
+          0.9
+        ],
+        "anchor_px": [
+          22,
+          54
+        ],
+        "scale_hint_size_px": [
+          27.333333333,
+          40.0
+        ]
+      },
+      "s74_summer_sprite_051": {
+        "anchor_uv": [
+          0.56462585,
+          0.846774194
+        ],
+        "anchor_px": [
+          83,
+          105
+        ],
+        "scale_hint_size_px": [
+          98.0,
+          82.666666667
+        ]
+      },
+      "s74_summer_sprite_053": {
+        "anchor_uv": [
+          0.555555556,
+          0.903846154
+        ],
+        "anchor_px": [
+          25,
+          47
+        ],
+        "scale_hint_size_px": [
+          30.0,
+          34.666666667
+        ]
+      },
+      "s74_summer_sprite_054": {
+        "anchor_uv": [
+          0.461538462,
+          0.821428571
+        ],
+        "anchor_px": [
+          18,
+          23
+        ],
+        "scale_hint_size_px": [
+          26.0,
+          18.666666667
+        ]
+      },
+      "s74_summer_sprite_055": {
+        "anchor_uv": [
+          0.428571429,
+          0.857142857
+        ],
+        "anchor_px": [
+          12,
+          24
+        ],
+        "scale_hint_size_px": [
+          18.666666667,
+          18.666666667
+        ]
+      },
+      "s74_summer_sprite_056": {
+        "anchor_uv": [
+          0.466666667,
+          0.8
+        ],
+        "anchor_px": [
+          7,
+          16
+        ],
+        "scale_hint_size_px": [
+          10.0,
+          13.333333333
+        ]
+      },
+      "s74_summer_sprite_057": {
+        "anchor_uv": [
+          0.421052632,
+          1.0
+        ],
+        "anchor_px": [
+          16,
+          9
+        ],
+        "scale_hint_size_px": [
+          25.333333333,
+          6.0
+        ]
+      }
+    }
+  },
+  "notes": "Candidate names/values; adapt to existing audited schemas. Never replace existing files wholesale. Sample geography and sprites only on exact named layout. Do not enable purely visual gate reference by default.",
+  "sample_clearance_checks": [
+    {
+      "level": "G250",
+      "pad_cell": [
+        9,
+        2
+      ],
+      "board_px": [
+        564,
+        200
+      ],
+      "sprite_asset_id": "s74_snow_sprite_013",
+      "source_alpha_at_center": 98,
+      "handling": "Render below pads, units and UI; review light/steam alpha at the pad in Godot. If overlap remains visible, fade/mask the local edge near this pad; do not translate the entire attached terrace group."
+    },
+    {
+      "level": "G150",
+      "pad_cell": [
+        9,
+        5
+      ],
+      "board_px": [
+        564,
+        368
+      ],
+      "sprite_asset_id": "s74_autumn_sprite_028",
+      "source_alpha_at_center": 255,
+      "handling": "Low furrow texture; render under the pad and do not catch clicks. If the center still reads as crop, move/fade the low patch, never the pad."
+    }
+  ]
+}

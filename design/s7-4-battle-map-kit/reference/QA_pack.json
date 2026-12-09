@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "registered_assets": 322,
+    "opaque_grounds": 6,
+    "terrain_rgba": 6,
+    "road_tiles": 6,
+    "shoulder_tiles": 6,
+    "bridge_tiles": 2,
+    "hero_props": 36,
+    "sample_sprites": 214
+  },
+  "regions": [
+    [
+      "G050",
+      "spring",
+      36,
+      {
+        "visible_source_pixels": 305307,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 36,
+        "clipped_sprites": 6,
+        "reusable_props": 6
+      }
+    ],
+    [
+      "G100",
+      "summer",
+      57,
+      {
+        "visible_source_pixels": 238900,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 57,
+        "clipped_sprites": 9,
+        "reusable_props": 8
+      }
+    ],
+    [
+      "G150",
+      "autumn",
+      43,
+      {
+        "visible_source_pixels": 337876,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 43,
+        "clipped_sprites": 12,
+        "reusable_props": 8
+      }
+    ],
+    [
+      "G200",
+      "forest",
+      66,
+      {
+        "visible_source_pixels": 383876,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 66,
+        "clipped_sprites": 6,
+        "reusable_props": 8
+      }
+    ],
+    [
+      "G250",
+      "snow",
+      38,
+      {
+        "visible_source_pixels": 252769,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 38,
+        "clipped_sprites": 7,
+        "reusable_props": 8
+      }
+    ],
+    [
+      "G300",
+      "ancient",
+      20,
+      {
+        "visible_source_pixels": 257231,
+        "alpha_mismatch_pixels": 0,
+        "visible_rgba_mismatch_pixels": 0,
+        "overlapping_visible_pixels": 0,
+        "discarded_visible_pixels": 0,
+        "ignores_hidden_rgb_at_alpha_0": true,
+        "total_sprites": 20,
+        "clipped_sprites": 7,
+        "reusable_props": 8
+      }
+    ]
+  ]
+}

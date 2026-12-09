@@ -36,10 +36,10 @@ var redraw_state: Array = []
 
 func setup(controller: Node, granary: Vector2) -> void:
 	app = controller
-	# Coordinates on the existing granary plate: the open path in front of the
-	# threshold and the lower edge of the door, clear of the roof and side wall.
-	door = granary + Vector2(29, -32)
-	doorstep = door + Vector2(-9, 46)
+	# Coordinates aligned to the west-facing landmark granary threshold: the cart
+	# stops just west of the gate and rolls straight east into the doorway.
+	door = granary + Vector2(12, 0)
+	doorstep = granary + Vector2(-34, 0)
 	font = app.ui_theme.default_font
 	portrait = load(CART_ART) if ResourceLoader.exists(CART_ART) else null
 	wheel.shader = WHEEL_SHADER

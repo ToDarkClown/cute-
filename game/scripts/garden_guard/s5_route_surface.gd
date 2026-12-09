@@ -6,6 +6,7 @@ extends Node2D
 
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
+const PadLocalFadeShader=preload("res://scripts/garden_guard/shaders/pad_local_fade.gdshader")
 const BOARD_SIZE := Vector2(960, 540)
 const UV_SCALE := 232.0
 const ROAD_HALF := 27.0
@@ -78,6 +79,7 @@ class ActorRoute:
 
 var art: RefCounted
 var surface_id := ""
+var visual_theme_id := ""
 var theme: Dictionary = {}
 var palette: Array[Color] = []
 var centers := PackedVector2Array()
@@ -90,6 +92,12 @@ var actor_routes: Array[ActorRoute] = []
 var road_mesh: ArrayMesh
 var road_detail_mesh: ArrayMesh
 var shoulder_mesh: ArrayMesh
+var bridge_meshes: Array[ArrayMesh] = []
+var bridge_rails: Array[PackedVector2Array] = []
+var bridge_caps: Array[PackedVector2Array] = []
+var bridge_posts: Array[Vector2] = []
+var active_bridge_spans: Array[Dictionary] = []
+var road_edge_lines: Array[PackedVector2Array] = []
 var fringe: Array[Dictionary] = []
 var gravel: Array[Dictionary] = []
 var ruts: Array[PackedVector2Array] = []
@@ -97,12 +105,64 @@ var washes: Array[Dictionary] = []
 var patches: Array[Dictionary] = []
 var wetland_cells: Array[Vector2] = []
 var board_ready := false
+var ground_sprite: Sprite2D
+var terrain_sprite: Sprite2D
+var terrain_material: ShaderMaterial
+var uses_terrain_sprites := false
 
 
-func setup(route: Dictionary, map_id: String, library: RefCounted) -> void:
+func _sync_ground_sprites() -> void:
+	uses_terrain_sprites = false
+	var ground: Dictionary = theme.get("ground", {})
+	var terrain_alias := str(ground.get("terrain", ""))
+	var strip_black := bool(ground.get("terrain_strip_underground_black", false))
+	if art != null and not terrain_alias.is_empty() and strip_black:
+		var base_tex: Texture2D = art.texture(ground.get("base", ""))
+		var terrain_tex: Texture2D = art.texture(terrain_alias)
+		if base_tex != null and terrain_tex != null and base_tex.get_size().x > 0.0 and terrain_tex.get_size().x > 0.0:
+			if ground_sprite == null:
+				ground_sprite = Sprite2D.new()
+				ground_sprite.name = "GroundBaseSprite"
+				ground_sprite.centered = false
+				ground_sprite.show_behind_parent = true
+				ground_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				add_child(ground_sprite)
+			if terrain_sprite == null:
+				terrain_sprite = Sprite2D.new()
+				terrain_sprite.name = "TerrainOverlaySprite"
+				terrain_sprite.centered = false
+				terrain_sprite.show_behind_parent = true
+				terrain_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				add_child(terrain_sprite)
+			if terrain_material == null:
+				terrain_material = ShaderMaterial.new()
+				terrain_material.shader = PadLocalFadeShader
+				terrain_material.set_shader_parameter("pad_center", Vector2(-9999.0, -9999.0))
+				terrain_material.set_shader_parameter("strip_buried_black", true)
+				terrain_material.set_shader_parameter("strip_dark_silhouette", true)
+			ground_sprite.texture = base_tex
+			ground_sprite.modulate = Color(ground.get("tint", "#ffffff"))
+			ground_sprite.scale = Vector2(BOARD_SIZE.x / base_tex.get_size().x, BOARD_SIZE.y / base_tex.get_size().y)
+			ground_sprite.visible = true
+			terrain_sprite.texture = terrain_tex
+			terrain_sprite.scale = Vector2(BOARD_SIZE.x / terrain_tex.get_size().x, BOARD_SIZE.y / terrain_tex.get_size().y)
+			terrain_sprite.material = terrain_material
+			terrain_sprite.visible = true
+			uses_terrain_sprites = true
+			return
+	if ground_sprite != null:
+		ground_sprite.visible = false
+		ground_sprite.texture = null
+	if terrain_sprite != null:
+		terrain_sprite.visible = false
+		terrain_sprite.texture = null
+
+
+func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_theme: Dictionary = {}) -> void:
 	surface_id = map_id
 	art = library
-	theme = SceneTheme.theme(map_id)
+	theme = resolved_theme if not resolved_theme.is_empty() else SceneTheme.theme(map_id)
+	visual_theme_id = str(theme.get("visual_id", ""))
 	palette.clear()
 	for hex in theme.get("ground", {}).get("wash", ["#dfe6c4"]):
 		palette.append(Color(hex))
@@ -115,6 +175,12 @@ func setup(route: Dictionary, map_id: String, library: RefCounted) -> void:
 	guard_pads.clear()
 	lanes.clear()
 	actor_routes.clear()
+	bridge_meshes.clear()
+	bridge_rails.clear()
+	bridge_caps.clear()
+	bridge_posts.clear()
+	active_bridge_spans.clear()
+	road_edge_lines.clear()
 	fringe.clear()
 	gravel.clear()
 	ruts.clear()
@@ -143,15 +209,20 @@ func setup(route: Dictionary, map_id: String, library: RefCounted) -> void:
 		actor_routes.append(ActorRoute.new(converted))
 	for cell in route.get("wetland_cells", []):
 		wetland_cells.append(Vector2(60 + 56 * int(cell[0]), 88 + 56 * int(cell[1])))
+	_sync_ground_sprites()
 	_build_scene()
 	queue_redraw()
 
 
 func _build_scene() -> void:
 	var rng := [Routes.stream(913, str(theme.get("id", surface_id)) + "|" + str(lanes.size()), "ground")]
-	road_mesh = _build_ribbon_mesh(ROAD_HALF, false)
-	road_detail_mesh = _build_ribbon_mesh(ROAD_HALF - 3.0, false, 410.0, .16)
-	shoulder_mesh = _build_ribbon_mesh(ROAD_HALF + 15.0, true)
+	var road_cfg: Dictionary = theme.get("road", {})
+	var uv_scale := float(road_cfg.get("uv_scale", UV_SCALE))
+	road_mesh = _build_ribbon_mesh(ROAD_HALF, false, uv_scale, 1.0)
+	road_detail_mesh = _build_ribbon_mesh(ROAD_HALF - 3.0, false, maxf(360.0, uv_scale * 1.6), .12 if not visual_theme_id.is_empty() else .16)
+	shoulder_mesh = _build_ribbon_mesh(ROAD_HALF + (9.0 if not visual_theme_id.is_empty() else 15.0), true, uv_scale, 1.0)
+	_build_bridge_spans()
+	_build_road_edges()
 	_build_ground_layout(rng)
 	_build_road_detail(rng)
 
@@ -220,6 +291,8 @@ func _build_road_detail(rng: Array) -> void:
 			ruts.append(dash)
 		# Grass and low plants creep over the road edge to hide the ribbon.
 		var fringe_density: float = theme.get("road", {}).get("fringe_density", .9)
+		if fringe_density <= 0.001 or theme.get("road", {}).get("fringe", []).is_empty():
+			continue
 		var spacing := maxi(3, int(round(9.0 / maxf(.2, fringe_density))))
 		for i in range(1, samples.size() - 1, spacing):
 			if i % 3 == 0:
@@ -332,9 +405,12 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 	var uvs := PackedVector2Array()
 	var colors := PackedColorArray()
 	var indices := PackedInt32Array()
-	var tint: Color = Color(theme.get("road", {}).get("tint", "#ffffff"))
+	var road_cfg: Dictionary = theme.get("road", {})
+	var tint: Color = Color(road_cfg.get("tint", "#ffffff"))
+	var wobble := float(road_cfg.get("organic_wobble", 1.0))
+	var shoulder_alpha := float(road_cfg.get("shoulder_alpha", .34))
 	if shoulder:
-		tint = Color(theme.get("road", {}).get("shoulder", "#7f6847"))
+		tint = Color(road_cfg.get("shoulder", "#7f6847"))
 	for lane_index in range(lanes.size()):
 		var path := _extend_ends(_rounded(lanes[lane_index], CORNER_RADIUS))
 		var samples := _resample(path, SMOOTH_STEP)
@@ -350,9 +426,9 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 			var tangent := _tangent(samples, i)
 			var normal := Vector2(-tangent.y, tangent.x)
 			var width := half_width
-			if not shoulder:
-				width += 1.5 * sin(travelled * .045 + phase) + 1.0 * sin(travelled * .113 + phase * 1.7)
-			var organic := 1.0 + .055 * sin(travelled * .09 + phase * 2.3) + .04 * sin(travelled * .31 + phase)
+			if not shoulder and wobble > 0.001:
+				width += wobble * (1.5 * sin(travelled * .045 + phase) + 1.0 * sin(travelled * .113 + phase * 1.7))
+			var organic := 1.0 + wobble * (.055 * sin(travelled * .09 + phase * 2.3) + .04 * sin(travelled * .31 + phase))
 			for ring in range(RING_FACTORS.size()):
 				var factor: float = RING_FACTORS[ring]
 				var offset := width * factor * (organic if absf(factor) > .95 else 1.0)
@@ -360,7 +436,7 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 				uvs.append((point + normal * offset) / uv_scale)
 				var alpha: float = RING_ALPHA[ring]
 				if shoulder:
-					alpha *= .34
+					alpha *= shoulder_alpha
 				colors.append(Color(tint.r, tint.g, tint.b, alpha * global_alpha))
 		for i in range(samples.size() - 1):
 			var row := base + i * RING_FACTORS.size()
@@ -384,6 +460,234 @@ func _build_ribbon_mesh(half_width: float, shoulder: bool, uv_scale: float = UV_
 	return mesh
 
 
+func _polyline_cum_lengths(samples: PackedVector2Array) -> PackedFloat32Array:
+	var cum := PackedFloat32Array([0.0])
+	var total := 0.0
+	for i in range(1, samples.size()):
+		total += samples[i - 1].distance_to(samples[i])
+		cum.append(total)
+	return cum
+
+
+func _project_onto_polyline(point: Vector2, samples: PackedVector2Array, cum: PackedFloat32Array) -> Vector2:
+	# Returns Vector2(min_distance, arc_length_at_closest)
+	var best_d2 := INF
+	var best_s := 0.0
+	for i in range(samples.size() - 1):
+		var a := samples[i]
+		var b := samples[i + 1]
+		var ab := b - a
+		var len2 := ab.length_squared()
+		var t := clampf((point - a).dot(ab) / len2, 0.0, 1.0) if len2 > 0.0001 else 0.0
+		var closest := a + ab * t
+		var d2 := point.distance_squared_to(closest)
+		if d2 < best_d2:
+			best_d2 = d2
+			best_s = lerpf(cum[i], cum[i + 1], t)
+	return Vector2(sqrt(best_d2), best_s)
+
+
+func _sample_at_arc(samples: PackedVector2Array, cum: PackedFloat32Array, s: float) -> Vector2:
+	if samples.is_empty():
+		return Vector2.ZERO
+	if s <= 0.0:
+		return samples[0]
+	var total := cum[cum.size() - 1]
+	if s >= total:
+		return samples[samples.size() - 1]
+	for i in range(samples.size() - 1):
+		if s <= cum[i + 1]:
+			var span := maxf(0.0001, cum[i + 1] - cum[i])
+			return samples[i].lerp(samples[i + 1], (s - cum[i]) / span)
+	return samples[samples.size() - 1]
+
+
+func _slice_polyline_arc(samples: PackedVector2Array, cum: PackedFloat32Array, s_start: float, s_end: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	out.append(_sample_at_arc(samples, cum, s_start))
+	for i in range(samples.size()):
+		if cum[i] > s_start + 0.5 and cum[i] < s_end - 0.5:
+			out.append(samples[i])
+	out.append(_sample_at_arc(samples, cum, s_end))
+	return out
+
+
+func _build_bridge_spans() -> void:
+	var road_cfg: Dictionary = theme.get("road", {})
+	var bridge_alias := str(road_cfg.get("bridge_texture", ""))
+	var spans: Array = road_cfg.get("bridge_spans_visual_only", [])
+	if bridge_alias.is_empty() or spans.is_empty():
+		return
+	for span in spans:
+		if not span is Dictionary:
+			continue
+		var f_arr: Variant = span.get("from_board_px", [])
+		var t_arr: Variant = span.get("to_board_px", [])
+		if not f_arr is Array or not t_arr is Array or f_arr.size() != 2 or t_arr.size() != 2:
+			continue
+		var from_pt := Vector2(float(f_arr[0]), float(f_arr[1]))
+		var to_pt := Vector2(float(t_arr[0]), float(t_arr[1]))
+		# Match against actual resampled lane geometry; disable span if layout does not align.
+		for lane_index in range(lanes.size()):
+			var path := _extend_ends(_rounded(lanes[lane_index], CORNER_RADIUS))
+			var samples := _resample(path, SMOOTH_STEP)
+			if samples.size() < 2:
+				continue
+			var cum := _polyline_cum_lengths(samples)
+			var pf := _project_onto_polyline(from_pt, samples, cum)
+			var pt := _project_onto_polyline(to_pt, samples, cum)
+			if pf.x > 6.0 or pt.x > 6.0:
+				continue
+			var s_start := minf(pf.y, pt.y)
+			var s_end := maxf(pf.y, pt.y)
+			if s_end - s_start < 10.0:
+				continue
+			var slice := _slice_polyline_arc(samples, cum, s_start, s_end)
+			var mesh := _build_bridge_mesh(slice)
+			if mesh != null:
+				bridge_meshes.append(mesh)
+				_build_bridge_trim(slice)
+				active_bridge_spans.append({
+					"lane": lane_index,
+					"s_start": s_start,
+					"s_end": s_end,
+					"from": [slice[0].x, slice[0].y],
+					"to": [slice[slice.size() - 1].x, slice[slice.size() - 1].y],
+				})
+			break
+
+
+func _build_bridge_mesh(slice: PackedVector2Array) -> ArrayMesh:
+	if slice.size() < 2:
+		return null
+	var verts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	var bridge_factors := [-1.0, -0.92, -0.78, 0.0, 0.78, 0.92, 1.0]
+	var bridge_alpha := [0.0, 0.92, 1.0, 1.0, 1.0, 0.92, 0.0]
+	var travelled := 0.0
+	for i in range(slice.size()):
+		if i > 0:
+			travelled += slice[i - 1].distance_to(slice[i])
+		var point := slice[i]
+		var tangent := _tangent(slice, i)
+		var normal := Vector2(-tangent.y, tangent.x)
+		for ring in range(bridge_factors.size()):
+			var offset: float = (ROAD_HALF - 0.5) * float(bridge_factors[ring])
+			verts.append(point + normal * offset)
+			# Plank seams run along texture U (x) and plank grain runs along V (y):
+			# mapping travelled along U aligns planks perpendicular to the road tangent.
+			uvs.append(Vector2(travelled / 440.0, (offset + ROAD_HALF) / 220.0))
+			colors.append(Color(1.0, 1.0, 1.0, float(bridge_alpha[ring])))
+	for i in range(slice.size() - 1):
+		var row := i * bridge_factors.size()
+		var next := row + bridge_factors.size()
+		for ring in range(bridge_factors.size() - 1):
+			var a := row + ring
+			var b := a + 1
+			var c := next + ring
+			var d := c + 1
+			indices.append_array(PackedInt32Array([a, c, b, b, c, d]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
+func _build_bridge_trim(slice: PackedVector2Array) -> void:
+	var rail_top := PackedVector2Array()
+	var rail_bot := PackedVector2Array()
+	var rail_offset := ROAD_HALF - 2.6
+	for i in range(slice.size()):
+		var point := slice[i]
+		var tangent := _tangent(slice, i)
+		var normal := Vector2(-tangent.y, tangent.x)
+		rail_top.append(point - normal * rail_offset)
+		rail_bot.append(point + normal * rail_offset)
+	bridge_rails.append(rail_top)
+	bridge_rails.append(rail_bot)
+	var cum := _polyline_cum_lengths(slice)
+	var total_len := cum[cum.size() - 1]
+	if total_len > 12.0:
+		var margin := minf(12.0, total_len * 0.18)
+		var inner_len := maxf(0.0, total_len - margin * 2.0)
+		var segments := maxi(1, int(round(inner_len / 48.0)))
+		for k in range(segments + 1):
+			var s := total_len * 0.5 if inner_len <= 1.0 else margin + inner_len * (float(k) / float(segments))
+			var pt := _sample_at_arc(slice, cum, s)
+			var p_prev := _sample_at_arc(slice, cum, maxf(0.0, s - 2.0))
+			var p_next := _sample_at_arc(slice, cum, minf(total_len, s + 2.0))
+			var t_vec := (p_next - p_prev).normalized()
+			if t_vec.is_zero_approx():
+				t_vec = Vector2.RIGHT
+			var n_vec := Vector2(-t_vec.y, t_vec.x)
+			bridge_posts.append(pt - n_vec * rail_offset)
+			bridge_posts.append(pt + n_vec * rail_offset)
+	var t0 := _tangent(slice, 0)
+	var n0 := Vector2(-t0.y, t0.x)
+	var t1 := _tangent(slice, slice.size() - 1)
+	var n1 := Vector2(-t1.y, t1.x)
+	if slice[0].x > 2.0:
+		bridge_caps.append(PackedVector2Array([slice[0] - n0 * (ROAD_HALF - 1.5), slice[0] + n0 * (ROAD_HALF - 1.5)]))
+	if slice[slice.size() - 1].x < BOARD_SIZE.x - 2.0:
+		bridge_caps.append(PackedVector2Array([slice[slice.size() - 1] - n1 * (ROAD_HALF - 1.5), slice[slice.size() - 1] + n1 * (ROAD_HALF - 1.5)]))
+
+
+func _build_road_edges() -> void:
+	var road_cfg: Dictionary = theme.get("road", {})
+	if float(road_cfg.get("edge_alpha", 0.0)) <= 0.001:
+		return
+	for lane_index in range(lanes.size()):
+		var path := _extend_ends(_rounded(lanes[lane_index], CORNER_RADIUS))
+		var samples := _resample(path, SMOOTH_STEP)
+		if samples.size() < 2:
+			continue
+		var cum := _polyline_cum_lengths(samples)
+		for side: float in [-1.0, 1.0]:
+			var seg := PackedVector2Array()
+			for i in range(samples.size()):
+				var s := cum[i]
+				var in_bridge := false
+				for bspan in active_bridge_spans:
+					if int(bspan.lane) == lane_index and s >= float(bspan.s_start) - 2.0 and s <= float(bspan.s_end) + 2.0:
+						in_bridge = true
+						break
+				if in_bridge:
+					if seg.size() >= 2:
+						road_edge_lines.append(seg)
+					seg = PackedVector2Array()
+					continue
+				var tangent := _tangent(samples, i)
+				var normal := Vector2(-tangent.y, tangent.x)
+				var pt: Vector2 = samples[i] + normal * ((ROAD_HALF - 1.2) * side)
+				# Skip edge outline right inside road T-junctions where another lane passes over
+				var inside_other := false
+				for other_lane in range(lanes.size()):
+					if other_lane == lane_index:
+						continue
+					var opath := lanes[other_lane]
+					for k in range(opath.size() - 1):
+						if Geometry2D.get_closest_point_to_segment(pt, opath[k], opath[k + 1]).distance_squared_to(pt) < (ROAD_HALF - 3.0) * (ROAD_HALF - 3.0):
+							inside_other = true
+							break
+					if inside_other:
+						break
+				if inside_other:
+					if seg.size() >= 2:
+						road_edge_lines.append(seg)
+					seg = PackedVector2Array()
+				else:
+					seg.append(pt)
+			if seg.size() >= 2:
+				road_edge_lines.append(seg)
+
+
 func _near_road(point: Vector2, distance: float) -> bool:
 	var limit := distance * distance
 	for i in range(0, edges.size(), 2):
@@ -405,35 +709,68 @@ func _draw() -> void:
 		return
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	var ground: Dictionary = theme.get("ground", {})
-	var base_texture: Texture2D = art.texture(ground.get("base", ""))
-	if base_texture:
-		# Exactly the board: the texture used to overhang six pixels, which left
-		# a hard-edged grass rectangle sitting on the page outside the frame.
-		draw_texture_rect(base_texture, Rect2(Vector2.ZERO, BOARD_SIZE), false, Color(ground.get("tint", "#ffffff")))
-	else:
-		draw_rect(Rect2(0, 0, BOARD_SIZE.x, BOARD_SIZE.y), palette[0])
+	if not uses_terrain_sprites:
+		var base_texture: Texture2D = art.texture(ground.get("base", ""))
+		if base_texture:
+			# Exactly the board: the texture used to overhang six pixels, which left
+			# a hard-edged grass rectangle sitting on the page outside the frame.
+			draw_texture_rect(base_texture, Rect2(Vector2.ZERO, BOARD_SIZE), false, Color(ground.get("tint", "#ffffff")))
+		else:
+			draw_rect(Rect2(0, 0, BOARD_SIZE.x, BOARD_SIZE.y), palette[0])
+		var terrain_alias := str(ground.get("terrain", ""))
+		if not terrain_alias.is_empty():
+			var terrain_texture: Texture2D = art.texture(terrain_alias)
+			if terrain_texture:
+				draw_texture_rect(terrain_texture, Rect2(Vector2.ZERO, BOARD_SIZE), false, Color.WHITE)
 	var tile: Texture2D = art.texture(ground.get("tile", ""))
-	if tile:
-		draw_texture_rect(tile, Rect2(0, 0, BOARD_SIZE.x, BOARD_SIZE.y), true, Color(1, 1, 1, ground.get("tile_alpha", .16)))
-	for wash in washes:
-		_draw_wash(wash)
-	for patch in patches:
-		var alias := String(ground.get(String(patch.kind) + "_patch", "s5_scene_patch_" + String(patch.kind)))
-		var texture: Texture2D = art.texture(alias)
-		if texture == null:
-			continue
-		var size := Vector2(420, 300) * float(patch.scale) * (0.62 if patch.kind == "soil" else 1.0)
-		draw_set_transform(patch.at, patch.rot, Vector2.ONE)
-		var tint := Color(ground.get("patch_tint", "#ffffff"), patch.alpha * ground.get("patch_alpha", .55))
-		draw_texture_rect(texture, Rect2(-size.x * .5, -size.y * .5, size.x, size.y), false, tint)
+	var tile_alpha := float(ground.get("tile_alpha", .16))
+	if tile and tile_alpha > 0.001:
+		draw_texture_rect(tile, Rect2(Vector2.ZERO, BOARD_SIZE), true, Color(1, 1, 1, tile_alpha))
+	if float(ground.get("wash_alpha", .34)) > 0.001:
+		for wash in washes:
+			_draw_wash(wash)
+	var patch_alpha := float(ground.get("patch_alpha", .55))
+	if patch_alpha > 0.001:
+		for patch in patches:
+			var alias := String(ground.get(String(patch.kind) + "_patch", "s5_scene_patch_" + String(patch.kind)))
+			var texture: Texture2D = art.texture(alias)
+			if texture == null:
+				continue
+			var size := Vector2(420, 300) * float(patch.scale) * (0.62 if patch.kind == "soil" else 1.0)
+			draw_set_transform(patch.at, patch.rot, Vector2.ONE)
+			var tint := Color(ground.get("patch_tint", "#ffffff"), patch.alpha * patch_alpha)
+			draw_texture_rect(texture, Rect2(-size.x * .5, -size.y * .5, size.x, size.y), false, tint)
 	draw_set_transform(Vector2.ZERO)
 	_draw_wetland()
+	var road_cfg: Dictionary = theme.get("road", {})
+	var shoulder_alias := str(road_cfg.get("shoulder_texture", road_cfg.get("texture", "")))
+	var road_alias := str(road_cfg.get("texture", ""))
 	if shoulder_mesh:
-		draw_mesh(shoulder_mesh, art.texture(theme.get("road", {}).get("texture", "")))
+		draw_mesh(shoulder_mesh, art.texture(shoulder_alias))
 	if road_mesh:
-		draw_mesh(road_mesh, art.texture(theme.get("road", {}).get("texture", "")))
+		draw_mesh(road_mesh, art.texture(road_alias))
 	if road_detail_mesh:
-		draw_mesh(road_detail_mesh, art.texture(theme.get("road", {}).get("texture", "")))
+		draw_mesh(road_detail_mesh, art.texture(road_alias))
+	var edge_alpha := float(road_cfg.get("edge_alpha", 0.0))
+	if edge_alpha > 0.001 and not road_edge_lines.is_empty():
+		var edge_ink := Color(road_cfg.get("edge_color", "#6f593f"), edge_alpha)
+		for seg in road_edge_lines:
+			draw_polyline(seg, edge_ink, 2.2, true)
+	if not bridge_meshes.is_empty():
+		var bridge_tex: Texture2D = art.texture(str(road_cfg.get("bridge_texture", "")))
+		if bridge_tex != null:
+			for bmesh in bridge_meshes:
+				draw_mesh(bmesh, bridge_tex)
+			for rail in bridge_rails:
+				draw_polyline(rail, Color("6c4d35", .78), 4.2, true)
+				draw_polyline(rail, Color("c99e77", .88), 2.0, true)
+			for cap in bridge_caps:
+				draw_polyline(cap, Color("6c4d35", .82), 3.6, true)
+				draw_polyline(cap, Color("cfa680", .90), 1.6, true)
+			for post in bridge_posts:
+				draw_circle(post + Vector2(0, 1.2), 3.4, Color("473120", .42), true, -1, true)
+				draw_circle(post, 3.0, Color("c99972", .96), true, -1, true)
+				draw_arc(post, 3.0, 0.0, TAU, 12, Color("6c4d35", .85), 1.0, true)
 	_draw_road_detail()
 	_draw_vignette()
 	_draw_frame_soft()
@@ -508,10 +845,14 @@ func _gradient_oval(at: Vector2, radii: Vector2, tint: Color) -> void:
 
 
 func _draw_road_detail() -> void:
-	var rut_color: Color = Color(theme.get("road", {}).get("rut", "#6d5638"))
-	for dash in ruts:
-		draw_polyline(dash, Color(rut_color, .17), 3.6, true)
-	var gravel_tex: Texture2D = art.texture(theme.get("road", {}).get("gravel", "s5_scene_prop_stones"))
+	var road_cfg: Dictionary = theme.get("road", {})
+	var rut_alpha := float(road_cfg.get("rut_alpha", .17))
+	if rut_alpha > 0.001:
+		var rut_color: Color = Color(road_cfg.get("rut", "#6d5638"))
+		for dash in ruts:
+			draw_polyline(dash, Color(rut_color, rut_alpha), 3.6, true)
+	var gravel_alias := str(road_cfg.get("gravel", "s5_scene_prop_stones"))
+	var gravel_tex: Texture2D = art.texture(gravel_alias) if not gravel_alias.is_empty() else null
 	if gravel_tex:
 		for stone in gravel:
 			var size := Vector2(128, 128) * float(stone.scale)

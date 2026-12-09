@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: 正式改良页提供跳过入口
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tests/s7_campaign_editor_test.gd:14)
+       [1] verify_decline_reward (res://tests/s7_3a_escort_entry_test.gd:116)

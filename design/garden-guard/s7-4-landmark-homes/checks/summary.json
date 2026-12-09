@@ -1,0 +1,56 @@
+{
+  "tests": {
+    "s7_4_landmark_homes_test": {
+      "ok": false,
+      "error": "Command '['E:/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe', '--path', 'E:\\\\game code\\\\new game by art\\\\game', '--script', 'res://tests/s7_4_landmark_homes_test.gd', '--accessibility', 'disabled', '--headless', '--', 'E:\\\\game code\\\\new game by art\\\\design\\\\garden-guard\\\\s7-4-landmark-homes\\\\checks\\\\s7_4_landmark_homes_test.json', '--test-user']' timed out after 89.99999569999636 seconds",
+      "assertions": null,
+      "failures": [],
+      "seconds": 90.04
+    },
+    "economy_v3_test": {
+      "ok": true,
+      "assertions": 278,
+      "failures": [],
+      "seconds": 6.07
+    },
+    "s7_campaign_themes_test": {
+      "ok": true,
+      "assertions": 51,
+      "failures": [],
+      "seconds": 7.86
+    },
+    "s7_4c_global_test": {
+      "ok": true,
+      "assertions": 134,
+      "failures": [],
+      "seconds": 11.59
+    },
+    "s7_4b_theme_test": {
+      "ok": true,
+      "assertions": 106,
+      "failures": [],
+      "seconds": 10.04
+    },
+    "s7_4a_theme_test": {
+      "ok": true,
+      "assertions": 52,
+      "failures": [],
+      "seconds": 8.1
+    },
+    "s7_3a_escort_entry_test": {
+      "ok": false,
+      "error": "Automated engine check failed; E:\\game code\\new game by art\\tmp\\s5_s7_3a_escort_entry_test_1796818178044709700\\engine.log",
+      "assertions": 57,
+      "failures": [
+        "正式改良页提供跳过入口"
+      ],
+      "seconds": 9.77
+    },
+    "s7_campaign_core_test": {
+      "ok": true,
+      "assertions": 540,
+      "failures": [],
+      "seconds": 4.68
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+	"assertions": 134,
+	"details": {
+		"G001": {
+			"goal": "survive",
+			"map": "M01",
+			"props": 14,
+			"vid": "s74_spring_region"
+		},
+		"G005": {
+			"goal": "survive",
+			"map": "M02",
+			"props": 14,
+			"vid": "s74_spring_region"
+		},
+		"G009": {
+			"goal": "survive",
+			"map": "M03",
+			"props": 14,
+			"vid": "s74_spring_region"
+		},
+		"G015": {
+			"goal": "harvest",
+			"map": "M02",
+			"props": 14,
+			"vid": "s74_spring_region"
+		},
+		"G051": {
+			"goal": "survive",
+			"map": "M02",
+			"props": 14,
+			"vid": "s74_summer_region"
+		},
+		"G057": {
+			"goal": "escort",
+			"map": "M02",
+			"props": 13,
+			"vid": "s74_summer_region"
+		},
+		"G059": {
+			"goal": "survive",
+			"map": "M03",
+			"props": 14,
+			"vid": "s74_summer_region"
+		},
+		"G101": {
+			"goal": "survive",
+			"map": "M01",
+			"props": 12,
+			"vid": "s74_autumn_region"
+		},
+		"G111": {
+			"goal": "dual",
+			"map": "M02",
+			"props": 12,
+			"vid": "s74_autumn_region"
+		},
+		"G112": {
+			"goal": "survive",
+			"map": "M02",
+			"props": 12,
+			"vid": "s74_autumn_region"
+		},
+		"G151": {
+			"goal": "harvest",
+			"map": "M03",
+			"props": 14,
+			"vid": "s74_forest_region"
+		},
+		"G152": {
+			"goal": "survive",
+			"map": "M03",
+			"props": 10,
+			"vid": "s74_forest_region"
+		},
+		"G162": {
+			"goal": "escort",
+			"map": "M02",
+			"props": 14,
+			"vid": "s74_forest_region"
+		},
+		"G201": {
+			"goal": "escort",
+			"map": "M02",
+			"props": 13,
+			"vid": "s74_snow_region"
+		},
+		"G206": {
+			"goal": "dual",
+			"map": "M02",
+			"props": 13,
+			"vid": "s74_snow_region"
+		},
+		"G211": {
+			"goal": "survive",
+			"map": "M03",
+			"props": 13,
+			"vid": "s74_snow_region"
+		},
+		"G251": {
+			"goal": "escort",
+			"map": "M01",
+			"props": 13,
+			"vid": "s74_ancient_region"
+		},
+		"G252": {
+			"goal": "survive",
+			"map": "M01",
+			"props": 13,
+			"vid": "s74_ancient_region"
+		},
+		"G261": {
+			"goal": "escort",
+			"map": "M03",
+			"props": 13,
+			"vid": "s74_ancient_region"
+		},
+		"region_level_counts": {
+			"s74_ancient_region": 49,
+			"s74_autumn_region": 49,
+			"s74_forest_region": 49,
+			"s74_snow_region": 49,
+			"s74_spring_region": 49,
+			"s74_summer_region": 49
+		}
+	},
+	"failures": []
+}

@@ -2,6 +2,7 @@ extends RefCounted
 const Rig = preload("res://scripts/garden_guard/s5_cosmetic_rig.gd")
 const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
 const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const CLAUDE_EAR_CLIP_OFFSET := Vector2(-14, 4)
 var art: RefCounted
 var config: Dictionary
@@ -128,8 +129,32 @@ func scene_texture(target: String, id: String, variant: String = "default") -> T
 	var fallback: Dictionary = scene_targets[target].fallback
 	return art.texture(fallback.get(variant, fallback.get("default", "")))
 
-func scene_equipped(profile: Dictionary, target: String) -> String:
+func scene_equipped(profile: Dictionary, target: String, region_id: String = "") -> String:
+	if target == "scene_home":
+		if not region_id.is_empty():
+			return LandmarkHomes.equipped_skin_id(profile, region_id)
+		var equipped: Variant = profile.get("cosmetics", {}).get("equipped", {}).get("scene_home", {})
+		if equipped is Dictionary:
+			if equipped.has("skin"):
+				return str(equipped.get("skin", ""))
+			for reg in LandmarkHomes.REGION_ORDER:
+				var sid := str(equipped.get(reg, ""))
+				if not sid.is_empty():
+					return sid
+		return ""
 	return profile.get("cosmetics", {}).get("equipped", {}).get(target, {}).get("skin", "")
+
+func home_preview_texture(region_id: String, skin_id: String = "") -> Texture2D:
+	if not skin_id.is_empty():
+		var tex := item_texture(skin_id)
+		if tex != null:
+			return tex
+	var def_id := LandmarkHomes.default_skin_id(region_id if not region_id.is_empty() else "region-01")
+	if not def_id.is_empty():
+		var def_tex := item_texture(def_id)
+		if def_tex != null:
+			return def_tex
+	return scene_texture("scene_home", "")
 
 func scene_image(profile: Dictionary, target: String, variant: String = "default") -> Texture2D:
 	return scene_texture(target, scene_equipped(profile, target), variant)
@@ -148,6 +173,8 @@ func garden_scene_image(profile: Dictionary, target: String, variant: String = "
 ## painted meadow key without changing its own colours. Built-in art is
 ## already painted for the map and stays untouched.
 func scene_tint(id: String, damaged: bool) -> Color:
+	if id.begins_with("s74_landmark_home_"):
+		return Color(.76, .71, .69) if damaged else Color.WHITE
 	if id.is_empty():
 		return Color.WHITE
 	return Color("b69c91") if damaged else Color(.955, .945, .905)

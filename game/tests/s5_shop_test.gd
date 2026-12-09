@@ -538,19 +538,21 @@ func verify_scene_equipment() -> void:
 	check("scene_plot_sundial" in profile.cosmetics.owned and profile.arcade_tokens.play_ball == 0
 		and profile.coins == balance, "storefront exchanges the arcade items and keeps the coin balance")
 	var battle_before: Dictionary = app.model.state.battle.duplicate(true)
-	for row in [["scene_plot","terraces"],["scene_seed","jar"],["scene_home","toadstool"],["scene_cart","barrow"],["scene_basket","hamper"]]:
-		var id: String = row[0]+"_"+row[1]
-		await select_scene(row[0])
+	for row in [["scene_plot","scene_plot_terraces","skin"],["scene_seed","scene_seed_jar","skin"],["scene_home","s74_landmark_home_snow_aurora_cold","region-05"],["scene_cart","scene_cart_barrow","skin"],["scene_basket","scene_basket_hamper","skin"]]:
+		var target_id: String = row[0]
+		var id: String = row[1]
+		var slot_key: String = row[2]
+		await select_scene(target_id)
 		await click(product(id))
 		check(shop.scene_preview.visible and not shop.preview_sprite.visible, "static art replaces the character preview")
 		check(shop.scene_preview.texture == app.cosmetic_visuals.item_texture(id), "selected scene art appears in preview")
-		check(String(app.model.cosmetic_shop.outfit(app.model.state.profile,row[0]).get("skin","")) != id,
+		check(String(app.model.cosmetic_shop.outfit(app.model.state.profile,target_id).get(slot_key,"")) != id,
 			"unbought scene preview leaves the official appearance unchanged")
 		await click(shop.buy_button)
 		check(id in app.model.state.profile.cosmetics.owned, "scene purchase succeeds from the storefront: "+id)
 		await click(shop.apply_button)
 		var stored = app.store.load_state().profile.cosmetics.equipped
-		check(stored.get(row[0], {}).get("skin", "") == id, "scene appearance persists after disk reload: "+id+" · "+app.toast.text)
+		check(stored.get(target_id, {}).get(slot_key, "") == id, "scene appearance persists after disk reload: "+id+" · "+app.toast.text)
 	check(app.model.state.battle == battle_before, "equipping static visuals does not change battle state")
 	await select_scene("scene_home")
 	await capture("scene_models_shop",root)

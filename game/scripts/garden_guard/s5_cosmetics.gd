@@ -16,6 +16,8 @@ const SCENE_MODELS_PATH = "res://data/s5_shop_scene_models.json"
 const Wallet = preload("res://scripts/garden_guard/economy/wallet.gd")
 const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
 const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
+const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
+const HOME_SLOTS = LandmarkHomes.REGION_ORDER
 var items: Array = []
 var by_id: Dictionary = {}
 var targets: Array
@@ -34,9 +36,14 @@ static func scenes() -> Dictionary:
 	var models: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SCENE_MODELS_PATH))
 	var items: Array = models.items
 	items.append_array(catalog.items)
+	items.append_array(LandmarkHomes.build_shop_items())
 	catalog.items = items
 	catalog.visuals.merge(models.visuals)
+	catalog.visuals.merge(LandmarkHomes.build_shop_visuals())
 	return catalog
+
+static func slots_for(target: String) -> Array:
+	return HOME_SLOTS if target == "scene_home" else SLOTS
 
 func _init() -> void:
 	var catalog = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shop_catalog.json"))
@@ -66,7 +73,7 @@ func _init() -> void:
 	for kind in ARCADE_TOKENS:
 		by_id[ARCADE_TOKENS[kind].item].token = kind
 	for item in items:
-		if not item.has("exchange") and not item.has("token"):
+		if not item.has("exchange") and not item.has("token") and not bool(item.get("fixed_price", false)):
 			item.price = Wallet.Rules.shop_price(int(item.price), item.kind)
 
 static func install(profile: Dictionary) -> void:
@@ -123,9 +130,10 @@ func validate(profile: Dictionary) -> String:
 func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allow_legacy_slot: bool = false) -> String:
 	if (not target in targets and not scene_targets.has(target)) or not outfit is Dictionary:
 		return "外观目标或搭配无效"
+	var allowed_slots: Array = slots_for(target)
 	for slot in outfit:
 		var id = outfit[slot]
-		if not slot in SLOTS or not id is String or not by_id.has(id):
+		if not slot in allowed_slots or not id is String or not by_id.has(id):
 			return "外观槽位或商品无效"
 		var item = by_id[id]
 		var legacy_slot = allow_legacy_slot and slot == "skin" and replaced_fieldwear.has(id)

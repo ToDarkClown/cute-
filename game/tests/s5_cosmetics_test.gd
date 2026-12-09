@@ -48,7 +48,7 @@ func _initialize() -> void:
 	var migrated = model.migrate(old)
 	check(migrated.profile.cosmetics.owned.is_empty())
 	var full = model.fresh()
-	full.profile.coins = 4000
+	full.profile.coins = 2_000_000
 	full.profile.unlocked.assign(shop.guardians)
 	var old_battle = full.battle.duplicate(true)
 	var old_camp = full.camp.duplicate(true)
@@ -62,8 +62,8 @@ func _initialize() -> void:
 		else:
 			coin_spend += item.price
 		check(shop.purchase(full.profile,item.id,full.camp.materials).is_empty(), "purchase " + item.id)
-	var remaining_coins := 4000 - coin_spend
-	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==120,"exact total coin cost with vegetable and arcade item exchanges")
+	var remaining_coins := 2_000_000 - coin_spend
+	check(full.profile.coins == remaining_coins and full.profile.cosmetics.owned.size()==133,"exact total coin cost with vegetable and arcade item exchanges")
 	for target in shop.TARGETS:
 		var outfit = {"skin":target+"_garden","color":target+"_palette","aura":"paper_ring"}
 		if target in shop.GUARDIANS: outfit.head = "straw_hat"
@@ -95,10 +95,14 @@ func _initialize() -> void:
 	var loaded = store.load_state()
 	check(loaded.profile.cosmetics==full.profile.cosmetics and loaded.profile.coins==remaining_coins,"all ownership and equipped outfits survive disk reload")
 	for scene in shop.scene_targets:
-		check(shop.apply_outfit(full.profile,scene,{"skin":scene+"_straw"}).is_empty(),"equip static scene skin "+scene)
-	check(not shop.apply_outfit(full.profile,"scene_plot",{"skin":"scene_home_straw"}).is_empty(),"scene products cannot cross object types")
+		if scene == "scene_home":
+			check(shop.apply_outfit(full.profile,scene,{"region-05":"s74_landmark_home_snow_aurora_cold"}).is_empty(),"equip regional landmark home skin")
+		else:
+			check(shop.apply_outfit(full.profile,scene,{"skin":scene+"_straw"}).is_empty(),"equip static scene skin "+scene)
+	check(not shop.apply_outfit(full.profile,"scene_plot",{"skin":"s74_landmark_home_snow_aurora_cold"}).is_empty(),"scene products cannot cross object types")
+	check(not shop.apply_outfit(full.profile,"scene_home",{"region-01":"s74_landmark_home_snow_aurora_cold"}).is_empty(),"warehouse skins cannot cross regions")
 	check(store.save(full),"save every equipped scene skin")
-	check(store.load_state().profile.cosmetics.equipped.scene_home.skin=="scene_home_straw","warehouse skin persists on disk")
+	check(store.load_state().profile.cosmetics.equipped.scene_home["region-05"]=="s74_landmark_home_snow_aurora_cold","warehouse skin persists on disk")
 	var old_fieldwear = full.duplicate(true)
 	old_fieldwear.profile.cosmetics.equipped.roller = {"skin":"roller_fieldwear","aura":"dew_charms"}
 	check(store.save(old_fieldwear),"previous collection save is still valid")

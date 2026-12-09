@@ -5,7 +5,9 @@ extends RefCounted
 
 const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const ENTRY_CHEVRON_SIZE := Vector2(20,24)
-const PAD_SIZE := Vector2(76, 60)
+const PAD_SIZE := Vector2(56, 40)
+const PAD_RIM_RX := 25.5
+const PAD_ELLIPSE_Y := 0.70
 const FACILITY_RIM_RADIUS := 17.6
 static var art: RefCounted
 static var entry_chevron: Texture2D
@@ -37,38 +39,37 @@ static func spot_noise(p: Vector2, index: int) -> float:
 static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool, material: Dictionary = {}) -> void:
 	var soft := Anchor.soft_shadow()
 	var contact := Anchor.contact_shadow()
-	# Contact shade first: a broken ring of dry soil, then the compacted centre.
-	_soft_disc(canvas, p + Vector2(1, 5), Vector2(46, 29), Color("585a36"), .26, soft)
-	_soft_disc(canvas, p + Vector2(0, 1), Vector2(36, 22), Color(material.get("soil", "#9c8f62")), .52, contact)
-	_soft_disc(canvas, p + Vector2(-3, -3), Vector2(25, 15), Color(material.get("soil_light", "#b9aa7c")), .40, contact)
-	# A thin dark rim seats the trodden patch in the meadow. Without it the soft
-	# discs have no edge and the pad reads as a fog blob instead of ground.
-	canvas.draw_set_transform(p + Vector2(0, 1), 0.0, Vector2(1, .62))
-	canvas.draw_arc(Vector2.ZERO, 36.0, 0.0, TAU, 44, Color(.26, .24, .15, .20), 1.6, true)
+	# Contact shade first: sized to stay clear of adjacent roads (56px grid, 27px road half-width -> 29px clearance).
+	_soft_disc(canvas, p + Vector2(0.5, 3), Vector2(29.0, 20.5), Color(material.get("rim", "#585a36")), .24, soft)
+	_soft_disc(canvas, p + Vector2(0, 1), Vector2(PAD_RIM_RX, 18.0), Color(material.get("soil", "#9c8f62")), .50, contact)
+	_soft_disc(canvas, p + Vector2(-2, -2), Vector2(18.0, 12.5), Color(material.get("soil_light", "#b9aa7c")), .38, contact)
+	# A thin dark rim seats the trodden patch in the meadow without bleeding into neighboring roads or pads.
+	canvas.draw_set_transform(p + Vector2(0, 1), 0.0, Vector2(1, PAD_ELLIPSE_Y))
+	canvas.draw_arc(Vector2.ZERO, PAD_RIM_RX, 0.0, TAU, 44, Color(.26, .24, .15, .20), 1.5, true)
 	canvas.draw_set_transform(Vector2.ZERO)
 	if raised:
-		_soft_disc(canvas, p + Vector2(2, 8), Vector2(41, 26), Color("4e5333"), .20, soft)
-		_soft_disc(canvas, p, Vector2(30, 17), Color("a2956a"), .44, contact)
-	# Flat field stones ring the spot, spaced and sized irregularly so the cue
-	# reads as part of the terrain instead of a repeated UI badge.
+		_soft_disc(canvas, p + Vector2(1.5, 5), Vector2(28.0, 19.5), Color("4e5333"), .20, soft)
+		_soft_disc(canvas, p, Vector2(21.5, 14.5), Color("a2956a"), .44, contact)
+	# Flat field stones ring the spot inside the 29px road-clearance margin.
 	var stones := tex("s5_scene_prop_stones")
 	if stones:
 		var count := 5 if not raised else 7
+		var ring := Vector2(20.5, 14.2) if raised else Vector2(21.5, 14.8)
 		for i in range(count):
-			var angle := TAU * float(i) / float(count) + .42 + (spot_noise(p, i) - .5) * .40
-			var reach := 1.0 + (spot_noise(p, i + 7) - .5) * .18
-			var at := p + Vector2(cos(angle), sin(angle) * .60) * Vector2(32.0, 20.0) * reach
-			var size := (9.5 if not raised else 13.0) * (.82 + spot_noise(p, i + 13) * .5)
+			var angle := TAU * float(i) / float(count) + .42 + (spot_noise(p, i) - .5) * .36
+			var reach := 1.0 + (spot_noise(p, i + 7) - .5) * .12
+			var at := p + Vector2(cos(angle) * ring.x, sin(angle) * ring.y) * reach
+			var size := (8.0 if not raised else 10.5) * (.85 + spot_noise(p, i + 13) * .35)
+			var stone_base := Color(material.get("stone_tint", "#fffaf0"))
 			canvas.draw_texture_rect(stones, Rect2(at - Vector2(size * .5, size * .58), Vector2(size, size)), false,
-				Color(1.0, .98, .92, .52 + spot_noise(p, i + 3) * .18))
-	# Grass and the odd flower grow over the rim, breaking the silhouette so the
-	# pad merges with the field instead of ending on a clean ellipse.
+				Color(stone_base.r, stone_base.g, stone_base.b, .52 + spot_noise(p, i + 3) * .18))
+	# Grass and the odd flower grow over the rim while staying clear of neighboring roads.
 	var tuft := tex(material.get("tuft", "s5_scene_grass_tuft"))
 	if tuft:
 		for i in range(5 if not raised else 3):
 			var angle2 := TAU * (float(i) + .55) / (5.0 if not raised else 3.0) + spot_noise(p, i + 21) * .9
-			var at2 := p + Vector2(cos(angle2), sin(angle2) * .58) * Vector2(33.0, 21.0) * (1.0 + (spot_noise(p, i + 31) - .5) * .26)
-			var height := (14.0 if not raised else 12.0) * (.82 + spot_noise(p, i + 29) * .5)
+			var at2 := p + Vector2(cos(angle2) * 20.5, sin(angle2) * 14.2) * (1.0 + (spot_noise(p, i + 31) - .5) * .14)
+			var height := (11.0 if not raised else 9.5) * (.85 + spot_noise(p, i + 29) * .35)
 			canvas.draw_texture_rect(tuft, Rect2(at2 - Vector2(height * .5, height * .80), Vector2(height, height)),
 				false, Color(1, 1, 1, .72))
 	var flowers := tex(material.get("flower", "s5_scene_flower_patch"))
@@ -77,44 +78,63 @@ static func pad_ground(canvas: CanvasItem, p: Vector2, raised: bool, material: D
 			if spot_noise(p, i + 41) < .46:
 				continue
 			var angle3 := TAU * spot_noise(p, i + 47) + .9
-			var at3 := p + Vector2(cos(angle3), sin(angle3) * .58) * Vector2(26.0, 16.0)
-			canvas.draw_texture_rect(flowers, Rect2(at3 - Vector2(7, 8), Vector2(14, 16)), false, Color(1, 1, 1, .82))
+			var at3 := p + Vector2(cos(angle3) * 17.5, sin(angle3) * 12.0)
+			canvas.draw_texture_rect(flowers, Rect2(at3 - Vector2(5.5, 6.5), Vector2(11, 13)), false, Color(1, 1, 1, .82))
 static func pad_hint(canvas: CanvasItem, p: Vector2, selected: bool, hover: float, pulse: float, blocked: bool, hint: bool) -> void:
-	# Deployable hint: a cool breath and a broken ring, never a filled plate.
+	# Deployable hint: permanent blue dashed ring + glow as default, plus facility-style blue particles on hover.
 	if not hint:
 		return
+	var hover_t := clampf(hover, 0.0, 1.0)
 	var breath := .5 - .5 * cos(TAU * pulse) if pulse >= 0.0 else .35
-	# The hint has to survive on top of a mid-green meadow: a saturated teal
-	# turns into grey there, so the ring leans almost white and only the motes
-	# carry the cool colour.
-	var light := Color("e9fbf6").lerp(Color("a8f2ff"), clampf(hover, 0.0, 1.0))
-	var idle := (.42 + .10 * breath) if not blocked else 0.0
-	var alpha := lerpf(idle, .56 + .16 * breath, hover)
+	var light := Color("a8f2ff").lerp(Color("4ae3ff"), hover_t)
+	var base_alpha := (.56 + .16 * breath) if not blocked else 0.0
+	var alpha := lerpf(base_alpha, .68 + .18 * breath, hover_t) if not blocked else 0.0
 	if alpha > 0.004:
-		# The breath stays inside the trodden patch: a disc wider than the soil
-		# is what turned the old marker into a glowing plate.
-		_soft_disc(canvas, p + Vector2(0, -1), Vector2(23, 14.5), light, alpha * .42, Anchor.soft_shadow())
-		canvas.draw_set_transform(p, 0.0, Vector2(1, .62))
-		var segs := 12 if hover > 0.05 else 6
+		if hover_t > 0.0:
+			var glow_rx := 31.0 + 4.0 * hover_t
+			var glow_ry := glow_rx * PAD_ELLIPSE_Y
+			canvas.draw_texture_rect(facility_glow_texture(),
+				Rect2(p - Vector2(glow_rx, glow_ry), Vector2(glow_rx * 2.0, glow_ry * 2.0)),
+				false, Color(light, .54 * hover_t))
+		_soft_disc(canvas, p + Vector2(0, -1), Vector2(19.0, 13.3), light, alpha * .44, Anchor.soft_shadow())
+		canvas.draw_set_transform(p, 0.0, Vector2(1, PAD_ELLIPSE_Y))
+		var segs := 12
 		for i in range(segs):
 			var from := TAU * float(i) / float(segs) + breath * .10
-			canvas.draw_arc(Vector2.ZERO, 29.0, from, from + (12.0 / float(segs)) * .12, 6, Color(light, alpha * .95), 2.0, true)
+			canvas.draw_arc(Vector2.ZERO, 21.0, from, from + .12, 6, Color(light, alpha * .95), 2.0, true)
+		if hover_t > 0.0:
+			canvas.draw_arc(Vector2.ZERO, 24.5, -2.95, -1.88, 18, Color("a0f7ff", .66 * hover_t), 1.7, true)
+			canvas.draw_arc(Vector2.ZERO, 26.5, .58, 1.43, 16, Color("79e9fc", .50 * hover_t), 1.3, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 		for i in range(4):
 			var phase := fposmod(breath + float(i) * .27, 1.0)
-			var at4 := p + Vector2(cos(float(i) * 2.1) * 12.0, -3.0 - phase * 14.0)
-			canvas.draw_circle(at4, 1.3 + hover * .7, Color("8fe8ff", alpha * (1.0 - phase) * 1.8), true, -1, true)
+			var at4 := p + Vector2(cos(float(i) * 2.1) * 9.5, -2.5 - phase * 13.0)
+			canvas.draw_circle(at4, 2.0, Color("8fe8ff", alpha * (1.0 - phase) * 1.8), true, -1, true)
+		if hover_t > 0.0:
+			draw_pad_motes(canvas, p + Vector2(0, -4), light, hover_t, pulse)
 	if blocked:
-		canvas.draw_set_transform(p, 0.0, Vector2(1, .62))
+		canvas.draw_set_transform(p, 0.0, Vector2(1, PAD_ELLIPSE_Y))
 		for i in range(8):
 			var from2 := TAU * float(i) / 8.0
-			canvas.draw_arc(Vector2.ZERO, 29.0, from2, from2 + .26, 6, Color("c07a63", .40), 1.8, true)
+			canvas.draw_arc(Vector2.ZERO, 21.0, from2, from2 + .26, 6, Color("c07a63", .40), 1.8, true)
 		canvas.draw_set_transform(Vector2.ZERO)
 	if selected:
-		canvas.draw_set_transform(p, 0.0, Vector2(1, .63))
-		canvas.draw_arc(Vector2.ZERO, 40, 0, TAU, 56, Color(.34, .46, .30, .52), 2.2, true)
-		canvas.draw_arc(Vector2.ZERO, 34, 0, TAU, 56, Color("fff3d2", .58), 1.4, true)
+		canvas.draw_set_transform(p, 0.0, Vector2(1, PAD_ELLIPSE_Y))
+		canvas.draw_arc(Vector2.ZERO, 28.0, 0, TAU, 56, Color(.34, .46, .30, .52), 2.2, true)
+		canvas.draw_arc(Vector2.ZERO, 24.0, 0, TAU, 56, Color("fff3d2", .58), 1.4, true)
 		canvas.draw_set_transform(Vector2.ZERO)
+
+static func draw_pad_motes(canvas: CanvasItem, point: Vector2, light: Color, hover: float, pulse: float) -> void:
+	for i in range(10):
+		var phase := TAU * (maxf(pulse, 0.0) + i * .382)
+		var shimmer := .5 + .5 * sin(phase)
+		var angle := i * 2.4 + .15 * cos(phase)
+		var reach := 21.5 + (i % 4) * 2.0 + 3.0 * shimmer
+		var at := point + Vector2(cos(angle) * reach, sin(angle) * reach * .72)
+		var alpha := (.30 + .56 * shimmer) * hover
+		var radius := (1.15 + .65 * shimmer) * lerpf(.75, 1.0, hover)
+		canvas.draw_circle(at, radius + 1.3, Color(light, alpha * .28), true, -1, true)
+		canvas.draw_circle(at, radius, Color(light.lerp(Color("edffff"), .67), alpha), true, -1, true)
 
 ## Soft-edged ellipse used for every shadow and soil patch on the ground plane.
 static func _soft_disc(canvas: CanvasItem, at: Vector2, radii: Vector2, tint: Color, alpha: float, texture: Texture2D) -> void:
@@ -210,42 +230,43 @@ static func route_entry(canvas: CanvasItem, point: Vector2, direction: Vector2, 
 
 static func granary(canvas: CanvasItem, point: Vector2, scale: float,
 		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0, scene: Dictionary = {}) -> void:
-	var texture := tex(scene.get("granary", "s5_scene_bld_granary"))
-	var size := Vector2(384, 384) * scale * .38
-	# A worn earth apron and a soft contact shadow seat the building. Both are
-	# measured from the drawn footprint, not from an arbitrary multiplier: the
-	# old shadow was wider than the stone foundation, so the light under the
-	# walls read as a gap and the barn looked like it was hovering.
-	var soil := tex(scene.get("ground", {}).get("soil_patch", "s5_scene_patch_soil"))
-	if soil:
-		var apron := Vector2(size.x * 1.30, size.x * .40)
-		canvas.draw_texture_rect(soil, Rect2(point - Vector2(apron.x * .5, apron.y * .30), apron), false, Color(1, 1, 1, .62))
-	var soft := Anchor.soft_shadow()
-	_soft_disc(canvas, point + Vector2(0, size.x * .030), Vector2(size.x * .50, size.x * .105), Color("4a4330"), .13, soft)
-	_soft_disc(canvas, point + Vector2(0, size.x * .014), Vector2(size.x * .385, size.x * .062), Color("38321f"), .30, Anchor.contact_shadow())
-	# Three field stones break the straight bottom edge of the foundation; a
-	# building that ends on a perfect horizontal line always reads as a sticker.
-	var stones := tex("s5_scene_prop_stones")
-	if stones:
-		for i in range(3):
-			var at := point + Vector2(-size.x * .34 + float(i) * size.x * .33, size.x * .012)
-			var stone := size.x * (.085 + .02 * float(i % 2))
-			canvas.draw_texture_rect(stones, Rect2(at - Vector2(stone * .5, stone * .55), Vector2(stone, stone)), false,
-				Color(1.0, .97, .90, .72))
+	var alias := str(scene.get("granary", "s74_landmark_home_spring_default"))
+	var texture := tex(alias)
 	if texture == null:
-		oval(canvas, point, Vector2(60, 60), Color("c8a37a"))
+		oval(canvas, point, Vector2(56, 36), Color("c8a37a"))
 		return
-	# Only the building shakes; the apron, shadow and the rest of the map stay
-	# planted so a hit never reads as the whole battlefield moving.
-	var rect := Rect2(point + shake - Vector2(size.x * .5, size.y * .95), size)
-	# Damage is read at a glance from a dusty tint as well as the cracks; the
-	# building itself never changes shape, so its silhouette stays familiar.
-	var tint := Color(scene.get("granary_tint", "#ffffff")).lerp(Color(.72, .68, .66), clampf(damage, 0.0, 1.0) * .62)
-	canvas.draw_texture_rect(texture, rect, false, tint)
-	if damage > 0.02:
-		granary_damage(canvas, rect, damage)
-	if victory > 0.02:
-		granary_victory(canvas, rect, victory)
+	var visual_scale := 0.245
+	var anchor := Vector2(164.0, 410.0)
+	var draw_size := texture.get_size() * visual_scale
+	var top_left := point - anchor * visual_scale
+	var layout := {
+		"draw_rect": Rect2(top_left, draw_size),
+		"visible_rect": Rect2(top_left + Vector2(100.0, 140.0) * visual_scale, Vector2(512.0, 440.0) * visual_scale),
+	}
+	granary_landmark(canvas, Vector2.ZERO, layout, texture, damage, shake, victory)
+
+static func granary_landmark(canvas: CanvasItem, origin: Vector2, layout: Dictionary, texture: Texture2D,
+		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0) -> void:
+	var vis_board: Rect2 = layout.get("visible_rect", Rect2())
+	var draw_board: Rect2 = layout.get("draw_rect", Rect2())
+	var vis_rect := Rect2(origin + vis_board.position, vis_board.size)
+	# Grounded contact shadow only beneath the visible base footprint; no wide
+	# offset cast shadow or hardcoded apron patch on transparent landmark sprites.
+	if vis_rect.size.x > 0.0 and vis_rect.size.y > 0.0:
+		var foot := Vector2(vis_rect.position.x + vis_rect.size.x * 0.54, vis_rect.end.y - vis_rect.size.y * 0.14)
+		var contact_radii := Vector2(vis_rect.size.x * 0.42, vis_rect.size.y * 0.115)
+		_soft_disc(canvas, foot, contact_radii, Color("2b261c"), 0.26, Anchor.contact_shadow())
+	if texture == null:
+		oval(canvas, origin + layout.get("entry", Vector2.ZERO), Vector2(46, 30), Color("c8a37a"))
+		return
+	var draw_rect := Rect2(origin + draw_board.position + shake, draw_board.size)
+	var tint := Color.WHITE.lerp(Color(.76, .71, .69), clampf(damage, 0.0, 1.0) * .55)
+	canvas.draw_texture_rect(texture, draw_rect, false, tint)
+	var vis_shaken := Rect2(vis_rect.position + shake, vis_rect.size)
+	if damage > 0.02 and vis_shaken.size.x > 0.0:
+		granary_damage(canvas, vis_shaken, damage)
+	if victory > 0.02 and vis_shaken.size.x > 0.0:
+		granary_victory(canvas, vis_shaken, victory)
 
 static func _g(canvas: CanvasItem, rect: Rect2, u: float, v: float) -> Vector2:
 	return rect.position + Vector2(u, v) * rect.size
@@ -307,8 +328,8 @@ static func granary_victory(canvas: CanvasItem, rect: Rect2, victory: float) -> 
 	var points: Array[Vector2] = []
 	for index in range(9):
 		var step := float(index) / 8.0
-		var sag := sin(step * PI) * .062
-		points.append(_g(canvas, rect, .108 + step * .752, .196 + sag))
+		var sag := sin(step * PI) * .055
+		points.append(_g(canvas, rect, .14 + step * .72, .25 + sag))
 	for index in range(points.size() - 1):
 		canvas.draw_line(points[index], points[index + 1], Color("6d5136", .7 * reach), 1.6, true)
 	var pennants := [Color("e8a06b"), Color("f3d78b"), Color("bcd6a1"), Color("f0bfc6"), Color("f6e8c2")]

@@ -18,7 +18,7 @@
     "scene_home": {
       "name": "仓库 · 老家",
       "fallback": {
-        "default": "granary"
+        "default": "s74_landmark_home_spring_default"
       }
     },
     "scene_cart": {
@@ -155,66 +155,6 @@
       "price": 12,
       "targets": [
         "scene_seed"
-      ]
-    },
-    {
-      "id": "scene_home_straw",
-      "name": "稻草仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_moss",
-      "name": "苔绿仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_river",
-      "name": "溪蓝仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_berry",
-      "name": "莓红仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_plum",
-      "name": "暮紫仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
-      ]
-    },
-    {
-      "id": "scene_home_honey",
-      "name": "蜜橙仓库",
-      "kind": "scene",
-      "slot": "skin",
-      "price": 30,
-      "targets": [
-        "scene_home"
       ]
     },
     {
@@ -381,42 +321,6 @@
         "daikon": "res://assets/garden_guard_s5_scene_shop/scene_seed_honey_daikon.svg",
         "leafy": "res://assets/garden_guard_s5_scene_shop/scene_seed_honey_leafy.svg",
         "edamame": "res://assets/garden_guard_s5_scene_shop/scene_seed_honey_edamame.svg"
-      }
-    },
-    "scene_home_straw": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_straw.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_straw.svg"
-      }
-    },
-    "scene_home_moss": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_moss.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_moss.svg"
-      }
-    },
-    "scene_home_river": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_river.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_river.svg"
-      }
-    },
-    "scene_home_berry": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_berry.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_berry.svg"
-      }
-    },
-    "scene_home_plum": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_plum.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_plum.svg"
-      }
-    },
-    "scene_home_honey": {
-      "texture": "res://assets/garden_guard_s5_scene_shop/scene_home_honey.svg",
-      "variants": {
-        "default": "res://assets/garden_guard_s5_scene_shop/scene_home_honey.svg"
       }
     },
     "scene_cart_straw": {

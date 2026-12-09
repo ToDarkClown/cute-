@@ -73,6 +73,10 @@ func show_chapter(index: int) -> void:
 		card.pressed.connect(func():enter(id))
 	for map_id in maps:
 		app.main_view.warm_scene_art(map_id, true)
+	for lv in chapter_levels:
+		var lid := str(lv.get("id", ""))
+		if not lid.is_empty():
+			app.main_view.warm_scene_art(lv.get("map", "M01"), true, lid)
 	app.s4_menu.menu_button(app.modal_actions,"上一章",func():show_chapter(chapter-1)).disabled=chapter==0
 	app.s4_menu.menu_button(app.modal_actions,"下一章",func():show_chapter(chapter+1)).disabled=chapter==chapters.size()-1
 	app.s4_menu.menu_button(app.modal_actions,"地图编辑器",func():app.open_editor(chapter_levels[0].id)).disabled=chapter_levels.is_empty()
@@ -82,7 +86,7 @@ func show_chapter(index: int) -> void:
 func enter(id: String) -> void:
 	var b=app.model.state.battle
 	var level: Dictionary = app.model.level(id)
-	app.main_view.warm_scene_art(level.get("map", "M01"), true)
+	app.main_view.warm_scene_art(level.get("map", "M01"), true, id)
 	if b.get("level")==id and b.phase not in ["victory","defeat"]:
 		var current: Dictionary=app.model.level()
 		if current.get("recipe",{})!=app.model.campaign.level(id).recipe or current.get("content_revision", 1) != app.model.campaign.level(id).get("content_revision", 1):

@@ -62,10 +62,11 @@ class S5Checker(S4Checker):
   self.check_shop(approved)
   self.check_shop_expansion(approved)
   self.check_shop_disguises(approved)
-  counts={'scene_plot':6,'scene_seed':6,'scene_home':6,'scene_cart':4,'scene_basket':4}
+  counts={'scene_plot':6,'scene_seed':6,'scene_home':0,'scene_cart':4,'scene_basket':4}
   self.check_scene_shop(approved, 'scene_shop', 's5_shop_scenes', counts)
   self.check_scene_shop(approved, 'scene_models', 's5_shop_scene_models',
-                        dict.fromkeys(counts, 6), {'scene_plot': 'field_default.svg'})
+                        {'scene_plot':6,'scene_seed':6,'scene_home':0,'scene_cart':6,'scene_basket':6},
+                        {'scene_plot': 'field_default.svg'})
   typing=self.check_typing_art(approved)
   typing+=self.check_s6_typing_art(approved)
   card_pack=self.check_card_pack(approved)
@@ -91,9 +92,76 @@ class S5Checker(S4Checker):
   self.check_s7_2b_art(approved)
   self.check_cabinet_art(approved)
   check_cute_ui(self, approved)
+  self.check_s7_4_battle_maps(approved)
+  self.check_s7_4_landmark_homes(approved)
   png=sum(path.endswith('.png') for path in approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
+
+ def check_s7_4_battle_maps(self, approved):
+  path='tools/policy_garden_guard_s7_4.json'
+  policy=self.load(path)
+  self.require(policy.get('id')=='s7_4_battle_maps' and bool(policy.get('provenance'))
+               and bool(policy.get('license')) and bool(policy.get('manifest')),
+               's7_4_provenance',path)
+  manifest_raw=exact_file(self.root,policy['manifest']).read_bytes()
+  self.require(sha(manifest_raw)==policy.get('manifest_sha256'),'s7_4_manifest_hash',policy['manifest'])
+  visual=self.load('game/data/s7_4_visual_themes.json')
+  wl=visual.get('whitelist')
+  rmap=visual.get('region_map',{})
+  self.require(visual.get('batch')==policy.get('batch')
+               and isinstance(wl,list) and set(wl)<=set(policy.get('whitelist',[]))
+               and isinstance(rmap,dict) and set(rmap.keys())<=set(policy.get('regions',[])),
+               's7_4_whitelist','game/data/s7_4_visual_themes.json')
+  rows=policy['images']
+  ids={row['id'] for row in rows}
+  self.require(len(rows)>0 and len(ids)==len(rows),'s7_4_ids',path)
+  for row in rows:
+   relative=row['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s7_4/') and relative not in approved,
+                's7_4_target',relative)
+   source=exact_file(self.root,row['source']).read_bytes()
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(source)==row['source_sha256'],'s7_4_source_hash',row['source'])
+   self.require(sha(raw)==row['sha256'],'s7_4_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'s7_4_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['s7_4_battle_maps']={'status':'checked','batch':policy.get('batch'),'images':len(rows)}
+
+ def check_s7_4_landmark_homes(self, approved):
+  path='tools/policy_garden_guard_s7_4_landmark_homes.json'
+  policy=self.load(path)
+  self.require(policy.get('id')=='s7_4_landmark_homes' and bool(policy.get('provenance'))
+               and bool(policy.get('license')) and bool(policy.get('manifest')) and bool(policy.get('catalog')),
+               's7_4_landmark_homes_provenance',path)
+  manifest_raw=exact_file(self.root,policy['manifest']).read_bytes()
+  self.require(sha(manifest_raw)==policy.get('manifest_sha256'),'s7_4_landmark_homes_manifest_hash',policy['manifest'])
+  catalog_raw=exact_file(self.root,policy['catalog']).read_bytes()
+  self.require(sha(catalog_raw)==policy.get('catalog_sha256'),'s7_4_landmark_homes_catalog_hash',policy['catalog'])
+  catalog=self.load(policy['catalog'])
+  skins=catalog.get('skins',[])
+  defaults=[s for s in skins if s.get('role')=='default']
+  shops=[s for s in skins if s.get('role')=='shop']
+  self.require(len(skins)==31 and len(defaults)==6 and len(shops)==25
+               and all(s.get('available_by_default') is True and s.get('price_gold') is None for s in defaults)
+               and all(s.get('available_by_default') is False for s in shops),
+               's7_4_landmark_homes_catalog',policy['catalog'])
+  for retired in policy.get('retired_s5_home_assets',[]):
+   self.require(not (self.root/'game'/retired).exists(),'s7_4_retired_home_exists',retired)
+  rows=policy['images']
+  ids={row['id'] for row in rows}
+  self.require(len(rows)==62 and len(ids)==62,'s7_4_landmark_homes_ids',path)
+  for row in rows:
+   relative=row['target'][6:]
+   self.require(relative.startswith('assets/garden_guard_s7_4/landmark_homes/') and relative not in approved,
+                's7_4_landmark_homes_target',relative)
+   source=exact_file(self.root,row['source']).read_bytes()
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(source)==row['source_sha256'],'s7_4_landmark_homes_source_hash',row['source'])
+   self.require(sha(raw)==row['sha256'],'s7_4_landmark_homes_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'s7_4_landmark_homes_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['s7_4_landmark_homes']={'status':'checked','skins':len(skins),'images':len(rows)}
 
  def check_s7_2b_art(self, approved):
   path='tools/policy_garden_guard_s7_2b.json'
@@ -135,7 +203,7 @@ class S5Checker(S4Checker):
                'cabinet_art_provenance','Both cabinet kits require recorded source and approval')
   self.cabinet_reference_art=set()
   counts={}
-  for kit,count in [('fruit',99),('reel',5)]:
+  for kit,count in [('fruit',99),('reel',36)]:
    rows=policy['kits'][kit]['images']
    counts[f'{kit}_images']=len(rows)
    self.require(len(rows)==count,'cabinet_art_count',kit)
@@ -780,6 +848,8 @@ class S5Checker(S4Checker):
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_arcade_covers.json')['images']})
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s7_lobby.json')['images']})
   aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s5_battle_polish.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s7_4.json')['images']})
+  aliases.update({row['id']:row['target'] for row in self.load('tools/policy_garden_guard_s7_4_landmark_homes.json')['images']})
   typing=self.typing_art()
   aliases.update({row['id']:row['target'] for row in typing['slender']['images']})
   aliases.update({row['id']:row['target'] for row in self.s6_typing_art()['images']})

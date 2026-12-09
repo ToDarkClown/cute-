@@ -2,6 +2,7 @@ extends Control
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const LandmarkHomes=preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Actor=preload("res://scripts/garden_guard/actor_view.gd")
@@ -13,6 +14,7 @@ const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 const ObjectiveHUD = preload("res://scripts/garden_guard/s7_2_objective_hud.gd")
 const EscortCart = preload("res://scripts/garden_guard/s7_2_escort_cart.gd")
+const PadLocalFadeShader = preload("res://scripts/garden_guard/shaders/pad_local_fade.gdshader")
 const MAP_ORIGIN=Vector2(12,90)
 const SIDEBAR_WIDTH := 266
 const SIDEBAR_GAP := 8
@@ -142,6 +144,8 @@ var food_label: Label
 var coin_label: Label
 var forecast: Button
 var route_surface: Node2D
+var scenery_under_clip: Control
+var scenery_under_layer: Node2D
 var ground_markers: Node2D
 var editor_return: Button
 var selected=""
@@ -163,6 +167,9 @@ var facility_light_time := 0.0
 var hovered_facility := -1
 var facility_highlight_slot := -1
 var facility_hover_strength := 0.0
+var hovered_pad := -1
+var pad_highlight_slot := -1
+var pad_hover_strength := 0.0
 var entry_battle: Dictionary={}
 var entry_wave := -1
 var entry_spawn_windows: Dictionary={}
@@ -257,6 +264,9 @@ func rebuild() -> void:
 	hovered_facility=-1
 	facility_highlight_slot=-1
 	facility_hover_strength=0.0
+	hovered_pad=-1
+	pad_highlight_slot=-1
+	pad_hover_strength=0.0
 	recruit_styles={}
 	recruit_glyphs={}
 	recruit_titles={}
@@ -274,6 +284,17 @@ func rebuild() -> void:
 	route_surface.position=MAP_ORIGIN
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
+	scenery_under_clip = Control.new()
+	scenery_under_clip.name = "SceneryUnderClip"
+	scenery_under_clip.position = MAP_ORIGIN
+	scenery_under_clip.size = Vector2(960, 540)
+	scenery_under_clip.clip_contents = true
+	scenery_under_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scenery_under_clip.show_behind_parent = true
+	add_child(scenery_under_clip)
+	scenery_under_layer = Node2D.new()
+	scenery_under_layer.name = "SceneryUnderLayer"
+	scenery_under_clip.add_child(scenery_under_layer)
 	ground_markers = Node2D.new()
 	ground_markers.name = "StaticGroundMarkers"
 	ground_markers.show_behind_parent = true
@@ -321,7 +342,7 @@ func warm_recruit_art() -> void:
 			paths.append_array(recruit_life_paths(actor))
 	app.queue_art(paths)
 
-func warm_scene_art(map_id: String, priority: bool = false) -> void:
+func warm_scene_art(map_id: String, priority: bool = false, level_id: String = "") -> void:
 	var scene := SceneTheme.theme(map_id)
 	var ground: Dictionary = scene.get("ground", {})
 	var road: Dictionary = scene.get("road", {})
@@ -333,6 +354,16 @@ func warm_scene_art(map_id: String, priority: bool = false) -> void:
 	for pool in scene.get("decor", {}).values():
 		aliases.append_array(pool.get("items", []))
 		aliases.append_array(pool.get("yard", []))
+	if not level_id.is_empty():
+		var region_id := SceneTheme.region_for_level(app.model.campaign if app != null and app.model != null else null, level_id)
+		aliases.append_array(SceneTheme.visual_aliases_for_level(level_id, region_id))
+		if not region_id.is_empty() and app != null and app.model != null:
+			var eq_home := LandmarkHomes.equipped_skin_id(app.model.state.profile, region_id)
+			if not eq_home.is_empty():
+				aliases.append(eq_home)
+			var def_home := LandmarkHomes.default_skin_id(region_id)
+			if not def_home.is_empty():
+				aliases.append(def_home)
 	var paths: Array = []
 	for alias in aliases:
 		paths.append(app.art.config.textures.get(alias, ""))
@@ -599,8 +630,13 @@ func build_arcade_entry() -> void:
 func build_battlefield() -> void:
 	board=Board.new();board.owner_view=self;board.position=MAP_ORIGIN;board.size=Vector2(960,540);board.mouse_filter=Control.MOUSE_FILTER_STOP;board.clip_contents=true;add_child(board);board.gui_input.connect(board_input)
 	GroundArt.art=app.art
-	board.mouse_entered.connect(func():set_facility_hover(facility_target_at(board.get_local_mouse_position())))
-	board.mouse_exited.connect(set_facility_hover.bind(-1))
+	board.mouse_entered.connect(func():
+		var local := board.get_local_mouse_position()
+		set_facility_hover(facility_target_at(local))
+		set_pad_hover(pad_target_at(local)))
+	board.mouse_exited.connect(func():
+		set_facility_hover(-1)
+		set_pad_hover(-1))
 	ambient=Node2D.new()
 	ambient.name="SceneAmbient"
 	ambient.draw.connect(draw_ambient)
@@ -989,6 +1025,19 @@ func facility_target_at(point: Vector2) -> int:
 	if app.modal_open or not app.aim_tool.is_empty():return -1
 	return facility_socket_at(point)
 
+func pad_target_at(point: Vector2) -> int:
+	if app.modal_open or not app.aim_tool.is_empty() or selected_guard_id >= 0:return -1
+	if not Rect2(Vector2.ZERO, board.size).has_point(point):return -1
+	return nearest_pad(point)
+
+func set_pad_hover(slot: int) -> void:
+	if hovered_pad == slot:return
+	hovered_pad = slot
+	if slot >= 0 and slot != pad_highlight_slot:
+		pad_highlight_slot = slot
+		pad_hover_strength = 0.0
+	queue_redraw()
+
 func set_facility_hover(slot: int) -> void:
 	if hovered_facility==slot:return
 	hovered_facility=slot
@@ -1035,6 +1084,7 @@ func play_recruit_landing(guard_id: int) -> void:
 func board_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		set_facility_hover(facility_target_at(event.position))
+		set_pad_hover(pad_target_at(event.position))
 		return
 	if app.modal_open:return
 	if event is InputEventMouseButton and event.pressed:
@@ -1526,7 +1576,7 @@ func defeat_focus() -> Vector2:
 		"basket_lost":
 			var lane := 0 if goal.hp[0] <= 0 else 1
 			return board.position + model.enemy_position({"lane": lane, "distance": model.path_length(lane)}) - Vector2(0, 15)
-	return board.position + _granary_anchor() - Vector2(0, 30)
+	return board.position + _granary_entry() + Vector2(36, -24)
 
 func refresh() -> void:
 	if app==null or hud==null:return
@@ -2447,6 +2497,8 @@ func _process(dt: float) -> void:
 		facility_light_time=fmod(facility_light_time+dt,FACILITY_PULSE_PERIOD)
 	var hover_target := 1.0 if hovered_facility >= 0 else 0.0
 	facility_hover_strength = hover_target if reduced_motion else move_toward(facility_hover_strength, hover_target, dt / FACILITY_HOVER_SECONDS)
+	var pad_hover_target := 1.0 if hovered_pad >= 0 else 0.0
+	pad_hover_strength = pad_hover_target if reduced_motion else move_toward(pad_hover_strength, pad_hover_target, dt / FACILITY_HOVER_SECONDS)
 	if awake:
 		var effect_index := effects.size() - 1
 		while effect_index >= 0:
@@ -2631,14 +2683,18 @@ func sync_scene() -> void:
 	var b: Dictionary=m.state.battle
 	if not m.is_s5() or b.is_empty():
 		return
+	var resolved_theme := SceneTheme.resolve_battle_theme(m, b, app.art)
+	var visual_id := str(resolved_theme.get("visual_id", ""))
 	var key := "%s|%s|%d|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),str(b.map)]
+	if not visual_id.is_empty():
+		key = "%s|%s|%d|%s|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),visual_id,str(b.map)]
 	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route):
 		return
 	scene_key=key
 	sample_route=b.route
 	sample_map=b.map
 	road_samples.clear()
-	route_surface.setup(b.route,b.map,app.art)
+	route_surface.setup(b.route,b.map,app.art,resolved_theme)
 	for lane in range(b.route.paths.size()):
 		for distance in range(0,int(m.path_length(lane))+1,10):
 			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
@@ -2648,7 +2704,8 @@ func sync_scene() -> void:
 	build_ground_details()
 	ambient_seeds.clear()
 	if ambient != null:
-		for i in range(7):
+		var amb_count := int(resolved_theme.get("ambient", {}).get("count", 7))
+		for i in range(amb_count):
 			var rng2 := [Routes.stream(411, scene_key + str(i), "ambient")]
 			ambient_seeds.append(Vector3(
 				40.0 + float(Routes.uniform(rng2, 880)),
@@ -2660,7 +2717,10 @@ func sync_scene() -> void:
 func clear_decor() -> void:
 	entry_details.clear()
 	for node in decor_nodes:
-		if is_instance_valid(node):node.queue_free()
+		if is_instance_valid(node):
+			if node.get_parent() != null:
+				node.get_parent().remove_child(node)
+			node.queue_free()
 	decor_nodes.clear()
 	decor_shadows.clear()
 	canopy_nodes.clear()
@@ -2671,6 +2731,14 @@ func build_scene_decor() -> void:
 	var m=app.model
 	var b: Dictionary=m.state.battle
 	var theme: Dictionary=route_surface.theme
+	var sample_sprites: Array = theme.get("sample_sprites", [])
+	if not sample_sprites.is_empty() and scenery_under_layer != null:
+		_build_sample_scene_decor(theme, sample_sprites)
+		return
+	var region_props: Dictionary = theme.get("region_props", {})
+	if not region_props.is_empty() and scenery_under_layer != null:
+		_build_region_scene_decor(theme, region_props)
+		return
 	var rng := [m.Routes.stream(733,b.route.recipe_id+"|"+str(theme.get("id",b.map))+"|"+str(b.route.lanes.size()),"decor")]
 	var pool := _scene_candidates(rng)
 	var placed: Array[Dictionary] = []
@@ -2678,7 +2746,7 @@ func build_scene_decor() -> void:
 	var goal_points := _goal_points()
 	structure_rect = Rect2()
 	if goal_points.size() == 1:
-		structure_rect = Rect2(goal_points[0] - Vector2(132, 212), Vector2(264, 272))
+		structure_rect = Rect2(goal_points[0] + Vector2(-42.0, -142.0), Vector2(166.0, 206.0))
 	var entries: Array[Vector2] = []
 	for lane in range(b.route.lanes.size()):
 		entries.append(Vector2(float(b.route.lanes[lane][0][0]),float(b.route.lanes[lane][0][1])))
@@ -2720,6 +2788,245 @@ func build_scene_decor() -> void:
 	for lane in range(entries.size()):
 		_add_entry_setting(entries[lane],lane,SceneTheme.detail_style(theme))
 	queue_redraw()
+
+func _build_sample_scene_decor(theme: Dictionary, sample_sprites: Array) -> void:
+	var goal_points := _goal_points()
+	structure_rect = Rect2()
+	if goal_points.size() == 1:
+		structure_rect = Rect2(goal_points[0] + Vector2(-42.0, -142.0), Vector2(166.0, 206.0))
+	var fade_by_asset: Dictionary = {}
+	for mask_row in theme.get("pad_fade_masks", []):
+		if mask_row is Dictionary:
+			fade_by_asset[str(mask_row.get("asset_id", ""))] = mask_row
+	var strip_black := bool(theme.get("strip_buried_black", false))
+	var shared_strip_mat: ShaderMaterial = null
+	if strip_black:
+		shared_strip_mat = ShaderMaterial.new()
+		shared_strip_mat.shader = PadLocalFadeShader
+		shared_strip_mat.set_shader_parameter("pad_center", Vector2(-9999.0, -9999.0))
+		shared_strip_mat.set_shader_parameter("strip_buried_black", true)
+	for spec in sample_sprites:
+		if not spec is Dictionary:
+			continue
+		var alias := str(spec.get("alias", spec.get("asset_id", "")))
+		var texture: Texture2D = app.art.texture(alias)
+		if texture == null:
+			continue
+		var tex_size := texture.get_size()
+		if tex_size.x <= 0.0 or tex_size.y <= 0.0:
+			continue
+		var draw_arr: Array = spec.get("draw_size_board_px", [tex_size.x, tex_size.y])
+		var anchor_arr: Array = spec.get("anchor_board_px", [0.0, 0.0])
+		var pivot_arr: Array = spec.get("pivot_px", [0.0, 0.0])
+		var draw_size := Vector2(float(draw_arr[0]), float(draw_arr[1]))
+		var scale_vec := Vector2(draw_size.x / tex_size.x, draw_size.y / tex_size.y)
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		sprite.centered = false
+		sprite.scale = scale_vec
+		# Single pivot contract: pixel pivot scaled linearly by sprite.scale aligns
+		# top-left identically to anchor_board_px - pivot_uv * draw_size_board_px.
+		sprite.offset = Vector2(-float(pivot_arr[0]), -float(pivot_arr[1]))
+		sprite.position = Vector2(float(anchor_arr[0]), float(anchor_arr[1]))
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		sprite.set_meta("alias", alias)
+		sprite.set_meta("s74_sample", true)
+		var asset_id := str(spec.get("asset_id", alias))
+		if fade_by_asset.has(asset_id):
+			var mask_cfg: Dictionary = fade_by_asset[asset_id]
+			var tl_arr: Array = spec.get("top_left_board_px", [sprite.position.x + sprite.offset.x * scale_vec.x, sprite.position.y + sprite.offset.y * scale_vec.y])
+			var pad_arr: Array = mask_cfg.get("board_px", [-9999.0, -9999.0])
+			var mat := ShaderMaterial.new()
+			mat.shader = PadLocalFadeShader
+			mat.set_shader_parameter("board_top_left", Vector2(float(tl_arr[0]), float(tl_arr[1])))
+			mat.set_shader_parameter("draw_size", draw_size)
+			mat.set_shader_parameter("pad_center", Vector2(float(pad_arr[0]), float(pad_arr[1])))
+			mat.set_shader_parameter("inner_radius", float(mask_cfg.get("inner_radius", 24.0)))
+			mat.set_shader_parameter("outer_radius", float(mask_cfg.get("outer_radius", 44.0)))
+			mat.set_shader_parameter("min_alpha", float(mask_cfg.get("min_alpha", 0.12)))
+			mat.set_shader_parameter("strip_buried_black", strip_black)
+			sprite.material = mat
+			sprite.set_meta("pad_fade_mask", mask_cfg)
+		elif shared_strip_mat != null:
+			sprite.material = shared_strip_mat
+		scenery_under_layer.add_child(sprite)
+		decor_nodes.append(sprite)
+		if alias.begins_with("s5_scene_tree"):
+			canopy_nodes.append(sprite)
+	queue_redraw()
+
+
+func _rect_point_dist_sq(rect: Rect2, pt: Vector2) -> float:
+	var cx := clampf(pt.x, rect.position.x, rect.end.x)
+	var cy := clampf(pt.y, rect.position.y, rect.end.y)
+	var dx := cx - pt.x
+	var dy := cy - pt.y
+	return dx * dx + dy * dy
+
+
+func _region_rect_clear(rect: Rect2, road_margin: float, pad_margin: float, placed_rects: Array[Rect2], prop_gap: float,
+		pads: Array, facilities: Array[Vector2], wetlands: Array[Vector2], entries: Array[Vector2],
+		goal_points: Array[Vector2], hud_blocks: Array[Rect2]) -> bool:
+	if rect.position.x < 3.0 or rect.position.y < 3.0 or rect.end.x > 957.0 or rect.end.y > 537.0:
+		return false
+	for hb in hud_blocks:
+		if rect.intersects(hb):
+			return false
+	if goal_points.size() == 1 and structure_rect.size.x > 0.0 and rect.intersects(structure_rect):
+		return false
+	elif goal_points.size() > 1:
+		for gp in goal_points:
+			if _rect_point_dist_sq(rect, gp) < 66.0 * 66.0:
+				return false
+	var road_lim2 := road_margin * road_margin
+	for q in road_samples:
+		if _rect_point_dist_sq(rect, q) < road_lim2:
+			return false
+	var pad_lim2 := pad_margin * pad_margin
+	for pad in pads:
+		if _rect_point_dist_sq(rect, Vector2(float(pad[0]), float(pad[1]))) < pad_lim2:
+			return false
+	for fac in facilities:
+		if _rect_point_dist_sq(rect, fac) < 36.0 * 36.0:
+			return false
+	for wet in wetlands:
+		if _rect_point_dist_sq(rect, wet) < 34.0 * 34.0:
+			return false
+	for ent in entries:
+		if _rect_point_dist_sq(rect, ent) < 52.0 * 52.0:
+			return false
+	var padded := rect.grow(prop_gap)
+	for other in placed_rects:
+		if padded.intersects(other):
+			return false
+	return true
+
+
+func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> void:
+	var m = app.model
+	var b: Dictionary = m.state.battle
+	var goal_points := _goal_points()
+	structure_rect = Rect2()
+	if goal_points.size() == 1:
+		structure_rect = Rect2(goal_points[0] + Vector2(-42.0, -142.0), Vector2(166.0, 206.0))
+	var pads: Array = m.map_data().pads
+	var facilities: Array[Vector2] = []
+	if m.facilities_open():
+		for slot in range(b.route.paths.size()):
+			facilities.append(m.facility_position(slot))
+	var wetlands: Array[Vector2] = []
+	for cell in b.route.get("wetland_cells", []):
+		wetlands.append(Vector2(60.0 + 56.0 * float(cell[0]), 88.0 + 56.0 * float(cell[1])))
+	var entries: Array[Vector2] = []
+	for lane in range(b.route.lanes.size()):
+		entries.append(Vector2(float(b.route.lanes[lane][0][0]), float(b.route.lanes[lane][0][1])))
+	var hud_blocks: Array[Rect2] = [
+		Rect2(0.0, 0.0, 52.0, 52.0),
+		Rect2(746.0, 0.0, 214.0, 44.0),
+	]
+	var seed_key := "%s|%s|%s|%s" % [str(b.get("level", "")), str(b.route.get("recipe_id", "")), str(b.route.get("variant", "")), str(theme.get("visual_id", ""))]
+	var rng := [Routes.stream(817, seed_key, "s74_region")]
+	var candidates: Array[Vector2] = []
+	for gy in range(22, 522, 26):
+		for gx in range(22, 942, 26):
+			var jx := float(Routes.uniform(rng, 17)) - 8.0
+			var jy := float(Routes.uniform(rng, 17)) - 8.0
+			candidates.append(Vector2(clampf(float(gx) + jx, 12.0, 948.0), clampf(float(gy) + jy, 12.0, 528.0)))
+	for i in range(candidates.size() - 1, 0, -1):
+		var j := int(Routes.uniform(rng, i + 1))
+		var tmp := candidates[i]
+		candidates[i] = candidates[j]
+		candidates[j] = tmp
+
+	var placed_rects: Array[Rect2] = []
+	var placements: Array[Dictionary] = []
+	var counts: Dictionary = region_props.get("counts", {})
+
+	var pass_specs: Array[Dictionary] = [
+		{"key": "landmarks", "target": int(counts.get("landmarks", 2)), "road_m": 36.0, "pad_m": 34.0, "gap": 10.0, "same_dist": 230.0, "unique": true},
+		{"key": "trees", "target": int(counts.get("trees", 7)), "road_m": 33.0, "pad_m": 30.0, "gap": 6.0, "same_dist": 74.0, "unique": false},
+		{"key": "accents", "target": int(counts.get("accents", 5)), "road_m": 33.0, "pad_m": 30.0, "gap": 8.0, "same_dist": 94.0, "unique": false},
+	]
+	for pspec in pass_specs:
+		var raw_pool: Array = region_props.get(str(pspec.key), [])
+		var target := int(pspec.target)
+		if raw_pool.is_empty() or target <= 0:
+			continue
+		var pool: Array = raw_pool.duplicate()
+		for pi in range(pool.size() - 1, 0, -1):
+			var pj := int(Routes.uniform(rng, pi + 1))
+			var ptmp: Variant = pool[pi]
+			pool[pi] = pool[pj]
+			pool[pj] = ptmp
+		var unique_pick := bool(pspec.get("unique", false))
+		if unique_pick:
+			target = mini(target, pool.size())
+		var same_centers: Array[Vector2] = []
+		var same_lim2 := float(pspec.same_dist) * float(pspec.same_dist)
+		var placed_n := 0
+		for center in candidates:
+			if placed_n >= target:
+				break
+			var too_close := false
+			for sc in same_centers:
+				if center.distance_squared_to(sc) < same_lim2:
+					too_close = true
+					break
+			if too_close:
+				continue
+			var item: Dictionary = pool[placed_n] if unique_pick else pool[(placed_n + int(Routes.uniform(rng, pool.size()))) % pool.size()]
+			var sr: Array = item.get("scale_range", [0.85, 1.0])
+			var sc_f := lerpf(float(sr[0]), float(sr[1]), float(Routes.uniform(rng, 100)) / 100.0)
+			var base_ds: Array = item.get("draw_size_board_px", [64.0, 64.0])
+			var draw_size := Vector2(float(base_ds[0]) * sc_f, float(base_ds[1]) * sc_f)
+			var rect := Rect2(center - draw_size * 0.5, draw_size)
+			if not _region_rect_clear(rect, float(pspec.road_m), float(pspec.pad_m), placed_rects, float(pspec.gap),
+					pads, facilities, wetlands, entries, goal_points, hud_blocks):
+				continue
+			var flip := bool(item.get("flip_ok", false)) and Routes.uniform(rng, 2) == 0
+			placed_rects.append(rect)
+			same_centers.append(center)
+			placements.append({
+				"alias": str(item.get("alias", item.get("asset_id", ""))),
+				"rect": rect,
+				"flip": flip,
+				"sort_y": rect.end.y,
+			})
+			placed_n += 1
+
+	placements.sort_custom(func(a: Dictionary, b2: Dictionary) -> bool: return float(a.sort_y) < float(b2.sort_y))
+	var strip_black := bool(theme.get("strip_buried_black", false))
+	var shared_strip_mat: ShaderMaterial = null
+	if strip_black:
+		shared_strip_mat = ShaderMaterial.new()
+		shared_strip_mat.shader = PadLocalFadeShader
+		shared_strip_mat.set_shader_parameter("pad_center", Vector2(-9999.0, -9999.0))
+		shared_strip_mat.set_shader_parameter("strip_buried_black", true)
+	for entry_p in placements:
+		var alias := str(entry_p.alias)
+		var texture: Texture2D = app.art.texture(alias)
+		if texture == null:
+			continue
+		var tex_size := texture.get_size()
+		if tex_size.x <= 0.0 or tex_size.y <= 0.0:
+			continue
+		var rect: Rect2 = entry_p.rect
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		sprite.centered = false
+		sprite.flip_h = bool(entry_p.flip)
+		sprite.position = rect.position
+		sprite.scale = Vector2(rect.size.x / tex_size.x, rect.size.y / tex_size.y)
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		sprite.set_meta("alias", alias)
+		sprite.set_meta("s74_region_prop", true)
+		sprite.set_meta("board_rect", rect)
+		if shared_strip_mat != null:
+			sprite.material = shared_strip_mat
+		scenery_under_layer.add_child(sprite)
+		decor_nodes.append(sprite)
+	queue_redraw()
+
 
 func _decor_pool(decor: Dictionary, category: String) -> Array:
 	var items: Array = decor.get(category,{}).get("items",[])
@@ -2859,13 +3166,21 @@ func _goal_points() -> Array[Vector2]:
 	points.append(_granary_anchor())
 	return points
 
-func _granary_anchor() -> Vector2:
+func _granary_entry() -> Vector2:
 	var model = app.model
 	var lane: int = model.escort_lane() if model.state.battle.get("goal", {}).get("kind") == "escort" else 0
-	var end: Vector2 = model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
-	# Let the road run beneath the building before reaching its front edge.
-	var front_depth := GRANARY_FRONT_DEPTH if model.is_s5() else 0.0
-	return Vector2(end.x, maxf(end.y + front_depth, 106.0))
+	return model.enemy_position({"lane": lane, "distance": model.path_length(lane)})
+
+func _granary_anchor() -> Vector2:
+	return _granary_entry()
+
+func active_granary_spec() -> Dictionary:
+	var m = app.model
+	var theme: Dictionary = route_surface.theme if route_surface != null else {}
+	return LandmarkHomes.resolve_battle_skin(m, m.state.battle, m.state.profile, app.art, theme)
+
+func active_granary_layout() -> Dictionary:
+	return LandmarkHomes.layout_rect(active_granary_spec(), _granary_entry())
 
 func _decor_height(alias: String, scale: float) -> float:
 	var texture: Texture2D=app.art.texture(alias)
@@ -3170,9 +3485,66 @@ func cache_route_directions() -> void:
 		route_directions.append(marks)
 
 func draw_ambient() -> void:
-	# A handful of drifting leaves and a faint sway; deliberately sparse.
+	# A handful of drifting leaves (or fireflies/snow motes on S7-4 themes); deliberately sparse.
 	if ambient_seeds.is_empty():return
 	var reduced: bool=app.model.state.settings.reduced_motion
+	var amb_kind := str(route_surface.theme.get("ambient", {}).get("kind", ""))
+	if amb_kind == "firefly":
+		for i in range(ambient_seeds.size()):
+			var seed: Vector3 = ambient_seeds[i]
+			var t := 0.0 if reduced else ambient_clock
+			var x := fposmod(seed.x + sin(t * (.35 + seed.z * .25) + float(i) * 1.9) * 18.0, 930.0)
+			var y := fposmod(seed.y + cos(t * (.28 + seed.z * .20) + float(i) * 2.3) * 14.0, 510.0)
+			var pulse := 0.65 if reduced else (0.45 + 0.55 * (0.5 + 0.5 * sin(t * (1.4 + seed.z * 1.2) + float(i) * 1.7)))
+			ambient.draw_circle(Vector2(x, y), 6.2, Color("ffdd88", .14 * pulse), true, -1, true)
+			ambient.draw_circle(Vector2(x, y), 2.1, Color("fff3c4", .58 * pulse), true, -1, true)
+		return
+	if amb_kind == "snow":
+		for i in range(ambient_seeds.size()):
+			var seed: Vector3 = ambient_seeds[i]
+			var speed := 8.0 + seed.z * 10.0
+			var t := 0.0 if reduced else ambient_clock
+			var x := fposmod(seed.x + t * speed * .28 + sin(t * .45 + seed.z * 5.0) * 16.0, 940.0)
+			var y := fposmod(seed.y + t * speed * .52, 520.0)
+			var r := 1.4 + seed.z * 1.3
+			ambient.draw_circle(Vector2(x, y), r, Color("ffffff", .34), true, -1, true)
+		return
+	if amb_kind == "petal":
+		for i in range(ambient_seeds.size()):
+			var seed: Vector3 = ambient_seeds[i]
+			var speed := 6.5 + seed.z * 7.5
+			var t := 0.0 if reduced else ambient_clock
+			var x := fposmod(seed.x + t * speed * .52 + sin(t * .65 + seed.z * 6.0) * 18.0, 935.0)
+			var y := fposmod(seed.y + t * speed * .40, 520.0)
+			var rot := sin(t * .8 + seed.z * 4.5) * .65
+			ambient.draw_set_transform(Vector2(x, y), rot, Vector2.ONE)
+			var tint := Color("fff5f3", .55) if i % 2 == 0 else Color("f6cfd7", .45)
+			ambient.draw_colored_polygon(PackedVector2Array([Vector2(-3.2, 0.0), Vector2(-0.6, -1.9), Vector2(3.1, -0.5), Vector2(2.4, 1.6), Vector2(-1.4, 1.9)]), tint)
+		ambient.draw_set_transform(Vector2.ZERO)
+		return
+	if amb_kind == "sunmote":
+		for i in range(ambient_seeds.size()):
+			var seed: Vector3 = ambient_seeds[i]
+			var t := 0.0 if reduced else ambient_clock
+			var x := fposmod(seed.x + sin(t * (.26 + seed.z * .20) + float(i) * 1.6) * 14.0, 935.0)
+			var y := fposmod(seed.y + cos(t * (.22 + seed.z * .18) + float(i) * 2.1) * 11.0, 515.0)
+			var pulse := 0.65 if reduced else (0.45 + 0.55 * (0.5 + 0.5 * sin(t * (1.1 + seed.z * .9) + float(i) * 1.4)))
+			ambient.draw_circle(Vector2(x, y), 5.2, Color("fff0b8", .12 * pulse), true, -1, true)
+			ambient.draw_circle(Vector2(x, y), 1.8, Color("fffbe0", .44 * pulse), true, -1, true)
+		return
+	if amb_kind == "autumn_leaf":
+		for i in range(ambient_seeds.size()):
+			var seed: Vector3 = ambient_seeds[i]
+			var speed := 7.0 + seed.z * 8.5
+			var t := 0.0 if reduced else ambient_clock
+			var x := fposmod(seed.x + t * speed * .58 + sin(t * .58 + seed.z * 5.5) * 20.0, 935.0)
+			var y := fposmod(seed.y + t * speed * .36, 520.0)
+			var drift := sin(t * .85 + seed.z * 4.0) * .55
+			ambient.draw_set_transform(Vector2(x, y), drift, Vector2.ONE)
+			var tint := Color("d67633", .48) if i % 2 == 0 else Color("e3a142", .44)
+			ambient.draw_colored_polygon(PackedVector2Array([Vector2(-3.8, 0.0), Vector2(-0.8, -2.3), Vector2(3.8, -0.8), Vector2(4.2, 1.5), Vector2(0.0, 2.4), Vector2(-3.8, 1.5)]), tint)
+		ambient.draw_set_transform(Vector2.ZERO)
+		return
 	for i in range(ambient_seeds.size()):
 		var seed: Vector3=ambient_seeds[i]
 		var speed := 7.0 + seed.z * 9.0
@@ -3279,22 +3651,28 @@ func _draw() -> void:
 	if route_surface==null:return
 	var m=app.model;var b=m.state.battle;var origin: Vector2=MAP_ORIGIN
 	route_surface.visible=m.is_s5()
+	if scenery_under_clip != null:
+		scenery_under_clip.visible = m.is_s5()
 	if not m.is_s5():
 		var aliases={"M01":["scene_garden_01","road_overlay_01"],"M02":["scene_garden_02","road_overlay_02"],"M03":["scene_garden_03","road_overlay_03"]}[b.map]
 		for alias in aliases:draw_texture_rect(app.art.texture(alias),Rect2(origin,Vector2(960,540)),false)
 	# Hovering a spot before choosing a guardian is the only place the pad may
 	# advertise itself; once a guardian is selected the range preview takes over.
-	var pointed_pad := -1
-	if board != null and not app.modal_open and selected.is_empty() and app.aim_tool.is_empty():
+	var reduced_pads: bool = app.model.state.settings.reduced_motion
+	var fallback_pad := -1
+	var pointed_pad := hovered_pad if reduced_pads else pad_highlight_slot
+	if app.modal_open or not app.aim_tool.is_empty() or selected_guard_id >= 0:
+		pointed_pad = -1
+	elif hovered_pad < 0 and pad_hover_strength <= 0.001 and board != null:
 		var local := board.get_local_mouse_position()
 		if Rect2(Vector2.ZERO, board.size).has_point(local):
-			pointed_pad = nearest_pad(local)
+			fallback_pad = nearest_pad(local)
+			pointed_pad = fallback_pad
 	var deployable := true
 	if not selected.is_empty() and selected_guard_id < 0:
-		var probe := nearest_pad(board.get_local_mouse_position()) if board != null else -1
+		var probe := hovered_pad if hovered_pad >= 0 else (nearest_pad(board.get_local_mouse_position()) if board != null else -1)
 		if probe >= 0:
 			deployable = app.model.placement_error(selected, probe).is_empty()
-	var reduced_pads: bool = app.model.state.settings.reduced_motion
 	var crowded: bool = b.get("enemies", []).size() > 14
 	# Occupied spots keep the trodden ground but lose the deploy hint, so a free
 	# spot and a taken one never look the same during the same prep phase.
@@ -3304,8 +3682,8 @@ func _draw() -> void:
 			taken.append(int(guardian.pad))
 	for i in range(m.map_data().pads.size()):
 		var p=origin+m.pad_position(i)
-		var hover := 1.0 if i == pointed_pad else 0.0
-		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/3.4+float(i)*.13,1.0)
+		var hover := (1.0 if reduced_pads or fallback_pad >= 0 else pad_hover_strength) if i == pointed_pad else 0.0
+		var pulse := -1.0 if reduced_pads else fposmod(facility_light_time/FACILITY_PULSE_PERIOD+float(i)*.13,1.0)
 		var can_show: bool = not crowded and String(b.phase) == "prep" and not i in taken
 		if not m.is_s5():
 			GroundArt.pad_ground(self, p, is_raised_pad(i))
@@ -3347,24 +3725,19 @@ func _draw() -> void:
 				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2)
 				draw_goal_health(p+Vector2(0,-59), b.goal.hp[lane], 6,lane)
 		else:
-			var structure_anchor := origin + _granary_anchor()
-			if app.cosmetic_visuals.scene_equipped(m.state.profile,"scene_home").is_empty():
-				var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
-				var wobble := Vector2.ZERO
-				if granary_shake > 0.0 and not m.state.settings.reduced_motion:
-					var strength: float = 3.4 * (granary_shake / .30)
-					wobble = Vector2(sin(granary_shake * 96.0) * strength, cos(granary_shake * 71.0) * strength * .34)
-				GroundArt.granary(self, structure_anchor, GRANARY_SCALE, damage, wobble, granary_cheer, route_surface.theme)
-			else:
-				draw_scene_item(m.state.profile,"scene_home",Rect2(structure_anchor-Vector2(100,150),Vector2(200,150)),b.hp<=3)
-			# The plate rides just above the roof when the barn sits low enough;
-			# otherwise it is pushed down until it clears the level tag, which
-			# shares this corner of the board.
-			var floor_y := origin.y + 10.0
-			if absf(structure_anchor.x - SCENE_TAG_RECT.get_center().x) < SCENE_TAG_RECT.size.x * .5 + 66.0:
-				floor_y = SCENE_TAG_RECT.end.y + 24.0
-			var bar_y := clampf(structure_anchor.y - 226.0, floor_y, structure_anchor.y + 20.0)
-			draw_goal_health(Vector2(structure_anchor.x, bar_y), b.hp, 10)
+			var logic_entry := _granary_entry()
+			var home_spec := active_granary_spec()
+			var home_layout := LandmarkHomes.layout_rect(home_spec, logic_entry)
+			var home_alias := str(home_spec.get("battle_alias", home_spec.get("skin_id", "")))
+			var home_tex: Texture2D = app.art.texture(home_alias)
+			var damage := clampf(1.0 - float(b.hp) / 10.0, 0.0, 1.0)
+			var wobble := Vector2.ZERO
+			if granary_shake > 0.0 and not m.state.settings.reduced_motion:
+				var strength: float = 3.4 * (granary_shake / .30)
+				wobble = Vector2(sin(granary_shake * 96.0) * strength, cos(granary_shake * 71.0) * strength * .34)
+			GroundArt.granary_landmark(self, origin, home_layout, home_tex, damage, wobble, granary_cheer)
+			var bar_center := LandmarkHomes.health_bar_center(home_layout.visible_rect, origin, SCENE_TAG_RECT)
+			draw_goal_health(bar_center, b.hp, 10)
 	if not app.aim_tool.is_empty() and board!=null:
 		var p=board.get_local_mouse_position()
 		if Rect2(Vector2.ZERO,board.size).has_point(p):

@@ -1,0 +1,1700 @@
+{
+  "schema_version": 3,
+  "pack_id": "s74_landmark_homes_v3",
+  "currency": "existing permanent gold",
+  "price_note": "null means pending project pricing, never free",
+  "entry_anchor_px": [
+    164,
+    410
+  ],
+  "recommended_board_scale": 0.245,
+  "regions": {
+    "region-01": {
+      "theme": "spring",
+      "display_name": "春芽萝卜田",
+      "default_skin_id": "s74_landmark_home_spring_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_spring_pear_glass_bloom",
+        "s74_landmark_home_spring_mint_roof_vent",
+        "s74_landmark_home_spring_honey_seed_exchange",
+        "s74_landmark_home_spring_blue_rain_nursery"
+      ],
+      "sample_level_id": "G050"
+    },
+    "region-02": {
+      "theme": "summer",
+      "display_name": "盛夏溪谷",
+      "default_skin_id": "s74_landmark_home_summer_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_summer_double_blue_mill",
+        "s74_landmark_home_summer_white_sail_grain_quay",
+        "s74_landmark_home_summer_brass_lock_granary",
+        "s74_landmark_home_summer_blue_moon_mill"
+      ],
+      "sample_level_id": "G100"
+    },
+    "region-03": {
+      "theme": "autumn",
+      "display_name": "金秋丰收镇",
+      "default_skin_id": "s74_landmark_home_autumn_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_autumn_harvest_bell_gate",
+        "s74_landmark_home_autumn_orchard_fair_canopy",
+        "s74_landmark_home_autumn_cedar_step_wagon",
+        "s74_landmark_home_autumn_cider_bakehouse"
+      ],
+      "sample_level_id": "G150"
+    },
+    "region-04": {
+      "theme": "forest",
+      "display_name": "萤火幽林",
+      "default_skin_id": "s74_landmark_home_forest_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_forest_hanging_acorn_pods",
+        "s74_landmark_home_forest_woodcutter_hoist",
+        "s74_landmark_home_forest_dew_leaf_crown",
+        "s74_landmark_home_forest_boughside_loft"
+      ],
+      "sample_level_id": "G200"
+    },
+    "region-05": {
+      "theme": "snow",
+      "display_name": "冬雪山谷",
+      "default_skin_id": "s74_landmark_home_snow_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_snow_aurora_cold",
+        "s74_landmark_home_snow_frost_vent_stack",
+        "s74_landmark_home_snow_aurora_prism",
+        "s74_landmark_home_snow_alpine_beacon",
+        "s74_landmark_home_snow_berry_warming_depot"
+      ],
+      "sample_level_id": "G250"
+    },
+    "region-06": {
+      "theme": "ancient",
+      "display_name": "远古萝卜之森",
+      "default_skin_id": "s74_landmark_home_ancient_default",
+      "shop_skin_ids": [
+        "s74_landmark_home_ancient_bronze_cross_ridge",
+        "s74_landmark_home_ancient_jade_double_stelae",
+        "s74_landmark_home_ancient_silver_root_clamp",
+        "s74_landmark_home_ancient_stone_archive_shelves"
+      ],
+      "sample_level_id": "G300"
+    }
+  },
+  "skins": [
+    {
+      "skin_id": "s74_landmark_home_spring_default",
+      "region_id": "region-01",
+      "theme": "spring",
+      "sample_level_id": "G050",
+      "name": "花冠种子仓",
+      "description": "高低两跨薄荷玻璃育苗厅，配黄铜叶风标与暖色拱门。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/spring/default.png",
+      "shop_thumbnail": "shop/spring/default_thumb.png",
+      "battle_texture_sha256": "260953e2db75a7db0a3f994287d7854ae73a6d1101dd2d25adcbe7ede1d7559f",
+      "shop_thumbnail_sha256": "2099ca9466de797165c063d876e335ab00e6ee86eb374ad84178d597d1f57e77",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        100,
+        192,
+        612,
+        569
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.68,
+        -53.41,
+        109.76,
+        38.955
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_pear_glass_bloom",
+      "region_id": "region-01",
+      "theme": "spring",
+      "sample_level_id": "G050",
+      "name": "梨雪花房",
+      "description": "白玻璃与梨花横架，春苗沿种仓复苏。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/spring/pear_glass_bloom.png",
+      "shop_thumbnail": "shop/spring/pear_glass_bloom_thumb.png",
+      "battle_texture_sha256": "834ae474fb032de2130de64ab29a7a8c38ca62e0fd43b17c315552acbe865371",
+      "shop_thumbnail_sha256": "9918270753a19a0e8719e5ad6c7a4fd1d634cf7c2ccac0a443569f294210d45b",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        184,
+        612,
+        579
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -55.37,
+        109.76,
+        41.405
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_mint_roof_vent",
+      "region_id": "region-01",
+      "theme": "spring",
+      "sample_level_id": "G050",
+      "name": "薄荷风窗塔",
+      "description": "透气小塔顶在育苗仓，四面可见通风木格。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/spring/mint_roof_vent.png",
+      "shop_thumbnail": "shop/spring/mint_roof_vent_thumb.png",
+      "battle_texture_sha256": "aec100eaad7b437953be38ecb44fc2bcce61e33d663edfdfa60efe0030821f13",
+      "shop_thumbnail_sha256": "3dc533d22f7ca556d6fd0dc21268d615164eb76037aa655bdb5c8407be44c22d",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        101,
+        154,
+        612,
+        553
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.435,
+        -62.72,
+        109.76,
+        35.035
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_honey_seed_exchange",
+      "region_id": "region-01",
+      "theme": "spring",
+      "sample_level_id": "G050",
+      "name": "蜜陶育苗集",
+      "description": "低檐化作暖色种市，防雨布棚护住整排种匣。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/spring/honey_seed_exchange.png",
+      "shop_thumbnail": "shop/spring/honey_seed_exchange_thumb.png",
+      "battle_texture_sha256": "67d15ac9d043a9c937f583eccf3d73a59030edf379f0c6094af662263d991d98",
+      "shop_thumbnail_sha256": "4cfe3fec8769940507d1bea04342636ff7fb3028dfff3a16cacfe816afb3c304",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        208,
+        612,
+        563
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -49.49,
+        109.76,
+        37.485
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_spring_blue_rain_nursery",
+      "region_id": "region-01",
+      "theme": "spring",
+      "sample_level_id": "G050",
+      "name": "雨铃育苗仓",
+      "description": "蓝绿玻璃引雨，屋顶铜斗收水给苗圃。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/spring/blue_rain_nursery.png",
+      "shop_thumbnail": "shop/spring/blue_rain_nursery_thumb.png",
+      "battle_texture_sha256": "9be89e4b5c8526cc55b14340b005121d7adda249128fdb25c040a21b70c234d3",
+      "shop_thumbnail_sha256": "88be0e13a19b350db9d8aad2c937553026c6574194e65bce04e0c2dfdb5354ac",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        100,
+        130,
+        612,
+        571
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.68,
+        -68.6,
+        109.76,
+        39.445
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_default",
+      "region_id": "region-02",
+      "theme": "summer",
+      "sample_level_id": "G100",
+      "name": "碧轮磨粮站",
+      "description": "蓝釉双层吊粮阁和木水轮，进粮拱门与侧边浅渠分开。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/summer/default.png",
+      "shop_thumbnail": "shop/summer/default_thumb.png",
+      "battle_texture_sha256": "c5ae8d4a99cc72db073c4d2131072a88934bb230f01ac3d973c948d0ed18a2d4",
+      "shop_thumbnail_sha256": "aaad75cbd694f2b722b84111325d3c197b8a33eee46b9c88734eb7fe10dde401",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        100,
+        148,
+        612,
+        582
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.68,
+        -64.19,
+        109.76,
+        42.14
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_double_blue_mill",
+      "region_id": "region-02",
+      "theme": "summer",
+      "sample_level_id": "G100",
+      "name": "双轮青釉磨仓",
+      "description": "两只橡木轮错落咬水，青釉罩住并列磨房。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/summer/double_blue_mill.png",
+      "shop_thumbnail": "shop/summer/double_blue_mill_thumb.png",
+      "battle_texture_sha256": "253cb2a0f69d82a9c0eda4dc53f44970b967442141a27f32502bf86ddc05222b",
+      "shop_thumbnail_sha256": "1f2087d6f41e821a41eb816ea64f00caf62ca2ff64583a445b95bdd5775a26db",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        167,
+        612,
+        579
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -59.535,
+        109.76,
+        41.405
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_white_sail_grain_quay",
+      "region_id": "region-02",
+      "theme": "summer",
+      "sample_level_id": "G100",
+      "name": "白帆转运粮栈",
+      "description": "帆布挑檐护着粮箱，吊粮架伸向石码头。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/summer/white_sail_grain_quay.png",
+      "shop_thumbnail": "shop/summer/white_sail_grain_quay_thumb.png",
+      "battle_texture_sha256": "8dcd40574fbdabe52f40aefcfe17a9c33458b15d08e723a91550d3c963ff60f8",
+      "shop_thumbnail_sha256": "b622388bdd8f491fbdb0cfe7f3a31d19e30693632476c024c39271eff7d9c9e4",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        158,
+        612,
+        593
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -61.74,
+        109.76,
+        44.835
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_brass_lock_granary",
+      "region_id": "region-02",
+      "theme": "summer",
+      "sample_level_id": "G100",
+      "name": "铜钟闸站仓",
+      "description": "吊桥链守着浅渠，屋脊铜钟为运粮船报讯。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/summer/brass_lock_granary.png",
+      "shop_thumbnail": "shop/summer/brass_lock_granary_thumb.png",
+      "battle_texture_sha256": "066382bb824e9aaea9365e430d472b849d87e824ad7b2b1f6fd972c13fb44115",
+      "shop_thumbnail_sha256": "2c310fe0b62f4e0477e18eda1a4ab19a189a6a03c35cea872b285c2583bd1275",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        102,
+        140,
+        611,
+        576
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.19,
+        -66.15,
+        109.515,
+        40.67
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_summer_blue_moon_mill",
+      "region_id": "region-02",
+      "theme": "summer",
+      "sample_level_id": "G100",
+      "name": "月汀望灯仓",
+      "description": "磨坊上方增设望灯，檐下垂着两盏港湾灯。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/summer/blue_moon_mill.png",
+      "shop_thumbnail": "shop/summer/blue_moon_mill_thumb.png",
+      "battle_texture_sha256": "57c684104978a5fd32021b728ca44fdebd3d223231a449a51701898aaddbb7e2",
+      "shop_thumbnail_sha256": "799a1d36bd4084bb7ddd791a833399b3366acbc56934400d18afb7ea30eba6a5",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        101,
+        133,
+        612,
+        585
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.435,
+        -67.865,
+        109.76,
+        42.875
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_default",
+      "region_id": "region-03",
+      "theme": "autumn",
+      "sample_level_id": "G150",
+      "name": "铜脊双阁",
+      "description": "高低两座谷阁架在西门两旁，铜瓦有深浅，架空转运桥底下仍留着清楚的入仓通道。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/autumn/default.png",
+      "shop_thumbnail": "shop/autumn/default_thumb.png",
+      "battle_texture_sha256": "32c9ea0be3a4bdaf38f16a0ccecac7b02ad346fc96c999bf5d71145f2e259055",
+      "shop_thumbnail_sha256": "84b3607bdd56074ba2817eac1c4c1035aabcb52a8a701b8ff946aeb538493854",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        98,
+        72,
+        612,
+        579
+      ],
+      "visible_extents_from_entry_board_px": [
+        -16.17,
+        -82.81,
+        109.76,
+        41.405
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_harvest_bell_gate",
+      "region_id": "region-03",
+      "theme": "autumn",
+      "sample_level_id": "G150",
+      "name": "丰收钟楼",
+      "description": "方塔挑高，檐下的钟面朝向入仓路。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/autumn/harvest_bell_gate.png",
+      "shop_thumbnail": "shop/autumn/harvest_bell_gate_thumb.png",
+      "battle_texture_sha256": "cb037305c76aac610d89aa8e48d0744869960a04d1ca32bbe04a50d4366a3c04",
+      "shop_thumbnail_sha256": "ae5a131f2e8a8f7c88d84e9cbf19b6940fd988dd2b9efedc88f0c7760e877576",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        97,
+        50,
+        612,
+        582
+      ],
+      "visible_extents_from_entry_board_px": [
+        -16.415,
+        -88.2,
+        109.76,
+        42.14
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_orchard_fair_canopy",
+      "region_id": "region-03",
+      "theme": "autumn",
+      "sample_level_id": "G150",
+      "name": "梨花果市棚",
+      "description": "弧形条纹棚和翻折木台接住果箱。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/autumn/orchard_fair_canopy.png",
+      "shop_thumbnail": "shop/autumn/orchard_fair_canopy_thumb.png",
+      "battle_texture_sha256": "f3b7bbd7a63d515fdecad92bf1284025d941d013b7f551b110bab2eadd729320",
+      "shop_thumbnail_sha256": "9352f489ec623c77e527826b0a70152c5ff998ab3bc967b0a0cf55a915a5d09e",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        76,
+        611,
+        576
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -81.83,
+        109.515,
+        40.67
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cedar_step_wagon",
+      "region_id": "region-03",
+      "theme": "autumn",
+      "sample_level_id": "G150",
+      "name": "青檐叠仓",
+      "description": "青瓦逐层收进，两个小粮斗架在高处。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/autumn/cedar_step_wagon.png",
+      "shop_thumbnail": "shop/autumn/cedar_step_wagon_thumb.png",
+      "battle_texture_sha256": "94d6e8b76430b55a7248329bc72ca1f430ee0752d310ce7c88b27a2a72e50cf8",
+      "shop_thumbnail_sha256": "fec7ea415de0bd066ff1d0013599663544508adc416b087271408c5e532de741",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        97,
+        65,
+        611,
+        581
+      ],
+      "visible_extents_from_entry_board_px": [
+        -16.415,
+        -84.525,
+        109.515,
+        41.895
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_autumn_cider_bakehouse",
+      "region_id": "region-03",
+      "theme": "autumn",
+      "sample_level_id": "G150",
+      "name": "苹果烤陶仓",
+      "description": "弧脊像酒桶，烟囱和苹果徽记从檐角冒出来。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/autumn/cider_bakehouse.png",
+      "shop_thumbnail": "shop/autumn/cider_bakehouse_thumb.png",
+      "battle_texture_sha256": "2dd5f2293f88ab839b45e411295af363656b26e1dd1c3fe431170e4d9d2d6645",
+      "shop_thumbnail_sha256": "21655766437ca34a7a1c7c3f718277bc43332f0ec16c1e4698b0f0cfc708d018",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        100,
+        61,
+        612,
+        575
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.68,
+        -85.505,
+        109.76,
+        40.425
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_default",
+      "region_id": "region-04",
+      "theme": "forest",
+      "sample_level_id": "G200",
+      "name": "橡灯根仓",
+      "description": "住进盘根树墩的大粮仓，左侧树洞照着暖灯，侧台还堆着粮袋。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/forest/default.png",
+      "shop_thumbnail": "shop/forest/default_thumb.png",
+      "battle_texture_sha256": "789ac25714d4fbab065a604f273602664d25b2398cd6229889749f0420adb0d1",
+      "shop_thumbnail_sha256": "fe262ee2d8b1657e073160ae15140ba71f761130255da17c446d272a2c18d3ff",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        104,
+        118,
+        612,
+        561
+      ],
+      "visible_extents_from_entry_board_px": [
+        -14.7,
+        -71.54,
+        109.76,
+        36.995
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_hanging_acorn_pods",
+      "region_id": "region-04",
+      "theme": "forest",
+      "sample_level_id": "G200",
+      "name": "垂果环仓",
+      "description": "三枚木壳果仓挂在弯枝上，像树根仓长出的侧室。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/forest/hanging_acorn_pods.png",
+      "shop_thumbnail": "shop/forest/hanging_acorn_pods_thumb.png",
+      "battle_texture_sha256": "7a5e5215e65505712ee2a80428d88bc0be25e35619991b96efebf0e4d235fe18",
+      "shop_thumbnail_sha256": "f1904ec2c5e4720ee5a7aabcdff459cad3a6f8cd0ca95a36c2539ed9bdf5b379",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        102,
+        124,
+        612,
+        567
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.19,
+        -70.07,
+        109.76,
+        38.465
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_woodcutter_hoist",
+      "region_id": "region-04",
+      "theme": "forest",
+      "sample_level_id": "G200",
+      "name": "绳轮吊粮仓",
+      "description": "伐木人的吊梁伸向侧台，小绳轮升起堆粮木篮。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/forest/woodcutter_hoist.png",
+      "shop_thumbnail": "shop/forest/woodcutter_hoist_thumb.png",
+      "battle_texture_sha256": "0b21c0dc3941e19cf1764037a435106c2e5360eadbccf5af75aa82d4d3483db4",
+      "shop_thumbnail_sha256": "55fd9b5868921e14e0a3a63cde46e198c1810363b97b7f5163d8c039dddaa8c1",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        98,
+        192,
+        612,
+        569
+      ],
+      "visible_extents_from_entry_board_px": [
+        -16.17,
+        -53.41,
+        109.76,
+        38.955
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_dew_leaf_crown",
+      "region_id": "region-04",
+      "theme": "forest",
+      "sample_level_id": "G200",
+      "name": "卷叶接露仓",
+      "description": "两片宽叶翻起蓄水，豆绿色水铜管沿树根下滑。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/forest/dew_leaf_crown.png",
+      "shop_thumbnail": "shop/forest/dew_leaf_crown_thumb.png",
+      "battle_texture_sha256": "e1c9d2a2233b102dce54f7f021c7094801db02a8ebbc1ae51d1cb58b5ea79ebf",
+      "shop_thumbnail_sha256": "331cd3751bfd9e109714185c7afd25d982242dfa2ecb9a6f80811514d688ec1d",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        99,
+        130,
+        612,
+        578
+      ],
+      "visible_extents_from_entry_board_px": [
+        -15.925,
+        -68.6,
+        109.76,
+        41.16
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_forest_boughside_loft",
+      "region_id": "region-04",
+      "theme": "forest",
+      "sample_level_id": "G200",
+      "name": "月枝挑檐仓",
+      "description": "树腰架起两间叶瓦阁，挑檐下留着一盏旧灯。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/forest/boughside_loft.png",
+      "shop_thumbnail": "shop/forest/boughside_loft_thumb.png",
+      "battle_texture_sha256": "79d9d790077c8a90218cbb2278ced57a11851c3fb9f969a50de00505dc62d5d1",
+      "shop_thumbnail_sha256": "7f6f5606da4e08f9c7937b92040494c261b6e34733c18ef720d9ef09e6a94a2c",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        94,
+        151,
+        612,
+        591
+      ],
+      "visible_extents_from_entry_board_px": [
+        -17.15,
+        -63.455,
+        109.76,
+        44.345
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_default",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "极光穹仓·暖陶",
+      "description": "杏粉穹顶、暖灰紫石基和琥珀仓灯。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/snow/default.png",
+      "shop_thumbnail": "shop/snow/default_thumb.png",
+      "battle_texture_sha256": "cc00049a79209438971db2f2adef360dc8046148ec97328e276d2541061cb6fc",
+      "shop_thumbnail_sha256": "2e31f0b7fa8ede1a0b0c744c13577634f0392c7a3d4533719e23f9d69c6a10b3",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        64,
+        127,
+        615,
+        602
+      ],
+      "visible_extents_from_entry_board_px": [
+        -24.5,
+        -69.335,
+        110.495,
+        47.04
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_cold",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "极光穹仓·冷蓝",
+      "description": "保留已确认的蓝绿穹顶、暖门和原路尾。",
+      "role": "shop",
+      "origin": "approved_cold_variant",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/snow/aurora_cold.png",
+      "shop_thumbnail": "shop/snow/aurora_cold_thumb.png",
+      "battle_texture_sha256": "89dde9d748bff8d62ad72edd31c386f519bbc8762238412912faec0304f13733",
+      "shop_thumbnail_sha256": "79e9865b9b0309dc9cc8ac477f0b4e2f61d9d97cb62c2e2962dc3dacea59574a",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        64,
+        127,
+        615,
+        602
+      ],
+      "visible_extents_from_entry_board_px": [
+        -24.5,
+        -69.335,
+        110.495,
+        47.04
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_frost_vent_stack",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "霜檐三烟囱",
+      "description": "柔雪压着层层短檐，三只排气烟囱错落。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/snow/frost_vent_stack.png",
+      "shop_thumbnail": "shop/snow/frost_vent_stack_thumb.png",
+      "battle_texture_sha256": "44fe671f8de60f3f0059cb24519ca0ae801f0d1913a0c446bb5d689f62f0326e",
+      "shop_thumbnail_sha256": "14262e3308bad1a4c9e789d229baca612a7a5e549379772de08438f9406021a1",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        62,
+        115,
+        615,
+        606
+      ],
+      "visible_extents_from_entry_board_px": [
+        -24.99,
+        -72.275,
+        110.495,
+        48.02
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_aurora_prism",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "冰晶折光仓",
+      "description": "多面冰青屋顶，最上是一块沉静的棱晶。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/snow/aurora_prism.png",
+      "shop_thumbnail": "shop/snow/aurora_prism_thumb.png",
+      "battle_texture_sha256": "d55ceb1ac4fcbed515bf8bf70bbf9ff7f83ba6e8d08b08a30ed2b466d250f8f4",
+      "shop_thumbnail_sha256": "e984aab883b1ae27a766c6a0e1a470cdf969a0ee62789fa3e5bc323966f31453",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        65,
+        108,
+        616,
+        601
+      ],
+      "visible_extents_from_entry_board_px": [
+        -24.255,
+        -73.99,
+        110.74,
+        46.795
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_alpine_beacon",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "高山巡灯仓",
+      "description": "一座方形巡灯阁挑出宽檐，与底层圆仓相扣。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/snow/alpine_beacon.png",
+      "shop_thumbnail": "shop/snow/alpine_beacon_thumb.png",
+      "battle_texture_sha256": "326f8921acc686d59c7b786e419dab6d0165b187f7f72b288787f500ffa40daf",
+      "shop_thumbnail_sha256": "5305537f66471e6d71098063f088d34f470737e58590b8c394645bc80942f482",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        69,
+        121,
+        616,
+        595
+      ],
+      "visible_extents_from_entry_board_px": [
+        -23.275,
+        -70.805,
+        110.74,
+        45.325
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_snow_berry_warming_depot",
+      "region_id": "region-05",
+      "theme": "snow",
+      "sample_level_id": "G250",
+      "name": "梅莓暖炭仓",
+      "description": "宽弧像横放的暖炉，门两旁留着红釉夜灯。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 5,
+      "battle_texture": "assets/snow/berry_warming_depot.png",
+      "shop_thumbnail": "shop/snow/berry_warming_depot_thumb.png",
+      "battle_texture_sha256": "26f3ba8a80aa40cb4bf5d819d10269af4d2aad64e8356f74f1b840ed92c3cd12",
+      "shop_thumbnail_sha256": "d0ddca029254558530c9155363dc37230f455850190084ed36ebf959f23f3dac",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        72,
+        140,
+        616,
+        586
+      ],
+      "visible_extents_from_entry_board_px": [
+        -22.54,
+        -66.15,
+        110.74,
+        43.12
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_default",
+      "region_id": "region-06",
+      "theme": "ancient",
+      "sample_level_id": "G300",
+      "name": "古根青玉阶库",
+      "description": "厚重石阶一层层收向玉印仓冠，细根沿石缝攀下；宽敞西口对准三路汇合后的终点。",
+      "role": "default",
+      "origin": "approved_demo",
+      "available_by_default": true,
+      "price_gold": null,
+      "sort_index": 0,
+      "battle_texture": "assets/ancient/default.png",
+      "shop_thumbnail": "shop/ancient/default_thumb.png",
+      "battle_texture_sha256": "0fefc4533ed8db10b5ee0de20773f77f47be7795dff208ab1c64b26b411555bc",
+      "shop_thumbnail_sha256": "b66bb54b9a76b6668b42177083b01c5415b58beac55bf7865592f1610c498f6f",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        144,
+        135,
+        612,
+        565
+      ],
+      "visible_extents_from_entry_board_px": [
+        -4.9,
+        -67.375,
+        109.76,
+        37.975
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_bronze_cross_ridge",
+      "region_id": "region-06",
+      "theme": "ancient",
+      "sample_level_id": "G300",
+      "name": "铜脊锁仓",
+      "description": "重铜横梁抱住深青顶台，脊上压着一枚旧印。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 1,
+      "battle_texture": "assets/ancient/bronze_cross_ridge.png",
+      "shop_thumbnail": "shop/ancient/bronze_cross_ridge_thumb.png",
+      "battle_texture_sha256": "6fb497e5d0d2bc0b733fcdb367d762e9259afaa0ae7c20235672300867fe97f8",
+      "shop_thumbnail_sha256": "331390ce770e3f5d174313bdde3174c0e649df5479ca20bda0aa86107d22c255",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        144,
+        140,
+        612,
+        563
+      ],
+      "visible_extents_from_entry_board_px": [
+        -4.9,
+        -66.15,
+        109.76,
+        37.485
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_jade_double_stelae",
+      "region_id": "region-06",
+      "theme": "ancient",
+      "sample_level_id": "G300",
+      "name": "双碑玉门仓",
+      "description": "一对高玉碑守着拱门，青玉插片嵌进侧墙。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 2,
+      "battle_texture": "assets/ancient/jade_double_stelae.png",
+      "shop_thumbnail": "shop/ancient/jade_double_stelae_thumb.png",
+      "battle_texture_sha256": "492f3a39e6a11f48b99511ff378838a47690f7b5a062d1477f6aa277635bbf1f",
+      "shop_thumbnail_sha256": "9d00acb67783dde3aaf323db760161ec332188a6043ba1ea55edc98c28c75797",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        143,
+        126,
+        612,
+        571
+      ],
+      "visible_extents_from_entry_board_px": [
+        -5.145,
+        -69.58,
+        109.76,
+        39.445
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_silver_root_clamp",
+      "region_id": "region-06",
+      "theme": "ancient",
+      "sample_level_id": "G300",
+      "name": "银根抱印仓",
+      "description": "两条细根托住一颗磨圆的石印，像长进阶顶。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 3,
+      "battle_texture": "assets/ancient/silver_root_clamp.png",
+      "shop_thumbnail": "shop/ancient/silver_root_clamp_thumb.png",
+      "battle_texture_sha256": "1b0744e866df7ae2ba52f25f2a223f9cd104bd893d6b62547356f7925b63c0f1",
+      "shop_thumbnail_sha256": "81ca1d95c88898552cc3a573d7db3628805ebfa2fff2783a8d49634f779d98a4",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        143,
+        142,
+        612,
+        566
+      ],
+      "visible_extents_from_entry_board_px": [
+        -5.145,
+        -65.66,
+        109.76,
+        38.22
+      ],
+      "painted_floor_shadow": false
+    },
+    {
+      "skin_id": "s74_landmark_home_ancient_stone_archive_shelves",
+      "region_id": "region-06",
+      "theme": "ancient",
+      "sample_level_id": "G300",
+      "name": "叠匣藏谷库",
+      "description": "错层石匣像厚书并排，旁边的低龛留着旧陶罐。",
+      "role": "shop",
+      "origin": "new_shop_skin",
+      "available_by_default": false,
+      "price_gold": null,
+      "sort_index": 4,
+      "battle_texture": "assets/ancient/stone_archive_shelves.png",
+      "shop_thumbnail": "shop/ancient/stone_archive_shelves_thumb.png",
+      "battle_texture_sha256": "d4de8b2d45c7c8edc1b030cff1f947a49b3ba66e3e5920b0431056e8242913b7",
+      "shop_thumbnail_sha256": "d6b0a58967d92cd78373a0cd5264494ecda97cc4f412cc6ffb866374d50b8df7",
+      "texture_size_px": [
+        768,
+        640
+      ],
+      "thumbnail_size_px": [
+        320,
+        240
+      ],
+      "entry_facing_board": "west",
+      "approach_vector_board": [
+        1,
+        0
+      ],
+      "entry_anchor_px": [
+        164,
+        410
+      ],
+      "entry_anchor_uv": [
+        0.21354167,
+        0.640625
+      ],
+      "suggested_scale_board_px_per_texture_px": 0.245,
+      "visible_bbox_px_xyxy": [
+        144,
+        135,
+        612,
+        565
+      ],
+      "visible_extents_from_entry_board_px": [
+        -4.9,
+        -67.375,
+        109.76,
+        37.975
+      ],
+      "painted_floor_shadow": false
+    }
+  ]
+}

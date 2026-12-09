@@ -1,0 +1,3228 @@
+{
+  "id": "s7_4_battle_maps",
+  "batch": "C",
+  "region_rollout": true,
+  "regions": [
+    "region-01",
+    "region-02",
+    "region-03",
+    "region-04",
+    "region-05",
+    "region-06"
+  ],
+  "whitelist": [
+    "G050",
+    "G100",
+    "G150",
+    "G200",
+    "G250",
+    "G300"
+  ],
+  "provenance": "Original S7-4 six-region battle map art pack (Batch A+B: G050 spring, G100 summer, G150 autumn, G200 forest, G250 snow, G300 ancient), archived in design/s7-4-battle-map-kit/.",
+  "license": "Original project artwork (S7-4 battle map production pack)",
+  "manifest": "design/s7-4-battle-map-kit/data/asset_manifest.json",
+  "manifest_sha256": "d922381064b512b794dff2d9f7ce86b41a3227470f9d4df1cdf9f1eaf72fcaed",
+  "images": [
+    {
+      "id": "s74_ancient_ground",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/ground.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/ground.png",
+      "source_sha256": "f3e4e4f509f0c01f04fc5126d5f6cb82b38065620089bc3159ed83ebbf8199ae",
+      "sha256": "f3e4e4f509f0c01f04fc5126d5f6cb82b38065620089bc3159ed83ebbf8199ae",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_ancient_hero_ancient_roots",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/hero_ancient_roots.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/hero_ancient_roots.png",
+      "source_sha256": "6076378e0b816823d6fa0fb31e04fb1730ea98dbb70cf94d5ca596af614866ec",
+      "sha256": "6076378e0b816823d6fa0fb31e04fb1730ea98dbb70cf94d5ca596af614866ec",
+      "canvas": [
+        197,
+        154
+      ]
+    },
+    {
+      "id": "s74_ancient_hero_jade_archive",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/hero_jade_archive.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/hero_jade_archive.png",
+      "source_sha256": "14522a32e21e1552dbe9d60a43d108a44524eff216cd70464bed06fe45b5ac66",
+      "sha256": "14522a32e21e1552dbe9d60a43d108a44524eff216cd70464bed06fe45b5ac66",
+      "canvas": [
+        168,
+        151
+      ]
+    },
+    {
+      "id": "s74_ancient_hero_moss_marker",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/hero_moss_marker.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_marker.png",
+      "source_sha256": "c63b19d2dcb6d7a6e910233ab46b9b388011fa8d80eb5895e6db41bf0d8bff69",
+      "sha256": "c63b19d2dcb6d7a6e910233ab46b9b388011fa8d80eb5895e6db41bf0d8bff69",
+      "canvas": [
+        66,
+        66
+      ]
+    },
+    {
+      "id": "s74_ancient_hero_moss_stone",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/hero_moss_stone.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/hero_moss_stone.png",
+      "source_sha256": "88f0d29a15206cbd51031b5b9932ffb2e5d56508244c946279572400bd247533",
+      "sha256": "88f0d29a15206cbd51031b5b9932ffb2e5d56508244c946279572400bd247533",
+      "canvas": [
+        130,
+        105
+      ]
+    },
+    {
+      "id": "s74_ancient_hero_tiny_ground_cover",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/hero_tiny_ground_cover.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/hero_tiny_ground_cover.png",
+      "source_sha256": "d249cdf0df772d57967d419ca53438e9569fde9da96f5975bcbb08d44fdfe9db",
+      "sha256": "d249cdf0df772d57967d419ca53438e9569fde9da96f5975bcbb08d44fdfe9db",
+      "canvas": [
+        63,
+        50
+      ]
+    },
+    {
+      "id": "s74_ancient_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/road_shoulder_tile.png",
+      "source_sha256": "e6829bba6733a0cf0b755400974eb312615ef0a7be45cc2512c72690c85267fb",
+      "sha256": "e6829bba6733a0cf0b755400974eb312615ef0a7be45cc2512c72690c85267fb",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_ancient_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/road_tile.png",
+      "source_sha256": "8215da9a10322e35768690f632587448d8a57d09c56120560c20460c8497ce40",
+      "sha256": "8215da9a10322e35768690f632587448d8a57d09c56120560c20460c8497ce40",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_001",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_001.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_001.png",
+      "source_sha256": "cf7fdca0a52481da8a4d123869f864eadd4c31e3d1d9712ae141a96806ed3a4e",
+      "sha256": "cf7fdca0a52481da8a4d123869f864eadd4c31e3d1d9712ae141a96806ed3a4e",
+      "canvas": [
+        117,
+        112
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_002.png",
+      "source_sha256": "0f4ca58806f4e88fa1afe6184fbd35b7a4550c777def38b9e674d9e68f3ce56d",
+      "sha256": "0f4ca58806f4e88fa1afe6184fbd35b7a4550c777def38b9e674d9e68f3ce56d",
+      "canvas": [
+        114,
+        84
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_003",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_003.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_003.png",
+      "source_sha256": "d91d5d36a88d5793e3709b82310054118411d857418ec5a46e5cc7b3983cd562",
+      "sha256": "d91d5d36a88d5793e3709b82310054118411d857418ec5a46e5cc7b3983cd562",
+      "canvas": [
+        62,
+        47
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_004.png",
+      "source_sha256": "1da215b7fe44513a4f22fbd7910cbe9d6d905f8ab1d510a62f44644b3a3e562b",
+      "sha256": "1da215b7fe44513a4f22fbd7910cbe9d6d905f8ab1d510a62f44644b3a3e562b",
+      "canvas": [
+        41,
+        53
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_005",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_005.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_005.png",
+      "source_sha256": "644ab32f3948e2c3ceed3f5da441ca0d5f2477add3be7af04e2e9cdb2fee9928",
+      "sha256": "644ab32f3948e2c3ceed3f5da441ca0d5f2477add3be7af04e2e9cdb2fee9928",
+      "canvas": [
+        476,
+        236
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_006",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_006.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_006.png",
+      "source_sha256": "5b7b04fd2ec3f37e83809050b711508c8bc25e3cd524217fde5443603a13c695",
+      "sha256": "5b7b04fd2ec3f37e83809050b711508c8bc25e3cd524217fde5443603a13c695",
+      "canvas": [
+        269,
+        225
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_007.png",
+      "source_sha256": "7c95d40c35863006132447fffc163cd65b0db1952eaf75c001759f8f572d41ea",
+      "sha256": "7c95d40c35863006132447fffc163cd65b0db1952eaf75c001759f8f572d41ea",
+      "canvas": [
+        95,
+        97
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_008.png",
+      "source_sha256": "fa43be7741b198099b88bd6410052f7175e83f76b80f33794f0f67004fe4d4c1",
+      "sha256": "fa43be7741b198099b88bd6410052f7175e83f76b80f33794f0f67004fe4d4c1",
+      "canvas": [
+        231,
+        171
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_009.png",
+      "source_sha256": "1d423f70ced184d70f5348e1eba3b4cf8ef8ef1c08d7a1125c9514d01e0a563a",
+      "sha256": "1d423f70ced184d70f5348e1eba3b4cf8ef8ef1c08d7a1125c9514d01e0a563a",
+      "canvas": [
+        26,
+        25
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_010.png",
+      "source_sha256": "e874b46d40090c57ea179dabae24032c7bc75d05f11ba376ebbb181a23cd7af9",
+      "sha256": "e874b46d40090c57ea179dabae24032c7bc75d05f11ba376ebbb181a23cd7af9",
+      "canvas": [
+        39,
+        26
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_011",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_011.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_011.png",
+      "source_sha256": "c793dfb03f99560c6ddb16f21eeae80500c839a9404b1cc29a37dbd468ee9320",
+      "sha256": "c793dfb03f99560c6ddb16f21eeae80500c839a9404b1cc29a37dbd468ee9320",
+      "canvas": [
+        40,
+        28
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_012.png",
+      "source_sha256": "a2155ec7208a887163c672e4fbe640c8f59bcd5bab91828ea9ef4e1753597577",
+      "sha256": "a2155ec7208a887163c672e4fbe640c8f59bcd5bab91828ea9ef4e1753597577",
+      "canvas": [
+        39,
+        30
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_013",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/props/s74_ancient_sprite_013.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/props/s74_ancient_sprite_013.png",
+      "source_sha256": "e9bf851e3f9829138a2861efa8e027009567df2b9402fd4a1df55b2ceec3894b",
+      "sha256": "e9bf851e3f9829138a2861efa8e027009567df2b9402fd4a1df55b2ceec3894b",
+      "canvas": [
+        32,
+        25
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_014.png",
+      "source_sha256": "a12900902e8d7a3079a6d603c26c66379caeb4900f0f48d89fcd54f0b9a8ee50",
+      "sha256": "a12900902e8d7a3079a6d603c26c66379caeb4900f0f48d89fcd54f0b9a8ee50",
+      "canvas": [
+        26,
+        30
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_015",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_015.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_015.png",
+      "source_sha256": "d00e647eb222c9c36bdd1224407a99dc3373ac5ce66202ed7f20b8df61797574",
+      "sha256": "d00e647eb222c9c36bdd1224407a99dc3373ac5ce66202ed7f20b8df61797574",
+      "canvas": [
+        391,
+        229
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_016",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_016.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_016.png",
+      "source_sha256": "6c71cc7da601b49549111203b9bdf84da8680a118745dbe3f02865e8592ca7d1",
+      "sha256": "6c71cc7da601b49549111203b9bdf84da8680a118745dbe3f02865e8592ca7d1",
+      "canvas": [
+        353,
+        111
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_017",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_017.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_017.png",
+      "source_sha256": "948e1c8653f29ef2b51234f5db3cfa98f244d0f61e24b7f471683094b1333f19",
+      "sha256": "948e1c8653f29ef2b51234f5db3cfa98f244d0f61e24b7f471683094b1333f19",
+      "canvas": [
+        271,
+        91
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_018.png",
+      "source_sha256": "611bf5803b3684c37ca2e16058e5a685d5caa061ddb251c31369ae3f4321d1d2",
+      "sha256": "611bf5803b3684c37ca2e16058e5a685d5caa061ddb251c31369ae3f4321d1d2",
+      "canvas": [
+        212,
+        88
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_019.png",
+      "source_sha256": "1d9a896bec58ba5b47644ae49af3ae3f93183663b022a72a164049f9312c6b67",
+      "sha256": "1d9a896bec58ba5b47644ae49af3ae3f93183663b022a72a164049f9312c6b67",
+      "canvas": [
+        232,
+        68
+      ]
+    },
+    {
+      "id": "s74_ancient_sprite_020",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/sprites/s74_ancient_sprite_020.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/sprites/s74_ancient_sprite_020.png",
+      "source_sha256": "8b0d97b4f8c45654678aa51e72e0cf57e93a2d2f1b8848ce2a2982f9c52bca0a",
+      "sha256": "8b0d97b4f8c45654678aa51e72e0cf57e93a2d2f1b8848ce2a2982f9c52bca0a",
+      "canvas": [
+        143,
+        60
+      ]
+    },
+    {
+      "id": "s74_ancient_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/terrain.png",
+      "source_sha256": "a1346a58e4ee317f9b58c85498307f7574eecfd7f166cc49691bfc4dc6089178",
+      "sha256": "a1346a58e4ee317f9b58c85498307f7574eecfd7f166cc49691bfc4dc6089178",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_autumn_ground",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/ground.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/ground.png",
+      "source_sha256": "9bcf2c3c55311b2e6a355488f3f9de9a40e56721627e026e02d5d1b457287958",
+      "sha256": "9bcf2c3c55311b2e6a355488f3f9de9a40e56721627e026e02d5d1b457287958",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_apple_crate",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_apple_crate.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_apple_crate.png",
+      "source_sha256": "99bd4cfdec1f80bdcd420338f4777d2078b202c93d15f31e8f782383dfd2d0a8",
+      "sha256": "99bd4cfdec1f80bdcd420338f4777d2078b202c93d15f31e8f782383dfd2d0a8",
+      "canvas": [
+        44,
+        40
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_copper_barn",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_copper_barn.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_copper_barn.png",
+      "source_sha256": "f8ba03be5779198606bf3068a643d6ffa1e25bc7cc9ac9355cacabe6737f59fd",
+      "sha256": "f8ba03be5779198606bf3068a643d6ffa1e25bc7cc9ac9355cacabe6737f59fd",
+      "canvas": [
+        170,
+        117
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_copper_market",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_copper_market.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_copper_market.png",
+      "source_sha256": "ec81056385e23f23a69dcc9956b81172b3d270266d185b47ae98d4783a82c5bc",
+      "sha256": "ec81056385e23f23a69dcc9956b81172b3d270266d185b47ae98d4783a82c5bc",
+      "canvas": [
+        167,
+        101
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_harvest_apple_tree",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_harvest_apple_tree.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_harvest_apple_tree.png",
+      "source_sha256": "38d98a8442942dce8227fb31806a3e823b8f90174ca4559e4fbe911390347081",
+      "sha256": "38d98a8442942dce8227fb31806a3e823b8f90174ca4559e4fbe911390347081",
+      "canvas": [
+        141,
+        130
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_harvest_furrows",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_harvest_furrows.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_harvest_furrows.png",
+      "source_sha256": "b83c13bed7519a2ee6bd58c2c333ed5d9d54c03e9da096cdc1cd7fedd4fa11b7",
+      "sha256": "b83c13bed7519a2ee6bd58c2c333ed5d9d54c03e9da096cdc1cd7fedd4fa11b7",
+      "canvas": [
+        239,
+        125
+      ]
+    },
+    {
+      "id": "s74_autumn_hero_wheat_bale",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/hero_wheat_bale.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/hero_wheat_bale.png",
+      "source_sha256": "ce5ddc52e762b53faa45859fbdf23d8de621b00b7ebe124ff8267b83706deb9c",
+      "sha256": "ce5ddc52e762b53faa45859fbdf23d8de621b00b7ebe124ff8267b83706deb9c",
+      "canvas": [
+        49,
+        36
+      ]
+    },
+    {
+      "id": "s74_autumn_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/road_shoulder_tile.png",
+      "source_sha256": "99e4e0f8593d59a04624755d6091eaa50720d2d8cf1be98052a7f53b29e554ab",
+      "sha256": "99e4e0f8593d59a04624755d6091eaa50720d2d8cf1be98052a7f53b29e554ab",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_autumn_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/road_tile.png",
+      "source_sha256": "3c9d4eb560bc26f9b5fcdce797b4cb8f5993d23ed603c3fe35680d04e27a613d",
+      "sha256": "3c9d4eb560bc26f9b5fcdce797b4cb8f5993d23ed603c3fe35680d04e27a613d",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_002.png",
+      "source_sha256": "cb3f5e441d227759a31ecf72762c65616e05f5e1e61aa8b3362131f9a0ee18b7",
+      "sha256": "cb3f5e441d227759a31ecf72762c65616e05f5e1e61aa8b3362131f9a0ee18b7",
+      "canvas": [
+        99,
+        72
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_004.png",
+      "source_sha256": "4c8cfc8cc4cb604eba9911d76e11d340b8cd8d8533c9031a3f96cc974c6f1b6b",
+      "sha256": "4c8cfc8cc4cb604eba9911d76e11d340b8cd8d8533c9031a3f96cc974c6f1b6b",
+      "canvas": [
+        124,
+        73
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_007.png",
+      "source_sha256": "0180f489c8ca538307606abfcb59151609e9a2997f0d74e1140b5b76cddb6749",
+      "sha256": "0180f489c8ca538307606abfcb59151609e9a2997f0d74e1140b5b76cddb6749",
+      "canvas": [
+        112,
+        103
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_008.png",
+      "source_sha256": "8d5aa7c64d15a6ebad14176a656dd32192ca1133890a094700f95a46671126e6",
+      "sha256": "8d5aa7c64d15a6ebad14176a656dd32192ca1133890a094700f95a46671126e6",
+      "canvas": [
+        105,
+        109
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_009.png",
+      "source_sha256": "12a819957627e08033a1ef3e3bbcbcee22030a1dd2ca120342e0451f2cb3aa2b",
+      "sha256": "12a819957627e08033a1ef3e3bbcbcee22030a1dd2ca120342e0451f2cb3aa2b",
+      "canvas": [
+        329,
+        326
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_010.png",
+      "source_sha256": "48c6aad84402e72a6449045ebe53e70d5513da5f03ff7fd7ac7bab2a41200b69",
+      "sha256": "48c6aad84402e72a6449045ebe53e70d5513da5f03ff7fd7ac7bab2a41200b69",
+      "canvas": [
+        228,
+        119
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_012.png",
+      "source_sha256": "8e664ebab09c8505ceee5a166f777ec52d0912b1866aec69b0ce52f2510a41c1",
+      "sha256": "8e664ebab09c8505ceee5a166f777ec52d0912b1866aec69b0ce52f2510a41c1",
+      "canvas": [
+        109,
+        103
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_014.png",
+      "source_sha256": "9b37fb570e5d5d6b37d2b5d0ad22969984824a32194296f5a7b2702a21e4cef6",
+      "sha256": "9b37fb570e5d5d6b37d2b5d0ad22969984824a32194296f5a7b2702a21e4cef6",
+      "canvas": [
+        311,
+        140
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_018.png",
+      "source_sha256": "e14a958a04d6bfe97c019a34ae8a7f853cc9436637d849aac68b0dbd9741c131",
+      "sha256": "e14a958a04d6bfe97c019a34ae8a7f853cc9436637d849aac68b0dbd9741c131",
+      "canvas": [
+        241,
+        126
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_019.png",
+      "source_sha256": "cf14d617ee37120a6db04bfd290d1bca39bb5412f57017fdf37c20fb1ce4e7ef",
+      "sha256": "cf14d617ee37120a6db04bfd290d1bca39bb5412f57017fdf37c20fb1ce4e7ef",
+      "canvas": [
+        162,
+        96
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_027",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_027.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_027.png",
+      "source_sha256": "8df356c858466f21a0fecfb8e66e8e510ccfcb1a1339a8656481d7e108286fae",
+      "sha256": "8df356c858466f21a0fecfb8e66e8e510ccfcb1a1339a8656481d7e108286fae",
+      "canvas": [
+        474,
+        208
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_028",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_028.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_028.png",
+      "source_sha256": "7dbc530363349909033bb3fdf45e216a697b9e3ea31ad99f485d8d590042ffe8",
+      "sha256": "7dbc530363349909033bb3fdf45e216a697b9e3ea31ad99f485d8d590042ffe8",
+      "canvas": [
+        319,
+        89
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_029",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_029.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_029.png",
+      "source_sha256": "2f4012f8223c03a9a15c54d36ea62499f20e2fd70750ae8d231f70de6d8f76d5",
+      "sha256": "2f4012f8223c03a9a15c54d36ea62499f20e2fd70750ae8d231f70de6d8f76d5",
+      "canvas": [
+        290,
+        190
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_034",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_034.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_034.png",
+      "source_sha256": "133d7904817247affa2b9a280f0b961e066fbd6d76e1c85c3b9f1afd7043dcba",
+      "sha256": "133d7904817247affa2b9a280f0b961e066fbd6d76e1c85c3b9f1afd7043dcba",
+      "canvas": [
+        112,
+        103
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_035",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/sprites/s74_autumn_sprite_035.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/sprites/s74_autumn_sprite_035.png",
+      "source_sha256": "7bc68b068b44c46031958f2c0624ba99825fe9e4f1bcb5c69edc798a54f8ffd2",
+      "sha256": "7bc68b068b44c46031958f2c0624ba99825fe9e4f1bcb5c69edc798a54f8ffd2",
+      "canvas": [
+        106,
+        109
+      ]
+    },
+    {
+      "id": "s74_autumn_sprite_037",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/props/s74_autumn_sprite_037.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/props/s74_autumn_sprite_037.png",
+      "source_sha256": "c43a618c2aaf56973fbb15e15f371e5ed2135a8c384396398bd2d2d083fdeef4",
+      "sha256": "c43a618c2aaf56973fbb15e15f371e5ed2135a8c384396398bd2d2d083fdeef4",
+      "canvas": [
+        101,
+        93
+      ]
+    },
+    {
+      "id": "s74_autumn_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/terrain.png",
+      "source_sha256": "7b6fda7b471675d03737c03f5db8694660b5552d0970e09359b75805c46b3566",
+      "sha256": "7b6fda7b471675d03737c03f5db8694660b5552d0970e09359b75805c46b3566",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_forest_bridge_tile",
+      "source": "design/s7-4-battle-map-kit/assets/forest/bridge_tile.png",
+      "target": "res://assets/garden_guard_s7_4/forest/bridge_tile.png",
+      "source_sha256": "f0d3c568e60c0fa2cc465a3e2a89c47ea37420503f1d4212f8e2776ebaa3fa0b",
+      "sha256": "f0d3c568e60c0fa2cc465a3e2a89c47ea37420503f1d4212f8e2776ebaa3fa0b",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_forest_ground",
+      "source": "design/s7-4-battle-map-kit/assets/forest/ground.png",
+      "target": "res://assets/garden_guard_s7_4/forest/ground.png",
+      "source_sha256": "9159672a7e0701fa210b0791f441389fdefcc2ad1743e937831c612698a127a8",
+      "sha256": "9159672a7e0701fa210b0791f441389fdefcc2ad1743e937831c612698a127a8",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_forest_hero_acorn_lantern",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/hero_acorn_lantern.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/hero_acorn_lantern.png",
+      "source_sha256": "8631976701ab36e7203ac0057a93358ae4bbe0c5ba7380e0d16dc7f59521a727",
+      "sha256": "8631976701ab36e7203ac0057a93358ae4bbe0c5ba7380e0d16dc7f59521a727",
+      "canvas": [
+        88,
+        76
+      ]
+    },
+    {
+      "id": "s74_forest_hero_acorn_workshop",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/hero_acorn_workshop.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/hero_acorn_workshop.png",
+      "source_sha256": "f7406be8cf7645dc47fdf2825eb7d47584531df7627f310c359899d3641d7532",
+      "sha256": "f7406be8cf7645dc47fdf2825eb7d47584531df7627f310c359899d3641d7532",
+      "canvas": [
+        246,
+        211
+      ]
+    },
+    {
+      "id": "s74_forest_hero_leaf_tile_hut",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/hero_leaf_tile_hut.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/hero_leaf_tile_hut.png",
+      "source_sha256": "e17c5bddb49738c05fd689265e154cf6e7cf1f2c9c69447af63bfd915be0e909",
+      "sha256": "e17c5bddb49738c05fd689265e154cf6e7cf1f2c9c69447af63bfd915be0e909",
+      "canvas": [
+        169,
+        178
+      ]
+    },
+    {
+      "id": "s74_forest_hero_pond_reeds",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/hero_pond_reeds.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/hero_pond_reeds.png",
+      "source_sha256": "881b0ed51f390d195e90efa12bc37d44f770399c6645ad1bf1a5ac9fcd9e62bd",
+      "sha256": "881b0ed51f390d195e90efa12bc37d44f770399c6645ad1bf1a5ac9fcd9e62bd",
+      "canvas": [
+        57,
+        47
+      ]
+    },
+    {
+      "id": "s74_forest_hero_soft_forest_tree",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/hero_soft_forest_tree.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/hero_soft_forest_tree.png",
+      "source_sha256": "a227fe2c38f752493b57122a9f402011241866a9e88031d22a1ca66da697cf91",
+      "sha256": "a227fe2c38f752493b57122a9f402011241866a9e88031d22a1ca66da697cf91",
+      "canvas": [
+        187,
+        167
+      ]
+    },
+    {
+      "id": "s74_forest_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/forest/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/forest/road_shoulder_tile.png",
+      "source_sha256": "0d1138d453e7cf2eb60a4c64edd4163cc8e23e56ea2a2dacce27d5eb0bc47a52",
+      "sha256": "0d1138d453e7cf2eb60a4c64edd4163cc8e23e56ea2a2dacce27d5eb0bc47a52",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_forest_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/forest/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/forest/road_tile.png",
+      "source_sha256": "f42d4038426b3d0542ba71f8d6069383800f298187881a58bcc0385d2ddc49a6",
+      "sha256": "f42d4038426b3d0542ba71f8d6069383800f298187881a58bcc0385d2ddc49a6",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_001",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_001.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_001.png",
+      "source_sha256": "442134b035d2e3e21336bc4efc52056dd8925936fe71caf3e558909d5b4145ee",
+      "sha256": "442134b035d2e3e21336bc4efc52056dd8925936fe71caf3e558909d5b4145ee",
+      "canvas": [
+        1288,
+        244
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_002.png",
+      "source_sha256": "ceb62e1f26c8c946caf56187f82789315fbe6049e830a99b5616bf3f56038869",
+      "sha256": "ceb62e1f26c8c946caf56187f82789315fbe6049e830a99b5616bf3f56038869",
+      "canvas": [
+        161,
+        252
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_003",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_003.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_003.png",
+      "source_sha256": "0c086c4f36c8bc3f5aec8b88c470f7cf7559ecf3c3d4785b12e2938348579b06",
+      "sha256": "0c086c4f36c8bc3f5aec8b88c470f7cf7559ecf3c3d4785b12e2938348579b06",
+      "canvas": [
+        19,
+        24
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_004.png",
+      "source_sha256": "be1479f742d745b5f14387e4071310a2ba20b0a3bacb7ae5ea282ebf75105121",
+      "sha256": "be1479f742d745b5f14387e4071310a2ba20b0a3bacb7ae5ea282ebf75105121",
+      "canvas": [
+        37,
+        33
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_005",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_005.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_005.png",
+      "source_sha256": "926957d7a4825445286016a00320be1f3bdb307e6d99d6734ebf7793115d1685",
+      "sha256": "926957d7a4825445286016a00320be1f3bdb307e6d99d6734ebf7793115d1685",
+      "canvas": [
+        40,
+        33
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_006",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_006.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_006.png",
+      "source_sha256": "cf679c7e9733f6afd3445cedb3218d84016c4c367829e826db13a76143b93336",
+      "sha256": "cf679c7e9733f6afd3445cedb3218d84016c4c367829e826db13a76143b93336",
+      "canvas": [
+        30,
+        20
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_007.png",
+      "source_sha256": "7c5d2482d469557ea60ae7965de522ef0a51a81dba7e686a279c05214cfaea9b",
+      "sha256": "7c5d2482d469557ea60ae7965de522ef0a51a81dba7e686a279c05214cfaea9b",
+      "canvas": [
+        30,
+        33
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_008.png",
+      "source_sha256": "684cb6bdd2877b239b3fee59e40a3fd1d2d72f2e25eda8a363603d3f63bc69bd",
+      "sha256": "684cb6bdd2877b239b3fee59e40a3fd1d2d72f2e25eda8a363603d3f63bc69bd",
+      "canvas": [
+        63,
+        49
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_009.png",
+      "source_sha256": "4ca195d18bf039c884450081212923449a48cdc50987fddfef0a9f7e59ed61f6",
+      "sha256": "4ca195d18bf039c884450081212923449a48cdc50987fddfef0a9f7e59ed61f6",
+      "canvas": [
+        42,
+        39
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_010.png",
+      "source_sha256": "34a9721ebcf598ed0ba0c06070d31666c788b3c9847134756da6068f6068f1f8",
+      "sha256": "34a9721ebcf598ed0ba0c06070d31666c788b3c9847134756da6068f6068f1f8",
+      "canvas": [
+        41,
+        35
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_011",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_011.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_011.png",
+      "source_sha256": "0206f0cf34ee21e7dcf7cad6f59677de76b83300e5588bbd99e861272b3b6614",
+      "sha256": "0206f0cf34ee21e7dcf7cad6f59677de76b83300e5588bbd99e861272b3b6614",
+      "canvas": [
+        69,
+        57
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_012.png",
+      "source_sha256": "84daf3d9ee41a40c9fa07b9f0ae549fa536ffb254b29930ee23599886e5b2771",
+      "sha256": "84daf3d9ee41a40c9fa07b9f0ae549fa536ffb254b29930ee23599886e5b2771",
+      "canvas": [
+        49,
+        42
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_013",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_013.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_013.png",
+      "source_sha256": "8cfb6f2ff4e50d337e8ba066894ee97e20ef4b7ae714bf2db7ca2c937f70ed3b",
+      "sha256": "8cfb6f2ff4e50d337e8ba066894ee97e20ef4b7ae714bf2db7ca2c937f70ed3b",
+      "canvas": [
+        161,
+        215
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_014.png",
+      "source_sha256": "8b535679c5883ef4342fbc235f6102e6c13b077bf720b82af41979ff1585dc6c",
+      "sha256": "8b535679c5883ef4342fbc235f6102e6c13b077bf720b82af41979ff1585dc6c",
+      "canvas": [
+        46,
+        53
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_015",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_015.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_015.png",
+      "source_sha256": "eb6a5cdf622bb377021cacec4892b5e827e1f49da7a54ab908dca4dfa4384807",
+      "sha256": "eb6a5cdf622bb377021cacec4892b5e827e1f49da7a54ab908dca4dfa4384807",
+      "canvas": [
+        35,
+        42
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_016",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_016.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_016.png",
+      "source_sha256": "1a0d90cadbcf67515e4d6242673b4060f68ec64c07f1598dbf8b852511bca7c8",
+      "sha256": "1a0d90cadbcf67515e4d6242673b4060f68ec64c07f1598dbf8b852511bca7c8",
+      "canvas": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_017",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_017.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_017.png",
+      "source_sha256": "dbdfc81a20c0b25e4878327f72e910b498388d32ee23a26119220f15ec7bad6d",
+      "sha256": "dbdfc81a20c0b25e4878327f72e910b498388d32ee23a26119220f15ec7bad6d",
+      "canvas": [
+        26,
+        22
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_018.png",
+      "source_sha256": "ae7db461e6dd0ea237d853b499b7ff5942d2bfbe43c8920a6831fa738bbdbc5b",
+      "sha256": "ae7db461e6dd0ea237d853b499b7ff5942d2bfbe43c8920a6831fa738bbdbc5b",
+      "canvas": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_019.png",
+      "source_sha256": "d6b653f1e21bf0f7fdc73a5bd9c11af48b57ea91dfdb600c1677e91cb170a4b5",
+      "sha256": "d6b653f1e21bf0f7fdc73a5bd9c11af48b57ea91dfdb600c1677e91cb170a4b5",
+      "canvas": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_020",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_020.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_020.png",
+      "source_sha256": "45e1dc4ab37b7a2debbee1a16204ecfe4050abb469243c154305b12f27676a91",
+      "sha256": "45e1dc4ab37b7a2debbee1a16204ecfe4050abb469243c154305b12f27676a91",
+      "canvas": [
+        50,
+        45
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_021",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_021.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_021.png",
+      "source_sha256": "29361a5648a2a256a918f666dfcbcb8d91ba22ecb25133963c193e1052ccabad",
+      "sha256": "29361a5648a2a256a918f666dfcbcb8d91ba22ecb25133963c193e1052ccabad",
+      "canvas": [
+        46,
+        65
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_022",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_022.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_022.png",
+      "source_sha256": "09d68375c7a83c2d06e739d5bcd901d201831a749166cc6542a49795983a0053",
+      "sha256": "09d68375c7a83c2d06e739d5bcd901d201831a749166cc6542a49795983a0053",
+      "canvas": [
+        16,
+        19
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_023",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_023.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_023.png",
+      "source_sha256": "bdf2f07e56d6d7ea346e0a3b8dd01599fe21afaa069fb9a52290576cc754064b",
+      "sha256": "bdf2f07e56d6d7ea346e0a3b8dd01599fe21afaa069fb9a52290576cc754064b",
+      "canvas": [
+        84,
+        84
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_024",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_024.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_024.png",
+      "source_sha256": "5b1614b50a0c466a8024c0743e1a2dc0100642de050ab8c7455e60fd96439a9e",
+      "sha256": "5b1614b50a0c466a8024c0743e1a2dc0100642de050ab8c7455e60fd96439a9e",
+      "canvas": [
+        65,
+        136
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_025",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_025.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_025.png",
+      "source_sha256": "c46f57824763c959ae11ddf5a69c5c27e0a0104a7220853b414f9997c66469c9",
+      "sha256": "c46f57824763c959ae11ddf5a69c5c27e0a0104a7220853b414f9997c66469c9",
+      "canvas": [
+        25,
+        25
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_026",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_026.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_026.png",
+      "source_sha256": "d657fc0a75354d0cd8a7d88b9abd6f17dbe4963c5e95745d635a9765edc7b2b2",
+      "sha256": "d657fc0a75354d0cd8a7d88b9abd6f17dbe4963c5e95745d635a9765edc7b2b2",
+      "canvas": [
+        25,
+        21
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_027",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_027.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_027.png",
+      "source_sha256": "7f43b8b32508c4247e8c8269f881dd3583cf84253a59cf94d9eeef10bcc9005b",
+      "sha256": "7f43b8b32508c4247e8c8269f881dd3583cf84253a59cf94d9eeef10bcc9005b",
+      "canvas": [
+        25,
+        28
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_028",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_028.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_028.png",
+      "source_sha256": "0dcccceaedb4782fc6bbdf82eb0addd82f2458d5b767683fc1bf0dd2f4eab9a8",
+      "sha256": "0dcccceaedb4782fc6bbdf82eb0addd82f2458d5b767683fc1bf0dd2f4eab9a8",
+      "canvas": [
+        74,
+        46
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_029",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_029.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_029.png",
+      "source_sha256": "bc87adf276ac07d3da9c9ebcc84d97c7171c49b9cc9a6dab9a17b9130b98627b",
+      "sha256": "bc87adf276ac07d3da9c9ebcc84d97c7171c49b9cc9a6dab9a17b9130b98627b",
+      "canvas": [
+        31,
+        25
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_030",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_030.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_030.png",
+      "source_sha256": "53c529743d8e104d8d82fc6a039b23af96cc03768192ff5e1aba67fd7b38d595",
+      "sha256": "53c529743d8e104d8d82fc6a039b23af96cc03768192ff5e1aba67fd7b38d595",
+      "canvas": [
+        42,
+        56
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_031",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_031.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_031.png",
+      "source_sha256": "eafdb0f5532883f397c5677fcd055039e947b3ec6d86407fa141ca38166e59b7",
+      "sha256": "eafdb0f5532883f397c5677fcd055039e947b3ec6d86407fa141ca38166e59b7",
+      "canvas": [
+        28,
+        28
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_032",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_032.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_032.png",
+      "source_sha256": "51c23f64c8f466b10c26ef6bda1c03de02f672c8238db50bc99e600b23eae5d8",
+      "sha256": "51c23f64c8f466b10c26ef6bda1c03de02f672c8238db50bc99e600b23eae5d8",
+      "canvas": [
+        68,
+        28
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_033",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_033.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_033.png",
+      "source_sha256": "8d9aae3ab2e5cc179fd283cb51d231ac6b44f27f0cb9477a930caedc946d26df",
+      "sha256": "8d9aae3ab2e5cc179fd283cb51d231ac6b44f27f0cb9477a930caedc946d26df",
+      "canvas": [
+        44,
+        36
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_034",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_034.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_034.png",
+      "source_sha256": "e47fcfd31b32c8152c9058ddd3bc1c45b450a102c16e7df7e28b8c068c47ea49",
+      "sha256": "e47fcfd31b32c8152c9058ddd3bc1c45b450a102c16e7df7e28b8c068c47ea49",
+      "canvas": [
+        19,
+        16
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_035",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_035.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_035.png",
+      "source_sha256": "07f2326f3039a7fa1daeb4cafccf7aa044eb18063988acb29bf7a2eff730a6c6",
+      "sha256": "07f2326f3039a7fa1daeb4cafccf7aa044eb18063988acb29bf7a2eff730a6c6",
+      "canvas": [
+        90,
+        68
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_036",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_036.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_036.png",
+      "source_sha256": "6c288952f871e9c3bc910e1af7592336d82e4289d9a66bf03d9b8e7c2704730c",
+      "sha256": "6c288952f871e9c3bc910e1af7592336d82e4289d9a66bf03d9b8e7c2704730c",
+      "canvas": [
+        19,
+        16
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_037",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_037.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_037.png",
+      "source_sha256": "fafea594ec19ecc536553f279f257d5808c8acb7fd0a0a9efb6f9a7b4aa6e315",
+      "sha256": "fafea594ec19ecc536553f279f257d5808c8acb7fd0a0a9efb6f9a7b4aa6e315",
+      "canvas": [
+        36,
+        35
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_038",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_038.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_038.png",
+      "source_sha256": "02150dab3e39693f723b2120cf4a359096f2a2417b2c4c842e0b7e3f2d1e08dc",
+      "sha256": "02150dab3e39693f723b2120cf4a359096f2a2417b2c4c842e0b7e3f2d1e08dc",
+      "canvas": [
+        27,
+        25
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_039",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_039.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_039.png",
+      "source_sha256": "8e142e49bd170118cb6ffc45ebd2afd02635d5f91d1091e6b4eb1eaef00ccda2",
+      "sha256": "8e142e49bd170118cb6ffc45ebd2afd02635d5f91d1091e6b4eb1eaef00ccda2",
+      "canvas": [
+        28,
+        21
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_040",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_040.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_040.png",
+      "source_sha256": "63d9536a4c8245676449e06aabecf520355a0eaf76307783a5ca6239881be2dd",
+      "sha256": "63d9536a4c8245676449e06aabecf520355a0eaf76307783a5ca6239881be2dd",
+      "canvas": [
+        35,
+        30
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_041",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_041.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_041.png",
+      "source_sha256": "91c635ec308c95df6366ba0567aab497cefe90df472549dd8eab386bb6493450",
+      "sha256": "91c635ec308c95df6366ba0567aab497cefe90df472549dd8eab386bb6493450",
+      "canvas": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_042",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_042.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_042.png",
+      "source_sha256": "cf8671625c9d49f8604d029e068df9dfc587b69b2e7189dcdbd4b30f7471bd1b",
+      "sha256": "cf8671625c9d49f8604d029e068df9dfc587b69b2e7189dcdbd4b30f7471bd1b",
+      "canvas": [
+        247,
+        246
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_043",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_043.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_043.png",
+      "source_sha256": "1931aa5556b91713adb5c6d2426d3aec24f38392e37dbafec51a0efc366c8d5c",
+      "sha256": "1931aa5556b91713adb5c6d2426d3aec24f38392e37dbafec51a0efc366c8d5c",
+      "canvas": [
+        19,
+        17
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_044",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_044.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_044.png",
+      "source_sha256": "f269adb6b9ad2f8638bd3dfc10be68fbb7baf7f2ff6bbce9378221c66f66fa82",
+      "sha256": "f269adb6b9ad2f8638bd3dfc10be68fbb7baf7f2ff6bbce9378221c66f66fa82",
+      "canvas": [
+        43,
+        38
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_045",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_045.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_045.png",
+      "source_sha256": "6636ac73a69b1ed89b646b6f677dc1ee7622a2e5c000c94f09f319bc15293620",
+      "sha256": "6636ac73a69b1ed89b646b6f677dc1ee7622a2e5c000c94f09f319bc15293620",
+      "canvas": [
+        32,
+        29
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_046",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_046.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_046.png",
+      "source_sha256": "f9bc0915714a09719fe844ee71a87e464fb8c9991514b5f90db6ef9672f8ce43",
+      "sha256": "f9bc0915714a09719fe844ee71a87e464fb8c9991514b5f90db6ef9672f8ce43",
+      "canvas": [
+        21,
+        23
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_047",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_047.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_047.png",
+      "source_sha256": "34b2c99327ceba98b3f95d9aafdca54a3c8cc92be6d6c013fc3922e8729e5f40",
+      "sha256": "34b2c99327ceba98b3f95d9aafdca54a3c8cc92be6d6c013fc3922e8729e5f40",
+      "canvas": [
+        29,
+        23
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_048",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_048.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_048.png",
+      "source_sha256": "794cb5faf5b8657075c580f9e8654cb87215d1712bce547babb27c11c9ef5d42",
+      "sha256": "794cb5faf5b8657075c580f9e8654cb87215d1712bce547babb27c11c9ef5d42",
+      "canvas": [
+        29,
+        22
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_049",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_049.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_049.png",
+      "source_sha256": "179448c2a264678214d8eba5adceefb51dc923b0bcb8ec5fcd19906dadc536e2",
+      "sha256": "179448c2a264678214d8eba5adceefb51dc923b0bcb8ec5fcd19906dadc536e2",
+      "canvas": [
+        44,
+        53
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_050",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_050.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_050.png",
+      "source_sha256": "3994285ea48107a867c81722ae3f5172a495dd56e0a88c5fbe112351a13577fe",
+      "sha256": "3994285ea48107a867c81722ae3f5172a495dd56e0a88c5fbe112351a13577fe",
+      "canvas": [
+        28,
+        23
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_051",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_051.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_051.png",
+      "source_sha256": "ce870e9e74fece7b6f8543a32a4544c533119c1490f337d23d07421d28fa5605",
+      "sha256": "ce870e9e74fece7b6f8543a32a4544c533119c1490f337d23d07421d28fa5605",
+      "canvas": [
+        434,
+        221
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_052",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_052.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_052.png",
+      "source_sha256": "c572a6ef1f796644ae223a045035ad826a5026fb86f6284b31abad609560f811",
+      "sha256": "c572a6ef1f796644ae223a045035ad826a5026fb86f6284b31abad609560f811",
+      "canvas": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_053",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_053.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_053.png",
+      "source_sha256": "bc2fa10f11775f7d17dd61b9eedd72b181e51c33764c6e1760f1c8bcb1eeb945",
+      "sha256": "bc2fa10f11775f7d17dd61b9eedd72b181e51c33764c6e1760f1c8bcb1eeb945",
+      "canvas": [
+        20,
+        17
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_054",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_054.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_054.png",
+      "source_sha256": "c606d8dfae913386c09dbd353cf555724dd31124ee63587b1475f955443df1e1",
+      "sha256": "c606d8dfae913386c09dbd353cf555724dd31124ee63587b1475f955443df1e1",
+      "canvas": [
+        18,
+        17
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_055",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_055.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_055.png",
+      "source_sha256": "e76f58fde03bb661e38473fe951c00b13c1e38f793053e75944d3cb52171a8fa",
+      "sha256": "e76f58fde03bb661e38473fe951c00b13c1e38f793053e75944d3cb52171a8fa",
+      "canvas": [
+        33,
+        25
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_056",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_056.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_056.png",
+      "source_sha256": "6dec98f3df93da6892ae65fa76cb464f98649055fac2d484cf7509ef80df8e19",
+      "sha256": "6dec98f3df93da6892ae65fa76cb464f98649055fac2d484cf7509ef80df8e19",
+      "canvas": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_057",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_057.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_057.png",
+      "source_sha256": "d78d8d73995356b921ecf4b10493d55edef3edaab1882d001283da21d5a55dde",
+      "sha256": "d78d8d73995356b921ecf4b10493d55edef3edaab1882d001283da21d5a55dde",
+      "canvas": [
+        33,
+        26
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_058",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_058.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_058.png",
+      "source_sha256": "042f63f3a195d4f8c9ebcbbadd7e16677a112426663ea20eaf1a76bf30d9bd90",
+      "sha256": "042f63f3a195d4f8c9ebcbbadd7e16677a112426663ea20eaf1a76bf30d9bd90",
+      "canvas": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_059",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_059.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_059.png",
+      "source_sha256": "c666a32467f82726aee0d83fa08f08fdd9bbed11d997b0953a5252d90b5cf4ac",
+      "sha256": "c666a32467f82726aee0d83fa08f08fdd9bbed11d997b0953a5252d90b5cf4ac",
+      "canvas": [
+        156,
+        171
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_060",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_060.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_060.png",
+      "source_sha256": "d663b1ed577d16aa576ce5f23d9aaf6e6a35aac32c30eaa4c68ccbf4215fdc17",
+      "sha256": "d663b1ed577d16aa576ce5f23d9aaf6e6a35aac32c30eaa4c68ccbf4215fdc17",
+      "canvas": [
+        211,
+        144
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_061",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_061.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_061.png",
+      "source_sha256": "2f961ba4ac1b6bff47886c483e6edea7ce11ffe7d440e38f52c28a8c32487242",
+      "sha256": "2f961ba4ac1b6bff47886c483e6edea7ce11ffe7d440e38f52c28a8c32487242",
+      "canvas": [
+        36,
+        27
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_062",
+      "source": "design/s7-4-battle-map-kit/assets/forest/props/s74_forest_sprite_062.png",
+      "target": "res://assets/garden_guard_s7_4/forest/props/s74_forest_sprite_062.png",
+      "source_sha256": "d9e1c94b63e709b8672e1d70f79e7a056158322efd1ed9eee7a0d518a17ed4ca",
+      "sha256": "d9e1c94b63e709b8672e1d70f79e7a056158322efd1ed9eee7a0d518a17ed4ca",
+      "canvas": [
+        168,
+        117
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_063",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_063.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_063.png",
+      "source_sha256": "3e0ed606a6476ee0d989a910accf6afe8267f3195ed8136202e957c0dff93e5f",
+      "sha256": "3e0ed606a6476ee0d989a910accf6afe8267f3195ed8136202e957c0dff93e5f",
+      "canvas": [
+        17,
+        20
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_064",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_064.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_064.png",
+      "source_sha256": "43e5ceff406d3a8c67e4a1aaa153d22be31866efa632a03f98cd1f290c903bf0",
+      "sha256": "43e5ceff406d3a8c67e4a1aaa153d22be31866efa632a03f98cd1f290c903bf0",
+      "canvas": [
+        18,
+        17
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_065",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_065.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_065.png",
+      "source_sha256": "14a2bca4fecab6e9b1e9d9e1ca5512e3c7d5427b3185a44da38df3f7c3f8f6ee",
+      "sha256": "14a2bca4fecab6e9b1e9d9e1ca5512e3c7d5427b3185a44da38df3f7c3f8f6ee",
+      "canvas": [
+        34,
+        27
+      ]
+    },
+    {
+      "id": "s74_forest_sprite_066",
+      "source": "design/s7-4-battle-map-kit/assets/forest/sprites/s74_forest_sprite_066.png",
+      "target": "res://assets/garden_guard_s7_4/forest/sprites/s74_forest_sprite_066.png",
+      "source_sha256": "7e4b8185bc3081d1eeb7daef9ed2457f7ca62f21333231706b07b569d79c0af3",
+      "sha256": "7e4b8185bc3081d1eeb7daef9ed2457f7ca62f21333231706b07b569d79c0af3",
+      "canvas": [
+        20,
+        18
+      ]
+    },
+    {
+      "id": "s74_forest_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/forest/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/forest/terrain.png",
+      "source_sha256": "3105991cbcd08f8c192a04e304ee01896f4b33f71d9f084689ccc9b2bcf2328b",
+      "sha256": "3105991cbcd08f8c192a04e304ee01896f4b33f71d9f084689ccc9b2bcf2328b",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_snow_ground",
+      "source": "design/s7-4-battle-map-kit/assets/snow/ground.png",
+      "target": "res://assets/garden_guard_s7_4/snow/ground.png",
+      "source_sha256": "09cfbd34aea87d82f9689c0fbc1ad6a661eb84587c530e0299fd7ce12d90eeac",
+      "sha256": "09cfbd34aea87d82f9689c0fbc1ad6a661eb84587c530e0299fd7ce12d90eeac",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_snow_hero_bath_steps",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_bath_steps.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_bath_steps.png",
+      "source_sha256": "802a8fe22bb76d47198afd5663f49122b7a398204118678f76c6099610a9719e",
+      "sha256": "802a8fe22bb76d47198afd5663f49122b7a398204118678f76c6099610a9719e",
+      "canvas": [
+        96,
+        70
+      ]
+    },
+    {
+      "id": "s74_snow_hero_cedar_warm_tub",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_cedar_warm_tub.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_cedar_warm_tub.png",
+      "source_sha256": "3b0c22987bd2282e5ff3a1ead58e43c871eb6c3cc196b98f02823fa1682a7da3",
+      "sha256": "3b0c22987bd2282e5ff3a1ead58e43c871eb6c3cc196b98f02823fa1682a7da3",
+      "canvas": [
+        144,
+        172
+      ]
+    },
+    {
+      "id": "s74_snow_hero_frosted_berry_tree",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_frosted_berry_tree.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_frosted_berry_tree.png",
+      "source_sha256": "6ececfa048eece89d0e3a6e61bb1ddb44305b8ebf10672f2da9bf5a6f71a12b7",
+      "sha256": "6ececfa048eece89d0e3a6e61bb1ddb44305b8ebf10672f2da9bf5a6f71a12b7",
+      "canvas": [
+        132,
+        168
+      ]
+    },
+    {
+      "id": "s74_snow_hero_snow_rock",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_snow_rock.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_snow_rock.png",
+      "source_sha256": "8c1c3b0845569d7cb610926f33cb06f87be8ba9dcab33f54f429aa82a54f3ebe",
+      "sha256": "8c1c3b0845569d7cb610926f33cb06f87be8ba9dcab33f54f429aa82a54f3ebe",
+      "canvas": [
+        113,
+        104
+      ]
+    },
+    {
+      "id": "s74_snow_hero_snow_spa_lodge",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_snow_spa_lodge.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_snow_spa_lodge.png",
+      "source_sha256": "3a2c7c0c98ce640c5b723def44ea699032c69462055b5f55120354f72b1aa5af",
+      "sha256": "3a2c7c0c98ce640c5b723def44ea699032c69462055b5f55120354f72b1aa5af",
+      "canvas": [
+        279,
+        211
+      ]
+    },
+    {
+      "id": "s74_snow_hero_warm_porch_lamp",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/hero_warm_porch_lamp.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/hero_warm_porch_lamp.png",
+      "source_sha256": "4a9eb0454fe99036979ff02c703404219dee412312935c8f8d546fb221bf4a90",
+      "sha256": "4a9eb0454fe99036979ff02c703404219dee412312935c8f8d546fb221bf4a90",
+      "canvas": [
+        75,
+        64
+      ]
+    },
+    {
+      "id": "s74_snow_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/snow/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/snow/road_shoulder_tile.png",
+      "source_sha256": "e1518baa97cbabe286cacf8bf158c96304637d70d7e2ce26fee8bbbd6de3ecee",
+      "sha256": "e1518baa97cbabe286cacf8bf158c96304637d70d7e2ce26fee8bbbd6de3ecee",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_snow_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/snow/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/snow/road_tile.png",
+      "source_sha256": "63a1d1971f43e14b2c6b78a22c7ace74ccd4b86491489ac01800834075d89d9e",
+      "sha256": "63a1d1971f43e14b2c6b78a22c7ace74ccd4b86491489ac01800834075d89d9e",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_001",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_001.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_001.png",
+      "source_sha256": "abacbf39bd53f012bd3b8c26d176b191d1ff7059d05a24541b6be470e9f9c51a",
+      "sha256": "abacbf39bd53f012bd3b8c26d176b191d1ff7059d05a24541b6be470e9f9c51a",
+      "canvas": [
+        274,
+        167
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_002.png",
+      "source_sha256": "4e64e691c99905a5e3245cb929d3955acc65037ade0b1294511e0a8b22ccad42",
+      "sha256": "4e64e691c99905a5e3245cb929d3955acc65037ade0b1294511e0a8b22ccad42",
+      "canvas": [
+        12,
+        5
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_003",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_003.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_003.png",
+      "source_sha256": "deeaa45e3266789fcbae1b61785d194d9e69d93f09606475870e2e65356ddebf",
+      "sha256": "deeaa45e3266789fcbae1b61785d194d9e69d93f09606475870e2e65356ddebf",
+      "canvas": [
+        284,
+        172
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_004.png",
+      "source_sha256": "394c90664c6d507e033c795fa30827c25beea229b0163cf2d047b61d9cf23ccb",
+      "sha256": "394c90664c6d507e033c795fa30827c25beea229b0163cf2d047b61d9cf23ccb",
+      "canvas": [
+        212,
+        160
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_005",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_005.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_005.png",
+      "source_sha256": "164182630cc914b6e99e93a7f3b699392e8dfb2e2bd34008d528269a75c9f0e8",
+      "sha256": "164182630cc914b6e99e93a7f3b699392e8dfb2e2bd34008d528269a75c9f0e8",
+      "canvas": [
+        281,
+        151
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_006",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_006.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_006.png",
+      "source_sha256": "6ef9fcd8cf88949cd2b1d05a47df19acea758f433fe88d0560abaac4d234d9f0",
+      "sha256": "6ef9fcd8cf88949cd2b1d05a47df19acea758f433fe88d0560abaac4d234d9f0",
+      "canvas": [
+        86,
+        95
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_007.png",
+      "source_sha256": "9038e1ddccc8fbc16fcc85868791d025c8b879bfc2a32062684fad1b64a8288b",
+      "sha256": "9038e1ddccc8fbc16fcc85868791d025c8b879bfc2a32062684fad1b64a8288b",
+      "canvas": [
+        55,
+        45
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_008.png",
+      "source_sha256": "49ecc20947a45ff183f8346b6e93bbd228c7019e76472d754c51af7b285ea491",
+      "sha256": "49ecc20947a45ff183f8346b6e93bbd228c7019e76472d754c51af7b285ea491",
+      "canvas": [
+        17,
+        15
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_009.png",
+      "source_sha256": "bb8c86f220856e3c6f5b667e8981f0a879658c425314c8fd7dddbc4d1567e011",
+      "sha256": "bb8c86f220856e3c6f5b667e8981f0a879658c425314c8fd7dddbc4d1567e011",
+      "canvas": [
+        52,
+        46
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_010.png",
+      "source_sha256": "23e9e0edb647564a5d48f9344236e1e12ae5aaa265c84f3e95a965fa8ea030ae",
+      "sha256": "23e9e0edb647564a5d48f9344236e1e12ae5aaa265c84f3e95a965fa8ea030ae",
+      "canvas": [
+        59,
+        88
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_011",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_011.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_011.png",
+      "source_sha256": "a3b4293f16c6ab3e4807c47864fc37d9dc7da2fd7347ae3e566c222ce3d3e42f",
+      "sha256": "a3b4293f16c6ab3e4807c47864fc37d9dc7da2fd7347ae3e566c222ce3d3e42f",
+      "canvas": [
+        70,
+        65
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_012.png",
+      "source_sha256": "905f5f84c19d4b6c515b2216e03feefe9970f2ec6ba1d17d8014e1bb363b12b6",
+      "sha256": "905f5f84c19d4b6c515b2216e03feefe9970f2ec6ba1d17d8014e1bb363b12b6",
+      "canvas": [
+        474,
+        248
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_013",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_013.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_013.png",
+      "source_sha256": "e495bb8422d4f70b8ac658ae0bb695c4c14e9a38032cc61f99d6246187e3a65f",
+      "sha256": "e495bb8422d4f70b8ac658ae0bb695c4c14e9a38032cc61f99d6246187e3a65f",
+      "canvas": [
+        391,
+        242
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_014.png",
+      "source_sha256": "091295922126cdbb9abd519f96003b26e8334e9fa23f3ee3dffe6c8c3a864688",
+      "sha256": "091295922126cdbb9abd519f96003b26e8334e9fa23f3ee3dffe6c8c3a864688",
+      "canvas": [
+        22,
+        17
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_015",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_015.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_015.png",
+      "source_sha256": "20b6f848e31b00c8c3a4271e46208ee178ddb4601c769ef110f1b7549fd377ed",
+      "sha256": "20b6f848e31b00c8c3a4271e46208ee178ddb4601c769ef110f1b7549fd377ed",
+      "canvas": [
+        26,
+        24
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_016",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_016.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_016.png",
+      "source_sha256": "bf8a07cc9260cfbd73bd25c5bd60d5452457be8b6dd05a24b93d23b0fa932af0",
+      "sha256": "bf8a07cc9260cfbd73bd25c5bd60d5452457be8b6dd05a24b93d23b0fa932af0",
+      "canvas": [
+        95,
+        205
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_017",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_017.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_017.png",
+      "source_sha256": "030bb3eb1ec7d1557d1c5076e3a3bea7f05712d9ba5da50e84e6377f75bf9c0d",
+      "sha256": "030bb3eb1ec7d1557d1c5076e3a3bea7f05712d9ba5da50e84e6377f75bf9c0d",
+      "canvas": [
+        30,
+        27
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_018.png",
+      "source_sha256": "aa92f6458f73e6e12f93569d8b53424249265980f8e50de22871224bc3c79f3f",
+      "sha256": "aa92f6458f73e6e12f93569d8b53424249265980f8e50de22871224bc3c79f3f",
+      "canvas": [
+        27,
+        23
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_019.png",
+      "source_sha256": "6b8d0dcd21d0f0ec5b3e8b5c792d26e073c4982febf2b3f842d4f22000d7ffc2",
+      "sha256": "6b8d0dcd21d0f0ec5b3e8b5c792d26e073c4982febf2b3f842d4f22000d7ffc2",
+      "canvas": [
+        18,
+        18
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_020",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_020.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_020.png",
+      "source_sha256": "effd517612d64994bb44a3fd4f546e483b9aa1da02fe050eb655a3578a8250b4",
+      "sha256": "effd517612d64994bb44a3fd4f546e483b9aa1da02fe050eb655a3578a8250b4",
+      "canvas": [
+        26,
+        28
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_021",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_021.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_021.png",
+      "source_sha256": "e41d8a910ae1341f67cf18f96d29d4c0ddd2513b5e7c0f1a75948c176e5fab96",
+      "sha256": "e41d8a910ae1341f67cf18f96d29d4c0ddd2513b5e7c0f1a75948c176e5fab96",
+      "canvas": [
+        20,
+        17
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_022",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_022.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_022.png",
+      "source_sha256": "fe6bce9ad468b5b6dedcc60ce32a98649e3811b14bbba0f25b1d514b6bd4eb58",
+      "sha256": "fe6bce9ad468b5b6dedcc60ce32a98649e3811b14bbba0f25b1d514b6bd4eb58",
+      "canvas": [
+        24,
+        23
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_023",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_023.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_023.png",
+      "source_sha256": "fddd9d40c89ffcc2c7a35b7015c36f39affcb64aa0729750258fec09c5327205",
+      "sha256": "fddd9d40c89ffcc2c7a35b7015c36f39affcb64aa0729750258fec09c5327205",
+      "canvas": [
+        29,
+        30
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_024",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_024.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_024.png",
+      "source_sha256": "fb170fd1e61fb76e00d11b783948b7fd0e66dd59dde9465148847d1ad29c2b17",
+      "sha256": "fb170fd1e61fb76e00d11b783948b7fd0e66dd59dde9465148847d1ad29c2b17",
+      "canvas": [
+        229,
+        285
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_025",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_025.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_025.png",
+      "source_sha256": "0a0287520aa1db7d11ebe32f08a1a3d870e31b1544f9421eabeec515ba4cbccf",
+      "sha256": "0a0287520aa1db7d11ebe32f08a1a3d870e31b1544f9421eabeec515ba4cbccf",
+      "canvas": [
+        59,
+        55
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_026",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_026.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_026.png",
+      "source_sha256": "9ca8582697d01745af6bef1819b513d7b398a71dd982afa957b4116f92904a1f",
+      "sha256": "9ca8582697d01745af6bef1819b513d7b398a71dd982afa957b4116f92904a1f",
+      "canvas": [
+        32,
+        28
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_027",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_027.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_027.png",
+      "source_sha256": "b590530e6a76ed869f7b7e88c8ed006100f800ea4ab2d717fb4fc9f278eda9df",
+      "sha256": "b590530e6a76ed869f7b7e88c8ed006100f800ea4ab2d717fb4fc9f278eda9df",
+      "canvas": [
+        26,
+        29
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_028",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_028.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_028.png",
+      "source_sha256": "00e6ab2e63af8e212efd7c29c7ad956ec28c00de89862fb99061ca2d8c388be6",
+      "sha256": "00e6ab2e63af8e212efd7c29c7ad956ec28c00de89862fb99061ca2d8c388be6",
+      "canvas": [
+        32,
+        20
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_029",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_029.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_029.png",
+      "source_sha256": "62877c663655b6e72a5c0b14af632a3e58d675a83f7544feb6c8a3497d30ad36",
+      "sha256": "62877c663655b6e72a5c0b14af632a3e58d675a83f7544feb6c8a3497d30ad36",
+      "canvas": [
+        48,
+        50
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_030",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_030.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_030.png",
+      "source_sha256": "30d6f0c081b120dc37d7016ea7c6021a47709c555d846fab35a445db0423d905",
+      "sha256": "30d6f0c081b120dc37d7016ea7c6021a47709c555d846fab35a445db0423d905",
+      "canvas": [
+        86,
+        103
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_031",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_031.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_031.png",
+      "source_sha256": "5522e758e6ad064162200df5459e21c72ca8895d1054552a42cd24fb006426b1",
+      "sha256": "5522e758e6ad064162200df5459e21c72ca8895d1054552a42cd24fb006426b1",
+      "canvas": [
+        96,
+        159
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_032",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_032.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_032.png",
+      "source_sha256": "d40ecfdc497626968cd730d16e664af70ac0741fea2fe9dd17eb51f8d23891ab",
+      "sha256": "d40ecfdc497626968cd730d16e664af70ac0741fea2fe9dd17eb51f8d23891ab",
+      "canvas": [
+        85,
+        88
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_033",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_033.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_033.png",
+      "source_sha256": "ee0df0711ac007629b748c56c0ac3eb6e21400f3fc4ac79948dbc065ae14015e",
+      "sha256": "ee0df0711ac007629b748c56c0ac3eb6e21400f3fc4ac79948dbc065ae14015e",
+      "canvas": [
+        82,
+        94
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_034",
+      "source": "design/s7-4-battle-map-kit/assets/snow/props/s74_snow_sprite_034.png",
+      "target": "res://assets/garden_guard_s7_4/snow/props/s74_snow_sprite_034.png",
+      "source_sha256": "532973dc81a5799c35c358e869db58aa2ea67fc77db3cbbe9283b0408c59d03c",
+      "sha256": "532973dc81a5799c35c358e869db58aa2ea67fc77db3cbbe9283b0408c59d03c",
+      "canvas": [
+        100,
+        98
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_035",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_035.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_035.png",
+      "source_sha256": "d2c0b7f8685def1073d08711d55f91dccb7581d547751415bf8ad5fc90d18b06",
+      "sha256": "d2c0b7f8685def1073d08711d55f91dccb7581d547751415bf8ad5fc90d18b06",
+      "canvas": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_036",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_036.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_036.png",
+      "source_sha256": "5b73c89ae69b30de4ce85eb5f6b852c65a7ea43514351c7b68e830604dd51104",
+      "sha256": "5b73c89ae69b30de4ce85eb5f6b852c65a7ea43514351c7b68e830604dd51104",
+      "canvas": [
+        22,
+        19
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_037",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_037.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_037.png",
+      "source_sha256": "a3333b9a53afdd59cb6a83ce81ea2e5ea7e85a0dd6fa19ae9f20d1b2cabfc070",
+      "sha256": "a3333b9a53afdd59cb6a83ce81ea2e5ea7e85a0dd6fa19ae9f20d1b2cabfc070",
+      "canvas": [
+        27,
+        18
+      ]
+    },
+    {
+      "id": "s74_snow_sprite_038",
+      "source": "design/s7-4-battle-map-kit/assets/snow/sprites/s74_snow_sprite_038.png",
+      "target": "res://assets/garden_guard_s7_4/snow/sprites/s74_snow_sprite_038.png",
+      "source_sha256": "a1aaad01da817b214e33a8e6e752bac1767fd878d731b7cc0632a167b30b1f18",
+      "sha256": "a1aaad01da817b214e33a8e6e752bac1767fd878d731b7cc0632a167b30b1f18",
+      "canvas": [
+        27,
+        25
+      ]
+    },
+    {
+      "id": "s74_snow_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/snow/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/snow/terrain.png",
+      "source_sha256": "27fff7cf6f3196f9ef20eb764f9164cd07df3c328fd53295b91f416070300105",
+      "sha256": "27fff7cf6f3196f9ef20eb764f9164cd07df3c328fd53295b91f416070300105",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_spring_ground",
+      "source": "design/s7-4-battle-map-kit/assets/spring/ground.png",
+      "target": "res://assets/garden_guard_s7_4/spring/ground.png",
+      "source_sha256": "3c68b9b1dc8573b8deb86e9ef5bab8afebf23da961b72ea8342e243d81b9aca7",
+      "sha256": "3c68b9b1dc8573b8deb86e9ef5bab8afebf23da961b72ea8342e243d81b9aca7",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_spring_hero_garden_flower",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_garden_flower.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_garden_flower.png",
+      "source_sha256": "21815b1f5388774a590014a3af66dc34736a521db3e5a31cebba653d565f3745",
+      "sha256": "21815b1f5388774a590014a3af66dc34736a521db3e5a31cebba653d565f3745",
+      "canvas": [
+        67,
+        46
+      ]
+    },
+    {
+      "id": "s74_spring_hero_nursery_bed",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_nursery_bed.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_nursery_bed.png",
+      "source_sha256": "d9e9dcd2e2f60f94358d9f565440f241d0c756e62ff6712c8ceceaf1f46f3e1b",
+      "sha256": "d9e9dcd2e2f60f94358d9f565440f241d0c756e62ff6712c8ceceaf1f46f3e1b",
+      "canvas": [
+        217,
+        110
+      ]
+    },
+    {
+      "id": "s74_spring_hero_pale_boundary",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_pale_boundary.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_pale_boundary.png",
+      "source_sha256": "d7e7e4e1b1916d6a8279b835b35617063d95ce8aad4395fb9ef18fdeb0947be2",
+      "sha256": "d7e7e4e1b1916d6a8279b835b35617063d95ce8aad4395fb9ef18fdeb0947be2",
+      "canvas": [
+        146,
+        25
+      ]
+    },
+    {
+      "id": "s74_spring_hero_pear_blossom",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_pear_blossom.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_pear_blossom.png",
+      "source_sha256": "c664a1d921b53811dab1fd5a8a32406548cecba74244a8cbea8d6bc9226b7dd1",
+      "sha256": "c664a1d921b53811dab1fd5a8a32406548cecba74244a8cbea8d6bc9226b7dd1",
+      "canvas": [
+        160,
+        171
+      ]
+    },
+    {
+      "id": "s74_spring_hero_propagation_house",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_propagation_house.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_propagation_house.png",
+      "source_sha256": "563ee7b2a9948a4abf8dcc6d911667cf3d07c6d670eaa22d1898082775d21016",
+      "sha256": "563ee7b2a9948a4abf8dcc6d911667cf3d07c6d670eaa22d1898082775d21016",
+      "canvas": [
+        291,
+        179
+      ]
+    },
+    {
+      "id": "s74_spring_hero_spring_pear",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/hero_spring_pear.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/hero_spring_pear.png",
+      "source_sha256": "e0da901a593545a22a0a7c55b29808571968ce8f1c79b0ccef8b67888c379e70",
+      "sha256": "e0da901a593545a22a0a7c55b29808571968ce8f1c79b0ccef8b67888c379e70",
+      "canvas": [
+        146,
+        156
+      ]
+    },
+    {
+      "id": "s74_spring_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/spring/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/spring/road_shoulder_tile.png",
+      "source_sha256": "84ccb6cdf4bbbffe619a5e5298dc95da774cf96ed83190957f4fb5061565a88a",
+      "sha256": "84ccb6cdf4bbbffe619a5e5298dc95da774cf96ed83190957f4fb5061565a88a",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_spring_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/spring/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/spring/road_tile.png",
+      "source_sha256": "10e6d94df6a9f3e3a57ef65be6573fb763569e600edaaece4a94a8c4f1e5e15b",
+      "sha256": "10e6d94df6a9f3e3a57ef65be6573fb763569e600edaaece4a94a8c4f1e5e15b",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_001",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_001.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_001.png",
+      "source_sha256": "eeba88985af2fdb77828afdd3fbb6ba6ab4ec31833ff8aeffa46754cafab2701",
+      "sha256": "eeba88985af2fdb77828afdd3fbb6ba6ab4ec31833ff8aeffa46754cafab2701",
+      "canvas": [
+        201,
+        195
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_002.png",
+      "source_sha256": "c0b60b1bc1060a907a56f659b96bcb79b90e666caad938ffb11985e7df6b2f14",
+      "sha256": "c0b60b1bc1060a907a56f659b96bcb79b90e666caad938ffb11985e7df6b2f14",
+      "canvas": [
+        150,
+        196
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_003",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_003.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_003.png",
+      "source_sha256": "55d311b2e003648a2d03252a2b845ac89d59ad1232a49f86329e5b5de19f4b2e",
+      "sha256": "55d311b2e003648a2d03252a2b845ac89d59ad1232a49f86329e5b5de19f4b2e",
+      "canvas": [
+        131,
+        115
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_004.png",
+      "source_sha256": "ff791ed811d4e2c8cbe578c9af2d47ec07df5d4ba9ecbe580ac3fb4a2c828c3c",
+      "sha256": "ff791ed811d4e2c8cbe578c9af2d47ec07df5d4ba9ecbe580ac3fb4a2c828c3c",
+      "canvas": [
+        114,
+        120
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_005",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_005.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_005.png",
+      "source_sha256": "b84fe7bf10c04ff0d928de47ddf5ac46f9f486aeeff3fa3ccf079bb7746a0ddd",
+      "sha256": "b84fe7bf10c04ff0d928de47ddf5ac46f9f486aeeff3fa3ccf079bb7746a0ddd",
+      "canvas": [
+        423,
+        214
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_006",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_006.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_006.png",
+      "source_sha256": "3489f778191ddf10030ddadc675ecdd49c43d4db77adc30a1051174208acd392",
+      "sha256": "3489f778191ddf10030ddadc675ecdd49c43d4db77adc30a1051174208acd392",
+      "canvas": [
+        126,
+        196
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_007.png",
+      "source_sha256": "73f27f23623b84b9dcaf64d0b7b5bd0a4a2d80d3f187cddba90eb5a9d884ce61",
+      "sha256": "73f27f23623b84b9dcaf64d0b7b5bd0a4a2d80d3f187cddba90eb5a9d884ce61",
+      "canvas": [
+        181,
+        81
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_008.png",
+      "source_sha256": "def81e48983fe52d414882943c22ec15360ed192629a20e0574ebca5ecc6885a",
+      "sha256": "def81e48983fe52d414882943c22ec15360ed192629a20e0574ebca5ecc6885a",
+      "canvas": [
+        41,
+        40
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_009.png",
+      "source_sha256": "32dae3c1c43d8e3b18ae14476716c1361217f8e0d64e890413769e760d0e3734",
+      "sha256": "32dae3c1c43d8e3b18ae14476716c1361217f8e0d64e890413769e760d0e3734",
+      "canvas": [
+        21,
+        20
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_010.png",
+      "source_sha256": "270f6d3c9b305b87ed39f1fe47a2db91b9e82c4952a7b09bdb279a298c6eb02f",
+      "sha256": "270f6d3c9b305b87ed39f1fe47a2db91b9e82c4952a7b09bdb279a298c6eb02f",
+      "canvas": [
+        18,
+        19
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_011",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_011.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_011.png",
+      "source_sha256": "3ec2aedb7fb82d2b9d878928f39b8790cf9a66f18e137867192ab15cb4140050",
+      "sha256": "3ec2aedb7fb82d2b9d878928f39b8790cf9a66f18e137867192ab15cb4140050",
+      "canvas": [
+        16,
+        28
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_012.png",
+      "source_sha256": "9f58ded0ee9f0eb4ead749e950c66f2dfb7a15738330c2b757c47c556ce042a1",
+      "sha256": "9f58ded0ee9f0eb4ead749e950c66f2dfb7a15738330c2b757c47c556ce042a1",
+      "canvas": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_013",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_013.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_013.png",
+      "source_sha256": "a80024b409220f3d6335346e59c01293d7f0d07eeb79fc105794b7ffd16a92fe",
+      "sha256": "a80024b409220f3d6335346e59c01293d7f0d07eeb79fc105794b7ffd16a92fe",
+      "canvas": [
+        167,
+        43
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_014.png",
+      "source_sha256": "71b220091a0055229f8efd5fbcb2794b929c9985f52fb1a78b06ae197a5753dc",
+      "sha256": "71b220091a0055229f8efd5fbcb2794b929c9985f52fb1a78b06ae197a5753dc",
+      "canvas": [
+        23,
+        19
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_015",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_015.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_015.png",
+      "source_sha256": "9cb9dc03397f36acbbb963c3fb0b6c38620dbef27cb141895ba0bb875b8e8590",
+      "sha256": "9cb9dc03397f36acbbb963c3fb0b6c38620dbef27cb141895ba0bb875b8e8590",
+      "canvas": [
+        255,
+        141
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_016",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_016.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_016.png",
+      "source_sha256": "6018997b981e537c1be22fe5cdd9b5d3f4259c903551269ba83792187e38746f",
+      "sha256": "6018997b981e537c1be22fe5cdd9b5d3f4259c903551269ba83792187e38746f",
+      "canvas": [
+        18,
+        11
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_017",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_017.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_017.png",
+      "source_sha256": "97c042dd71a01a68344c97bb301e51012d6b3574a9c2721c6c48ee81720ae712",
+      "sha256": "97c042dd71a01a68344c97bb301e51012d6b3574a9c2721c6c48ee81720ae712",
+      "canvas": [
+        20,
+        27
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_018.png",
+      "source_sha256": "73d6adb84713c974bdf904705327e52916f1ba7871be93c238f18045c16644fa",
+      "sha256": "73d6adb84713c974bdf904705327e52916f1ba7871be93c238f18045c16644fa",
+      "canvas": [
+        249,
+        138
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_019.png",
+      "source_sha256": "7637eef738a404abc153bbaaf177cf8507af077b85e80614775edc471d5deb8b",
+      "sha256": "7637eef738a404abc153bbaaf177cf8507af077b85e80614775edc471d5deb8b",
+      "canvas": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_020",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_020.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_020.png",
+      "source_sha256": "7e2a2d86cae2cde4f2131548524cdbc8b907df338e996c7261c9107e79f7a2a0",
+      "sha256": "7e2a2d86cae2cde4f2131548524cdbc8b907df338e996c7261c9107e79f7a2a0",
+      "canvas": [
+        22,
+        39
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_021",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_021.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_021.png",
+      "source_sha256": "a7e529549a03451920c7c073bd8370cbceefe8c2152ad77b7797c348100ac18a",
+      "sha256": "a7e529549a03451920c7c073bd8370cbceefe8c2152ad77b7797c348100ac18a",
+      "canvas": [
+        25,
+        23
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_022",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_022.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_022.png",
+      "source_sha256": "56aea34a8840969d338a156a4cb5f68f9320aaa477394472bdc4c1b2a4fbf1cf",
+      "sha256": "56aea34a8840969d338a156a4cb5f68f9320aaa477394472bdc4c1b2a4fbf1cf",
+      "canvas": [
+        33,
+        36
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_023",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_023.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_023.png",
+      "source_sha256": "38a21b6c4bb1c44f99b2638b904a7a86c9cf0d2546d1e83e4cdadb04eb51e026",
+      "sha256": "38a21b6c4bb1c44f99b2638b904a7a86c9cf0d2546d1e83e4cdadb04eb51e026",
+      "canvas": [
+        16,
+        23
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_024",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_024.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_024.png",
+      "source_sha256": "4ac592db6c27c06867c5e0129daa758734b28c6c6e6678ccc4defdc70fc3ef7c",
+      "sha256": "4ac592db6c27c06867c5e0129daa758734b28c6c6e6678ccc4defdc70fc3ef7c",
+      "canvas": [
+        112,
+        46
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_025",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_025.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_025.png",
+      "source_sha256": "64a3c2ea76904195039accbbd7b2509448bcaa9e459855c22cbdf2b58e55bb86",
+      "sha256": "64a3c2ea76904195039accbbd7b2509448bcaa9e459855c22cbdf2b58e55bb86",
+      "canvas": [
+        30,
+        18
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_026",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_026.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_026.png",
+      "source_sha256": "0fe47d68d8e62d2ad87457cc1e775dac60c1e047cdcf702de5f9f113392c684b",
+      "sha256": "0fe47d68d8e62d2ad87457cc1e775dac60c1e047cdcf702de5f9f113392c684b",
+      "canvas": [
+        28,
+        25
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_027",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_027.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_027.png",
+      "source_sha256": "7f72bed951fe2bdf4a9ef535b5ee9ef821bc7893eed02fb55275dfbfa2ee95fe",
+      "sha256": "7f72bed951fe2bdf4a9ef535b5ee9ef821bc7893eed02fb55275dfbfa2ee95fe",
+      "canvas": [
+        15,
+        14
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_028",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_028.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_028.png",
+      "source_sha256": "be3ae89bcc84b4f9b87049ac9bc9dc3f467937be1b06dec1743f13055ed6902a",
+      "sha256": "be3ae89bcc84b4f9b87049ac9bc9dc3f467937be1b06dec1743f13055ed6902a",
+      "canvas": [
+        18,
+        16
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_029",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_029.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_029.png",
+      "source_sha256": "22c687fd8e9901b3bfc871a06400d15a2cc165fbdeb9d1b37f65e8ba27abadf4",
+      "sha256": "22c687fd8e9901b3bfc871a06400d15a2cc165fbdeb9d1b37f65e8ba27abadf4",
+      "canvas": [
+        25,
+        27
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_030",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_030.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_030.png",
+      "source_sha256": "33229517a4c695249fc1d4c150b738077fe3d11401e4380c80cfe697fee1cd6d",
+      "sha256": "33229517a4c695249fc1d4c150b738077fe3d11401e4380c80cfe697fee1cd6d",
+      "canvas": [
+        851,
+        223
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_031",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_031.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_031.png",
+      "source_sha256": "43fbb18b975bee7df0ba8c64768c4bdf295360ac3f2bf123a5aa7f409e0b4269",
+      "sha256": "43fbb18b975bee7df0ba8c64768c4bdf295360ac3f2bf123a5aa7f409e0b4269",
+      "canvas": [
+        183,
+        169
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_032",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_032.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_032.png",
+      "source_sha256": "83955e937cd77a692989e3b10ae844f8d88827be6fa8ecf96a168ba6961969d0",
+      "sha256": "83955e937cd77a692989e3b10ae844f8d88827be6fa8ecf96a168ba6961969d0",
+      "canvas": [
+        26,
+        36
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_033",
+      "source": "design/s7-4-battle-map-kit/assets/spring/props/s74_spring_sprite_033.png",
+      "target": "res://assets/garden_guard_s7_4/spring/props/s74_spring_sprite_033.png",
+      "source_sha256": "99e7631390ccf65722f6e271acf3ae4acf005eeb3f1202a48f590987cc316a68",
+      "sha256": "99e7631390ccf65722f6e271acf3ae4acf005eeb3f1202a48f590987cc316a68",
+      "canvas": [
+        126,
+        131
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_034",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_034.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_034.png",
+      "source_sha256": "24aafbcbc15950d7453ecafc299fa9ce8ef9866f7cda3cbc785e085e9055fc05",
+      "sha256": "24aafbcbc15950d7453ecafc299fa9ce8ef9866f7cda3cbc785e085e9055fc05",
+      "canvas": [
+        25,
+        21
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_035",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_035.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_035.png",
+      "source_sha256": "46d5e85b2dba9e4e645f948ceb5c08bb0e2ba4095feee35fd9bbd1503c910af6",
+      "sha256": "46d5e85b2dba9e4e645f948ceb5c08bb0e2ba4095feee35fd9bbd1503c910af6",
+      "canvas": [
+        19,
+        16
+      ]
+    },
+    {
+      "id": "s74_spring_sprite_036",
+      "source": "design/s7-4-battle-map-kit/assets/spring/sprites/s74_spring_sprite_036.png",
+      "target": "res://assets/garden_guard_s7_4/spring/sprites/s74_spring_sprite_036.png",
+      "source_sha256": "bff600ade1b666e0cb27eb8cbf358e43b33081612e0931b9f6d921038f025615",
+      "sha256": "bff600ade1b666e0cb27eb8cbf358e43b33081612e0931b9f6d921038f025615",
+      "canvas": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "s74_spring_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/spring/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/spring/terrain.png",
+      "source_sha256": "dafb4374e988734fe528fd904a97381009b54509d223ea4ffa2bdc8e7de8d244",
+      "sha256": "dafb4374e988734fe528fd904a97381009b54509d223ea4ffa2bdc8e7de8d244",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_summer_bridge_tile",
+      "source": "design/s7-4-battle-map-kit/assets/summer/bridge_tile.png",
+      "target": "res://assets/garden_guard_s7_4/summer/bridge_tile.png",
+      "source_sha256": "018ca72473d43eb7f8bf9925c463f31b957e10e4c27b2ed641dd60f85311dfb9",
+      "sha256": "018ca72473d43eb7f8bf9925c463f31b957e10e4c27b2ed641dd60f85311dfb9",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_summer_ground",
+      "source": "design/s7-4-battle-map-kit/assets/summer/ground.png",
+      "target": "res://assets/garden_guard_s7_4/summer/ground.png",
+      "source_sha256": "58a1231971361ab77f7dbae40e4c4b1501e4e58f762c6c140a49146d512612e7",
+      "sha256": "58a1231971361ab77f7dbae40e4c4b1501e4e58f762c6c140a49146d512612e7",
+      "canvas": [
+        960,
+        560
+      ]
+    },
+    {
+      "id": "s74_summer_hero_blue_roof_shed",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/hero_blue_roof_shed.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/hero_blue_roof_shed.png",
+      "source_sha256": "a49c4dc2273d7f109504cde54410e6bdcdd3acff6ede8a9c8045fdba37ae7225",
+      "sha256": "a49c4dc2273d7f109504cde54410e6bdcdd3acff6ede8a9c8045fdba37ae7225",
+      "canvas": [
+        141,
+        135
+      ]
+    },
+    {
+      "id": "s74_summer_hero_reed_clump",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/hero_reed_clump.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/hero_reed_clump.png",
+      "source_sha256": "f15e7f9917ab9bcd0d86f169ad15786bbff4abdfc3b78ca56f6d2874e8c5d398",
+      "sha256": "f15e7f9917ab9bcd0d86f169ad15786bbff4abdfc3b78ca56f6d2874e8c5d398",
+      "canvas": [
+        63,
+        53
+      ]
+    },
+    {
+      "id": "s74_summer_hero_riverside_willow",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/hero_riverside_willow.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/hero_riverside_willow.png",
+      "source_sha256": "e1aa16dce31d861261b7f014f7b3e4c126fe9136bbd1d5dd1f05496273c05c71",
+      "sha256": "e1aa16dce31d861261b7f014f7b3e4c126fe9136bbd1d5dd1f05496273c05c71",
+      "canvas": [
+        165,
+        165
+      ]
+    },
+    {
+      "id": "s74_summer_hero_smooth_stone",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/hero_smooth_stone.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/hero_smooth_stone.png",
+      "source_sha256": "a1d929fe923ed92a32b07610a7200b636ceea34be446a8498a54b700f10cfbe0",
+      "sha256": "a1d929fe923ed92a32b07610a7200b636ceea34be446a8498a54b700f10cfbe0",
+      "canvas": [
+        70,
+        62
+      ]
+    },
+    {
+      "id": "s74_summer_road_shoulder_tile",
+      "source": "design/s7-4-battle-map-kit/assets/summer/road_shoulder_tile.png",
+      "target": "res://assets/garden_guard_s7_4/summer/road_shoulder_tile.png",
+      "source_sha256": "1bf88538a9b77659df5a4ab02babbc7029e9a2b7370f0f066999d9f9c8c29163",
+      "sha256": "1bf88538a9b77659df5a4ab02babbc7029e9a2b7370f0f066999d9f9c8c29163",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_summer_road_tile",
+      "source": "design/s7-4-battle-map-kit/assets/summer/road_tile.png",
+      "target": "res://assets/garden_guard_s7_4/summer/road_tile.png",
+      "source_sha256": "b245724d02141573eb9f20c37f52216619e05471784bfe2073414a6d6d2e0aec",
+      "sha256": "b245724d02141573eb9f20c37f52216619e05471784bfe2073414a6d6d2e0aec",
+      "canvas": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_001",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_001.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_001.png",
+      "source_sha256": "478ef2872dffae93711fbfcb261e5db68221bb3cfc6927d4e89531740610da4f",
+      "sha256": "478ef2872dffae93711fbfcb261e5db68221bb3cfc6927d4e89531740610da4f",
+      "canvas": [
+        121,
+        170
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_002",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_002.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_002.png",
+      "source_sha256": "f9f4ee8e7adf65547f5cadff789f3a71debdf967e317a44c5cac9819907d42f5",
+      "sha256": "f9f4ee8e7adf65547f5cadff789f3a71debdf967e317a44c5cac9819907d42f5",
+      "canvas": [
+        58,
+        44
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_003",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_003.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_003.png",
+      "source_sha256": "a02b320faabc759bb5af3bc78b58341fa1451d1f2702b954a3ccd35f95fffbd0",
+      "sha256": "a02b320faabc759bb5af3bc78b58341fa1451d1f2702b954a3ccd35f95fffbd0",
+      "canvas": [
+        111,
+        105
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_004",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_004.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_004.png",
+      "source_sha256": "37cd281bae5aaa1c4d6dc732f033f1debf252f5b8c4a05908a6efbdb12761228",
+      "sha256": "37cd281bae5aaa1c4d6dc732f033f1debf252f5b8c4a05908a6efbdb12761228",
+      "canvas": [
+        136,
+        116
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_005",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_005.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_005.png",
+      "source_sha256": "c6857c27a13381efaf952783aa468c30a54d2869974cc3a3faa1dc642a3ad62f",
+      "sha256": "c6857c27a13381efaf952783aa468c30a54d2869974cc3a3faa1dc642a3ad62f",
+      "canvas": [
+        118,
+        146
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_006",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_006.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_006.png",
+      "source_sha256": "2903c6e77d593ce11cbec231bc6f7f2bded2ce8ea6f5fa022e964f4695dd181e",
+      "sha256": "2903c6e77d593ce11cbec231bc6f7f2bded2ce8ea6f5fa022e964f4695dd181e",
+      "canvas": [
+        121,
+        122
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_007",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_007.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_007.png",
+      "source_sha256": "67d67f2da4de454a0da040d9c8572a9e879f277825d3121fae1582cf2237eb6a",
+      "sha256": "67d67f2da4de454a0da040d9c8572a9e879f277825d3121fae1582cf2237eb6a",
+      "canvas": [
+        120,
+        121
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_008",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_008.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_008.png",
+      "source_sha256": "7b00ba7a5038c547f36f7d8e4b363662f7e95b6528a5ff623ab3414ce0d8eed7",
+      "sha256": "7b00ba7a5038c547f36f7d8e4b363662f7e95b6528a5ff623ab3414ce0d8eed7",
+      "canvas": [
+        19,
+        16
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_009",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_009.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_009.png",
+      "source_sha256": "eacf3dbf3a01f4f8dc06fe3400a6975f34de3653c99287176b997f2c48c590d3",
+      "sha256": "eacf3dbf3a01f4f8dc06fe3400a6975f34de3653c99287176b997f2c48c590d3",
+      "canvas": [
+        36,
+        28
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_010",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_010.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_010.png",
+      "source_sha256": "39adc72099efa469cf9cc2d477d2a811585dbdbc2ca1e341748ef4b5758b92d2",
+      "sha256": "39adc72099efa469cf9cc2d477d2a811585dbdbc2ca1e341748ef4b5758b92d2",
+      "canvas": [
+        208,
+        140
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_011",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_011.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_011.png",
+      "source_sha256": "e260132bb2d71d4cf0fb7df7ab5d452893beae85bd362966bff3895e3741f5db",
+      "sha256": "e260132bb2d71d4cf0fb7df7ab5d452893beae85bd362966bff3895e3741f5db",
+      "canvas": [
+        42,
+        48
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_012",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_012.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_012.png",
+      "source_sha256": "2181a348717000fc7099cc168e7b62100d777a4a9007a8ea262454029b97345d",
+      "sha256": "2181a348717000fc7099cc168e7b62100d777a4a9007a8ea262454029b97345d",
+      "canvas": [
+        112,
+        124
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_013",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_013.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_013.png",
+      "source_sha256": "58a4b569b30a9d073495d119fc60c514f4248f78df3b7f9bd70fb71e31c5b8ad",
+      "sha256": "58a4b569b30a9d073495d119fc60c514f4248f78df3b7f9bd70fb71e31c5b8ad",
+      "canvas": [
+        40,
+        50
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_014",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_014.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_014.png",
+      "source_sha256": "451ef3bd63b437772b6be1d21441c82ea7e1e80ba01949f9322f8b75863bf7e6",
+      "sha256": "451ef3bd63b437772b6be1d21441c82ea7e1e80ba01949f9322f8b75863bf7e6",
+      "canvas": [
+        34,
+        40
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_015",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_015.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_015.png",
+      "source_sha256": "69384a8f6f4b247d9db005ffe1d5bb719cdebd270fd84ed0ed736f62c4bd2add",
+      "sha256": "69384a8f6f4b247d9db005ffe1d5bb719cdebd270fd84ed0ed736f62c4bd2add",
+      "canvas": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_016",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_016.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_016.png",
+      "source_sha256": "91d7ed0a25870075a2977bc1c86ab03f977f97ce830262806e48569dd98c598f",
+      "sha256": "91d7ed0a25870075a2977bc1c86ab03f977f97ce830262806e48569dd98c598f",
+      "canvas": [
+        18,
+        21
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_017",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_017.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_017.png",
+      "source_sha256": "ba9fefe0fd4fb1c396186aa9cce1b792407b41f744eee676f67e5fc2df31fcc4",
+      "sha256": "ba9fefe0fd4fb1c396186aa9cce1b792407b41f744eee676f67e5fc2df31fcc4",
+      "canvas": [
+        28,
+        33
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_018",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_018.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_018.png",
+      "source_sha256": "f113fed5e48e6a2f3dc0954d1517a2b4f00d97f2c4baa050bd9a2e7d3f4e8f3e",
+      "sha256": "f113fed5e48e6a2f3dc0954d1517a2b4f00d97f2c4baa050bd9a2e7d3f4e8f3e",
+      "canvas": [
+        19,
+        23
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_019",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_019.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_019.png",
+      "source_sha256": "62a4ef1a92af26c002b36a11eb79713547c1da7b1f93456ae05512eebf196e20",
+      "sha256": "62a4ef1a92af26c002b36a11eb79713547c1da7b1f93456ae05512eebf196e20",
+      "canvas": [
+        44,
+        33
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_020",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_020.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_020.png",
+      "source_sha256": "2adc8bfa7a0d2f7fdaae71bbd06e21289c493b7ca1ea1b4135e46eb0e8b915da",
+      "sha256": "2adc8bfa7a0d2f7fdaae71bbd06e21289c493b7ca1ea1b4135e46eb0e8b915da",
+      "canvas": [
+        36,
+        37
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_021",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_021.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_021.png",
+      "source_sha256": "ad395d9db6a7f24986ff6d1edbfdf6bea2167aad0a16e6202893557d73731bcb",
+      "sha256": "ad395d9db6a7f24986ff6d1edbfdf6bea2167aad0a16e6202893557d73731bcb",
+      "canvas": [
+        40,
+        56
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_022",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_022.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_022.png",
+      "source_sha256": "eaaeaee802822cdc10b4adc49c975747ec1d77e3d9303f709535f82b9a27a9a9",
+      "sha256": "eaaeaee802822cdc10b4adc49c975747ec1d77e3d9303f709535f82b9a27a9a9",
+      "canvas": [
+        32,
+        34
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_023",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_023.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_023.png",
+      "source_sha256": "8a7478c121740d7d78db2c3b180671deda3179967207545a70e78a2b3ec1570e",
+      "sha256": "8a7478c121740d7d78db2c3b180671deda3179967207545a70e78a2b3ec1570e",
+      "canvas": [
+        34,
+        26
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_024",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_024.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_024.png",
+      "source_sha256": "dedb275a1549cd0fd4f69ccc30e37b013849f5b30d843e291f49582ca4443294",
+      "sha256": "dedb275a1549cd0fd4f69ccc30e37b013849f5b30d843e291f49582ca4443294",
+      "canvas": [
+        303,
+        231
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_025",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_025.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_025.png",
+      "source_sha256": "67d444d842c98265dc42557f986a2c005530b961e310f387e9ffe44bfe8364d1",
+      "sha256": "67d444d842c98265dc42557f986a2c005530b961e310f387e9ffe44bfe8364d1",
+      "canvas": [
+        20,
+        16
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_026",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_026.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_026.png",
+      "source_sha256": "cd5a4a4d405bcc5c3dbbdfbc2b6ee9c3c7e2aa14a6dac48c2a4fe7e943e94b8c",
+      "sha256": "cd5a4a4d405bcc5c3dbbdfbc2b6ee9c3c7e2aa14a6dac48c2a4fe7e943e94b8c",
+      "canvas": [
+        129,
+        130
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_027",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_027.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_027.png",
+      "source_sha256": "04b5f2e7b72f0782266ba4fe42b60b38ddf8f245c129f5b5e766e85dd4e8760d",
+      "sha256": "04b5f2e7b72f0782266ba4fe42b60b38ddf8f245c129f5b5e766e85dd4e8760d",
+      "canvas": [
+        28,
+        31
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_028",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_028.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_028.png",
+      "source_sha256": "eaf9b58241de268bdc76a6f87865cbb57e92a3f32956492b150f169e91c4d4f3",
+      "sha256": "eaf9b58241de268bdc76a6f87865cbb57e92a3f32956492b150f169e91c4d4f3",
+      "canvas": [
+        106,
+        107
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_029",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_029.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_029.png",
+      "source_sha256": "40d8d71543c35ec3e247bcc3b53747218c2c06e41f6bd2a1146e5d543790f556",
+      "sha256": "40d8d71543c35ec3e247bcc3b53747218c2c06e41f6bd2a1146e5d543790f556",
+      "canvas": [
+        37,
+        56
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_030",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_030.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_030.png",
+      "source_sha256": "d70d6463c3a3ac9468eac4961748ed7fc6e23dd045125c94ba33afcf47c971a1",
+      "sha256": "d70d6463c3a3ac9468eac4961748ed7fc6e23dd045125c94ba33afcf47c971a1",
+      "canvas": [
+        32,
+        29
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_031",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_031.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_031.png",
+      "source_sha256": "8bdb96c8259f0be3b4128fbe4090173ee71bed2d70bae29fd6ce848d4020e669",
+      "sha256": "8bdb96c8259f0be3b4128fbe4090173ee71bed2d70bae29fd6ce848d4020e669",
+      "canvas": [
+        32,
+        29
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_032",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_032.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_032.png",
+      "source_sha256": "18f9448bbf5c5ab2ed03055a9246d632c3ab5b1b9891ff75917308facf255856",
+      "sha256": "18f9448bbf5c5ab2ed03055a9246d632c3ab5b1b9891ff75917308facf255856",
+      "canvas": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_033",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_033.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_033.png",
+      "source_sha256": "09bb6d5fe9dae91045eba797de342a051bea6651597c07dbfdee037485095141",
+      "sha256": "09bb6d5fe9dae91045eba797de342a051bea6651597c07dbfdee037485095141",
+      "canvas": [
+        17,
+        27
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_034",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_034.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_034.png",
+      "source_sha256": "c299f20a5f063f4882918bf0e253b4896e5c7836e4023d52c70f4f3752256533",
+      "sha256": "c299f20a5f063f4882918bf0e253b4896e5c7836e4023d52c70f4f3752256533",
+      "canvas": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_035",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_035.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_035.png",
+      "source_sha256": "83de6610b81e559d3252f9ece3f7f3a6ef13848952284f4fda6ce316547f4f53",
+      "sha256": "83de6610b81e559d3252f9ece3f7f3a6ef13848952284f4fda6ce316547f4f53",
+      "canvas": [
+        24,
+        28
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_036",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_036.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_036.png",
+      "source_sha256": "6d56a21e1df3bc6e03adaaa4a8ca5b2afae1dff21124ef2b91b43d090ac05085",
+      "sha256": "6d56a21e1df3bc6e03adaaa4a8ca5b2afae1dff21124ef2b91b43d090ac05085",
+      "canvas": [
+        21,
+        21
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_037",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_037.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_037.png",
+      "source_sha256": "7c0b0a114e3220a0befe44b46105048e80372ee40f1e537c03f59da0334ed809",
+      "sha256": "7c0b0a114e3220a0befe44b46105048e80372ee40f1e537c03f59da0334ed809",
+      "canvas": [
+        21,
+        18
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_038",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_038.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_038.png",
+      "source_sha256": "c1f50c8443649540ad932fc57a20be7c1dcbb346469de5c4095a3f1e85a6be8a",
+      "sha256": "c1f50c8443649540ad932fc57a20be7c1dcbb346469de5c4095a3f1e85a6be8a",
+      "canvas": [
+        18,
+        23
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_039",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_039.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_039.png",
+      "source_sha256": "5f9f9c5bbfb6fa20b864350f11c008d11be712140a2e515fb04606954f4f910a",
+      "sha256": "5f9f9c5bbfb6fa20b864350f11c008d11be712140a2e515fb04606954f4f910a",
+      "canvas": [
+        129,
+        126
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_040",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_040.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_040.png",
+      "source_sha256": "a319460d33c3617fe34e76e5c11ca9f71de85ffac2bd432ac042bd19fd124b74",
+      "sha256": "a319460d33c3617fe34e76e5c11ca9f71de85ffac2bd432ac042bd19fd124b74",
+      "canvas": [
+        33,
+        25
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_041",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_041.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_041.png",
+      "source_sha256": "096fda2fe17f16c2b0603f34190ed339e58ea2f54fd8873998b1aa44d2a334a7",
+      "sha256": "096fda2fe17f16c2b0603f34190ed339e58ea2f54fd8873998b1aa44d2a334a7",
+      "canvas": [
+        38,
+        32
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_042",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_042.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_042.png",
+      "source_sha256": "28a9899e3abe2dded63b1ef6409e116325018098390b59cacd8dcd8b9b212a7f",
+      "sha256": "28a9899e3abe2dded63b1ef6409e116325018098390b59cacd8dcd8b9b212a7f",
+      "canvas": [
+        19,
+        27
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_043",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_043.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_043.png",
+      "source_sha256": "8b14f41b18509044f5c82340a54ad63dd28084855fbd6ba605492bc04883e5ce",
+      "sha256": "8b14f41b18509044f5c82340a54ad63dd28084855fbd6ba605492bc04883e5ce",
+      "canvas": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_044",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_044.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_044.png",
+      "source_sha256": "89556dea05003a01a788dac5580413ac07e52cd6adb33b5678f9d6edc95197f4",
+      "sha256": "89556dea05003a01a788dac5580413ac07e52cd6adb33b5678f9d6edc95197f4",
+      "canvas": [
+        128,
+        113
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_045",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_045.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_045.png",
+      "source_sha256": "d6c4b5d72a7237573196333d23c6853d4f1b550fb815a012919928f412777304",
+      "sha256": "d6c4b5d72a7237573196333d23c6853d4f1b550fb815a012919928f412777304",
+      "canvas": [
+        185,
+        176
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_046",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_046.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_046.png",
+      "source_sha256": "48783bef865125b7ac5856f508d62e868ecdf6f22c1f3b43ec0946276e8beff7",
+      "sha256": "48783bef865125b7ac5856f508d62e868ecdf6f22c1f3b43ec0946276e8beff7",
+      "canvas": [
+        94,
+        146
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_047",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_047.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_047.png",
+      "source_sha256": "93a3342fcac2a9cac2f9c03ae198464f8f57655463aa7b7fa02f5970ce96dc65",
+      "sha256": "93a3342fcac2a9cac2f9c03ae198464f8f57655463aa7b7fa02f5970ce96dc65",
+      "canvas": [
+        112,
+        113
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_048",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_048.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_048.png",
+      "source_sha256": "83f9c5eaa21a0cfe9d58bcf4c459b4c0c662218cfce577d2fcfe72c81469f476",
+      "sha256": "83f9c5eaa21a0cfe9d58bcf4c459b4c0c662218cfce577d2fcfe72c81469f476",
+      "canvas": [
+        137,
+        137
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_049",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_049.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_049.png",
+      "source_sha256": "1eef339e05c143f6f0153794049edbb862bd0c04bb08d3cd3e4718c62bf9f9a6",
+      "sha256": "1eef339e05c143f6f0153794049edbb862bd0c04bb08d3cd3e4718c62bf9f9a6",
+      "canvas": [
+        49,
+        86
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_050",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_050.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_050.png",
+      "source_sha256": "f8efc05dbad31dccbbb72f63e996675f275b61b1343a8372e698b68c9a66a955",
+      "sha256": "f8efc05dbad31dccbbb72f63e996675f275b61b1343a8372e698b68c9a66a955",
+      "canvas": [
+        41,
+        60
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_051",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_051.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_051.png",
+      "source_sha256": "6e75a48ac2651eb334bc5ff526fe269c0a8543e08d66c511047e79cb82a0e110",
+      "sha256": "6e75a48ac2651eb334bc5ff526fe269c0a8543e08d66c511047e79cb82a0e110",
+      "canvas": [
+        147,
+        124
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_052",
+      "source": "design/s7-4-battle-map-kit/assets/summer/props/s74_summer_sprite_052.png",
+      "target": "res://assets/garden_guard_s7_4/summer/props/s74_summer_sprite_052.png",
+      "source_sha256": "f0062e673281a3d5e6ea8e3c353d671b5aced2ae3d62335874f123ca29cdca09",
+      "sha256": "f0062e673281a3d5e6ea8e3c353d671b5aced2ae3d62335874f123ca29cdca09",
+      "canvas": [
+        122,
+        123
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_053",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_053.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_053.png",
+      "source_sha256": "51196de4aeb9f1da840c770352d86ddb6c1287579545a2225a4ca1f60ca956ba",
+      "sha256": "51196de4aeb9f1da840c770352d86ddb6c1287579545a2225a4ca1f60ca956ba",
+      "canvas": [
+        45,
+        52
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_054",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_054.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_054.png",
+      "source_sha256": "4cbdeb7fe4566e2ceda8fa5eeaeb023c35027c733822195112c5232b9e7581ea",
+      "sha256": "4cbdeb7fe4566e2ceda8fa5eeaeb023c35027c733822195112c5232b9e7581ea",
+      "canvas": [
+        39,
+        28
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_055",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_055.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_055.png",
+      "source_sha256": "9e28529b21bb79e24bd70ac99703270eba150c0709ea5837c2c0a3235cae7fdf",
+      "sha256": "9e28529b21bb79e24bd70ac99703270eba150c0709ea5837c2c0a3235cae7fdf",
+      "canvas": [
+        28,
+        28
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_056",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_056.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_056.png",
+      "source_sha256": "5babad1f41074910a5c25161f7a4bf4679cdf30b82275911a546fc1d1fa09845",
+      "sha256": "5babad1f41074910a5c25161f7a4bf4679cdf30b82275911a546fc1d1fa09845",
+      "canvas": [
+        15,
+        20
+      ]
+    },
+    {
+      "id": "s74_summer_sprite_057",
+      "source": "design/s7-4-battle-map-kit/assets/summer/sprites/s74_summer_sprite_057.png",
+      "target": "res://assets/garden_guard_s7_4/summer/sprites/s74_summer_sprite_057.png",
+      "source_sha256": "fe083ec2de591ec9f650fd61bb0b6edf8f87c6309f68427cb60a81a6c6b48605",
+      "sha256": "fe083ec2de591ec9f650fd61bb0b6edf8f87c6309f68427cb60a81a6c6b48605",
+      "canvas": [
+        38,
+        9
+      ]
+    },
+    {
+      "id": "s74_summer_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/summer/terrain.png",
+      "target": "res://assets/garden_guard_s7_4/summer/terrain.png",
+      "source_sha256": "9a3bd5f22e4e5fd937f6d714bdea41e65d381879d474e35cebe03e8b677ced79",
+      "sha256": "9a3bd5f22e4e5fd937f6d714bdea41e65d381879d474e35cebe03e8b677ced79",
+      "canvas": [
+        960,
+        540
+      ]
+    }
+  ]
+}
