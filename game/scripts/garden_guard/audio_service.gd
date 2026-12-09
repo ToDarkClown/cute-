@@ -1,6 +1,7 @@
 extends Node
 
 const MAIN_STORY_MUSIC = "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+const SceneryPop = preload("res://scripts/garden_guard/s7_4_scenery_pop.gd")
 const ARCADE_BUS := &"GardenGuardArcade"
 const WINDOW_BUS := &"GardenGuardWindow"
 const OUTPUT_BUS := &"GardenGuardOutput"
@@ -26,6 +27,7 @@ var volume = .65
 var desktop_mute = true
 var desktop = false
 var last_effect = 0
+var _last_scenery_click := -1000
 var effect_streams := COMMON_EFFECTS.duplicate()
 var s4_sounds=["split_soft","heal_blossom","dig_soft","focus_whistle","aid_pop","wish_complete","visitor_note"]
 func _ready() -> void:
@@ -83,6 +85,17 @@ func sound(name: String, active: bool = true, pitch: float = 1.0) -> void:
 			var clip="res://assets/audio/"+("s5/" if name.begins_with("s5_") else "s4/" if name in s4_sounds else "s3/" if name in ["spore_pop","bell_chime","root_rustle","pod_snap"] else "")+name.trim_prefix("s5_")+".wav"
 			effect_streams[name] = load(clip)
 		play_effect(player,effect_streams[name],pitch,.55)
+
+func scenery_pop() -> void:
+	if DisplayServer.get_name() == "headless" or playback_muted() or arcade_active or desktop:
+		return
+	var now := Time.get_ticks_msec()
+	if now - _last_scenery_click < 125:
+		return
+	var player := free_effect()
+	if player != null:
+		_last_scenery_click = now
+		play_effect(player, SceneryPop.stream(), 1.0, 0.35)
 
 func free_effect() -> AudioStreamPlayer:
 	for player in effects:

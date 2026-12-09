@@ -247,7 +247,7 @@ static func granary(canvas: CanvasItem, point: Vector2, scale: float,
 	granary_landmark(canvas, Vector2.ZERO, layout, texture, damage, shake, victory)
 
 static func granary_landmark(canvas: CanvasItem, origin: Vector2, layout: Dictionary, texture: Texture2D,
-		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0) -> void:
+		damage: float = 0.0, shake: Vector2 = Vector2.ZERO, victory: float = 0.0, feedback_glow: float = 1.0) -> void:
 	var vis_board: Rect2 = layout.get("visible_rect", Rect2())
 	var draw_board: Rect2 = layout.get("draw_rect", Rect2())
 	var vis_rect := Rect2(origin + vis_board.position, vis_board.size)
@@ -262,7 +262,7 @@ static func granary_landmark(canvas: CanvasItem, origin: Vector2, layout: Dictio
 		return
 	var draw_rect := Rect2(origin + draw_board.position + shake, draw_board.size)
 	var tint := Color.WHITE.lerp(Color(.76, .71, .69), clampf(damage, 0.0, 1.0) * .55)
-	canvas.draw_texture_rect(texture, draw_rect, false, tint)
+	canvas.draw_texture_rect(texture, draw_rect, false, tint * Color(feedback_glow, feedback_glow, feedback_glow))
 	var vis_shaken := Rect2(vis_rect.position + shake, vis_rect.size)
 	if damage > 0.02 and vis_shaken.size.x > 0.0:
 		granary_damage(canvas, vis_shaken, damage)
