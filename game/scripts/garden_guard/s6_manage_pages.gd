@@ -20,6 +20,9 @@ func model() -> RefCounted:
 
 func build(id: String) -> void:
 	overview_refs.clear()
+	companion_tab_host = null
+	companion_tab_buttons.clear()
+	companion_tab_map.clear()
 	match id:
 		"overview": overview()
 		"planting": planting()
@@ -31,6 +34,10 @@ func build(id: String) -> void:
 		"settings": settings()
 
 var overview_refs: Dictionary = {}
+var companion_tab_host: Container
+var companion_tab_buttons: Array = []
+var companion_tab_map: Dictionary = {}
+var last_visit_note: Dictionary = {}
 
 func refresh_overview() -> void:
 	if overview_refs.is_empty():
@@ -254,14 +261,63 @@ func take_photo(actor: String) -> void:
 	if not app.save_failure and not app.store.blocked and goals.take_photo(actor) and app.commit("合照已收入相册", ""):
 		app.s4_menu.companion_photo(actor)
 
+func visitor_portrait(visitor: Dictionary) -> Texture2D:
+	var actor := String(visitor.get("actor", ""))
+	var icon: Texture2D = app.art.portrait(actor) if not actor.is_empty() else null
+	return icon if icon != null else app.art.texture("speech_bubble")
+
+func visitor_summary(visitor: Dictionary) -> String:
+	var goals = model().camp_goals
+	var mat: String = goals.visitor_material_name(String(visitor.get("gift_material", "")))
+	var stock: int = goals.visitor_gift_stock(visitor)
+	var lines: Array[String] = []
+	var story := String(visitor.get("story", ""))
+	if not story.is_empty():
+		lines.append(story)
+	var hint := "喜欢 %s（库存 %d 份）· 赠礼可收到额外回信" % [mat, stock]
+	if goals.wish_needs_visitor():
+		hint += " · 可完成当前心愿互动"
+	lines.append(hint)
+	return "\n".join(lines)
+
+func visit_receipt_card(parent: Container) -> void:
+	if last_visit_note.is_empty():
+		return
+	var visitor: Dictionary = last_visit_note.get("visitor", {})
+	var kind := String(last_visit_note.get("kind", "hello"))
+	var title := "收到 %s 的回信" % visitor.name if kind == "gift" else "已向 %s 打招呼" % visitor.name
+	var lines: Array[String] = []
+	if kind == "gift":
+		var reply := String(visitor.get("reply", ""))
+		if not reply.is_empty():
+			lines.append(reply)
+		lines.append("已送出 1 份%s，回信已收录进访客册。" % String(last_visit_note.get("material", "")))
+	else:
+		var story := String(visitor.get("story", ""))
+		if not story.is_empty():
+			lines.append(story)
+		lines.append("已收录进访客册。" if bool(last_visit_note.get("first_seen", false)) else "老朋友又来小院串门了。")
+		if String(visitor.get("id", "")) in model().state.camp.visitor_gifted:
+			lines.append(String(visitor.get("reply", "")))
+		else:
+			lines.append("下次准备 1 份%s送给它，可以收到它的额外回信。" % String(last_visit_note.get("material", "")))
+	if bool(last_visit_note.get("wish_done", false)):
+		var wish_title := String(last_visit_note.get("wish_title", ""))
+		lines.append("当前心愿「%s」的招呼访客互动已完成！" % wish_title if not wish_title.is_empty() else "当前心愿的招呼访客互动已完成！")
+	page_card(parent, title, "\n".join(lines), visitor_portrait(visitor), Color("edf1dd"))
+
+func open_visitor_book() -> void:
+	center.open_page("companions")
+	select_companion_tab("visitor")
+
 func visitors_banner(host: Container) -> void:
 	var m := model()
 	var camp: Dictionary = m.state.camp
 	if String(camp.visitor).is_empty():
 		return
 	var visitor: Dictionary = m.lookup(m.rules.visitors, camp.visitor)
-	var card := page_card(host, String(visitor.name) + " 来访中", "接待会记一次心愿行动，也可能带走 1 份库存蔬菜。",
-		app.art.texture("speech_bubble"), Color("f9ead0"))
+	var card := page_card(host, String(visitor.name) + " 来访中", visitor_summary(visitor),
+		visitor_portrait(visitor), Color("f9ead0"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	card.add_child(row)
@@ -330,24 +386,58 @@ func visitor_overview() -> void:
 	var camp: Dictionary = m.state.camp
 	var section := page_section(center.content, "访客", "bell")
 	if String(camp.visitor).is_empty():
+		visit_receipt_card(section)
 		page_line(section, "现在没有访客。安心挂机，稍后会有伙伴来串门。", 13, Kit.INK_MUTED)
+		var book_row := HBoxContainer.new()
+		book_row.add_theme_constant_override("separation", 8)
+		section.add_child(book_row)
+		page_chip(book_row, "访客册 %d / %d" % [camp.visitor_seen.size(), m.rules.visitors.size()], Color("f2e6ce"))
+		page_chip(book_row, "已收回信 %d / %d" % [camp.visitor_gifted.size(), m.rules.visitors.size()], Color("e6efd6"))
+		page_small(book_row, "查看访客册", open_visitor_book)
 		return
 	var visitor: Dictionary = m.lookup(m.rules.visitors, camp.visitor)
-	var card := page_card(section, String(visitor.name) + " 来访中", "带一份库存蔬菜招待，会记进心愿行动。", app.art.texture("speech_bubble"), Color("f9ead0"))
+	var mat: String = m.camp_goals.visitor_material_name(String(visitor.get("gift_material", "")))
+	var card := page_card(section, String(visitor.name) + " 来访中", visitor_summary(visitor), visitor_portrait(visitor), Color("f9ead0"))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	card.add_child(row)
 	page_small(row, "打招呼", func() -> void: finish_visit("hello"))
-	page_small(row, "赠送蔬菜", func() -> void: finish_visit("gift"))
+	page_small(row, "赠送 1 份" + mat, func() -> void: finish_visit("gift"))
 	page_small(row, "下次再来", func() -> void: finish_visit("later"))
 
-func finish_visit(kind: String) -> void:
+func finish_visit(kind: String, stay_tab: String = "") -> void:
 	var m := model()
-	if m.camp_goals.visitor_interact(kind):
-		app.commit("", "visitor_note")
+	var camp: Dictionary = m.state.camp
+	var goals = m.camp_goals
+	var visitor: Dictionary = m.lookup(m.rules.visitors, camp.visitor).duplicate(true)
+	if visitor.is_empty():
+		app.notify("现在没有来访的小客人")
 		center.open_page(center.page_id)
+		return
+	var mat: String = goals.visitor_material_name(String(visitor.get("gift_material", "")))
+	var first_seen: bool = String(visitor.id) not in camp.visitor_seen
+	var wish_before: bool = goals.wish_needs_visitor()
+	var wish_title := String(goals.wish().get("title", ""))
+	if goals.visitor_interact(kind):
+		var wish_done: bool = wish_before and not goals.wish_needs_visitor()
+		if kind == "later":
+			last_visit_note.clear()
+		else:
+			last_visit_note = {
+				"visitor": visitor,
+				"kind": kind,
+				"material": mat,
+				"first_seen": first_seen,
+				"wish_done": wish_done,
+				"wish_title": wish_title,
+			}
+		var notice: String = goals.visitor_feedback(visitor, kind, wish_done, first_seen)
+		app.commit(notice, "visitor_note")
+		center.open_page(center.page_id)
+		if not stay_tab.is_empty() and center.page_id == "companions":
+			select_companion_tab(stay_tab)
 	else:
-		app.notify("库存里没有访客喜欢的蔬菜")
+		app.notify("库存里没有%s，可以先打招呼" % mat)
 
 # ------------------------------------------------------------------ planting
 
@@ -674,6 +764,20 @@ func swap_tab(host: Container, buttons: Array, active: Button, page: String) -> 
 		"stock": stock_page(host)
 		"cook": cook_page(host)
 		"supply": supply_page(host)
+		"roster":
+			visitors_banner(host)
+			roster_page(host)
+		"taste": taste_page(host)
+		"toys": toy_page(host)
+		"visitor": visitor_page(host)
+		"photo": photo_collection(host)
+		"hanging": decor_collection(host)
+		"theme": theme_collection(host)
+
+func select_companion_tab(tab: String) -> void:
+	if not is_instance_valid(companion_tab_host) or not companion_tab_map.has(tab):
+		return
+	swap_tab(companion_tab_host, companion_tab_buttons, companion_tab_map[tab], tab)
 
 func stock_page(host: Container) -> void:
 	var m := model()
@@ -780,11 +884,15 @@ func companions() -> void:
 	center.content.add_child(host)
 	visitors_banner(host)
 	var buttons: Array = []
+	companion_tab_host = host
+	companion_tab_buttons = buttons
+	companion_tab_map.clear()
 	for entry in [["伙伴", "roster"], ["口味记录", "taste"], ["玩具", "toys"], ["访客", "visitor"]]:
 		var page := String(entry[1])
 		var button := page_tab(tabs, String(entry[0]))
 		button.pressed.connect(func() -> void: swap_tab(host, buttons, button, page))
 		buttons.append(button)
+		companion_tab_map[page] = button
 	buttons[0].set_pressed_no_signal(true)
 	roster_page(host)
 
@@ -832,18 +940,46 @@ func toy_page(host: Container) -> void:
 func visitor_page(host: Container) -> void:
 	var m := model()
 	var camp: Dictionary = m.state.camp
+	var goals = m.camp_goals
 	if String(camp.visitor).is_empty():
-		page_line(host, "现在没有访客。访客会自己来串门，不用一直盯着。", 13, Kit.INK_MUTED)
-		page_card(host, "访客指南", "访客会带走 1 份库存蔬菜，并记一次心愿行动。", app.art.texture("speech_bubble"))
-		return
-	var visitor: Dictionary = m.lookup(m.rules.visitors, camp.visitor)
-	var card := page_card(host, String(visitor.name), "正在小院里等你", app.art.texture("speech_bubble"), Color("f9ead0"))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	card.add_child(row)
-	page_small(row, "打招呼", func() -> void: finish_visit("hello"))
-	page_small(row, "赠送 1 份蔬菜", func() -> void: finish_visit("gift"))
-	page_small(row, "下次再来", func() -> void: finish_visit("later"))
+		visit_receipt_card(host)
+		page_card(host, "现在没有来访的小客人",
+			"访客每隔约 2 分钟会自己来串门，不会偷菜。打招呼可记入访客册并完成心愿互动，赠礼还能收到额外回信。",
+			app.art.texture("speech_bubble"), Color("faf2e5"))
+	else:
+		var visitor: Dictionary = m.lookup(m.rules.visitors, camp.visitor)
+		var mat: String = goals.visitor_material_name(String(visitor.get("gift_material", "")))
+		var card := page_card(host, String(visitor.name) + " · 正在小院里等你", visitor_summary(visitor),
+			visitor_portrait(visitor), Color("f9ead0"))
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		card.add_child(row)
+		page_small(row, "打招呼", func() -> void: finish_visit("hello", "visitor"))
+		page_small(row, "赠送 1 份" + mat, func() -> void: finish_visit("gift", "visitor"))
+		page_small(row, "下次再来", func() -> void: finish_visit("later", "visitor"))
+	var book := page_section(host, "访客册 · %d / %d" % [camp.visitor_seen.size(), m.rules.visitors.size()], "book")
+	var grid := page_grid(book, 2)
+	for entry in m.rules.visitors:
+		var v: Dictionary = entry
+		var vid := String(v.id)
+		var seen: bool = vid in camp.visitor_seen
+		var gifted: bool = vid in camp.visitor_gifted
+		var mat_name: String = goals.visitor_material_name(String(v.get("gift_material", "")))
+		if seen:
+			var detail := String(v.story)
+			if gifted:
+				detail += "\n" + String(v.reply)
+			else:
+				detail += "\n喜欢 %s · 赠礼可收到额外回信" % mat_name
+			var card := page_card(grid, String(v.name), detail, visitor_portrait(v), Color("edf1dd") if gifted else Color("fff9eb"))
+			var chips := HBoxContainer.new()
+			chips.add_theme_constant_override("separation", 6)
+			card.add_child(chips)
+			page_chip(chips, "已收回信" if gifted else "已打招呼", Color("e6efd6") if gifted else Color("f2e6ce"))
+			page_chip(chips, "喜欢 " + mat_name, Color("f9ead0"))
+		else:
+			var card := page_card(grid, "尚未拜访的朋友", "安心挂机，稍后会在小院偶遇它。", app.art.texture("speech_bubble"), Color("faf2e5"))
+			page_chip(card, "未遇见", Color("f2e6ce"))
 
 # --------------------------------------------------------------------- wishes
 

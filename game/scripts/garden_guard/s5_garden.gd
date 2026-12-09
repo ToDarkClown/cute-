@@ -21,7 +21,7 @@ const EXCHANGES := {
 	"scene_plot_stump": {"crop": "edamame", "amount": 3},
 	"scene_seed_gourd": {"crop": "carrot", "amount": 2},
 	"scene_basket_leafwrap": {"crop": "tomato", "amount": 3},
-	"scene_home_pumpkin": {"crop": "pumpkin", "amount": 3},
+	"scene_cart_flatbed": {"crop": "pumpkin", "amount": 3},
 }
 
 static func material(crop_id: String) -> String:

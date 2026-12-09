@@ -13,6 +13,7 @@ const Registry := preload("res://scripts/garden_guard/economy/arcade_registry.gd
 const Wallet := preload("res://scripts/garden_guard/economy/wallet.gd")
 const AFFECTION_GREETING = 2
 const AFFECTION_MAX = 5
+const VISITOR_MATERIAL_NAMES := {"leaf": "叶菜", "root": "萝卜", "bean": "毛豆"}
 const TOYS = {
 	"bell_ball": {"name": "小铃球", "price": 30, "description": "拖开再松手，铃球滚回来，伙伴会追着它看。"},
 	"pinwheel": {"name": "纸风车", "price": 45, "description": "点一下或拖动，让风车转起来。"},
@@ -245,6 +246,41 @@ func end_pet() -> void:
 func claim() -> bool:
 	if not super.claim():return false
 	animate("celebrate","idle");return true
+
+static func visitor_material_name(material: String) -> String:
+	return String(VISITOR_MATERIAL_NAMES.get(material, material))
+
+static func visitor_reply_text(visitor: Dictionary) -> String:
+	return String(visitor.get("reply", "")).trim_prefix("赠送后的额外回信：")
+
+func visitor_gift_stock(visitor: Dictionary) -> int:
+	return int(m.state.camp.materials.get(String(visitor.get("gift_material", "")), 0))
+
+func wish_needs_visitor() -> bool:
+	var w := wish()
+	return not w.is_empty() and not w.id in m.state.camp.claimed \
+		and String(w.get("action", "")) == "visitor" and not bool(progress(w.id).get("action", false))
+
+func visitor_interact(kind: String) -> bool:
+	if not super.visitor_interact(kind):
+		return false
+	var c: Dictionary = m.state.camp
+	if kind != "later" and c.activity.is_empty() and c.life_clip != "held":
+		c.sleep = false
+		animate("celebrate" if kind == "gift" else "wake", "idle")
+	return true
+
+func visitor_feedback(visitor: Dictionary, kind: String, wish_done: bool, first_seen: bool) -> String:
+	var name := String(visitor.get("name", "访客"))
+	if kind == "later":
+		return "已请 %s 下次再来" % name
+	if kind == "gift":
+		var mat := visitor_material_name(String(visitor.get("gift_material", "")))
+		var reply := visitor_reply_text(visitor)
+		var text := "已送出 1 份%s · %s" % [mat, reply] if not reply.is_empty() else "已向 %s 送出 1 份%s" % [name, mat]
+		return text + " · 心愿互动已完成" if wish_done else text
+	var suffix := "当前心愿互动已完成" if wish_done else "已记入访客册" if first_seen else "下次再来串门"
+	return "已向 %s 打招呼 · %s" % [name, suffix]
 func meal_total() -> int:
 	var n=0
 	for v in m.state.camp.meals.values():n+=v

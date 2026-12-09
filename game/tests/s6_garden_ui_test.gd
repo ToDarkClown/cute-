@@ -93,7 +93,7 @@ func run() -> void:
 				check(false, "the management layout fixture can expand all four beds")
 				break
 		var actor: String = app.model.state.camp.selected_companion_id
-		for experience in ["pet", "feed", "play", "visit", "rest"]:
+		for experience in ["pet", "snack", "leaf", "play_pea", "play_ball"]:
 			app.model.camp_goals.record_experience(actor, experience)
 		await manage_test()
 		finish()
@@ -276,6 +276,7 @@ func manage_test() -> void:
 		check_manage_content_width(id + " / large text")
 	app.model.state.settings.large_text = false
 	app.refresh_text_size()
+	await visitor_and_tabs_test()
 	app.manage_center.open_page("overview")
 	await frames(6)
 	check(app.manage_center.nav_panel.visible, "navigation returns with ordinary pages")
@@ -293,6 +294,162 @@ func manage_test() -> void:
 	app.desktop_view.garden_quick_hold = 0.0
 	await create_timer(0.6).timeout
 	check(not app.desktop_view.garden_quick_bar.visible, "the quick bar collapses instead of covering the scene")
+
+func find_button(node: Node, title: String, exact: bool = false) -> Button:
+	if node is Button and (node.text == title if exact else title in node.text):
+		return node
+	for child in node.get_children():
+		var found := find_button(child, title, exact)
+		if found != null:
+			return found
+	return null
+
+func has_label_text(node: Node, needle: String) -> bool:
+	if node is Label and needle in node.text:
+		return true
+	for child in node.get_children():
+		if has_label_text(child, needle):
+			return true
+	return false
+
+func visitor_and_tabs_test() -> void:
+	var m = app.model
+	var camp: Dictionary = m.state.camp
+	var saved_visitor := String(camp.visitor)
+	var saved_seen: Array = camp.visitor_seen.duplicate()
+	var saved_gifted: Array = camp.visitor_gifted.duplicate()
+	var saved_leaf: int = int(camp.materials.get("leaf", 0))
+	var saved_wish := String(camp.active_wish)
+	var saved_wishes: Dictionary = camp.wishes.duplicate(true)
+	var center: Control = app.manage_center
+
+	# 1. Every management centre sub-tab renders real content and fits its width.
+	for spec in [
+		{"page": "storage", "tabs": [["料理", "料理台"], ["出征补给", "出征补给"], ["仓库", "作物收获后进入仓库"]]},
+		{"page": "companions", "tabs": [["口味记录", "口味记录"], ["玩具", "小铃球"], ["访客", "访客册"], ["伙伴", "好感度"]]},
+		{"page": "wishes", "tabs": [["挂饰", "挂饰"], ["小院配色", "默认小院"], ["照片", "照片"]]},
+	]:
+		center.open_page(String(spec.page))
+		await frames(6)
+		for entry in spec.tabs:
+			var tab_btn := find_button(center.content, String(entry[0]), true)
+			check(tab_btn != null, "sub-tab exists: %s / %s" % [spec.page, entry[0]])
+			if tab_btn == null:
+				continue
+			center.scroll.ensure_control_visible(tab_btn)
+			await frames()
+			tab_btn.pressed.emit()
+			await frames(6)
+			check(has_label_text(center.content, String(entry[1])),
+				"sub-tab renders expected body instead of blank: %s / %s" % [spec.page, entry[0]])
+			check_manage_content_width("%s / %s" % [spec.page, entry[0]])
+
+	# 2. Visitor greeting flow via 接待这位访客 -> visitor_menu() -> 打招呼 -> 访客回应 -> 查看访客册.
+	camp.visitor = "visitor_armadillo"
+	camp.visitor_seen = []
+	camp.visitor_gifted = []
+	camp.materials["leaf"] = 0
+	camp.active_wish = "wish_bigmouth_2"
+	camp.wishes["wish_bigmouth_2"] = {"delivered": {"leaf": 0, "root": 0, "bean": 0}, "action": false}
+	m.camp_goals.animate("idle")
+	center.open_page("companions")
+	await frames(6)
+	check(has_label_text(center.content, "带着土团的朋友") and has_label_text(center.content, "犰狳滚来一颗圆土团"),
+		"visitor banner displays visitor name and story")
+	var receive_btn := find_button(app.manage_window, "接待这位访客")
+	check(receive_btn != null, "companions banner offers 接待这位访客")
+	if receive_btn != null:
+		receive_btn.pressed.emit()
+		await frames(6)
+	check(not app.manage_open() and app.modal_open and app.companion_menu.visible,
+		"clicking 接待这位访客 opens the floating visitor dialog")
+	check(has_label_text(app.companion_menu, "带着土团的朋友") and has_label_text(app.companion_menu, "犰狳滚来一颗圆土团"),
+		"visitor dialog displays visitor story and details")
+	var gift_empty_btn := find_button(app.companion_menu, "赠送 1 份叶菜")
+	check(gift_empty_btn != null, "visitor dialog names the preferred material and stock")
+	if gift_empty_btn != null:
+		gift_empty_btn.pressed.emit()
+		await frames()
+		check(camp.visitor == "visitor_armadillo" and "叶菜" in app.toast.text,
+			"gifting with empty stock notifies which material is missing and keeps the visitor")
+	var hello_btn := find_button(app.companion_menu, "打招呼")
+	check(hello_btn != null, "visitor dialog offers 打招呼")
+	if hello_btn != null:
+		hello_btn.pressed.emit()
+		await frames(6)
+	check(camp.visitor.is_empty() and "visitor_armadillo" in camp.visitor_seen,
+		"greeting clears the active visitor and records visitor_seen")
+	check(bool(camp.wishes["wish_bigmouth_2"].action),
+		"greeting completes an active visitor wish action")
+	check(camp.life_clip == "wake", "greeting triggers companion wake reaction")
+	check("带着土团的朋友" in app.toast.text and "心愿互动已完成" in app.toast.text,
+		"greeting shows explicit toast feedback including wish progress")
+	check(app.companion_menu.visible and has_label_text(app.companion_menu, "已向 带着土团的朋友 打招呼"),
+		"greeting transitions to a clear visitor reply card")
+	var open_book_btn := find_button(app.companion_menu, "查看访客册")
+	check(open_book_btn != null, "reply card offers shortcut to the visitor book")
+	if open_book_btn != null:
+		open_book_btn.pressed.emit()
+		await frames(6)
+	check(app.manage_open() and center.page_id == "companions" and not app.companion_menu.visible,
+		"查看访客册 closes the popup and opens the companions page")
+	check(has_label_text(center.content, "访客册 · 1 / 6") and has_label_text(center.content, "已打招呼"),
+		"visitor book displays the recorded visitor and status")
+
+	# 3. Visitor gift flow directly inside 管理中心 -> 访客 sub-tab.
+	camp.visitor = "visitor_armadillo"
+	camp.materials["leaf"] = 1
+	m.camp_goals.animate("idle")
+	center.open_page("companions")
+	center.pages.select_companion_tab("visitor")
+	await frames(6)
+	var gift_btn := find_button(app.manage_window, "赠送 1 份叶菜")
+	check(gift_btn != null, "visitor tab shows gift button with specific material")
+	if gift_btn != null:
+		gift_btn.pressed.emit()
+		await frames(6)
+	check(camp.visitor.is_empty() and int(camp.materials.leaf) == 0 and "visitor_armadillo" in camp.visitor_gifted,
+		"gifting consumes 1 preferred material and records visitor_gifted")
+	check(camp.life_clip == "celebrate", "gifting triggers companion celebrate reaction")
+	check("下次会帮你把土团捏得更圆" in app.toast.text, "gifting toast displays the visitor's reply")
+	check(has_label_text(center.content, "收到 带着土团的朋友 的回信") and has_label_text(center.content, "已收回信"),
+		"visitor tab stays open after gifting and displays the reply receipt and updated book")
+
+	# 4. Large-text layout check on the populated visitor book.
+	app.model.state.settings.large_text = true
+	app.refresh_text_size()
+	center.open_page("companions")
+	center.pages.select_companion_tab("visitor")
+	await frames(8)
+	check_manage_content_width("companions / visitor / large text")
+	app.model.state.settings.large_text = false
+	app.refresh_text_size()
+
+	# 5. "下次再来" dismisses cleanly without recording visitor_seen.
+	camp.visitor = "visitor_slime"
+	app.close_manage_center()
+	await frames()
+	app.desktop_view.visitor_menu()
+	await frames(6)
+	var later_btn := find_button(app.companion_menu, "下次再来")
+	check(later_btn != null, "visitor dialog offers 下次再来")
+	if later_btn != null:
+		later_btn.pressed.emit()
+		await frames(6)
+	check(camp.visitor.is_empty() and "visitor_slime" not in camp.visitor_seen and not app.companion_menu.visible,
+		"下次再来 dismisses the visitor without recording visitor_seen")
+	check("闻着菜香的小团子" in app.toast.text, "下次再来 shows a clear farewell toast")
+
+	# Restore visitor and wish state cleanly for downstream tests.
+	camp.visitor = saved_visitor
+	camp.visitor_seen = saved_seen
+	camp.visitor_gifted = saved_gifted
+	camp.materials["leaf"] = saved_leaf
+	camp.active_wish = saved_wish
+	camp.wishes = saved_wishes
+	m.camp_goals.animate("idle")
+	app.open_manage_center("overview")
+	await frames(6)
 
 func check_manage_content_width(page: String) -> void:
 	var center: Control = app.manage_center
@@ -419,10 +576,25 @@ func capture_test() -> void:
 	app.open_manage_center("planting")
 	await frames(10)
 	await shoot("centre_planting", app.manage_window)
-	app.model.state.camp.visitor = app.model.rules.visitors[0].id
+	app.model.state.camp.visitor = app.model.rules.visitors[1].id
+	app.model.state.camp.visitor_seen = [app.model.rules.visitors[0].id]
+	app.model.state.camp.visitor_gifted = [app.model.rules.visitors[0].id]
 	app.model.camp_goals.select_actor("bigmouth")
 	app.clear_notice()
 	app.manage_center.open_page("companions")
 	await frames(10)
 	await shoot("centre_companions", app.manage_window)
+	app.manage_center.pages.select_companion_tab("visitor")
+	await frames(10)
+	await shoot("centre_visitor_book", app.manage_window)
 	app.close_manage_center()
+	await frames(6)
+	app.desktop_view.visitor_menu()
+	await frames(10)
+	await shoot("visitor_menu_detail", app.companion_menu)
+	var hello_btn := find_button(app.companion_menu, "打招呼", true)
+	if hello_btn != null:
+		hello_btn.pressed.emit()
+		await frames(10)
+		await shoot("visitor_menu_reply", app.companion_menu)
+	app.close_modal()

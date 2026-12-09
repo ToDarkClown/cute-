@@ -1316,15 +1316,88 @@ func commit_pet_response() -> void:
 	var audible: bool = not is_instance_valid(pet_life) or pet_life.life.mode == "free"
 	if app.commit("", "click" if audible and not bell else "") and bell and audible:
 		app.audio.sound("bell_chime", false)
+func visitor_portrait(visitor: Dictionary) -> Texture2D:
+	var actor := String(visitor.get("actor", ""))
+	var icon: Texture2D = app.art.portrait(actor) if not actor.is_empty() else null
+	return icon if icon != null else app.art.texture("speech_bubble")
+
 func visitor_menu() -> void:
-	var c=app.model.state.camp
-	var v=app.model.lookup(app.model.rules.visitors,c.visitor)
-	var body=app.s4_menu.page("小院访客")
-	var card=app.s4_menu.info_card(body,v.name,"",app.art.texture("speech_bubble"))
-	for kind in ["hello","gift","later"]:
-		app.s4_menu.choice(card,{"hello":"打招呼","gift":"赠送 1 份库存材料","later":"下次再来"}[kind],func():
-			if app.model.camp_goals.visitor_interact(kind):app.commit("","visitor_note");app.close_modal()
-			else:app.notify("所需库存材料不足"))
+	var c: Dictionary = app.model.state.camp
+	var goals = app.model.camp_goals
+	var v: Dictionary = app.model.lookup(app.model.rules.visitors, c.visitor)
+	if v.is_empty():
+		app.notify("现在没有来访的小客人")
+		return
+	var mat: String = goals.visitor_material_name(String(v.get("gift_material", "")))
+	var stock: int = goals.visitor_gift_stock(v)
+	var desc_lines: Array[String] = []
+	var story := String(v.get("story", ""))
+	if not story.is_empty():
+		desc_lines.append(story)
+	var status := "喜欢 %s（库存 %d 份）· 赠礼可收到额外回信" % [mat, stock]
+	if goals.wish_needs_visitor():
+		status += " · 可完成当前心愿互动"
+	elif String(v.id) in c.visitor_gifted:
+		status += " · 已收过它的回信"
+	elif String(v.id) in c.visitor_seen:
+		status += " · 已在访客册中认识"
+	desc_lines.append(status)
+	var max_h := 520 if app.model.state.settings.large_text else 480
+	var body = app.open_companion_menu("小院访客", true, max_h) if app.small_mode() else app.s4_menu.page("小院访客")
+	var card = app.s4_menu.info_card(body, String(v.name), "\n".join(desc_lines), visitor_portrait(v))
+	var labels := {
+		"hello": "打招呼",
+		"gift": "赠送 1 份%s（现有 %d）" % [mat, stock],
+		"later": "下次再来",
+	}
+	for kind in ["hello", "gift", "later"]:
+		app.s4_menu.choice(card, labels[kind], func():
+			var snapshot: Dictionary = v.duplicate(true)
+			var first_seen: bool = String(snapshot.id) not in c.visitor_seen
+			var wish_before: bool = goals.wish_needs_visitor()
+			var wish_title := String(goals.wish().get("title", ""))
+			if goals.visitor_interact(kind):
+				var wish_done: bool = wish_before and not goals.wish_needs_visitor()
+				var notice: String = goals.visitor_feedback(snapshot, kind, wish_done, first_seen)
+				app.commit(notice, "visitor_note")
+				if kind == "later":
+					app.close_modal()
+				else:
+					show_visitor_reply(snapshot, kind, wish_done, wish_title, first_seen)
+			else:
+				app.notify("库存里没有%s，可以先打招呼" % mat))
+
+func show_visitor_reply(visitor: Dictionary, kind: String, wish_done: bool, wish_title: String, first_seen: bool) -> void:
+	var c: Dictionary = app.model.state.camp
+	var goals = app.model.camp_goals
+	var mat: String = goals.visitor_material_name(String(visitor.get("gift_material", "")))
+	var title := "收到 %s 的回信" % visitor.name if kind == "gift" else "已向 %s 打招呼" % visitor.name
+	var lines: Array[String] = []
+	if kind == "gift":
+		var reply := String(visitor.get("reply", ""))
+		if not reply.is_empty():
+			lines.append(reply)
+		lines.append("已送出 1 份%s，回信已收入访客册。" % mat)
+	else:
+		var story := String(visitor.get("story", ""))
+		if not story.is_empty():
+			lines.append(story)
+		lines.append("已收录进访客册。" if first_seen else "老朋友又来小院串门了。")
+		if String(visitor.get("id", "")) in c.visitor_gifted:
+			lines.append(String(visitor.get("reply", "")))
+		else:
+			lines.append("下次准备 1 份%s送给它，可以收到它的额外回信。" % mat)
+	if wish_done:
+		lines.append("当前心愿「%s」的招呼访客互动已完成！" % wish_title if not wish_title.is_empty() else "当前心愿的招呼访客互动已完成！")
+	var max_h := 480 if app.model.state.settings.large_text else 420
+	var body = app.open_companion_menu("访客回应", true, max_h) if app.small_mode() else app.s4_menu.page("访客回应")
+	var card = app.s4_menu.info_card(body, title, "\n".join(lines), visitor_portrait(visitor), Color("edf1dd"))
+	if app.garden_idle():
+		app.s4_menu.choice(card, "查看访客册", func():
+			app.close_modal()
+			app.open_manage_center("companions")
+			if is_instance_valid(app.manage_center):
+				app.manage_center.pages.select_companion_tab("visitor"))
 func character_input(event: InputEvent) -> void:
 	if app.shop_open():
 		if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed:

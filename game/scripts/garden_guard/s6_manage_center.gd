@@ -377,6 +377,7 @@ func tick() -> void:
 	refresh()
 
 func close_center() -> void:
+	pages.last_visit_note.clear()
 	clear_page()
 
 # ---------------------------------------------------------------- page kit
