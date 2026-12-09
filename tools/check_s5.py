@@ -94,6 +94,7 @@ class S5Checker(S4Checker):
   check_cute_ui(self, approved)
   self.check_s7_4_battle_maps(approved)
   self.check_s7_4_landmark_homes(approved)
+  self.check_s7_4_atmosphere(approved)
   png=sum(path.endswith('.png') for path in approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
@@ -127,6 +128,22 @@ class S5Checker(S4Checker):
    self.require(image_metadata(raw)==(*row['canvas'],1),'s7_4_canvas',relative)
    approved[relative]=row['sha256']
   self.stages['s7_4_battle_maps']={'status':'checked','batch':policy.get('batch'),'images':len(rows)}
+
+ def check_s7_4_atmosphere(self, approved):
+  path='tools/policy_garden_guard_s7_4_atmosphere.json'
+  policy=self.load(path)
+  rows=policy['images']
+  self.require(policy.get('id')=='s7_4_atmosphere_pilot' and bool(policy.get('provenance'))
+               and len(rows)==9 and len({row['path'] for row in rows})==9,'s7_4_atmosphere_policy',path)
+  for row in rows:
+   relative=row['path']
+   self.require(relative.startswith('assets/garden_guard_s7_4/atmosphere/') and relative not in approved,
+                's7_4_atmosphere_target',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'s7_4_atmosphere_hash',relative)
+   self.require(image_metadata(raw)==(*row['canvas'],1),'s7_4_atmosphere_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['s7_4_atmosphere']={'status':'checked','images':len(rows)}
 
  def check_s7_4_landmark_homes(self, approved):
   path='tools/policy_garden_guard_s7_4_landmark_homes.json'

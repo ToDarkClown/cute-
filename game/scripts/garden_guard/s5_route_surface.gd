@@ -125,6 +125,7 @@ var ruts: Array[PackedVector2Array] = []
 var washes: Array[Dictionary] = []
 var patches: Array[Dictionary] = []
 var wetland_cells: Array[Vector2] = []
+var wetland_ripple_draw := Callable()
 var board_ready := false
 var ground_sprite: Sprite2D
 var terrain_sprite: Sprite2D
@@ -841,6 +842,8 @@ func _draw_wetland() -> void:
 					draw_line(point, point + delta, tint, radii.y * 1.5 if delta.x > 0 else radii.x * 1.35, true)
 		for point in wetland_cells:
 			_gradient_oval(point, radii, tint)
+	if wetland_ripple_draw.is_valid():
+		wetland_ripple_draw.call(self)
 	for point in wetland_cells:
 		draw_circle(point + Vector2(-9, -4), 3.2, Color("cfe4cf", .5))
 		draw_circle(point + Vector2(11, 6), 2.1, Color("cfe4cf", .35))

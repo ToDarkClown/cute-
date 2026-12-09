@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "name": "萤火幽林·青铜橡木路炬",
+  "atlas_path": "assets/torch/torch_atlas.png",
+  "atlas_size_px": [
+    512,
+    768
+  ],
+  "frame_size_px": [
+    128,
+    192
+  ],
+  "columns": 4,
+  "rows": 4,
+  "frame_count": 16,
+  "playback_fps": 12,
+  "loop": true,
+  "foot_anchor_px": [
+    64,
+    174
+  ],
+  "light_anchor_px": [
+    64,
+    65
+  ],
+  "reduced_motion_frame_index": 6,
+  "initial_board_height_px": 48,
+  "frames": [
+    {
+      "index": 0,
+      "file": "assets/torch/frames/torch_00.png",
+      "atlas_rect_px": [
+        0,
+        0,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 1,
+      "file": "assets/torch/frames/torch_01.png",
+      "atlas_rect_px": [
+        128,
+        0,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 2,
+      "file": "assets/torch/frames/torch_02.png",
+      "atlas_rect_px": [
+        256,
+        0,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 3,
+      "file": "assets/torch/frames/torch_03.png",
+      "atlas_rect_px": [
+        384,
+        0,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 4,
+      "file": "assets/torch/frames/torch_04.png",
+      "atlas_rect_px": [
+        0,
+        192,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 5,
+      "file": "assets/torch/frames/torch_05.png",
+      "atlas_rect_px": [
+        128,
+        192,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 6,
+      "file": "assets/torch/frames/torch_06.png",
+      "atlas_rect_px": [
+        256,
+        192,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 7,
+      "file": "assets/torch/frames/torch_07.png",
+      "atlas_rect_px": [
+        384,
+        192,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 8,
+      "file": "assets/torch/frames/torch_08.png",
+      "atlas_rect_px": [
+        0,
+        384,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 9,
+      "file": "assets/torch/frames/torch_09.png",
+      "atlas_rect_px": [
+        128,
+        384,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 10,
+      "file": "assets/torch/frames/torch_10.png",
+      "atlas_rect_px": [
+        256,
+        384,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 11,
+      "file": "assets/torch/frames/torch_11.png",
+      "atlas_rect_px": [
+        384,
+        384,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 12,
+      "file": "assets/torch/frames/torch_12.png",
+      "atlas_rect_px": [
+        0,
+        576,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 13,
+      "file": "assets/torch/frames/torch_13.png",
+      "atlas_rect_px": [
+        128,
+        576,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 14,
+      "file": "assets/torch/frames/torch_14.png",
+      "atlas_rect_px": [
+        256,
+        576,
+        128,
+        192
+      ]
+    },
+    {
+      "index": 15,
+      "file": "assets/torch/frames/torch_15.png",
+      "atlas_rect_px": [
+        384,
+        576,
+        128,
+        192
+      ]
+    }
+  ],
+  "notes": "建议实例错开起始帧；角色、血条和光照不随 GIF。大范围光源使用独立 alpha mask；导入纹理不可把黑色当透明。"
+}

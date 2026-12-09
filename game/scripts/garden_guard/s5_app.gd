@@ -227,6 +227,7 @@ func small_mode() -> bool:
 func current_window() -> Window:return companion_window if small_mode() else get_window()
 const EconomyDev := preload("res://scripts/garden_guard/economy/dev_statistics.gd")
 var economy_dev: RefCounted
+var atmosphere_weather := preload("res://scripts/garden_guard/s7_4_atmosphere_weather.gd").new()
 var economy_production_frame := 0.0
 
 func _ready() -> void:
@@ -284,6 +285,7 @@ func _ready() -> void:
 	model.economy_persist = persist_economy
 	if loaded!=null:
 		model.state=loaded
+		atmosphere_weather.restore(model.state.battle)
 		if not store.persist_migration(model.state):save_failure=true
 	var legacy_position: Dictionary = model.state.settings.companion_window
 	for key in ["pet_window", "typing_window"]:

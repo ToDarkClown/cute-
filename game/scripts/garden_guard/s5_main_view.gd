@@ -1,7 +1,14 @@
 extends Control
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
+const SceneryBounce=preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const AtmospherePilot=preload("res://scripts/garden_guard/s7_4_atmosphere_pilot.gd")
+const AtmosphereSnow=preload("res://scripts/garden_guard/s7_4_snow_demo.gd")
+const AtmosphereAncient=preload("res://scripts/garden_guard/s7_4_ancient_mist_demo.gd")
+const AtmosphereSummer=preload("res://scripts/garden_guard/s7_4_summer_demo.gd")
+const AtmosphereSummerLife=preload("res://scripts/garden_guard/s7_4_summer_life.gd")
+const AtmosphereAutumn=preload("res://scripts/garden_guard/s7_4_autumn_demo.gd")
 const LandmarkHomes=preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const Anchor=preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
@@ -130,6 +137,15 @@ var hidden_tick := -1
 var hidden_wave := -1
 var entry_cues: Node2D
 var ambient: Node2D
+var atmosphere_pilot: Node2D
+var atmosphere_snow: Node2D
+var atmosphere_ancient: Node2D
+var atmosphere_summer: Node2D
+var atmosphere_summer_life: Node2D
+var atmosphere_autumn: Node2D
+var atmosphere_snow_tier := -1
+var atmosphere_shade: ColorRect
+var scenery_feedback := SceneryBounce.new()
 var detail_layer: Node2D
 var ambient_clock := 0.0
 var ambient_seeds: Array[Vector3] = []
@@ -242,6 +258,7 @@ func setup(controller: Node) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not app.small_mode():rebuild()
 func rebuild() -> void:
+	scenery_feedback.clear()
 	for child in get_children():remove_child(child);child.queue_free()
 	battle_tweens.clear()
 	effects.clear()
@@ -284,6 +301,20 @@ func rebuild() -> void:
 	route_surface.position=MAP_ORIGIN
 	route_surface.show_behind_parent=true
 	add_child(route_surface)
+	# Draw only on top of terrain. Foreground art is a later sibling so the
+	# mill, its wheel, roofs, tree canopies and stones physically occlude water.
+	var water_clip := Control.new()
+	water_clip.name = "BrookSurfaceUnderScenery"
+	water_clip.position = MAP_ORIGIN
+	water_clip.size = Vector2(960, 540)
+	water_clip.clip_contents = true
+	water_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	water_clip.show_behind_parent = true
+	add_child(water_clip)
+	atmosphere_summer = AtmosphereSummer.new()
+	atmosphere_summer.name = "AtmosphereSummer"
+	atmosphere_summer.hide()
+	water_clip.add_child(atmosphere_summer)
 	scenery_under_clip = Control.new()
 	scenery_under_clip.name = "SceneryUnderClip"
 	scenery_under_clip.position = MAP_ORIGIN
@@ -300,6 +331,14 @@ func rebuild() -> void:
 	ground_markers.show_behind_parent = true
 	ground_markers.draw.connect(draw_ground_markers)
 	add_child(ground_markers)
+	atmosphere_shade = ColorRect.new()
+	atmosphere_shade.name = "ForestNightGround"
+	atmosphere_shade.position = MAP_ORIGIN
+	atmosphere_shade.size = Vector2(960, 540)
+	atmosphere_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	atmosphere_shade.show_behind_parent = true
+	atmosphere_shade.hide()
+	add_child(atmosphere_shade)
 	build_global_navigation()
 	build_battlefield()
 	controls=Control.new();controls.mouse_filter=Control.MOUSE_FILTER_IGNORE;add_child(controls)
@@ -650,6 +689,29 @@ func build_battlefield() -> void:
 	detail_layer.name="GroundDetail"
 	detail_layer.draw.connect(draw_ground_details)
 	board.add_child(detail_layer)
+	atmosphere_pilot = AtmospherePilot.new()
+	atmosphere_pilot.name = "AtmospherePilot"
+	atmosphere_pilot.shade = atmosphere_shade
+	atmosphere_pilot.scenery_feedback = scenery_feedback
+	atmosphere_pilot.hide()
+	board.add_child(atmosphere_pilot)
+	atmosphere_snow = AtmosphereSnow.new()
+	atmosphere_snow.name = "AtmosphereSnow"
+	atmosphere_snow.hide()
+	board.add_child(atmosphere_snow)
+	atmosphere_ancient = AtmosphereAncient.new()
+	atmosphere_ancient.name = "AtmosphereAncient"
+	atmosphere_ancient.hide()
+	board.add_child(atmosphere_ancient)
+	atmosphere_summer_life = AtmosphereSummerLife.new()
+	atmosphere_summer_life.name = "AtmosphereSummerLife"
+	atmosphere_summer_life.hide()
+	board.add_child(atmosphere_summer_life)
+	atmosphere_autumn = AtmosphereAutumn.new()
+	atmosphere_autumn.name = "AtmosphereAutumn"
+	atmosphere_autumn.hide()
+	board.add_child(atmosphere_autumn)
+	atmosphere_snow_tier = -1
 	mist_field=MistField.new()
 	mist_field.name="GroundMist"
 	mist_field.setup(app.art)
@@ -1141,8 +1203,37 @@ func board_input(event: InputEvent) -> void:
 		if pad>=0 and not selected.is_empty():
 			drop_actor(selected,pad)
 			return
-		if selected_guard_id>=0:cancel_drag()
+		if selected_guard_id>=0:
+			cancel_drag()
+		elif pad < 0 and _scenery_click(p):
+			board.accept_event()
+			return
 	queue_redraw()
+
+func _scenery_click(point: Vector2) -> bool:
+	if not app.model.is_s5() or not Rect2(Vector2.ZERO, board.size).has_point(point):
+		return false
+	# Decorative props do not intercept entities, armed tools or build inputs.
+	for enemy: Dictionary in app.model.state.battle.get("enemies", []):
+		if int(enemy.get("hp", 0)) > 0:
+			var at: Vector2 = app.model.enemy_position(enemy)
+			if Rect2(at - Vector2(23, 46), Vector2(46, 55)).has_point(point):
+				return false
+	var reduced: bool = app.model.state.settings.reduced_motion
+	var flat := scenery_feedback.pick_flat(point)
+	var accepted := false
+	if not flat.is_empty():
+		accepted = scenery_feedback.start_flat(flat, reduced)
+	else:
+		var sprite := scenery_feedback.pick_sprite(decor_nodes, board.get_global_transform() * point)
+		if sprite == null:
+			return false
+		accepted = scenery_feedback.start_sprite(sprite, reduced)
+	if accepted:
+		app.audio.scenery_pop()
+		queue_redraw()
+	return true
+
 func build_sidebar() -> void:
 	var sidebar := VBoxContainer.new()
 	sidebar.name = "BattleSidebar"
@@ -2479,6 +2570,10 @@ func _process(dt: float) -> void:
 	freeze_hidden_actors()
 	var awake := battle_presentation_awake()
 	advance_battle_tweens(awake)
+	if not app.modal_open and not presentation_hidden() and scenery_feedback.advance(dt):
+		queue_redraw()
+		if is_instance_valid(atmosphere_pilot):
+			atmosphere_pilot.queue_redraw()
 	if app.arcade_hub_open:return
 	update_recruit_preview()
 	sync_goal_health()
@@ -2502,11 +2597,22 @@ func _process(dt: float) -> void:
 	if detail_layer != null:
 		detail_layer.visible = not dense
 	if ambient != null:
-		ambient.visible = not dense
+		ambient.visible = not dense and atmosphere_pilot.mode.is_empty()
+	atmosphere_pilot.advance(dt, awake, reduced_motion, dense)
+	if atmosphere_snow.visible:
+		atmosphere_snow.advance(dt, awake, reduced_motion, dense)
+	if atmosphere_ancient.visible:
+		atmosphere_ancient.advance(dt, awake, reduced_motion, dense, app.model.state.battle.get("phase", "") == "battle")
+	if atmosphere_summer.visible:
+		atmosphere_summer.advance(dt, awake, reduced_motion, dense)
+	if atmosphere_summer_life.visible:
+		atmosphere_summer_life.advance(dt, awake, reduced_motion, dense)
+	if atmosphere_autumn.visible:
+		atmosphere_autumn.advance(dt, awake, reduced_motion, dense)
 	if awake and not reduced_motion:
 		elapsed=fmod(elapsed+dt,TAU*8.0)
 		ambient_clock=fmod(ambient_clock+dt,3600.0)
-		if ambient!=null:ambient.queue_redraw()
+		if ambient!=null and atmosphere_pilot.mode.is_empty():ambient.queue_redraw()
 		facility_light_time=fmod(facility_light_time+dt,FACILITY_PULSE_PERIOD)
 	var hover_target := 1.0 if hovered_facility >= 0 else 0.0
 	facility_hover_strength = hover_target if reduced_motion else move_toward(facility_hover_strength, hover_target, dt / FACILITY_HOVER_SECONDS)
@@ -2701,7 +2807,14 @@ func sync_scene() -> void:
 	var key := "%s|%s|%d|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),str(b.map)]
 	if not visual_id.is_empty():
 		key = "%s|%s|%d|%s|%s" % [str(b.route.get("recipe_id","")),str(b.route.get("variant","")),b.route.get("lanes",[]).size(),visual_id,str(b.map)]
-	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route):
+	var pilot_level := str(b.get("level", ""))
+	var pilot_mode := AtmospherePilot.mode_for(pilot_level, visual_id)
+	var tier: int = app.atmosphere_weather.tier_for(b) if pilot_mode == "snow" else -1
+	if pilot_mode == "forest":
+		key += "|authored" if pilot_level == "G200" else "|regional"
+	elif pilot_mode in ["summer", "autumn"]:
+		key += "|" + pilot_level
+	if key==scene_key and (is_same(sample_route, b.route) or sample_route == b.route) and atmosphere_pilot.mode == pilot_mode and tier == atmosphere_snow_tier:
 		return
 	scene_key=key
 	sample_route=b.route
@@ -2726,8 +2839,106 @@ func sync_scene() -> void:
 				float(Routes.uniform(rng2, 100)) / 100.0
 			))
 		ambient.queue_redraw()
+	# Match the resolved official theme, not a map name or a save setting.
+	var pilot_roads: Array[Vector2] = []
+	var pilot_occupied := PackedVector2Array()
+	var pilot_fixtures := PackedVector2Array()
+	if not pilot_mode.is_empty():
+		pilot_roads.assign(road_samples)
+		for i in range(m.map_data().pads.size()):
+			pilot_occupied.append(m.pad_position(i))
+		if m.facilities_open():
+			for lane in range(b.route.paths.size()):
+				pilot_occupied.append(m.facility_position(lane))
+		for prop in decor_nodes:
+			if is_instance_valid(prop) and prop.get_parent() == scenery_under_layer:
+				pilot_fixtures.append(prop.position)
+	var pilot_goals := _goal_points()
+	var reduced: bool = m.state.settings.reduced_motion
+	var insect_perches := PackedVector2Array()
+	if pilot_mode in ["spring", "forest", "summer"]:
+		insect_perches = _scenery_perch_points(pilot_occupied, pilot_goals)
+	atmosphere_pilot.configure(pilot_mode, pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, pilot_level, insect_perches)
+	atmosphere_pilot.advance(0.0, false, reduced, false)
+	atmosphere_snow_tier = tier
+	atmosphere_snow.visible = tier >= 0
+	if atmosphere_snow.visible:
+		atmosphere_snow.configure(tier, pilot_occupied, pilot_goals)
+		atmosphere_snow.set_road_points(PackedVector2Array(pilot_roads))
+		atmosphere_snow.advance(0.0, false, reduced, false)
+	atmosphere_ancient.visible = pilot_mode == "ancient"
+	if atmosphere_ancient.visible:
+		atmosphere_ancient.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures)
+		atmosphere_ancient.advance(0.0, false, reduced, false)
+	route_surface.wetland_ripple_draw = Callable()
+	atmosphere_summer.visible = pilot_mode == "summer"
+	atmosphere_summer_life.visible = atmosphere_summer.visible
+	if atmosphere_summer.visible:
+		var summer_theme := resolved_theme.duplicate()
+		var ground_cfg: Dictionary = resolved_theme.get("ground", {})
+		var terrain_alias := str(ground_cfg.get("terrain", ""))
+		if not terrain_alias.is_empty():
+			summer_theme["summer_brook_terrain_texture"] = app.art.texture(terrain_alias)
+		summer_theme["atmosphere_level_id"] = pilot_level
+		var wet: Array[Vector2] = route_surface.wetland_cells
+		summer_theme["summer_life_wetland_points"] = PackedVector2Array(wet)
+		summer_theme["summer_pond_surface_owner"] = route_surface
+		summer_theme["summer_life_prop_rects"] = _atmosphere_prop_footprints()
+		summer_theme["summer_roam_perches"] = insect_perches
+		atmosphere_summer.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, summer_theme)
+		atmosphere_summer.advance(0.0, false, reduced, false)
+		atmosphere_summer_life.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, summer_theme)
+		atmosphere_summer_life.advance(0.0, false, reduced, false)
+	atmosphere_autumn.visible = pilot_mode == "autumn"
+	if atmosphere_autumn.visible:
+		var autumn_theme := resolved_theme.duplicate()
+		autumn_theme["atmosphere_level_id"] = pilot_level
+		autumn_theme["autumn_prop_rects"] = _atmosphere_prop_footprints()
+		atmosphere_autumn.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, autumn_theme)
+		atmosphere_autumn.advance(0.0, false, reduced, false)
+	ambient.visible = atmosphere_pilot.mode.is_empty()
+
+func _atmosphere_prop_footprints() -> Array[Rect2]:
+	var rectangles: Array[Rect2] = []
+	for prop in decor_nodes:
+		var sprite := prop as Sprite2D
+		if is_instance_valid(sprite) and sprite.get_parent() == scenery_under_layer:
+			rectangles.append(sprite.transform * sprite.get_rect())
+	return rectangles
+
+func _scenery_perch_points(occupied: PackedVector2Array, goals: Array[Vector2]) -> PackedVector2Array:
+	# Derive reusable landing spots from the opaque pixels of placed props,
+	# including the painted canopy and roof, not a list of insect patrol pockets.
+	var points := PackedVector2Array()
+	var safe := Rect2(20, 38, 920, 478)
+	for prop in decor_nodes:
+		var sprite := prop as Sprite2D
+		if not is_instance_valid(sprite) or sprite.get_parent() != scenery_under_layer or sprite.texture == null:
+			continue
+		var local := sprite.get_rect()
+		var footprint: Rect2 = sprite.transform * local
+		if minf(footprint.size.x, footprint.size.y) < 10.0:
+			continue
+		var placements := 0
+		for y in [0.30, 0.49, 0.63, 0.75]:
+			for x in [0.48, 0.29, 0.68]:
+				var pixel := local.position + local.size * Vector2(float(x), float(y))
+				if not sprite.is_pixel_opaque(pixel):
+					continue
+				var point := sprite.transform * pixel
+				if not safe.has_point(point) or AtmospherePilot._near(point, occupied, 30.0) or AtmospherePilot._near(point, goals, 64.0):
+					continue
+				if AtmospherePilot._near(point, road_samples, 21.0) or AtmospherePilot._near(point, points, 18.0):
+					continue
+				points.append(point)
+				placements += 1
+				break
+			if placements >= 2:
+				break
+	return points
 
 func clear_decor() -> void:
+	scenery_feedback.clear()
 	entry_details.clear()
 	for node in decor_nodes:
 		if is_instance_valid(node):
@@ -3586,24 +3797,27 @@ func sync_goal_health() -> void:
 ## A purchased scene skin sits on the map with the same ground rules as the
 ## built-in art: its base rests on the anchor, it gets a contact shadow, and it
 ## shares the road grain of the surrounding theme.
-func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool) -> void:
+func draw_scene_item(profile: Dictionary, target: String, rect: Rect2, damaged: bool, feedback_key: String) -> void:
 	var id: String = app.cosmetic_visuals.scene_equipped(profile, target)
 	var image: Texture2D = app.cosmetic_visuals.scene_texture(target, id, "damaged" if damaged else "default")
 	if image == null: return
 	var seat := Rect2(Vector2(rect.position.x, rect.end.y - rect.size.y), rect.size)
 	var soft := Anchor.soft_shadow()
 	var foot := Vector2(seat.get_center().x, seat.end.y)
+	seat = SceneryBounce.anchored_rect(seat, foot, scenery_feedback.flat_scale(feedback_key))
+	scenery_feedback.register_flat(feedback_key, image, Rect2(seat.position - MAP_ORIGIN, seat.size))
 	var width := seat.size.x
 	draw_texture_rect(soft, Rect2(foot - Vector2(width * .62, width * .20), Vector2(width * 1.24, width * .40)), false, Color(.20, .19, .13, .22))
 	draw_texture_rect(soft, Rect2(foot - Vector2(width * .44, width * .11), Vector2(width * .88, width * .22)), false, Color(.20, .19, .13, .26))
-	draw_texture_rect(image, seat, false, app.cosmetic_visuals.scene_tint(id, damaged))
+	var glow := scenery_feedback.flat_brightness(feedback_key)
+	draw_texture_rect(image, seat, false, app.cosmetic_visuals.scene_tint(id, damaged) * Color(glow, glow, glow))
 	# A whisper of the map's own grain over the flat vector art: without it the
 	# shop skins read as stickers laid on top of a painting.
 	var grain: Texture2D = app.art.texture(route_surface.theme.get("road", {}).get("texture", "s5_scene_dirt"))
 	if grain != null:
 		draw_texture_rect(grain, seat, true, Color(1, 1, 1, .10))
 	if damaged and not id.is_empty():
-		var mark = rect.position + Vector2(rect.size.x * .78, rect.size.y * .44)
+		var mark = seat.position + Vector2(seat.size.x * .78, seat.size.y * .44)
 		draw_circle(mark, 7, Color("fff0ca"), true, -1, true)
 		draw_arc(mark, 7, 0, TAU, 20, Color("994d41"), 1.5, true)
 		draw_line(mark-Vector2(0,4), mark, Color("994d41"), 2, true)
@@ -3735,7 +3949,7 @@ func _draw() -> void:
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin
-				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2)
+				draw_scene_item(m.state.profile,"scene_basket",Rect2(p-Vector2(32,64),Vector2(64,64)),b.goal.hp[lane]<=2,"basket_%d" % lane)
 				draw_goal_health(p+Vector2(0,-59), b.goal.hp[lane], 6,lane)
 		else:
 			var logic_entry := _granary_entry()
@@ -3748,7 +3962,17 @@ func _draw() -> void:
 			if granary_shake > 0.0 and not m.state.settings.reduced_motion:
 				var strength: float = 3.4 * (granary_shake / .30)
 				wobble = Vector2(sin(granary_shake * 96.0) * strength, cos(granary_shake * 71.0) * strength * .34)
-			GroundArt.granary_landmark(self, origin, home_layout, home_tex, damage, wobble, granary_cheer)
+			var painted: Dictionary = home_layout
+			var scale_now := scenery_feedback.flat_scale("granary")
+			if scale_now != Vector2.ONE:
+				painted = home_layout.duplicate()
+				var vis: Rect2 = home_layout.visible_rect
+				var foot := vis.position + vis.size * Vector2(0.54, 0.86)
+				painted.visible_rect = SceneryBounce.anchored_rect(vis, foot, scale_now)
+				painted.draw_rect = SceneryBounce.anchored_rect(home_layout.draw_rect, foot, scale_now)
+			var body: Rect2 = painted.draw_rect
+			scenery_feedback.register_flat("granary", home_tex, Rect2(body.position + wobble, body.size))
+			GroundArt.granary_landmark(self, origin, painted, home_tex, damage, wobble, granary_cheer, scenery_feedback.flat_brightness("granary"))
 			var bar_center := LandmarkHomes.health_bar_center(home_layout.visible_rect, origin, SCENE_TAG_RECT)
 			draw_goal_health(bar_center, b.hp, 10)
 	if not app.aim_tool.is_empty() and board!=null:
