@@ -1,5 +1,7 @@
 extends Node2D
 
+const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
+
 const COLORS := {
 	"attack_up": Color("ffd15c"), "attack_down": Color("e49bc3"),
 	"move_up": Color("9ce988"), "move_down": Color("bdb9ff"),
@@ -116,9 +118,18 @@ func _draw() -> void:
 		var color: Color = COLORS[burst.style]
 		var ring: float = burst.radius
 		if burst.warning:
-			draw_circle(burst.point, ring, Color(color, .13), true, -1.0, true)
-			draw_arc(burst.point, ring, -PI / 2, -PI / 2 + TAU * maxf(.035, progress), 48, Color(color, .95), 3, true)
-			draw_symbol(self, burst.point - Vector2(0, 16), burst.style, color)
+			var point: Vector2 = burst.point
+			var footprint := Vector2(ring,ring*.73)
+			CombatMarks.wash(self,point,footprint,color,.48)
+			if burst.style == "move_up":
+				CombatMarks.speed_lines(self,point,footprint,Color("5e764b"),.90,motion)
+			else:
+				CombatMarks.dabs(self,point,footprint,color,.82,6,.52)
+			var start := point + Vector2(-ring*.40,9)
+			var meter := Vector2(ring*.80,0)
+			draw_line(start,start+meter,Color(.28,.26,.21,.72),3.1,true)
+			draw_line(start,start+meter*maxf(.035,progress),Color(color,.96),1.8,true)
+			draw_symbol(self, point - Vector2(0, 12), burst.style, color)
 			continue
 		if burst.style in IMPACT_STYLES:
 			impact(burst.point, ring, burst.style, motion, opacity)
@@ -173,14 +184,14 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				var tip := point + ray * radius * (.7 + time * .45)
 				draw_line(tip - ray * 7, tip, Color(tint, .85 * (1.0 - time) * opacity), 2.4, true)
 		"dust":
-			draw_circle(point, reach * .72, Color(tint, .22 * opacity), true, -1, true)
+			CombatMarks.wash(self,point,Vector2(reach*.78,reach*.49),tint,.42*opacity)
 			for index in range(6):
 				var angle := TAU * index / 6.0 + .4
 				var tip := point + Vector2.from_angle(angle) * reach * (1.0 + .25 * (index % 2))
 				draw_line(point + Vector2.from_angle(angle) * reach * .35,
 					tip, Color(tint, .55 * opacity), 2.2, true)
 		"strike":
-			draw_circle(point, reach * .62, Color(tint, .26 * opacity), true, -1, true)
+			CombatMarks.wash(self,point,Vector2(reach*.69,reach*.51),tint,.47*opacity)
 			draw_arc(point, reach, -2.5, -.55, 18, Color("fff6e2", .9 * opacity), 3.0, true)
 			for index in range(4):
 				var angle2 := -2.9 + index * .55
@@ -188,7 +199,7 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				draw_line(point + Vector2.from_angle(angle2) * reach * .5, tip2,
 					Color(tint, .62 * opacity), 2.0, true)
 		"leaf_hit":
-			draw_arc(point, reach * .8, 0, TAU, 24, Color(tint, .55 * opacity), 2.0, true)
+			CombatMarks.wash(self,point,Vector2(reach*.8,reach*.52),tint,.30*opacity)
 			for index in range(4):
 				var angle3 := TAU * index / 4.0 + time * 1.4
 				var at := point + Vector2.from_angle(angle3) * reach * (.5 + .5 * time)
@@ -202,9 +213,9 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				var at2 := point + Vector2.from_angle(angle4) * reach * (.4 + .62 * time)
 				at2.y -= time * 6
 				draw_circle(at2, 2.6 * (1.0 - time * .5), Color(tint, .72 * opacity), true, -1, true)
-			draw_circle(point, reach * .5, Color(tint, .16 * opacity), true, -1, true)
+			CombatMarks.wash(self,point,Vector2(reach*.58,reach*.40),tint,.32*opacity)
 		"splash":
-			draw_arc(point, reach * .72, 0, TAU, 26, Color(tint, .7 * opacity), 2.4, true)
+			CombatMarks.wash(self,point,Vector2(reach*.86,reach*.44),tint,.50*opacity)
 			for index in range(6):
 				var angle5 := -PI * .5 + (index - 2.5) * .46
 				var at3 := point + Vector2.from_angle(angle5) * reach * (.3 + .8 * time)
@@ -216,7 +227,7 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				var ray := Vector2.from_angle(angle6)
 				draw_line(point + ray * reach * .2, point + ray * reach * .9,
 					Color(tint, .78 * opacity), 1.8, true)
-			draw_arc(point, reach * .55, 0, TAU, 20, Color("fff4d6", .8 * opacity), 1.6, true)
+			CombatMarks.dabs(self,point,Vector2(reach*.72,reach*.52),Color("fff4d6"),.80*opacity,4,.35)
 		"chime":
 			for index in range(2):
 				draw_arc(point, reach * (.5 + index * .42), -.9, .9,
@@ -229,7 +240,7 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				var at5 := point + Vector2((index - 1) * reach * .3, -reach * .35 - time * 12 - index * 3)
 				draw_line(at5 - Vector2(3.2, 0), at5 + Vector2(3.2, 0), Color(tint, .9 * opacity), 2.0, true)
 				draw_line(at5 - Vector2(0, 3.2), at5 + Vector2(0, 3.2), Color(tint, .9 * opacity), 2.0, true)
-			draw_circle(point, reach * .5, Color(tint, .14 * opacity), true, -1, true)
+			CombatMarks.wash(self,point,Vector2(reach*.56,reach*.39),tint,.28*opacity)
 
 func draw_shot(shot: Dictionary) -> void:
 	var progress: float = clampf(shot.time / shot.seconds, 0.0, 1.0)
@@ -289,16 +300,17 @@ func field(point: Vector2, radius: float, style: String, time: float, opacity: f
 		draw_polyline(corners, Color("78593d", .62 * opacity), 5, true)
 		draw_polyline(corners, Color(tint, opacity), 2, true)
 	else:
-		draw_circle(point, spread, Color(tint, .19 * opacity), true, -1, true)
-		draw_arc(point, spread, 0, TAU, 64, Color(tint.darkened(.52), .65 * opacity), 4.5, true)
-		draw_arc(point, spread, time * .8, time * .8 + TAU, 64, Color(tint, opacity), 2.5, true)
-	draw_arc(point, spread * .76, 0, TAU, 48, Color("fff6d5", .7 * opacity), 1.3, true)
+		CombatMarks.wash(self,point,Vector2(spread,spread*.75),tint,.56*opacity)
 	match style:
-		"move_up", "tidal":
+		"move_up":
+			CombatMarks.speed_lines(self,point,Vector2(spread,spread*.75),tint,.92*opacity,time)
+		"tidal":
 			for index in range(3):
-				var phase := time * 1.4 + index * TAU / 3
-				draw_arc(point, spread * (.5 + .12 * index), phase, phase + 1.3,
-					22, Color(tint, .88 * opacity), 3 - index * .6, true)
+				var crest := point + Vector2(0,(index-1)*spread*.24)
+				var span := spread*(.40+index*.15)
+				draw_polyline(PackedVector2Array([crest-Vector2(span,0),crest+Vector2(-span*.46,-4),
+					crest+Vector2(span*.07,1),crest+Vector2(span*.47,3),crest+Vector2(span,-2)]),
+					Color(tint,.72*opacity),2.1,true)
 		"attack_up", "attack_down":
 			for side in [-1, 1]:
 				var tip := point + Vector2(side * spread * .45, -8.0 - time * 12.0)

@@ -109,6 +109,8 @@ func guardian_lift(id: int) -> float:
 	var hop := clampf((elapsed - 0.08 - (id % 4) * 0.045) / 0.53, 0.0, 1.0)
 	return 21.0 * sin(hop * PI)
 
+const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
+
 func _draw() -> void:
 	var shade := smoothstep(0.0, 0.27, elapsed)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.13, 0.23, 0.16, 0.22 * shade) if won else Color(0.19, 0.09, 0.14, 0.49 * shade))
@@ -139,12 +141,13 @@ func draw_celebration() -> void:
 		draw_circle(point, 3.5 * (1.0 - age), Color(GOLD, sin(PI * age)), true, -1.0, true)
 
 func draw_impact(shade: float) -> void:
-	draw_arc(focus_point, 42, 0, TAU, 56, Color(EMBER, 0.86 * shade), 2.5, true)
-	draw_circle(focus_point, 36, Color(EMBER, 0.18 * shade), true, -1.0, true)
+	CombatMarks.wash(self,focus_point,Vector2(46,27),EMBER,.56*shade)
+	CombatMarks.dabs(self,focus_point,Vector2(42,23),EMBER,.86*shade,5,.3)
 	if reduced_motion:
 		return
 	var age := clampf(elapsed / 0.57, 0.0, 1.0)
-	draw_arc(focus_point, lerpf(24.0, 94.0, age), 0, TAU, 56, Color(EMBER, 0.9 * (1.0 - age)), 4.0, true)
+	var reach := lerpf(24.0,94.0,age)
+	CombatMarks.dabs(self,focus_point,Vector2(reach,reach*.53),EMBER,.91*(1.0-age),7,.28)
 	for i in range(10):
 		var ray := Vector2.from_angle(TAU * i / 10.0)
 		var tip := focus_point + ray * (34.0 + 54.0 * age)
