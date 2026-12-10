@@ -319,6 +319,71 @@ static func route_fraction(path: PackedVector2Array, fraction: float) -> Vector2
 		remaining -= segment
 	return path[-1] if not path.is_empty() else Vector2.ZERO
 
+static func escort_station_label(index: int, total: int) -> String:
+	if index == total - 1:
+		return "卸货"
+	return "装货" if index == 0 else "中转"
+
+
+static func road_mark_rect(at: Vector2) -> Rect2:
+	return Rect2(at - Vector2(26, 9), Vector2(52, 18))
+
+
+# A small, fixed dry-ink grain lets the underlying dirt/stone show through the
+# letters. The shader is confined to their canvas node and doesn't read the screen.
+const ROAD_PAINT_SHADER := """
+shader_type canvas_item;
+render_mode unshaded;
+varying vec2 board_xy;
+void vertex() {
+	board_xy = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+}
+void fragment() {
+	vec2 p = floor(board_xy * 1.45);
+	float speck = fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453);
+	COLOR.a *= mix(0.35, mix(0.74, 1.0, speck), smoothstep(0.035, 0.20, speck));
+}
+"""
+static var _road_paint: ShaderMaterial
+
+
+static func road_paint_material() -> ShaderMaterial:
+	if _road_paint == null:
+		var shader := Shader.new()
+		shader.code = ROAD_PAINT_SHADER
+		_road_paint = ShaderMaterial.new()
+		_road_paint.shader = shader
+	return _road_paint
+
+
+static func draw_road_mark(canvas: CanvasItem, at: Vector2, font: Font, tag: String,
+		tone: String, theme_id: String, large: bool = false) -> void:
+	# Only the glyphs are painted. No plate, rim, icon, outer stroke or drop
+	# shadow. A shallow vertical squash matches the oblique road view.
+	var ink := Color("584933")
+	if "snow" in theme_id:
+		ink = Color("504958")
+	elif "ancient" in theme_id:
+		ink = Color("3d4b3c")
+	elif "forest" in theme_id:
+		ink = Color("584732")
+	var alpha := .91 if tone == "current" else .80
+	match tone:
+		"done":
+			ink = ink.lerp(Color("445337"),0.56)
+			alpha = .70
+		"ambush":
+			ink = ink.lerp(Color("81452f"),0.85)
+			alpha = .95
+	var size := 17 if large else 15
+	var width := font.get_string_size(tag,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	var baseline := (font.get_ascent(size) - font.get_descent(size)) * .5
+	canvas.draw_set_transform(at, 0.0, Vector2(1.04,0.80))
+	canvas.draw_string(font,Vector2(-width*.5,baseline),tag,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color(ink,alpha))
+	canvas.draw_set_transform(Vector2.ZERO)
+
+
+# Map editor has its own overlays and retains the interactive numbered gizmos.
 static func draw_station(canvas: CanvasItem, at: Vector2, font: Font, tag: String, visited: bool, current: bool) -> void:
 	var ink := Color("43724b") if visited else Color("976034") if current else Color("2e5550")
 	var face := Color("dfefbc") if visited else Color("ffdea0") if current else Color("f7f2d5")
@@ -326,10 +391,20 @@ static func draw_station(canvas: CanvasItem, at: Vector2, font: Font, tag: Strin
 	canvas.draw_arc(at, 11.0, 0.0, TAU, 24, ink, 2.0, true)
 	canvas.draw_string(font, at + Vector2(-8, 4), tag, HORIZONTAL_ALIGNMENT_CENTER, 16, 12, ink)
 
-static func draw_warning(canvas: CanvasItem, at: Vector2, font: Font, tag: String, radius: float) -> void:
+
+const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
+
+static func draw_warning(canvas: CanvasItem, at: Vector2, font: Font, tag: String, radius: float, direction: Vector2 = Vector2.RIGHT) -> void:
+	draw_warning_ground(canvas,at,radius,direction)
+	draw_warning_label(canvas,at,font,tag,radius)
+
+
+static func draw_warning_ground(canvas: CanvasItem, at: Vector2, radius: float, direction: Vector2) -> void:
+	CombatMarks.break_mark(canvas,at,direction,radius,Color("a34732"))
+
+
+static func draw_warning_label(canvas: CanvasItem, at: Vector2, font: Font, tag: String, radius: float) -> void:
 	var ink := Color("a34732")
-	canvas.draw_circle(at, radius, Color(1.0, .62, .29, .16), true, -1, true)
-	canvas.draw_arc(at, radius, 0.0, TAU, 40, ink, 2.5, true)
 	canvas.draw_string_outline(font, at + Vector2(-44, -radius - 6), tag, HORIZONTAL_ALIGNMENT_CENTER, 88, 14, 4, Color("fff1cf"))
 	canvas.draw_string(font, at + Vector2(-44, -radius - 6), tag, HORIZONTAL_ALIGNMENT_CENTER, 88, 14, ink)
 
@@ -352,12 +427,10 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 	var warning: bool = boss.warning_until >= battle.tick
 	var second: bool = boss.phase == 2
 	var base := Color("eea565") if second else Color("f5d88d")
-	canvas.draw_set_transform(point, 0.0, Vector2(1.0, .34))
-	canvas.draw_arc(Vector2.ZERO, 50, 0, TAU, 40, Color(accent, .72), 4, true)
-	canvas.draw_arc(Vector2.ZERO, 45, 0, TAU, 40, base, 3, true)
+	CombatMarks.wash(canvas,point,Vector2(50,17),accent,.68 if warning or active_skill else .40)
+	CombatMarks.dabs(canvas,point,Vector2(50,17),base,.92 if warning or active_skill else .55,4,.0)
 	if recent_mechanic(battle, "boss_phase", 28):
-		canvas.draw_arc(Vector2.ZERO, 58, 0, TAU, 40, Color("fff0b4"), 3, true)
-	canvas.draw_set_transform(Vector2.ZERO)
+		CombatMarks.dabs(canvas,point,Vector2(58,20),Color("fff0b4"),.95,6,.32)
 	match state:
 		"shell":
 			var protected := not active_skill
@@ -386,8 +459,11 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 				for i in slots:
 					var distance := Mechanics.reinforcement_distance(enemy.distance, i, squad.size(), spaced)
 					var spawn: Vector2 = model.enemy_position({"lane": enemy.lane, "distance": distance})
-					canvas.draw_circle(spawn + Vector2(0, 6), 9.0, Color(accent, .50), true, -1, true)
-					canvas.draw_arc(spawn + Vector2(0, 6), 9.0, 0, TAU, 18, base, 2.0, true)
+					var footprint := spawn + Vector2(0,6)
+					CombatMarks.wash(canvas,footprint,Vector2(11,8),accent,.75)
+					for side in [-1.0,1.0]:
+						var step := footprint + Vector2(side*4.0,side*1.5)
+						canvas.draw_line(step-Vector2(1.5,3),step+Vector2(1.5,3),base,2.4,true)
 	var large: bool = model.state.settings.large_text
 	var plate := boss_bar_rect(head, bounds, large)
 	canvas.draw_style_box(boss_plate, plate)

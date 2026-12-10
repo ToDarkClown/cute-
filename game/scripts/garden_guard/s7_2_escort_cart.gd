@@ -2,17 +2,25 @@ extends Node2D
 
 const Anchor = preload("res://scripts/garden_guard/s5_scene_anchor.gd")
 const CART_ART := "res://assets/garden_guard/s7_2b/escort_cart.png"
-const CART_SIZE := Vector2(92.0, 65.0)
+const GARDEN_BODY := "res://assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+const GARDEN_WHEEL := "res://assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+const CART_SIZE := Vector2(94.0, 66.0)
 const ENTRY_SECONDS := .8
 const APPROACH_LENGTH := 70.0
 const WHEEL_SHADER := preload("res://scripts/garden_guard/s7_2_escort_wheel.gdshader")
-const INK := Color("533d2a")
+const INK := Color("58432f")
+static var garden_body_texture: Texture2D
+static var garden_wheel_texture: Texture2D
 
 var app: Node
 var sprite := Sprite2D.new()
 var wheel := ShaderMaterial.new()
 var font: Font
 var portrait: Texture2D
+var heart: Texture2D
+var near_wheel := Sprite2D.new()
+var far_wheel := Sprite2D.new()
+var garden_art_active := false
 var costume := ""
 var costume_damaged := false
 var snapshot: Dictionary = {}
@@ -41,11 +49,53 @@ func setup(controller: Node, granary: Vector2) -> void:
 	door = granary + Vector2(12, 0)
 	doorstep = granary + Vector2(-34, 0)
 	font = app.ui_theme.default_font
-	portrait = load(CART_ART) if ResourceLoader.exists(CART_ART) else null
+	heart = app.art.texture("heart_icon")
+	if garden_body_texture == null:
+		garden_body_texture = _cart_svg(GARDEN_BODY)
+	if garden_wheel_texture == null:
+		garden_wheel_texture = _cart_svg(GARDEN_WHEEL)
+	portrait = garden_body_texture if garden_body_texture != null and garden_wheel_texture != null else null
+	if portrait == null and ResourceLoader.exists(CART_ART):
+		portrait = load(CART_ART) as Texture2D
 	wheel.shader = WHEEL_SHADER
 	sprite.centered = false
+	far_wheel.texture = garden_wheel_texture
+	near_wheel.texture = garden_wheel_texture
+	far_wheel.hide()
+	near_wheel.hide()
+	add_child(far_wheel)
 	add_child(sprite)
+	add_child(near_wheel)
 	update_cart(0.0, false)
+
+
+static func _cart_svg(path: String) -> Texture2D:
+	# This art works on a synchronized checkout before editor reimport too.
+	if FileAccess.file_exists(path):
+		var svg := Image.new()
+		if svg.load_svg_from_string(FileAccess.get_file_as_string(path)) == OK:
+			return ImageTexture.create_from_image(svg)
+	if ResourceLoader.exists(path, "Texture2D"):
+		return load(path) as Texture2D
+	return null
+
+
+func _pose_wheels(active: bool, offset: Vector2, angle: float, tint: Color) -> void:
+	far_wheel.visible = active
+	near_wheel.visible = active
+	if not active:
+		return
+	var dim := garden_wheel_texture.get_size()
+	# Both wheels keep their metal axle aligned; the far wheel sits behind
+	# the tray instead of being a painted-on duplicate.
+	far_wheel.position = Vector2(24.0 * heading, -15.2) + offset
+	near_wheel.position = Vector2(-17.4 * heading, -15.0) + offset
+	far_wheel.scale = Vector2(28.0,25.0) / dim
+	near_wheel.scale = Vector2(36.0,34.0) / dim
+	far_wheel.rotation = angle
+	near_wheel.rotation = angle
+	far_wheel.self_modulate = tint * Color(.77,.76,.69)
+	near_wheel.self_modulate = tint
 
 func update_cart(delta: float, animate: bool) -> void:
 	var model: RefCounted = app.model
@@ -130,12 +180,13 @@ func update_cart(delta: float, animate: bool) -> void:
 		position = position.lerp(doorstep, approach)
 	var skin: String = app.cosmetic_visuals.scene_equipped(model.state.profile, "scene_cart")
 	var custom_art: bool = not skin.is_empty() or portrait == null
+	garden_art_active = not custom_art and portrait == garden_body_texture and garden_wheel_texture != null
 	var damaged := observed_hp == 0
 	if sprite.texture == null or skin != costume or damaged != costume_damaged:
 		costume = skin
 		costume_damaged = damaged
 		sprite.texture = app.cosmetic_visuals.scene_texture("scene_cart", skin, "damaged" if damaged else "default") if custom_art else portrait
-		sprite.material = null if custom_art else wheel
+		sprite.material = null if custom_art or garden_art_active else wheel
 	if sprite.texture == null:
 		return
 	var draw_size := Vector2(72, 72) if custom_art else CART_SIZE
@@ -150,8 +201,10 @@ func update_cart(delta: float, animate: bool) -> void:
 	sprite.position = Vector2(-draw_size.x * .5, -draw_size.y) + body_offset
 	var shade: Color = app.cosmetic_visuals.scene_tint(skin, damaged) if custom_art else Color("b39885") if damaged else Color.WHITE
 	sprite.self_modulate = Color(shade.lerp(Color("ff9d7d"), fade * .65), opacity)
-	if not custom_art:
-		wheel.set_shader_parameter("turn", roll * heading if not reduced else 0.0)
+	var wheel_turn := roll * heading if not reduced else 0.0
+	_pose_wheels(garden_art_active, body_offset, wheel_turn, sprite.self_modulate)
+	if not custom_art and not garden_art_active:
+		wheel.set_shader_parameter("turn", wheel_turn)
 	var next := [observed_hp, maximum, low, delivered, hit_time, dock_time, stopped, heading, opacity]
 	if next != redraw_state:
 		redraw_state = next
@@ -160,19 +213,15 @@ func update_cart(delta: float, animate: bool) -> void:
 func _draw() -> void:
 	if not visible or font == null:
 		return
-	draw_texture_rect(Anchor.soft_shadow(), Rect2(-50, -10, 100, 25), false, Color(.24, .17, .08, .44 * sprite.self_modulate.a))
+	var opacity := sprite.self_modulate.a
+	if garden_art_active:
+		draw_texture_rect(Anchor.soft_shadow(), Rect2(-37,-7,73,14), false, Color(.22,.20,.13,.37 * opacity))
+		draw_texture_rect(Anchor.soft_shadow(), Rect2(-30 + 13 * (1 - heading),-4,25,7), false, Color(.22,.18,.12,.28 * opacity))
+	else:
+		draw_texture_rect(Anchor.soft_shadow(), Rect2(-50,-10,100,25), false, Color(.24,.17,.08,.44 * opacity))
 	if delivered:
 		return
-	var tone := Color("b75442") if low else Color("67925a")
-	var bar := Rect2(-27, -87, 54, 12)
-	draw_rect(bar.grow(1.0), Color("725139"))
-	draw_rect(bar, Color("fff0d1"))
-	var fill := bar.grow(-1.0)
-	fill.size.x *= clampf(float(observed_hp) / float(maximum), 0.0, 1.0)
-	if fill.size.x > 0.0:
-		draw_rect(fill, tone.lightened(.34))
-	var caption := "%d/%d" % [observed_hp, maximum]
-	draw_string(font, Vector2(-27, -77), caption, HORIZONTAL_ALIGNMENT_CENTER, 54, 10, INK)
+	_draw_health_badge()
 	if stopped and dock_time > 0.0 and observed_hp > 0:
 		var extent := 12.0 + (1.0 - dock_time / .65) * 18.0
 		draw_arc(Vector2(0, 1), extent, PI * .12, PI * .88, 12, Color(Color("ffda8c"), dock_time / .65), 2.0, true)
@@ -187,6 +236,61 @@ func _draw() -> void:
 			draw_texture_rect(crop, Rect2(at - Vector2(10, 10), Vector2(20, 20)), false, Color(1, 1, 1, minf(1.0, dock_time * 3.7)))
 	if hit_time > 0.0:
 		var rise := (1.0 - hit_time / .48) * 10.0
-		var at := Vector2(29, -79 - rise)
+		var at := Vector2(35, _badge_y() + 12.0 - rise)
 		draw_string_outline(font, at, "−%d" % hit_size, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 3, Color("fff0d1"))
 		draw_string(font, at, "−%d" % hit_size, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("a54131"))
+
+
+
+func _badge_y() -> float:
+	return -86.0 if garden_art_active else -96.0
+
+
+func _pill(rect: Rect2, color: Color) -> void:
+	if rect.size.x <= 0.0 or rect.size.y <= 0.0:
+		return
+	var r := minf(rect.size.x, rect.size.y) * 0.5
+	var left := rect.position + Vector2(r, rect.size.y * 0.5)
+	var right := Vector2(rect.end.x - r, left.y)
+	if rect.size.x > r * 2.0:
+		draw_rect(Rect2(rect.position + Vector2(r,0),rect.size - Vector2(2 * r,0)), color)
+	if rect.size.y > r * 2.0:
+		draw_rect(Rect2(rect.position + Vector2(0,r),rect.size - Vector2(0,2 * r)), color)
+	var cap_offset := Vector2(0, maxf(0.0, rect.size.y * 0.5 - r))
+	draw_circle(left - cap_offset,r,color,true,-1,true)
+	if not right.is_equal_approx(left):
+		draw_circle(right - cap_offset,r,color,true,-1,true)
+	if not cap_offset.is_zero_approx():
+		draw_circle(left + cap_offset,r,color,true,-1,true)
+		if not right.is_equal_approx(left):
+			draw_circle(right + cap_offset,r,color,true,-1,true)
+
+
+func _draw_health_badge() -> void:
+	# Parchment badge: quantity and meter have their own rows, no dark
+	# numbers over the fill. The meter and type stay legible as it depletes.
+	var y := _badge_y()
+	var box := Rect2(-34,y,68,24)
+	var edge := Color("976947") if not low else Color("ad705b")
+	_pill(Rect2(box.position + Vector2(0,2), box.size), Color(.38,.30,.21,.25))
+	_pill(box, edge)
+	_pill(box.grow(-1.35), Color("fff0d5") if not low else Color("ffead4"))
+	draw_line(Vector2(-22,y+2.25),Vector2(22,y+2.25),Color("fffae8"),1.0,true)
+
+	var track := Rect2(-21,y+16,47,4.4)
+	_pill(track, Color("d9c399"))
+	var ratio := clampf(float(observed_hp) / maxf(1.0, float(maximum)), 0.0, 1.0)
+	var reduced: bool = app.model.state.settings.reduced_motion
+	if hit_time > 0.0 and not reduced:
+		var trailing := minf(1.0, ratio + float(hit_size) / maxf(1.0, float(maximum)) * hit_time / .48)
+		_pill(Rect2(track.position,Vector2(track.size.x * trailing,track.size.y)),Color("d5956d"))
+	if ratio > 0.0:
+		var ink := Color("75945b") if not low else Color("ba6855")
+		var full := track.size.x * ratio
+		_pill(Rect2(track.position,Vector2(full,track.size.y)),ink)
+		if full > 5.0:
+			draw_line(track.position + Vector2(2,1),track.position + Vector2(full-2,1),ink.lightened(.32),1.0,true)
+	if heart != null:
+		draw_texture_rect(heart,Rect2(-25,y+4,11,11),false,Color.WHITE if not low else Color("ffb084"))
+	var caption := "%d / %d" % [observed_hp, maximum]
+	draw_string(font, Vector2(-12,y+13), caption, HORIZONTAL_ALIGNMENT_CENTER, 35, 11, INK if not low else Color("873e32"))
