@@ -3,7 +3,6 @@ const Arcade=preload("res://scripts/garden_guard/s5_arcade.gd")
 const ResultPanel = preload("res://scripts/garden_guard/s5_arcade_result_panel.gd")
 const SeedCatalog = preload("res://scripts/garden_guard/s5_seed_catalog.gd")
 const SlotView=preload("res://scripts/garden_guard/s5_slot_view.gd")
-const ArcadeView=preload("res://scripts/garden_guard/s5_arcade_view.gd")
 const LegacyArcadeView=preload("res://scripts/garden_guard/s5_arcade_legacy_view.gd")
 const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
 const CabinetSounds = preload("res://scripts/garden_guard/s5_slot_sounds.gd")
@@ -481,7 +480,7 @@ func rebuild() -> void:
 		flight.setup(app,self)
 		return
 	if activity and Arcade.is_modern(c.activity):
-		var arena=ArcadeView.new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
+		var arena=app.modern_arcade_view_script().new() if c.activity.get("version")==4 else LegacyArcadeView.new();add_child(arena);arena.setup(app,self)
 		# 现代泡泡龙把设置与窗口控制放在顶栏右侧：拖动热区让出这一段，
 		# 避免标题栏拖动与按钮命中互相抢。其余小游戏保持整条顶栏可拖动。
 		var drag := Rect2(0, 0, arena.size.x, 52)

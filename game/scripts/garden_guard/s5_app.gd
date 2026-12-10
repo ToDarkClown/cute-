@@ -2,6 +2,9 @@ extends "res://scripts/garden_guard/s4_app_base.gd"
 const SHOP_VIEW = "res://scripts/garden_guard/s5_shop_view.gd"
 const CosmeticVisuals=preload("res://scripts/garden_guard/s5_cosmetic_visuals.gd")
 var shop_view: Control
+const MODERN_ARCADE_VIEW := "res://scripts/garden_guard/s5_arcade_view.gd"
+var _startup_arcade_loader: Thread
+var _modern_arcade_view: Script
 var interface_scripts: Dictionary = {}
 var interface_queue: Array[String] = []
 var interface_loader: Thread
@@ -231,6 +234,11 @@ var atmosphere_weather := preload("res://scripts/garden_guard/s7_4_atmosphere_we
 var economy_production_frame := 0.0
 
 func _ready() -> void:
+	# Overlap the non-main gameplay view with ordinary window setup. The
+	# join below still completes before input is possible on the main view.
+	_startup_arcade_loader = Thread.new()
+	if _startup_arcade_loader.start(load_interface_script.bind(MODERN_ARCADE_VIEW)) != OK:
+		_startup_arcade_loader = null
 	typing_input.prepare()
 	cosmetic_visuals=CosmeticVisuals.new(art)
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
@@ -456,6 +464,7 @@ func _ready() -> void:
 	if preview and "--qa-level" in args:model.start_mission(false,args[args.find("--qa-level")+1])
 	if preview and "--qa-size" in args:
 		var d=args[args.find("--qa-size")+1].split("x");main_size=Vector2i(int(d[0]),int(d[1]))
+	modern_arcade_view_script()
 	show_resource_changes()
 	apply_mode()
 	if not model.campaign.error.is_empty():notify(model.campaign.error)
@@ -804,7 +813,19 @@ func flush_save() -> bool:
 		if not ok:save_failure=true;return false
 		model.state.save_sequence=maxi(model.state.save_sequence,saving_snapshot.save_sequence);saving_snapshot={}
 	pending_save={};return not save_failure
+func modern_arcade_view_script() -> Script:
+	if _startup_arcade_loader != null:
+		_modern_arcade_view = _startup_arcade_loader.wait_to_finish() as Script
+		_startup_arcade_loader = null
+	if _modern_arcade_view == null:
+		_modern_arcade_view = load_interface_script(MODERN_ARCADE_VIEW)
+	return _modern_arcade_view
+
+
 func _exit_tree() -> void:
+	if _startup_arcade_loader != null:
+		_startup_arcade_loader.wait_to_finish()
+		_startup_arcade_loader = null
 	if previous_frame_cap >= 0:
 		Engine.max_fps = previous_frame_cap
 	if economy_dev != null:
