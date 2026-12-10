@@ -48,7 +48,7 @@ def source_identity():
     def git(*args):
         out = subprocess.run(
             ["git", *args], cwd=ROOT, capture_output=True, encoding="utf-8",
-            errors="replace", creationflags=subprocess.CREATE_NO_WINDOW,
+            errors="replace", timeout=5, creationflags=subprocess.CREATE_NO_WINDOW,
         )
         return out.stdout.strip() if out.returncode == 0 else ""
 
@@ -61,7 +61,7 @@ def source_identity():
                 git("diff", "--no-ext-diff", "HEAD", "--", "game", "tools").encode("utf-8")
             ).hexdigest(),
         }
-    except OSError:
+    except (OSError, subprocess.SubprocessError):
         return {"branch": "Git 不可用", "revision": "", "changes": ""}
 
 
@@ -108,6 +108,9 @@ def process_memory(pid):
 
 def command(case, report, godot):
     python = [sys.executable, "-X", "utf8"]
+    if case == "import":
+        return [godot, "--headless", "--editor", "--path", str(ROOT / "game"),
+                "--import", "--quit", "--", "--test-user"]
     if case == "assets":
         return ["powershell.exe", "-NoProfile", "-File", str(TOOLS / "check.ps1"),
                 "-RequireGame", "-Python", sys.executable, "-Godot", godot,
@@ -151,11 +154,16 @@ def run_suite(name, report):
         print(f"[{len(records) + 1}/{len(cases)}] {case} · {subprocess.list2cmdline(args)}", flush=True)
         began = time.monotonic()
         env = {**os.environ, "GARDEN_GUARD_REPORT_DIR": str(destination)}
+        if case == "import":
+            for key in ("APPDATA", "LOCALAPPDATA", "TEMP", "TMP"):
+                folder = destination / "isolated" / key.lower()
+                folder.mkdir(parents=True, exist_ok=True)
+                env[key] = str(folder)
         with (destination / "check.log").open("wb") as log:
             try:
                 process = subprocess.Popen(args, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
                                            creationflags=subprocess.CREATE_NO_WINDOW)
-                code = process.wait(timeout=1300)
+                code = process.wait(timeout=120 if case == 'import' else 1300)
                 state = "通过" if code == 0 else "失败"
             except OSError as error:
                 log.write(str(error).encode("utf-8", errors="replace"))
@@ -165,6 +173,11 @@ def run_suite(name, report):
                                capture_output=True, check=False)
                 process.wait(timeout=10)
                 code, state = None, "超时"
+        if case == "import" and state == "通过":
+            from check_assets import engine_errors
+            fatal, _warnings = engine_errors((destination / "check.log").read_text("utf-8", errors="replace"))
+            if fatal:
+                code, state = 1, "失败"
         item = {"case": case, "command": args, "state": state, "exit": code,
                 "seconds": round(time.monotonic() - began, 2)}
         records.append(item)

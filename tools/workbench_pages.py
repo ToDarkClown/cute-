@@ -5,7 +5,10 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
+from itertools import islice
+from queue import Empty, SimpleQueue
 import tkinter as tk
 import winsound
 from pathlib import Path
@@ -73,6 +76,8 @@ class Pages:
         self.work = workspace
         self.game = game
         self.engine = engine
+        self.home_refresh = None
+        self.home_dirty = False
         self.design = root / "design/garden-guard"
         self.research = root / "research/garden-guard"
         self.art = load(game / "data/art_library.json")
@@ -138,7 +143,8 @@ class Pages:
         row = self.row(self.home)
         self.buttons(row, ("刷新项目状态", self.refresh_home),
                      ("打开源码工程目录", lambda: self.app.open_path(self.game)),
-                     ("首次导入资源 / 检查", lambda: self.app.launch_suite("assets")),
+                     ("导入 Godot 资源", lambda: self.app.launch_suite("import")),
+                     ("素材与数据检查", lambda: self.app.launch_suite("assets")),
                      ("打开工作台数据", lambda: self.app.open_path(self.work)))
         row = self.row(self.home)
         self.buttons(row, ("重开最近现场", self.reopen_latest), ("重跑上次失败", self.retry_latest_failure),
@@ -150,7 +156,43 @@ class Pages:
         self.home_text = detail_panel(self.home)
         self.refresh_home()
 
+    def active_run(self):
+        return self.app.log.parent if self.app.process is not None and self.app.log is not None else None
+
+    def visible_run(self, folder, run):
+        if run.get("state") == "运行中" and folder != self.active_run():
+            return {**run, "state": "已中断"}
+        return run
+
     def refresh_home(self):
+        if self.home_refresh is not None:
+            self.home_dirty = True
+            return
+        results = self.home_refresh = SimpleQueue()
+        active = self.active_run()
+
+        def collect():
+            try:
+                results.put(self._home_summary(active))
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+                results.put(f"读取项目状态失败 · {error}")
+
+        def present():
+            try:
+                value = results.get_nowait()
+            except Empty:
+                self.app.window.after(80, present)
+                return
+            self.home_refresh = None
+            show(self.home_text, value)
+            if self.home_dirty:
+                self.home_dirty = False
+                self.refresh_home()
+
+        threading.Thread(target=collect, daemon=True).start()
+        self.app.window.after(80, present)
+
+    def _home_summary(self, active):
         git = source_identity()
         version = re.search(r'config/version="([^"]+)"', (self.game / "project.godot").read_text("utf-8"))
         try:
@@ -159,14 +201,25 @@ class Pages:
                                                    creationflags=subprocess.CREATE_NO_WINDOW).strip()
         except (OSError, subprocess.SubprocessError) as error:
             engine, version_out = str(error), "请检查 GODOT_BIN"
-        age = "已有导入缓存" if (self.game / ".godot/imported").is_dir() else "需要首次导入"
-        usage = sum(path.stat().st_size for path in self.work.rglob("*") if path.is_file())
-        recent = [f"{data.get('state')} · {data['title']}" for _, data in list(history(self.work))[:7]]
-        show(self.home_text, f"当前源码 · S5 {version[1] if version else ''}\n{self.game}\n"
-             f"Godot {version_out} · {age}\n{engine}\n\n"
-             f"Git  {git['branch']}  {git['revision'][:12]}\n{git['changes'] or '工作区无改动'}\n\n"
-             f"工作台目录 · {usage / (1024 ** 2):.1f} MiB\n{self.work}\n\n"
-             "最近运行\n" + ("\n".join(recent) or "暂无"))
+        atmosphere = self.game / "assets/garden_guard_s7_4/atmosphere"
+        missing = 0
+        for src in atmosphere.glob("*.png"):
+            meta = src.with_suffix(".png.import")
+            target = re.search(r'(?m)^path="res://([^"]+)"', meta.read_text("utf-8") if meta.is_file() else "")
+            missing += not (target and (self.game / target[1]).is_file())
+        if missing:
+            age = f"缺 {missing} 张主线氛围贴图缓存，请导入资源"
+        else:
+            age = "已有导入缓存" if (self.game / ".godot/imported").is_dir() else "需要首次导入"
+        recent = []
+        for folder, data in islice(history(self.work), 7):
+            state = "已中断" if data.get("state") == "运行中" and folder != active else data.get("state")
+            recent.append(f"{state} · {data.get('title', folder.name)}")
+        return (f"当前源码 · S5 {version[1] if version else ''}\n{self.game}\n"
+                f"Godot {version_out} · {age}\n{engine}\n\n"
+                f"Git  {git['branch']}  {git['revision'][:12]}\n{git['changes'] or '工作区无改动'}\n\n"
+                f"工作台目录\n{self.work}\n\n"
+                "最近运行\n" + ("\n".join(recent) or "暂无"))
 
     def reopen_latest(self):
         for folder, data in history(self.work):
@@ -183,6 +236,8 @@ class Pages:
         level = self.favorite.get()
         if level:
             self.app.launch_preview("主战场", level, self.app.size.get(), self.app.large_text.get())
+        else:
+            self.app.status.set("还没有收藏关卡，可在主线列表里添加。")
 
     def open_pending_issue(self):
         for issue in reversed(self.issues):
@@ -374,6 +429,8 @@ class Pages:
             target = self.save_report if "accepted" in data or "fixture" in data else self.lab_report
             show(target, data)
         self.refresh_runs()
+        if self.tabs.select() == str(self.home):
+            self.refresh_home()
 
     def build_catalog(self):
         page = self.page("内容与素材")
@@ -644,10 +701,11 @@ class Pages:
 
     def refresh_runs(self):
         selected = self.run_selection() if hasattr(self, "runs") else None
-        self.runs = list(history(self.work))[:100]
+        self.runs = [(folder, self.visible_run(folder, data))
+                     for folder, data in islice(history(self.work), 100)]
         self.run_list.delete(0, "end")
         for folder, data in self.runs:
-            self.run_list.insert("end", f"{data['started']}    {data['state']}    {data['title']}")
+            self.run_list.insert("end", f"{data.get('started', '')}    {data.get('state', '')}    {data.get('title', folder.name)}")
         if self.runs:
             index = next((index for index, entry in enumerate(self.runs)
                           if selected and entry[0] == selected[0]), 0)

@@ -8,7 +8,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+from queue import Empty, SimpleQueue
 import tkinter as tk
 from contextlib import ExitStack
 from pathlib import Path
@@ -49,7 +51,7 @@ CHECKS = {
 }
 GROUPS = {"quick":"快速检查", "full":"S5 完整回归", "maps":"地图专项", "desktop":"窗口与小游戏",
           "combat":"战斗专项", "legacy":"迁移与旧版", "release_preflight":"源码发布前检查",
-          "assets":"首次导入及素材检查"}
+          "import":"导入 Godot 资源", "assets":"素材与数据检查"}
 GOALS = {
     "survive": "守住仓库", "harvest": "收获 2 株并守住",
     "escort": "护送运菜车", "dual": "守住双粮筐",
@@ -176,9 +178,12 @@ class Workbench:
         self.process_slot = ExitStack()
         self.log = None
         self.display_suite = False
+        self.catalog_loading = False
         self.overrides_path = OVERRIDES
         self.favorites_path = WORK / "favorites.json"
         self.favorites = read_json(self.favorites_path) if self.favorites_path.is_file() else []
+        self.catalog_paths = {}
+        self.builtin_origin = ""
         self.levels = {}
         self.growth_items = {}
         self.overrides = {}
@@ -388,37 +393,59 @@ class Workbench:
         return True
 
     def reload_campaign(self):
-        try:
-            entries = [(row, path) for _, _, row, path in catalog_entries(WORLD, GAME)]
-            self.catalog_paths = {row["id"]: path for row, path in entries}
-        except (OSError, ValueError, KeyError, TypeError) as error:
-            self.status.set(f"读取主线目录失败 · {error}")
+        if self.catalog_loading or self.process is not None:
+            self.status.set("当前有任务在运行，暂不能刷新关卡。")
             return
-        try:
-            if self.process is not None and self.process.poll() is None:
-                raise OSError("工作台已有 Godot 正在运行")
-            self.levels, self.growth_items = runtime_campaign()
-            self.builtin_origin = "内置关卡"
-        except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError):
-            self.builtin_origin = "内置地图底稿"
+        self.catalog_loading = True
+        self.status.set("正在读取关卡目录，工作台仍可浏览…")
+        results = SimpleQueue()
+
+        def load_catalog():
             try:
-                self.levels = {
-                    row["id"]: {**read_json(path), "content_revision": row["revision"],
-                                "unlock_after": row.get("unlock_after"), **({"map": row["theme"]} if "theme" in row else {})}
-                    for row, path in entries
-                }
-            except (OSError, ValueError, KeyError) as error:
-                self.status.set(f"读取关卡失败 · {error}")
-        try:
-            self.overrides = {}
-            if OVERRIDES.is_file():
-                saved = read_json(OVERRIDES)
-                if saved["version"] == 1 and isinstance(saved["maps"], dict):
-                    for level_id, level in saved["maps"].items():
-                        if level_id in self.levels and previewable_level(level, level_id):
-                            self.overrides[level_id] = level
-        except (OSError, ValueError, KeyError, TypeError) as error:
-            self.status.set(f"读取关卡失败 · {error}")
+                entries = [(row, path) for _, _, row, path in catalog_entries(WORLD, GAME)]
+                catalog_paths = {row["id"]: path for row, path in entries}
+                try:
+                    levels, growth = runtime_campaign()
+                    origin = "内置关卡"
+                except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError):
+                    levels = {
+                        row["id"]: {**read_json(path), "content_revision": row["revision"],
+                                    "unlock_after": row.get("unlock_after"),
+                                    **({"map": row["theme"]} if "theme" in row else {})}
+                        for row, path in entries
+                    }
+                    growth, origin = {}, "内置地图底稿"
+                overrides = {}
+                try:
+                    if OVERRIDES.is_file():
+                        saved = read_json(OVERRIDES)
+                        if saved["version"] == 1 and isinstance(saved["maps"], dict):
+                            overrides = {level_id: level for level_id, level in saved["maps"].items()
+                                         if level_id in levels and previewable_level(level, level_id)}
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+                results.put((catalog_paths, levels, growth, origin, overrides))
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
+                results.put(error)
+
+        def finish_catalog():
+            try:
+                result = results.get_nowait()
+            except Empty:
+                self.window.after(80, finish_catalog)
+                return
+            self.catalog_loading = False
+            if isinstance(result, Exception):
+                self.status.set(f"读取主线目录失败 · {result}")
+                return
+            self.catalog_paths, self.levels, self.growth_items, self.builtin_origin, self.overrides = result
+            self._apply_catalog()
+            self.status.set(f"就绪 · {len(self.levels)} 个关卡 · {self.builtin_origin}")
+
+        threading.Thread(target=load_catalog, daemon=True).start()
+        self.window.after(80, finish_catalog)
+
+    def _apply_catalog(self):
         self.level_pick.configure(values=tuple(self.levels))
         chapters = sorted({level["chapter"] for level in self.levels.values()})
         self.chapter_filter.configure(values=("全部", *map(str, chapters)))
@@ -701,6 +728,7 @@ class Workbench:
 
     def cancel_run(self):
         if self.process is None:
+            self.status.set("当前没有可取消的任务。")
             return
         if self.record.get("runtime", {}).get("action") in {"preview", "campaign_trial"}:
             self.send_command("close")
@@ -716,9 +744,14 @@ class Workbench:
                        capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, check=False)
 
     def start(self, title, build_command, check=None, *, runtime=None, suite=None, source_run=None, artifact=None):
-        if self.process is not None:
-            self.status.set("已有任务运行中。请关闭预览窗口或等待检查结束。")
+        if self.process is not None or self.catalog_loading:
+            message = ("正在读取关卡目录，稍后可启动。" if self.catalog_loading else
+                       "已有任务运行中。请关闭预览窗口，或在「检查与日志」里取消当前任务。")
+            self.status.set(message)
+            messagebox.showinfo("暂不能启动", message, parent=self.window)
             return
+        self.status.set(f"正在启动 · {title}…")
+        self.window.update_idletasks()
         run = None
         try:
             godot = "" if artifact else find_godot()
@@ -776,6 +809,7 @@ class Workbench:
                 self.record.update(state="失败", error=str(error))
                 atomic_json(run / "run.json", self.record)
             self.status.set(f"启动失败 · {error}")
+            messagebox.showerror("启动失败", str(error), parent=self.window)
             return
         self.log = log
         self.active_check = check
@@ -805,17 +839,25 @@ class Workbench:
                 limit = max(1300, self.record["runtime"].get("seconds", 0) + 45)
                 if seconds > limit and not self.stop_reason:
                     self.stop_process("超时")
-            if self.active_check in {CHECKS[self.check.get()], "suite"}:
-                self.show_check()
-            self.window.after(500, self.poll, title, started)
+            # Keep polling even if a concurrent log write prevents this refresh.
+            try:
+                if self.active_check in {CHECKS[self.check.get()], "suite"}:
+                    self.show_check()
+                if self.active_check == "suite" and not self.stop_reason:
+                    spent = int(time.monotonic() - self.started_monotonic)
+                    self.status.set(f"运行中 · {title} · 已用 {spent} 秒")
+            except (OSError, tk.TclError) as error:
+                self.status.set(f"任务仍在运行 · 暂时无法读取日志 · {error}")
+            finally:
+                self.window.after(500, self.poll, title, started)
             return
         check = self.active_check
         self.process = None
         self.process_slot.close()
         action = self.record["runtime"].get("action")
         fatal, _ = engine_errors(self.log.read_text(encoding="utf-8", errors="replace")) if check in {"runtime", "art", "campaign_trial"} else ([], [])
-        if action == "preview":
-            self.reload_campaign()
+        # Preview exit does not change the catalog. Never launch a blocking
+        # refresh here, before the finished state reaches the UI and disk.
         report_path = self.log.parent / "report.json"
         missing_report = action and not report_path.is_file()
         result = self.stop_reason or ("失败" if code or fatal or missing_report else "通过")
@@ -830,7 +872,10 @@ class Workbench:
                 output.write("\n本次任务没有生成报告。\n")
             output.write(f"\n{summary}\n")
         self.status.set(f"{title} · {result} · 退出码 {code}")
-        self.show_check()
+        try:
+            self.show_check()
+        except (OSError, tk.TclError):
+            self.check_info.set("任务已结束，暂时无法显示日志。")
         if action == "performance":
             atomic_json(self.log.parent / "memory.json", self.memory_samples)
             if report_path.is_file():
