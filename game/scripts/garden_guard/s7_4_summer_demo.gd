@@ -13,6 +13,12 @@ const SPEED := 38.0
 
 static var _cache_texture_id := 0
 static var _cache_color_mask: Image
+# G100 is the only authored brook. Retain at most one finished layout
+# across map node rebuilds; the animation/material stay per instance.
+static var _cached_brook_key: Array = []
+static var _cached_brook_bits := PackedByteArray()
+static var _cached_brook_cells := 0
+static var _cached_brook_texture: ImageTexture
 
 var _enabled := false
 var _time := 0.0
@@ -70,15 +76,37 @@ func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array
 	if source == null:
 		queue_redraw()
 		return
+	if not _prepare_brook_mask(source, roads, occupied, goals, fixtures):
+		queue_redraw()
+		return
+	_shader_mat = ShaderMaterial.new()
+	_shader_mat.shader = SHADER
+	_shader_mat.set_shader_parameter("board_bounds", Vector4(BOUNDS.position.x, BOUNDS.position.y, BOUNDS.size.x, BOUNDS.size.y))
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	material = _shader_mat
+	_enabled = true
+	_sync_shader()
+	queue_redraw()
+
+
+func _prepare_brook_mask(source: Texture2D, roads: Array[Vector2], occupied: PackedVector2Array,
+		goals: Array[Vector2], fixtures: PackedVector2Array) -> bool:
+	_mask_cells = 0
+	_mask_bits = PackedByteArray()
+	_mask_texture = null
 	var source_id := source.get_instance_id()
+	var key := [source_id, PackedVector2Array(roads), occupied.duplicate(), PackedVector2Array(goals), fixtures.duplicate()]
+	if key == _cached_brook_key:
+		_mask_cells = _cached_brook_cells
+		_mask_bits = _cached_brook_bits.duplicate()
+		_mask_texture = _cached_brook_texture
+		return _mask_texture != null
 	if _cache_color_mask == null or _cache_texture_id != source_id:
 		var terrain_image := source.get_image()
 		if terrain_image == null or terrain_image.is_empty() or terrain_image.get_size() != BOARD:
-			queue_redraw()
-			return
+			return false
 		if terrain_image.is_compressed() and terrain_image.decompress() != OK:
-			queue_redraw()
-			return
+			return false
 		_cache_color_mask = _extract_water_mask(terrain_image)
 		_cache_texture_id = source_id
 	var mask := _cache_color_mask.duplicate() as Image
@@ -99,18 +127,13 @@ func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array
 			if mask.get_pixel(x, y).a > 0.025:
 				_mask_cells += 1
 				_mask_bits[y * MASK_W + x] = 1
-	if _mask_cells == 0:
-		queue_redraw()
-		return
-	_mask_texture = ImageTexture.create_from_image(mask)
-	_shader_mat = ShaderMaterial.new()
-	_shader_mat.shader = SHADER
-	_shader_mat.set_shader_parameter("board_bounds", Vector4(BOUNDS.position.x, BOUNDS.position.y, BOUNDS.size.x, BOUNDS.size.y))
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	material = _shader_mat
-	_enabled = true
-	_sync_shader()
-	queue_redraw()
+	if _mask_cells > 0:
+		_mask_texture = ImageTexture.create_from_image(mask)
+	_cached_brook_key = key
+	_cached_brook_bits = _mask_bits.duplicate()
+	_cached_brook_cells = _mask_cells
+	_cached_brook_texture = _mask_texture
+	return _mask_texture != null
 
 
 func advance(dt: float, awake: bool, reduced: bool, dense: bool) -> void:

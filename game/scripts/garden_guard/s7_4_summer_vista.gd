@@ -149,7 +149,8 @@ static func matches(id: String) -> bool:
 
 
 func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals: Array[Vector2],
-		ponds: PackedVector2Array, props: Array[Rect2], crowns: Array[Rect2], brook: Node2D) -> void:
+		ponds: PackedVector2Array, props: Array[Rect2], crowns: Array[Rect2], brook: Node2D,
+		shared_plan: Dictionary = {}) -> void:
 	_level = id
 	_road = road.duplicate()
 	_pads = pads
@@ -173,9 +174,16 @@ func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals
 	if not matches(id):
 		queue_redraw()
 		return
-	_place_ornamental_ponds()
-	_plan_dry_glade_accents()
-	_plan_pond_stones()
+	if shared_plan.get("level", "") == id:
+		# Keep each layer's arrays independent. It can clear them when reconfigured.
+		_ornamental_ponds.assign(shared_plan.ponds)
+		_pond_stone_specs.assign(shared_plan.stones)
+		_dry_glades.assign(shared_plan.dry_glades)
+		_glade_accents.assign(shared_plan.accents)
+	else:
+		_place_ornamental_ponds()
+		_plan_dry_glade_accents()
+		_plan_pond_stones()
 	if _shade_pass:
 		if not _ornamental_ponds.is_empty() and _pond_texture == null:
 			_pond_texture = _bake_ornamental_pond()
@@ -207,6 +215,13 @@ func configure(id: String, road: Array[Vector2], pads: PackedVector2Array, goals
 	else:
 		_plant_edges()
 	queue_redraw()
+
+
+func board_plan() -> Dictionary:
+	# Both layers receive the same board during sync_scene; only the shade
+	# layer needs to search pond and bank placements.
+	return {"level":_level, "ponds":_ornamental_ponds, "stones":_pond_stone_specs,
+		"dry_glades":_dry_glades, "accents":_glade_accents}
 
 
 func _place_ornamental_ponds() -> void:

@@ -2953,7 +2953,7 @@ func sync_scene() -> void:
 			_add_summer_shore_stones(pilot_level, wet, summer_surfaces)
 			var wet_points := PackedVector2Array(wet)
 			summer_light.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer)
-			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer)
+			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer, summer_light.board_plan())
 			for stones: Sprite2D in summer_light.make_pond_stones():
 				scenery_under_layer.add_child(stones)
 				decor_nodes.append(stones)

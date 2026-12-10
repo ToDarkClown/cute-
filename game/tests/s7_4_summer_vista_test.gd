@@ -3,6 +3,7 @@ extends SceneTree
 const AppScene = preload("res://scenes/garden_guard/app.tscn")
 const GrowthProfiles = preload("res://scripts/garden_guard/s7_growth_profiles.gd")
 const Vista = preload("res://scripts/garden_guard/s7_4_summer_vista.gd")
+const Brook = preload("res://scripts/garden_guard/s7_4_summer_demo.gd")
 var app: Node
 var failures := 0
 var checked := 0
@@ -137,6 +138,8 @@ func run() -> void:
 		var breeze: Node2D = view.summer_breeze
 		var data: Dictionary = light.debug_snapshot()
 		var ground: Dictionary = breeze.debug_snapshot()
+		check(light.board_plan() == breeze.board_plan(), id + " both layers use identical pond and bank placements")
+		check(not is_same(light._ornamental_ponds,breeze._ornamental_ponds), id + " per-layer reset cannot clear the other layer")
 		check(data.shade >= 2 and data.sun >= 2, id + " shade and glade anchors")
 		for prop in view.scenery_under_layer.get_children():
 			if prop.has_meta("summer_ground_module_from"):
@@ -280,6 +283,7 @@ func run() -> void:
 				var art := Vista.StoneArt.texture(variant).get_image()
 				atlas.blend_rect(art,Rect2i(Vector2i.ZERO,art.get_size()),Vector2i(12+variant*210,20))
 			check(atlas.save_png(evidence.path_join("summer_pond_stone_groups.png")) == OK,"bank asset contact sheet saved")
+	await verify_brook_cache()
 	print("SUMMER_BANK_CLUSTERS ",total_stone_clusters," variants ",stone_variants.keys())
 	print("SUMMER_DRY_GLADES ",total_dry_glades," with native dry accents")
 	print("SUMMER_POND_ROLLOUT ",total_ornaments," ponds across ",pond_maps," maps; ",multi_pond_maps," with more than one")
@@ -289,3 +293,50 @@ func run() -> void:
 	print("SUMMER_VISTA_MAPS ",ids.size())
 	print("SUMMER_VISTA_RESULT ",checked," assertions ",failures," failures")
 	quit(int(failures>0))
+
+
+func open_cache_test_level(id: String) -> void:
+	app.close_modal()
+	app.new_mission(false,id)
+	app.paused = true
+	app.close_modal()
+	await frames(3)
+
+
+func verify_brook_cache() -> void:
+	await open_cache_test_level("G100")
+	var first: Node2D = app.main_view.atmosphere_summer
+	var first_texture: Texture2D = first._mask_texture
+	var first_bits: PackedByteArray = first._mask_bits.duplicate()
+	check(first_texture != null and int(first.debug_snapshot().flow_mask_cells) > 500,"G100 builds the original visible river mask")
+	if first_texture == null:
+		return
+	first.advance(.1,true,false,false)
+	await open_cache_test_level("G067")
+	await open_cache_test_level("G100")
+	var reopened: Node2D = app.main_view.atmosphere_summer
+	check(reopened._mask_texture == first_texture and reopened._mask_bits == first_bits,
+		"G100 reuses the same texture and opaque cells after switching to another map")
+	check(reopened.debug_snapshot().clock == 0.0,"cached board data does not carry the water animation clock")
+
+	var probe := Brook.new()
+	var source := load(Brook.TERRAIN) as Texture2D
+	var roads: Array[Vector2] = []
+	var goals: Array[Vector2] = []
+	var occupied := PackedVector2Array()
+	var fixtures := PackedVector2Array()
+	check(probe._prepare_brook_mask(source,roads,occupied,goals,fixtures),"unobstructed creek data")
+	var unobstructed: Texture2D = probe._mask_texture
+	var bits: PackedByteArray = probe._mask_bits.duplicate()
+	var index := bits.find(1)
+	check(index >= 0,"creek has a wet pixel to use for the occlusion check")
+	if index >= 0:
+		var point := Brook.BOUNDS.position + Vector2(float(index % Brook.MASK_W),floorf(float(index) / Brook.MASK_W)) * Brook.STEP_PX + Vector2.ONE
+		fixtures.append(point)
+		check(probe._prepare_brook_mask(source,roads,occupied,goals,fixtures)
+			and probe._mask_texture != unobstructed and probe._mask_bits[index] == 0,
+			"moving geometry invalidates the final cache and keeps water off the prop")
+		check(probe._prepare_brook_mask(source,roads,occupied,goals,PackedVector2Array())
+			and probe._mask_bits == bits and probe._mask_texture.get_image().get_data() == unobstructed.get_image().get_data(),
+			"regenerating the original geometry recovers identical cells and alpha bytes")
+	probe.free()
