@@ -134,7 +134,7 @@ class S5Checker(S4Checker):
   policy=self.load(path)
   rows=policy['images']
   self.require(policy.get('id')=='s7_4_atmosphere_pilot' and bool(policy.get('provenance'))
-               and len(rows)==9 and len({row['path'] for row in rows})==9,'s7_4_atmosphere_policy',path)
+               and len(rows)==10 and len({row['path'] for row in rows})==10,'s7_4_atmosphere_policy',path)
   for row in rows:
    relative=row['path']
    self.require(relative.startswith('assets/garden_guard_s7_4/atmosphere/') and relative not in approved,

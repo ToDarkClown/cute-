@@ -848,10 +848,10 @@ func _draw_wetland() -> void:
 		draw_circle(point + Vector2(-9, -4), 3.2, Color("cfe4cf", .5))
 		draw_circle(point + Vector2(11, 6), 2.1, Color("cfe4cf", .35))
 	# Standing water needs plants on the bank, otherwise the cells read as flat
-	# grey puddles. One lily and one reed per cell, placed from the cell index
+	# grey puddles. A few lily pads and compact patches of grass, placed from the cell index
 	# so the layout is stable across rebuilds.
 	var lily: Texture2D = art.texture("s5_scene_wet_lily") if art != null else null
-	var reed: Texture2D = art.texture("s5_scene_wet_reeds") if art != null else null
+	var bank_grass: Texture2D = art.texture("s5_scene_grass_tuft") if art != null else null
 	for point in wetland_cells:
 		var seed := int(absf(point.x)) * 7 + int(absf(point.y)) * 13
 		if lily != null and seed % 3 != 0:
@@ -860,11 +860,11 @@ func _draw_wetland() -> void:
 			draw_set_transform(at, float(seed % 360) * PI / 180.0, Vector2(1, .62))
 			draw_texture_rect(lily, Rect2(-lily_size * .5, -lily_size * .5, lily_size, lily_size), false, Color(1, 1, 1, .92))
 			draw_set_transform(Vector2.ZERO)
-		if reed != null and seed % 4 == 0:
+		if bank_grass != null and seed % 4 == 0:
 			var at2: Vector2 = point + Vector2(17.0, 3.0)
-			var reed_size := 26.0 + float(seed % 7)
+			var grass_size := 22.0 + float(seed % 6)
 			draw_set_transform(at2, 0.0, Vector2(-1.0 if seed % 2 == 0 else 1.0, 1.0))
-			draw_texture_rect(reed, Rect2(-reed_size * .5, -reed_size * .86, reed_size, reed_size), false, Color(1, 1, 1, .9))
+			draw_texture_rect(bank_grass, Rect2(-grass_size * .5, -grass_size * .78, grass_size, grass_size), false, Color(1, 1, 1, .9))
 			draw_set_transform(Vector2.ZERO)
 
 

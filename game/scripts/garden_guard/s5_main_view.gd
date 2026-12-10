@@ -4,6 +4,7 @@ const SceneryBounce=preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
 const AtmospherePilot=preload("res://scripts/garden_guard/s7_4_atmosphere_pilot.gd")
+const SummerVista=preload("res://scripts/garden_guard/s7_4_summer_vista.gd")
 const AtmosphereSnow=preload("res://scripts/garden_guard/s7_4_snow_demo.gd")
 const AtmosphereAncient=preload("res://scripts/garden_guard/s7_4_ancient_mist_demo.gd")
 const AtmosphereSummer=preload("res://scripts/garden_guard/s7_4_summer_demo.gd")
@@ -119,7 +120,10 @@ var app: Node
 var nodes={}
 var board: Control
 var actor_layer: Node2D
+var road_arrow_layer: Node2D
 var mechanism_cues: Node2D
+var escort_road_mark_layer: Node2D
+var escort_road_mark_stamp := Vector4i(-1,-1,-1,-1)
 var objective_hud: Control
 var escort_cart: Node2D
 var battle_fx: Node2D
@@ -142,6 +146,8 @@ var atmosphere_snow: Node2D
 var atmosphere_ancient: Node2D
 var atmosphere_summer: Node2D
 var atmosphere_summer_life: Node2D
+var summer_light: Node2D
+var summer_breeze: Node2D
 var atmosphere_autumn: Node2D
 var atmosphere_snow_tier := -1
 var atmosphere_shade: ColorRect
@@ -315,6 +321,11 @@ func rebuild() -> void:
 	atmosphere_summer.name = "AtmosphereSummer"
 	atmosphere_summer.hide()
 	water_clip.add_child(atmosphere_summer)
+	summer_light = SummerVista.new()
+	summer_light.name = "SummerSunAndShadows"
+	summer_light.setup_shade_pass()
+	summer_light.hide()
+	water_clip.add_child(summer_light)
 	scenery_under_clip = Control.new()
 	scenery_under_clip.name = "SceneryUnderClip"
 	scenery_under_clip.position = MAP_ORIGIN
@@ -707,6 +718,10 @@ func build_battlefield() -> void:
 	atmosphere_summer_life.name = "AtmosphereSummerLife"
 	atmosphere_summer_life.hide()
 	board.add_child(atmosphere_summer_life)
+	summer_breeze = SummerVista.new()
+	summer_breeze.name = "SummerMeadowBreeze"
+	summer_breeze.hide()
+	board.add_child(summer_breeze)
 	atmosphere_autumn = AtmosphereAutumn.new()
 	atmosphere_autumn.name = "AtmosphereAutumn"
 	atmosphere_autumn.hide()
@@ -716,6 +731,20 @@ func build_battlefield() -> void:
 	mist_field.name="GroundMist"
 	mist_field.setup(app.art)
 	board.add_child(mist_field)
+	escort_road_mark_layer = null
+	escort_road_mark_stamp = Vector4i(-1,-1,-1,-1)
+	if app.model.state.battle.get("mechanics", {}).has("escort"):
+		escort_road_mark_layer = Node2D.new()
+		escort_road_mark_layer.name = "EscortRoadMarks"
+		escort_road_mark_layer.material = MechanismUI.road_paint_material()
+		escort_road_mark_layer.draw.connect(draw_escort_road_marks)
+		board.add_child(escort_road_mark_layer)
+	# Road paint and hazard chevrons must stay under the wagon and units.
+	road_arrow_layer = Node2D.new()
+	road_arrow_layer.name = "RoadArrowsUnderActors"
+	road_arrow_layer.hide()
+	road_arrow_layer.draw.connect(draw_ground_arrows)
+	board.add_child(road_arrow_layer)
 	actor_layer=Node2D.new()
 	actor_layer.y_sort_enabled=true
 	board.add_child(actor_layer)
@@ -2587,8 +2616,17 @@ func _process(dt: float) -> void:
 		escort_cart.update_cart(dt * app.speed, awake)
 	if is_instance_valid(mechanism_cues):
 		mechanism_cues.queue_redraw()
+	if is_instance_valid(escort_road_mark_layer):
+		var status: Dictionary = app.model.state.battle
+		var cart: Dictionary = status.get("goal", {}).get("cart", {})
+		var stamp := Vector4i(int(status.get("phase", "") == "prep"),int(status.get("wave", 0)),int(cart.get("stop_index", 0)),int(cart.get("arrived", false)))
+		if stamp != escort_road_mark_stamp:
+			escort_road_mark_stamp = stamp
+			escort_road_mark_layer.queue_redraw()
 	update_entry_light(dt)
-	entry_cues.visible=app.model.is_s5() and (not entry_lanes.is_empty() or not throw_spawns.is_empty())
+	road_arrow_layer.visible=app.model.is_s5()
+	if road_arrow_layer.visible:road_arrow_layer.queue_redraw()
+	entry_cues.visible=app.model.is_s5() and not throw_spawns.is_empty()
 	if entry_cues.visible:entry_cues.queue_redraw()
 	var reduced_motion: bool = app.model.state.settings.reduced_motion
 	# Dense waves drop the purely decorative layers first. Guardians, enemies,
@@ -2607,6 +2645,9 @@ func _process(dt: float) -> void:
 		atmosphere_summer.advance(dt, awake, reduced_motion, dense)
 	if atmosphere_summer_life.visible:
 		atmosphere_summer_life.advance(dt, awake, reduced_motion, dense)
+	if summer_light.visible:
+		summer_light.advance(dt, awake, reduced_motion, dense)
+		summer_breeze.advance(dt, awake, reduced_motion, dense)
 	if atmosphere_autumn.visible:
 		atmosphere_autumn.advance(dt, awake, reduced_motion, dense)
 	if awake and not reduced_motion:
@@ -2698,24 +2739,32 @@ func update_entry_light(delta: float) -> void:
 		var pace: float=app.speed if battle.phase=="battle" else 1.0
 		entry_light_time=fmod(entry_light_time+delta*pace,ENTRY_CUE_PERIOD)
 
-func draw_entry_cues() -> void:
+func draw_ground_arrows() -> void:
 	var m=app.model
 	var progress := 0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD
 	var drawn_points: Array[Vector2]=[]
 	for lane in entry_lanes:
 		var entry: Vector2=m.enemy_position({"lane":lane,"distance":0})
 		var ahead: Vector2=m.enemy_position({"lane":lane,"distance":16})
-		GroundArt.route_entry(entry_cues,entry,entry.direction_to(ahead),.5,1.0,progress)
+		GroundArt.route_entry(road_arrow_layer,entry,entry.direction_to(ahead),.5,1.0,progress)
 		if lane>=route_directions.size():continue
 		for mark in route_directions[lane]:
 			var point := Vector2(mark.x,mark.y)
 			if drawn_points.any(func(drawn: Vector2):return point.distance_squared_to(drawn)<38.0*38.0):continue
-			GroundArt.route_entry(entry_cues,point,Vector2.from_angle(mark.z),.5,.65,progress)
+			GroundArt.route_entry(road_arrow_layer,point,Vector2.from_angle(mark.z),.5,.65,progress)
 			drawn_points.append(point)
+	for row in live_escort_ambush_marks():
+		MechanismUI.draw_warning_ground(road_arrow_layer,row.point,22.0,row.direction)
+
+
+func draw_entry_cues() -> void:
 	if not throw_spawns.is_empty():draw_throw_cues()
 
 func throw_lane_name(lane: int) -> String:
 	return ["上路","下路"][lane] if app.model.map_data().paths.size()==2 else "第%d路" % (lane+1)
+
+
+const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
 
 func draw_throw_cues() -> void:
 	var m=app.model
@@ -2742,7 +2791,7 @@ func draw_throw_cues() -> void:
 				for i in range(1,points.size()):
 					var nearest:=Geometry2D.get_closest_point_to_segment(point,points[i-1],points[i])
 					if nearest.distance_to(point)<=radius:
-						entry_cues.draw_arc(point,27,0,TAU,32,tint,2,true)
+						CombatMarks.dabs(entry_cues,point,Vector2(27,22),tint,.86,4,.52)
 						previewed_pads.append(point)
 						break
 	if b.phase!="battle":return
@@ -2826,6 +2875,14 @@ func sync_scene() -> void:
 			road_samples.append(m.enemy_position({"lane":lane,"distance":distance}))
 	cache_route_directions()
 	build_scene_decor()
+	var summer_vista := pilot_mode == "summer" and SummerVista.matches(pilot_level)
+	var summer_crowns: Array[Rect2] = []
+	if summer_vista:
+		# Replace the artwork before querying opaque pixels for insect perches.
+		for node in decor_nodes:
+			if node is Sprite2D and node.get_parent() == scenery_under_layer:
+				SummerVista.apply_ground_module(node, app.art, pilot_level)
+		summer_crowns = _summer_vista_crowns(pilot_level)
 	ground_markers.queue_redraw()
 	build_ground_details()
 	ambient_seeds.clear()
@@ -2873,6 +2930,8 @@ func sync_scene() -> void:
 	route_surface.wetland_ripple_draw = Callable()
 	atmosphere_summer.visible = pilot_mode == "summer"
 	atmosphere_summer_life.visible = atmosphere_summer.visible
+	summer_light.visible = summer_vista
+	summer_breeze.visible = summer_vista
 	if atmosphere_summer.visible:
 		var summer_theme := resolved_theme.duplicate()
 		var ground_cfg: Dictionary = resolved_theme.get("ground", {})
@@ -2883,12 +2942,26 @@ func sync_scene() -> void:
 		var wet: Array[Vector2] = route_surface.wetland_cells
 		summer_theme["summer_life_wetland_points"] = PackedVector2Array(wet)
 		summer_theme["summer_pond_surface_owner"] = route_surface
-		summer_theme["summer_life_prop_rects"] = _atmosphere_prop_footprints()
+		var summer_surfaces := _atmosphere_prop_footprints()
+		summer_theme["summer_life_prop_rects"] = summer_surfaces
 		summer_theme["summer_roam_perches"] = insect_perches
 		atmosphere_summer.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, summer_theme)
 		atmosphere_summer.advance(0.0, false, reduced, false)
 		atmosphere_summer_life.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, summer_theme)
 		atmosphere_summer_life.advance(0.0, false, reduced, false)
+		if summer_vista:
+			_add_summer_shore_stones(pilot_level, wet, summer_surfaces)
+			var wet_points := PackedVector2Array(wet)
+			summer_light.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer)
+			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer)
+			for stones: Sprite2D in summer_light.make_pond_stones():
+				scenery_under_layer.add_child(stones)
+				decor_nodes.append(stones)
+			for accent: Sprite2D in summer_light.make_glade_accents(app.art):
+				scenery_under_layer.add_child(accent)
+				decor_nodes.append(accent)
+			summer_light.advance(0.0, false, reduced, false)
+			summer_breeze.advance(0.0, false, reduced, false)
 	atmosphere_autumn.visible = pilot_mode == "autumn"
 	if atmosphere_autumn.visible:
 		var autumn_theme := resolved_theme.duplicate()
@@ -2897,6 +2970,125 @@ func sync_scene() -> void:
 		atmosphere_autumn.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, autumn_theme)
 		atmosphere_autumn.advance(0.0, false, reduced, false)
 	ambient.visible = atmosphere_pilot.mode.is_empty()
+
+func _add_summer_shore_stones(level: String, ponds: Array[Vector2], props: Array[Rect2]) -> void:
+	var brook := level == "G100"
+	if not brook and ponds.is_empty():
+		return
+	const ALIAS := "s74_summer_hero_smooth_stone"
+	var texture: Texture2D = app.art.texture(ALIAS)
+	if texture == null:
+		return
+	var m = app.model
+	var b: Dictionary = m.state.battle
+	var pads: Array = m.map_data().pads
+	var goals := _goal_points()
+	var facilities: Array[Vector2] = []
+	var entries: Array[Vector2] = []
+	for lane in range(b.route.paths.size()):
+		var entry: Array = b.route.lanes[lane][0]
+		entries.append(Vector2(float(entry[0]), float(entry[1])))
+		if m.facilities_open():
+			facilities.append(facility_visual_position(lane))
+	var hud: Array[Rect2] = [Rect2(0, 0, 54, 54), Rect2(745, 0, 215, 48)]
+	var rng := [Routes.stream(817, level + "|" + str(b.route.get("recipe_id", "")), "s74_shore")]
+	var candidates: Array[Vector2] = []
+	# Generate irregular candidates around the actual bank, not around every pond
+	# in equal increments. Long connected puddles also have a flooded midsection.
+	var wet_guards: Array[Vector2] = ponds.duplicate()
+	for pond in ponds:
+		for delta in [Vector2(56, 0), Vector2(0, 56)]:
+			if pond + delta in ponds:
+				wet_guards.append(pond + delta * 0.5)
+		var phase := float(Routes.uniform(rng, 1000)) * (TAU / 1000.0)
+		for i in range(22):
+			var angle := phase + TAU * float(i) / 22.0
+			var offset := Vector2(cos(angle) * 45.0, sin(angle) * 36.0)
+			candidates.append(pond + offset * (1.05 + float(Routes.uniform(rng, 61)) * 0.01))
+	if brook:
+		# Read the existing painted-water mask, never make a second river shape.
+		candidates.clear()
+		for y in range(19, 525, 8):
+			for x in range(30, 339, 8):
+				var p := Vector2(x + int(Routes.uniform(rng, 9)) - 4, y + int(Routes.uniform(rng, 9)) - 4)
+				if atmosphere_summer.mask_covers(p):
+					continue
+				if _shore_brook_near(p):
+					candidates.append(p)
+	var placed: Array[Vector2] = []
+	var target := 4 if brook else mini(1 + ponds.size(), 2 + int(Routes.uniform(rng, 2)))
+	while not candidates.is_empty() and placed.size() < target:
+		var index := int(Routes.uniform(rng, candidates.size()))
+		var p := candidates[index]
+		candidates.remove_at(index)
+		if AtmospherePilot._near(p, placed, 92.0 if brook else 77.0):
+			continue
+		var width := float(17 + Routes.uniform(rng, 11))
+		var size := Vector2(width, width * (0.67 + float(Routes.uniform(rng, 12)) * 0.01))
+		var rect := Rect2(p - size * 0.5, size)
+		if not _region_rect_clear(rect, 33.0, 27.0, props, 2.0, pads, facilities, [], entries, goals, hud):
+			continue
+		var dry := true
+		for q in wet_guards:
+			if rect.grow(1.0).intersects(Rect2(q - Vector2(25, 13), Vector2(50, 26))):
+				dry = false
+				break
+		if not dry:
+			continue
+		if brook and not _shore_rock_clear_of_brook(rect):
+			continue
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		sprite.position = p
+		sprite.scale = size / texture.get_size()
+		sprite.flip_h = int(Routes.uniform(rng, 2)) == 0
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		sprite.set_meta("alias", ALIAS)
+		sprite.set_meta("summer_shore_stone", true)
+		scenery_under_layer.add_child(sprite)
+		decor_nodes.append(sprite)
+		placed.append(p)
+		props.append(rect)
+
+
+func _shore_brook_near(p: Vector2) -> bool:
+	for radius in [24.0, 36.0, 49.0]:
+		for i in range(8):
+			if atmosphere_summer.mask_covers(p + Vector2.from_angle(float(i) * TAU / 8.0) * radius):
+				return true
+	return false
+
+
+func _shore_rock_clear_of_brook(rect: Rect2) -> bool:
+	for x in [0.0, 0.25, 0.5, 0.75, 1.0]:
+		for y in [0.0, 0.33, 0.67, 1.0]:
+			if atmosphere_summer.mask_covers(rect.position + rect.size * Vector2(x, y)):
+				return false
+	return true
+
+
+func _summer_vista_crowns(pilot_level: String) -> Array[Rect2]:
+	var crowns: Array[Rect2] = []
+	for prop in decor_nodes:
+		var sprite := prop as Sprite2D
+		if not is_instance_valid(sprite) or sprite.get_parent() != scenery_under_layer:
+			continue
+		var alias := str(sprite.get_meta("alias", ""))
+		if not ("tree" in alias or "canopy" in alias or "willow" in alias or alias in ["s74_summer_sprite_001","s74_summer_sprite_003","s74_summer_sprite_004","s74_summer_sprite_005","s74_summer_sprite_006","s74_summer_sprite_007","s74_summer_sprite_012","s74_summer_sprite_026","s74_summer_sprite_039","s74_summer_sprite_045","s74_summer_sprite_046","s74_summer_sprite_047","s74_summer_sprite_048","s74_summer_sprite_051","s74_summer_sprite_052"] or str(sprite.get_meta("s74_region_role", "")) == "trees"):
+			continue
+		var box := sprite.transform * sprite.get_rect()
+		if box.size.y < 44.0 and not (str(sprite.get_meta("s74_region_role", "")) == "trees" or "willow" in alias):
+			continue
+		sprite.set_meta("summer_canopy", true)
+		if SummerVista.apply_willow(sprite, alias, box, pilot_level):
+			box = sprite.transform * sprite.get_rect()
+		# Deeper summer foliage, not a global tint. Scenery feedback keeps its
+		# own modulate color; self_modulate persists when the tree is clicked.
+		if not sprite.has_meta("summer_willow"):
+			sprite.self_modulate = Color(0.88, 0.99, 0.88)
+		crowns.append(box)
+	crowns.sort_custom(func(a: Rect2,b: Rect2) -> bool:return a.get_area() > b.get_area())
+	return crowns
 
 func _atmosphere_prop_footprints() -> Array[Rect2]:
 	var rectangles: Array[Rect2] = []
@@ -3215,6 +3407,7 @@ func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> v
 				"rect": rect,
 				"flip": flip,
 				"sort_y": rect.end.y,
+				"role": str(pspec.key),
 			})
 			placed_n += 1
 
@@ -3244,6 +3437,7 @@ func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> v
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sprite.set_meta("alias", alias)
 		sprite.set_meta("s74_region_prop", true)
+		sprite.set_meta("s74_region_role", str(entry_p.role))
 		sprite.set_meta("board_rect", rect)
 		if shared_strip_mat != null:
 			sprite.material = shared_strip_mat
@@ -3833,29 +4027,106 @@ func draw_goal_health(center: Vector2, hp: int, maximum: int, index: int = 0) ->
 		title = dual.names[index]
 	goal_health[index].draw_bar(self,center,app.ui_theme.default_font,icon,title,app.model.state.settings.large_text)
 
+func _escort_road_mark_position(lane: int, distance: float, placed: Array[Rect2], ambush: bool) -> Vector2:
+	var model: RefCounted = app.model
+	var length: float = model.path_length(lane)
+	var preferred: Vector2 = model.enemy_position({"lane":lane, "distance":clampf(distance,0.0,length)})
+	var safe := Rect2(28, 13, 904, 514)
+	var side := 1.0 if ambush else -1.0
+	for delta in [0.0, -20.0, 20.0, -36.0, 36.0, -52.0, 52.0]:
+		var along := clampf(distance + delta, 20.0, maxf(20.0, length - 20.0))
+		var base: Vector2 = model.enemy_position({"lane":lane,"distance":along})
+		var before: Vector2 = model.enemy_position({"lane":lane,"distance":maxf(0.0,along - 3.0)})
+		var after: Vector2 = model.enemy_position({"lane":lane,"distance":minf(length,along + 3.0)})
+		var soft_side := side * absf(before.direction_to(after).x)
+		for shift in [13.0, 0.0, -13.0]:
+			var p := (base + Vector2(0,soft_side * shift)).round()
+			if not safe.has_point(p):
+				continue
+			var rect := MechanismUI.road_mark_rect(p)
+			var free := true
+			for other in placed:
+				if rect.grow(2.0).intersects(other):
+					free = false
+					break
+			if free:
+				placed.append(rect)
+				return p
+	# Crowded junctions may have multiple spawns on the same few pixels.
+	# Do not overprint another word there; the live warning still fires.
+	if ambush:
+		return Vector2.INF
+	var fitted := preferred.clamp(safe.position,safe.end - Vector2.ONE).round()
+	placed.append(MechanismUI.road_mark_rect(fitted))
+	return fitted
+
+
+func escort_road_marks() -> Array[Dictionary]:
+	var markers: Array[Dictionary] = []
+	var model: RefCounted = app.model
+	var battle: Dictionary = model.state.battle
+	var escort: Dictionary = battle.get("mechanics", {}).get("escort", {})
+	if escort.is_empty():
+		return markers
+	var placed: Array[Rect2] = []
+	var reached: int = battle.goal.cart.get("stop_index",0)
+	var lane: int = escort.lane
+	var length: float = model.path_length(lane)
+	for i in escort.stops.size():
+		var end: bool = i == escort.stops.size() - 1
+		var distance := float(escort.stops[i].progress) * length
+		# Paint the unloading station on the approach, not underneath the barn.
+		if end:
+			distance = minf(distance, length - 53.0)
+		var point := _escort_road_mark_position(lane,distance,placed,false)
+		markers.append({"point":point,"tag":MechanismUI.escort_station_label(i,escort.stops.size()),
+			"tone":"done" if i < reached else "current" if i == reached else "later"})
+	if battle.phase == "prep" and not battle.goal.cart.arrived and battle.wave < model.level().waves.size():
+		var entries: Array[Vector2] = []
+		for spawn in model.level().waves[battle.wave].spawns:
+			if not spawn.has("ambush_progress"):
+				continue
+			var distance: float = float(spawn.ambush_progress) * model.path_length(spawn.lane)
+			var original: Vector2 = model.enemy_position({"lane":spawn.lane,"distance":distance})
+			if AtmospherePilot._near(original,entries,22.0):
+				continue
+			entries.append(original)
+			var mark := _escort_road_mark_position(spawn.lane,distance,placed,true)
+			if mark != Vector2.INF:
+				markers.append({"point":mark,"tag":"伏击","tone":"ambush"})
+	return markers
+
+
+func draw_escort_road_marks() -> void:
+	var theme_id := str(route_surface.theme.get("visual_id", ""))
+	for row in escort_road_marks():
+		MechanismUI.draw_road_mark(escort_road_mark_layer,row.point,app.ui_theme.default_font,row.tag,row.tone,theme_id,app.model.state.settings.large_text)
+
+
+func live_escort_ambush_marks() -> Array[Dictionary]:
+	var model: RefCounted = app.model
+	var battle: Dictionary = model.state.battle
+	var rows: Array[Dictionary] = []
+	if not battle.get("mechanics", {}).has("escort") or battle.goal.cart.arrived or battle.phase != "battle" or battle.wave >= model.level().waves.size():
+		return rows
+	for spawn in model.level().waves[battle.wave].spawns:
+		if not spawn.has("ambush_progress") or battle.tick < spawn.at_tick - 60 or battle.tick >= spawn.at_tick:
+			continue
+		var distance: float = model.path_length(spawn.lane) * spawn.ambush_progress
+		var point: Vector2 = model.enemy_position({"lane": spawn.lane, "distance": distance})
+		var lead: Vector2 = model.enemy_position({"lane": spawn.lane, "distance": distance + 9.0})
+		var trail: Vector2 = model.enemy_position({"lane": spawn.lane, "distance": maxf(0.0,distance - 9.0)})
+		rows.append({"point":point,"direction":trail.direction_to(lead),"caption":"伏击 %.1f 秒" % ((spawn.at_tick - battle.tick) * .05)})
+	return rows
+
+
 func draw_mechanism_cues() -> void:
 	var model: RefCounted = app.model
 	var battle: Dictionary = model.state.battle
 	var config: Dictionary = battle.get("mechanics", {})
 	var font: Font = app.ui_theme.default_font
-	if config.has("escort"):
-		var escort: Dictionary = config.escort
-		var reached: int = battle.goal.cart.get("stop_index", 0)
-		var length: float = model.path_length(escort.lane)
-		for index in escort.stops.size():
-			var point: Vector2 = model.enemy_position({"lane": escort.lane, "distance": length * escort.stops[index].progress})
-			var label_at := point + (Vector2(67, -18) if index == escort.stops.size() - 1 else Vector2(8, -15))
-			mechanism_cues.draw_line(point, label_at, Color("6c6448"), 2.0, true)
-			MechanismUI.draw_station(mechanism_cues, label_at, font, str(index + 1), index < reached, index == reached)
-		if not battle.goal.cart.arrived and battle.phase in ["prep", "battle"] and battle.wave < model.level().waves.size():
-			for spawn in model.level().waves[battle.wave].spawns:
-				if not spawn.has("ambush_progress"):
-					continue
-				var point: Vector2 = model.enemy_position({"lane": spawn.lane, "distance": model.path_length(spawn.lane) * spawn.ambush_progress})
-				if battle.phase == "prep":
-					MechanismUI.draw_station(mechanism_cues, point + Vector2(-8, 15), font, "伏", false, true)
-				elif battle.tick >= spawn.at_tick - 60 and battle.tick < spawn.at_tick:
-					MechanismUI.draw_warning(mechanism_cues, point, font, "伏击 %.1f 秒" % ((spawn.at_tick - battle.tick) * .05), 22)
+	for row in live_escort_ambush_marks():
+		MechanismUI.draw_warning_label(mechanism_cues,row.point,font,row.caption,22.0)
 	if not config.has("boss"):
 		return
 	var enemy := MechanismUI.lived_boss(battle)
@@ -3937,15 +4208,25 @@ func _draw() -> void:
 	if not selected.is_empty() and preview_pad>=0:
 		var d=m.stats(selected)
 		if m.is_s5():d=m.guardian_stats({"actor":selected,"pad":preview_pad})
-		var p=origin+m.pad_position(preview_pad);draw_circle(p,d.get("radius",90),Color(.26,.4,.32,.08));draw_arc(p,d.get("radius",90),0,TAU,72,Color(.26,.4,.32,.8),2,true)
+		var p=origin+m.pad_position(preview_pad)
+		var radius: float = d.get("radius",90)
+		draw_circle(p,radius,Color(.26,.4,.32,.08))
+		draw_arc(p,radius,0,TAU,72,Color(.26,.4,.32,.8),2,true)
 		for q in road_samples:
 			if q.distance_to(p-origin)<=d.get("radius",90):draw_circle(q+origin,3,Color(.35,.57,.4,.7))
 	if m.is_s5():
 		if b.route.recipe_id in ["R04","R08","R12"]:
 			var bridge=app.art.texture("s5_bridge");var p=m.enemy_position({"lane":0,"distance":m.path_length(0)*.65})+origin
 			if bridge:draw_texture_rect(bridge,Rect2(p-Vector2(28,28),Vector2(56,56)),false)
-		for s in b.seals:draw_arc(origin+Vector2(s.x,s.y),64,0,TAU,48,Color("c5ae79"),2,true)
-		for zone in b.zones:draw_circle(origin+Vector2(zone.x,zone.y),zone.radius,Color(.5,.7,.7,.2))
+		for s in b.seals:
+			var stamp := origin+Vector2(s.x,s.y)
+			CombatMarks.wash(self,stamp,Vector2(64,64),Color("c6a15b"),.38)
+			CombatMarks.dabs(self,stamp,Vector2(64,64),Color("aa8650"),.70,6,.2)
+		for zone in b.zones:
+			var center := origin+Vector2(zone.x,zone.y)
+			var reach := Vector2.ONE * float(zone.radius)
+			CombatMarks.wash(self,center,reach,Color("8ebcb6"),.54)
+			CombatMarks.dabs(self,center,reach,Color("729893"),.60,6,.35)
 		if b.goal.kind=="dual":
 			for lane in range(2):
 				var p=m.enemy_position({"lane":lane,"distance":m.path_length(lane)})+origin
@@ -3982,12 +4263,17 @@ func _draw() -> void:
 			var targets=m.tool_preview(app.aim_tool,p)
 			var tint=Color("486d54") if not targets.is_empty() else Color("bd715a")
 			var radius: float=m.tool_radius(app.aim_tool)
-			draw_arc(origin+p,radius,0,TAU,64,tint,3,true)
-			draw_circle(origin+p,radius,Color(tint,.12))
+			CombatMarks.wash(self,origin+p,Vector2.ONE*radius,tint,.40)
+			CombatMarks.dabs(self,origin+p,Vector2.ONE*radius,tint,.93,8)
 			if tool.target in ["ground","road"]:
-				for target in targets:draw_arc(origin+m.enemy_position(target),21,0,TAU,32,tint,3,true)
+				for target in targets:
+					CombatMarks.dabs(self,origin+m.enemy_position(target),Vector2(21,21),tint,.98,4,.40)
 	for effect in effects:
-		draw_arc(origin+effect.p,14+effect.age*70,0,TAU,32,Color(.8,.65,.35,1-effect.age*2),3,true)
+		var size := 14.0+float(effect.age)*70.0
+		var alpha := clampf(1.0-float(effect.age)*2.0,0.0,1.0)
+		var at: Vector2 = origin+effect.p
+		CombatMarks.wash(self,at,Vector2(size,size*.50),Color("d4ab6e"),alpha*.41)
+		CombatMarks.dabs(self,at,Vector2(size,size*.50),Color("d4ab6e"),alpha*.85,5,.3)
 	for mote in granary_motes:
 		var fade: float = 1.0 - float(mote.age) / .6
 		draw_circle(origin+mote.at, 1.9, Color("8a6c48", .55*fade), true, -1, true)

@@ -266,9 +266,9 @@
         "rut": "#46544b",
         "gravel": "s5_scene_prop_stones",
         "fringe": [
-          "s5_scene_fern",
+          "s5_scene_grass_tuft",
           "s5_scene_wet_marsh",
-          "s5_scene_wet_reeds"
+          "s5_scene_flower_patch"
         ],
         "fringe_density": 1.6
       },
@@ -288,7 +288,7 @@
         "bushes": {
           "items": [
             "s5_scene_bush_dark",
-            "s5_scene_fern",
+            "s5_scene_bush_flower",
             "s5_scene_bush_round"
           ],
           "count": 9,
@@ -313,7 +313,7 @@
         },
         "farm": {
           "items": [
-            "s5_scene_wet_reeds",
+            "s5_scene_flower_patch",
             "s5_scene_prop_signpost"
           ],
           "count": 2,
@@ -324,15 +324,15 @@
           "yard": [
             "s5_scene_wet_log",
             "s5_scene_prop_barrel",
-            "s5_scene_wet_reeds",
+            "s5_scene_bush_round",
             "s5_scene_wet_mushroom"
           ]
         },
         "ground": {
           "items": [
             "s5_scene_wet_marsh",
-            "s5_scene_wet_reeds",
-            "s5_scene_fern"
+            "s5_scene_grass_tuft",
+            "s5_scene_flower_patch"
           ],
           "count": 16,
           "scale": [
@@ -357,7 +357,7 @@
       "pad": {
         "soil": "#778d70",
         "soil_light": "#a0ad88",
-        "tuft": "s5_scene_fern",
+        "tuft": "s5_scene_grass_tuft",
         "flower": "s5_scene_wet_mushroom"
       }
     }
