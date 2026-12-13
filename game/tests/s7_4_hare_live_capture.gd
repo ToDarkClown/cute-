@@ -18,6 +18,7 @@ func run() -> void:
 	root.add_child(app)
 	for j in 12:
 		await process_frame
+	app.preview = true # Cycling speed must not commit the synthetic wave to storage.
 	Growth.install(app.model,"C",299)
 	app.model.state.profile.cleared = app.model.campaign.ids().duplicate()
 	var pace := 2.0 if "--double" in args else 1.0
@@ -54,6 +55,8 @@ func run() -> void:
 	var prior := -1
 	var stamp := 0
 	var wraps := 0
+	var frames_seen := {}
+	var expected := "wind_hare_twilight_move.png" if "--dusk" in args else "wind_hare_move.png"
 	var last_phase := 0.0
 	var lo_y := INF
 	var hi_y := -INF
@@ -71,6 +74,13 @@ func run() -> void:
 		var elapsed := Time.get_ticks_msec() - start
 		var wp: Vector2 = view.get_global_transform_with_canvas().origin
 		if view.current_pose == "move":
+			if frames_seen.is_empty():
+				var cell := view.sprite.sprite_frames.get_frame_texture(&"move",0) as AtlasTexture
+				print("HARE_MOVE_ATLAS ",cell.atlas.resource_path)
+				if not cell.atlas.resource_path.ends_with(expected):
+					quit(5)
+					return
+			frames_seen[view.sprite.frame] = true
 			wraps += int(last_phase - view.hare_travel > 15)
 			last_phase = view.hare_travel
 			lo_y = minf(lo_y, wp.y)
@@ -95,7 +105,7 @@ func run() -> void:
 			break
 	var output := FileAccess.open(folder.path_join("stride.csv"),FileAccess.WRITE)
 	output.store_string("\n".join(rows))
+	print("HARE_CONTEXT ",b.phase," pause=",app.paused," focus=",app.focused)
 	print("HARE_LIVE_CAPTURE ",stamp," samples ",rows.size()," frames, tick ",b.tick," level ",level," speed ",app.speed)
-	print("HARE_LIVE_VERIFIED cycles=", wraps, " route_y_span=", snappedf(hi_y-lo_y,0.01))
-	quit(0 if (headless or stamp >= 12) and rows.size() >= 40 and wraps >= 2 and (not "--bend" in args or hi_y-lo_y >= 15.0) and is_equal_approx(app.speed, pace) else 4)
-
+	print("HARE_LIVE_VERIFIED distinct_poses=", frames_seen.size(), " cycles=", wraps, " route_y_span=", snappedf(hi_y-lo_y,0.01))
+	quit(0 if (headless or stamp >= 12) and rows.size() >= 40 and frames_seen.size() >= 10 and wraps >= 2 and (not "--bend" in args or hi_y-lo_y >= 15.0) and is_equal_approx(app.speed, pace) else 4)

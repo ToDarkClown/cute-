@@ -1,0 +1,323 @@
+{
+  "bend": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      }
+    ]
+  },
+  "control": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "lantern_warden",
+        "hp": 590,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "lantern_warden",
+        "kind": "boss_warning",
+        "skill": "shell",
+        "tick": 52,
+        "wave": 3
+      },
+      {
+        "boss": "lantern_warden",
+        "kind": "boss_cast",
+        "phase": 1,
+        "skill": "shell",
+        "tick": 84,
+        "wave": 3
+      }
+    ]
+  },
+  "fast": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      }
+    ]
+  },
+  "free": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "guard": 1,
+        "kind": "boss_intercepted",
+        "tick": 110,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "duration": 22,
+        "guard": 1,
+        "kind": "boss_frost_hit",
+        "tick": 110,
+        "wave": 3
+      }
+    ]
+  },
+  "full": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      }
+    ]
+  },
+  "ordinary": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      }
+    ]
+  },
+  "reduced": {
+    "ticks": 174,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 0,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "hp": 283,
+        "kind": "boss_phase",
+        "phase": 2,
+        "tick": 17,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 32,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 2,
+        "skill": "charge",
+        "tick": 94,
+        "wave": 3
+      }
+    ]
+  },
+  "wave": {
+    "ticks": 138,
+    "identical": true,
+    "events": [
+      {
+        "boss": "frost_ram",
+        "hp": 810,
+        "kind": "boss_enter",
+        "tick": 82,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_warning",
+        "skill": "charge",
+        "tick": 114,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "kind": "boss_cast",
+        "phase": 1,
+        "skill": "charge",
+        "tick": 176,
+        "wave": 3
+      },
+      {
+        "boss": "frost_ram",
+        "guard": 1,
+        "kind": "boss_intercepted",
+        "tick": 192,
+        "wave": 3
+      }
+    ]
+  },
+  "cross_rate_guard_hp_differences": [
+    [
+      32,
+      115,
+      122
+    ],
+    [
+      64,
+      108,
+      115
+    ],
+    [
+      96,
+      101,
+      108
+    ],
+    [
+      128,
+      94,
+      101
+    ],
+    [
+      160,
+      87,
+      94
+    ]
+  ]
+}

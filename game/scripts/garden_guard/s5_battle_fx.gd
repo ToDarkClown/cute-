@@ -1,10 +1,11 @@
 extends Node2D
 
+const Particles = preload("res://scripts/garden_guard/s7_battle_particles.gd")
 const CombatMarks = preload("res://scripts/garden_guard/s7_4_combat_marks.gd")
 
 const COLORS := {
 	"attack_up": Color("ffd15c"), "attack_down": Color("e49bc3"),
-	"move_up": Color("9ce988"), "move_down": Color("bdb9ff"),
+	"move_up": Color("89e5f5"), "move_down": Color("bdb9ff"),
 	"frozen": Color("a6eeff"), "held": Color("efbf76"),
 	"shield": Color("ffe9a9"), "seal": Color("fce0a0"),
 	"tidal": Color("80eee8"), "heal": Color("b7ed8b"),
@@ -23,7 +24,7 @@ const NAMES := {
 const MAX_BURSTS := 32
 const MAX_SHOTS := 14
 const IMPACT_STYLES := ["dust", "leaf_hit", "spore", "splash", "seal_hit", "chime", "mend", "strike", "enemy_contact", "whistle_impact"]
-const STYLE_BUDGET := {"dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
+const STYLE_BUDGET := {"shield_hit": 4, "thaw": 4, "dust": 5, "leaf_hit": 4, "spore": 4, "splash": 3,
 	"seal_hit": 3, "chime": 3, "mend": 3, "strike": 4, "enemy_contact": 4, "whistle_impact": 1}
 const SHOT_STYLES := {
 	"longneck": "leaf", "deepseek": "water", "claude": "paper",
@@ -115,6 +116,9 @@ func _draw() -> void:
 		var motion: float = .66 if reduced_motion else progress
 		var opacity: float = 1.0 - smoothstep(.52, 1.0, progress)
 		if opacity<.025:continue
+		if burst.style in ["thaw", "shield_hit"]:
+			Particles.release(self,burst.style,burst.point,motion,opacity)
+			continue
 		var color: Color = COLORS[burst.style]
 		var ring: float = burst.radius
 		if burst.warning:
@@ -122,7 +126,7 @@ func _draw() -> void:
 			var footprint := Vector2(ring,ring*.73)
 			CombatMarks.wash(self,point,footprint,color,.48)
 			if burst.style == "move_up":
-				CombatMarks.speed_lines(self,point,footprint,Color("5e764b"),.90,motion)
+				CombatMarks.speed_lines(self,point,footprint,Color("39778c"),.90,motion)
 			else:
 				CombatMarks.dabs(self,point,footprint,color,.82,6,.52)
 			var start := point + Vector2(-ring*.40,9)
@@ -130,6 +134,12 @@ func _draw() -> void:
 			draw_line(start,start+meter,Color(.28,.26,.21,.72),3.1,true)
 			draw_line(start,start+meter*maxf(.035,progress),Color(color,.96),1.8,true)
 			draw_symbol(self, point - Vector2(0, 12), burst.style, color)
+			continue
+		if burst.style in ["shield","attack_up","attack_down","frozen"]:
+			Particles.transfer(self,burst,motion,opacity)
+			continue
+		if burst.style == "move_up" or (burst.style == "heal" and not burst.targets.is_empty()):
+			support_trail(burst, motion, opacity)
 			continue
 		if burst.style in IMPACT_STYLES:
 			impact(burst.point, ring, burst.style, motion, opacity)
@@ -159,15 +169,13 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 	var tint: Color = COLORS[style]
 	var reach := radius * (.55 + .85 * ease(time, .45))
 	match style:
-		"enemy_contact":
-			# Brief broken edges leave the struck character readable.
-			var spread := radius * (.38 + .60 * ease(time, .50))
-			for angle in [-2.38, -1.46, -.55]:
-				var ray := Vector2.from_angle(angle)
-				var start := point + ray * spread
-				var tip := start + ray * (8.5 * (1.0 - .55 * time))
-				draw_line(start + Vector2(0, 1), tip + Vector2(0, 1), Color(.22, .20, .11, .78 * opacity), 4.2, true)
-				draw_line(start, tip, Color(tint, opacity), 2.2, true)
+		"enemy_contact", "strike":
+			var edge := radius * (.62 + .55 * ease(time,.48))
+			draw_arc(point,edge,-2.68,-.82,17,Color("bb6634",.72 * opacity),3.6,true)
+			draw_arc(point,edge,-2.68,-.82,17,Color("fff3bf",opacity),1.9,true)
+			for i in 3:
+				var tip := point + Vector2.from_angle(-2.66 + i * 1.04) * (edge + 5 + i)
+				Particles.glint(self,tip,(7 - i) * (1 - time * .5),Color("ffbb48"),opacity)
 		"whistle_impact":
 			# Two outward breaths focus one target. Keep the centre clear.
 			for i in range(2):
@@ -184,63 +192,42 @@ func impact(point: Vector2, radius: float, style: String, time: float, opacity: 
 				var tip := point + ray * radius * (.7 + time * .45)
 				draw_line(tip - ray * 7, tip, Color(tint, .85 * (1.0 - time) * opacity), 2.4, true)
 		"dust":
-			CombatMarks.wash(self,point,Vector2(reach*.78,reach*.49),tint,.42*opacity)
-			for index in range(6):
-				var angle := TAU * index / 6.0 + .4
-				var tip := point + Vector2.from_angle(angle) * reach * (1.0 + .25 * (index % 2))
-				draw_line(point + Vector2.from_angle(angle) * reach * .35,
-					tip, Color(tint, .55 * opacity), 2.2, true)
-		"strike":
-			CombatMarks.wash(self,point,Vector2(reach*.69,reach*.51),tint,.47*opacity)
-			draw_arc(point, reach, -2.5, -.55, 18, Color("fff6e2", .9 * opacity), 3.0, true)
-			for index in range(4):
-				var angle2 := -2.9 + index * .55
-				var tip2 := point + Vector2.from_angle(angle2) * reach * 1.25
-				draw_line(point + Vector2.from_angle(angle2) * reach * .5, tip2,
-					Color(tint, .62 * opacity), 2.0, true)
+			for i in 5:
+				var at := point + Vector2((i - 2) * reach * .52, -time * (8 + 4 * (i % 3)))
+				draw_circle(at, (4 + i % 3) * (1 - time * .5), Color("dfc794", .62 * opacity),true,-1,true)
+				draw_arc(at, 3,-2.8,-.7,9,Color("fff4d3",opacity * .75),1.4,true)
 		"leaf_hit":
-			CombatMarks.wash(self,point,Vector2(reach*.8,reach*.52),tint,.30*opacity)
-			for index in range(4):
-				var angle3 := TAU * index / 4.0 + time * 1.4
-				var at := point + Vector2.from_angle(angle3) * reach * (.5 + .5 * time)
-				draw_set_transform(at, angle3 + time * 2.2, Vector2(.62, 1.0))
-				draw_colored_polygon(PackedVector2Array([Vector2(-4.5, 0), Vector2(0, -3.4),
-					Vector2(4.5, 0), Vector2(0, 3.4)]), Color(tint, .8 * opacity))
-				draw_set_transform(Vector2.ZERO)
-		"spore":
-			for index in range(7):
-				var angle4 := TAU * index / 7.0 + .7
-				var at2 := point + Vector2.from_angle(angle4) * reach * (.4 + .62 * time)
-				at2.y -= time * 6
-				draw_circle(at2, 2.6 * (1.0 - time * .5), Color(tint, .72 * opacity), true, -1, true)
-			CombatMarks.wash(self,point,Vector2(reach*.58,reach*.40),tint,.32*opacity)
-		"splash":
-			CombatMarks.wash(self,point,Vector2(reach*.86,reach*.44),tint,.50*opacity)
-			for index in range(6):
-				var angle5 := -PI * .5 + (index - 2.5) * .46
-				var at3 := point + Vector2.from_angle(angle5) * reach * (.3 + .8 * time)
-				at3.y += 26.0 * time * time
-				draw_circle(at3, 2.2, Color("e8fbf7", .8 * opacity), true, -1, true)
+			for i in 3:
+				var angle := -2.84 + i * 1.22
+				var at := point + Vector2.from_angle(angle) * reach + Vector2(0,14 * time * time)
+				sprout_leaf(self,at,Vector2.from_angle(angle + time * 3) * (10 - i),opacity)
+		"spore", "splash":
+			var water := style == "splash"
+			for i in 5:
+				var direction := Vector2.from_angle(-2.9 + i * .65)
+				var at := point + direction * reach * (1 + .22 * (i % 2))
+				at.y += 21 * time * time if water else -6 * time
+				var r := (3.7 - time) if i % 2 == 0 else 2.4
+				draw_circle(at, r, Color("4295a2" if water else "995a39",opacity),true,-1,true)
+				draw_circle(at, r - .9, Color("9bf0f7" if water else "ffc079",opacity),true,-1,true)
+				draw_circle(at - Vector2(.7,1), .96,Color("fffbe1",opacity),true,-1,true)
 		"seal_hit":
-			for index in range(6):
-				var angle6 := TAU * index / 6.0 - .3
-				var ray := Vector2.from_angle(angle6)
-				draw_line(point + ray * reach * .2, point + ray * reach * .9,
-					Color(tint, .78 * opacity), 1.8, true)
-			CombatMarks.dabs(self,point,Vector2(reach*.72,reach*.52),Color("fff4d6"),.80*opacity,4,.35)
+			for i in 4:
+				var angle := i * PI * .5 + .55
+				var at := point + Vector2.from_angle(angle) * reach
+				draw_set_transform(at,angle + time * 4,Vector2.ONE)
+				draw_rect(Rect2(-3,-4,6,8),Color("fff1bc",opacity))
+				draw_line(Vector2(-2,-2),Vector2(2,-2),Color("b85739",opacity),1.5,true)
+				draw_set_transform(Vector2.ZERO)
 		"chime":
-			for index in range(2):
-				draw_arc(point, reach * (.5 + index * .42), -.9, .9,
-					18, Color(tint, (.66 - index * .2) * opacity), 3.0 - index, true)
-			for index in range(3):
-				var at4 := point + Vector2((index - 1) * reach * .42, -reach * .5 - time * 10)
-				draw_circle(at4, 2.0, Color("fff2c9", .85 * opacity), true, -1, true)
+			for side in [-1,1]:
+				Particles.note(self,point + Vector2(side * reach,-time * 17),tint,opacity,false)
 		"mend":
-			for index in range(3):
-				var at5 := point + Vector2((index - 1) * reach * .3, -reach * .35 - time * 12 - index * 3)
-				draw_line(at5 - Vector2(3.2, 0), at5 + Vector2(3.2, 0), Color(tint, .9 * opacity), 2.0, true)
-				draw_line(at5 - Vector2(0, 3.2), at5 + Vector2(0, 3.2), Color(tint, .9 * opacity), 2.0, true)
-			CombatMarks.wash(self,point,Vector2(reach*.56,reach*.39),tint,.28*opacity)
+			var at := point - Vector2(0,reach * .7 + time * 10)
+			draw_circle(at,8,Color("4e8448",.85 * opacity),true,-1,true)
+			draw_symbol(self,at,"heal",Color("f3ffce",opacity))
+			for side in [-1,1]:
+				sprout_leaf(self,at + Vector2(side * 9,5),Vector2(side * 7,-6),opacity)
 
 func draw_shot(shot: Dictionary) -> void:
 	var progress: float = clampf(shot.time / shot.seconds, 0.0, 1.0)
@@ -257,12 +244,8 @@ func draw_shot(shot: Dictionary) -> void:
 		draw_circle(point, 2.9 - index * .55, Color(tint, (.42 - index * .1) * fade), true, -1, true)
 	match shot.style:
 		"leaf":
-			draw_set_transform(head, heading, Vector2(1.0, .8))
-			var leaf := PackedVector2Array([Vector2(-6.5, 0), Vector2(-1, -3.4),
-				Vector2(6.5, 0), Vector2(-1, 3.4)])
-			draw_colored_polygon(leaf, Color(tint, .95 * fade))
-			draw_line(Vector2(-5.2, 0), Vector2(5.2, 0), Color("7d9c53", .9 * fade), 1.2, true)
-			draw_set_transform(Vector2.ZERO)
+			var axis := Vector2.from_angle(heading) * 13
+			sprout_leaf(self,head - axis * .5,axis,fade)
 		"water":
 			draw_circle(head, 4.4, Color(tint, .92 * fade), true, -1, true)
 			draw_circle(head + Vector2(-1.2, -1.4), 1.7, Color("f2fffd", .9 * fade), true, -1, true)
@@ -291,7 +274,7 @@ func draw_shot(shot: Dictionary) -> void:
 func field(point: Vector2, radius: float, style: String, time: float, opacity: float) -> void:
 	var tint: Color = COLORS[style]
 	var spread := radius * (.22 + .78 * ease(time, .35))
-	if style in ["seal", "shield", "brace"]:
+	if style in ["seal", "brace"]:
 		var corners := PackedVector2Array()
 		for index in range(7):
 			var offset := Vector2.from_angle(PI / 6 + index * TAU / 6) * spread
@@ -302,8 +285,6 @@ func field(point: Vector2, radius: float, style: String, time: float, opacity: f
 	else:
 		CombatMarks.wash(self,point,Vector2(spread,spread*.75),tint,.56*opacity)
 	match style:
-		"move_up":
-			CombatMarks.speed_lines(self,point,Vector2(spread,spread*.75),tint,.92*opacity,time)
 		"tidal":
 			for index in range(3):
 				var crest := point + Vector2(0,(index-1)*spread*.24)
@@ -311,15 +292,6 @@ func field(point: Vector2, radius: float, style: String, time: float, opacity: f
 				draw_polyline(PackedVector2Array([crest-Vector2(span,0),crest+Vector2(-span*.46,-4),
 					crest+Vector2(span*.07,1),crest+Vector2(span*.47,3),crest+Vector2(span,-2)]),
 					Color(tint,.72*opacity),2.1,true)
-		"attack_up", "attack_down":
-			for side in [-1, 1]:
-				var tip := point + Vector2(side * spread * .45, -8.0 - time * 12.0)
-				draw_symbol(self, tip, style, Color(tint, opacity))
-		"frozen":
-			for index in range(6):
-				var ray := Vector2.from_angle(index * TAU / 6 - PI / 2) * spread
-				draw_line(point + ray * .24, point + ray * .59, Color(tint, .73 * opacity), 2, true)
-				draw_symbol(self, point + ray * .8, style, Color("d7f6ff", opacity))
 		"heal":
 			for index in range(3):
 				draw_symbol(self, point + Vector2((index - 1) * spread * .42, -8.0 - time * 12.0 - index * 4),
@@ -332,53 +304,100 @@ func field(point: Vector2, radius: float, style: String, time: float, opacity: f
 		var heading := Vector2.from_angle(i * TAU / 5.0 + time * .5)
 		var mote := point + heading * spread * Vector2(1, .72)
 		mote.y -= time * 13
-		var width := (2.5 + (i % 3)) * opacity
-		draw_colored_polygon(PackedVector2Array([mote - Vector2(0, width * 1.8), mote + Vector2(width, 0),
-			mote + Vector2(0, width * 1.8), mote - Vector2(width, 0)]), Color(tint, opacity))
+		Particles.glint(self,mote,3.0 + i % 3,tint,opacity)
 
-static func draw_statuses(canvas: Node2D, active: Array[String], time: float, height: float, ground: float) -> void:
+# Short, tapered gust with a rolled tip. Also used behind a running enemy.
+static func gust(canvas: CanvasItem, origin: Vector2, direction: float, length: float, alpha: float) -> void:
+	var stroke := PackedVector2Array()
+	for i in 11:
+		var t := i * .1
+		stroke.append(origin + Vector2(direction * length * t, sin(t * PI) * 2.8))
+	var tip := stroke[-1]
+	for i in 8:
+		var angle := i * .59
+		stroke.append(tip + Vector2(direction * sin(angle), cos(angle) - 1) * (3.6 - i * .18))
+	canvas.draw_polyline(stroke, Color("367896", .68 * alpha), 3.4, true)
+	canvas.draw_polyline(stroke, Color("d5fbff", alpha), 1.85, true)
+
+func support_trail(burst: Dictionary, t: float, opacity: float) -> void:
+	var wind: bool = burst.style == "move_up"
+	var start: Vector2 = burst.point - Vector2(0, 35)
+	var travel := clampf(t * 2.4, 0.0, 1.0)
+	for target in burst.targets:
+		var end := Vector2(target[0], target[1] - 35)
+		var side := signf(end.x - start.x)
+		if side == 0: side = 1.0
+		var head := start.lerp(end, travel) - Vector2(0, sin(PI * travel) * 17)
+		if wind:
+			gust(self, head - Vector2(side * 26, 0), side, 27, opacity)
+			gust(self, head - Vector2(side * 33, -8), side, 17, opacity * .75)
+		else:
+			# A single two-tone bud, leaving the face and HP digits clear.
+			head += Vector2(15, -8)
+			draw_circle(head, 9, Color("fff5a9", .32 * opacity), true, -1, true)
+			sprout_leaf(self, head, Vector2(8,-8), opacity)
+			sprout_leaf(self, head, Vector2(-6,-4), opacity)
+
+static func sprout_leaf(canvas: CanvasItem, stem: Vector2, axis: Vector2, alpha: float) -> void:
+	var width := axis.orthogonal() * .29
+	var shape := PackedVector2Array([stem, stem + axis * .22 + width * .85, stem + axis * .55 + width,
+		stem + axis, stem + axis * .55 - width, stem + axis * .22 - width * .85, stem])
+	canvas.draw_colored_polygon(shape, Color("ace371",alpha))
+	canvas.draw_polyline(shape, Color("486937",alpha), 1.2, true)
+	canvas.draw_line(stem, stem + axis * .68, Color("f3ffbc",alpha), 1.1, true)
+
+static func movement_mark(canvas: Node2D, active: Array[String], time: float, ground: float, facing: float, running: bool) -> void:
+	var base := Vector2(0, ground)
+	if "held" in active:
+		for side in [-1, 1]:
+			var root := base + Vector2(side * 23, 5)
+			var vine := PackedVector2Array()
+			for i in 15:
+				var t := i / 14.0
+				vine.append(root + Vector2(-side * (sin(t * TAU) * 4 + 6 * t), -15 * t))
+			canvas.draw_polyline(vine, Color("684727"), 4.6, true)
+			canvas.draw_polyline(vine, Color("dfb46e"), 2.1, true)
+			sprout_leaf(canvas, vine[-1], Vector2(side * 9,-5), 1)
+			sprout_leaf(canvas, vine[5], Vector2(-side * 7,-3), 1)
+	elif "move_down" in active:
+		var pulse := sin(time * 3)
+		canvas.draw_set_transform(base, 0, Vector2(1,.27))
+		canvas.draw_circle(Vector2.ZERO, 23, Color("8e76be",.27), true,-1,true)
+		canvas.draw_arc(Vector2.ZERO, 24 + pulse * 2, -.45, PI + .45, 22, Color("76579e",.9), 4, true)
+		canvas.draw_arc(Vector2.ZERO, 20 + pulse * 2, .1, PI - .1, 19, Color("f1dcff"), 3, true)
+		canvas.draw_set_transform(Vector2.ZERO)
+		for side in [-1,1]:
+			canvas.draw_circle(base + Vector2(side * 19,-5 + side * pulse * 2), 3, Color("d7bcf6",.83), true,-1,true)
+	elif "move_up" in active and running and not "frozen" in active:
+		var flutter := sin(time * 10)
+		gust(canvas, base - Vector2(facing * 15, 12 + flutter), -facing, 22 + 3 * flutter, .95)
+		gust(canvas, base - Vector2(facing * 19, 4), -facing, 12 - 2 * flutter, .8)
+
+static func draw_statuses(canvas: Node2D, active: Array[String], time: float, height: float, ground: float, facing: float, running: bool) -> void:
 	for index in range(active.size()):
 		var kind: String = active[index]
-		var tint: Color = COLORS[kind]
 		var point := Vector2((index - (active.size() - 1) * .5) * 21.0, height)
-		canvas.draw_circle(point, 9.3, Color("3a382e"), true, -1, true)
-		canvas.draw_circle(point, 8.2, tint, false, 1.2, true)
-		draw_symbol(canvas, point, kind, tint)
-	if "move_up" in active or "move_down" in active or "held" in active:
-		var kind := "held" if "held" in active else "move_down" if "move_down" in active else "move_up"
-		var tint: Color = COLORS[kind]
-		for i in range(3):
-			var angle := i * TAU / 3.0 + time * (2.2 if kind == "move_up" else -.8)
-			var heel := Vector2(cos(angle) * 23, ground + sin(angle) * 6)
-			canvas.draw_line(heel - Vector2(5, 0), heel + Vector2(4, 0), Color(tint, .85), 2.5, true)
-	if "frozen" in active:
-		var ice: Color = COLORS.frozen
-		for side in [-1, 1]:
-			var foot := Vector2(side * 21, ground + 4)
-			var tip := foot + Vector2(side * 6, -24 - 4 * (side + 1))
-			var shape := PackedVector2Array([foot - Vector2(side * 8, 0), tip, foot + Vector2(side * 10, 0)])
-			canvas.draw_colored_polygon(shape, Color(ice, .6))
-			shape.append(shape[0])
-			canvas.draw_polyline(shape, Color("4e909e", .86), 3.1, true)
-			canvas.draw_polyline(shape, Color("e5fbff"), 1.3, true)
-			canvas.draw_line(tip,foot+Vector2(side*2,0),Color("d9f9ff"),1.5,true)
-	if "shield" in active:
-		var center := Vector2(0, -27)
-		for side in [-1, 1]:
-			var angle: float = 0.0 if side == 1 else PI
-			canvas.draw_arc(center, 33, angle - .74, angle + .74, 24, Color("fce3a3", .45), 5, true)
-			canvas.draw_arc(center, 33, angle - .68, angle + .68, 24, Color("fff1be"), 1.7, true)
+		canvas.draw_circle(point + Vector2(0,1), 9.7, Color("764e37",.42),true,-1,true)
+		canvas.draw_circle(point, 9.5, Color("79563e"),true,-1,true)
+		canvas.draw_circle(point, 8.4, Color("fff6dc"),true,-1,true)
+		canvas.draw_circle(point, 7.2, COLORS[kind].lightened(.28),true,-1,true)
+		draw_symbol(canvas, point, kind, COLORS[kind].darkened(.61))
+	movement_mark(canvas, active, time, ground, facing, running)
+	Particles.status(canvas,active,time,ground)
 
 static func draw_symbol(canvas: Node2D, point: Vector2, style: String, color: Color) -> void:
 	match style:
-		"attack_up", "attack_down", "move_up", "move_down":
+		"move_up", "move_down":
+			var tilt := -1 if style == "move_up" else 1
+			for dy in [-2, 2]:
+				var apex := point + Vector2(0, dy + tilt * 2)
+				var foot := point + Vector2(0, dy - tilt)
+				canvas.draw_polyline(PackedVector2Array([foot - Vector2(4,0),apex,foot + Vector2(4,0)]), color, 1.9, true)
+		"attack_up", "attack_down":
 			var sign_y := 1.0 if style.ends_with("up") else -1.0
-			var x_scale := 1.0 if style.begins_with("attack") else .55
-			for x in ([0.0] if x_scale == 1.0 else [-3.1, 3.1]):
-				var origin := point + Vector2(x, 0)
-				canvas.draw_polyline(PackedVector2Array([origin + Vector2(-3.8 * x_scale, 0),
-					origin + Vector2(0, -4.1 * sign_y), origin + Vector2(3.8 * x_scale, 0)]), color, 1.6, true)
-				canvas.draw_line(origin + Vector2(0, -3.5 * sign_y), origin + Vector2(0, 4.8 * sign_y), color, 1.4, true)
+			canvas.draw_polyline(PackedVector2Array([point + Vector2(-3.8, 0),
+				point + Vector2(0, -4.1 * sign_y), point + Vector2(3.8, 0)]), color, 1.6, true)
+			canvas.draw_line(point - Vector2(0, 3.5 * sign_y), point + Vector2(0, 4.8 * sign_y), color, 1.4, true)
 		"frozen":
 			for i in range(3):
 				var line := Vector2.from_angle(i * PI / 3.0) * 5.2
@@ -387,8 +406,12 @@ static func draw_symbol(canvas: Node2D, point: Vector2, style: String, color: Co
 		"heal":
 			canvas.draw_line(point - Vector2(5, 0), point + Vector2(5, 0), color, 2.1, true)
 			canvas.draw_line(point - Vector2(0, 5), point + Vector2(0, 5), color, 2.1, true)
+		"brace":
+			for x in [-3, 0, 3]: canvas.draw_line(point + Vector2(x,-4),point + Vector2(x,4),color,1.8,true)
 		"held":
-			for side in [-1, 1]: canvas.draw_circle(point + Vector2(side * 2.6, 0), 2.9, color, false, 1.25, true)
+			canvas.draw_arc(point - Vector2(0,1), 3.1, PI, TAU, 10, color, 1.6, true)
+			canvas.draw_rect(Rect2(point - Vector2(4,1), Vector2(8,5)), color)
+			canvas.draw_circle(point + Vector2(0,1), 1, Color("ffedbb"))
 		_:
 			var shield_shape := PackedVector2Array([point + Vector2(-4, -4), point + Vector2(4, -4),
 				point + Vector2(3.5, 2), point + Vector2(0, 5), point + Vector2(-3.5, 2), point + Vector2(-4, -4)])

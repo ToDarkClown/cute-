@@ -3,16 +3,24 @@ const BattleFX = preload("res://scripts/garden_guard/s5_battle_fx.gd")
 const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 const GuardAnimation = preload("res://scripts/garden_guard/s5_guard_animation.gd")
 static var bar_styles: Dictionary = {}
+const Finish = preload("res://scripts/garden_guard/s7_character_finish.gdshader")
+# Body center, half size, reflected shadow and surface gloss in the source cell.
+const FINISHES := {
+	"bigmouth": [Vector2(-1,24),Vector2(47,37),Color("d68068"),0.0],
+	"healer": [Vector2(-9,30),Vector2(32,30),Color("da8766"),0.0],
+	"longneck": [Vector2(1,4),Vector2(39,55),Color("ce705f"),0.0],
+	"fog": [Vector2(0,4),Vector2(54,40),Color("b48aa4"),0.0],
+	"mushroom": [Vector2(-3,0),Vector2(49,47),Color("d5836b"),.32],
+	"bell": [Vector2(0,4),Vector2(41,49),Color("cd8968"),0.0],
+	"slime": [Vector2(0,31),Vector2(36,28),Color("d57866"),.97],
+	"armadillo": [Vector2(5,30),Vector2(36,29),Color("ba5e49"),.55],
+}
+static var finishes: Dictionary = {}
 const HARE_STRIDE := 25.0
 const HARE_LIFT := 8.5
-const HARE_TAKEOFF := .16
-const HARE_TOUCHDOWN := .76
-const HARE_LANDING_TRAIL := 5.0
-# Bottom opaque foot rows relative to the centre of each 192px atlas cell.
-# Keeping the pose and lift on one cycle prevents the original shallow
-# animation offset from putting a second, unrelated hop under the new arc.
-const HARE_HOP_FRAME := 0
-const HARE_HOP_SOLE := 60.0 # Original frame-zero alpha sole, both skins.
+const HARE_TAKEOFF := 6.0 / 36.0
+const HARE_TOUCHDOWN := 27.0 / 36.0
+const HARE_HOP_SOLE := 60.0 # Ground at y=156 on every 192px cell.
 var sprite: AnimatedSprite2D
 var hp = 1.0
 var show_bar = true
@@ -51,6 +59,7 @@ var focus_texture: Texture2D
 var statuses: Array[String] = []
 var status_overlay: Node2D
 var status_clock := 0.0
+var recovery_time := 0.0
 var support_art := false
 var observed_tick := -1
 var previous_distance := 0.0
@@ -60,12 +69,9 @@ var hopping_hare := false
 var hare_last_ground := Vector2.ZERO
 var hare_has_sample := false
 var hare_travel := 0.0
-var hare_heading := Vector2.LEFT
 var hare_still_seconds := 0.0
 var hare_air := 0.0
 var hare_ground_shift := Vector2.ZERO
-var hare_plant := Vector2.ZERO
-var hare_rendered_ground := Vector2.ZERO
 
 func head_anchor() -> Vector2:
 	if is_inf(idle_head_offset):
@@ -91,7 +97,11 @@ func rendered_distance(distance: float, tick: int, phase: float) -> float:
 	return lerpf(previous_distance,current_distance,clampf(phase,0.0,1.0))
 
 func badge_height() -> float:
-	return maxf(-72.0,14.0-position.y)
+	return maxf(-92.0 if grounded and actor == "longneck" else -72.0,14.0-position.y)
+
+func flash_recovery() -> void:
+	recovery_time = .38
+	queue_redraw()
 
 func set_statuses(active: Array[String]) -> void:
 	if active == statuses: return
@@ -103,7 +113,8 @@ func set_statuses(active: Array[String]) -> void:
 	status_overlay = Node2D.new()
 	status_overlay.z_index = 3
 	status_overlay.draw.connect(func():
-		BattleFX.draw_statuses(status_overlay,statuses,status_clock,badge_height(),ground_y if grounded else 0.0))
+		BattleFX.draw_statuses(status_overlay,statuses,status_clock,badge_height(),ground_y if grounded else 0.0,
+			1.0 if sprite.flip_h else -1.0, current_pose == "move"))
 	add_child(status_overlay)
 
 func setup(library: RefCounted, actor_id: String, factor: float = 1.0, battle_look: bool = false) -> void:
@@ -125,19 +136,31 @@ func setup(library: RefCounted, actor_id: String, factor: float = 1.0, battle_lo
 	if hopping_hare:
 		sprite.position.y = 2.0 - 60.0 * sprite.scale.y
 
-func _hold_hare_move_pose() -> void:
+# Called after equipment changes. Never replace a palette, skin or external material.
+func finish_battle_sprite(outfit: Dictionary) -> void:
+	if not FINISHES.has(actor): return
+	if outfit.get("skin","default") != "default" or not outfit.get("color","").is_empty():
+		if sprite.material == finishes.get(actor): sprite.material = null
+		return
+	if sprite.material != null: return
+	if not finishes.has(actor):
+		var material := ShaderMaterial.new()
+		var spec: Array = FINISHES[actor]
+		material.shader = Finish
+		material.set_shader_parameter("body",spec[0])
+		material.set_shader_parameter("extent",spec[1])
+		material.set_shader_parameter("shade",Vector3(spec[2].r,spec[2].g,spec[2].b))
+		material.set_shader_parameter("sheen",spec[3])
+		finishes[actor] = material
+	sprite.material = finishes[actor]
+
+func _sample_hare_move(frame: int) -> void:
 	if sprite.animation != &"move":
 		sprite.animation = &"move"
 	if sprite.is_playing():
 		sprite.pause()
-	if sprite.frame != HARE_HOP_FRAME or sprite.frame_progress != 0.0:
-		sprite.set_frame_and_progress(HARE_HOP_FRAME,0.0)
-
-
-static func _hare_squash_pulse(phase: float, start: float, end: float) -> float:
-	var progress := clampf((phase - start) / (end - start),0.0,1.0)
-	var pulse := sin(PI * progress)
-	return pulse * pulse
+	if sprite.frame != frame:
+		sprite.set_frame_and_progress(frame,0.0)
 
 
 func set_pose(value: String) -> void:
@@ -145,7 +168,7 @@ func set_pose(value: String) -> void:
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(value) and sprite.sprite_frames.get_frame_count(value) > 0:
 		current_pose = value
 		if hopping_hare and value == "move":
-			_hold_hare_move_pose()
+			_sample_hare_move(0)
 		else:
 			sprite.play(value)
 
@@ -230,7 +253,18 @@ func render_guard() -> void:
 	if not reduced_motion:
 		match state:
 			&"idle": stretch = sin(machine.idle_clock * 1.5 + position.x * .025) * .012
-			&"idle_special": stretch = sin(progress * TAU) * .025
+			&"idle_special":
+				# One small gesture per existing idle interval. Both ends rest at
+				# the original pose and the sole is re-anchored below.
+				var beat := sin(progress * PI)
+				match actor:
+					"bigmouth": stretch = -.054 * beat * beat
+					"longneck": stretch = .042 * beat * beat
+					"healer": stretch = -.034 * absf(sin(progress * TAU))
+					"mushroom": stretch = -.048 * sin(progress * TAU) * beat
+					"bell": stretch = .038 * sin(progress * TAU * 2) * beat
+					"fog": stretch = .044 * beat
+					_: stretch = sin(progress * TAU) * .025
 			&"attack_windup": stretch = -.06 * progress
 			&"attack_release", &"heal", &"skill": stretch = .06 * (1.0 - progress)
 			&"attack_recovery": stretch = .02 * sin(progress * TAU)
@@ -254,113 +288,45 @@ func render_guard() -> void:
 		if state != &"spawn" or reduced_motion:
 			end_landing()
 
-func _reset_hare_plant() -> void:
-	hare_plant = position
-	hare_rendered_ground = position
-	hare_travel = 0.0
-	hare_air = 0.0
-	hare_ground_shift = Vector2.ZERO
-	hare_still_seconds = 0.0
-
-
 func _render_hare_stride(dt: float) -> void:
-	if not hare_has_sample:
-		_reset_hare_plant()
-	var travel_delta := position - hare_last_ground if hare_has_sample else Vector2.ZERO
+	var delta := position - hare_last_ground if hare_has_sample else Vector2.ZERO
 	hare_last_ground = position
 	hare_has_sample = true
-	if reduced_motion:
-		_reset_hare_plant()
-		var neutral_foot := 60.0
-		if current_pose == "move":
-			_hold_hare_move_pose()
-			neutral_foot = HARE_HOP_SOLE
-		sprite.scale = Vector2.ONE * sprite_factor
-		sprite.position = Vector2(0.0,2.0 - neutral_foot * sprite.scale.y)
+	var moving: bool = current_pose == "move"
+	var interrupted := reduced_motion or not moving or "frozen" in statuses
+	if not interrupted and (not presentation_awake or combat_speed <= 0.0):
 		return
-	# A menu pause holds the exact presentation. Freeze interrupts the stride.
-	if not presentation_awake or combat_speed <= 0.0:
-		if "frozen" in statuses:
-			_reset_hare_plant()
-			sprite.scale = Vector2.ONE * sprite_factor
-			var frozen_foot := HARE_HOP_SOLE if current_pose == "move" else 60.0
-			sprite.position = Vector2(0.0,2.0 - frozen_foot * sprite.scale.y)
-		return
-	if current_pose != "move":
-		_reset_hare_plant()
-		sprite.scale = Vector2.ONE * sprite_factor
-		sprite.position = Vector2(0.0,2.0 - 60.0 * sprite.scale.y)
-		return
-
-	_hold_hare_move_pose()
-	var step := travel_delta.length()
-	var prior_phase := hare_travel / HARE_STRIDE
-	var trail := HARE_LANDING_TRAIL
-	if step > HARE_STRIDE * 1.5:
-		# A restore/teleport does not launch the sprite across the route.
-		_reset_hare_plant()
-		hare_still_seconds = .12
-	elif step > .015:
-		var direction := travel_delta / step
-		if hare_still_seconds >= .12 or hare_heading.dot(direction) < .10:
-			hare_heading = direction
-		else:
-			hare_heading = hare_heading.lerp(direction, .38).normalized()
+	sprite.scale = Vector2.ONE * sprite_factor
+	var step := delta.length()
+	if interrupted or step > HARE_STRIDE * 1.5:
+		hare_travel = 0.0
 		hare_still_seconds = 0.0
-		hare_travel += step
-		if hare_travel >= HARE_STRIDE:
-			hare_travel = fposmod(hare_travel,HARE_STRIDE)
-			if prior_phase < HARE_TOUCHDOWN:
-				# If a coarse presentation sample missed touchdown, land at
-				# the last stride endpoint before starting the next stance.
-				hare_plant = position - direction * (hare_travel + HARE_STRIDE * (1.0 - HARE_TOUCHDOWN)) - hare_heading * trail
-			prior_phase = 0.0
+	elif step > .015:
+		hare_travel = fposmod(hare_travel + step,HARE_STRIDE)
+		hare_still_seconds = 0.0
 	else:
 		hare_still_seconds += dt * combat_speed
+		# Finish a blocked hop in place after the gap between simulation ticks.
+		if hare_still_seconds > .05 and hare_travel > 0.0:
+			hare_travel += dt * combat_speed * HARE_STRIDE / .14
+			if hare_travel >= HARE_STRIDE:
+				hare_travel = 0.0
 
-	var phase := hare_travel / HARE_STRIDE
-	var motion := 1.0 - smoothstep(.045,.12,hare_still_seconds)
-	if motion <= 0.0:
-		# When the model stops during a leap, lower the feet onto the point
-		# below the existing visual position without sliding on the ground.
-		hare_plant = hare_rendered_ground
-		hare_travel = 0.0
-		phase = 0.0
-	var flying := clampf((phase - HARE_TAKEOFF) / (HARE_TOUCHDOWN - HARE_TAKEOFF),0.0,1.0)
-	# Keep the vertical velocity continuous at takeoff and front-paw contact.
-	var arc := pow(maxf(0.0,sin(PI * flying)),1.23)
-	hare_air = HARE_LIFT * arc * motion
-	if motion > 0.0 and phase > HARE_TAKEOFF and phase < HARE_TOUCHDOWN:
-		# Root travel supplies the distance budget, not visible translation.
-		# Advance only between takeoff and touchdown. On a bend the landing
-		# estimate follows the latest route tangent, not a fixed world axis.
-		# Allow the visual toes to settle just behind the logical root.
-		# Otherwise the root cap forces constant speed right up to contact.
-		var land := position + hare_heading * (HARE_STRIDE * HARE_TOUCHDOWN - hare_travel - trail)
-		var progress := flying * flying * (3.0 - 2.0 * flying)
-		hare_rendered_ground = hare_plant.lerp(land,progress)
-		# Never outrun the route sample. In particular a blocked mid-flight
-		# hare settles down behind the blocker, not past it.
-		var lead := (hare_rendered_ground - position).dot(hare_heading)
-		if lead > 0.0:
-			hare_rendered_ground -= hare_heading * lead
-	elif motion > 0.0 and prior_phase < HARE_TOUCHDOWN and phase >= HARE_TOUCHDOWN:
-		hare_plant = position - travel_delta.normalized() * (hare_travel - HARE_STRIDE * HARE_TOUCHDOWN) - hare_heading * trail
-		hare_rendered_ground = hare_plant
-	else:
-		hare_rendered_ground = hare_plant
-	# This offset cancels the moving root exactly while paws are planted.
-	# The shadow shares the same horizontal offset but never lifts.
-	hare_ground_shift = hare_rendered_ground - position
-
-	# Do not morph or swap limbs. Scale the whole original pose around the
-	# planted sole, and leave its proportions alone during the airborne arc.
-	var compress := motion * (
-		.115 * _hare_squash_pulse(phase,0.0,HARE_TAKEOFF)
-		+ .068 * _hare_squash_pulse(phase,HARE_TOUCHDOWN,.95)
-	)
-	sprite.scale = Vector2(1.0 + compress * .30,1.0 - compress) * sprite_factor
-	sprite.position = hare_ground_shift + Vector2(0.0,2.0 - HARE_HOP_SOLE * sprite.scale.y - hare_air)
+	hare_ground_shift = Vector2.ZERO
+	hare_air = 0.0
+	if moving:
+		var count := sprite.sprite_frames.get_frame_count(&"move")
+		var sample := hare_travel * count / HARE_STRIDE
+		var nearest := roundi(sample)
+		_sample_hare_move(nearest % count)
+		var phase := float(nearest) / count
+		# Lift is baked. Correct only sub-frame travel while the toes are planted.
+		if phase > HARE_TAKEOFF and phase < HARE_TOUCHDOWN:
+			var flight := inverse_lerp(HARE_TAKEOFF,HARE_TOUCHDOWN,phase)
+			hare_air = HARE_LIFT * sin(PI * flight)
+		elif step > .015 and not interrupted:
+			hare_ground_shift = delta.normalized() * ((nearest - sample) * HARE_STRIDE / count)
+	sprite.position = hare_ground_shift + Vector2(0.0,2.0 - HARE_HOP_SOLE * sprite_factor)
 
 
 func _process(dt: float) -> void:
@@ -378,9 +344,12 @@ func _process(dt: float) -> void:
 	if status_overlay != null:
 		if hopping_hare:
 			status_overlay.position = hare_ground_shift
-		if not reduced_motion and combat_speed>0.0 and presentation_awake:
-			status_clock = fmod(status_clock + dt * combat_speed, TAU * 10.0)
+		if not statuses.is_empty() and combat_speed>0.0 and presentation_awake:
+			if not reduced_motion: status_clock = fmod(status_clock + dt * combat_speed, TAU * 10.0)
 			status_overlay.queue_redraw()
+	if recovery_time > 0.0 and presentation_awake:
+		recovery_time = maxf(0.0, recovery_time - dt * combat_speed)
+		queue_redraw()
 	var next_draw_state := [hp, show_bar, ground_y, shadow_color, shield, focused, underground,
 		hasted, slowed, armor, badge_texture, statuses.has("shield"), hare_air, hare_ground_shift]
 	if next_draw_state != draw_state:
@@ -401,6 +370,11 @@ func _draw() -> void:
 		draw_set_transform(hare_ground_shift + Vector2(0,3),0.0,Vector2(1,.27))
 		draw_circle(Vector2.ZERO,lerpf(21.0,17.0,altitude),Color("564334",lerpf(.27,.16,altitude)),true,-1,true)
 		draw_circle(Vector2(0,-1),lerpf(14.0,8.0,altitude),Color("564334",lerpf(.19,.05,altitude)),true,-1,true)
+		draw_set_transform(Vector2.ZERO)
+	elif actor in ["slime","armadillo"] and not underground and sprite.material == finishes.get(actor) and sprite.material != null:
+		draw_set_transform(Vector2(1,1),0.0,Vector2(1,.24))
+		draw_circle(Vector2.ZERO,24 if actor == "armadillo" else 20,Color("654531",.19),true,-1,true)
+		draw_circle(Vector2(0,-1),14,Color("654531",.10),true,-1,true)
 		draw_set_transform(Vector2.ZERO)
 	elif support_art:
 		draw_set_transform(Vector2(1,2),0.0,Vector2(1,.27))
@@ -425,11 +399,13 @@ func _draw() -> void:
 		draw_texture_rect(armor_texture,Rect2(-35,-65,20,20),false)
 		# One or two studs distinguish the stronger armor without color alone.
 		for i in range(mini(armor,3)):draw_circle(Vector2(-30+i*5,-41),1.8,Color("fff3db"),true,-1,true)
-	if show_bar:
+	if show_bar or recovery_time > 0.0:
 		if grounded:
 			draw_style_box(bar_style(Color("72694f")),Rect2(-15,13,30,5))
 			draw_style_box(bar_style(Color("adc985") if hp > .35 else Color("dc967b")),Rect2(-14,14,28*clampf(hp,0,1),3))
 		else:
+			if recovery_time > 0.0:
+				draw_style_box(bar_style(Color("fff9bb")),Rect2(-26,10,52,10))
 			draw_style_box(bar_style(Color("795247")),Rect2(-24,12,48,6))
 			draw_style_box(bar_style(Color("adc985") if hp > .35 else Color("dc967b")),Rect2(-23,13,46*clampf(hp,0,1),4))
 	if hopping_hare:

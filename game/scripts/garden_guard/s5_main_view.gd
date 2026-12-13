@@ -1,4 +1,5 @@
 extends Control
+const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const SceneryBounce=preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
@@ -2154,7 +2155,8 @@ func sync_actors() -> void:
 		var guardian: bool = e.has("pad")
 		var first_frame: bool=not nodes.has(e.id)
 		if first_frame:
-			var view=Actor.new();actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),1.02 if e.has("boss") else .68,guardian);nodes[e.id]=view
+			var view = FrostRam.new() if FrostRam.matches(b,e) else Actor.new()
+			actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),1.02 if e.has("boss") else .68,guardian);nodes[e.id]=view
 			view.grounded=m.is_s5() and guardian
 			view.show_bar = not e.has("boss")
 			if view.grounded:
@@ -2195,6 +2197,7 @@ func sync_actors() -> void:
 			var reduced: bool = m.state.settings.reduced_motion
 			if not view.checked_outfit or outfit != view.applied_outfit or reduced != view.applied_reduced:
 				app.cosmetic_visuals.apply(view.sprite, e.actor, "battle", outfit, reduced)
+				if m.is_s5(): view.finish_battle_sprite(outfit)
 				view.applied_outfit = outfit.duplicate()
 				view.applied_reduced = reduced
 				view.checked_outfit = true
@@ -2219,6 +2222,8 @@ func sync_actors() -> void:
 			view.position += (adjusted - view.position).limit_length(RouteSurface.MAX_ACTOR_OFFSET)
 		var conditions:=BattleFX.statuses(e,b.tick) if m.is_s5() else [] as Array[String]
 		if view.underground:conditions.clear()
+		if "frozen" in view.statuses and not "frozen" in conditions and guardian and b.phase == "battle" and hidden_tick < 0 and not presentation_hidden() and not view.reduced_motion:
+			battle_fx.cast("thaw", view.position + Vector2(0,view.ground_y), 22, [], .38)
 		view.set_statuses(conditions)
 		var frozen: bool="frozen" in conditions
 		view.presentation_awake = awake and not frozen
@@ -2229,6 +2234,13 @@ func sync_actors() -> void:
 			sync_guard_animation(view, e, b, first_frame)
 		elif not frozen or first_frame:
 			view.set_pose(e.get("pose","idle"))
+		if view is FrostRam:
+			view.sample(b,e)
+			view.clearance = 0.0
+			for g in b.guardians:
+				var gap: Vector2 = view.position - m.pad_position(g.pad)
+				if gap.y > 0 and gap.y < 125:
+					view.clearance = maxf(view.clearance,(1.0-smoothstep(94,148,absf(gap.x))) * (gap.y+4))
 		if view.support_art and e.pose=="support_windup" and e.cast_at>=b.tick:
 			var cast: Dictionary=m.definition(e.actor,false).cast
 			var progressed: int=clampi(cast.windup-(e.cast_at-b.tick),0,cast.windup)
@@ -2317,7 +2329,10 @@ func present_guard_event(event: Dictionary) -> void:
 	var tick: int = event.get("tick", b.tick - 1)
 	var wave: int = event.get("wave", b.wave)
 	if kind in ["hit", "s5_throw_hit"] and target != null and target.guard_animation != null:
-		target.guard_animation.hurt_left = Actor.GuardAnimation.HURT_SECONDS
+		if kind == "hit" and event.get("shield_lost",0) > 0:
+			battle_fx.cast("shield_hit",target.position + Vector2(0,target.ground_y - 29),37,[],.34)
+		if event.get("amount",event.get("hp_lost",1)) > 0:
+			target.guard_animation.hurt_left = Actor.GuardAnimation.HURT_SECONDS
 	if source == null or source.guard_animation == null:
 		return
 	match kind:
@@ -2391,7 +2406,7 @@ func present_combat_polish(event: Dictionary) -> void:
 					return
 			var reach := 23.0 if source.actor in ["mushroom", "bell"] else 18.0
 			if reduced: reach *= .72
-			if target.guard_animation == null and style in ["strike", "leaf_hit"]:
+			if target.guard_animation == null and style == "strike":
 				battle_fx.cast("enemy_contact", target.position + Vector2(0, -17), reach, [], .27)
 			else:
 				battle_fx.cast(style, target.position + Vector2(0, -18), reach, [], .42)
@@ -2741,6 +2756,11 @@ func update_entry_light(delta: float) -> void:
 
 func draw_ground_arrows() -> void:
 	var m=app.model
+	var battle: Dictionary = m.state.battle
+	if battle.get("level") == "G250":
+		var ram := MechanismUI.lived_boss(battle)
+		if FrostRam.matches(battle,ram):
+			FrostRam.paint_path(road_arrow_layer,m,battle,ram)
 	var progress := 0.0 if m.state.settings.reduced_motion else entry_light_time/ENTRY_CUE_PERIOD
 	var drawn_points: Array[Vector2]=[]
 	for lane in entry_lanes:
@@ -3419,6 +3439,7 @@ func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> v
 		shared_strip_mat.shader = PadLocalFadeShader
 		shared_strip_mat.set_shader_parameter("pad_center", Vector2(-9999.0, -9999.0))
 		shared_strip_mat.set_shader_parameter("strip_buried_black", true)
+	var tree_count := 0
 	for entry_p in placements:
 		var alias := str(entry_p.alias)
 		var texture: Texture2D = app.art.texture(alias)
@@ -3432,6 +3453,15 @@ func _build_region_scene_decor(theme: Dictionary, region_props: Dictionary) -> v
 		sprite.texture = texture
 		sprite.centered = false
 		sprite.flip_h = bool(entry_p.flip)
+		if entry_p.role == "trees":
+			# Fit a sapling, a tall crown and a squat crown inside the approved
+			# footprint. Never shift the trunk base or consume placement RNG.
+			var variant := tree_count % 4
+			tree_count += 1
+			var factor: Vector2 = [Vector2.ONE,Vector2(.82,.94),Vector2(.82,.78),Vector2(.98,.87)][variant]
+			var inset := rect.size * (Vector2.ONE - factor)
+			rect = Rect2(rect.position + inset * Vector2(.5,1),rect.size - inset)
+			sprite.self_modulate = [Color.WHITE,Color("f2fcf5"),Color("fff7e8"),Color("fff1ef")][variant]
 		sprite.position = rect.position
 		sprite.scale = Vector2(rect.size.x / tex_size.x, rect.size.y / tex_size.y)
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR

@@ -899,10 +899,11 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 		if not entity.has("pad") and attack.actor == "longneck" and attack.kind == "normal" and resistance >= 30:
 			amount += m.growth_bonus("longneck_armor_damage")
 		var before=maxi(0,entity.hp)
+		var absorb := 0
 		if entity.has("pad"):
 			if entity.actor=="bigmouth" and entity.brace_until>b.tick:
 				amount=maxi(1, roundi(amount * (70 - m.growth_bonus("brace_pct")) / 100.0))
-			var absorb=mini(entity.shield,amount);var remaining=absorb
+			absorb=mini(entity.shield,amount);var remaining=absorb
 			var keys=entity.shield_pools.keys();keys.sort()
 			for key in keys:
 				var consumed=mini(entity.shield_pools[key].amount,remaining);entity.shield_pools[key].amount-=consumed;remaining-=consumed
@@ -947,7 +948,9 @@ func apply_attack(attack: Dictionary,chain_sources: Dictionary) -> int:
 					pressure.hp_damage = pressure.get("hp_damage", 0) + before - entity.hp
 					pressure.hits = pressure.get("hits", 0) + 1
 				break
-		m.events.append({"kind":"hit","from":attack.from,"to":attack.to,"amount":amount})
+		var hit := {"kind":"hit","from":attack.from,"to":attack.to,"amount":amount}
+		if absorb > 0: hit.shield_lost = absorb
+		m.events.append(hit)
 		var effect: String=attack.get("visual","")
 		if effect.is_empty() and attack.kind in ["chain","counter"]:effect=attack.kind
 		if not effect.is_empty() and before>0 and not entity.has("pad"):

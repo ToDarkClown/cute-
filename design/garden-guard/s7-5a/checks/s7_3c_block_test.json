@@ -1,0 +1,62 @@
+{
+	"assertions": 66,
+	"evidence": {
+		"S7-3B": {
+			"boss": 3,
+			"capacity": 3,
+			"damage": 14,
+			"occupant": 2,
+			"timeline": [
+				{
+					"boss": "frost_ram",
+					"hp": 810,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "frost_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 0,
+					"wave": 3
+				}
+			]
+		},
+		"S7-3C": {
+			"boss": 3,
+			"capacity": 1,
+			"damage": 14,
+			"occupant": 2,
+			"timeline": [
+				{
+					"boss": "frost_ram",
+					"hp": 810,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "frost_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 1,
+					"wave": 3
+				}
+			]
+		},
+		"crossing": {
+			"assigned": [
+				1,
+				5
+			],
+			"lane_distances": [
+				224.0,
+				224.0
+			],
+			"second_pad": 1,
+			"shared_pad": 0
+		}
+	},
+	"failures": []
+}

@@ -1,0 +1,454 @@
+{
+  "end": {
+    "rate": 1.5,
+    "duration_usec": 0,
+    "starts": 0,
+    "icy": false,
+    "frames": 0,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ]
+    ]
+  },
+  "first_step": {
+    "rate": 3.0,
+    "duration_usec": 366720,
+    "starts": 1,
+    "icy": true,
+    "frames": 10,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ],
+      [
+        "boss_frost_hit",
+        94
+      ]
+    ],
+    "first_frame": 17,
+    "first_tick": 95,
+    "at_sec": 0.529
+  },
+  "frost": {
+    "rate": 1.5,
+    "duration_usec": 355420,
+    "starts": 1,
+    "icy": true,
+    "frames": 10,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        110
+      ],
+      [
+        "boss_frost_hit",
+        110
+      ]
+    ],
+    "first_frame": 52,
+    "first_tick": 111,
+    "at_sec": 1.586,
+    "events_same": true,
+    "common_ticks": 76,
+    "common_equal": true
+  },
+  "full": {
+    "rate": 1.5,
+    "duration_usec": 0,
+    "starts": 0,
+    "icy": false,
+    "frames": 0,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ]
+    ]
+  },
+  "held": {
+    "rate": 1.5,
+    "duration_usec": 357430,
+    "starts": 1,
+    "icy": true,
+    "frames": 10,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ],
+      [
+        "boss_frost_hit",
+        94
+      ]
+    ],
+    "first_frame": 33,
+    "first_tick": 95,
+    "at_sec": 1.052,
+    "events_same": true,
+    "common_ticks": 66,
+    "common_equal": true
+  },
+  "immune": {
+    "rate": 1.5,
+    "duration_usec": 370152,
+    "starts": 1,
+    "icy": false,
+    "frames": 12,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ]
+    ],
+    "first_frame": 34,
+    "first_tick": 95,
+    "at_sec": 1.051
+  },
+  "instant": {
+    "rate": 3.0,
+    "duration_usec": 373467,
+    "starts": 1,
+    "icy": true,
+    "frames": 11,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ],
+      [
+        "boss_frost_hit",
+        94
+      ]
+    ],
+    "first_frame": 17,
+    "first_tick": 95,
+    "at_sec": 0.543
+  },
+  "interrupt": {
+    "rate": 1.5,
+    "duration_usec": 0,
+    "starts": 0,
+    "icy": false,
+    "frames": 0,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_interrupt",
+        98
+      ]
+    ]
+  },
+  "low": {
+    "rate": 1.5,
+    "duration_usec": 360780,
+    "starts": 1,
+    "icy": true,
+    "frames": 11,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ],
+      [
+        "boss_frost_hit",
+        94
+      ]
+    ],
+    "first_frame": 33,
+    "first_tick": 95,
+    "at_sec": 1.048
+  },
+  "one": {
+    "rate": 1.0,
+    "duration_usec": 342193,
+    "starts": 1,
+    "icy": true,
+    "frames": 11,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ],
+      [
+        "boss_frost_hit",
+        94
+      ]
+    ],
+    "first_frame": 49,
+    "first_tick": 95,
+    "at_sec": 1.547
+  },
+  "plain": {
+    "rate": 1.5,
+    "duration_usec": 359286,
+    "starts": 1,
+    "icy": false,
+    "frames": 10,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        94
+      ]
+    ],
+    "first_frame": 32,
+    "first_tick": 95,
+    "at_sec": 1.043,
+    "events_same": true,
+    "common_ticks": 68,
+    "common_equal": true
+  },
+  "repeat": {
+    "rate": 1.5,
+    "duration_usec": 355270,
+    "starts": 1,
+    "icy": true,
+    "frames": 11,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        110
+      ],
+      [
+        "boss_frost_hit",
+        110
+      ],
+      [
+        "boss_warning",
+        220
+      ],
+      [
+        "boss_cast",
+        282
+      ],
+      [
+        "boss_intercepted",
+        282
+      ],
+      [
+        "boss_frost_hit",
+        282
+      ]
+    ],
+    "first_frame": 32,
+    "first_tick": 283,
+    "at_sec": 1.063
+  },
+  "triple": {
+    "rate": 3.0,
+    "duration_usec": 351098,
+    "starts": 1,
+    "icy": true,
+    "frames": 10,
+    "events": [
+      [
+        "boss_enter",
+        0
+      ],
+      [
+        "boss_phase",
+        0
+      ],
+      [
+        "boss_warning",
+        32
+      ],
+      [
+        "boss_cast",
+        94
+      ],
+      [
+        "boss_intercepted",
+        110
+      ],
+      [
+        "boss_frost_hit",
+        110
+      ]
+    ],
+    "first_frame": 25,
+    "first_tick": 112,
+    "at_sec": 0.821
+  }
+}

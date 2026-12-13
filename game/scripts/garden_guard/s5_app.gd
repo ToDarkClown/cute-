@@ -766,6 +766,10 @@ func resource_badge(currency: String, amount: int, animate_gain: bool = false, s
 	if slot_area.has_area():
 		slot_stake_badge = value
 	value.setup(ui_theme.default_font,currency,amount,in_companion,model.state.settings.large_text,reduced_motion,slot_area.has_area())
+	if currency == "粮" and not in_companion and bounds.has_area():
+		var chip := main_view.food_label.get_parent() as Control
+		var center := resource_badges.get_global_transform().affine_inverse() * chip.get_global_rect().get_center()
+		value.anchor_ratio = Vector2(center.x / bounds.size.x, 0.0)
 	if animate_gain:
 		var label := value.get_node("Value") as Label
 		CoinCount.animate(label, amount, reduced_motion, func(shown: int, _previous: int) -> void:
@@ -1691,7 +1695,8 @@ func layout_notice() -> void:
 		extent = dock.size
 		position_value = dock.position
 	elif card_stage:
-		position_value.y = 22
+		# Keep the reward header clear even if a notice starts just before the last flip.
+		position_value.y = 135.0
 	elif small:
 		if bubble_result:
 			position_value = Vector2(canvas.x-24-extent.x, 38-extent.y*.5)
@@ -2524,8 +2529,24 @@ func combat_step() -> bool:
 func present_events() -> void:
 	dispatch_battle_events()
 
+func show_enemy_recovery(event: Dictionary) -> void:
+	var target = main_view.nodes.get(event.to)
+	if is_instance_valid(target):
+		var at: Vector2 = target.position
+		var gain := label(main_view.stage, "+%d" % event.amount, at - Vector2(13, 58), 17)
+		gain.add_theme_color_override("font_color", Color("e3ffb6"))
+		gain.add_theme_color_override("font_outline_color", Color("366439"))
+		gain.add_theme_constant_override("outline_size", 4)
+		gain.z_index = 8
+		fade_node(gain)
+		target.flash_recovery()
+		audio.sound("heal_blossom", false)
+	audio.sound("care", false)
+
 func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 	var whistle_has_damage_label := false
+	var enemy_recovery := false
+	var absorbed_hit := false
 	for event in model.events:
 		if event.kind=="s5_tide":audio.sound("s5_tide",false)
 		elif event.kind=="s5_seal":audio.sound("s5_paper_seal",false)
@@ -2538,9 +2559,20 @@ func dispatch_battle_events(wave: int = -1, tick: int = -1) -> void:
 		if tick >= 0 and not event.has("tick"):
 			event["tick"] = tick
 		main_view.present(event)
+		if event.kind == "heal" and event.get("snail", false) and model.is_s5() and not main_view.presentation_hidden():
+			show_enemy_recovery(event)
+			enemy_recovery = true
+		if event.kind == "hit" and event.get("shield_lost",0) > 0 and event.amount == 0 and not main_view.presentation_hidden():
+			absorbed_hit = true
+			audio.sound("guard",false)
 		if event.kind == "s5_tool" and event.tool == "whistle_focus" and event.get("hp_change", 0) < 0:
 			whistle_has_damage_label = true
 	if not (small_mode() or arcade_hub_open or minimized_to_tray):
+		if absorbed_hit:
+			model.events = model.events.filter(func(event): return event.kind != "hit" or event.get("shield_lost",0) == 0 or event.amount > 0)
+		# S5 has already shown the actual gain. Skip the legacy full-size leaf and beam.
+		if enemy_recovery:
+			model.events = model.events.filter(func(event): return event.kind != "heal" or not event.get("snail", false))
 		# The whistle event draws the actual HP loss. Skip the legacy tool hit number.
 		if whistle_has_damage_label:
 			model.events = model.events.filter(func(event): return event.kind != "hit" or event.get("from", 0) != -99)

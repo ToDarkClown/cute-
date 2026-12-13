@@ -1,4 +1,5 @@
 extends RefCounted
+const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
 
 const Mechanics = preload("res://scripts/garden_guard/s7_2_mechanics.gd")
 const Kit = preload("res://scripts/garden_guard/s5_ui_kit.gd")
@@ -126,6 +127,20 @@ static func boss_status(battle: Dictionary, enemy: Dictionary) -> String:
 	var boss: Dictionary = enemy.boss
 	var spec := Mechanics.boss_spec(battle.mechanics.boss)
 	var remaining: int = boss.warning_until - battle.tick
+	if FrostRam.matches(battle,enemy):
+		if remaining >= 0:
+			var label := "霜冻蓄力" if boss.get("skill_phase",boss.phase) == 2 else "冲锋蓄力"
+			return "%s · %.1f 秒" % [label,remaining * .05]
+		if boss.active_until > battle.tick:
+			return "霜冻冲锋中" if boss.get("skill_phase",boss.phase) == 2 else "冲锋中"
+		if recent_mechanic(battle,"boss_frost_hit",spec.get("frost_ticks",0)):
+			return "受阻 · 冻结守卫"
+		if recent_mechanic(battle,"boss_intercepted",20):
+			return "冲锋受阻"
+		if recent_mechanic(battle,"boss_phase",20):
+			return "霜甲觉醒"
+		if recent_mechanic(battle,"boss_enter",18):
+			return "碾角入场"
 	if remaining >= 0:
 		var warning: String = {"shell": "即将张壳", "charge": "冲锋蓄力", "summon": "召集援兵"}[boss.skill]
 		var phase: int = boss.get("skill_phase", boss.phase)
@@ -442,7 +457,7 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 				plate.append(plate[0])
 				canvas.draw_polyline(plate, base if protected else accent, 1.8, true)
 		"charge":
-			if warning or active_skill:
+			if (warning or active_skill) and not FrostRam.matches(battle,enemy):
 				for distance in [32.0, 62.0, 92.0]:
 					var ahead: Vector2 = model.enemy_position({"lane": enemy.lane, "distance": enemy.distance + distance})
 					var behind: Vector2 = model.enemy_position({"lane": enemy.lane, "distance": enemy.distance + distance - 12.0})
@@ -479,5 +494,8 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 		Color("e6906d") if second else Color("d8b163"))
 	var cut := track.position + Vector2(track.size.x * float(spec.threshold) / 100.0, 0)
 	canvas.draw_line(cut, cut + Vector2(0, track.size.y), Color("fff3cd"), 1)
-	canvas.draw_string(font, plate.position + Vector2(7, plate.size.y - 6), boss_status(battle, enemy),
+	var caption := boss_status(battle,enemy)
+	if FrostRam.matches(battle,enemy) and FrostRam.passing_full_guard(model,battle,enemy):
+		caption = "大嘴满员 · 冲锋中"
+	canvas.draw_string(font, plate.position + Vector2(7, plate.size.y - 6), caption,
 		HORIZONTAL_ALIGNMENT_CENTER, track.size.x, 13 if large else 11, Color("ffd286") if warning else Color("f2e4cc"))
