@@ -2,14 +2,13 @@
 import argparse
 import hashlib
 import json
-import msvcrt
 import os
 from pathlib import Path
 import shutil
 import stat
 import subprocess
 import tempfile
-from contextlib import contextmanager
+from studio_guard import desktop_lock, native_engine, run_guarded
 from datetime import datetime, timezone
 
 import run_s5_runtime
@@ -76,24 +75,11 @@ def isolated_profile(folder):
     return env
 
 
-@contextmanager
-def desktop_lock():
-    with (RUNS / "desktop.lock").open("a+b") as lock:
-        lock.seek(0)
-        try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError as error:
-            raise RuntimeError("Another Studio desktop run holds the foreground slot.") from error
-        yield
-
-
 def run_engine(command, env, logfile, timeout):
-    with logfile.open("wb") as output:
-        result = subprocess.run(command, cwd=logfile.parent, env=env, stdout=output,
-                                stderr=subprocess.STDOUT, timeout=timeout, check=False)
+    code = run_guarded(command, cwd=logfile.parent, env=env, logfile=logfile, timeout=timeout)
     fatal, _ = engine_errors(logfile.read_text(encoding="utf-8", errors="replace"))
-    if result.returncode or fatal:
-        raise RuntimeError(f"Godot failed (exit {result.returncode}). See {logfile}")
+    if code or fatal:
+        raise RuntimeError(f"Godot failed (exit {code}). See {logfile}")
 
 
 def verify(args, evidence, project):
@@ -125,14 +111,7 @@ def main():
     godot = shutil.which(args.godot)
     if not godot:
         parser.error("Godot console executable unavailable. Set GODOT_BIN or pass --godot.")
-    engine = Path(godot).resolve()
-    # The official Windows console launcher starts a second process. Use its
-    # engine directly so a timeout terminates the window before releasing the lock.
-    if engine.name.lower().endswith("_console.exe"):
-        native = engine.with_name(engine.name[:-len("_console.exe")] + ".exe")
-        if native.is_file():
-            engine = native
-    args.godot = str(engine)
+    args.godot = native_engine(Path(godot).resolve())
     RUNS.mkdir(parents=True, exist_ok=True)
     evidence = Path(tempfile.mkdtemp(prefix=f"{args.case}-", dir=RUNS))
     project = evidence / "game"
@@ -169,19 +148,19 @@ def main():
              "start_paused": False, "seed": args.seed, **CASES[args.case][0]}
         )
         write_json(evidence / "run.json", record)
-        run_engine([args.godot, "--headless", "--path", str(project), "--import"],
+        run_engine([args.godot, "--headless", "--path", str(project), "--import", "--", "--test-user"],
                    env, evidence / "import.log", args.import_timeout)
         if not args.prepare:
-            with desktop_lock():
-                if args.verify:
-                    verify(args, evidence, project)
-                else:
+            if args.verify:
+                verify(args, evidence, project)
+            else:
+                with desktop_lock():
                     request = evidence / "request.json"
                     report = evidence / "report.json"
                     write_json(request, record["conditions"])
                     run_engine([args.godot, "--path", str(project), "--script", str(runtime),
-                                "--", str(report), str(request), "--preview"],
-                               env, evidence / "preview.log", args.timeout)
+                                "--", str(report), str(request), "--preview", "--test-user"],
+                               isolated_profile(evidence / "preview-profile"), evidence / "preview.log", args.timeout)
                     result = json.loads(report.read_text(encoding="utf-8"))
                     if (not isinstance(result, dict) or not result.get("ready")
                             or not isinstance(result.get("window"), dict) or not any(evidence.glob("scene_*.png"))):

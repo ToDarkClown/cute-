@@ -1,5 +1,7 @@
 """Isolated automated S5 checks. Never use the player's saves; no manual play."""
-import argparse,json,os,subprocess,time
+import argparse,json,os,time
+from contextlib import nullcontext
+from studio_guard import desktop_lock, run_guarded
 from pathlib import Path
 from check_assets import engine_errors
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,18 +14,22 @@ def run(name,visible=False,extra=(),timeout=600,project=None):
  # Godot changes its working directory to --path. Resolve reports before
  # handing paths to it so relative CLI/workbench destinations still work.
  report_dir=Path(os.environ.get('GARDEN_GUARD_REPORT_DIR') or ROOT/'tmp/checks').resolve()
- report=report_dir/(name+'.json');report.parent.mkdir(parents=True,exist_ok=True);report.unlink(missing_ok=True)
- # 可见窗口测试在无屏幕阅读器的 CI 机器上会触发 accesskit 初始化崩溃（0x80070008）。
- # 无障碍与画面无关，统一关掉，避免环境噪声干扰回归结果。
+ report=report_dir/(name+'.json');report.parent.mkdir(parents=True,exist_ok=True)
+ # Keep optional positional arguments before the test profile flag.
+ args=[arg for arg in extra if arg != '--test-user']
+ defaults={'s5_bubble_shots':'bubble','s5_pinball_shots':'pinball','s6_capture':'all','s5_pet_v21_soak':'300'}
+ if not args and name in defaults:args.append(defaults[name])
+ if name=='full_model_test' and not args:args.append(str(runtime/'campaign.json'))
  cmd=[GODOT,'--path',str(project or ROOT/'game'),'--script','res://tests/'+name+'.gd','--accessibility','disabled']
  if not visible:cmd.append('--headless')
- with (runtime/'engine.log').open('w',encoding='utf8') as log:
-  result=subprocess.run(cmd+['--',str(report),*extra],env=env,stdout=log,stderr=subprocess.STDOUT,text=True,encoding='utf8',errors='replace',timeout=timeout)
+ with desktop_lock() if visible else nullcontext():
+  report.unlink(missing_ok=True)
+  code=run_guarded(cmd+['--',str(report),*args,'--test-user'],env=env,logfile=runtime/'engine.log',timeout=timeout)
  output=(runtime/'engine.log').read_text('utf8');fatal,notes=engine_errors(output)
  print(output[-9000:],flush=True)
  if os.environ.get('GARDEN_GUARD_REPORT_DIR'):
   (report_dir/(name+'.engine.log')).write_text(output,encoding='utf8')
- if result.returncode or fatal:raise RuntimeError('Automated engine check failed; '+str(runtime/'engine.log'))
+ if code or fatal:raise RuntimeError('Automated engine check failed; '+str(runtime/'engine.log'))
  if not report.exists():raise RuntimeError('Missing fresh report')
  data=json.loads(report.read_text('utf8'))
  if data.get('failures'):raise RuntimeError(str(data['failures']))
