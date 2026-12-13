@@ -21,7 +21,13 @@ static func pick_sprite(nodes: Array[Node2D], at: Vector2) -> Sprite2D:
 			continue
 		var local := sprite.to_local(at)
 		if not sprite.get_rect().has_point(local) or not sprite.is_pixel_opaque(local):
-			continue
+			# The animated mill's visible blades are a separate child, but
+			# they and the tower must bounce as one prop.
+			if sprite.get_meta("alias", "") != "s74_g001_intro_windmill":
+				continue
+			var sails := sprite.get_node_or_null("G001MillSails") as Sprite2D
+			if sails == null or not sails.visible or not sails.is_pixel_opaque(sails.to_local(at)):
+				continue
 		var parent := sprite.get_parent() as Node2D
 		var sorted := parent != null and parent.y_sort_enabled
 		var order := (10000.0 + sprite.position.y) if sorted else float(i)
@@ -31,6 +37,37 @@ static func pick_sprite(nodes: Array[Node2D], at: Vector2) -> Sprite2D:
 			front = sprite
 	return front
 
+func _pixels(texture: Texture2D) -> Image:
+	var iid := texture.get_instance_id()
+	if not _images.has(iid):
+		var pixels := texture.get_image()
+		if pixels != null and pixels.is_compressed() and pixels.decompress() != OK:
+			pixels = null
+		_images[iid] = pixels
+	return _images[iid]
+
+func pick_ground(nodes: Array[Sprite2D], at: Vector2) -> Sprite2D:
+	# New landforms are inserted at child 0. Foreground props are picked first.
+	# Ignore feathered shadows, including the mirrored side of the silhouette.
+	for sprite in nodes:
+		if not is_instance_valid(sprite) or not sprite.is_visible_in_tree() or sprite.texture == null:
+			continue
+		var local := sprite.to_local(at)
+		var rect := sprite.get_rect()
+		if not rect.has_point(local):
+			continue
+		var image := _pixels(sprite.texture)
+		if image == null or image.is_empty():
+			if sprite.is_pixel_opaque(local):
+				return sprite
+			continue
+		var pixel := Vector2i((local - rect.position) / rect.size * Vector2(image.get_size()))
+		if sprite.flip_h:
+			pixel.x = image.get_width() - 1 - pixel.x
+		if Rect2i(Vector2i.ZERO, image.get_size()).has_point(pixel) and image.get_pixelv(pixel).a >= 0.5:
+			return sprite
+	return null
+
 func start_sprite(sprite: Sprite2D, reduced: bool) -> bool:
 	var key := sprite.get_instance_id()
 	if _sprites.has(key) or _sprites.size() + _flat.size() >= CAP:
@@ -38,7 +75,9 @@ func start_sprite(sprite: Sprite2D, reduced: bool) -> bool:
 	var rect := sprite.get_rect()
 	var pivot := Vector2(rect.get_center().x, rect.end.y - rect.size.y * 0.055)
 	# Sample and legacy scene art already have a measured local foot at (0,0).
-	if not sprite.has_meta("s74_region_prop"):
+	if sprite.has_meta("vista_landform"):
+		pivot = rect.get_center()
+	elif not sprite.has_meta("s74_region_prop"):
 		pivot = Vector2.ZERO
 	_sprites[key] = {"sprite":sprite, "base":sprite.transform, "tint":sprite.self_modulate,
 		"pivot":pivot, "time":0.0, "reduced":reduced}
@@ -57,13 +96,7 @@ func pick_flat(at: Vector2) -> String:
 		if not r.has_point(at):
 			continue
 		var texture: Texture2D = row.texture
-		var iid := texture.get_instance_id()
-		if not _images.has(iid):
-			var pixels := texture.get_image()
-			if pixels != null and pixels.is_compressed() and pixels.decompress() != OK:
-				pixels = null
-			_images[iid] = pixels
-		var image: Image = _images[iid]
+		var image := _pixels(texture)
 		if image == null or image.is_empty():
 			continue
 		var region: Rect2 = row.region
@@ -79,6 +112,9 @@ func start_flat(key: String, reduced: bool) -> bool:
 		return false
 	_flat[key] = {"time":0.0, "reduced":reduced}
 	return true
+
+func flat_active(key: String) -> bool:
+	return _flat.has(key)
 
 func flat_scale(key: String) -> Vector2:
 	var row: Dictionary = _flat.get(key, {})
@@ -124,7 +160,12 @@ func advance(dt: float) -> bool:
 			continue
 		var base: Transform2D = row.base
 		var pivot: Vector2 = row.pivot
-		var bent := base.scaled_local(pose(float(row.time)))
+		var shape := pose(float(row.time))
+		if sprite.has_meta("vista_landform"):
+			# Alternate compression axes inside the approved footprint; an
+			# outward overshoot could cross a neighbouring crop or the road.
+			shape = Vector2.ONE.lerp(shape.min(Vector2.ONE), 0.78)
+		var bent := base.scaled_local(shape)
 		bent.origin = base * pivot - bent.basis_xform(pivot)
 		sprite.transform = bent
 	for key in _flat.keys():
