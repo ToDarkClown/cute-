@@ -30,12 +30,13 @@ func check_sprite_alignment(expected_count: int, theme_id: String) -> void:
 	var view: Control = app.main_view
 	var spec: Dictionary = view.route_surface.theme
 	var specs: Array = spec.get("sample_sprites", [])
-	check(view.decor_nodes.size() == expected_count and specs.size() == expected_count,
-		"%s exact sample sprite count (%d == %d)" % [theme_id, view.decor_nodes.size(), expected_count])
+	var sample_nodes: Array = view.decor_nodes.filter(func(n): return n.get_meta("s74_sample",false))
+	check(sample_nodes.size() == expected_count and specs.size() == expected_count,
+		"%s exact sample sprite count (%d == %d)" % [theme_id, sample_nodes.size(), expected_count])
 	var max_err := 0.0
 	var stripped_count := 0
-	for i in range(mini(view.decor_nodes.size(), specs.size())):
-		var sprite := view.decor_nodes[i] as Sprite2D
+	for i in range(mini(sample_nodes.size(), specs.size())):
+		var sprite := sample_nodes[i] as Sprite2D
 		var row: Dictionary = specs[i]
 		if sprite == null:
 			check(false, "%s decor %d is Sprite2D" % [theme_id, i])
@@ -43,7 +44,10 @@ func check_sprite_alignment(expected_count: int, theme_id: String) -> void:
 		var actual_tl := sprite.position + sprite.offset * sprite.scale
 		var exp_arr: Array = row.get("top_left_board_px", [0.0, 0.0])
 		var exp_tl := Vector2(float(exp_arr[0]), float(exp_arr[1]))
-		max_err = maxf(max_err, actual_tl.distance_to(exp_tl))
+		# Summer helper sprites are audited by s7_4_summer_vista_test.
+		if not (sprite.has_meta("summer_willow") or sprite.has_meta("summer_ground_omitted")
+				or sprite.has_meta("summer_ground_module_from")):
+			max_err = maxf(max_err, actual_tl.distance_to(exp_tl))
 		if sprite.get_parent() != view.scenery_under_layer:
 			check(false, "%s sprite %s lives in scenery_under_layer" % [theme_id, str(row.get("asset_id", ""))])
 		if sprite.material is ShaderMaterial and bool(sprite.material.get_shader_parameter("strip_buried_black")):
@@ -89,13 +93,13 @@ func run() -> void:
 	check(view.route_surface.uses_terrain_sprites and view.route_surface.terrain_sprite.visible, "G050 uses shader terrain overlay sprite")
 	check(view.route_surface.active_bridge_spans.is_empty(), "G050 has no bridge spans")
 	check(app.model.facility_position(0) == Vector2(60 + 56 * 8, 88 + 56 * 2), "G050 facility (8,2) unchanged")
-	check_sprite_alignment(36, "s74_spring")
+	check_sprite_alignment(40, "s74_spring")
 
 	# 3. G100 -> s74_summer (M02, dual visual bridges)
 	var b100 := await enter_level("G100")
 	check(b100.map == "M02" and view.route_surface.surface_id == "M02", "G100 keeps map ID M02")
 	check(view.route_surface.visual_theme_id == "s74_summer", "G100 activates s74_summer")
-	check(view.scene_key.ends_with("|s74_summer|M02"), "G100 scene_key includes visual theme and M02")
+	check(view.scene_key.ends_with("|s74_summer|M02|G100"), "G100 scene_key includes visual theme and M02")
 	check(view.route_surface.uses_terrain_sprites, "G100 uses shader terrain overlay sprite")
 	check(view.route_surface.active_bridge_spans.size() == 2, "G100 activates exactly 2 verified bridge spans")
 	if view.route_surface.active_bridge_spans.size() == 2:
@@ -116,7 +120,7 @@ func run() -> void:
 	var b150 := await enter_level("G150")
 	check(b150.map == "M01" and view.route_surface.surface_id == "M01", "G150 keeps map ID M01")
 	check(view.route_surface.visual_theme_id == "s74_autumn", "G150 activates s74_autumn")
-	check(view.scene_key.ends_with("|s74_autumn|M01"), "G150 scene_key includes visual theme and M01")
+	check(view.scene_key.ends_with("|s74_autumn|M01|G150"), "G150 scene_key includes visual theme and M01")
 	check(view.route_surface.uses_terrain_sprites and bool(view.route_surface.terrain_material.get_shader_parameter("strip_buried_black")),
 		"G150 strips underground black artifacts on autumn/terrain.png")
 	check(b150.route.wetland_cells == [[10, 4]], "G150 preserves wetland cell [10,4]")
@@ -126,7 +130,7 @@ func run() -> void:
 		and app.model.facility_position(1) == Vector2(60 + 56 * 6, 88 + 56 * 3)
 		and app.model.facility_position(2) == Vector2(60 + 56 * 8, 88 + 56 * 7),
 		"G150 facilities (8,0)/(6,3)/(8,7) unchanged")
-	check_sprite_alignment(16, "s74_autumn")
+	check_sprite_alignment(22, "s74_autumn")
 	var furrow_nodes: Array = view.decor_nodes.filter(func(n): return str(n.get_meta("alias", "")) == "s74_autumn_sprite_028")
 	check(furrow_nodes.size() == 1 and furrow_nodes[0].get_parent() == view.scenery_under_layer
 		and furrow_nodes[0].material is ShaderMaterial
@@ -177,16 +181,16 @@ func run() -> void:
 
 	# 8. Cross-theme round-trip switching without leaks
 	for seq in [
-		{"id": "G050", "vid": "s74_spring", "n": 36, "br": 0},
+		{"id": "G050", "vid": "s74_spring", "n": 40, "br": 0},
 		{"id": "G100", "vid": "s74_summer", "n": 57, "br": 2},
-		{"id": "G150", "vid": "s74_autumn", "n": 16, "br": 0},
+		{"id": "G150", "vid": "s74_autumn", "n": 22, "br": 0},
 		{"id": "G300", "vid": "s74_ancient", "n": 20, "br": 0},
-		{"id": "G150", "vid": "s74_autumn", "n": 16, "br": 0},
+		{"id": "G150", "vid": "s74_autumn", "n": 22, "br": 0},
 		{"id": "G100", "vid": "s74_summer", "n": 57, "br": 2},
 	]:
 		await enter_level(str(seq.id))
 		check(view.route_surface.visual_theme_id == str(seq.vid)
-			and view.scenery_under_layer.get_child_count() == int(seq.n)
+			and view.decor_nodes.filter(func(node): return node.get_meta("s74_sample",false)).size() == int(seq.n)
 			and view.route_surface.active_bridge_spans.size() == int(seq.br),
 			"Round-trip switch to %s cleanly yields vid='%s' sprites=%d bridges=%d" % [seq.id, seq.vid, seq.n, seq.br])
 

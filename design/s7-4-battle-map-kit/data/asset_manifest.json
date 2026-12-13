@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 322,
+  "count": 334,
   "region_names": {
     "spring": "春芽萝卜田",
     "summer": "盛夏溪谷",
@@ -11413,6 +11413,198 @@
       "art_library_alias": "s74_summer_terrain",
       "runtime_ref": "res://assets/garden_guard_s7_4/summer/terrain.png",
       "source": "Original S7-4 project art, rendered/procedurally painted from package source",
+      "baked_actor_shadows": false
+    },
+    "s74_g001_intro_terrain": {
+      "asset_id": "s74_g001_intro_terrain",
+      "file": "assets/spring/g001/g001_intro_terrain.png",
+      "region": "spring",
+      "kind": "terrain",
+      "size_px": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "sha256": "6ad40bdb274b585b74d38ac6c51a1b6adf251fd790bb8a0b50e2423f5ae56159",
+      "art_library_alias": "s74_g001_intro_terrain",
+      "runtime_ref": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_terrain.png",
+      "source": "Original G001 authored procedural art; no external asset.",
+      "baked_actor_shadows": false
+    },
+    "s74_g001_intro_windmill": {
+      "asset_id": "s74_g001_intro_windmill",
+      "file": "assets/spring/g001/g001_intro_windmill.png",
+      "region": "spring",
+      "kind": "prop",
+      "size_px": [
+        288,
+        352
+      ],
+      "mode": "RGBA",
+      "sha256": "5cf5dcbad9ca683aa3c97e3a229465048df8e4a93aa1d48754f5b9e05bbf65bd",
+      "art_library_alias": "s74_g001_intro_windmill",
+      "runtime_ref": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_windmill.png",
+      "source": "Original G001 authored procedural art, G001 artwork generator; no external assets.",
+      "baked_actor_shadows": false
+    },
+    "s74_g001_mill_body": {
+      "asset_id": "s74_g001_mill_body",
+      "file": "assets/spring/g001/g001_mill_body.png",
+      "region": "spring",
+      "kind": "prop",
+      "size_px": [
+        288,
+        352
+      ],
+      "mode": "RGBA",
+      "sha256": "1a6e0edf481a030626f14ffec1d07e962d1489489deca25665e2775206b6ab4b",
+      "art_library_alias": "s74_g001_mill_body",
+      "runtime_ref": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_body.png",
+      "source": "Original G001 authored procedural art; no external asset.",
+      "baked_actor_shadows": false
+    },
+    "s74_g001_mill_sails": {
+      "asset_id": "s74_g001_mill_sails",
+      "file": "assets/spring/g001/g001_mill_sails.png",
+      "region": "spring",
+      "kind": "prop",
+      "size_px": [
+        288,
+        352
+      ],
+      "mode": "RGBA",
+      "sha256": "0fede91c03d5062866615ed177b7e3231f284a128ac11104c25d0a6830079a86",
+      "art_library_alias": "s74_g001_mill_sails",
+      "runtime_ref": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_sails.png",
+      "source": "Original G001 authored procedural art; no external asset.",
+      "baked_actor_shadows": false
+    },
+    "s74_g112_vista_terrain": {
+      "asset_id": "s74_g112_vista_terrain",
+      "file": "assets/autumn/vistas/g112_terrain.png",
+      "region": "autumn",
+      "kind": "terrain",
+      "size_px": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "sha256": "dbf97f6c5b89979dce3b91870e81d85f6d6f815a05d349ad27fba5a73816dae4",
+      "art_library_alias": "s74_g112_vista_terrain",
+      "runtime_ref": "res://assets/garden_guard_s7_4/autumn/vistas/g112_terrain.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_g252_vista_terrain": {
+      "asset_id": "s74_g252_vista_terrain",
+      "file": "assets/ancient/vistas/g252_terrain.png",
+      "region": "ancient",
+      "kind": "terrain",
+      "size_px": [
+        960,
+        540
+      ],
+      "mode": "RGBA",
+      "sha256": "8691659e48577277206a1d6d83a68d5b2609687e65c9c87769b044102b6cf4a8",
+      "art_library_alias": "s74_g252_vista_terrain",
+      "runtime_ref": "res://assets/garden_guard_s7_4/ancient/vistas/g252_terrain.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_spring_vista_landform": {
+      "asset_id": "s74_spring_vista_landform",
+      "file": "assets/spring/vistas/spring_landform.png",
+      "region": "spring",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "134b8f1f4980009f386f981fb4ab93ba6aeac99b70daa28ac72b8c35841a4cf0",
+      "art_library_alias": "s74_spring_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/spring/vistas/spring_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_summer_vista_landform": {
+      "asset_id": "s74_summer_vista_landform",
+      "file": "assets/summer/vistas/summer_landform.png",
+      "region": "summer",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "cd07e434d676de2bc351be296c8fbacc0a9a021be8d9d40b33327e76af943ddb",
+      "art_library_alias": "s74_summer_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/summer/vistas/summer_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_autumn_vista_landform": {
+      "asset_id": "s74_autumn_vista_landform",
+      "file": "assets/autumn/vistas/autumn_landform.png",
+      "region": "autumn",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "e3c44f2e9073d61d8f33af7a21ac11903bf100e5cb3a26603bb969dd488d94d4",
+      "art_library_alias": "s74_autumn_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/autumn/vistas/autumn_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_forest_vista_landform": {
+      "asset_id": "s74_forest_vista_landform",
+      "file": "assets/forest/vistas/forest_landform.png",
+      "region": "forest",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "77a00d93613c485a2e91cc857d40891a165248d2cc885776c7d06371dec62530",
+      "art_library_alias": "s74_forest_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/forest/vistas/forest_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_snow_vista_landform": {
+      "asset_id": "s74_snow_vista_landform",
+      "file": "assets/snow/vistas/snow_landform.png",
+      "region": "snow",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "5d5b9e3c31a55613292ba264420f83848db85772f759dab785fe9dcf9ff32580",
+      "art_library_alias": "s74_snow_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/snow/vistas/snow_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
+      "baked_actor_shadows": false
+    },
+    "s74_ancient_vista_landform": {
+      "asset_id": "s74_ancient_vista_landform",
+      "file": "assets/ancient/vistas/ancient_landform.png",
+      "region": "ancient",
+      "kind": "terrain",
+      "size_px": [
+        480,
+        250
+      ],
+      "mode": "RGBA",
+      "sha256": "9982d63d059563bb0d952cc45bd7aee1b88f3847f7530aeb132441078e4d67c8",
+      "art_library_alias": "s74_ancient_vista_landform",
+      "runtime_ref": "res://assets/garden_guard_s7_4/ancient/vistas/ancient_landform.png",
+      "source": "Original six-region vista art. Authored with a local source generator; no external art.",
       "baked_actor_shadows": false
     }
   }

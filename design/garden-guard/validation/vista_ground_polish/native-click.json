@@ -1,0 +1,173 @@
+{
+	"assertions": 176,
+	"audit_land_levels": 0,
+	"audit_lands": 0,
+	"clicks": [
+		{
+			"board": [
+				117.0,
+				270.0
+			],
+			"capture_px": [
+				161.25,
+				450.0
+			],
+			"level": "G006",
+			"screen": [
+				129.0,
+				360.0
+			],
+			"target": "s74_spring_vista_landform"
+		},
+		{
+			"board": [
+				613.0,
+				493.458343505859
+			],
+			"level": "G067",
+			"screen": [
+				625.0,
+				583.458374023438
+			],
+			"target": "s74_summer_vista_landform"
+		},
+		{
+			"board": [
+				877.0,
+				102.0
+			],
+			"level": "G067",
+			"screen": [
+				889.0,
+				192.0
+			],
+			"target": "s74_summer_vista_landform"
+		},
+		{
+			"board": [
+				389.0,
+				270.0
+			],
+			"level": "G125",
+			"screen": [
+				401.0,
+				360.0
+			],
+			"target": "s74_autumn_vista_landform"
+		},
+		{
+			"board": [
+				253.0,
+				467.0
+			],
+			"level": "G162",
+			"screen": [
+				265.0,
+				557.0
+			],
+			"target": "s74_forest_vista_landform"
+		},
+		{
+			"board": [
+				797.0,
+				467.0
+			],
+			"level": "G221",
+			"screen": [
+				809.0,
+				557.0
+			],
+			"target": "s74_snow_vista_landform"
+		},
+		{
+			"board": [
+				253.0,
+				467.0
+			],
+			"level": "G261",
+			"screen": [
+				265.0,
+				557.0
+			],
+			"target": "s74_ancient_vista_landform"
+		},
+		{
+			"board": [
+				126.0,
+				72.0
+			],
+			"level": "G001",
+			"screen": [
+				138.0,
+				162.0
+			],
+			"target": "s74_g001_intro_terrain"
+		},
+		{
+			"board": [
+				118.0,
+				73.0
+			],
+			"capture_px": [
+				162.5,
+				203.75
+			],
+			"level": "G112",
+			"moved_vertices": 101,
+			"outside_vertices": 0,
+			"screen": [
+				130.0,
+				163.0
+			],
+			"target": "s74_g112_vista_terrain"
+		},
+		{
+			"board": [
+				129.0,
+				486.0
+			],
+			"level": "G112",
+			"screen": [
+				141.0,
+				576.0
+			],
+			"target": "s74_g112_vista_terrain"
+		},
+		{
+			"board": [
+				517.0,
+				487.0
+			],
+			"level": "G252",
+			"screen": [
+				529.0,
+				577.0
+			],
+			"target": "s74_g252_vista_terrain"
+		},
+		{
+			"board": [
+				288.0,
+				154.0
+			],
+			"level": "G252",
+			"screen": [
+				300.0,
+				244.0
+			],
+			"target": "s74_g252_vista_terrain"
+		}
+	],
+	"elapsed_ms": 6574,
+	"failures": [],
+	"pictures": [
+		"click_G006_0_idle.png",
+		"click_G006_1_squash.png",
+		"click_G006_2_rebound.png",
+		"click_G006_3_rest.png",
+		"click_G112_0_idle.png",
+		"click_G112_1_squash.png",
+		"click_G112_2_rebound.png",
+		"click_G112_3_rest.png"
+	]
+}

@@ -1,0 +1,758 @@
+{
+	"assertions": 4064,
+	"coverage": "Official prep instances + new composition clearance only; not legacy decor, wave or release acceptance.",
+	"elapsed_ms": 22515,
+	"enters": 35,
+	"failures": [],
+	"layer_checks": {
+		"baked_crop_trees": 0,
+		"land_land": 2,
+		"land_native": 146,
+		"land_prop": 223,
+		"overlaps": 0,
+		"prop_prop": 347,
+		"same_group_land_prop": 0,
+		"same_group_props": 125,
+		"spring_land_clump": 8,
+		"spring_prop_clump": 68,
+		"summer_land_clump": 30
+	},
+	"levels": {
+		"G001": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "opening",
+			"props": 0,
+			"region": "region-01",
+			"signature": "607707449d28afa10ca297c94834266faa7a6a19911b04a55a38b3af96e5b384"
+		},
+		"G005": {
+			"goal": "survive",
+			"groups": [
+				"spring_picnic_stump",
+				"spring_radish_rows",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 7,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 2,
+				"spring_prop_clump": 14,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-01",
+			"signature": "73087175bc6fd0a0abd506a9d387f3fed53b993c4c4d926308f9a5a441c2149d"
+		},
+		"G006": {
+			"goal": "survive",
+			"groups": [
+				"spring_pear_orchard",
+				"spring_garden_gate",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 10,
+				"overlaps": 0,
+				"prop_prop": 45,
+				"same_group_land_prop": 0,
+				"same_group_props": 20,
+				"spring_land_clump": 4,
+				"spring_prop_clump": 40,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 10,
+			"region": "region-01",
+			"signature": "6176fa3f86905286c4bead85efd7ede3821e3d7cac6f9e374bede0050904082d"
+		},
+		"G035": {
+			"goal": "harvest",
+			"groups": [
+				"spring_picnic_stump",
+				"spring_blossom_house",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 7,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 2,
+				"spring_prop_clump": 14,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-01",
+			"signature": "2b993c79e8d4f1b98ca445c1477e77b74eb5c3b5659d67627503ba793b841be6"
+		},
+		"G050": {
+			"goal": "survive",
+			"groups": [
+				"edge_23"
+			],
+			"landforms": 1,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 40,
+				"land_prop": 40,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "curated",
+			"props": 0,
+			"region": "region-01",
+			"signature": "05168c8059746960c2d705ba8455393bca3b86b05a47d6dc67f553837492e2bd"
+		},
+		"G051": {
+			"goal": "survive",
+			"groups": [
+				"edge_31"
+			],
+			"landforms": 1,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 13,
+				"land_prop": 13,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 6
+			},
+			"mode": "edge",
+			"props": 0,
+			"region": "region-02",
+			"signature": "4f3804051aad17e942faada7cfd982e9b0df1f34bff1727382f6670beb8e831b"
+		},
+		"G067": {
+			"goal": "escort",
+			"groups": [
+				"edge_26",
+				"edge_43"
+			],
+			"landforms": 2,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 1,
+				"land_native": 36,
+				"land_prop": 36,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 12
+			},
+			"mode": "edge",
+			"props": 0,
+			"region": "region-02",
+			"signature": "2f7216470c3772bd06b426f6a236559c08d4109a82dee84edf052da003e37994"
+		},
+		"G071": {
+			"goal": "survive",
+			"groups": [
+				"edge_30",
+				"edge_42"
+			],
+			"landforms": 2,
+			"lanes": 4,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 1,
+				"land_native": 24,
+				"land_prop": 24,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 12
+			},
+			"mode": "edge",
+			"props": 0,
+			"region": "region-02",
+			"signature": "875bbf39b32658d937a014a1b84659ecbe23c17654ffd22660c9aa669d6ef9b1"
+		},
+		"G100": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "native_fallback",
+			"props": 0,
+			"region": "region-02",
+			"signature": "7e3b81c03cca13f5f4fea0d550348af37ea82cfbc1f5bc6b5b422b659fea8988"
+		},
+		"G101": {
+			"goal": "survive",
+			"groups": [
+				"autumn_straw_stack",
+				"autumn_wheat_farm"
+			],
+			"landforms": 0,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-03",
+			"signature": "7a32ad5ef99f864a08887547abc0f90a02e4c825099a91c03438771cecdd6627"
+		},
+		"G112": {
+			"goal": "survive",
+			"groups": [
+				"authored"
+			],
+			"landforms": 0,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "authored",
+			"props": 14,
+			"region": "region-03",
+			"signature": "df974b48b2a72096e8bd919cdf9fb9a3b5b58e3c02cadecbe4dd1563fa14fed4"
+		},
+		"G125": {
+			"goal": "dual",
+			"groups": [
+				"autumn_straw_stack",
+				"autumn_market_canopy",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 7,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-03",
+			"signature": "a6fbf9043f83c1f40013f4869ae59f44ea2d749aec1e11fdec08ff53a14c647f"
+		},
+		"G150": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "native_fallback",
+			"props": 0,
+			"region": "region-03",
+			"signature": "f9e805d26b0c131799c58bc18d8ff0b85ea9fc26c6685e2473a708c709c14792"
+		},
+		"G151": {
+			"goal": "harvest",
+			"groups": [
+				"forest_mushroom_ledge",
+				"forest_lit_path",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 7,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-04",
+			"signature": "858dcf1fa826436633df5f27b419e08835f2f0859f4da08cd5adbaa32d4e7210"
+		},
+		"G152": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 4,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "native_fallback",
+			"props": 0,
+			"region": "region-04",
+			"signature": "6d5602029fb8badf3d70d6b48927a05f1bca1b4754761ea79dc284fb1bb40c52"
+		},
+		"G162": {
+			"goal": "escort",
+			"groups": [
+				"forest_mushroom_ledge",
+				"forest_lit_path",
+				"forest_lantern_hamlet",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 10,
+				"overlaps": 0,
+				"prop_prop": 45,
+				"same_group_land_prop": 0,
+				"same_group_props": 12,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 10,
+			"region": "region-04",
+			"signature": "be67fb0bcd8b73ba23062c994e39db9d8848875bbadde3e1bd589d525c93284a"
+		},
+		"G200": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "native_fallback",
+			"props": 0,
+			"region": "region-04",
+			"signature": "afd8e55c5c36b12c691d851375bc22e00ac1fd25a7fc3a2db78dc9626cd446b9"
+		},
+		"G201": {
+			"goal": "escort",
+			"groups": [
+				"snow_windcut_shelf",
+				"snow_lantern_nook",
+				"snow_guest_lodge",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 11,
+				"overlaps": 0,
+				"prop_prop": 55,
+				"same_group_land_prop": 0,
+				"same_group_props": 15,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 11,
+			"region": "region-05",
+			"signature": "978e4126d67841ed3de5a9b614d88d94cc2554f70b0e8c025ce9130380a599f1"
+		},
+		"G221": {
+			"goal": "survive",
+			"groups": [
+				"snow_berry_ridge",
+				"snow_ice_steps",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 7,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-05",
+			"signature": "6c5e77ba7ba1bfc321e762fc0fd9cc23279df2d4a83b353b3741bdfa4734c8e5"
+		},
+		"G250": {
+			"goal": "survive",
+			"groups": [],
+			"landforms": 0,
+			"lanes": 2,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "native_fallback",
+			"props": 0,
+			"region": "region-05",
+			"signature": "266a61c27b03eef1d832feea70fe8414fb8e84816768246ab0664a3b88005386"
+		},
+		"G251": {
+			"goal": "escort",
+			"groups": [
+				"ancient_fallen_wall",
+				"ancient_marker"
+			],
+			"landforms": 0,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 21,
+				"same_group_land_prop": 0,
+				"same_group_props": 9,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 7,
+			"region": "region-06",
+			"signature": "83789caf45f699fdda8f3bdedb45c711e43b3bfae2c4af58c7c60ab57d9db3b1"
+		},
+		"G252": {
+			"goal": "survive",
+			"groups": [
+				"authored"
+			],
+			"landforms": 0,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 0,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "authored",
+			"props": 13,
+			"region": "region-06",
+			"signature": "522d537a83d907e41a5c4c83ee2dd7760a778131dde13f4ce56182dbc309a2ed"
+		},
+		"G257": {
+			"goal": "survive",
+			"groups": [
+				"edge_11"
+			],
+			"landforms": 1,
+			"lanes": 4,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 13,
+				"land_prop": 13,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "edge",
+			"props": 0,
+			"region": "region-06",
+			"signature": "8f68cab17fca8505093fa5db7f3fe599de38337322ea72b7ddcb200880d78646"
+		},
+		"G261": {
+			"goal": "escort",
+			"groups": [
+				"ancient_stone_terraces",
+				"ancient_sunken_gate",
+				"ancient_marker",
+				"open_landform"
+			],
+			"landforms": 1,
+			"lanes": 1,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 0,
+				"land_prop": 11,
+				"overlaps": 0,
+				"prop_prop": 55,
+				"same_group_land_prop": 0,
+				"same_group_props": 15,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "grouped",
+			"props": 11,
+			"region": "region-06",
+			"signature": "72779752de903b3d871c1639fd08039875d70daaec95270fa7496c8b82e8b31a"
+		},
+		"G300": {
+			"goal": "survive",
+			"groups": [
+				"edge_42"
+			],
+			"landforms": 1,
+			"lanes": 3,
+			"layer_checks": {
+				"baked_crop_trees": 0,
+				"land_land": 0,
+				"land_native": 20,
+				"land_prop": 20,
+				"overlaps": 0,
+				"prop_prop": 0,
+				"same_group_land_prop": 0,
+				"same_group_props": 0,
+				"spring_land_clump": 0,
+				"spring_prop_clump": 0,
+				"summer_land_clump": 0
+			},
+			"mode": "curated",
+			"props": 0,
+			"region": "region-06",
+			"signature": "cb33be7b848b6892f2b6973fe21f5ac43011e320781d8c4e2c8b9d3859a27135"
+		}
+	},
+	"modes": {
+		"authored": 2,
+		"curated": 2,
+		"edge": 4,
+		"grouped": 11,
+		"native_fallback": 5,
+		"opening": 1
+	},
+	"native_fallbacks": [
+		"G100",
+		"G150",
+		"G200",
+		"G250",
+		"G152"
+	],
+	"regions": {
+		"region-01": 5,
+		"region-02": 4,
+		"region-03": 4,
+		"region-04": 4,
+		"region-05": 3,
+		"region-06": 5
+	},
+	"replay": {
+		"G001": {
+			"disk": true,
+			"reentry": true
+		},
+		"G005": {
+			"disk": true,
+			"reentry": true
+		},
+		"G006": {
+			"disk": true,
+			"reentry": true
+		},
+		"G067": {
+			"disk": true,
+			"reentry": true
+		},
+		"G112": {
+			"disk": true,
+			"reentry": true
+		},
+		"G150": {
+			"disk": true,
+			"reentry": true
+		},
+		"G162": {
+			"disk": true,
+			"reentry": true
+		},
+		"G221": {
+			"disk": true,
+			"reentry": true
+		},
+		"G252": {
+			"disk": true,
+			"reentry": true
+		},
+		"G300": {
+			"disk": true,
+			"reentry": true
+		}
+	},
+	"rollout_counts": {
+		"active": 25,
+		"inactive": 0
+	},
+	"scope": "representatives",
+	"screenshots": [
+		"vista_G001_prep.png",
+		"vista_G005_prep.png",
+		"vista_G006_prep.png",
+		"vista_G035_prep.png",
+		"vista_G050_prep.png",
+		"vista_G051_prep.png",
+		"vista_G067_prep.png",
+		"vista_G100_prep.png",
+		"vista_G101_prep.png",
+		"vista_G112_prep.png",
+		"vista_G125_prep.png",
+		"vista_G150_prep.png",
+		"vista_G151_prep.png",
+		"vista_G162_prep.png",
+		"vista_G200_prep.png",
+		"vista_G201_prep.png",
+		"vista_G221_prep.png",
+		"vista_G250_prep.png",
+		"vista_G251_prep.png",
+		"vista_G252_prep.png",
+		"vista_G261_prep.png",
+		"vista_G300_prep.png",
+		"vista_G071_prep.png",
+		"vista_G152_prep.png",
+		"vista_G257_prep.png"
+	],
+	"unique_levels": 25
+}

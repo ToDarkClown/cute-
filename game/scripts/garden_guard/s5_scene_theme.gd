@@ -5,6 +5,7 @@ extends RefCounted
 const PATH := "res://data/s5_scene_themes.json"
 const VISUAL_PATH := "res://data/s7_4_visual_themes.json"
 const DEFAULT_MAP := "M01"
+const AuthoredVistas = preload("res://scripts/garden_guard/s7_authored_vistas.gd")
 const DETAIL_STYLES := {"clover": 0.0, "stubble": 1.0, "rushes": 2.0}
 static var _data: Dictionary = {}
 static var _visual_data: Dictionary = {}
@@ -139,8 +140,38 @@ static func resolve_battle_theme(model: RefCounted, battle: Dictionary, art: Ref
 	var region_id := region_for_level(model.campaign, level_id)
 	var region_spec := visual_spec_for_region(region_id)
 	if not region_spec.is_empty() and _assets_ready(region_spec, art):
+		var opening: Dictionary = region_spec.get("opening_vista", {})
+		if (str(opening.get("level", "")) == level_id
+				and str(opening.get("recipe_id", "")) == str(route.get("recipe_id", ""))
+				and str(opening.get("variant", "")) == str(route.get("variant", ""))
+				and _paths_match(route.get("paths", []), opening.get("paths", []))
+				and _pads_match(route.get("pads", []), opening.get("pads", []))
+				and _cells_match(route.get("wetland_cells", []), opening.get("wetland_cells", []))):
+			var authored := region_spec.duplicate(true)
+			authored["ground"]["terrain"] = opening["terrain"]
+			authored["sample_sprites"] = opening["sprites"]
+			authored["opening_vista_active"] = true
+			if _assets_ready(authored, art):
+				return authored
+		var authored_sample := AuthoredVistas.sample(level_id)
+		if not authored_sample.is_empty():
+			var recipe: Dictionary = model.campaign.level(level_id).get("recipe",{})
+			for row in recipe.get("variants",[]):
+				if (str(row.get("id","")) != str(route.get("variant",""))
+						or str(recipe.get("id","")) != str(route.get("recipe_id",""))
+						or not _paths_match(route.get("paths",[]),row.get("paths",[]))
+						or not _pads_match(route.get("pads",[]),recipe.get("pad_cells",[]))
+						or not _cells_match(route.get("wetland_cells",[]),recipe.get("wetland_cells",[]))):
+					continue
+				var composition := region_spec.duplicate(true)
+				composition["ground"]["terrain"] = str(authored_sample.get("terrain",""))
+				composition["sample_sprites"] = authored_sample["sprites"]
+				composition["authored_vista_active"] = true
+				if not str(composition.ground.terrain).is_empty() and _assets_ready(composition,art):
+					return composition
 		return region_spec
 	return fallback
+
 
 static func _paths_match(actual: Variant, expected: Variant) -> bool:
 	if not actual is Array or not expected is Array or actual.size() != expected.size():

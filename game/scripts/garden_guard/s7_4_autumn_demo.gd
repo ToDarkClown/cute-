@@ -59,6 +59,9 @@ func configure(roads: Array[Vector2], occupied: PackedVector2Array, goals: Array
 	_roads.assign(roads)
 	_road_buckets.clear()
 	_props.clear()
+	# Protect goal labels on both the authored boss map and regional layouts.
+	for plate in theme.get("autumn_health_rects", []):
+		_props.append(plate)
 	if not _authored:
 		for point in _roads:
 			var cell := _road_cell(point)

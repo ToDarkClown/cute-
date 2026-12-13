@@ -648,8 +648,19 @@ static func _stamp_guard(bytes: PackedByteArray, at: Vector2, min_r: float, max_
 			bytes[i] = maxi(bytes[i],roundi(255.0 * (1.0 - smoothstep(min_r,max_r,p.distance_to(at)))))
 
 
+static func _plant_bounds(at: Vector2) -> Rect2:
+	return Rect2(at + Vector2(-34,-37),Vector2(68,45))
+
+
+func planted_bounds() -> Array[Rect2]:
+	var bounds: Array[Rect2] = []
+	for point in _plants:
+		bounds.append(_plant_bounds(point))
+	return bounds
+
+
 func _can_plant(p: Vector2) -> bool:
-	var box := Rect2(p + Vector2(-27,-36),Vector2(54,44))
+	var box := _plant_bounds(p)
 	for pond in _ornamental_ponds:
 		if box.grow(7.0).intersects(pond):
 			return false

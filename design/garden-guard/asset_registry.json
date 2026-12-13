@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-13",
  "root": "game/assets",
  "counts": {
-  "files": 2112,
-  "assets": 2108,
-  "used": 1988,
+  "files": 2133,
+  "assets": 2129,
+  "used": 2009,
   "unused": 120,
   "non_asset": 4
  },
@@ -3040,7 +3040,7 @@
     ],
     [
      "game/scripts/card_pack/card_view.gd",
-     26
+     27
     ],
     [
      "game/scripts/card_pack/rarity_reveal.gd",
@@ -12785,7 +12785,7 @@
    "refs": [
     [
      "game/scripts/card_pack/card_view.gd",
-     169
+     170
     ]
    ],
    "aliases": []
@@ -17083,7 +17083,7 @@
   {
    "res": "res://assets/garden_guard_s5_battle_support/wind_hare_move.png",
    "kind": "位图",
-   "bytes": 1145523,
+   "bytes": 1103813,
    "w": 1536,
    "h": 1152,
    "status": "使用中",
@@ -17188,7 +17188,7 @@
   {
    "res": "res://assets/garden_guard_s5_battle_support/wind_hare_twilight_move.png",
    "kind": "位图",
-   "bytes": 1160239,
+   "bytes": 1127923,
    "w": 1536,
    "h": 1152,
    "status": "使用中",
@@ -24962,6 +24962,30 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s7_4/ancient/vistas/ancient_landform.png",
+   "kind": "位图",
+   "bytes": 156203,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_ancient_vista_landform"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/ancient/vistas/g252_terrain.png",
+   "kind": "位图",
+   "bytes": 666131,
+   "w": 960,
+   "h": 540,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g252_vista_terrain"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s7_4/atmosphere/firefly_core.png",
    "kind": "位图",
    "bytes": 499,
@@ -25421,6 +25445,30 @@
    "refs": [],
    "aliases": [
     "textures.s74_autumn_terrain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/autumn/vistas/autumn_landform.png",
+   "kind": "位图",
+   "bytes": 190963,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_autumn_vista_landform"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/autumn/vistas/g112_terrain.png",
+   "kind": "位图",
+   "bytes": 583704,
+   "w": 960,
+   "h": 540,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g112_vista_terrain"
    ]
   },
   {
@@ -26333,6 +26381,18 @@
    "refs": [],
    "aliases": [
     "textures.s74_forest_terrain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/forest/vistas/forest_landform.png",
+   "kind": "位图",
+   "bytes": 173081,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_forest_vista_landform"
    ]
   },
   {
@@ -27966,6 +28026,66 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s7_4/snow/vistas/snow_landform.png",
+   "kind": "位图",
+   "bytes": 119239,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_snow_vista_landform"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_terrain.png",
+   "kind": "位图",
+   "bytes": 231749,
+   "w": 960,
+   "h": 540,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g001_intro_terrain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_windmill.png",
+   "kind": "位图",
+   "bytes": 121161,
+   "w": 288,
+   "h": 352,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g001_intro_windmill"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_body.png",
+   "kind": "位图",
+   "bytes": 102298,
+   "w": 288,
+   "h": 352,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g001_mill_body"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_sails.png",
+   "kind": "位图",
+   "bytes": 45479,
+   "w": 288,
+   "h": 352,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_g001_mill_sails"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s7_4/spring/ground.png",
    "kind": "位图",
    "bytes": 912664,
@@ -28515,6 +28635,18 @@
    "refs": [],
    "aliases": [
     "textures.s74_spring_terrain"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/spring/vistas/spring_landform.png",
+   "kind": "位图",
+   "bytes": 181203,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_spring_vista_landform"
    ]
   },
   {
@@ -29313,6 +29445,153 @@
    "aliases": [
     "textures.s74_summer_terrain"
    ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_4/summer/vistas/summer_landform.png",
+   "kind": "位图",
+   "bytes": 173701,
+   "w": 480,
+   "h": 250,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s74_summer_vista_landform"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g050/cast.png",
+   "kind": "位图",
+   "bytes": 271769,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     12
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g050/idle.png",
+   "kind": "位图",
+   "bytes": 224850,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     12
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g100/cast.png",
+   "kind": "位图",
+   "bytes": 220117,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     13
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g100/idle.png",
+   "kind": "位图",
+   "bytes": 230558,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     13
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g150/cast.png",
+   "kind": "位图",
+   "bytes": 207029,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     14
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g150/idle.png",
+   "kind": "位图",
+   "bytes": 206162,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     14
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g200/cast.png",
+   "kind": "位图",
+   "bytes": 246319,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     15
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g200/idle.png",
+   "kind": "位图",
+   "bytes": 214696,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     15
+    ]
+   ],
+   "aliases": []
+  },
+  {
+   "res": "res://assets/garden_guard_s7_5b/g300/idle.png",
+   "kind": "位图",
+   "bytes": 257535,
+   "w": 512,
+   "h": 384,
+   "status": "使用中",
+   "refs": [
+    [
+     "game/scripts/garden_guard/s7_5b_regional_boss.gd",
+     16
+    ]
+   ],
+   "aliases": []
   },
   {
    "res": "res://assets/garden_guard_s7_lobby/greeter.png",

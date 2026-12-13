@@ -21,7 +21,7 @@
   "provenance": "Original S7-4 six-region battle map art pack (Batch A+B: G050 spring, G100 summer, G150 autumn, G200 forest, G250 snow, G300 ancient), archived in design/s7-4-battle-map-kit/.",
   "license": "Original project artwork (S7-4 battle map production pack)",
   "manifest": "design/s7-4-battle-map-kit/data/asset_manifest.json",
-  "manifest_sha256": "d922381064b512b794dff2d9f7ce86b41a3227470f9d4df1cdf9f1eaf72fcaed",
+  "manifest_sha256": "3fbf55eb045733ace5367af7c715f37bd97acbb82eff0b8c54c6eb02d1cb7d6d",
   "images": [
     {
       "id": "s74_ancient_ground",
@@ -3222,6 +3222,138 @@
       "canvas": [
         960,
         540
+      ]
+    },
+    {
+      "id": "s74_g001_intro_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/spring/g001/g001_intro_terrain.png",
+      "target": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_terrain.png",
+      "source_sha256": "6ad40bdb274b585b74d38ac6c51a1b6adf251fd790bb8a0b50e2423f5ae56159",
+      "sha256": "6ad40bdb274b585b74d38ac6c51a1b6adf251fd790bb8a0b50e2423f5ae56159",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_g001_intro_windmill",
+      "source": "design/s7-4-battle-map-kit/assets/spring/g001/g001_intro_windmill.png",
+      "target": "res://assets/garden_guard_s7_4/spring/g001/g001_intro_windmill.png",
+      "source_sha256": "5cf5dcbad9ca683aa3c97e3a229465048df8e4a93aa1d48754f5b9e05bbf65bd",
+      "sha256": "5cf5dcbad9ca683aa3c97e3a229465048df8e4a93aa1d48754f5b9e05bbf65bd",
+      "canvas": [
+        288,
+        352
+      ]
+    },
+    {
+      "id": "s74_g001_mill_body",
+      "source": "design/s7-4-battle-map-kit/assets/spring/g001/g001_mill_body.png",
+      "target": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_body.png",
+      "source_sha256": "1a6e0edf481a030626f14ffec1d07e962d1489489deca25665e2775206b6ab4b",
+      "sha256": "1a6e0edf481a030626f14ffec1d07e962d1489489deca25665e2775206b6ab4b",
+      "canvas": [
+        288,
+        352
+      ]
+    },
+    {
+      "id": "s74_g001_mill_sails",
+      "source": "design/s7-4-battle-map-kit/assets/spring/g001/g001_mill_sails.png",
+      "target": "res://assets/garden_guard_s7_4/spring/g001/g001_mill_sails.png",
+      "source_sha256": "0fede91c03d5062866615ed177b7e3231f284a128ac11104c25d0a6830079a86",
+      "sha256": "0fede91c03d5062866615ed177b7e3231f284a128ac11104c25d0a6830079a86",
+      "canvas": [
+        288,
+        352
+      ]
+    },
+    {
+      "id": "s74_g112_vista_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/vistas/g112_terrain.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/vistas/g112_terrain.png",
+      "source_sha256": "dbf97f6c5b89979dce3b91870e81d85f6d6f815a05d349ad27fba5a73816dae4",
+      "sha256": "dbf97f6c5b89979dce3b91870e81d85f6d6f815a05d349ad27fba5a73816dae4",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_g252_vista_terrain",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/vistas/g252_terrain.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/vistas/g252_terrain.png",
+      "source_sha256": "8691659e48577277206a1d6d83a68d5b2609687e65c9c87769b044102b6cf4a8",
+      "sha256": "8691659e48577277206a1d6d83a68d5b2609687e65c9c87769b044102b6cf4a8",
+      "canvas": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "s74_spring_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/spring/vistas/spring_landform.png",
+      "target": "res://assets/garden_guard_s7_4/spring/vistas/spring_landform.png",
+      "source_sha256": "134b8f1f4980009f386f981fb4ab93ba6aeac99b70daa28ac72b8c35841a4cf0",
+      "sha256": "134b8f1f4980009f386f981fb4ab93ba6aeac99b70daa28ac72b8c35841a4cf0",
+      "canvas": [
+        480,
+        250
+      ]
+    },
+    {
+      "id": "s74_summer_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/summer/vistas/summer_landform.png",
+      "target": "res://assets/garden_guard_s7_4/summer/vistas/summer_landform.png",
+      "source_sha256": "cd07e434d676de2bc351be296c8fbacc0a9a021be8d9d40b33327e76af943ddb",
+      "sha256": "cd07e434d676de2bc351be296c8fbacc0a9a021be8d9d40b33327e76af943ddb",
+      "canvas": [
+        480,
+        250
+      ]
+    },
+    {
+      "id": "s74_autumn_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/autumn/vistas/autumn_landform.png",
+      "target": "res://assets/garden_guard_s7_4/autumn/vistas/autumn_landform.png",
+      "source_sha256": "e3c44f2e9073d61d8f33af7a21ac11903bf100e5cb3a26603bb969dd488d94d4",
+      "sha256": "e3c44f2e9073d61d8f33af7a21ac11903bf100e5cb3a26603bb969dd488d94d4",
+      "canvas": [
+        480,
+        250
+      ]
+    },
+    {
+      "id": "s74_forest_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/forest/vistas/forest_landform.png",
+      "target": "res://assets/garden_guard_s7_4/forest/vistas/forest_landform.png",
+      "source_sha256": "77a00d93613c485a2e91cc857d40891a165248d2cc885776c7d06371dec62530",
+      "sha256": "77a00d93613c485a2e91cc857d40891a165248d2cc885776c7d06371dec62530",
+      "canvas": [
+        480,
+        250
+      ]
+    },
+    {
+      "id": "s74_snow_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/snow/vistas/snow_landform.png",
+      "target": "res://assets/garden_guard_s7_4/snow/vistas/snow_landform.png",
+      "source_sha256": "5d5b9e3c31a55613292ba264420f83848db85772f759dab785fe9dcf9ff32580",
+      "sha256": "5d5b9e3c31a55613292ba264420f83848db85772f759dab785fe9dcf9ff32580",
+      "canvas": [
+        480,
+        250
+      ]
+    },
+    {
+      "id": "s74_ancient_vista_landform",
+      "source": "design/s7-4-battle-map-kit/assets/ancient/vistas/ancient_landform.png",
+      "target": "res://assets/garden_guard_s7_4/ancient/vistas/ancient_landform.png",
+      "source_sha256": "9982d63d059563bb0d952cc45bd7aee1b88f3847f7530aeb132441078e4d67c8",
+      "sha256": "9982d63d059563bb0d952cc45bd7aee1b88f3847f7530aeb132441078e4d67c8",
+      "canvas": [
+        480,
+        250
       ]
     }
   ]

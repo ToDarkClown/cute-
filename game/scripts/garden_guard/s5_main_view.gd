@@ -1,9 +1,12 @@
 extends Control
 const FrostRam = preload("res://scripts/garden_guard/s7_5a_frost_ram.gd")
+const RegionalBoss = preload("res://scripts/garden_guard/s7_5b_regional_boss.gd")
 const GroundArt=preload("res://scripts/garden_guard/s5_ground_art.gd")
 const SceneryBounce=preload("res://scripts/garden_guard/s7_4_scenery_bounce.gd")
 const RouteSurface=preload("res://scripts/garden_guard/s5_route_surface.gd")
 const SceneTheme=preload("res://scripts/garden_guard/s5_scene_theme.gd")
+const OpeningMotion = preload("res://scripts/garden_guard/g001_opening_motion.gd")
+const AuthoredVistas = preload("res://scripts/garden_guard/s7_authored_vistas.gd")
 const AtmospherePilot=preload("res://scripts/garden_guard/s7_4_atmosphere_pilot.gd")
 const SummerVista=preload("res://scripts/garden_guard/s7_4_summer_vista.gd")
 const AtmosphereSnow=preload("res://scripts/garden_guard/s7_4_snow_demo.gd")
@@ -218,6 +221,8 @@ var entry_details: Array[Vector3]=[]
 var wetland_points: Array[Vector2]=[]
 var decor_nodes: Array[Node2D]=[]
 var decor_shadows: Array[Dictionary]=[]
+var vista_plan: Dictionary = {}
+var vista_ground_nodes: Array[Sprite2D] = []
 var canopy_nodes: Array[Sprite2D] = []
 var occupied_pads := PackedInt32Array()
 ## 仓库/粮筐占用的地面矩形。装饰不能落进来：树冠压到屋顶会遮住血条，
@@ -1229,7 +1234,9 @@ func board_input(event: InputEvent) -> void:
 			selected_pad=guard.pad;selected=guard.actor;selected_guard_id=guard.id
 			refresh()
 			return
-		if selected_guard_id>=0 and (not m.is_balance_v2() or m.state.battle.phase!="prep"):cancel_drag()
+		if selected_guard_id>=0 and (not m.is_balance_v2() or m.state.battle.phase!="prep"):
+			cancel_drag()
+			return
 		if pad>=0 and not selected.is_empty():
 			drop_actor(selected,pad)
 			return
@@ -1255,10 +1262,19 @@ func _scenery_click(point: Vector2) -> bool:
 	if not flat.is_empty():
 		accepted = scenery_feedback.start_flat(flat, reduced)
 	else:
-		var sprite := scenery_feedback.pick_sprite(decor_nodes, board.get_global_transform() * point)
+		var at: Vector2 = board.get_global_transform() * point
+		var sprite := scenery_feedback.pick_sprite(decor_nodes, at)
 		if sprite == null:
-			return false
-		accepted = scenery_feedback.start_sprite(sprite, reduced)
+			sprite = scenery_feedback.pick_ground(vista_ground_nodes, at)
+		if sprite != null:
+			accepted = scenery_feedback.start_sprite(sprite, reduced)
+		else:
+			if route_surface.uses_terrain_sprites:
+				return false
+			var terrain := str(route_surface.theme.get("ground", {}).get("terrain", ""))
+			accepted = route_surface.vista_touch.start(terrain, point, scenery_feedback, reduced)
+			if not accepted:
+				return false
 	if accepted:
 		app.audio.scenery_pop()
 		queue_redraw()
@@ -2155,7 +2171,7 @@ func sync_actors() -> void:
 		var guardian: bool = e.has("pad")
 		var first_frame: bool=not nodes.has(e.id)
 		if first_frame:
-			var view = FrostRam.new() if FrostRam.matches(b,e) else Actor.new()
+			var view = FrostRam.new() if FrostRam.matches(b,e) else (RegionalBoss.new() if RegionalBoss.matches(b,e) else Actor.new())
 			actor_layer.add_child(view);view.setup(app.art,e.actor if guardian else m.definition(e.actor,false).get("actor",e.actor),1.02 if e.has("boss") else .68,guardian);nodes[e.id]=view
 			view.grounded=m.is_s5() and guardian
 			view.show_bar = not e.has("boss")
@@ -2241,6 +2257,8 @@ func sync_actors() -> void:
 				var gap: Vector2 = view.position - m.pad_position(g.pad)
 				if gap.y > 0 and gap.y < 125:
 					view.clearance = maxf(view.clearance,(1.0-smoothstep(94,148,absf(gap.x))) * (gap.y+4))
+		if view is RegionalBoss:
+			view.sample(b,e)
 		if view.support_art and e.pose=="support_windup" and e.cast_at>=b.tick:
 			var cast: Dictionary=m.definition(e.actor,false).cast
 			var progressed: int=clampi(cast.windup-(e.cast_at-b.tick),0,cast.windup)
@@ -2417,6 +2435,13 @@ func present_combat_polish(event: Dictionary) -> void:
 
 func present(event: Dictionary) -> void:
 	if presentation_hidden():
+		return
+	if event.kind == "s7_regional_reinforcement":
+		var b: Dictionary = app.model.state.battle
+		if is_instance_valid(road_arrow_layer) and not RegionalBoss.disabled_for_test \
+				and RegionalBoss.PROFILES.has(b.level) and event.boss == RegionalBoss.PROFILES[b.level][0] \
+				and RegionalBoss.art(b.level,"idle") != null:
+			RegionalBoss.reinforcement_mark(road_arrow_layer,event,b.level,app.model.state.settings.reduced_motion,self)
 		return
 	if not is_same(fx_battle, app.model.state.battle):
 		sync_actors()
@@ -2616,6 +2641,8 @@ func _process(dt: float) -> void:
 	advance_battle_tweens(awake)
 	if not app.modal_open and not presentation_hidden() and scenery_feedback.advance(dt):
 		queue_redraw()
+		if route_surface.vista_touch.feedback != null:
+			route_surface.queue_redraw()
 		if is_instance_valid(atmosphere_pilot):
 			atmosphere_pilot.queue_redraw()
 	if app.arcade_hub_open:return
@@ -2651,24 +2678,29 @@ func _process(dt: float) -> void:
 		detail_layer.visible = not dense
 	if ambient != null:
 		ambient.visible = not dense and atmosphere_pilot.mode.is_empty()
-	atmosphere_pilot.advance(dt, awake, reduced_motion, dense)
+	# A paused campaign preview still has live scenery during preparation.
+	var scenery_awake: bool = awake or (app.model.state.battle.get("phase", "") == "prep"
+		and str(app.model.state.battle.get("level", "")).begins_with("G")
+		and not app.modal_open and not presentation_hidden())
+	atmosphere_pilot.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_snow.visible:
-		atmosphere_snow.advance(dt, awake, reduced_motion, dense)
+		atmosphere_snow.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_ancient.visible:
 		atmosphere_ancient.advance(dt, awake, reduced_motion, dense, app.model.state.battle.get("phase", "") == "battle")
 	if atmosphere_summer.visible:
-		atmosphere_summer.advance(dt, awake, reduced_motion, dense)
+		atmosphere_summer.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_summer_life.visible:
-		atmosphere_summer_life.advance(dt, awake, reduced_motion, dense)
+		atmosphere_summer_life.advance(dt, scenery_awake, reduced_motion, dense)
 	if summer_light.visible:
-		summer_light.advance(dt, awake, reduced_motion, dense)
-		summer_breeze.advance(dt, awake, reduced_motion, dense)
+		summer_light.advance(dt, scenery_awake, reduced_motion, dense)
+		summer_breeze.advance(dt, scenery_awake, reduced_motion, dense)
 	if atmosphere_autumn.visible:
-		atmosphere_autumn.advance(dt, awake, reduced_motion, dense)
-	if awake and not reduced_motion:
-		elapsed=fmod(elapsed+dt,TAU*8.0)
+		atmosphere_autumn.advance(dt, scenery_awake, reduced_motion, dense)
+	if scenery_awake and not reduced_motion:
 		ambient_clock=fmod(ambient_clock+dt,3600.0)
 		if ambient!=null and atmosphere_pilot.mode.is_empty():ambient.queue_redraw()
+	if awake and not reduced_motion:
+		elapsed=fmod(elapsed+dt,TAU*8.0)
 		facility_light_time=fmod(facility_light_time+dt,FACILITY_PULSE_PERIOD)
 	var hover_target := 1.0 if hovered_facility >= 0 else 0.0
 	facility_hover_strength = hover_target if reduced_motion else move_toward(facility_hover_strength, hover_target, dt / FACILITY_HOVER_SECONDS)
@@ -2920,6 +2952,7 @@ func sync_scene() -> void:
 	var pilot_roads: Array[Vector2] = []
 	var pilot_occupied := PackedVector2Array()
 	var pilot_fixtures := PackedVector2Array()
+	var spring_prop_keepout := Rect2()
 	if not pilot_mode.is_empty():
 		pilot_roads.assign(road_samples)
 		for i in range(m.map_data().pads.size()):
@@ -2930,12 +2963,21 @@ func sync_scene() -> void:
 		for prop in decor_nodes:
 			if is_instance_valid(prop) and prop.get_parent() == scenery_under_layer:
 				pilot_fixtures.append(prop.position)
+				if bool(resolved_theme.get("opening_vista_active", false)) and prop.get_meta("alias", "") == "s74_g001_intro_windmill":
+					# Exclude clump roots far enough outside the full sail sweep for swaying tips.
+					var mill_rect: Rect2 = prop.get_meta("board_rect", Rect2())
+					if mill_rect.has_area():
+						spring_prop_keepout = mill_rect.grow(28.0)
 	var pilot_goals := _goal_points()
 	var reduced: bool = m.state.settings.reduced_motion
 	var insect_perches := PackedVector2Array()
 	if pilot_mode in ["spring", "forest", "summer"]:
 		insect_perches = _scenery_perch_points(pilot_occupied, pilot_goals)
-	atmosphere_pilot.configure(pilot_mode, pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, pilot_level, insect_perches)
+	var spring_ground_keepouts: Array[Rect2] = []
+	if pilot_mode == "spring" and pilot_level != "G001":
+		spring_ground_keepouts = _atmosphere_prop_footprints()
+		spring_ground_keepouts.append_array(_vista_land_footprints())
+	atmosphere_pilot.configure(pilot_mode, pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, pilot_level, insect_perches, spring_prop_keepout, spring_ground_keepouts)
 	atmosphere_pilot.advance(0.0, false, reduced, false)
 	atmosphere_snow_tier = tier
 	atmosphere_snow.visible = tier >= 0
@@ -2973,7 +3015,6 @@ func sync_scene() -> void:
 			_add_summer_shore_stones(pilot_level, wet, summer_surfaces)
 			var wet_points := PackedVector2Array(wet)
 			summer_light.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer)
-			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, summer_surfaces, summer_crowns, atmosphere_summer, summer_light.board_plan())
 			for stones: Sprite2D in summer_light.make_pond_stones():
 				scenery_under_layer.add_child(stones)
 				decor_nodes.append(stones)
@@ -2981,11 +3022,33 @@ func sync_scene() -> void:
 				scenery_under_layer.add_child(accent)
 				decor_nodes.append(accent)
 			summer_light.advance(0.0, false, reduced, false)
+			if AuthoredVistas.active("region-02") and not visual_id.is_empty():
+				# Existing ponds are planned from the original prop set first;
+				# a new meadow must never paint on top of its water or bank.
+				var summer_keepouts: Array[Rect2] = []
+				for pond: Rect2 in summer_light.board_plan().ponds:
+					summer_keepouts.append(pond.grow(9.0))
+				for point: Vector2 in wet:
+					summer_keepouts.append(Rect2(point-Vector2(55,36),Vector2(110,72)))
+				if pilot_level == "G100":
+					summer_keepouts.append(Rect2(0,0,316,540))
+				_install_vista_groups(pilot_level,"region-02",pilot_level=="G100",true,summer_keepouts)
+			var breeze_blocked := summer_surfaces.duplicate()
+			breeze_blocked.append_array(_vista_land_footprints())
+			summer_breeze.configure(pilot_level, pilot_roads, pilot_occupied, pilot_goals, wet_points, breeze_blocked, summer_crowns, atmosphere_summer, summer_light.board_plan())
 			summer_breeze.advance(0.0, false, reduced, false)
 	atmosphere_autumn.visible = pilot_mode == "autumn"
 	if atmosphere_autumn.visible:
 		var autumn_theme := resolved_theme.duplicate()
 		autumn_theme["atmosphere_level_id"] = pilot_level
+		# The plate can sit well above the lane endpoint, especially on tall homes.
+		var plates: Array[Rect2] = []
+		for goal in pilot_goals:
+			var plate: Vector2 = goal + Vector2(0, -59)
+			if b.goal.kind != "dual":
+				plate = LandmarkHomes.health_bar_center(active_granary_layout().visible_rect, MAP_ORIGIN, SCENE_TAG_RECT) - MAP_ORIGIN
+			plates.append(Rect2(plate - Vector2(59, 18), Vector2(118, 36)))
+		autumn_theme["autumn_health_rects"] = plates
 		autumn_theme["autumn_prop_rects"] = _atmosphere_prop_footprints()
 		atmosphere_autumn.configure(pilot_roads, pilot_occupied, pilot_goals, pilot_fixtures, autumn_theme)
 		atmosphere_autumn.advance(0.0, false, reduced, false)
@@ -3110,6 +3173,14 @@ func _summer_vista_crowns(pilot_level: String) -> Array[Rect2]:
 	crowns.sort_custom(func(a: Rect2,b: Rect2) -> bool:return a.get_area() > b.get_area())
 	return crowns
 
+func _vista_land_footprints() -> Array[Rect2]:
+	var rectangles: Array[Rect2] = []
+	for sprite in vista_ground_nodes:
+		if is_instance_valid(sprite) and sprite.visible:
+			rectangles.append(sprite.transform * sprite.get_rect())
+	return rectangles
+
+
 func _atmosphere_prop_footprints() -> Array[Rect2]:
 	var rectangles: Array[Rect2] = []
 	for prop in decor_nodes:
@@ -3150,7 +3221,17 @@ func _scenery_perch_points(occupied: PackedVector2Array, goals: Array[Vector2]) 
 	return points
 
 func clear_decor() -> void:
+	vista_plan = {}
+	for item in vista_ground_nodes:
+		if is_instance_valid(item):
+			if item.get_parent() != null:
+				item.get_parent().remove_child(item)
+			item.queue_free()
+	vista_ground_nodes.clear()
 	scenery_feedback.clear()
+	if is_instance_valid(route_surface) and route_surface.vista_touch.feedback != null:
+		route_surface.vista_touch.clear()
+		route_surface.queue_redraw()
 	entry_details.clear()
 	for node in decor_nodes:
 		if is_instance_valid(node):
@@ -3168,12 +3249,34 @@ func build_scene_decor() -> void:
 	var b: Dictionary=m.state.battle
 	var theme: Dictionary=route_surface.theme
 	var sample_sprites: Array = theme.get("sample_sprites", [])
+	var level_id := str(b.get("level",""))
+	var region := SceneTheme.region_for_level(m.campaign,level_id)
+	var rollout := not str(theme.get("visual_id","")).is_empty() and AuthoredVistas.active(region)
 	if not sample_sprites.is_empty() and scenery_under_layer != null:
 		_build_sample_scene_decor(theme, sample_sprites)
+		if bool(theme.get("opening_vista_active",false)):
+			vista_plan = {"mode":"opening","groups":[]}
+		elif bool(theme.get("authored_vista_active",false)):
+			var parts: Array[Dictionary] = []
+			for item in decor_nodes:
+				parts.append({"alias":str(item.get_meta("alias","")),"rect":item.get_meta("board_rect",Rect2())})
+			vista_plan = {"mode":"authored","groups":[{"id":"authored","ground_rect":Rect2(),"props":parts}]}
+		elif rollout and region != "region-02":
+			_install_vista_groups(level_id,region,true)
+		else:
+			vista_plan = {"mode":"legacy_sample","groups":[]}
 		return
 	var region_props: Dictionary = theme.get("region_props", {})
 	if not region_props.is_empty() and scenery_under_layer != null:
+		# Summer water and willow shade use the original scenery footprints.
+		# Four-route layouts also keep their reviewed props. Add only safe terrain.
+		var keep_native: bool = region == "region-02" or b.route.paths.size() >= 4
+		if rollout and not keep_native and _install_vista_groups(level_id,region,false):
+			return
 		_build_region_scene_decor(theme, region_props)
+		if rollout and keep_native and region != "region-02":
+			_install_vista_groups(level_id,region,false,true)
+
 		return
 	var rng := [m.Routes.stream(733,b.route.recipe_id+"|"+str(theme.get("id",b.map))+"|"+str(b.route.lanes.size()),"decor")]
 	var pool := _scene_candidates(rng)
@@ -3225,6 +3328,92 @@ func build_scene_decor() -> void:
 		_add_entry_setting(entries[lane],lane,SceneTheme.detail_style(theme))
 	queue_redraw()
 
+func _vista_board(curated: bool) -> Dictionary:
+	var m = app.model
+	var b: Dictionary = m.state.battle
+	var params := {"roads":road_samples, "pads":[], "facilities":[], "entries":[], "goals":_goal_points(),
+		"wetlands":[], "occupied":[], "protected":[Rect2(8,6,43,40),Rect2(752,0,208,30)],
+		"lanes":b.route.paths.size(), "variant":str(b.route.get("variant","")), "curated":curated}
+	for i in range(m.map_data().pads.size()):
+		params.pads.append(m.pad_position(i))
+	for i in range(b.route.paths.size()):
+		params.entries.append(m.enemy_position({"lane":i,"distance":0.0}))
+		# Reserve the socket even before the player unlocks facilities.
+		params.facilities.append(m.facility_position(i))
+	for slot in b.route.get("wetland_cells", []):
+		params.wetlands.append(Vector2(60.0 + 56.0*float(slot[0]),88.0 + 56.0*float(slot[1])))
+	if structure_rect.has_area():
+		params.protected.append(structure_rect)
+	if curated:
+		for item in decor_nodes:
+			var s := item as Sprite2D
+			if s != null and s.texture != null and s.visible:
+				var footprint := s.transform * s.get_rect()
+				params.occupied.append(footprint.grow(6.0))
+	return params
+
+func _vista_sprite(alias: String, rect: Rect2, mirrored := false) -> Sprite2D:
+	var tex: Texture2D = app.art.texture(alias)
+	if tex == null:
+		return null
+	var item := Sprite2D.new()
+	item.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	item.texture = tex
+	item.centered = false
+	item.position = rect.position
+	item.scale = rect.size/tex.get_size()
+	item.flip_h = mirrored
+	item.set_meta("alias",alias)
+	item.set_meta("board_rect",rect)
+	scenery_under_layer.add_child(item)
+	return item
+
+func _install_vista_groups(level_id: String, region: String, curated: bool, keep_native := false, extra_keepouts: Array[Rect2] = []) -> bool:
+	var land_alias := AuthoredVistas.land_alias(region)
+	if not app.art.config.get("textures",{}).has(land_alias) or app.art.texture(land_alias) == null:
+		return false
+	var goals := _goal_points()
+	structure_rect = Rect2()
+	if goals.size() == 1:
+		structure_rect = Rect2(goals[0]+Vector2(-42.0,-142.0),Vector2(166.0,206.0))
+	var fit := _vista_board(curated or keep_native)
+	fit.curated = curated
+	fit.keep_native = keep_native
+	fit.protected.append_array(extra_keepouts)
+	if curated and level_id == "G050":
+		# The spring sample paints this creek into the ground texture; it is
+		# not represented by route wetlands or a separate obstruction sprite.
+		fit.protected.append_array([Rect2(0,391,214,29),Rect2(183,388,186,116),Rect2(321,468,70,72)])
+	var plan := AuthoredVistas.plan_for(level_id,region,fit,AuthoredVistas.catalog())
+	var groups: Array = plan.get("groups",[])
+	if groups.is_empty():
+		# Leave the reviewed native scenery intact on a genuinely crowded map.
+		vista_plan = plan
+		return false
+	# Check all required textures before creating any node. Keep the original
+	# decor on a missing asset instead of leaving a half-loaded group on screen.
+	for row in groups:
+		for part in row.props:
+			if app.art.texture(str(part.alias)) == null:
+				return false
+	for row in groups:
+		var land: Rect2 = row.ground_rect
+		if land.has_area():
+			var ground_node := _vista_sprite(land_alias,land,bool(row.get("flip",false)))
+			ground_node.set_meta("vista_landform",true)
+			ground_node.set_meta("vista_group",str(row.id))
+			scenery_under_layer.move_child(ground_node,0)
+			vista_ground_nodes.append(ground_node)
+		for part in row.props:
+			var node := _vista_sprite(str(part.alias),part.rect)
+			node.set_meta("vista_group",str(row.id))
+			node.set_meta("s74_region_prop",true)
+			decor_nodes.append(node)
+	vista_plan = plan
+	queue_redraw()
+	return true
+
+
 func _build_sample_scene_decor(theme: Dictionary, sample_sprites: Array) -> void:
 	var goal_points := _goal_points()
 	structure_rect = Rect2()
@@ -3267,6 +3456,14 @@ func _build_sample_scene_decor(theme: Dictionary, sample_sprites: Array) -> void
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		sprite.set_meta("alias", alias)
 		sprite.set_meta("s74_sample", true)
+		if bool(theme.get("opening_vista_active", false)):
+			sprite.set_meta("board_rect", Rect2(sprite.position + sprite.offset * scale_vec, draw_size))
+			sprite.set_meta("g001_intro_prop", true)
+			sprite.set_meta("s74_region_prop", true) # Keep the existing prop bounce anchored at its foot.
+		if bool(theme.get("authored_vista_active", false)):
+			sprite.set_meta("board_rect", Rect2(sprite.position + sprite.offset*scale_vec,draw_size))
+			sprite.set_meta("s74_region_prop", true)
+			sprite.set_meta("vista_group", "authored")
 		var asset_id := str(spec.get("asset_id", alias))
 		if fade_by_asset.has(asset_id):
 			var mask_cfg: Dictionary = fade_by_asset[asset_id]
@@ -3287,6 +3484,8 @@ func _build_sample_scene_decor(theme: Dictionary, sample_sprites: Array) -> void
 			sprite.material = shared_strip_mat
 		scenery_under_layer.add_child(sprite)
 		decor_nodes.append(sprite)
+		if bool(theme.get("opening_vista_active", false)) and alias == "s74_g001_intro_windmill":
+			OpeningMotion.attach(self, sprite, app.art)
 		if alias.begins_with("s5_scene_tree"):
 			canopy_nodes.append(sprite)
 	queue_redraw()

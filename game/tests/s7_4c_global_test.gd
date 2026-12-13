@@ -66,6 +66,12 @@ func audit_region_level_clearance(level_id: String) -> void:
 	check(view.route_surface.visual_theme_id == expected_vid,
 		"%s resolves to %s (got '%s')" % [level_id, expected_vid, view.route_surface.visual_theme_id])
 	check(not view.route_surface.uses_terrain_sprites, level_id + " does not reuse sample terrain.png")
+	if level_id == "G001":
+		check(bool(view.route_surface.theme.get("opening_vista_active", false)), "G001 loads the authored opening vista")
+		check(view.route_surface.theme.ground.get("terrain", "") == "s74_g001_intro_terrain", "G001 uses its own terrain overlay")
+		check(view.decor_nodes.any(func(n): return n.get_meta("alias", "") == "s74_g001_intro_windmill"), "G001 windmill instance is present")
+	else:
+		check(not bool(view.route_surface.theme.get("opening_vista_active", false)), level_id + " does not inherit G001 scenery")
 	check(view.route_surface.active_bridge_spans.is_empty(), level_id + " does not reuse sample bridges")
 	var count: int = view.decor_nodes.size()
 	check(count >= 4 and count <= 15, "%s restrained prop count (%d in [4..15])" % [level_id, count])

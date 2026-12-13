@@ -76,7 +76,8 @@ static func mode_for(level_id: String, visual_id: String) -> String:
 
 func configure(next_mode: String, roads: Array[Vector2], occupied: PackedVector2Array,
 		goals: Array[Vector2], fixtures: PackedVector2Array, level_id: String,
-		perches: PackedVector2Array = PackedVector2Array()) -> void:
+		perches: PackedVector2Array = PackedVector2Array(), spring_prop_keepout := Rect2(),
+		spring_ground_keepouts: Array[Rect2] = []) -> void:
 	mode = next_mode
 	visible = not mode.is_empty()
 	shade.hide()
@@ -104,7 +105,7 @@ func configure(next_mode: String, roads: Array[Vector2], occupied: PackedVector2
 		wind.seed = 41001
 		for i in range(FAR_PETALS + NEAR_PETALS):
 			petals.append(Vector4(wind.randf(), wind.randf(), wind.randf(), wind.randf()))
-		_place_spring_details(roads, occupied, goals, fixtures)
+		_place_spring_details(roads, occupied, goals, fixtures, spring_prop_keepout, spring_ground_keepouts)
 		butterfly_tracks = _make_roamers(roam_perches, 4, 41001 + int(level_id.substr(1)), BUTTERFLY_STYLE)
 		for insect in butterfly_tracks:
 			butterflies.append(insect.position)
@@ -137,11 +138,21 @@ func configure(next_mode: String, roads: Array[Vector2], occupied: PackedVector2
 		shade.show()
 	_update_visuals()
 
+static func spring_clump_bounds(at: Vector2) -> Rect2:
+	return Rect2(at + Vector2(-29,-34),Vector2(58,45))
+
+
 func _place_spring_details(roads: Array[Vector2], occupied: PackedVector2Array,
-		goals: Array[Vector2], fixtures: PackedVector2Array) -> void:
+		goals: Array[Vector2], fixtures: PackedVector2Array, spring_prop_keepout: Rect2,
+		ground_keepouts: Array[Rect2]) -> void:
 	for anchor: Vector2 in SPRING_PATCHES:
 		for delta: Vector2 in [Vector2.ZERO, Vector2(19, 12), Vector2(-21, -10), Vector2(8, -22), Vector2(-10, 23)]:
 			var p := anchor + delta
+			if spring_prop_keepout.has_area() and spring_prop_keepout.has_point(p):
+				continue
+			var plant := spring_clump_bounds(p)
+			if ground_keepouts.any(func(r): return r.grow(3.0).intersects(plant)):
+				continue
 			if _near(p, roads, 57.0) or _near(p, occupied, 46.0) or _near(p, goals, 90.0) or _near(p, fixtures, 47.0):
 				continue
 			spring_patches.append(p)

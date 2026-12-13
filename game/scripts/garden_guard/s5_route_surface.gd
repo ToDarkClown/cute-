@@ -132,6 +132,7 @@ var ground_sprite: Sprite2D
 var terrain_sprite: Sprite2D
 var terrain_material: ShaderMaterial
 var uses_terrain_sprites := false
+var vista_touch := preload("res://scripts/garden_guard/s7_vista_touch.gd").new()
 
 
 func _sync_ground_sprites() -> void:
@@ -182,6 +183,7 @@ func _sync_ground_sprites() -> void:
 
 
 func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_theme: Dictionary = {}) -> void:
+	vista_touch.clear()
 	surface_id = map_id
 	art = library
 	theme = resolved_theme if not resolved_theme.is_empty() else SceneTheme.theme(map_id)
@@ -790,7 +792,7 @@ func _draw() -> void:
 		var terrain_alias := str(ground.get("terrain", ""))
 		if not terrain_alias.is_empty():
 			var terrain_texture: Texture2D = art.texture(terrain_alias)
-			if terrain_texture:
+			if terrain_texture and not vista_touch.draw_active(self, terrain_texture, BOARD_SIZE):
 				draw_texture_rect(terrain_texture, Rect2(Vector2.ZERO, BOARD_SIZE), false, Color.WHITE)
 	var tile: Texture2D = art.texture(ground.get("tile", ""))
 	var tile_alpha := float(ground.get("tile_alpha", .16))

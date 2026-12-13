@@ -38,6 +38,19 @@ func enter(id: String) -> Node:
 	check(str(app.model.state.battle.get("level", "")) == id, "official entry " + id)
 	return app.main_view.atmosphere_pilot
 
+func check_prep_motion(pilot: Node, tracks: Array) -> void:
+	var battle: Dictionary = app.model.state.battle
+	var tick: int = battle.tick
+	var was_paused: bool = app.paused
+	app.paused = true # Workbench preview opens in paused prep.
+	var start: float = pilot.clock
+	var origin: Vector2 = tracks[0].position
+	for i in 60:
+		app.main_view._process(0.05)
+	check(pilot.clock > start and tracks[0].position != origin, pilot.mode + " scenery moves before guarding")
+	check(battle.phase == "prep" and battle.tick == tick and battle.enemies.is_empty(), "prep remains idle")
+	app.paused = was_paused
+
 func shot(name: String) -> Image:
 	await frames(3)
 	await RenderingServer.frame_post_draw
@@ -153,6 +166,7 @@ func run() -> void:
 	check(spring.mode == "spring" and spring.petals.size() == 29, "G001 two layers and 29 petal seeds")
 	check(spring.spring_patches.size() >= 5, "G001 planted wind clumps in open areas")
 	check(spring.butterflies.size() == 4, "G001 four small butterfly circuits")
+	check_prep_motion(spring, spring.butterfly_tracks)
 	print("ATMO_SPRING patches=", spring.spring_patches, " butterflies=", spring.butterflies)
 	for p: Vector2 in spring.spring_patches:
 		check(not spring._near(p, app.main_view.road_samples, 57.0) and not spring._near(p, spring.blockers, 46.0),
@@ -164,6 +178,7 @@ func run() -> void:
 	if visual:
 		await compare_frames(spring, "G001")
 	var forest := await enter("G200")
+	check_prep_motion(forest, forest.firefly_tracks)
 	forest_checks(forest)
 	if visual:
 		await compare_frames(forest, "G200")

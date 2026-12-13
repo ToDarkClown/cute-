@@ -588,33 +588,33 @@
           "draw_order": 14
         },
         {
-          "asset_id": "s74_spring_sprite_015",
-          "alias": "s74_spring_sprite_015",
+          "asset_id": "s74_spring_hero_nursery_bed",
+          "alias": "s74_spring_hero_nursery_bed",
           "top_left_board_px": [
-            0.0,
-            300.0
+            32,
+            302
           ],
           "anchor_board_px": [
-            74.0,
-            372.0
+            32,
+            302
           ],
           "pivot_px": [
-            111,
-            108
+            0,
+            0
           ],
           "pivot_uv": [
-            0.435294118,
-            0.765957447
+            0,
+            0
           ],
           "draw_size_board_px": [
-            170.0,
-            94.0
+            136,
+            69
           ],
           "native_texture_px": [
-            255,
-            141
+            217,
+            110
           ],
-          "clipped": true,
+          "clipped": false,
           "sample_bound": true,
           "draw_order": 15
         },
@@ -681,31 +681,31 @@
           "draw_order": 17
         },
         {
-          "asset_id": "s74_spring_sprite_018",
-          "alias": "s74_spring_sprite_018",
+          "asset_id": "s74_spring_hero_nursery_bed",
+          "alias": "s74_spring_hero_nursery_bed",
           "top_left_board_px": [
-            216.0,
-            334.666666667
+            219,
+            330
           ],
           "anchor_board_px": [
-            296.0,
-            422.0
+            219,
+            330
           ],
           "pivot_px": [
-            120,
-            131
+            0,
+            0
           ],
           "pivot_uv": [
-            0.481927711,
-            0.949275362
+            0,
+            0
           ],
           "draw_size_board_px": [
-            166.0,
-            92.0
+            132,
+            67
           ],
           "native_texture_px": [
-            249,
-            138
+            217,
+            110
           ],
           "clipped": false,
           "sample_bound": false,
@@ -1053,35 +1053,159 @@
           "draw_order": 29
         },
         {
-          "asset_id": "s74_spring_sprite_030",
-          "alias": "s74_spring_sprite_030",
+          "asset_id": "s74_spring_hero_nursery_bed",
+          "alias": "s74_spring_hero_nursery_bed",
           "top_left_board_px": [
-            392.666666667,
-            391.333333333
+            393,
+            404
           ],
           "anchor_board_px": [
-            696.0,
-            504.666666667
+            393,
+            404
           ],
           "pivot_px": [
-            455,
-            170
+            0,
+            0
           ],
           "pivot_uv": [
-            0.5346651,
-            0.762331839
+            0,
+            0
           ],
           "draw_size_board_px": [
-            567.333333333,
-            148.666666667
+            142,
+            72
           ],
           "native_texture_px": [
-            851,
-            223
+            217,
+            110
           ],
-          "clipped": true,
+          "clipped": false,
           "sample_bound": true,
           "draw_order": 30
+        },
+        {
+          "asset_id": "s74_spring_hero_propagation_house",
+          "alias": "s74_spring_hero_propagation_house",
+          "top_left_board_px": [
+            600,
+            407
+          ],
+          "anchor_board_px": [
+            600,
+            407
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            137,
+            84
+          ],
+          "native_texture_px": [
+            291,
+            179
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 31
+        },
+        {
+          "asset_id": "s74_spring_hero_nursery_bed",
+          "alias": "s74_spring_hero_nursery_bed",
+          "top_left_board_px": [
+            778,
+            425
+          ],
+          "anchor_board_px": [
+            778,
+            425
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            126,
+            64
+          ],
+          "native_texture_px": [
+            217,
+            110
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 32
+        },
+        {
+          "asset_id": "s74_spring_hero_pear_blossom",
+          "alias": "s74_spring_hero_pear_blossom",
+          "top_left_board_px": [
+            543,
+            455
+          ],
+          "anchor_board_px": [
+            543,
+            455
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            48,
+            51
+          ],
+          "native_texture_px": [
+            160,
+            171
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 33
+        },
+        {
+          "asset_id": "s74_spring_hero_spring_pear",
+          "alias": "s74_spring_hero_spring_pear",
+          "top_left_board_px": [
+            728,
+            497
+          ],
+          "anchor_board_px": [
+            728,
+            497
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            35,
+            37
+          ],
+          "native_texture_px": [
+            146,
+            156
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 34
         },
         {
           "asset_id": "s74_spring_sprite_031",
@@ -1112,7 +1236,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 31
+          "draw_order": 35
         },
         {
           "asset_id": "s74_spring_sprite_032",
@@ -1143,7 +1267,7 @@
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 32
+          "draw_order": 36
         },
         {
           "asset_id": "s74_spring_sprite_033",
@@ -1174,7 +1298,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 33
+          "draw_order": 37
         },
         {
           "asset_id": "s74_spring_sprite_034",
@@ -1205,7 +1329,7 @@
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 34
+          "draw_order": 38
         },
         {
           "asset_id": "s74_spring_sprite_035",
@@ -1236,7 +1360,7 @@
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 35
+          "draw_order": 39
         },
         {
           "asset_id": "s74_spring_sprite_036",
@@ -1267,7 +1391,7 @@
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 36
+          "draw_order": 40
         }
       ],
       "pad_fade_masks": [],
@@ -3423,7 +3547,7 @@
           ],
           "clipped": true,
           "sample_bound": true,
-          "draw_order": 2
+          "draw_order": 1
         },
         {
           "asset_id": "s74_autumn_sprite_004",
@@ -3454,7 +3578,7 @@
           ],
           "clipped": true,
           "sample_bound": true,
-          "draw_order": 4
+          "draw_order": 2
         },
         {
           "asset_id": "s74_autumn_sprite_007",
@@ -3485,7 +3609,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 7
+          "draw_order": 3
         },
         {
           "asset_id": "s74_autumn_sprite_008",
@@ -3516,38 +3640,100 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 8
+          "draw_order": 4
         },
         {
-          "asset_id": "s74_autumn_sprite_009",
-          "alias": "s74_autumn_sprite_009",
+          "asset_id": "s74_autumn_hero_harvest_furrows",
+          "alias": "s74_autumn_hero_harvest_furrows",
           "top_left_board_px": [
-            740.666666667,
-            37.333333333
+            826,
+            95
           ],
           "anchor_board_px": [
-            864.666666667,
-            234.666666667
+            826,
+            95
           ],
           "pivot_px": [
-            186,
-            296
+            0,
+            0
           ],
           "pivot_uv": [
-            0.565349544,
-            0.90797546
+            0,
+            0
           ],
           "draw_size_board_px": [
-            219.333333333,
-            217.333333333
+            114,
+            60
           ],
           "native_texture_px": [
-            329,
-            326
+            239,
+            125
           ],
-          "clipped": true,
+          "clipped": false,
           "sample_bound": true,
-          "draw_order": 9
+          "draw_order": 5
+        },
+        {
+          "asset_id": "s74_autumn_hero_copper_barn",
+          "alias": "s74_autumn_hero_copper_barn",
+          "top_left_board_px": [
+            792,
+            163
+          ],
+          "anchor_board_px": [
+            792,
+            163
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            94,
+            65
+          ],
+          "native_texture_px": [
+            170,
+            117
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 6
+        },
+        {
+          "asset_id": "s74_autumn_hero_harvest_apple_tree",
+          "alias": "s74_autumn_hero_harvest_apple_tree",
+          "top_left_board_px": [
+            893,
+            37
+          ],
+          "anchor_board_px": [
+            893,
+            37
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            42,
+            39
+          ],
+          "native_texture_px": [
+            141,
+            130
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 7
         },
         {
           "asset_id": "s74_autumn_sprite_010",
@@ -3578,7 +3764,7 @@
           ],
           "clipped": true,
           "sample_bound": true,
-          "draw_order": 10
+          "draw_order": 8
         },
         {
           "asset_id": "s74_autumn_sprite_012",
@@ -3609,38 +3795,38 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 12
+          "draw_order": 9
         },
         {
-          "asset_id": "s74_autumn_sprite_014",
-          "alias": "s74_autumn_sprite_014",
+          "asset_id": "s74_autumn_hero_harvest_furrows",
+          "alias": "s74_autumn_hero_harvest_furrows",
           "top_left_board_px": [
-            124.666666667,
-            141.333333333
+            203,
+            122
           ],
           "anchor_board_px": [
-            182.0,
-            219.333333333
+            203,
+            122
           ],
           "pivot_px": [
-            86,
-            117
+            0,
+            0
           ],
           "pivot_uv": [
-            0.276527331,
-            0.835714286
+            0,
+            0
           ],
           "draw_size_board_px": [
-            207.333333333,
-            93.333333333
+            110,
+            57
           ],
           "native_texture_px": [
-            311,
-            140
+            239,
+            125
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 14
+          "draw_order": 10
         },
         {
           "asset_id": "s74_autumn_sprite_018",
@@ -3671,7 +3857,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 18
+          "draw_order": 11
         },
         {
           "asset_id": "s74_autumn_sprite_019",
@@ -3702,38 +3888,131 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 19
+          "draw_order": 12
         },
         {
-          "asset_id": "s74_autumn_sprite_027",
-          "alias": "s74_autumn_sprite_027",
+          "asset_id": "s74_autumn_hero_harvest_furrows",
+          "alias": "s74_autumn_hero_harvest_furrows",
           "top_left_board_px": [
-            17.333333333,
-            318.666666667
+            61,
+            344
           ],
           "anchor_board_px": [
-            242.0,
-            443.333333333
+            61,
+            344
           ],
           "pivot_px": [
-            337,
-            187
+            0,
+            0
           ],
           "pivot_uv": [
-            0.710970464,
-            0.899038462
+            0,
+            0
           ],
           "draw_size_board_px": [
-            316.0,
-            138.666666667
+            88,
+            46
           ],
           "native_texture_px": [
-            474,
-            208
+            239,
+            125
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 27
+          "draw_order": 13
+        },
+        {
+          "asset_id": "s74_autumn_hero_copper_barn",
+          "alias": "s74_autumn_hero_copper_barn",
+          "top_left_board_px": [
+            14,
+            397
+          ],
+          "anchor_board_px": [
+            14,
+            397
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            70,
+            48
+          ],
+          "native_texture_px": [
+            170,
+            117
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 14
+        },
+        {
+          "asset_id": "s74_autumn_hero_harvest_furrows",
+          "alias": "s74_autumn_hero_harvest_furrows",
+          "top_left_board_px": [
+            234,
+            402
+          ],
+          "anchor_board_px": [
+            234,
+            402
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            86,
+            45
+          ],
+          "native_texture_px": [
+            239,
+            125
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 15
+        },
+        {
+          "asset_id": "s74_autumn_hero_harvest_apple_tree",
+          "alias": "s74_autumn_hero_harvest_apple_tree",
+          "top_left_board_px": [
+            167,
+            402
+          ],
+          "anchor_board_px": [
+            167,
+            402
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            45,
+            41
+          ],
+          "native_texture_px": [
+            141,
+            130
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 16
         },
         {
           "asset_id": "s74_autumn_sprite_028",
@@ -3764,38 +4043,69 @@
           ],
           "clipped": false,
           "sample_bound": true,
-          "draw_order": 28
+          "draw_order": 17
         },
         {
-          "asset_id": "s74_autumn_sprite_029",
-          "alias": "s74_autumn_sprite_029",
+          "asset_id": "s74_autumn_hero_harvest_furrows",
+          "alias": "s74_autumn_hero_harvest_furrows",
           "top_left_board_px": [
-            766.666666667,
-            363.333333333
+            770,
+            391
           ],
           "anchor_board_px": [
-            855.333333333,
-            462.666666667
+            770,
+            391
           ],
           "pivot_px": [
-            133,
-            149
+            0,
+            0
           ],
           "pivot_uv": [
-            0.45862069,
-            0.784210526
+            0,
+            0
           ],
           "draw_size_board_px": [
-            193.333333333,
-            126.666666667
+            112,
+            59
           ],
           "native_texture_px": [
-            290,
-            190
+            239,
+            125
           ],
-          "clipped": true,
+          "clipped": false,
           "sample_bound": true,
-          "draw_order": 29
+          "draw_order": 18
+        },
+        {
+          "asset_id": "s74_autumn_hero_harvest_apple_tree",
+          "alias": "s74_autumn_hero_harvest_apple_tree",
+          "top_left_board_px": [
+            902,
+            399
+          ],
+          "anchor_board_px": [
+            902,
+            399
+          ],
+          "pivot_px": [
+            0,
+            0
+          ],
+          "pivot_uv": [
+            0,
+            0
+          ],
+          "draw_size_board_px": [
+            46,
+            42
+          ],
+          "native_texture_px": [
+            141,
+            130
+          ],
+          "clipped": false,
+          "sample_bound": true,
+          "draw_order": 19
         },
         {
           "asset_id": "s74_autumn_sprite_034",
@@ -3826,7 +4136,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 34
+          "draw_order": 20
         },
         {
           "asset_id": "s74_autumn_sprite_035",
@@ -3857,7 +4167,7 @@
           ],
           "clipped": true,
           "sample_bound": true,
-          "draw_order": 35
+          "draw_order": 21
         },
         {
           "asset_id": "s74_autumn_sprite_037",
@@ -3888,7 +4198,7 @@
           ],
           "clipped": false,
           "sample_bound": false,
-          "draw_order": 37
+          "draw_order": 22
         }
       ],
       "pad_fade_masks": [
@@ -8519,6 +8829,307 @@
               0.78
             ],
             "flip_ok": false
+          }
+        ]
+      },
+      "opening_vista": {
+        "level": "G001",
+        "recipe_id": "G001_map",
+        "variant": "A",
+        "paths": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              14,
+              4
+            ]
+          ]
+        ],
+        "pads": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            13,
+            5
+          ]
+        ],
+        "wetland_cells": [],
+        "terrain": "s74_g001_intro_terrain",
+        "sprites": [
+          {
+            "asset_id": "s74_g001_intro_windmill",
+            "alias": "s74_g001_intro_windmill",
+            "anchor_board_px": [
+              210,
+              23
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              109,
+              133
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_nursery_bed",
+            "alias": "s74_spring_hero_nursery_bed",
+            "anchor_board_px": [
+              401,
+              88
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              85,
+              43
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_nursery_bed",
+            "alias": "s74_spring_hero_nursery_bed",
+            "anchor_board_px": [
+              414,
+              135
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              70,
+              34
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_propagation_house",
+            "alias": "s74_spring_hero_propagation_house",
+            "anchor_board_px": [
+              501,
+              81
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              132,
+              74
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_pale_boundary",
+            "alias": "s74_spring_hero_pale_boundary",
+            "anchor_board_px": [
+              515,
+              164
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              76,
+              13
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_autumn_hero_apple_crate",
+            "alias": "s74_autumn_hero_apple_crate",
+            "anchor_board_px": [
+              598,
+              157
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              28,
+              24
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_garden_flower",
+            "alias": "s74_spring_hero_garden_flower",
+            "anchor_board_px": [
+              645,
+              143
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              31,
+              22
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_spring_pear",
+            "alias": "s74_spring_hero_spring_pear",
+            "anchor_board_px": [
+              680,
+              12
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              78,
+              79
+            ],
+            "opening_tree": true
+          },
+          {
+            "asset_id": "s74_spring_hero_pear_blossom",
+            "alias": "s74_spring_hero_pear_blossom",
+            "anchor_board_px": [
+              774,
+              39
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              86,
+              85
+            ],
+            "opening_tree": true
+          },
+          {
+            "asset_id": "s74_spring_hero_pear_blossom",
+            "alias": "s74_spring_hero_pear_blossom",
+            "anchor_board_px": [
+              61,
+              326
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              73,
+              72
+            ],
+            "opening_tree": true
+          },
+          {
+            "asset_id": "s74_spring_hero_spring_pear",
+            "alias": "s74_spring_hero_spring_pear",
+            "anchor_board_px": [
+              143,
+              354
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              61,
+              61
+            ],
+            "opening_tree": true
+          },
+          {
+            "asset_id": "s74_spring_hero_garden_flower",
+            "alias": "s74_spring_hero_garden_flower",
+            "anchor_board_px": [
+              213,
+              413
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              34,
+              25
+            ],
+            "opening_tree": false
+          },
+          {
+            "asset_id": "s74_spring_hero_spring_pear",
+            "alias": "s74_spring_hero_spring_pear",
+            "anchor_board_px": [
+              356,
+              465
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              68,
+              65
+            ],
+            "opening_tree": true
+          },
+          {
+            "asset_id": "s74_spring_hero_pear_blossom",
+            "alias": "s74_spring_hero_pear_blossom",
+            "anchor_board_px": [
+              905,
+              466
+            ],
+            "pivot_px": [
+              0,
+              0
+            ],
+            "draw_size_board_px": [
+              52,
+              67
+            ],
+            "opening_tree": true
           }
         ]
       }
