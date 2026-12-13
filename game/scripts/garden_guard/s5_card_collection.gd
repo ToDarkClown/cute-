@@ -179,8 +179,19 @@ static func restore_pending(record: Dictionary, art: RefCounted) -> Resource:
 		"coin_total": pending_total(record), "new_ids": new_ids}
 	return payload
 
+# Normalized focal points in the approved 384 x 256 garden illustrations.
+const ALBUM_CENTER := {
+	"bigmouth": Vector2(.54,.52), "healer": Vector2(.68,.46),
+	"longneck": Vector2(.60,.46), "fog": Vector2(.39,.55),
+	"bell": Vector2(.56,.51), "mushroom": Vector2(.59,.46),
+}
+
 static func make_card(entry: Dictionary, star: int, art: RefCounted) -> Resource:
-	return make_card_with_portrait(entry, star, art.card_portrait(entry.actor))
+	var card := make_card_with_portrait(entry, star, art.card_portrait(entry.actor))
+	if ALBUM_CENTER.has(entry.actor) and art.has_method("texture"):
+		card.album_print = art.texture("s4_photo_" + entry.actor)
+		card.album_center = ALBUM_CENTER[entry.actor]
+	return card
 
 static func make_card_with_portrait(entry: Dictionary, star: int, portrait: Texture2D) -> Resource:
 	var card := Card.new()

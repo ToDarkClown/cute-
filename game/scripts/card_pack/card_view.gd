@@ -9,6 +9,7 @@ signal flip_completed(data)
 signal charge_started(data)
 
 const PerspectiveShader = preload("res://scripts/card_pack/shaders/perspective.gdshader")
+const GardenPrint = preload("res://scripts/card_pack/shaders/garden_print.gdshader")
 const FoilShader = preload("res://scripts/card_pack/shaders/holographic_foil.gdshader")
 const CardArt = preload("res://scripts/card_pack/card_art.gd")
 const Crest = preload("res://scripts/card_pack/card_crest.gd")
@@ -508,10 +509,22 @@ func _apply_data() -> void:
 	_medallion.ink = STAR_INKS[index]
 	_medallion.queue_redraw()
 
-	_art.texture = data.front_texture
-	_art_shadow.texture = data.front_texture
-	CardArt.place(_art, Rect2(ART_AREA.position * SUPERSAMPLE, ART_AREA.size * SUPERSAMPLE),
-		index + 1, data.card_art_scale, data.card_art_offset * SUPERSAMPLE, deg_to_rad(data.card_art_rotation))
+	_art.texture = data.album_print if data.album_print != null else data.front_texture
+	_art_shadow.texture = _art.texture
+	_art.material = null
+	if data.album_print != null:
+		var print_material := ShaderMaterial.new()
+		print_material.shader = GardenPrint
+		print_material.set_shader_parameter("focus",data.album_center)
+		_art.material = print_material
+		_art.size = Vector2.ONE * (171.0 + index * 3.0) * SUPERSAMPLE
+		_art.pivot_offset = _art.size * .5
+		_art.position = ART_AREA.get_center() * SUPERSAMPLE - _art.pivot_offset
+		_art.rotation = 0.0
+	else:
+		CardArt.place(_art, Rect2(ART_AREA.position * SUPERSAMPLE, ART_AREA.size * SUPERSAMPLE),
+			index + 1, data.card_art_scale, data.card_art_offset * SUPERSAMPLE, deg_to_rad(data.card_art_rotation))
+	_art_shadow.material = _art.material
 	_art_home = _art.position
 	_art_shadow.size = _art.size
 	_art_shadow.pivot_offset = _art.pivot_offset

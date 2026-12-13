@@ -8,6 +8,7 @@ const LIFETIME := 2.0
 const STAKE_LIFETIME := .40
 const STAKE_RISE := -10.0
 var rise := 0.0
+var grain := false
 var stack_offset := 0.0
 var stack_target := 0.0
 var line_stride := 88.0
@@ -54,6 +55,14 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 		settings.font_size = 30 + (2 if large_text else 0)
 		if value.text.length() > 9:
 			settings.font_size = 26 + (2 if large_text else 0)
+	grain = currency == "粮" and not compact
+	if grain:
+		settings.font_size = 28 if large_text else 25
+		settings.outline_size = 1
+		settings.set_stacked_outline_size(0, 4)
+		settings.shadow_size = 3
+		settings.shadow_offset = Vector2(0, 2)
+		if amount > 0: value.text = "+" + value.text
 	add_value(value, settings)
 	line_stride=text_extent.y+18
 	accent=Color("fff2bd") if amount>0 else Color("f7d5c6")
@@ -61,6 +70,19 @@ func setup(base_font: Font, currency: String, amount: int, compact: bool, large_
 	modulate.a=0.0
 	scale=Vector2.ONE if reduced_motion else Vector2.ONE*.86
 	position=get_parent_control().size*anchor_ratio
+	if grain:
+		line_stride = text_extent.y + 4
+		sparkle = 0.0
+		scale = Vector2.ONE
+		rise = 18.0 if reduced_motion else 35.0
+		var cue := create_tween()
+		cue.tween_property(self, "modulate:a", 1.0, .08)
+		cue.tween_interval(.52)
+		cue.tween_property(self, "modulate:a", 0.0, .28)
+		cue.tween_callback(queue_free)
+		if not reduced_motion:
+			create_tween().tween_property(self, "rise", -12.0, .88).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		return
 	if cabinet_stake:
 		# 短的独立时间轴：0.06 出现 + 0.10 停留 + 0.24 淡出 = 0.40 s。
 		var brief := create_tween()
@@ -132,7 +154,7 @@ func animate_float(travel: float, reduced_motion: bool) -> void:
 			glint.tween_property(self,"sparkle",0.0,.55).set_delay(.12)
 
 func lift_for_next(reduced_motion: bool) -> void:
-	stack_target-=line_stride
+	stack_target += line_stride if grain else -line_stride
 	if stack_tween!=null:stack_tween.kill()
 	stack_tween=create_tween()
 	stack_tween.tween_property(self,"stack_offset",stack_target,.01 if reduced_motion else .18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

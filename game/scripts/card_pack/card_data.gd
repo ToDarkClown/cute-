@@ -18,6 +18,9 @@ const REVEAL_TIERS := [0, 0, 1, 2, 3]
 @export_enum("guard", "monster") var kind := "guard"
 @export var role_text := ""
 @export var front_texture: Texture2D
+# Optional album print for the opened card only. Thumbnails retain the isolated portrait.
+var album_print: Texture2D
+var album_center := Vector2(.5,.5)
 @export_range(0.5, 1.5, 0.01) var card_art_scale := 1.0
 @export var card_art_offset := Vector2.ZERO
 @export var card_art_rotation := 0.0
