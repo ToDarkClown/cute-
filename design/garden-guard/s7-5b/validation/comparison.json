@@ -1,0 +1,24 @@
+{
+  "before_assertions": 140,
+  "after_assertions": 224,
+  "matching_cases": [
+    "G050_full",
+    "G050_reduced",
+    "G100_full",
+    "G100_reduced",
+    "G150_full",
+    "G150_reduced",
+    "G200_full",
+    "G200_reduced",
+    "G300_full",
+    "G300_reduced"
+  ],
+  "events": 84,
+  "matching_live_cases": [
+    "G050",
+    "G100",
+    "G150",
+    "G200",
+    "G300"
+  ]
+}

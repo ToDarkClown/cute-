@@ -1,0 +1,117 @@
+{
+  "id": "bramble_caller",
+  "name": "荆篱召集者",
+  "level": "G150",
+  "art_source": "host_image",
+  "origin": "OpenAI ImageGen 原创；idle 原稿、cast 以同一 idle 为参考生成。无外部素材。",
+  "package": "FFmpeg 9.0.1: premultiplied RGBA area downsample and transparent padding",
+  "orientation": "left",
+  "canvas": [
+    512,
+    384
+  ],
+  "foot": [
+    256,
+    364
+  ],
+  "display": [
+    112,
+    84
+  ],
+  "screen_rect": [
+    -56,
+    -79.625,
+    112,
+    84
+  ],
+  "states": [
+    {
+      "pose": "idle",
+      "meaning": "常态",
+      "original": "idle.master.png",
+      "master_qa": {
+        "size": [
+          1499,
+          1049
+        ],
+        "solid": [
+          3,
+          13,
+          1490,
+          1018
+        ],
+        "extents": [
+          0,
+          10,
+          1499,
+          1021
+        ],
+        "sha256": "2556ac8981942f747d269647f281b464878fd978126b054c1e7291a4af90f281"
+      },
+      "runtime_qa": {
+        "size": [
+          512,
+          384
+        ],
+        "solid": [
+          10,
+          33,
+          500,
+          364
+        ],
+        "extents": [
+          9,
+          32,
+          503,
+          365
+        ],
+        "sha256": "95d3bbf863c12ad3d485a46dd3fbf7931b7ac1513b8ac26a06bce37c0e1ca41c"
+      },
+      "path": "res://assets/garden_guard_s7_5b/g150/idle.png"
+    },
+    {
+      "pose": "cast",
+      "meaning": "吹号角召集",
+      "original": "cast.master.png",
+      "master_qa": {
+        "size": [
+          1500,
+          1049
+        ],
+        "solid": [
+          22,
+          10,
+          1490,
+          1018
+        ],
+        "extents": [
+          18,
+          7,
+          1499,
+          1021
+        ],
+        "sha256": "0ccf88e798e86f618d2a04d2ebf584a038beee7245526a60308736a23a81ea3f"
+      },
+      "runtime_qa": {
+        "size": [
+          512,
+          384
+        ],
+        "solid": [
+          16,
+          32,
+          500,
+          364
+        ],
+        "extents": [
+          15,
+          31,
+          502,
+          365
+        ],
+        "sha256": "cbbfe586e9419e6373891b3d1ace1f0b278c0ff963e1a9e25fc34a63037c379a"
+      },
+      "path": "res://assets/garden_guard_s7_5b/g150/cast.png"
+    }
+  ]
+}

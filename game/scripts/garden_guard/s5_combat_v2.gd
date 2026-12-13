@@ -317,6 +317,10 @@ func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Arra
 				if observation != null:
 					b.enemies.back().summoned_by = enemy.id
 				Mechanics.record(b, {"kind": "boss_summon", "boss": state.id, "enemy": batch[i], "count": state.summoned})
+				if b.level in ["G150","G300"]:
+					# Transient presentation only. The original position is sampled before movement.
+					m.events.append({"kind":"s7_regional_reinforcement","boss":state.id,
+						"enemy":batch[i],"origin":m.enemy_position(enemy),"at":m.enemy_position({"lane":enemy.lane,"distance":distance})})
 
 func action(from: int,to: int,raw: int,actor: String,kind: String = "normal",damage_type: String = "physical",penetration: int = 0) -> Dictionary:
 	return {"from":from,"to":to,"amount":raw,"actor":actor,"kind":kind,"damage_type":damage_type,"penetration":penetration}

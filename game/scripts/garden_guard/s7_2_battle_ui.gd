@@ -155,6 +155,8 @@ static func boss_status(battle: Dictionary, enemy: Dictionary) -> String:
 		"charge":
 			if boss.active_until > battle.tick:
 				return "冲锋中"
+			if battle.get("level") == "G100" and boss.id == "furrow_ram" and recent_mechanic(battle, "boss_intercepted", 14):
+				return "冲锋已被拦下"
 			if recent_mechanic(battle, "boss_interrupt", 24):
 				return "冲锋已打断"
 			return "冲锋准备"
@@ -497,5 +499,7 @@ static func draw_boss(canvas: CanvasItem, font: Font, point: Vector2, head: Vect
 	var caption := boss_status(battle,enemy)
 	if FrostRam.matches(battle,enemy) and FrostRam.passing_full_guard(model,battle,enemy):
 		caption = "大嘴满员 · 冲锋中"
+	elif battle.get("level") == "G100" and boss.id == "furrow_ram" and FrostRam.passing_full_guard(model,battle,enemy):
+		caption = "守卫满员 · 仍在冲锋"
 	canvas.draw_string(font, plate.position + Vector2(7, plate.size.y - 6), caption,
 		HORIZONTAL_ALIGNMENT_CENTER, track.size.x, 13 if large else 11, Color("ffd286") if warning else Color("f2e4cc"))

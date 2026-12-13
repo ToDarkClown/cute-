@@ -1,0 +1,161 @@
+{
+  "id": "s7_5b_regional_bosses",
+  "provenance": "OpenAI ImageGen, original artwork created for this project; source records and master files archived with S7-5B.",
+  "license": "Project-original AI-generated artwork; no imported third-party assets",
+  "runtime_directory": "assets/garden_guard_s7_5b",
+  "images": [
+    {
+      "id": "g050_idle",
+      "name": "厚壳石犰",
+      "target": "res://assets/garden_guard_s7_5b/g050/idle.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g050/source.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "d6490546f000945377310ffcc3e7447f850ea3c7dffb494a0af05a091c0e3b65"
+    },
+    {
+      "id": "g050_cast",
+      "name": "厚壳石犰",
+      "target": "res://assets/garden_guard_s7_5b/g050/cast.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g050/source.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "dd6b04214be711e0356157f43ea58da3392b3b3aa3cd1d734e80422af674f364"
+    },
+    {
+      "id": "g100_idle",
+      "name": "犁沟滚团",
+      "target": "res://assets/garden_guard_s7_5b/g100/idle.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g100/source.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "7fe1bee6b8b021ca7979edf80aa204ad5d61aaf1027b01d3fbd1dc11cace1eee"
+    },
+    {
+      "id": "g100_cast",
+      "name": "犁沟滚团",
+      "target": "res://assets/garden_guard_s7_5b/g100/cast.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g100/source.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "c8e653e85a00d859fea0ae70c51aa59b3df860e79602649d6ffb307f5df971fd"
+    },
+    {
+      "id": "g150_idle",
+      "name": "荆篱召集者",
+      "target": "res://assets/garden_guard_s7_5b/g150/idle.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g150/art.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "95d3bbf863c12ad3d485a46dd3fbf7931b7ac1513b8ac26a06bce37c0e1ca41c"
+    },
+    {
+      "id": "g150_cast",
+      "name": "荆篱召集者",
+      "target": "res://assets/garden_guard_s7_5b/g150/cast.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g150/art.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "cbbfe586e9419e6373891b3d1ace1f0b278c0ff963e1a9e25fc34a63037c379a"
+    },
+    {
+      "id": "g200_idle",
+      "name": "萤灯伏壳",
+      "target": "res://assets/garden_guard_s7_5b/g200/idle.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g200/art.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "dff2c1e66eecfbbf74c30412fe8b65fedd139a31688b66154786b1bf71124d08"
+    },
+    {
+      "id": "g200_cast",
+      "name": "萤灯伏壳",
+      "target": "res://assets/garden_guard_s7_5b/g200/cast.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g200/art.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "6a34391900ad3ff954a04a83abb358e6546fe18e3aa4d1f465b120e9266cea51"
+    },
+    {
+      "id": "g300_idle",
+      "name": "古根召集者",
+      "target": "res://assets/garden_guard_s7_5b/g300/idle.png",
+      "source_records": [
+        "design/garden-guard/s7-5b/g300/source.json"
+      ],
+      "canvas": [
+        512,
+        384
+      ],
+      "pivot": [
+        256,
+        364
+      ],
+      "sha256": "26b4d91249b1cfcde822bb6f065526895efc91cd308bb5370b18e619e5c4207a"
+    }
+  ]
+}

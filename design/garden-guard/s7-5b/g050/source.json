@@ -1,0 +1,39 @@
+{
+  "route": "OpenAI ImageGen (built-in)",
+  "joint_master": "../spring-summer.master.png",
+  "master_sha256": "b49a2cd76f70969e118d5575e5492e0d70ee3de2b44216cedc1131e039239fa5",
+  "source": "Original AI-assisted project artwork. No outside image references.",
+  "foot": [
+    256,
+    364
+  ],
+  "canvas": [
+    512,
+    384
+  ],
+  "direction": "left",
+  "common_scale": 0.7584,
+  "poses": [
+    {
+      "pose": "idle",
+      "bbox": [
+        48,
+        61,
+        464,
+        365
+      ],
+      "sha256": "d6490546f000945377310ffcc3e7447f850ea3c7dffb494a0af05a091c0e3b65"
+    },
+    {
+      "pose": "cast",
+      "bbox": [
+        19,
+        19,
+        493,
+        365
+      ],
+      "sha256": "dd6b04214be711e0356157f43ea58da3392b3b3aa3cd1d734e80422af674f364"
+    }
+  ],
+  "concept": "Spring armadillo tucked / exposed stone shell"
+}

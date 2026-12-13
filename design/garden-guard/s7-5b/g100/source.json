@@ -1,0 +1,39 @@
+{
+  "route": "OpenAI ImageGen (built-in)",
+  "joint_master": "../spring-summer.master.png",
+  "master_sha256": "b49a2cd76f70969e118d5575e5492e0d70ee3de2b44216cedc1131e039239fa5",
+  "source": "Original AI-assisted project artwork. No outside image references.",
+  "foot": [
+    256,
+    364
+  ],
+  "canvas": [
+    512,
+    384
+  ],
+  "direction": "left",
+  "common_scale": 0.7476340694006309,
+  "poses": [
+    {
+      "pose": "idle",
+      "bbox": [
+        19,
+        42,
+        493,
+        365
+      ],
+      "sha256": "7fe1bee6b8b021ca7979edf80aa204ad5d61aaf1027b01d3fbd1dc11cace1eee"
+    },
+    {
+      "pose": "cast",
+      "bbox": [
+        64,
+        39,
+        448,
+        365
+      ],
+      "sha256": "c8e653e85a00d859fea0ae70c51aa59b3df860e79602649d6ffb307f5df971fd"
+    }
+  ],
+  "concept": "River otter with copper guard / tightly curled rolling silhouette"
+}

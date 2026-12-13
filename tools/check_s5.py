@@ -95,9 +95,36 @@ class S5Checker(S4Checker):
   self.check_s7_4_battle_maps(approved)
   self.check_s7_4_landmark_homes(approved)
   self.check_s7_4_atmosphere(approved)
+  self.check_s7_5b_boss_art(approved)
   png=sum(path.endswith('.png') for path in approved)
   self.stages['garden_guard_profile'].update(images=len(approved),png=png,svg=len(approved)-png)
   return approved
+
+ def check_s7_5b_boss_art(self, approved):
+  path='tools/policy_garden_guard_s7_5b.json'
+  policy=self.load(path)
+  rows=policy.get('images',[])
+  prefix='assets/garden_guard_s7_5b/'
+  expected={f'res://{prefix}{level}/{pose}.png' for level in ('g050','g100','g150','g200','g300')
+            for pose in (('idle',) if level=='g300' else ('idle','cast'))}
+  self.require(policy.get('id')=='s7_5b_regional_bosses' and bool(policy.get('provenance'))
+               and bool(policy.get('license')) and len(rows)==len(expected)
+               and {row.get('target') for row in rows}==expected,'s7_5b_policy',path)
+  for row in rows:
+   if row.get('target') not in expected:continue
+   relative=row['target'][6:]
+   self.require(relative not in approved,'s7_5b_duplicate',relative)
+   sources=row.get('source_records',[])
+   level=relative.split('/')[-2]
+   self.require(bool(sources) and all(s.startswith('design/garden-guard/s7-5b/'+level+'/')
+                                     and bool(exact_file(self.root,s).read_bytes()) for s in sources),
+                's7_5b_provenance',relative)
+   raw=exact_file(self.root/'game',relative).read_bytes()
+   self.require(sha(raw)==row['sha256'],'s7_5b_hash',relative)
+   self.require(row.get('canvas')==[512,384] and row.get('pivot')==[256,364]
+                and image_metadata(raw)==(512,384,1) and raw[25]==6,'s7_5b_rgba_canvas',relative)
+   approved[relative]=row['sha256']
+  self.stages['s7_5b_regional_boss_art']={'status':'checked','images':len(rows)}
 
  def check_s7_4_battle_maps(self, approved):
   path='tools/policy_garden_guard_s7_4.json'

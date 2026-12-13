@@ -1,0 +1,117 @@
+{
+  "id": "lantern_warden",
+  "name": "萤灯伏壳",
+  "level": "G200",
+  "art_source": "host_image",
+  "origin": "OpenAI ImageGen 原创；idle 原稿、cast 以同一 idle 为参考生成。无外部素材。",
+  "package": "FFmpeg 9.0.1: premultiplied RGBA area downsample and transparent padding",
+  "orientation": "left",
+  "canvas": [
+    512,
+    384
+  ],
+  "foot": [
+    256,
+    364
+  ],
+  "display": [
+    112,
+    84
+  ],
+  "screen_rect": [
+    -56,
+    -79.625,
+    112,
+    84
+  ],
+  "states": [
+    {
+      "pose": "idle",
+      "meaning": "常态",
+      "original": "idle.master.png",
+      "master_qa": {
+        "size": [
+          1508,
+          1043
+        ],
+        "solid": [
+          4,
+          27,
+          1501,
+          1025
+        ],
+        "extents": [
+          0,
+          0,
+          1508,
+          1028
+        ],
+        "sha256": "5eed5e9b7f58949b78e041b6090d974b59c629b5d5966198d0d22d5858fd5955"
+      },
+      "runtime_qa": {
+        "size": [
+          512,
+          384
+        ],
+        "solid": [
+          10,
+          37,
+          501,
+          364
+        ],
+        "extents": [
+          9,
+          28,
+          503,
+          365
+        ],
+        "sha256": "dff2c1e66eecfbbf74c30412fe8b65fedd139a31688b66154786b1bf71124d08"
+      },
+      "path": "res://assets/garden_guard_s7_5b/g200/idle.png"
+    },
+    {
+      "pose": "cast",
+      "meaning": "张壳露出发光腹部",
+      "original": "cast.master.png",
+      "master_qa": {
+        "size": [
+          1508,
+          1043
+        ],
+        "solid": [
+          4,
+          10,
+          1401,
+          1026
+        ],
+        "extents": [
+          0,
+          7,
+          1504,
+          1043
+        ],
+        "sha256": "ccc5eabfa9558237566627a1fc8fec3ab08e2fe3a9c054b63dcf6e83595fd2fe"
+      },
+      "runtime_qa": {
+        "size": [
+          512,
+          384
+        ],
+        "solid": [
+          10,
+          31,
+          468,
+          364
+        ],
+        "extents": [
+          9,
+          30,
+          492,
+          366
+        ],
+        "sha256": "6a34391900ad3ff954a04a83abb358e6546fe18e3aa4d1f465b120e9266cea51"
+      },
+      "path": "res://assets/garden_guard_s7_5b/g200/cast.png"
+    }
+  ]
+}

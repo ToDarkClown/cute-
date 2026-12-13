@@ -1,0 +1,735 @@
+{
+	"assertions": 224,
+	"failures": [],
+	"observations": [],
+	"outcomes": {
+		"G050_full": {
+			"distance": 365.900000000002,
+			"events": [
+				{
+					"boss": "iron_shell",
+					"hp": 310,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 32,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "shell",
+					"tick": 72,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"hp": 155,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 78,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 192,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "shell",
+					"tick": 232,
+					"wave": 3
+				}
+			],
+			"hp": 155,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 233
+		},
+		"G050_reduced": {
+			"distance": 367.200000000002,
+			"events": [
+				{
+					"boss": "iron_shell",
+					"hp": 310,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 32,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "shell",
+					"tick": 72,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"hp": 155,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 78,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 192,
+					"wave": 3
+				},
+				{
+					"boss": "iron_shell",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "shell",
+					"tick": 232,
+					"wave": 3
+				}
+			],
+			"hp": 155,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 234
+		},
+		"G100_full": {
+			"distance": 194.775,
+			"events": [
+				{
+					"boss": "furrow_ram",
+					"hp": 560,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_warning",
+					"skill": "charge",
+					"tick": 32,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "charge",
+					"tick": 76,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"hp": 280,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 82,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 90,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_warning",
+					"skill": "charge",
+					"tick": 216,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "charge",
+					"tick": 260,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 260,
+					"wave": 3
+				}
+			],
+			"hp": 181,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 261
+		},
+		"G100_reduced": {
+			"distance": 194.775,
+			"events": [
+				{
+					"boss": "furrow_ram",
+					"hp": 560,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_warning",
+					"skill": "charge",
+					"tick": 32,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "charge",
+					"tick": 76,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"hp": 280,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 84,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 90,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_warning",
+					"skill": "charge",
+					"tick": 216,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "charge",
+					"tick": 260,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 260,
+					"wave": 3
+				}
+			],
+			"hp": 181,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 261
+		},
+		"G150_full": {
+			"distance": 480.600000000002,
+			"events": [
+				{
+					"boss": "bramble_caller",
+					"hp": 790,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 32,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 1,
+					"enemy": "slime",
+					"kind": "boss_summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 2,
+					"enemy": "sprout_slime",
+					"kind": "boss_summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"hp": 395,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 80,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 189,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 3,
+					"enemy": "roller",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 4,
+					"enemy": "slime",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 5,
+					"enemy": "herb_snail",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				}
+			],
+			"hp": 395,
+			"phase": 2,
+			"summoned": 5,
+			"tick": 232
+		},
+		"G150_reduced": {
+			"distance": 484.200000000002,
+			"events": [
+				{
+					"boss": "bramble_caller",
+					"hp": 790,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 32,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 1,
+					"enemy": "slime",
+					"kind": "boss_summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 2,
+					"enemy": "sprout_slime",
+					"kind": "boss_summon",
+					"tick": 74,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"hp": 395,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 81,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 189,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 3,
+					"enemy": "roller",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 4,
+					"enemy": "slime",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				},
+				{
+					"boss": "bramble_caller",
+					"count": 5,
+					"enemy": "herb_snail",
+					"kind": "boss_summon",
+					"tick": 231,
+					"wave": 4
+				}
+			],
+			"hp": 395,
+			"phase": 2,
+			"summoned": 5,
+			"tick": 234
+		},
+		"G200_full": {
+			"distance": 412.700000000002,
+			"events": [
+				{
+					"boss": "lantern_warden",
+					"hp": 590,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 52,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "shell",
+					"tick": 84,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"hp": 354,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 90,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 236,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "shell",
+					"tick": 268,
+					"wave": 3
+				}
+			],
+			"hp": 354,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 269
+		},
+		"G200_reduced": {
+			"distance": 414.000000000002,
+			"events": [
+				{
+					"boss": "lantern_warden",
+					"hp": 590,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 52,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "shell",
+					"tick": 84,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"hp": 354,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 90,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_warning",
+					"skill": "shell",
+					"tick": 236,
+					"wave": 3
+				},
+				{
+					"boss": "lantern_warden",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "shell",
+					"tick": 268,
+					"wave": 3
+				}
+			],
+			"hp": 354,
+			"phase": 2,
+			"summoned": 0,
+			"tick": 270
+		},
+		"G300_full": {
+			"distance": 523.800000000002,
+			"events": [
+				{
+					"boss": "root_caller",
+					"hp": 1050,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 32,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 1,
+					"enemy": "brass_beetle",
+					"kind": "boss_summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 2,
+					"enemy": "shell_slime",
+					"kind": "boss_summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"hp": 693,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 88,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 205,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 3,
+					"enemy": "roller",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 4,
+					"enemy": "shell_slime",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 5,
+					"enemy": "herb_snail",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				}
+			],
+			"hp": 693,
+			"phase": 2,
+			"summoned": 5,
+			"tick": 256
+		},
+		"G300_reduced": {
+			"distance": 527.400000000002,
+			"events": [
+				{
+					"boss": "root_caller",
+					"hp": 1050,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 32,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_cast",
+					"phase": 1,
+					"skill": "summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 1,
+					"enemy": "brass_beetle",
+					"kind": "boss_summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 2,
+					"enemy": "shell_slime",
+					"kind": "boss_summon",
+					"tick": 82,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"hp": 693,
+					"kind": "boss_phase",
+					"phase": 2,
+					"tick": 90,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_warning",
+					"skill": "summon",
+					"tick": 205,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 3,
+					"enemy": "roller",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 4,
+					"enemy": "shell_slime",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				},
+				{
+					"boss": "root_caller",
+					"count": 5,
+					"enemy": "herb_snail",
+					"kind": "boss_summon",
+					"tick": 255,
+					"wave": 4
+				}
+			],
+			"hp": 693,
+			"phase": 2,
+			"summoned": 5,
+			"tick": 258
+		}
+	}
+}
