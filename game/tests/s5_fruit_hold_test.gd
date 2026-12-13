@@ -55,6 +55,7 @@ func run() -> void:
 	view.set_process_unhandled_key_input(false)
 	await frames(4)
 	await normal_round()
+	await unpaid_stop()
 	await lucky_lamp_round()
 	await lucky_lamp_miss_cue()
 	await alternating_awards()
@@ -82,18 +83,17 @@ func every_award_has_a_loop() -> void:
 		check(view.preview_award(id), id + " preview starts")
 		view.elapsed = view.duration
 		view._process(.01)
-		var brightness := PackedFloat32Array()
-		view.hold_age = 0.0
-		for lamp in range(Slots.TRACK.size()):
-			brightness.append(view.hold_bulb_power(lamp))
-		view.hold_age = 0.8
-		var changing := false
-		for lamp in range(Slots.TRACK.size()):
-			if absf(brightness[lamp] - view.hold_bulb_power(lamp)) > .15:
-				changing = true
-				break
-		check(changing, id + " has changing lights after its payout sequence")
 		await settle()
+		hold_seconds(30.0)
+		check(view.hold_live() and view.hold.kind == id, id + " persists after preview")
+		for parity in [0, 1]:
+			view.hold_age = View.HOLD_BULB_PERIOD * .5 * parity
+			for lamp in range(Slots.TRACK.size()):
+				check(is_equal_approx(view.hold_bulb_power(lamp), 1.0 if lamp % 2 == parity else 0.0),
+					id + " alternating lamp %d in phase %d" % [lamp, parity])
+		view.start()
+		check(view.fruit_preview.is_empty(), id + " exits on start")
+
 
 # ---------------------------------------------------------------- 驱动
 
@@ -169,6 +169,7 @@ func normal_round() -> void:
 	var after: Dictionary = view.hold_light(stop)
 	check(before.is_empty() and after.is_empty(), "the stop lamp is not an award cell")
 	check(view.result_visible(a), "the stop lamp stays part of the visible result")
+	check(view.marked_lamp(stop), "a paid ordinary stop gets a permanent frame")
 	check(view.highlight() == stop, "the stop lamp stays the highlighted lamp")
 	var original_age: float = view.hold_age
 	view.hold_age = 0.0
@@ -178,6 +179,23 @@ func normal_round() -> void:
 	view.hold_age = original_age
 	check(Dial.state_of(view) == Dial.RESULT and int(view.hold.paid) == int(a.paid),
 		"30 s later the plain result is still there")
+
+func unpaid_stop() -> void:
+	var seed_value := seed_for(func(result): return result.events.is_empty() and int(result.paid) == 0)
+	check(seed_value > 0, "a plain unpaid stop exists")
+	if seed_value == 0:
+		return
+	check(await spin(seed_value, bets_for({0: 100})), "unpaid round starts")
+	await settle()
+	var stop := int(view.activity().stop)
+	check(view.hold.paid == 0 and view.hold.kind.is_empty(), "ordinary stop pays zero")
+	hold_seconds(30.0)
+	for lamp in range(Slots.TRACK.size()):
+		check(view.marked_lamp(lamp) == (lamp == stop), "only the drawn lamp stays marked %d" % lamp)
+	view.hold_age = View.HOLD_BULB_PERIOD * .5
+	check(is_equal_approx(view.hold_bulb_power(stop), 1.0), "unpaid stop stays lit even at the pulse minimum")
+	check(view.change_wager(1, 1) and view.marked_lamp(stop), "betting keeps an unpaid stop visible")
+	check(is_zero_approx(view.hold_bulb_power(stop)), "betting turns the small bulb off")
 
 # ---------------------------------------------------------------- 幸运送灯
 
@@ -201,21 +219,12 @@ func lucky_lamp_round() -> void:
 	hold_seconds(15.0)
 	var later: Dictionary = view.hold_light(lamp)
 	check(not later.is_empty() and float(later.glow) > .7, "15 s later the awarded lamp is still lit")
-	# 24 颗灯珠的奇偶交替：半个周期之后两组互换。
-	var even_now: float = view.hold_bulb_power(0)
-	var odd_now: float = view.hold_bulb_power(1)
-	check(absf(even_now - odd_now) > .2, "the two bulb groups differ at any instant")
-	hold_seconds(View.HOLD_BULB_PERIOD * .5)
-	var even_later: float = view.hold_bulb_power(0)
-	var odd_later: float = view.hold_bulb_power(1)
-	check(absf(even_later - odd_later) > .2, "the groups still differ half a period later")
-	check(absf(even_now - odd_later) < .35 and absf(odd_now - even_later) < .35,
-		"the two groups swap brightness instead of blinking together")
+	view.hold_age = 0.0
 	var lit := 0
 	for index in range(Slots.TRACK.size()):
 		if view.hold_bulb_power(index) > 0.0:
 			lit += 1
-	check(lit == Slots.TRACK.size(), "all 24 bulbs take part in the result blink")
+	check(lit == 12, "half of the ring lights at a time")
 	check(view.hold_light(int(a.stop + 3) % Slots.TRACK.size()).is_empty(),
 		"a lamp that was not awarded gets no internal backlight")
 	check(not view.fruit_phase.playing and not view.fruit_voice.playing,
@@ -253,20 +262,20 @@ func alternating_awards() -> void:
 		view.elapsed = view.duration
 		view._process(.01)
 		check(view.fruit_win.active and view.hold_bulb_power(0) > .9,
-			id + " starts alternating while the payout fanfare plays")
+			id + " starts flashing while the payout fanfare plays")
 		await settle()
 		hold_seconds(20.0)
 		check(view.hold_live(), id + " keeps celebrating after the fanfare")
 		view.hold_age = 0.0
 		for index in range(Slots.TRACK.size()):
-			check(is_equal_approx(view.hold_bulb_power(index), 1.0 if index % 2 == 0 else .16),
-				id + " lights the first group at %d" % index)
+			check(is_equal_approx(view.hold_bulb_power(index), 1.0 if index % 2 == 0 else 0.0),
+				id + " lights even bulbs at %d" % index)
 		view.hold_age = View.HOLD_BULB_PERIOD * .5
 		for index in range(Slots.TRACK.size()):
-			check(is_equal_approx(view.hold_bulb_power(index), .16 if index % 2 == 0 else 1.0),
-				id + " lights the second group at %d" % index)
+			check(is_equal_approx(view.hold_bulb_power(index), 0.0 if index % 2 == 0 else 1.0),
+				id + " lights odd bulbs at %d" % index)
 		view.reset_result()
-		check(is_zero_approx(view.hold_bulb_power(0)), id + " stops alternating when the result clears")
+		check(is_zero_approx(view.hold_bulb_power(0)), id + " stops flashing when the result clears")
 
 # ---------------------------------------------------------------- 多格派奖
 
@@ -299,9 +308,8 @@ func multi_cell_round() -> void:
 			still += 1
 	check(still == cells.size(), "20 s later every awarded cell is still lit")
 	view.hold_age = 0.0
-	var order: int = view.hold.cells[cells[1]].order
 	var early: float = view.hold_bulb_power(cells[1])
-	view.hold_age = View.HOLD_BULB_PERIOD * (float(order) * .16 + .5)
+	view.hold_age = View.HOLD_BULB_PERIOD * .5
 	check(absf(early - view.hold_bulb_power(cells[1])) > .25, "multi-cell award bulbs still cycle after their one-shot show")
 	check(view.director.empty() == false or view.motion.is_empty(),
 		"the held result is not a running show")
@@ -372,12 +380,12 @@ func zero_payout_round() -> void:
 	var coins := int(app.model.state.profile.coins)
 	hold_seconds(10.0)
 	check(int(app.model.state.profile.coins) == coins, "a zero payout never mints coins while holding")
-	var soft := true
+	var unpaid := true
 	for lamp in view.hold.cells.keys():
 		var info: Dictionary = view.hold.cells[lamp]
-		# 格子的结果亮度由 `draw_lamp` 的 `zero_award` 压到 30%：这里验证数据侧。
-		soft = soft and int(info.amount) == 0 and view.fruit_award(int(view.hold.cells.keys().find(lamp))) == 0
-	check(soft, "a zero-payout cell carries the softer result data")
+		check(view.marked_lamp(lamp), "unpaid gift stays marked")
+		unpaid = unpaid and int(info.amount) == 0 and view.fruit_award(int(view.hold.cells.keys().find(lamp))) == 0
+	check(unpaid, "marking an unpaid gift does not change its amount")
 
 # ---------------------------------------------------------------- 清除规则
 
@@ -412,17 +420,21 @@ func clearing_rules() -> void:
 	view.hover_bet(3)
 	view.hover_bet(-1)
 	check(view.hold_live(), "hovering never clears the held result")
-	# 有效改注：立即回到待机，灯光与面板一起让位。
+	# 有效改注后静态标记保留。
 	var actor := 0
 	check(view.change_wager(actor, -1), "a real bet change is accepted")
-	check(not view.hold_live() and view.hold.is_empty(), "a real bet change clears the held result")
+	check(not view.hold_live() and view.marked_lamp(lamp), "a bet stops effects but keeps the award marked")
 	check(view.hold_hidden, "the cleared result stays hidden until the next round")
 	check(Dial.state_of(view) == Dial.IDLE, "the centre screen returns to idle")
 	check(view.hold_light(lamp).is_empty(), "the awarded cell stops glowing after the bet change")
 	check(not view.result_visible(view.activity()), "the stop lamp stops counting as a result")
-	check(view.highlight() == -1, "no lamp is highlighted after the bet change")
+	check(view.highlight() == -1, "the moving head stops after a bet change")
 	# 再点一次同样的方向：下注真的变了，说明机台仍然可用。
 	check(view.ready_to_act(), "betting is not blocked by the held state")
+	check(view.preview_award("lightning"), "preview opens after a bet")
+	await settle()
+	view.start()
+	check(view.marked_lamp(lamp) and not view.hold_live(), "leaving preview preserves static marks without restarting lights")
 	# 下一局：结果被新回替换。
 	check(await spin(seed_value, bets_for({0: 100})), "the next round starts after a cleared result")
 	check(not view.hold_hidden and view.hold.is_empty(), "starting a round clears the old result")
@@ -456,7 +468,10 @@ func overlay_and_preview() -> void:
 	check(view.preview_award("nine_lotus"), "the codex preview starts")
 	check(not view.fruit_preview.is_empty(), "the preview has its own snapshot")
 	await settle()
-	check(view.fruit_preview.is_empty(), "the preview snapshot is released when its show ends")
+	hold_seconds(60.0)
+	check(not view.fruit_preview.is_empty() and view.hold.kind == "nine_lotus", "preview waits for input")
+	view.skip_fruit_win()
+	check(view.fruit_preview.is_empty(), "manual exit releases the preview")
 	check(view.hold_live(), "the real held result comes back after the preview")
 	check(str(view.hold.kind) == real_special and int(view.hold.paid) == real_paid,
 		"the restored result is the real previous round")

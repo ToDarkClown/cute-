@@ -184,9 +184,7 @@ const RESULT_GLOW := .84
 ## 持续灯光的独立循环：呼吸、奇偶交替、边框流光都用这个时钟。
 const HOLD_TICK := 1.0 / 24.0
 const HOLD_BULB_PERIOD := 1.60
-const BULB_COLORS := [Color("ff625e"), Color("ffa759"), Color("ffe26b"),
-	Color("7ee294"), Color("57cbe9"), Color("b38bfa")]
-## 24 格各自的实体灯珠颜色（未点亮也看得见）。
+## 24 格灯珠的点亮色，熄灭时只画灯孔。
 const BEAD_COLORS := [Color("ff5f57"), Color("ffc447"), Color("7ad06a"),
 	Color("5fc8ef"), Color("ff8fd0")]
 ## 灯箱内部的三种基本光色：跑灯、停灯、派奖各自一眼能分辨。
@@ -264,8 +262,9 @@ var hold: Dictionary = {}
 ## 持续灯光的独立时钟。只驱动呼吸、奇偶交替与边框流光，不推进任何回合。
 var hold_age := 0.0
 var hold_tick := 0.0
-## 有效改注后压制上一局结果：只影响表现，不改快照、不改存档。
+## 有效改注后隐藏结果面板并停止动态效果，静态中奖框继续读取 hold。
 var hold_hidden := false
+var hidden_before_preview := false
 var fruit_events: Array = []
 var next_fruit_event := 0
 var displayed_payout := 0
@@ -970,9 +969,6 @@ func finish_motion() -> void:
 		else:
 			fruit_win.begin(a)
 			displayed_payout = 0
-			if not fruit_win.active and not fruit_preview.is_empty():
-				fruit_preview.clear()
-				fruit_grade = FruitWinEffect.grade(activity())
 		# 结果保持从演出一结束就建立：之后无论庆祝有没有播完，灯都不会再熄。
 		build_hold(fruit_round())
 		if fruit_audio_enabled():
@@ -997,7 +993,7 @@ func finish_motion() -> void:
 	last_signature.clear()
 
 func can_skip_fruit() -> bool:
-	return fruit_win.active or (motion == "spin" and elapsed >= SPIN_TIME)
+	return fruit_win.active or (motion == "spin" and elapsed >= SPIN_TIME) or (motion.is_empty() and not fruit_preview.is_empty())
 
 func jackpot_victory(a: Dictionary) -> bool:
 	return not SlotPanel.voice_kind(a).is_empty() and FruitWinEffect.round_net(a) > 0
@@ -1021,7 +1017,9 @@ func skip_fruit_win() -> void:
 	fruit_phase.stop()
 	fruit_fanfare.stop()
 	stop_fruit_voice()
-	fruit_preview.clear()
+	if not fruit_preview.is_empty():
+		hold_hidden = hidden_before_preview
+		fruit_preview.clear()
 	displayed_payout = int(fruit_round().paid)
 	fruit_grade = FruitWinEffect.grade(activity())
 	build_hold(activity())
@@ -1057,11 +1055,8 @@ func build_hold(a: Dictionary) -> void:
 	var children: Array = []
 	var index := 0
 	var amounts: Array = a.get("gift_amounts", [])
-	var alternate := false
 	for entry in a.fruit_result.events:
 		var id := str(entry.id)
-		if id in ["lucky_lamp", "small_four", "small_slam"]:
-			alternate = true
 		if int(entry.order) > 0:
 			children.append(str(entry.name))
 		if bool(entry.get("central", false)):
@@ -1076,7 +1071,6 @@ func build_hold(a: Dictionary) -> void:
 			index += 1
 	hold = {
 		"cells": lights, "plates": plates, "summary": " + ".join(children),
-		"alternate": alternate,
 		"kind": str(a.special), "stop": int(a.stop),
 		"name": str(Rules.Fruit.config.awards.get(str(a.special), {}).get("name", "")),
 		"paid": int(a.paid), "net": int(a.paid) - Rules.bet_total(a.staked),
@@ -1105,32 +1099,31 @@ func hold_light(lamp: int) -> Dictionary:
 	return {"tint": info.tint, "accent": info.accent,
 		"glow": RESULT_GLOW * breath, "done": true}
 
-## 保持阶段沿已开奖的顺序循环点亮，彩金没有派奖路径，沿外圈走灯。
+## 中奖格独立于彩灯。改注只停止演出，下一轮起跑才替换格位。
+func marked_lamp(index: int) -> bool:
+	if hold.is_empty() or not motion.is_empty():
+		return false
+	return hold.cells.has(index) or (index == int(hold.stop) and hold.cells.is_empty())
+
 func hold_bulb_power(index: int) -> float:
-	if not hold_live():
+	if not hold_live() or (hold.kind.is_empty() and not marked_lamp(index)):
 		return 0.0
-	var wave: float = .5 + .5 * cos(hold_age * TAU / HOLD_BULB_PERIOD)
-	if hold.alternate:
-		if app.model.state.settings.reduced_motion:
-			return .65
-		var even: bool = index % 2 == 0
-		return lerpf(.16, 1.0, wave if even else 1.0 - wave)
-	var lights: Dictionary = hold.cells
-	var jackpot: bool = "jackpot" in hold.plates
-	var ordinary_win: bool = hold.kind.is_empty() and int(hold.paid) > 0 and index == int(hold.stop)
-	if not lights.has(index) and not jackpot and not ordinary_win:
-		return 0.0
+	if hold.kind.is_empty() and int(hold.paid) == 0:
+		return 1.0
 	if app.model.state.settings.reduced_motion:
 		return .76
-	var phase := float(lights[index].order) * .16 if lights.has(index) else float(index) / Rules.TRACK.size()
-	var period := 2.4 if hold.kind in ["train", Rules.CHICKEN_SUPER, "jackpot"] else HOLD_BULB_PERIOD
-	var pulse := .5 + .5 * cos(TAU * (hold_age / period - phase))
-	return lerpf(.25, 1.0, smoothstep(.2, .95, pulse))
+	var wave := .5 + .5 * cos(hold_age * TAU / HOLD_BULB_PERIOD)
+	# 特殊奖的相邻灯珠反相，普通奖只闪中奖格。
+	if not hold.kind.is_empty() and index % 2 == 1:
+		wave = 1.0 - wave
+	return smoothstep(.10, .90, wave)
 
-## 有效改注：立即清掉上一局的灯光与面板，回到正常待机。
-## 只动表现层，快照、存档、历史与钱包都不变。
 func reset_result() -> void:
-	hold.clear()
+	if not fruit_preview.is_empty():
+		fruit_preview.clear()
+		fruit_grade = FruitWinEffect.grade(activity())
+		build_hold(activity())
+	director.clear()
 	hold_age = 0.0
 	hold_tick = 0.0
 	hold_hidden = true
@@ -1192,13 +1185,6 @@ func celebration_strength() -> float:
 		fade = smoothstep(0.0, .42, length - celebration_age)
 	return smoothstep(0.0, .18, celebration_age) * fade
 
-## 全盘灯珠的彩色闪烁：2 级只做同色呼吸，3/4 级才上彩色跑动。
-func celebration_bulb_strength() -> float:
-	if celebration_age < 0.0:
-		return 0.0
-	var ambient: float = .80 if celebration_age >= celebration_length() else 1.0
-	return celebration_strength() * (.45 + .14 * float(celebration_grade)) * ambient
-
 ## 开发环境固定样本：全部由正式规则拼出，只在本机预览，不碰真实回合与钱包。
 const FRUIT_SAMPLES := [
 	{"name": "零派彩", "stop": 8, "bets": {0: 100}},
@@ -1249,6 +1235,8 @@ func preview_fruit_win(sample: int) -> void:
 		return
 	if sample < 0 or sample > FRUIT_SAMPLES.size():
 		return
+	if fruit_preview.is_empty():
+		hidden_before_preview = hold_hidden
 	if sample == FRUIT_SAMPLES.size():
 		if last_fruit_round.is_empty():
 			return
@@ -1270,8 +1258,11 @@ func preview_award(id: String, bets: Array = Rules.Fruit.EMPTY_BETS, seed_value:
 		app.model.camp_goals.fruit_jackpot())
 	if snapshot.is_empty() or snapshot.events.is_empty():
 		return false
+	if fruit_preview.is_empty():
+		hidden_before_preview = hold_hidden
 	fruit_preview = Rules.new_game(Rules.FRUIT, seed_value)
 	Rules.apply_fruit_result(fruit_preview, snapshot)
+	fruit_preview.sample_name = Rules.Fruit.config.awards[id].name
 	start_preview_motion()
 	return true
 
@@ -1393,15 +1384,7 @@ func _process(dt: float) -> void:
 		else:
 			count_coins(fruit_win.arrived, fruit_win.time)
 		if not fruit_win.active:
-			if not fruit_preview.is_empty():
-				# 图鉴预览是临时表现：演完就回到上一局真实结果，不留假结果在屏上。
-				fruit_preview.clear()
-				fruit_grade = FruitWinEffect.grade(a)
-				clear_celebration()
-				build_hold(a)
-				last_signature.clear()
-			else:
-				begin_celebration(fruit_round())
+			begin_celebration(fruit_round())
 	if fruit:
 		sync_console(fruit_round())
 	refresh()
@@ -1629,8 +1612,8 @@ func refresh() -> void:
 	if fruit:
 		var due := Rules.bet_total(a.repeat_bets)
 		var skippable := can_skip_fruit()
-		start_button.text = "跳过庆祝" if skippable else "开始"
-		start_button.tooltip_text = "跳过庆祝 · Enter / 空格" if skippable else "开始跑灯 · Enter"
+		start_button.text = ("退出预览" if not fruit_preview.is_empty() else "跳过庆祝") if skippable else "开始"
+		start_button.tooltip_text = start_button.text + " · Enter / 空格" if skippable else "开始跑灯 · Enter"
 		start_button.disabled = app.modal_open or (not skippable and (not allowed or due == 0 or due > available_amount()))
 	else:
 		reel_lines = preview_lines if not preview_grid.is_empty() else (
@@ -1733,7 +1716,7 @@ func track_order() -> Array:
 func highlight() -> int:
 	var a := fruit_round()
 	if motion != "spin":
-		# 有效改注之后上一局不再算数：停灯格与派奖格一起回到未点亮。
+		# 改注后关闭跑灯头，静态中奖框独立保留。
 		if hold_hidden:
 			return -1
 		if Rules.is_continuous_award(a) and not a.gifts.is_empty():
@@ -2212,16 +2195,19 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 	var chase_light := 1.0 - .18 * behind if chase.x >= 0 and behind <= absi(chase.y) else 0.0
 	var trail := lamp_trail(index, highlighted)
 	var glow: float = maxf(maxf(power, hit_flash), maxf(chase_light, trail))
+	var marked := marked_lamp(index) or (motion == "spin" and prize)
 	var dim := 0.0
 	if not head and not locked and not flashing and (
 			(motion == "spin" and elapsed >= SPIN_TIME and not a.gifts.is_empty()) or fruit_win.active and fruit_grade >= 2):
 		dim = .30 * (1.0 - glow)
 		if fruit_win.active:
 			dim *= fruit_win.finish_fade()
+	if not hold.is_empty() and not marked:
+		dim = .32
 	# 每格的金属框和亚克力底板固定在机壳原位；动态光和符号只画在格内。
 	var inner := lamp_glass_rect(index)
-	if dim > 0.0 and not bonus_cell:
-		var shade := Color(.26, .18, .11, dim * .55)
+	if dim > 0.0:
+		var shade := Color(.26, .18, .11, dim * .98)
 		Cabinet.fill_round(self, inner, 5.0, shade, shade)
 	# 2. 灯箱内部的透光：跑灯青绿、停灯暖金、派奖用奖项配色。
 	var award_light: Dictionary = director.cell_light(index) if motion == "spin" else hold_light(index)
@@ -2241,9 +2227,19 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 	elif trail > .03:
 		light_tint = RUN_TINT
 		light_power = .26 * pow(clampf(trail, 0.0, 1.0), 2.4)
-	if zero_award:
+	if marked:
+		light_tint = Color("ffbe37") if award_light.is_empty() else award_light.tint
+		light_power = 1.0
+	elif zero_award:
 		light_power *= .30
-	if LAMP_LIGHT and light_power > .01:
+	if LAMP_LIGHT and marked:
+		# 常亮的灯箱独立于灯珠相位。底光画在角色和倍率下方，避免洗白图案。
+		Cabinet.fill_round(self, rect, 6.0, Color("fffac1", .55), Color("ffc332", .42))
+		if bonus_cell:
+			Cabinet.fill_round(self, inner, 5.0, Color("27a990"), Color("127469"))
+		else:
+			Cabinet.fill_round(self, inner, 5.0, Color("fffffb"), Color("fff390"))
+	elif LAMP_LIGHT and light_power > .01:
 		Cabinet.fill_round(self, inner, 6.0, Color(light_tint, .26 * light_power),
 			Color(light_tint.darkened(.10), .12 * light_power))
 		Cabinet.fill_round(self, Rect2(inner.position + Vector2(1, 1), Vector2(inner.size.x - 2, inner.size.y * .42)),
@@ -2260,11 +2256,11 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 		var extent := minf(portrait_extent(portrait, target_height) * zoom, inner.size.x * .49)
 		var shade := Color.WHITE.darkened(dim)
 		var at := inner.position + Vector2(inner.size.x * .32, inner.size.y * .52)
-		if light_power > .05:
+		if light_power > .05 and not marked:
 			# 背光亚克力：角色后面垫一圈柔和的暗晕，图案边缘在亮面板上仍然清楚。
 			Cabinet.ellipse(self, at, extent * .62, .68, Color(0.12, .10, .06, .22 * light_power))
 		draw_texture_rect(portrait, fitted_portrait(portrait, at, extent), false, shade)
-		draw_multiplier_tag(inner, int(tile[1]), bet > 0, dim, center_chicken)
+		draw_multiplier_tag(inner, int(tile[1]), bet > 0 or marked, dim, center_chicken and not marked)
 		if center_chicken:
 			# 中央鸡太美是超级大奖的入口：一顶极简的铜冠，只做标记。
 			var crown := inner.position + Vector2(29, 4)
@@ -2280,38 +2276,40 @@ func draw_lamp(a: Dictionary, index: int, highlighted: int, shown_lamps: Array, 
 			jewel + Vector2(0, 6), jewel + Vector2(-4, 0)]), Color("d3ffed"))
 		ink("派奖", inner.position + Vector2(29, inner.size.y * .5 + 5),
 			11, Color("e0fff1"), inner.size.x - 39, true)
+	if marked:
+		Cabinet.box(self, inner.grow(1), Color.TRANSPARENT, Color("ffcb29"), 6, 1)
+		Cabinet.box(self, inner, Color.TRANSPARENT, Color("ffffda"), 5, 1)
 	# 6. 灯珠：右上角，独立灯座 + 灯罩 + 光晕。
-	var bulb_power: float = maxf(maxf(power, hit_flash), maxf(chase_light, trail * .34))
-	if head or parked:
-		bulb_power = maxf(bulb_power, 1.0)
-	elif locked:
-		bulb_power = maxf(bulb_power, .85)
 	var hold_power := hold_bulb_power(index)
-	if flashing:
-		bulb_power = flash
-	elif hold_power > 0.0:
-		bulb_power = hold_power
-	# 待机时灯珠留一点底光：实体机台的灯是亮着的，但远不到满亮。
-	bulb_power = maxf(bulb_power, .16)
-	# 未点亮也保留实体灯珠：每格一颗自己的颜色（红、黄、绿、蓝、粉循环）。
+	var bulb_power := hold_power
+	if motion == "spin":
+		bulb_power = maxf(maxf(power, hit_flash), maxf(chase_light, trail * .34))
+		if flashing:
+			bulb_power = flash
+		elif head or parked or prize:
+			bulb_power = 1.0
 	var bulb_tint: Color = BEAD_COLORS[index % BEAD_COLORS.size()]
 	if bonus_cell:
 		bulb_tint = Cabinet.MINT
 	if light_power > .2:
 		bulb_tint = light_tint.lerp(bulb_tint, .45)
-	Cabinet.bulb(self, lamp_bulb(index), 4.8, bulb_power, bulb_tint)
-	if hold_power > 0.0 and not app.model.state.settings.reduced_motion:
+	var socket := lamp_bulb(index)
+	if bulb_power <= .04:
+		Cabinet.disc(self, socket + Vector2.DOWN * .65, 5.2, Color("ffe2a7"))
+		Cabinet.disc(self, socket, 5.0, Color("916034"))
+		Cabinet.disc(self, socket, 4.1, Color("301d15"))
+		Cabinet.disc(self, socket + Vector2.DOWN * .7, 3.2, Color("573626"))
+	else:
+		Cabinet.bulb(self, socket, 4.8, bulb_power, bulb_tint.darkened(.7 * (1.0 - minf(1.0, bulb_power))))
+	if marked and hold_power > 0.0 and not app.model.state.settings.reduced_motion:
 		draw_held_lamp_effect(index, hold_power, bulb_tint)
-	# 7. 外框光：跑灯/停灯/派奖都用同一圈光，只在亮度上区分。
-	if running or locked or chase_light > .02 or trail > .02:
+	if not marked and motion == "spin" and (running or locked or chase_light > .02 or trail > .02):
 		var rim := maxf(maxf(1.0 if running else 0.0, .82 if locked else 0.0), maxf(chase_light, trail))
 		Cabinet.box(self, rect.grow(1), Color.TRANSPARENT, Color(Cabinet.BRASS_GLOW, .75 * rim), 7, 2)
 		Cabinet.box(self, rect.grow(3), Color.TRANSPARENT, Color(Cabinet.AMBER, .16 * rim), 9, 1)
 	if hit_flash > 0.0 and impact_grade >= 2:
 		var shock := rect.grow(lerpf(2.0, 8.0, 1.0 - hit_flash))
 		Cabinet.box(self, shock, Color.TRANSPARENT, Color(FruitWinEffect.Gold, hit_flash * .75), 7, 2)
-	if celebration_age >= 0.0 and hold_power <= 0.0 and not flashing:
-		draw_celebration_bulb(lamp_bulb(index), index, Cabinet.AMBER)
 
 func draw_held_lamp_effect(index: int, power: float, tint: Color) -> void:
 	var glow := smoothstep(.48, 1.0, power)
@@ -2349,23 +2347,6 @@ func draw_multiplier_tag(inner: Rect2, value: int, backed: bool, dim: float, lig
 		tag_color = Color("46280c")
 	draw_string(font, Vector2(left, baseline), text, HORIZONTAL_ALIGNMENT_LEFT, -1, points,
 		tag_color.lerp(Color(0.55, .50, .42), dim))
-
-func draw_celebration_bulb(bulb: Vector2, index: int, original: Color) -> void:
-	var age := celebration_age
-	var reduced: bool = app.model.state.settings.reduced_motion
-	# 一次性庆祝用快节奏；持续保持阶段把跑动放慢，避免长期频闪。
-	var speed: float = 3.1 if age < celebration_length() else .45
-	var phase := float(index) + (0.0 if reduced else age * speed)
-	var hue := floori(phase) % BULB_COLORS.size()
-	var color: Color = BULB_COLORS[hue].lerp(BULB_COLORS[(hue + 1) % BULB_COLORS.size()], fposmod(phase, 1.0))
-	if celebration_grade <= 1:
-		color = original.lerp(GOLD, .35)
-	var beat: float = .8 if age < celebration_length() else .28
-	var pulse := .6 if reduced else .81 + .19 * cos(TAU * (age * beat - float(index) / 24.0))
-	var strength := celebration_bulb_strength() * pulse
-	Cabinet.disc(self, bulb, 9.0, Color(color, strength * .16))
-	Cabinet.disc(self, bulb, 6.4, Color(color, strength * .30))
-	Cabinet.disc(self, bulb, 4.6, original.lerp(color, strength))
 
 ## The route includes the draw cell as the starting point, including a full lap back to it.
 func draw_train_couplings(a: Dictionary, shown_lamps: Array) -> void:
@@ -2529,7 +2510,7 @@ func draw_action_row(target: Control, due: int, available: int, live: bool) -> v
 		var tag := Rect2(START_RECT.position.x + 52, START_RECT.position.y + 4, 86, 12)
 		Cabinet.fill_round(target, tag, 6.0, Color(0.18, .06, .02, .72), Color(0.18, .06, .02, .72))
 		target.draw_string(app.ui_theme.default_font, Vector2(tag.position.x, tag.position.y + 9.5),
-			"点一下跳过庆祝", HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 8, Color("ffe6b2"))
+			"点一下退出预览" if not fruit_preview.is_empty() else "点一下跳过庆祝", HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 8, Color("ffe6b2"))
 
 ## 按下时让亚克力面向底座下沉，底座和原生点击矩形固定。
 func draw_art_button(target: Control, source: Rect2, id: String, enabled: bool) -> void:

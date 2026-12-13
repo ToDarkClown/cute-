@@ -211,9 +211,15 @@ func finishing() -> bool:
 
 # ---------------------------------------------------------------- 叠加层
 
+func visual_time() -> float:
+	return view.elapsed + view.hold_age
+
 func draw_overlay(control: Control) -> void:
-	# 只在本局演出里画：`motion` 结束之后由机台的结果保持层接手。
-	if plan.is_empty() or view == null or view.motion.is_empty():
+	if plan.is_empty() or view == null:
+		return
+	if view.motion.is_empty():
+		if view.hold_live() and not view.app.model.state.settings.reduced_motion:
+			draw_segment(control, plan.back(), .82 + .14 * cos(view.hold_age * 3.0))
 		return
 	var clock: float = view.elapsed
 	if clock < reveal_at - .01:
@@ -221,12 +227,10 @@ func draw_overlay(control: Control) -> void:
 	for segment in plan:
 		if clock < float(segment.from) - .02:
 			continue
-		# 最后一段跟着统一收尾走：先在完成保持里留满，再用消散阶段淡出，
-		# 所以电弧、花瓣、莲花这些有完整生命周期的特效不会被硬切。
-		var last: bool = float(segment.to) >= finish_at - .001
-		var fade_from: float = float(segment.to) + (view.AWARD_HOLD if last else .10)
-		var fade_to: float = float(segment.to) + (view.AWARD_HOLD + view.AWARD_DISSIPATE if last else .55)
-		var fade := 1.0 - smoothstep(fade_from, fade_to, clock)
+		# 最后一段无缝衔接结果循环，之前的子奖仍依次淡出。
+		var fade := 1.0
+		if segment != plan.back():
+			fade -= smoothstep(float(segment.to) + .10, float(segment.to) + .55, clock)
 		if fade <= .01:
 			continue
 		draw_segment(control, segment, fade)
@@ -418,7 +422,7 @@ func _chain(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 ## 霹雳闪电：面板到各格之间的电弧，按真实顺序传导。
 func _arc(control: Control, segment: Dictionary, tint: Color, accent: Color, fade: float) -> void:
 	var source: Vector2 = SlotPanel.PANEL.get_center()
-	var phase: float = view.elapsed * 6.0
+	var phase: float = visual_time() * 6.0
 	for item in segment.cells:
 		if view.elapsed < float(item.start):
 			continue
@@ -483,7 +487,7 @@ func _petal(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 		point += Vector2(drift, -drift * .45)
 		for petal in range(4):
 			var angle := float(petal) * TAU / 4.0 + float(item.lamp) * .7
-			var offset := Vector2.from_angle(angle) * (5.0 + 5.0 * sin(view.elapsed * 4.0 + petal))
+			var offset := Vector2.from_angle(angle) * (5.0 + 5.0 * sin(visual_time() * 4.0 + petal))
 			Cabinet.disc(control, point + offset, 2.6, Color(accent if petal % 2 == 0 else tint, .70 * fade))
 		if progress >= 1.0:
 			var age: float = view.elapsed - float(item.land)
@@ -530,7 +534,7 @@ func _ribbon(control: Control, segment: Dictionary, tint: Color, accent: Color, 
 			if ratio > progress:
 				break
 			var point := origin.lerp(target, ratio)
-			var wave := sin(ratio * PI * 2.0 + view.elapsed * 3.0 + float(index)) * 13.0 * (1.0 - ratio)
+			var wave := sin(ratio * PI * 2.0 + visual_time() * 3.0 + float(index)) * 13.0 * (1.0 - ratio)
 			points.append(point + Vector2(wave, -wave * .30))
 		polyline(control, points, tint.lerp(accent, float(index) / 8.0), .66 * fade, 1.5)
 		if progress >= 1.0:
@@ -680,7 +684,7 @@ func _column(control: Control, segment: Dictionary, tint: Color, accent: Color, 
 		control.draw_polyline(path, Color(accent, .82 * fade), 2.0, true)
 	# 光点沿着走线往屏幕里流。
 	for mote in range(10):
-		var phase: float = fposmod(view.elapsed * .85 + float(mote) * .097, 1.0)
+		var phase: float = fposmod(visual_time() * .85 + float(mote) * .097, 1.0)
 		if phase > reach:
 			continue
 		var at := _path_at(PackedVector2Array([mouth, corner, gate, side]), phase)
@@ -772,7 +776,7 @@ func _plate(control: Control, segment: Dictionary, tint: Color, accent: Color, f
 	control.draw_line(center, end, Color(tint, .34 * fade), 4.0, true)
 	control.draw_line(center, end, Color(accent, .85 * fade), 1.4, true)
 	if reach >= 1.0:
-		var pulse: float = .55 + .45 * cos(view.elapsed * 5.0)
+		var pulse: float = .55 + .45 * cos(visual_time() * 5.0)
 		control.draw_arc(plate, 22.0, 0, TAU, 24, Color(accent, .28 * fade * pulse), 1.6, true)
 		Cabinet.disc(control, plate, 3.0, Color(accent, .80 * fade * pulse))
 

@@ -399,12 +399,8 @@ func seed_lamp(p: Vector2, on: bool, objective: bool) -> void:
 		draw_circle(p - Vector2(1.2, 1.6), 2.6, Color("3d5340"), true, -1, true)
 		draw_line(p + Vector2(0, 2.8), p + Vector2(0, -.6), Color("4a6142"), 1.0, true)
 		draw_arc(p, 5.8, 3.4, 5.6, 12, Color(Art.CREAM, .14), .9, true)
-	if objective:
-		var alpha := .85 if reduced else .55 + .3 * sin(clock * 4.6)
-		draw_arc(p, 10.6, 0, TAU, 24, Color(Art.LAMP, alpha), 1.3, true)
-		for i in range(4):
-			var n := Vector2.from_angle(clock * 1.6 + i * TAU / 4.0)
-			draw_circle(p + n * 11.4, 1.1, Color(Art.LAMP, alpha * .8), true, -1, true)
+	if objective and not on:
+		objective_ring(p, 9.3)
 
 func flower(i: int) -> void:
 	var p: Vector2 = Layout.FLOWERS[i]
@@ -478,8 +474,7 @@ func crop(i: int) -> void:
 			return
 		draw_texture_rect(radish_up, Rect2(p - Vector2(8, 16), Vector2(16, 24)), false)
 		if table.mission == 3:
-			draw_arc(p + Vector2(0, -1), 11.6, 3.4, 5.9, 14,
-				Color(Art.LAMP, .5 + .2 * sin(clock * 5.0)), 1.3, true)
+			objective_ring(p + Vector2(0,-3), 10.4)
 		return
 	var shift := 0.0
 	if down:
@@ -512,9 +507,8 @@ func crop(i: int) -> void:
 			q + Vector2(side * 8.4, -11.4), 2.5, 6)
 		Art.shape(self, leaf, Color("4f7a34") if side < 0 else Color("6b9748"), false)
 		draw_polyline(Art.open(leaf), Color(Art.CREAM, .22), .8, true)
-	if table.mission == 3:
-		draw_arc(q + Vector2(0, -1), 11.6, 3.4, 5.9, 14,
-			Color(Art.LAMP, .5 + .2 * sin(clock * 5.0)), 1.3, true)
+	if table.mission == 3 and not down:
+		objective_ring(q + Vector2(0,-3), 10.4)
 
 func wheel(p: Vector2, angle: float, water: bool) -> void:
 	var wheel_tex := Journal.texture("scene/pinball/pin_waterwheel" if water else "scene/pinball/pin_windmill")
@@ -832,9 +826,15 @@ func drain_lip() -> void:
 		Art.plate(self, mouth.grow(grow), 6 - i, Color("0b0806", sink * (.42 + i * .28)))
 
 func objective_ring(p: Vector2, radius: float) -> void:
-	var alpha := .85 if reduced else .55 + .28 * sin(clock * 5.0)
-	draw_arc(p, radius, 0, TAU, 30, Color(Art.LAMP, alpha), 1.4, true)
-	draw_arc(p, radius + 2.0, 0, TAU, 30, Color(Art.BRASS_DARK, alpha * .45), 1.0, true)
+	# Keep the center and moving ball clear. Dark edging survives the light wood.
+	var pulse := .72 if reduced else .5 + .5 * sin(clock * 3.5)
+	for i in 4:
+		var start := i * PI * .5 + .14
+		var end := start + PI * .5 - .28
+		draw_arc(p,radius,start,end,12,Color("97511e",.83),2.7,true)
+		draw_arc(p,radius,start,end,12,Color("ffdb52",.76 + .24 * pulse),1.7,true)
+		draw_arc(p,radius + 1.6,start,end,12,Color("fff6ac",.27 + .43 * pulse),1.3,true)
+	draw_circle(p - Vector2(0,radius),1.7,Color("fffbd6"),true,-1,true)
 
 func draw_effect(e: Dictionary) -> void:
 	var t: float = e.age / e.life

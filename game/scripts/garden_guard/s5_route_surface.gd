@@ -121,6 +121,7 @@ var active_bridge_spans: Array[Dictionary] = []
 var road_edge_lines: Array[PackedVector2Array] = []
 var fringe: Array[Dictionary] = []
 var gravel: Array[Dictionary] = []
+var verge: Array[Vector2] = []
 var ruts: Array[PackedVector2Array] = []
 var washes: Array[Dictionary] = []
 var patches: Array[Dictionary] = []
@@ -205,6 +206,7 @@ func setup(route: Dictionary, map_id: String, library: RefCounted, resolved_them
 	road_edge_lines.clear()
 	fringe.clear()
 	gravel.clear()
+	verge.clear()
 	ruts.clear()
 	washes.clear()
 	patches.clear()
@@ -298,6 +300,8 @@ func _build_road_detail(rng: Array) -> void:
 		var length := 0.0
 		for i in range(1, samples.size()):
 			length += samples[i - 1].distance_to(samples[i])
+		if visual_theme_id.ends_with("_region"):
+			_collect_verge(samples,lane_index)
 		# Sparse wheel ruts stay on the shoulders and stop before junctions.
 		var step := 0
 		var dash := PackedVector2Array()
@@ -339,6 +343,44 @@ func _build_road_detail(rng: Array) -> void:
 					"side": side2,
 				})
 
+
+# Independent sampling keeps all gameplay and authored scene streams unchanged.
+func _collect_verge(samples: PackedVector2Array, lane: int) -> void:
+	var seed_state := [Routes.stream(319,visual_theme_id + str(lane),"verge")]
+	var index := 11
+	while index < samples.size() - 10:
+		var normal := _tangent(samples,index).orthogonal()
+		var side := 1 if Routes.uniform(seed_state,2) else -1
+		var point := samples[index] + normal * side * (ROAD_HALF + 1)
+		index += 9 + int(Routes.uniform(seed_state,9))
+		if not Rect2(50,42,850,477).has_point(point): continue
+		if _near_pad(point,37) or _near_road(point,ROAD_HALF - 2): continue
+		if wetland_cells.any(func(q): return point.distance_squared_to(q) < 2500): continue
+		if bridge_posts.any(func(q): return point.distance_squared_to(q) < 2500): continue
+		if verge.any(func(q): return point.distance_squared_to(q) < 48 * 48): continue
+		verge.append(point)
+
+func _draw_verge() -> void:
+	var snow := visual_theme_id.contains("snow")
+	var dry := visual_theme_id.contains("autumn") or visual_theme_id.contains("ancient")
+	var dark := Color("8395ad" if snow else "916637" if dry else "617c39",.74)
+	var lit := Color("fffdf8" if snow else "efbb67" if dry else "b6ce69",.94)
+	for i in verge.size():
+		var at := verge[i]
+		var flip := 1 if i % 2 else -1
+		var variation := int(at.x + 3 * at.y) % 5
+		if variation != 1:
+			for j in 3:
+				var root := at + Vector2(j * 1.7,0)
+				var tip := root + Vector2((j - 1) * 3 + flip, -[4,7,5][j] + variation * .45)
+				draw_colored_polygon(PackedVector2Array([root - Vector2(1.4,0),tip,root + Vector2(1.4,0)]),dark)
+				draw_line(root,tip,lit,.85,true)
+		for j in (0 if variation == 3 else 1 if variation == 2 else 2):
+			var stone := at + Vector2(flip * (6 + 5*j), 1 + j * (variation - 2))
+			draw_set_transform(stone,-.2 * flip,Vector2(1,.60))
+			draw_circle(Vector2.ZERO,3.1-j,Color("78634e",.50),true,-1,true)
+			draw_circle(Vector2(0,-1),2.6-j,Color("eaf5fa" if snow else "f3dfb8",.84),true,-1,true)
+		draw_set_transform(Vector2.ZERO)
 
 func _rounded(points: PackedVector2Array, radius: float) -> PackedVector2Array:
 	if points.size() < 3:
@@ -800,6 +842,7 @@ func _draw() -> void:
 				draw_circle(post, 3.0, Color("c99972", .96), true, -1, true)
 				draw_arc(post, 3.0, 0.0, TAU, 12, Color("6c4d35", .85), 1.0, true)
 	_draw_road_detail()
+	if not verge.is_empty(): _draw_verge()
 	_draw_vignette()
 	_draw_frame_soft()
 

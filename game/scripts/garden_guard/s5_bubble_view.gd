@@ -596,10 +596,12 @@ func draw_v2_ball(canvas: CanvasItem, at: Vector2, color: int, radius: float, go
 		var coin_mark := Journal.texture("scene/bubble/bub_mark_coin")
 		if coin_mark != null:
 			canvas.draw_texture_rect(coin_mark, box, false, mod)
-	if symbols and color >= 0 and color < SYM_IDS.size():
+	if (symbols or not gold) and color >= 0 and color < SYM_IDS.size():
 		var sym := Journal.texture(SYM_IDS[color])
 		if sym != null:
-			var side := 12.0 * (radius / Grid.RADIUS)
+			var side := (12.0 if symbols else 10.5) * (radius / Grid.RADIUS)
+			if not symbols:
+				mod.a *= .36
 			canvas.draw_texture_rect(sym, Rect2(Vector2(-side * .5, -side * .5), Vector2(side, side)), false, mod)
 	canvas.draw_set_transform(Vector2.ZERO)
 
