@@ -307,6 +307,9 @@ func add_coins(amount: int) -> void:
 ## outfit change share one snapshot, so a failed apply or a failed save leaves
 ## neither the wallet nor the worn look half-updated.
 func buy_and_equip_cosmetic(id: String, target: String, outfit: Dictionary) -> String:
+	var item: Dictionary = cosmetic_shop.by_id.get(id, {})
+	if item.is_empty() or target not in item.targets or outfit.get(item.slot) != id:
+		return "请先选择要换上的装扮"
 	var before := state.duplicate(true)
 	var problem: String = cosmetic_shop.purchase(state.profile, id, state.camp.materials)
 	if not problem.is_empty():
@@ -1244,6 +1247,25 @@ func finish_wave() -> void:
 		b.goal.result="success"
 		settle()
 		archive_report()
+# A gate may also exist on a migrated profile that already had the right.
+# Only a positive pre-battle snapshot can suppress *new* enqueuing. Old pending IDs stay untouched.
+func growth_already_available(id: String, battle: Dictionary) -> bool:
+	var legacy: Dictionary = state.profile.get("campaign_legacy_systems", {})
+	var systems: Dictionary = battle.get("campaign_systems", {})
+	var target := id.get_slice("/", 1)
+	match id.get_slice("/", 0):
+		"guard":
+			return target in battle.get("campaign_recruits", [])
+		"facilities":
+			return not legacy.is_empty() or systems.get("facilities", false)
+		"battle_plot":
+			return legacy.get("third_plot", false) or systems.get("third_plot", false)
+		"tool", "crop":
+			var key := "tools" if id.begins_with("tool/") else "crops"
+			var locked: Variant = systems.get("locked_" + key)
+			return target in legacy.get(key, []) or (locked is Array and target not in locked)
+	return false
+
 func settle() -> bool:
 	if finishing_wave:return false
 	if is_s5() and state.battle.get("goal_deferred",false):return false
@@ -1273,25 +1295,45 @@ func settle() -> bool:
 	if battle.first_clear and campaign.positions.has(battle.level) and not battle.get("growth_preview", false):
 		for milestone in Growth.milestones(self):
 			if milestone.gate == battle.level and Growth.milestone_open(milestone, state.profile) \
-					and milestone.id not in state.profile.growth_seen and milestone.id not in state.profile.growth_notices:
+					and milestone.id not in state.profile.growth_seen and milestone.id not in state.profile.growth_notices \
+					and not growth_already_available(milestone.id, battle):
 				state.profile.growth_notices.append(milestone.id)
 	write_battle_report()
 	terminal_payment_pending = not commit_economy(before)
 	return not terminal_payment_pending
 
-func take_growth_notices() -> String:
+# Query without consuming. A compact reminder has room for exactly one item.
+func pending_growth_notices(shown_ids: Array = [], first_only: bool = false) -> Dictionary:
 	var p: Dictionary = state.profile
-	if p.growth_notices.is_empty():
-		return ""
+	if p.growth_notices.is_empty() or terminal_payment_pending:
+		return {}
 	var names: Array[String] = []
-	var before := state.duplicate(true)
+	var read: Array[String] = []
 	for item in Growth.milestones(self):
-		if item.id in p.growth_notices and item.id not in p.growth_seen:
-			p.growth_seen.append(item.id)
-			if not item.name in names:
-				names.append(item.name)
-	p.growth_notices.clear()
-	return "开放 · " + "、".join(names) if commit_economy(before) and not names.is_empty() else ""
+		if item.id not in p.growth_notices or item.id in p.growth_seen:
+			continue
+		if not shown_ids.is_empty() and item.id not in shown_ids:
+			continue
+		if item.id == "new_boss" or not Growth.milestone_open(item, p):
+			continue
+		read.append(item.id)
+		if item.name not in names:
+			names.append(item.name)
+		if first_only:
+			break
+	return {} if read.is_empty() else {"ids":read, "message":"开放 · " + "、".join(names)}
+
+func take_growth_notices(shown_ids: Array = []) -> String:
+	var pending := pending_growth_notices(shown_ids)
+	if pending.is_empty():
+		return ""
+	var read: Array = pending.ids
+	var p: Dictionary = state.profile
+	var before := state.duplicate(true)
+	p.growth_seen.append_array(read)
+	# Keep unrelated, unknown and future-version items intact, including their order.
+	p.growth_notices = p.growth_notices.filter(func(id): return id not in read)
+	return pending.message if commit_economy(before) else ""
 
 func defeat_quote(battle: Dictionary) -> int:
 	if battle.kills <= 0:

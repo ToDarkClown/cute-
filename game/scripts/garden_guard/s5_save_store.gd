@@ -142,6 +142,8 @@ func valid_serial(value: Variant) -> bool:
 		if not p.get(key) is Array:return reject("进度列表类型错误："+key)
 	if not c.get("harvested") is Array or not c.get("activity_done") is Array:return reject("生活记录无效")
 	var progress_rules=Model5.Progress
+	if p.has("economy") and not p.has("economy_version"):
+		return reject("已有钱包流水但缺少经济版本，无法安全换算余额")
 	if p.has("economy_version"):
 		if p.economy_version != Wallet.Rules.VERSION or not p.get("economy") is Dictionary:
 			return reject("经济版本无效")
@@ -577,6 +579,10 @@ func load_state() -> Variant:
 func load_serial() -> Variant:
 	error="";var path=folder+"/save.json";var s=read_file(path)
 	if s is Dictionary and s.get("profile") is Dictionary:
+		if s.profile.has("economy") and not s.profile.has("economy_version"):
+			blocked = true
+			error = "已有钱包流水但缺少经济版本，已保留原档，未换算余额。"
+			return null
 		if number(s.profile.get("economy_version"), Wallet.Rules.VERSION + 1, 1e12, true):
 			blocked=true;error="这是更新版本的经济存档，已保留原文件。";return null
 		var cosmetics = s.profile.get("cosmetics",{})
@@ -593,7 +599,7 @@ func load_serial() -> Variant:
 		var recovered: Dictionary = migrate_economy(backup)
 		if not recovered.is_empty():error="主存档损坏，已恢复备份。"
 		return recovered if not recovered.is_empty() else null
-	if FileAccess.file_exists(path):blocked=true;error="存档与备份无法读取，已保留原文件。"
+	if FileAccess.file_exists(path) or FileAccess.file_exists(folder+"/save.bak.json"):blocked=true;error="存档与备份无法读取，已保留原文件。"
 	else:error=""
 	return null
 func persist_migration(state: Dictionary) -> bool:

@@ -92,14 +92,22 @@ func run() -> void:
 	for btn in app.main_view.guard_buttons:
 		var id=btn.actor_id
 		if not id in app.model.state.profile.unlocked:
-			check(btn.disabled and find_text(btn,app.model.guard_unlock_hint(id)),"locked guardian requirement visible "+id)
+			var gate: String = app.model.campaign.progression.recruit_after.get(id, "")
+			var number := int(gate.substr(1))
+			var caption := btn.get_node_or_null("RecruitCost") as Label
+			var preview := btn.get_node_or_null("GuardPreview_" + id) as Button
+			check(btn.disabled and caption != null and caption.text == "通关第%d关" % number
+				and "通关第 %d 关" % number in btn.tooltip_text
+				and preview != null and not preview.disabled,
+				"locked guardian keeps a readable prerequisite and independently clickable preview " + id)
 	check(app.ui_theme.get_color("font_disabled_color","Button").a==1,"locked text stays opaque")
 	app.show_levels();await frames()
 	var locked_level: Dictionary = app.model.campaign.levels.G009
 	var locked_cards: Array = app.modal.find_children("*", "Button", true, false).filter(func(button):
 		return button.disabled and button.tooltip_text.begins_with(locked_level.name + "\n"))
 	check(find_text(app.modal, locked_level.name) and locked_cards.size() == 1
-		and "先通关 " + locked_level.unlock_after in locked_cards[0].tooltip_text,
+		and "先通关 第 %d 关" % int(str(locked_level.unlock_after).substr(1)) in locked_cards[0].tooltip_text
+		and not str(locked_level.unlock_after) in locked_cards[0].tooltip_text,
 		"locked campaign level retains its name and prerequisite")
 	await shot("locked_levels");app.close_modal();await frames();await shot("locked_guards")
 	check(not find_text(app.main_view,"道路布局") and not app.s4_menu.has_method("gate_preview"),"no road layout selector remains");await shot("simultaneous_roads")

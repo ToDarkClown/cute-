@@ -42,7 +42,7 @@ func run() -> void:
 	for material in r.materials:check(c.materials[material]==before[material]-r.materials[material],"ingredients deducted exactly once "+material)
 	check(c.meals[r.id]==1 and not app.model.camp_goals.cook_once(r.id),"failed second cook does not duplicate inventory")
 	app.s4_menu.cooking();await frames();check(find(app.modal,"搅拌一次")==null,"manual stirring gate removed")
-	app.close_modal();var previous_message=app.toast.text;app.s4_menu.reports();await press("关闭",true);check(app.toast.text==previous_message,"closing read-only menu never fakes a save")
+	app.close_modal();var previous_message=app.toast.text;app.main_view.find_child("BattleInfo",true,false).pressed.emit();await frames();await press("关闭",true);check(app.toast.text==previous_message,"closing read-only menu never fakes a save")
 	var fresh_wallet: Dictionary = app.model.fresh().profile
 	check(fresh_wallet.coins==6000,"new Economy V3 profile starts with 6000 coins")
 	var root_price: int = app.model.talent_price("roots")
@@ -80,7 +80,7 @@ func run() -> void:
 	app.main_view.refresh();await frames()
 	var forecast: Button=app.main_view.forecast
 	var queue: Array=app.model.wave_queue()
-	check(forecast.text=="第 1/%d 波   ·   %d 只   ›" % [app.model.level().waves.size(),queue.size()]
+	check(forecast.text=="第 1/%d 波 · %d 只 ›" % [app.model.level().waves.size(),queue.size()]
 		and forecast.tooltip_text.begins_with("未来8秒入口预告"),"forecast shows wave, total and the current entry preview")
 	var roster: Control = app.main_view.find_child("RecruitRoster", true, false)
 	check(forecast.get_global_rect().end.y <= roster.get_global_rect().position.y

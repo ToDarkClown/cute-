@@ -1,5 +1,13 @@
 extends SceneTree
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
+
 var app: Node
 var failures: Array[String] = []
 var assertions := 0
@@ -60,9 +68,10 @@ func check_sidebar(view: Control) -> void:
 	var shortcuts := sidebar.get_node("BattleShortcuts") as GridContainer
 	check(bounds.position.y == board.position.y and bounds.end.y == board.end.y,
 		"sidebar aligns with the battlefield top and bottom")
-	check(bounds.end.x == view.start.get_global_rect().end.x
-		and bounds.end.x == view.get_node("MainHelpButton").get_global_rect().end.x,
-		"sidebar, header and start button share a right edge")
+	# The round help control intentionally extends 10 px past the sidebar grid; it uses a separate header margin.
+	var help: Rect2 = view.get_node("MainHelpButton").get_global_rect()
+	check(bounds.end.x == view.start.get_global_rect().end.x and bounds.end.x == 1256
+		and help.end.x == 1266 and help.end.y < bounds.position.y, "sidebar/start align and help retains its header margin")
 	var previous_bottom := bounds.position.y
 	for section in sidebar.get_children():
 		var rect: Rect2 = section.get_global_rect()
@@ -70,89 +79,176 @@ func check_sidebar(view: Control) -> void:
 		check(rect.position.y == previous_bottom + gap and rect.size.x == bounds.size.x,
 			"sidebar section has even spacing and full width: " + str(section.name))
 		previous_bottom = rect.end.y
-	var levels := find_text(shortcuts, "关卡") as Button
-	var reports := find_text(shortcuts, "战报") as Button
-	check(levels != null and reports != null and levels.get_rect().position.y == reports.get_rect().position.y,
-		"levels and reports share the first shortcut row")
+	var levels := find_text(shortcuts, "战役关卡") as Button
+	var info := sidebar.find_child("BattleInfo", true, false) as Button
+	var forecast := sidebar.find_child("WaveForecast", true, false) as Button
+	check(levels != null and find_text(shortcuts, "战报") == null and info != null and info.text == "本局信息"
+		and forecast != null and info.get_global_rect().position.y == forecast.get_global_rect().position.y,
+		"battle info beside forecast replaces permanent report shortcut")
 	for button in shortcuts.get_children():
 		check(bounds.encloses(button.get_global_rect()), "shortcut fits inside the sidebar: " + button.text)
 
 func open_reports() -> bool:
-	var button := find_text(app.main_view, "战报") as Button
-	if button == null:
+	await click(app.main_view.find_child("BattleLevels", true, false).get_global_rect().get_center())
+	var selector := app.modal.find_child("CampaignChapterSelector", true, false) as OptionButton
+	if selector == null:
 		return false
-	await click(button.get_global_rect().get_center())
-	return app.content_body != null
+	selector.select(4)
+	selector.item_selected.emit(4)
+	await frames()
+	var recent := app.modal.find_child("CampaignRecentReports", true, false) as Button
+	if recent == null or not recent.is_visible_in_tree():
+		return false
+	await click(recent.get_global_rect().get_center())
+	return app.content_body != null and find_text(app.modal_actions, "返回选关") != null
+
+func check_loss() -> void:
+	# Lane first; the single most damaging wave globally must not eclipse a heavier combined lane.
+	var rows := [
+		{"wave": 5, "lane": 0, "amount": 4}, {"wave": 3, "lane": 1, "amount": 2},
+		{"wave": 2, "lane": 1, "amount": 2}, {"wave": 0, "lane": 2, "amount": 1},
+		{"wave": 1, "lane": 2, "amount": 3}
+	]
+	var ranked: Dictionary = app.s4_menu.report_loss({"leaks": rows, "contacts": [{"damage": 40}]})
+	check(ranked == {"lane": 1, "wave": 2, "amount": 2, "count": 1, "lane_amount": 4, "lane_count": 2, "total": 12},
+		"A07 tied lanes use hits then index; wave chosen only from that lane")
+	rows.reverse()
+	check(app.s4_menu.report_loss({"leaks": rows}) == ranked, "A07 ranking independent of report order")
+	rows.append({"wave": 3, "lane": 1, "amount": 0})
+	var tied: Dictionary = app.s4_menu.report_loss({"leaks": rows})
+	check(tied.get("wave") == 3 and tied.get("count") == 2 and tied.get("amount") == 2,
+		"A07 wave tie uses number of leaks without inventing loss")
+	for entry in [{}, {"leaks":[]}, {"leaks":[{"wave":0, "lane":0, "amount":0}]},
+			{"leaks":[rows[0], {"wave":1,"lane":1}]}, {"leaks":[{"amount":5, "wave":0}]}, {"leaks":[{"amount":2, "lane":1}]}]:
+		check(app.s4_menu.report_loss(entry).is_empty(), "A07 no worst lane without complete positive loss")
 
 func check_reports(battle: Dictionary) -> void:
+	check_loss()
+	const Snapshot = preload("res://scripts/garden_guard/s7_report_snapshot.gd")
+	var dual := {"kind":"dual", "hp":[0, 5]}
+	for gate in ["G125", "G275"]:
+		var config: Dictionary = app.model.level(gate).mechanics
+		var names: Array = config.dual.names
+		var details := Snapshot.goal_lines(app.model, dual, {"mechanics":config})
+		check(details.size() == 1 and names[0] in details[0] and names[1] in details[0],
+			"A06 dual uses both current basket names " + gate)
+	check(Snapshot.goal_lines(app.model, {"kind":"harvest"}, {"harvest_count":1}) == PackedStringArray(["已收获 1 / 2 株"])
+		and Snapshot.goal_lines(app.model, {"kind":"harvest"}, {}).is_empty(), "A09 no fabricated harvest denominator in legacy record")
 	var profile: Dictionary = app.model.state.profile
 	var original_reports: Array = profile.reports
-	var original_report: Dictionary = battle.report.duplicate(true)
 	profile.reports = []
-	battle.report_saved = true
-	await open_reports()
-	check(find_text(app.content_body, "暂无战报") != null, "empty report page opens from the battlefield")
+	var empty := await open_reports()
+	check(empty and find_text(app.content_body, "暂无战报") != null, "A09 empty archive stays empty during unarchived play")
+	if empty:
+		await screenshot("report_empty")
+		press(KEY_ESCAPE)
+		await frames()
+		check(app.campaign_view.chapter == 4 and app.modal.find_child("CampaignRecentReports", true, false) != null,
+			"A09 empty archive returns to originating chapter")
 	app.close_modal()
-	battle.erase("report_saved")
-	profile.reports = [
-		{"level": "L01", "outcome": "defeat", "commands": [{"id": "focus"}]},
-		{"level": "L02", "outcome": "victory"},
-		{"level": "OLD_LEVEL", "outcome": "victory"},
-	]
+	var leaks := []
 	for wave in range(7):
 		for lane in range(5):
-			battle.report.leaks.append({"wave": wave, "lane": lane, "amount": 1})
-	battle.report.leaks.append({"wave": 0, "lane": 4, "amount": 2})
+			leaks.append({"wave": wave, "lane": lane, "amount": 1})
+	leaks.append({"wave": 0, "lane": 4, "amount": 2})
+	profile.reports = [
+		{"level": "G006", "outcome": "victory", "leaks": leaks, "goal": {"kind":"survive", "result":"success"},
+			"damage": 0, "heal": 9, "shield_absorbed": 4, "tool_hits": 3, "push_distance": 52.5, "seal_absorbed": 1, "harvest": 3},
+		{"level": "L01", "outcome": "defeat", "commands": [{"id": "focus"}]},
+		{"level": "OLD_LEVEL", "outcome": "victory", "goal": {"kind":"dual", "hp":[2, 5]}, "leaks": [],
+			"mechanics":[{"kind":"boss_defeated", "boss":"iron_shell", "wave":4}]},
+	]
 	var before: Dictionary = app.model.state.duplicate(true)
 	for large_text in [false, true]:
 		app.model.state.settings.large_text = large_text
 		app.refresh_text_size()
 		await frames()
-		var opened := await open_reports()
-		check(opened, "report action opens the current battle report")
-		if not opened:
-			break
-		check(app.content_body.get_child_count() == 3, "report list shows at most three cards including current battle")
+		var info := app.main_view.find_child("BattleInfo", true, false) as Button
+		if info != null:
+			await click(info.get_global_rect().get_center())
 		var route_name: String = app.model.level().recipe.name
-		check(find_text(app.content_body.get_child(0), "布阵中") != null and find_text(app.content_body.get_child(0), route_name) != null, "current report shows phase and route name")
-		check(find_text(app.content_body.get_child(1), "未守住") != null and find_text(app.content_body.get_child(2), "守住了") != null, "history distinguishes defeat and victory")
-		if not large_text:
-			await screenshot("report_list")
-		var detail := find_text(app.content_body.get_child(0), "查看详情")
-		if detail == null:
-			check(false, "current battle report has a detail action")
-			break
-		await click(detail.get_global_rect().get_center())
-		check(find_text(app.content_body, "漏防 36 次 · 实际损失 37 点") != null, "detail sums actual leak losses")
-		check(find_text(app.content_body, "第 1 波 · 第 5 路　｜　漏防 2 次 · 损失 3 点") != null, "detail groups repeated leaks by actual wave and lane")
-		var scrollbar: VScrollBar = app.content_scroll.get_v_scroll_bar()
-		check(scrollbar.max_value > scrollbar.page, "long report scrolls with the actions outside the scroll area")
-		var back := find_text(app.modal_actions, "返回战报列表")
-		check(back.get_global_rect().end.y <= app.active_box.get_global_rect().end.y, "back button stays inside the report footer")
-		if large_text:
-			await screenshot("report_detail_large")
-		scrollbar.value = scrollbar.max_value - scrollbar.page
+		check(app.modal_open and find_text(app.content_body, "布阵中") != null and find_text(app.content_body, route_name) != null
+			and app.modal.find_child("ReportLiveData", true, false) != null and find_text(app.content_body, "查看详情") == null,
+			"A06 current phase and route are accessible separately from the archive")
+		press(KEY_ESCAPE)
 		await frames()
-		var last_row := find_text(app.content_body, "第 7 波 · 第 5 路")
-		check(app.content_scroll.get_global_rect().has_point(last_row.get_global_rect().get_center()), "last leak row is reachable by scrolling")
-		await click(back.get_global_rect().get_center())
-		check(app.content_body.get_child_count() == 3, "detail returns to report list")
-		var legacy_detail := find_text(app.content_body.get_child(1), "查看详情")
-		await click(legacy_detail.get_global_rect().get_center())
-		check(find_text(app.content_body, "使用指令　1 次") != null and find_text(app.content_body, "没有漏防记录") != null, "legacy detail does not present a command as a hit")
-		var close := find_text(app.modal_actions, "关闭")
-		await click(close.get_global_rect().get_center())
-		check(not app.modal_open, "report closes using the fixed footer")
-	check(battle == before.battle and profile.reports == before.profile.reports, "viewing reports does not change battle data or history")
-	battle.report = original_report
+		check(not app.modal_open and info != null and info.has_focus(), "A06 close returns to battle info")
+		var opened := await open_reports()
+		check(opened, "A09 campaign CTA opens reports")
+		if not opened:
+			app.close_modal()
+			break
+		check(app.content_body.get_child_count() == 3 and find_text(app.content_body, "布阵中") == null,
+			"A09 exactly three archived rows without active prep")
+		check(find_text(app.content_body.get_child(0), "守住了") != null and find_text(app.content_body.get_child(1), "未守住") != null
+			and find_text(app.content_body.get_child(2), "守住双筐") != null and find_text(app.content_body, "OLD_LEVEL") == null,
+			"A09 victory, defeat and oldest unknown-level snapshot retained without internal IDs")
+		await screenshot("report_list_large" if large_text else "report_list")
+		for index in 3:
+			var detail := app.content_body.find_child("ReportOpen%d" % index, true, false) as Button
+			check(detail != null, "A09 archived row has a detail action")
+			if detail == null:
+				break
+			app.content_scroll.ensure_control_visible(detail)
+			await frames()
+			await click(detail.get_global_rect().get_center())
+			var back := find_text(app.modal_actions, "返回战报列表")
+			check(back != null and back.get_global_rect().end.y <= app.active_box.get_global_rect().end.y,
+				"A09 back is fixed in detail footer")
+			if back == null:
+				break
+			if index == 0:
+				check(find_text(app.content_body, "漏防 36 次 · 实际损失 37 点") != null, "A07 actual leak sum")
+				check(find_text(app.content_body, "第 1 波 · 第 5 路　｜　漏防 2 次 · 损失 3 点") != null, "A07 repeated leaks by wave and lane")
+				var scrollbar: VScrollBar = app.content_scroll.get_v_scroll_bar()
+				check(scrollbar.max_value > scrollbar.page, "long report scrolls independently of actions")
+				if large_text:
+					await screenshot("report_detail_large")
+				scrollbar.value = scrollbar.max_value - scrollbar.page
+				await frames()
+				var last_row := find_text(app.content_body, "第 7 波 · 第 5 路")
+				check(last_row != null and app.content_scroll.get_global_rect().has_point(last_row.get_global_rect().get_center()),
+					"last leak row is reachable by scrolling")
+				check(find_text(app.content_body, "有效伤害　0") != null and find_text(app.content_body, "后推距离　52.5") != null,
+					"zero and fractional recorded values are visible")
+			elif index == 1:
+				check(find_text(app.content_body, "使用指令　1 次") != null and find_text(app.content_body, "漏防与实际损失未记录") != null
+					and find_text(app.content_body, "有效伤害") == null and find_text(app.content_body, "守住仓库") == null,
+					"A09 missing snapshot data is not a hit, zero, or current goal")
+			else:
+				check(find_text(app.content_body, "上路粮筐 2") != null and find_text(app.content_body, "下路粮筐 5") != null
+					and find_text(app.content_body, "漏防 0 次 · 实际损失 0 点") != null
+					and find_text(app.content_body, "第 4 波　厚壳石犰已击败") != null,
+					"A09 third detail uses saved baskets, explicit zero and one-based boss event")
+				await screenshot("report_snapshot_large" if large_text else "report_snapshot")
+			if index == 1:
+				press(KEY_ESCAPE)
+				await frames()
+			else:
+				await click(back.get_global_rect().get_center())
+			var row := app.content_body.find_child("ReportOpen%d" % index, true, false) as Button
+			check(app.content_body.get_child_count() == 3 and row != null and row.has_focus(), "A09 back to same list and row")
+		var close := find_text(app.modal_actions, "返回选关")
+		if close != null:
+			await click(close.get_global_rect().get_center())
+		var recent := app.modal.find_child("CampaignRecentReports", true, false) as Button
+		check(recent != null and recent.has_focus() and app.campaign_view.chapter == 4, "A09 list returns to original chapter and CTA focus")
+		app.close_modal()
+	check(battle == before.battle and profile.reports == before.profile.reports and profile.coins == before.profile.coins
+		and profile.settled == before.profile.settled, "archive views leave battle, history, settlement, and wallet unchanged")
 	profile.reports = original_reports
 	app.model.state.settings.large_text = false
 	app.refresh_text_size()
 	await frames()
 
 func run() -> void:
+	if not "--test-user" in OS.get_cmdline_user_args():
+		quit(2)
+		return
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
 	app.store.folder = "user://combat_ui_isolated"
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames()
 	var model: RefCounted = app.model
@@ -161,10 +257,14 @@ func run() -> void:
 	app.new_mission(false, "G001")
 	await frames()
 	var battle: Dictionary = model.state.battle
+	if "--reports-only" in OS.get_cmdline_user_args():
+		await check_reports(battle)
+		await finish("reports")
+		return
 	check_sidebar(view)
 	await screenshot("battle_sidebar")
-	await click(find_text(view, "关卡").get_global_rect().get_center())
-	check(app.modal_open and find_text(app.modal, "百夜守田") != null, "sidebar levels button opens the campaign")
+	await click(find_text(view, "战役关卡").get_global_rect().get_center())
+	check(app.modal_open and app.modal.find_child("CampaignChapterSelector", true, false) != null, "sidebar levels opens the campaign")
 	app.close_modal()
 	await check_reports(battle)
 	check(find_text(view, "成就") == null, "achievements moved out of the main navigation")
@@ -178,9 +278,9 @@ func run() -> void:
 		check(back is Button and app.content_body.get_child_count() > 1, "achievement list opens and can return to help")
 		if back is Button: await click(back.get_global_rect().get_center())
 	app.close_modal()
-	for removed_entry in ["移除守卫","草案","基地说明"]:
+	for removed_entry in ["移除守卫","草案","基地说明","图鉴"]:
 		check(not find_text(view,removed_entry),"battlefield omits " + removed_entry)
-	for entry in ["设施","图鉴"]:
+	for entry in ["路线设施","战役关卡"]:
 		check(find_text(view,entry) is Button,"battlefield retains " + entry)
 	var skills := find_text(view, "主动技能")
 	check(skills is Button, "the battlefield has an active skills button")
@@ -197,7 +297,9 @@ func run() -> void:
 		if not opened:
 			app.close_modal()
 			continue
-		check(app.active_box.size.y <= 660 and app.active_box.get_global_rect().end.y <= 720, "dialog fits the viewport")
+		# Content modals leave at least 20 logical pixels on both sides of the 720 px viewport.
+		var modal_rect: Rect2 = app.active_box.get_global_rect()
+		check(modal_rect.size.y <= 680 and modal_rect.position.y >= 20 and modal_rect.end.y <= 700, "dialog fits the viewport")
 		check(app.content_scroll.get_v_scroll_bar().max_value >= app.content_scroll.get_v_scroll_bar().page, "dialog can scroll when necessary")
 		if screen == app.s4_menu.tools:
 			await screenshot("tools_cards")
@@ -236,19 +338,19 @@ func run() -> void:
 	check(model.state.profile.coins == coins_before + expected_coins,
 		"victory coins are already credited while the animation plays")
 	await create_timer(0.40).timeout
-	var celebrant = view.nodes[winning_guard.id]
-	check(celebrant.position == model.pad_position(winning_guard.pad)
+	var celebrant = view.nodes.get(winning_guard.id)
+	check(celebrant != null and celebrant.position == model.pad_position(winning_guard.pad)
 		and celebrant.sprite.position.y + celebrant.foot_offset * celebrant.sprite.scale.y < celebrant.ground_y,
 		"a surviving guardian jumps without moving its sort anchor")
-	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "金币 +%d" % expected_coins) != null,
+	check(not app.resource_badges.visible and find_text(app.battle_result_effect, "通关奖励 +%d" % expected_coins) != null,
 		"the victory banner shows the coin reward without overlapping floating balances")
 	await screenshot("victory_feedback")
 	press(KEY_SPACE)
 	await frames()
 	check(app.battle_result_effect == null and model.state.profile.coins == coins_before + expected_coins,
 		"skipping victory feedback clears the effect and preserves the single payout")
-	check(app.modal_open and app.modal_actions.get_child_count() == 2 and app.modal_actions.get_child(0).text == "原路重试"
-		and app.modal_actions.get_child(1).text == "下一关", "next level is the rightmost action")
+	check(app.modal_open and app.modal_actions.get_child_count() == 3 and app.modal_actions.get_child(0).text == "原路重试"
+		and app.modal_actions.get_child(1).text == "返回选关" and app.modal_actions.get_child(2).text == "下一关", "next level is the rightmost action")
 	var result_center: Vector2 = app.active_box.get_global_rect().get_center()
 	var board_center: Vector2 = view.board.get_global_rect().get_center()
 	check(result_center.distance_to(board_center) < 1, "battle result is centered on the board")
@@ -285,8 +387,15 @@ func run() -> void:
 		and not app.toast_back.get_rect().intersects(view.speed_button.get_rect()), "large-text notice stays docked beside combat buttons")
 	var shop: Button = view.get_node("CosmeticShopButton")
 	var arcade: Button = view.get_node("ArcadeMenuButton")
-	check(shop.icon != null and arcade.icon != null and shop.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT
-		and arcade.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT, "shop and arcade have leading icons")
+	const Journal = preload("res://scripts/garden_guard/s8_journal_ui.gd")
+	# Journal paints the shirt before the text and mounts the gamepad in a separate leading badge.
+	var gamepad := false
+	for art in arcade.find_children("*", "TextureRect", true, false):
+		if art.texture != null and art.texture == Journal.texture("color/gamepad"):
+			gamepad = art.is_visible_in_tree() and art.get_global_rect().end.x < arcade.get_global_rect().get_center().x
+	check(shop.get_meta("centered_icon_bound", false) and shop.get_meta("centered_icon_id", "") == "color/shirt"
+		and Journal.texture("color/shirt") != null and shop.get_theme_stylebox("normal").content_margin_left >= 20 and gamepad,
+		"shop and arcade have leading icons")
 	for button in [shop, arcade]:
 		var overlaps := false
 		for other in view.get_children():
@@ -294,6 +403,17 @@ func run() -> void:
 				overlaps = true
 		check(not overlaps, "navigation icon button fits with large text: " + button.text)
 
+	# First deployment correctly locks Q/W. Earn their requirements in the fixture, then start a fresh snapshot.
+	check(not model.tool_open("whistle_focus") and not model.tool_open("radish_aid"), "new player has no early skill access")
+	for skill in ["whistle_focus", "radish_aid"]:
+		var gate: String = model.campaign.progression.tools_after[skill]
+		if not gate in model.state.profile.cleared:
+			model.state.profile.cleared.append(gate)
+	check(not model.tool_open("whistle_focus") and not model.tool_open("radish_aid"), "current deployment keeps its permissions")
+	app.new_mission(false, "G001")
+	battle = model.state.battle
+	await frames()
+	check(model.tool_open("whistle_focus") and model.tool_open("radish_aid"), "both skills open on the next deployment")
 	model.farm(0)
 	var food: int = battle.food
 	var recruit: Button = view.guard_buttons.filter(func(button): return button.actor_id == "bigmouth")[0]
@@ -341,8 +461,11 @@ func run() -> void:
 	check(battle.commands_left == 0, "empty charges cannot be spent")
 
 	if not "G010" in model.state.profile.cleared:model.state.profile.cleared.append("G010")
-	if not "longneck" in model.state.profile.unlocked:model.state.profile.unlocked.append("longneck")
-	model.campaign.overrides.G011=model.campaign.base_level("G011")
+	var recruit_gate: String = model.campaign.progression.recruit_after.longneck
+	if recruit_gate not in model.state.profile.cleared:
+		model.state.profile.cleared.append(recruit_gate)
+	# Pin the S5 trial revisions. Their authored successors have different spawn schedules.
+	model.campaign.overrides.G011=model.campaign.base_level("G011", 1)
 	model.campaign.cached_levels.erase("G011")
 	app.new_mission(false,"G011")
 	model.state.battle.wave=1
@@ -354,13 +477,14 @@ func run() -> void:
 	await frames()
 	check(find_text(app.content_body,"0.00s 果壳投筐怪 · 远投 10 物理")!=null,"wave details show the named pilot spawn")
 	app.close_modal()
-	check(model.place("longneck",1),"place a pilot target")
+	check(model.can_recruit("longneck") and model.place("longneck",1),"place a pilot target after clearing its recruitment gate")
 	check(model.start_wave(),"start pilot for native feedback")
 	app.paused=true
 	model.tick()
 	await frames()
 	check(not view.throw_preview.visible and view.entry_cues.visible,"live cue replaces prep preview")
-	check(view.nodes[model.state.battle.enemies[0].id].sprite.animation=="windup","battle actor plays the new windup art")
+	check(not model.state.battle.enemies.is_empty() and view.nodes.has(model.state.battle.enemies[0].id)
+		and view.nodes[model.state.battle.enemies[0].id].sprite.animation=="windup","battle actor plays the new windup art")
 	await screenshot("shell_thrower_windup")
 	for i in range(24):model.tick()
 	await frames()
@@ -390,7 +514,7 @@ func run() -> void:
 			"replay keeps the current route and seed")
 
 	if not "G031" in model.state.profile.cleared:model.state.profile.cleared.append("G031")
-	model.campaign.overrides.G032=model.campaign.base_level("G032")
+	model.campaign.overrides.G032=model.campaign.base_level("G032", 1)
 	model.campaign.cached_levels.erase("G032")
 	app.new_mission(false,"G032")
 	model.state.battle.wave=3
@@ -413,6 +537,9 @@ func run() -> void:
 	check(flight_seen and throw_damage==10,"the reported formation sees a launched seed and 10 damage after physical resistance")
 
 	if not "G099" in model.state.profile.cleared:model.state.profile.cleared.append("G099")
+	# Revision 2 is the authored single armored thrower finale, not today's regional boss.
+	model.campaign.overrides.G100=model.campaign.base_level("G100", 2)
+	model.campaign.cached_levels.erase("G100")
 	app.new_mission(false,"G100")
 	model.state.battle.wave=model.level().waves.size()-1
 	await frames()
@@ -424,8 +551,10 @@ func run() -> void:
 	app.close_modal()
 	check(model.place("longneck",1) and model.start_wave(),"start G100 to inspect the armored actor")
 	app.paused=true
-	var first_thrower: Dictionary=model.wave_queue().filter(func(s):return s.enemy=="shell_thrower")[0]
-	for i in range(first_thrower.at_tick+1):model.tick()
+	var finale: Array = model.wave_queue().filter(func(s):return s.enemy=="shell_thrower")
+	check(finale.size() == 1, "the selected finale actually contains one armored thrower")
+	if not finale.is_empty():
+		for i in range(finale[0].at_tick+1):model.tick()
 	await frames()
 	var armored: Array=model.state.battle.enemies.filter(func(e):return e.actor=="shell_thrower")
 	check(not armored.is_empty() and view.nodes[armored[0].id].armor==10,"armored thrower has its battle badge")
@@ -445,7 +574,7 @@ func run() -> void:
 	await create_timer(0.52).timeout
 	await screenshot("defeat_feedback")
 	await create_timer(1.05).timeout
-	check(app.battle_result_effect == null and app.modal_open and find_text(app.active_box, "守护失败") != null,
+	check(app.battle_result_effect == null and app.modal_open and find_text(app.active_box, "守护未完成") != null,
 		"defeat automatically opens the result dialog when feedback finishes")
 	var retry := find_text(app.modal_actions, "原路重试")
 	check(retry is Button, "defeat offers a same-route retry")
@@ -461,7 +590,7 @@ func run() -> void:
 	app.start_or_resume()
 	var gentle: Control = app.battle_result_effect
 	check(gentle != null and gentle.reduced_motion and gentle.duration < 1.0
-		and find_text(gentle, "成熟作物不足") != null, "reduced motion keeps the harvest failure reason in a shorter effect")
+		and find_text(gentle, "收获不足") != null, "reduced motion keeps the harvest failure reason in a shorter effect")
 	if gentle != null:
 		await click(gentle.center)
 	check(app.battle_result_effect == null and app.modal_open, "a click skips the reduced-motion effect")
@@ -485,9 +614,12 @@ func run() -> void:
 	app.switch_mode("main")
 	check(app.battle_result_effect == null and app.modal_open, "returning to a completed mission opens the summary without replay")
 
+	await finish("combat_ui_feedback")
+
+func finish(scope: String) -> void:
 	await frames()
 	app.audio.stop_all()
-	var result := {"assertions": assertions, "failures": failures}
+	var result := {"scope": scope, "assertions": assertions, "failures": failures}
 	var report := FileAccess.open(OS.get_cmdline_user_args()[0], FileAccess.WRITE)
 	report.store_string(JSON.stringify(result))
 	report.close()

@@ -14,6 +14,15 @@ static func validate(m: RefCounted,b: Dictionary) -> String:
 	if level.has("tuning_revision") and not tuned:return "v2数值版本不支持"
 	if not b.get("balance_snapshot") is Dictionary:return "v2属性快照缺失"
 	var snapshot: Dictionary = b.balance_snapshot.duplicate()
+	if snapshot.has("regional_boss_block_revision"):
+		var config_snapshot: Variant = level.get("mechanics", {})
+		if not config_snapshot is Dictionary or not config_snapshot.get("boss") is Dictionary \
+				or not config_snapshot.boss.get("id") is String or not level.get("id") is String \
+				or level.get("campaign_rules") != 2 or not snapshot.has("single_block_rules") \
+				or snapshot.regional_boss_block_revision != Balance.REGIONAL_BOSS_BLOCK \
+				or Balance.regional_boss_block_mode_for_level(level.id, config_snapshot.boss.id).is_empty():
+			return "区域首领阻挡规则快照无效"
+		snapshot.erase("regional_boss_block_revision")
 	if snapshot.has("single_block_rules"):
 		if snapshot.single_block_rules != Balance.single_block_config():
 			return "阻挡规则快照无效"

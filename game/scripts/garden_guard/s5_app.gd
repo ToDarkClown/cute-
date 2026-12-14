@@ -25,6 +25,7 @@ const MAP_EDITOR = "res://scripts/garden_guard/s5_map_editor.gd"
 const CampaignView=preload("res://scripts/garden_guard/s5_campaign_view.gd")
 const ResourceFloat=preload("res://scripts/garden_guard/s5_resource_float.gd")
 const CoinCount=preload("res://scripts/garden_guard/s5_coin_count.gd")
+const ResultSummary = preload("res://scripts/garden_guard/s7_campaign_result.gd")
 const BattleResultEffect=preload("res://scripts/garden_guard/s5_battle_result_effect.gd")
 const NoticeStyle=preload("res://scripts/garden_guard/s5_notice_style.gd")
 const UiKit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
@@ -113,6 +114,9 @@ var notice_layer: CanvasLayer
 var toast_back: Panel
 var field_notice_icon: TextureRect
 var center_modal_on_board := false
+var modal_back: Callable = Callable()
+var growth_retry_after := 0
+var growth_toast := {}
 var modal_fit_queued := false
 var notice_priority := 0
 var interrupted_achievement := ""
@@ -164,16 +168,23 @@ func select_typing_companion(id: String) -> bool:
 	# Explicitly picking that cat must also replace the stale preference.
 	if id == view.actor_id and id == settings.get(view.Actors.SAVE_KEY, view.Actors.DEFAULT):
 		return true
-	var canvas: Vector2i = view.canvas
-	if id != view.actor_id and not view.set_actor(art, id):
+	# Reject an already blocked profile before replacing the live rig.
+	if not preview and (store.blocked or save_failure or model.terminal_payment_pending):
+		if_storage_error()
 		return false
+	var canvas: Vector2i = view.canvas
+	var unavailable := "伙伴素材加载失败，请重新导入资源后重试" if OS.has_feature("editor") else "伙伴素材加载失败，请检查游戏文件"
+	if id != view.actor_id and not view.set_actor(art, id, false):
+		notify(unavailable)
+		return false
+	if toast.visible and toast.text == unavailable:
+		clear_notice()
 	typing_rhythm_held.clear()
 	settings[view.Actors.SAVE_KEY] = id
 	if view.canvas != canvas:
 		apply_mode()
 	update_passthrough()
-	commit("", "")
-	return true
+	return commit("", "")
 
 func set_typing_feedback_level(level: String) -> bool:
 	if not typing_mode() or level not in Model.TYPING_FEEDBACK_LEVELS:
@@ -796,6 +807,10 @@ func show_resource_changes() -> void:
 	resource_badges.visible=not quiet_pet and not card_stage and not is_instance_valid(battle_result_effect) and (not slot_open or is_instance_valid(slot_stake_badge))
 	if not resource_badges.visible or slot_open:return
 	if not small_mode() and food_delta!=0:resource_badge("粮",food_delta)
+	# Skip can finish the animation before the first wallet observation. The campaign
+	# sheet already shows the posted amount; the baseline above still advances.
+	if coin_delta > 0 and not small_mode() and modal_open and is_instance_valid(content_body) and content_body.has_node("ResultDetails"):
+		return
 	# 结算页自己有一套金币演出，结算纸面上不再叠浮动数字。
 	var result_page: bool = bool(desktop_view.get("result_page_open")) and not model.state.camp.get("activity_result", {}).is_empty()
 	if coin_delta!=0 and not result_page and not (small_mode() and not model.state.camp.get("activity_result", {}).is_empty()):
@@ -1641,6 +1656,69 @@ func quit_game() -> void:
 	remember_window()
 	if not flush_save():paused=true;show_storage_problem();return
 	super.quit_game()
+# Keep test profiles out of the normal recovery list. Normal builds retain the
+# historic numeric suffix so independent profiles from earlier builds are found.
+func _independent_prefix() -> String:
+	if economy_dev != null:
+		return economy_dev.folder + "/recovery_"
+	return "user://garden_guard_recovery_test_" if "--test-user" in OS.get_cmdline_user_args() else "user://garden_guard_recovery_"
+
+func _latest_independent() -> String:
+	if not store.blocked or preview:
+		return ""
+	var prefix := _independent_prefix()
+	var parent := DirAccess.open(prefix.get_base_dir())
+	if parent == null:
+		return ""
+	var latest := 0
+	for name in parent.get_directories():
+		if not name.begins_with(prefix.get_file()) or parent.is_link(name):
+			continue
+		var suffix := name.trim_prefix(prefix.get_file())
+		if suffix.is_valid_int() and suffix == str(suffix.to_int()) and suffix.to_int() > latest:
+			latest = suffix.to_int()
+	return prefix + str(latest) if latest > 0 else ""
+
+func _resume_independent(path: String) -> void:
+	# Never silently select an older/partially readable save. An explicit click
+	# chooses only the latest independent profile and never writes to the primary.
+	if path.is_empty() or path != _latest_independent():
+		return
+	var candidate := Store.new()
+	candidate.folder = path
+	var loaded: Variant = candidate.load_state() if candidate.lock_profile() else null
+	if not loaded is Dictionary or candidate.blocked or not candidate.error.is_empty():
+		notify("独立新档无法安全读取，已保留原文件。")
+		return
+	if not candidate.persist_migration(loaded):
+		notify("独立新档迁移未完成，已保留原文件。")
+		return
+	store = candidate
+	save_failure = false
+	autosave_error = false
+	pending_save = {}
+	model.terminal_payment_pending = false
+	model.camp_goals.auto_retry_after.clear()
+	model.state = loaded
+	atmosphere_weather.restore(model.state.battle)
+	model.state.camp.pet_held = false
+	if model.state.mode == "desktop":
+		model.state.mode = "garden"
+	if model.state.battle.is_empty():
+		model.start_mission(false, model.campaign.ids().front())
+	close_modal()
+	paused = model.state.battle.phase == "battle"
+	accumulator = 0.0
+	refresh_text_size()
+	update_audio_mix()
+	apply_mode()
+	if not small_mode():
+		if model.state.battle.phase == "reward":
+			show_reward()
+		elif model.state.battle.phase in ["defeat", "victory"]:
+			show_result()
+	notify("已继续独立新档，原存档未改动")
+
 func show_storage_problem() -> void:
 	paused=true
 	if card_stage:close_modal()
@@ -1670,10 +1748,22 @@ func show_storage_problem() -> void:
 		else:
 			save_failure = true
 			show_storage_problem())
+	var previous := _latest_independent()
+	if not previous.is_empty():
+		s4_menu.choice(issue,"继续上次独立新档",_resume_independent.bind(previous))
 	var recovery=s4_menu.info_card(body,"使用独立新档","保留原存档文件，另开一份全新进度。")
 	s4_menu.choice(recovery,"保留原档，使用独立新档",func():
-		var recovery_path: String = "user://garden_guard_recovery" if economy_dev == null else economy_dev.folder + "/recovery"
-		store.folder="%s_%d" % [recovery_path, int(Time.get_unix_time_from_system())];store.blocked=false;store.lock_profile();save_failure=false;autosave_error=false;pending_save={}
+		var prefix := _independent_prefix()
+		var stamp := int(Time.get_unix_time_from_system())
+		while DirAccess.dir_exists_absolute(prefix + str(stamp)):
+			stamp += 1
+		var next_store := Store.new()
+		next_store.folder = prefix + str(stamp)
+		if not next_store.lock_profile():
+			notify(next_store.error)
+			return
+		store = next_store
+		save_failure=false;autosave_error=false;pending_save={}
 		model.terminal_payment_pending = false
 		model.camp_goals.auto_retry_after.clear()
 		model.state = model.fresh()
@@ -1725,6 +1815,7 @@ func show_notice(message: String, battle_failure: bool) -> void:
 		if notice_priority == 1:
 			interrupted_achievement = toast.text
 	notice_priority = priority
+	growth_toast = {}
 	toast.text=message
 	if battle_failure:
 		toast.set_meta("battle_failure", true)
@@ -1736,6 +1827,7 @@ func show_notice(message: String, battle_failure: bool) -> void:
 	update_passthrough()
 
 func clear_notice() -> void:
+	growth_toast = {}
 	toast_time=0
 	notice_priority=0
 	toast.text=""
@@ -1992,7 +2084,7 @@ func launch_arcade_activity(entry: Dictionary, stage: int, source: String) -> vo
 	close_modal()
 	arcade_source = source
 	if source == "hub":
-		arcade_hub.leave()
+		arcade_hub.leave(entry.id)
 	apply_mode(opening_position)
 	commit("", "click", false)
 	if not companion_window.has_focus():companion_window.grab_focus()
@@ -2473,6 +2565,52 @@ func export_economy_statistics() -> void:
 		print("Economy report: ", path)
 		notify("经济统计已提交导出")
 
+# If a dialog or another toast interrupts this frame, keep its ID unread.
+func dispatch_growth_toast() -> void:
+	var item: Dictionary = model.pending_growth_notices([], true)
+	if item.is_empty():
+		growth_retry_after = Time.get_ticks_msec() + 3000
+		return
+	notify(item.message)
+	if toast.visible and toast.text == item.message:
+		growth_toast = item
+		growth_toast.frame = Engine.get_process_frames()
+
+func confirm_growth_toast() -> void:
+	if growth_toast.is_empty() or Engine.get_process_frames() <= int(growth_toast.frame):
+		return
+	if toast.is_visible_in_tree() and toast.text == growth_toast.message and toast.size.y > 0:
+		if model.take_growth_notices(growth_toast.ids).is_empty():
+			growth_retry_after = Time.get_ticks_msec() + 3000
+	growth_toast = {}
+
+# Only the notification dispatcher may acknowledge a fully visible, committed result.
+# Reading, laying out, expanding, and returning to the sheet are all side-effect free.
+func dispatch_result_notices() -> void:
+	var b: Dictionary = model.state.battle
+	if b.get("phase") != "victory" or b.id not in model.state.profile.settled \
+			or not is_instance_valid(content_body) or not is_instance_valid(content_scroll):
+		return
+	var summary := content_body.get_node_or_null("ResultOpened") as Label
+	if summary == null or not summary.is_visible_in_tree() or summary.get_meta("mission_id") != b.id:
+		return
+	var rows: Array[Label] = [summary]
+	var details := content_body.get_node_or_null("ResultDetails") as VBoxContainer
+	if details != null and details.is_visible_in_tree():
+		for row in details.get_children():
+			if row is Label and row.has_meta("notice_ids"):
+				rows.append(row)
+	var shown: Array = []
+	for row in rows:
+		if Engine.get_process_frames() > int(row.get_meta("created_frame")) and row.size.y > 0 \
+				and row.is_visible_in_tree() and content_scroll.get_global_rect().grow(1).encloses(row.get_global_rect()):
+			shown.append_array(row.get_meta("notice_ids"))
+	if shown.is_empty() or not shown.any(func(id): return id in model.state.profile.growth_notices):
+		return
+	# A failed read acknowledgement rolls back the queue, not the already paid battle.
+	if model.take_growth_notices(shown).is_empty():
+		growth_retry_after = Time.get_ticks_msec() + 3000
+
 func _process(dt: float) -> void:
 	if main_view==null:return
 	update_garden_presentation()
@@ -2574,6 +2712,17 @@ func _process(dt: float) -> void:
 			accumulator = battle_clock.accumulator
 	show_resource_changes()
 	refresh_timer+=dt;save_timer+=dt;toast_time-=dt;toast.visible=toast_time>0;toast_back.visible=toast.visible
+	var growth_ready: bool = visible and not small_mode() and not minimized_to_tray and not arcade_hub_open \
+		and not preview and not store.blocked and not save_failure and not model.terminal_payment_pending \
+		and not model.state.profile.growth_notices.is_empty() and model.trial_level.is_empty() \
+		and main_view.is_visible_in_tree() and not (is_instance_valid(editor_layer) and editor_layer.visible) \
+		and not model.state.battle.get("growth_preview", false) and not model.state.battle.get("editor_preview", false) \
+		and not model.campaign.sample_entries.has(model.state.battle.get("level", "")) and Time.get_ticks_msec() >= growth_retry_after \
+		and editor_test_backup.is_empty() and not is_instance_valid(battle_result_effect)
+	if growth_ready and modal_open:
+		dispatch_result_notices()
+	elif growth_ready and not growth_toast.is_empty():
+		confirm_growth_toast()
 	var tips: Array=model.state.profile.achievement_tips
 	if visible and not is_instance_valid(battle_result_effect) and not typing_mode() and editor_test_backup.is_empty() and toast_time<=0 and (not desktop_view.activity_open() or arcade_achievement_slot()):
 		if not interrupted_achievement.is_empty():
@@ -2584,10 +2733,8 @@ func _process(dt: float) -> void:
 			for entry in model.Progress.ACHIEVEMENTS:
 				if entry[0]==id:notify("成就达成 · "+entry[1]);break
 			request_save()
-		elif not small_mode() and not store.blocked and not save_failure:
-			var growth_notice: String = model.take_growth_notices()
-			if not growth_notice.is_empty():
-				notify(growth_notice)
+		elif growth_ready and not modal_open and model.state.battle.get("phase") != "battle":
+			dispatch_growth_toast()
 	window_check_timer+=dt
 	if window_check_timer>=1:window_check_timer=0;clamp_window()
 	if refresh_timer>=.1:refresh_timer=0;refresh_active_views();update_passthrough()
@@ -2728,7 +2875,7 @@ func open_content_modal(title: String, dismiss: bool, width: float, fixed_height
 	content_layout.add_child(modal_actions)
 	if dismiss:
 		modal_actions.alignment=BoxContainer.ALIGNMENT_END
-		var close_button=button(modal_actions,"关闭",Rect2(),close_modal)
+		var close_button=button(modal_actions,"关闭",Rect2(),back_or_close_modal)
 		close_button.custom_minimum_size=Vector2(128,42)
 		if journal:
 			close_button.theme_type_variation = "JournalSecondary"
@@ -2768,7 +2915,7 @@ func build_content_heading(title: String, dismiss: bool, journal: bool) -> void:
 	right_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(right_pad)
 	if dismiss:
-		var close := UiKit.Journal.close_button(close_modal)
+		var close := UiKit.Journal.close_button(back_or_close_modal)
 		close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(close)
 
@@ -2792,7 +2939,8 @@ func fit_content_modal() -> void:
 	var scroll_style := content_scroll.get_theme_stylebox("panel")
 	var scroll_pad := ceilf(scroll_style.get_minimum_size().y) + 2.0 if scroll_style != null else 0.0
 	var fixed_height := fixed_content_height()
-	var body_height := maxf(44.0, fixed_height - chrome) if fixed_height > 0.0 else minf(content_body.get_combined_minimum_size().y + scroll_pad, maxf(44.0, 680.0 - chrome))
+	var max_height: float = main_view.board.size.y - 18.0 if center_modal_on_board else 680.0
+	var body_height := maxf(44.0, fixed_height - chrome) if fixed_height > 0.0 else minf(content_body.get_combined_minimum_size().y + scroll_pad, maxf(44.0, max_height - chrome))
 	var height := chrome + body_height
 	content_scroll.custom_minimum_size.y=body_height
 	content_layout.size.y=height-30.0
@@ -2805,12 +2953,14 @@ func fit_content_modal() -> void:
 	if toast.visible and active_box.get_rect()!=previous_bounds:
 		layout_notice()
 
-func confirm(message: String, action: Callable) -> void:
+func confirm(message: String, action: Callable, cancel: Callable = Callable()) -> void:
 	var body=s4_menu.page("确认",false,false,460)
+	if cancel.is_valid():
+		modal_back = cancel
 	s4_menu.info_card(body,"请确认操作",message)
 	var row=modal_actions
 	s4_menu.menu_button(row,"确认",func():close_modal();action.call(),"confirm_button")
-	s4_menu.menu_button(row,"取消",close_modal,"cancel_button")
+	s4_menu.menu_button(row,"取消",back_or_close_modal,"cancel_button")
 
 func open_companion_menu(title: String, dismiss: bool, height: int, show_quit: bool = false, show_close_button: bool = true) -> VBoxContainer:
 	reset_modal(companion_menu)
@@ -3039,7 +3189,17 @@ func reset_modal(host: Node) -> void:
 	sync_typing_input(false)
 	modal.show()
 
+# A child page opts in after opening; all other dialogs keep their original close behavior.
+func back_or_close_modal() -> void:
+	var back := modal_back
+	modal_back = Callable()
+	if back.is_valid():
+		back.call()
+	else:
+		close_modal()
+
 func clear_modal_contents() -> void:
+	modal_back = Callable()
 	interface_request += 1
 	clear_battle_result()
 	card_opening=null
@@ -3125,7 +3285,7 @@ func show_card_pack_shop(source: String = "") -> void:
 		arcade_source = source
 		card_stage=true
 		if arcade_hub_open:
-			arcade_hub.leave()
+			arcade_hub.leave("play_pack")
 		apply_mode(opening_position)
 		if not get_window().has_focus():get_window().grab_focus()
 	active_box=null
@@ -3293,7 +3453,12 @@ func play_battle_result() -> void:
 			detail += "  ·  通关奖励 +%d" % coins
 	else:
 		detail = defeat_reason(battle)
-	var focus: Vector2 = Vector2.ZERO if won else main_view.defeat_focus()
+	var focus := Vector2.ZERO
+	var goal: Dictionary = battle.get("goal", {})
+	var missing_basket: bool = goal.get("result") == "basket_lost" and goal.get("hp", []).size() != 2
+	var missing_cart: bool = goal.get("result") == "cart_lost" and not goal.get("cart", {}).has("distance")
+	if not won and not missing_basket and not missing_cart:
+		focus = main_view.defeat_focus()
 	effect.play(won, detail, main_view.board.get_rect(), focus, guards, model.state.settings.reduced_motion, model.state.settings.large_text)
 	effect.finished.connect(finish_battle_result.bind(battle, battle.phase), CONNECT_ONE_SHOT)
 	audio.current = "result"
@@ -3316,22 +3481,7 @@ func finish_battle_result(battle: Dictionary, phase: String) -> void:
 		show_result()
 
 func defeat_reason(battle: Dictionary) -> String:
-	var goal: Dictionary = battle.get("goal", {})
-	match goal.get("result", ""):
-		"failed_harvest":
-			if battle.get("mechanics", {}).has("orders"):
-				return "订单未交齐 · 还缺 " + main_view.MechanismUI.order_missing(model, battle)
-			return "成熟作物不足 · 已收获 %d / 2 株" % battle.harvest_count
-		"cart_lost": return "运菜车被破坏"
-		"boss_escaped": return "首领突破防线"
-		"basket_lost":
-			var dual: Dictionary = battle.get("mechanics", {}).get("dual", {})
-			if not dual.is_empty():
-				return "两只粮筐失守" if goal.hp[0] <= 0 and goal.hp[1] <= 0 else dual.names[0 if goal.hp[0] <= 0 else 1] + "失守"
-			if goal.hp[0] <= 0 and goal.hp[1] <= 0:
-				return "上下路粮筐失守"
-			return "上路粮筐失守" if goal.hp[0] <= 0 else "下路粮筐失守"
-	return "萝卜仓失守"
+	return ResultSummary.failure(model, battle).title
 
 func result_coins(battle: Dictionary) -> int:
 	var original: int = battle.get("coins_earned", model.Progress.CLEAR_COINS if model.state.profile.last_coin_mission == battle.id else 0)
@@ -3339,108 +3489,150 @@ func result_coins(battle: Dictionary) -> int:
 
 func show_result() -> void:
 	var battle: Dictionary = model.state.battle
+	if battle.get("phase") not in ["victory", "defeat"]:
+		return
+	if not preview and (save_failure or store.blocked or model.terminal_payment_pending):
+		show_storage_problem()
+		return
 	var won: bool = battle.phase == "victory"
-	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成 · " + defeat_reason(battle), false, false, 650, true)
+	if won and not battle_result_is_available(battle):
+		return
+	# Also retire any already-spawned float when reopening from growth or a briefing.
+	if not small_mode():
+		dismiss_resource_floats()
+	var body: VBoxContainer = s4_menu.page("守护胜利" if won else "守护未完成", false, false, 670, true)
 	center_modal_on_board = true
 	modal_actions.alignment = BoxContainer.ALIGNMENT_END
 	build_battle_result_content(body, battle, won)
 	build_battle_result_actions(won)
 
 func build_battle_result_content(body: VBoxContainer, b: Dictionary, won: bool) -> void:
-	var hero := HBoxContainer.new()
-	hero.add_theme_constant_override("separation", 10)
-	body.add_child(hero)
-	var plate := UiKit.Journal.fixed_art("tile_leaf" if won else "tile_rose", Vector2(46, 46))
-	hero.add_child(plate)
-	var mark := TextureRect.new()
-	mark.texture = UiKit.Journal.texture("color/trophy" if won else "color/warning")
-	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	plate.add_child(mark)
-	mark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mark.offset_left = 7
-	mark.offset_right = -8
-	mark.offset_top = 7
-	mark.offset_bottom = -9
-	var hero_copy := VBoxContainer.new()
-	hero_copy.add_theme_constant_override("separation", 2)
-	hero_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hero_copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hero.add_child(hero_copy)
-	var hero_title := Label.new()
-	hero_title.text = "守护成功" if won else "本次守护未完成"
-	hero_title.theme_type_variation = "SectionTitle"
-	hero_copy.add_child(hero_title)
-	var hero_note := Label.new()
-	hero_note.text = "第 %d 波 · 击败 %d 位 · 漏菜 %d 位" % [int(b.get("wave", 0)) + 1, int(b.get("kills", 0)), int(b.get("leaks", 0))]
-	hero_note.theme_type_variation = "Meta"
-	hero_copy.add_child(hero_note)
-	var state_pill := Label.new()
-	state_pill.text = "胜利" if won else "未完成"
-	state_pill.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	state_pill.custom_minimum_size = Vector2(64, 26)
-	state_pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	state_pill.add_theme_font_size_override("font_size", 13 + (2 if model.state.settings.large_text else 0))
-	state_pill.add_theme_stylebox_override("normal", UiKit.Journal.style("pill_leaf" if won else "pill_rose"))
-	state_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hero.add_child(state_pill)
-	var summary=s4_menu.info_card(body,model.level().name,"路线 %s · 赶走 %d 位 · 漏菜 %d 位" % [b.get("route",{}).get("recipe_id","原阶段"),b.kills,b.leaks],art.texture("s4_report"),Color("e7edce") if won else Color("f9e8de"),12,Color("665447"),"panel_paper_stitch")
-	if model.is_s5():
-		var progress: String = main_view.MechanismUI.progress_text(model, b, false)
-		if progress.is_empty():
-			progress = {"survive":"仓库生命 %d/10" % b.hp,"harvest":"真实收获 %d/2株" % b.harvest_count,"escort":"运菜车 %d/6" % b.goal.cart.hp,"dual":"上下路粮筐 "+str(b.goal.hp)}[b.goal.kind]
-		s4_menu.text(summary, progress, 20)
-	var feedback: String=b.get("feedback","")
-	var coins := result_coins(b)
-	if not won:
-		s4_menu.text(summary, "完成 %d / %d 波 · 击败 %d 位来客" % [b.grown_waves.size(), model.level().waves.size(), b.kills])
-		s4_menu.text(summary, "本次获得 %s 金币" % model.Economy.format(coins), 21).add_theme_color_override("font_color", UiKit.COIN_INK)
-	if won and b.id in model.state.profile.settled:
-		var quote: Dictionary = b.get("economy_quote", {"base":coins, "chapter":0, "replay":0})
-		var planned: int = quote.base + quote.chapter + quote.replay
-		var parts: Array[String] = []
-		if quote.base > 0:parts.append("首胜 "+model.Economy.format(quote.base))
-		if quote.chapter > 0:parts.append("章末 "+model.Economy.format(quote.chapter))
-		if quote.replay > 0:parts.append("重打 "+model.Economy.format(quote.replay))
-		if not parts.is_empty():
-			s4_menu.text(summary, " · ".join(parts)).add_theme_color_override("font_color", UiKit.COIN_INK)
-		var coin_summary: Label = s4_menu.text(summary,"到账 +%s  ·  余额 %s%s" % [model.Economy.format(coins),
-			model.Economy.format(model.state.profile.coins), " · 余额封顶" if coins < planned else ""],21)
-		coin_summary.add_theme_color_override("font_color", UiKit.COIN_INK)
-	if not feedback.is_empty():s4_menu.text(summary,feedback)
-	if won and b.get("first_clear", false) and model.campaign.positions.has(b.level):
-		var unlocks: Array[String] = []
-		var progression: Dictionary = model.campaign.progression
-		for actor in progression.recruit_after:
-			if progression.recruit_after[actor] == b.level and actor not in b.get("campaign_recruits", []):
-				unlocks.append(model.lookup(model.data.guardians, actor).name)
-		for tool in progression.tools_after:
-			if progression.tools_after[tool] == b.level:
-				unlocks.append(model.lookup(model.s5.tools, tool).name)
-		for crop_id in progression.crops_after:
-			if progression.crops_after[crop_id] == b.level:
-				unlocks.append(model.crop_name(crop_id))
-		if progression.facilities_after == b.level:unlocks.append("路线设施")
-		if progression.third_plot_after == b.level:unlocks.append("第三块菜地")
-		if not unlocks.is_empty():s4_menu.text(summary, "下次主线出征开放 · " + "、".join(unlocks))
-	if not won and model.is_s5() and b.goal.result=="failed_harvest":
-		if b.get("mechanics", {}).has("orders"):
-			s4_menu.info_card(body, "下次出征的订单准备", "预留菜地给订单作物。最终清场后仍可交付已经成熟的作物。")
-		else:
-			s4_menu.info_card(body,"下次出征的生产准备","初始萝卜后仍须播种；最终清场不会再推进生长。")
+	var report: Dictionary = b.get("report", {})
+	var failure := {} if won else ResultSummary.failure(model, b, s4_menu.report_loss(report))
+	var formal: bool = model.campaign.positions.has(b.level) and not b.get("editor_preview", false) \
+		and not b.get("growth_preview", false) and model.trial_level.is_empty()
+	var funds := ResultSummary.funds(model, b, result_coins(b))
+	var paid: bool = b.id in model.state.profile.settled if won else not b.get("editor_preview", false) and not model.campaign.sample_entries.has(b.level)
+	var heading: String = funds.amount if won and paid else ("守护成功" if won else failure.title)
+	var card: VBoxContainer = s4_menu.info_card(body, heading, "", UiKit.Journal.texture("color/trophy" if won else "color/warning"),
+		Color("fff8dc") if won else Color("fff1e6"), 9, UiKit.INK_SOFT, "panel_paper_stitch")
+	card.name = "ResultSummary"
+	var headline: Label = card.get_child(0).get_child(-1)
+	headline.add_theme_font_override("font", UiKit.font(ui_theme.default_font, .55))
+	headline.add_theme_color_override("font_color", UiKit.COIN_INK if won else Color("89352a"))
+	if paid:
+		var balance := Label.new()
+		balance.text = funds.balance if won else funds.amount
+		balance.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		balance.add_theme_font_size_override("font_size", 16 + (2 if model.state.settings.large_text else 0))
+		balance.add_theme_color_override("font_color", UiKit.COIN_INK)
+		card.get_child(0).add_child(balance)
+		if won and not funds.parts.is_empty():
+			s4_menu.text(card, funds.parts, 15).add_theme_color_override("font_color", UiKit.COIN_INK)
+		elif not won and b.get("defeat_reward", 0) > 0:
+			s4_menu.text(card, funds.balance, 15)
+	if not won and not failure.fact.is_empty():
+		s4_menu.text(card, failure.fact, 17).name = "ResultObservation"
+	s4_menu.text(card, ResultSummary.stats(model, b), 15).add_theme_color_override("font_color", UiKit.INK_SOFT)
+	if not won and not failure.tip.is_empty():
+		var tip: Label = s4_menu.text(body, failure.tip, 17)
+		tip.name = "ResultAdvice"
+		tip.add_theme_color_override("font_color", UiKit.LEAF_DARK)
+	var opened: Array[Dictionary] = []
+	if won and paid and formal:
+		opened = ResultSummary.Goals.opened_items(model, b)
+		if not opened.is_empty():
+			var first: String = "这次开放    " + ResultSummary.opening(opened[0])
+			if opened.size() > 1:
+				first += "（另有 %d 项）" % (opened.size() - 1)
+			var unlocked: Label = s4_menu.text(body, first, 16)
+			unlocked.name = "ResultOpened"
+			unlocked.add_theme_color_override("font_color", UiKit.LEAF_DARK)
+			# Reading the row is not an acknowledgement. Dispatch only after a visible frame.
+			unlocked.set_meta("notice_ids", opened[0].notice_ids)
+			unlocked.set_meta("mission_id", b.id)
+			unlocked.set_meta("created_frame", Engine.get_process_frames())
+		var next := ResultSummary.next_line(model)
+		if not next.is_empty():
+			s4_menu.text(body, "接下来       " + next, 16).name = "ResultUpcoming"
+	var feedback: String = b.get("feedback", "")
+	if not feedback.is_empty():
+		s4_menu.text(body, feedback, 15).add_theme_color_override("font_color", UiKit.INK_SOFT)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	body.add_child(row)
+	var fold: Button = s4_menu.menu_button(row, "本局详情", toggle_result_details)
+	fold.name = "ResultDetailToggle"
+	fold.accessibility_name = "展开本局详情"
+	if won and formal:
+		result_growth_button(row)
+	var details := VBoxContainer.new()
+	details.name = "ResultDetails"
+	details.set_meta("opened", opened)
+	details.hide()
+	body.add_child(details)
+
+func toggle_result_details() -> void:
+	var details := content_body.get_node("ResultDetails") as VBoxContainer
+	var trigger := content_body.find_child("ResultDetailToggle", true, false) as Button
+	if details.get_child_count() == 0:
+		var b: Dictionary = model.state.battle
+		for item in details.get_meta("opened"):
+			var detail := ResultSummary.opening(item)
+			if not item.effect.is_empty():
+				detail += "  ·  " + str(item.effect)
+			var row: Label = s4_menu.text(details, detail, 15)
+			row.set_meta("notice_ids", item.notice_ids)
+			row.set_meta("created_frame", Engine.get_process_frames())
+		s4_menu.report_body(details, b.get("report", {}), b.get("goal", {}), b)
+	details.visible = not details.visible
+	trigger.text = "收起详情" if details.visible else "本局详情"
+	trigger.tooltip_text = trigger.text
+	trigger.accessibility_name = "收起本局详情" if details.visible else "展开本局详情"
+	modal_back = toggle_result_details if details.visible else Callable()
+	trigger.grab_focus()
+	queue_modal_fit()
+
+func result_growth_button(row: Container) -> void:
+	var growth: Button = s4_menu.menu_button(row, "查看成长", func():
+		var expanded: bool = content_body.get_node("ResultDetails").visible
+		s4_menu.talents(return_to_result.bind(model.state.battle, expanded), "返回结算"))
+	growth.name = "ResultGrowth"
+
+func return_to_result(battle: Dictionary, expanded: bool, source: String = "ResultGrowth") -> void:
+	if not is_same(model.state.battle, battle) or battle.phase not in ["victory", "defeat"]:
+		return
+	show_result()
+	if not is_instance_valid(content_body) or not content_body.has_node("ResultDetails"):
+		return
+	if expanded:
+		toggle_result_details()
+	var origin := active_box.find_child(source, true, false) as Button
+	if origin != null:
+		focus_result_action.call_deferred(origin)
+
 func build_battle_result_actions(won: bool) -> void:
 	var next := next_level_id() if won else ""
-	s4_menu.menu_button(modal_actions,"原路重试",retry_current_mission)
 	if not won:
-		s4_menu.menu_button(modal_actions,"查看成长",s4_menu.talents.bind(show_result, "返回战报"))
-		s4_menu.menu_button(modal_actions,"返回营地",switch_mode.bind("garden"))
-	if not next.is_empty():
-		var next_button: Button = s4_menu.menu_button(modal_actions,"下一关",mission_prompt.bind(next))
-		next_button.theme_type_variation = "JournalPrimaryAction"
-	else:
-		var back_button: Button = s4_menu.menu_button(modal_actions,"返回战场",close_modal)
-		back_button.theme_type_variation = "JournalPrimaryAction"
+		s4_menu.menu_button(modal_actions, "返回营地", switch_mode.bind("garden"))
+		result_growth_button(modal_actions)
+	var retry: Button = s4_menu.menu_button(modal_actions, "原路重试", retry_current_mission)
+	var primary := retry
+	if won:
+		s4_menu.menu_button(modal_actions, "返回选关", show_levels)
+		if not next.is_empty():
+			primary = s4_menu.menu_button(modal_actions, "下一关", mission_prompt.bind(next))
+			primary.name = "ResultContinue"
+		else:
+			primary = s4_menu.menu_button(modal_actions, "返回战场", close_modal)
+	primary.theme_type_variation = "JournalPrimaryAction"
+	focus_result_action.call_deferred(primary)
+
+func focus_result_action(button: Button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and button.is_visible_in_tree():
+		button.grab_focus()
+
 func retry_current_mission() -> void:
 	var battle: Dictionary = model.state.battle
 	if not model.start_mission(false, battle.level, battle.get("modifier", ""), battle.get("elite", false), true):
@@ -3449,14 +3641,26 @@ func retry_current_mission() -> void:
 	close_modal()
 	paused = false
 	accumulator = 0
+	main_view.cancel_drag()
 	main_view.rebuild()
 	commit("原路重试，重新布阵")
 
 func new_mission(assist: bool, level_id: String = "") -> void:
 	if level_id.is_empty():level_id=model.state.battle.level
-	var configured=s4_menu.pending_level==level_id
-	if model.start_mission(assist,level_id,s4_menu.pending_modifier if configured else "",s4_menu.pending_elite if configured else false):paused=false;accumulator=0;close_modal();main_view.rebuild();apply_mode();commit("收获成熟萝卜，再选择伙伴和草垫布阵")
-	else:notify(model.last_error if not model.last_error.is_empty() else "关卡或补给条件不满足")
+	# Regular entry never consumes an unsubmitted advanced-menu draft.
+	start_configured_mission(assist, level_id, "", false)
+
+func start_configured_mission(assist: bool, level_id: String, modifier: String, elite: bool) -> void:
+	if not model.start_mission(assist, level_id, modifier, elite):
+		notify(model.last_error if not model.last_error.is_empty() else "关卡或补给条件不满足")
+		return
+	paused=false
+	accumulator=0
+	close_modal()
+	main_view.cancel_drag()
+	main_view.rebuild()
+	apply_mode()
+	commit("收获成熟萝卜，再选择伙伴和草垫布阵")
 func hide_desktop() -> void:
 	if small_mode() and companion_menu.visible:
 		close_modal()
@@ -3822,6 +4026,12 @@ func build_settings_content(body: VBoxContainer, journal: bool) -> void:
 func show_codex() -> void:
 	var body: VBoxContainer = s4_menu.page("伙伴与来客图鉴", false, true, 800)
 	build_codex_content(body)
+	if garden_idle():
+		var back: Button = modal_actions.get_child(0)
+		back.text = "返回图鉴与成就"
+		back.pressed.disconnect(close_modal)
+		back.pressed.connect(open_manage_center.bind("codex"))
+		return
 	s4_menu.menu_button(modal_actions,"查看下一波来客",s4_menu.encounter)
 	s4_menu.menu_button(modal_actions,"卡牌图鉴",s4_menu.card_dex)
 
@@ -3887,7 +4097,7 @@ func _input(event: InputEvent) -> void:
 				if small_mode():dismiss_companion_menu()
 				elif is_instance_valid(card_opening):
 					if not card_opening.close_pack_odds() and not card_opening.close_dex():card_opening.close_opening()
-				else:close_modal()
+				else:back_or_close_modal()
 			elif not main_view.selected.is_empty():main_view.cancel_drag()
 			elif not small_mode():paused=not paused;main_view.refresh()
 			get_viewport().set_input_as_handled();return
@@ -3939,7 +4149,11 @@ func next_level_id() -> String:
 func mission_prompt(level_id: String="") -> void:
 	if level_id.is_empty():level_id=model.state.battle.level
 	if not model.available_level(level_id):notify("先守住上一关");return
-	campaign_view.enter(level_id)
+	var return_to := Callable()
+	if model.state.battle.phase == "victory" and is_instance_valid(content_body) \
+			and content_body.has_node("ResultDetails") and level_id == next_level_id():
+		return_to = return_to_result.bind(model.state.battle, content_body.get_node("ResultDetails").visible, "ResultContinue")
+	campaign_view.enter(level_id, return_to)
 func open_editor(id: String="") -> void:
 	if id.is_empty():
 		id = model.campaign.ids().front()

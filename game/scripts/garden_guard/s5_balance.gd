@@ -4,6 +4,13 @@ const RouteUpgrades = preload("res://scripts/garden_guard/s5_route_upgrades.gd")
 const REVISION="S5-2"
 const SINGLE_BLOCK := "S7-3C"
 const MULTI_BLOCK := "S7-3B"
+# Independent of the single-slot ruleset: old S7-3C saves must not opt in on resume.
+const REGIONAL_BOSS_BLOCK := "S7-5B-1"
+const REGIONAL_BLOCK_MODES := {
+	"G050": ["iron_shell", "hold"], "G100": ["furrow_ram", "charge"],
+	"G150": ["bramble_caller", "pass"], "G200": ["lantern_warden", "hold"],
+	"G250": ["frost_ram", "charge"], "G300": ["root_caller", "pass"],
+}
 const SCHEDULE="authored_v2"
 const WaveTuning=preload("res://scripts/garden_guard/s5_wave_tuning.gd")
 const TUNING_REVISION="support_20261125"
@@ -260,6 +267,16 @@ static func spec(m: RefCounted) -> Dictionary:
 static func single_block(m: RefCounted) -> bool:
 	return m.state.battle.is_empty() or spec(m).has("single_block_rules")
 
+static func regional_boss_block_mode_for_level(level_id: String, boss_id: String) -> String:
+	var pair: Array = REGIONAL_BLOCK_MODES.get(level_id, [])
+	return pair[1] if not pair.is_empty() and pair[0] == boss_id else ""
+
+static func regional_boss_block_mode(b: Dictionary) -> String:
+	var snapshot: Dictionary = b.get("balance_snapshot", {})
+	if snapshot.get("regional_boss_block_revision") != REGIONAL_BOSS_BLOCK or not snapshot.has("single_block_rules"):
+		return ""
+	return regional_boss_block_mode_for_level(b.level, b.get("mechanics", {}).get("boss", {}).get("id", ""))
+
 static func block_config(m: RefCounted) -> Dictionary:
 	return spec(m).get("single_block_rules", single_block_config())
 
@@ -401,6 +418,10 @@ static func install(m: RefCounted, previous: Dictionary, retry: bool) -> void:
 	b.balance_revision=REVISION;b.balance_snapshot=(authored_config(b.balance_level.get("stat_revision", AUTHORED_STATS)) if authored else tuned_config() if tuned else config()).duplicate(true);b.schedule_revision=SCHEDULE;b.lane_rules=SCHEDULE;b.armor_revision=2
 	if m.trial_block_rules != MULTI_BLOCK:
 		b.balance_snapshot.single_block_rules = single_block_config().duplicate(true)
+		if authored and REGIONAL_BLOCK_MODES.has(b.level) and m.campaign.positions.has(b.level) \
+				and not m.campaign.cached_levels.has(b.level) and not m.campaign.overrides.has(b.level) \
+				and not regional_boss_block_mode_for_level(b.level, b.get("mechanics", {}).get("boss", {}).get("id", "")).is_empty():
+			b.balance_snapshot.regional_boss_block_revision = REGIONAL_BOSS_BLOCK
 	b.hp_multiplier=b.balance_level.hp_multiplier
 	if authored and b.modifier != "rich" and not b.elite:
 		return
