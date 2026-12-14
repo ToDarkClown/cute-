@@ -71,6 +71,7 @@ func run() -> void:
 	check(view.get_instance_id() == id and is_instance_valid(view.head_sprite)
 		and view.head_sprite.get_parent() == view, "the picker reuses the view and head node")
 	await verify_idle_budget(view)
+	verify_picker_recovery(menu, view)
 	var texture_path: String = app.art.config.textures.s6_typing_chicken_body
 	app.art.config.textures.s6_typing_chicken_body = "res://".path_join("missing.png")
 	check(not view.set_actor(app.art, "deepseek") and view.actor_id == Actors.DEFAULT, "missing texture falls back to the cat")
@@ -134,6 +135,59 @@ func button_with_tooltip(node: Node, title: String) -> Button:
 		if found != null:
 			return found
 	return null
+
+func verify_picker_recovery(menu: RefCounted, view: Control) -> void:
+	# A present import sidecar can pass ResourceLoader.exists even after sync
+	# leaves load() returning null. Simulate that exact cache, never remove files.
+	var prefs: Dictionary = app.model.state.settings
+	var old_size: Vector2i = app.companion_window.size
+	var before: Texture2D = view.art_layers.body.texture
+	var alias := "s6_typing_chicken_eye"
+	var original: String = app.art.config.textures[alias]
+	check(view.actor_id == "fog" and prefs[Actors.SAVE_KEY] == "fog", "visible non-default prior actor")
+	for broken in ["missing_entry", "cold_load"]:
+		app.clear_notice()
+		menu.typing_companions()
+		var card := button_with_tooltip(menu.body, app.model.definition("deepseek").name)
+		check(card != null and not card.disabled, "chicken card operable before " + broken)
+		if card == null:
+			app.close_modal()
+			return
+		if broken == "missing_entry":
+			app.art.config.textures.erase(alias)
+		else:
+			app.art.textures[alias] = null
+		card.pressed.emit()
+		check(view.actor_id == "fog" and view.requested_actor == "fog" and view.art_layers.body.texture == before,
+			broken + ": failed click keeps the active fog and its visual rig")
+		check(app.modal_open and app.toast.visible and "失败" in app.toast.text, broken + ": menu remains open and explains failure")
+		check(prefs[Actors.SAVE_KEY] == "fog" and app.companion_window.size == old_size,
+			broken + ": preference and size unchanged")
+		app.art.config.textures[alias] = original
+		if broken == "cold_load":
+			check(not app.art.textures.has(alias), "null cache evicted, no poisoned retry")
+		card.pressed.emit()
+		check(not app.modal_open and view.actor_id == "deepseek" and prefs[Actors.SAVE_KEY] == "deepseek",
+			broken + ": retry the same card after restoration")
+		if app.modal_open:
+			app.close_modal()
+		app.art.textures.erase(alias)
+		check(app.select_typing_companion("fog"), "return to fog")
+	app.clear_notice()
+	app.flush_save()
+	# A refusal from the existing save gate must not silently equip a role
+	# that cannot survive a restart. Never alter or open an external profile.
+	var prior_pause: bool = app.paused
+	var prior_notice: bool = app.autosave_error
+	app.autosave_error = true
+	app.save_failure = true
+	var accepted: bool = app.select_typing_companion("deepseek")
+	app.save_failure = false
+	app.autosave_error = prior_notice
+	app.paused = prior_pause
+	check(not accepted and view.actor_id == "fog" and prefs[Actors.SAVE_KEY] == "fog",
+		"existing save refusal keeps the current actor and preference")
+	check(app.select_typing_companion("fog"), "normal selection still available")
 
 func verify_idle_budget(view: Control) -> void:
 	view.reset()

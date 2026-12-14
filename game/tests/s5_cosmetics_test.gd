@@ -6,42 +6,77 @@ const Art = preload("res://scripts/garden_guard/art_library.gd")
 const Visuals = preload("res://scripts/garden_guard/s5_cosmetic_visuals.gd")
 var assertions = 0
 var failures: Array = []
-func check(value: bool, message: String = "transaction assertion") -> void:
+func check(value: bool, message: String = "transaction assertion") -> bool:
 	assertions += 1
 	if not value: failures.append(message); push_error(message)
+	return value
+
 func _initialize() -> void:
 	var shop = Cosmetics.new()
-	check(shop.items.size() == 120 and shop.targets.size() == 21)
-	var profile = {"coins": 100, "unlocked": ["bigmouth", "claude"]}
-	check(shop.validate(profile).is_empty())
-	check(shop.purchase(profile, "straw_hat").is_empty())
-	check(profile.coins == 82)
-	check(not shop.purchase(profile, "straw_hat").is_empty())
-	check(profile.coins == 82)
-	check(shop.apply_outfit(profile, "claude", {"head": "straw_hat"}).is_empty())
+	check(shop.items.size() == 133 and shop.by_id.size() == 133 and shop.targets.size() == 21,
+		"current catalog lists 133 distinct products and 21 actors")
+	if not check(shop.by_id.has("straw_hat") and shop.by_id.has("fireflies"), "required shop products are listed"):
+		finish()
+		return
+	var hat: Dictionary = shop.by_id.straw_hat
+	var hat_price: int = hat.price
+	var aura_price: int = shop.by_id.fireflies.price
+	var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_shop_catalog.json"))
+	var source: Array = catalog.items.filter(func(item): return item.id == "straw_hat")
+	if not check(source.size() == 1 and hat_price > 0 and aura_price > 0
+			and hat_price == Cosmetics.Wallet.Rules.shop_price(int(source[0].price), source[0].kind)
+			and shop.price_text(hat) == "%s 金币" % Cosmetics.Wallet.Rules.format(hat_price),
+			"displayed hat price is the authored base price converted by the live shop rules"):
+		finish()
+		return
+	# Leave enough to buy a second hat: the duplicate must fail on ownership,
+	# not because the first purchase exhausted the balance.
+	var initial_coins := hat_price * 2 + 1
+	var after_hat := initial_coins - hat_price
+	var model = Model.new()
+	var profile: Dictionary = model.fresh().profile
+	profile.unlocked.assign(["bigmouth", "claude"])
+	profile.coins = initial_coins
+	profile.erase("cosmetics")
+	check(shop.validate(profile).is_empty(), "pre-cosmetics profile remains compatible")
+	var problem: String = shop.purchase(profile, "straw_hat")
+	if not check(problem.is_empty() and profile.get("cosmetics", {}).get("owned") == ["straw_hat"],
+			"buy and install the first hat: " + problem):
+		finish()
+		return
+	check(profile.coins == after_hat and profile.economy.totals.get("shop", {}).get("spend") == hat_price,
+		"exact displayed price charged to the wallet")
+	var before_repeat := profile.duplicate(true)
+	check(not shop.purchase(profile, "straw_hat").is_empty(), "an owned hat cannot be bought again")
+	check(profile == before_repeat, "duplicate purchase leaves balance, ledger and ownership unchanged")
+	check(shop.apply_outfit(profile, "claude", {"head": "straw_hat"}).is_empty(), "equip the purchased hat")
 	var copy = shop.outfit(profile, "claude")
 	copy.clear()
-	check(shop.outfit(profile, "claude").head == "straw_hat")
-	check(not shop.apply_outfit(profile, "slime", {"head": "straw_hat"}).is_empty())
-	check(not shop.apply_outfit(profile, "claude", {"aura": "fireflies"}).is_empty())
-	profile.coins = 0
-	check(not shop.purchase(profile, "fireflies").is_empty())
-	check(not "fireflies" in profile.cosmetics.owned)
+	check(shop.outfit(profile, "claude").get("head") == "straw_hat", "outfit query returns a copy")
+	check(not shop.apply_outfit(profile, "slime", {"head": "straw_hat"}).is_empty(), "reject a hat on the wrong actor")
+	check(not shop.apply_outfit(profile, "claude", {"aura": "fireflies"}).is_empty(), "unowned aura cannot be equipped")
+	for balance in [0, aura_price - 1]:
+		profile.coins = balance
+		var before_short := profile.duplicate(true)
+		check(not shop.purchase(profile, "fireflies").is_empty(), "insufficient funds rejected: %d" % balance)
+		check(profile == before_short and "fireflies" not in profile.cosmetics.owned,
+			"insufficient funds never deduct or grant the aura")
 	check(shop.validate(profile).is_empty())
 	profile.cosmetics.owned.append("unknown")
 	check(not shop.validate(profile).is_empty())
-	var model = Model.new()
-	model.start_mission()
-	model.state.profile.coins = 100
-	check(shop.purchase(model.state.profile, "straw_hat").is_empty())
-	check(shop.apply_outfit(model.state.profile, "bigmouth", {"head": "straw_hat"}).is_empty())
+	check(model.start_mission(), "initialize the isolated mission")
+	model.state.profile.coins = initial_coins
+	check(shop.purchase(model.state.profile, "straw_hat").is_empty(), "buy the hat on a live model")
+	check(shop.apply_outfit(model.state.profile, "bigmouth", {"head": "straw_hat"}).is_empty(), "equip before save")
 	var store = Store.new()
 	store.folder = "user://test_cosmetics_%d" % Time.get_ticks_usec()
 	check(store.save(model.state), store.error)
 	var restored = store.load_state()
-	check(restored != null, store.error)
-	check(restored.profile.coins == 82)
-	check(shop.outfit(restored.profile, "bigmouth").head == "straw_hat")
+	if not check(restored != null, "read back purchased hat: " + store.error):
+		finish()
+		return
+	check(restored.profile.coins == after_hat, "wallet balance survives disk reload")
+	check(shop.outfit(restored.profile, "bigmouth").get("head") == "straw_hat", "equipped hat survives disk reload")
 	var old = model.state.duplicate(true)
 	old.profile.erase("cosmetics")
 	check(store.valid(old), store.error)
@@ -93,6 +128,9 @@ func _initialize() -> void:
 	check(full.battle==old_battle and full.camp==old_camp,"purchases consume only the given stock and coins")
 	check(store.save(full),store.error)
 	var loaded = store.load_state()
+	if not check(loaded != null, "read back full catalog: " + store.error):
+		finish()
+		return
 	check(loaded.profile.cosmetics==full.profile.cosmetics and loaded.profile.coins==remaining_coins,"all ownership and equipped outfits survive disk reload")
 	for scene in shop.scene_targets:
 		if scene == "scene_home":
@@ -102,13 +140,21 @@ func _initialize() -> void:
 	check(not shop.apply_outfit(full.profile,"scene_plot",{"skin":"s74_landmark_home_snow_aurora_cold"}).is_empty(),"scene products cannot cross object types")
 	check(not shop.apply_outfit(full.profile,"scene_home",{"region-01":"s74_landmark_home_snow_aurora_cold"}).is_empty(),"warehouse skins cannot cross regions")
 	check(store.save(full),"save every equipped scene skin")
-	check(store.load_state().profile.cosmetics.equipped.scene_home["region-05"]=="s74_landmark_home_snow_aurora_cold","warehouse skin persists on disk")
+	var scenes = store.load_state()
+	if not check(scenes != null, "read back scene skins: " + store.error):
+		finish()
+		return
+	check(scenes.profile.cosmetics.equipped.get("scene_home", {}).get("region-05") == "s74_landmark_home_snow_aurora_cold", "warehouse skin persists on disk")
 	var old_fieldwear = full.duplicate(true)
 	old_fieldwear.profile.cosmetics.equipped.roller = {"skin":"roller_fieldwear","aura":"dew_charms"}
 	check(store.save(old_fieldwear),"previous collection save is still valid")
-	var upgraded = store.load_state().profile
+	var previous = store.load_state()
+	if not check(previous != null, "read back legacy fieldwear: " + store.error):
+		finish()
+		return
+	var upgraded = previous.profile
 	check(upgraded.coins == remaining_coins and "roller_fieldwear" in upgraded.cosmetics.owned,"hat conversion preserves balance and ownership")
-	check(upgraded.cosmetics.equipped.roller == {"head":"roller_fieldwear","aura":"dew_charms"},"old equipped fieldwear moves to the head slot")
+	check(upgraded.cosmetics.equipped.get("roller") == {"head":"roller_fieldwear","aura":"dew_charms"},"old equipped fieldwear moves to the head slot")
 	for data in [{"version":2,"owned":[],"equipped":{}},{"version":1,"owned":["straw_hat","straw_hat"],"equipped":{}},{"version":1,"owned":[],"equipped":{4:{}}},{"version":1,"owned":[],"equipped":{"slime":{"skin":"claude_garden"}}}]:
 		var broken=full.duplicate(true)
 		broken.profile.cosmetics=data
@@ -117,13 +163,24 @@ func _initialize() -> void:
 	future.profile.cosmetics.version=2
 	var raw=JSON.stringify(future)
 	var future_file=FileAccess.open(store.folder+"/save.json",FileAccess.WRITE)
+	if not check(future_file != null, "open isolated future-version fixture for writing"):
+		finish()
+		return
 	future_file.store_string(raw)
 	future_file.close()
 	check(store.load_state()==null and store.blocked,"future cosmetic version blocks instead of restoring an older backup")
 	check(FileAccess.get_file_as_string(store.folder+"/save.json")==raw and not store.save(full),"future-version original bytes preserved and writes blocked")
-	var args=OS.get_cmdline_user_args()
-	if not args.is_empty():
-		var report=FileAccess.open(args[0],FileAccess.WRITE)
+	finish()
+
+func finish() -> void:
+	var args = OS.get_cmdline_user_args()
+	if not args.is_empty() and not args[0].begins_with("--"):
+		var report = FileAccess.open(args[0], FileAccess.WRITE)
+		if report == null:
+			push_error("Cannot write the cosmetic transaction report")
+			quit(2)
+			return
 		report.store_string(JSON.stringify({"assertions":assertions,"failures":failures},"  "))
+		report.close()
 	print("Cosmetic transactions: ",assertions," assertions; ",failures)
 	quit(0 if failures.is_empty() else 1)

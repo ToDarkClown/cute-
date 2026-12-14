@@ -18,6 +18,11 @@ const Garden = preload("res://scripts/garden_guard/s5_garden.gd")
 const Balance = preload("res://scripts/garden_guard/s5_balance.gd")
 const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const HOME_SLOTS = LandmarkHomes.REGION_ORDER
+# Exact former S5 products. They remain proof of ownership, not merchandise.
+const RETIRED_HOMES := [
+	"scene_home_straw", "scene_home_moss", "scene_home_river", "scene_home_berry", "scene_home_plum", "scene_home_honey",
+	"scene_home_toadstool", "scene_home_silo", "scene_home_windmill", "scene_home_burrow", "scene_home_pagoda", "scene_home_pumpkin",
+]
 var items: Array = []
 var by_id: Dictionary = {}
 var targets: Array
@@ -117,9 +122,11 @@ func validate(profile: Dictionary) -> String:
 		return "外观存档结构无效"
 	var seen = {}
 	for id in data.owned:
-		if not id is String or not by_id.has(id) or seen.has(id):
+		if not id is String or (not by_id.has(id) and id not in RETIRED_HOMES) or seen.has(id):
 			return "外观所有权无效"
 		seen[id] = true
+	if data.has("retired_home_skin") and (data.retired_home_skin not in RETIRED_HOMES or not seen.has(data.retired_home_skin)):
+		return "已下架的旧粮仓记录无效"
 	for target in data.equipped:
 		if not target is String: return "外观目标无效"
 		var problem = validate_loadout(profile, target, data.equipped[target], true)
@@ -133,6 +140,8 @@ func validate_loadout(profile: Dictionary, target: String, outfit: Variant, allo
 	var allowed_slots: Array = slots_for(target)
 	for slot in outfit:
 		var id = outfit[slot]
+		if allow_legacy_slot and target == "scene_home" and slot == "skin" and id in RETIRED_HOMES and id in profile.cosmetics.owned:
+			continue
 		if not slot in allowed_slots or not id is String or not by_id.has(id):
 			return "外观槽位或商品无效"
 		var item = by_id[id]
@@ -207,6 +216,8 @@ func apply_outfit(profile: Dictionary, target: String, outfit: Dictionary) -> St
 func outfit(profile: Dictionary, target: String) -> Dictionary:
 	var result: Dictionary = profile.get("cosmetics", {}).get("equipped", {}).get(target, {}).duplicate(true)
 	var old_item = result.get("skin", "")
+	if target == "scene_home" and old_item in RETIRED_HOMES:
+		result.erase("skin")
 	if replaced_fieldwear.has(old_item):
 		if not result.has("head"):
 			result.head = old_item
@@ -214,5 +225,8 @@ func outfit(profile: Dictionary, target: String) -> Dictionary:
 	return result
 
 func migrate_fieldwear(profile: Dictionary) -> void:
+	var old_home: Variant = profile.cosmetics.equipped.get("scene_home", {}).get("skin", "")
+	if old_home in RETIRED_HOMES and old_home in profile.cosmetics.owned:
+		profile.cosmetics.retired_home_skin = old_home
 	for target in profile.cosmetics.equipped:
 		profile.cosmetics.equipped[target] = outfit(profile, target)

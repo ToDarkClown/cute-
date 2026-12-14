@@ -48,6 +48,16 @@ class S5ProfileTests(unittest.TestCase):
      source=self.root/rel;source.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,source)
   sources={row['source'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_2b.json')['images']}
   sources.update(source['path'] for row in read_json(ROOT/'tools/policy_garden_guard_s7_lobby.json')['images'] for source in row['sources'])
+  # The production checker now visits S7 maps, home skins, atmosphere and
+  # regional bosses. Copy only their independent policies and source records.
+  for name in ('s7_4', 's7_4_landmark_homes', 's7_4_atmosphere', 's7_5b'):
+   rel=f'tools/policy_garden_guard_{name}.json'
+   sources.add(rel)
+   policy=read_json(ROOT/rel)
+   if 'manifest' in policy:sources.add(policy['manifest'])
+   for row in policy['images']:
+    if 'source' in row:sources.add(row['source'])
+    sources.update(row.get('source_records',[]))
   for rel in sources:
    dest=self.root/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
   for path in set(extension['evidence'])|set(extension['source_masters']):
@@ -62,9 +72,14 @@ class S5ProfileTests(unittest.TestCase):
  def test_complete_frozen_baseline_plus_independent_shop(self):
   c,a=self.checker();self.assertFalse(c.errors,c.errors)
   journal=read_json(self.root/POLICY)['assets']
-  self.assertEqual(len(a)-len(journal),1147)
+  self.assertEqual(len(a)-len(journal),1574)
+  self.assertEqual(c.stages['s7_2b_art']['images'],3)
+  self.assertEqual(c.stages['s7_4_battle_maps']['images'],303)
+  self.assertEqual(c.stages['s7_4_landmark_homes']['images'],62)
+  self.assertEqual(c.stages['s7_4_atmosphere']['images'],10)
+  self.assertEqual(c.stages['s7_5b_regional_boss_art']['images'],9)
   self.assertEqual(c.stages['cute_ui'],{'status':'checked','images':len(journal)})
-  self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':5,'reference_images':85})
+  self.assertEqual(c.stages['cabinet_art'],{'status':'checked','fruit_images':99,'reel_images':36,'reference_images':85})
  def test_cabinet_art_tampering(self):
   path=self.root/'game/assets/garden_guard/s5_reel_kit/lever_ball.png'
   path.write_bytes(path.read_bytes()+b'changed')

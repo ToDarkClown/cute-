@@ -325,6 +325,43 @@ func disk_and_switch() -> void:
 	check(app.companion_window.position == Vector2i(origin[0], origin[1]), "switch restores home not occupied seat")
 	clean("restored")
 
+func verify_furniture_zoom() -> void:
+	pet.interrupt()
+	for id in desk.USE:
+		if id not in camp.pet_life.furniture:
+			camp.pet_life.furniture.append(id)
+		desk.place(id)
+	desk.sync(true)
+	var anchor := Vector2i(600, 400)
+	for id in desk.USE:
+		var extent: Vector2i = desk.windows[id].size
+		at(id, anchor - Vector2i(extent.x >> 1, extent.y))
+	for zoom in [.5, 1.0, 1.5, 2.0, 3.0, 1.0]:
+		app.companion_window.size = Vector2i(Vector2(app.companion_window.content_scale_size) * zoom)
+		desk.sync(true)
+		for id in desk.USE:
+			var w: Window = desk.windows[id]
+			var expected := Vector2i(Vector2(desk.ART[id][1]) * desk.ART_SCALE * app.desktop_view.window_factor())
+			check(w.size == expected, "%s follows zoom %s" % [id, zoom])
+			check(w.position + Vector2i(w.size.x >> 1, w.size.y) == anchor, id + " keeps floor anchor")
+
+func verify_body_actions(id: String) -> void:
+	pet.interrupt()
+	var sprite: AnimatedSprite2D = pet.motion.body
+	for clip in ["sleep_loop", "held", "land", "pet_loop", "celebrate", "play", "drowsy"]:
+		app.model.camp_goals.animate(clip)
+		var seen := {}
+		for sample in 25:
+			camp.life_elapsed = sample * (.23 if clip == "sleep_loop" else .065)
+			pet.sync_body()
+			seen[sprite.frame] = true
+			if clip == "play" and id == "claude":
+				check(sprite.animation == &"celebrate" or (sprite.animation == &"play" and sprite.frame == 2), "cat reaches without props")
+			else:
+				check(sprite.animation == ("celebrate" if clip == "play" and id == "deepseek" else clip), id + " " + clip)
+		check(seen.size() >= (4 if clip == "sleep_loop" else 2), id + " advances " + clip)
+	app.model.camp_goals.animate("idle")
+
 func gait_matrix() -> void:
 	var shop = app.model.cosmetic_shop
 	var profile: Dictionary = app.model.state.profile
@@ -339,6 +376,11 @@ func gait_matrix() -> void:
 				if item.id not in profile.cosmetics.owned:
 					profile.cosmetics.owned.append(item.id)
 				outfits.append({item.slot: item.id})
+		if id == "deepseek":
+			for skin in ["deepseek_gamini", "deepseek_gqt"]:
+				for piece in outfits.duplicate():
+					if piece.has("head"):
+						outfits.append({"skin":skin, "head":piece.head, "aura":"dew_charms"})
 		for outfit: Dictionary in outfits:
 			if not shop.apply_outfit(profile, id, outfit).is_empty():
 				continue
@@ -346,13 +388,29 @@ func gait_matrix() -> void:
 			pet = app.desktop_view.pet_life
 			combinations += 1
 			check(pet.actor == id, "gait actor " + id)
+			if outfit.is_empty():
+				verify_body_actions(id)
+			if id == "deepseek":
+				var sprite: AnimatedSprite2D = pet.motion.body
+				check(pet.has_clip("eat_no_ball", 4) and pet.has_clip("walk_no_ball", 5), "no-ball clips " + str(outfit))
+				pet.speed = 32.0
+				pet.sync_body()
+				check(sprite.animation == &"walk_no_ball" and sprite.is_playing(), "walking " + str(outfit))
+				pet.speed = 0.0
+				if outfit.has("head"):
+					var rig = sprite.get_meta("cosmetic_rig")
+					for clip in ["walk_no_ball", "eat_no_ball"]:
+						for index in sprite.sprite_frames.get_frame_count(clip):
+							pet.still(clip, index)
+							check(rig.missing.is_empty() and rig.head.visible, "anchored " + str(outfit))
+				pet.sync_body()
 			if not pet.can_walk():
 				missing_gait.append([id, outfit])
 				setup(38)
 				tap()
 				check("行走" in app.toast.text and shop.outfit(profile, id) == outfit, id + " decline keeps outfit")
 		shop.apply_outfit(profile, id, {})
-	check(combinations > 8, "inspected default and owned single ornaments")
+	check(combinations >= 128 and missing_gait.is_empty(), "all single items and mixed chicken outfits can walk")
 
 # The P01 Python fixture is not a game resource. Only the opt-in Windows
 # capture harness supplies it. Pin the reviewed source across LF/CRLF checkouts.
@@ -471,6 +529,7 @@ func run() -> void:
 		cancellation()
 		disk_and_switch()
 		gait_matrix()
+		verify_furniture_zoom()
 	var result := {"assertions":assertions, "failures":failures, "trips":trips, "notices":notices,
 		"native":native_samples, "outfit_count":combinations, "gait_unavailable":missing_gait}
 	var f := FileAccess.open(args[0], FileAccess.WRITE)

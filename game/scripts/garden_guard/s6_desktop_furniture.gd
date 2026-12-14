@@ -134,11 +134,11 @@ func cancel_target(id: String) -> void:
 	if rolled == id:
 		rolled = ""
 
-func _set_display_dpi(dpi: int) -> void:
+func _set_display_dpi(dpi: int, pet_zoom: float = 1.0) -> void:
 	# Convert the gesture once, independent of the art's 1.45x size and
 	# 2x texture cap. A headless display may not supply any DPI.
 	pointer_scale = float(dpi) / 96.0 if dpi > 0 else 1.0
-	factor = clampf(pointer_scale, 1.0, 2.0) * ART_SCALE
+	factor = clampf(pointer_scale, 1.0, 2.0) * ART_SCALE * pet_zoom
 
 func sync(active: bool) -> void:
 	if not active:
@@ -153,7 +153,11 @@ func sync(active: bool) -> void:
 		area = next_area
 		layout_revision += 1
 	var screen := Space.screen_for(Vector2i(app.pet_home()))
-	_set_display_dpi(DisplayServer.screen_get_dpi(screen))
+	var previous_factor := factor
+	_set_display_dpi(DisplayServer.screen_get_dpi(screen), app.desktop_view.window_factor())
+	if not is_equal_approx(previous_factor, factor):
+		cancel_drag()
+		rolled = ""
 	install(origin, app.desktop_view.window_factor())
 	var furniture_raised := false
 	for id: String in windows.keys():
@@ -170,6 +174,13 @@ func sync(active: bool) -> void:
 			extent = extent.min(area.size)
 		if window.size != extent:
 			layout_revision += 1
+			# Keep the bottom centre fixed. Subtract integer anchor positions
+			# separately so repeated odd/even size changes cannot drift.
+			var saved: Dictionary = placements()[id]
+			var point := Space.read_point(saved.get("position"), window.position)
+			point += Vector2i(window.size.x >> 1, window.size.y) - Vector2i(extent.x >> 1, extent.y)
+			saved.position = Space.write_point(constrained(point, extent))
+			app.request_save()
 			window.size = extent
 			set_region(window)
 			redraw_window(window)

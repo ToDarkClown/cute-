@@ -5,6 +5,7 @@ const Shop = preload("res://scripts/garden_guard/s5_cosmetics.gd")
 var library = Art.new()
 var visuals = Visuals.new(library)
 var assertions = 0
+var contact_pixels := 0
 var failures: Array = []
 var captures: Array = []
 var folder: String
@@ -52,11 +53,67 @@ func actor(parent: Node, id: String, context: String, outfit: Dictionary, clip: 
 	sprite.pause()
 	visuals.apply(sprite, id, context, outfit, true)
 	return sprite
+
+func check_wear_layer(rig: Node2D, key: String, clip: String) -> bool:
+	# The mole's fully underground clip is four dirt-only frames. No invisible
+	# headgear is permitted in any other clip or on any other actor.
+	var absent := key.begins_with("burrow_mole/") and clip == "burrow"
+	return rig.head.texture != null and rig.head.visible == (not absent) \
+			and (not absent or rig.contact == null or not rig.contact.visible)
+
+
+func projected_axis(adjustment: Dictionary, clip: String, i: int) -> Vector2:
+	var scale := Vector2(adjustment.get("sx", 1.0), adjustment.get("sy", 1.0))
+	var frames: Array = adjustment.get("scales", {}).get(clip, [])
+	if i < frames.size() and frames[i] != null:
+		scale *= Vector2(frames[i][0],frames[i][1])
+	return scale
+
+
+func verify_contact_render() -> void:
+	# An A/B of the exact same frame with and without underside lighting. Keep
+	# the accessory in both views so this catches a broken shader or layer order.
+	var view := viewport(Vector2i(240,240))
+	view.transparent_bg = true
+	view.get_child(0).hide()
+	var body := actor(view,"mushroom","battle",{},"idle",0,Vector2(120,120))
+	var baseline := await draw_image(view)
+	visuals.apply(body,"mushroom","battle",{"head":"mushroom_fieldwear"},true)
+	var rig: Node2D = body.get_meta("cosmetic_rig")
+	check(rig.contact != null and rig.contact.visible, "mushroom has a fitted brim contact")
+	if rig.contact != null:
+		var lit := await draw_image(view)
+		rig.suspended = true
+		rig.contact.hide()
+		var plain := await draw_image(view)
+		var changed := 0
+		var outside := 0
+		for y in baseline.get_height():
+			for x in baseline.get_width():
+				var a := lit.get_pixel(x,y)
+				var b := plain.get_pixel(x,y)
+				if absf(a.r-b.r)+absf(a.g-b.g)+absf(a.b-b.b) > .012:
+					changed += 1
+					if baseline.get_pixel(x,y).a <= 0.0:
+						outside += 1
+		check(changed > 2 and outside == 0, "brim contact rendered only on opaque body: %d changed / %d outside" % [changed,outside])
+		contact_pixels = changed
+		rig.suspended = false
+		visuals.apply(body,"mushroom","battle",{},true)
+		check(not rig.contact.visible and rig.contact.texture == null, "removing a hat releases its frame reference")
+	view.queue_free()
+	await process_frame
+
+
 func run() -> void:
 	var report = OS.get_cmdline_user_args()[0]
 	folder = report.get_base_dir() + "/cosmetic_pose_screenshots"
 	DirAccess.make_dir_recursive_absolute(folder)
 	check(visuals.ready(), "production art ready")
+	for source in Visuals.HEAD_TABLES:
+		check(visuals.loaded_head_tables.get(source, 0) > 0, "load calibrated production profiles: " + source)
+	check(not visuals.head_fit("mushroom/default/battle", "mushroom_fieldwear").is_empty(), "guard calibration reaches expansion art")
+	check(not visuals.head_fit("burrow_mole/default/battle","burrow_mole_fieldwear").is_empty(), "enemy calibration reaches expansion art")
 	var poses = 0
 	var head_poses = 0
 	for key in visuals.config.poses:
@@ -146,7 +203,7 @@ func run() -> void:
 				for i in range(sprite.sprite_frames.get_frame_count(clip)):
 					sprite.frame = i
 					rig.sync_pose()
-					check(rig.head.visible and rig.missing.is_empty(),item.id+" follows "+key+"/"+str(clip)+str(i))
+					check(check_wear_layer(rig,key,str(clip)) and rig.missing.is_empty(),item.id+" follows "+key+"/"+str(clip)+str(i))
 					if parts[2] == "life":
 						check(fits_companion(rig.head,sprite),item.id+" fits the companion window "+key+"/"+str(clip)+str(i))
 					checked_new += 1
@@ -234,11 +291,25 @@ func run() -> void:
 	var original_frames = untouched.sprite_frames
 	visuals.apply(untouched,"shell_slime","battle",{"skin":"slime_garden","color":"slime_palette"})
 	check(untouched.sprite_frames == original_frames and untouched.material == null, "shared enemy renderer does not change unsupported logical enemy types")
+	# Switch between a dyed and decorated body and every skin-only support
+	# character on one sprite; revisiting the same outfit must reapply it.
+	var dressed := {"skin":"claude_garden", "color":"claude_palette", "head":"straw_hat", "aura":"fireflies"}
+	visuals.apply(moving,"claude","battle",dressed,true)
+	var shared: Node2D = moving.get_meta("cosmetic_rig")
+	for support in Shop.Balance.SUPPORT_ENEMIES:
+		visuals.apply(moving,support,"battle",{},true)
+		check(not shared.head.visible and not shared.aura.visible and (shared.contact == null or not shared.contact.visible)
+				and moving.material == null and moving.sprite_frames == visuals.frames(support,"battle",{}),
+				support + " does not inherit the previous hat, shadow, halo or dye")
+		visuals.apply(moving,"claude","battle",dressed,true)
+		check(shared.head.visible and shared.aura.visible and moving.material != null and not shared.suspended,
+				support + " returns to the same equipped outfit without a stale cache hit")
 	await verify_expansion()
 	await verify_hat_landmarks()
+	await verify_contact_render()
 	holder.queue_free()
 	var file = FileAccess.open(report,FileAccess.WRITE)
-	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"poses":poses,"head_poses":head_poses,"captures":captures},"  "))
+	file.store_string(JSON.stringify({"assertions":assertions,"failures":failures,"poses":poses,"head_poses":head_poses,"captures":captures,"contact_pixels":contact_pixels,"fit_sources":visuals.loaded_head_tables},"  "))
 	print("Cosmetic visual checks: ",assertions," assertions; ",failures)
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
@@ -262,7 +333,8 @@ func verify_hat_widths(parent: Node2D, profiles: Dictionary) -> void:
 			var rig: Node2D = sprite.get_meta("cosmetic_rig")
 			var units := sprite.sprite_frames.get_frame_texture("idle", 0).get_width() / 128.0
 			var width := art_width * absf(rig.head.scale.x) / units
-			var expected: float = look.hat_width * hat.get("width_factor", 1.0)
+			var adjustment: Dictionary = visuals.head_fit(key,item.id)
+			var expected: float = adjustment.get("width", look.hat_width) * hat.get("width_factor", 1.0) * projected_axis(adjustment,"idle",0).x
 			check(is_equal_approx(width, expected), item.id + " matches the calibrated idle width in " + key)
 			sprite.queue_free()
 
@@ -287,7 +359,8 @@ func verify_hat_landmarks() -> void:
 			var pose: Array = poses[row]
 			var sprite := actor(view, id, pose[0], {"skin":skin, "head":hat}, pose[1], pose[2], Vector2(column*150+75, row*135+102))
 			var rig: Node2D = sprite.get_meta("cosmetic_rig")
-			var brim: Array = visuals.hat_fit.hats[hat].brim
+			var fitted: Dictionary = visuals.head_fit(id+"/"+skin+"/"+str(pose[0]),hat)
+			var brim: Array = fitted.get("brim",visuals.hat_fit.hats[hat].brim)
 			check(rig.head.offset == -Vector2(brim[0],brim[1]), skin+" rotates about the visible brim")
 			var texture: Texture2D = sprite.sprite_frames.get_frame_texture(pose[1], pose[2])
 			var image := texture.get_image()
@@ -321,16 +394,36 @@ func verify_expansion() -> void:
 				sprite.flip_h = false
 				rig.sync_pose()
 				var anchor = visuals.expansion_poses[key][str(clip)][str(i)].head
-				var crowns: Dictionary = visuals.hat_fit.crowns.get(key, {})
-				var contact: Array = crowns[str(clip)][i] if crowns.has(str(clip)) else anchor.position
-				var offset: Array = visuals.hat_fit.looks.get(id+"/default", {}).get("offset", [0,2])
-				var unit = sprite.sprite_frames.get_frame_texture(clip, i).get_width()/128.0
-				var expected = (Vector2(contact[0], contact[1])+Vector2(offset[0],offset[1]))*unit
-				check(rig.head.visible and rig.head.position.is_equal_approx(expected), key+" hat follows "+str(clip)+str(i))
+				var item_id := id + "_fieldwear"
+				var fit: Dictionary = visuals.head_fit(key, item_id)
+				var crowns: Dictionary = visuals.hat_fit.crowns.get(key, {}).merged(fit.get("crowns", {}), true)
+				var track: Array = crowns.get(str(clip), [])
+				var seat: Array = track[i] if i < track.size() and track[i] != null else anchor.position
+				var previous: Array = visuals.hat_fit.looks.get(id+"/default", {}).get("offset", [0,2])
+				var offset: Array = fit.get("base_offset", previous)
+				var delta: Array = fit.get("offset", [0,0])
+				var unit: float = sprite.sprite_frames.get_frame_texture(clip,i).get_width()/128.0
+				var expected := (Vector2(seat[0],seat[1])+Vector2(offset[0],offset[1])+Vector2(delta[0],delta[1]))*unit
+				var angles: Array = fit.get("angles",{}).get(str(clip),[])
+				var degrees: float = anchor.get("rotation_deg",0.0) + fit.get("rotation_deg",0.0)
+				if i < angles.size() and angles[i] != null:
+					degrees += float(angles[i])
+				check(check_wear_layer(rig,key,str(clip)) and rig.head.position.is_equal_approx(expected), key+" hat follows "+str(clip)+str(i))
+				check(is_equal_approx(rig.head.rotation_degrees,degrees) and rig.aura.visible, key+" calibrated tilt without hiding the aura "+str(clip)+str(i))
 				sprite.flip_h = true
 				rig.sync_pose()
-				check(is_equal_approx(rig.head.position.x,-expected.x) and rig.head.scale.x<0 and fits_companion(rig.head,sprite), key+" mirrored hat fits on screen")
+				check(is_equal_approx(rig.head.position.x,-expected.x) and rig.head.scale.x<0 and fits_companion(rig.head,sprite), key+" mirrored hat fits on screen "+str(clip)+str(i))
+				check(is_equal_approx(rig.head.rotation_degrees,-degrees) and check_wear_layer(rig,key,str(clip)), key+" mirrored angle/layer "+str(clip)+str(i))
 				count += 1
+		if id == "burrow_mole":
+			check(sprite.sprite_frames.get_frame_count("burrow") == 4, "only four underground mole poses")
+			sprite.play("burrow")
+			sprite.pause()
+			sprite.set_frame_and_progress(3,0)
+			check(not rig.head.visible and rig.aura.visible, "mole burrows without floating headwear")
+			sprite.play("emerge")
+			sprite.pause()
+			check(rig.head.visible and rig.aura.visible, "mole restores the hat immediately upon surfacing")
 		var title = Label.new()
 		title.text = id+"\n"+context
 		title.position = point+Vector2(-64,67)

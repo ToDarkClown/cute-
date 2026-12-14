@@ -219,7 +219,16 @@ func verify_rest_and_routing(pet: Node2D) -> void:
 	check(counts.bowl > counts.plant * 2 and counts.plant > 0, "food preference beats a reachable second option")
 	var obstacle: Rect2 = desk.bounds("plant")
 	var floor_y := obstacle.end.y - obstacle.size.y * .12
-	var path: Array[Vector2] = pet.desktop_path(Vector2(obstacle.position.x - 90, floor_y), Vector2(obstacle.end.x + 88, floor_y))
+	var origin := Vector2(obstacle.position.x - 90, floor_y)
+	var destination := Vector2(obstacle.end.x + 88, floor_y)
+	# At the default 2x zoom the enlarged bowl covers the old destination.
+	# Verify the refusal, then keep the destination clear for the detour.
+	var bowl_at: Vector2i = desk.windows.bowl.position
+	if pet.desk_obstacle("bowl").has_point(destination):
+		check(pet.desktop_path(origin, destination).is_empty(), "cannot land inside the scaled bowl")
+		place_at("bowl", bowl_at - Vector2i(0, 220))
+	var path: Array[Vector2] = pet.desktop_path(origin, destination)
+	place_at("bowl", bowl_at)
 	check(path.size() > 1, "desktop navigation can route around existing furniture")
 	pet.interrupt()
 	pet.rng.seed = 571

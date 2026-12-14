@@ -1,12 +1,13 @@
 extends Node2D
+const Art = preload("res://scripts/garden_guard/art_library.gd")
 ## Pose controller. Visual children share the animated body's local canvas order,
 ## so rear decorations stay above the scene background and behind the body.
 var body: AnimatedSprite2D
 var poses: Dictionary = {}
 var head: Sprite2D
 var aura: Sprite2D
-var head_offset = Vector2.ZERO
-var head_factor = 1.0
+var head_offset: Vector2 = Vector2.ZERO
+var head_factor: float = 1.0
 var hat_anchors: Dictionary = {}
 var aura_origin = Vector2.ZERO
 var clock = 0.0
@@ -15,6 +16,117 @@ var presentation_paused := false
 var suspended = false
 var last_key = ""
 var missing: Dictionary = {}
+
+var head_fit: Dictionary = {}
+var contact: Sprite2D
+var contact_strength := 0.0
+var contact_width := 0.0
+var contact_texture: Texture2D
+static var contact_shader: Shader
+
+# A tiny soft patch along the brim, drawn between the body and hat. Sample the
+# *same* active atlas frame as the body: no baked silhouette, readback, halo in
+# transparent space or detached shadow after a pose, palette or facing change.
+const CONTACT_SHADER := """
+shader_type canvas_item;
+uniform vec2 center;
+uniform vec2 cross_axis;
+uniform vec2 depth_axis;
+uniform float strength;
+varying vec2 ellipse;
+varying vec4 tint;
+void vertex() {
+	vec2 d = VERTEX - center;
+	ellipse = vec2(dot(d, cross_axis), dot(d, depth_axis));
+	tint = COLOR;
+}
+void fragment() {
+	float fade = 1.0 - smoothstep(0.0, 1.0, dot(ellipse, ellipse));
+	float mask = texture(TEXTURE, UV).a;
+	COLOR = vec4(vec3(0.235, 0.125, 0.068), mask * fade * strength) * tint;
+}
+"""
+
+
+func _prepare_contact() -> void:
+	contact_strength = clampf(head_fit.get("contact", 0.0), 0.0, .45)
+	contact_width = head_fit.get("art_width", 0.0)
+	contact_texture = null
+	if head.texture == null or contact_strength <= 0.0 or contact_width <= 0.0:
+		if contact != null:
+			contact.hide()
+			contact.texture = null
+		return
+	if contact == null:
+		if contact_shader == null:
+			contact_shader = Shader.new()
+			contact_shader.code = CONTACT_SHADER
+		contact = Sprite2D.new()
+		contact.name = "BrimContact"
+		var ink := ShaderMaterial.new()
+		ink.shader = contact_shader
+		contact.material = ink
+		body.add_child(contact)
+		body.move_child(contact, head.get_index())
+	contact.material.set_shader_parameter("strength", contact_strength)
+
+
+func _sync_contact(texture: Texture2D, key: String, origin: Vector2, flip: Vector2,
+		pivot: Vector2, angle: float, size: Vector2) -> void:
+	if contact == null:
+		return
+	contact.visible = head.visible and not head.show_behind_parent and contact_strength > 0.0 and contact_width > 0.0
+	if not contact.visible:
+		return
+	contact.self_modulate = body.self_modulate
+	contact.position = origin * flip
+	contact.scale = flip
+	if contact_texture == texture and last_key == key:
+		return
+	contact_texture = texture
+	contact.texture = texture
+	var along := Vector2.from_angle(angle)
+	var down := Vector2(-along.y, along.x)
+	var radius := maxf(.1, contact_width * size.x * .46)
+	var depth := maxf(.1, contact_width * size.y * .115)
+	contact.material.set_shader_parameter("center", pivot + down * (depth * .1))
+	contact.material.set_shader_parameter("cross_axis", along / radius)
+	contact.material.set_shader_parameter("depth_axis", down / depth)
+
+
+func _track(field: String, clip: String, frame: int, fallback: Variant) -> Variant:
+	if not head_fit.has(field):
+		return fallback
+	var strip: Variant = head_fit[field].get(clip)
+	if strip is Array and frame < strip.size() and strip[frame] != null:
+		return strip[frame]
+	return fallback
+
+
+func _wear(anchor: Dictionary, clip: String, index: int, shift: Vector2, units: float, origin: Vector2,
+		flip: Vector2, texture: Texture2D, key: String) -> void:
+	var crowns: Variant = hat_anchors.get(clip, [])
+	var point: Array = anchor.position
+	if crowns is Array and index < crowns.size() and crowns[index] is Array and crowns[index].size() == 2:
+		point = crowns[index]
+	var pivot: Vector2 = (Vector2(point[0], point[1]) + head_offset + shift) * units
+	var size: Array = anchor.get("scale", [1.0, 1.0])
+	var stretch: Vector2 = Vector2(head_fit.get("sx", 1.0), head_fit.get("sy", 1.0))
+	var step: Variant = _track("scales", clip, index, null)
+	if step is Array and step.size() == 2:
+		stretch *= Vector2(step[0], step[1])
+	var fitted: Vector2 = Vector2(size[0], size[1]) * stretch * head_factor * units
+	var angle: float = deg_to_rad(float(anchor.get("rotation_deg", 0.0)) + float(head_fit.get("rotation_deg", 0.0))
+			+ float(_track("angles", clip, index, 0.0)))
+	var layer: String = _track("layers", clip, index, head_fit.get("layer", anchor.get("layer", "front")))
+	head.visible = layer != "hidden"
+	head.position = (pivot + origin) * flip
+	head.rotation = angle * flip.x * flip.y
+	head.scale = fitted * flip
+	head.show_behind_parent = layer == "behind"
+	head.self_modulate = body.self_modulate
+	_sync_contact(texture, key, origin, flip, pivot, angle, fitted)
+
 
 func bind(sprite: AnimatedSprite2D, pose_data: Dictionary) -> void:
 	if is_instance_valid(body):
@@ -37,7 +149,7 @@ func bind(sprite: AnimatedSprite2D, pose_data: Dictionary) -> void:
 	last_key = ""
 	sync_pose()
 
-func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0, brim: Vector2 = Vector2.ZERO, crowns: Dictionary = {}) -> void:
+func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = Vector2.ZERO, factor: float = 1.0, brim: Vector2 = Vector2.ZERO, crowns: Dictionary = {}, adjustments: Dictionary = {}) -> void:
 	head.texture = head_texture
 	aura.texture = aura_texture
 	head.visible = head_texture != null
@@ -46,6 +158,8 @@ func equip(head_texture: Texture2D, aura_texture: Texture2D, offset: Vector2 = V
 	head_factor = factor
 	head.offset = -brim
 	hat_anchors = crowns
+	head_fit = adjustments
+	_prepare_contact()
 	sync_pose()
 
 func sync_pose() -> void:
@@ -63,32 +177,42 @@ func sync_pose() -> void:
 	var origin = body.offset
 	if not body.centered: origin += texture.get_size() * 0.5
 	var key = str(body.animation) + ":" + str(body.frame)
-	var clip_poses: Dictionary = poses.get(str(body.animation), {})
-	var pose: Dictionary = clip_poses.get(str(body.frame), {})
+	var clip := str(body.animation)
+	var index := body.frame
+	var shift := Vector2.ZERO
+	if clip == "walk_no_ball":
+		clip = "idle"
+		shift = Vector2(Art.STEP_SWAY[index], -Art.STEP_RISE[index]) / 4.0
+		index = 1
+	elif clip == "eat_no_ball":
+		clip = "eat"
+		index = Art.EAT_NO_BALL[index]
+	var clip_poses: Dictionary = poses.get(clip, {})
+	var pose: Dictionary = clip_poses.get(str(index), {})
+	var fitted_index := index
+	var extended: bool = clip == "attack" and hat_anchors.has("extended") and frames.get_frame_count(body.animation) > clip_poses.size()
 	if pose.is_empty() and not clip_poses.is_empty():
 		# An extended battle clip can carry more frames than the authored
 		# accessory anchors. Hold the nearest earlier anchor so a hat or halo
 		# stays attached instead of snapping to the canvas origin.
 		var nearest := -1
 		for authored in clip_poses.keys():
-			var index := int(authored)
-			if index <= body.frame and index > nearest: nearest = index
-		if nearest >= 0: pose = clip_poses.get(str(nearest), {})
+			var candidate := int(authored)
+			if candidate <= index and candidate > nearest: nearest = candidate
+		if nearest >= 0:
+			pose = clip_poses.get(str(nearest), {})
+			if not extended:
+				fitted_index = nearest
 	if head.texture != null:
 		if not pose.has("head"):
+			head.hide()
+			if contact != null:
+				contact.hide()
 			if not missing.has(key):
 				missing[key] = true
 				push_error("Missing cosmetic head pose: " + key)
 		else:
-			var anchor = pose.head
-			var crowns: Array = hat_anchors.get(str(body.animation), [])
-			var point = crowns[body.frame] if body.frame < crowns.size() else anchor.position
-			var size = anchor.get("scale", [1.0, 1.0])
-			head.position = (Vector2(point[0], point[1]) * units + head_offset * units + origin) * flip
-			head.rotation = deg_to_rad(anchor.get("rotation_deg", 0.0)) * flip.x * flip.y
-			head.scale = Vector2(size[0], size[1]) * head_factor * units * flip
-			head.show_behind_parent = anchor.get("layer", "front") == "behind"
-			head.self_modulate = body.self_modulate
+			_wear(pose.head, "extended" if extended else clip, fitted_index, shift, units, origin, flip, texture, key)
 	var aura_pose = pose.get("aura", {})
 	var point = aura_pose.get("position", [aura_origin.x, aura_origin.y])
 	# Keep the lower half of a halo inside the companion's stable native region

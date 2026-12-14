@@ -30,15 +30,26 @@ func frames(count: int = 3) -> void:
 
 func click(window: Window, control: Control) -> void:
 	var point := control.get_global_rect().get_center()
+	var headless := DisplayServer.get_name() == "headless"
+	# A headless Window has no OS pointer to deliver the enter notification.
+	# Push both real GUI events through the viewport, never emit pressed here.
+	if headless:
+		window.notify_mouse_entered()
 	var motion := InputEventMouseMotion.new()
 	motion.position = point
 	window.push_input(motion, true)
+	if headless:
+		control.notification(Control.NOTIFICATION_MOUSE_ENTER)
 	for pressed in [true, false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
 		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
 		event.pressed = pressed
 		window.push_input(event, true)
+	if headless:
+		control.notification(Control.NOTIFICATION_MOUSE_EXIT)
+		window.notify_mouse_exited()
 	await frames()
 
 func right_click(window: Window, control: Control) -> void:
@@ -225,7 +236,15 @@ func manage_test() -> void:
 	check(app.manage_open(), "the management centre opens in its own window")
 	check(app.manage_center.wallet.get_theme_color("font_color") == Kit.COIN_INK,
 		"the management wallet uses the shared gold ink")
-	check(app.manage_window.size.x > app.companion_window.size.x, "the centre is larger than the idle garden")
+	# Compare logical canvases, not the physical pixels of the default 2x garden.
+	check(app.manage_window.content_scale_size == Vector2i(900,640)
+		and app.companion_window.content_scale_size == Vector2i(480,300),
+		"the centre is larger than the idle garden at the same scale")
+	var usable := DisplayServer.screen_get_usable_rect(app.companion_window.current_screen)
+	if not usable.has_area():
+		usable = Rect2i(0,0,1280,720)
+	check(usable.encloses(Rect2i(app.manage_window.position,app.manage_window.size)),
+		"the scaled management window fits inside the work area")
 	check(app.companion_window.position == garden_position and app.companion_window.size == garden_size,
 		"opening the centre never moves or resizes the garden")
 	check(app.model.state.mode == "garden", "the garden keeps its mode while the centre is open")
@@ -513,8 +532,33 @@ func lifecycle_test() -> void:
 	for mode in ["garden", "pet", "garden", "typing", "garden"]:
 		app.switch_mode(mode)
 		await frames(8)
-		check(m.state.mode == mode and Engine.max_fps == (60 if mode == "garden" else original_frame_cap),
-			"switch restores the expected cap for " + mode)
+		if mode == "garden":
+			check(m.state.mode == mode and Engine.max_fps == 60, "switch restores selected garden cap")
+			continue
+		# S6 gave desktop modes their own cap. Verify both sides of that
+		# transition, then leave the caller's setting as we found it.
+		var had_low: bool = m.state.settings.has("pet_low_power")
+		var low: bool = m.state.settings.get("pet_low_power", true)
+		var active_cap := mini(60, original_frame_cap) if original_frame_cap > 0 else 60
+		var idle_cap := mini(30, original_frame_cap) if original_frame_cap > 0 else 30
+		m.state.settings.pet_low_power = false
+		app.update_garden_presentation()
+		check(m.state.mode == mode and Engine.max_fps == active_cap and app.previous_frame_cap == original_frame_cap,
+			"desktop active cap, with original cap saved: " + mode)
+		m.state.settings.pet_low_power = true
+		if mode == "typing":
+			var view: Control = app.desktop_view.typing_view
+			view.reset()
+			for _i in 8:
+				view.advance(.09, Vector2(115,110), false)
+		else:
+			app.desktop_view.pet_life.interrupt()
+		app.update_garden_presentation()
+		check(Engine.max_fps == idle_cap, "quiet desktop cap: " + mode)
+		if had_low:
+			m.state.settings.pet_low_power = low
+		else:
+			m.state.settings.erase("pet_low_power")
 	app.open_manage_center("overview")
 	var escape := InputEventKey.new()
 	escape.keycode = KEY_ESCAPE

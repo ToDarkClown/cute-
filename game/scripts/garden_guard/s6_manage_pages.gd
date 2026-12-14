@@ -1193,8 +1193,8 @@ func codex() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	head.add_child(row)
-	page_small(row, "卡牌图鉴 · %d/15" % profile.card_dex.size(), func() -> void: app.s4_menu.card_dex())
-	page_small(row, "伙伴与来客图鉴", func() -> void: app.s4_menu.show_codex())
+	page_small(row, "卡牌图鉴 · %d/15" % profile.card_dex.size(), app.s4_menu.card_dex.bind(app.open_manage_center.bind("codex")))
+	page_small(row, "伙伴与来客图鉴", app.show_codex)
 	page_small(row, "卡牌商店", func() -> void: app.show_card_pack_shop(""))
 
 # ------------------------------------------------------------------- settings

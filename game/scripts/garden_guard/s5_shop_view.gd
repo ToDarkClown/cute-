@@ -5,6 +5,19 @@ const CompanionToy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
 const LandmarkHomes = preload("res://scripts/garden_guard/s7_4_landmark_homes.gd")
 const COIN_SOURCE_HINT = "通关或在小院收菜可获得金币。"
 const STILL_ACTION := ""
+# Minimum seconds per authored cycle, local to the fitting room. A two-frame
+# contact and a 42-frame walk must not be slowed by the same fixed FPS cap.
+const PREVIEW_SECONDS := {
+	"idle": 1.65, "walk": 1.10, "move": 0.96, "celebrate": 1.10,
+	"walk_no_ball": 1.10, "eat_no_ball": 1.36,
+	"play": 1.32, "eat": 1.36, "wake": 1.10, "held": 1.10, "land": 0.66,
+	"pet_start": 0.68, "pet_loop": 1.15, "pet_end": 0.68,
+	"sleep_start": 0.90, "sleep_loop": 1.90, "sleep": 1.90, "drowsy": 1.65,
+	"attack": 0.95, "skill": 1.20, "hurt": 0.62, "windup": 1.30,
+	"support_windup": 1.42, "support_cast": 0.95, "support_interrupt": 0.76,
+	"interrupt": 0.76, "curl": 1.10, "curled": 1.15, "aura": 1.25,
+}
+const PREVIEW_SETTLE := 0.18
 ## Browse products and preview a draft before saving an outfit.
 var app: Node
 var target = "bigmouth"
@@ -34,6 +47,9 @@ var reset_button: Button
 var fitting_status: Label
 var active = true
 var preview_action := STILL_ACTION
+var motion_sprite: AnimatedSprite2D
+var preview_cycles_left := 0
+var preview_hold := 0.0
 var preview_actor_key := ""
 var live_preview_sprite_id := 0
 var small = false
@@ -146,6 +162,13 @@ func setup(controller: Node) -> void:
 	for entry in [["守卫", "guardian"], ["怪物", "monster"], ["场景装扮", "scene"], ["玩具", "toys"], ["已拥有", "owned"]]:
 		var tab = button(tabs, entry[0], change_scope.bind(entry[1]))
 		tab.theme_type_variation = "JournalTab"
+		if embedded:
+			# Reserve the preview column without clipping the five category labels.
+			for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+				var style: StyleBox = tab.get_theme_stylebox(state).duplicate()
+				style.content_margin_left = 7
+				style.content_margin_right = 7
+				tab.add_theme_stylebox_override(state, style)
 		tab.toggle_mode = true
 		scope_buttons[entry[1]] = tab
 	var filter_row = row(shop)
@@ -399,6 +422,8 @@ func change_scope(value: String) -> void:
 	else:
 		preview_panel.get_parent().visible = scope != "toys"
 	if scope == "toys":
+		clear_preview_motion()
+		preview_action = STILL_ACTION
 		preview_actor_key = ""
 		if small:
 			app.desktop_view.layout_key = ""
@@ -524,7 +549,12 @@ func refresh_fitting_controls(formal: Dictionary, owned: Array) -> void:
 		if id.is_empty(): continue
 		var item_data: Dictionary = app.model.cosmetic_shop.by_id[id]
 		var item_name: String = item_data.name
-		var btn = button(slots, "", func(): draft().erase(slot); refresh())
+		var btn = button(slots, "", func():
+			draft().erase(slot)
+			if selected.get("id") == id:
+				selected = {}
+				clear_transaction_notice()
+			refresh())
 		btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		btn.custom_minimum_size = Vector2(36 if embedded else 50, 36)
 		btn.icon = app.cosmetic_visuals.item_texture(id)
@@ -739,6 +769,8 @@ func refresh_preview() -> void:
 		scene_preview.visible = scene
 		preview_sprite.visible = not scene
 	if scene:
+		clear_preview_motion()
+		preview_action = STILL_ACTION
 		if live and not previously_previewed_scene:
 			app.desktop_view.layout_key = ""
 			app.desktop_view.refresh()
@@ -770,14 +802,12 @@ func refresh_preview() -> void:
 	var context = preview_context()
 	var outfit = app.model.cosmetic_shop.outfit(app.model.state.profile, target) if comparing else draft()
 	var actor_changed: bool = preview_actor_key != target + "/" + context
-	if actor_changed:
+	var old_frames: SpriteFrames = sprite.sprite_frames
+	if actor_changed or sprite_changed:
+		clear_preview_motion()
 		preview_actor_key = target + "/" + context
 		preview_action = STILL_ACTION
-	if actor_changed or sprite_changed:
 		sprite.sprite_frames = app.cosmetic_visuals.frames(target, context, outfit)
-		var repeat_action := repeat_preview_action.bind(sprite)
-		if not sprite.animation_finished.is_connected(repeat_action):
-			sprite.animation_finished.connect(repeat_action)
 	var factor = 1.32 if embedded else 2.0
 	if small:
 		factor = 0.9 if app.model.state.mode == "garden" else 1.0
@@ -791,6 +821,9 @@ func refresh_preview() -> void:
 		preview_action = STILL_ACTION
 	if actor_changed or sprite_changed or preview_action == STILL_ACTION:
 		play_preview_action(sprite)
+	elif sprite.sprite_frames != old_frames:
+		# Keep the try-on's current frame, progress and play/pause state.
+		sprite.speed_scale = preview_speed(sprite.sprite_frames, preview_action)
 
 func random_action() -> void:
 	var sprite = preview_actor_sprite()
@@ -801,34 +834,76 @@ func random_action() -> void:
 	if not pool.is_empty(): show_action(pool.pick_random())
 
 func show_action(clip: String) -> void:
+	if not active: return
 	var sprite = preview_actor_sprite()
 	if not is_instance_valid(sprite) or sprite.sprite_frames == null: return
 	if clip != STILL_ACTION and not sprite.sprite_frames.has_animation(clip): return
+	# Re-selecting a running clip must not make its opening frame stutter.
+	if clip != STILL_ACTION and clip == preview_action and sprite == motion_sprite: return
 	preview_action = clip
 	play_preview_action(sprite)
 	sync_clip_label()
 
+func preview_speed(frames: SpriteFrames, clip: String) -> float:
+	var units := 0.0
+	for i in frames.get_frame_count(clip):
+		units += frames.get_frame_duration(clip, i)
+	var source_seconds := units / maxf(0.001, frames.get_animation_speed(clip))
+	var target_seconds: float = PREVIEW_SECONDS.get(clip, 1.0)
+	return clampf(source_seconds / target_seconds, 0.001, 1.0)
+
+func clear_preview_motion() -> void:
+	# The small shop borrows the live pet sprite. Never leave it with a timer,
+	# custom speed or callback after leaving the actor tab or closing the shop.
+	if is_instance_valid(motion_sprite):
+		if motion_sprite.animation_finished.is_connected(preview_cycle_done):
+			motion_sprite.animation_finished.disconnect(preview_cycle_done)
+		if motion_sprite.animation_looped.is_connected(preview_cycle_done):
+			motion_sprite.animation_looped.disconnect(preview_cycle_done)
+		motion_sprite.pause()
+		motion_sprite.speed_scale = 1.0
+	motion_sprite = null
+	preview_cycles_left = 0
+	preview_hold = 0.0
+
 func play_preview_action(sprite: AnimatedSprite2D) -> void:
-	sprite.speed_scale = 1.0
+	clear_preview_motion()
 	if preview_action == STILL_ACTION:
 		sprite.pause()
+		sprite.speed_scale = 1.0
 		sprite.animation = &"idle"
 	else:
+		motion_sprite = sprite
+		preview_cycles_left = 1
+		if sprite.sprite_frames.get_animation_loop(preview_action) and preview_action in ["walk", "walk_no_ball", "move"] and not app.model.state.settings.reduced_motion:
+			preview_cycles_left = 2
+		# A try-on can replace SpriteFrames without replacing the node.
+		sprite.animation_finished.connect(preview_cycle_done)
+		sprite.animation_looped.connect(preview_cycle_done)
+		sprite.speed_scale = preview_speed(sprite.sprite_frames, preview_action)
 		sprite.play(preview_action)
 	sprite.set_frame_and_progress(0, 0.0)
 
-func repeat_preview_action(sprite: AnimatedSprite2D) -> void:
-	# Replay one-shot clips without changing the SpriteFrames shared by gameplay.
-	if active and preview_action != STILL_ACTION and sprite == preview_actor_sprite() and sprite.animation == preview_action:
-		play_preview_action(sprite)
+func preview_cycle_done() -> void:
+	if not active or preview_cycles_left <= 0 or not is_instance_valid(motion_sprite): return
+	if motion_sprite != preview_actor_sprite() or motion_sprite.animation != preview_action: return
+	preview_cycles_left -= 1
+	if preview_cycles_left > 0 and not app.model.state.settings.reduced_motion: return
+	preview_cycles_left = 0
+	motion_sprite.pause()
+	preview_hold = PREVIEW_SETTLE
 
 func sync_clip_label() -> void:
 	if clip_picker == null: return
 	for i in range(clip_picker.item_count):
 		if clip_picker.get_item_metadata(i) == preview_action: clip_picker.select(i); return
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not active: return
+	if preview_hold > 0.0:
+		preview_hold = maxf(0.0, preview_hold - minf(delta, 0.05))
+		if preview_hold == 0.0:
+			show_action(STILL_ACTION)
 	if observed_exchange_stock >= 0:
 		var profile: Dictionary = app.model.state.profile
 		var stock: int
@@ -898,6 +973,12 @@ func primary_action() -> void:
 ## anything else on the mannequin stays a preview.
 func _outfit_for_apply() -> Dictionary:
 	var owned: Array = app.model.state.profile.cosmetics.owned
+	var formal: Dictionary = app.model.cosmetic_shop.outfit(app.model.state.profile, target)
+	# Region filters do not clear the trial mannequin. Confirming one granary
+	# must not change another region, even when its trial was already owned.
+	if target == "scene_home":
+		formal[selected.slot] = selected.id
+		return formal
 	var result: Dictionary = {}
 	for slot in app.model.cosmetic_shop.slots_for(target):
 		var id := String(draft().get(slot, ""))
@@ -905,6 +986,9 @@ func _outfit_for_apply() -> Dictionary:
 			continue
 		if id in owned or id == selected.id:
 			result[slot] = id
+		elif formal.has(slot):
+			# An unrelated unpaid preview does not mean "take off the old item".
+			result[slot] = formal[slot]
 	return result
 
 func refresh_live_scene() -> void:
@@ -993,6 +1077,8 @@ func _input(event: InputEvent) -> void:
 
 func restore_live_view() -> void:
 	active = false
+	clear_preview_motion()
+	preview_action = STILL_ACTION
 	# Closing the shop drops every unconfirmed try-on; only the saved outfit
 	# survives, so the battlefield can never inherit a preview.
 	drafts.clear()

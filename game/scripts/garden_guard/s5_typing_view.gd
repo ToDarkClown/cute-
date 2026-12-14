@@ -414,10 +414,13 @@ func setup(art: RefCounted, feedback: bool, reduced: bool, font: Font, actor := 
 	bubble_style.bg_color = Color("fff3d9")
 	set_actor(art, actor)
 
-func set_actor(art: RefCounted, desired: String) -> bool:
+func set_actor(art: RefCounted, desired: String, allow_fallback := true) -> bool:
 	var pose := Actors.spec(desired)
 	var resolved := desired
 	if not Actors.available(art, pose):
+		# Only cold starts / passive restoration fall back to the cat.
+		if not allow_fallback:
+			return false
 		resolved = Actors.DEFAULT
 		pose = Actors.spec(resolved)
 		if not Actors.available(art, pose):
@@ -433,7 +436,10 @@ func set_actor(art: RefCounted, desired: String) -> bool:
 		var rect := Rect2(coords[0], coords[1], coords[2], coords[3])
 		var texture: Texture2D = art.texture(spec.alias)
 		if texture == null:
-			if resolved != Actors.DEFAULT:
+			# A sidecar can survive a sync without its imported texture. Only
+			# evict this null lookup, so an explicit retry can load the repair.
+			art.textures.erase(spec.alias)
+			if allow_fallback and resolved != Actors.DEFAULT:
 				set_actor(art, Actors.DEFAULT)
 			return false
 		loaded[layer] = {"texture": texture, "rect": rect}

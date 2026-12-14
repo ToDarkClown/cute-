@@ -1,0 +1,48 @@
+{
+  "s6_pet_intent_test": {
+    "assertions": 2935,
+    "failures": [],
+    "outfit_count": 136,
+    "gait_unavailable": []
+  },
+  "s6_typing_actors_test": {
+    "assertions": 219,
+    "failures": []
+  },
+  "s6_pet_desktop_test": {
+    "assertions": 68,
+    "failures": []
+  },
+  "s6_pet_travel_test": {
+    "assertions": 673,
+    "failures": []
+  },
+  "s6_pet_sleep_test": {
+    "assertions": 1999,
+    "failures": []
+  },
+  "s6_pet_bed_test": {
+    "assertions": 1218,
+    "failures": []
+  },
+  "s6_pet_routes_test": {
+    "assertions": 335,
+    "failures": []
+  },
+  "s6_pet_furniture_gate_test": {
+    "assertions": 786,
+    "failures": []
+  },
+  "s6_pet_gesture_test": {
+    "assertions": 818,
+    "failures": []
+  },
+  "s5_cosmetic_visuals_test": {
+    "assertions": 27141,
+    "failures": []
+  },
+  "s5_shop_test": {
+    "assertions": 181,
+    "failures": []
+  }
+}

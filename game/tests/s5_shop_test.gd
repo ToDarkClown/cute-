@@ -1,6 +1,15 @@
 extends SceneTree
 const CardCollection = preload("res://scripts/garden_guard/s5_card_collection.gd")
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
+
+
 var app: Node
 var assertions = 0
 var failures: Array = []
@@ -57,10 +66,15 @@ func fit(shop: Control, description: String) -> void:
 		var rect: Rect2 = control.get_global_rect()
 		check(rect.position.x >= -1 and rect.end.x <= shop.size.x + 1 and rect.position.y >= -1 and rect.end.y <= shop.size.y + 1, description + " control stays inside window: " + str(control))
 func run() -> void:
+	if not "--test-user" in OS.get_cmdline_user_args():
+		quit(2)
+		return
 	var report = OS.get_cmdline_user_args()[0]
 	folder = report.get_base_dir() + "/shop_screenshots"
 	DirAccess.make_dir_recursive_absolute(folder)
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await settle()
 	app.set_process(false)
@@ -378,8 +392,8 @@ func verify_actor_preview(shop: Control) -> void:
 		"opening the shop shows the stationary idle pose")
 	check(shop.clip_picker.selected == 0 and shop.clip_picker.get_selected_metadata() == shop.STILL_ACTION,
 		"stationary is the default action selection")
-	shop.target = "claude"
-	shop.refresh()
+	select_preview_action(shop.targets, "claude")
+	check(shop.target == "claude", "shop target picker changes the preview actor")
 	await click(product("paper_bow"))
 	var rig: Node2D = sprite.get_meta("cosmetic_rig")
 	var head: Sprite2D = rig.head
@@ -387,35 +401,159 @@ func verify_actor_preview(shop: Control) -> void:
 	verify_cat_ear_clip(sprite, rig)
 	var picker: OptionButton = shop.clip_picker
 	var finished: Array[StringName] = []
+	var looped: Array[StringName] = []
 	sprite.animation_finished.connect(func(): finished.append(sprite.animation))
+	sprite.animation_looped.connect(func(): looped.append(sprite.animation))
+	var original: SpriteFrames = sprite.sprite_frames
+	var old_fps := original.get_animation_speed("pet_start")
+	var seen: Array[int] = []
+	var elapsed := 0.0
 	select_preview_action(picker, "pet_start")
-	var deadline := Time.get_ticks_msec() + 3000
-	while finished.size() < 2 and Time.get_ticks_msec() < deadline:
+	check(sprite.is_playing() and sprite.speed_scale > 0.0 and sprite.speed_scale < 1.0,
+		"two-frame contact slows down only in this fitting room")
+	var deadline := Time.get_ticks_msec() + 3500
+	while finished.is_empty() and Time.get_ticks_msec() < deadline:
+		if sprite.frame not in seen: seen.append(sprite.frame)
 		await process_frame
-	check(finished == [&"pet_start", &"pet_start"] and sprite.is_playing()
-		and picker.get_selected_metadata() == "pet_start",
-		"one-shot preview repeats the selected clip through two completions")
+		elapsed += sprite.get_process_delta_time()
+	check(finished == [&"pet_start"] and seen == [0, 1] and elapsed >= 0.56 and elapsed <= 1.0,
+		"both touch frames play once, in order, in about 0.68s: %s / %.3f" % [seen, elapsed])
+	check(not sprite.is_playing() and sprite.frame == 1 and picker.get_selected_metadata() == "pet_start",
+		"contact holds its last pose before returning to idle")
+	await wait_for_still(shop)
+	await create_timer(0.25).timeout
+	check(finished == [&"pet_start"] and sprite.animation == "idle" and not sprite.is_playing(),
+		"no delayed restart after the one-shot")
+	check(not original.get_animation_loop("pet_start") and original.get_animation_speed("pet_start") == old_fps,
+		"shop does not mutate shared one-shot speed or looping")
+	select_preview_action(picker, "eat")
+	sprite.set_frame_and_progress(1, 0.4)
+	for i in 6: select_preview_action(picker, "eat")
+	check(sprite.frame == 1 and is_equal_approx(sprite.frame_progress, 0.4),
+		"rapid duplicate requests do not restart or queue the opening pose")
 	await click(product("claude_coco"))
-	check(sprite.animation == "pet_start" and sprite.is_playing() and picker.get_selected_metadata() == "pet_start",
-		"trying on a skin keeps the chosen action playing")
+	check(sprite.animation == "eat" and sprite.is_playing() and picker.get_selected_metadata() == "eat"
+		and sprite.frame >= 1 and sprite.sprite_frames != original, "skin switch keeps the active action and phase")
 	verify_cat_ear_clip(sprite, rig)
 	var frames: SpriteFrames = sprite.sprite_frames
-	check(not frames.get_animation_loop("pet_start"), "shop leaves the source clip's one-shot setting intact")
+	var walk_fps := frames.get_animation_speed("walk")
 	select_preview_action(picker, "walk")
 	await create_timer(1.5).timeout
-	check(sprite.animation == "walk" and sprite.is_playing() and picker.get_selected_metadata() == "walk",
-		"native loop keeps playing after the previous preview time limit")
+	check(sprite.animation == "walk" and sprite.is_playing() and picker.get_selected_metadata() == "walk"
+		and looped == [&"walk"], "walking shows a second stride without leftover eat callbacks")
+	await wait_for_still(shop)
+	check(looped == [&"walk", &"walk"] and frames.get_animation_loop("walk")
+		and frames.get_animation_speed("walk") == walk_fps, "walking ends after two cycles without editing shared frames")
+	app.model.state.settings.reduced_motion = true
+	shop.refresh()
+	check(not sprite.is_playing() and sprite.frame == 0, "reduced motion never auto-starts on a refresh")
+	looped.clear()
+	select_preview_action(picker, "walk")
+	check(sprite.is_playing() and sprite.speed_scale > 0.0, "manual movement is visible with reduced motion")
+	await wait_for_still(shop)
+	check(looped == [&"walk"], "reduced motion does not repeat even walking")
+	app.model.state.settings.reduced_motion = false
+	await click(shop.preview_area)
+	check(sprite.is_playing() and picker.get_selected_metadata() == str(sprite.animation),
+		"clicking the in-game figure plays an action and updates the picker")
 	select_preview_action(picker, shop.STILL_ACTION)
 	await create_timer(0.25).timeout
 	check(not sprite.is_playing() and sprite.animation == "idle" and sprite.frame == 0 and sprite.frame_progress == 0.0,
 		"choosing stationary stops motion and shows the first idle frame")
+	select_preview_action(picker, "pet_end")
+	deadline = Time.get_ticks_msec() + 3000
+	while sprite.is_playing() and Time.get_ticks_msec() < deadline: await process_frame
+	check(sprite.animation == "pet_end" and shop.preview_hold > 0, "switch test starts inside a one-shot hold")
 	select_preview_action(picker, "walk")
+	await create_timer(0.28).timeout
+	check(sprite.is_playing() and sprite.animation == "walk", "previous hold cannot cancel the next action")
 	shop.change_scope("monster")
 	check(not sprite.is_playing() and picker.get_selected_metadata() == shop.STILL_ACTION,
 		"switching to a different character starts at the stationary pose")
 	select_preview_action(picker, "move")
+	check(sprite.is_playing() and sprite.speed_scale > 0.0 and sprite.speed_scale < 1.0,
+		"monster preview uses its own authored speed ratio")
+	await verify_shared_preview_switches(shop)
+	select_preview_action(picker, "move")
 	shop.change_scope("scene")
-	check(not sprite.is_playing() and not sprite.visible, "scene previews pause the hidden character animation")
+	check(not sprite.is_playing() and not sprite.visible and sprite.speed_scale == 1.0
+		and shop.motion_sprite == null and shop.preview_action == shop.STILL_ACTION,
+		"scene preview detaches and clears all character motion")
+	shop.change_scope("guardian")
+	select_preview_action(picker, "walk")
+	shop.change_scope("toys")
+	check(not sprite.is_playing() and shop.motion_sprite == null, "toys do not inherit a hidden walking loop")
+	shop.change_scope("guardian")
+	select_preview_action(picker, "walk")
+	app.close_modal()
+	await settle()
+	check(not app.shop_open(), "closing the shop with active motion detaches its live preview")
+
+func verify_shared_preview_switches(shop: Control) -> void:
+	var sprite: AnimatedSprite2D = shop.preview_sprite
+	var picker: OptionButton = shop.clip_picker
+	var rig: Node2D = sprite.get_meta("cosmetic_rig")
+	var saved: Dictionary = app.model.state.profile.cosmetics.duplicate(true)
+	var base_material := sprite.material
+	var supports := {
+		"clover_medic": "clover_medic_maple", "wind_hare": "wind_hare_twilight",
+		"brass_beetle": "brass_beetle_rose", "frost_moth": "frost_moth_pearl",
+	}
+	select_preview_action(shop.targets, "slime")
+	await settle()
+	for id in ["leaf_cap", "fireflies", "slime_palette"]:
+		await click(product(id))
+		check(shop.selected.get("id") == id, "live slime try-on: " + id)
+	for actor in supports:
+		check(rig.head.visible and rig.aura.visible and sprite.get_meta("cosmetic_material_overridden", false)
+			and sprite.material != base_material, actor + " starts with the slime hat, glow and palette")
+		select_preview_action(picker, "move")
+		select_preview_action(shop.targets, actor)
+		await settle()
+		check(shop.target == actor and shop.draft().is_empty() and sprite.frame == 0
+			and sprite.animation == "idle" and not sprite.is_playing() and sprite.speed_scale == 1.0
+			and picker.get_selected_metadata() == shop.STILL_ACTION, actor + " blank draft cancels previous animation")
+		check(not rig.head.visible and rig.head.texture == null and not rig.aura.visible and rig.aura.texture == null
+			and (rig.contact == null or (not rig.contact.visible and rig.contact.texture == null)),
+			actor + " clears the previous actor's hat, brim shadow and glow")
+		check(sprite.material == base_material and not sprite.has_meta("cosmetic_material_overridden")
+			and not sprite.has_meta("cosmetic_palette_key"), actor + " restores the original material")
+		await click(product(supports[actor]))
+		check(shop.draft().get("skin") == supports[actor]
+			and sprite.sprite_frames == app.cosmetic_visuals.frames(actor, "battle", shop.draft())
+			and not rig.head.visible and not rig.aura.visible, actor + " shows the selected skin without attachments")
+		select_preview_action(picker, "support_windup")
+		await settle()
+		check(sprite.is_playing() and not rig.head.visible and not rig.aura.visible,
+			actor + " does not reawaken old accessories on frame changes")
+		select_preview_action(shop.targets, "slime")
+		check(not sprite.is_playing() and sprite.speed_scale == 1.0 and rig.head.visible and rig.aura.visible,
+			actor + " returns to the slime draft without leaking its skill")
+	select_preview_action(shop.targets, "slimelet")
+	await settle()
+	check(shop.draft().is_empty() and not rig.head.visible and not rig.aura.visible and sprite.material == base_material,
+		"empty outfit on a pose-enabled actor does not inherit any previous slot")
+	await click(product("dew_charms"))
+	check(shop.draft() == {"aura": "dew_charms"} and not rig.head.visible and rig.aura.visible,
+		"aura-only try-on has no old hat")
+	await click(product("shell_ornament"))
+	check(shop.draft().get("head") == "shell_ornament" and rig.head.visible, "slimelet wears the shell ornament from the enemy gallery")
+	select_preview_action(shop.targets, "clover_medic")
+	check(not rig.head.visible and not rig.aura.visible and shop.draft().get("skin") == supports.clover_medic,
+		"returning to a drafted skin-only actor drops the slimelet clip")
+	select_preview_action(shop.targets, "slimelet")
+	check(rig.head.visible and rig.aura.visible, "the slimelet clip and aura return together on the original actor")
+	check(app.model.state.profile.cosmetics == saved, "preview crossovers do not change ownership or loadouts")
+
+func wait_for_still(shop: Control) -> void:
+	var deadline := Time.get_ticks_msec() + 4200
+	while shop.preview_action != shop.STILL_ACTION and Time.get_ticks_msec() < deadline:
+		await process_frame
+	var sprite: AnimatedSprite2D = shop.preview_sprite
+	check(not sprite.is_playing() and sprite.animation == "idle" and sprite.frame == 0
+		and sprite.frame_progress == 0.0 and sprite.speed_scale == 1.0
+		and shop.clip_picker.get_selected_metadata() == shop.STILL_ACTION,
+		"preview returns to stable idle and resets its label and sprite speed")
 
 func select_preview_action(picker: OptionButton, clip: String) -> void:
 	for index in picker.item_count:
@@ -429,7 +567,8 @@ func verify_cat_ear_clip(sprite: AnimatedSprite2D, rig: Node2D) -> void:
 	var anchor: Array = rig.poses[str(sprite.animation)][str(sprite.frame)].head.position
 	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	var units := texture.get_width() / 128.0
-	var ear_base := (Vector2(anchor[0], anchor[1]) + Vector2(-14, 4)) * units + sprite.offset
+	# Shop guardians use the life pose grid; (-14, 4) is the battle clip offset.
+	var ear_base := (Vector2(anchor[0], anchor[1]) + Vector2(-16, 1)) * units + sprite.offset
 	check(rig.head.position.is_equal_approx(ear_base), "paper bow follows the current frame's ear base")
 
 func verify_disguise_equipment() -> void:
@@ -473,7 +612,11 @@ func verify_disguise_equipment() -> void:
 	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "garden renders the saved disguise")
 	app.switch_mode("pet")
 	await settle()
-	check(app.desktop_view.sprite.sprite_frames == app.cosmetic_visuals.frames("deepseek", "life", outfit), "desktop pet renders the saved disguise")
+	var worn: SpriteFrames = app.desktop_view.sprite.sprite_frames
+	var source: SpriteFrames = app.cosmetic_visuals.frames("deepseek", "life", outfit)
+	check(worn.get_frame_texture("idle", 1) == source.get_frame_texture("idle", 1)
+		and worn.has_animation("walk_no_ball") and worn.has_animation("eat_no_ball"),
+		"desktop pet keeps the saved disguise and adds no-ball interactions")
 
 func select_scene(id: String) -> void:
 	var shop = active_shop()
@@ -517,14 +660,29 @@ func verify_scene_equipment() -> void:
 	check(shop.buy_button.disabled and "白萝卜不足" in shop.detail.text and shop.shortage_help.visible
 		and shop.shortage_help.tooltip_text == "去小院种植白萝卜，成熟后收获。",
 		"crop exchange shortage points to the specific crop in the garden")
-	var help_position: Vector2 = shop.shortage_help.get_global_rect().get_center()
-	root.warp_mouse(help_position)
-	await create_timer(1.2).timeout
-	check(root.gui_get_hovered_control() == shop.shortage_help, "shortage help receives the mouse hover")
+	# Dispatch inside this viewport only. A system cursor warp cannot deliver
+	# hover on an inactive test desktop and would disturb a player's pointer.
+	var help_icon: Control = shop.shortage_help
+	var motion := InputEventMouseMotion.new()
+	motion.position = help_icon.get_global_transform_with_canvas() * (help_icon.size * 0.5)
+	root.push_input(motion, true)
+	check(root.gui_get_hovered_control() == help_icon, "shortage help receives the mouse hover")
+	var deadline := Time.get_ticks_msec() + 2400
+	var tooltip: PopupPanel
+	while Time.get_ticks_msec() < deadline:
+		var entry: Dictionary = app.tooltip_style._active.get(root.get_instance_id(), {})
+		if entry.get("owner") == help_icon:
+			tooltip = entry.get("panel") as PopupPanel
+			if is_instance_valid(tooltip) and tooltip.visible: break
+		await process_frame
+	check(is_instance_valid(tooltip) and tooltip.visible and tooltip.get_child_count() == 1
+		and tooltip.get_child(0) is Label and tooltip.get_child(0).text == help_icon.tooltip_text,
+		"hover opens the help icon's own visible tooltip with the crop source")
 	await capture("scene_exchange_help", root)
 	materials[material] = 3
 	await settle()
 	check(not shop.shortage_help.visible and not shop.buy_button.disabled, "newly available crops hide the hint and enable exchange")
+	check(not is_instance_valid(tooltip) or not tooltip.visible, "the old crop tooltip dismisses on restock")
 	materials[material] = previous_stock
 	var profile: Dictionary = app.model.state.profile
 	await click(product("scene_plot_sundial"))

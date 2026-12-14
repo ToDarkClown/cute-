@@ -66,14 +66,56 @@ func life_frames(actor: String) -> SpriteFrames:
 func life_render_scale(actor: String) -> float:
 	return .25 if config.get("life_hd",{}).has(actor) else 1.0
 
-func chicken_desktop_frames() -> SpriteFrames:
-	const KEY := "life_deepseek_desktop"
-	if not frames.has(KEY):
-		var sheet: Texture2D = texture("s6_pet_chicken_walk")
+# Build once per outfit. Keep the original idle silhouette from crest to toes.
+# The hip shifts over the planted leg. Bend each cuff separately before toe-off.
+const STEP_SWAY := [3, 7, 4, -3, -7, -4]
+const STEP_RISE := [0, 5, 3, 0, 5, 3]
+const STEP_LIFT := [0, 12, 8, 0, 0, 0]
+const STEP_REACH := [-9, -4, 10, 12, 5, -3]
+const EAT_NO_BALL := [0, 1, 2, 4, 5]
+
+func chicken_stride(original: SpriteFrames) -> Texture2D:
+	var source := original.get_frame_texture(&"idle", 1).get_image()
+	if source == null or source.get_size() != Vector2i(512, 512):
+		return null
+	if source.is_compressed() and source.decompress() != OK:
+		return null
+	var sheet := Image.create(3072, 512, false, source.get_format())
+	for i in 6:
+		var x: int = 512 * i + STEP_SWAY[i]
+		var rise: int = STEP_RISE[i]
+		sheet.blit_rect(source, Rect2i(0, 0, 512, 380), Vector2i(x, -rise))
+		# Bend the trouser cuffs before lifting each foot. Interpolate across
+		# the crotch to avoid a seam, and preserve the toes at full height.
+		var opposite := (i + 3) % 6
+		for column in range(220, 285):
+			var mix := smoothstep(220, 284, column)
+			var lift := roundi(lerpf(STEP_LIFT[i], STEP_LIFT[opposite], mix))
+			var stride := roundi(lerpf(STEP_REACH[i], STEP_REACH[opposite], mix))
+			var start := 112 if column == 220 else column
+			var width := 109 if column == 220 else (108 if column == 284 else 1)
+			for y in range(380 - rise, 419 - lift):
+				var t := float(y - 380 + rise) / (419 - lift - 380 + rise)
+				var sy := 380 + floori(t * 39)
+				var dx := roundi(lerpf(STEP_SWAY[i], stride, smoothstep(.28, 1, t)))
+				var rect := Rect2i(start - dx, sy, width, 1)
+				sheet.blit_rect(source, rect, Vector2i(512 * i + start, y))
+		# Sample each toe as a rigid piece once the feet separate.
+		for side in 2:
+			var phase := (i + side * 3) % 6
+			var foot_x := 160 + side * 92
+			var to := Vector2i(512 * i + foot_x + STEP_REACH[phase], 419 - STEP_LIFT[phase])
+			sheet.blend_rect(source, Rect2i(foot_x, 419, 92, 29), to)
+	return ImageTexture.create_from_image(sheet)
+
+func chicken_desktop_frames(skin: String = "default", original: SpriteFrames = null) -> SpriteFrames:
+	var key := "life_deepseek_desktop/" + skin
+	if not frames.has(key):
+		if original == null:
+			original = life_frames("deepseek")
+		var sheet := chicken_stride(original)
 		if sheet == null:
-			frames[KEY] = life_frames("deepseek")
-			return frames[KEY]
-		var original := life_frames("deepseek")
+			return original
 		var clips: SpriteFrames = original.duplicate()
 		clips.add_animation(&"walk_no_ball")
 		clips.set_animation_speed(&"walk_no_ball", 8.0)
@@ -87,10 +129,10 @@ func chicken_desktop_frames() -> SpriteFrames:
 		clips.add_animation(&"eat_no_ball")
 		clips.set_animation_speed(&"eat_no_ball", original.get_animation_speed(&"eat"))
 		clips.set_animation_loop(&"eat_no_ball", false)
-		for i in [0, 1, 2, 4, 5]:
+		for i in EAT_NO_BALL:
 			clips.add_frame(&"eat_no_ball", original.get_frame_texture(&"eat", i), original.get_frame_duration(&"eat", i))
-		frames[KEY] = clips
-	return frames[KEY]
+		frames[key] = clips
+	return frames[key]
 
 func life_paths(actor: String) -> Array:
 	if frames.has("life_" + actor):

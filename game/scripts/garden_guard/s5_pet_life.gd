@@ -73,6 +73,7 @@ var transition_to := Vector2.ZERO
 var transition_time := 0.0
 var seat_layers := false
 var rest_started_at := 0.0
+var state_started_at := 0.0
 var walk_around_furniture := false
 var fit: Dictionary
 const DESK_NOTE_INTERVAL := .58
@@ -224,15 +225,14 @@ func sync_chicken_art(outfit: Dictionary) -> void:
 	if actor != "deepseek":
 		return
 	var body: AnimatedSprite2D = motion.body
-	var base: SpriteFrames = app.art.life_frames(actor)
-	if outfit.is_empty() and body.sprite_frames == base:
-		body.sprite_frames = app.art.chicken_desktop_frames()
+	var skin: String = outfit.get("skin", "default")
+	var known: bool = skin == "default" or app.cosmetic_visuals.config.frames.has("deepseek/" + skin + "/life")
+	var source: SpriteFrames = app.cosmetic_visuals.frames(actor, "life", outfit)
+	var target: SpriteFrames = app.art.chicken_desktop_frames(skin, source) if known else source
+	if body.sprite_frames != target:
+		app.cosmetic_visuals.set_body_frames(body, target)
 		visual.eat_baked = has_clip(&"eat_no_ball")
 		sync_body()
-	elif not outfit.is_empty():
-		if has_clip(&"walk_no_ball"):
-			body.sprite_frames = base
-		visual.eat_baked = false
 
 func still(name: StringName, index: int) -> void:
 	var body: AnimatedSprite2D = motion.body
@@ -245,6 +245,40 @@ func still(name: StringName, index: int) -> void:
 	if body.frame != index:
 		body.set_frame_and_progress(index, 0.0)
 
+# All indices refer to the authored life sheet. Never spawn a second
+# basketball, carrot or tissue box while the desktop toy owns the prop.
+const CLEAN_REACTIONS := {
+	"deepseek": {"pet_loop": [0, 1, 3, 1], "celebrate": [0, 1, 3, 0], "wake": [0, 1, 2]},
+}
+
+func reaction_frame(clip: StringName, elapsed: float, reduced: bool) -> void:
+	if actor == "claude" and clip == &"play":
+		# The only uncluttered reaching pose is play 2. Anticipate and
+		# recover with the matching paw-up and paws-down celebration poses.
+		var beat := clampi(floori(elapsed * 5.0), 0, 5)
+		if reduced or beat in [2, 3]:
+			still(&"play", 2)
+		else:
+			still(&"celebrate", 1 if beat in [1, 4] else 0)
+		return
+	if not has_clip(clip):
+		still(&"idle", visual.idle)
+		return
+	var library: SpriteFrames = motion.body.sprite_frames
+	var indices: Array = CLEAN_REACTIONS.get(actor, {}).get(str(clip), [])
+	var count := indices.size() if not indices.is_empty() else library.get_frame_count(clip)
+	var rate := library.get_animation_speed(clip) * .7
+	var index := floori(maxf(elapsed, 0.0) * rate)
+	if clip == &"sleep_loop":
+		index = floori(maxf(elapsed, 0.0) * count / float(visual.period)) % count
+	elif clip == &"pet_loop" or clip == &"held":
+		index %= count
+	else:
+		index = mini(index, count - 1)
+	if reduced:
+		index = 1 if clip == &"pet_loop" and count > 1 else 0
+	still(clip, indices[index] if not indices.is_empty() else index)
+
 func sync_body() -> void:
 	var body: AnimatedSprite2D = motion.body
 	var frames: SpriteFrames = body.sprite_frames
@@ -256,8 +290,7 @@ func sync_body() -> void:
 	var reduced: bool = app.model.state.settings.reduced_motion
 	var anchor_y := 47.5 if body.scale.y < .5 else 48.0
 	if clip_name == &"held":
-		# Keep the same silhouette through pickup and release. The drag rig owns lift and tilt.
-		still(&"idle", visual.idle)
+		reaction_frame(clip_name, age, reduced)
 	elif clip_name == &"wake" and not app.model.camp_goals.affection_pose.is_empty():
 		# A greeting uses a light overlay. The exit-from-sleep pose belongs to actual waking.
 		still(&"idle", visual.idle)
@@ -265,7 +298,7 @@ func sync_body() -> void:
 		if clock - rest_started_at < .18 and not reduced and has_clip(&"sleep_start"):
 			still(&"sleep_start", 0)
 		else:
-			still(&"sleep_loop", 0)
+			reaction_frame(&"sleep_loop", clock - state_started_at, reduced)
 	elif seat_layers and state == "leave_furniture" and remaining > float(fit.exit.x) - .10 and has_clip(&"sleep_start"):
 		still(&"sleep_start", 0)
 	elif state == "desk_eat" and has_clip(eat_clip):
@@ -284,10 +317,10 @@ func sync_body() -> void:
 		var count := frames.get_frame_count(&"sleep_start")
 		still(&"sleep_start", clampi(floori((1.0 - remaining / DESK_SETTLE) * count), 0, count - 1))
 	elif state == "desk_sleep" or state == "desk_settle":
-		still(&"sleep_loop", 0)
+		reaction_frame(&"sleep_loop", clock - state_started_at, reduced)
 	elif state == "desk_wake" and has_clip(&"wake"):
 		var count := frames.get_frame_count(&"wake")
-		if actor == "deepseek" and desk_napping():
+		if actor == "deepseek":
 			count = mini(count, 3) # No basketball on the cushion.
 		var frame := (1.0 - remaining / DESK_WAKE) * count if desk_napping() else (.75 - remaining) * 5.0
 		still(&"wake", 0 if reduced else clampi(floori(frame), 0, count - 1))
@@ -295,20 +328,24 @@ func sync_body() -> void:
 		if body.animation != move_clip or not body.is_playing():
 			body.play(move_clip)
 		body.speed_scale = walk_rate() / frames.get_animation_speed(move_clip) * clampf(absf(speed) / float(config.speed), .55, 1.25)
-	elif clip_name == &"sleep_loop" or state in ["sleep", "rest"]:
-		still(&"sleep_loop", 0)
-	elif clip_name in [&"pet_start", &"pet_loop", &"pet_end", &"eat", &"sleep_start", &"wake"] and has_clip(eat_clip if clip_name == &"eat" else clip_name):
-		var animation := eat_clip if clip_name == &"eat" else clip_name
-		var count := frames.get_frame_count(animation)
-		if actor == "deepseek" and clip_name == &"pet_loop":
-			count = mini(count, 2)
-		if actor == "deepseek" and clip_name == &"wake":
-			count = mini(count, 3)
-		var fps := frames.get_animation_speed(animation) * .7
-		var frame := mini(count - 1, floori(age * fps))
-		if clip_name == &"pet_loop":
-			frame = mini(frame, 1)
-		still(animation, (1 if clip_name == &"pet_loop" and count > 1 else 0) if reduced else frame)
+	elif clip_name == &"sleep_loop":
+		reaction_frame(clip_name, age, reduced)
+	elif state in ["sleep", "rest"]:
+		var elapsed := clock - state_started_at
+		if not reduced and elapsed < 1.35:
+			reaction_frame(&"drowsy", elapsed, false)
+		elif not reduced and elapsed < 1.85:
+			reaction_frame(&"sleep_start", elapsed - 1.35, false)
+		else:
+			reaction_frame(&"sleep_loop", elapsed - 1.85, reduced)
+	elif clip_name in [&"pet_start", &"pet_loop", &"pet_end", &"eat", &"sleep_start", &"wake", &"land", &"celebrate", &"play", &"drowsy"]:
+		var clip := eat_clip if clip_name == &"eat" else clip_name
+		if actor == "deepseek" and clip == &"play":
+			clip = &"celebrate"
+		reaction_frame(clip, age, reduced)
+	elif state == "play" and not reduced:
+		var elapsed := clock - state_started_at
+		reaction_frame(&"celebrate" if actor == "deepseek" else &"play", fmod(elapsed, 1.25), false)
 	else:
 		var index: int = visual.idle
 		if state == "idle" and blink_left > 0 and not reduced:
@@ -419,6 +456,7 @@ func feedback(kind: String) -> void:
 
 func enter(next: String, duration: float) -> void:
 	state = next
+	state_started_at = clock
 	remaining = duration
 
 func idle(delay: float = -1.0) -> void:

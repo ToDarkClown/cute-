@@ -17,10 +17,78 @@ var extra_poses: Dictionary = {}
 var hat_fit: Dictionary
 var hat_reference_scales: Dictionary = {}
 
+# Opt-in corrections use the old 128-unit pose grid. A missing, empty or
+# unparseable sidecar cannot disable the baseline cosmetics or their animations.
+const HEAD_TABLES := ["res://data/s5_guard_head_fit.json", "res://data/s5_enemy_head_fit.json"]
+var head_fits: Dictionary = {}
+var loaded_head_tables: Dictionary = {}
+
+
+func _load_head_fits() -> void:
+	for path in HEAD_TABLES:
+		var source := FileAccess.open(path, FileAccess.READ) if FileAccess.file_exists(path) else null
+		if source == null:
+			continue
+		var parsed := JSON.new()
+		if parsed.parse(source.get_as_text()) != OK or not parsed.data is Dictionary:
+			continue
+		var count := 0
+		for key in parsed.data:
+			var value: Variant = parsed.data[key]
+			if key is String and key.count("/") == 2 and value is Dictionary and not value.is_empty():
+				head_fits[key] = value
+				count += 1
+		if count > 0:
+			loaded_head_tables[path] = count
+
+
+func head_fit(key: String, id: String) -> Dictionary:
+	if id.is_empty() or head_fits.is_empty():
+		return {}
+	var parts := key.split("/")
+	if parts.size() != 3:
+		return {}
+	var kind := "hats" if hat_fit.hats.has(id) else "pins"
+	var fit := {}
+	# Specific contexts, item classes and individual products override common
+	# fields; per-action tracks only replace the clips explicitly supplied.
+	for pattern in [parts[0]+"/*/*", parts[0]+"/*/"+parts[2], parts[0]+"/"+parts[1]+"/*", key]:
+		if not head_fits.has(pattern):
+			continue
+		var data: Dictionary = head_fits[pattern]
+		var slots: Variant = data.get("slots", {})
+		var product: Variant = slots.get(id, {}) if slots is Dictionary else {}
+		for settings in [data, data.get(kind, {}), product]:
+			if not settings is Dictionary:
+				continue
+			for field in settings:
+				if field in ["slots", "hats", "pins"]:
+					continue
+				var value: Variant = settings[field]
+				if field in ["angles", "layers", "scales", "crowns"]:
+					if value is Dictionary:
+						fit.get_or_add(field, {}).merge(value, true)
+				elif field in ["base_offset", "offset", "brim"]:
+					if value is Array and value.size() == 2 and _valid_number(value[0]) and _valid_number(value[1]):
+						fit[field] = value
+				elif field == "layer":
+					if value in ["front", "behind", "hidden"]:
+						fit[field] = value
+				elif field in ["sx","sy","width","rotation_deg","contact"] and _valid_number(value):
+					if field not in ["sx","sy","width"] or value > 0:
+						fit[field] = value
+	return fit
+
+
+static func _valid_number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(float(value))
+
+
 func _init(library: RefCounted = null) -> void:
 	art = library
 	config = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_cosmetic_art.json"))
 	hat_fit = JSON.parse_string(FileAccess.get_file_as_string("res://data/s5_hat_fit.json"))
+	_load_head_fits()
 	apply_radish_cat_idle_cosmetics()
 	var scenes = Shop.scenes()
 	scene_targets = scenes.targets
@@ -204,7 +272,19 @@ func apply(sprite: AnimatedSprite2D, actor: String, context: String, outfit: Dic
 	var default_poses = config.poses.get(default_key, expansion_poses.get(default_key, {}))
 	if not ready():return
 	if default_poses.is_empty():
-		if config.frames.has(default_key):set_body_frames(sprite,frames(actor,context,outfit))
+		if config.frames.has(default_key):
+			# The shop reuses one actor sprite. A skin-only support character
+			# has no anchors, but can inherit the previous preview's rig.
+			if sprite.has_meta("cosmetic_rig"):
+				var previous: Node2D = sprite.get_meta("cosmetic_rig")
+				if is_instance_valid(previous) and not previous.suspended:
+					previous.suspended = true
+					previous.equip(null, null)
+			if sprite.has_meta("cosmetic_equipment_key"):
+				sprite.remove_meta("cosmetic_equipment_key")
+			if sprite.get_meta("cosmetic_material_overridden", false):
+				apply_palette(sprite, default_key, "")
+			set_body_frames(sprite, frames(actor,context,outfit))
 		return
 	if actor==Shop.Balance.SHELL_THROWER and not outfit.has("head") and not outfit.has("aura") and not sprite.has_meta("cosmetic_rig"):
 		set_body_frames(sprite,frames(actor,context,outfit))
@@ -253,23 +333,72 @@ func equip_accessories(rig: Node2D, actor: String, key: String, outfit: Dictiona
 	var aura := equipment_texture(outfit.get("aura", ""))
 	var scale_factor: float = fit.get("scale", 1.0)
 	var hat: Dictionary = hat_fit.hats.get(id, {})
+	var tweaks := head_fit(key, id)
 	if hat.is_empty():
 		var offset: Array = fit.get("offset", [0, 0])
 		var attachment := Vector2(offset[0], offset[1])
 		# Claude's pins and bows sit at the left ear base on the authored head poses.
 		if actor == "claude" and not fit.is_empty():
 			attachment = CLAUDE_EAR_CLIP_OFFSET
-		rig.equip(head, aura, attachment, scale_factor)
+		if key.ends_with("/life"):
+			# Positions are in the pose's 128-unit grid, before HD scaling.
+			match actor:
+				"deepseek":
+					attachment = Vector2(-16, 0)
+					scale_factor = .255
+				"longneck":
+					attachment = Vector2(-22, 1)
+					scale_factor = .61
+				"healer":
+					attachment = Vector2(-4, 11)
+				"claude":
+					attachment = Vector2(-16, 1)
+					if id in ["paper_bow", "flower_clip"]:
+						scale_factor *= .80
+				"bigmouth":
+					attachment.y -= 3
+		_equip_fitted(rig, head, aura, attachment, scale_factor, Vector2.ZERO, {}, tweaks, hat)
 		return
 	var look: Dictionary = hat_fit.looks.get(key.get_base_dir(), {})
-	if look.has("hat_width"):
+	if look.has("hat_width") or tweaks.has("width"):
 		# Match visible width on a 128 px idle frame and retain each pose's relative scale.
-		var target_width: float = look.hat_width * hat.get("width_factor", 1.0)
+		var target_width: float = tweaks.get("width", look.get("hat_width", 0.0)) * hat.get("width_factor", 1.0)
 		scale_factor = target_width / (hat.art_width * hat_reference_scales.get(key, 1.0))
 	var offset: Array = look.get("offset", [0, 2])
+	var crowns: Dictionary = hat_fit.crowns.get(key, {})
+	if key.ends_with("/life"):
+		if actor == "claude":
+			# The cat's face is much shorter in the dangling and nodding poses.
+			crowns = crowns.duplicate()
+			for clip in ["held", "drowsy"]:
+				var points := []
+				var poses: Dictionary = rig.poses[clip]
+				for i in poses.size():
+					var point: Array = poses[str(i)].head.position.duplicate()
+					point[1] -= 7 if clip == "held" else (4 if i == 2 else 0)
+					points.append(point)
+				crowns[clip] = points
+		elif actor == "bigmouth" and id == "night_cap":
+			offset = [offset[0] - 3, offset[1] - 4]
 	var brim: Array = hat.brim
-	rig.equip(head, aura, Vector2(offset[0], offset[1]), scale_factor,
-		Vector2(brim[0], brim[1]), hat_fit.crowns.get(key, {}))
+	_equip_fitted(rig, head, aura, Vector2(offset[0], offset[1]), scale_factor,
+			Vector2(brim[0], brim[1]), crowns, tweaks, hat)
+
+func _equip_fitted(rig: Node2D, head: Texture2D, aura: Texture2D, offset: Vector2, factor: float,
+		brim: Vector2, crowns: Dictionary, tweaks: Dictionary, hat: Dictionary) -> void:
+	var base: Array = tweaks.get("base_offset", [offset.x, offset.y])
+	var delta: Array = tweaks.get("offset", [0, 0])
+	var pivot: Array = tweaks.get("brim", [brim.x, brim.y])
+	var tracked := crowns.merged(tweaks.get("crowns", {}), true)
+	# A contact patch is only added to a fitted hat, never to a floating aura.
+	# It uses painted width (not the transparent square around the accessory).
+	if not tweaks.is_empty() and head != null:
+		tweaks["art_width"] = hat.get("art_width", head.get_width() * .45)
+		if not hat.is_empty() and not tweaks.has("contact"):
+			tweaks["contact"] = .22
+	rig.equip(head, aura, Vector2(base[0] + delta[0], base[1] + delta[1]), factor,
+			Vector2(pivot[0], pivot[1]), tracked, tweaks)
+
 
 func apply_palette(sprite: AnimatedSprite2D, key: String, id: String) -> void:
 	var masks = config.get("masks", {}).get(key, {})
