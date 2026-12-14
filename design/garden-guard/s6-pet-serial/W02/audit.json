@@ -1,0 +1,125 @@
+{
+  "early": [
+    {
+      "close": false,
+      "created": 14,
+      "destroyed": 14,
+      "error": null,
+      "exit": 1,
+      "id": "S6-W02-probe-1797194459857608700",
+      "native_sha256": "f06f261e33e08ce9a00f46aba9b68f81baec9b94db7e55e921f436ef25f7e575",
+      "source": {
+        "lab.py": "a687ce8851358bf4048c29dc71e5bd91558e644770b9f1e1000cd4ebfd6b4fc1",
+        "policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "run.py": "deda5897a11387144a2e39734a11b4a0427268eadb606ff0a421c4cb34091624"
+      },
+      "synthetic_sha256": "0aa65e8c7c1b28a656a0aaf19db753a28f2983799ee8343e1cfb64d5b450509d"
+    },
+    {
+      "close": true,
+      "created": 7,
+      "destroyed": 7,
+      "error": [
+        "NameError",
+        "name 'math' is not defined"
+      ],
+      "exit": 1,
+      "id": "S6-W02-probe-1797194499705308500",
+      "native_sha256": "7cd92a64a514bcb7995b8cb4838b39fb33f506854af3be5c91bb144d4e916abb",
+      "source": {
+        "lab.py": "2ce2a8eab05b4592d05cbe57d214e2dcc38e040f123b3493da356bef3287e40f",
+        "policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "run.py": "bb81f2f4135e892c941acaa290bb67dbff81bd057e86bea45eda11f805ef87a7"
+      },
+      "synthetic_sha256": "0aa65e8c7c1b28a656a0aaf19db753a28f2983799ee8343e1cfb64d5b450509d"
+    }
+  ],
+  "local": {
+    "lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+    "policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+    "round1.json": "76709e7ae6b3ac99731414ef1a771d74f7b0ea3e73263c95e995c034ba26098b",
+    "round2.json": "4669c592fcc77f862a2ca7aa83dab488a4408cb9216a8e27f23a4c587c951ca6",
+    "run.py": "bb81f2f4135e892c941acaa290bb67dbff81bd057e86bea45eda11f805ef87a7",
+    "synthetic.json": "0aa65e8c7c1b28a656a0aaf19db753a28f2983799ee8343e1cfb64d5b450509d"
+  },
+  "previous_gate_only": {
+    "dir": "S6-W01-check-1797194041028544800",
+    "exit": 1,
+    "independent": {
+      "animations": 387,
+      "environment_notes": [],
+      "frames": 3419,
+      "status": "checked"
+    },
+    "independent_errors": [],
+    "issues": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "reference": "tmp/checks/S6-T15c-gate-1797193633924860700/asset_check.json",
+    "sha256": "0b07fe52069055e807677d908d7843ecf12eb6abf372ef4af5b99caef28937c2"
+  },
+  "prior_card": "82f07ade93da6071ae3b22059b15422207e4ee676e19834bb648f0faaf94847c",
+  "refs": {
+    "game/native/windows/typing_capture.gdextension": "d649553ace928126abd4a792c4b859fdb530289065830abcecf5befafee013b3",
+    "game/scripts/garden_guard/s5_app.gd": "4bcbe99e14aaececf924ec9728059d6fc292631a352033ac42d49bed4fa960c2",
+    "game/scripts/garden_guard/s5_boss_key.gd": "572ee0fdf9f5b6a1fe35e31c23a20345d47797a130a073c930489b65f4287c02",
+    "game/scripts/garden_guard/s5_companion_view.gd": "fa37886d32701025b7647e6673a66e1228d6875489f609fc96ced89063266de6",
+    "game/scripts/garden_guard/s5_pet_life.gd": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+    "game/scripts/garden_guard/s5_pet_profiles.gd": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+    "game/scripts/garden_guard/s5_typing_input.gd": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+    "game/scripts/garden_guard/s6_desktop_furniture.gd": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+    "game/scripts/garden_guard/s6_desktop_space.gd": "bf8e6e8626a6ef35adde78b0784bfb4ecd446a3593bc42fe14c667b491f0340a",
+    "tools/native/typing_capture.c": "5d494319e7905d64b9cf647df2323e75e15d7544333b801c2c0ff434b4fd2a55"
+  },
+  "success": [
+    {
+      "close": true,
+      "created": 14,
+      "destroyed": 14,
+      "error": null,
+      "exit": 0,
+      "id": "S6-W02-probe-1797194514044793500",
+      "native_sha256": "76709e7ae6b3ac99731414ef1a771d74f7b0ea3e73263c95e995c034ba26098b",
+      "source": {
+        "lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+        "policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "run.py": "bb81f2f4135e892c941acaa290bb67dbff81bd057e86bea45eda11f805ef87a7"
+      },
+      "synthetic_sha256": "0aa65e8c7c1b28a656a0aaf19db753a28f2983799ee8343e1cfb64d5b450509d"
+    },
+    {
+      "close": true,
+      "created": 14,
+      "destroyed": 14,
+      "error": null,
+      "exit": 0,
+      "id": "S6-W02-probe-1797194514697475300",
+      "native_sha256": "4669c592fcc77f862a2ca7aa83dab488a4408cb9216a8e27f23a4c587c951ca6",
+      "source": {
+        "lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+        "policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "run.py": "bb81f2f4135e892c941acaa290bb67dbff81bd057e86bea45eda11f805ef87a7"
+      },
+      "synthetic_sha256": "0aa65e8c7c1b28a656a0aaf19db753a28f2983799ee8343e1cfb64d5b450509d"
+    }
+  ]
+}

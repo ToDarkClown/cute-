@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="124" height="52" viewBox="0 0 124 52"><defs><linearGradient id="toast" x1=".32" y1=".04" x2=".55" y2="1"><stop stop-color="#e0c4b6" /><stop offset=".32" stop-color="#caa595" /><stop offset=".78" stop-color="#ae8878" /><stop offset="1" stop-color="#8a6456" /></linearGradient>
+<g id="lock">
+ <path d="M1 -28 Q-7 -41 -24 -35 C-35 -32 -39 -17 -50 -21 Q-56 -26 -54 -18 Q-49 -6 -35 -9 L-39 -6 C-21 -2 -20 -30 1 -22Z" fill="url(#toast)" stroke="#5b3628" stroke-width="2.35" stroke-linejoin="round" />
+ <path d="M-2 -29 Q-12 -37 -21 -32 L-18 -32 Q-25 -31 -35 -19 L-34 -23 Q-42 -16 -49 -19 Q-42 -11 -29 -20 L-32 -16 Q-20 -29 -12 -28 L-16 -26 Q-7 -30 -2 -26" fill="#f5ddd0" opacity=".83" />
+ <path d="M-52 -17 Q-43 -8 -32 -13 Q-40 -8 -46 -12M-33 -8 Q-26 -10 -20 -17 Q-27 -12 -36 -10 M0 -24 Q-7 -32 -16 -22 Q-6 -27 0 -22" fill="#714834" opacity=".57" />
+ <path d="M-22 -30 Q-28 -25 -31 -21 M-44 -16 Q-40 -14 -35 -17" stroke="#fff5ed" stroke-width="1.3" opacity=".63" fill="none" stroke-linecap="round" />
+</g>
+<g id="hair"><use xlink:href="#lock" /><use xlink:href="#lock" transform="translate(.8 .4) scale(-1 1)" /><path d="M-3 -28 Q0 -25 1 -23 L3 -28 L0 -29Z" fill="#956f60" /></g>
+</defs><g transform="translate(-72 -36)"><g transform="translate(134 81) rotate(0) scale(1.03 1.03)"><use xlink:href="#hair" /></g></g></svg>

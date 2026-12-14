@@ -1,0 +1,124 @@
+{
+  "canvas": [
+    268,
+    282
+  ],
+  "center": "SVG transform origin of the named component, local to one 268x282 cell",
+  "desk_back": 150,
+  "floor": 238,
+  "seat": [
+    134,
+    211
+  ],
+  "feet": [
+    [
+      110,
+      229
+    ],
+    [
+      158,
+      229
+    ]
+  ],
+  "poses": {
+    "happy": {
+      "head": "translate(134 77) rotate(-3) scale(1.03 1.03)",
+      "eye_group": "translate(0 0) rotate(0) scale(1 1)",
+      "tail": "translate(169 139) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(134 115) rotate(0) scale(1 1)",
+      "left": [
+        "#wing_cheer",
+        "translate(102 130) rotate(0) scale(1 1)"
+      ],
+      "right": [
+        "#wing_cheer",
+        "translate(166 130) rotate(0) scale(-1 1)"
+      ],
+      "target": null
+    },
+    "idle": {
+      "head": "translate(134 81) rotate(0) scale(1.03 1.03)",
+      "eye_group": "translate(0 0) rotate(0) scale(1 1)",
+      "tail": "translate(169 143) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(134 119) rotate(0) scale(1 1)",
+      "left": [
+        "#wing_fold",
+        "translate(102 133) rotate(0) scale(1 1)"
+      ],
+      "right": [
+        "#wing_fold",
+        "translate(166 133) rotate(0) scale(-1 1)"
+      ],
+      "target": null
+    },
+    "left": {
+      "head": "translate(120 87) rotate(-8) scale(1.03 1.03)",
+      "eye_group": "translate(-3 2) rotate(0) scale(1 1)",
+      "tail": "translate(163 147) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(128 123) rotate(-5) scale(1 1)",
+      "left": [
+        "#wing_reach",
+        "translate(101 142) rotate(0) scale(0.94 1)"
+      ],
+      "right": [
+        "#wing_fold",
+        "translate(161 132) rotate(1) scale(-0.94 0.91)"
+      ],
+      "target": [
+        82.6500015258789,
+        184.050003051758
+      ]
+    },
+    "mouse": {
+      "head": "translate(146 84) rotate(5) scale(1.03 1.03)",
+      "eye_group": "translate(3 2) rotate(0) scale(1 1)",
+      "tail": "translate(176 145) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(141 121) rotate(4) scale(1 1)",
+      "left": [
+        "#wing_fold",
+        "translate(108 132) rotate(-1) scale(0.95 0.92)"
+      ],
+      "right": [
+        "#wing_mouse",
+        "translate(176 137) rotate(0) scale(1 1)"
+      ],
+      "target": [
+        188.0,
+        168.699996948242
+      ]
+    },
+    "right": {
+      "head": "translate(148 87) rotate(8) scale(1.03 1.03)",
+      "eye_group": "translate(3 2) rotate(0) scale(1 1)",
+      "tail": "translate(174 147) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(139 123) rotate(5) scale(1 1)",
+      "left": [
+        "#wing_fold",
+        "translate(106 132) rotate(-1) scale(0.94 0.91)"
+      ],
+      "right": [
+        "#wing_reach",
+        "translate(160 142) rotate(0) scale(-0.94 1)"
+      ],
+      "target": [
+        178.5,
+        184.050003051758
+      ]
+    },
+    "sleep": {
+      "head": "translate(129 125) rotate(-8) scale(1.03 0.8858)",
+      "eye_group": "translate(0 0) rotate(0) scale(1 1)",
+      "tail": "translate(169 159) rotate(4) scale(0.75 0.75)",
+      "chest": "translate(134 135) rotate(0) scale(1 1)",
+      "left": [
+        "#wing_sleep",
+        "translate(99 148) rotate(-4) scale(1 1)"
+      ],
+      "right": [
+        "#wing_sleep",
+        "translate(167 148) rotate(4) scale(-1 1)"
+      ],
+      "target": null
+    }
+  }
+}

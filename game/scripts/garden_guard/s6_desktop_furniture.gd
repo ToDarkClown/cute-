@@ -3,6 +3,8 @@ extends RefCounted
 const Space = preload("res://scripts/garden_guard/s6_desktop_space.gd")
 const Profiles = preload("res://scripts/garden_guard/s5_pet_profiles.gd")
 const Toy = preload("res://scripts/garden_guard/s5_companion_toy.gd")
+const ART_SCALE := 1.45
+const CLICK_RADIUS := 4.0 # logical screen pixels, independent of art and pet size
 const ART := {
 	"cushion": ["s5_pet_cushion", Vector2i(105, 49)],
 	"plant": ["s5_pet_plant", Vector2i(39, 49)],
@@ -27,6 +29,7 @@ class Piece extends Control:
 	var snack: Texture2D
 	var ball: Control
 	var effect := 0.0
+	var flash_left := 0.0
 	var filled := false
 	var id: String
 	var outline := PackedVector2Array()
@@ -58,6 +61,9 @@ var cooldowns := {}
 var grabbed := ""
 var drag_start := Vector2i.ZERO
 var mouse_start := Vector2i.ZERO
+var pointer_scale := 1.0
+var drag_limit := CLICK_RADIUS
+var drag_peak := 0.0
 var rolled := ""
 var roll_at := Vector2.ZERO
 var roll_speed := 0.0
@@ -128,6 +134,12 @@ func cancel_target(id: String) -> void:
 	if rolled == id:
 		rolled = ""
 
+func _set_display_dpi(dpi: int) -> void:
+	# Convert the gesture once, independent of the art's 1.45x size and
+	# 2x texture cap. A headless display may not supply any DPI.
+	pointer_scale = float(dpi) / 96.0 if dpi > 0 else 1.0
+	factor = clampf(pointer_scale, 1.0, 2.0) * ART_SCALE
+
 func sync(active: bool) -> void:
 	if not active:
 		cancel_drag()
@@ -141,8 +153,7 @@ func sync(active: bool) -> void:
 		area = next_area
 		layout_revision += 1
 	var screen := Space.screen_for(Vector2i(app.pet_home()))
-	var dpi := DisplayServer.screen_get_dpi(screen)
-	factor = clampf(float(dpi) / 96.0, 1.0, 2.0) * 1.45
+	_set_display_dpi(DisplayServer.screen_get_dpi(screen))
 	install(origin, app.desktop_view.window_factor())
 	var furniture_raised := false
 	for id: String in windows.keys():
@@ -248,6 +259,8 @@ func make_window(id: String) -> void:
 	windows[id] = window
 	set_region(window)
 	window.window_input.connect(input.bind(id))
+	window.visibility_changed.connect(_piece_visibility_changed.bind(id))
+	window.focus_exited.connect(_cancel_if_grabbed.bind(id))
 	window.close_requested.connect(store_piece.bind(id))
 
 func set_region(window: Window) -> void:
@@ -305,16 +318,39 @@ func remove_window(id: String) -> void:
 func constrained(at: Vector2i, extent: Vector2i) -> Vector2i:
 	return Space.clamp_window(at, extent, area) if area.has_area() else at
 
+func _cancel_if_grabbed(id: String) -> void:
+	if grabbed == id:
+		cancel_drag()
+
+func _piece_visibility_changed(id: String) -> void:
+	if id in windows and not windows[id].visible:
+		_cancel_if_grabbed(id)
+
 func input(event: InputEvent, id: String) -> void:
+	if id not in windows or not windows[id].visible:
+		return
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and grabbed.is_empty():
-			store_piece.call_deferred(id)
+		if is_instance_valid(app.desktop_view.pet_life):
+			app.desktop_view.pet_life.note_desk_action(windows[id], event)
+		if event.canceled:
+			_cancel_if_grabbed(id)
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			if not grabbed.is_empty():
+				cancel_drag()
+			else:
+				store_piece.call_deferred(id)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed and grabbed.is_empty() and not app.modal_open:
 				grabbed = id
 				drag_start = windows[id].position
 				mouse_start = DisplayServer.mouse_get_position()
+				# Re-evaluate DPI only on the next gesture.
+				drag_limit = CLICK_RADIUS * pointer_scale
+				drag_peak = 0.0
 			elif not event.pressed and grabbed == id:
+				if app.modal_open:
+					cancel_drag()
+					return
 				drag_to(DisplayServer.mouse_get_position())
 				finish_drag()
 	elif event is InputEventMouseMotion and grabbed == id:
@@ -323,11 +359,16 @@ func input(event: InputEvent, id: String) -> void:
 func drag_to(mouse: Vector2i) -> void:
 	if grabbed.is_empty():
 		return
+	var delta := mouse - mouse_start
+	var was_click := drag_peak <= drag_limit
+	drag_peak = maxf(drag_peak, Vector2(delta).length())
+	if drag_peak <= drag_limit:
+		return
+	if was_click:
+		cancel_target(grabbed)
 	var window: Window = windows[grabbed]
-	var at := constrained(drag_start + mouse - mouse_start, window.size)
+	var at := constrained(drag_start + delta, window.size)
 	if window.position != at:
-		if window.position == drag_start:
-			cancel_target(grabbed)
 		window.position = at
 
 func finish_drag() -> void:
@@ -335,24 +376,41 @@ func finish_drag() -> void:
 		return
 	var id := grabbed
 	var at: Vector2i = windows[id].position
-	grabbed = ""
-	if at != drag_start:
-		placements()[id].position = Space.write_point(at)
-		layout_revision += 1
-		app.request_save()
+	var dragged := drag_peak > drag_limit
+	var changed := at != drag_start
+	_reset_gesture()
+	# Crossing once consumes the gesture even if it returns to the origin
+	# or the whole displacement was clamped at a work area boundary.
+	if dragged:
+		if changed:
+			placements()[id].position = Space.write_point(at)
+			layout_revision += 1
+			app.request_save()
 	elif id == "bell_ball":
-		push_ball(1.0 if bounds(id).get_center().x < area.get_center().x else -1.0)
-	elif USE.has(id):
+		# A real click owns this roll, including during approach or windup.
+		cancel_target(id)
+		if app.model.state.settings.reduced_motion:
+			app.notify("已开启减少动作，铃球暂停滚动")
+		else:
+			push_ball(1.0 if bounds(id).get_center().x < area.get_center().x else -1.0)
+	elif USE.has(id) or is_legacy_bed(id):
 		var pet: Node2D = app.desktop_view.pet_life
 		if is_instance_valid(pet):
 			pet.begin_desk_visit(id, true)
 			if id == "music_box":
 				pet.toggle_desk_music()
 
+func _reset_gesture() -> void:
+	grabbed = ""
+	drag_start = Vector2i.ZERO
+	mouse_start = Vector2i.ZERO
+	drag_peak = 0.0
+	drag_limit = CLICK_RADIUS
+
 func cancel_drag() -> void:
-	if not grabbed.is_empty():
+	if grabbed in windows and windows[grabbed].position != drag_start:
 		windows[grabbed].position = drag_start
-		grabbed = ""
+	_reset_gesture()
 
 func bounds(id: String) -> Rect2:
 	if id not in windows:
@@ -360,14 +418,30 @@ func bounds(id: String) -> Rect2:
 	var window: Window = windows[id]
 	return Rect2(Vector2(window.position), Vector2(window.size))
 
+func is_legacy_bed(id: String) -> bool:
+	# USE also exposes the current furniture catalog. A retired bed may only
+	# be clicked by an existing owner, never sold or picked autonomously.
+	return id == "bed" and id in life().furniture and placed(id)
+
 func available(id: String, manual: bool) -> bool:
-	return id in windows and id != grabbed and id != rolled and id in USE and (manual or clock >= float(cooldowns.get(id, 0.0)))
+	if id not in windows or id == grabbed or id == rolled:
+		return false
+	if manual and is_legacy_bed(id):
+		return true
+	return id in USE and (manual or clock >= float(cooldowns.get(id, 0.0)))
 
 func finish_use(id: String) -> void:
 	if id in USE:
 		cooldowns[id] = clock + USE[id].cooldown
 	if id == "bowl":
 		bowl_refill_at = clock + 14.0
+
+func acknowledge(id: String) -> void:
+	if id in windows:
+		var piece: Piece = windows[id].get_child(0)
+		piece.flash_left = .24
+		piece.self_modulate = Color(1.32, 1.23, 1.10)
+		redraw_window(windows[id])
 
 func animate(id: String, seconds: float, filled: bool = true) -> void:
 	if id in windows:
@@ -388,10 +462,13 @@ func advance(dt: float) -> void:
 	if bowl_refill_at > 0.0 and clock >= bowl_refill_at:
 		bowl_refill_at = 0.0
 		animate("bowl", 0.0, true)
-	if not grabbed.is_empty() and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		finish_drag()
+	# Polling can detect a lost capture, but it is not a confirmed release.
+	if not grabbed.is_empty() and (app.modal_open or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
+		cancel_drag()
 	if not rolled.is_empty():
 		var window: Window = windows[rolled]
+		if app.model.state.settings.reduced_motion:
+			roll_speed = 0.0
 		roll_at.x += roll_speed * dt
 		var next := constrained(Vector2i(roll_at.round()), window.size)
 		var piece: Piece = window.get_child(0)
@@ -408,6 +485,11 @@ func advance(dt: float) -> void:
 			rolled = ""
 	for window: Window in windows.values():
 		var piece: Piece = window.get_child(0)
+		if piece.flash_left > 0.0:
+			piece.flash_left = maxf(0.0, piece.flash_left - dt)
+			if piece.flash_left == 0.0:
+				piece.self_modulate = Color.WHITE
+				redraw_window(window)
 		if piece.effect > 0.0:
 			piece.effect = maxf(0.0, piece.effect - dt)
 			if not app.model.state.settings.reduced_motion or piece.effect == 0.0:

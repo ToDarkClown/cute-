@@ -1,0 +1,529 @@
+{
+  "assertions": 278,
+  "avoidance": [
+    {
+      "busy": false,
+      "end": "(1063.0, 589.0)",
+      "episodes": 1,
+      "manual": false,
+      "path": 118.0,
+      "point": "(1019.0, 548.5)",
+      "range": "nearby",
+      "reached": true,
+      "start": "(945.0, 589.0)",
+      "ticks": 78
+    },
+    {
+      "busy": false,
+      "end": "(1063.0, 589.0)",
+      "episodes": 1,
+      "manual": true,
+      "path": 118.0,
+      "point": "(1019.0, 548.5)",
+      "range": "nearby",
+      "reached": true,
+      "start": "(945.0, 589.0)",
+      "ticks": 78
+    },
+    {
+      "busy": false,
+      "end": "(1063.0, 589.0)",
+      "episodes": 1,
+      "manual": false,
+      "path": 118.0,
+      "point": "(1019.0, 548.5)",
+      "range": "screen",
+      "reached": true,
+      "start": "(945.0, 589.0)",
+      "ticks": 78
+    },
+    {
+      "busy": false,
+      "end": "(1063.0, 589.0)",
+      "episodes": 1,
+      "manual": true,
+      "path": 118.0,
+      "point": "(1019.0, 548.5)",
+      "range": "screen",
+      "reached": true,
+      "start": "(945.0, 589.0)",
+      "ticks": 78
+    }
+  ],
+  "choices": [
+    {
+      "aba": 3,
+      "activity": "natural",
+      "distinct": 4,
+      "kinds": [
+        "special",
+        "furniture",
+        "special",
+        "rest",
+        "furniture",
+        "walk",
+        "rest",
+        "furniture",
+        "walk",
+        "rest",
+        "walk",
+        "rest"
+      ],
+      "repeat": 0,
+      "speed": 30.0
+    },
+    {
+      "aba": 3,
+      "activity": "lively",
+      "distinct": 4,
+      "kinds": [
+        "special",
+        "furniture",
+        "special",
+        "rest",
+        "furniture",
+        "walk",
+        "rest",
+        "furniture",
+        "walk",
+        "rest",
+        "walk",
+        "rest"
+      ],
+      "repeat": 0,
+      "speed": 30.0
+    }
+  ],
+  "control": {
+    "grabbed_started": "plant",
+    "quiet_after": "desk_travel",
+    "quiet_drift": 70.1783447265625
+  },
+  "failures": [],
+  "modes": [
+    {
+      "activity": "natural",
+      "low": false,
+      "mode": "free",
+      "moved": 43.7378540039063,
+      "state": "desk_travel"
+    },
+    {
+      "activity": "natural",
+      "low": false,
+      "mode": "quiet",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "natural",
+      "low": false,
+      "mode": "focus",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "natural",
+      "low": false,
+      "mode": "rest",
+      "moved": 64.761100769043,
+      "state": "desk_board"
+    },
+    {
+      "activity": "quiet",
+      "low": false,
+      "mode": "free",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "lively",
+      "low": false,
+      "mode": "free",
+      "moved": 43.7378540039063,
+      "state": "desk_travel"
+    },
+    {
+      "activity": "natural",
+      "low": true,
+      "mode": "free",
+      "moved": 44.7213592529297,
+      "state": "desk_travel"
+    },
+    {
+      "activity": "natural",
+      "low": true,
+      "mode": "quiet",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "natural",
+      "low": true,
+      "mode": "focus",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "natural",
+      "low": true,
+      "mode": "rest",
+      "moved": 40.3112869262695,
+      "state": "desk_board"
+    },
+    {
+      "activity": "quiet",
+      "low": true,
+      "mode": "free",
+      "moved": 0.0,
+      "state": "idle"
+    },
+    {
+      "activity": "lively",
+      "low": true,
+      "mode": "free",
+      "moved": 44.7213592529297,
+      "state": "desk_travel"
+    }
+  ],
+  "roles": [
+    {
+      "actor": "claude",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "bell_ball": 101,
+        "plant": 19
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "bell_ball",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 44.0,
+      "move": "dash",
+      "path": 120.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 44.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 113,
+      "times": [
+        0.025,
+        0.5,
+        2.35,
+        2.725,
+        3.875,
+        5.45
+      ],
+      "walk_frames": 113
+    },
+    {
+      "actor": "bigmouth",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "bowl": 101,
+        "plant": 19
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "bowl",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 24.0,
+      "move": "hop",
+      "path": 117.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 24.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 117,
+      "times": [
+        0.025,
+        0.5,
+        3.45,
+        3.825,
+        4.975,
+        7.55
+      ],
+      "walk_frames": 117
+    },
+    {
+      "actor": "healer",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "bowl": 19,
+        "plant": 101
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "plant",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 18.0,
+      "move": "walk",
+      "path": 112.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 18.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 112,
+      "times": [
+        0.025,
+        0.5,
+        3.975,
+        4.35,
+        5.5,
+        8.75
+      ],
+      "walk_frames": 112
+    },
+    {
+      "actor": "fog",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "cushion": 101,
+        "plant": 19
+      },
+      "blink": -1,
+      "chase": 1,
+      "fav": "cushion",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 3.3955090045929,
+      "lift_min": 0.713816821575165,
+      "max_speed": 17.0,
+      "move": "float",
+      "path": 105.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 17.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 105,
+      "times": [
+        0.025,
+        0.5,
+        3.725,
+        4.1,
+        5.25,
+        8.65
+      ],
+      "walk_frames": 0
+    },
+    {
+      "actor": "bell",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "music_box": 101,
+        "plant": 19
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "music_box",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 30.0,
+      "move": "hop",
+      "path": 113.0,
+      "settle": 0.0,
+      "special": true,
+      "speed": 30.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 113,
+      "times": [
+        0.025,
+        0.5,
+        2.85,
+        3.225,
+        4.375,
+        6.55
+      ],
+      "walk_frames": 113
+    },
+    {
+      "actor": "longneck",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "bowl": 19,
+        "plant": 101
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "plant",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 21.0,
+      "move": "walk",
+      "path": 120.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 21.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 120,
+      "times": [
+        0.025,
+        0.5,
+        3.925,
+        4.3,
+        5.45,
+        8.3
+      ],
+      "walk_frames": 120
+    },
+    {
+      "actor": "deepseek",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "bell_ball": 101,
+        "plant": 19
+      },
+      "blink": -1,
+      "chase": 1,
+      "fav": "bell_ball",
+      "frames": 6,
+      "gait": "walk_no_ball",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 39.0,
+      "move": "walk",
+      "path": 116.0,
+      "settle": 0.0,
+      "special": false,
+      "speed": 39.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 116,
+      "times": [
+        0.025,
+        0.5,
+        2.45,
+        2.825,
+        3.975,
+        5.725
+      ],
+      "walk_frames": 116
+    },
+    {
+      "actor": "mushroom",
+      "arc": 0.0,
+      "available": {
+        "": 0,
+        "cushion": 101,
+        "plant": 19
+      },
+      "blink": 2,
+      "chase": 1,
+      "fav": "cushion",
+      "frames": 6,
+      "gait": "walk",
+      "launch": 1,
+      "lean": 0.0669609382748604,
+      "lift_max": 0.0,
+      "lift_min": 0.0,
+      "max_speed": 15.0,
+      "move": "walk",
+      "path": 109.0,
+      "settle": 0.0,
+      "special": true,
+      "speed": 15.0,
+      "stages": [
+        "desk_ball_notice",
+        "desk_travel",
+        "desk_ball_push",
+        "desk_ball",
+        "desk_travel",
+        "idle"
+      ],
+      "steps": 109,
+      "times": [
+        0.025,
+        0.5,
+        4.375,
+        4.75,
+        5.9,
+        9.7
+      ],
+      "walk_frames": 109
+    }
+  ],
+  "stage": "baseline",
+  "omissions": "Only walk_wait and rest_wait were omitted for each actor: in the first probe those reflected intentionally disabled schedules, not the real waits."
+}

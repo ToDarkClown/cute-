@@ -1,0 +1,609 @@
+{
+	"T03_face_exact": 12,
+	"assertions": 4148,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"narrowest_centers": 11.1134490966797,
+	"overlaps": 0,
+	"pairs": 1042,
+	"physical": 96,
+	"scans": 64,
+	"shots": [
+		{
+			"caps": {},
+			"clock": 0.2,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.0, 134.7225)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.0, 134.7225)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.0, 134.7225)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.0, 134.7225)"
+				}
+			],
+			"name": "idle",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"bs": 0.0
+			},
+			"clock": 0.228,
+			"hands": [
+				{
+					"angle": -0.142266012168811,
+					"center": "(80.825, 159.475)",
+					"flight": 1.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(0.91, 1.08)",
+					"tip": "(80.825, 164.625)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.081, 134.7109)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.081, 134.7109)"
+				}
+			],
+			"name": "left 28",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"bs": 0.0
+			},
+			"clock": 0.2559,
+			"hands": [
+				{
+					"angle": -0.087267252688382,
+					"center": "(82.64996, 172.9219)",
+					"flight": 0.0000300177231685182,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(0.999997, 1.000002)",
+					"tip": "(82.64996, 183.2218)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.0494, 134.8428)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.0494, 134.8428)"
+				}
+			],
+			"name": "left 55.9",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"bs": 0.8
+			},
+			"clock": 0.2561,
+			"hands": [
+				{
+					"angle": -0.0872664625997165,
+					"center": "(82.65, 178.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(82.65, 184.05)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.049, 134.8439)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.049, 134.8439)"
+				}
+			],
+			"name": "left 56.1",
+			"reduced": false
+		},
+		{
+			"caps": {},
+			"clock": 0.3055,
+			"hands": [
+				{
+					"angle": -0.141907630580919,
+					"center": "(80.825, 165.875)",
+					"flight": 1.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.500000000000002,
+					"scale": "(0.84, 0.95)",
+					"tip": "(80.825, 169.825)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(190.9785, 135.0883)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(190.9785, 135.0883)"
+				}
+			],
+			"name": "rebound 105.5",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"esc": 0.0
+			},
+			"clock": 0.228,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(78.93609, 134.7332)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(78.93609, 134.7332)"
+				},
+				{
+					"angle": 0.126759863248268,
+					"center": "(184.75, 159.475)",
+					"flight": 1.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(0.91, 1.08)",
+					"tip": "(184.75, 164.625)"
+				}
+			],
+			"name": "right 28",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"esc": 0.8
+			},
+			"clock": 0.2561,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.02343, 134.9382)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.02343, 134.9382)"
+				},
+				{
+					"angle": 0.0872664625997165,
+					"center": "(178.5, 178.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(178.5, 184.05)"
+				}
+			],
+			"name": "right 56.1",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"g": 0.8
+			},
+			"clock": 0.2561,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.62241, 135.7048)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.62241, 135.7048)"
+				},
+				{
+					"angle": 0.0872664625997165,
+					"center": "(137.675, 167.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(137.675, 173.05)"
+				}
+			],
+			"name": "center",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"g": 0.8,
+				"h": 0.8
+			},
+			"clock": 0.3122,
+			"hands": [
+				{
+					"angle": -0.0872664625997165,
+					"center": "(124.3664, 171.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.6622, 0.74)",
+					"tip": "(130.575, 173.05)"
+				},
+				{
+					"angle": 0.0872664625997165,
+					"center": "(143.8836, 171.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.6622, 0.74)",
+					"tip": "(137.675, 173.05)"
+				}
+			],
+			"name": "center chord",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"bs": 0.8,
+				"esc": 0.8
+			},
+			"clock": 0.2561,
+			"hands": [
+				{
+					"angle": -0.0872664625997165,
+					"center": "(82.65, 178.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(82.65, 184.05)"
+				},
+				{
+					"angle": 0.0872664625997165,
+					"center": "(178.5, 178.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(178.5, 184.05)"
+				}
+			],
+			"name": "far chord",
+			"reduced": false
+		},
+		{
+			"caps": {},
+			"clock": 0.38,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.07866, 135.3706)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.07866, 135.3706)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(193.5, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "grip 0",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"bs": 0.8
+			},
+			"clock": 0.4361,
+			"hands": [
+				{
+					"angle": -0.0872664625997165,
+					"center": "(82.65, 178.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(82.65, 184.05)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(193.5, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "grip 14",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"esc": 0.8
+			},
+			"clock": 0.4361,
+			"hands": [
+				{
+					"angle": -0.0872664625997164,
+					"center": "(172.4789, 181.4389)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.717144, 0.74)",
+					"tip": "(178.5, 184.05)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(196.6018, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "grip 1",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"g": 0.8
+			},
+			"clock": 0.4361,
+			"hands": [
+				{
+					"angle": -0.0872664625997164,
+					"center": "(137.675, 167.55)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(137.675, 173.05)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(193.5, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "grip 34",
+			"reduced": false
+		},
+		{
+			"caps": {
+				"lctrl": 0.8
+			},
+			"clock": 0.4361,
+			"hands": [
+				{
+					"angle": -0.0872664625997164,
+					"center": "(172.0935, 159.2417)",
+					"flight": 0.000000000000000122460635382238,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.726897, 0.74)",
+					"tip": "(177.6125, 162.05)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(196.3431, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "grip 29",
+			"reduced": false
+		},
+		{
+			"caps": {},
+			"clock": 0.2,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.0, 134.0)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.0, 134.0)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.0, 134.0)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.0, 134.0)"
+				}
+			],
+			"name": "low 0",
+			"reduced": true
+		},
+		{
+			"caps": {
+				"bs": 0.8
+			},
+			"clock": 0.201,
+			"hands": [
+				{
+					"angle": 0.0,
+					"center": "(82.65, 178.55)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(82.65, 184.05)"
+				},
+				{
+					"angle": 0.20943951023932,
+					"center": "(191.0, 134.0)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(191.0, 134.0)"
+				}
+			],
+			"name": "low 14",
+			"reduced": true
+		},
+		{
+			"caps": {
+				"esc": 0.8
+			},
+			"clock": 0.201,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.0, 134.0)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.0, 134.0)"
+				},
+				{
+					"angle": 0.0,
+					"center": "(178.5, 178.55)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(178.5, 184.05)"
+				}
+			],
+			"name": "low 1",
+			"reduced": true
+		},
+		{
+			"caps": {
+				"g": 0.8
+			},
+			"clock": 0.201,
+			"hands": [
+				{
+					"angle": -0.20943951023932,
+					"center": "(79.0, 134.0)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 0.0,
+					"scale": "(1.0, 1.0)",
+					"tip": "(79.0, 134.0)"
+				},
+				{
+					"angle": 0.0,
+					"center": "(137.675, 167.55)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_right",
+					"press": 1.0,
+					"scale": "(0.86, 0.74)",
+					"tip": "(137.675, 173.05)"
+				}
+			],
+			"name": "low 34",
+			"reduced": true
+		},
+		{
+			"caps": {
+				"lctrl": 0.8
+			},
+			"clock": 0.251,
+			"hands": [
+				{
+					"angle": 0.0,
+					"center": "(172.0935, 159.2417)",
+					"flight": 0.0,
+					"grip": false,
+					"layer": "cloud_hand_left",
+					"press": 1.0,
+					"scale": "(0.726897, 0.74)",
+					"tip": "(177.6125, 162.05)"
+				},
+				{
+					"angle": -0.383972435438752,
+					"center": "(196.3431, 168.0)",
+					"flight": 0.0,
+					"grip": true,
+					"layer": "cloud_grip",
+					"press": 0.0,
+					"scale": "(1.0, 0.92)",
+					"tip": "(188.0, 168.7)"
+				}
+			],
+			"name": "low 29",
+			"reduced": true
+		}
+	],
+	"taps": 240
+}

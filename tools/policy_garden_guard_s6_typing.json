@@ -1,51 +1,170 @@
 {
-  "provenance": "Fog bodies are original hand-authored SVG geometry drawn after the approved S5 fog pose sheets (no crops, no matting). The basketball chicken body and sleep pose are the approved S5 HD frames kept whole; the typing rig hides the wing roots behind the body instead of cutting the wings out. See tools/build_s6_typing_art.py.",
+  "provenance": "T02 fog and T06 chicken, T07 seat, T08 wings and T09 nap: original project typing SVG layers. See tools/build_s6_typing_art.py --check-fog / --check-seated / --check-wings / --check-nap. The T06 original study uses S5 poses and an ImageGen concept; no generated pixels. Existing standing, sleep and companion walk PNGs remain unmodified.",
   "sources": {
     "game/assets/garden_guard_s5/life/fog/idle.png": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
     "game/assets/garden_guard_s5/life/fog/sleep_loop.png": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
     "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
     "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2",
-    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84"
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84",
+    "design/garden-guard/s6-pet-serial/T02/fog-B.svg": "222d9b40a071ca4f6bce9f5f5a7dc93972b43d41942bd0db35fe43b91d9d9fcb",
+    "game/assets/garden_guard_s5/life/fog/celebrate.png": "752401e8241d5486242f1f0b4d220d9d9ecf2104172e5eeec0a417769afb4b1e",
+    "design/garden-guard/s6-pet-serial/T06/chicken-B.svg": "4613ecf95cb608592ede9099196d49f12ce568eefe32f3a0ae97cd9679e0c67d",
+    "design/garden-guard/s6-pet-serial/T06/anchors-B.json": "5754c2a5ffabdd55813d823b5b823da37677ab59af0ede94b79a6266122b1646"
   },
   "images": [
     {
       "id": "s6_typing_fog_body",
       "target": "res://assets/garden_guard_s6_typing/fog_body.svg",
       "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
         "game/assets/garden_guard_s5/life/fog/idle.png"
       ],
       "canvas": [
         160,
         120
       ],
-      "sha256": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
-      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
+      "sha256": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
     },
     {
       "id": "s6_typing_fog_smile",
       "target": "res://assets/garden_guard_s6_typing/fog_smile.svg",
       "sources": [
-        "game/assets/garden_guard_s5/life/fog/idle.png"
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/celebrate.png"
       ],
       "canvas": [
-        160,
-        120
+        64,
+        36
       ],
-      "sha256": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
-      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
+      "sha256": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
     },
     {
       "id": "s6_typing_fog_sleep",
       "target": "res://assets/garden_guard_s6_typing/fog_sleep.svg",
       "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
         "game/assets/garden_guard_s5/life/fog/sleep_loop.png"
       ],
       "canvas": [
         160,
         120
       ],
-      "sha256": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
-      "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
+      "sha256": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_eye",
+      "target": "res://assets/garden_guard_s6_typing/fog_eye.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        20,
+        20
+      ],
+      "sha256": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_blink",
+      "target": "res://assets/garden_guard_s6_typing/fog_blink.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        60,
+        14
+      ],
+      "sha256": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_blush",
+      "target": "res://assets/garden_guard_s6_typing/fog_blush.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        88,
+        18
+      ],
+      "sha256": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_mouth",
+      "target": "res://assets/garden_guard_s6_typing/fog_mouth.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        20,
+        12
+      ],
+      "sha256": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_shadow",
+      "target": "res://assets/garden_guard_s6_typing/fog_shadow.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        100,
+        10
+      ],
+      "sha256": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_hand_left",
+      "target": "res://assets/garden_guard_s6_typing/fog_hand_left.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        32,
+        28
+      ],
+      "sha256": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_hand_right",
+      "target": "res://assets/garden_guard_s6_typing/fog_hand_right.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        32,
+        28
+      ],
+      "sha256": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "id": "s6_typing_fog_grip",
+      "target": "res://assets/garden_guard_s6_typing/fog_grip.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        36,
+        28
+      ],
+      "sha256": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
     },
     {
       "id": "s6_typing_chicken_body",
@@ -86,6 +205,231 @@
       ],
       "sha256": "11baa5feeae359753ec392428ca0e2e47d67872e01c932ccad9796bf0ddff303",
       "license": "Existing S5 project-use original art. The fog sheets are redrawn as original vector geometry after that design; the chicken body is the approved S5 frame, uncropped."
+    },
+    {
+      "id": "s6_typing_chicken_seat",
+      "target": "res://assets/garden_guard_s6_typing/chicken_seat.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        116,
+        76
+      ],
+      "sha256": "3387582688d1d75b64f46c5d97a9049ae082f83cd8eebf58db03bbc992ef011e",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_bib",
+      "target": "res://assets/garden_guard_s6_typing/chicken_bib.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        100,
+        110
+      ],
+      "sha256": "6cdef87208c659e4516d3976e54ae79959d0e8ff5bc696ed194cc340e05c4458",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_tail",
+      "target": "res://assets/garden_guard_s6_typing/chicken_tail.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        42,
+        38
+      ],
+      "sha256": "fcd62875c3e9a743d1c4c5240b91ad82a40ee77940498449fd7ff54ec14b11d9",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_face",
+      "target": "res://assets/garden_guard_s6_typing/chicken_face.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        120,
+        92
+      ],
+      "sha256": "3d5bbbf0a6dd1b6a21f61aa27d18f000b32915304d98085caea78c5609e7c9b9",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_hair",
+      "target": "res://assets/garden_guard_s6_typing/chicken_hair.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        124,
+        52
+      ],
+      "sha256": "d4cf67e47caea11295e334fb662b47f43079066b6fd420283d454f8b311bdabe",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_crest",
+      "target": "res://assets/garden_guard_s6_typing/chicken_crest.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        88,
+        58
+      ],
+      "sha256": "9965d34fbe9b10b58a9d6c8aca56ab23e98274c16b9c0baa902e94831b042167",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_brow",
+      "target": "res://assets/garden_guard_s6_typing/chicken_brow.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        60,
+        18
+      ],
+      "sha256": "750aac6bd0b08b25ff3b80a19695d6b1fb5c9992e1745273e50939fe2de2d60e",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_eye",
+      "target": "res://assets/garden_guard_s6_typing/chicken_eye.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        16,
+        16
+      ],
+      "sha256": "613d2e8c0b14278ace56471c9683100d0f615318c7c14956e7472facd9f0de8b",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_blink",
+      "target": "res://assets/garden_guard_s6_typing/chicken_blink.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        68,
+        22
+      ],
+      "sha256": "146a961295698c30c7cf4fad77010fbf5f9a5b815a4bd169ca028fd314977da4",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_beak",
+      "target": "res://assets/garden_guard_s6_typing/chicken_beak.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        32,
+        38
+      ],
+      "sha256": "79220e4446324cdb039fe84d8ce4586ced0275db40a61052e62729cdda16ec6d",
+      "license": "Original T06 project vector redesign of the existing S5 mascot. Typing-specific seated part; no third-party content."
+    },
+    {
+      "id": "s6_typing_chicken_wing_fold",
+      "target": "res://assets/garden_guard_s6_typing/chicken_wing_fold.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        46,
+        56
+      ],
+      "sha256": "441b6531aae7d7d8bd9313d1f5f33ff30ecdcad0a7b26664399eb0d7c73ee10b",
+      "license": "T06-B original typing artwork: authored feather group around the local shoulder. No companion frame changes or third-party imagery."
+    },
+    {
+      "id": "s6_typing_chicken_wing_reach",
+      "target": "res://assets/garden_guard_s6_typing/chicken_wing_reach.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        54,
+        74
+      ],
+      "sha256": "92197e010c900ed8adfd7b0ac836a9b7807751b889caf6943f5c36a3fcc45ce8",
+      "license": "T06-B original typing artwork: authored feather group around the local shoulder. No companion frame changes or third-party imagery."
+    },
+    {
+      "id": "s6_typing_chicken_wing_mouse",
+      "target": "res://assets/garden_guard_s6_typing/chicken_wing_mouse.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        54,
+        56
+      ],
+      "sha256": "d727bc489846135a82661c9e85f409682e7bbe4af070145102deb6fa0850f261",
+      "license": "T06-B original typing artwork: authored feather group around the local shoulder. No companion frame changes or third-party imagery."
+    },
+    {
+      "id": "s6_typing_chicken_nap_wing",
+      "target": "res://assets/garden_guard_s6_typing/chicken_nap_wing.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        66,
+        50
+      ],
+      "sha256": "57b6eae0ae871f699f011cb012c969ee8d3fd4ca38921161343e4e2902a68824",
+      "license": "T06-B original project typing study, sleepy pose. Only the cradle wing and its cast shadow. No imported character or companion changes."
+    },
+    {
+      "id": "s6_typing_chicken_nap_shade",
+      "target": "res://assets/garden_guard_s6_typing/chicken_nap_shade.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T06/chicken-B.svg",
+        "design/garden-guard/s6-pet-serial/T06/anchors-B.json",
+        "game/assets/garden_guard_s5/life_hd/deepseek/idle.png"
+      ],
+      "canvas": [
+        128,
+        32
+      ],
+      "sha256": "c8f9750c1169c6729d624a496ac3c92c46431114bd2386802f9b9e75c796e1fd",
+      "license": "T06-B original project typing study, sleepy pose. Only the cradle wing and its cast shadow. No imported character or companion changes."
     }
   ]
 }

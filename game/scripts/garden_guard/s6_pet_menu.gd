@@ -51,8 +51,10 @@ func show_pet() -> void:
 	var quick := _hbox(body, 6)
 	_tile(quick, "color/paw", "摸摸", _care.bind("pet"))
 	_tile(quick, "color/bowl", "喂食", _care.bind("feed"))
-	var resting: bool = bool(app.model.state.camp.sleep) or _pet_mode() == "rest"
-	_tile(quick, "color/moon", "唤醒" if resting else "休息", _care.bind("sleep"))
+	var pet = app.desktop_view.pet_life
+	var napping: bool = is_instance_valid(pet) and pet.desk_napping()
+	var resting: bool = bool(app.model.state.camp.sleep) or _pet_mode() == "rest" or napping
+	_tile(quick, "color/moon", "唤醒" if resting else "休息", _care.bind("desk_wake" if napping else "sleep"))
 	_gap(body, 12)
 	_section(body, "个性化")
 	var personal := _hbox(body, 6)
@@ -167,7 +169,7 @@ func furniture() -> void:
 
 func settings() -> void:
 	var pet = app.desktop_view.pet_life
-	body = app.open_compact_menu(SETTINGS_WIDTH, 470 if app.typing_mode() else 565, true)
+	body = app.open_compact_menu(SETTINGS_WIDTH, 612 if app.typing_mode() else 565, true)
 	body.add_theme_constant_override("separation", 0)
 	_back_header(body, "桌宠设置", show_pet_for_mode())
 	_gap(body, 8)
@@ -183,7 +185,12 @@ func settings() -> void:
 	reset.pressed.connect(func() -> void:
 		app.set_companion_scale(size_mode, 2.0)
 		settings())
-	body.add_child(reset)
+	var shortcuts := _hbox(body, 6)
+	reset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shortcuts.add_child(reset)
+	var shortcut := _segment(shortcuts, "查看计时" if app.desktop_view.focus_session.active() else "专注计时", app.desktop_view.focus_session.active(), focus_panel)
+	shortcut.name = "FocusOpen"
+	shortcut.custom_minimum_size.y = 26
 	_gap(body, 8)
 	var settings: Dictionary = app.model.state.settings
 	var lock_key := size_mode + "_locked"
@@ -228,6 +235,47 @@ func settings() -> void:
 		_toggle_row(body, "键位反馈", bool(settings.typing_key_feedback), func(on: bool) -> void:
 			app.set_typing_key_feedback(on)
 			settings())
+		_gap(body, 8)
+		var feedback_row := _hbox(body, 5)
+		feedback_row.name = "TypingFeedbackLevel"
+		var caption_level := _label(feedback_row, "反馈程度", 12, Kit.INK)
+		caption_level.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		for choice in [["simple", "简洁", "保留按键和鼠标动作，收起按键气泡和额外动作。"],
+				["standard", "标准", "保留原有打字节奏、快捷动作和待机伸展。"],
+				["rich", "丰富", "落键、点击或滚轮时轻闪一下。不会增加键位权限。"]]:
+			var id: String = choice[0]
+			var selected: bool = settings.get("typing_feedback_level", "standard") == id
+			var button := _segment(feedback_row, choice[1], selected, func() -> void:
+				if app.set_typing_feedback_level(id):
+					settings())
+			button.name = "Feedback_" + id
+			button.tooltip_text = choice[2]
+			button.accessibility_name = choice[1] + ("，已选" if selected else "")
+		_gap(body, 8)
+		var desk_row := _hbox(body, 5)
+		desk_row.name = "TypingDeskTheme"
+		var caption_desk := _label(desk_row, "桌面主题", 12, Kit.INK)
+		caption_desk.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		for finish in [["wood", "原木萝卜"], ["cloud", "浅蓝云端"], ["sport", "橙灰运动"]]:
+			var theme_id: String = finish[0]
+			var chosen: bool = settings.get("typing_desk_theme", "wood") == theme_id
+			var option := _segment(desk_row, finish[1], chosen, func() -> void:
+				if app.set_typing_desk_theme(theme_id):
+					settings())
+			option.name = "Desk_" + theme_id
+			option.accessibility_name = finish[1] + ("，已选" if chosen else "")
+		_gap(body, 8)
+		_section(body, "敲键音色 · 跟随打字音量和静音")
+		var tone_row := _hbox(body, 4)
+		tone_row.name = "TypingTone"
+		for entry in [["off", "关闭"], ["keyboard", "柔和键盘"], ["paw", "肉垫"], ["bubble", "泡泡"], ["feather", "羽毛"]]:
+			var tone: String = entry[0]
+			var current: bool = settings.get("typing_tone", "off") == tone
+			var sound := _segment(tone_row, entry[1], current, func() -> void:
+				if app.set_typing_tone(tone):
+					settings())
+			sound.name = "Tone_" + tone
+			sound.accessibility_name = "敲键音色：" + entry[1] + ("，已选" if current else "")
 		_gap(body, 12)
 		app.fit_compact_menu(body, true)
 		return
@@ -257,6 +305,59 @@ func settings() -> void:
 		_segment(levels, entry[1], current_level == entry[0], func() -> void: _set_activity(entry[0]))
 	_gap(body, 12)
 	app.fit_compact_menu(body, true)
+
+func focus_panel() -> void:
+	var timer = app.desktop_view.focus_session
+	body = app.open_compact_menu(SETTINGS_WIDTH, 218)
+	_back_header(body, "专注计时", settings)
+	_gap(body, 6)
+	if timer.active():
+		var caption := _label(body, "", 16, Kit.LEAF_DARK, true)
+		caption.name = "FocusRemaining"
+		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var actions := _hbox(body,6)
+		var pause := _segment(actions, "继续" if timer.paused_ms > 0 else "暂停", false, func() -> void:
+			if timer.paused_ms > 0:
+				timer.resume()
+			else:
+				timer.pause()
+			focus_panel())
+		pause.name = "FocusPause"
+		_segment(actions, "取消计时",false,func() -> void:
+			timer.cancel()
+			focus_panel()).name = "FocusCancel"
+		# This refresh belongs to the open panel only. It never counts down
+		# or settles a session independently of the shared absolute deadline.
+		var refresh := func() -> void:
+			var left := ceili(timer.remaining_ms() / 1000.0)
+			caption.text = ("已暂停 · " if timer.paused_ms > 0 else "还剩 ") + "%02d:%02d" % [floori(left / 60.0), left % 60] if left > 0 else "计时结束"
+			pause.disabled = left == 0
+		refresh.call()
+		if timer.deadline > 0:
+			var display := Timer.new()
+			display.wait_time = .5
+			display.timeout.connect(refresh)
+			caption.add_child(display)
+			display.start()
+	else:
+		_label(body, "选好时长就开始", 13, Kit.INK)
+		var choices := _hbox(body,6)
+		for minutes: int in [15,25,45]:
+			_segment(choices, str(minutes) + " 分钟", false, func() -> void:
+				if timer.start(minutes):
+					app.close_modal()).name = "FocusStart" + str(minutes)
+	_gap(body, 8)
+	var prefs: Dictionary = app.model.state.settings
+	_toggle_row(body, "到时轻提醒", prefs.get("focus_reminder", true), func(on: bool) -> void:
+		# Changing this option cannot revive an already expired reminder.
+		timer.take_due(false)
+		prefs.focus_reminder = on
+		app.commit("", "", false)
+		focus_panel()).name = "FocusReminder"
+	_gap(body, 6)
+	_label(body, "切换或隐藏桌宠时继续计时。", 12, Kit.INK_MUTED)
+	_label(body, "返回游戏或退出时结束。", 12, Kit.INK_MUTED)
+	app.fit_compact_menu(body)
 
 func show_pet_for_mode() -> Callable:
 	return show_typing if app.typing_mode() else show_pet
@@ -739,6 +840,8 @@ func _furniture_row(parent: Container, pet, id: String) -> void:
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.tooltip_text = String(spec.hint) if id in app.desk_furniture.USE else "桌面装饰"
+	if id == "bed" and owned:
+		button.tooltip_text = "单击小床，让伙伴上床打个盹"
 	_style(button, CARD_BG, CARD_HOVER, CARD_PRESS, CARD_EDGE, 10)
 	if placed:
 		_selected_style(button)
@@ -880,6 +983,8 @@ func _pet_status() -> String:
 			return "在食盆边"
 		"desk_ball":
 			return "在玩铃球"
+		"desk_settle":
+			return "正在趴下"
 		"desk_sleep":
 			return "睡着了"
 		"desk_wake":

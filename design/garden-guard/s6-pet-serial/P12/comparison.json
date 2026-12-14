@@ -1,0 +1,499 @@
+{
+  "series": [
+    {
+      "dir": "S6-P10-sim-1797186607870646800",
+      "assertions": 1044,
+      "failures": [],
+      "sha": "7eed701f6b5f88511df4184bf2611ef8ca3f8e0608082e47108e3b14b88d9044",
+      "engine_log_sha": "61247e7180f8aa5a1842b20260c4f91b9078347672d2ce85d46727dfb87a7470"
+    },
+    {
+      "dir": "S6-P12-baseline-sim-1797187055374079000",
+      "assertions": 204,
+      "failures": [
+        "fog uses lift not a walk"
+      ],
+      "sha": "9b52cbdbc008c099758ebfcb9a2117ac676632665535881a5d5ad6e185c90967",
+      "sources": {
+        "s5_pet_life": "d4c671c34ceee61b6a1f570a210b4dbe0e47b47a5ae36a2916adf9fe6348bcee",
+        "s5_companion_view": "541aca8bce0bcbdc8b6a3821c3575f7d0f220a0ee94abb583f4564ec53254b00",
+        "s6_desktop_furniture": "05d27bcef9aaedb6f3ba2b99f957111aa43fd564377ab66e38cbc773841db7d4",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "c4aeb25137a973d50913abffa6fb280cd5d573ebdf90f7bd136a95635fd58011"
+    },
+    {
+      "dir": "S6-P12-baseline-sim-1797187120630891100",
+      "assertions": 278,
+      "failures": [],
+      "sha": "9b6f0949cf66b6653caf235f2eaf3d2afe27999b7c7261696515c8f2c7f5b61b",
+      "sources": {
+        "s5_pet_life": "d4c671c34ceee61b6a1f570a210b4dbe0e47b47a5ae36a2916adf9fe6348bcee",
+        "s5_companion_view": "541aca8bce0bcbdc8b6a3821c3575f7d0f220a0ee94abb583f4564ec53254b00",
+        "s6_desktop_furniture": "05d27bcef9aaedb6f3ba2b99f957111aa43fd564377ab66e38cbc773841db7d4",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "5cde0c0dc20f89f068c84b6baf6ec2732305dc0f3490fcff3550c3a59ae50dcd"
+    },
+    {
+      "dir": "S6-P12-baseline-native-1797187125901692700",
+      "assertions": 737,
+      "failures": [],
+      "sha": "1a74daad05a7de0e3eabac6c56c73f4239a82a8fd8e79954e89bdd07fccaf9c2",
+      "sources": {
+        "s5_pet_life": "d4c671c34ceee61b6a1f570a210b4dbe0e47b47a5ae36a2916adf9fe6348bcee",
+        "s5_companion_view": "541aca8bce0bcbdc8b6a3821c3575f7d0f220a0ee94abb583f4564ec53254b00",
+        "s6_desktop_furniture": "05d27bcef9aaedb6f3ba2b99f957111aa43fd564377ab66e38cbc773841db7d4",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "0876efcd97ca919d036e6ae4410ff6713e14a69108734e7225dafc88c3700565"
+    },
+    {
+      "dir": "S6-P12-respect-sim-1797187234840153100",
+      "assertions": 341,
+      "failures": [
+        "no permanent no-go area",
+        "no permanent no-go area"
+      ],
+      "sha": "801b9ef07b82543bdb396d670d41b6a930b9270465d8bca4f365de619f75c8ee",
+      "sources": {
+        "s5_pet_life": "80c59579dca5dac924d8d5407bf9485648873444697655572034daeb1bc3a9d3",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "eaf35a10933f4151d82929867bcaea76c02089d5ccb3b98678170312517d2f02"
+    },
+    {
+      "dir": "S6-P12-respect-sim-1797187268887307200",
+      "assertions": 345,
+      "failures": [],
+      "sha": "813b1d7658be81532c3967a7f49247ebf7c6fbf0461afb8688c52a29c4636596",
+      "sources": {
+        "s5_pet_life": "80c59579dca5dac924d8d5407bf9485648873444697655572034daeb1bc3a9d3",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "6c1817314f121de4c9e04c2f3b6e5afad268c79401d3328015d52ccdb561ccc5"
+    },
+    {
+      "dir": "S6-P12-tempo-sim-1797187297331396700",
+      "assertions": 347,
+      "failures": [],
+      "sha": "190c3fe01aded981a3628bbf9d25bde85110055b666b33e93300f791321e25e7",
+      "sources": {
+        "s5_pet_life": "43fc19b4707dbf64f880546171e84e50fa71ad92429d7c89f42248738ae85c78",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "d7d72d3d97c06391eb5aa65386adda267a9588cd6350e24fd2d877bfa582791b"
+    },
+    {
+      "dir": "S6-P12-cat-sim-1797187336993188100",
+      "assertions": 356,
+      "failures": [],
+      "sha": "522ffff655fc937d9afd1cf41f782202911853b44c099c8ef07150567c04d34a",
+      "sources": {
+        "s5_pet_life": "8ed7ac5d972bd13ae8779a9b10e63e0e9507bf378fef1590aadbc92a59c71016",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "6c105fb2c695520958ddd0cfc03ed9d269bbcd29fbf6b085fbac3a655131b9c1"
+    },
+    {
+      "dir": "S6-P12-fog-sim-1797187361942745300",
+      "assertions": 381,
+      "failures": [
+        "fog rests earlier and longer"
+      ],
+      "sha": "fbd32a5437d60354f479c9be6ff948f65ef93f88930b024080dc09ce1859361c",
+      "sources": {
+        "s5_pet_life": "8ed7ac5d972bd13ae8779a9b10e63e0e9507bf378fef1590aadbc92a59c71016",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "c1164c2143cf4ab74736f876c70b9cc6a3a540ab4975df231531f2f40f9a183d"
+    },
+    {
+      "dir": "S6-P12-fog-sim-1797187382317122000",
+      "assertions": 381,
+      "failures": [],
+      "sha": "49fc9ed89abcaf421b7ddfaeb310b88a113d61217be4cc634c555b2d8b3ec948",
+      "sources": {
+        "s5_pet_life": "8ed7ac5d972bd13ae8779a9b10e63e0e9507bf378fef1590aadbc92a59c71016",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "3dcefb786fc70193983f7bc2d3955193c874947d93beb8a8e88b211c91dc2453"
+    },
+    {
+      "dir": "S6-P12-complete-sim-1797187417143443700",
+      "assertions": 415,
+      "failures": [],
+      "sha": "90d55ae41b731694605e66f1a733afa5324ab04c25109443fdbc3fcf8075f77a",
+      "sources": {
+        "s5_pet_life": "299867f17161a94c5403d6236d19c6725bb0edd81ca121131d3cefee7814adaf",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "3272af05960d927b4f299e0f89b8c2df6cb725323c17914320676a96195b5f23"
+    },
+    {
+      "dir": "S6-P12-complete-native-1797187422788376400",
+      "assertions": 728,
+      "failures": [],
+      "sha": "9e09f648fe567babdc8c30fdb22d154495cf0a5e50ff81a7ff1b55da1c76886e",
+      "sources": {
+        "s5_pet_life": "299867f17161a94c5403d6236d19c6725bb0edd81ca121131d3cefee7814adaf",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "9836c8c1a690fc1822113beefa417eda2b73173a42a7b37650920cdd4c24c1f5"
+    },
+    {
+      "dir": "S6-P12-complete-sim-1797187474180387800",
+      "assertions": 415,
+      "failures": [],
+      "sha": "90d55ae41b731694605e66f1a733afa5324ab04c25109443fdbc3fcf8075f77a",
+      "sources": {
+        "s5_pet_life": "299867f17161a94c5403d6236d19c6725bb0edd81ca121131d3cefee7814adaf",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "3272af05960d927b4f299e0f89b8c2df6cb725323c17914320676a96195b5f23"
+    },
+    {
+      "dir": "S6-P11-sim-1797187479835543700",
+      "assertions": 1143,
+      "failures": [
+        "pending click cannot release a push"
+      ],
+      "sha": "a3cea9f4066c4c5ab23186587ff8d5f4029868516cf130ddaae38965c9aa3ef5",
+      "engine_log_sha": "e78c3b880fc8ae9c7b3b57fb5eee8620455ebfc0e7eae207111324dcefc49d22"
+    },
+    {
+      "dir": "S6-P11-sim-1797187634541826800",
+      "assertions": 1143,
+      "failures": [],
+      "sha": "33b0007a300ed98d4818a2b2b0f0fda519f92f5a400bea49b6555c859850793e",
+      "engine_log_sha": "df7b21fcdfe9843a427b793f20e7f462751ccec9d77ff9fda4c40088b76b42d4"
+    },
+    {
+      "dir": "S6-P12-complete-sim-1797187640295698400",
+      "assertions": 423,
+      "failures": [],
+      "sha": "54d75b71b345e76b79815db33a1cf0636526339cc1d96190d82d06cba7a8e93d",
+      "sources": {
+        "s5_pet_life": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "efeef5fab6775e5ee1c970b888b7c934d2a16a0e3a0ea5fb37230fea83487a53"
+    },
+    {
+      "dir": "S6-P12-complete-sim-1797187646035074000",
+      "assertions": 423,
+      "failures": [],
+      "sha": "54d75b71b345e76b79815db33a1cf0636526339cc1d96190d82d06cba7a8e93d",
+      "sources": {
+        "s5_pet_life": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "efeef5fab6775e5ee1c970b888b7c934d2a16a0e3a0ea5fb37230fea83487a53"
+    },
+    {
+      "dir": "S6-P12-complete-native-1797187651771927700",
+      "assertions": 730,
+      "failures": [],
+      "sha": "4e0fbde2520ef1b21a0c4b79bd558aed630e577d73246c6b9541fea5e9ce7e56",
+      "sources": {
+        "s5_pet_life": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+        "s5_companion_view": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9"
+      },
+      "engine_log_sha": "db9069cd748bfbe82884a123c0ff456f4b8abf101e720176983e4f9fdf5fe177"
+    },
+    {
+      "dir": "S6-P11-pieces-sim-1797187687992260900",
+      "assertions": 1785,
+      "failures": [],
+      "sha": "8407bb657b9b2f008ae28114c2531c7e342836d3be3e20fbdbe9f13ccf68eb84",
+      "engine_log_sha": "dc1daeabf775f4643c004ba20095a39c52da6116bad3a887b62113a026426630"
+    },
+    {
+      "dir": "S6-P10-sim-1797187707300462500",
+      "assertions": 1044,
+      "failures": [],
+      "sha": "5bcbeb5102e7672106a1f8204109049c77048a58416d35544fbceefe075143aa",
+      "engine_log_sha": "61247e7180f8aa5a1842b20260c4f91b9078347672d2ce85d46727dfb87a7470"
+    }
+  ],
+  "stills": {
+    "claude": {
+      "before": 39,
+      "after": 37,
+      "t0": 1.500276,
+      "t1": 1.484005
+    },
+    "fog": {
+      "before": 274,
+      "after": 280,
+      "t0": 3.442088,
+      "t1": 3.449702
+    },
+    "deepseek": {
+      "before": 695,
+      "after": 692,
+      "t0": 6.949239,
+      "t1": 6.949704
+    }
+  },
+  "selected": {
+    "baseline": "S6-P12-baseline-sim-1797187120630891100",
+    "before": "S6-P12-baseline-native-1797187125901692700",
+    "after": "S6-P12-complete-native-1797187651771927700",
+    "pass1": "S6-P12-complete-sim-1797187640295698400",
+    "pass2": "S6-P12-complete-sim-1797187646035074000",
+    "gates": "S6-P12-regression-1797187733178668500"
+  },
+  "historical": {
+    "s5_pet_life_test": {
+      "exit": 0,
+      "assertions": 150,
+      "failures": []
+    },
+    "s5_pet_furniture_test": {
+      "exit": 0,
+      "assertions": 371,
+      "failures": []
+    },
+    "s6_pet_desktop_test": {
+      "exit": 0,
+      "assertions": 67,
+      "failures": []
+    },
+    "s6_pet_travel_test": {
+      "exit": 0,
+      "assertions": 673,
+      "failures": []
+    },
+    "s6_pet_routes_test": {
+      "exit": 0,
+      "assertions": 335,
+      "failures": []
+    },
+    "s6_pet_intent_test": {
+      "exit": 0,
+      "assertions": 1006,
+      "failures": []
+    },
+    "s6_pet_furniture_gate_test": {
+      "exit": 0,
+      "assertions": 786,
+      "failures": []
+    }
+  },
+  "formal": {
+    "exit": 1,
+    "issues": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ]
+  },
+  "isolated_assets": {
+    "stages": {
+      "source_catalog": {
+        "status": "checked",
+        "images": 148,
+        "adopted": 46
+      },
+      "document": {
+        "status": "checked",
+        "rows": 148
+      },
+      "garden_guard_profile": {
+        "status": "checked",
+        "images": 1998,
+        "baseline_images": 400,
+        "hd_images": 28,
+        "shop_images": 449,
+        "sky_images": 24,
+        "pet_furniture_images": 5,
+        "typing_images": 42,
+        "card_pack_images": 4,
+        "garden_crop_images": 6,
+        "revised_meal_images": 1,
+        "thrower_images": 12,
+        "radish_cat_idle_images": 2,
+        "battle_support_images": 60,
+        "png": 1624,
+        "svg": 374,
+        "resources": 59,
+        "animations": 387,
+        "frames": 3419
+      },
+      "shop": {
+        "status": "checked",
+        "images": 162,
+        "png": 144,
+        "svg": 18,
+        "resources": 6,
+        "animations": 48,
+        "frames": 169,
+        "body_poses": 338,
+        "head_poses": 300,
+        "products": 18
+      },
+      "shop_expansion": {
+        "status": "checked",
+        "products": 33,
+        "targets": 12,
+        "poses": 508
+      },
+      "shop_disguises": {
+        "status": "checked",
+        "products": 4,
+        "images": 120,
+        "resources": 8,
+        "animations": 80,
+        "frames": 312
+      },
+      "scene_shop": {
+        "status": "checked",
+        "products": 20,
+        "images": 32
+      },
+      "scene_models": {
+        "status": "checked",
+        "products": 24,
+        "images": 37
+      },
+      "s6_typing_art": {
+        "status": "checked",
+        "images": 29
+      },
+      "card_pack": {
+        "status": "checked",
+        "images": 4
+      },
+      "s7_lobby_art": {
+        "status": "checked",
+        "images": 11
+      },
+      "scene_art": {
+        "status": "checked",
+        "images": 40
+      },
+      "arcade_covers": {
+        "status": "checked",
+        "images": 9
+      },
+      "battle_polish": {
+        "status": "checked",
+        "images": 5
+      },
+      "seed_v2": {
+        "status": "checked",
+        "images": 19
+      },
+      "s7_2b_art": {
+        "status": "checked",
+        "images": 1
+      },
+      "cabinet_art": {
+        "status": "checked",
+        "fruit_images": 99,
+        "reel_images": 36,
+        "reference_images": 85
+      },
+      "cute_ui": {
+        "status": "checked",
+        "images": 426
+      },
+      "s7_4_battle_maps": {
+        "status": "checked",
+        "batch": "C",
+        "images": 303
+      },
+      "s7_4_landmark_homes": {
+        "status": "checked",
+        "skins": 31,
+        "images": 62
+      },
+      "s7_4_atmosphere": {
+        "status": "checked",
+        "images": 10
+      },
+      "s7_5b_regional_boss_art": {
+        "status": "checked",
+        "images": 9
+      },
+      "godot": {
+        "status": "checked",
+        "animations": 387,
+        "frames": 3419,
+        "environment_notes": []
+      }
+    },
+    "errors": []
+  },
+  "source": {
+    "s5_app.gd": "32b37316624f9da96f4d9ef890024c6bf9e0de48d24340ec4d360da2eb641afc",
+    "s5_pet_profiles.gd": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+    "s5_pet_life.gd": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+    "s5_companion_view.gd": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+    "s6_desktop_furniture.gd": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc"
+  },
+  "files": {
+    "before-claude.apng": "52ca401db209d805818f3502db726fae0564a2cac85620b510b96a47646e08b1",
+    "before-claude.png": "8c3dfd699419bcd58bffa764be3ee3a3e6486ddb341b76e3e41ed5bbc4a93c03",
+    "before-deepseek.apng": "2b8b9cfa0ccd0164d1e1d755e9529fe4daeb3b7e09af7ee92d5679535be01a6a",
+    "before-deepseek.png": "d4b0b6cefcdf95ed3494bce02987e80dc53c432c7911ed02f82af18ececa236a",
+    "before-fog.apng": "9285da5293e5dffcc3a1c3bd477a32bd21126af894074ad35f73aaacd954573c",
+    "before-fog.png": "3901937f5d87500beb3d06464b7fcfe13d7daa02ac78445f99a0b3eaf58717f6",
+    "before-native.json": "1a74daad05a7de0e3eabac6c56c73f4239a82a8fd8e79954e89bdd07fccaf9c2",
+    "before.json": "65f52604a7403e829731cd08bc7fd579132694327b983d8011bcde7baa51437a",
+    "claude.apng": "27ec188539994c2cb86b387d7565c59a71a5bdc2943c9a9c07e035a4c19aa875",
+    "claude.png": "d1c1a7e611c02c383ce61988f533d6f7e63f0809197a11aa4fcd8bace44af30f",
+    "deepseek.apng": "9c58f93582416a31604e37a5ddc2c3176e1525ad8237c86ffab006182cbf4113",
+    "deepseek.png": "ba4ef75a9e80e8aee7f7215ffc0d1e1f9bf0a54e3b8f091c06c79c90d74333a0",
+    "fog.apng": "5542ce2058b6fd82ad0c823c5779c98d2cc7a9995bb9f8478f9cfd6623ed0797",
+    "fog.png": "ecaca9db194947b50da9b66513c12d2f576ae1dde213bc9420102d458a5ae8a8",
+    "native.json": "4e0fbde2520ef1b21a0c4b79bd558aed630e577d73246c6b9541fea5e9ce7e56",
+    "observations.json": "54d75b71b345e76b79815db33a1cf0636526339cc1d96190d82d06cba7a8e93d",
+    "observe.gd": "0d17baaec06e48380e62840024e7fcae7923f607fa20f14111265b547d25be50",
+    "p10-compare.json": "8401755e0076d0ca6fd1c87c754823ac8325f861734bff9704ce7ccbd5f2a598",
+    "regress.py": "b499808ce97f09105bf7bb341207c980a1e9562c97e3dac99953fba9dd5ffeaf",
+    "run.py": "2b1e74257cdf54f05f3a34c96c5b927d7866010eb929c58a31c63c40b2fbb0f1"
+  }
+}

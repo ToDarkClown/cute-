@@ -1,0 +1,43 @@
+{
+  "environment": "Win10, Godot 4.7.2",
+  "base": "b5cbafce + P01-P08a, T01-T10",
+  "runs": [
+    {
+      "directory": "tmp/checks/S6-P09-sim-1797184266432143800",
+      "exit_code": 0,
+      "result_sha256": "7f2b676974d706ab9b837b6e8dd0b67a65b44549028b098781bc8e1ed9f2a0b7",
+      "log_sha256": "5b691b272debff4f5559ab8d8669381f65f2cd63a9a296d922738cf74ff3dedd"
+    },
+    {
+      "directory": "tmp/checks/S6-P09-sim-1797184345447038500",
+      "exit_code": 0,
+      "result_sha256": "7f2b676974d706ab9b837b6e8dd0b67a65b44549028b098781bc8e1ed9f2a0b7",
+      "log_sha256": "5b691b272debff4f5559ab8d8669381f65f2cd63a9a296d922738cf74ff3dedd"
+    },
+    {
+      "directory": "tmp/checks/S6-P09-native-1797184281685796800",
+      "exit_code": 0,
+      "result_sha256": "5e1c67e769573b61aefafb992ce5eb28128f861a76157e171c767b3ab04fe5af",
+      "log_sha256": "409303cdff54b563c72bace27cb95a777d4387c8e48283a844d6e3ca918b9940"
+    }
+  ],
+  "sources_sha256": {
+    "game/scripts/garden_guard/s5_pet_life.gd": "7c4db4edfb7de39d7dd9e8fc1b25e75991d01b452c73ffb626458a58a09eacff",
+    "game/scripts/garden_guard/s5_pet_motion.gd": "6210ec32b9af5655ed2d7c22b98c217308c3178fea8ee3cb313ec85b8afb4fea",
+    "game/scripts/garden_guard/s5_pet_profiles.gd": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+    "game/scripts/garden_guard/s5_companion_view.gd": "541aca8bce0bcbdc8b6a3821c3575f7d0f220a0ee94abb583f4564ec53254b00",
+    "game/scripts/garden_guard/desktop_view.gd": "6127e65d42387b23b9953b67b7569c0fe0aa2ae64dc9b9663e2ebd84b1ae9c9d",
+    "game/scripts/garden_guard/s6_desktop_furniture.gd": "43acf741ca02862ae32b2a3a0617f4b8dc6dde8c98b590dd2267dc3ec0ffc195",
+    "game/scripts/garden_guard/s6_desktop_space.gd": "bf8e6e8626a6ef35adde78b0784bfb4ecd446a3593bc42fe14c667b491f0340a",
+    "game/tests/s6_pet_intent_test.gd": "10a1f27dff89b48fe3abb491db28620772b4d042f0c6a902c274aa2917fe64ad",
+    "design/garden-guard/s6-pet-serial/P09/observe.gd": "fa54472f87fdcc2b470379be5a9a88be2c4ffe2f908edc0257bc25b2eb295a6d",
+    "design/garden-guard/s6-pet-serial/P09/run.py": "0be9948f162ce6d60a55393c6025d82ae8d36d67e2b2e6d153680b25572ec2d4",
+    "design/garden-guard/s6-pet-serial/P09/pack.py": "d88c95d9857b6a3172b209c0e4beed35968e345ab5878bfbd79854c496eb3348"
+  },
+  "evidence_sha256": {
+    "baseline.json": "7f2b676974d706ab9b837b6e8dd0b67a65b44549028b098781bc8e1ed9f2a0b7",
+    "native.json": "5e1c67e769573b61aefafb992ce5eb28128f861a76157e171c767b3ab04fe5af",
+    "walk.apng": "7fe090db0bff24c6a790d306040938e7b5a2cb022e8bec1069dc8cc8a4e395d4",
+    "full.apng": "f96ddc7713e1854a8167764d1e8c9751fe206590b753a0f63b2416d2c91d3b07"
+  }
+}

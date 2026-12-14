@@ -1,0 +1,4106 @@
+{
+	"assertions": 1896,
+	"contacts": [
+		{
+			"hand": 1,
+			"label": "wake G",
+			"near_tip": 0.48,
+			"pixels": 925,
+			"tip": [
+				137.675003051758,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 0,
+			"label": "tap 14",
+			"near_tip": 0.47,
+			"pixels": 1296,
+			"tip": [
+				82.6500015258789,
+				184.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "tap 1",
+			"near_tip": 0.45,
+			"pixels": 1379,
+			"tip": [
+				178.5,
+				184.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "tap 29",
+			"near_tip": 0.46,
+			"pixels": 1662,
+			"tip": [
+				177.612503051758,
+				162.050003051758
+			],
+			"wing": "chicken_wing_fold"
+		},
+		{
+			"hand": 0,
+			"label": "tap 57",
+			"near_tip": 0.46,
+			"pixels": 1844,
+			"tip": [
+				125.412002563477,
+				162.050003051758
+			],
+			"wing": "chicken_wing_fold"
+		},
+		{
+			"hand": 1,
+			"label": "mouse 1",
+			"mouse_gap": 0.53674328327179,
+			"near_tip": 0.42,
+			"pixels": 972,
+			"tip": [
+				184.083999633789,
+				167.446044921875
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 1,
+			"label": "mouse 4",
+			"mouse_gap": 0.303034514188766,
+			"near_tip": 0.51,
+			"pixels": 961,
+			"tip": [
+				189.859222412109,
+				169.856597900391
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 1,
+			"label": "mouse 16",
+			"mouse_gap": 0.53674328327179,
+			"near_tip": 0.42,
+			"pixels": 972,
+			"tip": [
+				184.083999633789,
+				167.446044921875
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 1,
+			"label": "mouse 64",
+			"mouse_gap": 0.70710676908493,
+			"near_tip": 0.52,
+			"pixels": 975,
+			"tip": [
+				185.068832397461,
+				166.794403076172
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 0,
+			"label": "mouse + H left",
+			"near_tip": 0.46,
+			"pixels": 771,
+			"tip": [
+				130.574996948242,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "mouse + H right",
+			"mouse_gap": 0.538515329360962,
+			"near_tip": 0.32,
+			"pixels": 995,
+			"tip": [
+				184.775695800781,
+				168.669403076172
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 0,
+			"label": "rhythm left",
+			"near_tip": 0.71,
+			"pixels": 999,
+			"tip": [
+				120.0,
+				176.0
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "rhythm right",
+			"near_tip": 0.71,
+			"pixels": 1309,
+			"tip": [
+				150.0,
+				176.0
+			],
+			"wing": "chicken_wing_fold"
+		},
+		{
+			"hand": 1,
+			"label": "interrupt 0",
+			"near_tip": 0.48,
+			"pixels": 1299,
+			"tip": [
+				137.675003051758,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "interrupt 1",
+			"near_tip": 0.48,
+			"pixels": 1036,
+			"tip": [
+				137.675003051758,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "interrupt 2",
+			"near_tip": 0.48,
+			"pixels": 975,
+			"tip": [
+				137.675003051758,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 0,
+			"label": "low immediate",
+			"near_tip": 0.47,
+			"pixels": 1870,
+			"tip": [
+				82.6500015258789,
+				184.049987792969
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "low grip",
+			"mouse_gap": 0.538515329360962,
+			"near_tip": 0.54,
+			"pixels": 1696,
+			"tip": [
+				188.0,
+				168.699996948242
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 1,
+			"label": "cadence strike 0",
+			"near_tip": 0.48,
+			"pixels": 956,
+			"tip": [
+				137.675003051758,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "cadence grip 1",
+			"mouse_gap": 0.67572945356369,
+			"near_tip": 0.53,
+			"pixels": 1011,
+			"tip": [
+				184.979736328125,
+				167.280258178711
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 1,
+			"label": "cadence grip 2",
+			"mouse_gap": 0.67572945356369,
+			"near_tip": 0.38,
+			"pixels": 988,
+			"tip": [
+				185.121353149414,
+				167.487701416016
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 0,
+			"label": "cadence strike 2",
+			"near_tip": 0.46,
+			"pixels": 811,
+			"tip": [
+				130.574996948242,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "cadence grip 3",
+			"mouse_gap": 0.67572945356369,
+			"near_tip": 0.33,
+			"pixels": 987,
+			"tip": [
+				185.168121337891,
+				167.455703735352
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 0,
+			"label": "cadence strike 3",
+			"near_tip": 0.46,
+			"pixels": 811,
+			"tip": [
+				130.574996948242,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		},
+		{
+			"hand": 1,
+			"label": "cadence grip 3",
+			"mouse_gap": 0.569540500640869,
+			"near_tip": 0.54,
+			"pixels": 1154,
+			"tip": [
+				186.960571289063,
+				167.211380004883
+			],
+			"wing": "chicken_wing_mouse"
+		},
+		{
+			"hand": 0,
+			"label": "cadence strike 3",
+			"near_tip": 0.46,
+			"pixels": 958,
+			"tip": [
+				130.574996948242,
+				173.050003051758
+			],
+			"wing": "chicken_wing_reach"
+		}
+	],
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"metrics": {
+		"T08_exact_awake_crops": 14,
+		"landing": {
+			"frames": 84,
+			"max_area_change": 0.00997035839396387,
+			"max_mid": 0.18,
+			"max_top": 1,
+			"min_core": 1.0
+		},
+		"minimum_beak_pixels": 98,
+		"palm_checks": 83,
+		"palm_overlap": 0,
+		"wake": {
+			"frames": 16,
+			"max_area_change": 0.084372003835091,
+			"max_mid": 1.76,
+			"max_top": 9,
+			"min_core": 1.0
+		}
+	},
+	"shots": {
+		"beat": {
+			"area": 8394,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 109,
+			"mid": 131.23,
+			"mouth": [
+				131,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "ffdd93b11fdc77962e4c9c2200a6399b943be8b9c1045f95c7a3a5930cb1e90d",
+			"sleep": 0.6634,
+			"spread": 30.0,
+			"t": 27.2561,
+			"top": 53,
+			"width": 116,
+			"wing": "chicken_wing_reach"
+		},
+		"burst0": {
+			"area": 7880,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.865,
+			"gold": 103,
+			"mid": 128.84,
+			"mouth": [
+				129,
+				125
+			],
+			"openness": 0.630979035212701,
+			"palm": 0.07,
+			"rgba": "3c9c761bcb240a512213f7ffa6db1200c3b5cd63d0697065b56d5e65c2701004",
+			"sleep": 0.82,
+			"spread": 64.54,
+			"t": 27.23,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"burst1": {
+			"area": 8498,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.73,
+			"gold": 105,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "7b10cccfe09ae027a995555453299d02fe675fc3cbcf44a31749e2f4920b5c3c",
+			"sleep": 0.64,
+			"spread": 85.92,
+			"t": 27.26,
+			"top": 52,
+			"width": 114,
+			"wing": "chicken_wing_reach"
+		},
+		"burst10": {
+			"area": 11630,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 122,
+			"mid": 134.95,
+			"mouth": [
+				134,
+				92
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "1151a09b41ec6ae9898308e34f4c35b27156c89d86c36bdaf0842dc6f0f09db9",
+			"sleep": 0.0,
+			"spread": 7.1,
+			"t": 27.53,
+			"top": 16,
+			"width": 115,
+			"wing": "chicken_wing_reach"
+		},
+		"burst11": {
+			"area": 11690,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 115,
+			"mid": 128.69,
+			"mouth": [
+				128,
+				92
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "6d1daf1cf790fb97794779cdacb7b0e605de06a20939b3b46e8a66ffca3df971",
+			"sleep": 0.0,
+			"spread": 34.11,
+			"t": 27.56,
+			"top": 16,
+			"width": 122,
+			"wing": "chicken_wing_fold"
+		},
+		"burst2": {
+			"area": 9136,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.595,
+			"gold": 109,
+			"mid": 130.38,
+			"mouth": [
+				130,
+				115
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "4740d24b8d5ff38609024c276c5964cd4a1e9bed8b76ce8670433f5905d4dd5d",
+			"sleep": 0.46,
+			"spread": 95.85,
+			"t": 27.29,
+			"top": 46,
+			"width": 114,
+			"wing": "chicken_wing_reach"
+		},
+		"burst3": {
+			"area": 9693,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.46,
+			"gold": 111,
+			"mid": 134.41,
+			"mouth": [
+				134,
+				110
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "700ee9c817a6106e03979b3acadfdd5245d2eede21557d69b80172d8562a942b",
+			"sleep": 0.28,
+			"spread": 71.89,
+			"t": 27.32,
+			"top": 39,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"burst4": {
+			"area": 10226,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.325,
+			"gold": 112,
+			"mid": 134.76,
+			"mouth": [
+				134,
+				105
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "9c871076f338d984b3a0f8b348726062d7abf241561b0af8cddf83096effeda7",
+			"sleep": 0.1,
+			"spread": 56.91,
+			"t": 27.35,
+			"top": 33,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"burst5": {
+			"area": 10655,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.223,
+			"gold": 118,
+			"mid": 135.39,
+			"mouth": [
+				135,
+				102
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "a5b34d3b972e6576510b8ed0c697a5cda181ed371664af4c74ff53923840e7ec",
+			"sleep": 0.0,
+			"spread": 56.7,
+			"t": 27.38,
+			"top": 28,
+			"width": 114,
+			"wing": "chicken_wing_reach"
+		},
+		"burst6": {
+			"area": 11119,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.121,
+			"gold": 114,
+			"mid": 136.1,
+			"mouth": [
+				136,
+				97
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "93eac7b11387c6826c6e16ba5abdacf8ac39f3a6b463faab91f50b30a87b431a",
+			"sleep": 0.0,
+			"spread": 58.58,
+			"t": 27.41,
+			"top": 23,
+			"width": 115,
+			"wing": "chicken_wing_reach"
+		},
+		"burst7": {
+			"area": 11773,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.019,
+			"gold": 114,
+			"mid": 135.0,
+			"mouth": [
+				134,
+				91
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "054eca472447acabb3671912d9ff0f5bff0e7525178fe8e43cef2b0cb8e2e1e3",
+			"sleep": 0.0,
+			"spread": 60.28,
+			"t": 27.44,
+			"top": 15,
+			"width": 118,
+			"wing": "chicken_wing_fold"
+		},
+		"burst8": {
+			"area": 11685,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 118,
+			"mid": 140.09,
+			"mouth": [
+				139,
+				91
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "1838ab53bd6d2316f43d5271afcfc1b20dc4943c3fb3d8ed9869cb0112b7f2aa",
+			"sleep": 0.0,
+			"spread": 48.41,
+			"t": 27.47,
+			"top": 15,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"burst9": {
+			"area": 11613,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 119,
+			"mid": 136.08,
+			"mouth": [
+				135,
+				91
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "3f1ab3eea8bc074191a68bd3cf4b46064742a7a348487c84bb25e767b725073c",
+			"sleep": 0.0,
+			"spread": 22.12,
+			"t": 27.5,
+			"top": 15,
+			"width": 116,
+			"wing": "chicken_wing_reach"
+		},
+		"burst_start": {
+			"area": 7280,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 98,
+			"mid": 128.82,
+			"mouth": [
+				129,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "5dab5cf1960fcc3c31b7e9921cb686505642e13f243d596bb999e6869042c332",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 27.2,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"cadence0_0": {
+			"area": 7900,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.85,
+			"gold": 108,
+			"mid": 129.03,
+			"mouth": [
+				129,
+				125
+			],
+			"openness": 0.723145139696843,
+			"palm": 0.0,
+			"rgba": "7bfbf57fdd0aa0b506219eacb6c518659b9707ecc5545caeae5ddb801bed42f8",
+			"sleep": 0.8,
+			"spread": 45.17,
+			"t": 28.1333,
+			"top": 58,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence0_1": {
+			"area": 8245,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.775,
+			"gold": 102,
+			"mid": 128.93,
+			"mouth": [
+				129,
+				122
+			],
+			"openness": 0.998861674619867,
+			"palm": 0.0,
+			"rgba": "71119a89d74ddd3a341f1edab43a71b2af44b9ba01593b4d4571ed8504daa7eb",
+			"sleep": 0.7,
+			"spread": 35.42,
+			"t": 28.15,
+			"top": 55,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence0_2": {
+			"area": 8584,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7,
+			"gold": 111,
+			"mid": 128.75,
+			"mouth": [
+				129,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "3eac69be09a4d84ede591f40d9359db5f5507cbfa176eca5f02f8baadc42f1b8",
+			"sleep": 0.6,
+			"spread": 34.81,
+			"t": 28.1667,
+			"top": 51,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence0_3": {
+			"area": 8920,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.625,
+			"gold": 108,
+			"mid": 128.49,
+			"mouth": [
+				129,
+				117
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "fc6c726f12815b365ba9facb146acbb8958d20e3b48ff5fa4a6ba251acb811af",
+			"sleep": 0.5,
+			"spread": 34.9,
+			"t": 28.1833,
+			"top": 47,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence1_0": {
+			"area": 7926,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.85,
+			"gold": 110,
+			"mid": 131.25,
+			"mouth": [
+				131,
+				125
+			],
+			"openness": 0.723145139696843,
+			"palm": 0.0,
+			"rgba": "8650737d395e9fa71e9855d9f39b4bc0a0c1d87c41e96973a9c3f8cdc9e27303",
+			"sleep": 0.8,
+			"spread": 74.02,
+			"t": 28.1333,
+			"top": 58,
+			"width": 118,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence1_1": {
+			"area": 8289,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.775,
+			"gold": 110,
+			"mid": 132.8,
+			"mouth": [
+				133,
+				122
+			],
+			"openness": 0.998861674619867,
+			"palm": 0.0,
+			"rgba": "0330e5702ed9070f3765b2ec0273119daf98076100c7f170664e383b66c559f2",
+			"sleep": 0.7,
+			"spread": 75.47,
+			"t": 28.15,
+			"top": 54,
+			"width": 121,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence1_2": {
+			"area": 8655,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7,
+			"gold": 110,
+			"mid": 134.38,
+			"mouth": [
+				134,
+				119
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "753aff4262d2b799a7a9f875ecfdfb96a8b1b23db21e19b9655af0f89f0cd5bf",
+			"sleep": 0.6,
+			"spread": 76.45,
+			"t": 28.1667,
+			"top": 51,
+			"width": 123,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence1_3": {
+			"area": 9054,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.625,
+			"gold": 110,
+			"mid": 135.81,
+			"mouth": [
+				135,
+				116
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "7ff05e1a21518a6fe995fe8d20d198125396d9ad40c2131ff531c2c9ad617e6b",
+			"sleep": 0.5,
+			"spread": 77.58,
+			"t": 28.1833,
+			"top": 47,
+			"width": 124,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence2_0": {
+			"area": 7892,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.85,
+			"gold": 105,
+			"mid": 131.14,
+			"mouth": [
+				131,
+				125
+			],
+			"openness": 0.723145139696843,
+			"palm": 0.0,
+			"rgba": "9597cd8cbbb1420435b10050d7d4506a280b7e092f35bc0df00bf03c708c416a",
+			"sleep": 0.8,
+			"spread": 63.1,
+			"t": 28.1333,
+			"top": 58,
+			"width": 117,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence2_1": {
+			"area": 8226,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.775,
+			"gold": 105,
+			"mid": 132.78,
+			"mouth": [
+				133,
+				122
+			],
+			"openness": 0.998861674619867,
+			"palm": 0.0,
+			"rgba": "668a6e91b7a57b6fa954a61593613a1d9f158b09ada7f2cd6290f4a595118a17",
+			"sleep": 0.7,
+			"spread": 54.82,
+			"t": 28.15,
+			"top": 55,
+			"width": 120,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence2_2": {
+			"area": 8551,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7,
+			"gold": 109,
+			"mid": 134.31,
+			"mouth": [
+				134,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "9dfbc25d638232f4cd824e6e3ee8e2bef029df9f1faf6b5be15b7d55e0e2005e",
+			"sleep": 0.6,
+			"spread": 54.55,
+			"t": 28.1667,
+			"top": 51,
+			"width": 123,
+			"wing": "chicken_wing_reach"
+		},
+		"cadence2_3": {
+			"area": 8908,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.625,
+			"gold": 111,
+			"mid": 135.76,
+			"mouth": [
+				135,
+				117
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "02f3283a27bd9cbb751857b14671a0c8759e14dc8f6beac6243ddab260ec481f",
+			"sleep": 0.5,
+			"spread": 55.65,
+			"t": 28.1833,
+			"top": 47,
+			"width": 123,
+			"wing": "chicken_wing_reach"
+		},
+		"cadence3_0": {
+			"area": 7892,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.85,
+			"gold": 105,
+			"mid": 131.14,
+			"mouth": [
+				131,
+				125
+			],
+			"openness": 0.723145139696843,
+			"palm": 0.0,
+			"rgba": "9597cd8cbbb1420435b10050d7d4506a280b7e092f35bc0df00bf03c708c416a",
+			"sleep": 0.8,
+			"spread": 63.1,
+			"t": 28.1333,
+			"top": 58,
+			"width": 117,
+			"wing": "chicken_wing_fold"
+		},
+		"cadence3_1": {
+			"area": 8551,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7,
+			"gold": 109,
+			"mid": 134.31,
+			"mouth": [
+				134,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "f7139cd244ba241c63a5e247fa08287d725bc6bd424dc15cef95b7061ad3377a",
+			"sleep": 0.6,
+			"spread": 54.59,
+			"t": 28.1667,
+			"top": 51,
+			"width": 123,
+			"wing": "chicken_wing_reach"
+		},
+		"cadence3_2": {
+			"area": 9261,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.55,
+			"gold": 111,
+			"mid": 137.04,
+			"mouth": [
+				136,
+				114
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "9243cdaa23c78c3914b67961d10ae5f4d68ca26d79fbc930ddb197e27ee7bf47",
+			"sleep": 0.4,
+			"spread": 56.39,
+			"t": 28.2,
+			"top": 44,
+			"width": 123,
+			"wing": "chicken_wing_reach"
+		},
+		"cadence3_3": {
+			"area": 9962,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.4,
+			"gold": 114,
+			"mid": 139.26,
+			"mouth": [
+				138,
+				108
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "450983cf0e9d86bf63db75817394d673e6943aa2838f41203722301e53e8962a",
+			"sleep": 0.2,
+			"spread": 57.07,
+			"t": 28.2333,
+			"top": 36,
+			"width": 122,
+			"wing": "chicken_wing_reach"
+		},
+		"chord": {
+			"area": 8376,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 107,
+			"mid": 133.31,
+			"mouth": [
+				133,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "f0b0a0ad824e5d103e812718f8bb3019e1ffa7894c0f6ea1d4b93ea8784e6f1f",
+			"sleep": 0.6634,
+			"spread": 54.2,
+			"t": 27.2561,
+			"top": 53,
+			"width": 122,
+			"wing": "chicken_wing_reach"
+		},
+		"grid0": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.2,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid1": {
+			"area": 12010,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 120,
+			"mid": 131.64,
+			"mouth": [
+				132,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e79268cffe732b8e651572ea7a3917501979cf6617446396cf41b4a6d073c7a3",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.38,
+			"top": 13,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"grid10": {
+			"area": 11685,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 116,
+			"mid": 127.12,
+			"mouth": [
+				126,
+				92
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "a02f0ff1b41b62dddd4ee672515acdab69d9f5df8cabb227ce374449facc0d99",
+			"sleep": 0.0,
+			"spread": 34.71,
+			"t": 0.2561,
+			"top": 16,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"grid11": {
+			"area": 11907,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 119,
+			"mid": 143.23,
+			"mouth": [
+				143,
+				91
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "bbeccb1e1f44debb2aafab03f9a82837d1fb27fd16f32891269f23e79b8794b3",
+			"sleep": 0.0,
+			"spread": 79.24,
+			"t": 0.38,
+			"top": 15,
+			"width": 117,
+			"wing": "chicken_wing_fold"
+		},
+		"grid12": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.2,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid13": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 3.8,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid14": {
+			"area": 8146,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8065,
+			"gold": 113,
+			"mid": 130.3,
+			"mouth": [
+				131,
+				123
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "efe9212dda87343ee594a0411d67454804c749fece68906165aeb1276b782aa9",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.4,
+			"top": 56,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"grid15": {
+			"area": 7280,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 98,
+			"mid": 128.82,
+			"mouth": [
+				129,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "5dab5cf1960fcc3c31b7e9921cb686505642e13f243d596bb999e6869042c332",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 27.2,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"grid2": {
+			"area": 12026,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 118,
+			"mid": 136.09,
+			"mouth": [
+				135,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "2699b25514ac6cbdc0cf5ca2e6b9be2b95ab53bef82a2b26da16145e7a25df38",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.38,
+			"top": 13,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"grid3": {
+			"area": 12021,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "5e84f4d3a974dd643c8bf33bbfb39c83444c180c23aaab4d3ebb25e79340f5bb",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 3.8,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid4": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 3.74,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid5": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 3.91,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid6": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 125,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "5882c82ee9aad97154f57742ee0c1792a26ca56459847c131099f1fe44d51152",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.24,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid7": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 116,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "ce920f04d700925e69cbcf0f5e7d1f6d13db9c3f2ecefc09fdc66c0baf4c976b",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 0.24,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"grid8": {
+			"area": 11684,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 119,
+			"mid": 125.43,
+			"mouth": [
+				125,
+				93
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "053150c67021736488b4c75e278dedcea0470009d9d46fe58b83789024fb0a6e",
+			"sleep": 0.0,
+			"spread": 76.94,
+			"t": 0.2561,
+			"top": 17,
+			"width": 117,
+			"wing": "chicken_wing_reach"
+		},
+		"grid9": {
+			"area": 11616,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 119,
+			"mid": 139.77,
+			"mouth": [
+				139,
+				93
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "fc281fe096d48b6eb85c6607a994a41095a06c0ebf4e5231c6baef17822a40fa",
+			"sleep": 0.0,
+			"spread": 71.0,
+			"t": 0.2561,
+			"top": 17,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"landing0": {
+			"area": 10974,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2327,
+			"gold": 118,
+			"mid": 134.14,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.135065702104424,
+			"palm": 0.0,
+			"rgba": "f5517a7b57a06291ad584d281bb4a078e1b27a33e2c91450756968a84103ea76",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.75,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing1": {
+			"area": 10967,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.233,
+			"gold": 118,
+			"mid": 134.15,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.133785280033075,
+			"palm": 0.0,
+			"rgba": "0d73c40bab626d1bc937173f110a85036776e69a065e4da4815ef377d6b3f4d3",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.7833,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing10": {
+			"area": 10711,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2846,
+			"gold": 116,
+			"mid": 134.0,
+			"mouth": [
+				133,
+				101
+			],
+			"openness": 0.00432001939738036,
+			"palm": 0.0,
+			"rgba": "27c155f2355e30f24f5e135c714096b77acb4f0b0187b00ef0aa283db46077c7",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.0833,
+			"top": 28,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing11": {
+			"area": 10675,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2938,
+			"gold": 115,
+			"mid": 134.0,
+			"mouth": [
+				133,
+				101
+			],
+			"openness": 0.0000615131512953226,
+			"palm": 0.0,
+			"rgba": "2c389504470ff2d105a2b248bb5ca57952946cb3b68b7848e11b8bbc1211bbbb",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.1167,
+			"top": 28,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing12": {
+			"area": 10614,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3035,
+			"gold": 115,
+			"mid": 133.94,
+			"mouth": [
+				133,
+				102
+			],
+			"openness": 0.0,
+			"palm": 0.0,
+			"rgba": "51c49a2eb3bbc926a6e0e915e762f0d4a98a9dba377c909be628cb671cc6d43a",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.15,
+			"top": 29,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing13": {
+			"area": 10571,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3138,
+			"gold": 112,
+			"mid": 133.88,
+			"mouth": [
+				133,
+				102
+			],
+			"openness": 0.0,
+			"palm": 0.0,
+			"rgba": "d4585ace3f6fdd08135a48b36160765503ce9976784846350371ac691c856460",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.1833,
+			"top": 29,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"landing14": {
+			"area": 10515,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3246,
+			"gold": 111,
+			"mid": 133.86,
+			"mouth": [
+				133,
+				102
+			],
+			"openness": 0.0,
+			"palm": 0.0005,
+			"rgba": "3a7383bab920d6f53b211e228968a70bda3dc0f2c56e0113f2f0c6b514968b71",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.2167,
+			"top": 30,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"landing15": {
+			"area": 10471,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3358,
+			"gold": 116,
+			"mid": 133.76,
+			"mouth": [
+				133,
+				103
+			],
+			"openness": 0.0,
+			"palm": 0.0053,
+			"rgba": "39528913e15511c8e1fdedfa283528ef19055b0aeab5dc75ad66972d105304ba",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.25,
+			"top": 30,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"landing16": {
+			"area": 10412,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3476,
+			"gold": 112,
+			"mid": 133.73,
+			"mouth": [
+				133,
+				103
+			],
+			"openness": 0.0,
+			"palm": 0.0158,
+			"rgba": "70cf85b53666f145703b7c167e8e09a5cf54a71e36caca9e91db21be47cbd8db",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.2833,
+			"top": 31,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"landing17": {
+			"area": 10338,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3597,
+			"gold": 113,
+			"mid": 133.66,
+			"mouth": [
+				133,
+				104
+			],
+			"openness": 0.0,
+			"palm": 0.0321,
+			"rgba": "c5683ebc9f2d6f788aadd3580ed910f6a97c4c2edd2bf697ec7aa8338396ca58",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.3167,
+			"top": 32,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing18": {
+			"area": 10285,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3723,
+			"gold": 119,
+			"mid": 133.59,
+			"mouth": [
+				133,
+				105
+			],
+			"openness": 0.0,
+			"palm": 0.0543,
+			"rgba": "2f3535db87c46da6ceab48b7003b4fe0dc4ea4bb6dba13c984651ce09a5bc687",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.35,
+			"top": 32,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing19": {
+			"area": 10213,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3852,
+			"gold": 113,
+			"mid": 133.5,
+			"mouth": [
+				133,
+				105
+			],
+			"openness": 0.0,
+			"palm": 0.0823,
+			"rgba": "fdcb361fe0fa885b49bb8611b6a57674e8beaa210407bd39e1b6ad23fc7b6c4c",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.3833,
+			"top": 33,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing2": {
+			"area": 10957,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2355,
+			"gold": 120,
+			"mid": 134.14,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.124155294886663,
+			"palm": 0.0,
+			"rgba": "7826a69be0d50562e481f59f072207d7940417a3a58624eab1c890f624670f27",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.8167,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing20": {
+			"area": 10117,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3985,
+			"gold": 114,
+			"mid": 133.5,
+			"mouth": [
+				133,
+				106
+			],
+			"openness": 0.0,
+			"palm": 0.116,
+			"rgba": "c858b20eb95a560da1d61bf3d6431da158e38de8b140bb34033b2594c5fe6530",
+			"sleep": 0.0,
+			"spread": 33.86,
+			"t": 24.4167,
+			"top": 34,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing21": {
+			"area": 10054,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4121,
+			"gold": 112,
+			"mid": 133.48,
+			"mouth": [
+				133,
+				106
+			],
+			"openness": 0.0,
+			"palm": 0.1551,
+			"rgba": "4a93c259b51aa32164dddc8c43af9acd0dbff9bba4d77a855ba287135a0ecbba",
+			"sleep": 0.0,
+			"spread": 32.96,
+			"t": 24.45,
+			"top": 35,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing22": {
+			"area": 9988,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.426,
+			"gold": 113,
+			"mid": 133.36,
+			"mouth": [
+				133,
+				107
+			],
+			"openness": 0.0,
+			"palm": 0.1991,
+			"rgba": "31fca01bee1c02888623c695a6c5984b81422e0d413fa9ae389bfde6968c5c04",
+			"sleep": 0.0,
+			"spread": 31.94,
+			"t": 24.4833,
+			"top": 35,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing23": {
+			"area": 9915,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4401,
+			"gold": 112,
+			"mid": 133.23,
+			"mouth": [
+				133,
+				107
+			],
+			"openness": 0.0,
+			"palm": 0.2477,
+			"rgba": "0b9a1f9b3ad2111755f31fe31170e6d685f304953f1cd9d26d8815085edca7e8",
+			"sleep": 0.0,
+			"spread": 30.82,
+			"t": 24.5167,
+			"top": 36,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing24": {
+			"area": 9845,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4545,
+			"gold": 110,
+			"mid": 133.17,
+			"mouth": [
+				133,
+				108
+			],
+			"openness": 0.0,
+			"palm": 0.3002,
+			"rgba": "d9cb48399dd3c51f70f8441ea7aec21f64583c9d55342b6fa1fb7ada1d697cb6",
+			"sleep": 0.0,
+			"spread": 29.62,
+			"t": 24.55,
+			"top": 37,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing25": {
+			"area": 9762,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.469,
+			"gold": 114,
+			"mid": 132.99,
+			"mouth": [
+				133,
+				109
+			],
+			"openness": 0.0,
+			"palm": 0.3559,
+			"rgba": "3837c8677fab1c8af6fdb63a94bf1a584e0a75cb5f4d804369773b24588ca540",
+			"sleep": 0.0,
+			"spread": 28.35,
+			"t": 24.5833,
+			"top": 38,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing26": {
+			"area": 9698,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4837,
+			"gold": 114,
+			"mid": 132.96,
+			"mouth": [
+				133,
+				109
+			],
+			"openness": 0.0,
+			"palm": 0.4141,
+			"rgba": "fc7a9f75735f7fe8555960bd4fb3c9d83c5f462bd73e535d715a573ae5de21b2",
+			"sleep": 0.0,
+			"spread": 27.04,
+			"t": 24.6167,
+			"top": 38,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing27": {
+			"area": 9633,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4986,
+			"gold": 109,
+			"mid": 132.84,
+			"mouth": [
+				132,
+				110
+			],
+			"openness": 0.0,
+			"palm": 0.4739,
+			"rgba": "0d3658bd174f25147a51558b96097f2ab08964c87aa98fb194147fab62aa1133",
+			"sleep": 0.0,
+			"spread": 25.7,
+			"t": 24.65,
+			"top": 39,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing28": {
+			"area": 9561,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.5135,
+			"gold": 113,
+			"mid": 132.69,
+			"mouth": [
+				132,
+				111
+			],
+			"openness": 0.0,
+			"palm": 0.5346,
+			"rgba": "f5774d1c1bf757cfca3e252f8dea7b1b7a0137693f2333f0ebb0fa44ee4c2f51",
+			"sleep": 0.0,
+			"spread": 24.36,
+			"t": 24.6833,
+			"top": 40,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing29": {
+			"area": 9495,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.5286,
+			"gold": 110,
+			"mid": 132.61,
+			"mouth": [
+				132,
+				111
+			],
+			"openness": 0.0,
+			"palm": 0.595,
+			"rgba": "3effdddaaf79c37a86a5872720ba7581cd9a8b330fb4629e1c868cdb1ea19b09",
+			"sleep": 0.0,
+			"spread": 23.04,
+			"t": 24.7167,
+			"top": 41,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing3": {
+			"area": 10940,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2391,
+			"gold": 115,
+			"mid": 134.15,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.111025933864803,
+			"palm": 0.0,
+			"rgba": "50a325661e13b2efa9783a4a6fb8a8d1296ced37bbcd13031666b3a3f7ad2a2c",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.85,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing30": {
+			"area": 9411,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.5437,
+			"gold": 110,
+			"mid": 132.45,
+			"mouth": [
+				132,
+				112
+			],
+			"openness": 0.0,
+			"palm": 0.6545,
+			"rgba": "19306700c14429a74ebde9081e3b14008632ba56cbeae1312ee5311f9392db6d",
+			"sleep": 0.0,
+			"spread": 21.75,
+			"t": 24.75,
+			"top": 42,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing31": {
+			"area": 9335,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.5588,
+			"gold": 112,
+			"mid": 132.37,
+			"mouth": [
+				132,
+				113
+			],
+			"openness": 0.0,
+			"palm": 0.7119,
+			"rgba": "24e90f55fb161cc95078d5fa463e1c34e9fc1a75ae3f2e460951d91677462f02",
+			"sleep": 0.0,
+			"spread": 20.52,
+			"t": 24.7833,
+			"top": 42,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing32": {
+			"area": 9260,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.5739,
+			"gold": 110,
+			"mid": 132.27,
+			"mouth": [
+				132,
+				113
+			],
+			"openness": 0.0,
+			"palm": 0.7664,
+			"rgba": "a9396967d095bc6529ce0bb7619aff49c4e47352bd80182089bb5c28b689cacb",
+			"sleep": 0.0,
+			"spread": 19.36,
+			"t": 24.8167,
+			"top": 43,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing33": {
+			"area": 9195,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.589,
+			"gold": 110,
+			"mid": 132.12,
+			"mouth": [
+				132,
+				114
+			],
+			"openness": 0.0,
+			"palm": 0.817,
+			"rgba": "be08d1bc17a65214fb46c995484170c3743059f889274b2b64b3c4ab8399143f",
+			"sleep": 0.0,
+			"spread": 18.3,
+			"t": 24.85,
+			"top": 44,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing34": {
+			"area": 9126,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.604,
+			"gold": 108,
+			"mid": 131.98,
+			"mouth": [
+				132,
+				114
+			],
+			"openness": 0.0,
+			"palm": 0.8629,
+			"rgba": "f899305a18f5c2e890f2baa9fa79a5bf85c59a3acda9705ccd15a2b18ef185ee",
+			"sleep": 0.0,
+			"spread": 17.35,
+			"t": 24.8833,
+			"top": 45,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing35": {
+			"area": 9038,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.6189,
+			"gold": 114,
+			"mid": 131.86,
+			"mouth": [
+				132,
+				115
+			],
+			"openness": 0.0,
+			"palm": 0.9033,
+			"rgba": "534f4738e3270585dae2e4d9a6111f88ccb6d0c5968b8a5bf9cd5c1f47e459c1",
+			"sleep": 0.0,
+			"spread": 16.52,
+			"t": 24.9167,
+			"top": 46,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"landing36": {
+			"area": 8979,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.6337,
+			"gold": 112,
+			"mid": 131.73,
+			"mouth": [
+				132,
+				116
+			],
+			"openness": 0.0,
+			"palm": 0.9375,
+			"rgba": "38deaed80d1fe8d9d920d21e3592d6bf37286aa266ae0a047a1fcee1d61a661c",
+			"sleep": 0.0,
+			"spread": 15.83,
+			"t": 24.95,
+			"top": 46,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing37": {
+			"area": 8900,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.6483,
+			"gold": 111,
+			"mid": 131.6,
+			"mouth": [
+				132,
+				116
+			],
+			"openness": 0.0,
+			"palm": 0.9647,
+			"rgba": "279efdd5f5c601ce2d964de2afa0c972dd9696ee884d57d8bc746d0fbb6e5554",
+			"sleep": 0.0,
+			"spread": 15.28,
+			"t": 24.9833,
+			"top": 47,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing38": {
+			"area": 8840,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.6627,
+			"gold": 112,
+			"mid": 131.44,
+			"mouth": [
+				132,
+				117
+			],
+			"openness": 0.0,
+			"palm": 0.9845,
+			"rgba": "aafe38f9da7c50ff501ca5527bf36cb81f431e6f4ee088fd1335b16d2c1b183d",
+			"sleep": 0.0,
+			"spread": 14.88,
+			"t": 25.0167,
+			"top": 48,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing39": {
+			"area": 8764,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.677,
+			"gold": 112,
+			"mid": 131.36,
+			"mouth": [
+				131,
+				118
+			],
+			"openness": 0.0,
+			"palm": 0.9964,
+			"rgba": "9d220785dc39b0f1da59448f5af821d15b390199deec275677dafb93219483eb",
+			"sleep": 0.0,
+			"spread": 14.65,
+			"t": 25.05,
+			"top": 49,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing4": {
+			"area": 10919,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2434,
+			"gold": 116,
+			"mid": 134.12,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.095703740256582,
+			"palm": 0.0,
+			"rgba": "a56c5b38ef9df66bb0d33e4238a8564396b95535405dc4a3b3c29c0bb633b3e5",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.8833,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing40": {
+			"area": 8692,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.691,
+			"gold": 108,
+			"mid": 131.27,
+			"mouth": [
+				131,
+				118
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "2aaff980e0625f5cbcdf3139e3c3f8d19622fe0fb9c2bde7288f2785a296d1ba",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.0833,
+			"top": 49,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing41": {
+			"area": 8631,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7047,
+			"gold": 108,
+			"mid": 131.14,
+			"mouth": [
+				131,
+				119
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "4fbd8cf2dcfae45670984f20c92a96bfe7f1857c667347083b9eac737ac09ed2",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.1167,
+			"top": 50,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing42": {
+			"area": 8571,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7182,
+			"gold": 109,
+			"mid": 131.02,
+			"mouth": [
+				131,
+				119
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e035b3062f9635d8a5b22aed6e7787a30a0c50e76ae7f788372f8bf53d042f4f",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.15,
+			"top": 51,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing43": {
+			"area": 8501,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7313,
+			"gold": 112,
+			"mid": 130.88,
+			"mouth": [
+				131,
+				120
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "0d1460add769ee9ddfdd867d86b70bf15b4c6c61cdec84e0dadc3041d9770aea",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.1833,
+			"top": 52,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing44": {
+			"area": 8438,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.744,
+			"gold": 103,
+			"mid": 130.81,
+			"mouth": [
+				131,
+				120
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "9c716457214427d47aa76734843b5354c73b19dc26751544d4054e452a6aa242",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.2167,
+			"top": 52,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing45": {
+			"area": 8387,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7564,
+			"gold": 110,
+			"mid": 130.67,
+			"mouth": [
+				131,
+				121
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "3b012ba257c6896fa7678ea58d2e41fcc64b60af1c990ee85888186ccf290fbe",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.25,
+			"top": 53,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing46": {
+			"area": 8319,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7683,
+			"gold": 103,
+			"mid": 130.59,
+			"mouth": [
+				131,
+				121
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "b054cf0bee1f018b9380720dd26c932a25ae0c4a79553de1cd3c1a13f1cdec12",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.2833,
+			"top": 54,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing47": {
+			"area": 8276,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7799,
+			"gold": 111,
+			"mid": 130.51,
+			"mouth": [
+				131,
+				122
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "64db1f61950c53cd0d130c8b2362c392e9abff8337ff2a92b7a265fdce7bfdc1",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.3167,
+			"top": 54,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing48": {
+			"area": 8221,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.7909,
+			"gold": 103,
+			"mid": 130.44,
+			"mouth": [
+				131,
+				122
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "261575843c15e32d2db5d6de84ed5f96ef996954736ac84bede39dcac4dc0a33",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.35,
+			"top": 55,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing49": {
+			"area": 8166,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8014,
+			"gold": 110,
+			"mid": 130.37,
+			"mouth": [
+				131,
+				123
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "2e74b9f691315c59a8ec779ea44a2db13541669a2d9edc8dde9cdac1f7e3bca8",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.3833,
+			"top": 55,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing5": {
+			"area": 10896,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2485,
+			"gold": 114,
+			"mid": 134.15,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.078850551219666,
+			"palm": 0.0,
+			"rgba": "7479c86ae3206a8c72132e48fe00282dd0f76b0181ba74b67a32932c704cbc53",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.9167,
+			"top": 26,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing50": {
+			"area": 8119,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8114,
+			"gold": 103,
+			"mid": 130.23,
+			"mouth": [
+				131,
+				123
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "18d2723e6532db951fb5e68d08e11029dc3ee1e99ae5cf08be545da0f237f669",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.4167,
+			"top": 56,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing51": {
+			"area": 8074,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8209,
+			"gold": 107,
+			"mid": 130.23,
+			"mouth": [
+				131,
+				124
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "fd2c602101bc4191de66adf4db6dd4cdfab2f1d68e980af74ac2a361e7465e5e",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.45,
+			"top": 56,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing52": {
+			"area": 8029,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8297,
+			"gold": 111,
+			"mid": 130.13,
+			"mouth": [
+				131,
+				124
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "82265b7e2e96e28d1f131f24bf22fe35200a1e5deb0e64ba24de989e8f0cb8b9",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.4833,
+			"top": 57,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing53": {
+			"area": 7986,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.838,
+			"gold": 102,
+			"mid": 130.07,
+			"mouth": [
+				130,
+				124
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "3c1674ad3b2e008d3d2246936d7528cda1bc9adac430df7af693afcf188f7c86",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.5167,
+			"top": 57,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing54": {
+			"area": 7962,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8456,
+			"gold": 110,
+			"mid": 129.99,
+			"mouth": [
+				130,
+				125
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "015c80fb25797ddb1feef7829c515ba2bbf2bd43d4c34b2060d4e2a19852d8e6",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.55,
+			"top": 58,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing55": {
+			"area": 7922,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8525,
+			"gold": 112,
+			"mid": 130.0,
+			"mouth": [
+				130,
+				125
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "859661656fef847ec65861a56ba76d592766650d53977b7b4d665e6074819c3f",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.5833,
+			"top": 58,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing56": {
+			"area": 7890,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8587,
+			"gold": 106,
+			"mid": 129.91,
+			"mouth": [
+				130,
+				125
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "03a8aa9b41b70fb481891a1205fb8748a3be2c513b0146c1d8357d0800f5e543",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.6167,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing57": {
+			"area": 7870,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8642,
+			"gold": 104,
+			"mid": 129.89,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "540552c87c372c865a70020a3b41e4ae5a73ee4f549edbad8f1928bb8c0d45d7",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.65,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing58": {
+			"area": 7845,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8689,
+			"gold": 111,
+			"mid": 129.86,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e9f0c0c1f78a63fd41098fb9b0d7a5f59bc7a1d511410c07e16f79900b48448f",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.6833,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing59": {
+			"area": 7829,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8728,
+			"gold": 108,
+			"mid": 129.79,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "8c1838dcc5d2a9c28d5046edabfeb5a584c4439f2f2cc0776cbc18d014e470d4",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.7167,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing6": {
+			"area": 10864,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2543,
+			"gold": 112,
+			"mid": 134.11,
+			"mouth": [
+				134,
+				99
+			],
+			"openness": 0.0612559340917984,
+			"palm": 0.0,
+			"rgba": "a16b083d40fc96e963248d9ed7a5e9e5fc4fa8427be7cb8cf6defdfd96cbbe4c",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.95,
+			"top": 26,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing60": {
+			"area": 7805,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8759,
+			"gold": 109,
+			"mid": 129.82,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "1a579bdd29c0cb6cd59d25ae4f3d0afcc658bf0b83a51255e3fcba3c9d3ae8bb",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.75,
+			"top": 59,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing61": {
+			"area": 7790,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8782,
+			"gold": 105,
+			"mid": 129.76,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "1d4b63eb18bfae8b40fa8b2eae2fd44d6a9389c959aced2f8c333a848bd1f06a",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.7833,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing62": {
+			"area": 7782,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8795,
+			"gold": 106,
+			"mid": 129.74,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "84a26379ad3f24f4d1f686a7a23353f39f8469578faae3a7f870a6ec957919e4",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.8167,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing63": {
+			"area": 7784,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e8fe6e82580d727736f392b729cde695b5a9c04311fd621bc4bd1bf211d20da1",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.85,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing64": {
+			"area": 7783,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e60294fa005fea782f353d20619c9367ac6083565a2c6b038c4afbc62d1b194b",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.8833,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing65": {
+			"area": 7783,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "44187c0f01e00ad5131ca1520b14a875734b43bf4b2d5716a50768ebb2657cbd",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.9167,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing66": {
+			"area": 7783,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "37a41467c4dcea5d5ce3f53728723dc1b8d36c3454455d1aa3c75f93a533532a",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.95,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing67": {
+			"area": 7783,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "eda0ab5eb69f6a379a97e6d4eeeb3dd84614a1ac21bc45cbe064f3103aae0444",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.9833,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing68": {
+			"area": 7769,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8824,
+			"gold": 104,
+			"mid": 129.69,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "73a8ccad647c3307b6efa38419499576913413b2001cb12642b72942c84ab9f2",
+			"sleep": 0.0833,
+			"spread": 14.57,
+			"t": 26.0167,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing69": {
+			"area": 7742,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8889,
+			"gold": 108,
+			"mid": 129.62,
+			"mouth": [
+				130,
+				127
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "ea51a680b4a41beb36bf6ba4ee477a79ec40cbc0fab5697bdd1ec649fa5624b6",
+			"sleep": 0.1667,
+			"spread": 14.57,
+			"t": 26.05,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing7": {
+			"area": 10832,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2609,
+			"gold": 117,
+			"mid": 134.08,
+			"mouth": [
+				133,
+				100
+			],
+			"openness": 0.0438479431637222,
+			"palm": 0.0,
+			"rgba": "7d6ec971d48c2adc6fc14420bfd6e8011c167626933602909101122caa63bdd3",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.9833,
+			"top": 26,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing70": {
+			"area": 7687,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8988,
+			"gold": 109,
+			"mid": 129.6,
+			"mouth": [
+				130,
+				127
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "b7ee22a6f2cc8e0f36443443fadf26ba568b3146fedad2f41d2faf0394b378dc",
+			"sleep": 0.25,
+			"spread": 14.57,
+			"t": 26.0833,
+			"top": 61,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing71": {
+			"area": 7626,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9111,
+			"gold": 112,
+			"mid": 129.51,
+			"mouth": [
+				130,
+				128
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "6d0d0cea330b4151e39e7b3386710b02490fe7ec1c0a10effcbc5a2b4d0a91f1",
+			"sleep": 0.3333,
+			"spread": 14.57,
+			"t": 26.1167,
+			"top": 61,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"landing72": {
+			"area": 7569,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9251,
+			"gold": 107,
+			"mid": 129.37,
+			"mouth": [
+				130,
+				128
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "9394bfb456458bd4860169919be976860e6897dcbed8533a6ec65de934bfa76f",
+			"sleep": 0.4167,
+			"spread": 14.57,
+			"t": 26.15,
+			"top": 62,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing73": {
+			"area": 7496,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.94,
+			"gold": 110,
+			"mid": 129.25,
+			"mouth": [
+				130,
+				129
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "d04a0f1a93428cc800135f838f380ea0f49d1813553ce8e4aae6158ccd8205e5",
+			"sleep": 0.5,
+			"spread": 14.57,
+			"t": 26.1833,
+			"top": 63,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing74": {
+			"area": 7422,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9549,
+			"gold": 100,
+			"mid": 129.14,
+			"mouth": [
+				130,
+				129
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "a23fa6196cc0302dbcee928c47b1935d5f20827bb99ea79303860fc1310eadb1",
+			"sleep": 0.5833,
+			"spread": 14.57,
+			"t": 26.2167,
+			"top": 64,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing75": {
+			"area": 7348,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9689,
+			"gold": 110,
+			"mid": 129.08,
+			"mouth": [
+				130,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e5fe239839814f48fdd8f18b70fb3add11cd232c1ff77d641f1e4e6c5079d14a",
+			"sleep": 0.6667,
+			"spread": 14.57,
+			"t": 26.25,
+			"top": 64,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing76": {
+			"area": 7297,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9812,
+			"gold": 108,
+			"mid": 129.0,
+			"mouth": [
+				130,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "34f919c7d862abf8765a778cc173934c874e0fa14ccfae35752c449f44753d85",
+			"sleep": 0.75,
+			"spread": 14.57,
+			"t": 26.2833,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing77": {
+			"area": 7243,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9911,
+			"gold": 110,
+			"mid": 128.92,
+			"mouth": [
+				130,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "5106975156ad4fc78bc3f29d94f62bb00868a3a55ade81d39ea9fe0b747f8bbe",
+			"sleep": 0.8333,
+			"spread": 14.57,
+			"t": 26.3167,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing78": {
+			"area": 7215,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9976,
+			"gold": 101,
+			"mid": 128.81,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "364ea5bc46e37d12352300bd7d88a55a9ceaefc31ca7df53e31e16f656a75a55",
+			"sleep": 0.9167,
+			"spread": 14.57,
+			"t": 26.35,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing79": {
+			"area": 7198,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 101,
+			"mid": 128.84,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "f138ee3630076dff05ad4098f2827b79be4b86d656270eb04fd04a0ddd3e6392",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.3833,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing8": {
+			"area": 10798,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2681,
+			"gold": 112,
+			"mid": 134.05,
+			"mouth": [
+				133,
+				100
+			],
+			"openness": 0.0277038332438974,
+			"palm": 0.0,
+			"rgba": "46a0675b039c92f1d133ed8bf38119bb7a419e8cd97e15d181af9804645e3ecb",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.0167,
+			"top": 27,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"landing80": {
+			"area": 7200,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 99,
+			"mid": 128.83,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "15cd2eac10c7928d0d56fd4eb941670d227bfae804f97d5012fca313a0b8c800",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.4167,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing81": {
+			"area": 7207,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 101,
+			"mid": 128.84,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "38aa83973fb403331fa0184f8bb04baf93c6e2e8078126b477bed7f1b207a917",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.45,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing82": {
+			"area": 7211,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 103,
+			"mid": 128.8,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "5a7f738aa91c31dcfb610ee051a49cec2266904e1f292922ef08a2949404ff3f",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.4833,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing83": {
+			"area": 7220,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 105,
+			"mid": 128.81,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "e3c58d8bdab0b3a370d106f54f7acbf6d590741ae51aafea9bf4a798c98df992",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.5167,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"landing9": {
+			"area": 10758,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2761,
+			"gold": 111,
+			"mid": 134.07,
+			"mouth": [
+				133,
+				100
+			],
+			"openness": 0.0140599373207191,
+			"palm": 0.0,
+			"rgba": "18d5e0058599fda4ed24be4b69635f2522e913c348d3c7dccb56b5d27705f9a0",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.05,
+			"top": 27,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"low": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 28.1,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"low_mouse": {
+			"area": 12276,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 135.09,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e230902e75316126e47919753cf5ebf1401eeec4db95ee8268336f7591e90cdb",
+			"sleep": 0.0,
+			"spread": 82.5,
+			"t": 27.201,
+			"top": 12,
+			"width": 127,
+			"wing": "chicken_wing_fold"
+		},
+		"low_tap": {
+			"area": 12127,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.47,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "2442a2084f2f8d465896e9eaffcc843bb3c2afbcee0a9750eec69f9bdfffff7e",
+			"sleep": 0.0,
+			"spread": 79.85,
+			"t": 30.301,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_reach"
+		},
+		"motion": {
+			"area": 7654,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.91,
+			"gold": 103,
+			"mid": 129.9,
+			"mouth": [
+				130,
+				127
+			],
+			"openness": 0.340743756172211,
+			"palm": 0.38,
+			"rgba": "72519b16b070cf0443dd826c0bcea6bf56199b7eef8fdbdced20601d4a6576ba",
+			"sleep": 0.88,
+			"spread": 27.78,
+			"t": 54.28,
+			"top": 61,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"mouse1": {
+			"area": 8466,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 106,
+			"mid": 133.4,
+			"mouth": [
+				133,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "53f7cb18b4af890c4460513e85cf334dce44513a078f2553e3ca0e04d7124221",
+			"sleep": 0.6634,
+			"spread": 75.71,
+			"t": 27.2561,
+			"top": 53,
+			"width": 122,
+			"wing": "chicken_wing_fold"
+		},
+		"mouse16": {
+			"area": 8466,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 106,
+			"mid": 133.4,
+			"mouth": [
+				133,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "3b8aad599cf828f910c8b097fe2dbf20ffeb7d4ac3f666bd6b3f83a112f284dc",
+			"sleep": 0.6634,
+			"spread": 75.71,
+			"t": 27.2561,
+			"top": 53,
+			"width": 122,
+			"wing": "chicken_wing_fold"
+		},
+		"mouse4": {
+			"area": 8442,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 106,
+			"mid": 133.24,
+			"mouth": [
+				133,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "ca7059f4103e1711b357f0aaebb9d301cb9bf4ba906218150c85fb713883465a",
+			"sleep": 0.6634,
+			"spread": 81.48,
+			"t": 27.2561,
+			"top": 53,
+			"width": 119,
+			"wing": "chicken_wing_fold"
+		},
+		"mouse64": {
+			"area": 8482,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7475,
+			"gold": 106,
+			"mid": 133.51,
+			"mouth": [
+				133,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "d95619b461216b3482136c141635e76d8b054f1037a11815413a99a6c53943a8",
+			"sleep": 0.6634,
+			"spread": 76.69,
+			"t": 27.2561,
+			"top": 53,
+			"width": 123,
+			"wing": "chicken_wing_fold"
+		},
+		"rest0": {
+			"area": 12021,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 133.92,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e976751d7dedde0ff64fb9d0fd783a0c9311a55d0073416c7bfdb31e8928d51e",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 20.96,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest1": {
+			"area": 11598,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0966,
+			"gold": 119,
+			"mid": 133.86,
+			"mouth": [
+				133,
+				93
+			],
+			"openness": 0.826166635490091,
+			"palm": 0.0,
+			"rgba": "5f0d12fcd7e222af12bf787040f0b6a59f73a14848b4a7d91af56d950f87e262",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 22.2,
+			"top": 18,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest10": {
+			"area": 7496,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.94,
+			"gold": 110,
+			"mid": 129.25,
+			"mouth": [
+				130,
+				129
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "320b0115c138cca26bc53efc925e2bf8f20473625b931785ccfc21d4fb24d532",
+			"sleep": 0.4998,
+			"spread": 14.57,
+			"t": 26.19,
+			"top": 63,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest11": {
+			"area": 7200,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 100,
+			"mid": 128.83,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "d1d98bc7b176c40a99aece7e1d92206407666083be2d67c91f9a8b1ed89df177",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 26.41,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest12": {
+			"area": 7280,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 98,
+			"mid": 128.82,
+			"mouth": [
+				129,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "5dab5cf1960fcc3c31b7e9921cb686505642e13f243d596bb999e6869042c332",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 27.2,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest13": {
+			"area": 7280,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 98,
+			"mid": 128.83,
+			"mouth": [
+				129,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "51520d59883a053e7842bf9bae7283d9124ba9e8e5b3f430af24d8fad49cd34c",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 27.35,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest14": {
+			"area": 7198,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 101,
+			"mid": 128.84,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "f138ee3630076dff05ad4098f2827b79be4b86d656270eb04fd04a0ddd3e6392",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 28.3,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest15": {
+			"area": 7121,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 105,
+			"mid": 128.81,
+			"mouth": [
+				129,
+				132
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "126e7a9a0ff7d4e40a03c30dfbad7ac29f841629d9a60cec83ce2ea867d6161a",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 29.25,
+			"top": 67,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"rest2": {
+			"area": 10988,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2294,
+			"gold": 116,
+			"mid": 133.53,
+			"mouth": [
+				133,
+				98
+			],
+			"openness": 0.148345352544048,
+			"palm": 0.0,
+			"rgba": "dae101743c1e2bb2e3517992c710c56d60bfa02c1b0ee83b17aa115264301cf1",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 22.75,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest3": {
+			"area": 10615,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3053,
+			"gold": 115,
+			"mid": 133.38,
+			"mouth": [
+				133,
+				102
+			],
+			"openness": 0.0,
+			"palm": 0.0,
+			"rgba": "d611f13fc774cbce77cd0aa119c9c1a21694703754062beb0290a971225f68c9",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.15,
+			"top": 29,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest4": {
+			"area": 10951,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.2364,
+			"gold": 117,
+			"mid": 134.06,
+			"mouth": [
+				133,
+				99
+			],
+			"openness": 0.120972656924927,
+			"palm": 0.0,
+			"rgba": "fb599a81cf0c0e790084fed10a9a6d11bb1117ee62a322880338eb71fd8bbcd7",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 23.7,
+			"top": 25,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest5": {
+			"area": 10614,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.3035,
+			"gold": 115,
+			"mid": 133.94,
+			"mouth": [
+				133,
+				102
+			],
+			"openness": 0.0,
+			"palm": 0.0,
+			"rgba": "51c49a2eb3bbc926a6e0e915e762f0d4a98a9dba377c909be628cb671cc6d43a",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 24.15,
+			"top": 29,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"rest6": {
+			"area": 9734,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.4763,
+			"gold": 112,
+			"mid": 132.97,
+			"mouth": [
+				133,
+				109
+			],
+			"openness": 0.0,
+			"palm": 0.3847,
+			"rgba": "956553861787d577812b60364c2d8c68414e102fc94f1c82d67463361042983a",
+			"sleep": 0.0,
+			"spread": 27.7,
+			"t": 24.6,
+			"top": 38,
+			"width": 114,
+			"wing": "chicken_nap_wing"
+		},
+		"rest7": {
+			"area": 8870,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.6555,
+			"gold": 112,
+			"mid": 131.54,
+			"mouth": [
+				132,
+				117
+			],
+			"openness": 0.0,
+			"palm": 0.9756,
+			"rgba": "7c5848ac3b669517cedcb43f0c18f44119c3e6c6a11570ac0ad39c7163bf3a13",
+			"sleep": 0.0,
+			"spread": 15.06,
+			"t": 25.0,
+			"top": 48,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"rest8": {
+			"area": 7962,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.8456,
+			"gold": 110,
+			"mid": 129.99,
+			"mouth": [
+				130,
+				125
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "015c80fb25797ddb1feef7829c515ba2bbf2bd43d4c34b2060d4e2a19852d8e6",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.55,
+			"top": 58,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"rest9": {
+			"area": 7783,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.88,
+			"gold": 106,
+			"mid": 129.72,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "37a41467c4dcea5d5ce3f53728723dc1b8d36c3454455d1aa3c75f93a533532a",
+			"sleep": 0.0,
+			"spread": 14.57,
+			"t": 25.95,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"resume0": {
+			"area": 10210,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.3447,
+			"gold": 111,
+			"mid": 128.88,
+			"mouth": [
+				128,
+				106
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "612762796c0bdfa39a220cbafbe31936b4c9f0a5e7090cd2757b438669a79332",
+			"sleep": 0.0,
+			"spread": 34.71,
+			"t": 24.8561,
+			"top": 33,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"resume1": {
+			"area": 8886,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.6275,
+			"gold": 112,
+			"mid": 128.85,
+			"mouth": [
+				129,
+				117
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "5fb52444e60820f24de03bef7ac0764cf6e9fabf0478c49cec2acf0c14c1f6bf",
+			"sleep": 0.0,
+			"spread": 34.71,
+			"t": 25.9661,
+			"top": 47,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"resume2": {
+			"area": 8613,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.6874,
+			"gold": 109,
+			"mid": 128.84,
+			"mouth": [
+				129,
+				119
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "ce898ce1995f2890de09bb74da1f57289dbf5d90c9485472c6fa5a9c2a74eec2",
+			"sleep": 0.1628,
+			"spread": 34.71,
+			"t": 26.2261,
+			"top": 50,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"second": {
+			"area": 7242,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 106,
+			"mid": 128.82,
+			"mouth": [
+				129,
+				131
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "b4a4e5c4520a7195a4ff869a71cf9e51d63859dbb99e6b9aaa7d66828c247b53",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 54.26,
+			"top": 66,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"tap1": {
+			"area": 8362,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7476,
+			"gold": 108,
+			"mid": 132.46,
+			"mouth": [
+				132,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "e44914141b94f5a63ae08befb44dcf5c158e482e01819c46197d0c0ddded102a",
+			"sleep": 0.6634,
+			"spread": 71.0,
+			"t": 27.2561,
+			"top": 53,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"tap14": {
+			"area": 8405,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7476,
+			"gold": 110,
+			"mid": 128.41,
+			"mouth": [
+				129,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "d28552607f8b896012d947429e18f7f75c60265da89491d0b342dc1c7f33bab2",
+			"sleep": 0.6634,
+			"spread": 76.97,
+			"t": 27.2561,
+			"top": 53,
+			"width": 115,
+			"wing": "chicken_wing_reach"
+		},
+		"tap29": {
+			"area": 8784,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7476,
+			"gold": 108,
+			"mid": 132.96,
+			"mouth": [
+				131,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "19875046fff6d16b65ff6751afd734222e4203aa68cc4601efad071829c30953",
+			"sleep": 0.6634,
+			"spread": 72.09,
+			"t": 27.2561,
+			"top": 52,
+			"width": 134,
+			"wing": "chicken_wing_fold"
+		},
+		"tap57": {
+			"area": 8463,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7476,
+			"gold": 107,
+			"mid": 131.63,
+			"mouth": [
+				131,
+				120
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "767dbb7a1fcd96114d00789133a8a78ebeb079223729b6d6e8485a908f2063c4",
+			"sleep": 0.6634,
+			"spread": 37.76,
+			"t": 27.2561,
+			"top": 52,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"toggle": {
+			"area": 12299,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 124,
+			"mid": 135.2,
+			"mouth": [
+				134,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "b268035b213fa03c1c3edac8e4e0c40d3702ecd0a95e35743edf73023a81b5fa",
+			"sleep": 0.0,
+			"spread": 82.5,
+			"t": 54.3,
+			"top": 12,
+			"width": 128,
+			"wing": "chicken_wing_fold"
+		},
+		"wake0": {
+			"area": 7280,
+			"closed": true,
+			"core": 1.0,
+			"fold": 1.0,
+			"gold": 98,
+			"mid": 128.82,
+			"mouth": [
+				129,
+				130
+			],
+			"openness": 0.0,
+			"palm": 1.0,
+			"rgba": "99e7317fe9a22b625d14d237fc9c3c2034483b9c12854192791295613099b5b7",
+			"sleep": 1.0,
+			"spread": 14.57,
+			"t": 27.2,
+			"top": 65,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"wake1": {
+			"area": 7448,
+			"closed": true,
+			"core": 1.0,
+			"fold": 0.9625,
+			"gold": 110,
+			"mid": 129.06,
+			"mouth": [
+				130,
+				129
+			],
+			"openness": 0.0713185925925927,
+			"palm": 0.7418,
+			"rgba": "a3abaa17ea9baff597c500af545faab17961578f2e7a1de098bac54afa00f9fa",
+			"sleep": 0.95,
+			"spread": 19.88,
+			"t": 27.2083,
+			"top": 63,
+			"width": 116,
+			"wing": "chicken_nap_wing"
+		},
+		"wake10": {
+			"area": 9387,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.55,
+			"gold": 111,
+			"mid": 129.7,
+			"mouth": [
+				129,
+				113
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "6f8d66e01832d146db8cfa4be382a1d4c316e2cdb190d5607914dacbd132c0b7",
+			"sleep": 0.4,
+			"spread": 43.65,
+			"t": 27.3,
+			"top": 43,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"wake11": {
+			"area": 10179,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.4015,
+			"gold": 110,
+			"mid": 131.46,
+			"mouth": [
+				131,
+				106
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "031fff9f43ec1d64a23892ed2ede793407a9b708747125e928759da8958976de",
+			"sleep": 0.202,
+			"spread": 56.99,
+			"t": 27.333,
+			"top": 34,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"wake12": {
+			"area": 10710,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.2893,
+			"gold": 114,
+			"mid": 132.47,
+			"mouth": [
+				132,
+				101
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "1ba519c8b4628263c1a974944c1b9be4086e5c8a98b690d643f1722b2afd78e4",
+			"sleep": 0.004,
+			"spread": 57.0,
+			"t": 27.366,
+			"top": 28,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"wake13": {
+			"area": 11433,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.1363,
+			"gold": 111,
+			"mid": 133.32,
+			"mouth": [
+				133,
+				94
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "4a02ddbef115ac7dff8bd6bdf84426ccf71c94bfdc842ccfe6ece5252450d5a6",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 27.411,
+			"top": 19,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"wake14": {
+			"area": 12122,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 116,
+			"mid": 134.01,
+			"mouth": [
+				133,
+				87
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "88eb65303bbc18dd4304e0a2a94225eda1945c714e3796155af146638f494b40",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 27.495,
+			"top": 11,
+			"width": 116,
+			"wing": "chicken_wing_fold"
+		},
+		"wake15": {
+			"area": 12017,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.0,
+			"gold": 123,
+			"mid": 133.9,
+			"mouth": [
+				133,
+				89
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "bfb913c66d9ee4c13a90599e27481ba8f906a99f0fad46061dc320df129c80ae",
+			"sleep": 0.0,
+			"spread": 57.0,
+			"t": 27.615,
+			"top": 12,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"wake2": {
+			"area": 7624,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.925,
+			"gold": 111,
+			"mid": 129.13,
+			"mouth": [
+				130,
+				128
+			],
+			"openness": 0.250415407407407,
+			"palm": 0.4835,
+			"rgba": "c838f80ed71e1661a8964c35a3b04e174107bfb0ef9adf606c13045974a5f05a",
+			"sleep": 0.9,
+			"spread": 25.47,
+			"t": 27.2167,
+			"top": 62,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"wake3": {
+			"area": 7781,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.8875,
+			"gold": 110,
+			"mid": 129.13,
+			"mouth": [
+				130,
+				126
+			],
+			"openness": 0.485296002291728,
+			"palm": 0.225,
+			"rgba": "5489c4121953444760cbc0e9a67c124a781586a6f85d8c42ab98f176e3bd47f5",
+			"sleep": 0.85,
+			"spread": 31.29,
+			"t": 27.225,
+			"top": 60,
+			"width": 115,
+			"wing": "chicken_nap_wing"
+		},
+		"wake4": {
+			"area": 7950,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.85,
+			"gold": 110,
+			"mid": 129.09,
+			"mouth": [
+				130,
+				125
+			],
+			"openness": 0.723056348056177,
+			"palm": 0.0,
+			"rgba": "2639249084347536f2e552e2be8fd1d45097cb964d9c07da50380ad9e559c235",
+			"sleep": 0.8,
+			"spread": 45.08,
+			"t": 27.2333,
+			"top": 58,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"wake5": {
+			"area": 8118,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.8125,
+			"gold": 104,
+			"mid": 129.06,
+			"mouth": [
+				129,
+				123
+			],
+			"openness": 0.911666811467686,
+			"palm": 0.0,
+			"rgba": "978d76fd8a75bfd22b4d765d89ef1ac08b0565361a504012ac5ca4f00e7cdd87",
+			"sleep": 0.75,
+			"spread": 38.46,
+			"t": 27.2417,
+			"top": 56,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"wake6": {
+			"area": 8283,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.775,
+			"gold": 110,
+			"mid": 129.0,
+			"mouth": [
+				129,
+				122
+			],
+			"openness": 0.998861674619867,
+			"palm": 0.0,
+			"rgba": "e3a6432731175ab845f1a2dc7f479d43bb2c53e1c60bccad212ac95a44b50a5d",
+			"sleep": 0.7,
+			"spread": 35.37,
+			"t": 27.25,
+			"top": 54,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"wake7": {
+			"area": 8407,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7476,
+			"gold": 107,
+			"mid": 128.92,
+			"mouth": [
+				129,
+				121
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "989b134c5bf42a20b20dc8b5982c82f3c602df41955efc7b4d116754c7b74fce",
+			"sleep": 0.6634,
+			"spread": 34.67,
+			"t": 27.2561,
+			"top": 53,
+			"width": 115,
+			"wing": "chicken_wing_fold"
+		},
+		"wake8": {
+			"area": 8629,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.7,
+			"gold": 109,
+			"mid": 128.76,
+			"mouth": [
+				129,
+				119
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "743c6c800fb77089828915f5e6ba922dd9843db4f49a59878b2ade188894d24a",
+			"sleep": 0.6,
+			"spread": 34.78,
+			"t": 27.2667,
+			"top": 51,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		},
+		"wake9": {
+			"area": 8957,
+			"closed": false,
+			"core": 1.0,
+			"fold": 0.625,
+			"gold": 107,
+			"mid": 128.56,
+			"mouth": [
+				129,
+				116
+			],
+			"openness": 1.0,
+			"palm": 0.0,
+			"rgba": "23dae5249995742f96c886040e683ce03ec18ff55a252056ce31c4c7e438b423",
+			"sleep": 0.5,
+			"spread": 34.89,
+			"t": 27.2833,
+			"top": 47,
+			"width": 114,
+			"wing": "chicken_wing_fold"
+		}
+	}
+}

@@ -3,6 +3,9 @@ const Routes=preload("res://scripts/garden_guard/s5_routes.gd")
 const Companion=preload("res://scripts/garden_guard/s5_companion.gd")
 const BossKey=preload("res://scripts/garden_guard/s5_boss_key.gd")
 const S5Combat=preload("res://scripts/garden_guard/s5_combat_v2.gd")
+const TYPING_TONES := ["off", "keyboard", "paw", "bubble", "feather"]
+const TYPING_DESK_THEMES := ["wood", "cloud", "sport"]
+const TYPING_FEEDBACK_LEVELS := ["simple", "standard", "rich"]
 const ACTIVE_SKILL_FOOD_COST=2
 const ACTIVE_SKILLS={
 	"whistle_focus":{"damage":24,"penetration":60,"seconds":6},
@@ -251,6 +254,13 @@ func migrate_settings(settings: Dictionary) -> void:
 	settings.erase("typing_actor")
 	if not settings.has("typing_key_feedback"):
 		settings.typing_key_feedback = true
+	if not settings.has("typing_feedback_level"):
+		settings.typing_feedback_level = "standard"
+	if not settings.has("typing_desk_theme"):
+		settings.typing_desk_theme = "wood"
+	# Even a previously unmuted desktop must not start making new sounds.
+	if not settings.has("typing_tone"):
+		settings.typing_tone = "off"
 	if settings.get("boss_key") == BossKey.LEGACY_DEFAULT:
 		settings.boss_key = BossKey.DEFAULT.duplicate()
 

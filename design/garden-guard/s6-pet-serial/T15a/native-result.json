@@ -1,0 +1,588 @@
+{
+	"assertions": 519,
+	"failures": [],
+	"pages": [
+		"press",
+		"rhythm",
+		"burst",
+		"quiet"
+	],
+	"samples": [
+		{
+			"actor": "claude",
+			"case": "press/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "5b3d43d6855895bb15fc340fbf704998b88dd4beae35f52d9073445ebd3f4a3f"
+		},
+		{
+			"actor": "claude",
+			"case": "press/1",
+			"labels": 1,
+			"level": "standard",
+			"lit": false,
+			"sha256": "33fb5c9b97120cc5abd7db8b50f5bcdb713830ff902267bbf3884bccf77bde67"
+		},
+		{
+			"actor": "claude",
+			"case": "press/2",
+			"labels": 1,
+			"level": "rich",
+			"lit": true,
+			"sha256": "696b990eff734f8eebf929a04a761a489d4f2ceafd32ba202d235b98041abe24"
+		},
+		{
+			"actor": "claude",
+			"case": "press/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "266f29257fa80c52a52cbc56fbeb46c9ca84718dc95fb72b6bbbe69d4f9ff490"
+		},
+		{
+			"actor": "claude",
+			"case": "press/4",
+			"labels": 2,
+			"level": "standard",
+			"lit": false,
+			"sha256": "35dcd69d0f2ea8a9178e1e91b7b648d1af8b498113dba269e18371648b7f5312"
+		},
+		{
+			"actor": "claude",
+			"case": "press/5",
+			"labels": 2,
+			"level": "rich",
+			"lit": true,
+			"sha256": "fa5d0ab168c46ef0334e5e7cc21595930d88d7b7a0ccc0c95e383c0f17e8f101"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "a1bcf43a2f907b6cb56400ee5bcf0535a5f0732194627703a37a4f54b84e1d46"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "a1bcf43a2f907b6cb56400ee5bcf0535a5f0732194627703a37a4f54b84e1d46"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "83fa6e8d66980b169bf7b90bae26655340d4365c3fdcbd405610b3f1308dcb52"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "3a67764f1bd277843f84afefbe4fa263b5bef4e46b0e40b7681cceff7a1fbc7e"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "3a67764f1bd277843f84afefbe4fa263b5bef4e46b0e40b7681cceff7a1fbc7e"
+		},
+		{
+			"actor": "claude",
+			"case": "rhythm/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "8fa85b90a1eb9b2fb89b630219e257d228ae6ac9e89e5f1716c6d5622f9d07ce"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "5552fe06ab2d8a5208743334717284ea4f88889735aa8513f80cbc2c2aab7443"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/1",
+			"labels": 4,
+			"level": "standard",
+			"lit": false,
+			"sha256": "a9365ba6ae2f61e021009800bd589922af202e45da6b5138cde3a3b8de38de18"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/2",
+			"labels": 4,
+			"level": "rich",
+			"lit": true,
+			"sha256": "c61218f3d6a4ec6310e610076e7b91b1275f21699ece0041afd7102373807d90"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "340e31b0c96aa004d00b3692ad3da49a59324b85a753b167954b9f67681ff545"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "2200c1633b8593394287c3d4be0df1ca72a5f638c3071f87a987f507cac51896"
+		},
+		{
+			"actor": "claude",
+			"case": "burst/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "2200c1633b8593394287c3d4be0df1ca72a5f638c3071f87a987f507cac51896"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "0ac1c3abc234051093e6947148a53a478e9ace698dddaf790c88336753588ce8"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "0ac1c3abc234051093e6947148a53a478e9ace698dddaf790c88336753588ce8"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "0ac1c3abc234051093e6947148a53a478e9ace698dddaf790c88336753588ce8"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "2aa7d477bf2a7ed6a17111887ec6a13327cae929f96d956787df5f1754bd78c6"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "2aa7d477bf2a7ed6a17111887ec6a13327cae929f96d956787df5f1754bd78c6"
+		},
+		{
+			"actor": "claude",
+			"case": "quiet/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "2aa7d477bf2a7ed6a17111887ec6a13327cae929f96d956787df5f1754bd78c6"
+		},
+		{
+			"actor": "fog",
+			"case": "press/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "65feecd59708eebbb77447abe9da475ca2cc2e384deceb4d3e90730cac46d5b1"
+		},
+		{
+			"actor": "fog",
+			"case": "press/1",
+			"labels": 1,
+			"level": "standard",
+			"lit": false,
+			"sha256": "7cfeca1681220e797a133968d40cdf23d44625384a858940844f78be5423a992"
+		},
+		{
+			"actor": "fog",
+			"case": "press/2",
+			"labels": 1,
+			"level": "rich",
+			"lit": true,
+			"sha256": "faae7301b9d91873b6cb5064ba4d09e6a973d9a5c326ac4f9c3123ff524110fe"
+		},
+		{
+			"actor": "fog",
+			"case": "press/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "4cc0e4fbab6589ec4c9d4457750750c3ee4192dd2751c014efcaa3c62fdeaa1c"
+		},
+		{
+			"actor": "fog",
+			"case": "press/4",
+			"labels": 2,
+			"level": "standard",
+			"lit": false,
+			"sha256": "ca6d5c76b3c82887912cb51fed9b32bb62fbf09fd361cdf95cafc4be9ae70665"
+		},
+		{
+			"actor": "fog",
+			"case": "press/5",
+			"labels": 2,
+			"level": "rich",
+			"lit": true,
+			"sha256": "dc6c6e4da70466562fef924c20b3fbc0ed4ba6fbeed1a15b1cf3479ebc92fa79"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "a0d08a44e9623335265d674ad48b92ffdbc8c37ee2df6cc8e3a2f19dcae9c567"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "a0d08a44e9623335265d674ad48b92ffdbc8c37ee2df6cc8e3a2f19dcae9c567"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "d83f597f081917bf675a630ed7b336d60dbab8e25139363c33c483842feb955f"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "835a9bd8610d513202ac26c05209e837689ce786c6d799e51916851f4e656fa3"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "835a9bd8610d513202ac26c05209e837689ce786c6d799e51916851f4e656fa3"
+		},
+		{
+			"actor": "fog",
+			"case": "rhythm/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "690d0ae3e7dfa61c0b6798fb180008afcddee772bfe3cc5395ddc4a3372dfc18"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "bfda33f86954605727cf61ef4f5f9a85be02c6a3da0bcf41b380e93eeb4f40d4"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/1",
+			"labels": 4,
+			"level": "standard",
+			"lit": false,
+			"sha256": "6ca28d342fd1c37552db177bf579c19aeb737936000fae3797348a3e6b86c1f0"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/2",
+			"labels": 4,
+			"level": "rich",
+			"lit": true,
+			"sha256": "c39317ea921969525af197d04a3419911bb30fc3b24ee0c29aa1550bd6cf08ed"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "4302b23339f68a1c1ed6a96a1464c148508ca88a861463f6faa612f83682fe7e"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "1ef6df5e4fa08725317f11253c41fcb1777fa5f2765a9e13a78c067ca0a5c718"
+		},
+		{
+			"actor": "fog",
+			"case": "burst/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "1ef6df5e4fa08725317f11253c41fcb1777fa5f2765a9e13a78c067ca0a5c718"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "4217585a7c0250561705a12e299fc1ed5c253046139818c204d49801865fd2c2"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "4217585a7c0250561705a12e299fc1ed5c253046139818c204d49801865fd2c2"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "4217585a7c0250561705a12e299fc1ed5c253046139818c204d49801865fd2c2"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "70d5e5e3773301507b2d325f5af50fc269a13ed8f114268f7bfc883235130aaf"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "70d5e5e3773301507b2d325f5af50fc269a13ed8f114268f7bfc883235130aaf"
+		},
+		{
+			"actor": "fog",
+			"case": "quiet/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "70d5e5e3773301507b2d325f5af50fc269a13ed8f114268f7bfc883235130aaf"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "d53b26b0259796a26393e629a668cdc0fda750946d64ce9c6e32f3815b2c4e1f"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/1",
+			"labels": 1,
+			"level": "standard",
+			"lit": false,
+			"sha256": "1f14c8278bb5967ef18a0efb30ddc72b966bea36e73c9d78597b8f911648bc63"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/2",
+			"labels": 1,
+			"level": "rich",
+			"lit": true,
+			"sha256": "990e27cf8bf8a0c25ab74bcee7800ea2468c2dbfe0ee43cc0f42cb4608165225"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "944e22f1fc1a80436e1bb0d3af064d89bef238d3330287336a241446b5cd0800"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/4",
+			"labels": 2,
+			"level": "standard",
+			"lit": false,
+			"sha256": "b88801a5a3cb36be90975898744c4724115600e64ccf8cde25020dc05ea4cc30"
+		},
+		{
+			"actor": "deepseek",
+			"case": "press/5",
+			"labels": 2,
+			"level": "rich",
+			"lit": true,
+			"sha256": "7cebfffda55451b876dc9c6040564d1265ae9e846d9a5f44d1630237951d65b4"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "a0d3694dcb6e2671e20e3111c271b8fabbb67983ac081004aec0ed35436c7482"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "a0d3694dcb6e2671e20e3111c271b8fabbb67983ac081004aec0ed35436c7482"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "13fcbd96c23ed14bf365f77fe3ff54170a62a5b00a283648f7739592db87f069"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "7576568dbc9560ac3ba29d355d57cd1fd09427bf026db8890fea7a8ab17eb25b"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "7576568dbc9560ac3ba29d355d57cd1fd09427bf026db8890fea7a8ab17eb25b"
+		},
+		{
+			"actor": "deepseek",
+			"case": "rhythm/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": true,
+			"sha256": "92e88a42cc8f9ee2e49fafaa2172248d940b3f17f4865c1aa0b674a43f880824"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "a5a5efc27b4e45b1e7df98905c9a134609b0ef7afeebae95bdf419f2f0e1ad36"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/1",
+			"labels": 4,
+			"level": "standard",
+			"lit": false,
+			"sha256": "ef1cffa7cbc49cb0fcb36a801f7280b1977687cf0f4639e8d25f4fb1e5f6c15f"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/2",
+			"labels": 4,
+			"level": "rich",
+			"lit": true,
+			"sha256": "2d4343fa466e1ad5c336b5fe239f3a4506fce0023f08a8454e22a57d75089b00"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "6bfa5306e0f908d2ea7fc655ac155cfe77c1740e3c67de4dffffb0b78a1406af"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "978715614db1e8f81c4057ca8d8a8ecc8c00411772633815e5dfe2a743bd8a2b"
+		},
+		{
+			"actor": "deepseek",
+			"case": "burst/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "978715614db1e8f81c4057ca8d8a8ecc8c00411772633815e5dfe2a743bd8a2b"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/0",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "fad0c6ae980afb5f9ce018a3167ff816c69427fc794f56adbbd2eeefd3eebe4f"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/1",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "fad0c6ae980afb5f9ce018a3167ff816c69427fc794f56adbbd2eeefd3eebe4f"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/2",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "fad0c6ae980afb5f9ce018a3167ff816c69427fc794f56adbbd2eeefd3eebe4f"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/3",
+			"labels": 0,
+			"level": "simple",
+			"lit": false,
+			"sha256": "d09cbce6c72d2ff9b231ab341e700d0a121141aa0efb3bfbb8266145f7058320"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/4",
+			"labels": 0,
+			"level": "standard",
+			"lit": false,
+			"sha256": "d09cbce6c72d2ff9b231ab341e700d0a121141aa0efb3bfbb8266145f7058320"
+		},
+		{
+			"actor": "deepseek",
+			"case": "quiet/5",
+			"labels": 0,
+			"level": "rich",
+			"lit": false,
+			"sha256": "d09cbce6c72d2ff9b231ab341e700d0a121141aa0efb3bfbb8266145f7058320"
+		}
+	]
+}

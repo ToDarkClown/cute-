@@ -128,8 +128,14 @@ func valid_serial(value: Variant) -> bool:
 	if validation_model==null:
 		validation_model=Model5.new()
 		validation_defaults=validation_model.fresh()
-		# Older S5 saves validate before migration adds this optional preference.
+		# Validate before migrate_settings fills optional typing preferences.
+		# Explicit values still go through type and range checks below.
+		validation_defaults.settings.erase("typing_volume")
+		validation_defaults.settings.erase("typing_mute")
 		validation_defaults.settings.erase("typing_key_feedback")
+		validation_defaults.settings.erase("typing_feedback_level")
+		validation_defaults.settings.erase("typing_desk_theme")
+		validation_defaults.settings.erase("typing_tone")
 	var model=validation_model;model.state=s;var defaults=validation_defaults
 	var p=s.profile;var c=s.camp
 	for key in ["settled","point_events"]:
@@ -387,9 +393,15 @@ func valid_serial(value: Variant) -> bool:
 	if s.settings.has("typing_actor") and s.settings.typing_actor not in ["deepseek", "claude"]:return reject("旧打字角色设置无效")
 	if s.settings.has("typing_companion_id") and (not s.settings.typing_companion_id is String or s.settings.typing_companion_id.length() > 64):
 		return reject("打字伙伴设置无效")
+	if s.settings.has("typing_feedback_level") and (not s.settings.typing_feedback_level is String or s.settings.typing_feedback_level not in Model5.TYPING_FEEDBACK_LEVELS):
+		return reject("打字反馈程度无效")
+	if s.settings.has("typing_desk_theme") and (not s.settings.typing_desk_theme is String or s.settings.typing_desk_theme not in Model5.TYPING_DESK_THEMES):
+		return reject("打字桌面主题无效")
+	if s.settings.has("typing_tone") and (not s.settings.typing_tone is String or s.settings.typing_tone not in Model5.TYPING_TONES):
+		return reject("敲键音色无效")
 	if s.settings.has("typing_key_feedback") and not s.settings.typing_key_feedback is bool:return reject("打字键位反馈设置无效")
 	if s.settings.has("order_intro_seen") and not s.settings.order_intro_seen is bool:return reject("订单引导设置无效")
-	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide"]:
+	for key in ["pet_locked", "typing_locked", "pet_low_power", "pet_fullscreen_hide", "focus_reminder"]:
 		if s.settings.has(key) and not s.settings[key] is bool:
 			return reject("桌宠设置无效")
 	if s.settings.get("pet_range", "nearby") not in DeskSpace.RANGES:

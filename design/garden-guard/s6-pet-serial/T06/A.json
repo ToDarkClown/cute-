@@ -1,0 +1,185 @@
+{
+	"adapter": "Intel(R) Iris(R) Xe Graphics",
+	"canvas": [
+		268,
+		282
+	],
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"poses": {
+		"happy": {
+			"feather_overlap_seat": 1400,
+			"head_bounds": [
+				81,
+				15,
+				104,
+				97
+			],
+			"shoulders": [
+				102,
+				130,
+				166,
+				130
+			],
+			"supported_roots": 2,
+			"target": [
+				0.0,
+				0.0
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				56,
+				99,
+				156,
+				51
+			]
+		},
+		"idle": {
+			"feather_overlap_seat": 1882,
+			"head_bounds": [
+				82,
+				19,
+				104,
+				97
+			],
+			"shoulders": [
+				102,
+				133,
+				166,
+				133
+			],
+			"supported_roots": 2,
+			"target": [
+				0.0,
+				0.0
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				85,
+				123,
+				98,
+				40
+			]
+		},
+		"left": {
+			"feather_overlap_seat": 1794,
+			"head_bounds": [
+				66,
+				25,
+				105,
+				98
+			],
+			"shoulders": [
+				101,
+				142,
+				161,
+				132
+			],
+			"supported_roots": 2,
+			"target": [
+				82.6500015258789,
+				184.050003051758
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				76,
+				122,
+				101,
+				67
+			]
+		},
+		"mouse": {
+			"feather_overlap_seat": 1522,
+			"head_bounds": [
+				94,
+				22,
+				106,
+				98
+			],
+			"shoulders": [
+				108,
+				132,
+				176,
+				137
+			],
+			"supported_roots": 2,
+			"target": [
+				188.0,
+				168.699996948242
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				92,
+				122,
+				117,
+				51
+			]
+		},
+		"right": {
+			"feather_overlap_seat": 1967,
+			"head_bounds": [
+				96,
+				26,
+				107,
+				97
+			],
+			"shoulders": [
+				106,
+				132,
+				160,
+				142
+			],
+			"supported_roots": 2,
+			"target": [
+				178.5,
+				184.050003051758
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				90,
+				122,
+				95,
+				67
+			]
+		},
+		"sleep": {
+			"feather_overlap_seat": 2488,
+			"head_bounds": [
+				79,
+				62,
+				104,
+				89
+			],
+			"shoulders": [
+				99,
+				148,
+				167,
+				148
+			],
+			"supported_roots": 2,
+			"target": [
+				0.0,
+				0.0
+			],
+			"tip_covered": true,
+			"toe_color": 396,
+			"visible_under_desk": 3567,
+			"wing_bounds": [
+				77,
+				136,
+				112,
+				42
+			]
+		}
+	}
+}

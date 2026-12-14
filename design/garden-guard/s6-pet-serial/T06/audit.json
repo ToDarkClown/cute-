@@ -1,0 +1,65 @@
+{
+  "base": "tmp/checks",
+  "references": {
+    "game/assets/garden_guard_s6_typing/chicken_body.png": "c5b673ec0c5daec472a1032418ee16ec06123535ab1ac56437417a607df80156",
+    "game/assets/garden_guard_s6_typing/chicken_sleep.png": "a1437a5a804071389adeab14ab49cdda1593165e9dec58fb794d8359c9b8172e",
+    "game/assets/garden_guard_s6_typing/chicken_walk.png": "11baa5feeae359753ec392428ca0e2e47d67872e01c932ccad9796bf0ddff303",
+    "game/scripts/garden_guard/s5_typing_view.gd": "ff529412da517c1b1b93eabf85efee56867806012d18ec20ef4b12b13ba73d07",
+    "game/data/s6_typing_actors.json": "99c66062cc9f2df2046a2384fb91c355ec86068475ed4a74ae27e7bda2eeb70f",
+    "game/data/art_library.json": "7997dd10f75a7d1c11d4a0958f1ede4296660e42749715a4c092c74c9e5e73fa",
+    "tools/policy_garden_guard_s6_typing.json": "e821597db7545d44e16c4528e3046911ea8b3c91f085972cc653ba684f517d05",
+    "design/garden-guard/s6-pet-serial/T01/reference/pose-1x.png": "e735237700bf84bc56dfb81f73424a1c7034d1e3745a3dca76958f89d04d5e87",
+    "design/garden-guard/s6-pet-serial/T01/reference/state-1x.png": "92ca1e2beda1d4dccf8d6bfd616a1d5b5524b601490037b141860907c9536d98"
+  },
+  "checks": [
+    {
+      "run": "S6-T06-A-1797180558692645700",
+      "exit_code": 0,
+      "stopped": true,
+      "poses": 6,
+      "roots": 12,
+      "all_tips_covered": true,
+      "digest": "bf73050984a0c09ffb8c9953fbff4cc724735dbec4aaff175745d54e5edffcf8"
+    },
+    {
+      "run": "S6-T06-B-1797180654804137700",
+      "exit_code": 0,
+      "stopped": true,
+      "poses": 6,
+      "roots": 12,
+      "all_tips_covered": true,
+      "digest": "ad8163f2db4094c767c87118010167fb9e6aec1dfa8245bdb44d2edb4e224f67"
+    },
+    {
+      "run": "S6-T06-B-1797180692458598800",
+      "exit_code": 0,
+      "stopped": true,
+      "poses": 6,
+      "roots": 12,
+      "all_tips_covered": true,
+      "digest": "ad8163f2db4094c767c87118010167fb9e6aec1dfa8245bdb44d2edb4e224f67"
+    }
+  ],
+  "identical": {
+    "result.json": "e17705dfc1263968a3eeb4e47fed97b3444f2129859993bc20e910d1e2a1af20",
+    "desk-1x.png": "ad8163f2db4094c767c87118010167fb9e6aec1dfa8245bdb44d2edb4e224f67",
+    "desk-crop.png": "06e033895f583ceb232069990f5f45103d9518f3914d7974fd195aafb255fac0"
+  },
+  "unchanged": true,
+  "files": {
+    "A-1x.png": "bf73050984a0c09ffb8c9953fbff4cc724735dbec4aaff175745d54e5edffcf8",
+    "A-crop.png": "1fb7d9bcdef18e393289d6bfb797db8f2683e6c7d97119c34a1b35a5e2f4392d",
+    "A.json": "b27299896bd612052fdd6644beb8911fcba0e485c85c2d5361113a96c121fbce",
+    "anchors-B.json": "5754c2a5ffabdd55813d823b5b823da37677ab59af0ede94b79a6266122b1646",
+    "B-1x.png": "ad8163f2db4094c767c87118010167fb9e6aec1dfa8245bdb44d2edb4e224f67",
+    "B-crop.png": "06e033895f583ceb232069990f5f45103d9518f3914d7974fd195aafb255fac0",
+    "B-layers-1x.png": "1c70085032959836cd7cfc98ff208d2b53cd7e7fc62afd19c879ccff6f1f6c84",
+    "B.json": "e17705dfc1263968a3eeb4e47fed97b3444f2129859993bc20e910d1e2a1af20",
+    "chicken-A.svg": "6251a56b07b077d53c3d375dd6c5562b69a7c10496f9aad100daa2f29a1cb392",
+    "chicken-B.svg": "4613ecf95cb608592ede9099196d49f12ce568eefe32f3a0ae97cd9679e0c67d",
+    "desk_proof.gd": "342c809dfe2b0e0a577287e4daffdf876449fe31b4060713922bfc0596998cd5",
+    "proof.py": "63a63e42933f34fe0b3ee830c2595282896aef02ac6e32a2814e7cd3932b7372"
+  },
+  "tested_before_whitespace_sha256": "c61231e9b11ce1e3aca9188c102114774c6294ecaa19b99444b116c631145619",
+  "canonical_xml_unchanged_after_blank_line_cleanup": true
+}

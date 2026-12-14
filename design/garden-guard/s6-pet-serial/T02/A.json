@@ -1,0 +1,107 @@
+{
+	"adapter": "Intel(R) Iris(R) Xe Graphics",
+	"canvas": [
+		268,
+		282
+	],
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"poses": {
+		"happy": {
+			"body_last_y_at_center": 129,
+			"bounds": [
+				56,
+				31,
+				156,
+				99
+			],
+			"contact_covered": true,
+			"opaque_pixels": 9572,
+			"shadow_samples": 92,
+			"target": [
+				0.0,
+				0.0
+			]
+		},
+		"idle": {
+			"body_last_y_at_center": 137,
+			"bounds": [
+				69,
+				43,
+				131,
+				106
+			],
+			"contact_covered": true,
+			"opaque_pixels": 9739,
+			"shadow_samples": 80,
+			"target": [
+				0.0,
+				0.0
+			]
+		},
+		"left": {
+			"body_last_y_at_center": 142,
+			"bounds": [
+				66,
+				44,
+				130,
+				141
+			],
+			"contact_covered": true,
+			"opaque_pixels": 9678,
+			"shadow_samples": 84,
+			"target": [
+				82.6500015258789,
+				184.050003051758
+			]
+		},
+		"mouse": {
+			"body_last_y_at_center": 138,
+			"bounds": [
+				78,
+				46,
+				131,
+				131
+			],
+			"contact_covered": true,
+			"opaque_pixels": 9767,
+			"shadow_samples": 105,
+			"target": [
+				188.0,
+				168.699996948242
+			]
+		},
+		"right": {
+			"body_last_y_at_center": 140,
+			"bounds": [
+				75,
+				47,
+				131,
+				138
+			],
+			"contact_covered": true,
+			"opaque_pixels": 9672,
+			"shadow_samples": 82,
+			"target": [
+				178.5,
+				184.050003051758
+			]
+		},
+		"sleep": {
+			"body_last_y_at_center": 172,
+			"bounds": [
+				61,
+				112,
+				141,
+				61
+			],
+			"contact_covered": true,
+			"opaque_pixels": 6484,
+			"shadow_samples": 144,
+			"target": [
+				0.0,
+				0.0
+			]
+		}
+	}
+}

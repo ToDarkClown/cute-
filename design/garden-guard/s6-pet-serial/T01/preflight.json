@@ -1,0 +1,156 @@
+{
+  "local_time": "2026-12-13T23:49:06.259020",
+  "checkout": "b5cbafce + P01-P08 WIP",
+  "preexisting_mismatches": [
+    {
+      "file": "game/assets/garden_guard_s6_typing/fog_body.svg",
+      "policy": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+      "actual": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f",
+      "CRLF_in_memory": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+      "n_lf": 1,
+      "n_crlf": 0
+    },
+    {
+      "file": "game/assets/garden_guard_s6_typing/fog_smile.svg",
+      "policy": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+      "actual": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079",
+      "CRLF_in_memory": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+      "n_lf": 1,
+      "n_crlf": 0
+    },
+    {
+      "file": "game/assets/garden_guard_s6_typing/fog_sleep.svg",
+      "policy": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+      "actual": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e",
+      "CRLF_in_memory": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+      "n_lf": 1,
+      "n_crlf": 0
+    }
+  ],
+  "sources": {
+    "game/data/s6_typing_actors.json": "f5753544414853007e6beb8af86ba4bb3bfcbda749e4548d8cceb6701b7d2412",
+    "game/data/s5_typing_slender.json": "2049cd1e63f3f37dc27cf8458d29984b301407ed21e7fae3d043206194b75315",
+    "game/scripts/garden_guard/s5_typing_view.gd": "f24357e9b1ff6116359901044badc49e3d69ea5511de7e76545bd25f47f8a14f",
+    "game/scripts/garden_guard/s5_typing_gaze.gdshader": "7ee3de67f6a57b4afb1d84ee9cc983a88e5be9bd5e877aa3b12b7bacfbaf6c53",
+    "game/scripts/garden_guard/s6_typing_actors.gd": "a133e2f1d531996297c8f8a8f212cb6602b26f5412bfa5420c2743f6b72e95f3",
+    "tools/policy_garden_guard_s6_typing.json": "519049b06b69162f471bc60a6f6896b4820ebe6a04e559c03cc18ae923aa9919"
+  },
+  "layers": {
+    "claude": {
+      "head": {
+        "alias": "s5_typing_slender_head",
+        "path": "game/assets/garden_guard_s5_typing/slender_head.png",
+        "sha256": "fd589f7ad38eef9c6f98fff8697642ebb2bcaee3a9de4133b091a54e8f30a10f",
+        "rect": [
+          87,
+          17,
+          103,
+          94
+        ]
+      },
+      "blink": {
+        "alias": "s5_typing_slender_blink",
+        "path": "game/assets/garden_guard_s5_typing/slender_blink.png",
+        "sha256": "117cadc51d614bc296df58fb87048f047e184b0cf4371633e660fda83d21adb0",
+        "rect": [
+          87,
+          17,
+          103,
+          94
+        ]
+      },
+      "body": {
+        "alias": "s5_typing_slender_body",
+        "path": "game/assets/garden_guard_s5_typing/slender_body.png",
+        "sha256": "d289a108658e56481e8923cbfd3ef8b617233fde968ae20cedd85440d39181e6",
+        "rect": [
+          95,
+          89,
+          78,
+          149
+        ]
+      },
+      "tail": {
+        "alias": "s5_typing_slender_tail",
+        "path": "game/assets/garden_guard_s5_typing/slender_tail.png",
+        "sha256": "7c08fbd12f03cbf229933d6c8de1c72180ad7730e91464133b79d2a4c6f2ea87",
+        "rect": [
+          65,
+          118,
+          57,
+          120
+        ]
+      },
+      "sleep": {
+        "alias": "s5_typing_slender_sleep",
+        "path": "game/assets/garden_guard_s5_typing/slender_sleep.png",
+        "sha256": "4452169f6a4f475c9db1a720f175760b96a73b8074992eb30efb8253e6c096e6",
+        "rect": [
+          51,
+          134,
+          186,
+          108
+        ]
+      }
+    },
+    "fog": {
+      "body": {
+        "alias": "s6_typing_fog_body",
+        "path": "game/assets/garden_guard_s6_typing/fog_body.svg",
+        "sha256": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      },
+      "expression": {
+        "alias": "s6_typing_fog_smile",
+        "path": "game/assets/garden_guard_s6_typing/fog_smile.svg",
+        "sha256": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      },
+      "sleep": {
+        "alias": "s6_typing_fog_sleep",
+        "path": "game/assets/garden_guard_s6_typing/fog_sleep.svg",
+        "sha256": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e",
+        "rect": [
+          56,
+          44,
+          160,
+          120
+        ]
+      }
+    },
+    "deepseek": {
+      "body": {
+        "alias": "s6_typing_chicken_body",
+        "path": "game/assets/garden_guard_s6_typing/chicken_body.png",
+        "sha256": "c5b673ec0c5daec472a1032418ee16ec06123535ab1ac56437417a607df80156",
+        "rect": [
+          36,
+          19,
+          196,
+          196
+        ]
+      },
+      "sleep": {
+        "alias": "s6_typing_chicken_sleep",
+        "path": "game/assets/garden_guard_s6_typing/chicken_sleep.png",
+        "sha256": "a1437a5a804071389adeab14ab49cdda1593165e9dec58fb794d8359c9b8172e",
+        "rect": [
+          43,
+          22,
+          182,
+          182
+        ]
+      }
+    }
+  }
+}

@@ -9,8 +9,8 @@
       282
     ],
     "body_pivot": [
-      136,
-      150
+      135,
+      91
     ],
     "sway": 0.42,
     "float": 1.6,
@@ -25,27 +25,16 @@
     ],
     "cosmetics": [],
     "limb": {
-      "style": "puff",
+      "style": "cloud",
       "behind": true,
       "upper": 28,
-      "lower": 28,
-      "root": 13,
-      "waist": 12,
-      "tip": 22,
-      "flare": 0,
-      "cap": 1.0,
-      "lobes": 2,
-      "notch": 0.08,
-      "fill": "f9ddcc",
-      "shade": "eec3ad",
-      "outline": "553029",
-      "line": 2.3
+      "lower": 28
     },
     "hands": [
       {
         "rest": [
-          103,
-          164
+          79,
+          134
         ],
         "shoulder": [
           100,
@@ -58,8 +47,8 @@
       },
       {
         "rest": [
-          165,
-          164
+          191,
+          134
         ],
         "shoulder": [
           168,
@@ -75,8 +64,8 @@
       "body": {
         "alias": "s6_typing_fog_body",
         "rect": [
-          56,
-          44,
+          55,
+          31,
           160,
           120
         ]
@@ -84,22 +73,104 @@
       "expression": {
         "alias": "s6_typing_fog_smile",
         "rect": [
-          56,
-          44,
-          160,
-          120
+          103,
+          79,
+          64,
+          36
         ]
       },
       "sleep": {
         "alias": "s6_typing_fog_sleep",
         "rect": [
-          56,
-          44,
+          52,
+          87,
           160,
           120
         ]
+      },
+      "cloud_left_eye": {
+        "alias": "s6_typing_fog_eye",
+        "rect": [
+          107,
+          84,
+          20,
+          20
+        ]
+      },
+      "cloud_right_eye": {
+        "alias": "s6_typing_fog_eye",
+        "rect": [
+          143,
+          84,
+          20,
+          20
+        ]
+      },
+      "cloud_blink": {
+        "alias": "s6_typing_fog_blink",
+        "rect": [
+          105,
+          87,
+          60,
+          14
+        ]
+      },
+      "cloud_blush": {
+        "alias": "s6_typing_fog_blush",
+        "rect": [
+          91,
+          94,
+          88,
+          18
+        ]
+      },
+      "cloud_mouth": {
+        "alias": "s6_typing_fog_mouth",
+        "rect": [
+          125,
+          96,
+          20,
+          12
+        ]
+      },
+      "cloud_shadow": {
+        "alias": "s6_typing_fog_shadow",
+        "rect": [
+          85,
+          149,
+          100,
+          10
+        ]
+      },
+      "cloud_hand_left": {
+        "alias": "s6_typing_fog_hand_left",
+        "rect": [
+          -16,
+          -14,
+          32,
+          28
+        ]
+      },
+      "cloud_hand_right": {
+        "alias": "s6_typing_fog_hand_right",
+        "rect": [
+          -16,
+          -14,
+          32,
+          28
+        ]
+      },
+      "cloud_grip": {
+        "alias": "s6_typing_fog_grip",
+        "rect": [
+          -18,
+          -14,
+          36,
+          28
+        ]
       }
-    }
+    },
+    "blink_period": 4.1
   },
   "deepseek": {
     "canvas": [
@@ -126,23 +197,23 @@
       "behind": true,
       "upper": 28,
       "lower": 28,
-      "root": 12,
-      "waist": 24,
-      "tip": 17,
+      "root": 29,
+      "waist": 34,
+      "tip": 24,
       "span": 50,
-      "cap": 1.0,
+      "cap": 0.78,
       "lobes": 3,
       "notch": 0.14,
-      "fill": "f9e6c6",
-      "shade": "eccfa6",
-      "outline": "4a332a",
+      "fill": "ffe4c6",
+      "shade": "c5825d",
+      "outline": "57301f",
       "line": 2.2
     },
     "hands": [
       {
         "rest": [
-          102,
-          168
+          105.5,
+          159.5
         ],
         "shoulder": [
           99,
@@ -151,12 +222,16 @@
         "beat": [
           120,
           176
+        ],
+        "visual_shoulder": [
+          102,
+          133
         ]
       },
       {
         "rest": [
-          166,
-          168
+          162.5,
+          159.5
         ],
         "shoulder": [
           169,
@@ -165,11 +240,15 @@
         "beat": [
           150,
           176
+        ],
+        "visual_shoulder": [
+          166,
+          133
         ]
       }
     ],
     "layers": {
-      "body": {
+      "standing_reference": {
         "alias": "s6_typing_chicken_body",
         "rect": [
           36,
@@ -186,7 +265,185 @@
           182,
           182
         ]
+      },
+      "chicken_seat": {
+        "alias": "s6_typing_chicken_seat",
+        "rect": [
+          76,
+          172,
+          116,
+          76
+        ]
+      },
+      "body": {
+        "alias": "s6_typing_chicken_bib",
+        "rect": [
+          84,
+          94,
+          100,
+          110
+        ]
+      },
+      "tail": {
+        "alias": "s6_typing_chicken_tail",
+        "rect": [
+          156,
+          122,
+          42,
+          38
+        ]
+      },
+      "chicken_face": {
+        "alias": "s6_typing_chicken_face",
+        "rect": [
+          74,
+          34,
+          120,
+          92
+        ]
+      },
+      "chicken_hair": {
+        "alias": "s6_typing_chicken_hair",
+        "rect": [
+          72,
+          36,
+          124,
+          52
+        ]
+      },
+      "chicken_crest": {
+        "alias": "s6_typing_chicken_crest",
+        "rect": [
+          90,
+          6,
+          88,
+          58
+        ]
+      },
+      "chicken_brow": {
+        "alias": "s6_typing_chicken_brow",
+        "rect": [
+          104,
+          72,
+          60,
+          18
+        ]
+      },
+      "chicken_eye": {
+        "alias": "s6_typing_chicken_eye",
+        "rect": [
+          -8,
+          -8,
+          16,
+          16
+        ]
+      },
+      "chicken_blink": {
+        "alias": "s6_typing_chicken_blink",
+        "rect": [
+          100,
+          76,
+          68,
+          22
+        ]
+      },
+      "chicken_beak": {
+        "alias": "s6_typing_chicken_beak",
+        "rect": [
+          118,
+          76,
+          32,
+          38
+        ]
+      },
+      "chicken_wing_fold": {
+        "alias": "s6_typing_chicken_wing_fold",
+        "rect": [
+          -22,
+          -19,
+          46,
+          56
+        ]
+      },
+      "chicken_wing_reach": {
+        "alias": "s6_typing_chicken_wing_reach",
+        "rect": [
+          -34,
+          -21,
+          54,
+          74
+        ]
+      },
+      "chicken_wing_mouse": {
+        "alias": "s6_typing_chicken_wing_mouse",
+        "rect": [
+          -16,
+          -15,
+          54,
+          56
+        ]
+      },
+      "chicken_nap_wing": {
+        "alias": "s6_typing_chicken_nap_wing",
+        "rect": [
+          -26,
+          -14,
+          66,
+          50
+        ]
+      },
+      "chicken_nap_shade": {
+        "alias": "s6_typing_chicken_nap_shade",
+        "rect": [
+          70,
+          157,
+          128,
+          32
+        ]
       }
+    },
+    "head_pivot": [
+      134,
+      111
+    ],
+    "tail_pivot": [
+      169,
+      143
+    ],
+    "blink_period": 4.3,
+    "eye_centers": [
+      [
+        115.46,
+        84.09
+      ],
+      [
+        152.54,
+        84.09
+      ]
+    ],
+    "nap": {
+      "head_from": [
+        134,
+        81
+      ],
+      "head_rest": [
+        129,
+        125
+      ],
+      "head_degrees": -8,
+      "height_scale": 0.86,
+      "chest_drop": 16,
+      "shoulders": [
+        [
+          99,
+          148
+        ],
+        [
+          167,
+          148
+        ]
+      ],
+      "fold_degrees": -4
     }
   }
 }

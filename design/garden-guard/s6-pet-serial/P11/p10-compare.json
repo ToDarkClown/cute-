@@ -1,0 +1,420 @@
+{
+  "archive": "86753369db336726bf9ef3824a60f6ee44d89304b7ccbbdeb061669607c689b2",
+  "path": "tmp\\checks\\S6-P10-sim-1797186607870646800",
+  "sha256": "7eed701f6b5f88511df4184bf2611ef8ca3f8e0608082e47108e3b14b88d9044",
+  "assertions": 1044,
+  "failures": [],
+  "changes": [
+    {
+      "actor": "claude",
+      "range": "nearby",
+      "activity": "natural",
+      "old": [
+        [
+          78.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          115.9,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          210.4,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ],
+        [
+          239.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "new": [
+        [
+          78.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          115.9,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          210.4,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          239.9,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 210.4,
+          "id": "bell_ball",
+          "path": 239.470942020416,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "claude",
+      "range": "screen",
+      "activity": "natural",
+      "old": [
+        [
+          78.4,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          119.8,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          219.7,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ],
+        [
+          250.0,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "new": [
+        [
+          78.4,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          119.8,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          219.7,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          250.8,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 219.7,
+          "id": "bell_ball",
+          "path": 261.75305378437,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "range": "nearby",
+      "activity": "lively",
+      "old": [
+        [
+          71.3,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          192.9,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ],
+        [
+          232.4,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          272.1,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ]
+      ],
+      "new": [
+        [
+          71.3,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          192.9,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          233.1,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          272.8,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 192.9,
+          "id": "bell_ball",
+          "path": 133.0,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        },
+        {
+          "at": 272.8,
+          "id": "bowl",
+          "path": 157.504895448685,
+          "reached": true,
+          "stages": [
+            "desk_travel",
+            "desk_bowl_look",
+            "desk_eat",
+            "idle"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "healer",
+      "range": "nearby",
+      "activity": "natural",
+      "old": [
+        [
+          119.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          234.9,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ],
+        [
+          282.4,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ],
+      "new": [
+        [
+          119.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          234.9,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          282.8,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 234.9,
+          "id": "bell_ball",
+          "path": 135.0,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "range": "nearby",
+      "activity": "natural",
+      "old": [
+        [
+          101.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          223.0,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ]
+      ],
+      "new": [
+        [
+          101.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          223.0,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 223.0,
+          "id": "bell_ball",
+          "path": 136.0,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        }
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "range": "nearby",
+      "activity": "lively",
+      "old": [
+        [
+          66.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          220.1,
+          "furniture",
+          "bell_ball",
+          "desk_travel"
+        ],
+        [
+          293.0,
+          "special",
+          "",
+          "special"
+        ]
+      ],
+      "new": [
+        [
+          66.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          220.1,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          293.0,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ],
+      "visits": [
+        {
+          "at": 220.1,
+          "id": "bell_ball",
+          "path": 136.0,
+          "reached": true,
+          "stages": [
+            "desk_ball_notice",
+            "desk_travel",
+            "desk_ball_push",
+            "desk_ball",
+            "idle"
+          ]
+        }
+      ]
+    }
+  ],
+  "before": {
+    "bell_ball": 6,
+    "music_box": 2,
+    "bowl": 7,
+    "plant": 3,
+    "cushion": 3
+  },
+  "after": {
+    "bell_ball": 6,
+    "music_box": 2,
+    "bowl": 7,
+    "plant": 3,
+    "cushion": 3
+  },
+  "nearby_peak": 152.410629272461
+}

@@ -1,0 +1,371 @@
+{
+  "results": {
+    "T14-logic": {
+      "paths": [
+        "tmp/checks/S6-T14-logic-1797190611425026500/result.json",
+        "tmp/checks/S6-T14-logic-1797190690346198000/result.json"
+      ],
+      "assertions_each": 553,
+      "identical": true,
+      "failures": [],
+      "outline": [
+        [
+          72.0,
+          10.0
+        ],
+        [
+          195.0,
+          10.0
+        ],
+        [
+          222.0,
+          105.0
+        ],
+        [
+          241.0,
+          145.0
+        ],
+        [
+          241.0,
+          198.0
+        ],
+        [
+          227.0,
+          243.0
+        ],
+        [
+          58.0,
+          247.0
+        ],
+        [
+          43.0,
+          196.0
+        ],
+        [
+          43.0,
+          131.0
+        ]
+      ],
+      "cases": [
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 3.0
+        }
+      ]
+    },
+    "T14-native": {
+      "paths": [
+        "tmp/checks/S6-T14-native-1797190615410962800/result.json",
+        "tmp/checks/S6-T14-native-1797190694434277700/result.json"
+      ],
+      "assertions_each": 2272,
+      "identical": true,
+      "failures": [],
+      "poses": 54,
+      "solid": 494,
+      "transparent": 621,
+      "crest_peaks": [
+        12,
+        12,
+        12
+      ],
+      "pages": {
+        "tap.png": "4a936bd258d61ded228cf64e2ce55c6a635c8bbe4c9b70122512872ff7827633",
+        "stretch.png": "365e6aad921e2b1f52c6e415733f6d641199bb54c3336ae14bc517623a130f59",
+        "interrupt.png": "9348e7c61f8714903cea1546ab970015872a5b05a17c7b8054e8b58c142efac2"
+      }
+    },
+    "T14-T13": {
+      "paths": [
+        "tmp/checks/S6-T14-T13-1797190634722731400/result.json",
+        "tmp/checks/S6-T14-T13-1797190713488415600/result.json"
+      ],
+      "assertions_each": 936,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 0,
+      "samples": 90
+    },
+    "T13-logic": {
+      "paths": [
+        "tmp/checks/S6-T13-logic-1797190650352337800/result.json",
+        "tmp/checks/S6-T13-logic-1797190729116828500/result.json"
+      ],
+      "assertions_each": 715,
+      "identical": true,
+      "failures": []
+    },
+    "T14-T12": {
+      "paths": [
+        "tmp/checks/S6-T14-T12-1797190654372200600/result.json",
+        "tmp/checks/S6-T14-T12-1797190733149047600/result.json"
+      ],
+      "assertions_each": 1090,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 96,
+      "samples": 90
+    },
+    "T12-logic": {
+      "paths": [
+        "tmp/checks/S6-T12-logic-1797190670516206000/result.json",
+        "tmp/checks/S6-T12-logic-1797190749757964200/result.json"
+      ],
+      "assertions_each": 1095,
+      "identical": true,
+      "failures": [],
+      "low_power": [
+        {
+          "actor": "claude",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "claude",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        }
+      ]
+    },
+    "T12-cadence": {
+      "paths": [
+        "tmp/checks/S6-T12-cadence-1797190676085595300/result.json",
+        "tmp/checks/S6-T12-cadence-1797190755353471800/result.json"
+      ],
+      "assertions_each": 7273,
+      "identical": true,
+      "failures": []
+    },
+    "s6_typing_actors_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797190681191148200/s6_typing_actors_test.json",
+        "tmp/checks/S6-T12-original-1797190760381169400/s6_typing_actors_test.json"
+      ],
+      "assertions_each": 219,
+      "identical": true,
+      "failures": []
+    },
+    "s5_typing_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797190681191148200/s5_typing_test.json",
+        "tmp/checks/S6-T12-original-1797190760381169400/s5_typing_test.json"
+      ],
+      "assertions_each": 110,
+      "identical": true,
+      "failures": []
+    }
+  },
+  "total_each": 14263,
+  "runtime": {
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "ed5cd1ff84e738fe397fbdfbc03d5576e8d9bb46f6872f6a96a4bc30567c40a0",
+      "after": "215e12db65121b515ca23ad0943398ea16a61d2f84352e6719f607feb67d0a04"
+    },
+    "game/scripts/garden_guard/s5_companion_view.gd": {
+      "before": "177352c493c1929cbee60539b5895d0d4d2e8760ef670b13ff2121468ccb3d94",
+      "after": "c8511e308e5136eab1165f34592a8d91beeaaaf234ba640a289854c63ec62d71"
+    },
+    "game/scripts/garden_guard/s5_app.gd": {
+      "before": "76d56d3154072a9b3dea103e55fce4ec9c782ec7b5172343c98e0b1cba2ce8d9",
+      "after": "cc24bb05c361e66137d3f2c2c5919dfa63174b3901d958c857ac058ae1ebcd92"
+    }
+  },
+  "controls": {
+    "list": "tmp/checks/S6-T14-before-1797190207941352200/protected.json",
+    "files": 410,
+    "drift": []
+  },
+  "probe_scripts": {
+    "logic.gd": "de6857b907bb5851843e764a8d55817f55c6352b83c8e106b937431364cf9420",
+    "native.gd": "cc8b0e45b6d40cfba773d5e59fec23f8be30eb73132f511be05c6ca96f1eb4ee",
+    "proof.py": "973c68f4b67bd8af069f5bc2071651584c74f21514a9af352fb6a55e93a3ec7b",
+    "outline.json": "e0d024a728f17cc7090bfbdb53c2bbb5bcad3dc818057a9afa3b45b6a877d4e7"
+  },
+  "preliminary": {
+    "S6-T14-native-1797190382824577400": [
+      "claude:no focus, original outline"
+    ],
+    "S6-T14-native-1797190425960622500": [
+      "deepseek:top margin 0:2"
+    ],
+    "S6-T14-native-1797190504617530100": [
+      "Fixture parser: nested loop iterator renamed before final runs"
+    ],
+    "S6-T12-logic-1797190576272178700": [
+      "claude:desktop threshold 180.0",
+      "fog:desktop threshold 180.0",
+      "deepseek:desktop threshold 180.0"
+    ]
+  },
+  "gate": {
+    "report": "tmp/checks/S6-T14-gate-1797190769520078100/asset_check.json",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "independent": {
+    "report": "tmp/checks/S6-T14-resources-1797190785410166000/independent.json",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-s5wlbuoz"
+  }
+}

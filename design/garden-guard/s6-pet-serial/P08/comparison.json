@@ -1,0 +1,1644 @@
+{
+  "base": "b5cbafce + P01-P07",
+  "hashes_before": [
+    {
+      "asset": "assets/garden_guard_s6_typing/fog_body.svg",
+      "actual": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f",
+      "CRLF_in_memory": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+      "expected": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866"
+    },
+    {
+      "asset": "assets/garden_guard_s6_typing/fog_smile.svg",
+      "actual": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079",
+      "CRLF_in_memory": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+      "expected": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689"
+    },
+    {
+      "asset": "assets/garden_guard_s6_typing/fog_sleep.svg",
+      "actual": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e",
+      "CRLF_in_memory": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+      "expected": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a"
+    }
+  ],
+  "failed_before": {
+    "assertions": 783,
+    "details": {
+      "half_scale_failed": [
+        [
+          "fog/192/cushion",
+          "(1291.5, 767.8)",
+          "(1290.5, 767.5)",
+          "路被挡住了，挪一下家具"
+        ]
+      ]
+    },
+    "failures": [
+      "old refill must not restore food mid-meal",
+      "second meal leaves bowl empty",
+      "reduced motion explains no roll",
+      "fog/192/cushion tiny return"
+    ],
+    "native": [],
+    "rejections": {
+      "blocked": "路被挡住了，挪一下家具",
+      "edge": "这里放不下，往里挪一点",
+      "fixed": "活动范围已设为固定",
+      "locked": "已锁定位置",
+      "no_gait": "当前造型没有行走动作",
+      "reduced": "已开启减少动作",
+      "sleep": "伙伴正在休息，请先唤醒"
+    },
+    "trips": [
+      {
+        "end": "(303.0, 333.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "direct/cushion/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 1.575,
+          "desk_settle": 2.225,
+          "desk_sleep": 2.7,
+          "desk_travel": 0.0,
+          "desk_wake": 91.45,
+          "idle": 96.9
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.2)",
+        "label": "direct/bowl/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 1.575,
+          "desk_eat": 2.625,
+          "desk_travel": 0.0,
+          "idle": 7.325
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "direct/plant/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.3)",
+        "label": "direct/music_box/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "direct/cushion/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 5.8,
+          "desk_settle": 6.45,
+          "desk_sleep": 6.925,
+          "desk_travel": 0.0,
+          "desk_wake": 95.675,
+          "idle": 106.6
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.2)",
+        "label": "direct/bowl/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 5.8,
+          "desk_eat": 6.85,
+          "desk_travel": 0.0,
+          "idle": 17.1
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "direct/plant/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.3)",
+        "label": "direct/music_box/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "direct/cushion/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 22.525,
+          "desk_settle": 23.175,
+          "desk_sleep": 23.65,
+          "desk_travel": 0.0,
+          "desk_wake": 112.4,
+          "idle": 140.025
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.2)",
+        "label": "direct/bowl/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 22.525,
+          "desk_eat": 23.575,
+          "desk_travel": 0.0,
+          "idle": 50.525
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "direct/plant/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.3)",
+        "label": "direct/music_box/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(303.0, 333.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "signal/cushion/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 1.575,
+          "desk_settle": 2.225,
+          "desk_sleep": 2.7,
+          "desk_travel": 0.0,
+          "desk_wake": 91.45,
+          "idle": 96.9
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.2)",
+        "label": "signal/bowl/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 1.575,
+          "desk_eat": 2.625,
+          "desk_travel": 0.0,
+          "idle": 7.325
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "signal/plant/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.3)",
+        "label": "signal/music_box/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "signal/cushion/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 5.8,
+          "desk_settle": 6.45,
+          "desk_sleep": 6.925,
+          "desk_travel": 0.0,
+          "desk_wake": 95.675,
+          "idle": 106.6
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.2)",
+        "label": "signal/bowl/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 5.8,
+          "desk_eat": 6.85,
+          "desk_travel": 0.0,
+          "idle": 17.1
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "signal/plant/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.3)",
+        "label": "signal/music_box/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "signal/cushion/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 22.525,
+          "desk_settle": 23.175,
+          "desk_sleep": 23.65,
+          "desk_travel": 0.0,
+          "desk_wake": 112.4,
+          "idle": 140.025
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.2)",
+        "label": "signal/bowl/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 22.525,
+          "desk_eat": 23.575,
+          "desk_travel": 0.0,
+          "idle": 50.525
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "signal/plant/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.3)",
+        "label": "signal/music_box/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      }
+    ],
+    "valid_native": 0,
+    "worst_ms": 0.0
+  },
+  "native_before": {
+    "S6-P08-native-s6_pet_furniture_gate_test-1797176296056072200": {
+      "assertions": 26,
+      "details": {
+        "ball_message": "",
+        "factor": 2.9,
+        "fog_exit": {
+          "end": "(862.5, 539.5)",
+          "entry": "(863.5, 539.8)",
+          "home": "(943.5, 539.5)",
+          "scale": 0.5,
+          "toast": "路被挡住了，挪一下家具"
+        },
+        "refill_during_meal": true,
+        "screen": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "failures": [],
+      "native": [
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_1",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 2.025,
+          "release_ms": 1.1,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_2",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.822,
+          "release_ms": 1.053,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "id": "bell_ball",
+          "label": "no_motion",
+          "notice": "",
+          "position": "(331, 240)",
+          "press_ms": 1.041,
+          "release_ms": 0.994,
+          "state": "idle",
+          "valid": false,
+          "window": "(104, 104)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "fog_right",
+          "moved": false,
+          "notice": "",
+          "position": "(542, 412)",
+          "press_ms": 3.419,
+          "release_ms": 0.799,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        }
+      ],
+      "rejections": {},
+      "trips": [],
+      "valid_native": 3,
+      "worst_ms": 1.1
+    }
+  },
+  "headless_identical": [
+    "S6-P08-s6_pet_furniture_gate_test-1797176485597121700",
+    "S6-P08-s6_pet_furniture_gate_test-1797176553485987600",
+    "S6-P08-s6_pet_furniture_gate_test-1797176683936542800"
+  ],
+  "headless": {
+    "assertions": 786,
+    "details": {
+      "half_scale_failed": []
+    },
+    "failures": [],
+    "native": [],
+    "rejections": {
+      "blocked": "路被挡住了，挪一下家具",
+      "edge": "这里放不下，往里挪一点",
+      "fixed": "活动范围已设为固定",
+      "locked": "已锁定位置",
+      "no_gait": "当前造型没有行走动作",
+      "reduced": "已开启减少动作",
+      "sleep": "伙伴正在休息，请先唤醒"
+    },
+    "trips": [
+      {
+        "end": "(303.0, 333.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "direct/cushion/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 1.575,
+          "desk_settle": 2.225,
+          "desk_sleep": 2.7,
+          "desk_travel": 0.0,
+          "desk_wake": 91.45,
+          "idle": 96.9
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.2)",
+        "label": "direct/bowl/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 1.575,
+          "desk_eat": 2.625,
+          "desk_travel": 0.0,
+          "idle": 7.325
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "direct/plant/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.3)",
+        "label": "direct/music_box/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "direct/cushion/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 5.8,
+          "desk_settle": 6.45,
+          "desk_sleep": 6.925,
+          "desk_travel": 0.0,
+          "desk_wake": 95.675,
+          "idle": 106.6
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.2)",
+        "label": "direct/bowl/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 5.8,
+          "desk_eat": 6.85,
+          "desk_travel": 0.0,
+          "idle": 17.1
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "direct/plant/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.3)",
+        "label": "direct/music_box/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "direct/cushion/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 22.525,
+          "desk_settle": 23.175,
+          "desk_sleep": 23.65,
+          "desk_travel": 0.0,
+          "desk_wake": 112.4,
+          "idle": 140.025
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.2)",
+        "label": "direct/bowl/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 22.525,
+          "desk_eat": 23.575,
+          "desk_travel": 0.0,
+          "idle": 50.525
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "direct/plant/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.3)",
+        "label": "direct/music_box/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(303.0, 333.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "signal/cushion/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 1.575,
+          "desk_settle": 2.225,
+          "desk_sleep": 2.7,
+          "desk_travel": 0.0,
+          "desk_wake": 91.45,
+          "idle": 96.9
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.2)",
+        "label": "signal/bowl/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 1.575,
+          "desk_eat": 2.625,
+          "desk_travel": 0.0,
+          "idle": 7.325
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 333.8)",
+        "label": "signal/plant/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(301.0, 334.0)",
+        "entry": "(302.0, 334.3)",
+        "label": "signal/music_box/39",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 1.575,
+          "desk_travel": 0.0,
+          "idle": 7.0
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "signal/cushion/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 5.8,
+          "desk_settle": 6.45,
+          "desk_sleep": 6.925,
+          "desk_travel": 0.0,
+          "desk_wake": 95.675,
+          "idle": 106.6
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.2)",
+        "label": "signal/bowl/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 5.8,
+          "desk_eat": 6.85,
+          "desk_travel": 0.0,
+          "idle": 17.1
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 333.8)",
+        "label": "signal/plant/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(488.0, 334.3)",
+        "label": "signal/music_box/225",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 5.8,
+          "desk_travel": 0.0,
+          "idle": 16.775
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "signal/cushion/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_board": 22.525,
+          "desk_settle": 23.175,
+          "desk_sleep": 23.65,
+          "desk_travel": 0.0,
+          "desk_wake": 112.4,
+          "idle": 140.025
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.2)",
+        "label": "signal/bowl/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_bowl_look": 22.525,
+          "desk_eat": 23.575,
+          "desk_travel": 0.0,
+          "idle": 50.525
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 333.8)",
+        "label": "signal/plant/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      },
+      {
+        "end": "(264.0, 334.0)",
+        "entry": "(1223.0, 334.3)",
+        "label": "signal/music_box/960",
+        "start": "(247.0, 334.0)",
+        "states": {
+          "desk_observe": 22.525,
+          "desk_travel": 0.0,
+          "idle": 50.2
+        }
+      }
+    ],
+    "valid_native": 0,
+    "worst_ms": 0.0
+  },
+  "legacy": {
+    "S6-P08-s5_pet_furniture_test-1797176541887695900": 371,
+    "S6-P08-s5_pet_life_test-1797176546796248000": 150,
+    "S6-P08-s6_pet_bed_test-1797176494125989500": 1218,
+    "S6-P08-s6_pet_desktop_test-1797176536785092800": 67,
+    "S6-P08-s6_pet_gesture_test-1797176530496573900": 579,
+    "S6-P08-s6_pet_intent_test-1797176524377402900": 1006,
+    "S6-P08-s6_pet_routes_test-1797176519750518000": 335,
+    "S6-P08-s6_pet_sleep_test-1797176501140028100": 1999,
+    "S6-P08-s6_pet_travel_test-1797176507334279500": 673
+  },
+  "native": {
+    "S6-P08-native-s6_pet_furniture_gate_test-1797176431039445700": {
+      "assertions": 150,
+      "details": {
+        "ball_message": "已开启减少动作，铃球暂停滚动",
+        "burst_seconds": 3.682927,
+        "factor": 2.9,
+        "fog_exit": {
+          "end": "(943.5, 539.5)",
+          "entry": "(864.5, 539.8)",
+          "home": "(944.5, 539.5)",
+          "scale": 0.5,
+          "toast": ""
+        },
+        "refill_during_meal": false,
+        "roll_px": 108.0,
+        "screen": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "failures": [],
+      "native": [
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "near",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 206)",
+          "press_ms": 2.92,
+          "release_ms": 1.246,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "mid",
+          "moved": false,
+          "notice": "",
+          "position": "(517, 206)",
+          "press_ms": 1.693,
+          "release_ms": 0.78,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "far",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 2.169,
+          "release_ms": 1.173,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_1",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.415,
+          "release_ms": 1.308,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_2",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 2.244,
+          "release_ms": 2.157,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_3",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.4,
+          "release_ms": 1.312,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_4",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.335,
+          "release_ms": 1.232,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_5",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.616,
+          "release_ms": 1.525,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_6",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.463,
+          "release_ms": 1.378,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_7",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.563,
+          "release_ms": 1.467,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_8",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.6,
+          "release_ms": 1.431,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_9",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 2.024,
+          "release_ms": 1.939,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_10",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.84,
+          "release_ms": 1.747,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 6487,
+          "final": "idle",
+          "id": "bowl",
+          "label": "bowl",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.607,
+          "release_ms": 0.818,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "changed_pixels": 8104,
+          "final": "idle",
+          "id": "plant",
+          "label": "plant",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 206)",
+          "press_ms": 2.167,
+          "release_ms": 1.15,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(113, 142)"
+        },
+        {
+          "changed_pixels": 12491,
+          "id": "music_box",
+          "label": "music_box",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 202)",
+          "press_ms": 2.22,
+          "release_ms": 1.137,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(127, 147)"
+        },
+        {
+          "changed_pixels": 12491,
+          "final": "idle",
+          "id": "music_box",
+          "label": "off",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 202)",
+          "press_ms": 1.25,
+          "release_ms": 1.123,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(127, 147)"
+        },
+        {
+          "changed_pixels": 1881,
+          "final": "idle",
+          "id": "bell_ball",
+          "label": "bell_ball",
+          "moved": true,
+          "notice": "",
+          "position": "(331, 240)",
+          "press_ms": 26.246,
+          "release_ms": 26.171,
+          "state": "idle",
+          "valid": true,
+          "window": "(104, 104)"
+        },
+        {
+          "id": "cushion",
+          "label": "locked",
+          "notice": "已锁定位置",
+          "position": "(517, 206)",
+          "press_ms": 3.503,
+          "release_ms": 2.72,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "fixed",
+          "notice": "活动范围已设为固定",
+          "position": "(517, 206)",
+          "press_ms": 2.286,
+          "release_ms": 1.838,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "reduced",
+          "notice": "已开启减少动作",
+          "position": "(517, 206)",
+          "press_ms": 1.975,
+          "release_ms": 1.345,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "sleep",
+          "notice": "伙伴正在休息，请先唤醒",
+          "position": "(517, 206)",
+          "press_ms": 2.133,
+          "release_ms": 1.351,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "blocked",
+          "notice": "路被挡住了，挪一下家具",
+          "position": "(517, 206)",
+          "press_ms": 2.092,
+          "release_ms": 1.414,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_1",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.781,
+          "release_ms": 0.829,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_2",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.941,
+          "release_ms": 1.204,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "id": "bell_ball",
+          "label": "no_motion",
+          "notice": "已开启减少动作，铃球暂停滚动",
+          "position": "(331, 240)",
+          "press_ms": 2.068,
+          "release_ms": 1.293,
+          "state": "idle",
+          "valid": false,
+          "window": "(104, 104)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "fog_right",
+          "moved": false,
+          "notice": "",
+          "position": "(542, 412)",
+          "press_ms": 3.432,
+          "release_ms": 0.884,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        }
+      ],
+      "rejections": {
+        "blocked": "路被挡住了，挪一下家具",
+        "fixed": "活动范围已设为固定",
+        "locked": "已锁定位置",
+        "reduced": "已开启减少动作",
+        "sleep": "伙伴正在休息，请先唤醒"
+      },
+      "trips": [
+        {
+          "depart_seconds": 5.45000000000006,
+          "desk_board": 1.614845,
+          "desk_settle": 2.264804,
+          "desk_sleep": 2.731462,
+          "desk_travel": 0.005122,
+          "end": "(303.0, 333.0)",
+          "entry": "(302.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "near",
+          "seat": "(483.0, 285.52)",
+          "sleep_foot": "(483.0, 286.0)"
+        },
+        {
+          "depart_seconds": 10.9249999999994,
+          "desk_board": 5.815388,
+          "desk_settle": 6.465347,
+          "desk_sleep": 6.932002,
+          "desk_travel": 0.004317,
+          "end": "(264.0, 334.0)",
+          "entry": "(488.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "mid",
+          "seat": "(669.0, 285.52)",
+          "sleep_foot": "(669.0, 286.0)"
+        },
+        {
+          "depart_seconds": 27.6250000000033,
+          "desk_board": 22.531323,
+          "desk_settle": 23.197988,
+          "desk_sleep": 23.6646,
+          "desk_travel": 0.004481,
+          "end": "(264.0, 334.0)",
+          "entry": "(1223.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "far",
+          "seat": "(1404.0, 285.52)",
+          "sleep_foot": "(1404.0, 286.0)"
+        }
+      ],
+      "valid_native": 21,
+      "worst_ms": 26.171
+    },
+    "S6-P08-native-s6_pet_furniture_gate_test-1797176562592384300": {
+      "assertions": 150,
+      "details": {
+        "ball_message": "已开启减少动作，铃球暂停滚动",
+        "burst_seconds": 3.646737,
+        "factor": 2.9,
+        "fog_exit": {
+          "end": "(943.5, 539.5)",
+          "entry": "(864.5, 539.8)",
+          "home": "(944.5, 539.5)",
+          "scale": 0.5,
+          "toast": ""
+        },
+        "refill_during_meal": false,
+        "roll_px": 108.0,
+        "screen": "[P: (0, 0), S: (3072, 1824)]"
+      },
+      "failures": [],
+      "native": [
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "near",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 206)",
+          "press_ms": 3.898,
+          "release_ms": 1.759,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "mid",
+          "moved": false,
+          "notice": "",
+          "position": "(517, 206)",
+          "press_ms": 2.162,
+          "release_ms": 0.904,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "far",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.984,
+          "release_ms": 0.808,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_1",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.339,
+          "release_ms": 1.152,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_2",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.863,
+          "release_ms": 1.776,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_3",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.554,
+          "release_ms": 1.474,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_4",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.731,
+          "release_ms": 1.593,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_5",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.747,
+          "release_ms": 1.647,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_6",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.486,
+          "release_ms": 1.373,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_7",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.757,
+          "release_ms": 1.666,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_8",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.608,
+          "release_ms": 1.515,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_9",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.547,
+          "release_ms": 1.463,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "repeat_10",
+          "moved": false,
+          "notice": "",
+          "position": "(1252, 206)",
+          "press_ms": 1.337,
+          "release_ms": 1.254,
+          "state": "desk_sleep",
+          "valid": true,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 6487,
+          "final": "idle",
+          "id": "bowl",
+          "label": "bowl",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 2.313,
+          "release_ms": 1.149,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "changed_pixels": 8104,
+          "final": "idle",
+          "id": "plant",
+          "label": "plant",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 206)",
+          "press_ms": 1.621,
+          "release_ms": 0.908,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(113, 142)"
+        },
+        {
+          "changed_pixels": 12491,
+          "id": "music_box",
+          "label": "music_box",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 202)",
+          "press_ms": 2.174,
+          "release_ms": 1.181,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(127, 147)"
+        },
+        {
+          "changed_pixels": 12491,
+          "final": "idle",
+          "id": "music_box",
+          "label": "off",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 202)",
+          "press_ms": 0.926,
+          "release_ms": 0.839,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(127, 147)"
+        },
+        {
+          "changed_pixels": 1881,
+          "final": "idle",
+          "id": "bell_ball",
+          "label": "bell_ball",
+          "moved": true,
+          "notice": "",
+          "position": "(331, 240)",
+          "press_ms": 25.061,
+          "release_ms": 25.019,
+          "state": "idle",
+          "valid": true,
+          "window": "(104, 104)"
+        },
+        {
+          "id": "cushion",
+          "label": "locked",
+          "notice": "已锁定位置",
+          "position": "(517, 206)",
+          "press_ms": 3.523,
+          "release_ms": 2.786,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "fixed",
+          "notice": "活动范围已设为固定",
+          "position": "(517, 206)",
+          "press_ms": 2.847,
+          "release_ms": 2.087,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "reduced",
+          "notice": "已开启减少动作",
+          "position": "(517, 206)",
+          "press_ms": 1.969,
+          "release_ms": 1.281,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "sleep",
+          "notice": "伙伴正在休息，请先唤醒",
+          "position": "(517, 206)",
+          "press_ms": 1.993,
+          "release_ms": 1.255,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "id": "cushion",
+          "label": "blocked",
+          "notice": "路被挡住了，挪一下家具",
+          "position": "(517, 206)",
+          "press_ms": 2.57,
+          "release_ms": 1.992,
+          "state": "idle",
+          "valid": false,
+          "window": "(304, 142)"
+        },
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_1",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.8,
+          "release_ms": 0.811,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "changed_pixels": 6487,
+          "id": "bowl",
+          "label": "bite_2",
+          "moved": false,
+          "notice": "",
+          "position": "(331, 246)",
+          "press_ms": 1.893,
+          "release_ms": 0.886,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(124, 98)"
+        },
+        {
+          "id": "bell_ball",
+          "label": "no_motion",
+          "notice": "已开启减少动作，铃球暂停滚动",
+          "position": "(331, 240)",
+          "press_ms": 2.053,
+          "release_ms": 1.589,
+          "state": "idle",
+          "valid": false,
+          "window": "(104, 104)"
+        },
+        {
+          "changed_pixels": 32168,
+          "id": "cushion",
+          "label": "fog_right",
+          "moved": false,
+          "notice": "",
+          "position": "(542, 412)",
+          "press_ms": 3.221,
+          "release_ms": 0.814,
+          "state": "desk_travel",
+          "valid": true,
+          "window": "(304, 142)"
+        }
+      ],
+      "rejections": {
+        "blocked": "路被挡住了，挪一下家具",
+        "fixed": "活动范围已设为固定",
+        "locked": "已锁定位置",
+        "reduced": "已开启减少动作",
+        "sleep": "伙伴正在休息，请先唤醒"
+      },
+      "trips": [
+        {
+          "depart_seconds": 5.45000000000006,
+          "desk_board": 1.614313,
+          "desk_settle": 2.264303,
+          "desk_sleep": 2.730905,
+          "desk_travel": 0.005957,
+          "end": "(303.0, 333.0)",
+          "entry": "(302.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "near",
+          "seat": "(483.0, 285.52)",
+          "sleep_foot": "(483.0, 286.0)"
+        },
+        {
+          "depart_seconds": 10.9249999999994,
+          "desk_board": 5.814857,
+          "desk_settle": 6.464821,
+          "desk_sleep": 6.931461,
+          "desk_travel": 0.004418,
+          "end": "(264.0, 334.0)",
+          "entry": "(488.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "mid",
+          "seat": "(669.0, 285.52)",
+          "sleep_foot": "(669.0, 286.0)"
+        },
+        {
+          "depart_seconds": 27.6250000000033,
+          "desk_board": 22.547783,
+          "desk_settle": 23.197771,
+          "desk_sleep": 23.664421,
+          "desk_travel": 0.004116,
+          "end": "(264.0, 334.0)",
+          "entry": "(1223.0, 333.8)",
+          "finish": "idle",
+          "foot": "(247.0, 334.0)",
+          "label": "far",
+          "seat": "(1404.0, 285.52)",
+          "sleep_foot": "(1404.0, 286.0)"
+        }
+      ],
+      "valid_native": 21,
+      "worst_ms": 25.019
+    }
+  },
+  "gate": {
+    "formal_passed": false,
+    "static_errors": [
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_body.svg"
+      },
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_smile.svg"
+      },
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_sleep.svg"
+      }
+    ],
+    "line_endings": [
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_body.svg",
+        "actual": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f",
+        "CRLF_in_memory": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+        "expected": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866"
+      },
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_smile.svg",
+        "actual": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079",
+        "CRLF_in_memory": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+        "expected": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689"
+      },
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_sleep.svg",
+        "actual": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e",
+        "CRLF_in_memory": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+        "expected": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a"
+      }
+    ],
+    "separate_resource_inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "additional_errors": []
+  },
+  "png_sha256": {
+    "before-reduced-ball.png": "a77e59fe93c4f2ec8e907f000f88cc8425affacd81e3134da7354c30224a471a",
+    "before-repeated-meal.png": "328dde9b7ca9bb0174d6cedffa5d8fe3994788466deb3ade611eafc98baaf6fa",
+    "before-right-exit.png": "b7e8034d0bef0880fad6b5f1387ecc09cb7bf9a93795ef40d46625ed39baf187",
+    "after-eat.png": "96f57dec94b63f7da6342ec2f08a3df12f1d1aa31131380bc8d8b8fb1b69b372",
+    "after-far-sleep.png": "518e5721fa7da4ad05f85bcd62b9bd815e63b037dad436879887e9d1a65114d0",
+    "after-listen.png": "f4bc56e31511f45198482f5f7d3773ccc67430e17600618d2116d2ed4c406ee6",
+    "after-mid-sleep.png": "6e6b4ca4e66ffdc0557443d60a494b22ad8bc6fd7fe3d79358961944a1a988a0",
+    "after-near-sleep.png": "a8b4a3e8e2f47c33c0a4c871e86fb5e20575884be8f5c023a721892bdf8a3a2f",
+    "after-observe.png": "4e09ec8ffd8a8fd6c9be7ee44ee91b3125e7b5bbfddc1b5ca6aefb2b6b47e3e8",
+    "after-reduced-ball.png": "9bb5b26885d18b87bcd468c54cb9c16154a117648e15a973bcf99492a9ef1cc2",
+    "after-repeated-meal.png": "3b242019e8916c24ac406b1831c7b261c8279c7235c492ea219260ec4485d256",
+    "after-restriction-blocked.png": "2618938190df9d1c4a4c15108691d4d1ea2adbdd4844e85e4d3bf75c241fe65e",
+    "after-restriction-fixed.png": "a0f62247d2b6a412d68f58ef146a3fd69c5b7b9574c23a5339772327571c26ef",
+    "after-restriction-locked.png": "ea5b0189391522cc60177cf89892efd2f26f339ca1364b7bf94535a5acf24b44",
+    "after-restriction-reduced.png": "6fba3cdd3916ca71ee64b34aebb8f784047c43ed891dcd44a75be5439ae7d583",
+    "after-restriction-sleep.png": "63496dede9a3cdaf32ff97b103e8e48fbae8cb8e7f57c0f9cbc922396a4b8e39",
+    "after-right-exit.png": "ea2bb43ee5d58f4c6400ddfa92765a0aaf0f29f2a7c7d9b7b1f5c37738a06245",
+    "after-rolling.png": "63660532bbb5bd4553e524a6f195ac4f80822eb573d9fac1c0c8168bd9bcb70f"
+  }
+}

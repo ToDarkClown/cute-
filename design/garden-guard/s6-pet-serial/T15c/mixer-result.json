@@ -1,0 +1,200 @@
+{
+	"accepted": 12,
+	"assertions": 109,
+	"driver": "WASAPI",
+	"elapsed_ms": 1722,
+	"failures": [],
+	"mix": {
+		"blocked": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"bubble": {
+			"end": 3642,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.0880787968635559,
+			"rms": 0.0168214665467016,
+			"start": 81
+		},
+		"bubble-muted": {
+			"end": -1,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"bubble-quarter": {
+			"end": 3573,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.022019699215889,
+			"rms": 0.00420536663667541,
+			"start": 87
+		},
+		"fast": {
+			"end": 79473,
+			"frames": 92160,
+			"left_right": 0.0,
+			"peak": 0.055305153131485,
+			"rms": 0.0129237765712549,
+			"start": 102
+		},
+		"feather": {
+			"end": 3697,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.055305153131485,
+			"rms": 0.0114830768225881,
+			"start": 102
+		},
+		"feather-muted": {
+			"end": -1,
+			"frames": 6656,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"feather-quarter": {
+			"end": 3586,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0138262882828712,
+			"rms": 0.00287076920564702,
+			"start": 112
+		},
+		"global": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"held-false": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"held-true": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"hit-false": {
+			"end": 3642,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.0880787968635559,
+			"rms": 0.0168214665467016,
+			"start": 81
+		},
+		"hit-true": {
+			"end": 3642,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0880787968635559,
+			"rms": 0.0163728132522571,
+			"start": 81
+		},
+		"keyboard": {
+			"end": 2735,
+			"frames": 10240,
+			"left_right": 0.0,
+			"peak": 0.17240335047245,
+			"rms": 0.0150011578849115,
+			"start": 70
+		},
+		"keyboard-muted": {
+			"end": -1,
+			"frames": 6656,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"keyboard-quarter": {
+			"end": 2629,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.0431008376181126,
+			"rms": 0.00395315220467619,
+			"start": 71
+		},
+		"off": {
+			"end": -1,
+			"frames": 4096,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"paw": {
+			"end": 3192,
+			"frames": 10240,
+			"left_right": 0.0,
+			"peak": 0.149732142686844,
+			"rms": 0.0213611057394152,
+			"start": 79
+		},
+		"paw-muted": {
+			"end": -1,
+			"frames": 10240,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"paw-quarter": {
+			"end": 3163,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.037433035671711,
+			"rms": 0.00547900801631048,
+			"start": 83
+		},
+		"pointer": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"tail": {
+			"end": -1,
+			"frames": 9216,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		},
+		"zero": {
+			"end": -1,
+			"frames": 9728,
+			"left_right": 0.0,
+			"peak": 0.0,
+			"rms": 0.0,
+			"start": -1
+		}
+	},
+	"rate": 48000,
+	"source_sha": {
+		"bubble": "e423f7321f4fc960b2eca928cf37a576eb15a2a5bbade05d7907a19ec6f1f0a3",
+		"feather": "9cf18bb03bcb25c82a6d933b0c192d4b582b953d5c94f2ae851b32177c599e5c",
+		"keyboard": "c51c04258b3382a9a9d6c8c1f93d245593416d6fdf650598ff8963702eb18f0b",
+		"paw": "333c9bd41ecb041b77a022db6612766d6448e5c8ab66da69aef6b760eceb8935"
+	}
+}

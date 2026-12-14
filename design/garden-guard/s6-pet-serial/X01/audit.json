@@ -1,0 +1,2152 @@
+{
+  "pre": {
+    "S6-X01-probe-1797196859860885400": {
+      "result": {
+        "assertions": 23,
+        "capture": "closed_loop_only",
+        "failures": [
+          "no typing worker on non-typing boot",
+          "discard old visit before worker ready",
+          "no stale pet during pending input",
+          "worker released when leaving typing",
+          "explicit selection replaces stale preference",
+          "no worker after second cycle"
+        ],
+        "labels": [],
+        "mode": "probe",
+        "pairs": [
+          {
+            "during_wait": true,
+            "furniture_windows": 0,
+            "goal_cleared": false,
+            "moved": "(259, 160)",
+            "old_pet_still_drawn": true
+          },
+          {
+            "cleared": true,
+            "closed": false,
+            "pet_restored": "(248, 160)"
+          }
+        ],
+        "starts": 1,
+        "stops": 0,
+        "worker_live": true
+      },
+      "hashes": {
+        "s5_app": "4bcbe99e14aaececf924ec9728059d6fc292631a352033ac42d49bed4fa960c2",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "621e2a81668214ca16aee1d8744cfa204a53851e33e5f6752825efe4cd9b8b41",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "a95b193f47a84dd3be1b7a4d6effaf2096bc0b5326736b1f5f0ba73f9fc91ec4",
+        "runner": "81766b11e8cacd66f383ce2e37e6eac11072f3cb4a8582a7ca6df078e37fd724"
+      }
+    },
+    "S6-X01-probe-1797196902053429700": {
+      "result": {
+        "assertions": 23,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "labels": [],
+        "mode": "probe",
+        "pairs": [
+          {
+            "during_wait": true,
+            "furniture_windows": 0,
+            "goal_cleared": true,
+            "moved": "(259, 160)",
+            "old_pet_still_drawn": false
+          },
+          {
+            "cleared": true,
+            "closed": true,
+            "pet_restored": "(248, 160)"
+          }
+        ],
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false
+      },
+      "hashes": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "621e2a81668214ca16aee1d8744cfa204a53851e33e5f6752825efe4cd9b8b41",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "a95b193f47a84dd3be1b7a4d6effaf2096bc0b5326736b1f5f0ba73f9fc91ec4",
+        "runner": "81766b11e8cacd66f383ce2e37e6eac11072f3cb4a8582a7ca6df078e37fd724"
+      }
+    }
+  },
+  "attempts": {
+    "S6-X01-logic-1797197024833558200": {
+      "write": {
+        "assertions": 296,
+        "capture": "closed_loop_only",
+        "failures": [
+          "volume control in correct mode"
+        ],
+        "mode": "write",
+        "starts": 7,
+        "stops": 7,
+        "worker_live": false,
+        "engine_log_sha256": "a3746c7333b338c262534187d332943699d2b6ea4afbcfee2f66ada9b101b5aa",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-logic-1797197174129478500": {
+      "write": {
+        "status": "no result, see engine log",
+        "engine_log_sha256": "7f7087be0e574595eea49511555a756c26172fd9868b223838259b5347bf09d4",
+        "engine_errors": [
+          "SCRIPT ERROR: Parse Error: Cannot infer the type of \"muted\" variable because the value doesn't have a set type.",
+          "ERROR: Failed to load script \"D:/code/rabbit new art/cute-/design/garden-guard/s6-pet-serial/X01/observe.gd\" with error \"Parse error\"."
+        ]
+      }
+    },
+    "S6-X01-logic-1797197183997111700": {
+      "from_pet": {
+        "assertions": 181,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_pet",
+        "starts": 6,
+        "stops": 5,
+        "worker_live": true,
+        "engine_log_sha256": "5878b5b14d4d375793d2c80fa2bc88db2c755af385a7e448951e568abd79aecd",
+        "engine_errors": []
+      },
+      "from_typing": {
+        "assertions": 49,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "e77af406b334f061386301e16e271b761b7bd1bd9e6ac087197dc8a3894bbe8d",
+        "engine_errors": []
+      },
+      "legacy": {
+        "status": "no result, see engine log",
+        "engine_log_sha256": "9f0d044e4769871fbcc5142f4e0d6bd108af5cb48a60d020c1c48463ebc58f08",
+        "engine_errors": [
+          "ERROR: 存档与备份无法读取，已保留原文件。"
+        ]
+      },
+      "write": {
+        "assertions": 308,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "write",
+        "starts": 7,
+        "stops": 7,
+        "worker_live": false,
+        "engine_log_sha256": "c8bfb8afee37e485e147682cc0ba4d531a75c10a6de1f42b8ddb1eedf812c213",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-logic-1797197273721122500": {
+      "from_pet": {
+        "assertions": 181,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_pet",
+        "starts": 6,
+        "stops": 5,
+        "worker_live": true,
+        "engine_log_sha256": "5878b5b14d4d375793d2c80fa2bc88db2c755af385a7e448951e568abd79aecd",
+        "engine_errors": []
+      },
+      "from_typing": {
+        "assertions": 49,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "e77af406b334f061386301e16e271b761b7bd1bd9e6ac087197dc8a3894bbe8d",
+        "engine_errors": []
+      },
+      "legacy": {
+        "assertions": 26,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "1dfb9d6789d2f6742faee7cd09ee6e7534eececdd969d1c7ea9b0aff74eda3dd",
+        "engine_errors": []
+      },
+      "legacy_reboot": {
+        "assertions": 23,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy_reboot",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "2bc10f82b175f33ec1fea115211ab516e43dd5184bf1a236cd01a9466393ff93",
+        "engine_errors": []
+      },
+      "matrix": {
+        "assertions": 22,
+        "failures": [],
+        "missing": {
+          "both": "valid",
+          "typing_mute": "valid",
+          "typing_volume": "valid"
+        },
+        "engine_log_sha256": "40c937a96441cf990c8b6425170b0919df3cbea889ed72770368468b289d8346",
+        "engine_errors": []
+      },
+      "write": {
+        "assertions": 308,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "write",
+        "starts": 7,
+        "stops": 7,
+        "worker_live": false,
+        "engine_log_sha256": "c8bfb8afee37e485e147682cc0ba4d531a75c10a6de1f42b8ddb1eedf812c213",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-logic-1797197407210211900": {
+      "from_pet": {
+        "app_before_close": true,
+        "assertions": 182,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_pet",
+        "starts": 6,
+        "stops": 6,
+        "worker_live": false,
+        "engine_log_sha256": "f2dd5d259fca269e977ad4bdb1f4d6b79151a7bd490f18c579024c12218f0ec9",
+        "engine_errors": []
+      },
+      "from_typing": {
+        "app_before_close": false,
+        "assertions": 50,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "4f743a003baed5debe9e5a552b6b4d1585aa7c2e0b8024b7953b7c72c3ccf9d9",
+        "engine_errors": []
+      },
+      "legacy": {
+        "app_before_close": false,
+        "assertions": 27,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "51dac5e93b0e6cd500ad36e253c0259cec644aa29545a52c729deda5178a1f96",
+        "engine_errors": []
+      },
+      "legacy_reboot": {
+        "app_before_close": false,
+        "assertions": 24,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy_reboot",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "186cf1ad61ddba95969c18d43eaf0a8abdc2e7f22928f242f5e848624c819524",
+        "engine_errors": []
+      },
+      "matrix": {
+        "assertions": 22,
+        "failures": [],
+        "missing": {
+          "both": "valid",
+          "typing_mute": "valid",
+          "typing_volume": "valid"
+        },
+        "engine_log_sha256": "40c937a96441cf990c8b6425170b0919df3cbea889ed72770368468b289d8346",
+        "engine_errors": []
+      },
+      "write": {
+        "app_before_close": false,
+        "assertions": 337,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "write",
+        "starts": 8,
+        "stops": 8,
+        "worker_live": false,
+        "engine_log_sha256": "40bfc635fc02380cdbf690b8c4530489c04b1b32a9cf4800a5d32bcf9f64e8d4",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-logic-1797197518179254800": {
+      "from_pet": {
+        "app_before_close": true,
+        "assertions": 182,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_pet",
+        "starts": 6,
+        "stops": 6,
+        "worker_live": false,
+        "engine_log_sha256": "f2dd5d259fca269e977ad4bdb1f4d6b79151a7bd490f18c579024c12218f0ec9",
+        "engine_errors": []
+      },
+      "from_typing": {
+        "app_before_close": false,
+        "assertions": 50,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "from_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "4f743a003baed5debe9e5a552b6b4d1585aa7c2e0b8024b7953b7c72c3ccf9d9",
+        "engine_errors": []
+      },
+      "legacy": {
+        "app_before_close": false,
+        "assertions": 27,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "51dac5e93b0e6cd500ad36e253c0259cec644aa29545a52c729deda5178a1f96",
+        "engine_errors": []
+      },
+      "legacy_reboot": {
+        "app_before_close": false,
+        "assertions": 24,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "legacy_reboot",
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false,
+        "engine_log_sha256": "186cf1ad61ddba95969c18d43eaf0a8abdc2e7f22928f242f5e848624c819524",
+        "engine_errors": []
+      },
+      "matrix": {
+        "assertions": 22,
+        "failures": [],
+        "missing": {
+          "both": "valid",
+          "typing_mute": "valid",
+          "typing_volume": "valid"
+        },
+        "engine_log_sha256": "40c937a96441cf990c8b6425170b0919df3cbea889ed72770368468b289d8346",
+        "engine_errors": []
+      },
+      "write": {
+        "app_before_close": false,
+        "assertions": 337,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "write",
+        "starts": 8,
+        "stops": 8,
+        "worker_live": false,
+        "engine_log_sha256": "40bfc635fc02380cdbf690b8c4530489c04b1b32a9cf4800a5d32bcf9f64e8d4",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-matrix-1797197253588077300": {
+      "matrix": {
+        "assertions": 19,
+        "failures": [
+          "allow missing typing_mute",
+          "allow missing typing_volume",
+          "allow missing both"
+        ],
+        "missing": {
+          "both": "缺少字段settings/typing_volume",
+          "typing_mute": "缺少字段settings/typing_mute",
+          "typing_volume": "缺少字段settings/typing_volume"
+        },
+        "engine_log_sha256": "a9b3269893ab17480460cb38b7b7637c0e8eecfdde5a14d2bb2c1a2cac5e415d",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-native-1797197306650456900": {
+      "native_pet": {
+        "assertions": 82,
+        "capture": "closed_loop_only",
+        "failures": [
+          "own viewport switch0",
+          "own viewport switch2"
+        ],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 1,
+        "worker_live": true,
+        "engine_log_sha256": "ff0f79585b8b4ec50d53c418c9d431fd4b942af0effc800bf2aeeb1ecd28045f",
+        "engine_errors": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    },
+    "S6-X01-native-1797197371134809000": {
+      "native_pet": {
+        "app_before_close": true,
+        "assertions": 95,
+        "capture": "closed_loop_only",
+        "failures": [
+          "scaled foreground in private texture start",
+          "scaled foreground in private texture switch1"
+        ],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "26500bf5289846e71736cb3b0ba81d04c45be32ee807fbb61892c5189a4b38cf",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-native-1797197443170186300": {
+      "native_pet": {
+        "app_before_close": true,
+        "assertions": 103,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "7c89662220f9d874012fd377f57fa84473d052850dca549729f3181700cb4d6d",
+        "engine_errors": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    },
+    "S6-X01-native-1797197473670090900": {
+      "native_pet": {
+        "app_before_close": true,
+        "assertions": 103,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "f5fff7a10e4bccd143de7340476512b3cef0e64c1c2d7d6eac6240f5f1115bf1",
+        "engine_errors": []
+      },
+      "native_typing": {
+        "app_before_close": false,
+        "assertions": 108,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "8d9b42476084820f31a5274668460157a4c5924c7abf3c39f8553d145520e025",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-native-1797197542229047600": {
+      "native_pet": {
+        "app_before_close": true,
+        "assertions": 104,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "6db3d588115d8cff81b3c5d1c414788197ee8921b8d70f3c1d1a5badc6a6db04",
+        "engine_errors": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+        ]
+      }
+    },
+    "S6-X01-native-1797197599307733100": {
+      "native_pet": {
+        "app_before_close": true,
+        "assertions": 104,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_pet",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "5f47ca26bc16fb23d3e5eeb9fc1b970c3d6a0bd70c42a0f717a35cd4f4420f07",
+        "engine_errors": []
+      },
+      "native_typing": {
+        "app_before_close": false,
+        "assertions": 109,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "native_typing",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "5a128cd02816bdae13955e263239216a956a51620325096725d6081886e34e59",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-probe-1797196859860885400": {
+      "probe": {
+        "assertions": 23,
+        "capture": "closed_loop_only",
+        "failures": [
+          "no typing worker on non-typing boot",
+          "discard old visit before worker ready",
+          "no stale pet during pending input",
+          "worker released when leaving typing",
+          "explicit selection replaces stale preference",
+          "no worker after second cycle"
+        ],
+        "mode": "probe",
+        "starts": 1,
+        "stops": 0,
+        "worker_live": true,
+        "engine_log_sha256": "8881d469d038c8f604e993ecc6d65013e075c5fac38d2d5a89953310e57ff4d8",
+        "engine_errors": []
+      }
+    },
+    "S6-X01-probe-1797196902053429700": {
+      "probe": {
+        "assertions": 23,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "mode": "probe",
+        "starts": 2,
+        "stops": 2,
+        "worker_live": false,
+        "engine_log_sha256": "d1186f65c7f34576fc83998a8678e369b938cf1ebf8f328eec7a1ee20fe171d4",
+        "engine_errors": []
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "S6-X01-logic-1797197632261884600",
+      "hashes": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "a2d8c1bc3db4d59cc390e10000af813b4bd15d6ee8be2f5a85985329ea75ad64",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+        "runner": "fbecd11d4d32f0409ab4116b1f27cb5d7cf06b5ab130afc77b5481298b23743b"
+      },
+      "stages": {
+        "write": {
+          "sha256": "a0b8abccdb5f8a0b3cc8319fcac603b2bedb20e4bf4e44004db3714c6f6c39ed",
+          "report": {
+            "app_before_close": false,
+            "assertions": 337,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [
+              [
+                "摸摸",
+                "喂食",
+                "休息",
+                "更换伙伴",
+                "更换装扮",
+                "桌面家具",
+                "桌宠设置",
+                "切换打字模式"
+              ],
+              [
+                "静音",
+                "更换伙伴",
+                "桌宠设置",
+                "切换陪伴模式"
+              ]
+            ],
+            "mode": "write",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "fresh",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "first",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "first",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 1",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 1",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 2",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 2",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 3",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 3",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 4",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 4",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 5",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 5",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "early return",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "inverted restored",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 8,
+            "stops": 8,
+            "worker_live": false
+          },
+          "in": {},
+          "out": {
+            "profile_sha256": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "mode": "pet",
+            "sequence": 4
+          },
+          "frames": {}
+        },
+        "from_pet": {
+          "sha256": "6662b1f3d2cd29b6119e04bc4357b8d0316af36ada7d464781968468d13fc3aa",
+          "report": {
+            "app_before_close": true,
+            "assertions": 182,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "from_pet",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "reboot",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "window",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "window",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "icon",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "icon",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "saved",
+                "visible_pieces": 0,
+                "worker": true
+              }
+            ],
+            "starts": 6,
+            "stops": 6,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "isolated_input": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea"
+          },
+          "out": {
+            "profile_sha256": "c9da3ced431e49fc2d081158841befea4555d4aa11cc3dcf1b820e7d1fb6e704",
+            "mode": "typing",
+            "sequence": 7
+          },
+          "frames": {}
+        },
+        "from_typing": {
+          "sha256": "757b52591b93380c16e6e8451fbb53b3d1044833a82419b51ccc1e3b3ae8f53d",
+          "report": {
+            "app_before_close": false,
+            "assertions": 50,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "from_typing",
+            "pairs": [
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "reboot",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "returned",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/from_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "c9da3ced431e49fc2d081158841befea4555d4aa11cc3dcf1b820e7d1fb6e704",
+            "isolated_input": "c9da3ced431e49fc2d081158841befea4555d4aa11cc3dcf1b820e7d1fb6e704"
+          },
+          "out": {
+            "profile_sha256": "c672aac2dabc96810c6c9b5db5932495859fa186f5772a4bb76e00e66a3a1099",
+            "mode": "pet",
+            "sequence": 10
+          },
+          "frames": {}
+        },
+        "matrix": {
+          "sha256": "b0c3426ff89799dc4a8de389651d3560032e0bb64c775902cd1548f0d3d9c058",
+          "report": {
+            "assertions": 22,
+            "failures": [],
+            "missing": {
+              "both": "valid",
+              "typing_mute": "valid",
+              "typing_volume": "valid"
+            }
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "isolated_input": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea"
+          },
+          "out": {
+            "profile_sha256": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "mode": "pet",
+            "sequence": 4
+          },
+          "frames": {}
+        },
+        "legacy": {
+          "sha256": "ce815dcf316bd6a23cd89d7496564c7885b653400c3302eda7cc4f88088ee9f2",
+          "report": {
+            "app_before_close": false,
+            "assertions": 27,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "legacy",
+            "pairs": [],
+            "starts": 1,
+            "stops": 1,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "isolated_input": "8c0b4b1e56a79b5d6684d6f2916edc3bf4b18ee5c7298bbeecd7a962cdfe5ceb"
+          },
+          "out": {
+            "profile_sha256": "6e92d321fbef02a890883466cf0159c9cd54565f0ea5f9b1709f483876c1a98b",
+            "mode": "pet",
+            "sequence": 6
+          },
+          "frames": {}
+        },
+        "legacy_reboot": {
+          "sha256": "851fe782d7cb07bf5c4e2d26932987fa47fdb42c036a1538b25ca98d4df7a8a4",
+          "report": {
+            "app_before_close": false,
+            "assertions": 24,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "legacy_reboot",
+            "pairs": [],
+            "starts": 1,
+            "stops": 1,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/legacy/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "6e92d321fbef02a890883466cf0159c9cd54565f0ea5f9b1709f483876c1a98b",
+            "isolated_input": "6e92d321fbef02a890883466cf0159c9cd54565f0ea5f9b1709f483876c1a98b"
+          },
+          "out": {
+            "profile_sha256": "63d21a1e69a8554ce40a2b2d2e398a3f9e06acedcae3d606d32a1685101ac9eb",
+            "mode": "pet",
+            "sequence": 8
+          },
+          "frames": {}
+        }
+      },
+      "labels": [
+        [
+          "摸摸",
+          "喂食",
+          "休息",
+          "更换伙伴",
+          "更换装扮",
+          "桌面家具",
+          "桌宠设置",
+          "切换打字模式"
+        ],
+        [
+          "静音",
+          "更换伙伴",
+          "桌宠设置",
+          "切换陪伴模式"
+        ]
+      ],
+      "checks": 642,
+      "endpoints": 18
+    },
+    {
+      "name": "S6-X01-native-1797197656219181200",
+      "hashes": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "a2d8c1bc3db4d59cc390e10000af813b4bd15d6ee8be2f5a85985329ea75ad64",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+        "runner": "fbecd11d4d32f0409ab4116b1f27cb5d7cf06b5ab130afc77b5481298b23743b"
+      },
+      "stages": {
+        "native_pet": {
+          "sha256": "82e519d3d05525178884b56e9a644c78de45c39339c044bbd4d21932f3a31d9e",
+          "report": {
+            "app_before_close": true,
+            "assertions": 104,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "native_pet",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native restored",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 0",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 1",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 2",
+                "visible_pieces": 0,
+                "worker": true
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197632261884600/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea",
+            "isolated_input": "1544b6f0e6d8de931961787be56a839c5abbe90a2ad598dddf1dc0d4652b00ea"
+          },
+          "out": {
+            "profile_sha256": "27f885a44dbccd3c315f106244a569a9d1ef9b397a45c278344e1cff62bb13bf",
+            "mode": "typing",
+            "sequence": 7
+          },
+          "frames": {
+            "start.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch0.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch1.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch2.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce"
+          }
+        },
+        "native_typing": {
+          "sha256": "30cc716dc58f56c06fb47f48fb9e10886c7a8f0b98b1a48d662deb303dddaf29",
+          "report": {
+            "app_before_close": false,
+            "assertions": 109,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "native_typing",
+            "pairs": [
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native restored",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 0",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 1",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 2",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-native-1797197656219181200/native_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "27f885a44dbccd3c315f106244a569a9d1ef9b397a45c278344e1cff62bb13bf",
+            "isolated_input": "27f885a44dbccd3c315f106244a569a9d1ef9b397a45c278344e1cff62bb13bf"
+          },
+          "out": {
+            "profile_sha256": "f67736f13fdc372881a144a2b2425a3f416e40147389165243d4c649d61bb24d",
+            "mode": "pet",
+            "sequence": 11
+          },
+          "frames": {
+            "start.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch0.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch1.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch2.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0"
+          }
+        }
+      },
+      "labels": [],
+      "checks": 213,
+      "endpoints": 4
+    },
+    {
+      "name": "S6-X01-logic-1797197670805260300",
+      "hashes": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "a2d8c1bc3db4d59cc390e10000af813b4bd15d6ee8be2f5a85985329ea75ad64",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+        "runner": "fbecd11d4d32f0409ab4116b1f27cb5d7cf06b5ab130afc77b5481298b23743b"
+      },
+      "stages": {
+        "write": {
+          "sha256": "a0b8abccdb5f8a0b3cc8319fcac603b2bedb20e4bf4e44004db3714c6f6c39ed",
+          "report": {
+            "app_before_close": false,
+            "assertions": 337,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [
+              [
+                "摸摸",
+                "喂食",
+                "休息",
+                "更换伙伴",
+                "更换装扮",
+                "桌面家具",
+                "桌宠设置",
+                "切换打字模式"
+              ],
+              [
+                "静音",
+                "更换伙伴",
+                "桌宠设置",
+                "切换陪伴模式"
+              ]
+            ],
+            "mode": "write",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "fresh",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "first",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "first",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 1",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 1",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 2",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 2",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 3",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 3",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 4",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 4",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "menu round 5",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "menu round 5",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "early return",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "inverted restored",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 8,
+            "stops": 8,
+            "worker_live": false
+          },
+          "in": {},
+          "out": {
+            "profile_sha256": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "mode": "pet",
+            "sequence": 4
+          },
+          "frames": {}
+        },
+        "from_pet": {
+          "sha256": "6662b1f3d2cd29b6119e04bc4357b8d0316af36ada7d464781968468d13fc3aa",
+          "report": {
+            "app_before_close": true,
+            "assertions": 182,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "from_pet",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "reboot",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "window",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "window",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "icon",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "icon",
+                "visible_pieces": 0,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "saved",
+                "visible_pieces": 0,
+                "worker": true
+              }
+            ],
+            "starts": 6,
+            "stops": 6,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "isolated_input": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3"
+          },
+          "out": {
+            "profile_sha256": "085b10ff795269c6bc7640310bc13c00081955eab1bf2935cda9311ec1299419",
+            "mode": "typing",
+            "sequence": 7
+          },
+          "frames": {}
+        },
+        "from_typing": {
+          "sha256": "757b52591b93380c16e6e8451fbb53b3d1044833a82419b51ccc1e3b3ae8f53d",
+          "report": {
+            "app_before_close": false,
+            "assertions": 50,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "from_typing",
+            "pairs": [
+              {
+                "actor": "claude",
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "reboot",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "returned",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/from_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "085b10ff795269c6bc7640310bc13c00081955eab1bf2935cda9311ec1299419",
+            "isolated_input": "085b10ff795269c6bc7640310bc13c00081955eab1bf2935cda9311ec1299419"
+          },
+          "out": {
+            "profile_sha256": "55ea29dd1f3b0608539ba16404f875fb98088a0b9c2635bb8801cfa1c57fab83",
+            "mode": "pet",
+            "sequence": 10
+          },
+          "frames": {}
+        },
+        "matrix": {
+          "sha256": "b0c3426ff89799dc4a8de389651d3560032e0bb64c775902cd1548f0d3d9c058",
+          "report": {
+            "assertions": 22,
+            "failures": [],
+            "missing": {
+              "both": "valid",
+              "typing_mute": "valid",
+              "typing_volume": "valid"
+            }
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "isolated_input": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3"
+          },
+          "out": {
+            "profile_sha256": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "mode": "pet",
+            "sequence": 4
+          },
+          "frames": {}
+        },
+        "legacy": {
+          "sha256": "ce815dcf316bd6a23cd89d7496564c7885b653400c3302eda7cc4f88088ee9f2",
+          "report": {
+            "app_before_close": false,
+            "assertions": 27,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "legacy",
+            "pairs": [],
+            "starts": 1,
+            "stops": 1,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "isolated_input": "2ce1d07a343a4bbae51c6ae58d9ca6329d0fe5db8f5cd237d6a741141aaf58ac"
+          },
+          "out": {
+            "profile_sha256": "7c98f344778e1c8e3b0cb71f5c33b078d5c83105f2fc91f5cf45aec260c8f96b",
+            "mode": "pet",
+            "sequence": 6
+          },
+          "frames": {}
+        },
+        "legacy_reboot": {
+          "sha256": "851fe782d7cb07bf5c4e2d26932987fa47fdb42c036a1538b25ca98d4df7a8a4",
+          "report": {
+            "app_before_close": false,
+            "assertions": 24,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "legacy_reboot",
+            "pairs": [],
+            "starts": 1,
+            "stops": 1,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/legacy/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7c98f344778e1c8e3b0cb71f5c33b078d5c83105f2fc91f5cf45aec260c8f96b",
+            "isolated_input": "7c98f344778e1c8e3b0cb71f5c33b078d5c83105f2fc91f5cf45aec260c8f96b"
+          },
+          "out": {
+            "profile_sha256": "afd6d33db5280c27f3a6b942dedf564e64008f631e750c9833cea597a072e61b",
+            "mode": "pet",
+            "sequence": 8
+          },
+          "frames": {}
+        }
+      },
+      "labels": [
+        [
+          "摸摸",
+          "喂食",
+          "休息",
+          "更换伙伴",
+          "更换装扮",
+          "桌面家具",
+          "桌宠设置",
+          "切换打字模式"
+        ],
+        [
+          "静音",
+          "更换伙伴",
+          "桌宠设置",
+          "切换陪伴模式"
+        ]
+      ],
+      "checks": 642,
+      "endpoints": 18
+    },
+    {
+      "name": "S6-X01-native-1797197695637108300",
+      "hashes": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "a2d8c1bc3db4d59cc390e10000af813b4bd15d6ee8be2f5a85985329ea75ad64",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+        "runner": "fbecd11d4d32f0409ab4116b1f27cb5d7cf06b5ab130afc77b5481298b23743b"
+      },
+      "stages": {
+        "native_pet": {
+          "sha256": "82e519d3d05525178884b56e9a644c78de45c39339c044bbd4d21932f3a31d9e",
+          "report": {
+            "app_before_close": true,
+            "assertions": 104,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "native_pet",
+            "pairs": [
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native restored",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 0",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 1",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 2",
+                "visible_pieces": 0,
+                "worker": true
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-logic-1797197670805260300/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3",
+            "isolated_input": "7485401da6b1d66a17d724edea705678c31cbcb476498f24c47e2ffcb9cbdef3"
+          },
+          "out": {
+            "profile_sha256": "7967f7289d7fdfd4ce7efe1a0082f2852eae1649a23ebab964797f05c271170f",
+            "mode": "typing",
+            "sequence": 7
+          },
+          "frames": {
+            "start.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch0.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch1.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch2.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce"
+          }
+        },
+        "native_typing": {
+          "sha256": "30cc716dc58f56c06fb47f48fb9e10886c7a8f0b98b1a48d662deb303dddaf29",
+          "report": {
+            "app_before_close": false,
+            "assertions": 109,
+            "capture": "closed_loop_only",
+            "failures": [],
+            "labels": [],
+            "mode": "native_typing",
+            "pairs": [
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native restored",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 0",
+                "visible_pieces": 1,
+                "worker": false
+              },
+              {
+                "actor": "claude",
+                "frame0": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "frame2": {
+                  "bounds": "[P: (40, 14), S: (158, 193)]",
+                  "content": "(268, 282)",
+                  "fitted": "(227, 238)",
+                  "texture": "(227, 238)"
+                },
+                "gain": 0.0,
+                "locked": true,
+                "mode": "typing",
+                "position": "(615, 212)",
+                "size": "(227, 239)",
+                "subscribed": true,
+                "tag": "native switch 1",
+                "visible_pieces": 0,
+                "worker": true
+              },
+              {
+                "actor": "deepseek",
+                "frame0": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "frame2": {
+                  "bounds": "[P: (89, 98), S: (80, 122)]",
+                  "content": "(236, 200)",
+                  "fitted": "(295, 250)",
+                  "texture": "(295, 250)"
+                },
+                "gain": 0.28,
+                "locked": false,
+                "mode": "pet",
+                "position": "(248, 160)",
+                "size": "(295, 250)",
+                "subscribed": false,
+                "tag": "native switch 2",
+                "visible_pieces": 1,
+                "worker": false
+              }
+            ],
+            "starts": 2,
+            "stops": 2,
+            "worker_live": false
+          },
+          "in": {
+            "origin": "S6-X01-native-1797197695637108300/native_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+            "source": "7967f7289d7fdfd4ce7efe1a0082f2852eae1649a23ebab964797f05c271170f",
+            "isolated_input": "7967f7289d7fdfd4ce7efe1a0082f2852eae1649a23ebab964797f05c271170f"
+          },
+          "out": {
+            "profile_sha256": "3ad1ae1f966fdf1a37275545c056b3528da4407e869e5968e494f0e9c30cf430",
+            "mode": "pet",
+            "sequence": 11
+          },
+          "frames": {
+            "start.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch0.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+            "switch1.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+            "switch2.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0"
+          }
+        }
+      },
+      "labels": [],
+      "checks": 213,
+      "endpoints": 4
+    }
+  ],
+  "regression": {
+    "name": "S6-X01-regression-1797197709872336200",
+    "stages": {
+      "s6_typing_actors_test": {
+        "exit": 0,
+        "assertions": 219,
+        "failures": []
+      },
+      "s5_audio_settings_test": {
+        "exit": 0,
+        "assertions": 32,
+        "failures": []
+      },
+      "s5_pet_life_test": {
+        "exit": 0,
+        "assertions": 150,
+        "failures": []
+      },
+      "s5_pet_furniture_test": {
+        "exit": 0,
+        "assertions": 371,
+        "failures": []
+      },
+      "s6_pet_desktop_test": {
+        "exit": 0,
+        "assertions": 67,
+        "failures": []
+      },
+      "s6_pet_travel_test": {
+        "exit": 0,
+        "assertions": 673,
+        "failures": []
+      },
+      "s6_pet_routes_test": {
+        "exit": 0,
+        "assertions": 335,
+        "failures": []
+      },
+      "s6_pet_intent_test": {
+        "exit": 0,
+        "assertions": 1006,
+        "failures": []
+      },
+      "s6_pet_furniture_gate_test": {
+        "exit": 0,
+        "assertions": 786,
+        "failures": []
+      }
+    },
+    "total": 3639,
+    "formal_exit": 1,
+    "existing": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "resource_check": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    }
+  }
+}

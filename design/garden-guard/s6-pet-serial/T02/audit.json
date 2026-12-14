@@ -1,0 +1,36 @@
+{
+  "sources_match_T01": 16,
+  "T01_pngs_verified": 12,
+  "source_art": {
+    "game/assets/garden_guard_s5/life/fog/idle.png": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
+    "game/assets/garden_guard_s5/life/fog/celebrate.png": "752401e8241d5486242f1f0b4d220d9d9ecf2104172e5eeec0a417769afb4b1e",
+    "game/assets/garden_guard_s5/life/fog/sleep_loop.png": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
+    "game/assets/garden_guard_s5/life/fog/held.png": "6db721eef847ef418f6623b9f74bdc940d31d0aefff542b7a9522d612e6124ac"
+  },
+  "design_proofs": {
+    "A": {
+      "path": "tmp/checks/S6-T02-A-1797177610732081300",
+      "exit": 0,
+      "stopped": true,
+      "failures": []
+    },
+    "B": {
+      "path": "tmp/checks/S6-T02-B-1797177638123968200",
+      "exit": 0,
+      "stopped": true,
+      "failures": []
+    }
+  },
+  "files_sha256": {
+    "A-1x.png": "a003ba2428d4878a34b6de4fc882e1aa1b04c60feaee965ab3cd2e11a9535990",
+    "A-crop.png": "55a98ce9fbd4aff033dcbd9feadcf9d8300eae98a4ac3123205d395b62ff1e1e",
+    "A.json": "001aa8d20dea1d37e81ce26ccda129606b2ea69a7af0c3ae27c4c7b1063c4d51",
+    "B-1x.png": "75fc52e0e465d3e328c6e780bb7c9a6fe18a9b6f20048f2c9223b18cbb85710b",
+    "B-crop.png": "6c1030caaedcc03c913c9638ef97cdade0508523873b7c97e79fba976fb55ed5",
+    "B.json": "336e06fd8f414ab10d47976ccd5b36ff3acc452e3490f74aed399fa0672fc3e7",
+    "desk_proof.gd": "4da7a6cffc544b21d88e69b5a873511ecd1cdc631317bbc9773b1ab83602f21f",
+    "fog-A.svg": "3841623819f353266e3d32138fdd575b96bb631a742778eeab9a2682d7829e3e",
+    "fog-B.svg": "222d9b40a071ca4f6bce9f5f5a7dc93972b43d41942bd0db35fe43b91d9d9fcb",
+    "proof.py": "859f9a464cbcf5979f9b7eb18bb68ec22b18b12640778f4f73ea816832267fa1"
+  }
+}

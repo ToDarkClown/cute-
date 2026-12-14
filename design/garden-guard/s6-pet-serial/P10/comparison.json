@@ -1,0 +1,138 @@
+{
+  "environment": "Win10, Godot 4.7.2, single native test window",
+  "before": "7c4db4edfb7de39d7dd9e8fc1b25e75991d01b452c73ffb626458a58a09eacff",
+  "runs": [
+    {
+      "directory": "tmp/checks/S6-P10-sim-1797185039134029000",
+      "exit_code": 0,
+      "result_sha256": "86753369db336726bf9ef3824a60f6ee44d89304b7ccbbdeb061669607c689b2",
+      "log_sha256": "61247e7180f8aa5a1842b20260c4f91b9078347672d2ce85d46727dfb87a7470"
+    },
+    {
+      "directory": "tmp/checks/S6-P10-sim-1797185162092779200",
+      "exit_code": 0,
+      "result_sha256": "86753369db336726bf9ef3824a60f6ee44d89304b7ccbbdeb061669607c689b2",
+      "log_sha256": "61247e7180f8aa5a1842b20260c4f91b9078347672d2ce85d46727dfb87a7470"
+    },
+    {
+      "directory": "tmp/checks/S6-P10-native-1797185066542131800",
+      "exit_code": 0,
+      "result_sha256": "18560da0b344fc4f2e5974b51fc52f213a34bd18fbae1475ffe002c15e2aaea4",
+      "log_sha256": "584a7a1c40e858232e58aa92215b08c1aeb93eef52cf1c953021d00c7f774817"
+    }
+  ],
+  "sources_sha256": {
+    "game/scripts/garden_guard/s5_pet_life.gd": "9f20602fd502c0b87cef723b0359b000d57d9fd5d122b0cd544fa5baaef0328f",
+    "design/garden-guard/s6-pet-serial/P10/observe.gd": "6268b7c9ccba23b029b837019a4d8e8717b40b3aff459fed2861fd39edd71288",
+    "design/garden-guard/s6-pet-serial/P10/run.py": "dd008d3d113f0f06f80c177a13a7c25a7e743814705b15fb5e00493bb637399a",
+    "design/garden-guard/s6-pet-serial/P10/regress.py": "14a53b6ace451ead850ce323a5c6c6b9bee84388163f809637139f4a1c35f368",
+    "design/garden-guard/s6-pet-serial/P09/observe.gd": "fa54472f87fdcc2b470379be5a9a88be2c4ffe2f908edc0257bc25b2eb295a6d",
+    "design/garden-guard/s6-pet-serial/P09/pack.py": "d88c95d9857b6a3172b209c0e4beed35968e345ab5878bfbd79854c496eb3348",
+    "design/garden-guard/s6-pet-serial/P09/baseline.json": "7f2b676974d706ab9b837b6e8dd0b67a65b44549028b098781bc8e1ed9f2a0b7"
+  },
+  "evidence_sha256": {
+    "observations.json": "86753369db336726bf9ef3824a60f6ee44d89304b7ccbbdeb061669607c689b2",
+    "native.json": "18560da0b344fc4f2e5974b51fc52f213a34bd18fbae1475ffe002c15e2aaea4",
+    "walk.apng": "410710d19dbc4df0433c98457c1b107f6613646f2bc580402c6de1e3713bff92",
+    "legacy-headless.log": "5ddf8a71c1f9f1fc0fb4d551c204ab581c87e49f769ffdf63a4cf5c4b0cd2cac",
+    "frame0738.png": "3d4ca4913c951e4a9869bd7ef0c2c7b9fce8b4d3559803cafbc843ad1d82acbd",
+    "frame0747.png": "b7ed7fc2333c570321662cb8098cbbb2c89e283672ab51c0166a7a6228de4511",
+    "frame0863.png": "40eb69c1fb97108809bd1e28f5847b2b0aefda2f852e5997c0f5b0b52500cde3",
+    "frame1018.png": "99f88593114992f7769d31750b6b459db42829eab7bfd0b9e474ee2adb8b5913",
+    "frame1034.png": "30b1944942971b13ee02f514dbbe53ee648fc6da9e6e54c8646a91bd88b9d7fc"
+  },
+  "first_fixture_failure": {
+    "directory": "tmp/checks/S6-P10-sim-1797184973905834400",
+    "exit": 1,
+    "failures": [
+      "claude end look & no slide",
+      "bigmouth end look & no slide",
+      "healer end look & no slide",
+      "fog end look & no slide",
+      "bell end look & no slide",
+      "longneck end look & no slide",
+      "deepseek end look & no slide",
+      "mushroom end look & no slide",
+      "safe alternative selected",
+      "early manual replaces",
+      "early manual reaches actual object",
+      "late manual replaces",
+      "late manual reaches actual object"
+    ]
+  },
+  "legacy_hwnd": {
+    "failed": true,
+    "directory": "tmp/checks/S6-P10-regression-1797185181422001900",
+    "runner_exit": 1,
+    "reason": "Headless HWND assertions then obsolete companion_window.position key; stopped this test process manually, not re-run."
+  },
+  "regression": {
+    "directory": "tmp/checks/S6-P10-regression-1797185258813696000",
+    "checks": {
+      "s5_pet_life_test": {
+        "exit": 0,
+        "assertions": 150,
+        "failures": []
+      },
+      "s5_pet_furniture_test": {
+        "exit": 0,
+        "assertions": 371,
+        "failures": []
+      },
+      "s6_pet_desktop_test": {
+        "exit": 0,
+        "assertions": 67,
+        "failures": []
+      },
+      "s6_pet_travel_test": {
+        "exit": 0,
+        "assertions": 673,
+        "failures": []
+      },
+      "s6_pet_routes_test": {
+        "exit": 0,
+        "assertions": 335,
+        "failures": []
+      },
+      "s6_pet_intent_test": {
+        "exit": 0,
+        "assertions": 1006,
+        "failures": []
+      },
+      "s6_pet_furniture_gate_test": {
+        "exit": 0,
+        "assertions": 786,
+        "failures": []
+      }
+    },
+    "formal_exit": 1,
+    "formal_errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "isolated_resource_check": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    }
+  }
+}

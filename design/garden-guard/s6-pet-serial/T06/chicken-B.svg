@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="804" height="564" viewBox="0 0 804 564">
+<defs>
+<linearGradient id="down" x1=".36" y1=".08" x2=".63" y2="1"><stop stop-color="#fff1da"/><stop offset=".54" stop-color="#ffe4c6"/><stop offset="1" stop-color="#eeb892"/></linearGradient>
+<radialGradient id="fluff" cx=".42" cy=".34" r=".68"><stop stop-color="#fff3df"/><stop offset=".66" stop-color="#ffe3c8"/><stop offset="1" stop-color="#e9b493"/></radialGradient>
+<linearGradient id="scarlet" x1=".28" y1=".04" x2=".62" y2=".94"><stop stop-color="#ff9764"/><stop offset=".43" stop-color="#ed7145"/><stop offset="1" stop-color="#a94125"/></linearGradient>
+<linearGradient id="gold" x1=".27" y1="0" x2=".63" y2="1"><stop stop-color="#ffdc78"/><stop offset=".47" stop-color="#ffb747"/><stop offset="1" stop-color="#d87427"/></linearGradient>
+<linearGradient id="toast" x1=".32" y1=".04" x2=".55" y2="1"><stop stop-color="#e0c4b6"/><stop offset=".32" stop-color="#caa595"/><stop offset=".78" stop-color="#ae8878"/><stop offset="1" stop-color="#8a6456"/></linearGradient>
+<radialGradient id="denim" cx=".34" cy=".32" r=".72"><stop stop-color="#696066"/><stop offset=".66" stop-color="#50474a"/><stop offset="1" stop-color="#332c31"/></radialGradient>
+<radialGradient id="blush"><stop stop-color="#ff9775" stop-opacity=".9"/><stop offset=".76" stop-color="#ffac84" stop-opacity=".66"/><stop offset="1" stop-color="#fb946b" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade"><stop stop-color="#572918" stop-opacity=".44"/><stop offset="1" stop-color="#692f18" stop-opacity="0"/></radialGradient>
+<g id="comb">
+ <path d="M-32 -25 C-50 -43 -28 -60 -15 -49 C-15 -68 12 -73 17 -51 C32 -61 47 -38 34 -24Z" fill="url(#scarlet)" stroke="#703420" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M-15 -49 Q-14 -39 -6 -32 M17 -51 Q12 -47 10 -40" fill="none" stroke="#903a21" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M-12 -51 Q-8 -66 6 -61 Q-3 -60 -8 -53 M-34 -41 Q-30 -52 -21 -47 Q-29 -45 -30 -40 M21 -48 Q32 -51 34 -41 Q29 -46 24 -45" fill="#ffbf86" opacity=".76"/>
+ <path d="M-10 -45 Q-1 -48 4 -57 Q2 -50 -3 -47 L2 -49 Q-2 -44 -9 -43M18 -43 Q25 -48 30 -43 Q23 -45 20 -41" fill="#ff9d67" opacity=".56"/>
+ <path d="M-32 -32 Q-20 -39 -9 -35 Q4 -40 11 -37 Q28 -43 35 -34 L32 -24 L-30 -23Z" fill="#893720" opacity=".32"/>
+</g>
+<g id="plume">
+ <path d="M-44 -15 Q-29 -38 1 -36 Q34 -41 47 -10 Q56 -2 53 10 Q52 14 49 12 Q52 22 40 28 Q27 37 1 37 Q-34 37 -45 24 Q-51 18 -50 11 Q-58 12 -52 0Z" fill="url(#fluff)" stroke="#5a3524" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M-50 -2 Q-47 -17 -33 -19 Q-47 -11 -47 -6 L-43 -8 Q-47 -4 -51 5 M-46 9 Q-42 18 -35 20 L-39 16 Q-24 28 -15 29 Q-28 30 -39 24 Q-47 19 -46 9 M34 -15 Q48 -9 50 1 L44 -4 L48 4 Q41 -3 34 -4 L39 -5" fill="#fff8eb" opacity=".7"/>
+ <path d="M-47 8 Q-44 13 -43 13 Q-44 16 -42 18 Q-47 15 -47 8 M-38 22 Q-28 31 -17 29 L-20 25 Q-9 33 14 30 L10 32 Q33 29 39 20 L36 25 Q45 22 46 14 Q44 27 31 30 Q6 41 -23 32 Q-34 30 -38 22 M49 12 L46 6 L51 10" fill="#b46e4a" opacity=".32"/>
+ <path d="M-45 -9 Q-21 -1 -9 -19 Q-3 -25 1 -22 Q15 -17 20 -11 Q30 -3 46 -8 L44 -16 Q1 -41 -45 -22Z" fill="#a9613b" opacity=".23"/>
+</g>
+<g id="lock">
+ <path d="M1 -28 Q-7 -41 -24 -35 C-35 -32 -39 -17 -50 -21 Q-56 -26 -54 -18 Q-49 -6 -35 -9 L-39 -6 C-21 -2 -20 -30 1 -22Z" fill="url(#toast)" stroke="#5b3628" stroke-width="2.35" stroke-linejoin="round"/>
+ <path d="M-2 -29 Q-12 -37 -21 -32 L-18 -32 Q-25 -31 -35 -19 L-34 -23 Q-42 -16 -49 -19 Q-42 -11 -29 -20 L-32 -16 Q-20 -29 -12 -28 L-16 -26 Q-7 -30 -2 -26" fill="#f5ddd0" opacity=".83"/>
+ <path d="M-52 -17 Q-43 -8 -32 -13 Q-40 -8 -46 -12M-33 -8 Q-26 -10 -20 -17 Q-27 -12 -36 -10 M0 -24 Q-7 -32 -16 -22 Q-6 -27 0 -22" fill="#714834" opacity=".57"/>
+ <path d="M-22 -30 Q-28 -25 -31 -21 M-44 -16 Q-40 -14 -35 -17" stroke="#fff5ed" stroke-width="1.3" opacity=".63" fill="none" stroke-linecap="round"/>
+</g>
+<g id="hair"><use xlink:href="#lock"/><use xlink:href="#lock" transform="translate(.8 .4) scale(-1 1)"/><path d="M-3 -28 Q0 -25 1 -23 L3 -28 L0 -29Z" fill="#956f60"/></g>
+<g id="cheek">
+ <ellipse rx="9.5" ry="5.8" fill="url(#blush)"/>
+ <path d="M-4 -1 l-1.6 2.6 M0 -1.6 L-2 1.7 M4 -1 L2.5 1.6" fill="none" stroke="#e9744c" stroke-width="1.25" stroke-linecap="round"/>
+</g>
+<g id="eye">
+ <ellipse rx="4.2" ry="5.2" fill="#472919" stroke="#3e281e" stroke-width=".8"/>
+ <path d="M-3 1 Q0 5 3 1 Q1 7 -3 2" fill="#985639" opacity=".75"/>
+ <circle cx="-1.3" cy="-2" r="1.45" fill="#fffef6"/><circle cx="1.6" cy="1.4" r=".64" fill="#eeb88c"/>
+</g>
+<g id="brow"><path d="M-5 -4.6 L4 -.5" stroke="#512e1e" stroke-width="2.05" stroke-linecap="round"/></g>
+<g id="closed"><path d="M-28 2 Q-21 10 -13 3 M13 3 Q21 10 28 2" fill="none" stroke="#4e291f" stroke-width="2.6" stroke-linecap="round"/></g>
+<g id="laugh"><path d="M-27 4 C-26 -3 -17 -5 -14 3 M14 3 C18 -4 26 -3 27 4" fill="none" stroke="#4e291f" stroke-width="2.7" stroke-linecap="round"/></g>
+<g id="wattle">
+ <path d="M0 10 C-10 9 -14 26 -6 26 Q-2 27 0 23 Q7 31 10 21 Q10 12 0 10" fill="url(#scarlet)" stroke="#76311f" stroke-width="1.9"/>
+ <path d="M0 14 L0 23 M-6 16 Q-9 21 -5 22 M4 15 Q9 20 5 21" fill="none" stroke="#a53624" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M-4 16 Q-9 20 -5 23 Q-4 18 -1 16 M3 17 L6 21 L7 19" fill="#ff9e66" opacity=".7"/>
+</g>
+<g id="beak">
+ <path d="M-10 9 Q-1 -5 10 9 Q9 11 0 15 Q-7 12 -10 9Z" stroke="#793915" stroke-width="1.85" fill="url(#gold)" stroke-linejoin="round"/>
+ <path d="M-8 9 L9 9 L0 14Z" fill="#cc631b" opacity=".73"/>
+ <path d="M-7 8 Q-3 2 1 4 Q-4 5 -4 8" fill="#fff0ae"/>
+</g>
+<g id="open">
+ <path d="M-8 9 Q0 26 8 9Z" fill="#8c3925" stroke="#73351e" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M-4 14 Q0 11 4 14 Q0 20 -4 14" fill="#ff9974"/>
+</g>
+<g id="stud">
+ <circle r="5.1" fill="url(#gold)" stroke="#54311f" stroke-width="1.65"/>
+ <path d="M-1.5 -1.6 L1.6 1.6 M-1.5 1.6 L1.6 -1.6" stroke="#99531b" stroke-width="1.15" stroke-linecap="round"/>
+ <path d="M-3 -1 Q-2 -4 0 -3" fill="none" stroke="#fff6cb" stroke-width="1"/>
+</g>
+<g id="patch" stroke-linejoin="round">
+ <path d="M1 -2 Q0 -9 3 -8 Q6 -8 4 -4 Q9 -8 9 -4 Q9 -1 5 -1 Q10 0 7 2 L1 1" fill="#a8b555" stroke="#493b24" stroke-width="1"/>
+ <path d="M-8 7 Q-6 -5 -1 -5 Q6 -3 4 2 Q3 5 -8 7Z" fill="url(#gold)" stroke="#74371f" stroke-width="1.1"/>
+ <path d="M-4 0 l2 1 M0 4 l-1 -2" stroke="#d7652a" stroke-width="1" stroke-linecap="round"/>
+</g>
+<g id="chest">
+ <path d="M-25 -19 Q-48 -9 -41 22 L-37 41 L38 41 Q46 -6 26 -19Z" fill="url(#down)" stroke="#593422" stroke-width="2.3"/>
+ <path d="M-34 -11 Q-6 13 35 -11 L31 -22 L-32 -19Z" fill="#ac6037" opacity=".33"/>
+ <path d="M-32 -9 L-21 -13 L-15 11 L15 11 L21 -13 L32 -9 L23 18 Q28 28 40 29 Q48 53 36 79 L-36 79 Q-48 53 -40 28 Q-27 27 -24 17Z" fill="url(#denim)" stroke="#3e2b24" stroke-width="2.1"/>
+ <path d="M-27 -5 L-21 10 M27 -5 L21 10 M-14 14 L14 14" fill="none" stroke="#a99680" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+ <path d="M-13 14 L-12 28 Q0 36 12 28 L13 14Z" fill="#5d5555" stroke="#33252a" stroke-width="1.4"/>
+ <path d="M-10 16 L-9 26 Q0 32 9 26 L10 16" fill="none" stroke="#f5dab1" stroke-width="1" stroke-dasharray="2 2"/>
+ <use xlink:href="#patch" transform="translate(0 22) scale(.8)"/>
+ <use xlink:href="#stud" transform="translate(-20 12)"/><use xlink:href="#stud" transform="translate(20 12)"/>
+</g>
+<g id="tail">
+ <path d="M-3 11 C-7 -7 3 -23 11 -19 Q14 -16 13 -13 C23 -21 30 -9 19 -1 Q28 -2 24 5 Q14 14 -3 11Z" stroke="#553020" fill="url(#down)" stroke-linejoin="round" stroke-width="2.1"/>
+ <path d="M6 7 Q8 -6 15 -9 L11 0 L19 -3 Q14 6 6 7" fill="#d2936f"/>
+</g>
+<g id="haunch">
+ <path d="M-36 -34 C-51 -8 -38 9 -21 12 Q-4 19 19 13 C42 8 49 -12 37 -34Z" fill="url(#denim)" stroke="#382522" stroke-linejoin="round" stroke-width="2.2"/>
+ <path d="M-38 -11 Q-26 -15 -16 -10 Q-30 -6 -36 -6 M-2 -9 Q-3 3 10 7 Q-1 7 -6 1 M26 -4 L36 -9 L31 -3" fill="#908181" opacity=".47"/>
+ <path d="M-32 -9 Q-20 -14 -10 -5 M26 -10 L33 -12" stroke="#978378" opacity=".43" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+ <path d="M-41 -6 Q-34 -1 -11 -3 L-7 7 Q-10 14 -23 13 Q-39 12 -41 -6 M41 -6 Q34 -1 11 -3 L7 7 Q10 14 23 13 Q39 12 41 -6" stroke="#362822" stroke-width="1.8" fill="#4a4145" stroke-linejoin="round"/>
+ <path d="M-36 1 Q-29 5 -12 2 M36 1 Q29 5 12 2" fill="none" stroke="#aa9082" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/>
+ <path d="M-32 7 Q-19 12 -9 6 Q-10 14 -25 11 M32 7 Q19 12 9 6 Q10 14 25 11" fill="#332b2e" opacity=".77"/>
+</g>
+<g id="foot">
+ <path d="M-5 -10 Q-5 -6 -6 -6 C-18 -4 -20 3 -12 3 Q-10 3 -8 2 C-10 8 -1 9 4 3 Q17 5 12 -2 Q10 -5 5 -6 L5 -10Z" stroke="#713917" stroke-width="2.15" stroke-linejoin="round" fill="url(#gold)"/>
+ <path d="M-8 2 Q-6 -1 -4 -1 M4 3 L6 0 M-5 -6 Q-2 -7 3 -6" stroke="#be6421" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M-13 0 Q-10 -4 -4 -4 M-4 3 Q-2 0 1 0" stroke="#ffe399" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<g id="seated">
+ <ellipse cx="134" cy="235" rx="52" ry="8" fill="url(#shade)"/>
+
+ <use xlink:href="#foot" transform="translate(110 229) rotate(-6)"/>
+ <use xlink:href="#foot" transform="translate(158 229) rotate(6) scale(-1 1)"/>
+ <use xlink:href="#haunch" transform="translate(134 211)"/>
+</g>
+<g id="wing_fold">
+ <path d="M7 -13 C-4 -17 -17 -1 -17 13 Q-18 27 -6 27 Q-1 33 6 28 Q14 30 14 23 C22 22 16 14 10 11 Q13 -8 7 -13Z" fill="url(#down)" stroke="#57301f" stroke-width="2.15" stroke-linejoin="round"/>
+ <path d="M-14 11 Q-11 -7 3 -8 Q-4 -5 -6 3 Q-1 1 4 4 Q-6 4 -14 11 M-14 15 Q-11 7 0 8 L-4 10 Q3 8 9 12 Q-5 9 -14 15" fill="#fff8ed" opacity=".84"/>
+ <path d="M-13 11 Q-3 5 9 11 M-6 27 L-9 22 M0 19 Q1 24 6 28 M7 16 L14 23" stroke="#c5825d" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+ <path d="M-15 18 Q-11 24 -7 24 L-8 21 Q-2 28 3 27 Q-3 30 -6 25 Q-12 26 -15 18 M7 26 L12 23 Q13 28 7 26" fill="#b57350" opacity=".4"/>
+</g>
+<g id="wing_reach">
+ <path d="M7 -15 C-6 -19 -26 4 -26 18 Q-31 31 -24 38 C-27 48 -17 49 -12 39 Q-3 45 0 33 C3 34 10 30 8 19 Q9 12 13 4 Q16 -10 7 -15Z" fill="url(#down)" stroke="#57301f" stroke-width="2.25" stroke-linejoin="round"/>
+ <path d="M-22 16 Q-24 10 -13 0 L-15 6 Q-11 4 -9 6 Q-18 8 -22 16 M-11 -2 Q-2 -13 6 -11 L-1 -7 L2 -6 Q-4 -6 -11 -2 M-26 28 Q-24 18 -12 15 Q-19 21 -19 25 L-20 21 Q-23 22 -26 28" fill="#fff9ee" opacity=".86"/>
+ <path d="M-21 16 Q-13 8 -9 13 Q-4 8 1 11 M-24 38 Q-22 33 -20 31 M-12 39 Q-10 35 -9 30 M0 33 L1 25" stroke="#c28260" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+ <path d="M-22 42 Q-19 45 -14 37 Q-19 46 -22 44 M-10 38 Q-4 39 -3 33 Q-3 38 -6 39 M2 30 Q6 27 6 19 Q9 27 2 30 M-8 -1 Q-4 -3 -2 -1 L-7 3" fill="#c97b50" opacity=".53"/>
+</g>
+<g id="wing_mouse">
+ <path d="M-7 -8 Q4 -12 14 -3 Q26 5 29 14 Q34 24 32 27 Q28 33 25 27 Q23 37 17 35 Q15 34 15 29 Q12 36 8 32 Q6 29 10 23 Q2 23 -5 15 Q-18 1 -7 -8Z" fill="url(#down)" stroke="#57301f" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M-6 -4 Q3 -10 16 3 Q6 -2 4 2 Q5 0 -6 -4 M10 21 Q16 5 25 15 Q16 13 15 20" fill="#fff8ec"/>
+ <path d="M10 23 Q11 15 18 13 M15 29 Q16 23 19 22 M25 27 L26 20 M10 4 Q14 6 15 10" stroke="#c5825d" fill="none" stroke-linecap="round" stroke-width="1.3"/>
+</g>
+<g id="wing_cheer">
+ <path d="M7 14 C-7 24 -26 16 -25 10 C-40 6 -39 -2 -33 -3 Q-48 -10 -44 -16 Q-42 -20 -35 -17 C-45 -30 -36 -34 -26 -27 Q-11 -18 2 -10 Q14 -1 7 14Z" fill="url(#down)" stroke="#57301f" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M-35 -26 Q-31 -27 -19 -17 L-25 -18 M-40 -15 Q-36 -16 -26 -11 L-36 -12 M-30 -1 L-18 3 Q-26 4 -30 -1" fill="#fff8ea"/>
+ <path d="M-35 -17 L-24 -11 M-33 -3 L-21 1 M-25 10 L-15 10 M-3 -7 Q-14 -9 -13 -3 Q-18 -3 -16 1 Q-20 6 -12 8" stroke="#bf7a57" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+</g>
+<g id="wing_sleep">
+ <path d="M-7 -9 C-24 1 -24 24 -10 28 Q-4 29 7 28 Q19 31 21 26 Q28 28 30 23 Q37 23 32 15 Q27 7 8 7 Q4 -10 -7 -9Z" fill="url(#down)" stroke="#57301f" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M-16 16 Q-10 6 8 7 Q14 4 26 12 M20 26 Q17 21 9 19 M30 23 Q26 17 20 16 M10 28 Q5 24 2 24" stroke="#c5835e" fill="none" stroke-width="1.35" stroke-linecap="round"/>
+ <path d="M-13 18 Q-9 8 6 10 L-1 12 Q5 11 9 14 Q-6 12 -13 18" fill="#fff7e4"/>
+</g>
+</defs>
+<g id="idle" transform="translate(0 0) rotate(0) scale(1 1)"><g id="idle-rear"><use xlink:href="#tail" transform="translate(169 143) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(134 119) rotate(0) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="idle-shade"><ellipse cx="102" cy="158" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="166" cy="158" rx="19" ry="4.8" fill="url(#shade)"/></g>
+<g id="idle-wings"><g id="idle-wing-L"><use xlink:href="#wing_fold" transform="translate(102 133) rotate(0) scale(1 1)"/></g>
+<g id="idle-wing-R"><use xlink:href="#wing_fold" transform="translate(166 133) rotate(0) scale(-1 1)"/></g>
+</g>
+<g id="idle-head" transform="translate(134 81) rotate(0) scale(1.03 1.03)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(0 0) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(-18 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(-18 1) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(18 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(18 1) rotate(0) scale(-1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+</g>
+<g id="left" transform="translate(268 0) rotate(0) scale(1 1)"><g id="left-rear"><use xlink:href="#tail" transform="translate(163 147) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(128 123) rotate(-5) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="left-shade"><ellipse cx="84" cy="186" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="161" cy="158" rx="19" ry="4.8" fill="url(#shade)"/></g>
+<g id="left-wings"><g id="left-wing-L"><use xlink:href="#wing_reach" transform="translate(101 142) rotate(0) scale(0.94 1)"/></g>
+<g id="left-wing-R"><use xlink:href="#wing_fold" transform="translate(161 132) rotate(1) scale(-0.94 0.91)"/></g>
+</g>
+<g id="left-head" transform="translate(120 87) rotate(-8) scale(1.03 1.03)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(-3 2) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(-19 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(-18 1) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(17 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(18 1) rotate(0) scale(-1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+</g>
+<g id="right" transform="translate(536 0) rotate(0) scale(1 1)"><g id="right-rear"><use xlink:href="#tail" transform="translate(174 147) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(139 123) rotate(5) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="right-shade"><ellipse cx="106" cy="158" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="178" cy="186" rx="19" ry="4.8" fill="url(#shade)"/></g>
+<g id="right-wings"><g id="right-wing-L"><use xlink:href="#wing_fold" transform="translate(106 132) rotate(-1) scale(0.94 0.91)"/></g>
+<g id="right-wing-R"><use xlink:href="#wing_reach" transform="translate(160 142) rotate(0) scale(-0.94 1)"/></g>
+</g>
+<g id="right-head" transform="translate(148 87) rotate(8) scale(1.03 1.03)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(3 2) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(-17 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(-18 1) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(19 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(18 1) rotate(0) scale(-1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+</g>
+<g id="mouse" transform="translate(0 282) rotate(0) scale(1 1)"><g id="mouse-rear"><use xlink:href="#tail" transform="translate(176 145) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(141 121) rotate(4) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="mouse-shade"><ellipse cx="108" cy="158" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="194" cy="173" rx="19" ry="4.8" fill="url(#shade)"/></g>
+<g id="mouse-wings"><g id="mouse-wing-L"><use xlink:href="#wing_fold" transform="translate(108 132) rotate(-1) scale(0.95 0.92)"/></g>
+<g id="mouse-wing-R"><use xlink:href="#wing_mouse" transform="translate(176 137) rotate(0) scale(1 1)"/></g>
+</g>
+<g id="mouse-head" transform="translate(146 84) rotate(5) scale(1.03 1.03)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(3 2) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(-17 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(-18 1) rotate(0) scale(1 1)"/><use xlink:href="#eye" transform="translate(19 3) rotate(0) scale(1 1)"/><use xlink:href="#brow" transform="translate(18 1) rotate(0) scale(-1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+</g>
+<g id="happy" transform="translate(268 282) rotate(0) scale(1 1)"><g id="happy-rear"><use xlink:href="#tail" transform="translate(169 139) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(134 115) rotate(0) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="happy-shade"></g>
+<g id="happy-wings"><g id="happy-wing-L"><use xlink:href="#wing_cheer" transform="translate(102 130) rotate(0) scale(1 1)"/></g>
+<g id="happy-wing-R"><use xlink:href="#wing_cheer" transform="translate(166 130) rotate(0) scale(-1 1)"/></g>
+</g>
+<g id="happy-head" transform="translate(134 77) rotate(-3) scale(1.03 1.03)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(0 0) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 6) rotate(0) scale(1 1)"/><use xlink:href="#laugh" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#open" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+</g>
+<g id="sleep" transform="translate(536 282) rotate(0) scale(1 1)"><g id="sleep-rear"><use xlink:href="#tail" transform="translate(169 159) rotate(4) scale(0.75 0.75)"/><use xlink:href="#chest" transform="translate(134 135) rotate(0) scale(1 1)"/><use xlink:href="#seated" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+<g id="sleep-shade"><ellipse cx="99" cy="176" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="167" cy="176" rx="19" ry="4.8" fill="url(#shade)"/><ellipse cx="134" cy="171" rx="55" ry="8" fill="url(#shade)"/></g>
+<g id="sleep-head" transform="translate(129 125) rotate(-8) scale(1.03 0.8858)"><use xlink:href="#comb" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#plume" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#hair" transform="translate(0 0) rotate(0) scale(1 1)"/><g transform="translate(0 0) rotate(0) scale(1 1)"><use xlink:href="#cheek" transform="translate(-31 11) rotate(0) scale(1 1)"/><use xlink:href="#cheek" transform="translate(31 11) rotate(0) scale(1 1)"/><use xlink:href="#wattle" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#closed" transform="translate(0 0) rotate(0) scale(1 1)"/><use xlink:href="#beak" transform="translate(0 0) rotate(0) scale(1 1)"/></g>
+</g>
+<g id="sleep-wings"><g id="sleep-wing-L"><use xlink:href="#wing_sleep" transform="translate(99 148) rotate(-4) scale(1 1)"/></g>
+<g id="sleep-wing-R"><use xlink:href="#wing_sleep" transform="translate(167 148) rotate(4) scale(-1 1)"/></g>
+</g>
+</g>
+</svg>

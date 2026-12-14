@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="116" height="76" viewBox="0 0 116 76"><defs><radialGradient id="shade"><stop stop-color="#572918" stop-opacity=".44" /><stop offset="1" stop-color="#692f18" stop-opacity="0" /></radialGradient>
+<linearGradient id="gold" x1=".27" y1="0" x2=".63" y2="1"><stop stop-color="#ffdc78" /><stop offset=".47" stop-color="#ffb747" /><stop offset="1" stop-color="#d87427" /></linearGradient>
+<radialGradient id="denim" cx=".34" cy=".32" r=".72"><stop stop-color="#696066" /><stop offset=".66" stop-color="#50474a" /><stop offset="1" stop-color="#332c31" /></radialGradient>
+<g id="foot">
+ <path d="M-5 -10 Q-5 -6 -6 -6 C-18 -4 -20 3 -12 3 Q-10 3 -8 2 C-10 8 -1 9 4 3 Q17 5 12 -2 Q10 -5 5 -6 L5 -10Z" stroke="#713917" stroke-width="2.15" stroke-linejoin="round" fill="url(#gold)" />
+ <path d="M-8 2 Q-6 -1 -4 -1 M4 3 L6 0 M-5 -6 Q-2 -7 3 -6" stroke="#be6421" fill="none" stroke-width="1.2" stroke-linecap="round" />
+ <path d="M-13 0 Q-10 -4 -4 -4 M-4 3 Q-2 0 1 0" stroke="#ffe399" fill="none" stroke-width="1.8" stroke-linecap="round" />
+</g>
+<g id="haunch">
+ <path d="M-36 -34 C-51 -8 -38 9 -21 12 Q-4 19 19 13 C42 8 49 -12 37 -34Z" fill="url(#denim)" stroke="#382522" stroke-linejoin="round" stroke-width="2.2" />
+ <path d="M-38 -11 Q-26 -15 -16 -10 Q-30 -6 -36 -6 M-2 -9 Q-3 3 10 7 Q-1 7 -6 1 M26 -4 L36 -9 L31 -3" fill="#908181" opacity=".47" />
+ <path d="M-32 -9 Q-20 -14 -10 -5 M26 -10 L33 -12" stroke="#978378" opacity=".43" fill="none" stroke-width="1.4" stroke-linecap="round" />
+ <path d="M-41 -6 Q-34 -1 -11 -3 L-7 7 Q-10 14 -23 13 Q-39 12 -41 -6 M41 -6 Q34 -1 11 -3 L7 7 Q10 14 23 13 Q39 12 41 -6" stroke="#362822" stroke-width="1.8" fill="#4a4145" stroke-linejoin="round" />
+ <path d="M-36 1 Q-29 5 -12 2 M36 1 Q29 5 12 2" fill="none" stroke="#aa9082" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round" />
+ <path d="M-32 7 Q-19 12 -9 6 Q-10 14 -25 11 M32 7 Q19 12 9 6 Q10 14 25 11" fill="#332b2e" opacity=".77" />
+</g>
+<g id="seated">
+ <ellipse cx="134" cy="235" rx="52" ry="8" fill="url(#shade)" />
+
+ <use xlink:href="#foot" transform="translate(110 229) rotate(-6)" />
+ <use xlink:href="#foot" transform="translate(158 229) rotate(6) scale(-1 1)" />
+ <use xlink:href="#haunch" transform="translate(134 211)" />
+</g>
+</defs><g transform="translate(-76 -172)"><use xlink:href="#seated" /></g></svg>

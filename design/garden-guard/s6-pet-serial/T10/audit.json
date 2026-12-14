@@ -1,0 +1,1018 @@
+{
+  "root": "tmp/checks",
+  "before": "S6-T10-before-1797183091876008600",
+  "protected_sha256": {
+    "design/garden-guard/asset_registry.json": "53b29dfa66c9cd6a388652993e5342d23e25400fd79c4024055a63e942030121",
+    "design/garden-guard/s6-pet-serial/T01/comparison.json": "310291b40183a756171355ab1a699f1c365a1c1c3916622968a37593807809e4",
+    "design/garden-guard/s6-pet-serial/T01/preflight.json": "135c9e104f327375e798b7e5dc68b447f339d77e0f8c535b8c4ae8b473bd97a8",
+    "design/garden-guard/s6-pet-serial/T01/README.md": "19385693d31ff93919945404890508b0145e9ab7ed9b22c2b2e6a45c07588682",
+    "design/garden-guard/s6-pet-serial/T01/reference/burst-a-1x.png": "3cdd446045639d5f2a1af19566057b89d059136c1a84c35a6cc335f43bcd365b",
+    "design/garden-guard/s6-pet-serial/T01/reference/burst-a-crop.png": "3c10f8ace970b7fb58f3f23cc28376feb4d487c4a6bc5e010fe253d08749c204",
+    "design/garden-guard/s6-pet-serial/T01/reference/burst-b-1x.png": "0ffb01a3d0199640ce69c7700ed289206ebd28ee4dfe3af86276b60d57a31b45",
+    "design/garden-guard/s6-pet-serial/T01/reference/burst-b-crop.png": "fc012c81227a606cac0a094eced4b99aa086bd26bb47240eb71f2f4c2041cdfc",
+    "design/garden-guard/s6-pet-serial/T01/reference/left-1x.png": "11f40195a42f1d0fe6edc5bc1c6021a98ee8009ebd26b5f05b8a7c4729b5b903",
+    "design/garden-guard/s6-pet-serial/T01/reference/left-crop.png": "fe78bedadcf7a0664d072515fe6289ac67b48a0cd1bea70ed11bb1c190f22d32",
+    "design/garden-guard/s6-pet-serial/T01/reference/pose-1x.png": "e735237700bf84bc56dfb81f73424a1c7034d1e3745a3dca76958f89d04d5e87",
+    "design/garden-guard/s6-pet-serial/T01/reference/pose-crop.png": "f2fb83d7452c3c52dd524835ba9f4ce7e6366e4c70c125b1259d85bfeb409a25",
+    "design/garden-guard/s6-pet-serial/T01/reference/result.json": "032684f8fd5075f6c3290f14df9f746c126c053d9b234db3af677bdd2f3f5a6c",
+    "design/garden-guard/s6-pet-serial/T01/reference/right-1x.png": "f2805cf61d534e94c2df904fb22c5e7a2af66f3d3c79af4022715cb8be3921e0",
+    "design/garden-guard/s6-pet-serial/T01/reference/right-crop.png": "9489bc0b5185cf4db2e4361daaf3d90606bef33cd43aa0775111a0b38dbe1fc4",
+    "design/garden-guard/s6-pet-serial/T01/reference/state-1x.png": "92ca1e2beda1d4dccf8d6bfd616a1d5b5524b601490037b141860907c9536d98",
+    "design/garden-guard/s6-pet-serial/T01/reference/state-crop.png": "58163ed8e86d39f7ca033c6f48c240cc0e6e4b3eea094d91a17c1242938e5309",
+    "design/garden-guard/s6-pet-serial/T01/run_t01.py": "df6c0d78da2c83b246021dbac46317a618420f1a087300e66f4fd5b1624eb992",
+    "design/garden-guard/s6-pet-serial/T01/typing_reference.gd": "5f2fb25edf7b4f6b35ac803597c5625f1f888b67563993f2ae15db0a0427be4f",
+    "design/garden-guard/s6-pet-serial/T02/A-1x.png": "a003ba2428d4878a34b6de4fc882e1aa1b04c60feaee965ab3cd2e11a9535990",
+    "design/garden-guard/s6-pet-serial/T02/A-crop.png": "55a98ce9fbd4aff033dcbd9feadcf9d8300eae98a4ac3123205d395b62ff1e1e",
+    "design/garden-guard/s6-pet-serial/T02/A.json": "001aa8d20dea1d37e81ce26ccda129606b2ea69a7af0c3ae27c4c7b1063c4d51",
+    "design/garden-guard/s6-pet-serial/T02/audit.json": "214e094b43871d8a6ec0334487f29c840f72ca80a7c119ea0dce29390c6fc2f4",
+    "design/garden-guard/s6-pet-serial/T02/B-1x.png": "75fc52e0e465d3e328c6e780bb7c9a6fe18a9b6f20048f2c9223b18cbb85710b",
+    "design/garden-guard/s6-pet-serial/T02/B-crop.png": "6c1030caaedcc03c913c9638ef97cdade0508523873b7c97e79fba976fb55ed5",
+    "design/garden-guard/s6-pet-serial/T02/B.json": "336e06fd8f414ab10d47976ccd5b36ff3acc452e3490f74aed399fa0672fc3e7",
+    "design/garden-guard/s6-pet-serial/T02/desk_proof.gd": "4da7a6cffc544b21d88e69b5a873511ecd1cdc631317bbc9773b1ab83602f21f",
+    "design/garden-guard/s6-pet-serial/T02/fog-A.svg": "3841623819f353266e3d32138fdd575b96bb631a742778eeab9a2682d7829e3e",
+    "design/garden-guard/s6-pet-serial/T02/fog-B.svg": "222d9b40a071ca4f6bce9f5f5a7dc93972b43d41942bd0db35fe43b91d9d9fcb",
+    "design/garden-guard/s6-pet-serial/T02/proof.py": "859f9a464cbcf5979f9b7eb18bb68ec22b18b12640778f4f73ea816832267fa1",
+    "design/garden-guard/s6-pet-serial/T02/README.md": "aa81ebad46ca2241baec63c161067705d89ec49e6ede3735ed9869dd06f0d28e",
+    "design/garden-guard/s6-pet-serial/T06/A-1x.png": "bf73050984a0c09ffb8c9953fbff4cc724735dbec4aaff175745d54e5edffcf8",
+    "design/garden-guard/s6-pet-serial/T06/A-crop.png": "1fb7d9bcdef18e393289d6bfb797db8f2683e6c7d97119c34a1b35a5e2f4392d",
+    "design/garden-guard/s6-pet-serial/T06/A.json": "b27299896bd612052fdd6644beb8911fcba0e485c85c2d5361113a96c121fbce",
+    "design/garden-guard/s6-pet-serial/T06/anchors-B.json": "5754c2a5ffabdd55813d823b5b823da37677ab59af0ede94b79a6266122b1646",
+    "design/garden-guard/s6-pet-serial/T06/audit.json": "f2acf41cd9a372314c0978ee8a3222c4f26739dbdf999d4277c165c54cdaa5d5",
+    "design/garden-guard/s6-pet-serial/T06/B-1x.png": "ad8163f2db4094c767c87118010167fb9e6aec1dfa8245bdb44d2edb4e224f67",
+    "design/garden-guard/s6-pet-serial/T06/B-crop.png": "06e033895f583ceb232069990f5f45103d9518f3914d7974fd195aafb255fac0",
+    "design/garden-guard/s6-pet-serial/T06/B-layers-1x.png": "1c70085032959836cd7cfc98ff208d2b53cd7e7fc62afd19c879ccff6f1f6c84",
+    "design/garden-guard/s6-pet-serial/T06/B.json": "e17705dfc1263968a3eeb4e47fed97b3444f2129859993bc20e910d1e2a1af20",
+    "design/garden-guard/s6-pet-serial/T06/chicken-A.svg": "6251a56b07b077d53c3d375dd6c5562b69a7c10496f9aad100daa2f29a1cb392",
+    "design/garden-guard/s6-pet-serial/T06/chicken-B.svg": "4613ecf95cb608592ede9099196d49f12ce568eefe32f3a0ae97cd9679e0c67d",
+    "design/garden-guard/s6-pet-serial/T06/desk_proof.gd": "342c809dfe2b0e0a577287e4daffdf876449fe31b4060713922bfc0596998cd5",
+    "design/garden-guard/s6-pet-serial/T06/proof.py": "63a63e42933f34fe0b3ee830c2595282896aef02ac6e32a2814e7cd3932b7372",
+    "design/garden-guard/s6-pet-serial/T06/README.md": "c1a0b77e3fdd5562f892a150d8c98159b04e32efbb0de39876e4982a8c1ff6d2",
+    "design/garden-guard/s6-pet-serial/T07/audit.json": "8d6d51584bf0ba6a4473be6db45be1198be602b08ab4b2d7cca52d8d722324e2",
+    "design/garden-guard/s6-pet-serial/T07/before-1x.png": "95b6cff7fc3cca9cc0a831def4d3d8e82f368c19ca1dd2f566f1218cfeef9c83",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_beak.svg": "79220e4446324cdb039fe84d8ce4586ced0275db40a61052e62729cdda16ec6d",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_bib.svg": "6cdef87208c659e4516d3976e54ae79959d0e8ff5bc696ed194cc340e05c4458",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_blink.svg": "146a961295698c30c7cf4fad77010fbf5f9a5b815a4bd169ca028fd314977da4",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_brow.svg": "750aac6bd0b08b25ff3b80a19695d6b1fb5c9992e1745273e50939fe2de2d60e",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_crest.svg": "9965d34fbe9b10b58a9d6c8aca56ab23e98274c16b9c0baa902e94831b042167",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_eye.svg": "613d2e8c0b14278ace56471c9683100d0f615318c7c14956e7472facd9f0de8b",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_face.svg": "3d5bbbf0a6dd1b6a21f61aa27d18f000b32915304d98085caea78c5609e7c9b9",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_hair.svg": "d4cf67e47caea11295e334fb662b47f43079066b6fd420283d454f8b311bdabe",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_seat.svg": "3387582688d1d75b64f46c5d97a9049ae082f83cd8eebf58db03bbc992ef011e",
+    "design/garden-guard/s6-pet-serial/T07/parts/chicken_tail.svg": "fcd62875c3e9a743d1c4c5240b91ad82a40ee77940498449fd7ff54ec14b11d9",
+    "design/garden-guard/s6-pet-serial/T07/pose-1x.png": "3728971c520bbe41b315a6af0e5baa57302f543921b609c53110ea56e5ea6cad",
+    "design/garden-guard/s6-pet-serial/T07/proof.py": "99d37856f2a1565ef37127ff5eccbf3215b6f184223f54ea283469b048cc29d9",
+    "design/garden-guard/s6-pet-serial/T07/README.md": "1ab947198dd2948891cbc59bcba24f08aa75df785e5db08a87598f893149dfd4",
+    "design/garden-guard/s6-pet-serial/T07/seat_proof.gd": "dbc663c2df6635c4b168cff1eaa5699cb98d95771930fc0cfed4693eb39480f8",
+    "design/garden-guard/s6-pet-serial/T07/seated-1x.png": "1b27e0841e3685dc65a01aeaead4e07b1ed584b42cdc248f32495f2a3ba07f8c",
+    "design/garden-guard/s6-pet-serial/T07/seated-crop.png": "2585785e302b5cbb888866da6eb6230b8e506e53ac734ecd85d41a1cf29aebda",
+    "design/garden-guard/s6-pet-serial/T07/seated.json": "9b738fe7d419823f984c009e304c6e17fc1cbdc56026218ec798d7b658967693",
+    "design/garden-guard/s6-pet-serial/T08/audit.json": "7ad1e4c331e732f8d77d0298a990fc54afa62222abf5006888624c244d416a25",
+    "design/garden-guard/s6-pet-serial/T08/burst-a-1x.png": "e9d94c115335984210c7f6f872cd235d049d01adc027eeec5b33962baceb850d",
+    "design/garden-guard/s6-pet-serial/T08/left-crop.png": "8867f379e3a8162b09bbc9879d4ec70ebdc7d2d3d49241a8d1e9c1b560d0c3ce",
+    "design/garden-guard/s6-pet-serial/T08/parts/chicken_wing_fold.svg": "441b6531aae7d7d8bd9313d1f5f33ff30ecdcad0a7b26664399eb0d7c73ee10b",
+    "design/garden-guard/s6-pet-serial/T08/parts/chicken_wing_mouse.svg": "d727bc489846135a82661c9e85f409682e7bbe4af070145102deb6fa0850f261",
+    "design/garden-guard/s6-pet-serial/T08/parts/chicken_wing_reach.svg": "92197e010c900ed8adfd7b0ac836a9b7807751b889caf6943f5c36a3fcc45ce8",
+    "design/garden-guard/s6-pet-serial/T08/pose-1x.png": "da3a3224e11005822b9fa291c8c2c39551de8af30cd00b674ebb0c8cb0a1a6e8",
+    "design/garden-guard/s6-pet-serial/T08/proof.py": "3b81f4f0ee4ff6659752a5024f90ecd38ea99a174250a3e7a312cc52bc96b57f",
+    "design/garden-guard/s6-pet-serial/T08/README.md": "1f498d84e82caf4704b68c7efa44d670e0226c4240756a093d980cfcdfcc21c2",
+    "design/garden-guard/s6-pet-serial/T08/seat-crop.png": "48eff63701842af504897d11cac1d00e5e6435465e42a13063853cb269b280cd",
+    "design/garden-guard/s6-pet-serial/T08/wing_proof.gd": "53e6ba78317e7ecd375fbaadf326390e408e9acee6c494764fbbea73fd3828bd",
+    "design/garden-guard/s6-pet-serial/T08/wings-1x.png": "6cb2348b28feb356648cbf65aedf0ca1a4fd77fd7fe81a1d2a8c136f5ed0aaf0",
+    "design/garden-guard/s6-pet-serial/T08/wings.json": "d4edce221892f19c152184a20a984a510b97d91ffc3a6537ee3f4f42cd369aa2",
+    "design/garden-guard/s6-pet-serial/T09/audit.json": "8acc6bd1240629da20a6c485434c9834dab77ff9bc7b00c3d95ae9ce0bb77d4e",
+    "design/garden-guard/s6-pet-serial/T09/before-state-1x.png": "557da08d42396190ca2e2703b2aa109f6e91cc3f9b2f61989dda878d6abc477a",
+    "design/garden-guard/s6-pet-serial/T09/burst-1x.png": "3beb6686ad98a9d687c115ca7558fa3ac5b432da400711732b8ab77cca31fb8f",
+    "design/garden-guard/s6-pet-serial/T09/cadence-1x.png": "bd15da5f6273837575ac875a1b59910a98a6bb3cd52f4a4698006bd0f05c9464",
+    "design/garden-guard/s6-pet-serial/T09/grid-1x.png": "0173b47cbae07c9838e9fd0f6d87876c32f3255fc717fd60d12f64fd067f689d",
+    "design/garden-guard/s6-pet-serial/T09/interrupt-1x.png": "01413bb105525050d1141520e49b5edce33e698e5b6a056c351b09b70d69f9a8",
+    "design/garden-guard/s6-pet-serial/T09/nap.json": "7016c650fd3314cc124b7c8a6e794b4cc32163c803019c3551917132fb2ac08c",
+    "design/garden-guard/s6-pet-serial/T09/nap_proof.gd": "3a243bc987e92b7d4c265d3b73aa84cb484fa964368327ed7a84a0053ef4a904",
+    "design/garden-guard/s6-pet-serial/T09/parts/chicken_nap_shade.svg": "c8f9750c1169c6729d624a496ac3c92c46431114bd2386802f9b9e75c796e1fd",
+    "design/garden-guard/s6-pet-serial/T09/parts/chicken_nap_wing.svg": "57b6eae0ae871f699f011cb012c969ee8d3fd4ca38921161343e4e2902a68824",
+    "design/garden-guard/s6-pet-serial/T09/pose-1x.png": "da3a3224e11005822b9fa291c8c2c39551de8af30cd00b674ebb0c8cb0a1a6e8",
+    "design/garden-guard/s6-pet-serial/T09/proof.py": "d0c98bbe105f9eafcfcd6e6d5c25c45fb4cac9bfddefbb6a32e0e89a10345eb3",
+    "design/garden-guard/s6-pet-serial/T09/README.md": "cf87cc33e2282ee707543f96ce911a8662275a1215810e71b520c15562e7c1c1",
+    "design/garden-guard/s6-pet-serial/T09/rest-1x.png": "359de5c716c7c7a6f19a4596a11fe4e346b1b1197eb982d775b6e60adf56d90e",
+    "design/garden-guard/s6-pet-serial/T09/state-1x.png": "7507fa4ccc64ea20984548d73f27979d7bf8455114197d2970f4fd406577906e",
+    "design/garden-guard/s6-pet-serial/T09/wake-1x.png": "8dded5428238884aa6cc6d482b039a0d0fad7b94807478d51367a4683f8d28f4",
+    "design/garden-guard/s6-pet-serial/T09/wings-1x.png": "6cb2348b28feb356648cbf65aedf0ca1a4fd77fd7fe81a1d2a8c136f5ed0aaf0",
+    "design/garden-guard/素材总登记表.md": "3ada639a005c0b7bc513ee42d4c2e2f1ef8ae20ecb8a934b86437054e9995685",
+    "game/assets/garden_guard_s5/life/claude/celebrate.png": "e12511160831fbb57aa99a637c5e131d27fe5f107272cd12e27081683cb80f82",
+    "game/assets/garden_guard_s5/life/claude/celebrate.png.import": "c7e2fd20e4849379636fcc84843c721e8302c14ad35e9b0787b0debf9363a34e",
+    "game/assets/garden_guard_s5/life/claude/drowsy.png": "e8480f49e11c5cac5d5982faf62f922833c8e707ec7568404045634df1360ec8",
+    "game/assets/garden_guard_s5/life/claude/drowsy.png.import": "b72c523cf89c3ab51dc1be5d96e5cea797953d91604dbb816e7445bad4fc697d",
+    "game/assets/garden_guard_s5/life/claude/eat.png": "16da44f17e9eecd565c6a7bff1337f392e7340dcd647004107c81a5abc58a2ab",
+    "game/assets/garden_guard_s5/life/claude/eat.png.import": "8d122fed16bffcd392649edc946fcc3f05393ae6c67163b4f3be73dab5815eb3",
+    "game/assets/garden_guard_s5/life/claude/held.png": "495febd6ebabba48c77e44f46153416a5dcdba862ce2b65bfcd84016d3081db3",
+    "game/assets/garden_guard_s5/life/claude/held.png.import": "8e7cd1bfabb1063dde7c4f6209ed89eb94f877012c0a3282f1b125be7361f010",
+    "game/assets/garden_guard_s5/life/claude/idle.png": "4837c88a2ac74f4e30fc92e4167e3101ff93b6571fead2d562e48263c7456dcf",
+    "game/assets/garden_guard_s5/life/claude/idle.png.import": "0db19f29246e5a0fd0d43a048d5ee2ae454d9b54dcd0bccd55c019a3834cc1b3",
+    "game/assets/garden_guard_s5/life/claude/land.png": "6515a10f6f50cb7a61841982d05414f7030ba47fa994eaab1d74f627023330ed",
+    "game/assets/garden_guard_s5/life/claude/land.png.import": "a98fc88f8cd100fc353dfb533d50cf7bb1479eeb4f9de9123e4c45dc2d342449",
+    "game/assets/garden_guard_s5/life/claude/pet_end.png": "570afe969ad4cc6486bc916d08cf036bd7c901694044283eed84b4452fcaa072",
+    "game/assets/garden_guard_s5/life/claude/pet_end.png.import": "db0f7b7c2d20d8f80181c97fc6bdd5af89b80a46424be161574ba9853cd317e5",
+    "game/assets/garden_guard_s5/life/claude/pet_loop.png": "905bf38e17313d4bc549c5464ca95a3939680bdb9db29e7367b4775e1723f328",
+    "game/assets/garden_guard_s5/life/claude/pet_loop.png.import": "7967257a1b9d7454fd825f631831b3b331fe6f798739a33950653ce76bbc1ef3",
+    "game/assets/garden_guard_s5/life/claude/pet_start.png": "7ef8fc1157c2a15a85ed61e46df155b21be5212bc3d0e535c18c15adee648dbe",
+    "game/assets/garden_guard_s5/life/claude/pet_start.png.import": "352484e95ff6f957ce46d15ae3624e804ff929ef19a2fe5bc3a79b086e913c4e",
+    "game/assets/garden_guard_s5/life/claude/play.png": "7f8cc3aaa32d7519e0a2ed964b3c3a82484399505b1eef07f50e487c5c091ba7",
+    "game/assets/garden_guard_s5/life/claude/play.png.import": "996e940c9cff84ff03db58f12ab6e8b848ef9a055de5d03bbe8dbb341a8542f0",
+    "game/assets/garden_guard_s5/life/claude/sleep_loop.png": "74c099a3057062516b3034677f4c0093c7fe18938f51e6315110e42ae9b7cb91",
+    "game/assets/garden_guard_s5/life/claude/sleep_loop.png.import": "8731af95123c869c0afdb6bd52e5a2311b132d23682eee245e51a91fc40b15e8",
+    "game/assets/garden_guard_s5/life/claude/sleep_start.png": "ea88d1865485ceacf68dfecf6df99058e7f56ea09318943a80731741ed9bf344",
+    "game/assets/garden_guard_s5/life/claude/sleep_start.png.import": "ef45d1e1d4b42ab2d28ef1eaeed226c08537ecb39718ea50ea2a69744cea646e",
+    "game/assets/garden_guard_s5/life/claude/wake.png": "025994b86324f7b2056b9edea764c0d17c006768e8bdebfabf065748307d3a4d",
+    "game/assets/garden_guard_s5/life/claude/wake.png.import": "2e9b252f746f61088509d81b647001277169c8fd94dd7d751b5a6035f3a584aa",
+    "game/assets/garden_guard_s5/life/claude/walk.png": "f9f93a42b1f3c15b7ace329592a6b3c0a0e8be97a4d238285f1e361ea410f68c",
+    "game/assets/garden_guard_s5/life/claude/walk.png.import": "489718ea767eeff64fa131d11dab1ec47afe8ef3214cf79d0986f549b5385352",
+    "game/assets/garden_guard_s5/life/deepseek/celebrate.png": "15a03b6d53777ca09b8fcf7eda6c43e60d17caa9fe6285ab67fe26a756c0a317",
+    "game/assets/garden_guard_s5/life/deepseek/celebrate.png.import": "379dd777fd75a99a132bd02a7980091d7fa282bf0588d9c4b1cfa75d823d8a66",
+    "game/assets/garden_guard_s5/life/deepseek/drowsy.png": "73df7cb537b877d87b174980dc6839adb770e41f416211dac58aedfb0dd803b5",
+    "game/assets/garden_guard_s5/life/deepseek/drowsy.png.import": "73aacfde043e86d29d0a0ea51c570769aafc9c349d862f5b992a49cfb9a90499",
+    "game/assets/garden_guard_s5/life/deepseek/eat.png": "d8224e52846febc11bc771f7d5aee50f45f998b522ca3ccde17835513cf5ad27",
+    "game/assets/garden_guard_s5/life/deepseek/eat.png.import": "756be4c2484fe727fb4beb77d8f3ca033db05d97b87ae58714704adfa28fe96d",
+    "game/assets/garden_guard_s5/life/deepseek/held.png": "8712803a76027994ffdbe7cc4e6d7ebfa21c48663551a153b21daa86ac5fefdb",
+    "game/assets/garden_guard_s5/life/deepseek/held.png.import": "774018f7a3a910dd29279e733780edafb254805769ee00780c1e24f90a81eec9",
+    "game/assets/garden_guard_s5/life/deepseek/idle.png": "2c081ce896a3b42e4df559aeece551e3d5cfb0674d71f08af94d27210bac6142",
+    "game/assets/garden_guard_s5/life/deepseek/idle.png.import": "8bc4101a8a07b379742d405d680816b401a61aa8bc6d56b953d9ac21ae067166",
+    "game/assets/garden_guard_s5/life/deepseek/land.png": "f770d26e18c545df1ace09de0e6838e8c6ecad7d6bce88b08162df509e7a88a4",
+    "game/assets/garden_guard_s5/life/deepseek/land.png.import": "11ad9189b1d401d93bdea86c110b3c7b5913ef2af0e2d1d9763f7a03579a1a89",
+    "game/assets/garden_guard_s5/life/deepseek/pet_end.png": "52e0b41dff462de44b602d527744dfda5447c34c55555374b8af4587dc315ee3",
+    "game/assets/garden_guard_s5/life/deepseek/pet_end.png.import": "91bdbb8729a3ca3d5f61460bbce6a31ea97c6a49c4345dc3105015c096e7cdab",
+    "game/assets/garden_guard_s5/life/deepseek/pet_loop.png": "a5e2b90bc2496487b77c229538a7bbe522cc82e3cb1641b39e08a7ad1b451ef8",
+    "game/assets/garden_guard_s5/life/deepseek/pet_loop.png.import": "b200235e9773cedfce08319306646f9f259d2ddfef68f904358fd75f70868a4a",
+    "game/assets/garden_guard_s5/life/deepseek/pet_start.png": "1bc441d476f0fedcc84d2af9b9b2538fe1add5f14ad3e24c69daf32e3f7ff8c6",
+    "game/assets/garden_guard_s5/life/deepseek/pet_start.png.import": "1bf88d4f577f06ec51ed36ad4c0260eb88cd7867166412c95585104406c5301d",
+    "game/assets/garden_guard_s5/life/deepseek/play.png": "06a7340d16a5de714fd58598e29085bfc63cc3b515813600a838d18d1ecfed80",
+    "game/assets/garden_guard_s5/life/deepseek/play.png.import": "d799361de8aba34404740b0a2bac7440941e71cf869e5ed178aef009ffcf78ec",
+    "game/assets/garden_guard_s5/life/deepseek/sleep_loop.png": "70b37e8ed6b1d130f50b2d8bbfbb972f4ca1904ed3a99537e2f90a0fa9b6db45",
+    "game/assets/garden_guard_s5/life/deepseek/sleep_loop.png.import": "8e1f56215a9303015b310c2ee0c9ae58852ca7c9042aad8a317f38ab4fb558f8",
+    "game/assets/garden_guard_s5/life/deepseek/sleep_start.png": "268c7934cf83296b8e1e2ea180765b132583c058d9b5635520062362066c763e",
+    "game/assets/garden_guard_s5/life/deepseek/sleep_start.png.import": "e58a3582c78d5ccba6d7fb4c8b0bd2fe3fd30cf7879d28a9513ddbb68badd4f6",
+    "game/assets/garden_guard_s5/life/deepseek/wake.png": "46b30f00e23dad6d97e9c51c30ead3ab1d788d3a7197c9c66f7d402a9a009e27",
+    "game/assets/garden_guard_s5/life/deepseek/wake.png.import": "28fbb4847b11a8d61f477a6f7ce1ba0a982c3949d46088e8f67fc3e0feb31b12",
+    "game/assets/garden_guard_s5/life/deepseek/walk.png": "cd80ffe8aab605990302b7264c9def98bb010082ffe9229579206668de6ea66a",
+    "game/assets/garden_guard_s5/life/deepseek/walk.png.import": "d782416aac67ae53b635a6b4b7635218bd346dbc7d160abbae0c2414573ef997",
+    "game/assets/garden_guard_s5/life/fog/celebrate.png": "752401e8241d5486242f1f0b4d220d9d9ecf2104172e5eeec0a417769afb4b1e",
+    "game/assets/garden_guard_s5/life/fog/celebrate.png.import": "c406b8791462369be5f0b527ff18c1c0a728ad393778d4ccd6dbd884c753393a",
+    "game/assets/garden_guard_s5/life/fog/drowsy.png": "157e513739fec63ae84a6efa22c61c184cbf01fdecb8585e29a6b2c6235738e8",
+    "game/assets/garden_guard_s5/life/fog/drowsy.png.import": "999c58f778453cf46cd83e0cad8ac940d25e0e335b6a045d512df825782f41c9",
+    "game/assets/garden_guard_s5/life/fog/eat.png": "037ba7d39e4a14db10c09acfc3959ab4f837cde929a45633793c724a8d841a00",
+    "game/assets/garden_guard_s5/life/fog/eat.png.import": "50302aa2006330678aa9105da4bc08788fc962884900261c5867004a0cec69c3",
+    "game/assets/garden_guard_s5/life/fog/held.png": "6db721eef847ef418f6623b9f74bdc940d31d0aefff542b7a9522d612e6124ac",
+    "game/assets/garden_guard_s5/life/fog/held.png.import": "e3c373b977f5cc8f09169bed809348637a1dd785aef04978cdfbb10f23a5e008",
+    "game/assets/garden_guard_s5/life/fog/idle.png": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
+    "game/assets/garden_guard_s5/life/fog/idle.png.import": "260b516771e0b77847796addb2e9fb1a2185d2aa2ef7d333480f21f281502cf9",
+    "game/assets/garden_guard_s5/life/fog/land.png": "e86861adaeabaef9809ea5d4cd97028f380b234392290b14080c9bc96a798e4f",
+    "game/assets/garden_guard_s5/life/fog/land.png.import": "2223d742a3e69d496b26afdd537394c0d678013322096e0c2d14c5561951bda5",
+    "game/assets/garden_guard_s5/life/fog/pet_end.png": "a9b7593d949a61d34a4e508466fface0bfc27d9f1dcc62643e2193f00c83e8dc",
+    "game/assets/garden_guard_s5/life/fog/pet_end.png.import": "c575ef7e87e11345813c0d70d06e82f5f5fa2564ce497231060469406f5c2a8a",
+    "game/assets/garden_guard_s5/life/fog/pet_loop.png": "6ae37be66325f364f90f6453e0ba4431671524ee96e18baf7395cc457c7f7b83",
+    "game/assets/garden_guard_s5/life/fog/pet_loop.png.import": "66e597e8a948ce49538af002f10671838168dcb684ada3e22da0625996576378",
+    "game/assets/garden_guard_s5/life/fog/pet_start.png": "4ec3a61cb331b4636422eb893ae8218cf633481e0bda0556e739b3e7263422b3",
+    "game/assets/garden_guard_s5/life/fog/pet_start.png.import": "c179735dad4647b44aeb95554d0e14ffa7883db58999166284130f5a8b9df5d9",
+    "game/assets/garden_guard_s5/life/fog/play.png": "94b04d6e1e6208151c8c8f580f1ae137f1ef4fa95e133acef87d756a23836519",
+    "game/assets/garden_guard_s5/life/fog/play.png.import": "42af28a46fd411c1c2fefdaf6c32ec739d3d19eef64aceeb78f9713b76647b1e",
+    "game/assets/garden_guard_s5/life/fog/sleep_loop.png": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
+    "game/assets/garden_guard_s5/life/fog/sleep_loop.png.import": "cbca420a4252118fa574a6e4593f54b903c20fd76f46bbfa82fef7503cb054cc",
+    "game/assets/garden_guard_s5/life/fog/sleep_start.png": "00cf0068900a52af466b3c22303d54c4754b77756b5455156969e03530e9ba62",
+    "game/assets/garden_guard_s5/life/fog/sleep_start.png.import": "309d03d8660a430a5327153c653e32c9ec0443da81e855249f66c47858e93e11",
+    "game/assets/garden_guard_s5/life/fog/wake.png": "d5be8e0362559c3ebb05ea63523ca030299370887212009f2fca133fdd32f578",
+    "game/assets/garden_guard_s5/life/fog/wake.png.import": "0c259bff0ad111f588100d5f3f1a6f253c8a6e6780e31ca6ea1ad58f37f037ec",
+    "game/assets/garden_guard_s5/life/fog/walk.png": "5f4b886150dd36977795ff4c512b55c67a4bef769ae91f153550fa0266c35c3f",
+    "game/assets/garden_guard_s5/life/fog/walk.png.import": "7b140c356eb741334162899edd0e99727990d1dfa46908a6fdf2ea70bbfdbe82",
+    "game/assets/garden_guard_s5/life_hd/claude/celebrate.png": "48d792919970a618e5241cf8a6ff90a24b0fa5e5411ff6e769742bc6ae1db645",
+    "game/assets/garden_guard_s5/life_hd/claude/celebrate.png.import": "eaa54ff98acd9eef0f41e12dc812ec673ff22b6f73e5b706d6b18b2cf37f45c7",
+    "game/assets/garden_guard_s5/life_hd/claude/drowsy.png": "2a7fd18401c40204455071099862ab465deebe4a8fed3fef95d3ffcfaf832304",
+    "game/assets/garden_guard_s5/life_hd/claude/drowsy.png.import": "f8e781c256042316ee431852b1e0df84c81bb2efe6b916b7c663dc9e67aefa99",
+    "game/assets/garden_guard_s5/life_hd/claude/eat.png": "10c1f91bb74aebc66342fc77828dc2ac3a009eb69d26ebbf3bd57b765b42e91a",
+    "game/assets/garden_guard_s5/life_hd/claude/eat.png.import": "98d740f37280872ac5fa195e18a67dc63828e2685b18771a8124126a5e5dae34",
+    "game/assets/garden_guard_s5/life_hd/claude/held.png": "1d6e2056e7b846e4701a1120c63163310c5223b0c3802b40ee704178f9e4f51f",
+    "game/assets/garden_guard_s5/life_hd/claude/held.png.import": "1b687fe1bcb7090f7ea85f7a8b3b753097e20a4b7458783b3ce342e64d508d87",
+    "game/assets/garden_guard_s5/life_hd/claude/idle.png": "947aa8950f923fff3839161d0df06ce7e5ab9575bbb2a3adaed10ff457881f15",
+    "game/assets/garden_guard_s5/life_hd/claude/idle.png.import": "adcd9d44a1ba5cd7161cc8e51f422ab3f626c039c325ec65a27b893d38c54e46",
+    "game/assets/garden_guard_s5/life_hd/claude/land.png": "cf785d438422626fa42f5bbcf0de15d8cdb3d7c9263441c009f387dae7449dc6",
+    "game/assets/garden_guard_s5/life_hd/claude/land.png.import": "c84332aa7434815e74f66f4fc39d242054c4d0e8a3f862b308cf4c64566b7798",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_end.png": "f4d04eed7596b71180657d488112dc9b74af2b256e8f44b2ef0f7a4d9b7555a5",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_end.png.import": "6a560ba5fa986deaf91da840ac504de15bb36715469250620d46778c21f2fc9c",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_loop.png": "69ede85d772d1e4e4d2ca07cf67e10f472cea90848f57cc1f36ef8125cb02c56",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_loop.png.import": "bc36ca5f6c9db1e8c3a7eeffdfb53d3c333a89bf1f8cecee4facf9039a7c9bfd",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_start.png": "991beda8e38995727e7ff7eaafe2da2b0d63d53d0e404a3e1c935803f0a13925",
+    "game/assets/garden_guard_s5/life_hd/claude/pet_start.png.import": "a9af2e8cf693b46e4d079027b8bd8589a4265c843523044c1cfb12743b4e43f9",
+    "game/assets/garden_guard_s5/life_hd/claude/play.png": "3000a7995adc57c9ec4170d4de4c809d8187d8d810bdc96a5ed25084292f91eb",
+    "game/assets/garden_guard_s5/life_hd/claude/play.png.import": "d21e8c3c9334a98fb0499abdb7d1380bb7f684f132203ee66ba2f259a490cf1a",
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_loop.png": "b23e169b2c5e6980dad5ed3949ba37dc73bd5932ac0796ed1fad52f9b87c33ab",
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_loop.png.import": "864244ca598bd7dd595c9635fe823a519eb0f9302cee6262d7f4c5b493ca9616",
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_start.png": "35b5e9961ee7deb521eb41cf67d15b9fa8bedc8822c47f99e50cf7689a457f3e",
+    "game/assets/garden_guard_s5/life_hd/claude/sleep_start.png.import": "ad78b8b2c95a592769e88474debcd20ff779e9c0ed962be129b90809c002e51a",
+    "game/assets/garden_guard_s5/life_hd/claude/wake.png": "9443e5bbf54d215351c3b97d18b7c654180d0651ba05cd2f0708648714b99f17",
+    "game/assets/garden_guard_s5/life_hd/claude/wake.png.import": "b30b4d7fbfa1cdee4596764ba27006482d73568f92bbe9abadfa468e68cb195a",
+    "game/assets/garden_guard_s5/life_hd/claude/walk.png": "7612688f9197fcbe2a70ca59bbc10ed03da2045167fe901fee3087ef08c1e274",
+    "game/assets/garden_guard_s5/life_hd/claude/walk.png.import": "a1951dd917654af094370b22fcab5b763957fadae6ccc2bcd3bd679a0e7ca43a",
+    "game/assets/garden_guard_s5/life_hd/deepseek/celebrate.png": "f81cbb2623ece23a734ae72adba23cb7398323779a6cd528727bbd2604d61bfd",
+    "game/assets/garden_guard_s5/life_hd/deepseek/celebrate.png.import": "4f0f68dce785b5f15281671b2432ea5b6651fb10ab999105d94db56b5166fba1",
+    "game/assets/garden_guard_s5/life_hd/deepseek/drowsy.png": "f9779d4630d364987e4534493ef71ffd430a70cfbda52a42d5617e9d2cb22fe4",
+    "game/assets/garden_guard_s5/life_hd/deepseek/drowsy.png.import": "aa904dbde487c167140a99a3c88dd9f28a04e629892a94ead8d52c00c8ebc164",
+    "game/assets/garden_guard_s5/life_hd/deepseek/eat.png": "6972ed3170048ab382f70e59a123fc6cf9139cbf234861f333cfb0114e59645e",
+    "game/assets/garden_guard_s5/life_hd/deepseek/eat.png.import": "27e6727c84a2efdd5a646f48b1b09568dd0ac3c2a16f6d7e2c930e3af0eaf84e",
+    "game/assets/garden_guard_s5/life_hd/deepseek/held.png": "870955f72761d2998602d0f48884b3edacb1b4a5720369bf2ccdbdeb452b7a33",
+    "game/assets/garden_guard_s5/life_hd/deepseek/held.png.import": "693676f3acdfca6beb98dc454f8b9d1525d19396fd9c4e06d6697ed6967149fe",
+    "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
+    "game/assets/garden_guard_s5/life_hd/deepseek/idle.png.import": "4eb2bf9cace2c2e7fa4d0dc79df852b92c3e8c43c6a66c50c4be371d6302b8aa",
+    "game/assets/garden_guard_s5/life_hd/deepseek/land.png": "fc94b1fc1cbb8f3bf0f990faf84d670482959849114f246ed644f723477129f7",
+    "game/assets/garden_guard_s5/life_hd/deepseek/land.png.import": "0644143aa1f85a59887758813353bd57d51b30231b9b8f62255a11892dd49d7c",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_end.png": "39225b1d5e0e0a2f25af151ec2130a8f00fb89f33b033189a963e8f82f15463e",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_end.png.import": "fc48cce421d5c541ee1941ad3a7f533f8998d55f2bd2ee260bbdfb9a5be5cbe0",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_loop.png": "40ff63f47ebe2aafdcbcb15b9b86513ae67ba478bc0f29b4b4643f4f97da2894",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_loop.png.import": "58bc46eae824dc4a0ad6f8b020ca7c9fd3b5c12fa764cd09b65a30f469e6ebdf",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_start.png": "ae205cd5b94edc0438d396faba86a7d9041a4a52e4b0865ada564ffe34769564",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_start.png.import": "152604fe4315c35f42c63642840b2224fdd8825103e8b3675a8b660d7007dcef",
+    "game/assets/garden_guard_s5/life_hd/deepseek/play.png": "a3537e2571357e2cfec52e6d4f82dd80df3259a721345485c377425ea16c7412",
+    "game/assets/garden_guard_s5/life_hd/deepseek/play.png.import": "ae18ae03fb7baec36afbdfda885a829e57cf237803cb5732471284dc36b31118",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png.import": "2d99b99d08232e3d73405e5ff812ef65400b65599bb6dcf1ce794f49e5fc3634",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_start.png": "9665008003fcd0df4575bce8a028e5817763a3d01d8d61d8b42cabb0294543c0",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_start.png.import": "72c1840bff5efaad9bda03716235db13a8da47c8797151b257bcbc7e9838b024",
+    "game/assets/garden_guard_s5/life_hd/deepseek/wake.png": "a1aee0523c42c36dd29d2a0fb820bf8b9515eb2293c030aaf15aa30b8d2434d2",
+    "game/assets/garden_guard_s5/life_hd/deepseek/wake.png.import": "708b23b1fce969b28076eef9c11e879918d0f22c28dfce10db8d3d69c5c84323",
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84",
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png.import": "01129d1bc5c287979c82d3b9aafea2db254957b445325df1f594d776908882a9",
+    "game/assets/garden_guard_s5_typing/body.png": "a89216dc8e9e7bbc959d8c445ef1c8f581873228cf99d9d3c8738f9cecc13029",
+    "game/assets/garden_guard_s5_typing/body.png.import": "95502fa6fef84c24465131a6f7debd23fa948744d2b002dd32db2557c9f8af39",
+    "game/assets/garden_guard_s5_typing/eyes_closed.png": "bfba17cde7b58a1119dcc6ca9b49a7a89e35536ac13dcc3cd9c51fa73d87ca69",
+    "game/assets/garden_guard_s5_typing/eyes_closed.png.import": "b43c6ac4d0c47b9f952fca7bc497380e0fc71d4b52b75c855da1c04b65fcd7d0",
+    "game/assets/garden_guard_s5_typing/eyes_open.png": "2d936f544fad61b014541f895146b167828ce7a0a6e6c39c6d3d7e757f03c4ee",
+    "game/assets/garden_guard_s5_typing/eyes_open.png.import": "664f4c7ba162f1534965f5d9bd61aca8be1fee494031fe081519714c4a9206b9",
+    "game/assets/garden_guard_s5_typing/head.png": "fb0392bf1393a10b5128528361c7596e3a6945890208789ba8b5c4617e7a4840",
+    "game/assets/garden_guard_s5_typing/head.png.import": "f2699c3c4d9bd24a7390a00073abe382b155ec175b8c7302fd9a0a04942cc008",
+    "game/assets/garden_guard_s5_typing/KUROCAT-LICENSE.txt": "4701f92a154a83f462ebbe3fcae7749f70e229c3290cc5a7b886f0aef2768012",
+    "game/assets/garden_guard_s5_typing/left_fore.png": "a7764c9ca52d6d1980e3f85f423b6a256b036979cb2d45864156419e6d805152",
+    "game/assets/garden_guard_s5_typing/left_fore.png.import": "a69e331f645256c6b300f7b08f3ca753540646152d310a7c94333aaf00f341e1",
+    "game/assets/garden_guard_s5_typing/left_upper.png": "75505a6ba162378b8f93119090168abd462f3b35cd71d27cc95f5d7497249135",
+    "game/assets/garden_guard_s5_typing/left_upper.png.import": "0eecb029e5c976100025feefbf21f2e81918893903e6e4104e5a16936446286d",
+    "game/assets/garden_guard_s5_typing/right_fore.png": "f783a8cc92bd234158db35850983ca89573c3fae58e73ae9bd20a4a4812b06a5",
+    "game/assets/garden_guard_s5_typing/right_fore.png.import": "329d13909b9d4feee4579bab8d0bfb147e175779ce268e8b413a645567836f93",
+    "game/assets/garden_guard_s5_typing/right_upper.png": "0d05352ca1389ac5830540726c491a04ecc2271d045b7f2c13d65ecc3f4f79a7",
+    "game/assets/garden_guard_s5_typing/right_upper.png.import": "c11ffde644c312e0924c47163902d152290b3bd7eb96a3f84c795ce534046283",
+    "game/assets/garden_guard_s5_typing/slender_blink.png": "117cadc51d614bc296df58fb87048f047e184b0cf4371633e660fda83d21adb0",
+    "game/assets/garden_guard_s5_typing/slender_blink.png.import": "0db494ab04aa84d81871a1aaa60e08e393ccbc2afe453ba1d88d1dfc8d9c878a",
+    "game/assets/garden_guard_s5_typing/slender_body.png": "d289a108658e56481e8923cbfd3ef8b617233fde968ae20cedd85440d39181e6",
+    "game/assets/garden_guard_s5_typing/slender_body.png.import": "945f0fe59145fde0f7923194fd1f8f5a6360fc49b7073d8ae8e11794df3e86c7",
+    "game/assets/garden_guard_s5_typing/slender_head.png": "fd589f7ad38eef9c6f98fff8697642ebb2bcaee3a9de4133b091a54e8f30a10f",
+    "game/assets/garden_guard_s5_typing/slender_head.png.import": "8b431374f70f528c35ea96dd14c8b8ffb4fb3cacd9c9649eec9141df207df688",
+    "game/assets/garden_guard_s5_typing/slender_sleep.png": "4452169f6a4f475c9db1a720f175760b96a73b8074992eb30efb8253e6c096e6",
+    "game/assets/garden_guard_s5_typing/slender_sleep.png.import": "ac9539f69ca7c53767956a6d2c48f3f3bb1951167f51ff5806e5b2e3f866c083",
+    "game/assets/garden_guard_s5_typing/slender_tail.png": "7c08fbd12f03cbf229933d6c8de1c72180ad7730e91464133b79d2a4c6f2ea87",
+    "game/assets/garden_guard_s5_typing/slender_tail.png.import": "0e48cff1c06ab9fdb0ca495faa0ee25f83b9eeb856f4f616d662e68e2a089bfd",
+    "game/assets/garden_guard_s6_typing/chicken_beak.svg": "79220e4446324cdb039fe84d8ce4586ced0275db40a61052e62729cdda16ec6d",
+    "game/assets/garden_guard_s6_typing/chicken_beak.svg.import": "cce5147f5a3ea508b722b91d3127d59a4b55caa0156a6ba0da9aa963a066dce7",
+    "game/assets/garden_guard_s6_typing/chicken_bib.svg": "6cdef87208c659e4516d3976e54ae79959d0e8ff5bc696ed194cc340e05c4458",
+    "game/assets/garden_guard_s6_typing/chicken_bib.svg.import": "d5c1479a825d275fb2cf8f62a7ecdc930fb80154c6f260a5643c45b7aa8eef5e",
+    "game/assets/garden_guard_s6_typing/chicken_blink.svg": "146a961295698c30c7cf4fad77010fbf5f9a5b815a4bd169ca028fd314977da4",
+    "game/assets/garden_guard_s6_typing/chicken_blink.svg.import": "77c0bf6053d9aa13a50acfa7d2362bac02aac6b7fb2b8adba2192fe1a5ad4b44",
+    "game/assets/garden_guard_s6_typing/chicken_body.png": "c5b673ec0c5daec472a1032418ee16ec06123535ab1ac56437417a607df80156",
+    "game/assets/garden_guard_s6_typing/chicken_body.png.import": "319c989fab872c83c41d0bf50b28248df1275e1f30028dc09ca64b09b137bb59",
+    "game/assets/garden_guard_s6_typing/chicken_brow.svg": "750aac6bd0b08b25ff3b80a19695d6b1fb5c9992e1745273e50939fe2de2d60e",
+    "game/assets/garden_guard_s6_typing/chicken_brow.svg.import": "92c8e2660eb88e48d90f04d852fef3bf756339b4e8f6a82b06507740f8e1a944",
+    "game/assets/garden_guard_s6_typing/chicken_crest.svg": "9965d34fbe9b10b58a9d6c8aca56ab23e98274c16b9c0baa902e94831b042167",
+    "game/assets/garden_guard_s6_typing/chicken_crest.svg.import": "7fa0197198c8aa07252902a56e9e511f44e59fdb7c22db062625ffc765a5cd02",
+    "game/assets/garden_guard_s6_typing/chicken_eye.svg": "613d2e8c0b14278ace56471c9683100d0f615318c7c14956e7472facd9f0de8b",
+    "game/assets/garden_guard_s6_typing/chicken_eye.svg.import": "3bc0a6cb9d3972896a88de09851fc084e22a9bd3fac98cd258639fb4129f57c6",
+    "game/assets/garden_guard_s6_typing/chicken_face.svg": "3d5bbbf0a6dd1b6a21f61aa27d18f000b32915304d98085caea78c5609e7c9b9",
+    "game/assets/garden_guard_s6_typing/chicken_face.svg.import": "677b3fb4e22c979332349398bc1a067858c1208f3656d3481b2b956933b2fbf4",
+    "game/assets/garden_guard_s6_typing/chicken_hair.svg": "d4cf67e47caea11295e334fb662b47f43079066b6fd420283d454f8b311bdabe",
+    "game/assets/garden_guard_s6_typing/chicken_hair.svg.import": "97499d52d13f34c7c2564f671233a626d7669b989e672732dbc1ffc72e271e4c",
+    "game/assets/garden_guard_s6_typing/chicken_nap_shade.svg": "c8f9750c1169c6729d624a496ac3c92c46431114bd2386802f9b9e75c796e1fd",
+    "game/assets/garden_guard_s6_typing/chicken_nap_shade.svg.import": "bbe0e99753112e03c3435e4d24b9c3c022784959724ab8de247f5920ce479f0b",
+    "game/assets/garden_guard_s6_typing/chicken_nap_wing.svg": "57b6eae0ae871f699f011cb012c969ee8d3fd4ca38921161343e4e2902a68824",
+    "game/assets/garden_guard_s6_typing/chicken_nap_wing.svg.import": "d7665bea5c6e7ba8904af86421a36ddc317a87790ac729491f76de8035ef44b5",
+    "game/assets/garden_guard_s6_typing/chicken_seat.svg": "3387582688d1d75b64f46c5d97a9049ae082f83cd8eebf58db03bbc992ef011e",
+    "game/assets/garden_guard_s6_typing/chicken_seat.svg.import": "69c633871ede945d1447b4ada27ffee52eae2e879400b67a13ec6d9f179d3dc4",
+    "game/assets/garden_guard_s6_typing/chicken_sleep.png": "a1437a5a804071389adeab14ab49cdda1593165e9dec58fb794d8359c9b8172e",
+    "game/assets/garden_guard_s6_typing/chicken_sleep.png.import": "61368a23559dcf5cc7f932e482ee2adfbfff207e1510112e78d21d49e485b2ce",
+    "game/assets/garden_guard_s6_typing/chicken_tail.svg": "fcd62875c3e9a743d1c4c5240b91ad82a40ee77940498449fd7ff54ec14b11d9",
+    "game/assets/garden_guard_s6_typing/chicken_tail.svg.import": "8a04f6352cecce599b2bae72b38268a6d15225215528b366b76efa30c52b7b55",
+    "game/assets/garden_guard_s6_typing/chicken_walk.png": "11baa5feeae359753ec392428ca0e2e47d67872e01c932ccad9796bf0ddff303",
+    "game/assets/garden_guard_s6_typing/chicken_walk.png.import": "3828ac04682e2c2971966d065f104e81ea1013e3b2d7db3f23290c3a6f63d2c8",
+    "game/assets/garden_guard_s6_typing/chicken_wing_fold.svg": "441b6531aae7d7d8bd9313d1f5f33ff30ecdcad0a7b26664399eb0d7c73ee10b",
+    "game/assets/garden_guard_s6_typing/chicken_wing_fold.svg.import": "fefba1e74ad4847a69c7e1d8455ca241747ce5e87c6f1dc4bb0793e8d9fec30c",
+    "game/assets/garden_guard_s6_typing/chicken_wing_mouse.svg": "d727bc489846135a82661c9e85f409682e7bbe4af070145102deb6fa0850f261",
+    "game/assets/garden_guard_s6_typing/chicken_wing_mouse.svg.import": "ed76b748981b9b6670dbeb1bbc2f563a8f1bea72ed0d27ee0d7c642077a1fc2d",
+    "game/assets/garden_guard_s6_typing/chicken_wing_reach.svg": "92197e010c900ed8adfd7b0ac836a9b7807751b889caf6943f5c36a3fcc45ce8",
+    "game/assets/garden_guard_s6_typing/chicken_wing_reach.svg.import": "0bd8bd3271d56bb90a0b733d80b3f7ad806814e4c95def1822e877e6900ddc50",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg.import": "9b604a97950776e00222e1e857217a8806c3654ef65eb17a177097014ae117b2",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg.import": "af299ddcb7a3c10166e569c29ab085311e371079544f1b80e0440fcc22d8d349",
+    "game/assets/garden_guard_s6_typing/fog_body.svg": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+    "game/assets/garden_guard_s6_typing/fog_body.svg.import": "b9d58aaa3dfe012900652e3a5a231b6cda16563a0e0b74e2cebbd6f5695c1660",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg.import": "9cc15996a2174d9ce6367c532228dc0b502009983636bc4d33d65cb4c14b662b",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg.import": "022a5c71bb167e5aeeb02ec5b5ad732c3de48f5ccd2d43048e2ceff76dae8107",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg.import": "6ca0405821ae27fa6fe34515f55123047a5e9c119cfeccb348e8700ef8402947",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg.import": "dd7ea68216cd518b14e62c9e9f5c67fdc034eb447cd9ed1a1f71ad90ecaae1e7",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg.import": "e715287d81057814fe1f8e4f4161cd74cd2049368ea007c6a5a68afd6daa653b",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg.import": "46cdf7cc75a9f1986024c3cd97b97ff4c1517d196a1ed11ec93ece45eab4e860",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg.import": "c844d19fc8467904b7df1e4e61481111c335bb37fda67f686db6f5fd2fbd9b9b",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg.import": "4af08c83090bba0a1350baa88f76a2f7b078ab90ec0a9d0dd9e4a512941e4477",
+    "game/data/art_library.json": "393684cbfacb1c7e957980fccfb18e73ca732e0e6593acbee850c74c002821c6",
+    "game/data/s5_typing_keyboard.json": "94643107ef91b2f1fde3758d25aae83d1474bbe6deafd9ee573986370956be3c",
+    "game/data/s6_typing_actors.json": "10a4988e4c7e6f3d0a5e6022459968e1fdc11e9df4ea2749a693f1e404f90b33",
+    "game/scripts/garden_guard/desktop_view.gd": "6127e65d42387b23b9953b67b7569c0fe0aa2ae64dc9b9663e2ebd84b1ae9c9d",
+    "game/scripts/garden_guard/s5_app.gd": "32b37316624f9da96f4d9ef890024c6bf9e0de48d24340ec4d360da2eb641afc",
+    "game/scripts/garden_guard/s5_typing_view.gd": "aa9cadd4aca10fc73cc2e03c82e4f4e171e9d35f7d435906927431f7006f3729",
+    "tools/build_s6_typing_art.py": "899ffe5c1f54c05aaf337b1980750f9ed1d8bcd07ba8453cb04613f2f44c770c",
+    "tools/policy_garden_guard_s6_typing.json": "c76a340040bd5ac066535d4a6986283183a8e9ec21779eec207e900b84c68960"
+  },
+  "companion_art": {
+    "total": 70,
+    "tracked_in_git": 70,
+    "changes": []
+  },
+  "references": {
+    "design/garden-guard/s6-pet-serial/T01/reference/result.json": "032684f8fd5075f6c3290f14df9f746c126c053d9b234db3af677bdd2f3f5a6c",
+    "tmp/checks/S6-T01-1797179999300139800/result.json": "547ce54dbd54d7e6962b5056e73170cc7d6ae3db8bb0f42db32f47538f21c71a",
+    "tmp/checks/S6-T01-1797182883425778500/result.json": "ae218dda88d8a8ab3c73e5e465e0f1bdc1b8aca227818e3528353579ca339943"
+  },
+  "scripts": {
+    "accepted.json": "db2d69f7d09b545a009fab24176ae0829892e6f6b943d538c43c5afe8a63c6e7",
+    "native_scale.gd": "f1d2f098a05105a50b4ec4067cac6df53f2ac7ed2ba4c359584bab5e0e91742a",
+    "proof.py": "7b57be7f9bc4f5fd2552f5863c5629265a68bee68cca69e7eb7ba9e8a574531f"
+  },
+  "excluded": {
+    "S6-T10-100-1797183239996120500": "probe parse error before captures",
+    "S6-T10-100-1797183253380717500": "old moving tail reached the inner edge of original left-leg test",
+    "S6-T10-100-1797183313685580800": "initial success before fixing native image size measurement",
+    "S6-T10-50-1797183327494285900": "initial get_size() on texture gave 67x71 while physical readback was 134x141",
+    "S6-T10-50-1797183612038458500": "pass during interrupted suite",
+    "S6-T10-75-1797183624172759400": "pass during interrupted suite",
+    "S6-T10-100-1797183636855295100": "failure: one fog revisit SHA, no raw frame retained in early check; 180 matrix frames matched first run",
+    "S6-T10-handoff-1797183705917143800": "diagnostic probe parse error"
+  },
+  "runs": {
+    "50": {
+      "A": "S6-T10-50-1797183470462689600",
+      "B": "S6-T10-50-1797183755669416500",
+      "result_sha256": [
+        "5b4a834a91909dc95ea0bab6da9ba1e1f60494c3da22498cd5eef06e025c4bfa",
+        "d72e98f00cdb88aadf2d23f82fc9ab1f70f03b21a58e014b828a1163ab14ad10"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "4f27d81aa102b0572fedab2bbbf766643b46691863e889f94866d8631e555655",
+        "state.png": "390a1b31b77e1464bef86fc05f2db3ba06b5227a5fe9c2a3d3eaecf2240d05ec",
+        "left.png": "346a11fabdc9c80aab1462b994496110bc4d5c1d1e03d016e0f3c8b23dd9ff3d",
+        "right.png": "8ab16fc51e2a8b1cc7ddefed5c73acf45d7f5960c55ca8f86a80cda6cc15beb3",
+        "burst-a.png": "c6aaf943f7fa49c9ed7c3d64fdef93a572bc9cadfaa1a97c9ee78a4095a1c712",
+        "burst-b.png": "d2a3766ba7b55449bd0ea70345577766ef46d131ec764d2e91172e3c8721b5c7",
+        "held.png": "b9c22d4d9c8fcdd82288e95dd3effc155b7461ed3429b9a4b7b3c453c642684a",
+        "same.png": "d83614fb73a962cf13fc40cd94b9679f26e0cf6bd1c94b581e4cd00b927782f9",
+        "reduced.png": "5aa9dbcef61058f1ce9728a558cd5dfc4b133b7c0bb236664f6278a971691f55",
+        "pointer.png": "216043a87c0582a09e88bbd95c7070cc48dacbbdef18aac4f1497ee319bf7894"
+      },
+      "assertions": [
+        1913,
+        1917
+      ],
+      "physical": [
+        134.0,
+        141.0
+      ],
+      "image": [
+        134.0,
+        141.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        24,
+        6,
+        16.0,
+        18.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.701998114585876,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.701998114585876,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257",
+          "first": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257",
+          "second": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "173530f3f2c45601df2b5049e8f30b26eaa68212e0db95926833ff7b919b2d83",
+          "first": "173530f3f2c45601df2b5049e8f30b26eaa68212e0db95926833ff7b919b2d83",
+          "second": "173530f3f2c45601df2b5049e8f30b26eaa68212e0db95926833ff7b919b2d83"
+        },
+        {
+          "actor": "fog",
+          "expected": "dad34ca3ed572b0cc2765fae53286930a716dd5622a22ccc60728bd959d401b1",
+          "first": "dad34ca3ed572b0cc2765fae53286930a716dd5622a22ccc60728bd959d401b1",
+          "second": "dad34ca3ed572b0cc2765fae53286930a716dd5622a22ccc60728bd959d401b1"
+        },
+        {
+          "actor": "claude",
+          "expected": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257",
+          "first": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257",
+          "second": "f672f30cc77706a4f3ea54b9194cd83865b315c9de61ce62d5c3626a917c5257"
+        }
+      ]
+    },
+    "75": {
+      "A": "S6-T10-75-1797183482557819200",
+      "B": "S6-T10-75-1797183767615873700",
+      "result_sha256": [
+        "3ed0221a8f315f3e54db6bbadc2fdf2b88f82f4772826691e9b00b287959ac92",
+        "c6545bd7dd5ebe8f4124890356ce882837df85417c409b76fb9b2a0d9e6595c8"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "f76049af4d607ce3996b6642f4e8458dd20b9a754dd615e9b3ec643c2dcc8888",
+        "state.png": "05a4fe2d7ca21cd620ddb0cac782de9ab4c731d658303f03af0777d378f9935f",
+        "left.png": "395e3492b42ae719fa8f2656d5a6eec7dec1b72ee2db0f8fbf62064ec59a31c2",
+        "right.png": "a6f9b53f3fdbd2488fb9886ec34e867838e71b1bdfcdee4afac8e86f0b8ea4d3",
+        "burst-a.png": "2ba67956c58542fbed33df44aff39dccf5509c37a06f98847c1c4f9213fba986",
+        "burst-b.png": "8141b5e3fd78c5e9be2c058a4390931b69e331543c5670dc06d3b43ecb9cd05c",
+        "held.png": "6645a98ba9ff2675f952775e3d1e8836e263a918f7a022749e64317b9b5b78de",
+        "same.png": "d53359e2fcdb2751b81310bb488ae4efabea64a56fbd1ffd47fd7ecaf98ee609",
+        "reduced.png": "49cca9552a2cbf34b06b8cb193467920521a901703eac353b2e8eb038d89ecfe",
+        "pointer.png": "15396361e97c94f12282e8055b06de4b49a08c22862893055dc194f466c3a6e6"
+      },
+      "assertions": [
+        1913,
+        1917
+      ],
+      "physical": [
+        201.0,
+        211.0
+      ],
+      "image": [
+        200.0,
+        211.0
+      ],
+      "offset": [
+        1.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        35,
+        9,
+        23.0,
+        27.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.596494734287262,
+        "tip_worst": 0.544228315353394,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.596494734287262,
+        "tip_worst": 0.544228315353394,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5",
+          "first": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5",
+          "second": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "a352452ea5cde09198d93e811325365e3c10e43e99f092d44b0b21fefeeebe15",
+          "first": "a352452ea5cde09198d93e811325365e3c10e43e99f092d44b0b21fefeeebe15",
+          "second": "a352452ea5cde09198d93e811325365e3c10e43e99f092d44b0b21fefeeebe15"
+        },
+        {
+          "actor": "fog",
+          "expected": "2bb8b42fed1544a9a047fc80d6285419d82ac97c175685939be4017ea26b374d",
+          "first": "2bb8b42fed1544a9a047fc80d6285419d82ac97c175685939be4017ea26b374d",
+          "second": "2bb8b42fed1544a9a047fc80d6285419d82ac97c175685939be4017ea26b374d"
+        },
+        {
+          "actor": "claude",
+          "expected": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5",
+          "first": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5",
+          "second": "aae6d18b043fc86d96899fc05d4fab44ac4be7b84d7f8fe9216c7d2f2dbaeeb5"
+        }
+      ]
+    },
+    "100": {
+      "A": "S6-T10-100-1797183494771134700",
+      "B": "S6-T10-100-1797183741827223900",
+      "result_sha256": [
+        "272ded39d5eb86f0c6aaac3b0f4a6af6ca7b257df4a9ec017699971c0eb63c00",
+        "588b3b9a136b4837ca4aac87955319033657f44d68cf15f25c5a76c21673d7a6"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "da3a3224e11005822b9fa291c8c2c39551de8af30cd00b674ebb0c8cb0a1a6e8",
+        "state.png": "7507fa4ccc64ea20984548d73f27979d7bf8455114197d2970f4fd406577906e",
+        "left.png": "9030f2a3858666b812422dd07e6834ad64dec7dd18c50d956dd7447e816727f6",
+        "right.png": "5f94e43326afd0dc1063c043c9c5a597a999158fd3bf62f2a8428f3bafdc9d98",
+        "burst-a.png": "e9d94c115335984210c7f6f872cd235d049d01adc027eeec5b33962baceb850d",
+        "burst-b.png": "9aa3de1f1a1e66c09b62421f8b40eecb66e7cfb2f114bfb5092e4a995c069649",
+        "held.png": "4164f53341eed3193826bbc563de71319f543e935606dd859508906afd15061b",
+        "same.png": "1cdba3d5e6fb5e15997025cba1b68314a499872fe48edb77e86ae7877e6da8c9",
+        "reduced.png": "8a58eaebe25c24fded2fa557228c7df76d7bcddaa5060b6f7ea4f96775a33ebe",
+        "pointer.png": "fa7711d44340120b6bf9477da3eb74fec37525b1f1fa5dc0bdb9f18f5a7d558f"
+      },
+      "assertions": [
+        2021,
+        2025
+      ],
+      "physical": [
+        268.0,
+        282.0
+      ],
+      "image": [
+        268.0,
+        282.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        47,
+        12,
+        31.0,
+        36.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 108,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.70710676908493,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 108,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.70710676908493,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365",
+          "first": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365",
+          "second": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "0afd386f488392d7e0516581f322c67f8dc8ea183f17601366ed36181dd515fa",
+          "first": "0afd386f488392d7e0516581f322c67f8dc8ea183f17601366ed36181dd515fa",
+          "second": "0afd386f488392d7e0516581f322c67f8dc8ea183f17601366ed36181dd515fa"
+        },
+        {
+          "actor": "fog",
+          "expected": "a622250e6f6952adf263be3be106aa08fe9c199f3fa2ec679897bf0b0e15f0a8",
+          "first": "a622250e6f6952adf263be3be106aa08fe9c199f3fa2ec679897bf0b0e15f0a8",
+          "second": "a622250e6f6952adf263be3be106aa08fe9c199f3fa2ec679897bf0b0e15f0a8"
+        },
+        {
+          "actor": "claude",
+          "expected": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365",
+          "first": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365",
+          "second": "c7d209eabf432a30f699da62e029479930e19a5e0851d512111946f072375365"
+        }
+      ]
+    },
+    "150": {
+      "A": "S6-T10-150-1797183507578727400",
+      "B": "S6-T10-150-1797183780303267100",
+      "result_sha256": [
+        "93f334ae9003c6410303a081321b867c050f2c35e4381e5aa132e07d5dbf703a",
+        "7124a3235c6aa2fcd2df37784db59ba0761e7f6df67b3c864cd700f0e375ae29"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "2e6ab4ab653e76712c70380bb91dd25caf09b8bba12165454ed0e42a23b81faf",
+        "state.png": "f7887ec65b49aa695931e0a2cfafa31054e1aeecffeb2bdb9ab38ec1900ca978",
+        "left.png": "76b2fa2c91ca79bf1105f646c850d6f09baf0cb5514c1d9ccc2eb79319d63dfc",
+        "right.png": "b4bca9916d135b26c541b024a40120ecf76c9999ad3398b17d7c69be5489dd56",
+        "burst-a.png": "d80e7e33bbea313823c80c49bdf3c87f4021cd399c21599c4b01a9fc189c77f4",
+        "burst-b.png": "dd59ad2480fc7172ce553ef14159cbab2c024dfd8d04567331703d4bf412ce38",
+        "held.png": "5d9ade04738833ff7ed52561be9d5e2c11c86082a366e503865615b147f80ea4",
+        "same.png": "be6253d310fca26403eb584f44f144d69ead1e167f53172793daaaf8f1c37d55",
+        "reduced.png": "ccac8140d1d7a2f62273588ce377ddf2ce647c1aaf28b97ea2c243dd8c56b3b7",
+        "pointer.png": "9422a59bf5f5d60463b2247c236aec6e4951284f45b6de92d2a08c20b14ea34d"
+      },
+      "assertions": [
+        1913,
+        1917
+      ],
+      "physical": [
+        402.0,
+        423.0
+      ],
+      "image": [
+        402.0,
+        423.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        70,
+        18,
+        47.0,
+        55.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.891790807247162,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 0.891790807247162,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498",
+          "first": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498",
+          "second": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "193e23ab59e299c4d3b0555ad30c51c773befbe366d6f53315f58d370f002726",
+          "first": "193e23ab59e299c4d3b0555ad30c51c773befbe366d6f53315f58d370f002726",
+          "second": "193e23ab59e299c4d3b0555ad30c51c773befbe366d6f53315f58d370f002726"
+        },
+        {
+          "actor": "fog",
+          "expected": "fdfbf1387dfe035eac02b980550d2880dabbe71880985f207eef48f66b9d48b8",
+          "first": "fdfbf1387dfe035eac02b980550d2880dabbe71880985f207eef48f66b9d48b8",
+          "second": "fdfbf1387dfe035eac02b980550d2880dabbe71880985f207eef48f66b9d48b8"
+        },
+        {
+          "actor": "claude",
+          "expected": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498",
+          "first": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498",
+          "second": "137c089823b70ce4e7615e2fb49ac7b18f8754714341b331ad420b21ddb92498"
+        }
+      ]
+    },
+    "200": {
+      "A": "S6-T10-200-1797183522840676000",
+      "B": "S6-T10-200-1797183795849377700",
+      "result_sha256": [
+        "5a6d8f29ca934ca200e5ad5248aa2bfd6954b818bf168191d5d6aaf5e0ea7fa2",
+        "89b0b5359449b0db3a2777cadda8cbb67fd87418f5d9130bb00b10d3940ebba2"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "b4be4150c98c4785ca596ac83d7e5c25fda86667c14d5f08c1452b97ae862c84",
+        "state.png": "922e19ba71b43b58df1a33e4ca6389dd2486ea3ac450331a4c0996a5a79b9a73",
+        "left.png": "1854c6048cf5d9c25dcd9fadb238791f06cb52b0327b601810cb2c408549c68c",
+        "right.png": "8dc12780eb5b18f15ecc3815cf49b2846cc2e49bf1a58c75796bb53ff1274f39",
+        "burst-a.png": "a2e80117571b05fab6cede72e1042ff36457a38e8d7499b8dd302c667b4b6c6f",
+        "burst-b.png": "bc58566ed6577f568c09a19d669df124235bc125d632c9843d535707a9a9e58d",
+        "held.png": "5eddf7c9cf5e597d0db4b140b189812f2a5593d8c4f1c9635605f7232a188c18",
+        "same.png": "358a0d2798fb615aba315c0b1b3f68b744b18685a0f353cd7de1ec21da4bcba5",
+        "reduced.png": "0880cce246ed92d36cb3f9686cd862ce995abf539060383ef93b0c46810b6f84",
+        "pointer.png": "a3573bea73f81fb515c6cf1f10b5bc13c900d958bfaa3d75a68f22f8fc6ab076"
+      },
+      "assertions": [
+        1913,
+        1917
+      ],
+      "physical": [
+        536.0,
+        564.0
+      ],
+      "image": [
+        536.0,
+        564.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        94,
+        24,
+        62.0,
+        73.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 1.34944796562195,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 1.34944796562195,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d",
+          "first": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d",
+          "second": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "6dc6a9e8d8ac7f92ec16c6939eb4fc8273a8f3ab2d9bbc1456327c9768798d44",
+          "first": "6dc6a9e8d8ac7f92ec16c6939eb4fc8273a8f3ab2d9bbc1456327c9768798d44",
+          "second": "6dc6a9e8d8ac7f92ec16c6939eb4fc8273a8f3ab2d9bbc1456327c9768798d44"
+        },
+        {
+          "actor": "fog",
+          "expected": "3d1f6bc59afac19ca2e1c410729fd14a563d4637d5b3df18c2e8fb6f0a52f6c7",
+          "first": "3d1f6bc59afac19ca2e1c410729fd14a563d4637d5b3df18c2e8fb6f0a52f6c7",
+          "second": "3d1f6bc59afac19ca2e1c410729fd14a563d4637d5b3df18c2e8fb6f0a52f6c7"
+        },
+        {
+          "actor": "claude",
+          "expected": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d",
+          "first": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d",
+          "second": "8aa651f91401e3e10f48e9312595643d034483b6c67257b94102d87fb585922d"
+        }
+      ]
+    },
+    "300": {
+      "A": "S6-T10-300-1797183541457567400",
+      "B": "S6-T10-300-1797183814694335300",
+      "result_sha256": [
+        "e0bd9d09c519f48b90c3aaf936e7cf5fc2186081243eb9ed37ec74415db89f2b",
+        "32150d77ac8a7ece6a527d21ede4f8fda16ecc01f6c68efe35ba4a8bd031e6c0"
+      ],
+      "identical_frames": 180,
+      "identical_sheets": {
+        "pose.png": "447753fb4578e634833ada64c6dfaa0ddefd80e855b06f85865023247071f053",
+        "state.png": "9a1223324c417e4f99b880cdabacb4b107cefbf7f3de176cc0ae4507d9c0101d",
+        "left.png": "c167b3fcc874cb76442a7c6820a022d6aa96c0a2f092e42f551aba6145009963",
+        "right.png": "4053d7e213aa36d198dbf85b77518d6e5ee2ef3b8400b3483db30716c69db1c7",
+        "burst-a.png": "01955547e7407f59dc899d047af567a61448d87c66837c1b10893a8e9c17f5f1",
+        "burst-b.png": "74f2780386f7d94a09fbffa2147b6d588e8177944340f2d735148d29a3a2d8af",
+        "held.png": "fc6088ec130a2d51a5a7f677cc5c95451051e43106b686c6c220c6434ddcf753",
+        "same.png": "ac4fd115c77ff17c9b47dab05d52509103a558260cb48e86a36bc83f213fb500",
+        "reduced.png": "2a33eabe70e76bc15f0b7ad42d47f497c17b96f2800cf869699b7fc384186e45",
+        "pointer.png": "5cc3811475b5b3ce6fcedde0c43dc5b098f60ce3e69774c351d889e7bfd47d42"
+      },
+      "assertions": [
+        1913,
+        1917
+      ],
+      "physical": [
+        804.0,
+        846.0
+      ],
+      "image": [
+        804.0,
+        846.0
+      ],
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "min_transparent_margins": [
+        141,
+        35,
+        93.0,
+        109.0
+      ],
+      "metricsA": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 235,
+        "shadow_hits": 180,
+        "shoulder_worst": 1.72730791568756,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "metricsB": {
+        "leg_slices": 180,
+        "min_gap": 13.6079635620117,
+        "overlap_checks": 42,
+        "pixel_checks": 0,
+        "reads": 239,
+        "shadow_hits": 180,
+        "shoulder_worst": 1.72730791568756,
+        "tip_worst": 0.70710676908493,
+        "traces": 108
+      },
+      "switch": [
+        {
+          "actor": "claude",
+          "expected": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f",
+          "first": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f",
+          "second": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f"
+        },
+        {
+          "actor": "deepseek",
+          "expected": "6610a855dce8890f9e70b5ff4a61171c5c5d660473281c9feb527b1994c691da",
+          "first": "6610a855dce8890f9e70b5ff4a61171c5c5d660473281c9feb527b1994c691da",
+          "second": "6610a855dce8890f9e70b5ff4a61171c5c5d660473281c9feb527b1994c691da"
+        },
+        {
+          "actor": "fog",
+          "expected": "3fd51f5b47c32294386ca768115fb059c93ff36f8911c45bbc42d244ca0c287f",
+          "first": "3fd51f5b47c32294386ca768115fb059c93ff36f8911c45bbc42d244ca0c287f",
+          "second": "3fd51f5b47c32294386ca768115fb059c93ff36f8911c45bbc42d244ca0c287f"
+        },
+        {
+          "actor": "claude",
+          "expected": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f",
+          "first": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f",
+          "second": "ad47468b6c58f29fb0eefe2b0ebb10cd6ae9d172436243aa81e6422862071f8f"
+        }
+      ]
+    }
+  },
+  "retained": {
+    "x050/pose.png": "4f27d81aa102b0572fedab2bbbf766643b46691863e889f94866d8631e555655",
+    "x050/state.png": "390a1b31b77e1464bef86fc05f2db3ba06b5227a5fe9c2a3d3eaecf2240d05ec",
+    "x050/left.png": "346a11fabdc9c80aab1462b994496110bc4d5c1d1e03d016e0f3c8b23dd9ff3d",
+    "x075/pose.png": "f76049af4d607ce3996b6642f4e8458dd20b9a754dd615e9b3ec643c2dcc8888",
+    "x075/state.png": "05a4fe2d7ca21cd620ddb0cac782de9ab4c731d658303f03af0777d378f9935f",
+    "x075/left.png": "395e3492b42ae719fa8f2656d5a6eec7dec1b72ee2db0f8fbf62064ec59a31c2",
+    "x100/pose.png": "da3a3224e11005822b9fa291c8c2c39551de8af30cd00b674ebb0c8cb0a1a6e8",
+    "x100/state.png": "7507fa4ccc64ea20984548d73f27979d7bf8455114197d2970f4fd406577906e",
+    "x100/left.png": "9030f2a3858666b812422dd07e6834ad64dec7dd18c50d956dd7447e816727f6",
+    "x100/right.png": "5f94e43326afd0dc1063c043c9c5a597a999158fd3bf62f2a8428f3bafdc9d98",
+    "x100/burst-a.png": "e9d94c115335984210c7f6f872cd235d049d01adc027eeec5b33962baceb850d",
+    "x100/burst-b.png": "9aa3de1f1a1e66c09b62421f8b40eecb66e7cfb2f114bfb5092e4a995c069649",
+    "x100/held.png": "4164f53341eed3193826bbc563de71319f543e935606dd859508906afd15061b",
+    "x100/same.png": "1cdba3d5e6fb5e15997025cba1b68314a499872fe48edb77e86ae7877e6da8c9",
+    "x100/reduced.png": "8a58eaebe25c24fded2fa557228c7df76d7bcddaa5060b6f7ea4f96775a33ebe",
+    "x100/pointer.png": "fa7711d44340120b6bf9477da3eb74fec37525b1f1fa5dc0bdb9f18f5a7d558f",
+    "x150/pose.png": "2e6ab4ab653e76712c70380bb91dd25caf09b8bba12165454ed0e42a23b81faf",
+    "x150/state.png": "f7887ec65b49aa695931e0a2cfafa31054e1aeecffeb2bdb9ab38ec1900ca978",
+    "x150/left.png": "76b2fa2c91ca79bf1105f646c850d6f09baf0cb5514c1d9ccc2eb79319d63dfc",
+    "x200/pose.png": "b4be4150c98c4785ca596ac83d7e5c25fda86667c14d5f08c1452b97ae862c84",
+    "x200/state.png": "922e19ba71b43b58df1a33e4ca6389dd2486ea3ac450331a4c0996a5a79b9a73",
+    "x200/left.png": "1854c6048cf5d9c25dcd9fadb238791f06cb52b0327b601810cb2c408549c68c",
+    "x300/pose.png": "447753fb4578e634833ada64c6dfaa0ddefd80e855b06f85865023247071f053",
+    "x300/state.png": "9a1223324c417e4f99b880cdabacb4b107cefbf7f3de176cc0ae4507d9c0101d",
+    "x300/left.png": "c167b3fcc874cb76442a7c6820a022d6aa96c0a2f092e42f551aba6145009963"
+  },
+  "handoff": {
+    "path": "S6-T10-handoff-1797183719135143600",
+    "script_sha256": "f4d0e51d7c29ec7e87015f0dc3141909b0759c6d39910cb3426704e951f78333",
+    "handoffs": 160,
+    "checks": 170,
+    "failures": [],
+    "notes": [],
+    "reads": 163
+  },
+  "detail_loupe": "S6-T10-loupe-1797183611224066400",
+  "assertions": [
+    11586,
+    11610
+  ],
+  "T01": [
+    {
+      "path": "S6-T01-1797183574618294000",
+      "assertions": [
+        216,
+        110,
+        213
+      ],
+      "actors_repeat": 108,
+      "cat_changed_pixels": 0,
+      "result_sha256": "ae218dda88d8a8ab3c73e5e465e0f1bdc1b8aca227818e3528353579ca339943"
+    },
+    {
+      "path": "S6-T01-1797183842296860300",
+      "assertions": [
+        216,
+        110,
+        213
+      ],
+      "actors_repeat": 108,
+      "cat_changed_pixels": 0,
+      "result_sha256": "ae218dda88d8a8ab3c73e5e465e0f1bdc1b8aca227818e3528353579ca339943"
+    }
+  ],
+  "gate": {
+    "exit": 1,
+    "path": "S6-T10-gate-1797183867021064000",
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "matches": "P08a/reference-check.json#after"
+  },
+  "independent": {
+    "path": "S6-T10-resources-1797183882588363800",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-3499lgim"
+  }
+}

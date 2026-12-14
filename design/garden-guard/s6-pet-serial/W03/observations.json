@@ -1,0 +1,1403 @@
+{
+	"assertions": 2995,
+	"cancelled": [
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "closed"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "closed"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "moved"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "moved"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "maximized"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "maximized"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "covered"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "covered"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "generation"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "generation"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "expired"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "expired"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "duplicate"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "duplicate"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "hidden"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "hidden"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "press"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "press"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "focus"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "focus"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "low"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "low"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "reduced"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "reduced"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "locked"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "locked"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "fixed"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "fixed"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "quiet"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "quiet"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "sleep"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "sleep"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "typing"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "typing"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "desktop"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "desktop"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "furniture"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "furniture"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "drag"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "drag"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "moved_self"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "moved_self"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "wall_clock"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "wall_clock"
+		},
+		{
+			"looking": false,
+			"stopped": true,
+			"why": "menu"
+		},
+		{
+			"looking": true,
+			"stopped": true,
+			"why": "menu"
+		}
+	],
+	"failures": [],
+	"fallback": [
+		"unapproved",
+		"stale",
+		"unknown",
+		"unsteady",
+		"icon",
+		"above",
+		"negative_size",
+		"overlap",
+		"wrong_screen",
+		"blocked_route",
+		"remove"
+	],
+	"finished": [
+		{
+			"id": "claude/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "claude/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 53
+		},
+		{
+			"id": "claude/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "claude/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 62
+		},
+		{
+			"id": "claude/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "claude/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 53
+		},
+		{
+			"id": "claude/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "claude/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 62
+		},
+		{
+			"id": "claude/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "claude/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 53
+		},
+		{
+			"id": "claude/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "claude/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 62
+		},
+		{
+			"id": "claude/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "claude/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 53
+		},
+		{
+			"id": "claude/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "claude/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 62
+		},
+		{
+			"id": "bigmouth/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bigmouth/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bigmouth/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bigmouth/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 96
+		},
+		{
+			"id": "bigmouth/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bigmouth/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bigmouth/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bigmouth/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 96
+		},
+		{
+			"id": "bigmouth/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bigmouth/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bigmouth/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bigmouth/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 96
+		},
+		{
+			"id": "bigmouth/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bigmouth/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bigmouth/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bigmouth/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 96
+		},
+		{
+			"id": "healer/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "healer/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "healer/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "healer/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "healer/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "healer/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "healer/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "healer/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "healer/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "healer/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "healer/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "healer/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "healer/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "healer/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "healer/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "healer/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "fog/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "fog/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "fog/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "fog/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "fog/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "fog/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "fog/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "fog/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "fog/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "fog/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "fog/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "fog/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "fog/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "fog/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "fog/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "fog/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "bell/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bell/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bell/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bell/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 81
+		},
+		{
+			"id": "bell/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bell/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bell/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bell/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 81
+		},
+		{
+			"id": "bell/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bell/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bell/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bell/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 81
+		},
+		{
+			"id": "bell/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "bell/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "bell/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "bell/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 81
+		},
+		{
+			"id": "longneck/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "longneck/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "longneck/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "longneck/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 108
+		},
+		{
+			"id": "longneck/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "longneck/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "longneck/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "longneck/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 108
+		},
+		{
+			"id": "longneck/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "longneck/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "longneck/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "longneck/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 108
+		},
+		{
+			"id": "longneck/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "longneck/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "longneck/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "longneck/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 108
+		},
+		{
+			"id": "deepseek/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "deepseek/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "deepseek/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 61
+		},
+		{
+			"id": "deepseek/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 67
+		},
+		{
+			"id": "deepseek/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "deepseek/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "deepseek/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 61
+		},
+		{
+			"id": "deepseek/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 67
+		},
+		{
+			"id": "deepseek/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "deepseek/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "deepseek/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 61
+		},
+		{
+			"id": "deepseek/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 67
+		},
+		{
+			"id": "deepseek/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "deepseek/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "deepseek/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 61
+		},
+		{
+			"id": "deepseek/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 67
+		},
+		{
+			"id": "mushroom/nearby/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "mushroom/nearby/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "mushroom/nearby/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "mushroom/nearby/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "mushroom/nearby/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "mushroom/nearby/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "mushroom/nearby/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "mushroom/nearby/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "mushroom/screen/-1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "mushroom/screen/-1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "mushroom/screen/-1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "mushroom/screen/-1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		},
+		{
+			"id": "mushroom/screen/1/0.5",
+			"look_steps": 63,
+			"path": 28.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 28
+		},
+		{
+			"id": "mushroom/screen/1/1.0",
+			"look_steps": 63,
+			"path": 56.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 56
+		},
+		{
+			"id": "mushroom/screen/1/1.25",
+			"look_steps": 63,
+			"path": 70.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 70
+		},
+		{
+			"id": "mushroom/screen/1/2.0",
+			"look_steps": 63,
+			"path": 112.0,
+			"radians": 0.104999996721745,
+			"safe": true,
+			"same_foot": true,
+			"steps": 112
+		}
+	]
+}

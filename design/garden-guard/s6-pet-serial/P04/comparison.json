@@ -1,0 +1,1087 @@
+{
+  "base": "b5cbafce + P01-P03",
+  "reports": {
+    "S6-P04-s5_pet_furniture_test-1797173515608180600/s5_pet_furniture_test.json": 371,
+    "S6-P04-s5_pet_life_test-1797173519941277600/s5_pet_life_test.json": 150,
+    "S6-P04-s6_pet_desktop_test-1797173511172941800/s6_pet_desktop_test.json": 67,
+    "S6-P04-s6_pet_gesture_test-1797173525952693600/s6_pet_gesture_test.json": 577,
+    "S6-P04-s6_pet_intent_test-1797173506002072100/s6_pet_intent_test.json": 1004,
+    "S6-P04-s6_pet_routes_test-1797173501847632200/s6_pet_routes_test.json": 334,
+    "S6-P04-s6_pet_routes_test-1797173531591160300/s6_pet_routes_test.json": 334
+  },
+  "P03_vs_P04": [
+    {
+      "factor": 1.45,
+      "before": "S6-P01-matrix-1797172921178816800",
+      "after": "S6-P01-matrix-1797173550467483400",
+      "rows": 540,
+      "transitions": {
+        "unavailable -> unavailable": 54,
+        "decorative -> decorative": 162,
+        "placement -> placement": 108,
+        "slept -> slept": 120,
+        "timeout -> timeout": 24,
+        "entry_range -> entry_range": 12,
+        "no_path -> slept": 24,
+        "moved_cancelled -> moved_cancelled": 24,
+        "entry_clamp -> entry_clamp": 12
+      },
+      "blocked_first": {
+        "nearby": {
+          "n": 12,
+          "pre": "no_path",
+          "post": "slept",
+          "foot_s": 0.1,
+          "arrival_s": 5.75,
+          "sleep_s": 6.4,
+          "lip": true
+        },
+        "screen": {
+          "n": 12,
+          "pre": "no_path",
+          "post": "slept",
+          "foot_s": 0.1,
+          "arrival_s": 5.75,
+          "sleep_s": 6.4,
+          "lip": true
+        }
+      }
+    },
+    {
+      "factor": 2.9,
+      "before": "S6-P01-mirror-1797172927114167400",
+      "after": "S6-P01-mirror-1797173557018407200",
+      "rows": 540,
+      "transitions": {
+        "unavailable -> unavailable": 54,
+        "decorative -> decorative": 162,
+        "placement -> placement": 108,
+        "slept -> slept": 120,
+        "timeout -> timeout": 24,
+        "entry_range -> entry_range": 12,
+        "no_path -> slept": 24,
+        "moved_cancelled -> moved_cancelled": 24,
+        "entry_clamp -> entry_clamp": 12
+      },
+      "blocked_first": {
+        "nearby": {
+          "n": 12,
+          "pre": "no_path",
+          "post": "slept",
+          "foot_s": 0.125,
+          "arrival_s": 7.55,
+          "sleep_s": 8.2,
+          "lip": true
+        },
+        "screen": {
+          "n": 12,
+          "pre": "no_path",
+          "post": "slept",
+          "foot_s": 0.125,
+          "arrival_s": 7.55,
+          "sleep_s": 8.2,
+          "lip": true
+        }
+      }
+    }
+  ],
+  "both_identical": {
+    "assertions": 334,
+    "cases": [
+      {
+        "case": "primary/left",
+        "from": [
+          418.0,
+          388.0
+        ],
+        "goal": [
+          333.0,
+          387.8
+        ],
+        "route": [
+          [
+            333.0,
+            387.8
+          ]
+        ],
+        "seat": [
+          152.0,
+          339.52
+        ],
+        "walking_costs": [
+          -1.0,
+          85.0,
+          270.47
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "primary/left/seat_outside",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          76.0,
+          339.76
+        ]
+      },
+      {
+        "case": "primary/right",
+        "from": [
+          1005.0,
+          388.0
+        ],
+        "goal": [
+          1107.0,
+          387.8
+        ],
+        "route": [
+          [
+            1107.0,
+            387.8
+          ]
+        ],
+        "seat": [
+          1288.0,
+          339.52
+        ],
+        "walking_costs": [
+          102.0,
+          -1.0,
+          286.89
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "primary/right/seat_outside",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          1364.0,
+          339.76
+        ]
+      },
+      {
+        "case": "primary/taskbar",
+        "from": [
+          340.0,
+          820.0
+        ],
+        "goal": [
+          501.0,
+          818.9
+        ],
+        "route": [
+          [
+            501.0,
+            818.9
+          ]
+        ],
+        "seat": [
+          606.0,
+          794.76
+        ],
+        "walking_costs": [
+          161.0,
+          394.97,
+          -1.0
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "primary/bottom_blocked",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          606.0,
+          828.76
+        ]
+      },
+      {
+        "case": "primary/top",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          606.0,
+          39.76
+        ]
+      },
+      {
+        "case": "negative/left",
+        "from": [
+          -1262.0,
+          -572.0
+        ],
+        "goal": [
+          -1347.0,
+          -572.2
+        ],
+        "route": [
+          [
+            -1347.0,
+            -572.2
+          ]
+        ],
+        "seat": [
+          -1528.0,
+          -620.48
+        ],
+        "walking_costs": [
+          -1.0,
+          85.0,
+          270.47
+        ],
+        "work": [
+          [
+            -1680.0,
+            -960.0
+          ],
+          [
+            -80.0,
+            -60.0
+          ]
+        ]
+      },
+      {
+        "case": "negative/left/seat_outside",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          -1604.0,
+          -620.24
+        ]
+      },
+      {
+        "case": "negative/right",
+        "from": [
+          -515.0,
+          -572.0
+        ],
+        "goal": [
+          -413.0,
+          -572.2
+        ],
+        "route": [
+          [
+            -413.0,
+            -572.2
+          ]
+        ],
+        "seat": [
+          -232.0,
+          -620.48
+        ],
+        "walking_costs": [
+          102.0,
+          -1.0,
+          286.89
+        ],
+        "work": [
+          [
+            -1680.0,
+            -960.0
+          ],
+          [
+            -80.0,
+            -60.0
+          ]
+        ]
+      },
+      {
+        "case": "negative/right/seat_outside",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          -156.0,
+          -620.24
+        ]
+      },
+      {
+        "case": "negative/taskbar",
+        "from": [
+          -1340.0,
+          -100.0
+        ],
+        "goal": [
+          -1179.0,
+          -101.1
+        ],
+        "route": [
+          [
+            -1179.0,
+            -101.1
+          ]
+        ],
+        "seat": [
+          -1074.0,
+          -125.24
+        ],
+        "walking_costs": [
+          161.0,
+          394.97,
+          -1.0
+        ],
+        "work": [
+          [
+            -1680.0,
+            -960.0
+          ],
+          [
+            -80.0,
+            -60.0
+          ]
+        ]
+      },
+      {
+        "case": "negative/bottom_blocked",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          -1074.0,
+          -91.24
+        ]
+      },
+      {
+        "case": "negative/top",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          -1074.0,
+          -920.24
+        ]
+      },
+      {
+        "case": "work_smaller_than_window",
+        "refused": "这里放不下，往里挪一点",
+        "seat": [
+          473.0,
+          309.76
+        ]
+      },
+      {
+        "case": "blocked_first/96",
+        "from": [
+          247.0,
+          334.0
+        ],
+        "goal": [
+          473.0,
+          370.0
+        ],
+        "route": [
+          [
+            309.0,
+            351.48
+          ],
+          [
+            473.0,
+            370.0
+          ]
+        ],
+        "seat": [
+          473.0,
+          309.76
+        ],
+        "walking_costs": [
+          -1.0,
+          353.11,
+          229.46
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "blocked_first/192",
+        "from": [
+          247.0,
+          334.0
+        ],
+        "goal": [
+          549.0,
+          377.0
+        ],
+        "route": [
+          [
+            281.0,
+            358.48
+          ],
+          [
+            549.0,
+            377.0
+          ]
+        ],
+        "seat": [
+          549.0,
+          285.52
+        ],
+        "walking_costs": [
+          -1.0,
+          517.66,
+          310.54
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "far_side_only",
+        "from": [
+          250.0,
+          364.0
+        ],
+        "goal": [
+          681.0,
+          363.9
+        ],
+        "route": [
+          [
+            412.0,
+            381.48
+          ],
+          [
+            683.0,
+            381.48
+          ],
+          [
+            681.0,
+            363.9
+          ]
+        ],
+        "seat": [
+          576.0,
+          339.76
+        ],
+        "walking_costs": [
+          -1.0,
+          451.63,
+          -1.0
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "shorter_detour",
+        "from": [
+          490.0,
+          442.0
+        ],
+        "goal": [
+          576.0,
+          400.0
+        ],
+        "route": [
+          [
+            576.0,
+            400.0
+          ]
+        ],
+        "seat": [
+          576.0,
+          339.76
+        ],
+        "walking_costs": [
+          162.81,
+          219.96,
+          95.71
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "two_sides_open",
+        "from": [
+          230.0,
+          350.0
+        ],
+        "goal": [
+          621.0,
+          349.9
+        ],
+        "route": [
+          [
+            621.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          726.0,
+          325.76
+        ],
+        "walking_costs": [
+          391.0,
+          621.6,
+          498.4
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "two_sides_detour",
+        "from": [
+          230.0,
+          350.0
+        ],
+        "goal": [
+          621.0,
+          349.9
+        ],
+        "route": [
+          [
+            358.0,
+            376.48
+          ],
+          [
+            482.0,
+            376.48
+          ],
+          [
+            621.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          726.0,
+          325.76
+        ],
+        "walking_costs": [
+          396.23,
+          623.49,
+          498.83
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "seat_blocked",
+        "refused": "路被挡住了，挪一下家具",
+        "seat": [
+          726.0,
+          325.76
+        ]
+      },
+      {
+        "case": "all_blocked",
+        "refused": "路被挡住了，挪一下家具",
+        "seat": [
+          576.0,
+          339.76
+        ]
+      },
+      {
+        "case": "target_revision_false",
+        "from": [
+          245.0,
+          350.0
+        ],
+        "goal": [
+          441.0,
+          349.9
+        ],
+        "route": [
+          [
+            441.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          546.0,
+          325.76
+        ],
+        "walking_costs": [
+          196.0,
+          426.48,
+          303.15
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "target_revision_false",
+        "from": [
+          262.0,
+          350.0
+        ],
+        "goal": [
+          541.0,
+          468.9
+        ],
+        "route": [
+          [
+            541.0,
+            468.9
+          ]
+        ],
+        "seat": [
+          646.0,
+          444.76
+        ],
+        "walking_costs": [
+          303.28,
+          521.3,
+          417.39
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "target_revision_true",
+        "from": [
+          245.0,
+          350.0
+        ],
+        "goal": [
+          441.0,
+          349.9
+        ],
+        "route": [
+          [
+            441.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          546.0,
+          325.76
+        ],
+        "walking_costs": [
+          196.0,
+          426.48,
+          303.15
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "target_revision_true",
+        "from": [
+          262.0,
+          350.0
+        ],
+        "goal": [
+          541.0,
+          468.9
+        ],
+        "route": [
+          [
+            541.0,
+            468.9
+          ]
+        ],
+        "seat": [
+          646.0,
+          444.76
+        ],
+        "walking_costs": [
+          303.28,
+          521.3,
+          417.39
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "work_changed",
+        "from": [
+          639.0,
+          240.0
+        ],
+        "goal": [
+          681.0,
+          363.9
+        ],
+        "route": [
+          [
+            683.0,
+            343.48
+          ],
+          [
+            681.0,
+            363.9
+          ]
+        ],
+        "seat": [
+          576.0,
+          339.76
+        ],
+        "walking_costs": [
+          219.54,
+          132.96,
+          259.04
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "work_changed",
+        "from": [
+          639.0,
+          240.0
+        ],
+        "goal": [
+          471.0,
+          363.9
+        ],
+        "route": [
+          [
+            469.0,
+            343.48
+          ],
+          [
+            471.0,
+            363.9
+          ]
+        ],
+        "seat": [
+          576.0,
+          339.76
+        ],
+        "walking_costs": [
+          219.54,
+          -1.0,
+          345.61
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            786.0,
+            700.0
+          ]
+        ]
+      },
+      {
+        "case": "obstacle_revision",
+        "from": [
+          247.0,
+          350.0
+        ],
+        "goal": [
+          516.0,
+          349.9
+        ],
+        "route": [
+          [
+            516.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          621.0,
+          325.76
+        ],
+        "walking_costs": [
+          269.0,
+          499.26,
+          375.73
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "obstacle_revision",
+        "from": [
+          247.0,
+          350.0
+        ],
+        "goal": [
+          621.0,
+          386.0
+        ],
+        "route": [
+          [
+            621.0,
+            386.0
+          ]
+        ],
+        "seat": [
+          621.0,
+          325.76
+        ],
+        "walking_costs": [
+          -1.0,
+          499.26,
+          375.73
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "moved_onto_edge",
+        "from": [
+          245.0,
+          350.0
+        ],
+        "goal": [
+          441.0,
+          349.9
+        ],
+        "route": [
+          [
+            441.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          546.0,
+          325.76
+        ],
+        "walking_costs": [
+          196.0,
+          426.48,
+          303.15
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "moved_boarding",
+        "from": [
+          245.0,
+          350.0
+        ],
+        "goal": [
+          441.0,
+          349.9
+        ],
+        "route": [
+          [
+            441.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          546.0,
+          325.76
+        ],
+        "walking_costs": [
+          196.0,
+          426.48,
+          303.15
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      },
+      {
+        "case": "exit_blocked",
+        "from": [
+          245.0,
+          350.0
+        ],
+        "goal": [
+          441.0,
+          349.9
+        ],
+        "route": [
+          [
+            441.0,
+            349.9
+          ]
+        ],
+        "seat": [
+          546.0,
+          325.76
+        ],
+        "walking_costs": [
+          196.0,
+          426.48,
+          303.15
+        ],
+        "work": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1440.0,
+            860.0
+          ]
+        ]
+      }
+    ],
+    "failures": [],
+    "frame_checks": 5561
+  },
+  "gate": {
+    "formal_passed": false,
+    "static_errors": [
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_body.svg"
+      },
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_smile.svg"
+      },
+      {
+        "code": "s6_typing_hash",
+        "message": "assets/garden_guard_s6_typing/fog_sleep.svg"
+      }
+    ],
+    "line_endings": [
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_body.svg",
+        "actual": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f",
+        "CRLF_in_memory": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866",
+        "expected": "ca1e16094dd79f5e214475c8c4a8b51c8d98def851e30c5aebdb80a6e5ca3866"
+      },
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_smile.svg",
+        "actual": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079",
+        "CRLF_in_memory": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689",
+        "expected": "eed7b0e8b7181198781f57e042cf4d770609d2d1bed3be01b30a71350e4dc689"
+      },
+      {
+        "asset": "assets/garden_guard_s6_typing/fog_sleep.svg",
+        "actual": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e",
+        "CRLF_in_memory": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a",
+        "expected": "72f7d7270ccfdaac2bfb0472af38e1ec1559c2f93959bbb2bf3f7cdafa9fd93a"
+      }
+    ],
+    "separate_resource_inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "additional_errors": []
+  }
+}

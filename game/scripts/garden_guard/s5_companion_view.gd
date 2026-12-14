@@ -126,8 +126,7 @@ var app: Node
 var sprite: AnimatedSprite2D
 var pet_life: Node2D
 var pet_reward_cooldowns := {}
-var pet_focus_deadline := 0
-var pet_focus_done := 0.0
+var focus_session := preload("res://scripts/garden_guard/s6_focus_session.gd").new()
 var head_press := false
 var stroke_distance := 0.0
 var stroke_turns := 0
@@ -233,9 +232,6 @@ func clear_view() -> void:
 			cancel_character_gesture()
 		if pressed and pet_started:
 			app.model.camp_goals.end_pet()
-		var keep_timer: bool = app.model.state.mode == "pet" and not activity_open()
-		pet_focus_deadline = pet_life.focus_deadline if keep_timer else 0
-		pet_focus_done = pet_life.focus_done if keep_timer else 0.0
 	pet_life = null
 	quick_bar = null
 	quick_crop = null
@@ -463,7 +459,9 @@ func rebuild() -> void:
 		var settings: Dictionary = app.model.state.settings
 		typing_view.setup(app.art, settings.typing_key_feedback, settings.reduced_motion, app.ui_theme.default_font,
 			TypingView.Actors.choice(app.model.state))
-		add_window_drag_region(self, Rect2(12, 19, TypingView.CANVAS.x - 24, TypingView.FLOOR_Y - 19), false)
+		typing_view.set_feedback_level(settings.get("typing_feedback_level", "standard"))
+		typing_view.set_desk_theme(settings.get("typing_desk_theme", "wood"))
+		add_window_drag_region(self, Rect2(12, 10, TypingView.CANVAS.x - 24, TypingView.FLOOR_Y - 10), false)
 		queue_redraw()
 		return
 	if activity and Arcade.Slots.is_slot(c.activity):
@@ -517,8 +515,6 @@ func rebuild() -> void:
 		pet_life.name = "DesktopPet"
 		add_child(pet_life)
 		pet_life.setup(app, sprite, PetLife.ORIGIN)
-		pet_life.focus_deadline = pet_focus_deadline
-		pet_life.focus_done = pet_focus_done
 	else:
 		add_child(sprite)
 	if garden and not activity and not result:
@@ -778,6 +774,9 @@ func update_pet_facing(_dt: float) -> void:
 		return
 	# These sprites are drawn facing left. The other companions face forward.
 	var actor: String = app.model.state.camp.selected_companion_id
+	if is_instance_valid(pet_life) and (pet_life.state in ["desk_board","desk_glance"] or pet_life.desk_napping()):
+		# Keep the reserved pose's facing instead of turning at screen center.
+		return
 	if is_instance_valid(pet_life) and actor == "claude":
 		if absf(pet_life.speed) > 1.0:
 			sprite.flip_h = pet_life.speed < 0.0
@@ -996,7 +995,7 @@ func update_ambient(dt: float) -> void:
 	var visit := mode + "/" + str(c.selected_companion_id)
 	if presence != visit:
 		presence = visit
-		if (mode == "garden" or (is_instance_valid(pet_life) and pet_life.life.activity != "quiet")) and goals.show_affection("greet"):
+		if (mode == "garden" or (is_instance_valid(pet_life) and pet_life.may_greet())) and goals.show_affection("greet"):
 			return
 	if mode != "garden":
 		return
@@ -1300,6 +1299,11 @@ func interact(kind: String) -> void:
 	if kind in ["garden","main"]:app.switch_mode(kind);return
 	if kind=="feed":app.s4_menu.food();return
 	if kind=="play":app.s4_menu.play_menu();return
+	if kind == "desk_wake":
+		# A menu built for a local nap can outlive its cushion.
+		if is_instance_valid(pet_life):
+			pet_life.wake_desk_nap()
+		return
 	if is_instance_valid(pet_life):
 		pet_life.interrupt()
 	if app.model.care(kind):
@@ -1409,16 +1413,18 @@ func character_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and event.pressed and app.model.state.mode=="pet":
 		if pressed and dragging:release_character()
 		pressed=false;app.model.camp_goals.end_pet()
-		if is_instance_valid(pet_life):
+		if is_instance_valid(pet_life) and not pet_life.desk_napping():
 			pet_life.interrupt()
 		app.s4_menu.call_deferred("pet_menu");accept_event();return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			stop_leaf_play()
 			if is_instance_valid(pet_life):
-				pet_life.interrupt()
+				var napping: bool = pet_life.desk_napping()
+				if not napping:
+					pet_life.interrupt()
 				var local: Vector2 = character.position + event.position - foot_position()
-				head_press = local.y < pet_life.config.head + 7.0 and absf(local.x) < 42.0 and not app.model.state.camp.sleep
+				head_press = not napping and local.y < pet_life.config.head + 7.0 and absf(local.x) < 42.0 and not app.model.state.camp.sleep
 			pressed=true;down=DisplayServer.mouse_get_position();window_down=app.companion_window.position;held_for=0;pet_started=false;hold_attempted=false
 			last_pointer = down
 			stroke_distance = 0
@@ -1453,7 +1459,10 @@ func move_character(mouse: Vector2i) -> void:
 	if float(offset.length()) / (maxf(.1, window_factor()) if is_instance_valid(pet_life) else 1.0) >= 6.0 and not dragging:
 		dragging=true;app.model.camp_goals.end_pet()
 		if is_instance_valid(pet_life):
-			app.model.state.camp.sleep = false
+			if pet_life.desk_napping():
+				pet_life.interrupt()
+			else:
+				app.model.state.camp.sleep = false
 		app.model.camp_goals.animate("held")
 	if dragging:
 		var target := window_down + offset
@@ -1485,7 +1494,10 @@ func release_character() -> void:
 	if not app.pending_food.is_empty():feed_selected(app.pending_food);return
 	if is_instance_valid(pet_life):
 		if held_for < .45:
-			pet_life.poke()
+			if pet_life.desk_napping():
+				pet_life.wake_desk_nap()
+			else:
+				pet_life.poke()
 	elif not hold_attempted:
 		interact("pet")
 func food_alias(id: String) -> String:
@@ -1578,6 +1590,8 @@ func toggle_quick_bar() -> void:
 	app.update_passthrough()
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and is_instance_valid(pet_life) and app.model.state.mode == "pet":
+		pet_life.note_desk_action(app.companion_window, event)
 	if furniture_captured():
 		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 			cancel_furniture_drag()
@@ -1610,6 +1624,8 @@ func _input(event: InputEvent) -> void:
 		var mode=app.model.state.mode
 		if mode in ["garden", "typing"] and not activity_open() and not pressed and event.button_index==MOUSE_BUTTON_RIGHT:
 			if mode=="typing":
+				if is_instance_valid(typing_view):
+					typing_view.cancel_head_tap()
 				app.s4_menu.typing_menu.call_deferred()
 			elif is_instance_valid(garden_scene):
 				var index: int = garden_scene.bed_at(event.position)
@@ -1634,20 +1650,46 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and not event.pressed and pressed:
 		move_character(DisplayServer.mouse_get_position())
 		release_character()
+func _exit_tree() -> void:
+	focus_session.cancel()
+
+func take_focus_notice() -> bool:
+	if focus_session.deadline <= 0 or app == null or app.modal_open or not app.desktop_overlay():
+		return false
+	if app.overlay_hidden or app.minimized_to_tray or not app.companion_window.visible or app.companion_window.mode == Window.MODE_MINIMIZED:
+		return false
+	return focus_session.take_due(app.model.state.settings.get("focus_reminder",true))
+
+func advance_typing_frame(dt: float, cursor: Vector2, low_power: bool, reduced: bool) -> void:
+	var moved := not typing_cursor.is_finite() or typing_cursor.distance_squared_to(cursor) >= 16.0
+	# Time accumulated before an input must never consume that first strike.
+	var fresh: bool = moved or typing_view.input_animating()
+	overlay_visual_elapsed = dt if fresh else overlay_visual_elapsed + dt
+	if not low_power or fresh or typing_view.active_pose() or overlay_visual_elapsed >= .08:
+		var elapsed := overlay_visual_elapsed
+		if typing_view.last_key_at == typing_view.clock or (typing_view.mouse_engaged() and typing_view.clock == typing_view.last_activity):
+			# Expose the first contact even after a long render frame.
+			elapsed = minf(elapsed, TypingView.CONTACT_AT + .0001)
+		typing_view.advance(elapsed, cursor, reduced)
+		if take_focus_notice():
+			typing_view.show_focus_notice()
+		typing_cursor = cursor
+		overlay_visual_elapsed = 0.0
+
 func _process(dt: float) -> void:
 	if app==null or not app.small_mode():return
+	# Shop and typing skip the life tick; never suspend a window lease there.
+	if is_instance_valid(pet_life) and pet_life.window_glance != null and (app.typing_mode() or app.shop_open()):
+		pet_life.revoke_window_snapshot()
 	if app.desktop_overlay() and (not app.companion_window.visible or app.companion_window.mode == Window.MODE_MINIMIZED):
+		if is_instance_valid(pet_life) and not pet_life.suspended:
+			pet_life.advance(0.0, false, true)
 		return
 	if app.typing_mode():
 		if is_instance_valid(typing_view) and app.typing_listening:
 			var mouse := DisplayServer.mouse_get_position()
 			var cursor := Vector2(mouse - app.companion_window.position) / window_factor()
-			overlay_visual_elapsed += dt
-			var busy: bool = typing_view.clock - typing_view.last_activity < typing_view.SLEEP_AFTER + 1.0 or not typing_view.held.is_empty() or typing_view.mouse_engaged()
-			if not app.model.state.settings.get("pet_low_power", true) or busy or not typing_cursor.is_finite() or typing_cursor.distance_squared_to(cursor) >= 16.0 or overlay_visual_elapsed >= .08:
-				typing_view.advance(overlay_visual_elapsed, cursor, app.model.state.settings.reduced_motion)
-				typing_cursor = cursor
-				overlay_visual_elapsed = 0.0
+			advance_typing_frame(dt, cursor, app.model.state.settings.get("pet_low_power", true), app.model.state.settings.reduced_motion)
 		return
 	if not app.shop_open(): shop_pressed = false
 	if shop_pressed:

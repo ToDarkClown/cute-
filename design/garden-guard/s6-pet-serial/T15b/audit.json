@@ -1,0 +1,859 @@
+{
+  "results": {
+    "T15b-write": {
+      "paths": [
+        "tmp/checks/S6-T15b-write-1797192286560380000/result.json",
+        "tmp/checks/S6-T15b-write-1797192451082293600/result.json"
+      ],
+      "assertions_each": 362,
+      "identical": true,
+      "failures": [],
+      "traces": [
+        [
+          "claude",
+          "simple",
+          true
+        ],
+        [
+          "claude",
+          "simple",
+          false
+        ],
+        [
+          "claude",
+          "standard",
+          true
+        ],
+        [
+          "claude",
+          "standard",
+          false
+        ],
+        [
+          "claude",
+          "rich",
+          true
+        ],
+        [
+          "claude",
+          "rich",
+          false
+        ],
+        [
+          "fog",
+          "simple",
+          true
+        ],
+        [
+          "fog",
+          "simple",
+          false
+        ],
+        [
+          "fog",
+          "standard",
+          true
+        ],
+        [
+          "fog",
+          "standard",
+          false
+        ],
+        [
+          "fog",
+          "rich",
+          true
+        ],
+        [
+          "fog",
+          "rich",
+          false
+        ],
+        [
+          "deepseek",
+          "simple",
+          true
+        ],
+        [
+          "deepseek",
+          "simple",
+          false
+        ],
+        [
+          "deepseek",
+          "standard",
+          true
+        ],
+        [
+          "deepseek",
+          "standard",
+          false
+        ],
+        [
+          "deepseek",
+          "rich",
+          true
+        ],
+        [
+          "deepseek",
+          "rich",
+          false
+        ]
+      ],
+      "ink_contrast": {
+        "cloud": {
+          "accent": 8.20159874982379,
+          "active": 6.66536140440227,
+          "key": 11.6409477556461,
+          "mod": 9.24485982127981
+        },
+        "sport": {
+          "accent": 7.08368638022979,
+          "active": 11.6488514033746,
+          "key": 13.4100616605122,
+          "mod": 10.0270037702377
+        },
+        "wood": {
+          "accent": 3.87228911894236,
+          "active": 5.08350335186407,
+          "key": 7.2043393905461,
+          "mod": 5.54451727465077
+        }
+      }
+    },
+    "T15b-sport": {
+      "paths": [
+        "tmp/checks/S6-T15b-sport-1797192291487746100/result.json",
+        "tmp/checks/S6-T15b-sport-1797192456114364300/result.json"
+      ],
+      "assertions_each": 13,
+      "identical": true,
+      "failures": []
+    },
+    "T15b-cloud": {
+      "paths": [
+        "tmp/checks/S6-T15b-cloud-1797192295565089600/result.json",
+        "tmp/checks/S6-T15b-cloud-1797192460113166200/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15b-legacy": {
+      "paths": [
+        "tmp/checks/S6-T15b-legacy-1797192299555312700/result.json",
+        "tmp/checks/S6-T15b-legacy-1797192464013139600/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15b-menu": {
+      "paths": [
+        "tmp/checks/S6-T15b-menu-1797192303468305800/result.json",
+        "tmp/checks/S6-T15b-menu-1797192467998488400/result.json"
+      ],
+      "assertions_each": 58,
+      "identical": true,
+      "failures": [],
+      "windows": [
+        {
+          "row": "[P: (24.0, 491.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "wood"
+        },
+        {
+          "row": "[P: (24.0, 491.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "cloud"
+        },
+        {
+          "row": "[P: (24.0, 491.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "sport"
+        },
+        {
+          "row": "[P: (24.0, 498.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "large"
+        }
+      ],
+      "pages": {
+        "menu-wood.png": "56bf74a76c577e4a3bc791ac0d55af7c082f7bc778c26df6d71febdcc11814b8",
+        "menu-cloud.png": "a08ab525f0f0077ef9ecb82470a47816c26db9aa5d373a2914ed3bc008ad6a1a",
+        "menu-sport.png": "18a211bb0b74eae1e5cc02e003cb424131c3d5e3affa7e0630f17b31344486f3",
+        "menu-large.png": "5aee3839ac0fee0593ab16b9c14eb8339308c5524bb71a4aaf1ad5c9efd110a6"
+      }
+    },
+    "T15b-native": {
+      "paths": [
+        "tmp/checks/S6-T15b-native-1797192257687285100/result.json",
+        "tmp/checks/S6-T15b-native-1797192422081116800/result.json"
+      ],
+      "assertions_each": 2614,
+      "identical": true,
+      "failures": [],
+      "poses": 324,
+      "alpha_compared": 46411344,
+      "diff_alpha": 0,
+      "max_tip_error": 0.301214843988419,
+      "pages": {
+        "idle-100.png": "bcaa5c3bd59d4ee7f35969a3c58bfc6122a177baf512d228e6f998c78d6b2874",
+        "left-100.png": "f6ebaa265198f8a26d87ff1d8c719108dae2023638aff98e07de97a094b8cd9a",
+        "right-100.png": "611bfa53d77220fca7c41550841f799c7516a1632d2898d09effc5482753a4eb",
+        "mouse-100.png": "8d631e4c22ebaaaf8be2735a1056034b5d2936076e799d3d02a291610cd97146",
+        "reduced-100.png": "348f726f7cdb6231f330a8da2fa1dfe98c34bb864f0520a660b2261a37204829",
+        "sleep-100.png": "36c3c311f71dd5e89540131abfddd6968a6a54a83a5c3ef873118e6137153c4d",
+        "idle-50.png": "cf235a27592c724630cf761bc4f18e3e4f2178beff53fc6c513f05b76c3a04d1",
+        "idle-75.png": "760ad8faa21520cf8bdb90585c42ffb37f9f876c5a288c89cfe0cb04a91e0015",
+        "idle-150.png": "d3a0134f7a43254ec2743e8fd61a52ad1d9f6888492a341387b7363d7473f46d",
+        "idle-200.png": "374026b538e7aa0a5fe74a8aa73355a8ac17d72f345584d7188de2897a603ccb",
+        "idle-300.png": "fec273d2563bf6d23c9a4599443bd69ea1f69ea281c9f3036db175d7a3163ea1"
+      }
+    },
+    "T15a-write": {
+      "paths": [
+        "tmp/checks/S6-T15a-write-1797192310728894900/result.json",
+        "tmp/checks/S6-T15a-write-1797192474950705300/result.json"
+      ],
+      "assertions_each": 1852,
+      "identical": true,
+      "failures": [],
+      "traces": [
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "claude",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "fog",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "deepseek",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        }
+      ]
+    },
+    "T15a-rich": {
+      "paths": [
+        "tmp/checks/S6-T15a-rich-1797192315940651900/result.json",
+        "tmp/checks/S6-T15a-rich-1797192480276015600/result.json"
+      ],
+      "assertions_each": 13,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-simple": {
+      "paths": [
+        "tmp/checks/S6-T15a-simple-1797192320039770500/result.json",
+        "tmp/checks/S6-T15a-simple-1797192484375781600/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-legacy": {
+      "paths": [
+        "tmp/checks/S6-T15a-legacy-1797192324032557100/result.json",
+        "tmp/checks/S6-T15a-legacy-1797192488378347100/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-menu": {
+      "paths": [
+        "tmp/checks/S6-T15a-menu-1797192328031813000/result.json",
+        "tmp/checks/S6-T15a-menu-1797192492380814000/result.json"
+      ],
+      "assertions_each": 50,
+      "identical": true,
+      "failures": [],
+      "windows": [
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "standard"
+        },
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "simple"
+        },
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "rich"
+        },
+        {
+          "row": "[P: (24.0, 460.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 526.0)]",
+          "size": "(364, 570)",
+          "state": "large"
+        }
+      ],
+      "pages": {
+        "menu-standard.png": "56bf74a76c577e4a3bc791ac0d55af7c082f7bc778c26df6d71febdcc11814b8",
+        "menu-simple.png": "a2d6d7ff1b68ddd34bf378b955b5e191a46a5a79573f4e7bd66bd2d5d8c2c86e",
+        "menu-rich.png": "26281ef8c451e72cd0cde1fff53037833da64231a35c6600829f0792b50a5fcc",
+        "menu-large.png": "c49b7e3c078e460b87edfe7b73cd40852ce8f44f40ae2f81fa12e32b533cac5e"
+      }
+    },
+    "T15a-native": {
+      "paths": [
+        "tmp/checks/S6-T15a-native-1797192334687023300/result.json",
+        "tmp/checks/S6-T15a-native-1797192499176043100/result.json"
+      ],
+      "assertions_each": 519,
+      "identical": true,
+      "failures": [],
+      "matches_T15a": true,
+      "poses": 72,
+      "glints": 15,
+      "pages": {
+        "press.png": "989f8191691dbf2c09221ff278e5bbc92c07078e4c6ccb3f8c94a3e9b211e4ea",
+        "rhythm.png": "7fa620bc99dc062e96b73d6ed213333ecfa08bab753b5c5c5480261a957ac0a4",
+        "burst.png": "5f085a28d61f4fe8617ec25191316b9d0796372347c7877fbf4da52f6960cb1c",
+        "quiet.png": "f2210bbf92b107098758cbe62304425a4f69a2e803478bc1e30613520634473c"
+      }
+    },
+    "T14-logic": {
+      "paths": [
+        "tmp/checks/S6-T14-logic-1797192343582196800/result.json",
+        "tmp/checks/S6-T14-logic-1797192508012837900/result.json"
+      ],
+      "assertions_each": 553,
+      "identical": true,
+      "failures": [],
+      "outline": [
+        [
+          72.0,
+          10.0
+        ],
+        [
+          195.0,
+          10.0
+        ],
+        [
+          222.0,
+          105.0
+        ],
+        [
+          241.0,
+          145.0
+        ],
+        [
+          241.0,
+          198.0
+        ],
+        [
+          227.0,
+          243.0
+        ],
+        [
+          58.0,
+          247.0
+        ],
+        [
+          43.0,
+          196.0
+        ],
+        [
+          43.0,
+          131.0
+        ]
+      ],
+      "cases": [
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 3.0
+        }
+      ]
+    },
+    "T14-native": {
+      "paths": [
+        "tmp/checks/S6-T14-native-1797192347723726300/result.json",
+        "tmp/checks/S6-T14-native-1797192512138638200/result.json"
+      ],
+      "assertions_each": 2272,
+      "identical": true,
+      "failures": [],
+      "matches_T14": true,
+      "poses": 54,
+      "solid": 494,
+      "transparent": 621,
+      "crest_peaks": [
+        12,
+        12,
+        12
+      ],
+      "pages": {
+        "tap.png": "4a936bd258d61ded228cf64e2ce55c6a635c8bbe4c9b70122512872ff7827633",
+        "stretch.png": "365e6aad921e2b1f52c6e415733f6d641199bb54c3336ae14bc517623a130f59",
+        "interrupt.png": "9348e7c61f8714903cea1546ab970015872a5b05a17c7b8054e8b58c142efac2"
+      }
+    },
+    "T14-T13": {
+      "paths": [
+        "tmp/checks/S6-T14-T13-1797192366339359000/result.json",
+        "tmp/checks/S6-T14-T13-1797192530822401000/result.json"
+      ],
+      "assertions_each": 936,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 0,
+      "samples": 90
+    },
+    "T13-logic": {
+      "paths": [
+        "tmp/checks/S6-T13-logic-1797192382003407200/result.json",
+        "tmp/checks/S6-T13-logic-1797192546505391000/result.json"
+      ],
+      "assertions_each": 715,
+      "identical": true,
+      "failures": []
+    },
+    "T14-T12": {
+      "paths": [
+        "tmp/checks/S6-T14-T12-1797192386132378000/result.json",
+        "tmp/checks/S6-T14-T12-1797192550627225400/result.json"
+      ],
+      "assertions_each": 1090,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 96,
+      "samples": 90
+    },
+    "T12-logic": {
+      "paths": [
+        "tmp/checks/S6-T12-logic-1797192402270426600/result.json",
+        "tmp/checks/S6-T12-logic-1797192567333698400/result.json"
+      ],
+      "assertions_each": 1095,
+      "identical": true,
+      "failures": [],
+      "low_power": [
+        {
+          "actor": "claude",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "claude",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        }
+      ]
+    },
+    "T12-cadence": {
+      "paths": [
+        "tmp/checks/S6-T12-cadence-1797192407847790100/result.json",
+        "tmp/checks/S6-T12-cadence-1797192573027292700/result.json"
+      ],
+      "assertions_each": 7273,
+      "identical": true,
+      "failures": []
+    },
+    "s6_typing_actors_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797192412874811700/s6_typing_actors_test.json",
+        "tmp/checks/S6-T12-original-1797192578138048100/s6_typing_actors_test.json"
+      ],
+      "assertions_each": 219,
+      "identical": true,
+      "failures": []
+    },
+    "s5_typing_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797192412874811700/s5_typing_test.json",
+        "tmp/checks/S6-T12-original-1797192578138048100/s5_typing_test.json"
+      ],
+      "assertions_each": 110,
+      "identical": true,
+      "failures": []
+    }
+  },
+  "total_each": 19784,
+  "runtime": {
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "a6b0b9b766e28e348d59464e84c82c9978abadc1b08289792c3b12bf6cc5561a",
+      "after": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85"
+    },
+    "game/scripts/garden_guard/s5_companion_view.gd": {
+      "before": "7d522d9fa9215bd0b065d504bf9a77644cc5f90f093bd7d67b4ec8a900a00e88",
+      "after": "fa37886d32701025b7647e6673a66e1228d6875489f609fc96ced89063266de6"
+    },
+    "game/scripts/garden_guard/s5_app.gd": {
+      "before": "efae51f2757845c30f904b4c09aa9725f82755914fdb69317c31f627fadbc269",
+      "after": "1f3aded1cfe97f9d0d81e4fac5435c3a53efc65d651b13168b3409ec6f577a3a"
+    },
+    "game/scripts/garden_guard/s5_model.gd": {
+      "before": "64571dd6f58726f1d49eb63ec3fcdc4c7bd72e5a29a0573aee3836987cdabca7",
+      "after": "cf1979a67b0a145a5f9e1d26193ad6b23d21aeccb0616e87a351eeea1c2b3072"
+    },
+    "game/scripts/garden_guard/s5_save_store.gd": {
+      "before": "14df9be1bbac11cddffaacc0bfa751fb76ba352c166a79929543d49c0582e6d5",
+      "after": "f8c8f849400ef0257297286b0d27c74d6f5800b2939e6775402689ccf5d6d475"
+    },
+    "game/scripts/garden_guard/s6_pet_menu.gd": {
+      "before": "ec9dd52fd84b62571bfa6fcba65c05b28f27d93b2d4e614cda7362811256ccf4",
+      "after": "51b653fc344c395bde3747835d3c0a017c13738487e127b1615f9f5a36a21416"
+    }
+  },
+  "controls": {
+    "list": "tmp/checks/S6-T15b-before-1797192005812561300/protected.json",
+    "files": 439,
+    "drift": [
+      "game/scripts/garden_guard/s6_pet_menu.gd"
+    ],
+    "in_scope": [
+      "game/scripts/garden_guard/s6_pet_menu.gd"
+    ],
+    "unchanged": 438
+  },
+  "probe_scripts": {
+    "logic.gd": "eba73d366fd99f527c1d3718427f7c312e00233d14600faa76a777114434578f",
+    "native.gd": "86903e0fba1467f3e88c05a9c9b0f56b89e783acf53aa93e184cc18e6e208066",
+    "menu.gd": "760e829bb6deadb1c0f0088978f8844fd603922a6cc5a8a8c769165c773340d7",
+    "proof.py": "ffe25f22fc999fc8cfd1b95e07e870b99510e08161059af1a4153e49604304c2"
+  },
+  "preliminary": {
+    "S6-T15b-menu-1797192089727186500": [
+      "separate buttons",
+      "separate buttons",
+      "separate buttons",
+      "separate buttons"
+    ],
+    "S6-T15b-write-1797192143572425800": [
+      "Fixture copied PackedVector2Array with an invalid argument. Corrected the fixture, not production code."
+    ]
+  },
+  "gate": {
+    "report": "tmp/checks/S6-T15b-gate-1797192587379009300/asset_check.json",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "independent": {
+    "report": "tmp/checks/S6-T15b-resources-1797192603456303500/independent.json",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-dt97mzgx"
+  }
+}

@@ -1,0 +1,1289 @@
+{
+  "report_root": "tmp/checks",
+  "engine": "Godot 4.7.2 Windows OpenGL compatibility (native) and headless; test-user, isolated APPDATA LOCALAPPDATA TEMP TMP; no real input broker or desktop capture",
+  "sources": {
+    "s5_app": "d8126a2dd4f85b7b1fd7d4a4c89c23b50bfbf2f714b69c6382de70536a76e1ef",
+    "s6_pet_menu": "848fa2fa4a7c88ccac23edd2fca8e8f06adebcec4a067b8749fffa23f14375f0",
+    "s5_companion_view": "fe4ab07604523151f21c069a55751d6003980c48067f7f04be56cd41b22f1e04",
+    "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+    "s5_save_store": "62363ad5b631e8ab74b6b4e8a5626bb0b548a06ce065ae35de77431da9c38b16",
+    "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+    "s5_typing_view": "e194a7de9f1188b6f3c61926fcbeca00b08f9c9af65fe8aedfdbdd92fa2a9116",
+    "s5_pet_life": "889c68e0aa4b5c411a944f72c6c86561891067318907f83f666e6cd1ac122a1b",
+    "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+    "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+    "s6_focus_session": "67637f8c36b168cbdaf6b1cc5f130b07d487e6724a68712f723f5e71eae65a36",
+    "observe": "9bf0e20bada2a418aac03a36043529c73f77df0c2ae0309cdf33a419120d08e1",
+    "runner": "6db5eb3c9f14ad2b8974939ae9f3f8189d6b0cae4ee368054c6616e9a8d236dc",
+    "menu": "2475285ad5c24d06ee3fae8957573919984a608c015cd41139eb504f0290c033",
+    "surface": "364a706e6f3bdd3ee44fde1f89ed24d696828ae7040856f8a7d5205cc68b2a3b",
+    "x01_fixture": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+    "regress": "48e581eabb4f1919565dc23cbc46b756f425c0be6c94474eeeb0b3732d42888b"
+  },
+  "probe": {
+    "before": {
+      "folder": "S6-X02-probe-1797198011586476000/probe",
+      "source": {
+        "s5_app": "6bf40005575521d700c5c1924981ec060faa9b6d29bfcd87eb0ec2a61636a108",
+        "s6_pet_menu": "1e8a211930273697362ea333815a70244d057d1a25d848ba592d6464ab9474f7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "a2d8c1bc3db4d59cc390e10000af813b4bd15d6ee8be2f5a85985329ea75ad64",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "6794e0a4d584383d43104778182705d65b436d839e7ddaba137142ae58fa2b85",
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "observe": "08525208b85634353dff4bcaeb0fac2412141807bd6a70d8c10630c034f83912",
+        "runner": "a5ef5b47c81ba96e9a0d78bc446254a5ea82f9612cdae46b301ec0f570d9a0db"
+      },
+      "report": {
+        "app_before_close": false,
+        "assertions": 16,
+        "capture": "closed_loop_only",
+        "failures": [
+          "pet user timer entry",
+          "typing user timer entry",
+          "deadline survives both menu switches"
+        ],
+        "labels": [],
+        "mode": "probe",
+        "pairs": [
+          {
+            "running_after": false,
+            "running_before": true,
+            "same": false
+          }
+        ],
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false
+      }
+    },
+    "after": {
+      "folder": "S6-X02-probe-1797198084792020600/probe",
+      "source": {
+        "s5_app": "d8126a2dd4f85b7b1fd7d4a4c89c23b50bfbf2f714b69c6382de70536a76e1ef",
+        "s6_pet_menu": "848fa2fa4a7c88ccac23edd2fca8e8f06adebcec4a067b8749fffa23f14375f0",
+        "s5_companion_view": "fe4ab07604523151f21c069a55751d6003980c48067f7f04be56cd41b22f1e04",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "62363ad5b631e8ab74b6b4e8a5626bb0b548a06ce065ae35de77431da9c38b16",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "e194a7de9f1188b6f3c61926fcbeca00b08f9c9af65fe8aedfdbdd92fa2a9116",
+        "s5_pet_life": "86535f7d93557d31737a76fb667e9eceeb03229d0e964095b46fb7bea434150e",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "s6_focus_session": "67637f8c36b168cbdaf6b1cc5f130b07d487e6724a68712f723f5e71eae65a36",
+        "observe": "08525208b85634353dff4bcaeb0fac2412141807bd6a70d8c10630c034f83912",
+        "runner": "a5ef5b47c81ba96e9a0d78bc446254a5ea82f9612cdae46b301ec0f570d9a0db"
+      },
+      "report": {
+        "app_before_close": false,
+        "assertions": 16,
+        "capture": "closed_loop_only",
+        "failures": [],
+        "labels": [],
+        "mode": "probe",
+        "pairs": [
+          {
+            "running_after": true,
+            "running_before": true,
+            "same": true
+          }
+        ],
+        "starts": 1,
+        "stops": 1,
+        "worker_live": false
+      }
+    },
+    "drag_before": {
+      "folder": "S6-X02-logic-1797198487895204400/write",
+      "source": {
+        "s5_app": "d8126a2dd4f85b7b1fd7d4a4c89c23b50bfbf2f714b69c6382de70536a76e1ef",
+        "s6_pet_menu": "848fa2fa4a7c88ccac23edd2fca8e8f06adebcec4a067b8749fffa23f14375f0",
+        "s5_companion_view": "fe4ab07604523151f21c069a55751d6003980c48067f7f04be56cd41b22f1e04",
+        "s5_model": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+        "s5_save_store": "62363ad5b631e8ab74b6b4e8a5626bb0b548a06ce065ae35de77431da9c38b16",
+        "s5_typing_input": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+        "s5_typing_view": "e194a7de9f1188b6f3c61926fcbeca00b08f9c9af65fe8aedfdbdd92fa2a9116",
+        "s5_pet_life": "86535f7d93557d31737a76fb667e9eceeb03229d0e964095b46fb7bea434150e",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+        "s6_focus_session": "67637f8c36b168cbdaf6b1cc5f130b07d487e6724a68712f723f5e71eae65a36",
+        "observe": "9bf0e20bada2a418aac03a36043529c73f77df0c2ae0309cdf33a419120d08e1",
+        "runner": "6db5eb3c9f14ad2b8974939ae9f3f8189d6b0cae4ee368054c6616e9a8d236dc",
+        "menu": "2475285ad5c24d06ee3fae8957573919984a608c015cd41139eb504f0290c033",
+        "surface": "364a706e6f3bdd3ee44fde1f89ed24d696828ae7040856f8a7d5205cc68b2a3b"
+      },
+      "report": {
+        "app_before_close": false,
+        "assertions": 448,
+        "capture": "closed_loop_only",
+        "consumed": 18,
+        "failures": [
+          "furniture drag takes priority"
+        ],
+        "labels": [],
+        "mode": "write",
+        "pairs": [
+          {
+            "low": true,
+            "mode": "typing",
+            "motion": true,
+            "once": 1,
+            "tag": "finish",
+            "time": 8800000
+          },
+          {
+            "mode": "pet",
+            "one_after_show": 2,
+            "tag": "menu"
+          },
+          {
+            "mode": "pet",
+            "one_after_show": 3,
+            "tag": "tray"
+          },
+          {
+            "mode": "pet",
+            "one_after_show": 4,
+            "tag": "fullscreen"
+          },
+          {
+            "mode": "typing",
+            "one_after_show": 5,
+            "tag": "menu"
+          },
+          {
+            "mode": "typing",
+            "one_after_show": 6,
+            "tag": "tray"
+          },
+          {
+            "mode": "typing",
+            "one_after_show": 7,
+            "tag": "fullscreen"
+          },
+          {
+            "low": false,
+            "mode": "typing",
+            "motion": true,
+            "once": 8,
+            "tag": "finish",
+            "time": 42100000
+          },
+          {
+            "low": false,
+            "mode": "typing",
+            "motion": true,
+            "once": 9,
+            "tag": "finish",
+            "time": 43000000
+          },
+          {
+            "low": false,
+            "mode": "typing",
+            "motion": true,
+            "once": 10,
+            "tag": "finish",
+            "time": 43900000
+          },
+          {
+            "low": false,
+            "mode": "typing",
+            "motion": true,
+            "once": 11,
+            "tag": "finish",
+            "time": 45400000
+          },
+          {
+            "low": false,
+            "mode": "typing",
+            "motion": false,
+            "once": 12,
+            "tag": "finish",
+            "time": 51700001
+          },
+          {
+            "low": false,
+            "mode": "pet",
+            "motion": false,
+            "once": 13,
+            "tag": "finish",
+            "time": 52600001
+          },
+          {
+            "low": false,
+            "mode": "pet",
+            "motion": true,
+            "once": 14,
+            "tag": "finish",
+            "time": 54100001
+          },
+          {
+            "low": false,
+            "mode": "pet",
+            "motion": true,
+            "once": 15,
+            "tag": "finish",
+            "time": 55000001
+          },
+          {
+            "low": false,
+            "mode": "pet",
+            "motion": true,
+            "once": 16,
+            "tag": "finish",
+            "time": 56500001
+          }
+        ],
+        "shown": 16,
+        "starts": 4,
+        "stops": 4,
+        "worker_live": false
+      }
+    }
+  },
+  "preliminary": [
+    {
+      "folder": "S6-X02-logic-1797198191734729400/reboot",
+      "checks": 51,
+      "failures": []
+    },
+    {
+      "folder": "S6-X02-logic-1797198191734729400/reminder_off",
+      "checks": 32,
+      "failures": []
+    },
+    {
+      "folder": "S6-X02-logic-1797198191734729400/write",
+      "checks": 418,
+      "failures": []
+    },
+    {
+      "folder": "S6-X02-native-1797198214174793800/native_pet",
+      "checks": 72,
+      "failures": []
+    },
+    {
+      "folder": "S6-X02-native-1797198214174793800/native_typing",
+      "checks": 77,
+      "failures": []
+    },
+    {
+      "folder": "S6-X02-panel-1797198418264070400/native_menu",
+      "checks": 144,
+      "failures": []
+    }
+  ],
+  "rounds": [
+    {
+      "write": {
+        "folder": "S6-X02-logic-1797198508793572200/write",
+        "report": {
+          "app_before_close": false,
+          "assertions": 448,
+          "capture": "closed_loop_only",
+          "consumed": 18,
+          "failures": [],
+          "labels": [],
+          "mode": "write",
+          "pairs": [
+            {
+              "low": true,
+              "mode": "typing",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 8800000
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 2,
+              "tag": "menu"
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 3,
+              "tag": "tray"
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 4,
+              "tag": "fullscreen"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 5,
+              "tag": "menu"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 6,
+              "tag": "tray"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 7,
+              "tag": "fullscreen"
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 8,
+              "tag": "finish",
+              "time": 42100000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 9,
+              "tag": "finish",
+              "time": 43000000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 10,
+              "tag": "finish",
+              "time": 43900000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 11,
+              "tag": "finish",
+              "time": 45400000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": false,
+              "once": 12,
+              "tag": "finish",
+              "time": 51700001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": false,
+              "once": 13,
+              "tag": "finish",
+              "time": 52600001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 14,
+              "tag": "finish",
+              "time": 54100001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 15,
+              "tag": "finish",
+              "time": 55000001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 16,
+              "tag": "finish",
+              "time": 56500001
+            }
+          ],
+          "shown": 16,
+          "starts": 4,
+          "stops": 4,
+          "worker_live": false
+        },
+        "result_hash": "dc424fd5b7431e14c4c41ed656b97f3e3a78ef7d200a51b9c1e4fb32ca5cd555",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "32558dfaa6e99949d2bbbae7ed64cb34fb6f85ed10f8927b3aa7521171480f85",
+          "mode": "pet",
+          "sequence": 6
+        }
+      },
+      "reboot": {
+        "folder": "S6-X02-logic-1797198508793572200/reboot",
+        "report": {
+          "app_before_close": true,
+          "assertions": 51,
+          "capture": "closed_loop_only",
+          "consumed": 0,
+          "failures": [],
+          "labels": [],
+          "mode": "reboot",
+          "pairs": [],
+          "shown": 0,
+          "starts": 1,
+          "stops": 1,
+          "worker_live": false
+        },
+        "result_hash": "9877aaedaef66e0fcc517a7dad012177348a3da9da5427102f36a9f0b8e990b5",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "aaaed955fc3b5e7089bbeba589c357131cbf6b5fc6e132325e0a7627340a5f0b",
+          "mode": "typing",
+          "sequence": 8
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198508793572200/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "32558dfaa6e99949d2bbbae7ed64cb34fb6f85ed10f8927b3aa7521171480f85",
+          "isolated_input": "32558dfaa6e99949d2bbbae7ed64cb34fb6f85ed10f8927b3aa7521171480f85"
+        }
+      },
+      "reminder_off": {
+        "folder": "S6-X02-logic-1797198508793572200/reminder_off",
+        "report": {
+          "app_before_close": false,
+          "assertions": 32,
+          "capture": "closed_loop_only",
+          "consumed": 1,
+          "failures": [],
+          "labels": [],
+          "mode": "reminder_off",
+          "pairs": [],
+          "shown": 0,
+          "starts": 1,
+          "stops": 1,
+          "worker_live": false
+        },
+        "result_hash": "4c34a8b94129bf7e9f7ea4f5b56fd01ce473dbae8c2f2fc22011bf33ceee7241",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "cf3d5833237e2c9a47b8a92e45c948e52725bdbfea64da8b7fc87fc6b6815ae3",
+          "mode": "pet",
+          "sequence": 10
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198508793572200/reboot/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "aaaed955fc3b5e7089bbeba589c357131cbf6b5fc6e132325e0a7627340a5f0b",
+          "isolated_input": "aaaed955fc3b5e7089bbeba589c357131cbf6b5fc6e132325e0a7627340a5f0b"
+        }
+      },
+      "native_pet": {
+        "folder": "S6-X02-native-1797198522126145600/native_pet",
+        "report": {
+          "app_before_close": true,
+          "assertions": 72,
+          "capture": "closed_loop_only",
+          "consumed": 2,
+          "failures": [],
+          "labels": [],
+          "mode": "native_pet",
+          "pairs": [
+            {
+              "bounds": "[P: (89, 97), S: (80, 123)]",
+              "hint": false,
+              "mode": "pet",
+              "tag": "before"
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 1600000
+            },
+            {
+              "bounds": "[P: (68, 8), S: (122, 212)]",
+              "hint": true,
+              "mode": "pet",
+              "tag": "due"
+            },
+            {
+              "bounds": "[P: (89, 97), S: (80, 123)]",
+              "hint": false,
+              "mode": "pet",
+              "tag": "after"
+            },
+            {
+              "low": true,
+              "mode": "pet",
+              "motion": false,
+              "once": 2,
+              "tag": "finish",
+              "time": 2500000
+            },
+            {
+              "bounds": "[P: (68, 8), S: (122, 212)]",
+              "hint": true,
+              "mode": "pet",
+              "tag": "still"
+            }
+          ],
+          "shown": 2,
+          "starts": 2,
+          "stops": 2,
+          "worker_live": false
+        },
+        "result_hash": "dda510c006b63051140dfa9967210306c7bcf857f26159853ff58504d3229001",
+        "captures": {
+          "after.png": "8620b1df81ce6645c03073cee42df14f86c2092d803612475fc982807a9795dc",
+          "before.png": "f41ed8b7225dcc9a7f0e21c6a17a2eb2c49bcac00a6134d12c6772a0ffd052ed",
+          "due.png": "8ce7239a5348a2a93186282c186dba8562c2229e7d968b93d6d05a1d26a23eeb",
+          "still.png": "b3b1f8a05899dc5a0293a13aa843d4b0ff7da0ecd8c3b3e17216494a0ff916ad"
+        },
+        "isolation_out": {
+          "profile_sha256": "1a645c9d685e92b0449c25e6478d358d6d3c6256e5a8b2709392845f0ed07ff9",
+          "mode": "typing",
+          "sequence": 8
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198508793572200/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "32558dfaa6e99949d2bbbae7ed64cb34fb6f85ed10f8927b3aa7521171480f85",
+          "isolated_input": "32558dfaa6e99949d2bbbae7ed64cb34fb6f85ed10f8927b3aa7521171480f85"
+        }
+      },
+      "native_typing": {
+        "folder": "S6-X02-native-1797198522126145600/native_typing",
+        "report": {
+          "app_before_close": false,
+          "assertions": 77,
+          "capture": "closed_loop_only",
+          "consumed": 2,
+          "failures": [],
+          "labels": [],
+          "mode": "native_typing",
+          "pairs": [
+            {
+              "bounds": "[P: (40, 14), S: (158, 193)]",
+              "hint": false,
+              "mode": "typing",
+              "tag": "before"
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 1600000
+            },
+            {
+              "bounds": "[P: (40, 61), S: (161, 174)]",
+              "hint": true,
+              "mode": "typing",
+              "tag": "due"
+            },
+            {
+              "bounds": "[P: (40, 14), S: (158, 193)]",
+              "hint": false,
+              "mode": "typing",
+              "tag": "after"
+            },
+            {
+              "low": true,
+              "mode": "typing",
+              "motion": false,
+              "once": 2,
+              "tag": "finish",
+              "time": 2500000
+            },
+            {
+              "bounds": "[P: (40, 14), S: (158, 221)]",
+              "hint": true,
+              "mode": "typing",
+              "tag": "still"
+            }
+          ],
+          "shown": 2,
+          "starts": 2,
+          "stops": 2,
+          "worker_live": false
+        },
+        "result_hash": "18cc26e54150e012f0a79f12f55f748f87e8f05b995380bfbf7d780484a8931b",
+        "captures": {
+          "after.png": "4eae3de5abe2d3da4cd5c0d84458f2a04cb2ad4d3f4c9ec44cf577c73aaf4464",
+          "before.png": "b53422a2dd707eb013dbca27d2bcbefbfe94441a78fdd17b9ffe44dae86399bc",
+          "due.png": "24b250c36e524b2140a76884c61784a6f75a77fa3ed83a957f498c2771f69889",
+          "still.png": "298237d2f5655bfdb63df1465eb415853e422f8a01840c89a2012c16a0d9ab2f"
+        },
+        "isolation_out": {
+          "profile_sha256": "157e291f809852b85dcf6123b0d6ef3a03f40fc537c70674d64da91afa980995",
+          "mode": "pet",
+          "sequence": 11
+        },
+        "isolation_in": {
+          "origin": "S6-X02-native-1797198522126145600/native_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "1a645c9d685e92b0449c25e6478d358d6d3c6256e5a8b2709392845f0ed07ff9",
+          "isolated_input": "1a645c9d685e92b0449c25e6478d358d6d3c6256e5a8b2709392845f0ed07ff9"
+        }
+      },
+      "native_menu": {
+        "folder": "S6-X02-panel-1797198535535185300/native_menu",
+        "report": {
+          "assertions": 158,
+          "failures": [],
+          "panels": [
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 541.0)]",
+              "controls": "[[P: (182.0, 117.0), S: (152.0, 26.0)], [P: (24.0, 307.0), S: (310.0, 36.0)]]",
+              "size": "(364, 585)",
+              "state": "pet-settings"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 588.0)]",
+              "controls": "[[P: (185.0, 117.0), S: (155.0, 26.0)], [P: (281.0, 550.0), S: (59.0, 30.0)], [P: (24.0, 491.0), S: (316.0, 30.0)], [P: (24.0, 453.0), S: (316.0, 30.0)]]",
+              "size": "(364, 632)",
+              "state": "settings"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 258.0)]",
+              "controls": "[[P: (24.0, 102.0), S: (101.0, 30.0)], [P: (131.0, 102.0), S: (101.0, 30.0)], [P: (238.0, 102.0), S: (102.0, 30.0)], [P: (24.0, 156.0), S: (316.0, 34.0)]]",
+              "size": "(364, 278)",
+              "state": "idle"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "active"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "paused"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "expired"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 541.0)]",
+              "controls": "[[P: (182.0, 121.0), S: (152.0, 28.0)], [P: (24.0, 316.0), S: (310.0, 36.0)]]",
+              "size": "(364, 585)",
+              "state": "large-pet-settings"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 588.0)]",
+              "controls": "[[P: (185.0, 121.0), S: (155.0, 28.0)], [P: (283.0, 562.0), S: (57.0, 30.0)], [P: (24.0, 500.0), S: (316.0, 30.0)], [P: (24.0, 462.0), S: (316.0, 30.0)]]",
+              "size": "(364, 632)",
+              "state": "large-settings"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 269.0)]",
+              "controls": "[[P: (24.0, 105.0), S: (101.0, 30.0)], [P: (131.0, 105.0), S: (101.0, 30.0)], [P: (238.0, 105.0), S: (102.0, 30.0)], [P: (24.0, 159.0), S: (316.0, 34.0)]]",
+              "size": "(364, 289)",
+              "state": "large-idle"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-active"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-paused"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-expired"
+            }
+          ]
+        },
+        "result_hash": "d249623b5985f667866574fa4dce27c2b26fa06c1f09d5ac7e3ea5d5323f8711",
+        "captures": {
+          "menu-active.png": "d3a4743d370989701698dc3d8e671f64940503e9fa093f9c54994b811a736004",
+          "menu-expired.png": "d8ef5d1ae57df90c8754800163a360891b827663077ab7a66e420c853817036c",
+          "menu-idle.png": "bb44e9e28e4d34e8a60fac9ecbed1771a1afa9a0bad4cd009f39e8030b2861bc",
+          "menu-large-active.png": "59459d31d568b394cb962792f89b36d2b7141fbe3f27a0a6094d99fef205cfd3",
+          "menu-large-expired.png": "2a0a827cd13feba4e4c8e1586bc03338522332de35247e59ee2819fe608ab76d",
+          "menu-large-idle.png": "17ab76fe9f15b1a94bba41de4debe4fe4c0ef72e02538033387358b9667fa6df",
+          "menu-large-paused.png": "71275c59421b4cfbec83de13e9fa70465098ceafd45eb253fee4798a115f8393",
+          "menu-large-pet-settings.png": "c2dee19cff5171b0cdf2e69dbc4249200dc723023dbf799d91e8bd6067647805",
+          "menu-large-settings.png": "42e7705c2dd8a789da176192c36f87569b4e81f24c3c4933113f14156ce5dc15",
+          "menu-paused.png": "c52053b0ba3f04b3b11ec7b7e3a5952d0bc107397e52913a8a0579ac9de02358",
+          "menu-pet-settings.png": "4e2a84e8a04075c6df687ae3b98d480e40b58fac57c886a4721b96979a0fd2b2",
+          "menu-settings.png": "85a404972fa1cba17fbd8064763df8986082640ef1b623e383881519ffcc26a0"
+        }
+      }
+    },
+    {
+      "write": {
+        "folder": "S6-X02-logic-1797198546968724200/write",
+        "report": {
+          "app_before_close": false,
+          "assertions": 448,
+          "capture": "closed_loop_only",
+          "consumed": 18,
+          "failures": [],
+          "labels": [],
+          "mode": "write",
+          "pairs": [
+            {
+              "low": true,
+              "mode": "typing",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 8800000
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 2,
+              "tag": "menu"
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 3,
+              "tag": "tray"
+            },
+            {
+              "mode": "pet",
+              "one_after_show": 4,
+              "tag": "fullscreen"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 5,
+              "tag": "menu"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 6,
+              "tag": "tray"
+            },
+            {
+              "mode": "typing",
+              "one_after_show": 7,
+              "tag": "fullscreen"
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 8,
+              "tag": "finish",
+              "time": 42100000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 9,
+              "tag": "finish",
+              "time": 43000000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 10,
+              "tag": "finish",
+              "time": 43900000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 11,
+              "tag": "finish",
+              "time": 45400000
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": false,
+              "once": 12,
+              "tag": "finish",
+              "time": 51700001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": false,
+              "once": 13,
+              "tag": "finish",
+              "time": 52600001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 14,
+              "tag": "finish",
+              "time": 54100001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 15,
+              "tag": "finish",
+              "time": 55000001
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 16,
+              "tag": "finish",
+              "time": 56500001
+            }
+          ],
+          "shown": 16,
+          "starts": 4,
+          "stops": 4,
+          "worker_live": false
+        },
+        "result_hash": "dc424fd5b7431e14c4c41ed656b97f3e3a78ef7d200a51b9c1e4fb32ca5cd555",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "8eb757ddbeefd077b5b0f9bc60586d075f6c578834280e0c56ede60d9a98e532",
+          "mode": "pet",
+          "sequence": 6
+        }
+      },
+      "reboot": {
+        "folder": "S6-X02-logic-1797198546968724200/reboot",
+        "report": {
+          "app_before_close": true,
+          "assertions": 51,
+          "capture": "closed_loop_only",
+          "consumed": 0,
+          "failures": [],
+          "labels": [],
+          "mode": "reboot",
+          "pairs": [],
+          "shown": 0,
+          "starts": 1,
+          "stops": 1,
+          "worker_live": false
+        },
+        "result_hash": "9877aaedaef66e0fcc517a7dad012177348a3da9da5427102f36a9f0b8e990b5",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "520bbb6305818e8d5395cf6db40f6a4a426fec0ec183fa2ec0d91fa77065f818",
+          "mode": "typing",
+          "sequence": 8
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198546968724200/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "8eb757ddbeefd077b5b0f9bc60586d075f6c578834280e0c56ede60d9a98e532",
+          "isolated_input": "8eb757ddbeefd077b5b0f9bc60586d075f6c578834280e0c56ede60d9a98e532"
+        }
+      },
+      "reminder_off": {
+        "folder": "S6-X02-logic-1797198546968724200/reminder_off",
+        "report": {
+          "app_before_close": false,
+          "assertions": 32,
+          "capture": "closed_loop_only",
+          "consumed": 1,
+          "failures": [],
+          "labels": [],
+          "mode": "reminder_off",
+          "pairs": [],
+          "shown": 0,
+          "starts": 1,
+          "stops": 1,
+          "worker_live": false
+        },
+        "result_hash": "4c34a8b94129bf7e9f7ea4f5b56fd01ce473dbae8c2f2fc22011bf33ceee7241",
+        "captures": {},
+        "isolation_out": {
+          "profile_sha256": "29e609eb51468c108d27f5b757889912f4797a8ec995c7e25c5ac8825a5ae2ab",
+          "mode": "pet",
+          "sequence": 10
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198546968724200/reboot/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "520bbb6305818e8d5395cf6db40f6a4a426fec0ec183fa2ec0d91fa77065f818",
+          "isolated_input": "520bbb6305818e8d5395cf6db40f6a4a426fec0ec183fa2ec0d91fa77065f818"
+        }
+      },
+      "native_pet": {
+        "folder": "S6-X02-native-1797198560461423000/native_pet",
+        "report": {
+          "app_before_close": true,
+          "assertions": 72,
+          "capture": "closed_loop_only",
+          "consumed": 2,
+          "failures": [],
+          "labels": [],
+          "mode": "native_pet",
+          "pairs": [
+            {
+              "bounds": "[P: (89, 97), S: (80, 123)]",
+              "hint": false,
+              "mode": "pet",
+              "tag": "before"
+            },
+            {
+              "low": false,
+              "mode": "pet",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 1600000
+            },
+            {
+              "bounds": "[P: (68, 8), S: (122, 212)]",
+              "hint": true,
+              "mode": "pet",
+              "tag": "due"
+            },
+            {
+              "bounds": "[P: (89, 97), S: (80, 123)]",
+              "hint": false,
+              "mode": "pet",
+              "tag": "after"
+            },
+            {
+              "low": true,
+              "mode": "pet",
+              "motion": false,
+              "once": 2,
+              "tag": "finish",
+              "time": 2500000
+            },
+            {
+              "bounds": "[P: (68, 8), S: (122, 212)]",
+              "hint": true,
+              "mode": "pet",
+              "tag": "still"
+            }
+          ],
+          "shown": 2,
+          "starts": 2,
+          "stops": 2,
+          "worker_live": false
+        },
+        "result_hash": "dda510c006b63051140dfa9967210306c7bcf857f26159853ff58504d3229001",
+        "captures": {
+          "after.png": "8620b1df81ce6645c03073cee42df14f86c2092d803612475fc982807a9795dc",
+          "before.png": "f41ed8b7225dcc9a7f0e21c6a17a2eb2c49bcac00a6134d12c6772a0ffd052ed",
+          "due.png": "8ce7239a5348a2a93186282c186dba8562c2229e7d968b93d6d05a1d26a23eeb",
+          "still.png": "b3b1f8a05899dc5a0293a13aa843d4b0ff7da0ecd8c3b3e17216494a0ff916ad"
+        },
+        "isolation_out": {
+          "profile_sha256": "5003e289ebe5077a83a39425b7ca514c9656de72339d06d054b31da51699231a",
+          "mode": "typing",
+          "sequence": 8
+        },
+        "isolation_in": {
+          "origin": "S6-X02-logic-1797198546968724200/write/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "8eb757ddbeefd077b5b0f9bc60586d075f6c578834280e0c56ede60d9a98e532",
+          "isolated_input": "8eb757ddbeefd077b5b0f9bc60586d075f6c578834280e0c56ede60d9a98e532"
+        }
+      },
+      "native_typing": {
+        "folder": "S6-X02-native-1797198560461423000/native_typing",
+        "report": {
+          "app_before_close": false,
+          "assertions": 77,
+          "capture": "closed_loop_only",
+          "consumed": 2,
+          "failures": [],
+          "labels": [],
+          "mode": "native_typing",
+          "pairs": [
+            {
+              "bounds": "[P: (40, 14), S: (158, 193)]",
+              "hint": false,
+              "mode": "typing",
+              "tag": "before"
+            },
+            {
+              "low": false,
+              "mode": "typing",
+              "motion": true,
+              "once": 1,
+              "tag": "finish",
+              "time": 1600000
+            },
+            {
+              "bounds": "[P: (40, 61), S: (161, 174)]",
+              "hint": true,
+              "mode": "typing",
+              "tag": "due"
+            },
+            {
+              "bounds": "[P: (40, 14), S: (158, 193)]",
+              "hint": false,
+              "mode": "typing",
+              "tag": "after"
+            },
+            {
+              "low": true,
+              "mode": "typing",
+              "motion": false,
+              "once": 2,
+              "tag": "finish",
+              "time": 2500000
+            },
+            {
+              "bounds": "[P: (40, 14), S: (158, 221)]",
+              "hint": true,
+              "mode": "typing",
+              "tag": "still"
+            }
+          ],
+          "shown": 2,
+          "starts": 2,
+          "stops": 2,
+          "worker_live": false
+        },
+        "result_hash": "18cc26e54150e012f0a79f12f55f748f87e8f05b995380bfbf7d780484a8931b",
+        "captures": {
+          "after.png": "4eae3de5abe2d3da4cd5c0d84458f2a04cb2ad4d3f4c9ec44cf577c73aaf4464",
+          "before.png": "b53422a2dd707eb013dbca27d2bcbefbfe94441a78fdd17b9ffe44dae86399bc",
+          "due.png": "24b250c36e524b2140a76884c61784a6f75a77fa3ed83a957f498c2771f69889",
+          "still.png": "298237d2f5655bfdb63df1465eb415853e422f8a01840c89a2012c16a0d9ab2f"
+        },
+        "isolation_out": {
+          "profile_sha256": "aa8b17964765cb530c380a056a1db751d471271fe8505d02771ea4e7d2d0888c",
+          "mode": "pet",
+          "sequence": 11
+        },
+        "isolation_in": {
+          "origin": "S6-X02-native-1797198560461423000/native_pet/appdata/GardenGuardS1/test_garden_guard_s5/save.json",
+          "source": "5003e289ebe5077a83a39425b7ca514c9656de72339d06d054b31da51699231a",
+          "isolated_input": "5003e289ebe5077a83a39425b7ca514c9656de72339d06d054b31da51699231a"
+        }
+      },
+      "native_menu": {
+        "folder": "S6-X02-panel-1797198574286679200/native_menu",
+        "report": {
+          "assertions": 158,
+          "failures": [],
+          "panels": [
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 541.0)]",
+              "controls": "[[P: (182.0, 117.0), S: (152.0, 26.0)], [P: (24.0, 307.0), S: (310.0, 36.0)]]",
+              "size": "(364, 585)",
+              "state": "pet-settings"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 588.0)]",
+              "controls": "[[P: (185.0, 117.0), S: (155.0, 26.0)], [P: (281.0, 550.0), S: (59.0, 30.0)], [P: (24.0, 491.0), S: (316.0, 30.0)], [P: (24.0, 453.0), S: (316.0, 30.0)]]",
+              "size": "(364, 632)",
+              "state": "settings"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 258.0)]",
+              "controls": "[[P: (24.0, 102.0), S: (101.0, 30.0)], [P: (131.0, 102.0), S: (101.0, 30.0)], [P: (238.0, 102.0), S: (102.0, 30.0)], [P: (24.0, 156.0), S: (316.0, 34.0)]]",
+              "size": "(364, 278)",
+              "state": "idle"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "active"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "paused"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 262.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 24.0)], [P: (24.0, 106.0), S: (155.0, 30.0)], [P: (185.0, 106.0), S: (155.0, 30.0)], [P: (24.0, 160.0), S: (316.0, 34.0)]]",
+              "size": "(364, 282)",
+              "state": "expired"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 541.0)]",
+              "controls": "[[P: (182.0, 121.0), S: (152.0, 28.0)], [P: (24.0, 316.0), S: (310.0, 36.0)]]",
+              "size": "(364, 585)",
+              "state": "large-pet-settings"
+            },
+            {
+              "area": "[P: (24.0, 22.0), S: (316.0, 588.0)]",
+              "controls": "[[P: (185.0, 121.0), S: (155.0, 28.0)], [P: (283.0, 562.0), S: (57.0, 30.0)], [P: (24.0, 500.0), S: (316.0, 30.0)], [P: (24.0, 462.0), S: (316.0, 30.0)]]",
+              "size": "(364, 632)",
+              "state": "large-settings"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 269.0)]",
+              "controls": "[[P: (24.0, 105.0), S: (101.0, 30.0)], [P: (131.0, 105.0), S: (101.0, 30.0)], [P: (238.0, 105.0), S: (102.0, 30.0)], [P: (24.0, 159.0), S: (316.0, 34.0)]]",
+              "size": "(364, 289)",
+              "state": "large-idle"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-active"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-paused"
+            },
+            {
+              "area": "[P: (10.0, 10.0), S: (344.0, 273.0)]",
+              "controls": "[[P: (24.0, 74.0), S: (316.0, 27.0)], [P: (24.0, 109.0), S: (155.0, 30.0)], [P: (185.0, 109.0), S: (155.0, 30.0)], [P: (24.0, 163.0), S: (316.0, 34.0)]]",
+              "size": "(364, 293)",
+              "state": "large-expired"
+            }
+          ]
+        },
+        "result_hash": "d249623b5985f667866574fa4dce27c2b26fa06c1f09d5ac7e3ea5d5323f8711",
+        "captures": {
+          "menu-active.png": "d3a4743d370989701698dc3d8e671f64940503e9fa093f9c54994b811a736004",
+          "menu-expired.png": "d8ef5d1ae57df90c8754800163a360891b827663077ab7a66e420c853817036c",
+          "menu-idle.png": "bb44e9e28e4d34e8a60fac9ecbed1771a1afa9a0bad4cd009f39e8030b2861bc",
+          "menu-large-active.png": "59459d31d568b394cb962792f89b36d2b7141fbe3f27a0a6094d99fef205cfd3",
+          "menu-large-expired.png": "2a0a827cd13feba4e4c8e1586bc03338522332de35247e59ee2819fe608ab76d",
+          "menu-large-idle.png": "17ab76fe9f15b1a94bba41de4debe4fe4c0ef72e02538033387358b9667fa6df",
+          "menu-large-paused.png": "71275c59421b4cfbec83de13e9fa70465098ceafd45eb253fee4798a115f8393",
+          "menu-large-pet-settings.png": "c2dee19cff5171b0cdf2e69dbc4249200dc723023dbf799d91e8bd6067647805",
+          "menu-large-settings.png": "42e7705c2dd8a789da176192c36f87569b4e81f24c3c4933113f14156ce5dc15",
+          "menu-paused.png": "c52053b0ba3f04b3b11ec7b7e3a5952d0bc107397e52913a8a0579ac9de02358",
+          "menu-pet-settings.png": "4e2a84e8a04075c6df687ae3b98d480e40b58fac57c886a4721b96979a0fd2b2",
+          "menu-settings.png": "85a404972fa1cba17fbd8064763df8986082640ef1b623e383881519ffcc26a0"
+        }
+      }
+    }
+  ],
+  "identical": {
+    "write": {
+      "result": true,
+      "captures": {}
+    },
+    "reboot": {
+      "result": true,
+      "captures": {}
+    },
+    "reminder_off": {
+      "result": true,
+      "captures": {}
+    },
+    "native_pet": {
+      "result": true,
+      "captures": {
+        "after.png": true,
+        "before.png": true,
+        "due.png": true,
+        "still.png": true
+      }
+    },
+    "native_typing": {
+      "result": true,
+      "captures": {
+        "after.png": true,
+        "before.png": true,
+        "due.png": true,
+        "still.png": true
+      }
+    },
+    "native_menu": {
+      "result": true,
+      "captures": {
+        "menu-active.png": true,
+        "menu-expired.png": true,
+        "menu-idle.png": true,
+        "menu-large-active.png": true,
+        "menu-large-expired.png": true,
+        "menu-large-idle.png": true,
+        "menu-large-paused.png": true,
+        "menu-large-pet-settings.png": true,
+        "menu-large-settings.png": true,
+        "menu-paused.png": true,
+        "menu-pet-settings.png": true,
+        "menu-settings.png": true
+      }
+    }
+  },
+  "regression_root": "S6-X02-regression-1797198585047110500",
+  "existing_gates": {
+    "s6_typing_actors_test": {
+      "exit": 0,
+      "assertions": 219,
+      "failures": []
+    },
+    "s5_audio_settings_test": {
+      "exit": 0,
+      "assertions": 32,
+      "failures": []
+    },
+    "s5_pet_life_test": {
+      "exit": 0,
+      "assertions": 150,
+      "failures": []
+    },
+    "s5_pet_furniture_test": {
+      "exit": 0,
+      "assertions": 371,
+      "failures": []
+    },
+    "s6_pet_desktop_test": {
+      "exit": 0,
+      "assertions": 67,
+      "failures": []
+    },
+    "s6_pet_travel_test": {
+      "exit": 0,
+      "assertions": 673,
+      "failures": []
+    },
+    "s6_pet_routes_test": {
+      "exit": 0,
+      "assertions": 335,
+      "failures": []
+    },
+    "s6_pet_intent_test": {
+      "exit": 0,
+      "assertions": 1006,
+      "failures": []
+    },
+    "s6_pet_furniture_gate_test": {
+      "exit": 0,
+      "assertions": 786,
+      "failures": []
+    }
+  },
+  "formal_exit": 1,
+  "formal_issues": [
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "independent_asset_inspection": {
+    "status": "checked",
+    "animations": 387,
+    "frames": 3419,
+    "environment_notes": []
+  }
+}

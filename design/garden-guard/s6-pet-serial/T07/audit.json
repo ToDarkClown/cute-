@@ -1,0 +1,278 @@
+{
+  "root": "tmp/checks",
+  "before": "S6-T07-before-1797180996671419800",
+  "protected_sha256": {
+    "game/assets/garden_guard_s6_typing/chicken_body.png": "c5b673ec0c5daec472a1032418ee16ec06123535ab1ac56437417a607df80156",
+    "game/assets/garden_guard_s6_typing/chicken_body.png.import": "319c989fab872c83c41d0bf50b28248df1275e1f30028dc09ca64b09b137bb59",
+    "game/assets/garden_guard_s6_typing/chicken_sleep.png": "a1437a5a804071389adeab14ab49cdda1593165e9dec58fb794d8359c9b8172e",
+    "game/assets/garden_guard_s6_typing/chicken_sleep.png.import": "61368a23559dcf5cc7f932e482ee2adfbfff207e1510112e78d21d49e485b2ce",
+    "game/assets/garden_guard_s6_typing/chicken_walk.png": "11baa5feeae359753ec392428ca0e2e47d67872e01c932ccad9796bf0ddff303",
+    "game/assets/garden_guard_s6_typing/chicken_walk.png.import": "3828ac04682e2c2971966d065f104e81ea1013e3b2d7db3f23290c3a6f63d2c8",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg.import": "9b604a97950776e00222e1e857217a8806c3654ef65eb17a177097014ae117b2",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg.import": "af299ddcb7a3c10166e569c29ab085311e371079544f1b80e0440fcc22d8d349",
+    "game/assets/garden_guard_s6_typing/fog_body.svg": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+    "game/assets/garden_guard_s6_typing/fog_body.svg.import": "b9d58aaa3dfe012900652e3a5a231b6cda16563a0e0b74e2cebbd6f5695c1660",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg.import": "9cc15996a2174d9ce6367c532228dc0b502009983636bc4d33d65cb4c14b662b",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg.import": "022a5c71bb167e5aeeb02ec5b5ad732c3de48f5ccd2d43048e2ceff76dae8107",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg.import": "6ca0405821ae27fa6fe34515f55123047a5e9c119cfeccb348e8700ef8402947",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg.import": "dd7ea68216cd518b14e62c9e9f5c67fdc034eb447cd9ed1a1f71ad90ecaae1e7",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg.import": "e715287d81057814fe1f8e4f4161cd74cd2049368ea007c6a5a68afd6daa653b",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg.import": "46cdf7cc75a9f1986024c3cd97b97ff4c1517d196a1ed11ec93ece45eab4e860",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg.import": "c844d19fc8467904b7df1e4e61481111c335bb37fda67f686db6f5fd2fbd9b9b",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg.import": "4af08c83090bba0a1350baa88f76a2f7b078ab90ec0a9d0dd9e4a512941e4477",
+    "game/assets/garden_guard_s5/life_hd/deepseek/celebrate.png": "f81cbb2623ece23a734ae72adba23cb7398323779a6cd528727bbd2604d61bfd",
+    "game/assets/garden_guard_s5/life_hd/deepseek/drowsy.png": "f9779d4630d364987e4534493ef71ffd430a70cfbda52a42d5617e9d2cb22fe4",
+    "game/assets/garden_guard_s5/life_hd/deepseek/eat.png": "6972ed3170048ab382f70e59a123fc6cf9139cbf234861f333cfb0114e59645e",
+    "game/assets/garden_guard_s5/life_hd/deepseek/held.png": "870955f72761d2998602d0f48884b3edacb1b4a5720369bf2ccdbdeb452b7a33",
+    "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
+    "game/assets/garden_guard_s5/life_hd/deepseek/land.png": "fc94b1fc1cbb8f3bf0f990faf84d670482959849114f246ed644f723477129f7",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_end.png": "39225b1d5e0e0a2f25af151ec2130a8f00fb89f33b033189a963e8f82f15463e",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_loop.png": "40ff63f47ebe2aafdcbcb15b9b86513ae67ba478bc0f29b4b4643f4f97da2894",
+    "game/assets/garden_guard_s5/life_hd/deepseek/pet_start.png": "ae205cd5b94edc0438d396faba86a7d9041a4a52e4b0865ada564ffe34769564",
+    "game/assets/garden_guard_s5/life_hd/deepseek/play.png": "a3537e2571357e2cfec52e6d4f82dd80df3259a721345485c377425ea16c7412",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_start.png": "9665008003fcd0df4575bce8a028e5817763a3d01d8d61d8b42cabb0294543c0",
+    "game/assets/garden_guard_s5/life_hd/deepseek/wake.png": "a1aee0523c42c36dd29d2a0fb820bf8b9515eb2293c030aaf15aa30b8d2434d2",
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84",
+    "design/garden-guard/s6-pet-serial/T06/chicken-B.svg": "4613ecf95cb608592ede9099196d49f12ce568eefe32f3a0ae97cd9679e0c67d",
+    "design/garden-guard/s6-pet-serial/T06/anchors-B.json": "5754c2a5ffabdd55813d823b5b823da37677ab59af0ede94b79a6266122b1646"
+  },
+  "early_visual": "S6-T01-1797181082421815400",
+  "early_rejected": "S6-T07-seat-1797181214834809900",
+  "imports": [
+    "S6-T07-import-1797181009886979500",
+    "S6-T07-import-1797181028285154500"
+  ],
+  "registry_preview": "S6-T07-registry-1797181146853907400",
+  "suite": [
+    {
+      "S6-T07-seat-1797181253178129900": {
+        "sha256": "9b738fe7d419823f984c009e304c6e17fc1cbdc56026218ec798d7b658967693",
+        "passed": 138
+      },
+      "S6-T01-1797181257461257100": {
+        "sha256": "5dc920ef2644955f1298abcc83db7fa046fabf723c39c0ba09f1a45ecf4bf2d4",
+        "passed": 213,
+        "s6_typing_actors_test": 216,
+        "s5_typing_test": 110,
+        "comparison": {
+          "cat": "T01/reference/result.json",
+          "fog": "S6-T01-1797179999300139800/result.json",
+          "states_and_rgba_equal": [
+            "claude:36/36",
+            "fog:36/36"
+          ],
+          "identical_bird_pose": [
+            "sleep"
+          ]
+        }
+      },
+      "S6-T03-face-1797181274370760400": {
+        "sha256": "eec15e1cd83549cc4a3bd62f77810927f52a19da1e049bfc40696683d14d9104",
+        "passed": 76
+      },
+      "S6-T04-hands-1797181277246858000": {
+        "sha256": "aa1414545b9d957833993d481bfcceff0efddb785332693148b7c1cfae83c0bd",
+        "passed": 4148
+      },
+      "S6-T05-sleep-1797181280809166800": {
+        "sha256": "b6c9f79068bc811847919c219d3fc096db28c7fbf3c3880e9be0e832ae73e929",
+        "passed": 730
+      },
+      "passed": 5631
+    },
+    {
+      "S6-T07-seat-1797181362169332600": {
+        "sha256": "9b738fe7d419823f984c009e304c6e17fc1cbdc56026218ec798d7b658967693",
+        "passed": 138
+      },
+      "S6-T01-1797181365817220500": {
+        "sha256": "5dc920ef2644955f1298abcc83db7fa046fabf723c39c0ba09f1a45ecf4bf2d4",
+        "passed": 213,
+        "s6_typing_actors_test": 216,
+        "s5_typing_test": 110,
+        "comparison": {
+          "cat": "T01/reference/result.json",
+          "fog": "S6-T01-1797179999300139800/result.json",
+          "states_and_rgba_equal": [
+            "claude:36/36",
+            "fog:36/36"
+          ],
+          "identical_bird_pose": [
+            "sleep"
+          ]
+        }
+      },
+      "S6-T03-face-1797181382450275600": {
+        "sha256": "eec15e1cd83549cc4a3bd62f77810927f52a19da1e049bfc40696683d14d9104",
+        "passed": 76
+      },
+      "S6-T04-hands-1797181385228814700": {
+        "sha256": "aa1414545b9d957833993d481bfcceff0efddb785332693148b7c1cfae83c0bd",
+        "passed": 4148
+      },
+      "S6-T05-sleep-1797181389259387900": {
+        "sha256": "b6c9f79068bc811847919c219d3fc096db28c7fbf3c3880e9be0e832ae73e929",
+        "passed": 730
+      },
+      "passed": 5631
+    }
+  ],
+  "gate": {
+    "path": "S6-T07-gate-1797181398143021600",
+    "exit": 1,
+    "s6_typing_art": {
+      "status": "checked",
+      "images": 24
+    },
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "matches": "P08a/reference-check.json#after"
+  },
+  "independent": {
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 24
+    },
+    "run": "run-l8uea2gz",
+    "path": "S6-T07-resources-1797181413944962900"
+  },
+  "svg": {
+    "chicken_beak.svg": {
+      "alias": "s6_typing_chicken_beak",
+      "sha256": "79220e4446324cdb039fe84d8ce4586ced0275db40a61052e62729cdda16ec6d",
+      "import_sha256": "cce5147f5a3ea508b722b91d3127d59a4b55caa0156a6ba0da9aa963a066dce7"
+    },
+    "chicken_bib.svg": {
+      "alias": "s6_typing_chicken_bib",
+      "sha256": "6cdef87208c659e4516d3976e54ae79959d0e8ff5bc696ed194cc340e05c4458",
+      "import_sha256": "d5c1479a825d275fb2cf8f62a7ecdc930fb80154c6f260a5643c45b7aa8eef5e"
+    },
+    "chicken_blink.svg": {
+      "alias": "s6_typing_chicken_blink",
+      "sha256": "146a961295698c30c7cf4fad77010fbf5f9a5b815a4bd169ca028fd314977da4",
+      "import_sha256": "77c0bf6053d9aa13a50acfa7d2362bac02aac6b7fb2b8adba2192fe1a5ad4b44"
+    },
+    "chicken_brow.svg": {
+      "alias": "s6_typing_chicken_brow",
+      "sha256": "750aac6bd0b08b25ff3b80a19695d6b1fb5c9992e1745273e50939fe2de2d60e",
+      "import_sha256": "92c8e2660eb88e48d90f04d852fef3bf756339b4e8f6a82b06507740f8e1a944"
+    },
+    "chicken_crest.svg": {
+      "alias": "s6_typing_chicken_crest",
+      "sha256": "9965d34fbe9b10b58a9d6c8aca56ab23e98274c16b9c0baa902e94831b042167",
+      "import_sha256": "7fa0197198c8aa07252902a56e9e511f44e59fdb7c22db062625ffc765a5cd02"
+    },
+    "chicken_eye.svg": {
+      "alias": "s6_typing_chicken_eye",
+      "sha256": "613d2e8c0b14278ace56471c9683100d0f615318c7c14956e7472facd9f0de8b",
+      "import_sha256": "3bc0a6cb9d3972896a88de09851fc084e22a9bd3fac98cd258639fb4129f57c6"
+    },
+    "chicken_face.svg": {
+      "alias": "s6_typing_chicken_face",
+      "sha256": "3d5bbbf0a6dd1b6a21f61aa27d18f000b32915304d98085caea78c5609e7c9b9",
+      "import_sha256": "677b3fb4e22c979332349398bc1a067858c1208f3656d3481b2b956933b2fbf4"
+    },
+    "chicken_hair.svg": {
+      "alias": "s6_typing_chicken_hair",
+      "sha256": "d4cf67e47caea11295e334fb662b47f43079066b6fd420283d454f8b311bdabe",
+      "import_sha256": "97499d52d13f34c7c2564f671233a626d7669b989e672732dbc1ffc72e271e4c"
+    },
+    "chicken_seat.svg": {
+      "alias": "s6_typing_chicken_seat",
+      "sha256": "3387582688d1d75b64f46c5d97a9049ae082f83cd8eebf58db03bbc992ef011e",
+      "import_sha256": "69c633871ede945d1447b4ada27ffee52eae2e879400b67a13ec6d9f179d3dc4"
+    },
+    "chicken_tail.svg": {
+      "alias": "s6_typing_chicken_tail",
+      "sha256": "fcd62875c3e9a743d1c4c5240b91ad82a40ee77940498449fd7ff54ec14b11d9",
+      "import_sha256": "8a04f6352cecce599b2bae72b38268a6d15225215528b366b76efa30c52b7b55"
+    }
+  },
+  "repeated_hashes": {
+    "seated-1x.png": "1b27e0841e3685dc65a01aeaead4e07b1ed584b42cdc248f32495f2a3ba07f8c",
+    "seated-crop.png": "2585785e302b5cbb888866da6eb6230b8e506e53ac734ecd85d41a1cf29aebda",
+    "seated.json": "9b738fe7d419823f984c009e304c6e17fc1cbdc56026218ec798d7b658967693",
+    "pose-1x.png": "3728971c520bbe41b315a6af0e5baa57302f543921b609c53110ea56e5ea6cad"
+  },
+  "unchanged_existing_registry_rows": 2141,
+  "preview_missing_legacy_rows": [
+    "res://assets/audio/music/sweet_shade_in_summer_noon.mp3"
+  ],
+  "before_png_sha256": "95b6cff7fc3cca9cc0a831def4d3d8e82f368c19ca1dd2f566f1218cfeef9c83",
+  "changes": {
+    "design/garden-guard/S6-桌宠陪伴与打字模式串行开发手册.md": {
+      "before": "973db7e87efec72a0fee86d323536a6628fe7449cb57b847e5f338beb27de6fa",
+      "after": "a7d2f68dc3413ce845f0e3c9cd29653d445dfd6cfc10f5221a087971b15667d1"
+    },
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "ff529412da517c1b1b93eabf85efee56867806012d18ec20ef4b12b13ba73d07",
+      "after": "0e3b7d3cf9cc88c7b5c303391b9c505caa4ca86523995b8ec375652143e55ac0"
+    },
+    "game/data/s6_typing_actors.json": {
+      "before": "99c66062cc9f2df2046a2384fb91c355ec86068475ed4a74ae27e7bda2eeb70f",
+      "after": "0b89bfc8b6ad963acc04627f94ee1a87de64324694708d17bf6c05981e0baf95"
+    },
+    "game/data/art_library.json": {
+      "before": "7997dd10f75a7d1c11d4a0958f1ede4296660e42749715a4c092c74c9e5e73fa",
+      "after": "6372d43fa83def24f34ebeabf7468a0031c834f5987d12615aea75573983d124"
+    },
+    "tools/policy_garden_guard_s6_typing.json": {
+      "before": "e821597db7545d44e16c4528e3046911ea8b3c91f085972cc653ba684f517d05",
+      "after": "3982a2144b30fbe96add21b76fb7e7813c2ae467ae39727e1ffabedb99776de9"
+    },
+    "tools/build_s6_typing_art.py": {
+      "before": "45906d845661aa4754d3df919281232cc2eff05499773d69bbcd37b0bab32361",
+      "after": "68989548f93d10cc38ea388cfc8591d6ac4cb02d22e3cdf594d237548a2c85e4"
+    },
+    "design/garden-guard/asset_registry.json": {
+      "before": "b794f63b414de96f7b663b66bafce974a8db1aab3b6ed5a41dda955d4a285035",
+      "after": "004b69f289b2cbcb81dfe627786934cbf3ab2e6ae95e0f6aa533bc34b621d5ab"
+    },
+    "design/garden-guard/素材总登记表.md": {
+      "before": "13b6923fbe67936a73a9cb100ceb836d9cbb1533beaf6805f073d9d5695ab91d",
+      "after": "2e5e80d0bef61d8273acaed7641fb4e7c988d90c558451abc70f1f89a96cd743"
+    }
+  },
+  "scripts": {
+    "proof.py": "99d37856f2a1565ef37127ff5eccbf3215b6f184223f54ea283469b048cc29d9",
+    "seat_proof.gd": "dbc663c2df6635c4b168cff1eaa5699cb98d95771930fc0cfed4693eb39480f8"
+  }
+}

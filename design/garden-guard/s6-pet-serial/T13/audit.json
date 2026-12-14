@@ -1,0 +1,230 @@
+{
+  "results": {
+    "T13_logic": {
+      "paths": [
+        "tmp/checks/S6-T13-logic-1797189889920834100/result.json",
+        "tmp/checks/S6-T13-logic-1797189933705030500/result.json"
+      ],
+      "assertions_each": 715,
+      "failures": [],
+      "agree": true,
+      "traces": [
+        {
+          "actor": "claude",
+          "delta": 0.258134245872498,
+          "drop": 2.8499815276435,
+          "pose": "contact"
+        },
+        {
+          "actor": "claude",
+          "drop": -1.4473265625,
+          "pose": "cock",
+          "tilt": -0.1457308125
+        },
+        {
+          "actor": "claude",
+          "drop": 5.3,
+          "pose": "dip"
+        },
+        {
+          "actor": "claude",
+          "drop": 5.3,
+          "pose": "dip"
+        },
+        {
+          "actor": "fog",
+          "delta": 0.0,
+          "drop": 2.8499815276435,
+          "pose": "contact"
+        },
+        {
+          "actor": "fog",
+          "drop": -1.4473265625,
+          "pose": "cock",
+          "tilt": -0.1457308125
+        },
+        {
+          "actor": "fog",
+          "drop": 5.3,
+          "pose": "dip"
+        },
+        {
+          "actor": "fog",
+          "drop": 5.3,
+          "pose": "dip"
+        },
+        {
+          "actor": "deepseek",
+          "delta": 0.0,
+          "drop": 2.8499815276435,
+          "pose": "contact"
+        },
+        {
+          "actor": "deepseek",
+          "drop": -1.4473265625,
+          "pose": "cock",
+          "tilt": -0.1457308125
+        },
+        {
+          "actor": "deepseek",
+          "drop": 5.3,
+          "pose": "dip"
+        },
+        {
+          "actor": "deepseek",
+          "drop": 5.3,
+          "pose": "dip"
+        }
+      ]
+    },
+    "T13_native": {
+      "paths": [
+        "tmp/checks/S6-T13-native-1797189893822851500/result.json",
+        "tmp/checks/S6-T13-native-1797189937787714500/result.json"
+      ],
+      "assertions_each": 936,
+      "failures": [],
+      "agree": true,
+      "identical_tip_pairs": 90,
+      "identical_keyboard_strips": 90,
+      "changed_rgba_by_sheet": {
+        "enter": 15,
+        "puzzle": 15,
+        "save": 15,
+        "wake": 15,
+        "privacy": 0
+      },
+      "pages": {
+        "enter.png": "bcf06f5dca0ac9e145325ed0e7256f8d8b268e6169f673c952458873769bafb3",
+        "puzzle.png": "85718ade45e46f590bcbfa7be1f11791e988a0cd7c7b1ad665a0902684848adc",
+        "save.png": "c7e0489645604a64c8dea1953fdc2268da21551c9c1f96dd996ca99a1a17722e",
+        "wake.png": "6fc4b1ea3710415cf3e3d4c760a3268651886048d604d121ec4f0f91ef423c64",
+        "privacy.png": "8527107917622a1f0d52f608e5c020345e88122e7bbbcbb5692ce0a08866fe80"
+      }
+    },
+    "T12_logic": {
+      "paths": [
+        "tmp/checks/S6-T12-logic-1797189903733057800/result.json",
+        "tmp/checks/S6-T12-logic-1797189947685806100/result.json"
+      ],
+      "assertions_each": 1095,
+      "failures": [],
+      "agree": true
+    },
+    "T12_native": {
+      "paths": [
+        "tmp/checks/S6-T12-native-1797189909417824900/result.json",
+        "tmp/checks/S6-T12-native-1797189957522150300/result.json"
+      ],
+      "assertions_each": 1090,
+      "failures": [],
+      "agree": true,
+      "matches_T12": [
+        true,
+        true
+      ]
+    },
+    "T12_cadence": {
+      "paths": [
+        "tmp/checks/S6-T12-cadence-1797189919262150000/result.json",
+        "tmp/checks/S6-T12-cadence-1797189969013532700/result.json"
+      ],
+      "assertions_each": 7273,
+      "failures": [],
+      "agree": true
+    },
+    "s5_typing_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797189924495081600/s5_typing_test.json",
+        "tmp/checks/S6-T12-original-1797189976960256600/s5_typing_test.json"
+      ],
+      "assertions_each": 110,
+      "failures": [],
+      "agree": true
+    },
+    "s6_typing_actors_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797189924495081600/s6_typing_actors_test.json",
+        "tmp/checks/S6-T12-original-1797189976960256600/s6_typing_actors_test.json"
+      ],
+      "assertions_each": 219,
+      "failures": [],
+      "agree": true
+    }
+  },
+  "total_each": 11438,
+  "runtime": {
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "9ce206cdd057ab2105a8878ddf0de28890738300304ff2a59d8734d8a722d12e",
+      "after": "ed5cd1ff84e738fe397fbdfbc03d5576e8d9bb46f6872f6a96a4bc30567c40a0"
+    }
+  },
+  "controls": {
+    "list": "tmp/checks/S6-T13-before-1797189656356205300/protected.json",
+    "files": 395,
+    "drift": []
+  },
+  "probe_scripts": {
+    "logic.gd": "9bbce49b5e4dd175f766e6faee61835595a0ef508a638a12addd9fcaf8ea246b",
+    "native.gd": "3dd3386bc90b06aff177be1a3ab6c2d9688729189ef1825cefc6363163262885",
+    "proof.py": "74c5e4e72bb5178e82a7b2b39ef3a35f2337f3961f9bdac166d15d908c781050",
+    "before.json": "f5954464a0a63ee59acfd7a545023d190c3b76cd434d131ebc13f1b886e7bdb0"
+  },
+  "before": "tmp/checks/S6-T13-baseline-1797189691530487400",
+  "first_probe": {
+    "S6-T13-native-1797189752316040300": [
+      "fog:same keyboard and paws fog:wake:0",
+      "fog:same keyboard and paws fog:wake:1"
+    ],
+    "S6-T13-logic-1797189854381318500": [
+      "claude:excess gap clears",
+      "fog:excess gap clears",
+      "deepseek:excess gap clears"
+    ]
+  },
+  "gate": {
+    "report": "tmp/checks/S6-T13-gate-1797189990288821400/asset_check.json",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "independent": {
+    "report": "tmp/checks/S6-T13-resources-1797190009945044700/independent.json",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-q2lwg7pg"
+  }
+}

@@ -185,6 +185,9 @@ func verify_animation(view: Control, actor: String) -> void:
 		actor + " bounds fast input without retaining key packets")
 	for _i in 300:
 		view.advance(.09, CENTER, false)
+	check(view.sleep_mix == 0.0 and view.idle_stage() == View.Idle.SCREEN, actor + " still awake after the old timeout")
+	for _i in ceili((View.SLEEP_AFTER + 1.0) / .09) - 300:
+		view.advance(.09, CENTER, false)
 	check(view.sleep_mix == 1.0 and view.strikes[0].is_empty() and view.strikes[1].is_empty(), actor + " goes quiet")
 	view.feed(PackedInt32Array([30]))
 	view.advance(.08, CENTER, false)

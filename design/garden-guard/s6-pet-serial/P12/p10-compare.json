@@ -1,0 +1,1357 @@
+{
+  "before": "S6-P10-sim-1797186607870646800",
+  "after": "S6-P10-sim-1797187707300462500",
+  "checks": 1044,
+  "raw_totals_with_idle": {
+    "natural": [
+      {
+        "n": 102,
+        "distinct": 73,
+        "adjacent": 0,
+        "aba": 26,
+        "walk": 40,
+        "rest": 48,
+        "special": 1,
+        "furniture": 13
+      },
+      {
+        "n": 102,
+        "distinct": 72,
+        "adjacent": 3,
+        "aba": 25,
+        "walk": 37,
+        "rest": 50,
+        "special": 1,
+        "furniture": 14
+      }
+    ],
+    "lively": [
+      {
+        "n": 121,
+        "distinct": 74,
+        "adjacent": 0,
+        "aba": 38,
+        "walk": 49,
+        "rest": 59,
+        "special": 5,
+        "furniture": 8
+      },
+      {
+        "n": 125,
+        "distinct": 82,
+        "adjacent": 1,
+        "aba": 23,
+        "walk": 47,
+        "rest": 56,
+        "special": 6,
+        "furniture": 16
+      }
+    ]
+  },
+  "changed": [
+    {
+      "actor": "bell",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": false,
+      "before": [
+        [
+          50.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          87.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          167.6,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          198.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          225.8,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          292.4,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ],
+      "after": [
+        [
+          50.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          87.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          167.6,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          193.7,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          221.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          294.9,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "bell",
+      "activity": "lively",
+      "range": "screen",
+      "placed": false,
+      "before": [
+        [
+          50.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          82.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          164.1,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          192.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          236.2,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          50.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          82.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          164.1,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          201.9,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          251.4,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          53.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          84.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          196.8,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          230.4,
+          "furniture",
+          "music_box",
+          "desk_travel"
+        ],
+        [
+          272.3,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          53.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          84.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          196.8,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ],
+        [
+          239.5,
+          "furniture",
+          "",
+          "idle"
+        ],
+        [
+          273.1,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "claude",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          52.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          91.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          187.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          231.3,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          52.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          91.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          187.0,
+          "furniture",
+          "plant",
+          "desk_travel"
+        ],
+        [
+          223.7,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          259.9,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "activity": "natural",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          106.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          245.8,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ],
+        [
+          294.8,
+          "walk",
+          "",
+          "idle"
+        ]
+      ],
+      "after": [
+        [
+          106.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          245.8,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ],
+        [
+          294.8,
+          "furniture",
+          "",
+          "idle"
+        ]
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          71.3,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          192.9,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          233.1,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          272.8,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ]
+      ],
+      "after": [
+        [
+          71.3,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          192.9,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          233.1,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          267.9,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "bigmouth",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          70.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          170.9,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          228.0,
+          "furniture",
+          "plant",
+          "desk_travel"
+        ],
+        [
+          277.5,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          70.7,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          170.9,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          228.0,
+          "furniture",
+          "plant",
+          "desk_travel"
+        ],
+        [
+          270.6,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "healer",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          79.8,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          212.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          256.7,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          79.8,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          212.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          256.7,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "healer",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          78.4,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          197.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          258.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          78.4,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          197.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          258.1,
+          "furniture",
+          "music_box",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "fog",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          55.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          179.7,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          238.2,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          55.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          179.7,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          238.2,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          289.7,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "bell",
+      "activity": "natural",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          74.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          117.1,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          216.7,
+          "walk",
+          "",
+          "idle"
+        ],
+        [
+          243.3,
+          "furniture",
+          "music_box",
+          "desk_travel"
+        ],
+        [
+          288.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          74.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          117.1,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          216.7,
+          "rest",
+          "",
+          "idle"
+        ],
+        [
+          243.3,
+          "furniture",
+          "music_box",
+          "desk_travel"
+        ],
+        [
+          288.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "bell",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          52.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          85.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          156.8,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          187.8,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          218.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          52.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          85.6,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          156.8,
+          "furniture",
+          "music_box",
+          "desk_travel"
+        ],
+        [
+          187.5,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          224.7,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "bell",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          52.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          86.4,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          183.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          232.6,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          260.9,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          52.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          86.4,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          183.0,
+          "special",
+          "",
+          "special"
+        ],
+        [
+          213.2,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          258.2,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "longneck",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          70.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          96.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          190.5,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ],
+        [
+          236.4,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          70.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          96.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          190.5,
+          "furniture",
+          "bowl",
+          "desk_travel"
+        ],
+        [
+          246.4,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          272.5,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "longneck",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          68.9,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          129.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          210.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          243.0,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          68.9,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          129.2,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          210.6,
+          "furniture",
+          "cushion",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "activity": "natural",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          78.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          124.1,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          232.9,
+          "walk",
+          "",
+          "idle"
+        ],
+        [
+          274.3,
+          "furniture",
+          "cushion",
+          "desk_travel"
+        ]
+      ],
+      "after": [
+        [
+          78.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          124.1,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          232.9,
+          "rest",
+          "",
+          "idle"
+        ],
+        [
+          274.3,
+          "furniture",
+          "cushion",
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          50.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          90.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          175.1,
+          "walk",
+          "",
+          "idle"
+        ],
+        [
+          197.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          50.0,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          90.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          175.1,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          216.3,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          254.8,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "deepseek",
+      "activity": "lively",
+      "range": "screen",
+      "placed": true,
+      "before": [
+        [
+          51.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          98.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          179.5,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          215.9,
+          "rest",
+          "",
+          "rest"
+        ]
+      ],
+      "after": [
+        [
+          51.6,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          98.0,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          179.5,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          222.4,
+          "walk",
+          "",
+          "desk_travel"
+        ],
+        [
+          267.1,
+          "rest",
+          "",
+          "rest"
+        ]
+      ]
+    },
+    {
+      "actor": "mushroom",
+      "activity": "lively",
+      "range": "nearby",
+      "placed": true,
+      "before": [
+        [
+          66.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          220.1,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          293.0,
+          "walk",
+          "",
+          "desk_travel"
+        ]
+      ],
+      "after": [
+        [
+          66.5,
+          "rest",
+          "",
+          "rest"
+        ],
+        [
+          220.1,
+          "furniture",
+          "bell_ball",
+          "desk_ball_notice"
+        ],
+        [
+          293.0,
+          "special",
+          "",
+          "special"
+        ]
+      ]
+    }
+  ],
+  "other_sections_unchanged": [
+    "assertions",
+    "failures",
+    "gait",
+    "isolated_decisions",
+    "placements",
+    "poses",
+    "safety",
+    "seed",
+    "settings",
+    "step",
+    "variants",
+    "work_area"
+  ],
+  "gaits": {
+    "claude": {
+      "animated": 20
+    },
+    "bigmouth": {
+      "animated": 18
+    },
+    "healer": {
+      "animated": 12
+    },
+    "fog": {
+      "drift": 12
+    },
+    "bell": {
+      "animated": 12
+    },
+    "longneck": {
+      "animated": 12
+    },
+    "deepseek": {
+      "animated": 1,
+      "gait_disabled": 13
+    },
+    "mushroom": {
+      "animated": 12
+    }
+  },
+  "natural": [
+    {
+      "n": 32,
+      "unstarted_idle": 3,
+      "kinds": {
+        "n": 99,
+        "distinct": 72,
+        "adjacent": 0,
+        "aba": 25,
+        "walk": 37,
+        "rest": 48,
+        "special": 1,
+        "furniture": 13
+      },
+      "walk_distance_gt0": 37,
+      "walk_ends": {
+        "arrival": 35,
+        "cutoff": 2
+      },
+      "visits": {
+        "bell_ball": 4,
+        "bowl": 5,
+        "plant": 1,
+        "music_box": 1,
+        "cushion": 2
+      },
+      "visits_reached": 12
+    },
+    {
+      "n": 32,
+      "unstarted_idle": 3,
+      "kinds": {
+        "n": 99,
+        "distinct": 72,
+        "adjacent": 0,
+        "aba": 25,
+        "walk": 37,
+        "rest": 48,
+        "special": 1,
+        "furniture": 13
+      },
+      "walk_distance_gt0": 37,
+      "walk_ends": {
+        "arrival": 35,
+        "cutoff": 2
+      },
+      "visits": {
+        "bell_ball": 4,
+        "bowl": 5,
+        "plant": 1,
+        "music_box": 1,
+        "cushion": 2
+      },
+      "visits_reached": 12
+    }
+  ],
+  "lively": [
+    {
+      "n": 32,
+      "unstarted_idle": 1,
+      "kinds": {
+        "n": 120,
+        "distinct": 74,
+        "adjacent": 1,
+        "aba": 36,
+        "walk": 48,
+        "rest": 59,
+        "special": 5,
+        "furniture": 8
+      },
+      "walk_distance_gt0": 48,
+      "walk_ends": {
+        "arrival": 47,
+        "cutoff": 1
+      },
+      "visits": {
+        "music_box": 1,
+        "bell_ball": 2,
+        "bowl": 2,
+        "plant": 2,
+        "cushion": 1
+      },
+      "visits_reached": 8
+    },
+    {
+      "n": 32,
+      "unstarted_idle": 1,
+      "kinds": {
+        "n": 124,
+        "distinct": 82,
+        "adjacent": 0,
+        "aba": 23,
+        "walk": 47,
+        "rest": 56,
+        "special": 6,
+        "furniture": 15
+      },
+      "walk_distance_gt0": 47,
+      "walk_ends": {
+        "arrival": 46,
+        "cutoff": 1
+      },
+      "visits": {
+        "bowl": 3,
+        "plant": 3,
+        "bell_ball": 5,
+        "music_box": 2,
+        "cushion": 2
+      },
+      "visits_reached": 15
+    }
+  ],
+  "policy": "Raw rows with state idle have no action and can reuse the prior candidate ID; exclude from decisions, distinct-kind counts, repeated behavior and visits. n per fixture set; distinct sums unique action kinds across fixtures. ABA counts A != B and first equals third in consecutive started actions only. No cross-fixture pairs."
+}

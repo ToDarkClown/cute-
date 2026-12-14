@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" font-family="Microsoft YaHei, sans-serif">
+  <rect x="0" y="0" width="1280" height="1000" fill="#edf2f3" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="40" y="50" fill="#223949" font-size="28" font-weight="700">W01  /  站位通过</text>
+  <text x="365" y="46" fill="#4b6275" font-size="16" font-weight="400">坐标单位：虚拟物理像素    ·    空心点为出发脚点，实心点为候选脚点    ·    不代表路线或原生命中</text>
+  <rect x="42" y="79" width="25" height="16" fill="#fffdf7" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="76" y="93" fill="#223949" font-size="15" font-weight="400">工作区</text>
+  <rect x="215" y="79" width="25" height="16" fill="#425565" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="249" y="93" fill="#223949" font-size="15" font-weight="400">任务栏</text>
+  <rect x="388" y="79" width="25" height="16" fill="#adcee7" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="422" y="93" fill="#223949" font-size="15" font-weight="400">窗口</text>
+  <rect x="561" y="79" width="25" height="16" fill="#f6c965" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="595" y="93" fill="#223949" font-size="15" font-weight="400">图标</text>
+  <rect x="734" y="79" width="25" height="16" fill="#ffada2" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="768" y="93" fill="#223949" font-size="15" font-weight="400">避让带</text>
+  <rect x="907" y="79" width="25" height="16" fill="#ceefe6" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="941" y="93" fill="#223949" font-size="15" font-weight="400">保留画布</text>
+  <rect x="1080" y="79" width="25" height="16" fill="#139081" stroke="#8599a5" rx="3" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="1114" y="93" fill="#223949" font-size="15" font-weight="400">实体估计</text>
+  <rect x="32" y="124" width="600" height="413" fill="#ffffff" stroke="#dbe4e8" rx="16" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="52" y="158" fill="#223949" font-size="21" font-weight="700">负原点 · 窗口左侧</text>
+  <text x="452" y="158" fill="#11806d" font-size="16" font-weight="600">LEFT</text>
+  <rect x="109.60000000000002" y="177.0" width="444.79999999999995" height="278.0" fill="#425565" stroke="#304556" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="109.60000000000002" y="177.0" width="444.79999999999995" height="261.32" fill="#fffdf7" stroke="#90a9b9" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="278.485" y="229.125" width="132.04999999999998" height="154.98499999999999" fill="#ffada2" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="281.265" y="231.905" width="126.49" height="149.42499999999998" fill="#adcee7" stroke="#507e9b" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="196.47500000000002" y="240.5925" width="82.00999999999999" height="69.5" fill="#ceefe6" stroke="#288978" rx="0" stroke-width="1.7" stroke-dasharray="6 4" />
+  <rect x="217.6725" y="270.13" width="29.189999999999998" height="29.189999999999998" fill="#139081" stroke="#126d64" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <circle cx="161.72500000000002" cy="299.32" r="6.5" fill="none" stroke="#365879" stroke-width="2.5" />
+  <circle cx="232.2675" cy="299.32" r="4.5" fill="#821c54" stroke="#ffffff" stroke-width="2.5" />
+  <text x="53" y="484" fill="#223949" font-size="16" font-weight="600">保留整窗，再留 8 px</text>
+  <text x="53" y="512" fill="#506978" font-size="15" font-weight="400">原点 (-1280, -128)    ·    脚点 (-927, 224)</text>
+  <rect x="648" y="124" width="600" height="413" fill="#ffffff" stroke="#dbe4e8" rx="16" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="668" y="158" fill="#223949" font-size="21" font-weight="700">多一个图标 · 同边上移</text>
+  <text x="1068" y="158" fill="#11806d" font-size="16" font-weight="600">LEFT</text>
+  <rect x="725.6" y="177.0" width="444.79999999999995" height="278.0" fill="#425565" stroke="#304556" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="725.6" y="177.0" width="444.79999999999995" height="261.32" fill="#fffdf7" stroke="#90a9b9" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="894.485" y="229.125" width="132.04999999999998" height="154.98499999999999" fill="#ffada2" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="897.265" y="231.905" width="126.49" height="149.42499999999998" fill="#adcee7" stroke="#507e9b" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="840.275" y="281.25" width="27.799999999999997" height="29.189999999999998" fill="#ffada2" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="843.0550000000001" y="284.03" width="22.24" height="23.63" fill="#f6c965" stroke="#936d29" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="812.475" y="211.75" width="82.00999999999999" height="69.5" fill="#ceefe6" stroke="#288978" rx="0" stroke-width="1.7" stroke-dasharray="6 4" />
+  <rect x="833.6725" y="241.2875" width="29.189999999999998" height="29.189999999999998" fill="#139081" stroke="#126d64" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <circle cx="777.725" cy="299.32" r="6.5" fill="none" stroke="#365879" stroke-width="2.5" />
+  <circle cx="848.2675" cy="270.47749999999996" r="4.5" fill="#821c54" stroke="#ffffff" stroke-width="2.5" />
+  <text x="669" y="484" fill="#223949" font-size="16" font-weight="600">脚点沿同一侧向上移动 83 px</text>
+  <text x="669" y="512" fill="#506978" font-size="15" font-weight="400">原点 (-1280, -128)    ·    脚点 (-927, 141)</text>
+  <rect x="32" y="554" width="600" height="413" fill="#ffffff" stroke="#dbe4e8" rx="16" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="52" y="588" fill="#223949" font-size="21" font-weight="700">125% 雾团 · 图标右侧</text>
+  <text x="452" y="588" fill="#11806d" font-size="16" font-weight="600">RIGHT</text>
+  <rect x="109.60000000000002" y="607.0" width="444.79999999999995" height="278.0" fill="#425565" stroke="#304556" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="109.60000000000002" y="629.24" width="444.79999999999995" height="255.76" fill="#fffdf7" stroke="#90a9b9" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="215.935" y="699.435" width="31.275" height="31.275" fill="#ffada2" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="219.41000000000003" y="702.91" width="24.325" height="24.325" fill="#f6c965" stroke="#936d29" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="247.21" y="648.7" width="102.51249999999999" height="86.875" fill="#ceefe6" stroke="#288978" rx="0" stroke-width="1.7" stroke-dasharray="6 4" />
+  <rect x="268.4075" y="687.9675" width="47.26" height="34.402499999999996" fill="#139081" stroke="#126d64" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <circle cx="421.655" cy="722.0225" r="6.5" fill="none" stroke="#365879" stroke-width="2.5" />
+  <circle cx="291.950625" cy="722.109375" r="4.5" fill="#821c54" stroke="#ffffff" stroke-width="2.5" />
+  <text x="53" y="914" fill="#223949" font-size="16" font-weight="600">小数脚点不提前取整，留 10 px</text>
+  <text x="53" y="942" fill="#506978" font-size="15" font-weight="400">原点 (-1280, -128)    ·    脚点 (-755.25, 203.25)</text>
+  <rect x="648" y="554" width="600" height="413" fill="#ffffff" stroke="#dbe4e8" rx="16" stroke-width="1.7" stroke-dasharray="none" />
+  <text x="668" y="588" fill="#223949" font-size="21" font-weight="700">右侧任务栏 · 刚好放下</text>
+  <text x="1068" y="588" fill="#11806d" font-size="16" font-weight="600">LEFT</text>
+  <rect x="709.5988372093024" y="607.0" width="476.80232558139534" height="278.0" fill="#425565" stroke="#304556" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="709.5988372093024" y="607.0" width="436.3953488372093" height="278.0" fill="#fffdf7" stroke="#90a9b9" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="900.3197674418604" y="610.2325581395348" width="252.13953488372093" height="264.26162790697674" fill="#ffada2" stroke="none" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="906.7848837209302" y="616.6976744186046" width="239.2093023255814" height="251.33139534883722" fill="#adcee7" stroke="#507e9b" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <rect x="709.5988372093024" y="623.9709302325581" width="190.72093023255815" height="161.62790697674419" fill="#ceefe6" stroke="#288978" rx="0" stroke-width="1.7" stroke-dasharray="6 4" />
+  <rect x="758.8953488372093" y="692.6627906976744" width="67.88372093023256" height="67.88372093023256" fill="#139081" stroke="#126d64" rx="0" stroke-width="1.7" stroke-dasharray="none" />
+  <circle cx="793.6453488372093" cy="760.546511627907" r="6.5" fill="none" stroke="#365879" stroke-width="2.5" />
+  <circle cx="792.8372093023256" cy="760.546511627907" r="4.5" fill="#821c54" stroke="#ffffff" stroke-width="2.5" />
+  <text x="669" y="914" fill="#223949" font-size="16" font-weight="600">左侧宽度 244 = 236 + 8 px</text>
+  <text x="669" y="942" fill="#506978" font-size="15" font-weight="400">原点 (0, 0)    ·    脚点 (103, 190)</text>
+</svg>

@@ -1,0 +1,156 @@
+{
+  "coordinate_fixtures": [
+    [
+      96,
+      0,
+      [
+        17,
+        75,
+        645,
+        498
+      ]
+    ],
+    [
+      96,
+      -2032,
+      [
+        -2015,
+        75,
+        -1387,
+        498
+      ]
+    ],
+    [
+      120,
+      0,
+      [
+        17,
+        75,
+        645,
+        498
+      ]
+    ],
+    [
+      120,
+      -2032,
+      [
+        -2015,
+        75,
+        -1387,
+        498
+      ]
+    ],
+    [
+      144,
+      0,
+      [
+        17,
+        75,
+        645,
+        498
+      ]
+    ],
+    [
+      144,
+      -2032,
+      [
+        -2015,
+        75,
+        -1387,
+        498
+      ]
+    ],
+    [
+      192,
+      0,
+      [
+        17,
+        75,
+        645,
+        498
+      ]
+    ],
+    [
+      192,
+      -2032,
+      [
+        -2015,
+        75,
+        -1387,
+        498
+      ]
+    ]
+  ],
+  "duplicate_cannot_refresh": true,
+  "expired_after_ms": 750,
+  "filters": [
+    "candidate",
+    "self",
+    "self",
+    "self",
+    "self",
+    "self",
+    "self",
+    "unknown_owner",
+    "gone",
+    "candidate",
+    "ambiguous",
+    "uncertain_set",
+    "uncertain_set",
+    "fullscreen_or_unknown",
+    "fullscreen_or_unknown",
+    "hidden",
+    "minimized",
+    "maximized",
+    "other_or_unknown_desktop",
+    "other_or_unknown_desktop",
+    "cloaked_or_unknown",
+    "cloaked_or_unknown",
+    "cloaked_or_unknown",
+    "cloaked_or_unknown",
+    "cloaked_or_unknown",
+    "unknown_geometry",
+    "unknown_geometry",
+    "unknown_geometry",
+    "unknown_geometry",
+    "fullscreen",
+    "fullscreen",
+    "offscreen_or_partial",
+    "offscreen_or_partial",
+    "offscreen_or_partial",
+    "overlap",
+    "overlap",
+    "overlap",
+    "overlap",
+    "overlap",
+    "overlap",
+    "uncertain_blocker",
+    "uncertain_blocker",
+    "fullscreen",
+    "candidate",
+    "candidate",
+    "candidate",
+    "candidate",
+    "candidate"
+  ],
+  "invalidation": {
+    "changed_bounds": "changed",
+    "changed_dpi": "changed",
+    "changed_work": "changed",
+    "disappeared": "gone",
+    "drag": "inactive",
+    "focus": "inactive",
+    "hidden": "inactive",
+    "locked": "inactive",
+    "lost_dpi": "unknown_geometry",
+    "menu": "inactive",
+    "new_desktop_epoch": "changed",
+    "no_request": "inactive",
+    "off": "inactive",
+    "overlay": "overlap",
+    "quiet": "inactive",
+    "reduced": "inactive",
+    "typing": "inactive"
+  },
+  "moving_not_stable": 39
+}

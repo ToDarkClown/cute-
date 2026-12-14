@@ -95,6 +95,8 @@ const BossKey = preload("res://scripts/garden_guard/s5_boss_key.gd")
 var boss_key := BossKey.new()
 const TypingInput = preload("res://scripts/garden_guard/s5_typing_input.gd")
 const TYPING_STARTUP_TIMEOUT_MS := 1200
+const TypingTones = preload("res://scripts/garden_guard/s6_typing_tones.gd")
+var typing_voice: TypingTones
 var typing_input := TypingInput.new()
 var typing_listening := false
 var typing_rhythm_held: Dictionary = {}
@@ -158,7 +160,9 @@ func select_typing_companion(id: String) -> bool:
 	if not typing_mode() or not is_instance_valid(view) or not view.Actors.selectable(model.state, id):
 		return false
 	var settings: Dictionary = model.state.settings
-	if id == view.actor_id and id == view.Actors.choice(model.state):
+	# A locked or unsupported preference can resolve to the fallback cat.
+	# Explicitly picking that cat must also replace the stale preference.
+	if id == view.actor_id and id == settings.get(view.Actors.SAVE_KEY, view.Actors.DEFAULT):
 		return true
 	var canvas: Vector2i = view.canvas
 	if id != view.actor_id and not view.set_actor(art, id):
@@ -170,6 +174,67 @@ func select_typing_companion(id: String) -> bool:
 	update_passthrough()
 	commit("", "")
 	return true
+
+func set_typing_feedback_level(level: String) -> bool:
+	if not typing_mode() or level not in Model.TYPING_FEEDBACK_LEVELS:
+		return false
+	var settings: Dictionary = model.state.settings
+	var previous: String = settings.get("typing_feedback_level", "standard")
+	if level == previous:
+		return false
+	settings.typing_feedback_level = level
+	if not commit("", "", false):
+		settings.typing_feedback_level = previous
+		return false
+	if is_instance_valid(desktop_view.typing_view):
+		desktop_view.typing_view.set_feedback_level(level)
+	return true
+func set_typing_desk_theme(theme_id: String) -> bool:
+	if not typing_mode() or theme_id not in Model.TYPING_DESK_THEMES:
+		return false
+	var settings: Dictionary = model.state.settings
+	var previous: String = settings.get("typing_desk_theme", "wood")
+	if theme_id == previous:
+		return false
+	settings.typing_desk_theme = theme_id
+	if not commit("", "", false):
+		settings.typing_desk_theme = previous
+		return false
+	if is_instance_valid(desktop_view.typing_view):
+		desktop_view.typing_view.set_desk_theme(theme_id)
+	return true
+
+func set_typing_tone(tone: String) -> bool:
+	if not typing_mode() or tone not in Model.TYPING_TONES:
+		return false
+	var settings: Dictionary = model.state.settings
+	var previous: String = settings.get("typing_tone", "off")
+	if tone == previous:
+		return false
+	settings.typing_tone = tone
+	if not commit("", "", false):
+		settings.typing_tone = previous
+		return false
+	stop_typing_tone()
+	return true
+
+func stop_typing_tone() -> void:
+	if is_instance_valid(typing_voice) and typing_voice.playing:
+		typing_voice.stop()
+
+func play_typing_tone() -> void:
+	# One anonymous beat at most per input batch. No key or chord reaches the voice.
+	var tone: String = model.state.settings.get("typing_tone", "off")
+	if tone == "off" or not typing_mode() or not typing_listening or modal_open or minimized_to_tray or overlay_hidden:
+		return
+	if DisplayServer.get_name() == "headless" or not is_instance_valid(audio) or audio.window_scope != "typing":
+		return
+	if audio.arcade_active or audio.playback_muted() or effective_volume("typing") <= 0.0:
+		return
+	if not is_instance_valid(typing_voice):
+		typing_voice = TypingTones.new()
+		add_child(typing_voice)
+	typing_voice.tap(tone, audio.window_bus())
 
 func set_typing_key_feedback(enabled: bool) -> void:
 	model.state.settings.typing_key_feedback = enabled
@@ -199,9 +264,15 @@ func dispatch_typing_events(events: PackedInt32Array) -> void:
 			typing_rhythm_held[scan] = true
 			taps += 1
 	if feedback and not keys.is_empty():
+		var previous: int = view.strike_sequence
 		view.feed(keys)
-	elif taps > 0:
-		view.feed_rhythm(taps)
+		if view.strike_sequence != previous:
+			play_typing_tone()
+	elif not feedback:
+		view.set_anonymous_hold(not typing_rhythm_held.is_empty())
+		if taps > 0:
+			view.feed_rhythm(taps)
+			play_typing_tone()
 
 func typing_keeps_plain_keys() -> bool:
 	var binding := boss_binding()
@@ -218,6 +289,7 @@ func sync_typing_input(active: bool) -> void:
 		clear_typing_feedback()
 
 func clear_typing_feedback() -> void:
+	stop_typing_tone()
 	typing_rhythm_held.clear()
 	if is_instance_valid(desktop_view.typing_view):
 		desktop_view.typing_view.reset()
@@ -239,7 +311,8 @@ func _ready() -> void:
 	_startup_arcade_loader = Thread.new()
 	if _startup_arcade_loader.start(load_interface_script.bind(MODERN_ARCADE_VIEW)) != OK:
 		_startup_arcade_loader = null
-	typing_input.prepare()
+	# TypingInput.set_active(true) launches on demand. A non-typing boot
+	# needs no waiting capture worker.
 	cosmetic_visuals=CosmeticVisuals.new(art)
 	get_tree().auto_accept_quit=false;get_window().title="守住萝卜田 · S5";get_window().min_size=MAIN_MIN_SIZE
 	var args=OS.get_cmdline_user_args();preview="--preview" in args
@@ -958,6 +1031,10 @@ func minimize_to_tray() -> void:
 	commit()
 func restore_from_tray() -> void:
 	var opening_position: Variant = hidden_arcade_position
+	# A paused desktop walk resumes where it stopped, not at the saved home.
+	var pet: Node2D = desktop_view.pet_life
+	if opening_position == null and model.state.mode == "pet" and is_instance_valid(pet) and pet.suspended and pet.state == "desk_travel":
+		opening_position = pet_position_for(pet.desk_position)
 	hidden_arcade_position = null
 	minimized_to_tray=false;companion_minimized=false;apply_mode(opening_position)
 	if not small_mode():get_window().grab_focus()
@@ -1439,7 +1516,10 @@ func remember_window() -> void:
 	if desktop_overlay():
 		var key: String = model.state.mode + "_window"
 		if model.state.mode == "pet" and pet_anchor != null:
-			record.position = DeskSpace.write_point(Vector2i(Vector2(pet_anchor) - desktop_view.foot_position() * desktop_view.window_factor()))
+			# Save one consistent home geometry, never the transient furniture stop.
+			var home_at := Vector2i(Vector2(pet_anchor) - desktop_view.foot_position() * desktop_view.window_factor())
+			record.position = DeskSpace.write_point(home_at)
+			record.margins = DeskSpace.write_point(area.end - home_at - recorded_size)
 		model.state.settings[key] = record
 		return
 	model.state.settings["companion_window" if small_mode() else "main_window"]=record
@@ -1473,9 +1553,12 @@ func pet_position_for(point: Vector2) -> Vector2i:
 	return DeskSpace.clamp_window(origin, companion_window.size, area) if area.has_area() else origin
 
 func pet_can_reach(point: Vector2) -> bool:
-	if not pet_can_roam() or not desk_furniture.area.has_area():
-		return false
 	if position_range() == "nearby" and point.distance_to(pet_home()) > 155.0 * desktop_view.window_factor():
+		return false
+	return pet_can_land(point)
+
+func pet_can_land(point: Vector2) -> bool:
+	if not pet_can_roam() or not desk_furniture.area.has_area():
 		return false
 	var foot_offset: Vector2 = desktop_view.foot_position() * desktop_view.window_factor()
 	return point.distance_to(Vector2(pet_position_for(point)) + foot_offset) < 2.0
@@ -1998,6 +2081,8 @@ func update_audio_mix() -> void:
 	audio.desktop = scope != "main" and not is_arcade
 	audio.desktop_mute = scope == "pet" and model.state.camp.pet_life.mode != "free"
 	audio.main_story_active = scope == "main" and not is_arcade
+	if is_instance_valid(typing_voice) and (scope != "typing" or is_arcade or audio.playback_muted() or minimized_to_tray or overlay_hidden or native_minimized or modal_open):
+		stop_typing_tone()
 
 func minimize_arcade_window() -> void:
 	if not arcade_audio_kind().is_empty():
@@ -2023,10 +2108,18 @@ func switch_mode(mode: String, opening_position: Variant = null) -> void:
 	if not editor_test_backup.is_empty():notify("关卡验证不会写入进度，请先返回编辑器结束验证。");return
 	if mode=="desktop":mode="garden"
 	if not mode in ["main","garden","pet","typing"] or mode==model.state.mode:return
+	# Hiding or opening a menu only suspends the subscription. A real
+	# mode change must also dispose the old worker, even from a menu.
+	if typing_mode() and not typing_listening:
+		clear_typing_feedback()
 	sync_typing_input(false)
+	if typing_mode():
+		typing_input.stop()
 	desktop_view.cancel_character_gesture()
 	desktop_view.cancel_furniture_drag()
 	cancel_aim();pending_food="";main_view.cancel_drag();model.camp_goals.end_pet()
+	if mode not in ["pet","typing"]:
+		desktop_view.focus_session.cancel()
 	if mode=="typing" and model.state.battle.phase=="battle":paused=true
 	if manage_open():close_manage_center()
 	if not small_mode() and not card_stage and not minimized_to_tray and get_window().mode!=Window.MODE_MINIMIZED:
@@ -2073,6 +2166,10 @@ func apply_mode(opening_position: Variant = null) -> void:
 		return
 	var capture_typing := typing_mode() and not modal_open
 	sync_typing_input(capture_typing)
+	# The old pet can still be in a visit or holding an environment lease.
+	# Rebuild it away before waiting for the new input subscription.
+	if capture_typing and win.visible and is_instance_valid(desktop_view.pet_life) and typing_input.supported() and not typing_input.ready:
+		win.hide()
 	var typing_prepared := capture_typing and not win.visible
 	if typing_prepared:desktop_view.refresh()
 	if capture_typing and typing_input.supported() and not typing_input.ready and not typing_input.failed:
@@ -2080,7 +2177,7 @@ func apply_mode(opening_position: Variant = null) -> void:
 			typing_window_wait_until = Time.get_ticks_msec() + TYPING_STARTUP_TIMEOUT_MS
 		if Time.get_ticks_msec() < typing_window_wait_until:
 			park_main_window()
-			# Keep an existing companion HWND and its contents until capture is ready.
+			# Publish the prepared typing surface only once ready or timed out.
 			applying_window=false
 			return
 	typing_window_wait_until=0
@@ -2269,6 +2366,10 @@ func enable_window_drag(handle: Control, show_hint: bool = true) -> void:
 
 func window_drag_input(event: InputEvent, handle: Control) -> void:
 	var window := handle.get_window()
+	if window == companion_window and typing_mode() and not modal_open and is_instance_valid(desktop_view.typing_view):
+		if desktop_view.typing_view.head_pointer(event, handle.position, desktop_view.window_factor()):
+			handle.accept_event()
+			return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if window == companion_window and typing_mode() and position_locked():
 			return

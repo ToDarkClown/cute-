@@ -1,0 +1,71 @@
+{
+  "runs": [
+    {
+      "directory": "tmp/checks/S6-T01-1797177049220324100",
+      "runner_exit": 0,
+      "Godot_stopped_after_each": true,
+      "s6_typing_actors_test": {
+        "assertions": 216,
+        "failures": []
+      },
+      "s5_typing_test": {
+        "assertions": 110,
+        "failures": []
+      },
+      "result": {
+        "assertions": 211,
+        "failures": [],
+        "compared": 0,
+        "changed_pixels": 0,
+        "differences": {}
+      }
+    },
+    {
+      "directory": "tmp/checks/S6-T01-1797177099914556700",
+      "runner_exit": 0,
+      "Godot_stopped_after_each": true,
+      "s6_typing_actors_test": {
+        "assertions": 216,
+        "failures": []
+      },
+      "s5_typing_test": {
+        "assertions": 110,
+        "failures": []
+      },
+      "result": {
+        "assertions": 213,
+        "failures": [],
+        "compared": 108,
+        "changed_pixels": 0,
+        "differences": {}
+      }
+    }
+  ],
+  "preflight_files_rechecked": 16,
+  "source_differences_after": [],
+  "all_traces_equal": true,
+  "distinct_frames": {
+    "claude": 33,
+    "deepseek": 33,
+    "fog": 33
+  },
+  "pixel_count": 8162208,
+  "identical_png_sha256": {
+    "burst-a-1x.png": "3cdd446045639d5f2a1af19566057b89d059136c1a84c35a6cc335f43bcd365b",
+    "burst-a-crop.png": "3c10f8ace970b7fb58f3f23cc28376feb4d487c4a6bc5e010fe253d08749c204",
+    "burst-b-1x.png": "0ffb01a3d0199640ce69c7700ed289206ebd28ee4dfe3af86276b60d57a31b45",
+    "burst-b-crop.png": "fc012c81227a606cac0a094eced4b99aa086bd26bb47240eb71f2f4c2041cdfc",
+    "left-1x.png": "11f40195a42f1d0fe6edc5bc1c6021a98ee8009ebd26b5f05b8a7c4729b5b903",
+    "left-crop.png": "fe78bedadcf7a0664d072515fe6289ac67b48a0cd1bea70ed11bb1c190f22d32",
+    "pose-1x.png": "e735237700bf84bc56dfb81f73424a1c7034d1e3745a3dca76958f89d04d5e87",
+    "pose-crop.png": "f2fb83d7452c3c52dd524835ba9f4ce7e6366e4c70c125b1259d85bfeb409a25",
+    "right-1x.png": "f2805cf61d534e94c2df904fb22c5e7a2af66f3d3c79af4022715cb8be3921e0",
+    "right-crop.png": "9489bc0b5185cf4db2e4361daaf3d90606bef33cd43aa0775111a0b38dbe1fc4",
+    "state-1x.png": "92ca1e2beda1d4dccf8d6bfd616a1d5b5524b601490037b141860907c9536d98",
+    "state-crop.png": "58163ed8e86d39f7ca033c6f48c240cc0e6e4b3eea094d91a17c1242938e5309"
+  },
+  "fixture_sha256": {
+    "typing_reference.gd": "5f2fb25edf7b4f6b35ac803597c5625f1f888b67563993f2ae15db0a0427be4f",
+    "run_t01.py": "df6c0d78da2c83b246021dbac46317a618420f1a087300e66f4fd5b1624eb992"
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "root": "tmp/checks",
+  "preflight": "S6-T03-preflight-1797177905731948200",
+  "import": [
+    "S6-T03-import-1797177937213451000",
+    "S6-T03-import-1797177964540229800"
+  ],
+  "registry_preview": "S6-T03-registry-1797178072924294100",
+  "initial_probe_sleep_metric_superseded": "S6-T03-face-1797178039280729300",
+  "runs": [
+    {
+      "suite": "S6-T01-1797177971056106800",
+      "face": "S6-T03-face-1797178114233229400",
+      "observed_exit": 0,
+      "stopped": true,
+      "assertions": [
+        216,
+        110,
+        213,
+        76
+      ],
+      "matching": {
+        "claude": {
+          "frame_count": 36,
+          "rgba256_unchanged": 36,
+          "same_trace": true
+        },
+        "fog": {
+          "frame_count": 36,
+          "rgba256_unchanged": 0,
+          "same_trace": false
+        },
+        "deepseek": {
+          "frame_count": 36,
+          "rgba256_unchanged": 36,
+          "same_trace": true
+        }
+      },
+      "face_sha": "967d4324f0e2f810192545cff46d11e9634d9264368d7d000dfd976caf7ee4ca",
+      "t01_trace_sha": "587ceeea2a6487af0a5282796c0ba0473e4a961179384c429225b650d93dd5c2"
+    },
+    {
+      "suite": "S6-T01-1797178215647022100",
+      "face": "S6-T03-face-1797178232414941900",
+      "observed_exit": 0,
+      "stopped": true,
+      "assertions": [
+        216,
+        110,
+        213,
+        76
+      ],
+      "matching": {
+        "claude": {
+          "frame_count": 36,
+          "rgba256_unchanged": 36,
+          "same_trace": true
+        },
+        "fog": {
+          "frame_count": 36,
+          "rgba256_unchanged": 0,
+          "same_trace": false
+        },
+        "deepseek": {
+          "frame_count": 36,
+          "rgba256_unchanged": 36,
+          "same_trace": true
+        }
+      },
+      "face_sha": "967d4324f0e2f810192545cff46d11e9634d9264368d7d000dfd976caf7ee4ca",
+      "t01_trace_sha": "587ceeea2a6487af0a5282796c0ba0473e4a961179384c429225b650d93dd5c2"
+    }
+  ],
+  "gate": "S6-T03-gate-1797178117250908500",
+  "independent": "S6-T03-resources-1797178169920675700",
+  "guard_failures": [
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_bed_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_furniture_gate_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_intent_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "typing_art": {
+    "status": "checked",
+    "images": 11
+  },
+  "asset_check_exit": 1,
+  "isolated_godot": {
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 11
+    },
+    "run": "run-zw1h9rci"
+  },
+  "policy_source_hashes": {
+    "game/assets/garden_guard_s5/life/fog/idle.png": "f4fcebdd4f3d4583fd454d1cad4d5579bb7c62a7e0ddc6f1c31a762fe4591739",
+    "game/assets/garden_guard_s5/life/fog/sleep_loop.png": "78d4c68fd21f7027771e549652f1be14d096645476f7dce2af80e67a8df3a8a4",
+    "game/assets/garden_guard_s5/life_hd/deepseek/idle.png": "4b12e4b8c4e2ed042f92b7112d9b4ba49c9fba38e1b2f76a5950a1b2ce612102",
+    "game/assets/garden_guard_s5/life_hd/deepseek/sleep_loop.png": "575db9ad9892cab6fdcd30e563195a210a482902372726adf5ed2fa13dd419e2",
+    "game/assets/garden_guard_s5/life_hd/deepseek/walk.png": "338c1e22328bc1f926a5860a49759878700c55cd4a321d7498364c32c8844a84",
+    "design/garden-guard/s6-pet-serial/T02/fog-B.svg": "222d9b40a071ca4f6bce9f5f5a7dc93972b43d41942bd0db35fe43b91d9d9fcb",
+    "game/assets/garden_guard_s5/life/fog/celebrate.png": "752401e8241d5486242f1f0b4d220d9d9ecf2104172e5eeec0a417769afb4b1e"
+  },
+  "runtime": {
+    "s6_typing_fog_body": {
+      "file": "game/assets/garden_guard_s6_typing/fog_body.svg",
+      "canvas": [
+        160,
+        120
+      ],
+      "sha256": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+      "previous": "96685cedbf2f675f7791b05beb40b9633f79deb4e39f98fd3a06da6dd38a846f"
+    },
+    "s6_typing_fog_smile": {
+      "file": "game/assets/garden_guard_s6_typing/fog_smile.svg",
+      "canvas": [
+        64,
+        36
+      ],
+      "sha256": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+      "previous": "34cceda5dffa24827ca7fc66c586311bf01f36810695594327d29f03a4459079"
+    },
+    "s6_typing_fog_sleep": {
+      "file": "game/assets/garden_guard_s6_typing/fog_sleep.svg",
+      "canvas": [
+        160,
+        120
+      ],
+      "sha256": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+      "previous": "08df8d6b7e16b4d050d8704bf31233a1e4ff86be49e7f42402de71b7ee442b2e"
+    },
+    "s6_typing_fog_eye": {
+      "file": "game/assets/garden_guard_s6_typing/fog_eye.svg",
+      "canvas": [
+        20,
+        20
+      ],
+      "sha256": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+      "previous": null
+    },
+    "s6_typing_fog_blink": {
+      "file": "game/assets/garden_guard_s6_typing/fog_blink.svg",
+      "canvas": [
+        60,
+        14
+      ],
+      "sha256": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+      "previous": null
+    },
+    "s6_typing_fog_blush": {
+      "file": "game/assets/garden_guard_s6_typing/fog_blush.svg",
+      "canvas": [
+        88,
+        18
+      ],
+      "sha256": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+      "previous": null
+    },
+    "s6_typing_fog_mouth": {
+      "file": "game/assets/garden_guard_s6_typing/fog_mouth.svg",
+      "canvas": [
+        20,
+        12
+      ],
+      "sha256": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+      "previous": null
+    },
+    "s6_typing_fog_shadow": {
+      "file": "game/assets/garden_guard_s6_typing/fog_shadow.svg",
+      "canvas": [
+        100,
+        10
+      ],
+      "sha256": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+      "previous": null
+    }
+  },
+  "files_sha256": {
+    "tools/build_s6_typing_art.py": "0f4271761066027e4e18b4ecd5df10641fd7a037d77e7048227056d65955d2f9",
+    "game/scripts/garden_guard/s5_typing_view.gd": "6e54c278757769d637a88b1ec9fa18e8ec547b48d999953fb515032703cc927c",
+    "game/data/art_library.json": "952c9a660e4a2e270697560e73a1c3dcd1636623dd656fdb8a8c2675d3377dd6",
+    "game/data/s6_typing_actors.json": "910703491bd75c9141103bcc6649a83051ef66b425cb903cfdb9762d1d54ef65",
+    "tools/policy_garden_guard_s6_typing.json": "bdb76eb57a799243db9adbc8a06618a7c488b48036ba14a5abb192923b2207e3",
+    "design/garden-guard/asset_registry.json": "3d952320d985bc32c18ac32affb10fd91f9ce74e2c34eb74fd7e03b0b2eecacb",
+    "design/garden-guard/素材总登记表.md": "00e1372575225e81c61a72ae0f6cb53e6d04382cc766bae6cfe43b7873183d90",
+    "game/assets/garden_guard_s6_typing/fog_body.svg": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+    "game/assets/garden_guard_s6_typing/fog_body.svg.import": "b9d58aaa3dfe012900652e3a5a231b6cda16563a0e0b74e2cebbd6f5695c1660",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+    "game/assets/garden_guard_s6_typing/fog_smile.svg.import": "4af08c83090bba0a1350baa88f76a2f7b078ab90ec0a9d0dd9e4a512941e4477",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+    "game/assets/garden_guard_s6_typing/fog_sleep.svg.import": "c844d19fc8467904b7df1e4e61481111c335bb37fda67f686db6f5fd2fbd9b9b",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+    "game/assets/garden_guard_s6_typing/fog_eye.svg.import": "9cc15996a2174d9ce6367c532228dc0b502009983636bc4d33d65cb4c14b662b",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+    "game/assets/garden_guard_s6_typing/fog_blink.svg.import": "9b604a97950776e00222e1e857217a8806c3654ef65eb17a177097014ae117b2",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+    "game/assets/garden_guard_s6_typing/fog_blush.svg.import": "af299ddcb7a3c10166e569c29ab085311e371079544f1b80e0440fcc22d8d349",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+    "game/assets/garden_guard_s6_typing/fog_mouth.svg.import": "e715287d81057814fe1f8e4f4161cd74cd2049368ea007c6a5a68afd6daa653b",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+    "game/assets/garden_guard_s6_typing/fog_shadow.svg.import": "46cdf7cc75a9f1986024c3cd97b97ff4c1517d196a1ed11ec93ece45eab4e860",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_blink.svg": "a0276391d9a1671abd42ada21e4ac5b400038299750484fbb73ad0b143337a41",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_blush.svg": "90c7acb4ea36faad046ce3cbe54c841e63eb4c5a246579afa3b7d1f6f60c643d",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_body.svg": "702b2435d4134dd7009967b6b092b7186b47e59830b5c5df59083f8b9aebe00b",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_eye.svg": "47eaa48dc2c7958c473b64acb3221c669ff0c29a57263f759c62c284afe5df59",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_grip.svg": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_hand_left.svg": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_hand_right.svg": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_mouth.svg": "12783e6a6d6e92e85b6c968de306861ef97b5daa31399c34ad93310193e77130",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_shadow.svg": "6b4c641d8ada8c5f5570a9d51316c9cf8d62a64dbd098c76e6411f6ef3c18536",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_sleep.svg": "efe7e4253a51dc958b15149ad8d3c1103cfef2f61da262be908d65d7f2e45d58",
+    "design/garden-guard/s6-pet-serial/T03/parts/fog_smile.svg": "57387bb34c200f7492ab5748037ffc4484bea6d272d34a9c6824ddeeddecb1f7",
+    "design/garden-guard/s6-pet-serial/T03/face_proof.gd": "94b7b6364eab3583e4f058afaa6f5102ae1200df8319df7bad70b54d469c2b8d",
+    "design/garden-guard/s6-pet-serial/T03/proof.py": "eb274dac945a48db1045fe684af5b112930a0d415bae16f378f0fa6a59f18169"
+  }
+}

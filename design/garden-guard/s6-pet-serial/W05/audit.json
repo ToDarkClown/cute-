@@ -1,0 +1,536 @@
+{
+  "base": "b5cbafce + P01-P12/T01-T15c/W01-W04 local",
+  "platform": "Windows 10, Godot 4.7.2, own fixtures only",
+  "real_icons": false,
+  "system_input_tested": false,
+  "pointer_injected": "local coordinates only, no OS events",
+  "archive_from": "S6-W05-native-1797196376871989300",
+  "raw_root": "tmp/checks",
+  "attempts": {
+    "S6-W05-native-1797196251001377700": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "578ab01752728553cd2dbafd43b5b7ae638c1edbc6e42af92a57b83eab4fbd7b"
+      },
+      "engine_sha256": "900d4f1bdeb39ec9daae1c468a564bea9567a94f968a169649aaa264b04209c1",
+      "final": false,
+      "assertions": 275,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "43a4811e4d16bd5cfc3affcba9f58179570c7969015b865db51235719b6b09cf",
+      "exit": 0,
+      "segments": [
+        {
+          "actor": "claude",
+          "distance": 54,
+          "ended": 2.898473,
+          "first": 0,
+          "focus_ok": true,
+          "frames": 50,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 50,
+          "low": 0.0,
+          "peak": 0.0868533104658127,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.780409
+        },
+        {
+          "actor": "deepseek",
+          "distance": 30,
+          "ended": 3.686462,
+          "first": 50,
+          "focus_ok": true,
+          "frames": 61,
+          "home": true,
+          "immediate": 1,
+          "injected": 2.769127,
+          "last": 111,
+          "low": -0.0990782007575035,
+          "peak": 0.0989193394780159,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.930297
+        },
+        {
+          "actor": "fog",
+          "distance": 54,
+          "ended": 4.362813,
+          "first": 111,
+          "focus_ok": true,
+          "frames": 68,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 179,
+          "low": 0.0,
+          "peak": 0.0257706753909588,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 3.548947
+        }
+      ],
+      "apng_frames_ms": {
+        "claude": [
+          49,
+          3519
+        ],
+        "deepseek": [
+          59,
+          4311
+        ],
+        "fog": [
+          68,
+          4995
+        ]
+      }
+    },
+    "S6-W05-native-1797196355007362100": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2"
+      },
+      "engine_sha256": "8e8f6206aca30a60636766b281606bc660abee04a15996c3cf5adb86b2c53e51",
+      "final": true,
+      "assertions": 278,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "510719987468dcc6ffbe3a25fd8879422e593e25e7b93f21b07a702247a20b7a",
+      "exit": 0,
+      "segments": [
+        {
+          "actor": "claude",
+          "distance": 54,
+          "ended": 2.924721,
+          "first": 0,
+          "focus_ok": true,
+          "frames": 50,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 50,
+          "low": 0.0,
+          "peak": 0.0864664912223816,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.786681
+        },
+        {
+          "actor": "deepseek",
+          "distance": 30,
+          "ended": 3.674726,
+          "first": 50,
+          "focus_ok": true,
+          "frames": 61,
+          "home": true,
+          "immediate": 1,
+          "injected": 2.766049,
+          "last": 111,
+          "low": -0.0988109186291695,
+          "peak": 0.0984226688742638,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.929396
+        },
+        {
+          "actor": "fog",
+          "distance": 54,
+          "ended": 4.362166,
+          "first": 111,
+          "focus_ok": true,
+          "frames": 69,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 180,
+          "low": 0.0,
+          "peak": 0.0258830301463604,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 3.514812
+        }
+      ],
+      "apng_frames_ms": {
+        "claude": [
+          49,
+          3548
+        ],
+        "deepseek": [
+          59,
+          4293
+        ],
+        "fog": [
+          69,
+          4988
+        ]
+      }
+    },
+    "S6-W05-native-1797196376871989300": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2"
+      },
+      "engine_sha256": "cd34d1b1ec09f029fa4eaec28174ecffdf2e9e670d3474c496d33b214329c1e5",
+      "final": true,
+      "assertions": 279,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "47d52d5241e7c5e0e09b184c1605a0f4980b96516de7d6f6698b3de2e96387d7",
+      "exit": 0,
+      "segments": [
+        {
+          "actor": "claude",
+          "distance": 54,
+          "ended": 2.904968,
+          "first": 0,
+          "focus_ok": true,
+          "frames": 50,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 50,
+          "low": 0.0,
+          "peak": 0.0868869721889496,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.77717
+        },
+        {
+          "actor": "deepseek",
+          "distance": 30,
+          "ended": 3.644749,
+          "first": 50,
+          "focus_ok": true,
+          "frames": 61,
+          "home": true,
+          "immediate": 1,
+          "injected": 2.731606,
+          "last": 111,
+          "low": -0.0999808609485626,
+          "peak": 0.0986680090427399,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 1.922044
+        },
+        {
+          "actor": "fog",
+          "distance": 54,
+          "ended": 4.367526,
+          "first": 111,
+          "focus_ok": true,
+          "frames": 69,
+          "home": true,
+          "immediate": 0,
+          "injected": -1.0,
+          "last": 180,
+          "low": 0.0,
+          "peak": 0.0258863046765327,
+          "pinned": true,
+          "safe": true,
+          "same_image": true,
+          "watching": 3.519834
+        }
+      ],
+      "apng_frames_ms": {
+        "claude": [
+          48,
+          3532
+        ],
+        "deepseek": [
+          60,
+          4260
+        ],
+        "fog": [
+          69,
+          4995
+        ]
+      }
+    },
+    "S6-W05-sim-1797196140178164900": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "578ab01752728553cd2dbafd43b5b7ae638c1edbc6e42af92a57b83eab4fbd7b"
+      },
+      "engine_sha256": "3a1304136b18c1563def357911432d57f7942011212b3704bb8f5db8058871be",
+      "final": false,
+      "exit": 1,
+      "reason": "fixture inherited cancellation signature mismatch"
+    },
+    "S6-W05-sim-1797196153905459300": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "578ab01752728553cd2dbafd43b5b7ae638c1edbc6e42af92a57b83eab4fbd7b"
+      },
+      "engine_sha256": "4a07ff4477e032d07d2b2cad0a9bb499738027308ffc882c8df62f4f8cb2fb70",
+      "final": false,
+      "assertions": 3401,
+      "failures": 137,
+      "examples": [
+        "claude/nearby/0.5/-1/still idle with no tilt",
+        "claude/nearby/1.0/-1/still idle with no tilt"
+      ],
+      "result_sha256": "3a97177160f00d7c026cf66b4f5b20e776de55bb83246d997624d164a9b459c8",
+      "exit": 1
+    },
+    "S6-W05-sim-1797196183082783300": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "578ab01752728553cd2dbafd43b5b7ae638c1edbc6e42af92a57b83eab4fbd7b"
+      },
+      "engine_sha256": "65cd3896361b15bef23a1263bbb36ef72502a9d1f96a947fc8fec255972e3163",
+      "final": false,
+      "assertions": 4541,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "1430aa25a479a535551fa212506cc31cb96ebe6ca9c10192c6c873d55e87248f",
+      "exit": 0
+    },
+    "S6-W05-sim-1797196243684513700": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "578ab01752728553cd2dbafd43b5b7ae638c1edbc6e42af92a57b83eab4fbd7b"
+      },
+      "engine_sha256": "65cd3896361b15bef23a1263bbb36ef72502a9d1f96a947fc8fec255972e3163",
+      "final": false,
+      "assertions": 4541,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "1430aa25a479a535551fa212506cc31cb96ebe6ca9c10192c6c873d55e87248f",
+      "exit": 0
+    },
+    "S6-W05-sim-1797196337565356900": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2"
+      },
+      "engine_sha256": "221fcc4c26f4a4879bee638271fa38cc32544fd4bde2fa1acd04e9580fd80bb4",
+      "final": true,
+      "assertions": 6939,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "4bce7568b89924342ae6c6f5a31a39dabd14856022e7bce9827f98a04f12def8",
+      "exit": 0
+    },
+    "S6-W05-sim-1797196346314629900": {
+      "sources": {
+        "s5_pet_life": "25b2aea271a899acf7079fa08a1bcc21d28ab795b33ccb4f5447c2be84859ec7",
+        "s5_companion_view": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+        "s6_desktop_furniture": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+        "s5_pet_profiles": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+        "s6_window_glance": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+        "s6_icon_visit": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2"
+      },
+      "engine_sha256": "221fcc4c26f4a4879bee638271fa38cc32544fd4bde2fa1acd04e9580fd80bb4",
+      "final": true,
+      "assertions": 6939,
+      "failures": 0,
+      "examples": [],
+      "result_sha256": "4bce7568b89924342ae6c6f5a31a39dabd14856022e7bce9827f98a04f12def8",
+      "exit": 0
+    }
+  },
+  "regression": {
+    "directory": "S6-W05-regression-1797196463461082000",
+    "outcomes": {
+      "s5_pet_life_test": {
+        "exit": 0,
+        "assertions": 150,
+        "failures": []
+      },
+      "s5_pet_furniture_test": {
+        "exit": 0,
+        "assertions": 371,
+        "failures": []
+      },
+      "s6_pet_desktop_test": {
+        "exit": 0,
+        "assertions": 67,
+        "failures": []
+      },
+      "s6_pet_travel_test": {
+        "exit": 0,
+        "assertions": 673,
+        "failures": []
+      },
+      "s6_pet_routes_test": {
+        "exit": 0,
+        "assertions": 335,
+        "failures": []
+      },
+      "s6_pet_intent_test": {
+        "exit": 0,
+        "assertions": 1006,
+        "failures": []
+      },
+      "s6_pet_furniture_gate_test": {
+        "exit": 0,
+        "assertions": 786,
+        "failures": []
+      }
+    },
+    "formal_exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "unchanged_from": "S6-W03-regression-1797195336275980100",
+    "separate_engine": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    }
+  },
+  "before_w05": {
+    "s5_pet_life": "f4479999685715931ae45723bb00efd8ca6ce4086174eba0323ecae6552c7f9d",
+    "s6_window_glance": "e78ed93f8e6f95ccdf09aeb41af98a47bc8f6afa6141fa09f2043d1e688b7cde"
+  },
+  "prior_results": {
+    "S6-P10-sim-1797196444248762100": {
+      "reference": "S6-P10-sim-1797187707300462500",
+      "identical_sha256": "5bcbeb5102e7672106a1f8204109049c77048a58416d35544fbceefe075143aa",
+      "checks": 1044
+    },
+    "S6-P11-sim-1797196426106426500": {
+      "reference": "S6-P11-sim-1797187634541826800",
+      "identical_sha256": "33b0007a300ed98d4818a2b2b0f0fda519f92f5a400bea49b6555c859850793e",
+      "checks": 1143
+    },
+    "S6-P11-pieces-sim-1797196432098208000": {
+      "reference": "S6-P11-pieces-sim-1797187687992260900",
+      "identical_sha256": "8407bb657b9b2f008ae28114c2531c7e342836d3be3e20fbdbe9f13ccf68eb84",
+      "checks": 1785
+    },
+    "S6-P12-complete-sim-1797196419917944500": {
+      "reference": "S6-P12-complete-sim-1797187640295698400",
+      "identical_sha256": "54d75b71b345e76b79815db33a1cf0636526339cc1d96190d82d06cba7a8e93d",
+      "checks": 423
+    },
+    "S6-W03-sim-1797196398156198100": {
+      "reference": "S6-W03-sim-1797195255345777500",
+      "identical_sha256": "e002ca56142ee4e6a379a84b77e2857926ed1206397aba68c27ae63e1273fd0a",
+      "checks": 2995
+    }
+  },
+  "stills": {
+    "approach": 12,
+    "pause": 33,
+    "feint": 82,
+    "check": 88,
+    "aside": 110,
+    "float": 165
+  },
+  "window_compatibility": {
+    "raw": "S6-W03-native-1797196405037724400",
+    "checks": 186,
+    "segments": [
+      {
+        "actor": "look",
+        "dropped": -1.0,
+        "ended": 3.63769,
+        "first": 0,
+        "focus_ok": true,
+        "frames": 60,
+        "home": true,
+        "last": 60,
+        "peak": 0.104999996721745,
+        "safe": true,
+        "watching": 2.071528
+      },
+      {
+        "actor": "withdraw",
+        "dropped": 2.58203,
+        "ended": 2.58203,
+        "first": 60,
+        "focus_ok": true,
+        "frames": 45,
+        "home": true,
+        "last": 105,
+        "peak": 0.104999996721745,
+        "safe": true,
+        "watching": 2.069964
+      }
+    ],
+    "result_sha256": "d430aa1a729ff4364b105d6ff4b2c318c58f1410bc027d50460e0267b564381a"
+  },
+  "files": {
+    "s6-pet-serial/W05/approach.png": "130baa575448031dfeb79e9be3a59905083df8930cac81ecaf0fca8a2cb32ae3",
+    "s6-pet-serial/W05/aside.png": "78b4efe835f5e77085f91df283aae9854f13c3df24bb1d80be223bd35e88879b",
+    "s6-pet-serial/W05/check.png": "a89d607a746e50acd6512aab59ab19f158d2019d22f64491ba5f48c6f15553ea",
+    "s6-pet-serial/W05/claude.apng": "623a0fd2a6eca832962277e4a8869be47216b8ee506712490995b9bf9a8517c2",
+    "s6-pet-serial/W05/deepseek.apng": "5409f41757583a124e98ba558294beaf0c534816f1454ebf10923c0c6e5c1338",
+    "s6-pet-serial/W05/feint.png": "a420a634bda380b4ee0e0fa6c453003ee8081348f305135a985e2ac429b1d8d7",
+    "s6-pet-serial/W05/float.png": "0bdb334933114e0d734af836d7d0c80e7425c653fb38ecdb314fae4aec2afb09",
+    "s6-pet-serial/W05/fog.apng": "5b853fc9d649956855dbf17104155a5eaa5d5058d90f498b1a5dcefebf364342",
+    "s6-pet-serial/W05/native.json": "47d52d5241e7c5e0e09b184c1605a0f4980b96516de7d6f6698b3de2e96387d7",
+    "s6-pet-serial/W05/observations.json": "4bce7568b89924342ae6c6f5a31a39dabd14856022e7bce9827f98a04f12def8",
+    "s6-pet-serial/W05/observe.gd": "faa888e42df6bb3c48ee1fb6ef9e36ddc1291e61d16606ba54fe917e42d53f2b",
+    "s6-pet-serial/W05/pause.png": "894f671d603cd753e12692ac2274abe0c26cfb1d2d0ada23b4380ea80e8d7c52",
+    "s6-pet-serial/W05/regress.py": "04b52cc5cf7ed8d574f57fd2dadbf5f9bf0bf34be992d3c4889aba04895994ee",
+    "s6-pet-serial/W05/run.py": "5e96047919dc26b0783c926d8057a0fa6c4e2eb64450c2d103fe4d9fd9621016",
+    "s6-pet-serial/W01/rectangles.gd": "1eecc4a001bd8fd84407727465be7291123bc584cc0313defeea71fd0956ee05",
+    "s6-pet-serial/W03/observe.gd": "1d2e21c45ea40f2f6248576caa861d172e0b4a5925ffb9b1e1109d885cd49ca3",
+    "s6-pet-serial/W04/fixture.json": "bcbdb79a6c7dcda5abe42b859efc119bc1c150895c51965654151abffa1b17aa",
+    "s6-pet-serial/P09/pack.py": "d88c95d9857b6a3172b209c0e4beed35968e345ab5878bfbd79854c496eb3348"
+  }
+}

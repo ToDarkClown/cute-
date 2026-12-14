@@ -1,0 +1,2943 @@
+{
+	"assertions": 1600,
+	"before": true,
+	"failures": [],
+	"purposes": [
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				6.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				6.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.15,
+				7.05
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				7.0
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				7.0
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.625,
+				7.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.925,
+				7.825
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				7.4
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				7.4
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.025,
+				7.925
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				6.825
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				6.825
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.45,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.725,
+				7.625
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				6.6
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				6.6
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.2,
+				7.1
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "plant",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.175,
+				8.075
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				2.225,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				2.225,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.15,
+				2.2,
+				7.75
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				2.7,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				2.7,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.625,
+				2.675,
+				8.225
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				3.05,
+				7.975
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				3.05,
+				7.975
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.925,
+				2.975,
+				8.525
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				3.1,
+				8.025
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				3.1,
+				8.025
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.025,
+				3.075,
+				8.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				2.525,
+				7.45
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				2.525,
+				7.45
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.45,
+				2.5,
+				8.05
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				2.85,
+				7.775
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				2.85,
+				7.775
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.725,
+				2.775,
+				8.325
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"eat_no_ball"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				2.3,
+				7.225
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"eat_no_ball"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				2.3,
+				7.225
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"eat_no_ball"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.2,
+				2.25,
+				7.8
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				3.325,
+				8.25
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 29,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				3.325,
+				8.25
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"eat"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_bowl_look",
+				"desk_eat",
+				"idle"
+			],
+			"piece": "bowl",
+			"steps": 28,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.175,
+				3.225,
+				8.775
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 137.116744995117,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 127,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				1.825,
+				2.3,
+				103.625,
+				104.375,
+				107.275
+			],
+			"walk": 142.814329266548
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 137.116744995117,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 127,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				1.825,
+				2.3,
+				103.625,
+				104.375,
+				107.275
+			],
+			"walk": 142.814329266548
+		},
+		{
+			"actor": "claude",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 137.116744995117,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 127,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.15,
+				1.8,
+				2.275,
+				138.8,
+				139.55,
+				142.45
+			],
+			"walk": 142.814329266548
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 152.069061279297,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 161,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				2.3,
+				2.775,
+				99.275,
+				100.025,
+				105.525
+			],
+			"walk": 165.970562458038
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 152.069061279297,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 161,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				2.3,
+				2.775,
+				99.275,
+				100.025,
+				105.525
+			],
+			"walk": 165.970562458038
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 152.069061279297,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 161,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.625,
+				2.275,
+				2.75,
+				132.775,
+				133.525,
+				139.025
+			],
+			"walk": 165.970562458038
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 144.013885498047,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 156,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				2.65,
+				3.125,
+				99.625,
+				100.375,
+				107.0
+			],
+			"walk": 158.899494767189
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 144.013885498047,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 156,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				2.65,
+				3.125,
+				99.625,
+				100.375,
+				107.0
+			],
+			"walk": 158.899494767189
+		},
+		{
+			"actor": "healer",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 146.972793579102,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 156,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.925,
+				2.575,
+				3.05,
+				133.075,
+				133.825,
+				140.65
+			],
+			"walk": 160.142135381699
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 143.37712097168,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 153,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				2.7,
+				3.175,
+				147.925,
+				148.675,
+				155.65
+			],
+			"walk": 157.970562458038
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 143.37712097168,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 153,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				2.7,
+				3.175,
+				147.925,
+				148.675,
+				155.65
+			],
+			"walk": 157.970562458038
+		},
+		{
+			"actor": "fog",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 143.37712097168,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 153,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.025,
+				2.675,
+				3.15,
+				198.175,
+				198.925,
+				205.9
+			],
+			"walk": 157.970562458038
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 136.132293701172,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 141,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				2.125,
+				2.6,
+				79.8,
+				80.55,
+				84.55
+			],
+			"walk": 147.213203072548
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 136.132293701172,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 141,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				2.125,
+				2.6,
+				79.8,
+				80.55,
+				84.55
+			],
+			"walk": 147.213203072548
+		},
+		{
+			"actor": "bell",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 136.132293701172,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 141,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.45,
+				2.1,
+				2.575,
+				106.6,
+				107.35,
+				111.35
+			],
+			"walk": 147.213203072548
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 138.101409912109,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 142,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				2.45,
+				2.925,
+				89.775,
+				90.525,
+				96.0
+			],
+			"walk": 148.213203072548
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 138.101409912109,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 142,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				2.45,
+				2.925,
+				89.775,
+				90.525,
+				96.0
+			],
+			"walk": 148.213203072548
+		},
+		{
+			"actor": "longneck",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 137.116744995117,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 140,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.725,
+				2.375,
+				2.85,
+				119.875,
+				120.625,
+				126.1
+			],
+			"walk": 146.627416610718
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 133.180328369141,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 131,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				1.9,
+				2.375,
+				84.4,
+				85.15,
+				88.25
+			],
+			"walk": 139.698484301567
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 133.180328369141,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 131,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				1.9,
+				2.375,
+				84.4,
+				85.15,
+				88.25
+			],
+			"walk": 139.698484301567
+		},
+		{
+			"actor": "deepseek",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 132.196823120117,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 130,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.2,
+				1.85,
+				2.325,
+				112.85,
+				113.6,
+				116.7
+			],
+			"walk": 138.698484301567
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 140.071411132813,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 153,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				2.925,
+				3.4,
+				124.025,
+				124.775,
+				132.325
+			],
+			"walk": 155.485281229019
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "screen",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 140.071411132813,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 153,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				2.925,
+				3.4,
+				124.025,
+				124.775,
+				132.325
+			],
+			"walk": 155.485281229019
+		},
+		{
+			"actor": "mushroom",
+			"clips": [
+				"sleep_start",
+				"sleep_loop",
+				"wake"
+			],
+			"high": 0.0,
+			"input": "tap",
+			"lip": true,
+			"look_ticks": 0,
+			"low": 0.0,
+			"notes": [],
+			"peak": 141.056732177734,
+			"phases": [
+				"desk_travel",
+				"desk_board",
+				"desk_settle",
+				"desk_sleep",
+				"desk_wake",
+				"desk_travel",
+				"idle"
+			],
+			"piece": "cushion",
+			"steps": 152,
+			"sway": 0.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.175,
+				2.825,
+				3.3,
+				165.825,
+				166.575,
+				174.275
+			],
+			"walk": 155.313708305359
+		},
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				6.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.175,
+				6.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "claude",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.15,
+				7.05
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				7.0
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.65,
+				7.0
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bigmouth",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.625,
+				7.525
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.0,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "healer",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.925,
+				7.825
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				7.4
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.05,
+				7.4
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "fog",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.025,
+				7.925
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				6.825
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.475,
+				6.825
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "bell",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.45,
+				7.35
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.8,
+				7.15
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "longneck",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.725,
+				7.625
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				6.6
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				1.25,
+				6.6
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "deepseek",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				1.2,
+				7.1
+			],
+			"walk": 28.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "nearby",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "screen",
+			"lip": false,
+			"look_ticks": 214,
+			"low": 0.0,
+			"notes": [],
+			"peak": 29.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 29,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.025,
+				2.275,
+				7.625
+			],
+			"walk": 29.0
+		},
+		{
+			"actor": "mushroom",
+			"clips": [],
+			"high": 0.0,
+			"input": "tap",
+			"lip": false,
+			"look_ticks": 236,
+			"low": 0.0,
+			"notes": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"peak": 28.0,
+			"phases": [
+				"desk_travel",
+				"desk_observe",
+				"idle"
+			],
+			"piece": "music_box",
+			"steps": 28,
+			"sway": 2.0,
+			"tilted_ticks": 0,
+			"times": [
+				0.0,
+				2.175,
+				8.075
+			],
+			"walk": 28.0
+		}
+	]
+}

@@ -1,0 +1,1645 @@
+{
+	"alpha_changed": 0,
+	"alpha_compared": 46411344,
+	"assertions": 2614,
+	"factors": [
+		100,
+		50,
+		75,
+		150,
+		200,
+		300
+	],
+	"failures": [],
+	"max_tip_error": 0.301214843988419,
+	"pages": [
+		"idle",
+		"left",
+		"right",
+		"mouse",
+		"reduced",
+		"sleep"
+	],
+	"samples": [
+		{
+			"case": "100/claude/idle/wood",
+			"sha256": "bbc5277d5d164973df6591299e055511e0a5cf6b7024bb1dca8d83a6e9ba5671",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/idle/cloud",
+			"sha256": "f2f1b140a7f2951f255a9526fbc8a90d58f07c4ca0433d8c84e06db62af699ed",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/idle/sport",
+			"sha256": "17fd72792b4ffe2d3ec75c4e3a2d1a4c7a5d0c1c1cce31f5f4d5c7fbecc01f1a",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/idle/wood",
+			"sha256": "6d60a2ad0f492699b95e1950853d0b68a1f2b496a0e5a50f7a79910400084a57",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/idle/cloud",
+			"sha256": "6c7d15a71078533e3ccfd7855eae5b22db0ad1ebb14e6f54d47674e5f91977c5",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/idle/sport",
+			"sha256": "7020706a7843d3f7a5ff196c15b7efc3fc02090be05b8e0f8dd91c9304033030",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/idle/wood",
+			"sha256": "db1c574215872fb923020ad871b79f884099a74c8ebcfee8e0cec09af320b520",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/idle/cloud",
+			"sha256": "93bd214a9ed682220fb0ad7f41ed11a8f9cf27f3f472b24a7e0258264bb86456",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/idle/sport",
+			"sha256": "ae7ce30df4990e718d0ebc693823bbe239bdba198810a18f5a402417c891bb2a",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/left/wood",
+			"sha256": "d0e2272a10100207bfb655671b688eb903e81f94dda6fab54adbceda73941d2f",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/left/cloud",
+			"sha256": "21018e0f363793f619606caadccc2f02a4591907a41b3dec4fda32e627bd35b1",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/left/sport",
+			"sha256": "43adef034e86201682328a2874a3b8b946042952bd9702290720a849ab05e943",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/left/wood",
+			"sha256": "e032b2958a9917d447d035e33aa89047ce4151c748b512a8115048f824c5732c",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/left/cloud",
+			"sha256": "47e2c4e6a294dc20a4493defb3dbf0a7c4569b22883a5ffcf34ebd9f7f836578",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/left/sport",
+			"sha256": "381c933a990cce990ad6c7406d4530b74d8bcae538cbd5a11445346869c2f6ce",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/left/wood",
+			"sha256": "20069d2900ed8be8c44c746bd06cc9640a600f5854343d84bdd30daea34539ee",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/left/cloud",
+			"sha256": "9f8be306011841c454eb16190b36c894aa5a3a7365f6dfbecaefc7e1a1e34052",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/left/sport",
+			"sha256": "e9f0563ccc8d3aa99578414e330cb6524a7ec2d4753354d2c3c1de5478fdc329",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/right/wood",
+			"sha256": "1cd09c1ba82c0f006b8cd8d263e1523ced1679c28b4f99fd278c3c25976938db",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/right/cloud",
+			"sha256": "ae16f008d84d140f46bad546af7e6b478dfd707d3d3e2850ebe955dc2eda482f",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/right/sport",
+			"sha256": "f25817379ec9294630bd622b18ac0cdb0dc07d43e369757e2efbce7dddef1efd",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/right/wood",
+			"sha256": "676898b8a284b027439d1c088a62d2471cbaf6d0d396be174dd4ecc031fd38b4",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/right/cloud",
+			"sha256": "c84d1f18eb75b77ad4ce659e86224000dd728ffc8daa65f0d7b5b89c1ecd1dd6",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/right/sport",
+			"sha256": "b8b897267ac7a5fa443039b1ed644f64f89a3e3ae7d6bb3d962f5abf8c69df96",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/right/wood",
+			"sha256": "5d3e812237bb22aa518b2c7111559ef67f07941d08fb013a2bcbe232723bd612",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/right/cloud",
+			"sha256": "780b5375eda09d2eb19e1c61a6d6931f1b37f96a552e0e1e95d83404ca2f6257",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/right/sport",
+			"sha256": "082cfa943479f3c7f319e6b98bf7448fbbb17fdf4bb60921fab164ee6e877678",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/mouse/wood",
+			"sha256": "920d057701c9ff640b69b8a080fd03b6f4e89a2d661cfe9e2cb1b4cb242c41ae",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/mouse/cloud",
+			"sha256": "69e42262d405da8229a7fbffc29a29fb68b4508a667aa08e5732c25826b5e2f9",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/mouse/sport",
+			"sha256": "9b4fc3d39323c2d933ddca76a8271e8443478f29d0c1ac754f4d4633d1e53fc4",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/mouse/wood",
+			"sha256": "083220af040a2af0cdd3268efda5cdfb4426841c7fde793324e349e985883bad",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/mouse/cloud",
+			"sha256": "46532f7e91f1dc5ebb64b9c94ec74b8f840aab94a4c4da77eb53dc5c81577d53",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/mouse/sport",
+			"sha256": "7d37d32441a5a6e205395c4ed076b52a5d3fefb9a3c7123130aea54b8e4f6075",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/mouse/wood",
+			"sha256": "8deb8999d137f19dd4cdb69d00e73c5e9f2616a852f245f7e59e3b87e1e9657b",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/mouse/cloud",
+			"sha256": "73c20993e9698be7e2efbdf4c6b19c7a076ba00b7359b543156c6fe6500795f2",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/mouse/sport",
+			"sha256": "8de0f9034177830d5b3ec36cfc1aba359ead548c341abca235b3ca4ef2f4a690",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/reduced/wood",
+			"sha256": "a0888ae6256fc84fd3e8adcbadfb9a63602f36a58c5f1b13e4c5d4ffb0d84762",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/reduced/cloud",
+			"sha256": "7e48346149ac08cf46eff00bc53390cbf594e42179e74c11cbe9189039c6898c",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/reduced/sport",
+			"sha256": "f814fa31daa122242a043c007671a1f421a6eb798a52c8705b716e4603d42e1b",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/reduced/wood",
+			"sha256": "f0354a9e79e50616fb4f5b61aed46c7c91b94175239c04f83e61b604786cbe9a",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/reduced/cloud",
+			"sha256": "f6bc2135481333e76ad58459915a9ee6a20f8fc5c3fdd5af12ab1817aae56edf",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/reduced/sport",
+			"sha256": "e13408cfef984d66f78a0b192c5f94e6e8e8f9d2eb151b76d5b4e21278e0e356",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/reduced/wood",
+			"sha256": "50fd1410eb62771a35130199ac13062eec46dd38dc223a5035eb24a4d8a6d92c",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/reduced/cloud",
+			"sha256": "416af9d0de515871cf48a647153ae6e5157f194a56bfbc127f8ad142f7ea43e7",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/reduced/sport",
+			"sha256": "15e8027c61df8808e7ccd7b7b24864af7b0260fd5b0054c6ed0100ef2effd5ea",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/sleep/wood",
+			"sha256": "2c9e605b65f2e1e0825084ac19dd5d75ca84cbcf4b86065b129c1965d0c1e648",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/sleep/cloud",
+			"sha256": "2d71dae730b07f320a4a42287b7f23b66864abe7cba3a32f09cb7c1af504cd1a",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/claude/sleep/sport",
+			"sha256": "a180a2f71a7b1d3f28c112c137e119ef1796c2f782edca4ce2b5b60668f479a1",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/sleep/wood",
+			"sha256": "187966ec1e8e9fcd2235baee76d050220dbdf9a6b76d29447330987fb92e8c46",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/sleep/cloud",
+			"sha256": "46fcd3bfdd7da8152909fcffcb785faa6bb574ace71eb347f50933fb10785e02",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/fog/sleep/sport",
+			"sha256": "082de2aa318710bdc9372087b6f2ef1a29769f95cc34a3fbb568a4fd6d397f7b",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/sleep/wood",
+			"sha256": "0f679f978bdff71a216ac6b48151adddd95dfec6d8c2275e19b06985eb9c4e23",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/sleep/cloud",
+			"sha256": "e25e29c11ec2ec75e3d82bac94ddd3acdfbb6652f4b3a873ae7e6a9c4dc7d13d",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "100/deepseek/sleep/sport",
+			"sha256": "fb26e49e11c37a367cd3dc1a334c243fc6db14fbb44a3a454dbe62fb46d00d70",
+			"size": "(268, 282)"
+		},
+		{
+			"case": "50/claude/idle/wood",
+			"sha256": "533cff84c28da618862cc9dd83e4f1685ba606c577892181fab31ffa32161568",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/idle/cloud",
+			"sha256": "9e2222d3326eae853bdfddaaa32d738d4318849d549f8b3e3361b1ee460eef2b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/idle/sport",
+			"sha256": "e9dd425c36d58b2866dac8f3db5408e8f49a1f6b438ecf9314c8b85140b0c1fd",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/idle/wood",
+			"sha256": "7aa12706bd33cefaf94005447a371fa3cf0ea63336bff94cc7959f7cae39964c",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/idle/cloud",
+			"sha256": "ff5b062f49f3a8e17b700b2e5b76c996c1fd4acd16c12845cadd5a1ee3b9f07c",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/idle/sport",
+			"sha256": "ec1822b0a4d97b25376e987b3abc7d83465231a501ffa8ed429ab05584eb0505",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/idle/wood",
+			"sha256": "6e61eab21141a1efe7f61ee792cd7040d0df066f326a5747fde2b36c767cd604",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/idle/cloud",
+			"sha256": "2b9db2cb641b5085d43f27b3f1cbb756f27927b1fa7aa4d5f8062d7ac3372661",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/idle/sport",
+			"sha256": "91c346a47cfee268d450ce8d3c495a64c67375e20d160a825f67a88f1b001c3c",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/left/wood",
+			"sha256": "53622c2e967e7e6c29c076f746d1c559b64c782cedc9207501d9ec48d57bc194",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/left/cloud",
+			"sha256": "c6ea3698c8d40effa85c29bf0830b92c6791102136899bd720fb86abd54d3bc9",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/left/sport",
+			"sha256": "965441d7a2bbc2275d737b9edd28c000f01b8781534a3c6a59a4a5253edcef44",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/left/wood",
+			"sha256": "18006a99da63ff2ecb1c921760a01c5cc911fcba786357222f5bef03b1ee3d69",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/left/cloud",
+			"sha256": "6dec7e4e05588e9d3c674a71cd7257077e287204468d63207fa1ad68db39b9dd",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/left/sport",
+			"sha256": "d93fc936b4610d78adbef1d6e0eacfb2960f917c17b637a3f0dfe2d06fd2e04a",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/left/wood",
+			"sha256": "5a1e9785619196dea8140b904af59803d2fe585686b18a9c924d0f95f183cd59",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/left/cloud",
+			"sha256": "2dfde8294dddb0c3240a2de542fa7bbfc604ae35cd1a6dc8b62bc7ea930bccad",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/left/sport",
+			"sha256": "94ae7e5ab73cb6e4854be0688eb0f51b2c0d560218b112f82230f63d2e65d7a8",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/right/wood",
+			"sha256": "e50c848cae307f33bed759679df50a026b54b8e2d737e2738569f54779a6b729",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/right/cloud",
+			"sha256": "26b6cc99a1ec6c15f18ed214492b5a2e7bbb7d2beb3b768f0500ec683cc10c3c",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/right/sport",
+			"sha256": "a7fdd8ef1e5e93dbdd95b9730420484b6eaec942710a363c3c5ab5aaf70ab229",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/right/wood",
+			"sha256": "339ba1cc060e1409a9298f59c78dcc6ce8ae3dc08dae230bd627bc1725311fa1",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/right/cloud",
+			"sha256": "dc06e427d3d5d2f50658734b5972fc5b5326b63f30c50a670b0c0a793a4e3db6",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/right/sport",
+			"sha256": "f720f7319c3b620d109abae43c9217a2119e1367dd078d25cb1c0df8c103298d",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/right/wood",
+			"sha256": "adefb16ea7d449a9bd879732bedd7f118a253d0de4fbb6459e5ec0c63552a72b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/right/cloud",
+			"sha256": "df6547b8c48734098fc7efb429cb90a6baf48618d3a60fd2c7243952cf6053f9",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/right/sport",
+			"sha256": "56e1a93f4c21e6f035d7c5184c8c997af50548fd43f00b0c0858c9c848d23d58",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/mouse/wood",
+			"sha256": "47fcf46f2789ee466441e08f6b4dd2d3fd28cad19cbd8b548a5d549362f23655",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/mouse/cloud",
+			"sha256": "4f6be5c1b96c0760e3863d4be2ac7c5e1043748c43d41b1716215a83465b85cb",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/mouse/sport",
+			"sha256": "1e553db647db34b690d514d7eec35de05d75dc8f418c8347b41b28d90120cdcf",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/mouse/wood",
+			"sha256": "583e155685c007eb77ea3834a082b43ab87fd237f58c91fffb9b2bbce3ce011e",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/mouse/cloud",
+			"sha256": "8577c0db8cd3d7b780f06f5b5a4bf233a5457cb49f640e295cac60132c4042b6",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/mouse/sport",
+			"sha256": "022887aa64540f6840f32066b71e263497472f99414c3a89e9f869fc6a9a2557",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/mouse/wood",
+			"sha256": "6963d8ac3a83d8f553b7846a1e0d24d78a272fe1e1a0e4a1aead8fd975c32361",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/mouse/cloud",
+			"sha256": "0385c3cf68ca031c0e919aa072ad83760359cb1ca2f15659b9bea3faa4b35557",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/mouse/sport",
+			"sha256": "21c214cb9e6c2add2098306057a4806f9ca5cd87634c0df0ffc42d63ecc38f06",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/reduced/wood",
+			"sha256": "816b9745367f3cf691d67c401e7ce9d77e232c810948f0ee2c233ed110d3622f",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/reduced/cloud",
+			"sha256": "e59118ae9e9ee4748aff76ef4b42cc651708bcf4f860ef424eb409556eb188a7",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/reduced/sport",
+			"sha256": "d9f3b66221a5ac0d2322c032ea9eb1aedf4837407e707c7191668df2bbb62807",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/reduced/wood",
+			"sha256": "a326601fa8ab29bbf3cc6a7bf0d3cbb97558dc55c11600cddc85515a1666fba6",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/reduced/cloud",
+			"sha256": "5dd4d4d28901a9aa626e8ed366bab19111f261483f5c4efbc002b39d626cbc4b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/reduced/sport",
+			"sha256": "33d9869ddeb68b38184889568303915e1c62220955df9d14ddeaf9d9643f07c3",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/reduced/wood",
+			"sha256": "171a28b965ff8129dd02145ed8c368e54607f6e02c7ddc0a803e8e811dc07e6b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/reduced/cloud",
+			"sha256": "e5aa920147f824956c536c6def2514428e96296ac3b3396f990647b5fb15936b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/reduced/sport",
+			"sha256": "ea0808ba8d15432728478dda792be29a5dffdbd49668af096dd5cd56c5d3e484",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/sleep/wood",
+			"sha256": "1cc34a04ca2ec53ce44b406fbf1e4857803f4ecec764a8d76c6e46eeb2686a5b",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/sleep/cloud",
+			"sha256": "5e7d96831151194cdeb10a986145054c9914ed7674985ef352f574558edd2ef7",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/claude/sleep/sport",
+			"sha256": "9dbd44412f6eefd14249ee252ce62bdd87aafcb3d9e81a5c9d9bd543b787716a",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/sleep/wood",
+			"sha256": "b78643d34d9451b46fd81c22ff567f48be04eb3d215e66bfaed5118deaef7e5e",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/sleep/cloud",
+			"sha256": "0b98530376d71e44045326d99e8d00b28cf8d56272a3276d09f67ea162145e80",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/fog/sleep/sport",
+			"sha256": "72ebceca379c03fb5d4b0c53a5dd7e9ab3203772eecba6fd0aac7183bf2fc53e",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/sleep/wood",
+			"sha256": "30eaa59e647bd133d481c8509846ef5a3db80e3921fa985679a42c324ce39484",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/sleep/cloud",
+			"sha256": "e7cf3d2bae326c201d5018a16840707ec14c470430cd0fd71b3a4497da3eacd4",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "50/deepseek/sleep/sport",
+			"sha256": "581f8a5742fe01ebfaa3fd711c10b60ff1af858107bca8a6bf315b40311491a5",
+			"size": "(134, 141)"
+		},
+		{
+			"case": "75/claude/idle/wood",
+			"sha256": "3eb2252edfe332d5f9e2efc7b126ca116deeada05939ed4abfe0623cfaec52e2",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/idle/cloud",
+			"sha256": "92c7e046b9e87cde1f959b0ba762500a092f49b65181bde1c6c456cd58db4040",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/idle/sport",
+			"sha256": "2ccadfa496f8670d47cdc03bae867fc62c74a1280c6affbc81e9a276e1b8d41e",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/idle/wood",
+			"sha256": "1af3f4d1d4998fac43601a2b8a85f9f5e9bf4a1e281597ee8121bf263d348036",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/idle/cloud",
+			"sha256": "a4644dc9dd7c7c4e6a5c62538c88ed451d746068bf1c091cfc86610dcf170dfc",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/idle/sport",
+			"sha256": "35a20d05d93855397dcbd078ea8b6c4c8df5b57645ebabf3960e831be062f02c",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/idle/wood",
+			"sha256": "9a68247cbcabd0e35b7f8a2ca96501db3130410c9747175f588cbc8e0efdf0e6",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/idle/cloud",
+			"sha256": "7fa7cc48bbe3226a8e4760b71c791651ea60e625568470396b84a0cffd59d68f",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/idle/sport",
+			"sha256": "ac6fdb78bc162da961434831e13f4c850948ba85bfdb0edc3b41b893c168a0fc",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/left/wood",
+			"sha256": "71f7c2b9da240085c45f65f7cd0922987231cdaccf4023dd269809c68a72a60b",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/left/cloud",
+			"sha256": "6fc8968299150c0d351bf0eef9be61a3719fa860d5ec49af28f8996700e78912",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/left/sport",
+			"sha256": "7268332da3d80bc4c1fc8e56808dc74e45eab3edc4f254bb0ea6a7f267bfb757",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/left/wood",
+			"sha256": "cb11b20db28d722ea48aff5c47bbc04bf05d6731dbc2953e4751d9aebf9e347d",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/left/cloud",
+			"sha256": "1701c3e99e284f153a8b22ce2cb782c699559f50907366dee381acd798d46dc8",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/left/sport",
+			"sha256": "306408a4d66dfb71c4af892ed6b9e744dacadd9a80119dc0638605c75d6067bf",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/left/wood",
+			"sha256": "0dad7e7eb791a7876a041c0c686058ac24ddd37a119b268ff2ae1ab664eb05b5",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/left/cloud",
+			"sha256": "b1eed51c416e909cb6b66b876e801fe6d7526e02181f4442667c88d18b0cc927",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/left/sport",
+			"sha256": "e7b5671f3e411e0576d0cdf1b7aac4af57506923ba0d33e5894fb85b9e55f462",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/right/wood",
+			"sha256": "5f32edd04da8bcf767c3755dee9d746049a0cadf5ee64daa5c09619e63d0620c",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/right/cloud",
+			"sha256": "fd33be94541aa85db658cc7000cab8f041ee210927c54ef81cb1c8ae602e796e",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/right/sport",
+			"sha256": "b6d9b98be85c14ec158432a1cd484cab5fda794ddfa545af5d2e152e0c68442a",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/right/wood",
+			"sha256": "159a834ebe567c7d1c94f7e7ff44f73a2ac00b64dbfe300c0676a7ca21352d0d",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/right/cloud",
+			"sha256": "b7ce18b61e0d748fb10bf4e91ec60c6e2eecff2dbd3c4c394655631e5a6f1499",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/right/sport",
+			"sha256": "608ee54e53bfa38bdb74fe4293be54598904eba22b7b9c9a8fdd19d5ea06c497",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/right/wood",
+			"sha256": "24dd75f556b7d2df3864844c66da79a016db29ffdb19f1fe49216a2556b154fe",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/right/cloud",
+			"sha256": "af34597b462207f03e6600a6c6f79e9f3934efaf5f94a7c6721414c0e502b604",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/right/sport",
+			"sha256": "d2d655d937ee98344e3eee7426a22ad50fe04401aa1b6bd548cbc43bf8a1308d",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/mouse/wood",
+			"sha256": "8237c86b28844467baebee58c1e744423f5c00514f6b076394c73699246b1882",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/mouse/cloud",
+			"sha256": "955a51c0ea9971652e9ace4591bdef33bf1bd72450e4cf51ae84e772d7d7e213",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/mouse/sport",
+			"sha256": "06c8a345b10cbafa732b2870d619c5aefeea819664ddadc9ef1d46219cdee8f8",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/mouse/wood",
+			"sha256": "f40f4449b94738f423f176282cb093c2ded3d56d0b6ce7be2bc569ed173ad0fd",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/mouse/cloud",
+			"sha256": "c4b486354f8b3b63cf2a2fd4557e45a0dadff6fdfc18e40c1527f3d64d9de76b",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/mouse/sport",
+			"sha256": "a1890b061aa578d6ccf31ed6b19bc27ebc8bf8f98545b6eaf89af17188607b4b",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/mouse/wood",
+			"sha256": "6a1cb7f4dadffc0988913b6fc1a96b6c885755b32e84cf3377454d5dcfa89863",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/mouse/cloud",
+			"sha256": "8c6b6b2903481b5be54de8d61e79ce457c4fd5d2eefe9206a87d9862d9ee0e2b",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/mouse/sport",
+			"sha256": "4f66889fb450f336527f0dd9d2b9e08f609f893819fdc0c226546d6b8a3340aa",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/reduced/wood",
+			"sha256": "4ec127ddb1a8284ea985979c8c989b675e079c6aecbd882f0dc75d60275edb4a",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/reduced/cloud",
+			"sha256": "cda0e2f98abc2f62a0d8a5052e0a505900c68d74d81514a87d43d034d77ee56d",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/reduced/sport",
+			"sha256": "09d446c23b28df5a72ac06b5467c429b5cbdc54e899c7bca47864b7607dc23b5",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/reduced/wood",
+			"sha256": "90d1aab79608240a37b619ef04db869b9b5f8f88eedb4b213061cd7f59e87c15",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/reduced/cloud",
+			"sha256": "1e7f9f52c2c6264f10b45cda2dc43971082351a09b35fc6eccfc08fb79b7816a",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/reduced/sport",
+			"sha256": "651d910ac3749c2c9c20c3aee8d55de2c87e033ac0cd938bc69d5daafadc7615",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/reduced/wood",
+			"sha256": "4cb1f48a91fa46c1f790a0457b186157f7561fdefa22abc27d89369a10f0eb9c",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/reduced/cloud",
+			"sha256": "231d77274face0733f0a31bdcc1da89d94a7b82b8aa5639bb0281b0366d416e4",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/reduced/sport",
+			"sha256": "ae278bc230aedd77cba800118e621e3b12f7c8f5138739f911ab958961d160c2",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/sleep/wood",
+			"sha256": "c5a36f34890862efde866432b4b50661d33f0782237e52737eac7389b8c575c0",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/sleep/cloud",
+			"sha256": "cd32c0811da220095052bcdba5e81f92afd91eb2c41076243c55c8fdc1c1fb94",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/claude/sleep/sport",
+			"sha256": "3e2f4c2817a5d1e8f8e5f1b8c98e934aafcfd2b83a86093efc2ef67ab6e6ef62",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/sleep/wood",
+			"sha256": "40c74310291551331010743e40380f498c39a98ed37f7346ab8a3c50aff7dabf",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/sleep/cloud",
+			"sha256": "2c7d75255d0f89e7c2dabb3697f3f4d76d38003380a5f08add0ceb85ecfd3d59",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/fog/sleep/sport",
+			"sha256": "cb30cd311bbed2919dbf3e549aa1567222440fe3114d79868f369703719ad0ea",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/sleep/wood",
+			"sha256": "d5aa8b8291d92735d1a691e12c97e7cd712eb666be673c5ebce3dad9f3acd866",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/sleep/cloud",
+			"sha256": "fa6bfca55b18b1f5e3cee1716c14607828f984b01de6016cc6ff824e2768fa77",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "75/deepseek/sleep/sport",
+			"sha256": "0d2ae79cc0bbdb8972ef528a388bc66505a8be97d39c4b5eb1e0ea229f50e3a1",
+			"size": "(200, 211)"
+		},
+		{
+			"case": "150/claude/idle/wood",
+			"sha256": "2f1e29978d79d59f8cd8510975e03c49bd7bc94cca3e91a545f9b295e8257b9a",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/idle/cloud",
+			"sha256": "39ff94a33c37cfd57f6ebf426462b8952c4a5e5d42476e7fd46c6fbc3327c85c",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/idle/sport",
+			"sha256": "7a211083d21528712c3d73902fffc522d06a180b808f53f9624c3ec4a6bc0106",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/idle/wood",
+			"sha256": "7cace4caebe67c648caaf70b02b10156f39d808bb598bf4187f7bbbfac5770ae",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/idle/cloud",
+			"sha256": "eb809f2808362b64618c27ac36583b905453b26d7cc47f8fc748c7d7f2fda4dd",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/idle/sport",
+			"sha256": "862e13082fe3fbc2f6d05932d1967db21fe418252d21362f7050e679e3cc37c9",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/idle/wood",
+			"sha256": "d23e0ab7c7f519afa7c079b2a704115905a16c2eca59b97b5bb2a25572f427f9",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/idle/cloud",
+			"sha256": "45b236526e3910bd840b284653ecf93e0b22f444b959e5a53da69ed149b0d8bf",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/idle/sport",
+			"sha256": "74f50207718385c11de0f4321d20f6b675398674f87ff6ebc018aa56b44b844d",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/left/wood",
+			"sha256": "f1844d747dff36aab645089635180b8d3cf3cfa9c2596fa2ac673051bd82c2b6",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/left/cloud",
+			"sha256": "ae69b0630696000c4806da61925173622423b89196c016529f7e6362668785c2",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/left/sport",
+			"sha256": "e5be01d8c28bcb3940283c1521a2a2e0e004aa59cf2138ff835e73474dca79c6",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/left/wood",
+			"sha256": "3c79670b5dc0f3c956f3df88746303d5af9850f8aee8ca6b7ff905a5ca9bf62c",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/left/cloud",
+			"sha256": "dca6370002256962436b9f5c170d26adc9adae9621a8b64aa9e33cdb4634b128",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/left/sport",
+			"sha256": "e9daa39a0919cf2fb6e8e3548509a9fc059363858ae4ee95f46ea1bd6b9dd127",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/left/wood",
+			"sha256": "b796b803be70d9b8667663e7b83795448fc1ec415d0724d24494d24f47f0b659",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/left/cloud",
+			"sha256": "e6cfc6e7d5cbdaf6020c336c3d0d91df7a777b7a9faf033ed7a49b9a28859018",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/left/sport",
+			"sha256": "7dbb00cdf2a7dc8c9843343e7941557c39706a12a1fa6f0984e511db33452ae1",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/right/wood",
+			"sha256": "299c4568983b6cece02ee281c6ec8e925b4dfa04b0c1b9241dbaf13f497826e2",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/right/cloud",
+			"sha256": "510bf756cbf3503785ac99e59546107b92994793750d4a30f20ace6f61cf4835",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/right/sport",
+			"sha256": "5fc0aee23f6c7878c0b77639e11c5c3d50850e16a416c9954e7c1d433adfb87c",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/right/wood",
+			"sha256": "76c340f066193a249a374ec3fbc8793da38eb46f31b447a3f6627ecedf6af677",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/right/cloud",
+			"sha256": "f92e6acca3fda93616e22baa8c3cd17c33be3fe75d2cfd00aef91a30a9c56fb8",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/right/sport",
+			"sha256": "7f61c423da5d787a81b220ab70bc183fe18048a67df5bed42027ee9b01185dfb",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/right/wood",
+			"sha256": "8a816a117e5f2b8b32eeefb348f186790f343d4c98a7f284663590c7c8c0fb45",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/right/cloud",
+			"sha256": "9a8300d190a45ef145f3ff7fd9aca3b3910b65f11f1b4e9064a84547bcd4cffb",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/right/sport",
+			"sha256": "aa0c6f0432e684ae5b668ff4e31ff3368702da654d2ad2f699a69ba45a6d7a9b",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/mouse/wood",
+			"sha256": "ef63610d6e445c5dcd18b801c290497a58a39524770d9d9e54a7cde989834640",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/mouse/cloud",
+			"sha256": "8cfd2aaf1abadbb251c47064cd69d8f3ccb32e39fb65329eb19a18792a79a8a1",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/mouse/sport",
+			"sha256": "488c8c7ec26332ae3648356ddcd5a52a897866313ecdbf9cedd1fa978df0af13",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/mouse/wood",
+			"sha256": "b7b649686b9369f31d5be4543d57ab3bab5612e9cccac9c6b267a3a69c530435",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/mouse/cloud",
+			"sha256": "9f3a4bd596236986990a7172651b0983afabed75e647e1c0b2cf3e792c4bc273",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/mouse/sport",
+			"sha256": "8fdbe3dcc323b6b6b6702bb44ac71196a679fb3dd98aef60a62a7ac29ddaaa8c",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/mouse/wood",
+			"sha256": "285023f631d8f67741ee4da428e964a35c54783478681f34fd70d68ad481de3a",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/mouse/cloud",
+			"sha256": "745c83995a541ebac7a2b6166360b01f92ead92e152935300b833927a10cf4df",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/mouse/sport",
+			"sha256": "ff19ff53e8c4c77211b4a99ba36271b58f0b58ca8b3fc745f3bd534f88cffc18",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/reduced/wood",
+			"sha256": "1459da4a38f6cc683521e3cfdbd5fff6eb871046e8f7ae3308de11198f576439",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/reduced/cloud",
+			"sha256": "407d8fd1c3dd58f597d4c1ab1cb1ea89de2dcdc1402521ee3b4221f1d3564170",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/reduced/sport",
+			"sha256": "4e70c300e6f786a1a26713532ab5345c182bd8e9ab5c6db63f7705552f4758ad",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/reduced/wood",
+			"sha256": "b61dc5b42669f53666c5f6efdf83b1ada136a7cc7ae46a1e5ea29be0a82742a2",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/reduced/cloud",
+			"sha256": "a006699425f685c8959f216a76b546464ce6328dbead8a94c34781f8d85f076c",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/reduced/sport",
+			"sha256": "981dcbd4224ef32347149845245af3972be60a738e7c07a9ce68c0b1c9de036f",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/reduced/wood",
+			"sha256": "7783d2fe938062c1ee50d27a1451e768bd11cdc591d92aa1498e41f670aab089",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/reduced/cloud",
+			"sha256": "1d8af67835788d54ae2883c99ec770f9da698b774362b8a79bb96d52673da98e",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/reduced/sport",
+			"sha256": "5ce008dff461fda4a86d97738d17c431257944eaa7b3ded2322e1dad09be1ead",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/sleep/wood",
+			"sha256": "96c65ba048f2ac606b4f1c319fa7f4bc7289647c8682ce4630cae67addffa333",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/sleep/cloud",
+			"sha256": "1d73be3b503d92e41ebd8ec8047f0fd54d4497f339aeb6bc399ae70a185ecfa4",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/claude/sleep/sport",
+			"sha256": "3aee457259796e382e8dc2f5756f80741839de8e5c9641ae4c9482ad55159814",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/sleep/wood",
+			"sha256": "f43d9fdab67cdf0a0bf7a878e9b03804b18d724232acdde48874051a0e95a510",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/sleep/cloud",
+			"sha256": "0d143a6d381dd0a4353c21f6eb2173f77f48ed47a393403a1ed8bd0bc96972ba",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/fog/sleep/sport",
+			"sha256": "ad9f781be6cd403942e39148cef3b64463e5e5f37532e60c9a36f54f7c990d10",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/sleep/wood",
+			"sha256": "036bf461bd426f58d9016d4b4df194856db74ad67067c33691b0b4acd8986d9d",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/sleep/cloud",
+			"sha256": "99398704bae2f1fdb003651d7696a8cbba896d6c798fcc0d4576284dab994f5a",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "150/deepseek/sleep/sport",
+			"sha256": "e3675c614d68e6e26895749210a8ce57369e5bcf3626ca1820dbd3174f7b0a55",
+			"size": "(402, 423)"
+		},
+		{
+			"case": "200/claude/idle/wood",
+			"sha256": "5253aa518cdad503187f56493efbaa2430f129a8f6232e6a362ccb019223d820",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/idle/cloud",
+			"sha256": "e57ff6b130201206c6d572fcbcf508877c710c043e9fadc07e1754ca430eebc6",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/idle/sport",
+			"sha256": "3b443ff9942ec454abdcb48bb7c5d70da77a68d4e729f433d84adde789378327",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/idle/wood",
+			"sha256": "8f0da43d127c61978fab0c1e299ce20fcf4d02918ea5e28fd92cd9f593c12000",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/idle/cloud",
+			"sha256": "917cab1f8176839c8162cf91de494bfc1b9b3bab4cf2c7ec40dbe3262ec65ee7",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/idle/sport",
+			"sha256": "aee7254e46f46c6ec80752f7205af0777e345a46c9170ec96e2a5c196713e2b3",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/idle/wood",
+			"sha256": "213cb83db214af9f0396bc2cced72c0d71b662253b2ea33cd81cfc264c76410e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/idle/cloud",
+			"sha256": "f4614a5df0d563f7f711c9f32366633bc8d411c1b37380d8cf5871f1403572ae",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/idle/sport",
+			"sha256": "777b16cf7f0489268cf8e9c5cef19f4aebae4016388018b39e1b134da4d4cc87",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/left/wood",
+			"sha256": "53ba19e3317267a353b0ae387baa53b7b6aa44ff6ba79dfa9405e39e888b2b9a",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/left/cloud",
+			"sha256": "9e6f904262372bc9bbbf08b176c4bcba5677f5b016304b87a10c5c6946867160",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/left/sport",
+			"sha256": "73e4a91a11ca980a2e5845a62638df0977d8b9349cb8d0d1512f608606cc9d7e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/left/wood",
+			"sha256": "01d8c0a824cc176bc7c431511b882c9619939cff2eecc9c84ecbf3b7ee16138e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/left/cloud",
+			"sha256": "f61cdc2da88d4f94e607394428e1bdba080aad189d21df9488cba6f806057a48",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/left/sport",
+			"sha256": "20de2f60e4527d8b4b4e10c7a6c98ca2d2959f82f659f6bcbcfc32c4ece84c65",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/left/wood",
+			"sha256": "b1ea28fc55b6312ba0d0a1d6a82ada4fa61f963943fb0282c3b4bda6f7a4dbae",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/left/cloud",
+			"sha256": "57ad10169a6389e3a84711b8bad2212ab826c5080ddd827257068be5a9dc8b6e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/left/sport",
+			"sha256": "03e38334b842beab24db320d8a3c78fad3816a0bd1c612c22a9061ffe780165a",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/right/wood",
+			"sha256": "661135363ea26d51c92d6fad9f13cc27820ec6a4c917a22f470daa62a89bca14",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/right/cloud",
+			"sha256": "2602b42ddd253ddbb92e71b85b3d91813217e17396a37a85f81f48a970c6918d",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/right/sport",
+			"sha256": "23e36ac2d0eee07f5ceedb61933697ea5c935ffcf8de7456dec08d8af77af14f",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/right/wood",
+			"sha256": "1e420435dce43a253afc29e3ca5194a7d0d8f336ce4dcc2e14fc5c3416e82e73",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/right/cloud",
+			"sha256": "00c1f080fbc6fcabaa34a525d2a0f0e93f8548cc3324308e9dc7ad2c67f16fbf",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/right/sport",
+			"sha256": "de725e07806b746411f4d79346ed546e89dc4fd9590b30ad7eb02d2f1cb7a2a0",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/right/wood",
+			"sha256": "915d3c94d72be846c73897940780a9c39a445c734e3d89683ca61f74c2decd8a",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/right/cloud",
+			"sha256": "5bf819f6dce1c8a627d9a97ce311974cd9951e70db3ecad94adbbe0c36eb9763",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/right/sport",
+			"sha256": "dcef3a00addfdbb124d56ed4834d7032441f35dd80bc9cf20fbb7a2dbaaff51b",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/mouse/wood",
+			"sha256": "73e9ad8c89faff9ac7b861d820aee631fc24ce67eba7bc240718ef1a104e4e6e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/mouse/cloud",
+			"sha256": "7bb9f19e3472c7a39a3808ce609076bb2bfb366cb1e0eefba36f8b899ed24586",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/mouse/sport",
+			"sha256": "e8e26861d18c85f11fca4a45278fbb5bef27185a32dc7890ffece29a745ce76b",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/mouse/wood",
+			"sha256": "3e6e7270ba1f7bf49c97ec525a676b48ad4ef361d4e7aaafc251c088914c04bd",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/mouse/cloud",
+			"sha256": "495673eb96bd408b305f0ae74a576b05c6cc5c065f76e41ab1171c4dd55f7226",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/mouse/sport",
+			"sha256": "4e8ccdfda2e7f150491610d196ac6494e8cbbd55ce21633578c20bf37d459713",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/mouse/wood",
+			"sha256": "e9cc50e755ddff8a4e335447fc1a1d80d07f364eb9e8f04ec5d171fd968ac067",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/mouse/cloud",
+			"sha256": "f2d59fd1ef6538f3d82a7aedca28c219e719a014ad5e32625a6ce0ec10b67bb3",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/mouse/sport",
+			"sha256": "c1e96d56247da3a88ea1924862559981334883553d3f95d786f932f245868982",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/reduced/wood",
+			"sha256": "427df9912388dc77cd6263d2aa1d86ba651837305be5e873d38083b618b25123",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/reduced/cloud",
+			"sha256": "ce4d791f584c97d6277699fb7828288778bc1d9288ebcac6a96132d71e78b777",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/reduced/sport",
+			"sha256": "cc6890353cf7ac15a2dc8cf97105f4b08ec1ab6251217173d9e90221bbbe520f",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/reduced/wood",
+			"sha256": "f4fbf4dd82bf35bd1d366c168b42b4a502ecbd32be9ea6b292db69ef3cd47059",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/reduced/cloud",
+			"sha256": "10c4137f8ed75a859428a5b04f023075747aa901b7178a709a48cdf1405e44cf",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/reduced/sport",
+			"sha256": "3c56b85fecc27ecccf4422f8a1eba7369d7fccbb28f2d8c8324430605f378a3d",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/reduced/wood",
+			"sha256": "e67c81a7e3525c29abc04d3c2448dc30df22a378e8a5f48a8f652b13f807c51b",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/reduced/cloud",
+			"sha256": "d6829ff177c823614d8482f386d9534e340b691ad6538a027cae4001a9207f0c",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/reduced/sport",
+			"sha256": "8ada3025b7548ff00f4679591fa6cf90c67e549dfba74c1477a669f82ebca2d6",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/sleep/wood",
+			"sha256": "80c6d4509e51c610178ae918c7715f96ecf5eb59edf98189c27c76f2aeb46413",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/sleep/cloud",
+			"sha256": "236a15726f2ffe14453c3ac21ff56e1f5e83e40178a05cb095a45eef2cea3c1c",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/claude/sleep/sport",
+			"sha256": "a9806cc370216b2a9046ff3aecd1978b93256000195b16e36a335beb43f47bff",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/sleep/wood",
+			"sha256": "d11958ccfc55c5ed61edde60bd48a778846880e9e182e1fda4552ba6bbd07c98",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/sleep/cloud",
+			"sha256": "0dae9476804b97915b4411b9dcaf4758dcb8327aed2de43bb412afd36daa2ec7",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/fog/sleep/sport",
+			"sha256": "43899972f70884b2e84b5b5b3141fdeaec8b69bca393354922c5dfbf29fd2c9e",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/sleep/wood",
+			"sha256": "629c56cbf00181be01d897a27941fddefb2d2e50702d1949cb8777e0f3243a9a",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/sleep/cloud",
+			"sha256": "9b55b9cfe978e555e1ef6e61c4177e31e8fd586698b186cd01d66fa9589cc262",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "200/deepseek/sleep/sport",
+			"sha256": "d459b28410c8cd8eeab638f54fb4308357bbcedff75cf2919f8940b5252fde00",
+			"size": "(536, 564)"
+		},
+		{
+			"case": "300/claude/idle/wood",
+			"sha256": "fdbf23c428e3ffaa444fd2c37f0b2b1ef9be733aaf5d7f4254f7122cb355b878",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/idle/cloud",
+			"sha256": "349d961e80ac66815487dcc13867cd5416cf2fe09250245aecca460148dd2629",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/idle/sport",
+			"sha256": "6f67843c4c99b6c508eca652f8209a7de67fd7ef53555f37e2840ede90c4fcac",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/idle/wood",
+			"sha256": "9e70508847a0e02fbbe022a5eafbc654c074cdd397567518662c3e98ff32a43d",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/idle/cloud",
+			"sha256": "9d6057f76b79f14bd5cf178f344eeecd22f8f847a3f9663d1235cf26bc28c1aa",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/idle/sport",
+			"sha256": "be67e28c6f4fa60e0f3292cd1c01f0b487220bf48688a7151235a84c814dd2f6",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/idle/wood",
+			"sha256": "d94a75a9cde97dce7f51e947afd383bb6cb1e07887d33427d5c3eaa50cd7c20d",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/idle/cloud",
+			"sha256": "b120360214c342c1a76b3be9c1acee1ffd619df0e9905365e92194bce86afab0",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/idle/sport",
+			"sha256": "6d5e1aca3277b6cb418e58b44189c93499e9e3c42b89632f606006ffc2f1334a",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/left/wood",
+			"sha256": "cb53b4d5876f432d6dc4b74ec5b6697bc24e92bde935274c8272e25a0b841d8e",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/left/cloud",
+			"sha256": "04e143ef0f90b77753d340c20acf268e68c265bc7273b105e5d3983a15639dd9",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/left/sport",
+			"sha256": "80175f13ad5ead871b490a4a91f44c50525001e9a00bf30a8ab29bf2c7894980",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/left/wood",
+			"sha256": "3bacf33d53c404b47f17729f2b2b5933938891cacd6f8b7fe60fe4fd9a67bf8a",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/left/cloud",
+			"sha256": "a100087d9cb0299ee8c38a499c3abf82179747ac989a75af16e03ecc7d89df9f",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/left/sport",
+			"sha256": "ab09914daa4f27c969beb2e23609c143847c6714e13899ef52cc207ecc2c5b53",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/left/wood",
+			"sha256": "fed91d34649c29ba14a66ba3836cd603f01e76f54a045c106736a5d18872dcc6",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/left/cloud",
+			"sha256": "13fa967967a53f827f1921a0346196c498b95e762ad6e331b2e3c166e31baafc",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/left/sport",
+			"sha256": "e1e24742d31a6cee1f0ecec893a172855332c0071bcdcbd202dcee2bee3fa5f6",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/right/wood",
+			"sha256": "377283d03ccbc50ec452651b555597ff812694874d12e18384893d0cf8925ef8",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/right/cloud",
+			"sha256": "6b3f06a21b60a682ae7485c9d2de7ea58ceb9aea7e5638d15537fa6456a00ba6",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/right/sport",
+			"sha256": "4aa05924dbea251b0562d3abdc63189d6651994e4696338f27b5e2954c9041b3",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/right/wood",
+			"sha256": "a09df6004ea101edb1f9df536e4d42fc4eff87206340cdad4f0b5856a12bf316",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/right/cloud",
+			"sha256": "203553455b41eaa69a2820ff4b0d724e7b9785ff5ebc314c7e929918ce1b5eb3",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/right/sport",
+			"sha256": "6021e1eadc2c2f9d03ba29915b29c22065c165de161bf3f0473b42423b00aa51",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/right/wood",
+			"sha256": "2b6806491106abd89ad425c0fba9c53c913f0a36a740d211ac5798e99764da89",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/right/cloud",
+			"sha256": "bfab93c86391f5ac3eefcbbb72677e964dab46173eacb95747f1f7b1f1e4f9f1",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/right/sport",
+			"sha256": "6e18f0891a812c9410a8f8fce8a36708371f4552c34d18b88c9e24aaf718d058",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/mouse/wood",
+			"sha256": "b9196fca1c3870b0e45ab821f4e277298e37e39ba6ce2164367980d8444d2924",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/mouse/cloud",
+			"sha256": "2c3c56739d796da48b82d6cb7e2b61640fd4ade6b6ad431299c2a6ee29ffecaa",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/mouse/sport",
+			"sha256": "420c6c6149448f41b7d980d165cf727dea067ae79adfbbcfef688dc774eab347",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/mouse/wood",
+			"sha256": "1de4d2765951413f8b56ffaabe98db8351dec37fd2e86b3324b0ef2d743cb00d",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/mouse/cloud",
+			"sha256": "06538bcb010a08380f7a220e5768d0a8d9ea51d6f6483241fbaa5ed6881dbcf1",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/mouse/sport",
+			"sha256": "8275e112f9d01da3b13a8f4608a5a37bf41a3d8a085c9fc4e65ebdb66c93f924",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/mouse/wood",
+			"sha256": "438680c4a7b905047ffd52a361cf48cb869bc53208a6eae50af15ff9567d8824",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/mouse/cloud",
+			"sha256": "2600f1ee9ddc4e7b88858a7fb052fd0e845a3dfb2f962d8b1ca730eace18a578",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/mouse/sport",
+			"sha256": "479b2d7ef073d920627c699c5db89ca65781aef882cf0ae7e7906c00b5d3c918",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/reduced/wood",
+			"sha256": "5aec28f4e1d550634443974f77c42ba2faa121226f6c1f8e363799f673d7f40e",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/reduced/cloud",
+			"sha256": "ef2fd0c85e691cde252ed62903c9dc85cca97324faa5e70fc7a4337b316ed5ca",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/reduced/sport",
+			"sha256": "b81682c0bb77925f5878515c5e08fed60a05052035ec5a695c2f43f78a1da94d",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/reduced/wood",
+			"sha256": "5c28a804c6b2d0cf8fca6594e53edf8b9e6405d3605b8811d8b5ca8cf6c56e82",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/reduced/cloud",
+			"sha256": "88a4a44090b42e27f8ec224ff2ec0c41bb4a3722cea19a0d6ab4e8217f30f4e5",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/reduced/sport",
+			"sha256": "d348fffd8fd2f0e37e38bec4467efd16664bf10412a1a30b0cddebd5def32cd2",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/reduced/wood",
+			"sha256": "1f2d21a313accc59aa0750a486cd08bfdf3af54443a6728671c72c9ec4803f07",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/reduced/cloud",
+			"sha256": "a2c550fbed6f2ad04be46849d43601b47a76a553b2c02545c47e96fbab21f40e",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/reduced/sport",
+			"sha256": "4076ec8d1de7501eb2e5d1c46338a70787d5eb40763c7fdca4c0b967ce933e99",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/sleep/wood",
+			"sha256": "74d8658219784ffb79d7d45eae463f90dc288a8d9e7084118a1d5e3a18cf20d3",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/sleep/cloud",
+			"sha256": "6a34b8421e33fa1dc089d696dffab9e0c579785c04fe56440e48114332b6a805",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/claude/sleep/sport",
+			"sha256": "68925768387049dcd8058c7f6f6c6c1910152afd4b13c3e59258f99903f94687",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/sleep/wood",
+			"sha256": "0e9380ea1679356006c3b37fb3bf895f0e0459271e18645d265d20c4fb327c36",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/sleep/cloud",
+			"sha256": "451e4a23ac39efdcfeb838780fc11c10b279bef9f0f5da6cbcbb09ffad7d0e89",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/fog/sleep/sport",
+			"sha256": "d853027f3ca8d6e427eb69bc7c2139b5e445868d52d4429ef7f011683c9da6fc",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/sleep/wood",
+			"sha256": "7cb59db5071ab68535388cca7b1d0c25713e1d3631769fcbcb4c804779047d3c",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/sleep/cloud",
+			"sha256": "5b6a6e0def35d561c64325f5c48dc58001320752a101b70844e961a0b1348717",
+			"size": "(804, 846)"
+		},
+		{
+			"case": "300/deepseek/sleep/sport",
+			"sha256": "1a3373653bfe1bf79d83169956af2b3f4ddb4bfccc0a4f66e0a9fc3e0b7b42f7",
+			"size": "(804, 846)"
+		}
+	]
+}

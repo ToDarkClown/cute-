@@ -1,0 +1,163 @@
+{
+  "root": "tmp/checks",
+  "backup": "S6-T04-preflight-1797178784659356400",
+  "first_t01": "S6-T01-1797178867384479400",
+  "probe_failed_wrong_same_side_assumption": "S6-T04-hands-1797178974101086900",
+  "adjusted_probe": "S6-T04-hands-1797179066216806700",
+  "imports": [
+    "S6-T04-import-1797178784743817100",
+    "S6-T04-import-1797178860827024300"
+  ],
+  "registry_dryrun": "S6-T04-registry-1797179204282983900",
+  "runs": [
+    {
+      "t01": "S6-T01-1797179098896556200",
+      "face": "S6-T03-face-1797179115374834800",
+      "hand": "S6-T04-hands-1797179118142806400",
+      "assertions": [
+        216,
+        110,
+        213,
+        76,
+        4148
+      ],
+      "exit": 0,
+      "stopped": true,
+      "cat_unchanged": 36,
+      "chicken_unchanged": 36,
+      "face_exact": 12,
+      "hands_tested": 1042,
+      "overlap": 0,
+      "timings_sha": "8cb854d5fbc50849ea274ab8d3c3817ffd5c893443238e58440d8f653ab6acf6",
+      "hands_png_sha": "4824b3ecb11b333a482b2804ad33fb9c0c7b73393f9cd85b4d184b08eda4aa7c"
+    },
+    {
+      "t01": "S6-T01-1797179232665163700",
+      "face": "S6-T03-face-1797179249076841100",
+      "hand": "S6-T04-hands-1797179252328599400",
+      "assertions": [
+        216,
+        110,
+        213,
+        76,
+        4148
+      ],
+      "exit": 0,
+      "stopped": true,
+      "cat_unchanged": 36,
+      "chicken_unchanged": 36,
+      "face_exact": 12,
+      "hands_tested": 1042,
+      "overlap": 0,
+      "timings_sha": "8cb854d5fbc50849ea274ab8d3c3817ffd5c893443238e58440d8f653ab6acf6",
+      "hands_png_sha": "4824b3ecb11b333a482b2804ad33fb9c0c7b73393f9cd85b4d184b08eda4aa7c"
+    }
+  ],
+  "gate": "S6-T04-gate-1797179166738382500",
+  "independent": "S6-T04-resources-1797179182242464100",
+  "gate_failures": [
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "gate_exit": 1,
+  "s6_typing_art": {
+    "status": "checked",
+    "images": 14
+  },
+  "inspection": {
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 14
+    },
+    "run": "run-5b71i5yg"
+  },
+  "new_parts": [
+    {
+      "source": "design/garden-guard/s6-pet-serial/T03/parts/fog_hand_left.svg",
+      "id": "s6_typing_fog_hand_left",
+      "target": "res://assets/garden_guard_s6_typing/fog_hand_left.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        32,
+        28
+      ],
+      "sha256": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "source": "design/garden-guard/s6-pet-serial/T03/parts/fog_hand_right.svg",
+      "id": "s6_typing_fog_hand_right",
+      "target": "res://assets/garden_guard_s6_typing/fog_hand_right.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        32,
+        28
+      ],
+      "sha256": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    },
+    {
+      "source": "design/garden-guard/s6-pet-serial/T03/parts/fog_grip.svg",
+      "id": "s6_typing_fog_grip",
+      "target": "res://assets/garden_guard_s6_typing/fog_grip.svg",
+      "sources": [
+        "design/garden-guard/s6-pet-serial/T02/fog-B.svg",
+        "game/assets/garden_guard_s5/life/fog/idle.png"
+      ],
+      "canvas": [
+        36,
+        28
+      ],
+      "sha256": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+      "license": "Original project vector study T02, redrawn after the S5 fog mascot. Project use; no external artwork."
+    }
+  ],
+  "files_sha256": {
+    "game/data/art_library.json": "7997dd10f75a7d1c11d4a0958f1ede4296660e42749715a4c092c74c9e5e73fa",
+    "game/data/s6_typing_actors.json": "99c66062cc9f2df2046a2384fb91c355ec86068475ed4a74ae27e7bda2eeb70f",
+    "game/scripts/garden_guard/s5_typing_view.gd": "a74da6b81239e327673b4d3808c76d8469da6f8b01db7df95dff91eaf2bcc025",
+    "tools/build_s6_typing_art.py": "45906d845661aa4754d3df919281232cc2eff05499773d69bbcd37b0bab32361",
+    "design/garden-guard/asset_registry.json": "b794f63b414de96f7b663b66bafce974a8db1aab3b6ed5a41dda955d4a285035",
+    "tools/policy_garden_guard_s6_typing.json": "e821597db7545d44e16c4528e3046911ea8b3c91f085972cc653ba684f517d05",
+    "design/garden-guard/素材总登记表.md": "13b6923fbe67936a73a9cb100ceb836d9cbb1533beaf6805f073d9d5695ab91d",
+    "design/garden-guard/s6-pet-serial/T04/proof.py": "d93c2f0714f0f573ea7ae6ef1afd9bde5bf72c9e7efeeaa5c19ee6f9f6733053",
+    "design/garden-guard/s6-pet-serial/T04/hands_proof.gd": "c2cc84d52ad9fea11289c5c5749ad0229ab53d38ddc91c470e7ed467419b3dd7",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg": "947a1ec78aadff09bfd6ffb4c5c9d92ce0961beff6d4861b2754cafc2762905d",
+    "game/assets/garden_guard_s6_typing/fog_hand_left.svg.import": "6ca0405821ae27fa6fe34515f55123047a5e9c119cfeccb348e8700ef8402947",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg": "9634b310b3246f5dd0c3a39bd1fa708a5b0def2bb38fd1b01ad864acb60db61b",
+    "game/assets/garden_guard_s6_typing/fog_hand_right.svg.import": "dd7ea68216cd518b14e62c9e9f5c67fdc034eb447cd9ed1a1f71ad90ecaae1e7",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg": "965941e8d4057a16aded84ef3bb677ee78dd19c9f25983bec91dffa98ebf7718",
+    "game/assets/garden_guard_s6_typing/fog_grip.svg.import": "022a5c71bb167e5aeeb02ec5b5ad732c3de48f5ccd2d43048e2ceff76dae8107"
+  }
+}

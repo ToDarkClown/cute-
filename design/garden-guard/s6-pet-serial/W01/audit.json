@@ -1,0 +1,97 @@
+{
+  "first_survey": {
+    "dir": "S6-W01-geometry-1797193971677125900",
+    "exit": 0,
+    "stopped": true,
+    "checks": 5987,
+    "failures": [],
+    "result_sha256": "0e70f22ad1ff4936770326f2b656c04ca5498ae3c0e00b7ed697fa6884bea6d3",
+    "engine_log_sha256": "b1ca3fb1155bb220c2605942ed93acb14e50152a71b14ce00bdfa511719becd9",
+    "sources": {
+      "rectangles.gd": "1650c7b68c1a99020613b7a8f8c86e5891f7baf472d564be4857b2541be92ba2",
+      "observe.gd": "7ff93a3e82800f2c54d8c2c90b84b83f0d0f0210bb366ba87cc1fc4e639aea7e",
+      "run.py": "65cbac8ea5d5508c2ea02a1846ca26a065159c8520b03410a257655ae2ac3767"
+    }
+  },
+  "replicas": [
+    {
+      "dir": "S6-W01-geometry-1797194015488987500",
+      "exit": 0,
+      "stopped": true,
+      "checks": 7013,
+      "failures": [],
+      "result_sha256": "3d5b43eb00c66c2161925986771f946cb7241b994bb549892ce289c6458a3260",
+      "engine_log_sha256": "bc27976d6e4b4e14a2b1899504cc09f192428d9ba4bd7455b1368e378cf8e435",
+      "sources": {
+        "rectangles.gd": "1eecc4a001bd8fd84407727465be7291123bc584cc0313defeea71fd0956ee05",
+        "observe.gd": "7fbf5eea4e02401b94373098f2411aaa5b9a48679da82a51188ff5122e4a22ee",
+        "run.py": "65cbac8ea5d5508c2ea02a1846ca26a065159c8520b03410a257655ae2ac3767"
+      }
+    },
+    {
+      "dir": "S6-W01-geometry-1797194016114702400",
+      "exit": 0,
+      "stopped": true,
+      "checks": 7013,
+      "failures": [],
+      "result_sha256": "3d5b43eb00c66c2161925986771f946cb7241b994bb549892ce289c6458a3260",
+      "engine_log_sha256": "bc27976d6e4b4e14a2b1899504cc09f192428d9ba4bd7455b1368e378cf8e435",
+      "sources": {
+        "rectangles.gd": "1eecc4a001bd8fd84407727465be7291123bc584cc0313defeea71fd0956ee05",
+        "observe.gd": "7fbf5eea4e02401b94373098f2411aaa5b9a48679da82a51188ff5122e4a22ee",
+        "run.py": "65cbac8ea5d5508c2ea02a1846ca26a065159c8520b03410a257655ae2ac3767"
+      }
+    }
+  ],
+  "gate": {
+    "dir": "S6-W01-check-1797194041028544800",
+    "exit": 1,
+    "issues": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "reference": "tmp/checks/S6-T15c-gate-1797193633924860700/asset_check.json",
+    "sha256": "0b07fe52069055e807677d908d7843ecf12eb6abf372ef4af5b99caef28937c2",
+    "independent": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "independent_errors": []
+  },
+  "files": {
+    "observations.json": "3d5b43eb00c66c2161925986771f946cb7241b994bb549892ce289c6458a3260",
+    "observe.gd": "7fbf5eea4e02401b94373098f2411aaa5b9a48679da82a51188ff5122e4a22ee",
+    "plot.py": "da106853c2f5991b68b299935afc40ec432c505662c224dc70fff685e17e2fe3",
+    "rectangles.gd": "1eecc4a001bd8fd84407727465be7291123bc584cc0313defeea71fd0956ee05",
+    "refusals.svg": "1dbc7d6a063bc68eead3312c89012117ab970d1b52efa930e6a8df0422b26aae",
+    "run.py": "65cbac8ea5d5508c2ea02a1846ca26a065159c8520b03410a257655ae2ac3767",
+    "stations.svg": "dd1de6788ea25c825b297d2553a7f874016e07bb90a584adfc07fdd979066402"
+  },
+  "fixture_references": {
+    "s5_pet_life.gd": "f09d966bb41283c349d652ba24338ebc50664ce4c5a9f8dae62b8ed27b7803fc",
+    "s5_pet_profiles.gd": "ed84674de5fae736cfc4f40aeae474164baa5e043a7c007affae3212f2dfe9d9",
+    "s5_companion_view.gd": "fa37886d32701025b7647e6673a66e1228d6875489f609fc96ced89063266de6",
+    "s5_app.gd": "4bcbe99e14aaececf924ec9728059d6fc292631a352033ac42d49bed4fa960c2",
+    "s6_desktop_furniture.gd": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc"
+  }
+}

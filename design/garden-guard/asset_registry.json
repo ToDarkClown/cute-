@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "root": "game/assets",
  "counts": {
-  "files": 2133,
-  "assets": 2129,
-  "used": 2009,
+  "files": 2156,
+  "assets": 2152,
+  "used": 2032,
   "unused": 120,
   "non_asset": 4
  },
@@ -24542,6 +24542,42 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s6_typing/chicken_beak.svg",
+   "kind": "矢量图",
+   "bytes": 1338,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_beak"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_bib.svg",
+   "kind": "矢量图",
+   "bytes": 2447,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_bib"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_blink.svg",
+   "kind": "矢量图",
+   "bytes": 419,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_blink"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s6_typing/chicken_body.png",
    "kind": "位图",
    "bytes": 146268,
@@ -24551,6 +24587,102 @@
    "refs": [],
    "aliases": [
     "textures.s6_typing_chicken_body"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_brow.svg",
+   "kind": "矢量图",
+   "bytes": 476,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_brow"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_crest.svg",
+   "kind": "矢量图",
+   "bytes": 1210,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_crest"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_eye.svg",
+   "kind": "矢量图",
+   "bytes": 508,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_eye"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_face.svg",
+   "kind": "矢量图",
+   "bytes": 1837,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_face"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_hair.svg",
+   "kind": "矢量图",
+   "bytes": 1406,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_hair"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_nap_shade.svg",
+   "kind": "矢量图",
+   "bytes": 504,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_nap_shade"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_nap_wing.svg",
+   "kind": "矢量图",
+   "bytes": 795,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_nap_wing"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_seat.svg",
+   "kind": "矢量图",
+   "bytes": 2404,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_seat"
    ]
   },
   {
@@ -24566,6 +24698,18 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s6_typing/chicken_tail.svg",
+   "kind": "矢量图",
+   "bytes": 734,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_tail"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s6_typing/chicken_walk.png",
    "kind": "位图",
    "bytes": 254039,
@@ -24578,9 +24722,69 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s6_typing/chicken_wing_fold.svg",
+   "kind": "矢量图",
+   "bytes": 971,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_wing_fold"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_wing_mouse.svg",
+   "kind": "矢量图",
+   "bytes": 830,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_wing_mouse"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/chicken_wing_reach.svg",
+   "kind": "矢量图",
+   "bytes": 1110,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_chicken_wing_reach"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_blink.svg",
+   "kind": "矢量图",
+   "bytes": 263,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_blink"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_blush.svg",
+   "kind": "矢量图",
+   "bytes": 688,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_blush"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s6_typing/fog_body.svg",
    "kind": "矢量图",
-   "bytes": 4292,
+   "bytes": 1372,
    "w": null,
    "h": null,
    "status": "使用中·映射表",
@@ -24590,9 +24794,81 @@
    ]
   },
   {
+   "res": "res://assets/garden_guard_s6_typing/fog_eye.svg",
+   "kind": "矢量图",
+   "bytes": 678,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_eye"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_grip.svg",
+   "kind": "矢量图",
+   "bytes": 752,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_grip"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_hand_left.svg",
+   "kind": "矢量图",
+   "bytes": 717,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_hand_left"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_hand_right.svg",
+   "kind": "矢量图",
+   "bytes": 720,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_hand_right"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_mouth.svg",
+   "kind": "矢量图",
+   "bytes": 364,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_mouth"
+   ]
+  },
+  {
+   "res": "res://assets/garden_guard_s6_typing/fog_shadow.svg",
+   "kind": "矢量图",
+   "bytes": 405,
+   "w": null,
+   "h": null,
+   "status": "使用中·映射表",
+   "refs": [],
+   "aliases": [
+    "textures.s6_typing_fog_shadow"
+   ]
+  },
+  {
    "res": "res://assets/garden_guard_s6_typing/fog_sleep.svg",
    "kind": "矢量图",
-   "bytes": 4185,
+   "bytes": 1871,
    "w": null,
    "h": null,
    "status": "使用中·映射表",
@@ -24604,7 +24880,7 @@
   {
    "res": "res://assets/garden_guard_s6_typing/fog_smile.svg",
    "kind": "矢量图",
-   "bytes": 4491,
+   "bytes": 572,
    "w": null,
    "h": null,
    "status": "使用中·映射表",

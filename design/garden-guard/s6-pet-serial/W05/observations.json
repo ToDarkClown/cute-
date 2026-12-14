@@ -1,0 +1,3084 @@
+{
+	"assertions": 6939,
+	"controlled_list": {
+		"count": 12,
+		"picked": 12,
+		"real_icons": false,
+		"safe": true,
+		"screen_foot": "(-593.5, -58.5)",
+		"shift": "(-1450, -347)"
+	},
+	"declined": [
+		"foreign",
+		"unauthorized",
+		"unsupported",
+		"hidden",
+		"missing_tip",
+		"already_hovered",
+		"mismatch",
+		"covered",
+		"stale",
+		"overlap",
+		"detour",
+		"far",
+		"invalid",
+		"other_kind",
+		"unknown",
+		"untracked_obstacle"
+	],
+	"failures": [],
+	"retreat": [
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "claude/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "claude/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 53,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "claude/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 58,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "claude/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 67,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 78,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 85,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 97,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "claude/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "claude/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 53,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "claude/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 58,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "claude/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 67,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 78,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 85,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 97,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "bigmouth/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "bigmouth/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "bigmouth/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "bigmouth/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 96,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 143,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "bigmouth/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "bigmouth/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "bigmouth/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "bigmouth/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 96,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 143,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "healer/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "healer/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "healer/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "healer/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "healer/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "healer/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "healer/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "healer/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "fog/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "fog/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "fog/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "fog/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "fog/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "fog/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "fog/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "fog/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "bell/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "bell/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "bell/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "bell/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 82,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 121,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "bell/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "bell/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "bell/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "bell/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 82,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 121,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "longneck/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "longneck/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "longneck/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 63,
+			"case": "longneck/nearby/2.0/-1/walk",
+			"final": 15,
+			"held": 0,
+			"safe": true,
+			"steps": 107,
+			"trigger": 63
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 158,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "longneck/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "longneck/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "longneck/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 63,
+			"case": "longneck/nearby/2.0/1/walk",
+			"final": 15,
+			"held": 0,
+			"safe": true,
+			"steps": 107,
+			"trigger": 63
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 158,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "deepseek/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "deepseek/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "deepseek/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 62,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 63,
+			"case": "deepseek/nearby/2.0/-1/walk",
+			"final": 15,
+			"held": 0,
+			"safe": true,
+			"steps": 72,
+			"trigger": 63
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 91,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 104,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "deepseek/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "deepseek/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "deepseek/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 62,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 63,
+			"case": "deepseek/nearby/2.0/1/walk",
+			"final": 15,
+			"held": 0,
+			"safe": true,
+			"steps": 72,
+			"trigger": 63
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 91,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 104,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "mushroom/nearby/0.5/-1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "mushroom/nearby/1.0/-1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "mushroom/nearby/1.25/-1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "mushroom/nearby/2.0/-1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/nearby/0.5/-1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/nearby/1.0/-1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/nearby/1.25/-1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/nearby/2.0/-1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		},
+		{
+			"aimed": true,
+			"approach": 16,
+			"case": "mushroom/nearby/0.5/1/walk",
+			"final": 4,
+			"held": 0,
+			"safe": true,
+			"steps": 28,
+			"trigger": 16
+		},
+		{
+			"aimed": true,
+			"approach": 31,
+			"case": "mushroom/nearby/1.0/1/walk",
+			"final": 7,
+			"held": 0,
+			"safe": true,
+			"steps": 55,
+			"trigger": 31
+		},
+		{
+			"aimed": true,
+			"approach": 39,
+			"case": "mushroom/nearby/1.25/1/walk",
+			"final": 9,
+			"held": 0,
+			"safe": true,
+			"steps": 69,
+			"trigger": 39
+		},
+		{
+			"aimed": true,
+			"approach": 62,
+			"case": "mushroom/nearby/2.0/1/walk",
+			"final": 14,
+			"held": 0,
+			"safe": true,
+			"steps": 110,
+			"trigger": 62
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/nearby/0.5/1/pose",
+			"final": 17,
+			"held": 12,
+			"safe": true,
+			"steps": 41,
+			"trigger": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/nearby/1.0/1/pose",
+			"final": 34,
+			"held": 12,
+			"safe": true,
+			"steps": 82,
+			"trigger": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/nearby/1.25/1/pose",
+			"final": 43,
+			"held": 12,
+			"safe": true,
+			"steps": 103,
+			"trigger": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/nearby/2.0/1/pose",
+			"final": 68,
+			"held": 12,
+			"safe": true,
+			"steps": 164,
+			"trigger": 116
+		}
+	],
+	"revocations": [
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "removed"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "visible"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "clear"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "exposed"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "complete"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "authorized"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "stable"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "moved"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "generation"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "coverage_changed"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "expired"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "stopped"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "pointer_corridor"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "hide"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "locked"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "fixed"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "low"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "reduced"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "typing"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "focus"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "sleep"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "layout"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "work"
+		},
+		{
+			"phase": "walk",
+			"stopped": true,
+			"why": "press"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "removed"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "visible"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "clear"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "exposed"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "complete"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "authorized"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "stable"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "moved"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "generation"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "coverage_changed"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "expired"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "stopped"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "pointer_corridor"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "hide"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "locked"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "fixed"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "low"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "reduced"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "typing"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "focus"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "sleep"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "layout"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "work"
+		},
+		{
+			"phase": "pose",
+			"stopped": true,
+			"why": "press"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "removed"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "visible"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "clear"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "exposed"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "complete"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "authorized"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "stable"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "moved"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "generation"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "coverage_changed"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "expired"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "stopped"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "pointer_corridor"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "hide"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "locked"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "fixed"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "low"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "reduced"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "typing"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "focus"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "sleep"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "layout"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "work"
+		},
+		{
+			"phase": "return",
+			"stopped": true,
+			"why": "press"
+		}
+	],
+	"still": [
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 54
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 64
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 54
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 64
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 54
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 64
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "claude/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "claude/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 54
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "claude/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "claude/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 64
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 100
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 100
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 100
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bigmouth/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bigmouth/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bigmouth/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bigmouth/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 100
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "healer/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "healer/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "healer/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "healer/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/screen/0.5/-1/still",
+			"final": 29,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/screen/1.0/-1/still",
+			"final": 58,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/screen/1.25/-1/still",
+			"final": 73,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/screen/2.0/-1/still",
+			"final": 116,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/nearby/0.5/1/still",
+			"final": 29,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/nearby/1.0/1/still",
+			"final": 58,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/nearby/1.25/1/still",
+			"final": 73,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/nearby/2.0/1/still",
+			"final": 116,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "fog/screen/0.5/1/still",
+			"final": 29,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "fog/screen/1.0/1/still",
+			"final": 58,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "fog/screen/1.25/1/still",
+			"final": 73,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "fog/screen/2.0/1/still",
+			"final": 116,
+			"held": 33,
+			"high": 0.0259809214621782,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 83
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 83
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 83
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "bell/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "bell/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "bell/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "bell/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 83
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 111
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 111
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 111
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "longneck/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "longneck/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "longneck/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "longneck/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 111
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 63
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 69
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 63
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 69
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 63
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 69
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "deepseek/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "deepseek/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "deepseek/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 63
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "deepseek/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0998631119728088,
+			"low": -0.100027710199356,
+			"safe": true,
+			"steps": 69
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/nearby/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/nearby/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/nearby/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/nearby/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/screen/0.5/-1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/screen/1.0/-1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/screen/1.25/-1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/screen/2.0/-1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/nearby/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/nearby/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/nearby/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/nearby/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		},
+		{
+			"aimed": true,
+			"approach": 29,
+			"case": "mushroom/screen/0.5/1/still",
+			"final": 29,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 29
+		},
+		{
+			"aimed": true,
+			"approach": 58,
+			"case": "mushroom/screen/1.0/1/still",
+			"final": 58,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 58
+		},
+		{
+			"aimed": true,
+			"approach": 73,
+			"case": "mushroom/screen/1.25/1/still",
+			"final": 73,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 73
+		},
+		{
+			"aimed": true,
+			"approach": 116,
+			"case": "mushroom/screen/2.0/1/still",
+			"final": 116,
+			"held": 45,
+			"high": 0.0869657769799232,
+			"low": 0.0,
+			"safe": true,
+			"steps": 116
+		}
+	]
+}

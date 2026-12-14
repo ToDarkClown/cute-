@@ -1,0 +1,121 @@
+{
+  "root": "tmp/checks",
+  "before": "S6-T05-base-1797179664834882600",
+  "before_sha": "a74da6b81239e327673b4d3808c76d8469da6f8b01db7df95dff91eaf2bcc025",
+  "view_sha": "ff529412da517c1b1b93eabf85efee56867806012d18ec20ef4b12b13ba73d07",
+  "original_attempt": "S6-T05-sleep-1797179739497574700",
+  "contour_sampling": "S6-T05-contours-1797179827163709900",
+  "second_attempt": "S6-T05-sleep-1797179877957513700",
+  "runs": [
+    {
+      "T01": "S6-T01-1797179950407410200",
+      "T03": "S6-T03-face-1797179967402706100",
+      "T04": "S6-T04-hands-1797179970237815500",
+      "T05": "S6-T05-sleep-1797179974117295400",
+      "assertions": [
+        216,
+        110,
+        213,
+        76,
+        4148,
+        730
+      ],
+      "total": 5493,
+      "exit": 0,
+      "stopped": true,
+      "cat_frames_exact": 36,
+      "chicken_frames_exact": 36,
+      "cloud_changed_vs_T04": [
+        "drowsy",
+        "waking"
+      ],
+      "face_exact": 12,
+      "hand_sheet_exact": true,
+      "hands_tested": 1042,
+      "overlap": 0,
+      "sleep_result_sha": "b6c9f79068bc811847919c219d3fc096db28c7fbf3c3880e9be0e832ae73e929"
+    },
+    {
+      "T01": "S6-T01-1797179999300139800",
+      "T03": "S6-T03-face-1797180016295095100",
+      "T04": "S6-T04-hands-1797180019078961400",
+      "T05": "S6-T05-sleep-1797180023012006300",
+      "assertions": [
+        216,
+        110,
+        213,
+        76,
+        4148,
+        730
+      ],
+      "total": 5493,
+      "exit": 0,
+      "stopped": true,
+      "cat_frames_exact": 36,
+      "chicken_frames_exact": 36,
+      "cloud_changed_vs_T04": [
+        "drowsy",
+        "waking"
+      ],
+      "face_exact": 12,
+      "hand_sheet_exact": true,
+      "hands_tested": 1042,
+      "overlap": 0,
+      "sleep_result_sha": "b6c9f79068bc811847919c219d3fc096db28c7fbf3c3880e9be0e832ae73e929"
+    }
+  ],
+  "gate": "S6-T05-gate-1797180031543031700",
+  "gate_exit": 1,
+  "gate_errors": [
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "typing": {
+    "status": "checked",
+    "images": 14
+  },
+  "independent_dir": "S6-T05-resources-1797180047119494200",
+  "independent": {
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 14
+    },
+    "run": "run-kvbagps8"
+  },
+  "files": {
+    "burst-1x.png": "135259946fa5b6dffd49f5400f463d267ebddb5346e9b3ea34d8772ffe27a079",
+    "cadence-1x.png": "f5b1150fe9fbd5c9f1b80be679b786cc68fe96c30490c39c8e0f35d5e5b428d4",
+    "interrupt-1x.png": "00bf7a8a7149f27ae8b5fc9b699c9488abad31b62b0f5623ac9c56cabb38e853",
+    "proof.py": "92d25911a280bd35b039711427bbeaf9639fb8c42b05c455ef458c4f40586a86",
+    "rest-1x.png": "c2a2d5f8a8bfea6ae53b1c900a54e0a946aaf3577cd023426d83d1f8343f9a04",
+    "sleep.json": "b6c9f79068bc811847919c219d3fc096db28c7fbf3c3880e9be0e832ae73e929",
+    "sleep_proof.gd": "5b4d7c7aedb31f7503bd92308a93ffd762c275708c717a2bc65d5c2ceb4267f7",
+    "state-1x.png": "6e060464da956a896e6eee1846da575931061be077a5aafd47ad6cf78d9b7b03",
+    "wake-1x.png": "db6fee5172787291f539a7df6be5c362a7e5cfd7b54e9995ca95696b85657981"
+  }
+}

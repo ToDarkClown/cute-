@@ -1,0 +1,290 @@
+{
+  "blank_slot_freed": true,
+  "coords": "left top right bottom; far edges exclusive; physical pixels; synthetic only",
+  "count": 12,
+  "created": 4,
+  "desktop_closed": true,
+  "destroyed": 4,
+  "dpi": 192,
+  "dpi_restored": true,
+  "focus_tests": 22,
+  "geometry_fetches": 55,
+  "geometry_unchanged": true,
+  "items": [
+    [
+      [
+        159,
+        101,
+        285,
+        179
+      ],
+      [
+        159,
+        101,
+        285,
+        145
+      ]
+    ],
+    [
+      [
+        285,
+        101,
+        411,
+        179
+      ],
+      [
+        285,
+        101,
+        411,
+        145
+      ]
+    ],
+    [
+      [
+        411,
+        101,
+        537,
+        179
+      ],
+      [
+        411,
+        101,
+        537,
+        145
+      ]
+    ],
+    [
+      [
+        537,
+        101,
+        663,
+        179
+      ],
+      [
+        537,
+        101,
+        663,
+        145
+      ]
+    ],
+    [
+      [
+        663,
+        101,
+        789,
+        179
+      ],
+      [
+        663,
+        101,
+        789,
+        145
+      ]
+    ],
+    [
+      [
+        789,
+        101,
+        915,
+        179
+      ],
+      [
+        789,
+        101,
+        915,
+        145
+      ]
+    ],
+    [
+      [
+        915,
+        101,
+        1041,
+        179
+      ],
+      [
+        915,
+        101,
+        1041,
+        145
+      ]
+    ],
+    [
+      [
+        159,
+        227,
+        285,
+        305
+      ],
+      [
+        159,
+        227,
+        285,
+        271
+      ]
+    ],
+    [
+      [
+        285,
+        227,
+        411,
+        305
+      ],
+      [
+        285,
+        227,
+        411,
+        271
+      ]
+    ],
+    [
+      [
+        411,
+        227,
+        537,
+        305
+      ],
+      [
+        411,
+        227,
+        537,
+        271
+      ]
+    ],
+    [
+      [
+        537,
+        227,
+        663,
+        305
+      ],
+      [
+        537,
+        227,
+        663,
+        271
+      ]
+    ],
+    [
+      [
+        663,
+        227,
+        789,
+        305
+      ],
+      [
+        663,
+        227,
+        789,
+        271
+      ]
+    ]
+  ],
+  "own_list_created": true,
+  "own_list_removed": true,
+  "provider_enabled": false,
+  "real_shell_icons": false,
+  "rejected_visible_style_count": 3,
+  "samples": {
+    "full": {
+      "candidate_count": 0,
+      "ms": 576,
+      "reads": 0,
+      "status": "covered",
+      "visible_style": true
+    },
+    "hidden_list": {
+      "candidate_count": 0,
+      "ms": 577,
+      "reads": 0,
+      "status": "missing_visible",
+      "visible_style": false
+    },
+    "hidden_surface": {
+      "candidate_count": 0,
+      "ms": 577,
+      "reads": 0,
+      "status": "missing_visible",
+      "visible_style": false
+    },
+    "initial": {
+      "candidate_count": 0,
+      "ms": 0,
+      "reads": 1,
+      "status": "pending",
+      "visible_style": true
+    },
+    "partial": {
+      "candidate_count": 0,
+      "ms": 573,
+      "reads": 0,
+      "status": "covered",
+      "visible_style": true
+    },
+    "removed": {
+      "candidate_count": 0,
+      "ms": 1064,
+      "reads": 0,
+      "status": "missing_visible",
+      "visible_style": false
+    },
+    "restored": {
+      "candidate_count": 0,
+      "ms": 578,
+      "reads": 1,
+      "status": "pending",
+      "visible_style": true
+    },
+    "stable_again": {
+      "candidate_count": 12,
+      "ms": 1053,
+      "reads": 1,
+      "status": "stable",
+      "visible_style": true
+    },
+    "still": {
+      "candidate_count": 12,
+      "ms": 476,
+      "reads": 1,
+      "status": "stable",
+      "visible_style": true
+    },
+    "withdrawn": {
+      "candidate_count": 0,
+      "ms": 1063,
+      "reads": 0,
+      "status": "covered",
+      "visible_style": true
+    }
+  },
+  "skipped": [],
+  "source": "synthetic blank same-thread ListView on private Win32 desktop",
+  "thread_detached": true,
+  "timings": {
+    "covered": {
+      "max_us": 35.0,
+      "n": 48,
+      "p50_us": 10.9,
+      "p95_us": 13.3
+    },
+    "uncovered": {
+      "max_us": 491.4,
+      "n": 48,
+      "p50_us": 148.3,
+      "p95_us": 190.1
+    }
+  },
+  "user_desktop_queried": false,
+  "view": [
+    157,
+    101,
+    1089,
+    661
+  ],
+  "work": [
+    0,
+    0,
+    1280,
+    752
+  ]
+}

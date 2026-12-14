@@ -1,0 +1,175 @@
+{
+  "logic": {
+    "assertions_each": 1095,
+    "failures": [],
+    "paths": [
+      "tmp/checks/S6-T12-logic-1797189373269417800/result.json",
+      "tmp/checks/S6-T12-logic-1797189403484350800/result.json"
+    ],
+    "same_content": true,
+    "crossings": 90,
+    "traces": [
+      {
+        "actor": "claude",
+        "max_buffer": 0.0666666666768947,
+        "power": true,
+        "ticks": 9060,
+        "updates": 3645
+      },
+      {
+        "actor": "claude",
+        "max_buffer": 2.46132003667299e-11,
+        "power": false,
+        "ticks": 9060,
+        "updates": 9060
+      },
+      {
+        "actor": "fog",
+        "max_buffer": 0.0666666666768947,
+        "power": true,
+        "ticks": 9060,
+        "updates": 3645
+      },
+      {
+        "actor": "fog",
+        "max_buffer": 2.46132003667299e-11,
+        "power": false,
+        "ticks": 9060,
+        "updates": 9060
+      },
+      {
+        "actor": "deepseek",
+        "max_buffer": 0.0666666666768947,
+        "power": true,
+        "ticks": 9060,
+        "updates": 3645
+      },
+      {
+        "actor": "deepseek",
+        "max_buffer": 2.46132003667299e-11,
+        "power": false,
+        "ticks": 9060,
+        "updates": 9060
+      }
+    ]
+  },
+  "native": {
+    "assertions_each": 1090,
+    "failures": [],
+    "paths": [
+      "tmp/checks/S6-T12-native-1797189378681945100/result.json",
+      "tmp/checks/S6-T12-native-1797189408962227500/result.json"
+    ],
+    "same_content": true,
+    "original": 96,
+    "new": 90,
+    "pages": {
+      "idle.png": "81ced41a49c430285d0373bae9186773d5bb409ba1b30affbe6d5bb2c7be9f74",
+      "settle.png": "9a327b9466c88875310deefa7f7cc503fe4f03565283b8e61b29091d538df537",
+      "wake.png": "a8be351df0ee1247d197287f72c422e337eeddd5d7e87a710747d2b544d17441",
+      "mouse.png": "5e1a7bec989787b4adbbdc3e8522aea5b7dd153094698bf2c361467ca691fa1c",
+      "reduced.png": "95470789a9662f8aa50e635c6b9f670913289803a9b6e19e3f295321b5816838"
+    }
+  },
+  "cadence": {
+    "assertions_each": 7273,
+    "failures": [],
+    "paths": [
+      "tmp/checks/S6-T12-cadence-1797189389132372100/result.json",
+      "tmp/checks/S6-T12-cadence-1797189419363906100/result.json"
+    ],
+    "same_content": true
+  },
+  "s6_typing_actors_test": {
+    "assertions_each": 219,
+    "failures": [],
+    "paths": [
+      "tmp/checks/S6-T12-original-1797189394282434200/s6_typing_actors_test.json",
+      "tmp/checks/S6-T12-original-1797189424575152400/s6_typing_actors_test.json"
+    ],
+    "same_content": true
+  },
+  "s5_typing_test": {
+    "assertions_each": 110,
+    "failures": [],
+    "paths": [
+      "tmp/checks/S6-T12-original-1797189394282434200/s5_typing_test.json",
+      "tmp/checks/S6-T12-original-1797189424575152400/s5_typing_test.json"
+    ],
+    "same_content": true
+  },
+  "assertions_each_round": 9787,
+  "files": {
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "47f62d4e70f4ef220974d34a7c2daff09b824c69dbbaf9e21505873674c75dde",
+      "after": "9ce206cdd057ab2105a8878ddf0de28890738300304ff2a59d8734d8a722d12e"
+    },
+    "game/scripts/garden_guard/s5_companion_view.gd": {
+      "before": "544241e9ddc2bf701ec49011a6f802dbd3858410e0544459a3b73ceb39e688b6",
+      "after": "177352c493c1929cbee60539b5895d0d4d2e8760ef670b13ff2121468ccb3d94"
+    },
+    "game/scripts/garden_guard/s5_app.gd": {
+      "before": "32b37316624f9da96f4d9ef890024c6bf9e0de48d24340ec4d360da2eb641afc",
+      "after": "76d56d3154072a9b3dea103e55fce4ec9c782ec7b5172343c98e0b1cba2ce8d9"
+    },
+    "game/tests/s6_typing_actors_test.gd": {
+      "before": "662fc1380f6d91d92ffa326bf32fb684b13b5f8b46b869b9ad38f59ef45155f0",
+      "after": "74f0f2bffefce5fc38991528b4fff2513bfb9ce02f63bfefc408b6a1fda6771a"
+    }
+  },
+  "probe_scripts": {
+    "design/garden-guard/s6-pet-serial/T12/native.gd": "f3b0b379441f4ee37ca52ce0bc5d2a3e4938811c2f0dbcff5af73bb117d34bb6",
+    "design/garden-guard/s6-pet-serial/T12/logic.gd": "3d14116a93539539d67dced3aff4cced69be6bfc1dd981b7e6bf9605a1575018",
+    "design/garden-guard/s6-pet-serial/T12/proof.py": "1a66e474b593f45a0fb5f545326577e4e222a5d6cfddeddfa4ad43ccb9bff626"
+  },
+  "protected": {
+    "list": "tmp/checks/S6-T12-before-1797188989401877000/protected.json",
+    "count": 380,
+    "drift": []
+  },
+  "gate": {
+    "report": "tmp/checks/S6-T12-gate-1797189433765305200/asset_check.json",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "independent": {
+    "report": "tmp/checks/S6-T12-resources-1797189452939689900/independent.json",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-dmwsflu7"
+  }
+}

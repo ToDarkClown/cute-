@@ -1,0 +1,125 @@
+{
+	"assertions": 76,
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"gpu": "Intel(R) Iris(R) Xe Graphics",
+	"samples": {
+		"again": {
+			"blink": false,
+			"bottom": 141,
+			"clock": 0.2,
+			"dark": 262,
+			"eye_x": 133.977,
+			"rgba256": "35bb396f1f72f26ff833f9f6dde6508d37e01b935faa3a12025fb800ceb0830a",
+			"sleep": 0.0
+		},
+		"blink": {
+			"blink": true,
+			"bottom": 142,
+			"clock": 3.54,
+			"dark": 78,
+			"eye_x": 134.205,
+			"rgba256": "b387e86965957da71ec881c654f577c68f8479b647001f7503cdc23417719961",
+			"sleep": 0.0
+		},
+		"down": {
+			"blink": false,
+			"bottom": 142,
+			"clock": 0.75,
+			"dark": 248,
+			"eye_x": 133.976,
+			"rgba256": "1684a35dc8f9b2a382de2ddda2029ca7200bd612793a9ca098e8808bc80c6c02",
+			"sleep": 0.0
+		},
+		"idle": {
+			"blink": false,
+			"bottom": 141,
+			"clock": 0.2,
+			"dark": 262,
+			"eye_x": 133.977,
+			"rgba256": "35bb396f1f72f26ff833f9f6dde6508d37e01b935faa3a12025fb800ceb0830a",
+			"sleep": 0.0
+		},
+		"left": {
+			"blink": false,
+			"bottom": 141,
+			"clock": 0.2,
+			"dark": 227,
+			"eye_x": 127.608,
+			"rgba256": "8200ed0bfc331b678d756b5fc9b1cfaaedf5ed1ec6ec1dc5c06ba75de1d4dca0",
+			"sleep": 0.0
+		},
+		"reduced": {
+			"blink": false,
+			"bottom": 140,
+			"clock": 0.2,
+			"dark": 252,
+			"eye_x": 134.659,
+			"rgba256": "9382377d600e6b93d4f39a930f2dedd15b3205ad0420b75a6a364ef8a2c0bfd1",
+			"sleep": 0.0
+		},
+		"right": {
+			"blink": false,
+			"bottom": 141,
+			"clock": 0.2,
+			"dark": 245,
+			"eye_x": 140.282,
+			"rgba256": "64e9b8e9273aa919d6322d4d69c92290d0cef7a6dc00384645ae2c59e0a69ce0",
+			"sleep": 0.0
+		},
+		"sleep": {
+			"blink": false,
+			"bottom": -1,
+			"clock": 27.2,
+			"dark": 0,
+			"eye_x": 0.0,
+			"rgba256": "f6077f37d823f438a1318280e14322e9d4d37255adbce045b99cc580e051cf15",
+			"sleep": 1.0
+		},
+		"smile": {
+			"blink": false,
+			"bottom": 141,
+			"clock": 12.3,
+			"dark": 130,
+			"eye_x": 132.938,
+			"rgba256": "8add89f154d16180b653d3bfdcf89497424dcbaae5c6a4932a406579ed7956c6",
+			"sleep": 0.0
+		},
+		"still": {
+			"blink": false,
+			"bottom": 140,
+			"clock": 3.54,
+			"dark": 252,
+			"eye_x": 134.659,
+			"rgba256": "9382377d600e6b93d4f39a930f2dedd15b3205ad0420b75a6a364ef8a2c0bfd1",
+			"sleep": 0.0
+		},
+		"still_late": {
+			"blink": false,
+			"bottom": 140,
+			"clock": 27.2,
+			"dark": 252,
+			"eye_x": 134.659,
+			"rgba256": "9382377d600e6b93d4f39a930f2dedd15b3205ad0420b75a6a364ef8a2c0bfd1",
+			"sleep": 0.0
+		},
+		"still_smile": {
+			"blink": false,
+			"bottom": 140,
+			"clock": 12.3,
+			"dark": 252,
+			"eye_x": 134.659,
+			"rgba256": "9382377d600e6b93d4f39a930f2dedd15b3205ad0420b75a6a364ef8a2c0bfd1",
+			"sleep": 0.0
+		},
+		"up": {
+			"blink": false,
+			"bottom": 138,
+			"clock": 2.25,
+			"dark": 250,
+			"eye_x": 133.928,
+			"rgba256": "f3b0cb04d04681797855c0c5c5efa8b60c2452af61bf65bc9407ba1802be0f98",
+			"sleep": 0.0
+		}
+	}
+}

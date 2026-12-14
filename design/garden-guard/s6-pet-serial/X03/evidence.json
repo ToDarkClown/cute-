@@ -1,0 +1,1365 @@
+{
+  "platform": "Windows-11-10.0.22000-SP0",
+  "commit": "b5cbafceb16f7c7a574aab440fe5f9c5c2bc6b19",
+  "worktree": "local, earlier card changes retained",
+  "engine": "Godot 4.7.2 stable ed1daf0bf",
+  "production_modified_in_X03": false,
+  "release_pass": false,
+  "scope": {
+    "private_desktop_only": true,
+    "real_foreground_input": false,
+    "test_user": true,
+    "live_windows_and_icons_enabled": false,
+    "release_build_tested": false
+  },
+  "cards": {
+    "P01": {
+      "index": "native.json",
+      "sha256": "9afcaf5339f15f67b2f444493e1a2ea5c1ff3b54904f44eacdcaa34325a422e4",
+      "json_parsed": 1,
+      "local_links_checked": 4,
+      "png": 0,
+      "apng": 0
+    },
+    "P02": {
+      "index": "comparison.json",
+      "sha256": "17944611fc1765687bc06f7a303b6e03c409429dbe8bc4149cdb3dd29e6900a4",
+      "json_parsed": 1,
+      "local_links_checked": 2,
+      "png": 0,
+      "apng": 0
+    },
+    "P03": {
+      "index": "comparison.json",
+      "sha256": "86b62759154069f5e229f2e571cb3593e1d4f521d4e0a529d9210e4c6b0704da",
+      "json_parsed": 1,
+      "local_links_checked": 4,
+      "png": 3,
+      "apng": 0
+    },
+    "P04": {
+      "index": "comparison.json",
+      "sha256": "60184320d6ed1a70f03bfe7cb8a89646b0eb9bbd292f38bfa75bc3f07b39233a",
+      "json_parsed": 1,
+      "local_links_checked": 1,
+      "png": 0,
+      "apng": 0
+    },
+    "P05": {
+      "index": "comparison.json",
+      "sha256": "784fc55adf232805c71ba4084b23746af1b9c61f3e55b96b8bc46c8128f15a6a",
+      "json_parsed": 1,
+      "local_links_checked": 1,
+      "png": 0,
+      "apng": 0
+    },
+    "P06": {
+      "index": "comparison.json",
+      "sha256": "704ba426aaae751e2c9d9009d48d9a11ed863edbf29fcb27867d75a236f91b4a",
+      "json_parsed": 1,
+      "local_links_checked": 5,
+      "png": 4,
+      "apng": 0
+    },
+    "P07": {
+      "index": "comparison.json",
+      "sha256": "06e6a8256c56c6e391f37201ca5b6c35ce58e2b03b5adab7dc0a5c79c3da061f",
+      "json_parsed": 1,
+      "local_links_checked": 5,
+      "png": 3,
+      "apng": 0
+    },
+    "P08": {
+      "index": "comparison.json",
+      "sha256": "beb54460ac12d0e2bd4b53dd6e936e129eec0de038463df542ef2553a4653dda",
+      "json_parsed": 1,
+      "local_links_checked": 20,
+      "png": 18,
+      "apng": 0
+    },
+    "P08a": {
+      "index": "reference-check.json",
+      "sha256": "6da2f10845eb72f889faadb51be0843903d66fc99a5c077ff04a0cf7e0639915",
+      "json_parsed": 1,
+      "local_links_checked": 0,
+      "png": 0,
+      "apng": 0
+    },
+    "P09": {
+      "index": "native.json",
+      "sha256": "5e1c67e769573b61aefafb992ce5eb28128f861a76157e171c767b3ab04fe5af",
+      "json_parsed": 3,
+      "local_links_checked": 8,
+      "png": 0,
+      "apng": 2
+    },
+    "P10": {
+      "index": "comparison.json",
+      "sha256": "494ab63b8eebffbc4fbe3dc1a257d593acbdd0ef8eef9b7df084ecdcf0aa43d9",
+      "json_parsed": 3,
+      "local_links_checked": 15,
+      "png": 5,
+      "apng": 1
+    },
+    "P11": {
+      "index": "comparison.json",
+      "sha256": "aba2ad681592fdaba419d85da3a609222812d17d2fe80d860b44cd5989b29703",
+      "json_parsed": 10,
+      "local_links_checked": 46,
+      "png": 25,
+      "apng": 6
+    },
+    "P12": {
+      "index": "comparison.json",
+      "sha256": "a31c7b07680ff4aa331a825f8b0faeb91212d249749f5d2f7e94b08dfa1e37f7",
+      "json_parsed": 6,
+      "local_links_checked": 21,
+      "png": 6,
+      "apng": 6
+    },
+    "T01": {
+      "index": "comparison.json",
+      "sha256": "310291b40183a756171355ab1a699f1c365a1c1c3916622968a37593807809e4",
+      "json_parsed": 2,
+      "local_links_checked": 17,
+      "png": 0,
+      "apng": 0
+    },
+    "T02": {
+      "index": "audit.json",
+      "sha256": "214e094b43871d8a6ec0334487f29c840f72ca80a7c119ea0dce29390c6fc2f4",
+      "json_parsed": 3,
+      "local_links_checked": 15,
+      "png": 4,
+      "apng": 0
+    },
+    "T03": {
+      "index": "audit.json",
+      "sha256": "a7c12f1489e9e16f87a1bbb0a0fd88151e6f852cfc78bdfe21ce970bdd207176",
+      "json_parsed": 2,
+      "local_links_checked": 13,
+      "png": 3,
+      "apng": 0
+    },
+    "T04": {
+      "index": "audit.json",
+      "sha256": "efcde2aa2dbed3f0a0c53bf8eb544949f28f1607e6cc944249f51011982d7751",
+      "json_parsed": 2,
+      "local_links_checked": 11,
+      "png": 7,
+      "apng": 0
+    },
+    "T05": {
+      "index": "audit.json",
+      "sha256": "dfdbfa1a90be089cf3f7b52aa70d1c38d15822d006e900e029afce0cb87f70d7",
+      "json_parsed": 2,
+      "local_links_checked": 11,
+      "png": 6,
+      "apng": 0
+    },
+    "T06": {
+      "index": "audit.json",
+      "sha256": "f2acf41cd9a372314c0978ee8a3222c4f26739dbdf999d4277c165c54cdaa5d5",
+      "json_parsed": 4,
+      "local_links_checked": 17,
+      "png": 5,
+      "apng": 0
+    },
+    "T07": {
+      "index": "audit.json",
+      "sha256": "8d6d51584bf0ba6a4473be6db45be1198be602b08ab4b2d7cca52d8d722324e2",
+      "json_parsed": 2,
+      "local_links_checked": 13,
+      "png": 4,
+      "apng": 0
+    },
+    "T08": {
+      "index": "audit.json",
+      "sha256": "7ad1e4c331e732f8d77d0298a990fc54afa62222abf5006888624c244d416a25",
+      "json_parsed": 2,
+      "local_links_checked": 13,
+      "png": 5,
+      "apng": 0
+    },
+    "T09": {
+      "index": "audit.json",
+      "sha256": "8acc6bd1240629da20a6c485434c9834dab77ff9bc7b00c3d95ae9ce0bb77d4e",
+      "json_parsed": 2,
+      "local_links_checked": 19,
+      "png": 10,
+      "apng": 0
+    },
+    "T10": {
+      "index": "audit.json",
+      "sha256": "b0963a9d617386e8cd5b30fe75c095bca0424ed433785bfc445dc9c63ba3a62f",
+      "json_parsed": 2,
+      "local_links_checked": 29,
+      "png": 0,
+      "apng": 0
+    },
+    "T11": {
+      "index": "audit.json",
+      "sha256": "a074872d1ad86f72e71d562074d5cef9ba2ed4abf9eab0057c2b763e8ac34998",
+      "json_parsed": 2,
+      "local_links_checked": 19,
+      "png": 12,
+      "apng": 1
+    },
+    "T12": {
+      "index": "audit.json",
+      "sha256": "b79680f39bb7fdbbbdd85b0e28e9914e2b3cc0c41d7e7b7d6834b8501bed2ca7",
+      "json_parsed": 2,
+      "local_links_checked": 7,
+      "png": 5,
+      "apng": 0
+    },
+    "T13": {
+      "index": "audit.json",
+      "sha256": "4b256d5a8e5230211f1d3f7f77b7cae753f00074103551273d2dd257440108f3",
+      "json_parsed": 3,
+      "local_links_checked": 13,
+      "png": 10,
+      "apng": 0
+    },
+    "T14": {
+      "index": "audit.json",
+      "sha256": "d004bf48b523fa5c5d726d6366a1300ae04c0f7e92d321f7707b14b47cb59528",
+      "json_parsed": 3,
+      "local_links_checked": 5,
+      "png": 3,
+      "apng": 0
+    },
+    "T15a": {
+      "index": "audit.json",
+      "sha256": "04f68d93e752453ba46dff1645f42ab316813c7bd3b8cf195a7124fe6da6185f",
+      "json_parsed": 3,
+      "local_links_checked": 11,
+      "png": 8,
+      "apng": 0
+    },
+    "T15b": {
+      "index": "audit.json",
+      "sha256": "c61dc17019cd98a44996a3644e7af863f7b311249267fe23e30b47e3edf1f710",
+      "json_parsed": 3,
+      "local_links_checked": 18,
+      "png": 15,
+      "apng": 0
+    },
+    "T15c": {
+      "index": "audit.json",
+      "sha256": "30b43e56c01bab9bb03d1fb51a973b347fdb5c403ce19de273d99648d55917c0",
+      "json_parsed": 3,
+      "local_links_checked": 15,
+      "png": 6,
+      "apng": 0
+    },
+    "W01": {
+      "index": "audit.json",
+      "sha256": "82f07ade93da6071ae3b22059b15422207e4ee676e19834bb648f0faaf94847c",
+      "json_parsed": 2,
+      "local_links_checked": 8,
+      "png": 0,
+      "apng": 0
+    },
+    "W02": {
+      "index": "audit.json",
+      "sha256": "97c2ebfb35e8ab8e70d8906221c3cfebc012d620550ef338cf691fb8fea0c114",
+      "json_parsed": 4,
+      "local_links_checked": 9,
+      "png": 0,
+      "apng": 0
+    },
+    "W03": {
+      "index": "audit.json",
+      "sha256": "0b451459e1e6164a51072ee526fa11a9e61eb632df7b6ed0566ccca4442d3fa6",
+      "json_parsed": 3,
+      "local_links_checked": 12,
+      "png": 5,
+      "apng": 2
+    },
+    "W04": {
+      "index": "audit.json",
+      "sha256": "ae2a7ae7db78d4c9304386b768de80c652024e1f36e17cefe6295b70a1e86d02",
+      "json_parsed": 5,
+      "local_links_checked": 9,
+      "png": 0,
+      "apng": 0
+    },
+    "W05": {
+      "index": "audit.json",
+      "sha256": "518f1d02dee46bb8d266d5e630e2ee77ebef8ae719a9ba11c86f59c49ef248b6",
+      "json_parsed": 3,
+      "local_links_checked": 15,
+      "png": 6,
+      "apng": 3
+    },
+    "X01": {
+      "index": "audit.json",
+      "sha256": "693e406b994ba27df6953fdfd207a88853afe861b7db9edd6a33f61b509ce8ff",
+      "json_parsed": 1,
+      "local_links_checked": 3,
+      "png": 2,
+      "apng": 0
+    },
+    "X02": {
+      "index": "evidence.json",
+      "sha256": "64da8bbd09bcd5b6b4d951715c24bbedf8753de4ede01b2a20f5e68bf7ec1562",
+      "json_parsed": 2,
+      "local_links_checked": 21,
+      "png": 20,
+      "apng": 0
+    }
+  },
+  "card_totals": {
+    "json_parsed": 93,
+    "local_links_checked": 455,
+    "png": 200,
+    "apng": 21
+  },
+  "fixtures": {
+    "game/tests/s5_pet_regression_test.gd": "460fe5069ccf4d0a2cf3cf1ad6f9e3d79d745242a6afa673cb8622568449c828",
+    "game/tests/s6_pet_gesture_test.gd": "a02831679a1be44954176a0ce9646ff09511057a018ba4ec671d731302c1e5f4",
+    "design/garden-guard/s6-pet-serial/X03/native.py": "85a95eb7d733d5d10d04e93c058096ff7363ff98432f8cb2fa46a8e7ffe3e902",
+    "design/garden-guard/s6-pet-serial/X03/probe.gd": "6a49e320a6839882da68002f47dd55f9f66d2b104950ebc8b06ba1f8e06ddfa8",
+    "design/garden-guard/s6-pet-serial/X03/cross.py": "bd515c881eb772a8c55099146f4555acd9b85dda7bd98d29b887f8837d27ce5d",
+    "design/garden-guard/s6-pet-serial/X03/replay.py": "82dbc29fe87efdec1ac9a1354392860da9d92c118cd17399c389b837ceef7196",
+    "design/garden-guard/s6-pet-serial/X03/settings.py": "9dc4473f6339b4e4a367b7f0e841d0330ac5b5c68543a4a8bbdf0c79ba9a1001",
+    "design/garden-guard/s6-pet-serial/X03/focus150.py": "0213bc321f3bc5b059df9294dd6dade2d3cd6783bdf1fdd619ba276020808796"
+  },
+  "protected": {
+    "path": "tmp/checks/S6-T15c-before-1797192780758617000/protected.json",
+    "files": 647,
+    "same": 643,
+    "changes_since_T15c_matching_X02": {
+      "game/scripts/garden_guard/s5_pet_life.gd": "889c68e0aa4b5c411a944f72c6c86561891067318907f83f666e6cd1ac122a1b",
+      "game/scripts/garden_guard/s6_pet_menu.gd": "848fa2fa4a7c88ccac23edd2fca8e8f06adebcec4a067b8749fffa23f14375f0",
+      "game/scripts/garden_guard/s5_companion_view.gd": "fe4ab07604523151f21c069a55751d6003980c48067f7f04be56cd41b22f1e04",
+      "game/scripts/garden_guard/s5_typing_view.gd": "e194a7de9f1188b6f3c61926fcbeca00b08f9c9af65fe8aedfdbdd92fa2a9116"
+    },
+    "X02_all_hashes_matching": {
+      "game/scripts/garden_guard/s5_app.gd": "d8126a2dd4f85b7b1fd7d4a4c89c23b50bfbf2f714b69c6382de70536a76e1ef",
+      "game/scripts/garden_guard/s6_pet_menu.gd": "848fa2fa4a7c88ccac23edd2fca8e8f06adebcec4a067b8749fffa23f14375f0",
+      "game/scripts/garden_guard/s5_companion_view.gd": "fe4ab07604523151f21c069a55751d6003980c48067f7f04be56cd41b22f1e04",
+      "game/scripts/garden_guard/s5_model.gd": "d8db1caafec7183b0666e6da8a962ea9516df975406c78c7029d371d8c67865a",
+      "game/scripts/garden_guard/s5_save_store.gd": "62363ad5b631e8ab74b6b4e8a5626bb0b548a06ce065ae35de77431da9c38b16",
+      "game/scripts/garden_guard/s5_typing_input.gd": "63bd15d0420257cad5aa4450f00675fbdc7384fad915cb662eef1435e1cf35e6",
+      "game/scripts/garden_guard/s5_typing_view.gd": "e194a7de9f1188b6f3c61926fcbeca00b08f9c9af65fe8aedfdbdd92fa2a9116",
+      "game/scripts/garden_guard/s5_pet_life.gd": "889c68e0aa4b5c411a944f72c6c86561891067318907f83f666e6cd1ac122a1b",
+      "game/scripts/garden_guard/s6_window_glance.gd": "8c230a6edb0a2cd67fe0a95331cd746ef1539a9ce3cbe125c2906327f334fb09",
+      "game/scripts/garden_guard/s6_icon_visit.gd": "de5ac40a78dab239d3c6bfba2ac5fee9946040dc7a1aaf428e6db11d2956ceb2",
+      "game/scripts/garden_guard/s6_focus_session.gd": "67637f8c36b168cbdaf6b1cc5f130b07d487e6724a68712f723f5e71eae65a36",
+      "design/garden-guard/s6-pet-serial/X02/observe.gd": "9bf0e20bada2a418aac03a36043529c73f77df0c2ae0309cdf33a419120d08e1",
+      "design/garden-guard/s6-pet-serial/X02/verify.py": "6db5eb3c9f14ad2b8974939ae9f3f8189d6b0cae4ee368054c6616e9a8d236dc",
+      "design/garden-guard/s6-pet-serial/X02/menu.gd": "2475285ad5c24d06ee3fae8957573919984a608c015cd41139eb504f0290c033",
+      "design/garden-guard/s6-pet-serial/T15c/menu.gd": "364a706e6f3bdd3ee44fde1f89ed24d696828ae7040856f8a7d5205cc68b2a3b",
+      "design/garden-guard/s6-pet-serial/X01/observe.gd": "133b95bd4a1f15e3fbca9452f9e04f96b3de528049c349243001b352c806027d",
+      "design/garden-guard/s6-pet-serial/X02/regress.py": "48e581eabb4f1919565dc23cbc46b756f425c0be6c94474eeeb0b3732d42888b"
+    },
+    "live_sources_game_scripts_scan": [
+      [
+        "game/scripts/garden_guard/s5_pet_life.gd",
+        170,
+        "func offer_icon_snapshot(sample: Dictionary) -> bool:"
+      ],
+      [
+        "game/scripts/garden_guard/s5_pet_life.gd",
+        188,
+        "func offer_window_snapshot(sample: Dictionary) -> bool:"
+      ]
+    ],
+    "frozen_and_escort_same_as_HEAD": {
+      "game/data/content.json": "114b566db40a38c2e2563dbc32b419d06196e9c5cda7afa0726fc68b27c04f43",
+      "game/data/s5_rules.json": "6f28ce4e7ad31e883f622c45eaf7924d5ca24314c7f20ad97fc6a0fae21b6197",
+      "game/data/s5_balance_v2.json": "3278ac662e114fe94a59f93cbe75e0bc30e21bef10eff2ed4085698321f83689",
+      "game/assets/garden_guard/s7_2b/escort_cart_garden_body.svg": "f0307a824e3675c9e8be7ec83ae87b7a92d96fd461916a3083a7f97975e8f7f5",
+      "game/assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg": "298f7149e1c945f3f6f1379c9c46c321c0592c01fce9602eb051d05491d7ae73"
+    }
+  },
+  "historical": {
+    "folder": "S6-X02-regression-1797199437342590200",
+    "results": {
+      "s6_typing_actors_test": {
+        "exit": 0,
+        "assertions": 219,
+        "failures": []
+      },
+      "s5_audio_settings_test": {
+        "exit": 0,
+        "assertions": 32,
+        "failures": []
+      },
+      "s5_pet_life_test": {
+        "exit": 0,
+        "assertions": 150,
+        "failures": []
+      },
+      "s5_pet_furniture_test": {
+        "exit": 0,
+        "assertions": 371,
+        "failures": []
+      },
+      "s6_pet_desktop_test": {
+        "exit": 0,
+        "assertions": 67,
+        "failures": []
+      },
+      "s6_pet_travel_test": {
+        "exit": 0,
+        "assertions": 673,
+        "failures": []
+      },
+      "s6_pet_routes_test": {
+        "exit": 0,
+        "assertions": 335,
+        "failures": []
+      },
+      "s6_pet_intent_test": {
+        "exit": 0,
+        "assertions": 1006,
+        "failures": []
+      },
+      "s6_pet_furniture_gate_test": {
+        "exit": 0,
+        "assertions": 786,
+        "failures": []
+      }
+    },
+    "sum": 3639,
+    "formal_exit": 1,
+    "formal_issues": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "same_as": "S6-X02-regression-1797198585047110500",
+    "separate_godot": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "separate_typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "probe": {
+    "path": "S6-X03-accept-probe-1797198984560802500/probe",
+    "result": {
+      "active_hooks": false,
+      "after": "(405, 260)",
+      "after_legacy": {},
+      "before": "(380, 240)",
+      "before_legacy": {},
+      "dragging": true,
+      "failures": [],
+      "frame_cap": 60,
+      "held": "(405, 260)",
+      "home": "(611.0, 598.0)",
+      "pressed": true,
+      "region": "[P: (0, 0), S: (3072, 1824)]",
+      "release": "(405, 260)",
+      "runtime": [
+        405,
+        260
+      ],
+      "saved": [
+        405.0,
+        260.0
+      ],
+      "size": "(472, 400)"
+    },
+    "life": {
+      "engine_pid": 13436,
+      "exit_code": 0,
+      "desktop_closed": true,
+      "elapsed": 4.938,
+      "lifetime_sha256": "62f440b6f9f9f89ef9ab1107d831f42e328b10e7540eb3d99109def4f24dd671"
+    }
+  },
+  "native_regression": {
+    "S6-X03-accept-regression-1797199132572407400": {
+      "write": {
+        "result": {
+          "assertions": 102,
+          "drop": {
+            "after_walk": "(1337, 726)",
+            "disk": "(1337, 726)",
+            "fps_cap": 30,
+            "held": "(1325, 732)",
+            "pre_walk_home": "(1337, 726)",
+            "release": "(1337, 726)",
+            "start": "(1300, 712)",
+            "typing": "(240, 210)",
+            "walk": "(1380, 726)",
+            "walk_reachable": true
+          },
+          "failures": [],
+          "max_gap_seconds": 0.253,
+          "observed_animation_frames": 2,
+          "observed_poses": [
+            "idle0",
+            "idle2"
+          ],
+          "p95_frame_ms": 33.43,
+          "pointer_source": "private_absolute_sample",
+          "sample_fps": 30.0182077653659
+        },
+        "life": {
+          "engine_pid": 22256,
+          "exit_code": 0,
+          "desktop_closed": true,
+          "elapsed": 24.094,
+          "lifetime_sha256": "d694e7781dd9a876baf8a9c2a08fc7caab1997ca18ad4df71f8359a97a57025a"
+        }
+      },
+      "reboot": {
+        "result": {
+          "assertions": 5,
+          "drop": {
+            "restored": "(1337, 726)",
+            "typing": "(240, 210)"
+          },
+          "failures": [],
+          "pointer_source": "private_absolute_sample",
+          "stage": "reboot"
+        },
+        "life": {
+          "engine_pid": 9352,
+          "exit_code": 0,
+          "desktop_closed": true,
+          "elapsed": 4.625,
+          "lifetime_sha256": "dfa959b10271e380b23454beff0926c85d7f1bb1a678ec126f510e02013c5b8c"
+        }
+      }
+    },
+    "S6-X03-accept-regression-1797199172991853600": {
+      "write": {
+        "result": {
+          "assertions": 102,
+          "drop": {
+            "after_walk": "(1337, 726)",
+            "disk": "(1337, 726)",
+            "fps_cap": 30,
+            "held": "(1325, 732)",
+            "pre_walk_home": "(1337, 726)",
+            "release": "(1337, 726)",
+            "start": "(1300, 712)",
+            "typing": "(240, 210)",
+            "walk": "(1380, 726)",
+            "walk_reachable": true
+          },
+          "failures": [],
+          "max_gap_seconds": 0.136,
+          "observed_animation_frames": 2,
+          "observed_poses": [
+            "idle0",
+            "idle2"
+          ],
+          "p95_frame_ms": 33.434,
+          "pointer_source": "private_absolute_sample",
+          "sample_fps": 30.0509486739649
+        },
+        "life": {
+          "engine_pid": 9392,
+          "exit_code": 0,
+          "desktop_closed": true,
+          "elapsed": 23.984,
+          "lifetime_sha256": "f55c60847f09ad11834ff3897e715f2995b83f3c9ee16257e4259349d2ac0085"
+        }
+      },
+      "reboot": {
+        "result": {
+          "assertions": 5,
+          "drop": {
+            "restored": "(1337, 726)",
+            "typing": "(240, 210)"
+          },
+          "failures": [],
+          "pointer_source": "private_absolute_sample",
+          "stage": "reboot"
+        },
+        "life": {
+          "engine_pid": 6944,
+          "exit_code": 0,
+          "desktop_closed": true,
+          "elapsed": 4.454,
+          "lifetime_sha256": "3d4719480703528dbf449778aee88ee685fc475b4fea4954a0f1f22e2fb9e4ce"
+        }
+      }
+    }
+  },
+  "cross": {
+    "S6-X03-cross-1797199267489558500": {
+      "X01-logic": {
+        "folder": "S6-X01-logic-1797199267647226100",
+        "reports": {
+          "from_pet": {
+            "assertions": 182,
+            "sha256": "6662b1f3d2cd29b6119e04bc4357b8d0316af36ada7d464781968468d13fc3aa",
+            "images": {}
+          },
+          "from_typing": {
+            "assertions": 50,
+            "sha256": "757b52591b93380c16e6e8451fbb53b3d1044833a82419b51ccc1e3b3ae8f53d",
+            "images": {}
+          },
+          "legacy": {
+            "assertions": 27,
+            "sha256": "ce815dcf316bd6a23cd89d7496564c7885b653400c3302eda7cc4f88088ee9f2",
+            "images": {}
+          },
+          "legacy_reboot": {
+            "assertions": 24,
+            "sha256": "851fe782d7cb07bf5c4e2d26932987fa47fdb42c036a1538b25ca98d4df7a8a4",
+            "images": {}
+          },
+          "matrix": {
+            "assertions": 22,
+            "sha256": "b0c3426ff89799dc4a8de389651d3560032e0bb64c775902cd1548f0d3d9c058",
+            "images": {}
+          },
+          "write": {
+            "assertions": 337,
+            "sha256": "a0b8abccdb5f8a0b3cc8319fcac603b2bedb20e4bf4e44004db3714c6f6c39ed",
+            "images": {}
+          }
+        }
+      },
+      "X01-native": {
+        "folder": "S6-X01-accept-X01-1797199292102054500",
+        "reports": {
+          "native_pet": {
+            "assertions": 104,
+            "sha256": "82e519d3d05525178884b56e9a644c78de45c39339c044bbd4d21932f3a31d9e",
+            "images": {
+              "start.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch0.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch1.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch2.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce"
+            },
+            "life": {
+              "engine_pid": 6956,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.094,
+              "lifetime_sha256": "0437737fbcc9079d2babab313caae0a6d401da186140d3db3ac9bd9eed1d86be"
+            }
+          },
+          "native_typing": {
+            "assertions": 109,
+            "sha256": "30cc716dc58f56c06fb47f48fb9e10886c7a8f0b98b1a48d662deb303dddaf29",
+            "images": {
+              "start.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch0.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch1.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch2.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0"
+            },
+            "life": {
+              "engine_pid": 13216,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 7.219,
+              "lifetime_sha256": "e593133235dcab51c43a1c430ad38275076bbadda812c400cd3ef84408e28e69"
+            }
+          }
+        }
+      },
+      "X02-logic": {
+        "folder": "S6-X02-logic-1797199306111332200",
+        "reports": {
+          "reboot": {
+            "assertions": 51,
+            "sha256": "9877aaedaef66e0fcc517a7dad012177348a3da9da5427102f36a9f0b8e990b5",
+            "images": {}
+          },
+          "reminder_off": {
+            "assertions": 32,
+            "sha256": "4c34a8b94129bf7e9f7ea4f5b56fd01ce473dbae8c2f2fc22011bf33ceee7241",
+            "images": {}
+          },
+          "write": {
+            "assertions": 448,
+            "sha256": "dc424fd5b7431e14c4c41ed656b97f3e3a78ef7d200a51b9c1e4fb32ca5cd555",
+            "images": {}
+          }
+        }
+      },
+      "X02-native": {
+        "folder": "S6-X02-accept-X02-1797199320052303100",
+        "reports": {
+          "native_menu": {
+            "assertions": 158,
+            "sha256": "d249623b5985f667866574fa4dce27c2b26fa06c1f09d5ac7e3ea5d5323f8711",
+            "images": {
+              "menu-active.png": "d3a4743d370989701698dc3d8e671f64940503e9fa093f9c54994b811a736004",
+              "menu-expired.png": "d8ef5d1ae57df90c8754800163a360891b827663077ab7a66e420c853817036c",
+              "menu-idle.png": "bb44e9e28e4d34e8a60fac9ecbed1771a1afa9a0bad4cd009f39e8030b2861bc",
+              "menu-large-active.png": "59459d31d568b394cb962792f89b36d2b7141fbe3f27a0a6094d99fef205cfd3",
+              "menu-large-expired.png": "2a0a827cd13feba4e4c8e1586bc03338522332de35247e59ee2819fe608ab76d",
+              "menu-large-idle.png": "17ab76fe9f15b1a94bba41de4debe4fe4c0ef72e02538033387358b9667fa6df",
+              "menu-large-paused.png": "71275c59421b4cfbec83de13e9fa70465098ceafd45eb253fee4798a115f8393",
+              "menu-large-pet-settings.png": "c2dee19cff5171b0cdf2e69dbc4249200dc723023dbf799d91e8bd6067647805",
+              "menu-large-settings.png": "42e7705c2dd8a789da176192c36f87569b4e81f24c3c4933113f14156ce5dc15",
+              "menu-paused.png": "c52053b0ba3f04b3b11ec7b7e3a5952d0bc107397e52913a8a0579ac9de02358",
+              "menu-pet-settings.png": "4e2a84e8a04075c6df687ae3b98d480e40b58fac57c886a4721b96979a0fd2b2",
+              "menu-settings.png": "85a404972fa1cba17fbd8064763df8986082640ef1b623e383881519ffcc26a0"
+            },
+            "life": {
+              "engine_pid": 4876,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 10.657,
+              "lifetime_sha256": "0e117c0087dec84e7fcce3090a1d55f438b2550f76a622d0b7066d06add19a0d"
+            }
+          },
+          "native_pet": {
+            "assertions": 72,
+            "sha256": "dda510c006b63051140dfa9967210306c7bcf857f26159853ff58504d3229001",
+            "images": {
+              "after.png": "8620b1df81ce6645c03073cee42df14f86c2092d803612475fc982807a9795dc",
+              "before.png": "f41ed8b7225dcc9a7f0e21c6a17a2eb2c49bcac00a6134d12c6772a0ffd052ed",
+              "due.png": "8ce7239a5348a2a93186282c186dba8562c2229e7d968b93d6d05a1d26a23eeb",
+              "still.png": "b3b1f8a05899dc5a0293a13aa843d4b0ff7da0ecd8c3b3e17216494a0ff916ad"
+            },
+            "life": {
+              "engine_pid": 9828,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.25,
+              "lifetime_sha256": "80ca6eedc933a7131523a541e9af20be92c87befe6b0b08b5ed1c11ccdf5f6dc"
+            }
+          },
+          "native_typing": {
+            "assertions": 77,
+            "sha256": "18cc26e54150e012f0a79f12f55f748f87e8f05b995380bfbf7d780484a8931b",
+            "images": {
+              "after.png": "4eae3de5abe2d3da4cd5c0d84458f2a04cb2ad4d3f4c9ec44cf577c73aaf4464",
+              "before.png": "b53422a2dd707eb013dbca27d2bcbefbfe94441a78fdd17b9ffe44dae86399bc",
+              "due.png": "24b250c36e524b2140a76884c61784a6f75a77fa3ed83a957f498c2771f69889",
+              "still.png": "298237d2f5655bfdb63df1465eb415853e422f8a01840c89a2012c16a0d9ab2f"
+            },
+            "life": {
+              "engine_pid": 11668,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 7.468,
+              "lifetime_sha256": "7f9e5421070b747446eaa6ba5abf1abb39cf4fa52c91b410c60f09e57a216dd8"
+            }
+          }
+        }
+      }
+    },
+    "S6-X03-cross-1797199345229454000": {
+      "X01-logic": {
+        "folder": "S6-X01-logic-1797199345379277000",
+        "reports": {
+          "from_pet": {
+            "assertions": 182,
+            "sha256": "6662b1f3d2cd29b6119e04bc4357b8d0316af36ada7d464781968468d13fc3aa",
+            "images": {}
+          },
+          "from_typing": {
+            "assertions": 50,
+            "sha256": "757b52591b93380c16e6e8451fbb53b3d1044833a82419b51ccc1e3b3ae8f53d",
+            "images": {}
+          },
+          "legacy": {
+            "assertions": 27,
+            "sha256": "ce815dcf316bd6a23cd89d7496564c7885b653400c3302eda7cc4f88088ee9f2",
+            "images": {}
+          },
+          "legacy_reboot": {
+            "assertions": 24,
+            "sha256": "851fe782d7cb07bf5c4e2d26932987fa47fdb42c036a1538b25ca98d4df7a8a4",
+            "images": {}
+          },
+          "matrix": {
+            "assertions": 22,
+            "sha256": "b0c3426ff89799dc4a8de389651d3560032e0bb64c775902cd1548f0d3d9c058",
+            "images": {}
+          },
+          "write": {
+            "assertions": 337,
+            "sha256": "a0b8abccdb5f8a0b3cc8319fcac603b2bedb20e4bf4e44004db3714c6f6c39ed",
+            "images": {}
+          }
+        }
+      },
+      "X01-native": {
+        "folder": "S6-X01-accept-X01-1797199369959163300",
+        "reports": {
+          "native_pet": {
+            "assertions": 104,
+            "sha256": "82e519d3d05525178884b56e9a644c78de45c39339c044bbd4d21932f3a31d9e",
+            "images": {
+              "start.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch0.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch1.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch2.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce"
+            },
+            "life": {
+              "engine_pid": 22360,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.547,
+              "lifetime_sha256": "9522e5a124687f49b3c1a4530b6b8cd931b93ef20d1bf6effc473d47c68344f1"
+            }
+          },
+          "native_typing": {
+            "assertions": 109,
+            "sha256": "30cc716dc58f56c06fb47f48fb9e10886c7a8f0b98b1a48d662deb303dddaf29",
+            "images": {
+              "start.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch0.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0",
+              "switch1.png": "69a657c353b0e1e77a96426c6b5048da6d23ef1542ff6f50d6b5d9c2b6c523ce",
+              "switch2.png": "8ce1e0f5dbe53f0f8b389de7ecf1942869bf458c43e1ac7bfa6a550f1ba3d2d0"
+            },
+            "life": {
+              "engine_pid": 7788,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.625,
+              "lifetime_sha256": "cb31a606c3ad71e0ece8934e17445c32a744a791790e1fdfd61a2fb2844ab4fd"
+            }
+          }
+        }
+      },
+      "X02-logic": {
+        "folder": "S6-X02-logic-1797199383862600700",
+        "reports": {
+          "reboot": {
+            "assertions": 51,
+            "sha256": "9877aaedaef66e0fcc517a7dad012177348a3da9da5427102f36a9f0b8e990b5",
+            "images": {}
+          },
+          "reminder_off": {
+            "assertions": 32,
+            "sha256": "4c34a8b94129bf7e9f7ea4f5b56fd01ce473dbae8c2f2fc22011bf33ceee7241",
+            "images": {}
+          },
+          "write": {
+            "assertions": 448,
+            "sha256": "dc424fd5b7431e14c4c41ed656b97f3e3a78ef7d200a51b9c1e4fb32ca5cd555",
+            "images": {}
+          }
+        }
+      },
+      "X02-native": {
+        "folder": "S6-X02-accept-X02-1797199398069735900",
+        "reports": {
+          "native_menu": {
+            "assertions": 158,
+            "sha256": "d249623b5985f667866574fa4dce27c2b26fa06c1f09d5ac7e3ea5d5323f8711",
+            "images": {
+              "menu-active.png": "d3a4743d370989701698dc3d8e671f64940503e9fa093f9c54994b811a736004",
+              "menu-expired.png": "d8ef5d1ae57df90c8754800163a360891b827663077ab7a66e420c853817036c",
+              "menu-idle.png": "bb44e9e28e4d34e8a60fac9ecbed1771a1afa9a0bad4cd009f39e8030b2861bc",
+              "menu-large-active.png": "59459d31d568b394cb962792f89b36d2b7141fbe3f27a0a6094d99fef205cfd3",
+              "menu-large-expired.png": "2a0a827cd13feba4e4c8e1586bc03338522332de35247e59ee2819fe608ab76d",
+              "menu-large-idle.png": "17ab76fe9f15b1a94bba41de4debe4fe4c0ef72e02538033387358b9667fa6df",
+              "menu-large-paused.png": "71275c59421b4cfbec83de13e9fa70465098ceafd45eb253fee4798a115f8393",
+              "menu-large-pet-settings.png": "c2dee19cff5171b0cdf2e69dbc4249200dc723023dbf799d91e8bd6067647805",
+              "menu-large-settings.png": "42e7705c2dd8a789da176192c36f87569b4e81f24c3c4933113f14156ce5dc15",
+              "menu-paused.png": "c52053b0ba3f04b3b11ec7b7e3a5952d0bc107397e52913a8a0579ac9de02358",
+              "menu-pet-settings.png": "4e2a84e8a04075c6df687ae3b98d480e40b58fac57c886a4721b96979a0fd2b2",
+              "menu-settings.png": "85a404972fa1cba17fbd8064763df8986082640ef1b623e383881519ffcc26a0"
+            },
+            "life": {
+              "engine_pid": 5104,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 10.687,
+              "lifetime_sha256": "a2acce265cc1d58fd510aa7d739613ce3bf76ec6396e45722399b132f4e39bef"
+            }
+          },
+          "native_pet": {
+            "assertions": 72,
+            "sha256": "dda510c006b63051140dfa9967210306c7bcf857f26159853ff58504d3229001",
+            "images": {
+              "after.png": "8620b1df81ce6645c03073cee42df14f86c2092d803612475fc982807a9795dc",
+              "before.png": "f41ed8b7225dcc9a7f0e21c6a17a2eb2c49bcac00a6134d12c6772a0ffd052ed",
+              "due.png": "8ce7239a5348a2a93186282c186dba8562c2229e7d968b93d6d05a1d26a23eeb",
+              "still.png": "b3b1f8a05899dc5a0293a13aa843d4b0ff7da0ecd8c3b3e17216494a0ff916ad"
+            },
+            "life": {
+              "engine_pid": 19716,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.484,
+              "lifetime_sha256": "aebce81c07902f763eada117e3083c2f2e3a0550b6fa75d37adf82fe80527e85"
+            }
+          },
+          "native_typing": {
+            "assertions": 77,
+            "sha256": "18cc26e54150e012f0a79f12f55f748f87e8f05b995380bfbf7d780484a8931b",
+            "images": {
+              "after.png": "4eae3de5abe2d3da4cd5c0d84458f2a04cb2ad4d3f4c9ec44cf577c73aaf4464",
+              "before.png": "b53422a2dd707eb013dbca27d2bcbefbfe94441a78fdd17b9ffe44dae86399bc",
+              "due.png": "24b250c36e524b2140a76884c61784a6f75a77fa3ed83a957f498c2771f69889",
+              "still.png": "298237d2f5655bfdb63df1465eb415853e422f8a01840c89a2012c16a0d9ab2f"
+            },
+            "life": {
+              "engine_pid": 25480,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 6.453,
+              "lifetime_sha256": "151e1b5bf3c7bd741a5dc65e1201e71a6934f3710b05daeba0163a2ba6dca1d4"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cross_equal": {
+    "identical_results": 14,
+    "identical_png_matching_archive": 28,
+    "archived_png": 22
+  },
+  "first_failures": {
+    "S6-X03-accept-probe-1797198950379406900/probe/result.json": {
+      "sha256": "2bb17f724d49525545db68dc4ebdb782137dbc2169fb8853f8c6fd142a712389",
+      "failed": 1,
+      "initial_examples": [
+        "inspect probe"
+      ]
+    },
+    "S6-X03-accept-regression-1797199075018705500/write/result.json": {
+      "sha256": "ce50a560b3e1f5219ea06a20d20cfd94ef75de75c9eb0399d752099a45e3057f",
+      "failed": 6,
+      "initial_examples": [
+        "a body tap uses only the poke response",
+        "actual temporary outing begins",
+        "actual HWND away from home during outing",
+        "temporary stop does not overwrite either saved position",
+        "margins refer to home, not temporary stop",
+        "home anchor and legacy geometry unchanged"
+      ]
+    },
+    "S6-X03-legacy-1797199557969980600/s6_pet_gesture_test/s6_pet_gesture_test.json": {
+      "sha256": "c240a216f6b85ef111ee526f1d2243eb1c43617e0b59cf1d911d307de75d61d2",
+      "failed": 248,
+      "initial_examples": [
+        "cushion receives down",
+        "dpi=96 delta=0 dispatch count",
+        "cushion receives down",
+        "dpi=96 delta=1 dispatch count",
+        "cushion receives down",
+        "dpi=96 delta=3 dispatch count"
+      ]
+    },
+    "S6-X03-typing-1797199727971584700/T11/result.json": {
+      "sha256": "df96c7f660077bf0720d06ad5784e973e688a04e73296506077608777850a2d5",
+      "failed": 6,
+      "initial_examples": [
+        "claude:true:asleep",
+        "claude:false:asleep",
+        "fog:true:asleep",
+        "fog:false:asleep",
+        "deepseek:true:asleep",
+        "deepseek:false:asleep"
+      ]
+    },
+    "S6-X03-render-1797199808736387500/T15b/result.json": {
+      "sha256": "fb62549c4c76cc36227e1bc6d44e03a26a4817819cde66e235359156e4bb6827",
+      "failed": 1,
+      "initial_examples": [
+        "claude:ground 150/claude/reduced/cloud"
+      ],
+      "changed": [
+        {
+          "before": {
+            "case": "150/claude/reduced/cloud",
+            "sha256": "407d8fd1c3dd58f597d4c1ab1cb1ea89de2dcdc1402521ee3b4221f1d3564170",
+            "size": "(402, 423)"
+          },
+          "got": {
+            "case": "150/claude/reduced/cloud",
+            "sha256": "6f0ab748a0ffebb6453b6ad099ab3050e19b304cd848623895c556604c1375bf",
+            "size": "(402, 423)"
+          }
+        }
+      ],
+      "alpha_changed": 0,
+      "tip": 0.301214843988419,
+      "life": true
+    }
+  },
+  "P02_previous": {
+    "S6-X03-legacy-1797199557969980600/before-gesture.gd": "d50c8718ccbfaf69ef4c47ea8a207524a6299dcc5add7a117b28702f412eedd0"
+  },
+  "replays": {
+    "legacy": {
+      "S6-X03-legacy-1797199619534049600": {
+        "sum": 4145,
+        "reports": {
+          "s5_typing_test": {
+            "report": "S6-X03-legacy-1797199619534049600/s5_typing_test/s5_typing_test.json",
+            "sha256": "179766c92de3123cfacff0bfb6d9f398f56738212354086ff2336d930d8f26dc",
+            "assertions": 110
+          },
+          "s6_pet_gesture_test": {
+            "report": "S6-X03-legacy-1797199619534049600/s6_pet_gesture_test/s6_pet_gesture_test.json",
+            "sha256": "fe85211562d903d88e8cd5f576ed5830a1765b155648614218aa34f022dfa322",
+            "assertions": 818,
+            "thresholds": {
+              "120": 5.0,
+              "144": 6.0,
+              "168": 7.0,
+              "192": 8.0,
+              "240": 10.0,
+              "96": 4.0
+            }
+          },
+          "s6_pet_sleep_test": {
+            "report": "S6-X03-legacy-1797199619534049600/s6_pet_sleep_test/s6_pet_sleep_test.json",
+            "sha256": "f74a0f81fdf2b4f76c1dbf1d2796de363538ee2e6cfedc18036328da3bfdab35",
+            "assertions": 1999
+          },
+          "s6_pet_bed_test": {
+            "report": "S6-X03-legacy-1797199619534049600/s6_pet_bed_test/s6_pet_bed_test.json",
+            "sha256": "b547bc1bbab183ea8725840dde45527370678ba0f2788b3627763ce0427b4d81",
+            "assertions": 1218
+          }
+        }
+      },
+      "S6-X03-legacy-1797199642201854000": {
+        "sum": 4145,
+        "reports": {
+          "s5_typing_test": {
+            "report": "S6-X03-legacy-1797199642201854000/s5_typing_test/s5_typing_test.json",
+            "sha256": "179766c92de3123cfacff0bfb6d9f398f56738212354086ff2336d930d8f26dc",
+            "assertions": 110
+          },
+          "s6_pet_gesture_test": {
+            "report": "S6-X03-legacy-1797199642201854000/s6_pet_gesture_test/s6_pet_gesture_test.json",
+            "sha256": "fe85211562d903d88e8cd5f576ed5830a1765b155648614218aa34f022dfa322",
+            "assertions": 818,
+            "thresholds": {
+              "120": 5.0,
+              "144": 6.0,
+              "168": 7.0,
+              "192": 8.0,
+              "240": 10.0,
+              "96": 4.0
+            }
+          },
+          "s6_pet_sleep_test": {
+            "report": "S6-X03-legacy-1797199642201854000/s6_pet_sleep_test/s6_pet_sleep_test.json",
+            "sha256": "f74a0f81fdf2b4f76c1dbf1d2796de363538ee2e6cfedc18036328da3bfdab35",
+            "assertions": 1999
+          },
+          "s6_pet_bed_test": {
+            "report": "S6-X03-legacy-1797199642201854000/s6_pet_bed_test/s6_pet_bed_test.json",
+            "sha256": "b547bc1bbab183ea8725840dde45527370678ba0f2788b3627763ce0427b4d81",
+            "assertions": 1218
+          }
+        }
+      }
+    },
+    "safety": {
+      "S6-X03-safety-1797199665650667000": {
+        "sum": 14329,
+        "reports": {
+          "P10": {
+            "report": "S6-P10-sim-1797199665797424200/result.json",
+            "sha256": "5bcbeb5102e7672106a1f8204109049c77048a58416d35544fbceefe075143aa",
+            "assertions": 1044
+          },
+          "P11": {
+            "report": "S6-P11-sim-1797199685430487200/result.json",
+            "sha256": "33b0007a300ed98d4818a2b2b0f0fda519f92f5a400bea49b6555c859850793e",
+            "assertions": 1143
+          },
+          "P11-pieces": {
+            "report": "S6-P11-pieces-sim-1797199691811103400/result.json",
+            "sha256": "8407bb657b9b2f008ae28114c2531c7e342836d3be3e20fbdbe9f13ccf68eb84",
+            "assertions": 1785
+          },
+          "P12": {
+            "report": "S6-P12-complete-sim-1797199704622685900/result.json",
+            "sha256": "54d75b71b345e76b79815db33a1cf0636526339cc1d96190d82d06cba7a8e93d",
+            "assertions": 423
+          },
+          "W03": {
+            "report": "S6-W03-sim-1797199710921577200/result.json",
+            "sha256": "e002ca56142ee4e6a379a84b77e2857926ed1206397aba68c27ae63e1273fd0a",
+            "assertions": 2995
+          },
+          "W05": {
+            "report": "S6-W05-sim-1797199718216778000/result.json",
+            "sha256": "4bce7568b89924342ae6c6f5a31a39dabd14856022e7bce9827f98a04f12def8",
+            "assertions": 6939
+          }
+        }
+      }
+    },
+    "typing": {
+      "S6-X03-typing-1797199769297006800": {
+        "sum": 9636,
+        "reports": {
+          "T11": {
+            "report": "S6-T12-cadence-1797199769448328000/result.json",
+            "sha256": "4a034d22ffb714f7e33937a5262030ff0043231176b024734e13eeac6de004f0",
+            "assertions": 7273
+          },
+          "T12": {
+            "report": "S6-X03-typing-1797199769297006800/T12/result.json",
+            "sha256": "85cc1ce2b8cdd298e5b34a2914fb2065b45ac44c5a03a04765e57b3cc1091de6",
+            "assertions": 1095
+          },
+          "T13": {
+            "report": "S6-X03-typing-1797199769297006800/T13/result.json",
+            "sha256": "e6273c85bb04b6eac3f1256f1c0ca17f6d9b09995717391e634faf0cd398083c",
+            "assertions": 715
+          },
+          "T14": {
+            "report": "S6-X03-typing-1797199769297006800/T14/result.json",
+            "sha256": "a24c7982392d76e02d02eeb0bee5d61aa7a7f064981b127ca051156bc8e1acfb",
+            "assertions": 553
+          }
+        }
+      },
+      "S6-X03-typing-1797199788590783100": {
+        "sum": 9636,
+        "reports": {
+          "T11": {
+            "report": "S6-T12-cadence-1797199788742145800/result.json",
+            "sha256": "4a034d22ffb714f7e33937a5262030ff0043231176b024734e13eeac6de004f0",
+            "assertions": 7273
+          },
+          "T12": {
+            "report": "S6-X03-typing-1797199788590783100/T12/result.json",
+            "sha256": "85cc1ce2b8cdd298e5b34a2914fb2065b45ac44c5a03a04765e57b3cc1091de6",
+            "assertions": 1095
+          },
+          "T13": {
+            "report": "S6-X03-typing-1797199788590783100/T13/result.json",
+            "sha256": "e6273c85bb04b6eac3f1256f1c0ca17f6d9b09995717391e634faf0cd398083c",
+            "assertions": 715
+          },
+          "T14": {
+            "report": "S6-X03-typing-1797199788590783100/T14/result.json",
+            "sha256": "a24c7982392d76e02d02eeb0bee5d61aa7a7f064981b127ca051156bc8e1acfb",
+            "assertions": 553
+          }
+        }
+      }
+    },
+    "render": {
+      "S6-X03-render-1797199935647539500": {
+        "sum": 2614,
+        "reports": {
+          "T15b": {
+            "report": "S6-X03-render-1797199935647539500/T15b/result.json",
+            "sha256": "6e2bf9137c6250fd7ae8ed93ef0897280b876a9198d5b99b0d86a84a42bf4c21",
+            "assertions": 2614,
+            "alpha_changed": 0,
+            "alpha_compared": 46411344,
+            "max_tip_error": 0.301214843988419,
+            "samples": 324,
+            "changed": [],
+            "life": {
+              "engine_pid": 13248,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 27.453,
+              "lifetime_sha256": "d5e9cf700328cb0d4b57ca8c7f0f669abc497568dfa57b49aa1a5d0b69674a92"
+            },
+            "rgb_alpha_sha_matches": 324
+          }
+        }
+      },
+      "S6-X03-render-1797199963417351000": {
+        "sum": 2614,
+        "reports": {
+          "T15b": {
+            "report": "S6-X03-render-1797199963417351000/T15b/result.json",
+            "sha256": "6e2bf9137c6250fd7ae8ed93ef0897280b876a9198d5b99b0d86a84a42bf4c21",
+            "assertions": 2614,
+            "alpha_changed": 0,
+            "alpha_compared": 46411344,
+            "max_tip_error": 0.301214843988419,
+            "samples": 324,
+            "changed": [],
+            "life": {
+              "engine_pid": 6380,
+              "exit_code": 0,
+              "desktop_closed": true,
+              "elapsed": 27.375,
+              "lifetime_sha256": "06746a8876d5b9c7a7270132954f5ff070553f4a2eb2e8ed54fb9a32cbc399f5"
+            },
+            "rgb_alpha_sha_matches": 324
+          }
+        }
+      }
+    },
+    "settings": {
+      "S6-X03-settings-1797199854915703800": {
+        "sum": 2456,
+        "reports": {
+          "S6-T15a-write": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15a-write/result.json",
+            "sha256": "1b9002ffbc0f074e2a204ed7f8dd7b933fc11f743f720046847bb1971be35b81",
+            "assertions": 1852
+          },
+          "S6-T15a-rich": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15a-rich/result.json",
+            "sha256": "188b0a99f35f2087ae412ebeb528f2e4099088dc7b85dce5f5bc46e32213dc51",
+            "assertions": 13
+          },
+          "S6-T15a-simple": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15a-simple/result.json",
+            "sha256": "f4e4aadf06f1bdeed3553183eb751ffcbc2f9ea40ba84286b0c1edbfdf0c9aa8",
+            "assertions": 10
+          },
+          "S6-T15a-legacy": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15a-legacy/result.json",
+            "sha256": "df8957ff31c049f811a66595ae7f63cf7ab9ba2fa10d9e014268fa3a754492c9",
+            "assertions": 10
+          },
+          "S6-T15b-write": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15b-write/result.json",
+            "sha256": "6b1e7642a45c97329a72d6b492d38df365f78eda7d8c41b1bf0c6af97137d1e5",
+            "assertions": 362
+          },
+          "S6-T15b-sport": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15b-sport/result.json",
+            "sha256": "abfda322e83888989568f980e08d575d376aad0bc9fc760330258d5cec0c6c4e",
+            "assertions": 13
+          },
+          "S6-T15b-cloud": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15b-cloud/result.json",
+            "sha256": "d6115098944cf9a01c316d8de83e5fa230646f2a1d3e434bd5792a1472c7c9ba",
+            "assertions": 10
+          },
+          "S6-T15b-legacy": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15b-legacy/result.json",
+            "sha256": "df8957ff31c049f811a66595ae7f63cf7ab9ba2fa10d9e014268fa3a754492c9",
+            "assertions": 10
+          },
+          "S6-T15c-write": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15c-write/result.json",
+            "sha256": "b6642f635473d9e3f4623aab6aac2527b19ac4c3cd66fc2f5555740371165a2f",
+            "assertions": 134
+          },
+          "S6-T15c-feather": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15c-feather/result.json",
+            "sha256": "1a524a2e4d53ae433e13361fe3c6968cd83486089c0e4290af9075c6410dfa29",
+            "assertions": 16
+          },
+          "S6-T15c-paw": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15c-paw/result.json",
+            "sha256": "823c82fb29cb956db132ba170379401ac6f2d1138011081ecb0a9ac607b86fee",
+            "assertions": 13
+          },
+          "S6-T15c-legacy": {
+            "report": "S6-X03-settings-1797199854915703800/S6-T15c-legacy/result.json",
+            "sha256": "edc39562a5796b6221490de48f7ab916d7da0b6e692f0f8e295b7eb15a590dfa",
+            "assertions": 13
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "first_successful_round_by_group": {
+      "legacy": 4145,
+      "safety": 14329,
+      "typing": 9636,
+      "render": 2614,
+      "settings": 2456
+    },
+    "X01_per_round": 855,
+    "X02_per_round": 838,
+    "native_regression_per_round": 107,
+    "historic": 3639,
+    "without_repeats_or_investigations": 38619,
+    "with_successful_repeats_only": 56814
+  },
+  "focused": {
+    "folder": "S6-X03-focus150-1797199929688554000",
+    "sample_count": 54,
+    "assertions": 441,
+    "raw": {
+      "idle-cloud.rgba": "39ff94a33c37cfd57f6ebf426462b8952c4a5e5d42476e7fd46c6fbc3327c85c",
+      "idle-sport.rgba": "7a211083d21528712c3d73902fffc522d06a180b808f53f9624c3ec4a6bc0106",
+      "idle-wood.rgba": "2f1e29978d79d59f8cd8510975e03c49bd7bc94cca3e91a545f9b295e8257b9a",
+      "left-cloud.rgba": "ae69b0630696000c4806da61925173622423b89196c016529f7e6362668785c2",
+      "left-sport.rgba": "e5be01d8c28bcb3940283c1521a2a2e0e004aa59cf2138ff835e73474dca79c6",
+      "left-wood.rgba": "f1844d747dff36aab645089635180b8d3cf3cfa9c2596fa2ac673051bd82c2b6",
+      "mouse-cloud.rgba": "8cfd2aaf1abadbb251c47064cd69d8f3ccb32e39fb65329eb19a18792a79a8a1",
+      "mouse-sport.rgba": "488c8c7ec26332ae3648356ddcd5a52a897866313ecdbf9cedd1fa978df0af13",
+      "mouse-wood.rgba": "ef63610d6e445c5dcd18b801c290497a58a39524770d9d9e54a7cde989834640",
+      "reduced-cloud.rgba": "407d8fd1c3dd58f597d4c1ab1cb1ea89de2dcdc1402521ee3b4221f1d3564170",
+      "reduced-sport.rgba": "4e70c300e6f786a1a26713532ab5345c182bd8e9ab5c6db63f7705552f4758ad",
+      "reduced-wood.rgba": "1459da4a38f6cc683521e3cfdbd5fff6eb871046e8f7ae3308de11198f576439",
+      "right-cloud.rgba": "510bf756cbf3503785ac99e59546107b92994793750d4a30f20ace6f61cf4835",
+      "right-sport.rgba": "5fc0aee23f6c7878c0b77639e11c5c3d50850e16a416c9954e7c1d433adfb87c",
+      "right-wood.rgba": "299c4568983b6cece02ee281c6ec8e925b4dfa04b0c1b9241dbaf13f497826e2",
+      "sleep-cloud.rgba": "1d73be3b503d92e41ebd8ec8047f0fd54d4497f339aeb6bc399ae70a185ecfa4",
+      "sleep-sport.rgba": "3aee457259796e382e8dc2f5756f80741839de8e5c9641ae4c9482ad55159814",
+      "sleep-wood.rgba": "96c65ba048f2ac606b4f1c319fa7f4bc7289647c8682ce4630cae67addffa333"
+    },
+    "life": {
+      "engine_pid": 11296,
+      "exit_code": 0,
+      "desktop_closed": true,
+      "elapsed": 5.641,
+      "lifetime_sha256": "130595df087fa29fb35c33b70b2b12c610eebbde58a2c1d635cbb159da4dfcf7"
+    }
+  },
+  "rechecked_after_both_fixtures": {
+    "folder": "S6-X03-finalcheck-1797200010734539400",
+    "formal_exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "separate_godot": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "separate_typing": {
+      "status": "checked",
+      "images": 29
+    }
+  }
+}

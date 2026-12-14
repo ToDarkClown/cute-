@@ -1,0 +1,679 @@
+{
+  "results": {
+    "T15a-write": {
+      "paths": [
+        "tmp/checks/S6-T15a-write-1797191584358226200/result.json",
+        "tmp/checks/S6-T15a-write-1797191708552346400/result.json"
+      ],
+      "assertions_each": 1852,
+      "identical": true,
+      "failures": [],
+      "traces": [
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "claude",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "claude",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "fog",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "fog",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.0,
+          "level": "simple",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": false,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 0,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "standard",
+          "precise": true,
+          "wheel": 0
+        },
+        {
+          "actor": "deepseek",
+          "glints": 8,
+          "labels": 0,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": false,
+          "wheel": 4
+        },
+        {
+          "actor": "deepseek",
+          "glints": 8,
+          "labels": 4,
+          "lean": 0.999999999999979,
+          "level": "rich",
+          "precise": true,
+          "wheel": 4
+        }
+      ]
+    },
+    "T15a-rich": {
+      "paths": [
+        "tmp/checks/S6-T15a-rich-1797191589466924000/result.json",
+        "tmp/checks/S6-T15a-rich-1797191716276575600/result.json"
+      ],
+      "assertions_each": 13,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-simple": {
+      "paths": [
+        "tmp/checks/S6-T15a-simple-1797191593470331800/result.json",
+        "tmp/checks/S6-T15a-simple-1797191722921478100/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-legacy": {
+      "paths": [
+        "tmp/checks/S6-T15a-legacy-1797191597391092600/result.json",
+        "tmp/checks/S6-T15a-legacy-1797191729050870600/result.json"
+      ],
+      "assertions_each": 10,
+      "identical": true,
+      "failures": []
+    },
+    "T15a-menu": {
+      "paths": [
+        "tmp/checks/S6-T15a-menu-1797191601291409300/result.json",
+        "tmp/checks/S6-T15a-menu-1797191734116513100/result.json"
+      ],
+      "assertions_each": 50,
+      "identical": true,
+      "failures": [],
+      "windows": [
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 488.0)]",
+          "size": "(364, 532)",
+          "state": "standard"
+        },
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 488.0)]",
+          "size": "(364, 532)",
+          "state": "simple"
+        },
+        {
+          "row": "[P: (24.0, 453.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 488.0)]",
+          "size": "(364, 532)",
+          "state": "rich"
+        },
+        {
+          "row": "[P: (24.0, 460.0), S: (316.0, 30.0)]",
+          "scroll": "[P: (24.0, 22.0), S: (316.0, 488.0)]",
+          "size": "(364, 532)",
+          "state": "large"
+        }
+      ],
+      "pages": {
+        "menu-standard.png": "6d5f987cb5623a9054cca2d1de6c584128c74e2b1e1eb1dc2431e737d57e5b47",
+        "menu-simple.png": "5b56261f4d36ca02d35f8cd4bc330dbb089d9808d392c2eb7da3ddafebb888a9",
+        "menu-rich.png": "6f7ff49ad955ee4d4aaf1cc91b2fac6a8a61ce6a2b9924635e7a8086a1e83e2a",
+        "menu-large.png": "8710288a241692b0e7138b74c26c09aa0d9c4495bec1919a7c9577cc077b5276"
+      }
+    },
+    "T15a-native": {
+      "paths": [
+        "tmp/checks/S6-T15a-native-1797191608116765200/result.json",
+        "tmp/checks/S6-T15a-native-1797191741718959300/result.json"
+      ],
+      "assertions_each": 519,
+      "identical": true,
+      "failures": [],
+      "poses": 72,
+      "glints": 15,
+      "pages": {
+        "press.png": "989f8191691dbf2c09221ff278e5bbc92c07078e4c6ccb3f8c94a3e9b211e4ea",
+        "rhythm.png": "7fa620bc99dc062e96b73d6ed213333ecfa08bab753b5c5c5480261a957ac0a4",
+        "burst.png": "5f085a28d61f4fe8617ec25191316b9d0796372347c7877fbf4da52f6960cb1c",
+        "quiet.png": "f2210bbf92b107098758cbe62304425a4f69a2e803478bc1e30613520634473c"
+      }
+    },
+    "T14-logic": {
+      "paths": [
+        "tmp/checks/S6-T14-logic-1797191616992496200/result.json",
+        "tmp/checks/S6-T14-logic-1797191750742954100/result.json"
+      ],
+      "assertions_each": 553,
+      "identical": true,
+      "failures": [],
+      "outline": [
+        [
+          72.0,
+          10.0
+        ],
+        [
+          195.0,
+          10.0
+        ],
+        [
+          222.0,
+          105.0
+        ],
+        [
+          241.0,
+          145.0
+        ],
+        [
+          241.0,
+          198.0
+        ],
+        [
+          227.0,
+          243.0
+        ],
+        [
+          58.0,
+          247.0
+        ],
+        [
+          43.0,
+          196.0
+        ],
+        [
+          43.0,
+          131.0
+        ]
+      ],
+      "cases": [
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "claude",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "fog",
+          "polygon": 9,
+          "scale": 3.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 0.75
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 1.5
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 2.0
+        },
+        {
+          "actor": "deepseek",
+          "polygon": 9,
+          "scale": 3.0
+        }
+      ]
+    },
+    "T14-native": {
+      "paths": [
+        "tmp/checks/S6-T14-native-1797191621181460400/result.json",
+        "tmp/checks/S6-T14-native-1797191755472815300/result.json"
+      ],
+      "assertions_each": 2272,
+      "identical": true,
+      "failures": [],
+      "matches_T14": true,
+      "poses": 54,
+      "solid": 494,
+      "transparent": 621,
+      "crest_peaks": [
+        12,
+        12,
+        12
+      ],
+      "pages": {
+        "tap.png": "4a936bd258d61ded228cf64e2ce55c6a635c8bbe4c9b70122512872ff7827633",
+        "stretch.png": "365e6aad921e2b1f52c6e415733f6d641199bb54c3336ae14bc517623a130f59",
+        "interrupt.png": "9348e7c61f8714903cea1546ab970015872a5b05a17c7b8054e8b58c142efac2"
+      }
+    },
+    "T14-T13": {
+      "paths": [
+        "tmp/checks/S6-T14-T13-1797191639676970300/result.json",
+        "tmp/checks/S6-T14-T13-1797191774621066800/result.json"
+      ],
+      "assertions_each": 936,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 0,
+      "samples": 90
+    },
+    "T13-logic": {
+      "paths": [
+        "tmp/checks/S6-T13-logic-1797191655211397000/result.json",
+        "tmp/checks/S6-T13-logic-1797191790670209900/result.json"
+      ],
+      "assertions_each": 715,
+      "identical": true,
+      "failures": []
+    },
+    "T14-T12": {
+      "paths": [
+        "tmp/checks/S6-T14-T12-1797191660604368100/result.json",
+        "tmp/checks/S6-T14-T12-1797191794790510700/result.json"
+      ],
+      "assertions_each": 1090,
+      "identical": true,
+      "failures": [],
+      "matches_previous": [
+        true,
+        true
+      ],
+      "controls": 96,
+      "samples": 90
+    },
+    "T12-logic": {
+      "paths": [
+        "tmp/checks/S6-T12-logic-1797191679574403100/result.json",
+        "tmp/checks/S6-T12-logic-1797191811027931400/result.json"
+      ],
+      "assertions_each": 1095,
+      "identical": true,
+      "failures": [],
+      "low_power": [
+        {
+          "actor": "claude",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "claude",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "fog",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 0.0666666666768947,
+          "power": true,
+          "ticks": 9060,
+          "updates": 3645
+        },
+        {
+          "actor": "deepseek",
+          "max_buffer": 2.46132003667299e-11,
+          "power": false,
+          "ticks": 9060,
+          "updates": 9060
+        }
+      ]
+    },
+    "T12-cadence": {
+      "paths": [
+        "tmp/checks/S6-T12-cadence-1797191686990309300/result.json",
+        "tmp/checks/S6-T12-cadence-1797191816611426300/result.json"
+      ],
+      "assertions_each": 7273,
+      "identical": true,
+      "failures": []
+    },
+    "s6_typing_actors_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797191694937567500/s6_typing_actors_test.json",
+        "tmp/checks/S6-T12-original-1797191821720435300/s6_typing_actors_test.json"
+      ],
+      "assertions_each": 219,
+      "identical": true,
+      "failures": []
+    },
+    "s5_typing_test": {
+      "paths": [
+        "tmp/checks/S6-T12-original-1797191694937567500/s5_typing_test.json",
+        "tmp/checks/S6-T12-original-1797191821720435300/s5_typing_test.json"
+      ],
+      "assertions_each": 110,
+      "identical": true,
+      "failures": []
+    }
+  },
+  "total_each": 16717,
+  "runtime": {
+    "game/scripts/garden_guard/s5_typing_view.gd": {
+      "before": "215e12db65121b515ca23ad0943398ea16a61d2f84352e6719f607feb67d0a04",
+      "after": "a6b0b9b766e28e348d59464e84c82c9978abadc1b08289792c3b12bf6cc5561a"
+    },
+    "game/scripts/garden_guard/s5_companion_view.gd": {
+      "before": "c8511e308e5136eab1165f34592a8d91beeaaaf234ba640a289854c63ec62d71",
+      "after": "7d522d9fa9215bd0b065d504bf9a77644cc5f90f093bd7d67b4ec8a900a00e88"
+    },
+    "game/scripts/garden_guard/s5_app.gd": {
+      "before": "cc24bb05c361e66137d3f2c2c5919dfa63174b3901d958c857ac058ae1ebcd92",
+      "after": "efae51f2757845c30f904b4c09aa9725f82755914fdb69317c31f627fadbc269"
+    },
+    "game/scripts/garden_guard/s5_model.gd": {
+      "before": "7d06e6803d70cc4c15ed61344f5ec1fa545777807f23a0a854ef95e50052f41f",
+      "after": "64571dd6f58726f1d49eb63ec3fcdc4c7bd72e5a29a0573aee3836987cdabca7"
+    },
+    "game/scripts/garden_guard/s5_save_store.gd": {
+      "before": "0d741c099e2b852740566432621d5d81b5f6d24f64ea5f85a0b3ebca0a2e2197",
+      "after": "14df9be1bbac11cddffaacc0bfa751fb76ba352c166a79929543d49c0582e6d5"
+    },
+    "game/scripts/garden_guard/s6_pet_menu.gd": {
+      "before": "348e659832c128e3c390c0a3c92f02ac88853cd7eadebf6848a10e2794b5b2cc",
+      "after": "ec9dd52fd84b62571bfa6fcba65c05b28f27d93b2d4e614cda7362811256ccf4"
+    }
+  },
+  "controls": {
+    "list": "tmp/checks/S6-T15a-before-1797191017046916300/protected.json",
+    "files": 423,
+    "drift": [
+      "game/scripts/garden_guard/s6_pet_menu.gd"
+    ],
+    "in_scope": [
+      "game/scripts/garden_guard/s6_pet_menu.gd"
+    ],
+    "unchanged": 422
+  },
+  "probe_scripts": {
+    "logic.gd": "9b2fb6b14bd63a637983691c54ca880633fb0f1a3c933e4c28538a62798ee323",
+    "native.gd": "dd9b1601c6e90ec1559ccf7691bc5999be138589b2389a400d65976963898973",
+    "menu.gd": "d015437193afbfeb847e586b6b57eb54e6fa32e517e55105be1be92ce012df37",
+    "proof.py": "b161a28edadb1f80f5144c2225b8b4b1d5ca828a25f437d8335d208b29eef5f3"
+  },
+  "preliminary": {
+    "S6-T15a-write-1797191178536824100": [
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike",
+      "held key no extra strike"
+    ],
+    "S6-T15a-simple-1797191503683324000": [
+      "restored mode",
+      "actual process restart simple",
+      "permission & mute independent",
+      "selected simple",
+      "selected standard",
+      "selected rich",
+      "live preference simple",
+      "clean exit"
+    ],
+    "S6-T15a-native-1797191444274998400": [
+      "Fixture parser error: specified String explicitly before final runs"
+    ],
+    "S6-T15a-native-1797191456121074700": [
+      "First visual pass: glints too close to Ctrl. Raised 12px."
+    ],
+    "S6-T15a-probe-1797191551827456400": [
+      "Failed restart on copied profile: existing profile lock unavailable. Isolated fixture valid and loads; used one test path across reboots. No production lock changes."
+    ]
+  },
+  "gate": {
+    "report": "tmp/checks/S6-T15a-gate-1797191831056043500/asset_check.json",
+    "exit": 1,
+    "errors": [
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+      },
+      {
+        "code": "unregistered_image",
+        "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+      },
+      {
+        "code": "content_drift",
+        "message": "content.json"
+      },
+      {
+        "code": "content_drift",
+        "message": "s5_rules.json"
+      },
+      {
+        "code": "guardian_refresh_data",
+        "message": "game/data/s5_balance_v2.json"
+      }
+    ],
+    "typing": {
+      "status": "checked",
+      "images": 29
+    }
+  },
+  "independent": {
+    "report": "tmp/checks/S6-T15a-resources-1797191847485067500/independent.json",
+    "errors": [],
+    "inspection": {
+      "status": "checked",
+      "animations": 387,
+      "frames": 3419,
+      "environment_notes": []
+    },
+    "art": {
+      "status": "checked",
+      "images": 29
+    },
+    "run": "run-z9qrdzcw"
+  }
+}

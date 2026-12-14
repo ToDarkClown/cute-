@@ -1,0 +1,2493 @@
+{
+  "failures": [],
+  "info": {
+    "activity": "natural",
+    "actor": "claude",
+    "area": [
+      0,
+      0,
+      3072,
+      1824
+    ],
+    "bed_use": false,
+    "display": "Windows",
+    "dt": 0.025,
+    "furniture_factor": 2.9,
+    "legacy_migrated": true,
+    "legacy_valid": true,
+    "locked": false,
+    "mode": "free",
+    "native": true,
+    "reduced": false,
+    "speed": 44.0,
+    "walk": true,
+    "window_factor": 1.0
+  },
+  "outcomes": {
+    "bed/win32_post/decorative": 12,
+    "cushion/win32_post/entry_range": 3,
+    "cushion/win32_post/travel": 9
+  },
+  "rows": [
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 52,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 53,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 49,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 49,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 48,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 46,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 46,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 44,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 44,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 42,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 42,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 42.0,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            584.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            436.5,
+            376.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 45,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 45,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0,
+      "foot_to_nominal_entry": 42.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 0.954545454545455,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        318.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 176.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 42,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 42,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.0,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 4.0,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 176.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 41,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 41,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.0,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 4.0,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          334.0
+        ]
+      ],
+      "candidate_path_px": 176.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            334.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            718.0,
+            334.0
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            570.5,
+            376.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        334.0
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "bed",
+          "id": "bed",
+          "ms": 45,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "bed",
+          "ms": 45,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.0,
+      "foot_to_nominal_entry": 176.0,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.0,
+      "home_to_seat": null,
+      "id": "bed",
+      "ideal_walk_s": 4.0,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "decorative",
+      "piece_at": [
+        452.0,
+        217.0
+      ],
+      "piece_size": [
+        237.0,
+        130.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "unavailable",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": null,
+      "seat": [],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 45,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 45,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 46,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 46,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 44,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 44,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 44,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 44,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "entry_range",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "entry_range",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": null,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 45,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 45,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "entry_range",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "entry_range",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": null,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [],
+      "candidate_path_px": 0.0,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 0,
+          "reachable": false
+        }
+      ],
+      "case": "d160",
+      "chosen": [],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 55,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 55,
+          "state": "idle"
+        }
+      ],
+      "first_motion_s": null,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": null,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": null,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "entry_range",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "nearby",
+      "post_exit": 0,
+      "predicted_gate": "entry_range",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": null,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": false,
+      "sleep_s": null,
+      "started": false,
+      "timeline": [
+        [
+          0.0,
+          "idle"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 64,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 64,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 44,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 44,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          289.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 42.0004768371582,
+      "candidates": [
+        {
+          "at": [
+            289.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            651.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            470.0,
+            377.0
+          ],
+          "path_vertices": 2,
+          "reachable": true
+        }
+      ],
+      "case": "near",
+      "chosen": [
+        289.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 46,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 46,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 42.0004768371582,
+      "foot_to_nominal_entry": 42.0004768371582,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 26.000768661499,
+      "home_to_seat": 212.601303100586,
+      "id": "cushion",
+      "ideal_walk_s": 0.954556291753596,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        318.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": true,
+      "seat": [
+        470.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 176.000106811523,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 44,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 44,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.000106811523,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": 4.00000242753462,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 1,
+      "request": true,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 176.000106811523,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 43,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 43,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.000106811523,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": 4.00000242753462,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 2,
+      "request": true,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    },
+    {
+      "arrival_s": null,
+      "board_s": null,
+      "candidate_path": [
+        [
+          423.0,
+          333.8
+        ]
+      ],
+      "candidate_path_px": 176.000106811523,
+      "candidates": [
+        {
+          "at": [
+            423.0,
+            333.8
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        },
+        {
+          "at": [
+            785.0,
+            333.8
+          ],
+          "path_vertices": 3,
+          "reachable": true
+        },
+        {
+          "at": [
+            604.0,
+            377.0
+          ],
+          "path_vertices": 1,
+          "reachable": true
+        }
+      ],
+      "case": "d160",
+      "chosen": [
+        423.0,
+        333.8
+      ],
+      "drag_px": 0,
+      "events": [
+        {
+          "down": true,
+          "grabbed": "cushion",
+          "id": "cushion",
+          "ms": 43,
+          "state": "idle"
+        },
+        {
+          "down": false,
+          "grabbed": "",
+          "id": "cushion",
+          "ms": 43,
+          "state": "desk_travel"
+        }
+      ],
+      "first_motion_s": 0.1,
+      "foot": [
+        247.0,
+        334.0
+      ],
+      "foot_to_chosen": 176.000106811523,
+      "foot_to_nominal_entry": 176.000106811523,
+      "home": [
+        263.0,
+        334.0
+      ],
+      "home_to_nominal_entry": 160.000122070313,
+      "home_to_seat": 344.428955078125,
+      "id": "cushion",
+      "ideal_walk_s": 4.00000242753462,
+      "manual": null,
+      "method": "win32_post",
+      "mid_move_s": null,
+      "outcome": "travel",
+      "piece_at": [
+        452.0,
+        206.0
+      ],
+      "piece_size": [
+        304.0,
+        142.0
+      ],
+      "policy": "screen",
+      "post_exit": 0,
+      "predicted_gate": "",
+      "press": true,
+      "release": true,
+      "repeat": 3,
+      "request": true,
+      "seat": [
+        604.0,
+        285.52
+      ],
+      "seat_reachable": true,
+      "sleep_s": null,
+      "started": true,
+      "timeline": [
+        [
+          0.0,
+          "desk_travel"
+        ]
+      ]
+    }
+  ]
+}

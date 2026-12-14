@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="92" viewBox="0 0 120 92"><defs><radialGradient id="fluff" cx=".42" cy=".34" r=".68"><stop stop-color="#fff3df" /><stop offset=".66" stop-color="#ffe3c8" /><stop offset="1" stop-color="#e9b493" /></radialGradient>
+<radialGradient id="blush"><stop stop-color="#ff9775" stop-opacity=".9" /><stop offset=".76" stop-color="#ffac84" stop-opacity=".66" /><stop offset="1" stop-color="#fb946b" stop-opacity="0" /></radialGradient>
+<g id="plume">
+ <path d="M-44 -15 Q-29 -38 1 -36 Q34 -41 47 -10 Q56 -2 53 10 Q52 14 49 12 Q52 22 40 28 Q27 37 1 37 Q-34 37 -45 24 Q-51 18 -50 11 Q-58 12 -52 0Z" fill="url(#fluff)" stroke="#5a3524" stroke-width="2.4" stroke-linejoin="round" />
+ <path d="M-50 -2 Q-47 -17 -33 -19 Q-47 -11 -47 -6 L-43 -8 Q-47 -4 -51 5 M-46 9 Q-42 18 -35 20 L-39 16 Q-24 28 -15 29 Q-28 30 -39 24 Q-47 19 -46 9 M34 -15 Q48 -9 50 1 L44 -4 L48 4 Q41 -3 34 -4 L39 -5" fill="#fff8eb" opacity=".7" />
+ <path d="M-47 8 Q-44 13 -43 13 Q-44 16 -42 18 Q-47 15 -47 8 M-38 22 Q-28 31 -17 29 L-20 25 Q-9 33 14 30 L10 32 Q33 29 39 20 L36 25 Q45 22 46 14 Q44 27 31 30 Q6 41 -23 32 Q-34 30 -38 22 M49 12 L46 6 L51 10" fill="#b46e4a" opacity=".32" />
+ <path d="M-45 -9 Q-21 -1 -9 -19 Q-3 -25 1 -22 Q15 -17 20 -11 Q30 -3 46 -8 L44 -16 Q1 -41 -45 -22Z" fill="#a9613b" opacity=".23" />
+</g>
+<g id="cheek">
+ <ellipse rx="9.5" ry="5.8" fill="url(#blush)" />
+ <path d="M-4 -1 l-1.6 2.6 M0 -1.6 L-2 1.7 M4 -1 L2.5 1.6" fill="none" stroke="#e9744c" stroke-width="1.25" stroke-linecap="round" />
+</g>
+</defs><g transform="translate(-74 -34)"><g transform="translate(134 81) rotate(0) scale(1.03 1.03)"><use xlink:href="#plume" /><use xlink:href="#cheek" transform="translate(-31 11)" /><use xlink:href="#cheek" transform="translate(31 11)" /></g></g></svg>

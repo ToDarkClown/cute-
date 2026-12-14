@@ -1,0 +1,90 @@
+{
+  "previous_gate": "tmp\\checks\\S6-T03-gate-1797178117250908500\\asset_check.json",
+  "before": [
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_bed_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_furniture_gate_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "external_path",
+      "message": "tests/s6_pet_intent_test.gd"
+    },
+    {
+      "code": "missing_reference",
+      "message": "Unsafe relative path: '../design/garden-guard/s6-pet-serial/P01/post_p01.py'"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "headless": {
+    "s6_pet_bed_test": 1218,
+    "s6_pet_furniture_gate_test": 786,
+    "s6_pet_intent_test": 1006
+  },
+  "visible": {
+    "s6_pet_bed_test": 70,
+    "s6_pet_furniture_gate_test": 150,
+    "s6_pet_intent_test": 12
+  },
+  "check_exit": 1,
+  "after": [
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_body.svg"
+    },
+    {
+      "code": "unregistered_image",
+      "message": "assets/garden_guard/s7_2b/escort_cart_garden_wheel.svg"
+    },
+    {
+      "code": "content_drift",
+      "message": "content.json"
+    },
+    {
+      "code": "content_drift",
+      "message": "s5_rules.json"
+    },
+    {
+      "code": "guardian_refresh_data",
+      "message": "game/data/s5_balance_v2.json"
+    }
+  ],
+  "reports": "tmp/checks/S6-P08a-1797178452276667300",
+  "fixture_sha256_lf": "dd8027b0fc7936d384cb4935c8f92f4cdafa47ee7f0298e7167c75b021c6bcbd",
+  "runtime": "Windows 10 / Godot 4.7.2; GARDEN_GUARD_REPORT_DIR fresh per run, --test-user, isolated APPDATA/LOCALAPPDATA/TEMP; visible: P01_PYTHON=sys.executable, P01_POST_HELPER=absolute path of design/garden-guard/s6-pet-serial/P01/post_p01.py; Win32 targeted messages only, no system cursor movement.",
+  "command": "python -B -X utf8 tools/run_s5_runtime.py TEST_NAME --timeout 90 [--visible]",
+  "exit_per_test": 0,
+  "all_godot_processes_closed_after_each": true,
+  "asset_check": "powershell -NoProfile -File tools/check.ps1 -Godot $env:GODOT_BIN -Report REPORT_DIR/asset_check.json",
+  "remaining": "2 historical cart SVGs and 3 data differences. No production changes."
+}

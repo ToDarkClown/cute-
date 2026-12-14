@@ -1,0 +1,84 @@
+{
+  "base": "b5cbafce + P01-P12/T01-T15c/W01-W03 local",
+  "deliverables": {
+    "README.md": "4ddeddd7230a6bcc906dd8fd2db93f34b4001b63175d6cf84cfd09c1e8cc4ef3",
+    "fixture.json": "bcbdb79a6c7dcda5abe42b859efc119bc1c150895c51965654151abffa1b17aa",
+    "private_list.py": "7c4525830615cd33778da902a77c67ac8c0b9fdf80099907410a4a11823e979a",
+    "reducer.py": "8f8d016b04d321428161f8cf0ac428b90ddb6b19a888e3d318db4d9bc2239fbb",
+    "round1.json": "c99e929b17d87202d1c977d6e67a825bc6b54dbe2438e3ab1b54e27d469d8e53",
+    "round2.json": "e2be76720d7802ac720b22c81b0288ee6c246ed43162eeb59e775f160a2bf4e6",
+    "run.py": "c1ed769b83200c41b02b4e794a3b282732867e406ebceaa20a231a7ac0c2528b",
+    "synthetic.json": "8b0d3a6c0c06293a36f66b2438329ae81a2ddf0f60ed9b1ac82a48cb19da05eb"
+  },
+  "raw": "tmp/checks",
+  "real_source": false,
+  "runs": {
+    "S6-W04-probe-1797195702824494600": {
+      "exit": 0,
+      "final_round": 0,
+      "native": "0dbeccd0ae679fc2632d93c852d3b35520ac54b7a654e7eb0a7200a28eb2c1b7",
+      "negative_cases": 31,
+      "source_hashes": {
+        "../W02/lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+        "../W02/policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "private_list.py": "9e9fb1c806c42d21e959f49026edc4766c72f07eaae77d5329425a0dabb31f4f",
+        "reducer.py": "1ce184bee00dc842d09798139f5f99062ed8cba69b8518ce449c656ed8c77452",
+        "run.py": "c1ed769b83200c41b02b4e794a3b282732867e406ebceaa20a231a7ac0c2528b"
+      },
+      "synthetic": "2681758114f9e1d4f491d3def25e4d40bb2d1cab410243593ada92139e863977"
+    },
+    "S6-W04-probe-1797195751360415600": {
+      "exit": 0,
+      "final_round": 1,
+      "native": "c99e929b17d87202d1c977d6e67a825bc6b54dbe2438e3ab1b54e27d469d8e53",
+      "negative_cases": 46,
+      "source_hashes": {
+        "../W02/lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+        "../W02/policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "private_list.py": "7c4525830615cd33778da902a77c67ac8c0b9fdf80099907410a4a11823e979a",
+        "reducer.py": "8f8d016b04d321428161f8cf0ac428b90ddb6b19a888e3d318db4d9bc2239fbb",
+        "run.py": "c1ed769b83200c41b02b4e794a3b282732867e406ebceaa20a231a7ac0c2528b"
+      },
+      "synthetic": "8b0d3a6c0c06293a36f66b2438329ae81a2ddf0f60ed9b1ac82a48cb19da05eb"
+    },
+    "S6-W04-probe-1797195752527726800": {
+      "exit": 0,
+      "final_round": 2,
+      "native": "e2be76720d7802ac720b22c81b0288ee6c246ed43162eeb59e775f160a2bf4e6",
+      "negative_cases": 46,
+      "source_hashes": {
+        "../W02/lab.py": "586338a6d3e2e95613231bff663699d6f7703ecafd56a53eba60b63b9465cd59",
+        "../W02/policy.py": "c88087cb8099853b1c4ae056db97382db6396167e11f80ec409d823c773f99d5",
+        "private_list.py": "7c4525830615cd33778da902a77c67ac8c0b9fdf80099907410a4a11823e979a",
+        "reducer.py": "8f8d016b04d321428161f8cf0ac428b90ddb6b19a888e3d318db4d9bc2239fbb",
+        "run.py": "c1ed769b83200c41b02b4e794a3b282732867e406ebceaa20a231a7ac0c2528b"
+      },
+      "synthetic": "8b0d3a6c0c06293a36f66b2438329ae81a2ddf0f60ed9b1ac82a48cb19da05eb"
+    }
+  },
+  "scan": {
+    "c": 1,
+    "gd": 174,
+    "hits": [],
+    "tokens": [
+      "IFolderView",
+      "UIAutomation",
+      "Shell.Application",
+      "SysListView32",
+      "LVM_GETITEM",
+      "SHGetDesktopFolder",
+      "SHELLDLL_DefView",
+      "IShellView",
+      "GetItemPosition"
+    ]
+  },
+  "scope": "Win10 blank native ListView only; no real desktop, Explorer, UIA, other process, game or input",
+  "unchanged_game_files": {
+    "s5_boss_key.gd": "572ee0fdf9f5b6a1fe35e31c23a20345d47797a130a073c930489b65f4287c02",
+    "s5_companion_view.gd": "9e4b39f1e2e0d54644e4ae68461b99bc24b37ff804cd59c3ad24b611dc6c3066",
+    "s5_pet_life.gd": "f4479999685715931ae45723bb00efd8ca6ce4086174eba0323ecae6552c7f9d",
+    "s6_desktop_furniture.gd": "5a0071dfa727294519af18329a7ce0375262e456339693b839513226d3ef2dcc",
+    "s6_desktop_space.gd": "bf8e6e8626a6ef35adde78b0784bfb4ecd446a3593bc42fe14c667b491f0340a",
+    "s6_window_glance.gd": "e78ed93f8e6f95ccdf09aeb41af98a47bc8f6afa6141fa09f2043d1e688b7cde"
+  }
+}

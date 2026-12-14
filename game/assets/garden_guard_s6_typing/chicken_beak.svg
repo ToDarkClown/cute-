@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="38" viewBox="0 0 32 38"><defs><linearGradient id="gold" x1=".27" y1="0" x2=".63" y2="1"><stop stop-color="#ffdc78" /><stop offset=".47" stop-color="#ffb747" /><stop offset="1" stop-color="#d87427" /></linearGradient>
+<linearGradient id="scarlet" x1=".28" y1=".04" x2=".62" y2=".94"><stop stop-color="#ff9764" /><stop offset=".43" stop-color="#ed7145" /><stop offset="1" stop-color="#a94125" /></linearGradient>
+<g id="wattle">
+ <path d="M0 10 C-10 9 -14 26 -6 26 Q-2 27 0 23 Q7 31 10 21 Q10 12 0 10" fill="url(#scarlet)" stroke="#76311f" stroke-width="1.9" />
+ <path d="M0 14 L0 23 M-6 16 Q-9 21 -5 22 M4 15 Q9 20 5 21" fill="none" stroke="#a53624" stroke-width="1.6" stroke-linecap="round" />
+ <path d="M-4 16 Q-9 20 -5 23 Q-4 18 -1 16 M3 17 L6 21 L7 19" fill="#ff9e66" opacity=".7" />
+</g>
+<g id="beak">
+ <path d="M-10 9 Q-1 -5 10 9 Q9 11 0 15 Q-7 12 -10 9Z" stroke="#793915" stroke-width="1.85" fill="url(#gold)" stroke-linejoin="round" />
+ <path d="M-8 9 L9 9 L0 14Z" fill="#cc631b" opacity=".73" />
+ <path d="M-7 8 Q-3 2 1 4 Q-4 5 -4 8" fill="#fff0ae" />
+</g>
+</defs><g transform="translate(-118 -76)"><g transform="translate(134 81) rotate(0) scale(1.03 1.03)"><use xlink:href="#wattle" /><use xlink:href="#beak" /></g></g></svg>

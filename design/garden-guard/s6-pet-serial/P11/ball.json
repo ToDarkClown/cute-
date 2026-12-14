@@ -1,0 +1,2169 @@
+{
+	"assertions": 1143,
+	"baseline": false,
+	"chains": [
+		{
+			"follow_steps": 51,
+			"impulses": 1,
+			"label": "claude/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 2.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 2.875
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 4.025
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(819.0, 589.0)",
+					"t": 5.6
+				}
+			],
+			"push": 11.4621858596802,
+			"range": 126.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 51,
+			"impulses": 1,
+			"label": "claude/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.875
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.025
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1071.0, 589.0)",
+					"t": 5.6
+				}
+			],
+			"push": 11.4621858596802,
+			"range": 126.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 51,
+			"impulses": 1,
+			"label": "claude/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 2.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 2.875
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(873.0, 589.0)",
+					"t": 4.025
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(819.0, 589.0)",
+					"t": 5.6
+				}
+			],
+			"push": 11.4621858596802,
+			"range": 126.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 51,
+			"impulses": 1,
+			"label": "claude/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.875
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.025
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1071.0, 589.0)",
+					"t": 5.6
+				}
+			],
+			"push": 11.4621858596802,
+			"range": 126.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bigmouth/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 123,
+			"positions": [
+				{
+					"ball": "(776, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 3.7
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(722, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 5.225
+				},
+				{
+					"ball": "(722, 542)",
+					"foot": "(822.0, 589.0)",
+					"t": 7.8
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 123.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bigmouth/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 123,
+			"positions": [
+				{
+					"ball": "(1062, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 3.7
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(1116, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 5.225
+				},
+				{
+					"ball": "(1116, 542)",
+					"foot": "(1068.0, 589.0)",
+					"t": 7.8
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 123.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bigmouth/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 123,
+			"positions": [
+				{
+					"ball": "(776, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 3.7
+				},
+				{
+					"ball": "(776, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(722, 542)",
+					"foot": "(876.0, 589.0)",
+					"t": 5.225
+				},
+				{
+					"ball": "(722, 542)",
+					"foot": "(822.0, 589.0)",
+					"t": 7.8
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 123.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bigmouth/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 123,
+			"positions": [
+				{
+					"ball": "(1062, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 3.7
+				},
+				{
+					"ball": "(1062, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(1116, 542)",
+					"foot": "(1014.0, 589.0)",
+					"t": 5.225
+				},
+				{
+					"ball": "(1116, 542)",
+					"foot": "(1068.0, 589.0)",
+					"t": 7.8
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 123.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "healer/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 117,
+			"positions": [
+				{
+					"ball": "(783, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 4.25
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 4.625
+				},
+				{
+					"ball": "(729, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 5.775
+				},
+				{
+					"ball": "(729, 542)",
+					"foot": "(828.0, 589.0)",
+					"t": 9.025
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 117.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "healer/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1056, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 4.3
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 4.675
+				},
+				{
+					"ball": "(1110, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 5.825
+				},
+				{
+					"ball": "(1110, 542)",
+					"foot": "(1063.0, 589.0)",
+					"t": 9.075
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 118.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "healer/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 117,
+			"positions": [
+				{
+					"ball": "(783, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 4.25
+				},
+				{
+					"ball": "(783, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 4.625
+				},
+				{
+					"ball": "(729, 542)",
+					"foot": "(882.0, 589.0)",
+					"t": 5.775
+				},
+				{
+					"ball": "(729, 542)",
+					"foot": "(828.0, 589.0)",
+					"t": 9.025
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 117.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "healer/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1056, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 4.3
+				},
+				{
+					"ball": "(1056, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 4.675
+				},
+				{
+					"ball": "(1110, 542)",
+					"foot": "(1009.0, 589.0)",
+					"t": 5.825
+				},
+				{
+					"ball": "(1110, 542)",
+					"foot": "(1063.0, 589.0)",
+					"t": 9.075
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 118.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "fog/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 111,
+			"positions": [
+				{
+					"ball": "(785, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 4.45
+				},
+				{
+					"ball": "(731, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 5.6
+				},
+				{
+					"ball": "(731, 542)",
+					"foot": "(834.0, 589.0)",
+					"t": 9.0
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 111.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "fog/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 111,
+			"positions": [
+				{
+					"ball": "(1053, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 4.45
+				},
+				{
+					"ball": "(1107, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 5.6
+				},
+				{
+					"ball": "(1107, 542)",
+					"foot": "(1056.0, 589.0)",
+					"t": 9.0
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 111.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "fog/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 111,
+			"positions": [
+				{
+					"ball": "(785, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(785, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 4.45
+				},
+				{
+					"ball": "(731, 542)",
+					"foot": "(888.0, 589.0)",
+					"t": 5.6
+				},
+				{
+					"ball": "(731, 542)",
+					"foot": "(834.0, 589.0)",
+					"t": 9.0
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 111.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "fog/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 111,
+			"positions": [
+				{
+					"ball": "(1053, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 4.075
+				},
+				{
+					"ball": "(1053, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 4.45
+				},
+				{
+					"ball": "(1107, 542)",
+					"foot": "(1002.0, 589.0)",
+					"t": 5.6
+				},
+				{
+					"ball": "(1107, 542)",
+					"foot": "(1056.0, 589.0)",
+					"t": 9.0
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 111.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bell/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 119,
+			"positions": [
+				{
+					"ball": "(792, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 3.05
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 3.425
+				},
+				{
+					"ball": "(738, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(738, 542)",
+					"foot": "(826.0, 589.0)",
+					"t": 6.75
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 119.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bell/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 119,
+			"positions": [
+				{
+					"ball": "(1046, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 3.05
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 3.425
+				},
+				{
+					"ball": "(1100, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(1100, 542)",
+					"foot": "(1064.0, 589.0)",
+					"t": 6.75
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 119.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bell/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 119,
+			"positions": [
+				{
+					"ball": "(792, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 3.05
+				},
+				{
+					"ball": "(792, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 3.425
+				},
+				{
+					"ball": "(738, 542)",
+					"foot": "(880.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(738, 542)",
+					"foot": "(826.0, 589.0)",
+					"t": 6.75
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 119.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "bell/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 119,
+			"positions": [
+				{
+					"ball": "(1046, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 3.05
+				},
+				{
+					"ball": "(1046, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 3.425
+				},
+				{
+					"ball": "(1100, 542)",
+					"foot": "(1010.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(1100, 542)",
+					"foot": "(1064.0, 589.0)",
+					"t": 6.75
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 119.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "longneck/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 125,
+			"positions": [
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 4.15
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 4.525
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 5.675
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(820.0, 589.0)",
+					"t": 8.525
+				}
+			],
+			"push": 16.4098930358887,
+			"range": 125.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "longneck/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 126,
+			"positions": [
+				{
+					"ball": "(1048, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.2
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(1102, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 5.725
+				},
+				{
+					"ball": "(1102, 542)",
+					"foot": "(1071.0, 589.0)",
+					"t": 8.575
+				}
+			],
+			"push": 16.4098930358887,
+			"range": 126.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "longneck/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 125,
+			"positions": [
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 4.15
+				},
+				{
+					"ball": "(791, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 4.525
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(874.0, 589.0)",
+					"t": 5.675
+				},
+				{
+					"ball": "(737, 542)",
+					"foot": "(820.0, 589.0)",
+					"t": 8.525
+				}
+			],
+			"push": 16.4098930358887,
+			"range": 125.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "longneck/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 126,
+			"positions": [
+				{
+					"ball": "(1048, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.2
+				},
+				{
+					"ball": "(1048, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.575
+				},
+				{
+					"ball": "(1102, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 5.725
+				},
+				{
+					"ball": "(1102, 542)",
+					"foot": "(1071.0, 589.0)",
+					"t": 8.575
+				}
+			],
+			"push": 16.4098930358887,
+			"range": 126.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "deepseek/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 121,
+			"positions": [
+				{
+					"ball": "(796, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 2.575
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 2.95
+				},
+				{
+					"ball": "(742, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 4.1
+				},
+				{
+					"ball": "(742, 542)",
+					"foot": "(824.0, 589.0)",
+					"t": 5.85
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 121.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "deepseek/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 122,
+			"positions": [
+				{
+					"ball": "(1043, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 2.6
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 2.975
+				},
+				{
+					"ball": "(1097, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 4.125
+				},
+				{
+					"ball": "(1097, 542)",
+					"foot": "(1067.0, 589.0)",
+					"t": 5.875
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 122.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "deepseek/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 121,
+			"positions": [
+				{
+					"ball": "(796, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 2.575
+				},
+				{
+					"ball": "(796, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 2.95
+				},
+				{
+					"ball": "(742, 542)",
+					"foot": "(878.0, 589.0)",
+					"t": 4.1
+				},
+				{
+					"ball": "(742, 542)",
+					"foot": "(824.0, 589.0)",
+					"t": 5.85
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 121.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "deepseek/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 122,
+			"positions": [
+				{
+					"ball": "(1043, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 2.6
+				},
+				{
+					"ball": "(1043, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 2.975
+				},
+				{
+					"ball": "(1097, 542)",
+					"foot": "(1013.0, 589.0)",
+					"t": 4.125
+				},
+				{
+					"ball": "(1097, 542)",
+					"foot": "(1067.0, 589.0)",
+					"t": 5.875
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 122.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "mushroom/nearby/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 114,
+			"positions": [
+				{
+					"ball": "(788, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 4.7
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 5.075
+				},
+				{
+					"ball": "(734, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 6.225
+				},
+				{
+					"ball": "(734, 542)",
+					"foot": "(831.0, 589.0)",
+					"t": 10.025
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 114.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "mushroom/nearby/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 115,
+			"positions": [
+				{
+					"ball": "(1051, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 4.775
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 5.15
+				},
+				{
+					"ball": "(1105, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 6.3
+				},
+				{
+					"ball": "(1105, 542)",
+					"foot": "(1060.0, 589.0)",
+					"t": 10.1
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 115.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "mushroom/screen/-1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 114,
+			"positions": [
+				{
+					"ball": "(788, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 4.7
+				},
+				{
+					"ball": "(788, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 5.075
+				},
+				{
+					"ball": "(734, 542)",
+					"foot": "(885.0, 589.0)",
+					"t": 6.225
+				},
+				{
+					"ball": "(734, 542)",
+					"foot": "(831.0, 589.0)",
+					"t": 10.025
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 114.0,
+			"rolled": -54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "mushroom/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 115,
+			"positions": [
+				{
+					"ball": "(1051, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 4.775
+				},
+				{
+					"ball": "(1051, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 5.15
+				},
+				{
+					"ball": "(1105, 542)",
+					"foot": "(1006.0, 589.0)",
+					"t": 6.3
+				},
+				{
+					"ball": "(1105, 542)",
+					"foot": "(1060.0, 589.0)",
+					"t": 10.1
+				}
+			],
+			"push": 9.48310375213623,
+			"range": 115.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 54,
+			"impulses": 1,
+			"label": "claude/screen/1/0.5/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 88,
+			"positions": [
+				{
+					"ball": "(945, 458)",
+					"foot": "(893.5, 504.5)",
+					"t": 0.025
+				},
+				{
+					"ball": "(945, 458)",
+					"foot": "(893.5, 504.5)",
+					"t": 0.5
+				},
+				{
+					"ball": "(945, 458)",
+					"foot": "(927.5, 504.5)",
+					"t": 2.4
+				},
+				{
+					"ball": "(945, 458)",
+					"foot": "(927.5, 504.5)",
+					"t": 2.775
+				},
+				{
+					"ball": "(999, 458)",
+					"foot": "(927.5, 504.5)",
+					"t": 3.925
+				},
+				{
+					"ball": "(999, 458)",
+					"foot": "(981.5, 504.5)",
+					"t": 6.725
+				}
+			],
+			"push": 11.0498781204224,
+			"range": 88.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 108,
+			"impulses": 1,
+			"label": "claude/screen/1/0.5/192/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 144,
+			"positions": [
+				{
+					"ball": "(945, 411)",
+					"foot": "(893.5, 504.5)",
+					"t": 0.025
+				},
+				{
+					"ball": "(945, 411)",
+					"foot": "(893.5, 504.5)",
+					"t": 0.5
+				},
+				{
+					"ball": "(945, 411)",
+					"foot": "(929.5, 504.5)",
+					"t": 2.45
+				},
+				{
+					"ball": "(945, 411)",
+					"foot": "(929.5, 504.5)",
+					"t": 2.825
+				},
+				{
+					"ball": "(1053, 411)",
+					"foot": "(929.5, 504.5)",
+					"t": 3.975
+				},
+				{
+					"ball": "(1053, 411)",
+					"foot": "(1037.5, 504.5)",
+					"t": 9.2
+				}
+			],
+			"push": 27.0474624633789,
+			"range": 144.0,
+			"rolled": 108,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 51,
+			"impulses": 1,
+			"label": "claude/screen/1/1.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.5
+				},
+				{
+					"ball": "(1047, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 2.875
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1017.0, 589.0)",
+					"t": 4.025
+				},
+				{
+					"ball": "(1101, 542)",
+					"foot": "(1071.0, 589.0)",
+					"t": 5.6
+				}
+			],
+			"push": 11.4621858596802,
+			"range": 126.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 100,
+			"impulses": 1,
+			"label": "claude/screen/1/1.0/192/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 164,
+			"positions": [
+				{
+					"ball": "(1047, 495)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1047, 495)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1047, 495)",
+					"foot": "(1014.0, 589.0)",
+					"t": 2.425
+				},
+				{
+					"ball": "(1047, 495)",
+					"foot": "(1014.0, 589.0)",
+					"t": 2.8
+				},
+				{
+					"ball": "(1155, 495)",
+					"foot": "(1014.0, 589.0)",
+					"t": 3.95
+				},
+				{
+					"ball": "(1155, 495)",
+					"foot": "(1122.0, 589.0)",
+					"t": 6.775
+				}
+			],
+			"push": 9.0707950592041,
+			"range": 177.0,
+			"rolled": 108,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 35,
+			"impulses": 1,
+			"label": "claude/screen/1/2.0/96/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 111,
+			"positions": [
+				{
+					"ball": "(1252, 711)",
+					"foot": "(1048.0, 758.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1252, 711)",
+					"foot": "(1048.0, 758.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1252, 711)",
+					"foot": "(1193.0, 758.0)",
+					"t": 2.525
+				},
+				{
+					"ball": "(1252, 711)",
+					"foot": "(1193.0, 758.0)",
+					"t": 2.9
+				},
+				{
+					"ball": "(1306, 711)",
+					"foot": "(1193.0, 758.0)",
+					"t": 4.05
+				},
+				{
+					"ball": "(1306, 711)",
+					"foot": "(1247.0, 758.0)",
+					"t": 5.05
+				}
+			],
+			"push": 10.1840295791626,
+			"range": 199.0,
+			"rolled": 54,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 60,
+			"impulses": 1,
+			"label": "claude/screen/1/2.0/192/73",
+			"look": 0.0669609382748604,
+			"moving_steps": 136,
+			"positions": [
+				{
+					"ball": "(1252, 664)",
+					"foot": "(1048.0, 758.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1252, 664)",
+					"foot": "(1048.0, 758.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1252, 664)",
+					"foot": "(1193.0, 758.0)",
+					"t": 2.525
+				},
+				{
+					"ball": "(1252, 664)",
+					"foot": "(1193.0, 758.0)",
+					"t": 2.9
+				},
+				{
+					"ball": "(1360, 664)",
+					"foot": "(1193.0, 758.0)",
+					"t": 4.05
+				},
+				{
+					"ball": "(1360, 664)",
+					"foot": "(1301.0, 758.0)",
+					"t": 5.675
+				}
+			],
+			"push": 10.9674158096313,
+			"range": 253.0,
+			"rolled": 108,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"desk_travel",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		},
+		{
+			"follow_steps": 0,
+			"impulses": 1,
+			"label": "claude/nearby/1/1.0/192/132",
+			"look": 0.0669609382748604,
+			"moving_steps": 118,
+			"positions": [
+				{
+					"ball": "(1106, 495)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.025
+				},
+				{
+					"ball": "(1106, 495)",
+					"foot": "(945.0, 589.0)",
+					"t": 0.5
+				},
+				{
+					"ball": "(1106, 495)",
+					"foot": "(1073.0, 589.0)",
+					"t": 3.775
+				},
+				{
+					"ball": "(1106, 495)",
+					"foot": "(1073.0, 589.0)",
+					"t": 4.15
+				},
+				{
+					"ball": "(1214, 495)",
+					"foot": "(1073.0, 589.0)",
+					"t": 5.3
+				}
+			],
+			"push": 9.0707950592041,
+			"range": 128.0,
+			"rolled": 108,
+			"stages": [
+				"desk_ball_notice",
+				"desk_travel",
+				"desk_ball_push",
+				"desk_ball",
+				"idle"
+			],
+			"track": 0.0522740930318832
+		}
+	],
+	"failures": [],
+	"input": {
+		"advance": 0.0,
+		"after": "idle",
+		"at_click": "desk_travel",
+		"roll": "bell_ball",
+		"target": ""
+	},
+	"interrupts": [
+		{
+			"case": "desk_ball_notice/click",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_notice/store",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_notice/drag",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_notice/plant",
+			"result": "desk_observe"
+		},
+		{
+			"case": "desk_ball_notice/reduced",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_notice/lock",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_notice/fixed",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/click",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/store",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/drag",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/plant",
+			"result": "desk_observe"
+		},
+		{
+			"case": "desk_travel/reduced",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/lock",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_travel/fixed",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/click",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/store",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/drag",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/plant",
+			"result": "desk_observe"
+		},
+		{
+			"case": "desk_ball_push/reduced",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/lock",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball_push/fixed",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/click",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/store",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/drag",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/plant",
+			"result": "desk_observe"
+		},
+		{
+			"case": "desk_ball/reduced",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/lock",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "desk_ball/fixed",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/click",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/store",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/drag",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/plant",
+			"result": "desk_observe"
+		},
+		{
+			"case": "chase/reduced",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/lock",
+			"extra_impulses": 0,
+			"result": "idle"
+		},
+		{
+			"case": "chase/fixed",
+			"extra_impulses": 0,
+			"result": "idle"
+		}
+	]
+}
