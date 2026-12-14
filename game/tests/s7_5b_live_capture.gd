@@ -95,8 +95,10 @@ func record_level(id: String, quiet: bool) -> void:
 	if e.boss.warning_until < b.tick: return
 	var ground: Node2D = app.main_view.road_arrow_layer
 	var target_tick: int = e.boss.warning_until
-	if expect_contact and variant != "full":
-		check(e.target == b.guardians[0].id,key+" real guard already in contact during warning")
+	if id == "G200":
+		check(e.target == b.guardians[0].id,key+" shell can remain blocked during warning")
+	if id == "G100":
+		check(e.target == -1,key+" no charge contact during warning")
 	if variant == "full":
 		check(e.target == -1,key+" full guard cannot hold the ram")
 	app.clear_notice()
@@ -171,6 +173,7 @@ func record_level(id: String, quiet: bool) -> void:
 		check(impacts.size() == 1,key+" true contact on the actual guard")
 		if id == "G100" and casts.size() == 1 and impacts.size() == 1:
 			check(impacts[0].tick == casts[0].tick,key+" cast and hit same simulation step")
+			check(e.target == -1 and e.distance > samples[0][2],key+" moves on after charge contact")
 		if not baseline:
 			check(positive == 1,key+" one visual impact")
 			check(impact_end-impact_start >= 240000 and impact_end-impact_start <= 525000,key+" readable wall-time impact")

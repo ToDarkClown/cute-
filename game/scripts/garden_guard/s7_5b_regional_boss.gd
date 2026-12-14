@@ -1,6 +1,8 @@
 extends "res://scripts/garden_guard/actor_view.gd"
 ## S7-5B visuals only. No writes to the combat model or event report.
 const Mechanics = preload("res://scripts/garden_guard/s7_2_mechanics.gd")
+const SpringSummerWalk = preload("res://scripts/garden_guard/s7_5b_walk_spring_summer.gd")
+const AutumnForestWalk = preload("res://scripts/garden_guard/s7_5b_walk_autumn_forest.gd")
 const PROFILES := {
 	"G050": ["iron_shell", Color("cce184"), Color("526843"), 106.0],
 	"G100": ["furrow_ram", Color("ffe5a5"), Color("316f7d"), 116.0],
@@ -19,6 +21,12 @@ const DURATIONS := {"boss_enter": .50, "boss_phase": .66, "boss_cast": .38,
 	"boss_intercepted": .34, "boss_shell_burst": .36, "boss_summon": .42, "boss_interrupt": .29}
 static var textures: Dictionary = {}
 static var disabled_for_test := false
+static var legacy_walk_for_test := false # A/B the same official route, no gameplay changes.
+var regional_walk_previous := Vector2.INF
+var regional_walk_distance := 0.0
+var regional_walk_tangent := Vector2.RIGHT
+var regional_walk_visible := false
+var regional_walk_last_motion_ms := -1
 var level_id := ""
 var contact_point := Vector2.INF
 var idle_art: Texture2D
@@ -78,6 +86,10 @@ func sample(b: Dictionary, e: Dictionary) -> void:
 		var spec := Mechanics.boss_spec(b.mechanics.boss)
 		winding = clampf(1.0 - float(state.warning_until-b.tick) / float(maxi(1,spec.windup)),0.0,1.0)
 	var same_battle: bool = is_same(last_battle,b) and last_wave == b.wave and b.tick >= last_tick
+	if level_id == "G300":
+		_sample_root(not same_battle)
+	elif not legacy_walk_for_test:
+		_sample_regional_walk(not same_battle)
 	if not same_battle:
 		recoil.clear()
 		shown_events.clear()
@@ -131,7 +143,9 @@ func _draw() -> void:
 		return
 	var moving := not reduced_motion and not "frozen" in statuses
 	var facing := 1.0 if sprite.flip_h else -1.0
-	var stride := sin(gait) if moving and walking else 0.0
+	var root_walk := level_id == "G300" and moving and walking
+	var regional := level_id != "G300" and not legacy_walk_for_test
+	var stride := sin(gait) if moving and walking and not root_walk and (not regional or (skill == "charge" and active)) else 0.0
 	var landing := pulse("boss_enter")
 	var phase := pulse("boss_phase")
 	var cast := pulse("boss_cast")
@@ -148,6 +162,8 @@ func _draw() -> void:
 		displacement.x = facing*((2.9 if charge else 0.0)+2.0*cast-11.0*impact)
 		stretch = Vector2(1.0+.075*winding-.035*phase,1.0-.11*winding+.08*phase)
 		tilt = facing*(-.045*stride+.09*impact)
+	if root_walk or (regional and regional_walk_visible):
+		displacement.y -= 4.8*winding # squash around the planted foot, not through the road
 	if moving and skill == "summon" and cast > 0.0:
 		displacement.y -= (5.0 if level_id == "G150" else 2.5)*sin(PI*cast)
 	var texture := idle_art
@@ -166,9 +182,122 @@ func _draw() -> void:
 		draw_set_transform(displacement+axle,facing*gait*.53,Vector2(-facing,1))
 	else:
 		draw_set_transform(displacement,tilt,Vector2(-facing*stretch.x, stretch.y))
-	draw_texture_rect(texture,sprite_rect,false,Color.WHITE.lerp(light,.10*phase))
+	# G300 keeps the rigid stone arches together, moving the paws separately.
+	var tint := Color.WHITE.lerp(light,.10*phase)
+	if root_walk:
+		_draw_root(sprite_rect,tint,-1.25*pow(sin(TAU*root_distance/ROOT_CYCLE),2.0))
+	elif regional and regional_walk_visible and moving and not charge and not (level_id == "G100" and texture == cast_art):
+		if level_id in ["G050","G100"]:
+			SpringSummerWalk.draw_walk(self,level_id,texture,sprite_rect,tint,regional_walk_distance,regional_walk_axis(),true)
+		else:
+			AutumnForestWalk.draw_walk(self,level_id,texture,sprite_rect,tint,regional_walk_distance,regional_walk_axis(),true)
+	else:
+		draw_texture_rect(texture,sprite_rect,false,tint)
 	draw_set_transform(Vector2.ZERO)
 	_draw_signals(displacement, facing, phase, impact, shell_burst, interrupted, moving)
+
+# Read only the rendered ground point; slowdowns, corners and stopping
+# automatically change gait without a wall-clock cycle or logic writes.
+func _sample_regional_walk(reset: bool) -> void:
+	var travel := position - regional_walk_previous if regional_walk_previous.is_finite() else Vector2.ZERO
+	regional_walk_previous = position
+	if reset or travel.length_squared() > 18.0 * 18.0:
+		regional_walk_distance = 0.0
+		regional_walk_tangent = Vector2.RIGHT if sprite.flip_h else Vector2.LEFT
+		travel = Vector2.ZERO
+		regional_walk_last_motion_ms = -1
+	var can_step := walking and presentation_awake and not reduced_motion and not "frozen" in statuses and not (skill == "charge" and (active or warning))
+	var now := Time.get_ticks_msec()
+	if can_step and travel.length_squared() > .00001:
+		regional_walk_distance += travel.length()
+		regional_walk_tangent = travel.normalized()
+		regional_walk_last_motion_ms = now
+	if not can_step:
+		regional_walk_last_motion_ms = -1
+	# sync_actors may be called twice in one frame; a zero-repeat sample is not a stop.
+	regional_walk_visible = can_step and regional_walk_last_motion_ms >= 0 and now - regional_walk_last_motion_ms <= 72
+
+func regional_walk_axis() -> Vector2:
+	return Vector2(-regional_walk_tangent.x if sprite.flip_h else regional_walk_tangent.x,regional_walk_tangent.y)
+
+# The original 512x384 stone beast faces left. Follow the *rendered* path,
+# including its rounded corners, not the 20 Hz logical distance or a timer.
+const ROOT_CYCLE := 29.0
+const ROOT_BEATS := [.5, 0.0, .075, .575] # far/near fore, far/near hind
+var root_previous := Vector2.INF
+var root_distance := 0.0
+var root_tangent := Vector2.RIGHT
+
+func _sample_root(reset: bool) -> void:
+	if reset or not root_previous.is_finite() or position.distance_to(root_previous)>12.0:
+		root_distance = 0.0
+		root_tangent = Vector2.RIGHT if sprite.flip_h else Vector2.LEFT
+	else:
+		var travel := position-root_previous
+		if travel.length_squared()>.00001 and walking and not reduced_motion and not "frozen" in statuses:
+			root_distance = fposmod(root_distance+travel.length(),ROOT_CYCLE)
+			root_tangent = travel.normalized()
+	root_previous = position
+
+# Displacements in unmirrored local pixels. During stance the paw travels
+# backwards by the distance covered. On the return stroke it rises and swings
+# forward; the two diagonals do not land at exactly the same instant.
+func root_offsets() -> PackedVector2Array:
+	var axis := Vector2(-root_tangent.x if sprite.flip_h else root_tangent.x,root_tangent.y)
+	var offsets := PackedVector2Array()
+	for i in 4:
+		var beat := fposmod(root_distance/ROOT_CYCLE+float(ROOT_BEATS[i]),1.0)
+		var slide := .25-beat
+		var lift := 0.0
+		if beat>.5:
+			var t := (beat-.5)*2.0
+			slide = smoothstep(0.0,1.0,t)-t*.5-.25
+			lift = sin(t*PI)*(4.8 if i<2 else 4.2)
+		# The near rear paw is already lifted in the painting. Set it down
+		# on its own plane; keep the two more distant paws behind it.
+		offsets.append(axis*slide*ROOT_CYCLE + Vector2(0,(4.1 if i==3 else 0.0)-lift))
+	return offsets
+
+# Texture-space cross sections through the shoulder, knee, gaps and toes.
+# Adjacent legs share a vertical rail until the painted silhouette splits. Draw
+# the far pair first, so the nearer paws can pass in front of them.
+const ROOT_ROWS := [
+	[0,156,274,321],[241,145,272,325],[267,145,272,325],
+	[285,145,272,325],[298,145,272,340],[309,145,265,340],
+	[317,145,257,340],[326,132,249,340],[339,126,246,340],
+	[384,126,246,340],
+]
+func _draw_root(rect: Rect2, tint: Color, bob: float) -> void:
+	var shifts := root_offsets()
+	var vertices := PackedVector2Array()
+	var uv := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for leg in [0,2,1,3]:
+		for r in ROOT_ROWS.size():
+			var row: Array = ROOT_ROWS[r]
+			var y := float(row[0])
+			var a := float(row[leg]) if leg>0 else 0.0
+			var b := float(row[leg+1]) if leg<3 else 512.0
+			var base := vertices.size()
+			for side in 3:
+				var x := lerpf(a,b,side*.5)
+				var seam: int = leg + (1 if side==2 else 0)
+				var joint: Vector2 = shifts[leg]
+				if side!=1 and seam>0 and seam<4:
+					var split := float([0,314,293,278][seam])
+					var shared: Vector2 = (shifts[seam-1]+shifts[seam])*.5
+					joint.x = lerpf(shared.x,joint.x,smoothstep(split,split+22.0,y))
+					joint.y = lerpf(shared.y,joint.y,smoothstep(split-48.0,split+12.0,y))
+				var weight := smoothstep(242.0,323.0,y)
+				var coord := Vector2(x/512.0,y/384.0)
+				uv.append(coord)
+				vertices.append(rect.position+coord*rect.size+Vector2(0,bob).lerp(joint,weight))
+			if r>0:
+				for j in 2:
+					var u := base+j
+					indices.append_array(PackedInt32Array([u-3,u-2,u,u,u-2,u+1]))
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),indices,vertices,
+		PackedColorArray([tint]),uv,PackedInt32Array(),PackedFloat32Array(),idle_art.get_rid())
 
 func _draw_ground(landing: float, phase: float, summon: float, charge: bool, facing: float, moving: bool) -> void:
 	var footprints := 0.0

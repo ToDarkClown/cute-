@@ -293,7 +293,11 @@ static func forecast(m: RefCounted, b: Dictionary, e: Dictionary) -> PackedVecto
 			continue
 		var stats: Dictionary = m.combat.values(g)
 		if not full(b,g,stats.block):
-			available.append([m.pad_position(g.pad),stats.radius])
+			var pad: Vector2 = m.pad_position(g.pad)
+			if m.Balance.regional_boss_block_mode(b) == "charge" and points[0].distance_to(pad) <= stats.radius:
+				# A free guard already in range intercepts on release, before the first step.
+				return points
+			available.append([pad,stats.radius])
 	for i in ticks:
 		distance = minf(limit,distance+advance)
 		var p: Vector2 = m.enemy_position({"lane":e.lane,"distance":distance})

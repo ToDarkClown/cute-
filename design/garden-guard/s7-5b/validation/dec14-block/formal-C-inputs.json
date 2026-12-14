@@ -1,0 +1,34 @@
+{
+  "engine_inputs_sha256": "3dd34a17876f7d638b88848b31a3ce8d86c44c1a5e15dfe60c44aba5cac5137d",
+  "catalog": "formal",
+  "files": {
+    "G050": "4314f108cbd573e73af09865abda10c6c9acfe16dc4bb50ba19ddaada96cce67",
+    "G100": "456c0cf390d0dc7e521fa9dec463757a7d6a1ef588b2596e0a24e7729b81d2a2",
+    "G150": "555a9eafaf688c753d94017dbee6ddee551ea42b59da3b3a14705b27e2867d29",
+    "G200": "36eda8718458410ea41611d510ada9693c76d4cf6c128cbe4ec0c0c897857d3c",
+    "G250": "f7cc08f1e973706015ca961bbe3f736347341b845a16e790e322ecdf1d4e5e20",
+    "G300": "dd019ad35f238f53121846ed3785c73d1e6b88f396774366bf1761d11f9a380e"
+  },
+  "ids": [
+    "G050",
+    "G100",
+    "G150",
+    "G200",
+    "G250",
+    "G300"
+  ],
+  "profiles": [
+    "C"
+  ],
+  "policies": [
+    "mixed_story",
+    "mixed_focus_control",
+    "mixed_lane_response",
+    "mixed_boss"
+  ],
+  "natural_seed": true,
+  "first_win": false,
+  "multi_block": false,
+  "formal_world_sha256": "0c6d0bbcd08d6e564c48922ec93c729c65a05332e458ded4bca4a54c1574278c",
+  "candidate_manifest_sha256": "8e4e6ee5a8ab0f7784aa188ca37ce123153b33005d13ffbb898d3afb48a9f520"
+}

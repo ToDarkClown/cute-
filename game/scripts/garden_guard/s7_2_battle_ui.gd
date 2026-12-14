@@ -199,11 +199,22 @@ static func objective_text(model: RefCounted, level: Dictionary, shipped: Dictio
 		objective = "击败首领、消灭余敌并守住仓库。首领突破防线或仓库生命归零时立即战败。"
 	return objective
 
-static func boss_briefing(level: Dictionary) -> Dictionary:
+static func boss_block_note(mode: String) -> String:
+	match mode:
+		"hold": return "大嘴有空位时可拦住首领。"
+		"charge": return "平时不会被大嘴拦停。大嘴有空位时可拦下冲锋，但首领会继续前进。"
+		"pass": return "首领不会被大嘴拦停，援军仍可按各自规则阻挡。"
+	return ""
+
+static func boss_briefing(level: Dictionary, block_mode: String = "") -> Dictionary:
 	var boss: Dictionary = Mechanics.boss_spec(level.mechanics.boss)
 	var appearance := boss_appearance(level)
 	var entry := "第 %d 波从 %d 号道路进场。\n" % [appearance.wave, appearance.lane + 1] if not appearance.is_empty() else ""
-	return {"name": boss.get("name", "区域首领"), "detail": entry + "生命降至 %d%% 进入第二阶段。\n" % boss.threshold + boss.description}
+	var description: String = boss.description
+	if block_mode == "pass" and level.mechanics.boss.id == "root_caller":
+		description = description.replace("，近身攻击也会增强。", "。")
+	var note := boss_block_note(block_mode)
+	return {"name": boss.get("name", "区域首领"), "detail": entry + "生命降至 %d%% 进入第二阶段。\n" % boss.threshold + description + ("\n" + note if not note.is_empty() else "")}
 
 static func dual_pressure(config: Dictionary) -> String:
 	var pressure: PackedStringArray = []
@@ -256,7 +267,10 @@ static func add_deployment_briefing(menu: RefCounted, body: VBoxContainer, model
 		menu.text(facts, "守卫上限  %d 位" % level.team_cap, 16)
 
 	if config.has("boss"):
-		var boss := boss_briefing(level)
+		var block_mode := ""
+		if model.campaign.positions.has(level.id) and not model.campaign.cached_levels.has(level.id) and not model.campaign.overrides.has(level.id) and model.trial_block_rules != model.Balance.MULTI_BLOCK:
+			block_mode = model.Balance.regional_boss_block_mode_for_level(level.id, config.boss.get("id", ""))
+		var boss := boss_briefing(level, block_mode)
 		menu.info_card(body, "首领 · " + boss.name, boss.detail, null, Color("f8e6ce"))
 	var briefing: String = config.get("briefing", "")
 	if not briefing.is_empty():
@@ -289,7 +303,8 @@ static func add_briefing(menu: RefCounted, body: VBoxContainer, model: RefCounte
 	for rule in config.get("rules", []):
 		menu.info_card(body, Mechanics.rule_name(rule), Mechanics.rule_description(rule))
 	if config.has("boss"):
-		var boss := boss_briefing(level)
+		var block_mode: String = model.Balance.regional_boss_block_mode(model.state.battle) if model.state.battle.get("level", "") == level.id else ""
+		var boss := boss_briefing(level, block_mode)
 		menu.info_card(body, boss.name, boss.detail, null, Color("f8e6ce"))
 
 static func boss_appearance(level: Dictionary) -> Dictionary:

@@ -38,6 +38,9 @@ func scenario(key: String) -> void:
 	var m = app.model
 	var appearance := MechanismUI.boss_appearance(m.level())
 	b.wave = appearance.wave-1
+	if key == "repeat":
+		# A pre-revision S7-3C save can still have a ram held for two casts.
+		b.balance_snapshot.erase("regional_boss_block_revision")
 	b.food = 80
 	check(m.place("longneck" if key == "end" else "bigmouth",1),key+" placement")
 	app.start_or_resume()
@@ -78,7 +81,8 @@ func scenario(key: String) -> void:
 	if key == "first_step":
 		check(e.target == -1,"not engaged before release")
 	if held:
-		check(e.target == guard.id and e.distance == 145.0,key+" already blocked during windup")
+		check(e.target == -1 and e.distance > 145.0 and e.boss.warning_until >= b.tick,
+			key+" moved through guard, no hard block during windup")
 	check(b.tick == initial_tick,key+" fixture advance")
 	print(key," ready ",b.tick)
 	m.events.clear()

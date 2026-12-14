@@ -153,6 +153,9 @@ func tick() -> void:
 			attacks.append(impact)
 			e.collision_pending = 0
 			e.erase("boss_impact_pending")
+			# One collision, not an additional melee strike on a later charge.
+			if e.has("boss") and Balance.regional_boss_block_mode(b) == "charge":
+				continue
 		if e.cooldown==0:
 			var d=m.definition(e.actor,false)
 			e.cooldown=d.interval_ticks
@@ -305,6 +308,10 @@ func cast_boss(b: Dictionary, enemy: Dictionary, spec: Dictionary, attacks: Arra
 					Mechanics.record(b, {"kind": "boss_shell_burst", "boss": state.id, "guard": enemy.target})
 		"charge":
 			state.active_until = b.tick + spec.duration
+			# A guard already in reach can intercept at the start point, before
+			# the first step. The normal post-movement pass catches new entries.
+			if Balance.regional_boss_block_mode(b) == "charge":
+				block_enemies()
 		"summon":
 			var batch: Array = spec.batches[phase - 1]
 			var spaced: bool = m.level().get("formation_revision", 0) == 1
@@ -448,6 +455,26 @@ func block_enemies() -> void:
 	if not m.is_balance_v2():super.block_enemies();return
 	var b=m.state.battle;var occupied={};var order=b.enemies.filter(func(e):return e.hp>0)
 	var single := Balance.single_block(m)
+	if b.balance_snapshot.has("regional_boss_block_revision"):
+		var mode := Balance.regional_boss_block_mode(b)
+		if mode == "pass" or mode == "charge":
+			# Filter only the paired boss, before old-target reservations and
+			# ETA ordering. Reinforcements and ordinary rollers remain eligible.
+			for i in order.size():
+				var enemy: Dictionary = order[i]
+				if not enemy.has("boss") or enemy.boss.id != b.mechanics.boss.id:
+					continue
+				# The pre-move pass can end an active charge. Reserve that guard
+				# through this tick's damage settlement, never through the next.
+				var settling: bool = enemy.target >= 0 and enemy.collision_pending > 0
+				var charging: bool = enemy.boss.active_until > b.tick and not charge_disabled(enemy, b.tick)
+				if mode == "pass" or not (charging or settling):
+					enemy.target = -1
+					enemy.last_blocker = -1
+					enemy.collision_pending = 0
+					enemy.erase("boss_impact_pending")
+					order.remove_at(i)
+				break
 	if order.size() > 1:
 		var arrival := {}
 		for enemy in order:

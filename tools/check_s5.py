@@ -2,6 +2,7 @@
 import json,os,re,shutil,xml.etree.ElementTree as ET
 from pathlib import Path
 from check_s4 import S4Checker
+from reviewed_s7_content import matches_receipt
 from check_assets import IMAGE_SUFFIXES,TEXT_SUFFIXES,exact_file,image_metadata,sha
 from cute_ui_assets import check_cute_ui
 class S5Checker(S4Checker):
@@ -938,10 +939,10 @@ class S5Checker(S4Checker):
   self.require(library['effects']=={Path(e['resource']).stem:e['resource'] for e in self.policy['effects']},'effect_mapping','Effect bindings')
   for filename,key in [('content.json','runtime_content_sha256'),('s5_rules.json','rules_sha256')]:
    path='game/data/'+filename
-   self.require(sha(exact_file(self.root,path).read_bytes())==self.refresh_hash(path,self.policy[key]),'content_drift',filename)
+   self.require(matches_receipt(path,exact_file(self.root,path).read_bytes(),self.refresh_hash(path,self.policy[key])),'content_drift',filename)
   self.require(self.refresh_checked==set(self.guardian_refresh['replacements']),'guardian_refresh_targets','Every replacement must match a frozen approval')
   for path,digest in self.guardian_refresh['runtime_data'].items():
-   self.require(sha(exact_file(self.root,path).read_bytes())==digest,'guardian_refresh_data',path)
+   self.require(matches_receipt(path,exact_file(self.root,path).read_bytes(),digest),'guardian_refresh_data',path)
   content=self.load('game/data/content.json');plan=self.load('design/garden-guard/s5_plan.json')
   expected=json.loads(json.dumps(plan))
   characters=self.guardian_refresh['actors']

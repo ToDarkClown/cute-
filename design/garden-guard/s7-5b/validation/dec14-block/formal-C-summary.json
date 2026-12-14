@@ -1,0 +1,246 @@
+{
+  "assertions": 54,
+  "failures": [],
+  "traces": [
+    {
+      "level": "G050",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 252,
+      "formal_catalog": true
+    },
+    {
+      "level": "G050",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G050",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G050",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 399,
+      "formal_catalog": true
+    },
+    {
+      "level": "G100",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 1,
+      "formal_catalog": true
+    },
+    {
+      "level": "G100",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G100",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 1,
+      "formal_catalog": true
+    },
+    {
+      "level": "G100",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 2,
+      "formal_catalog": true
+    },
+    {
+      "level": "G150",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G150",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G150",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G150",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G200",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 446,
+      "formal_catalog": true
+    },
+    {
+      "level": "G200",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G200",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 82,
+      "formal_catalog": true
+    },
+    {
+      "level": "G200",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 548,
+      "formal_catalog": true
+    },
+    {
+      "level": "G250",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G250",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G250",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 1,
+      "formal_catalog": true
+    },
+    {
+      "level": "G250",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G300",
+      "profile": "C",
+      "policy": "mixed_story",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G300",
+      "profile": "C",
+      "policy": "mixed_focus_control",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G300",
+      "profile": "C",
+      "policy": "mixed_lane_response",
+      "outcome": "victory",
+      "warehouse_hp": 10,
+      "boss_defeated": true,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    },
+    {
+      "level": "G300",
+      "profile": "C",
+      "policy": "mixed_boss",
+      "outcome": "defeat",
+      "warehouse_hp": 0,
+      "boss_defeated": false,
+      "boss_blocked_ticks": 0,
+      "formal_catalog": true
+    }
+  ]
+}

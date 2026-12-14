@@ -1,0 +1,446 @@
+{
+	"assertions": 222,
+	"evidence": {
+		"G050": {
+			"after_one_tick": 224.0,
+			"full_then_release": [
+				{
+					"boss": "iron_shell",
+					"hp": 310,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				}
+			],
+			"mode": "hold",
+			"normal_target": 1,
+			"start": 224.0
+		},
+		"G100": {
+			"after_one_tick": 226.1,
+			"full_then_release": [
+				{
+					"boss": "furrow_ram",
+					"hp": 560,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "charge",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "furrow_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 1,
+					"wave": 3
+				}
+			],
+			"mode": "charge",
+			"normal_target": -1,
+			"phase_1": [
+				[
+					[
+						1,
+						224.0,
+						1,
+						13,
+						0,
+						-1
+					],
+					[
+						2,
+						226.1,
+						-1,
+						13,
+						0,
+						-1
+					],
+					[
+						3,
+						228.2,
+						-1,
+						13,
+						0,
+						-1
+					],
+					[
+						4,
+						230.3,
+						-1,
+						13,
+						0,
+						-1
+					],
+					[
+						5,
+						232.4,
+						-1,
+						13,
+						0,
+						-1
+					],
+					[
+						6,
+						234.5,
+						-1,
+						13,
+						0,
+						-1
+					]
+				],
+				[
+					{
+						"boss": "furrow_ram",
+						"hp": 560,
+						"kind": "boss_enter",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "furrow_ram",
+						"kind": "boss_cast",
+						"phase": 1,
+						"skill": "charge",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "furrow_ram",
+						"guard": 1,
+						"kind": "boss_intercepted",
+						"tick": 0,
+						"wave": 3
+					}
+				]
+			],
+			"phase_2": [
+				[
+					[
+						1,
+						224.0,
+						1,
+						14,
+						0,
+						-1
+					],
+					[
+						2,
+						226.1,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						3,
+						228.2,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						4,
+						230.3,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						5,
+						232.4,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						6,
+						234.5,
+						-1,
+						14,
+						0,
+						-1
+					]
+				],
+				[
+					{
+						"boss": "furrow_ram",
+						"hp": 560,
+						"kind": "boss_enter",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "furrow_ram",
+						"kind": "boss_cast",
+						"phase": 2,
+						"skill": "charge",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "furrow_ram",
+						"guard": 1,
+						"kind": "boss_intercepted",
+						"tick": 0,
+						"wave": 3
+					}
+				]
+			],
+			"start": 224.0
+		},
+		"G150": {
+			"after_one_tick": 282.8,
+			"full_then_release": [
+				{
+					"boss": "bramble_caller",
+					"hp": 790,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				}
+			],
+			"mode": "pass",
+			"normal_target": -1,
+			"start": 281.0
+		},
+		"G200": {
+			"after_one_tick": 224.0,
+			"full_then_release": [
+				{
+					"boss": "lantern_warden",
+					"hp": 590,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				}
+			],
+			"mode": "hold",
+			"normal_target": 1,
+			"start": 224.0
+		},
+		"G250": {
+			"after_one_tick": 226.1,
+			"full_then_release": [
+				{
+					"boss": "frost_ram",
+					"hp": 810,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "frost_ram",
+					"kind": "boss_cast",
+					"phase": 2,
+					"skill": "charge",
+					"tick": 0,
+					"wave": 3
+				},
+				{
+					"boss": "frost_ram",
+					"guard": 1,
+					"kind": "boss_intercepted",
+					"tick": 1,
+					"wave": 3
+				},
+				{
+					"boss": "frost_ram",
+					"duration": 22,
+					"guard": 1,
+					"kind": "boss_frost_hit",
+					"tick": 1,
+					"wave": 3
+				}
+			],
+			"mode": "charge",
+			"normal_target": -1,
+			"phase_1": [
+				[
+					[
+						1,
+						224.0,
+						1,
+						14,
+						0,
+						-1
+					],
+					[
+						2,
+						226.1,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						3,
+						228.2,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						4,
+						230.3,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						5,
+						232.4,
+						-1,
+						14,
+						0,
+						-1
+					],
+					[
+						6,
+						234.5,
+						-1,
+						14,
+						0,
+						-1
+					]
+				],
+				[
+					{
+						"boss": "frost_ram",
+						"hp": 810,
+						"kind": "boss_enter",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "frost_ram",
+						"kind": "boss_cast",
+						"phase": 1,
+						"skill": "charge",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "frost_ram",
+						"guard": 1,
+						"kind": "boss_intercepted",
+						"tick": 0,
+						"wave": 3
+					}
+				]
+			],
+			"phase_2": [
+				[
+					[
+						1,
+						224.0,
+						1,
+						18,
+						22,
+						-1
+					],
+					[
+						2,
+						226.1,
+						-1,
+						18,
+						22,
+						-1
+					],
+					[
+						3,
+						228.2,
+						-1,
+						18,
+						22,
+						-1
+					],
+					[
+						4,
+						230.3,
+						-1,
+						18,
+						22,
+						-1
+					],
+					[
+						5,
+						232.4,
+						-1,
+						18,
+						22,
+						-1
+					],
+					[
+						6,
+						234.5,
+						-1,
+						18,
+						22,
+						-1
+					]
+				],
+				[
+					{
+						"boss": "frost_ram",
+						"hp": 810,
+						"kind": "boss_enter",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "frost_ram",
+						"kind": "boss_cast",
+						"phase": 2,
+						"skill": "charge",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "frost_ram",
+						"guard": 1,
+						"kind": "boss_intercepted",
+						"tick": 0,
+						"wave": 3
+					},
+					{
+						"boss": "frost_ram",
+						"duration": 22,
+						"guard": 1,
+						"kind": "boss_frost_hit",
+						"tick": 0,
+						"wave": 3
+					}
+				]
+			],
+			"start": 224.0
+		},
+		"G300": {
+			"after_one_tick": 282.8,
+			"full_then_release": [
+				{
+					"boss": "root_caller",
+					"hp": 1050,
+					"kind": "boss_enter",
+					"tick": 0,
+					"wave": 4
+				}
+			],
+			"mode": "pass",
+			"normal_target": -1,
+			"start": 281.0
+		}
+	},
+	"failures": []
+}
