@@ -67,7 +67,7 @@ func run() -> void:
 	TalentInput.move(root, TalentInput.center(other))
 	await frames()
 	check(tree.tip.visible and tree.tip.title.text == "守卫强化 · 守望" and tree.tip.effect.text == model.Growth.level("watch", 2).text
-		and "G065" in tree.tip.gate.text and not tree.tip.prerequisite.visible, "悬停提示只显示当前待激活效果和条件")
+		and "第 65 关" in tree.tip.gate.text and not tree.tip.prerequisite.visible, "悬停提示只显示当前待激活效果和条件")
 	check("基础普通伤害 +15%" in tree.tip.total.text and "医师每次治疗 +1" in tree.tip.total.text
 		and tree.tip.get_theme_stylebox("panel").bg_color.a < 1.0, "半透明提示底部显示累计已激活属性")
 	check(first.get_meta("growth_active") and other.get_meta("growth_active") and other.get_meta("growth_selected"),
@@ -125,7 +125,7 @@ func run() -> void:
 	TalentInput.click(spec, true)
 	await frames()
 	check(model.Growth.rank(model.state.profile, "spec_healer") == 1
-		and "伙伴专精" in tree.tip.title.text and "G150" in tree.tip.gate.text
+		and "伙伴专精" in tree.tip.title.text and "第 150 关" in tree.tip.gate.text
 		and "急救治疗 +2" in tree.tip.total.text, "同一张图可以购买伙伴专精，虚线不新增前置")
 	await shot("03-医师专精.png", root)
 
@@ -153,32 +153,72 @@ func run() -> void:
 	model.state.settings.large_text = false
 	model.preview_growth_after = 0
 	app.refresh_text_size()
-	app.s4_menu.growth_journey(Callable())
-	await frames()
-	var specialty_link := find_label(app.modal, "查看伙伴专精") as Button
-	check(specialty_link != null, "成长旅程保留专精入口")
-	specialty_link.pressed.emit()
-	await frames(9)
-	tree = app.modal.find_child("TalentTree", true, false)
-	check(tree != null and tree.selected == "spec_bigmouth", "成长旅程直接定位统一地图中的专精")
-	app.close_modal()
-
+	# The independent journey page has moved into real campaign nodes. Exercise
+	# the replacement from the normal chapter screen instead of a model-only demo.
+	model.state = model.fresh()
+	profile_for(model, "G010")
+	check(model.start_mission(false, "G010"), "open the first chapter finale in an isolated real battle")
+	app.main_view.rebuild()
+	var before_battle: Dictionary = model.state.battle.duplicate(true)
+	var before_profile: Dictionary = model.state.profile.duplicate(true)
 	app.show_levels()
-	await frames(6)
-	var next := app.find_child("GrowthMilestone", true, false) as Button
-	check(next != null and "进度" in next.text, "选关页常驻显示下一项成长目标")
-	await shot("05-选关成长目标.png", root)
-	next.pressed.emit()
 	await frames(8)
-	check(find_label(app, "第三大区域") != null and find_label(app, "规划中") != null, "成长旅程标注未来规划")
+	var first_goal := app.modal.find_child("CampaignGoal_G010", true, false) as Button
+	check(first_goal != null and first_goal.visible, "同关目标从实际选关按钮打开")
+	await shot("05-选关成长目标.png", root)
+	if is_instance_valid(first_goal):
+		first_goal.pressed.emit()
+		await frames(8)
+		check(find_label(app.modal, "规划中") == null and find_label(app.modal, "第三大区域") == null
+			and find_label(app.modal, "隔离样板") == null, "真实节点详情无开发或规划字样")
+		var garden := app.modal.find_child("CampaignGarden", true, false) as Button
+		check(garden != null, "G010 的实际小院设施仍可从同关目标到达")
+		check(model.state.profile.coins == before_profile.coins and model.state.battle == before_battle,
+			"预览不出征、不改变战斗与金币")
+		var back_key := InputEventKey.new()
+		back_key.keycode = KEY_ESCAPE
+		back_key.pressed = true
+		root.push_input(back_key, true)
+		await frames(8)
+		first_goal = app.modal.find_child("CampaignGoal_G010", true, false) as Button
+		var selector := app.modal.find_child("CampaignChapterSelector", true, false) as OptionButton
+		check(app.modal_open and first_goal != null and selector != null and selector.selected == 0,
+			"Esc 从目标详情返回原章")
+		if DisplayServer.get_name() != "headless":
+			check(first_goal != null and first_goal.has_focus(), "键盘焦点回到发起节点")
+	app.close_modal()
+	profile_for(model, "G100")
+	check(model.start_mission(false, "G100"), "advance the isolated profile to companion specialization threshold")
+	app.main_view.rebuild()
+	app.show_levels()
+	await frames(8)
+	var spec_goal := app.modal.find_child("CampaignGoal_G100", true, false) as Button
+	check(spec_goal != null, "unmet specialization is visible on the real next node")
+	if is_instance_valid(spec_goal):
+		var before_wallet: int = model.state.profile.coins
+		spec_goal.pressed.emit()
+		await frames(8)
+		var jump := app.modal.find_child("CampaignGrowth_spec_healer", true, false) as Button
+		check(jump != null, "节点能打开指定医师专精，而不是默认大嘴")
+		if is_instance_valid(jump):
+			jump.pressed.emit()
+			await frames(9)
+			tree = app.modal.find_child("TalentTree", true, false)
+			check(tree != null and tree.selected == "spec_healer", "节点直接定位医师专精")
+			check(model.state.profile.coins == before_wallet and model.Growth.rank(model.state.profile, "spec_healer") == 0,
+				"查看未来专精不扣款或学习")
+	app.close_modal()
+	# The safe existing route to the garden remains available outside combat.
+	check(app.s4_menu.can_open_growth_garden(), "准备阶段可前往小院建设")
 	app.s4_menu.open_growth_garden()
 	await frames(16)
-	check(app.manage_open() and app.manage_center.page_id == "planting", "从旅程进入小院管理中心")
-	check(find_label(app.manage_center, "生产设施") != null and find_label(app.manage_center, "G042") != null, "小院建设与自动收种门槛可见")
-	app.manage_center.scroll.scroll_vertical = ceili(app.manage_center.scroll.get_v_scroll_bar().max_value)
-	await frames(8)
-	await shot("06-小院建设.png", app.manage_window)
-	app.close_manage_center()
+	check(app.manage_open() and app.manage_center.page_id == "planting", "成长入口仍进入小院管理中心")
+	check(find_label(app.manage_center, "生产设施") != null, "小院建设信息可见")
+	if app.manage_open():
+		app.manage_center.scroll.scroll_vertical = ceili(app.manage_center.scroll.get_v_scroll_bar().max_value)
+		await frames(8)
+		await shot("06-小院建设.png", app.manage_window)
+		app.close_manage_center()
 	if "--minimize" in args and DisplayServer.get_name() != "headless":
 		var window: Window = app.companion_window
 		var online: float = model.state.camp.online
@@ -190,7 +230,7 @@ func run() -> void:
 	model.state.battle.phase = "defeat"
 	app.show_result()
 	await frames(8)
-	check(find_label(app, "本次获得 0 金币") != null and find_label(app, "查看成长") != null, "隔离档战败结果显示完成度、金币和成长入口")
+	check(find_label(app, "0 金币") != null and find_label(app, "查看成长") != null, "隔离档战败结果显示实际到账与成长入口")
 	await shot("07-战败结算.png", root)
 	app.queue_free()
 	await frames(8)

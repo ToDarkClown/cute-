@@ -112,9 +112,11 @@ var dragging := false
 var double_press := false
 var tip_layout_queued := false
 var overview := true
+var read_only := false
 
-func setup(controller: Node, initial: String = "") -> void:
+func setup(controller: Node, initial: String = "", preview_only := false) -> void:
 	app = controller
+	read_only = preview_only
 	name = "TalentTree"
 	size_flags_vertical = SIZE_EXPAND_FILL
 	size_flags_horizontal = SIZE_EXPAND_FILL
@@ -174,7 +176,9 @@ func setup(controller: Node, initial: String = "") -> void:
 	balance.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	balance.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	balance.add_theme_color_override("font_color", Kit.COIN_INK)
-	var guide := "悬停查看 · 双击激活 · 左键拖动 · 滚轮缩放"
+	var guide := "单击查看各级 · 双击或 Shift+回车激活 · 拖动平移 · 滚轮缩放"
+	if read_only:
+		guide = "只读预览 · 单击查看各级 · 购买请从主界面进入天赋树"
 	var legend := "实线表示前置，虚线表示专精关联"
 	var hint: Label = app.s4_menu.text(self, guide + ("\n" if app.small_mode() else "     ") + legend, 14)
 	hint.add_theme_color_override("font_color", CAPTION_INK)
@@ -189,7 +193,13 @@ func setup(controller: Node, initial: String = "") -> void:
 	refresh_nodes()
 	fit_map()
 	if not initial.is_empty():
-		focus_node.call_deferred(initial)
+		var target := initial
+		if not buttons.has(target):
+			for key in SPECIALTY_ANCHORS:
+				if Growth.items()[key].actor == initial:
+					target = key
+					break
+		focus_node.call_deferred(target)
 
 func build_map() -> void:
 	var items := Growth.items()
@@ -212,6 +222,7 @@ func build_map() -> void:
 		button.size = Vector2(62, 58) if id == "roots" else Vector2(52, 52)
 		button.position = center - button.size * 0.5
 		button.pressed.connect(focus_node.bind(id))
+		button.focus_entered.connect(focus_node.bind(id))
 		button.gui_input.connect(node_key_input.bind(id))
 		buttons[id] = button
 
@@ -261,6 +272,8 @@ func refresh_nodes() -> void:
 		button.set_meta("growth_active", offer.active)
 		var unit := "星" if id in SPECIALTY_ANCHORS else "级"
 		var status := "满级" if offer.maxed else "可激活" if offer.ready else "已激活" if offer.active else "锁定"
+		if read_only:
+			status = "只读预览，" + status
 		var level := "%d/%d" % [offer.rank, offer.maximum]
 		rank_labels[id].text = level
 		button.accessibility_name = "%s，%s %s，%s" % [Growth.items()[id].name, level, unit, status]
@@ -299,7 +312,7 @@ func update_selection() -> void:
 		tip.hide()
 		return
 	var offer: Dictionary = app.model.growth_offer(id)
-	tip.show_talent(id, category(id) + " · " + Growth.items()[id].name, offer, app.model.state.profile.coins)
+	tip.show_talent(id, category(id) + " · " + Growth.items()[id].name, offer, app.model.state.profile.coins, selected == id)
 	queue_tip_layout()
 
 func set_hovered(id: String) -> void:
@@ -440,7 +453,7 @@ func handle_left_button(event: InputEventMouseButton) -> void:
 	map.mouse_default_cursor_shape = CURSOR_POINTING_HAND if not id.is_empty() else CURSOR_ARROW
 	if stationary and id == pressed_node:
 		selected = id
-		if double_press:
+		if double_press and not read_only:
 			previous_click = ""
 			purchase(id)
 			return
@@ -456,6 +469,8 @@ func node_key_input(event: InputEvent, id: String) -> void:
 		buttons[id].accept_event()
 
 func purchase(id: String) -> void:
+	if read_only:
+		return
 	var offer: Dictionary = app.model.growth_offer(id)
 	if not offer.ready:
 		update_selection()
@@ -483,7 +498,14 @@ func layout_tip() -> void:
 	if not bounds.has_point(anchor):
 		tip.hide()
 		return
-	var width := minf(318.0, bounds.size.x)
+	var width := 504.0 if tip.large else 460.0
+	if not tip.ladder.visible and not tip.large:
+		width = 388.0
+	# Even at maximum zoom, leave the selected tile unobstructed on the main map.
+	var room := maxf(anchor.x - bounds.position.x, bounds.end.x - anchor.x) - 33.0 * zoom - 11.0
+	width = minf(width, bounds.size.x)
+	if room >= 380.0:
+		width = minf(width, floorf(room))
 	var box_size := Vector2(width, 0)
 	if tip.custom_minimum_size.x != width:
 		tip.custom_minimum_size.x = width

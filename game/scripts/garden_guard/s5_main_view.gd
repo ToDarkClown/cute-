@@ -23,6 +23,7 @@ const MistField=preload("res://scripts/garden_guard/s5_mist_field.gd")
 const GoalHealth=preload("res://scripts/garden_guard/s5_goal_health.gd")
 const Kit=preload("res://scripts/garden_guard/s5_ui_kit.gd")
 const ArcadeRegistry=preload("res://scripts/garden_guard/s5_arcade_registry.gd")
+const Expectations = preload("res://scripts/garden_guard/s7_campaign_expectations.gd")
 const MechanismUI = preload("res://scripts/garden_guard/s7_2_battle_ui.gd")
 const ObjectiveHUD = preload("res://scripts/garden_guard/s7_2_objective_hud.gd")
 const EscortCart = preload("res://scripts/garden_guard/s7_2_escort_cart.gd")
@@ -254,6 +255,9 @@ var recruit_styles := {}
 var recruit_glyphs := {}
 var recruit_titles := {}
 var recruit_details := {}
+var guard_previews := {}
+var guard_profile_key := -1
+var next_guard_id := ""
 var start_note: Label
 var skill_icons := []
 var skill_names := []
@@ -300,6 +304,9 @@ func rebuild() -> void:
 	recruit_glyphs={}
 	recruit_titles={}
 	recruit_details={}
+	guard_previews.clear()
+	guard_profile_key = -1
+	next_guard_id = ""
 	skill_icons=[];skill_names=[];skill_states=[]
 	start_style_key=""
 	chapter_key=""
@@ -985,6 +992,8 @@ func select_recruit(actor: String) -> bool:
 	if battle.phase != "prep":
 		app.notify_battle_failure("准备期才能部署守卫")
 		return false
+	if not m.can_recruit(actor) or m.definition(actor).is_empty():
+		return false
 	if battle.guardians.size() >= m.team_cap() and not battle.guardians.any(func(guard): return guard.hp <= 0 and m.is_balance_v2()):
 		app.notify_battle_failure(m.guard_capacity_error())
 		return false
@@ -1057,7 +1066,11 @@ func guard_combat_description(actor: String, stats: Dictionary) -> String:
 			"deepseek":effect="每7秒推退同一路最多3名未被阻挡的地上敌人%d，精英减半；优先救急出口前的目标。" % stats.push
 		var form_spec=m.lookup(m.rules.forms,form)
 		if actor=="bigmouth" and m.Balance.single_block(m):
-			effect=m.Balance.block_config(m).block_rule + " 其余敌人继续行动。接战且生命低于60%时减伤30%、持续2秒，冷却8秒。"
+			var block_rule: String = m.Balance.block_config(m).block_rule
+			match m.Balance.regional_boss_block_mode(m.state.battle):
+				"charge": block_rule = "每次阻挡一名地上敌人；首领只在冲锋时可拦。"
+				"pass": block_rule = "每次阻挡一名地上敌人；本关首领不会被拦停。"
+			effect=block_rule + " 其余敌人继续行动。接战且生命低于60%时减伤30%、持续2秒，冷却8秒。"
 			if form=="bigmouth_counter":effect+="\n"+m.Balance.effect(m,form)
 		elif form_spec.get("actor")==actor:effect=m.Balance.effect(m,form)
 		if actor=="claude":effect=paper_seal_description(stats.seal_shield,effect)
@@ -1103,6 +1116,11 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
 			var point=board.get_global_transform_with_canvas().affine_inverse()*event.position
 			if not Rect2(Vector2.ZERO,board.size).has_point(point):
+				# Inspecting a future recruit must not deselect a deployed guardian.
+				for preview: Button in guard_previews.values():
+					if preview.is_visible_in_tree() and Rect2(Vector2.ZERO, preview.size).has_point(
+							preview.get_global_transform_with_canvas().affine_inverse() * event.position):
+						return
 				cancel_drag()
 
 func nearest_pad(p: Vector2) -> int:
@@ -1287,32 +1305,63 @@ func build_sidebar() -> void:
 	sidebar.size = SIDEBAR_RECT.size
 	sidebar.custom_minimum_size.x = SIDEBAR_WIDTH
 	sidebar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sidebar.add_theme_constant_override("separation", SIDEBAR_GAP)
-	controls.add_child(sidebar)
-
 	var m = app.model
 	var first_order := show_order_intro()
+	# Keep all four sections aligned to the 540px board, including the taller first-order guide.
+	var gap: int = 5 if first_order else 7 if m.state.settings.large_text else SIDEBAR_GAP
+	sidebar.add_theme_constant_override("separation", gap)
+	controls.add_child(sidebar)
+
+	var overview := HBoxContainer.new()
+	overview.name = "BattleOverview"
+	overview.add_theme_constant_override("separation", 6)
+	sidebar.add_child(overview)
 	forecast = Button.new()
 	forecast.name="WaveForecast"
 	forecast.text=""
 	forecast.custom_minimum_size.y=38
 	forecast.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	forecast.theme_type_variation="JournalSecondary"
-	forecast.add_theme_stylebox_override("normal", Kit.Journal.style("seg_on"))
-	forecast.add_theme_stylebox_override("hover", Kit.Journal.style("seg_on"))
-	forecast.add_theme_stylebox_override("pressed", Kit.Journal.style("tab_active"))
+	for state in Kit.Journal.STATES:
+		var wave_style := Kit.Journal.style("tab_active" if state == "pressed" else "seg_on").duplicate() as StyleBoxTexture
+		wave_style.content_margin_left = 8
+		wave_style.content_margin_right = 5
+		forecast.add_theme_stylebox_override(state, wave_style)
+	forecast.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
 	forecast.icon=Kit.Journal.texture("color/flag")
 	forecast.expand_icon=true
 	forecast.add_theme_constant_override("icon_max_width",18)
 	forecast.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	forecast.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	forecast.add_theme_constant_override("icon_max_width",18)
-	forecast.add_theme_constant_override("h_separation",6)
+	forecast.add_theme_constant_override("h_separation",4)
 	forecast.focus_mode=Control.FOCUS_ALL
 	forecast.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	forecast.add_theme_font_size_override("font_size",13+(2 if m.state.settings.large_text else 0))
 	forecast.pressed.connect(app.s4_menu.wave_details)
-	sidebar.add_child(forecast)
+	overview.add_child(forecast)
+
+	var info := Button.new()
+	info.name = "BattleInfo"
+	var special := MechanismUI.active(m.state.battle.get("mechanics", {}))
+	info.text = "本关机制" if special else "本局信息"
+	info.accessibility_name = info.text
+	info.tooltip_text = "查看本关机制、目标进度、本局数据和战斗资料" if special else "查看当前目标、本局数据和战斗资料"
+	info.accessibility_description = info.tooltip_text
+	info.custom_minimum_size = Vector2(82, 38)
+	info.theme_type_variation = "JournalSecondary"
+	info.focus_mode = Control.FOCUS_ALL
+	info.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	info.add_theme_font_size_override("font_size", 13 + (2 if m.state.settings.large_text else 0))
+	for state in Kit.Journal.STATES:
+		var skin := Kit.Journal.style("btn_secondary_" + state).duplicate() as StyleBoxTexture
+		skin.content_margin_left = 6
+		skin.content_margin_right = 6
+		skin.content_margin_top = 3
+		skin.content_margin_bottom = 5
+		info.add_theme_stylebox_override(state, skin)
+	info.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
+	info.pressed.connect(func(): app.s4_menu.battle_info())
+	overview.add_child(info)
 
 	recruit_form = m.state.battle.get("form", "")
 	var roster := PanelContainer.new()
@@ -1334,7 +1383,7 @@ func build_sidebar() -> void:
 	var head := HBoxContainer.new()
 	head.name="GuardRosterHeader"
 	head.custom_minimum_size.y=22
-	head.add_theme_constant_override("separation", 5)
+	head.add_theme_constant_override("separation", 3)
 	head.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	roster_box.add_child(head)
 	var head_title: Label = app.label(head,"守卫营帐",Vector2.ZERO,13)
@@ -1353,7 +1402,10 @@ func build_sidebar() -> void:
 	head.add_child(head_gap)
 	roster_tag = app.label(head,"",Vector2.ZERO,10)
 	roster_tag.name="RosterPhaseTag"
-	roster_tag.add_theme_stylebox_override("normal", Kit.Journal.style("pill_leaf"))
+	var phase_skin := Kit.Journal.style("pill_leaf").duplicate() as StyleBoxTexture
+	phase_skin.content_margin_left = 5
+	phase_skin.content_margin_right = 5
+	roster_tag.add_theme_stylebox_override("normal", phase_skin)
 	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK)
 	roster_tag.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 
@@ -1362,9 +1414,7 @@ func build_sidebar() -> void:
 	for actor in m.guardian_ids_by_food():
 		var g = m.lookup(m.data.guardians, actor)
 		var current_definition = m.definition(g.id)
-		var display_stats = m.stats(g.id) if not current_definition.is_empty() else g
 		var locked=not m.can_recruit(g.id);var unavailable=current_definition.is_empty()
-		var cost_text := "%d粮" % current_definition.get("cost", g.cost)
 		var output_type: String = GUARD_OUTPUT_TYPES[g.id]
 		var btn=RecruitButton.new();btn.actor_id=g.id;btn.owner_view=self
 		btn.custom_minimum_size.y=54 if first_order else 62
@@ -1374,13 +1424,14 @@ func build_sidebar() -> void:
 		btn.focus_mode=Control.FOCUS_ALL
 		btn.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 		btn.disabled=locked or unavailable
-		btn.tooltip_text=g.name+"\n"+(m.guard_unlock_hint(g.id) if locked else "旧阶段现场保留原规则，新出征可用" if unavailable else cost_text+" · "+output_type+"\n"+guard_combat_description(g.id,display_stats))
+		btn.accessibility_name = "招募" + str(g.name)
 		btn.pressed.connect(func():select_recruit(g.id))
 		btn.mouse_entered.connect(func():
 			if not btn.disabled and m.state.battle.phase == "prep":
 				app.queue_art(recruit_life_paths(g.id), true))
 		recruits.add_child(btn);guard_buttons.append(btn)
 		var frame:=Panel.new()
+		frame.name = "PortraitFrame"
 		var portrait_size := 34 if first_order else 38
 		var frame_y := 8 if first_order else 10
 		frame.position=Vector2(5, frame_y)
@@ -1392,12 +1443,11 @@ func build_sidebar() -> void:
 		var portrait:=TextureRect.new()
 		portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		portrait.name = "Portrait"
 		portrait.texture=app.art.portrait(g.id)
 		portrait.position=Vector2(2,2)
 		portrait.size=Vector2(portrait_size - 4, portrait_size - 4)
 		portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		if locked or unavailable:
-			portrait.modulate = Color(.74, .71, .67, .75)
 		frame.add_child(portrait)
 		var glyph:=StateGlyph.new()
 		glyph.position=Vector2(30, 3)
@@ -1418,41 +1468,26 @@ func build_sidebar() -> void:
 		detail.clip_text=true
 		detail.name = "RecruitDetails"
 		recruit_details[g.id]=detail
-		var cost: Label = app.label(btn, m.guard_unlock_hint(g.id).replace("通关 ", "").replace(" 解锁", "") if locked else ("新出征" if unavailable else cost_text), Vector2(47, 36 if not first_order else 33), 10)
+		var cost: Label = app.label(btn, "", Vector2(46, 36 if not first_order else 33), 10)
 		cost.name = "RecruitCost"
-		cost.size=Vector2(66, 18)
+		cost.size=Vector2(72, 18)
 		cost.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		cost.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		cost.clip_text=true
-		if btn.disabled:
-			cost.add_theme_stylebox_override("normal", Kit.Journal.style("pill_muted"))
-			cost.add_theme_color_override("font_color", Kit.INK_MUTED)
-			cost.set_meta(&"locked_pill", true)
-			var lock_icon := TextureRect.new()
-			lock_icon.name = "LockIcon"
-			lock_icon.texture = Kit.Journal.texture("color/lock")
-			lock_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			lock_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			lock_icon.position = Vector2(4, 3)
-			lock_icon.size = Vector2(11, 11)
-			lock_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			cost.add_child(lock_icon)
-			var lock_pill := Kit.Journal.style("pill_muted").duplicate() as StyleBoxTexture
-			lock_pill.content_margin_left = 16
-			lock_pill.content_margin_right = 4
-			cost.add_theme_stylebox_override("normal", lock_pill)
-		else:
-			cost.add_theme_stylebox_override("normal",Kit.Journal.style("pill_leaf"))
-			cost.add_theme_color_override("font_color",Kit.LEAF_DARK)
+		cost.add_theme_stylebox_override("normal",Kit.Journal.style("pill_leaf"))
+		cost.add_theme_color_override("font_color",Kit.LEAF_DARK)
 
 	build_farm(sidebar, m.state.battle.plots.size())
 	var actions := sidebar_grid(sidebar, "BattleShortcuts")
-	actions.columns=4
+	actions.columns=2
 	actions.custom_minimum_size.y=30
-	for entry in [["关卡", "color/map", app.show_levels, "战役关卡与章节进度"], ["战报", "color/report", app.s4_menu.reports, "本局、关卡机制与历史战报"],
-			["设施", "color/tools", app.s4_menu.facilities, "路线设施与升级"], ["图鉴", "color/book", app.s4_menu.card_dex, "伙伴与卡牌图鉴"]]:
+	for entry in [["战役关卡", "color/map", app.show_levels, "查看关卡、章节进度和最近战报", "BattleLevels"],
+			["路线设施", "color/tools", app.s4_menu.facilities, "路线设施与升级", "BattleFacilities"]]:
 		var button := Button.new()
 		button.text=entry[0]
+		button.name = entry[4]
+		button.accessibility_name = button.text
+		button.accessibility_description = entry[3]
 		button.theme_type_variation="JournalSecondary"
 		button.custom_minimum_size.y=30
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1538,7 +1573,8 @@ func build_farm(parent: Container, plot_count: int) -> void:
 			if not m.state.settings.get("order_intro_seen", false) and not battle.get("editor_preview", false):
 				m.state.settings.order_intro_seen = true
 				app.request_save()
-			var intro: Label = app.label(farm, "成熟作物可以收粮，也可以交货。\n完成本关订单后才能获胜。", Vector2(10, 139), 11)
+			var intro: Label = app.label(farm, "成熟作物可以收粮，也可以交货。\n完成本关订单后才能获胜。", Vector2(10, 135), 11)
+			intro.add_theme_constant_override("line_spacing", 0)
 			intro.name = "FarmOrderIntro"
 			var dismiss: Button = app.button(farm, "×", Rect2(230, 143, 25, 25), func():
 				farm_order_intro_battle = ""
@@ -1731,16 +1767,6 @@ func refresh() -> void:
 	var m=app.model;var b=m.state.battle
 	refresh_route_upgrades(b)
 	sync_goal_health()
-	if recruit_form != b.get("form", ""):
-		recruit_form = b.get("form", "")
-		for recruit in guard_buttons:
-			var cost := recruit.get_node_or_null("RecruitCost") as Label
-			if cost == null:
-				continue
-			var actor: String = recruit.actor_id
-			var stats: Dictionary = m.stats(actor)
-			cost.text = "%d粮" % m.definition(actor).cost
-			recruit.tooltip_text = "%s\n%s · %s\n%s" % [stats.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, stats)]
 	if selected_guard_id>=0 and not b.guardians.any(func(g):return g.id==selected_guard_id and g.pad==selected_pad):
 		cancel_drag()
 	var cap: int = m.team_cap()
@@ -1759,7 +1785,7 @@ func refresh() -> void:
 	refresh_level_sign()
 	var wave_count: int=m.level().waves.size()
 	var enemy_count: int=m.wave_queue().size()
-	forecast.text="第 %d/%d 波   ·   %d 只   ›" % [mini(b.wave+1,wave_count),wave_count,enemy_count]
+	forecast.text="第 %d/%d 波 · %d 只 ›" % [mini(b.wave+1,wave_count),wave_count,enemy_count]
 	forecast.disabled=enemy_count==0
 	forecast.tooltip_text="" if forecast.disabled else "查看波次详情"
 	if m.is_balance_v2() and not forecast.disabled:
@@ -1926,7 +1952,7 @@ func refresh_phase_tag(battle: Dictionary) -> void:
 			tone=Kit.LEAF
 		"defeat":
 			title="守护失败"
-			goal="查看战报，再来一次"
+			goal="查看本局详情，再试一次"
 			tone=Kit.DANGER
 	phase_title.text=title
 	var progress := MechanismUI.progress_text(app.model, battle)
@@ -1957,7 +1983,11 @@ func refresh_skills(battle: Dictionary) -> void:
 		var color := Kit.LEAF_DARK
 		if not unlocked:
 			state="off"
-			caption="首通 %s 后开放" % m.campaign.progression.tools_after.get(id, "")
+			var gate: String = m.campaign.progression.tools_after.get(id, "")
+			var target := Expectations.level_label(m, gate)
+			caption = "通关%s后开放" % target if not target.is_empty() else "暂未开放"
+			if gate in m.state.profile.cleared:
+				caption = "下次出征可用"
 			color=Kit.INK_MUTED
 		elif aiming:
 			state="aim"
@@ -2007,32 +2037,169 @@ func refresh_skills(battle: Dictionary) -> void:
 		tool_buttons[i].add_theme_stylebox_override("pressed",pressed)
 		tool_buttons[i].add_theme_stylebox_override("hover_pressed",pressed)
 
+# The battle snapshot is authoritative for recruitment. The profile is only used
+# for explaining why an unlocked partner must wait for the next expedition.
+func _guard_condition(actor: String, permissions: Array) -> String:
+	var m: RefCounted = app.model
+	var profile: Dictionary = m.state.profile
+	if actor in permissions:
+		return "下次出征可用"
+	if m.campaign != null:
+		var gate: String = m.campaign.progression.recruit_after.get(actor, "")
+		if actor in m.campaign.progression.initial or gate in profile.cleared:
+			return "下次出征可用"
+		var label := Expectations.level_label(m, gate)
+		if not label.is_empty():
+			return "通关" + label
+	return "暂未开放"
+
+func _make_guard_preview_button(card: RecruitButton, frame: Control) -> Button:
+	var preview := Button.new()
+	preview.name = "GuardPreview_" + card.actor_id
+	preview.text = "预览"
+	preview.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	preview.focus_mode = Control.FOCUS_ALL
+	preview.mouse_filter = Control.MOUSE_FILTER_STOP
+	preview.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	preview.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var box := Kit.borderless() if state == "normal" else Kit.outline(Kit.LEAF, 10, 1)
+		box.content_margin_left = 10
+		box.content_margin_top = frame.size.y + 1
+		preview.add_theme_stylebox_override(state, box)
+		preview.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Kit.LEAF_DARK)
+	preview.add_theme_color_override("font_focus_color", Kit.LEAF_DARK)
+	preview.add_theme_stylebox_override("focus", Kit.Journal.focus_ring(10))
+	card.add_child(preview)
+	preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	preview.pressed.connect(show_guard_preview.bind(card.actor_id))
+	guard_previews[card.actor_id] = preview
+	return preview
+
+func _sync_guard_card(card: RecruitButton, definition: Dictionary, permissions: Array) -> void:
+	var m: RefCounted = app.model
+	var actor: String = card.actor_id
+	var spec: Dictionary = m.lookup(m.data.guardians, actor)
+	var frame := card.get_node("PortraitFrame") as Panel
+	var portrait := frame.get_node("Portrait") as TextureRect
+	var cost := card.get_node("RecruitCost") as Label
+	var preview: Button = guard_previews.get(actor)
+	if not card.disabled:
+		if preview != null:
+			preview.hide()
+		portrait.modulate = Color.WHITE
+		frame.position.y = 8 if frame.size.y < 38 else 10
+		cost.text = "%d粮" % definition.cost
+		card.tooltip_text = "%s\n%s · %s\n%s" % [spec.name, cost.text, GUARD_OUTPUT_TYPES[actor], guard_combat_description(actor, m.stats(actor))]
+		card.accessibility_description = card.tooltip_text
+		return
+	var condition := _guard_condition(actor, permissions)
+	var pending := condition == "下次出征可用"
+	var near := actor == next_guard_id
+	portrait.modulate = Color(.94, .93, .92, .91) if near or pending else Color(.43, .41, .40, .67)
+	frame.position.y = 3
+	cost.text = condition.replace(" ", "")
+	var pill := Kit.Journal.style("pill_leaf" if near or pending else "pill_muted").duplicate() as StyleBoxTexture
+	pill.set_content_margin_all(0)
+	cost.add_theme_stylebox_override("normal", pill)
+	cost.add_theme_font_size_override("font_size", 11 if app.model.state.settings.large_text else 10)
+	cost.add_theme_color_override("font_color", Kit.LEAF_DARK if near or pending else Kit.INK_SOFT)
+	card.accessibility_description = condition if pending else condition + "后开放" if condition.begins_with("通关") else condition
+	card.tooltip_text = "%s · %s\n%s" % [spec.name, GUARD_OUTPUT_TYPES[actor], card.accessibility_description]
+	if preview == null:
+		preview = _make_guard_preview_button(card, frame)
+	preview.show()
+	preview.tooltip_text = card.tooltip_text + " · 查看守卫预览"
+	preview.accessibility_name = "预览" + str(spec.name)
+	preview.accessibility_description = card.accessibility_description
+	preview.set_meta("next_guard", near)
+
+func _leave_guard_preview(actor: String) -> void:
+	app.close_modal()
+	update_recruit_preview()
+	var preview: Button = guard_previews.get(actor)
+	if is_instance_valid(preview) and preview.is_visible_in_tree():
+		preview.grab_focus()
+
+func show_guard_preview(actor: String, back: Callable = Callable()) -> void:
+	var m: RefCounted = app.model
+	var spec: Dictionary = m.lookup(m.data.guardians, actor)
+	if spec.is_empty() or not GUARD_OUTPUT_TYPES.has(actor):
+		return
+	var body: VBoxContainer = app.s4_menu.page("守卫预览", false, false, 600)
+	body.name = "GuardPreviewPage"
+	app.modal_back = back if back.is_valid() else _leave_guard_preview.bind(actor)
+	update_recruit_preview()
+	var surface := PanelContainer.new()
+	Kit.Journal.apply_surface(surface, "panel_card")
+	body.add_child(surface)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 18)
+	surface.add_child(row)
+	var image := TextureRect.new()
+	image.name = "GuardPreviewPortrait"
+	image.texture = app.art.portrait(actor)
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.custom_minimum_size = Vector2(118, 118)
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(image)
+	var copy := VBoxContainer.new()
+	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	copy.alignment = BoxContainer.ALIGNMENT_CENTER
+	copy.add_theme_constant_override("separation", 8)
+	row.add_child(copy)
+	var heading: Label = app.s4_menu.text(copy, "%s · %s" % [spec.name, GUARD_OUTPUT_TYPES[actor]], 19)
+	heading.add_theme_font_override("font", Kit.font(app.ui_theme.default_font, .45))
+	heading.add_theme_color_override("font_color", Kit.INK)
+	var item := Expectations.guard_item(m, actor)
+	var ability: String = item.get("effect", spec.get("role", GUARD_OUTPUT_TYPES[actor]))
+	if not m.definition(actor).is_empty():
+		ability = guard_combat_description(actor, m.stats(actor)).get_slice("\n", 1)
+	var effect: Label = app.s4_menu.text(copy, ability, 15)
+	effect.name = "GuardPreviewEffect"
+	effect.add_theme_color_override("font_color", Kit.INK_SOFT)
+	var condition := _guard_condition(actor, m.state.profile.get("campaign_recruits", m.state.profile.unlocked))
+	if m.can_recruit(actor) and not m.definition(actor).is_empty():
+		condition = "准备阶段可招募"
+	elif condition.begins_with("通关"):
+		var remaining: int = item.get("remaining", -1)
+		condition += "后开放"
+		if remaining > 0:
+			condition = "再通关 %d 关 · " % remaining + condition
+	var gate: Label = app.s4_menu.text(copy, condition, 16)
+	gate.name = "GuardPreviewCondition"
+	gate.add_theme_color_override("font_color", Kit.LEAF_DARK)
+	var close: Button = app.s4_menu.menu_button(app.modal_actions, "返回" if back.is_valid() else "关闭预览", app.back_or_close_modal)
+	close.name = "GuardPreviewBack"
+	close.focus_mode = Control.FOCUS_ALL
+	close.focus_next = close.get_path()
+	close.focus_previous = close.get_path()
+	close.grab_focus()
+
 func refresh_recruit_cards(battle: Dictionary) -> void:
 	if roster_tag==null:return
 	var m=app.model
 	var prep: bool=battle.phase=="prep"
-	roster_tag.text="备战期 · 可招募" if prep else "战斗中 · 暂不可招募"
+	roster_tag.text="备战期 · 可招募" if prep else "战斗中不可招募"
 	roster_tag.add_theme_color_override("font_color",Kit.LEAF_DARK if prep else Kit.CLAY_DARK)
 	roster_tag.tooltip_text="准备阶段可招募和调整守位。" if prep else "本波结束后进入准备阶段才能再次布阵；点击场上伙伴可查看范围。"
-	for btn in guard_buttons:
-		var actor: String=btn.actor_id
-		var locked: bool=not m.can_recruit(actor)
-		var unavailable: bool=m.definition(actor).is_empty()
-		var cost: int=m.definition(actor).cost
-		var locked_now: bool=locked or unavailable
-		btn.disabled=locked_now
-		if bool(btn.get_meta("locked_state", false)) != locked_now:
-			btn.set_meta("locked_state", locked_now)
-			var detail_node: Label=recruit_details.get(actor)
-			var cost_node: Label=btn.get_node_or_null("RecruitCost") as Label
-			if detail_node!=null:
-				detail_node.text=GUARD_OUTPUT_TYPES[actor]
-			if cost_node!=null:
-				cost_node.visible=true
-				cost_node.text=m.guard_unlock_hint(actor).replace("通关 ", "").replace(" 解锁", "") if locked_now else "%d粮" % cost
-				var lock_icon := cost_node.get_node_or_null("LockIcon")
-				if lock_icon != null:
-					lock_icon.visible = locked_now
+	var profile: Dictionary = m.state.profile
+	var permissions: Array = profile.get("campaign_recruits", profile.unlocked)
+	var profile_key := hash([permissions, profile.cleared.size()])
+	var changed: bool = guard_profile_key != profile_key or recruit_form != battle.get("form", "")
+	if changed:
+		guard_profile_key = profile_key
+		recruit_form = battle.get("form", "")
+		next_guard_id = Expectations.next_guard(m).get("target_id", "")
+	for btn: RecruitButton in guard_buttons:
+		var actor: String = btn.actor_id
+		var definition: Dictionary = m.definition(actor)
+		var cost: int = definition.get("cost", 0)
+		var locked_now: bool = not m.can_recruit(actor) or definition.is_empty()
+		if changed or btn.disabled != locked_now or not btn.has_meta("visual_state"):
+			btn.disabled = locked_now
+			_sync_guard_card(btn, definition, permissions)
 		var state := "ready"
 		if locked_now:
 			state="locked"
@@ -2044,7 +2211,7 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 			state="short"
 		var glyph: StateGlyph=recruit_glyphs.get(actor)
 		if glyph!=null:
-			glyph.kind={"selected":"check","short":"short","battle":"pause"}.get(state,"")
+			glyph.kind={"selected":"check","short":"short","battle":"pause","locked":"lock"}.get(state,"")
 			glyph.visible=not str(glyph.kind).is_empty()
 			glyph.ink=Kit.INK_SOFT if state!="short" else Kit.DANGER
 			glyph.face=Kit.CREAM if state!="short" else Color("fbe3d8")
@@ -2098,8 +2265,8 @@ func refresh_recruit_cards(battle: Dictionary) -> void:
 						pill_id = "pill_leaf"; pill_ink = Kit.LEAF_DARK
 				cost_label.add_theme_stylebox_override("normal", Kit.Journal.style(pill_id))
 				cost_label.add_theme_color_override("font_color", pill_ink)
-		btn.modulate=Color(1,1,1,1) if state!="locked" else Color(.94,.92,.88,1)
-		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, "未解锁" if state=="locked" else "可招募" if state=="ready" else "粮食不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
+		btn.modulate = Color.WHITE if state != "locked" or actor == next_guard_id else Color(.94,.92,.88,1)
+		btn.accessibility_name="%s，%s" % [title.text if title!=null else actor, btn.accessibility_description if state=="locked" else "可招募" if state=="ready" else "粮食不足" if state=="short" else "已选中" if state=="selected" else "战斗中不可招募"]
 
 
 func enemy_faces_right(path: Array, distance: float) -> bool:

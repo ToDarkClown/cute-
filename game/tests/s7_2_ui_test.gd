@@ -1,5 +1,13 @@
 extends "res://tests/s7_campaign_editor_test.gd"
 
+class NoKeys extends "res://scripts/garden_guard/s5_boss_key.gd":
+	func start(_binding: Array, _window: Window) -> void:
+		pass
+
+class NoTyping extends "res://scripts/garden_guard/s5_typing_input.gd":
+	func supported() -> bool:
+		return false
+
 var screenshots: Array[String] = []
 var evidence: String
 
@@ -81,6 +89,8 @@ func run() -> void:
 		return
 	evidence = args[0].get_base_dir()
 	app = load("res://scenes/garden_guard/app.tscn").instantiate()
+	app.boss_key = NoKeys.new()
+	app.typing_input = NoTyping.new()
 	root.add_child(app)
 	await frames(18)
 	root.size = Vector2i(1280, 720)
@@ -103,22 +113,38 @@ func run() -> void:
 	check(model.state.battle.goal.shipped.get("daikon", 0) == 1 and model.state.battle.food == food, "点击交货只推进订单，外层收粮按钮未收到点击")
 	check("1/2" in app.main_view.farm_order_counts.daikon.text and "订单 1/" in app.main_view.phase_goal.text, "菜地显示分作物进度，任务区显示总进度")
 
-	var shortcuts: GridContainer = app.main_view.find_child("BattleShortcuts", true, false)
-	for button in shortcuts.get_children():
-		if button.text == "战报":
-			await click(button)
-			break
+	var info := app.main_view.find_child("BattleInfo", true, false) as Button
+	var baseline: Dictionary = model.state.battle.duplicate(true)
+	var profile: Dictionary = model.state.profile.duplicate(true)
+	var timing := [app.paused, app.speed]
+	check(info != null and info.text == "本关机制", "A06 关卡规则入口在波次区域")
+	if info != null:
+		await click(info)
+	await frames()
+	await click(app.modal_actions.get_node("BattleReference"))
+	check(find_text(app.content_body, "守卫") and find_text(app.content_body, "来客") and app.modal_actions.get_child(0).text == "返回本关机制", "机制页直接打开战斗资料")
+	await click(app.modal_actions.get_child(0))
 	await frames()
 	var fold := app.find_child("ReportMechanics", true, false) as FoldableContainer
-	check(app.modal_open and fold != null and fold.folded and find_text(app.content_body, "查看详情"),
-		"战报首页同时提供折叠的关卡机制和本场战报")
-	check(app.main_view.find_child("S72MechanismBrief", true, false) == null, "战场已合并独立的关卡机制按钮")
-	if fold != null:
-		await click(fold)
+	var data := app.find_child("ReportLiveData", true, false) as FoldableContainer
+	check(app.modal_open and fold != null and not fold.folded and data != null and data.folded,
+		"A06 机制首屏可读，本局数据单独折叠")
+	check(app.main_view.find_child("S72MechanismBrief", true, false) == null, "旧独立简报按钮未回流")
+	if fold != null and data != null:
+		check(find_text(fold, "白萝卜 1/2") and find_text(fold, "来敌威胁"), "A06 实际交货进度和来敌威胁")
+		await screenshot("02a-live-order.png")
+		await click_point(fold.get_global_rect().position + Vector2(58, 16))
 		await frames()
-		check(not fold.folded and find_text(fold, "白萝卜 1/2") and find_text(fold, "来敌威胁"),
-			"在战报展开机制可查看实际交货进度和来敌威胁")
-	app.close_modal()
+		await click_point(data.get_global_rect().position + Vector2(58, 16))
+		await frames()
+		check(fold.folded and not data.folded and find_text(data, "有效伤害") and find_text(data, "白萝卜 1/2"),
+			"A06 展开本局数据读取实时订单和守卫数据")
+		await screenshot("02b-live-details.png")
+		await click(app.modal_actions.get_child(0))
+	await frames()
+	check(not app.modal_open and model.state.battle == baseline and model.state.profile == profile
+		and [app.paused, app.speed] == timing and info != null and info.has_focus(),
+		"A06 关闭后返回原焦点，不改变布阵阶段、速度、暂停、档案、战报或结算")
 
 	await app.open_editor("S7M02")
 	var editor: Control = app.editor_layer
@@ -190,6 +216,20 @@ func run() -> void:
 		app.main_view.sync_actors()
 		app.main_view.refresh()
 		await screenshot("07-boss-warning.png")
+		var paused_copy: Dictionary = battle.duplicate(true)
+		var paused_speed: float = app.speed
+		var paused_profile: Dictionary = model.state.profile.duplicate(true)
+		await click(app.main_view.find_child("BattleInfo", true, false))
+		await frames()
+		check(app.modal_open and find_text(app.content_body, "厚壳石犰"), "A06 首领预警时仍可查当前机制")
+		var esc := InputEventKey.new()
+		esc.keycode = KEY_ESCAPE
+		esc.pressed = true
+		root.push_input(esc, true)
+		await frames()
+		check(not app.modal_open and battle.phase == "battle" and battle == paused_copy and app.paused
+			and app.speed == paused_speed and model.state.profile == paused_profile,
+			"A06 战中 Esc 返回原战斗，不推进预警、归档或重复结算")
 	model.state.battle.phase = "victory"
 	app.start_or_resume()
 	check(app.modal_open and find_text(app, "守护胜利") and model.state.battle.id not in model.state.profile.settled,

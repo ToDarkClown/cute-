@@ -338,8 +338,8 @@ func mission(level_id: String, scroll_offset: int = 0) -> void:
 	var tree=info_card(options,"萝卜天赋树","战斗加成从下次出征生效。",app.art.texture("sprout_icon"))
 	text(tree, "持有 %s 金币" % m.Economy.format(m.state.profile.coins)).add_theme_color_override("font_color", Kit.COIN_INK)
 	choice(tree,"查看天赋树",func():var position=scroll.scroll_vertical;talents(func():mission(level_id,position)))
-	menu_button(row,"不带补给 · 出征",func():app.new_mission(false,level_id),"play_button")
-	menu_button(row,"带1份补给 · 出征",func():app.new_mission(true,level_id),"shield_icon").disabled=m.state.profile.supply<1
+	menu_button(row,"不带补给 · 出征",func():app.start_configured_mission(false, level_id, pending_modifier, pending_elite),"play_button")
+	menu_button(row,"带1份补给 · 出征",func():app.start_configured_mission(true, level_id, pending_modifier, pending_elite),"shield_icon").disabled=m.state.profile.supply<1
 	menu_button(row,"取消",app.close_modal)
 	if scroll_offset>0:scroll.set_deferred("scroll_vertical",scroll_offset)
 func preview(id: String, kind: String) -> Dictionary:
@@ -651,33 +651,45 @@ func guardian_metric(parent: GridContainer, caption: String, value: String) -> v
 	text(cell, caption, 14).add_theme_color_override("font_color", Color("765b47"))
 	text(cell, value, 22)
 
-func talents(back: Callable = Callable(), back_label: String = "返回高级出征", initial: String = "") -> void:
-	var body: VBoxContainer = page("萝卜天赋树") if app.small_mode() else app.open_content_modal("萝卜天赋树", true, 1192, 660, true)
+func talents(back: Callable = Callable(), back_label: String = "返回高级出征", initial: String = "", read_only: bool = false) -> void:
+	if read_only and not app.small_mode():
+		app.dismiss_resource_floats()
+	var title := "天赋预览" if read_only else "萝卜天赋树"
+	var dismiss := not back.is_valid()
+	var body: VBoxContainer = page(title, false, dismiss) if app.small_mode() else app.open_content_modal(title, dismiss, 1192, 660, true)
 	var tree := TalentTree.new()
 	body.add_child(tree)
-	tree.setup(app, initial)
-	menu_button(app.modal_actions, "成长旅程", growth_journey.bind(talents.bind(back, back_label)))
-	if back.is_valid():menu_button(app.modal_actions,back_label,back)
+	tree.setup(app, initial, read_only)
+	if back.is_valid():
+		app.modal_back = back
+		var button := menu_button(app.modal_actions, back_label, app.back_or_close_modal)
+		button.name = "TalentReturn"
+		_focus_talent_return.call_deferred(button)
 
-func growth_journey(back: Callable) -> void:
-	var m = app.model
-	var body := page("成长旅程", false, true, 940)
-	var profile: Dictionary = m.state.profile
-	var active := card_grid(body, 2)
-	for item in m.Growth.milestones(m):
-		var open: bool = m.Growth.milestone_open(item, profile)
-		var status: String = "已开放" if open else "规划中 · " + item.gate if item.get("planned", false) and not item.gate.is_empty() else m.Growth.progress_label(item, profile)
-		var card := info_card(active, item.name, status + "\n" + item.details, null, FEATURE_TINT if open else Color("fff9eb"))
-		match item.preview:
-			"talents": choice(card, "查看天赋", talents.bind(growth_journey.bind(back), "返回成长旅程"))
-			"partners": choice(card, "查看伙伴专精", talents.bind(growth_journey.bind(back), "返回成长旅程", "spec_bigmouth"))
-			"garden": choice(card, "前往小院建设", open_growth_garden)
-	if back.is_valid():menu_button(app.modal_actions, "返回", back)
+
+func _focus_talent_return(button: Button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and button.is_visible_in_tree():
+		button.grab_focus()
+
+
+func can_open_growth_garden() -> bool:
+	var battle: Dictionary = app.model.state.battle
+	if battle.phase not in ["prep", "victory", "defeat"] or (battle.phase == "prep" and battle.wave > 0):
+		return false
+	return app.model.state.mode == "main" and not app.model.terminal_payment_pending \
+		and app.editor_test_backup.is_empty() and not app.minimized_to_tray \
+		and not app.arcade_hub_open and app.arcade_source.is_empty() and not app.card_cabinet_loading \
+		and not app.desktop_view.activity_open()
+
 
 func open_growth_garden() -> void:
+	if not can_open_growth_garden():
+		return
 	app.switch_mode("garden")
-	app.open_manage_center("planting")
-	
+	if app.garden_idle():
+		app.open_manage_center("planting")
+
+
 func achievements(back: Callable = Callable()) -> void:
 	var m=app.model
 	var p: Dictionary=m.state.profile
@@ -698,11 +710,14 @@ var dex_spread := 0
 func card_dex(back: Callable = Callable()) -> void:
 	var compact: bool = app.small_mode()
 	var body := page("卡牌图鉴", false, true, 1000)
-	if back.is_valid():
+	if back.is_valid() and compact:
 		var return_button: Button = app.modal_actions.get_child(0)
+		return_button.name = "CardDexBack"
 		return_button.text = "返回"
 		return_button.pressed.disconnect(app.close_modal)
 		return_button.pressed.connect(back)
+	elif back.is_valid():
+		_report_back("返回成就", back)
 	if not compact:
 		menu_button(app.modal_actions, "战斗资料", app.show_codex)
 	var book := DexBook.new()
@@ -1274,113 +1289,182 @@ func guide() -> void:
 	info_card(body,"桌宠","左键摸摸，右键打开菜单，拖动调整位置。选中食物后会立即喂食。Ctrl＋滚轮调整窗口大小。",app.art.texture("s5_mode_pet"))
 	info_card(body,"小游戏","主战场和小院点「小游戏」，桌宠右键打开菜单。从主战场开始的小游戏，退出后会返回战场。",app.art.texture("s5_camp_ball"))
 	app.model.state.camp.intro_seen=true
-func reports() -> void:
-	var body=page("战报",false,true,720)
-	var model=app.model
-	var battle: Dictionary=model.state.battle
-	if MechanismUI.active(battle.get("mechanics", {})):
-		var level: Dictionary=model.level()
-		var fold := foldable_section(body, "关卡机制 · " + level.name)
-		fold.name = "ReportMechanics"
-		var briefing := VBoxContainer.new()
-		briefing.add_theme_constant_override("separation", 8)
-		fold.add_child(briefing)
-		MechanismUI.add_briefing(self, briefing, model, level, battle.get("goal", {}).get("shipped", {}))
-		fold.folded = true
-	var history: Array=model.state.profile.reports.duplicate()
-	var has_live: bool=battle.has("report") and not battle.get("report_saved",false)
-	if has_live:history.push_front(battle.report)
-	if history.is_empty():
-		info_card(body,"暂无战报","开始一场守护后，就能在这里查看战斗记录。",app.art.texture("s4_report"))
-		return
-	for index in range(mini(3,history.size())):
-		var report: Dictionary=history[index]
-		var live: bool=has_live and index==0
-		var card=report_header(body,report,live)
-		var stats=card_grid(card,3)
-		for entry in [["有效伤害",report.get("damage",0)],["实际治疗",report.get("heal",0)],["漏防次数",report.get("leaks",[]).size()]]:
-			var metric=VBoxContainer.new()
-			metric.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-			stats.add_child(metric)
-			text(metric,str(entry[1]),21).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-			text(metric,entry[0],14).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-		choice(card,"查看详情",report_detail.bind(report,live))
+const ReportSnapshot = preload("res://scripts/garden_guard/s7_report_snapshot.gd")
 
-func report_header(body: VBoxContainer, report: Dictionary, live: bool) -> VBoxContainer:
-	var model=app.model
-	var battle: Dictionary=model.state.battle
-	var level_id: String=report.get("level","")
-	var level: Dictionary=model.level() if live else model.level(level_id) if not level_id.is_empty() else {}
-	var phase: String=battle.phase if live else report.get("outcome","")
-	var status: String={"prep":"布阵中","battle":"守护中","reward":"待选奖励","goal":"待完成目标","victory":"守住了","defeat":"未守住"}.get(phase,"已记录")
-	var tint: Color={"victory":Color("edf3dc"),"defeat":Color("f9e8de")}.get(phase,Color("fff9eb"))
-	var card=info_card(body,level.get("name",level_id if not level_id.is_empty() else "守护记录"),"",app.art.texture("s4_report"),tint)
-	var badge=app.label(card.get_child(0),status,Vector2.ZERO,15)
-	badge.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	badge.add_theme_color_override("font_color",Color("963e2b") if phase=="defeat" else Color("3e6633") if phase=="victory" else Color("735735"))
-	var route_id: String=report.get("route","")
-	var recipe: Dictionary=level.get("recipe",{})
-	if recipe.get("id","")!=route_id:recipe=model.lookup(model.s5.routes,route_id)
-	var route_name: String=recipe.get("name",route_id) if not route_id.is_empty() else "旧版关卡"
-	var tags: PackedStringArray=["本场" if live else "历史记录",level_id,"路线："+route_name]
-	if report.get("retry",false):tags.append("重试")
-	if report.get("elite",false):tags.append("精英")
-	if level_id.is_empty():tags.remove_at(1)
-	text(card," · ".join(tags),14)
-	var goal: Dictionary=battle.get("goal",{}) if live else report.get("goal",{})
-	if not goal.is_empty():
-		var goal_name: String={"survive":"守住仓库","harvest":"收获作物","escort":"护送运菜车","dual":"守住双筐"}.get(goal.get("kind",""),"守护目标")
-		var progress: String={"success":"已完成","needs_harvest":"等待收获","failed_harvest":"收获不足","basket_lost":"粮筐失守","cart_lost":"运菜车受损"}.get(goal.get("result",""),"未完成" if phase=="defeat" else "尚未完成")
-		text(card,"主目标：%s · %s" % [goal_name,progress],15)
+func reports(back: Callable = Callable()) -> void:
+	# Keep the three archived slots separate from the unarchived run, including when returning from a detail.
+	var history: Array = app.model.state.profile.get("reports", []).slice(0, 3).duplicate(true)
+	_report_list(history, back, 0)
+
+func _report_back(label: String, back: Callable) -> void:
+	if not back.is_valid():
+		return
+	app.modal_back = back
+	var button: Button = app.modal_actions.get_child(0)
+	button.text = label
+	button.tooltip_text = label
+	button.accessibility_name = label
+	button.custom_minimum_size.x = 156
+
+func _report_list(history: Array, back: Callable, focus_index: int) -> void:
+	var body := page("最近战报", false, true, 740)
+	_report_back("返回选关", back)
+	if history.is_empty():
+		info_card(body, "暂无战报", "完成一局守护后，就能在这里回看最近三场。", Journal.texture("color/report"))
+		return
+	for index in history.size():
+		var report: Dictionary = history[index]
+		var card := report_header(body, report)
+		var action := menu_button(card.get_child(0), "查看详情", report_detail.bind(report, _report_list.bind(history, back, index)))
+		action.name = "ReportOpen%d" % index
+		action.custom_minimum_size.x = 112
+		action.size_flags_horizontal = Control.SIZE_FILL
+		action.accessibility_name = "第 %d 条战报，查看详情" % (index + 1)
+		if index == focus_index:
+			_report_focus.call_deferred(action)
+		var summary := PackedStringArray([ReportSnapshot.goal_title(report.get("goal", {}), report.get("outcome", ""))])
+		if report.has("damage"):
+			summary.append("有效伤害 %d" % report.damage)
+		if report.get("leaks") is Array:
+			summary.append("漏防 %d 次" % report.leaks.size())
+		text(card, "　｜　".join(summary), 15)
+
+func report_header(body: VBoxContainer, report: Dictionary, battle: Dictionary = {}) -> VBoxContainer:
+	var model = app.model
+	var level_id: String = report.get("level", "")
+	var level: Dictionary = {}
+	if not battle.is_empty():
+		level = model.level()
+		level_id = battle.get("level", level_id)
+	elif not level_id.is_empty():
+		# Resolve display names by the recorded keys only. Empty keys would return the active battle.
+		level = model.level(level_id)
+	var title: String = level.get("name", "守护记录")
+	if model.campaign.positions.has(level_id):
+		var number: int = model.campaign.positions[level_id] + 1
+		title = "第 %d 关　%s" % [number, title.trim_prefix("%03d · " % number)]
+	var phase: String = battle.get("phase", report.get("outcome", ""))
+	var status: String = {"prep":"布阵中", "battle":"守护中", "reward":"待选奖励", "goal":"待完成目标", "victory":"守住了", "defeat":"未守住"}.get(phase, "已记录")
+	var tint: Color = {"victory": Color("edf3dc"), "defeat": Color("f9e8de")}.get(phase, Color("fff9eb"))
+	var card := info_card(body, title, "", Journal.texture("color/report"), tint, 8)
+	var badge = app.label(card.get_child(0), status, Vector2.ZERO, 15)
+	badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	badge.add_theme_color_override("font_color", Color("963e2b") if phase == "defeat" else Color("3e6633") if phase == "victory" else Color("735735"))
+	var tags := PackedStringArray()
+	var route_id: String = report.get("route", "")
+	if not route_id.is_empty():
+		var recipe: Dictionary = level.get("recipe", {})
+		if recipe.get("id", "") != route_id:
+			recipe = model.lookup(model.s5.routes, route_id)
+		if recipe.has("name") and not title.ends_with(recipe.name):
+			tags.append("路线：" + recipe.name)
+	if report.get("retry", false):
+		tags.append("重试")
+	if report.get("elite", false):
+		tags.append("精英")
+	if not tags.is_empty():
+		text(card, " · ".join(tags), 14)
 	return card
 
-func report_detail(report: Dictionary, live: bool) -> void:
-	var body=page("战报详情",false,true,720)
-	var header=report_header(body,report,live)
-	var goal: Dictionary=app.model.state.battle.get("goal",{}) if live else report.get("goal",{})
-	if goal.get("kind")=="harvest":
-		text(header,"已收获 %d / 2 株" % report.get("harvest",0),16)
-	elif goal.get("kind")=="escort" and goal.has("cart"):
-		text(header,"运菜车耐久 %d / %d" % [goal.cart.hp, goal.cart.get("max_hp", 6)],16)
-	elif goal.get("kind")=="dual" and goal.get("hp",[]).size()==2:
-		text(header,"上路粮筐 %d / 6　·　下路粮筐 %d / 6" % [goal.hp[0],goal.hp[1]],16)
-	for event in report.get("mechanics", []):
-		if event.kind == "boss_defeated":
-			var boss: Dictionary = MechanismUI.Mechanics.boss_definition(event.boss)
-			text(header, "%s已击败 · 第 %d 波" % [boss.get("name", "区域首领"), event.wave], 16)
-			break
-	var grid=card_grid(body,1 if app.small_mode() else 2)
-	var guard_stats=info_card(grid,"守卫表现","",null,Color("f4f1da"))
-	text(guard_stats,"有效伤害　%d\n实际治疗　%d\n护盾吸收伤害　%d" % [report.get("damage",0),report.get("heal",0),report.get("shield_absorbed",0)])
-	var support=info_card(grid,"战场支援","",null,Color("f4f1da"))
-	if report.has("tool_hits"):
-		text(support,"工具有效命中　%d\n后推距离　%d\n结界吸收伤害　%d\n收获作物　%d 株" % [report.tool_hits,int(report.get("push_distance",0)),report.get("seal_absorbed",0),report.get("harvest",0)])
-	else:
-		text(support,"使用指令　%d 次" % report.get("commands",[]).size())
-	report_leaks(body,report)
-	var back=menu_button(app.modal_actions,"返回战报列表",reports)
-	back.size_flags_horizontal=Control.SIZE_FILL
-	back.custom_minimum_size.x=140
-	app.modal_actions.move_child(back,0)
+func report_detail(report: Dictionary, back: Callable) -> void:
+	var body := page("战报详情", false, true, 740)
+	_report_back("返回战报列表", back)
+	report_header(body, report)
+	report_body(body, report)
 
-func report_leaks(body: VBoxContainer, report: Dictionary) -> void:
-	var leaks: Array=report.get("leaks",[])
-	var losses={}
-	var damage=0
-	for leak in leaks:
-		var wave: int=leak.get("wave",0)+1
-		var lane: int=leak.get("lane",0)+1
-		var key=Vector2i(wave,lane)
-		if not losses.has(key):losses[key]=Vector2i.ZERO
-		var amount: int=leak.get("amount",0)
-		losses[key]+=Vector2i(1,amount)
-		damage+=amount
-	var card=info_card(body,"漏防与损失","",null,Color("fff0e2") if not leaks.is_empty() else Color("fff9eb"))
-	text(card,"漏防 %d 次 · 实际损失 %d 点" % [leaks.size(),damage] if not leaks.is_empty() else "没有漏防记录。",16)
-	if report.has("contacts"):
-		text(card,"运菜车被接触 %d 次 · 粮筐受损 %d 次" % [report.contacts.size(),report.get("basket_damage",[]).size()],14)
-	var keys: Array=losses.keys()
+func battle_info(back: Callable = Callable()) -> void:
+	var battle: Dictionary = app.model.state.battle
+	var report: Dictionary = battle.get("report", {})
+	var goal: Dictionary = battle.get("goal", {})
+	var special := MechanismUI.active(battle.get("mechanics", {}))
+	var body := page("本关机制" if special else "本局信息", false, true, 760)
+	app.modal_back = back if back.is_valid() else _return_to_battle
+	var reference := menu_button(app.modal_actions, "战斗资料", _battle_reference.bind(back))
+	reference.name = "BattleReference"
+	reference.tooltip_text = "查看守卫能力、来客属性和应对方法"
+	report_header(body, report, battle)
+	if special:
+		var rules := foldable_section(body, "目标与来敌")
+		rules.name = "ReportMechanics"
+		rules.focus_mode = Control.FOCUS_ALL
+		var briefing := VBoxContainer.new()
+		briefing.add_theme_constant_override("separation", 8)
+		rules.add_child(briefing)
+		MechanismUI.add_briefing(self, briefing, app.model, app.model.level(), goal.get("shipped", {}))
+		rules.folded = false
+	var data := foldable_section(body, "本局数据")
+	data.name = "ReportLiveData"
+	data.focus_mode = Control.FOCUS_ALL
+	var details := VBoxContainer.new()
+	details.add_theme_constant_override("separation", 8)
+	data.add_child(details)
+	report_body(details, report, goal, battle)
+	data.folded = special
+
+func _battle_reference(back: Callable) -> void:
+	var label := "返回本关机制" if MechanismUI.active(app.model.state.battle.get("mechanics", {})) else "返回本局信息"
+	var body := page("伙伴与来客图鉴", false, true, 800)
+	_report_back(label, _restore_battle_info.bind(back))
+	app.build_codex_content(body)
+
+func _restore_battle_info(back: Callable) -> void:
+	battle_info(back)
+	_report_focus.call_deferred(app.modal_actions.get_node("BattleReference"))
+
+func _return_to_battle() -> void:
+	app.close_modal()
+	var target: Control = app.main_view.find_child("BattleInfo", true, false)
+	_report_focus.call_deferred(target)
+
+func _report_focus(control: Control) -> void:
+	if is_instance_valid(control) and control.is_inside_tree() and control.is_visible_in_tree():
+		control.grab_focus()
+
+func report_loss(report: Dictionary) -> Dictionary:
+	return ReportSnapshot.leaks(report).best
+
+func report_body(body: VBoxContainer, report: Dictionary, goal: Dictionary = {}, battle: Dictionary = {}) -> void:
+	if goal.is_empty():
+		goal = report.get("goal", {})
+	var phase: String = battle.get("phase", report.get("outcome", ""))
+	var lines := ReportSnapshot.goal_lines(app.model, goal, battle)
+	info_card(body, "目标表现　·　" + ReportSnapshot.goal_title(goal, phase), "\n".join(lines), null, Color("edf3dc"))
+	report_leaks(body, report, goal.get("kind", ""))
+	var grid := card_grid(body, 2)
+	_report_metrics(grid, "守卫表现", report, {"damage":"有效伤害", "heal":"实际治疗", "shield_absorbed":"护盾吸收伤害"})
+	var support := {"tool_hits":"工具有效命中", "push_distance":"后推距离", "seal_shield":"结界提供护盾", "seal_absorbed":"结界吸收伤害", "harvest":"收获作物"}
+	_report_metrics(grid, "战场支援", report, support)
+	var events := ReportSnapshot.boss_events(report)
+	if not events.is_empty():
+		info_card(body, "首领事件", "\n".join(events), null, Color("f8e6ce"))
+
+func _report_metrics(grid: GridContainer, title: String, report: Dictionary, metrics: Dictionary) -> void:
+	var lines := PackedStringArray()
+	if metrics.has("tool_hits") and not report.has("tool_hits") and report.get("commands") is Array:
+		lines.append("使用指令　%d 次" % report.commands.size())
+	for key in metrics:
+		if report.has(key):
+			var value := str(int(report[key])) if report[key] == int(report[key]) else String.num(report[key], 2)
+			lines.append("%s　%s%s" % [metrics[key], value, " 株" if key == "harvest" else ""])
+	info_card(grid, title, "\n".join(lines) if not lines.is_empty() else "未记录", null, Color("f4f1da"))
+
+func report_leaks(body: VBoxContainer, report: Dictionary, goal_kind: String = "") -> void:
+	var loss := ReportSnapshot.leaks(report)
+	var count: int = report.leaks.size() if report.get("leaks") is Array else -1
+	var card := info_card(body, "漏防与损失", "", null, Color("fff0e2") if count > 0 else Color("fff9eb"))
+	if count < 0:
+		text(card, "漏防与实际损失未记录。")
+	else:
+		text(card, "漏防 %d 次 · 实际损失 %s" % [count, "%d 点" % loss.total if loss.known else "未记录"], 16)
+	var other := PackedStringArray()
+	if report.get("contacts") is Array and (not report.contacts.is_empty() or goal_kind == "escort"):
+		other.append("运菜车被接触 %d 次" % report.contacts.size())
+	if report.get("basket_damage") is Array and (not report.basket_damage.is_empty() or goal_kind == "dual"):
+		other.append("粮筐受损 %d 次" % report.basket_damage.size())
+	if not other.is_empty():
+		text(card, " · ".join(other), 14)
+	var keys: Array = loss.rows.keys()
 	keys.sort()
 	for key in keys:
-		var total: Vector2i=losses[key]
-		text(card,"第 %d 波 · 第 %d 路　｜　漏防 %d 次 · 损失 %d 点" % [key.x,key.y,total.x,total.y],15)
+		var total: Vector2i = loss.rows[key]
+		text(card, "第 %d 波 · 第 %d 路　｜　漏防 %d 次 · 损失 %d 点" % [key.x + 1, key.y + 1, total.x, total.y], 15)
